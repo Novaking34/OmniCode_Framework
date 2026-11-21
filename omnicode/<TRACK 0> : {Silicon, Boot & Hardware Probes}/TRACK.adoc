@@ -1,0 +1,241 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Volume 0 Master Specification: Silicon, Boot, HAL Surfaces & Probes )
+================================================================================
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/TRACK.adoc
+@id            omnicode.track0.spec
+@layer         Track 0 Master Specification & Volume 0 Seed
+@archetype     documentation | track_specification
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-20
+@updated       2026-11-20
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        OmniCode Track 0 Silicon & Hardware Foundation
+@role          Canonical Specification of Track 0 Responsibilities,
+               Min/Ideal/Max Hardware Surfaces, Register ABI & Layer Rules
+@maturity      Clean-Room Skeleton Seed (Ready for Leg 0 Implementation)
+@chassis       clean-room | Rust 2024 + C99..23 / C++20..23 + NASM
+@seams         in: ./track.toml, ./Cargo.toml,
+                   ../docs/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc,
+                   ../docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc |
+               out: Track 1..6, FaithNet/, Tenebris-and-Lux/
+@invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, implicit prose,
+                  <=80 col comment walls, 100% pure 7-bit ASCII).
+               2. Zero operational Python inside Track 0.
+               3. Data-driven ABI truth lives in data/ before code in bedrock/.
+               4. Standard PC reality ([STANDARD OS BEDROCK]) stays cleanly
+                  separated from OmniCode inventions ([OMNICODE ENHANCEMENT]).
+================================================================================
+////
+
+= Track 0: Silicon, Boot, and Hardware Probes
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-20
+:doctype: article
+:toc: left
+:toc-title: Contents
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: highlight.js
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+:regbank_bytes: 208
+:sector_bytes: 512
+:arena_size: 1.42 MB
+:ram_floor: 3,072 MiB
+:vram_display_floor: 350 MiB
+:vram_compute_cap: 1,387 MiB
+
+[.lead]
+Where mathematical logic touches physical silicon -- giving MillenniumOS, Cornerstone, FaithNet, and grounded CPI-SI models one honest, elastic hardware floor from survival rescue media up to modern workstations.
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( Plain-English Orientation, Dual-Audience Role & Clean-Room Upgrade Delta )
+================================================================================
+////
+
+== Welcome to Track 0 (`t = 0`)
+
+Before windows open, files load, or network packets move, the computer wakes up on raw transistors. *Track 0* is the substrate that takes clean custody of that machine whether starting on bare silicon (`BIOS` / `UEFI` / `Multiboot`) or running inside an existing operating system (`Host-in-Waiting`).
+
+In the clean-room architecture under `omnicode/`, Track 0 evolves far beyond a legacy x86-only boot stub. It now stands as a *modular, data-driven, cross-architecture floor* serving four consumers through one unified skeleton:
+
+1. *Track 1 VM & Runtime:* Inherits a fixed-size, zero-heap `{regbank_bytes}`-byte signed register bank and collision-free `Tryte5` sentinel contract.
+2. *Cornerstone Engine (MillenniumOS Motor):* Receives elastic `display`, `audio`, `input`, `clock_entropy`, and `storage` contracts that degrade gracefully down to software raster / headless mode (`Min`) or climb cleanly onto modern GPU compute (`Ideal` / `Max`).
+3. *FaithNet (`FNP/1` Nervous System):* Receives read-only `HardwareProfile` telemetry (`NIC`, `Wi-Fi` Zero-Brick probe, raw `UART`, full-duplex `9600 Hz` `AFSK` PCM audio, local IPC/RAM).
+4. *Track 3 Pre-Login Storage:* Replaces the retired legacy `<TRACK 4>` hardcoded scripture offset with clean Track 3 `bedrock/scripture/` landmark awareness.
+
+.Why Track 0 Uses Data-Driven Non-Flat Layers
+****
+*For Everyday Learners:* CPU registers inside Track 0 mirror human *pronouns* (`it`, `self`, `caller`, `other`, `home`, `head`, `from`, `into`, `discard`) so hardware addressing reads like natural speech rather than cryptic acronyms.
+
+*For Engine Architects:* Separating declarative `data/` schemas, zero-heap `bedrock/` types, `hal/surfaces/` capability traits, native Rust `BodyProbe`, clean-room `boot/`, and 4-tier `tests/` keeps dependencies strictly downward with zero bloated legacy binaries or Python helpers.
+****
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( Responsibilities, Register Planes, Elastic Surfaces & Layer Rules )
+================================================================================
+////
+
+== Six Core Track 0 Responsibilities
+
+1. *Silicon Multi-ISA Portability (`[STANDARD OS BEDROCK]` + `[OMNICODE ENHANCEMENT]`):* Align Track 0 across `x86_64`, `ARM64` (`aarch64`), and `RISC-V` (`riscv64`), separating universal firmware/timer/bus reality from OmniCode's ternary ABI.
+2. *Signed Tribble Register Arming (`-13 .. 0 .. +13`):* Expose 27 architectural `Word64` slots partitioned symmetrically by ternary polarity, fitting inside a `{regbank_bytes}`-byte `#[repr(C)] RegBank`.
+3. *Unified `Tryte5` Sentinel Governance (`243..255`):* Lock the `13` non-ternary bytes (`0xF3..0xFF`) to `HALT`/`ROLLBACK`/`AWAIT`/`PROCEED`, domain escape `247`, seven hardware traps (`248..254`), and `255` (`TRIT_NULL_SENTINEL`).
+4. *Vertical Elasticity (`Min <-> Ideal <-> Max`):* Expose all seven `hal/surfaces/` contracts with mandatory `Min`/headless fallbacks so Cornerstone and FaithNet fall down without crashing and rise up without rewriting code.
+5. *Zero-Dep Native `BodyProbe`:* Probe CPU P/E topology, RAM (`{ram_floor}` floor), GPU compute VRAM (`{vram_display_floor}` display floor / `{vram_compute_cap}` cap on discrete adapters), audio, storage, power/thermal state, and `FaithNet` interfaces directly in Rust from `/proc` and `sysfs`.
+6. *Automated Colon-Free Verification:* Drive clean QEMU bare-metal boots (`bios`, `stage2` `{arena_size}` arena, `multiboot`, `uefi`) with colon-free temp ESP staging (`fat:rw:` path safety) and KVM detection.
+
+== Signed Tribble Register Plane Overview (`@`-Addressed)
+
+[source,text]
+----
+[-13..-9]  [-8..-7] [-6..-2]                  [-1]   [0]  [+1..+13]
+ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
+   |          |         |                          |     |     |
+   |          |         |                          |     |     +-- +1..+13 Pronouns & Flow <6>
+   |          |         |                          |     +--------   0: discard sink (Z0)  <5>
+   |          |         |                          +--------------  -1: root arena anchor  <4>
+   |          |         +----------------------------------------- -6..-2 Silicon CSRs     <3>
+   |          +--------------------------------------------------- -8..-7 Latched cap & bus <2>
+   +-------------------------------------------------------------- -13..-9 Reserved lanes  <1>
+----
+<1> `ext1..ext5` (`-9..-13`): Reserved hardware lanes for IRQ, DMA, SIMD/vector, GPU/VRAM budgets, and power/thermal events.
+<2> `cap` (`-8`) and `bus` (`-7`): Dynamically-static `{ ]` (`CAPTURE`) capability mask latched by `BodyProbe` at `t = 0`, plus active HAL bus pointer.
+<3> `clock`, `guard`, `truth`, `trans`, `part` (`-6..-2`): Monotonic tick counter, hardware fence/watchdog mask, fault syndrome, codec transducer mode, partition base.
+<4> `root` (`-1`): Root page-table or memory arena anchor (`CR3` / `TTBR0_EL1` / `satp`).
+<5> `discard` (`0` / `Z0`): Center equilibrium sink mapping directly onto `ARM64` `XZR` and `RISC-V` `x0`.
+<6> `+1..+13`: Pronouns (`self`, `caller`, `other`, `it`=`RAX`), spatial anchors (`head`, `home`, `spool`), state/rhythm (`state`, `turn`, `bound`), and flow (`from`, `into`, `link`), addressed via `@` (`AT`).
+
+== Downward Organic Layers (1:1 Parity With `track.toml`)
+
+[cols="1,2,3,4",options="header"]
+|===
+| Rank | Layer | Allowed Dependencies | Structural Role
+
+| `0`
+| `data/`
+| *(none)*
+| Pure declarative `.tablet` schemas (`data/abi/`, `data/profiles/`) transpiling to `.toml`/`.h`/`.rs`/`.trit` (`.vessel` reserved for Track 3 storage).
+
+| `1`
+| `bedrock/`
+| `data`
+| `no_std` / `ALLOC_ZERO_HEAP` Rust + C99/C11/C17/C23 (`C++20/23` compat) (`registers`, `sentinels`, `capabilities`, `landmarks`).
+
+| `2`
+| `hal/`
+| `data`, `bedrock`
+| `platform/{arch,host}`, 7 elastic `surfaces/`, 6 `probes/` domains, and raw `mmio/{serial,vga}`.
+
+| `3`
+| `boot/`
+| `bedrock`, `hal`
+| Clean-room firmware entry (`common`, `bios`, `stage2`, `multiboot`, `uefi`) targeting `images/`.
+
+| `4`
+| `verify/`
+| `bedrock`, `hal`, `boot`
+| Native Rust QEMU supervisor (`qemu/` colon-free ESP staging) and `tripwires/`.
+
+| `5`
+| `tests/`
+| `data`, `bedrock`, `hal`, `boot`, `verify`
+| Stratified 4-tier verification (`common`, `unit/`, `integrated/`, `functional/`, `system/`).
+|===
+
+== Seven Elastic Hardware Surfaces (`hal/surfaces/`)
+
+[cols="2,3,3,3",options="header"]
+|===
+| Surface | Primary Consumer(s) | `Min` Safe Fallback | `Ideal` / `Max` Target Scale
+
+| `clock_entropy/`
+| Cornerstone, FaithNet, Track 1
+| Poll counter / PIT + OS/static fallback seed
+| `CLOCK_MONOTONIC` / `RDTSC` + `RDRAND`
+
+| `display/`
+| Cornerstone (Login -> Desktop -> Apps)
+| Headless sink, `COM1`, `80x25` VGA, UEFI GOP FB
+| Double-buffered `60-144Hz` Wayland/X11/Vulkan GPU
+
+| `audio/`
+| Cornerstone (`TX`) + FaithNet (`TX+RX`)
+| Silent sink or `9600 Hz` mono AFSK PCM
+| Full-duplex `48 kHz` cAVS/PipeWire + studio DSP
+
+| `input/`
+| Cornerstone, Desktop, REPL
+| Raw ASCII TTY (`COM1` / `stdin`)
+| Keyboard + mouse + HID gamepad/touch/voice ring
+
+| `storage/`
+| Track 0 ROMs, Track 3 VFS
+| `{sector_bytes}B` sectors & `.rodata` Config ROM
+| NVMe direct-IO (Micron 2550 DRAM-less aware)
+
+| `comms/`
+| FaithNet (`FNP/1`), Track 4
+| `COM1`/`tty*` UART (`RFC 1055` SLIP) & IPC ring
+| Dual-stack NIC & Zero-Brick `rtw89` Wi-Fi probe
+
+| `power_thermal/`
+| Local AI calibration, Scheduler
+| Fixed-AC safe assumption (`T4` neutral)
+| Live battery/AC/thermal cap preventing throttling
+|===
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Contract Validation, Build Discipline & Future Test Gates )
+================================================================================
+////
+
+== Contract Verification and Build Discipline
+
+Every change inside Track 0 keeps four lines unbroken:
+
+1. `track.toml` and `Cargo.toml` parse cleanly via TOML validators and agree 1-to-1 with directory reality.
+2. Zero external Rust crates exist in link:Cargo.toml[Cargo.toml] (`[dependencies]` stays empty) and zero operational Python enters Track 0.
+3. All `.adoc` specs render cleanly under `asciidoctor --failure-level=WARN` with pure 7-bit ASCII and `<= 80`-column 5-Block comment headers.
+4. No source leg advances before its lower tier's `tests/` suite passes green (`tests/unit/bedrock/` before `hal/`, `tests/unit/surfaces/` before `probes/`, and live `BodyProbe` before `boot/`).
+
+[source,bash]
+----
+asciidoctor --failure-level=WARN -o /dev/null TRACK.adoc && \
+python3 -c 'import tomllib; tomllib.load(open("track.toml","rb")); tomllib.load(open("Cargo.toml","rb")); print("TRACK0_CONTRACTS_OK")'
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Cross-Track Anchors & Seal )
+================================================================================
+////
+
+== Connected Framework Anchors
+
+* Track 0 Manifests: link:track.toml[track.toml] | link:Cargo.toml[Cargo.toml]
+* Track 0 Reasoning Plan: link:../docs/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[TRACK_0_SILICON_SKELETON_PLAN.adoc]
+* Clean-Room Architecture Baseline: link:../docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc]
+* Clean-Room Root Front Doors: link:../README.adoc[omnicode/README.adoc] | link:../README.md[omnicode/README.md]
+* Verified Host Hardware Calibration: link:../.agents/host/host_pc_hardware_profile.md[host_pc_hardware_profile.md]
+* Protocol & Engine Peers: link:../../FaithNet/data/profile.go[FaithNet HardwareProfile] | link:../../Tenebris-and-Lux/engine/include/core/clock_pacer.h[Cornerstone Clock Pacer]
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: TRACK_0_MASTER_SPEC_ADOC_ESTABLISHED (+1:PROCEED)
+================================================================================
+////

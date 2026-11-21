@@ -1,0 +1,173 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Track 0 Zero-Dependency Rust 2024 Crate Contract )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml
+# @id            omnicode.track0.cargo
+# @layer         Track 0 Rust Silicon Substrate Manifest
+# @archetype     manifest | zero_dep_rust_crate
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-20
+# @updated       2026-11-20
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        OmniCode Track 0 Silicon, HAL Surfaces & Hardware Probes
+# @role          Enforce Zero External Dependencies & Edition 2024 Hygiene
+# @maturity      Skeleton Manifest Ready (Source Targets Armed at Leg 0 Pass 1)
+# @chassis       zero-deps | Rust 2024 (MSRV 1.93.1 / Verified 1.100.0)
+# @seams         pairs: ./track.toml, ./TRACK.adoc
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col).
+#                2. Strictly zero external Rust crate dependencies.
+#                3. Auto-discovery disabled so targets enter explicitly per Leg.
+#                4. 100% pure 7-bit printable ASCII.
+# ==============================================================================
+
+# Package identity for Cargo: pins Rust Edition 2024 and stock floor 1.93.1,
+# while turning off auto-scanning (`autobins` etc.) so targets enter explicitly.
+[package]
+name = "omnicode-track0"
+version = "0.1.3"
+edition = "2024"
+rust-version = "1.93.1"
+authors = ["ProfessorSeanEX", "Novaking34", "CreativeWorkzStudio LLC"]
+description = """\
+Track 0 Silicon ABI, Elastic Hardware Surfaces, Native BodyProbe, and Boot \
+Verification Floor for OmniCode and MillenniumOS"""
+readme = "TRACK.adoc"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Novaking34/OmniCode_Framework"
+keywords = [
+    "omnicode",
+    "millenniumos",
+    "bare-metal",
+    "hal",
+    "hardware-probes",
+]
+categories = ["os", "no-std", "hardware-support"]
+autobins = false
+autotests = false
+autobenches = false
+autoexamples = false
+# Keep generated boot images out of package archives so clones stay lightweight.
+exclude = [
+    "images/esp/**",
+    "images/roms/**",
+]
+
+# Isolate this clean-room crate from upward root Cargo.toml workspace discovery.
+[workspace]
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Feature Matrix & Strict Zero-Bloat Dependency Firewall )
+# ==============================================================================
+
+# Build modes:
+#   - `std` (default): Host-in-Waiting `/proc` + `sysfs` probes & QEMU harness.
+#   - `bare_metal`:    `no_std` pure ABI structs & direct MMIO targets.
+[features]
+default = ["std"]
+std = []
+bare_metal = []
+
+# Zero external crates: keeping `[dependencies]` empty prevents supply-chain
+# churn and keeps hardware probes compiling offline in milliseconds.
+[dependencies]
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Explicit Target Slot Blueprint & Strict Compiler Lint Policy )
+# ==============================================================================
+# Target Entry Blueprint:
+#   Zero dummy `.rs` files are created before Leg 0 approval. As Leg 0..Leg 3
+#   land real code, uncomment the explicit targets below one by one:
+#
+#   [lib]
+#   name = "omnicode_track0"
+#   path = "bedrock/lib.rs"
+#
+#   [[test]]
+#   name = "unit_tests"
+#   path = "tests/unit/main.rs"
+#
+#   [[test]]
+#   name = "integrated_tests"
+#   path = "tests/integrated/main.rs"
+#
+#   [[test]]
+#   name = "functional_tests"
+#   path = "tests/functional/main.rs"
+#
+#   [[test]]
+#   name = "system_tests"
+#   path = "tests/system/main.rs"
+
+# Safety and documentation warnings: forces clear docstrings on public hardware
+# items and explicit `unsafe {}` blocks inside any unsafe silicon functions.
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+missing_docs = "warn"
+
+[lints.clippy]
+all = "warn"
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Structured Verification Metadata & Zero-Dep Cargo Gates )
+# ==============================================================================
+
+# Test dependencies stay empty so unit through system checks run self-contained.
+[dev-dependencies]
+
+# Standard Cargo metadata slot read by tooling (`cargo metadata`) without
+# breaking `cargo build`. Mirrors the C/C++ and Track 0 audit contract.
+[package.metadata.audit]
+require_5block = true
+ascii_only = true
+structural_banner_cols = 80
+max_line_cols = 100
+max_external_deps = 0
+rust_msrv = "1.93.1"
+rust_verified = "1.100.0"
+c_compat_standards = ["c99", "c11", "c17", "c23"]
+cpp_compat_standards = ["c++20", "c++23"]
+native_data_ext = ".tablet"
+test_tiers = ["unit", "integrated", "functional", "system"]
+t4_halt_conditions = [
+    "external_crate_added",
+    "operational_python_added",
+    "warning_under_deny",
+]
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Build Profiles, Lifecycle Handoff Metadata & Seal )
+# ==============================================================================
+
+# Developer profile: fast compiles with runtime integer overflow checks enabled.
+[profile.dev]
+opt-level = 0
+debug = true
+overflow-checks = true
+
+# Release profile: full optimization, single codegen unit, and `panic = "abort"`
+# to remove stack-unwinding bloat for small bare-metal images.
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+
+# Closing handoff record linking this Rust crate back to `track.toml` and docs.
+[package.metadata.closing]
+track_id = "track_0"
+track_manifest = "track.toml"
+primary_doc = "TRACK.adoc"
+coordinate = "v0.1.3-dev"
+t4_state = "0:AWAIT"
+baton_consumers = ["track_1", "track_3", "track_4", "track_5", "track_6"]
+status = "TRACK_0_CARGO_MANIFEST_SEALED"

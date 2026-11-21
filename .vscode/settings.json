@@ -30,6 +30,7 @@
         "*.omni": "omnicode",
         "*.scroll": "omnicode",
         "*.tape": "omnicode",
+        "*.tablet": "omnicode-tablet",
         "*.adoc": "asciidoc",
         "*.asciidoc": "asciidoc"
     },
@@ -74,6 +75,17 @@
             "comments": "off",
             "strings": "on"
         }
+    },
+    "[omnicode-tablet]": {
+        "editor.rulers": [
+            { "column": 77, "color": "#dcdcaa66" },
+            { "column": 100, "color": "#f4474788" }
+        ],
+        "editor.wordWrap": "off",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.hover.enabled": "on",
+        "editor.hover.delay": 300
     },
     "[rust]": {
         "editor.rulers": [

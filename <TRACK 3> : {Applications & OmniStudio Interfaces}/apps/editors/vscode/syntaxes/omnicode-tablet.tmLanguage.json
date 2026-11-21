@@ -1,0 +1,178 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "OmniCode Geometric Tablet",
+  "scopeName": "source.omnicode.tablet",
+  "patterns": [
+    { "include": "#vault_cap" },
+    { "include": "#vault_divider" },
+    { "include": "#vault_row" },
+    { "include": "#inner_court" }
+  ],
+  "repository": {
+    "vault_cap": {
+      "name": "keyword.control.vault.cap.omnicode-tablet",
+      "match": "^\\+={98}\\+$"
+    },
+    "vault_divider": {
+      "name": "keyword.control.vault.divider.omnicode-tablet",
+      "match": "^\\+={75}\\+={22}\\+$"
+    },
+    "vault_row": {
+      "match": "^(\\|)(.{75})(\\|)(.{22})(\\|)$",
+      "captures": {
+        "1": { "name": "comment.block.vault.pillar.omnicode-tablet" },
+        "2": {
+          "patterns": [
+            { "include": "#inner_court" }
+          ]
+        },
+        "3": { "name": "comment.block.vault.pillar.omnicode-tablet" },
+        "4": {
+          "patterns": [
+            { "include": "#outer_gutter" }
+          ]
+        },
+        "5": { "name": "comment.block.vault.pillar.omnicode-tablet" }
+      }
+    },
+    "inner_court": {
+      "patterns": [
+        { "include": "#room_border" },
+        { "include": "#block_heading" },
+        { "include": "#room_heading" },
+        { "include": "#architecture_lane_tags" },
+        { "include": "#t4_tokens" },
+        { "include": "#register_address" },
+        { "include": "#tribble_literal" },
+        { "include": "#hex_and_numbers" },
+        { "include": "#inline_code" },
+        { "include": "#double_quoted" },
+        { "include": "#asides" },
+        { "include": "#booleans_and_passivity" },
+        { "include": "#field_key" },
+        { "include": "#uppercase_symbols" },
+        { "include": "#room_pillar" }
+      ]
+    },
+    "room_border": {
+      "name": "comment.block.room.border.omnicode-tablet",
+      "match": "\\+[-+]+\\+"
+    },
+    "block_heading": {
+      "name": "keyword.control.block.omnicode-tablet",
+      "match": "\\bBLOCK\\s+[1-5]:\\s+[A-Z]+(?:\\s+[A-Z]+)*\\b"
+    },
+    "room_heading": {
+      "name": "entity.name.section.room.omnicode-tablet",
+      "match": "\\bROOM\\s+\\d+\\.\\d+:"
+    },
+    "architecture_lane_tags": {
+      "name": "storage.modifier.lane.omnicode-tablet",
+      "match": "\\[(?:STANDARD OS BEDROCK|OMNICODE ENHANCEMENT)\\]"
+    },
+    "t4_tokens": {
+      "patterns": [
+        {
+          "name": "constant.language.ternary.proceed.omnicode-tablet",
+          "match": "\\+1:PROCEED\\b|\\bPROCEED\\b"
+        },
+        {
+          "name": "constant.language.ternary.await.omnicode-tablet",
+          "match": "\\b0:AWAIT\\b|\\bAWAIT\\b"
+        },
+        {
+          "name": "constant.language.ternary.rollback.omnicode-tablet",
+          "match": "-1:ROLLBACK\\b|\\bROLLBACK\\b"
+        },
+        {
+          "name": "constant.language.ternary.halt.omnicode-tablet",
+          "match": "\\bNULL:HALT\\b|\\bHALT\\b"
+        }
+      ]
+    },
+    "register_address": {
+      "name": "variable.language.register.omnicode-tablet",
+      "match": "@\\[[+-]?\\d+\\]|@[+-]\\d+"
+    },
+    "tribble_literal": {
+      "name": "constant.other.tribble.omnicode-tablet",
+      "match": "(?<=[\\s|])[+\\-0]{3}(?=[\\s|])"
+    },
+    "hex_and_numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.omnicode-tablet",
+          "match": "\\b0x[0-9a-fA-F]+\\b"
+        },
+        {
+          "name": "constant.numeric.signed.omnicode-tablet",
+          "match": "(?<=[\\s|:(])[+-]\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.omnicode-tablet",
+          "match": "\\b\\d+(?:\\.\\d+)?(?:%|(?:B|KiB|MiB|GiB|MB|KB|Hz|kHz|k)\\b)?"
+        }
+      ]
+    },
+    "inline_code": {
+      "name": "markup.inline.raw.omnicode-tablet",
+      "match": "`[^`]+`"
+    },
+    "double_quoted": {
+      "name": "string.quoted.double.omnicode-tablet",
+      "match": "\"[^\"]*\""
+    },
+    "asides": {
+      "name": "string.unquoted.aside.omnicode-tablet",
+      "match": "\\([^()]*\\)"
+    },
+    "booleans_and_passivity": {
+      "name": "constant.language.boolean.omnicode-tablet",
+      "match": "\\b(?:true|false|wx_safe|pure_data|min|ideal|max)\\b"
+    },
+    "field_key": {
+      "match": "(?<=^\\s\\|\\s)([a-z][a-z0-9_/]*(?:\\s*\\([^)]*\\))?)(?=\\s*[:=])",
+      "captures": {
+        "1": { "name": "variable.other.property.omnicode-tablet" }
+      }
+    },
+    "uppercase_symbols": {
+      "name": "entity.name.type.constant.omnicode-tablet",
+      "match": "\\b[A-Z][A-Z0-9_]{2,}\\b"
+    },
+    "room_pillar": {
+      "name": "comment.block.room.pillar.omnicode-tablet",
+      "match": "\\|"
+    },
+    "outer_gutter": {
+      "patterns": [
+        {
+          "name": "entity.name.tag.gutter.omnicode-tablet",
+          "match": "\\[(?:B[1-5]|ROOM\\s+\\d+\\.\\d+|X\\+\\d+[^\\]]*|S-\\d+[^\\]]*|E-\\d+[^\\]]*|Z0[^\\]]*|POL[^\\]]*|TIER[^\\]]*|SURF[^\\]]*|\\+1:PROCEED|0:AWAIT|-1:ROLLBACK|NULL:HALT|\\^\\s*WITNESS|!)\\]"
+        },
+        {
+          "name": "constant.language.ternary.proceed.omnicode-tablet",
+          "match": "\\b(?:PASS|CLEAN|READY)\\b"
+        },
+        {
+          "name": "constant.language.ternary.rollback.omnicode-tablet",
+          "match": "\\b(?:FAIL|FAULT|HALT|ERR)\\b"
+        },
+        {
+          "match": "\\b([a-z_]+)(?=:)",
+          "captures": {
+            "1": { "name": "support.type.property-name.gutter.omnicode-tablet" }
+          }
+        },
+        {
+          "name": "string.unquoted.aside.omnicode-tablet",
+          "match": "\\([^()]*\\)"
+        },
+        {
+          "name": "comment.line.gutter.omnicode-tablet",
+          "match": "[^\\s\\[\\]()]+"
+        }
+      ]
+    }
+  }
+}

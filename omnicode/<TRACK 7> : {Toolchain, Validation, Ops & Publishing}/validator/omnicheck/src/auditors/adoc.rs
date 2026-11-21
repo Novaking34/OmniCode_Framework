@@ -1,0 +1,434 @@
+// =============================================================================
+// BLOCK 1: METADATA BLOCK
+// ( AsciiDoc Auditor: Implicit 5-Block Prose, Delimiters, Links & Compiler )
+// =============================================================================
+// @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+// @file          validator/omnicheck/src/auditors/adoc.rs
+// @id            omnicode.track7.validator.omnicheck.auditors.adoc
+// @layer         Track 7: Automated Toolchain - AsciiDoc Format Auditor
+// @archetype     operational | adoc_syntax_and_link_auditor
+// @version       0.1.3-dev
+// @coordinate    13% of Cycle 0 toward 1.0.0
+// @interface_rev Rev 5
+// @created       2026-11-21
+// @updated       2026-11-21
+// @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+// @repository    https://github.com/Novaking34/OmniCode_Framework
+// @system        OmniCode Track 7 Structural Validator (`omnicheck`)
+// @role          Enforce Implicit 5-Block AsciiDoc, Delimiters & Real File Links
+// @maturity      Rev 5 5-Block Hardened | Dual-State Delimiter & Link Engine
+// @chassis       zero-deps | Rust 2024 std-only (optional asciidoctor probe)
+// @scale         O(N) bytes in-memory scan; optional subprocess asciidoctor gate
+// @seams         in: core::{audit_common_hygiene, CheckReport} | out: lib + track
+// @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
+//                2. Tracks `////` independently from `----` listing blocks.
+//                3. Verifies all local non-fence `link:<target>` paths on disk.
+//                4. Degrades with advisory warning if `asciidoctor` is absent.
+//
+// PURPOSE & ARCHITECTURAL ROLE:
+//   Validates clean-room AsciiDoc manuals (`.adoc`) for plain 7-bit ASCII,
+//   hidden 5-Block structural walls (`////` comment blocks <= 100 cols),
+//   balanced `----` code listings, suppressed scaffold headings, live local
+//   cross-reference links, and clean `asciidoctor --failure-level=WARN` builds.
+//
+//   ### For Everyday Builders & Non-Programmers:
+//   Acts like an editor proofreading every manual before publication: catches
+//   broken file links, unclosed code boxes, accidental scaffold titles, and
+//   smart quotes that garble plain terminals.
+//
+//   ### For Systems Programmers & Crate Architects:
+//   Implements an orthogonal two-flag delimiter FSM (`in_comment` vs
+//   `in_listing`) decoupled from external compiler execution (`run_compiler`
+//   toggle) so micro unit tests and `adoc_self_audit()` run purely in memory.
+// =============================================================================
+
+//! Structural and link integrity auditor for pure-ASCII AsciiDoc (`.adoc`) docs.
+
+// =============================================================================
+// BLOCK 2: OPENING BLOCK
+// ( Standard Library & Core Hygiene Imports )
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Sub-Assembly 2.1: Standard Library & Crate Core Imports
+// -----------------------------------------------------------------------------
+
+use std::path::Path;
+use std::process::Command;
+
+use crate::core::{
+    CheckReport, MAX_LINE_COLS, T4Verdict, audit_common_hygiene, is_scaffold_heading,
+    url_decode_ascii,
+};
+
+// =============================================================================
+// BLOCK 3: BODY BLOCK
+// ( AsciiDoc Fence Machine, Local Link Resolver & Asciidoctor Runner )
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Sub-Assembly 3.1: Dual-State Comment & Listing Delimiter Engine
+// -----------------------------------------------------------------------------
+
+/// Audits an AsciiDoc document for implicit 5-Block hygiene, delimiters, and links.
+///
+/// ### For Everyday Builders & Non-Programmers
+/// Scans `.adoc` guides line by line to make sure invisible comment walls close
+/// cleanly, example code blocks never trap real errors, and clickable file links
+/// actually exist in the repository.
+///
+/// ### For Systems Programmers & Future API Consumers
+/// Tracks `////` comment blocks independently of `----` listing blocks so
+/// example snippets never toggle comment parsing (and vice versa). Inside `////`
+/// walls, line length stays bounded at [`MAX_LINE_COLS`]; outside listings,
+/// every local `link:<target>[...]` resolves on disk via [`verify_adoc_links_on_line`].
+///
+/// # Arguments
+/// * `path` - File path or synthetic test identifier for diagnostic reporting.
+/// * `raw` - Raw byte slice of the `.adoc` file.
+/// * `run_compiler` - Invoke `asciidoctor --failure-level=WARN` when `true`
+///   (pass `false` for pure in-memory fixtures and `adoc_self_audit`).
+/// * `report` - Mutable [`CheckReport`] accumulating errors and warnings.
+///
+/// # Invariants
+/// - Never writes temp files or mutates repository docs.
+/// - Never fails noisily if `asciidoctor` is missing; emits
+///   [`Severity::Warn`](crate::core::Severity::Warn).
+pub fn audit_adoc_content(
+    path: &Path,
+    raw: &[u8],
+    run_compiler: bool,
+    report: &mut CheckReport,
+) {
+    report.items_checked += 1;
+    let Some(text) = audit_common_hygiene(path, raw, false, report) else {
+        return;
+    };
+
+    let mut in_comment = false;
+    let mut in_listing = false;
+    let mut comment_open_line = 0usize;
+    let mut listing_open_line = 0usize;
+
+    for (idx, line) in text.lines().enumerate() {
+        let line_no = idx + 1;
+        let trimmed = line.trim();
+
+        if trimmed == "////" && !in_listing {
+            in_comment = !in_comment;
+            if in_comment {
+                comment_open_line = line_no;
+            }
+            continue;
+        }
+        if trimmed == "----" && !in_comment {
+            in_listing = !in_listing;
+            if in_listing {
+                listing_open_line = line_no;
+            }
+            continue;
+        }
+
+        if in_comment {
+            if line.len() > MAX_LINE_COLS {
+                report.push_error(
+                    path,
+                    Some(line_no),
+                    format!("Comment block line {} > {MAX_LINE_COLS} cols", line.len()),
+                );
+            }
+            continue;
+        }
+
+        if !in_listing && trimmed.starts_with('=') {
+            let hashes = trimmed.bytes().take_while(|&b| b == b'=').count();
+            let rest = &trimmed[hashes..];
+            if hashes <= 6 && rest.starts_with(' ') && is_scaffold_heading(rest.trim()) {
+                report.push_error(
+                    path,
+                    Some(line_no),
+                    format!("Exposed Block scaffold heading '{trimmed}' (must be implicit)"),
+                );
+            }
+        }
+
+        if !in_listing {
+            verify_adoc_links_on_line(path, line_no, line, report);
+        }
+    }
+
+    if in_comment {
+        report.push_error(
+            path,
+            Some(comment_open_line),
+            "Unclosed AsciiDoc comment delimiter '////'",
+        );
+    }
+    if in_listing {
+        report.push_error(
+            path,
+            Some(listing_open_line),
+            "Unclosed AsciiDoc listing delimiter '----'",
+        );
+    }
+
+    if run_compiler {
+        run_asciidoctor_warn_check(path, report);
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Sub-Assembly 3.2: Local Relative Link Target Verifier
+// -----------------------------------------------------------------------------
+
+/// Checks every `link:<target>[...]` macro on `line` against the parent directory.
+///
+/// Strips URL `#anchor` fragments, percent-decodes safe 7-bit ASCII paths via
+/// [`url_decode_ascii`], skips external `http(s)://` links and spaces, and flags
+/// nonexistent local targets with exact 1-based line numbers.
+pub fn verify_adoc_links_on_line(
+    path: &Path,
+    line_no: usize,
+    line: &str,
+    report: &mut CheckReport,
+) {
+    let parent = path.parent().unwrap_or_else(|| Path::new("."));
+    let mut search_from = 0usize;
+    while let Some(rel) = line[search_from..].find("link:") {
+        let target_start = search_from + rel + 5;
+        let Some(bracket_rel) = line[target_start..].find('[') else {
+            break;
+        };
+        let raw_target = &line[target_start..target_start + bracket_rel];
+        search_from = target_start + bracket_rel + 1;
+
+        if raw_target.is_empty()
+            || raw_target.contains(' ')
+            || raw_target.starts_with("http://")
+            || raw_target.starts_with("https://")
+        {
+            continue;
+        }
+
+        let no_frag = raw_target.split('#').next().unwrap_or(raw_target);
+        let decoded = url_decode_ascii(no_frag);
+        let candidate = parent.join(&decoded);
+        if !candidate.exists() {
+            report.push_error(
+                path,
+                Some(line_no),
+                format!("Broken AsciiDoc link target '{raw_target}' -> {}", candidate.display()),
+            );
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Sub-Assembly 3.3: External `asciidoctor` Warning Gate
+// -----------------------------------------------------------------------------
+
+/// Invokes `asciidoctor --failure-level=WARN -o /dev/null` on a real `.adoc` file.
+///
+/// Emits a non-blocking warning if `asciidoctor` is absent from `PATH` so offline
+/// rescue shells can still run structural checks cleanly.
+fn run_asciidoctor_warn_check(path: &Path, report: &mut CheckReport) {
+    let output = Command::new("asciidoctor")
+        .arg("--failure-level=WARN")
+        .arg("-o")
+        .arg("/dev/null")
+        .arg(path)
+        .output();
+    match output {
+        Ok(out) if out.status.success() => {}
+        Ok(out) => {
+            let stderr = String::from_utf8_lossy(&out.stderr).trim().to_string();
+            report.push_error(
+                path,
+                None,
+                format!("asciidoctor --failure-level=WARN failed: {stderr}"),
+            );
+        }
+        Err(e) => {
+            report.push_warn(path, None, format!("asciidoctor unavailable in PATH: {e}"));
+        }
+    }
+}
+
+// =============================================================================
+// BLOCK 4: AUDIT PROCEDURES BLOCK
+// ( Internal Self-Audit Probe & Four-Section Ontological Unit Suite )
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Sub-Assembly 4.1: Internal AsciiDoc Auditor Self-Audit Probe
+// -----------------------------------------------------------------------------
+
+/// Executes fast O(1) pure-memory self-checks for the AsciiDoc auditor.
+///
+/// Verifies nominal implicit 5-Block acceptance (`run_compiler = false`) plus
+/// fault inversion on unclosed `----` delimiters and exposed `== Block N` headings.
+///
+/// # Errors
+/// Returns a static diagnostic reason if valid docs fail or broken fixtures pass.
+pub fn adoc_self_audit() -> Result<(), &'static str> {
+    let valid_doc = concat!(
+        "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
+        "= Probe Title\n\n== Purpose\n\nPlain body.\n"
+    );
+    let mut ok_report = CheckReport::default();
+    audit_adoc_content(
+        Path::new("adoc.probe.ok.adoc"),
+        valid_doc.as_bytes(),
+        false,
+        &mut ok_report,
+    );
+    if ok_report.verdict() != T4Verdict::Proceed {
+        return Err("adoc self-audit failed: valid implicit document rejected");
+    }
+
+    let unclosed_doc = "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n----\nx\n";
+    let mut fence_report = CheckReport::default();
+    audit_adoc_content(
+        Path::new("adoc.probe.fence.adoc"),
+        unclosed_doc.as_bytes(),
+        false,
+        &mut fence_report,
+    );
+    if fence_report.verdict() != T4Verdict::Rollback {
+        return Err("adoc self-audit failed: unclosed listing fence escaped");
+    }
+
+    let exposed_doc = concat!(
+        "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
+        "== Block 2\n"
+    );
+    let mut head_report = CheckReport::default();
+    audit_adoc_content(
+        Path::new("adoc.probe.heading.adoc"),
+        exposed_doc.as_bytes(),
+        false,
+        &mut head_report,
+    );
+    if head_report.verdict() != T4Verdict::Rollback {
+        return Err("adoc self-audit failed: exposed Block scaffold heading escaped");
+    }
+
+    Ok(())
+}
+
+// -----------------------------------------------------------------------------
+// Sub-Assembly 4.2: Four-Section Ontological Unit Tests
+// -----------------------------------------------------------------------------
+
+#[cfg(test)]
+#[allow(clippy::items_after_test_module)]
+mod tests {
+    use super::*;
+
+    // -------------------------------------------------------------------------
+    // Section 1: Always Pass (Nominal Golden Surface Path)
+    // -------------------------------------------------------------------------
+
+    #[test]
+    fn test_adoc_sec1_always_pass_implicit_doc() {
+        let doc = concat!(
+            "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
+            "= Clean Title\n\n== Purpose\n\n[source,text]\n----\n",
+            "link:nonexistent_inside_fence.adoc[ok]\n----\n"
+        );
+        let mut r = CheckReport::default();
+        audit_adoc_content(Path::new("clean.adoc"), doc.as_bytes(), false, &mut r);
+        assert_eq!(r.verdict(), T4Verdict::Proceed);
+    }
+
+    // -------------------------------------------------------------------------
+    // Section 2: Never Fail (Fault Inversion & Graceful Degradation)
+    // -------------------------------------------------------------------------
+
+    #[test]
+    fn test_adoc_sec2_never_fail_catches_unclosed_fences_and_links() {
+        let broken = concat!(
+            "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
+            "----\nlink:missing_outside_check.adoc[broken]\n"
+        );
+        let mut r = CheckReport::default();
+        audit_adoc_content(Path::new("broken.adoc"), broken.as_bytes(), false, &mut r);
+        assert!(r.error_count() >= 1);
+
+        let missing_link = concat!(
+            "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
+            "See link:definitely_missing_target.adoc[here].\n"
+        );
+        let mut r2 = CheckReport::default();
+        audit_adoc_content(Path::new("link.adoc"), missing_link.as_bytes(), false, &mut r2);
+        assert_eq!(r2.error_count(), 1);
+    }
+
+    // -------------------------------------------------------------------------
+    // Section 3: Invariants (Structural Bounds & Mathematical Guards)
+    // -------------------------------------------------------------------------
+
+    #[test]
+    fn test_adoc_sec3_invariants_rejects_scaffold_heading() {
+        let bad_head = concat!(
+            "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
+            "== Block 2 (Opening)\n"
+        );
+        let mut r = CheckReport::default();
+        audit_adoc_content(Path::new("h.adoc"), bad_head.as_bytes(), false, &mut r);
+        assert_eq!(r.verdict(), T4Verdict::Rollback);
+    }
+
+    // -------------------------------------------------------------------------
+    // Section 4: Emergence (System Integration & Epilogue Readiness)
+    // -------------------------------------------------------------------------
+
+    #[test]
+    fn test_adoc_sec4_emergence_long_comment_inside_wall_rejected() {
+        let over = format!(
+            "////\nBLOCK 1:\n{}\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
+            "x".repeat(101)
+        );
+        let mut r = CheckReport::default();
+        audit_adoc_content(Path::new("wall.adoc"), over.as_bytes(), false, &mut r);
+        assert_eq!(r.verdict(), T4Verdict::Rollback);
+    }
+
+    #[test]
+    fn test_adoc_sec4_emergence_self_audit_and_readiness() {
+        assert!(adoc_self_audit().is_ok());
+        assert!(is_adoc_auditor_ready());
+        assert_eq!(adoc_auditor_status(), "READY");
+        assert_eq!(ADOC_AUDITOR_ID, "omnicode.track7.validator.omnicheck.auditors.adoc");
+    }
+}
+
+// =============================================================================
+// BLOCK 5: CLOSING BLOCK
+// ( Epilogue Readiness Probe, Status Handshake & AsciiDoc Auditor Seal )
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Sub-Assembly 5.1: Epilogue Readiness Probe & Status Handshake
+// -----------------------------------------------------------------------------
+
+/// Returns `true` when the AsciiDoc structural auditor passes [`adoc_self_audit`].
+pub fn is_adoc_auditor_ready() -> bool {
+    adoc_self_audit().is_ok()
+}
+
+/// Returns `"READY"` or `"UNAVAILABLE"` for Track 7 auditor health checks.
+pub fn adoc_auditor_status() -> &'static str {
+    if is_adoc_auditor_ready() {
+        "READY"
+    } else {
+        "UNAVAILABLE"
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Sub-Assembly 5.2: Canonical AsciiDoc Auditor Identity Seal
+// -----------------------------------------------------------------------------
+
+/// Canonical identifier for the AsciiDoc structural auditor.
+pub const ADOC_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.auditors.adoc";

@@ -193,11 +193,15 @@ Desktop.ini
 # ------------------------------------------------------------------------------
 # 3.6 Temporary Clean-Room Staging Quarantine (1:1 Parity Aperture)
 # ------------------------------------------------------------------------------
-# Ignore staged Track 0-7 folders under omnicode/ by default, while opening an
-# explicit parity aperture for verified clean-room folders (starting with
-# `.agents/`) alongside deprecated top-level `![...]` anchors before committing.
+# Ignore staged Track 0-7 folders under omnicode/ by default, opening explicit
+# apertures only for active clean-room folders (`.agents/`, `.cargo/`, `docs/`,
+# Track 0, and Track 7) while remaining tracks stay quarantined until graduation.
 /omnicode/*
 !/omnicode/.agents/
+!/omnicode/.cargo/
+!/omnicode/docs/
+!/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/
+!/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/
 
 # ==============================================================================
 # BLOCK 4: AUDIT PROCEDURES BLOCK

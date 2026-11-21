@@ -1,0 +1,167 @@
++==================================================================================================+
+| BLOCK 1: METADATA | Min <-> Ideal <-> Max Elasticity & 7 Surface Matrix   | [B1] METADATA        |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 1.1]           |
+| | ROOM 1.1: SCHEMA IDENTITY & PROVENANCE                                | | SCHEMA_CONTRACT      |
+| +-----------------------------------------------------------------------+ |                      |
+| | id            : omnicode.track0.data.profiles.elasticity_tiers        | | layer: data/profiles |
+| | name          : vertical_elasticity_and_surfaces                      | | rank:  0 (pure)      |
+| | version       : 0.1.3-dev  (13% of Cycle 0 toward 1.0.0 | Rev 5)      | | passivity: wx_safe   |
+| | toml_pair     : elasticity_tiers.toml                                 | | pair: 1:1 exact      |
+| | seams_out     : bedrock/capabilities/, hal/surfaces/, Track 4, Track5 | | date: 2026-11-21     |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 1.2]           |
+| | ROOM 1.2: ELASTICITY & FALLBACK INVARIANTS                            | | INVARIANTS [!]       |
+| +-----------------------------------------------------------------------+ |                      |
+| | 1. Pure 7-bit ASCII; 100-col Vault collider with solid pillar @ X=77. | | floor: 7-bit ASCII   |
+| | 2. Every surface declares an unconditional `min` safe fallback.       | | fallback_tier: min   |
+| | 3. Monotonic envelopes (min <= ideal <= max) across RAM/Hz/audio PCM. | | 7 surfaces | 16 bits |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 2: OPENING | Transmission Analogy, Bounds & CSR @[-8] Bitmask       | [B2] OPENING         |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 2.1]           |
+| | ROOM 2.1: DUAL-AUDIENCE ORIENTATION                                   | | MENTAL MODEL         |
+| +-----------------------------------------------------------------------+ |                      |
+| | Builders: Like a gearbox with low-range survival (`min`), smooth      | | Fall down cleanly,   |
+| |   daily cruising (`ideal`), and wide-open workstation (`max`), one    | | rise up properly     |
+| |   codebase adapts smoothly to hardware without crashing.              | |                      |
+| | [STANDARD OS BEDROCK]    : Clocks, GOP/Wayland/Vulkan, ALSA/PipeWire, | | BEDROCK: POSIX/HAL   |
+| |   HID rings, 512B sectors, UART/NICs, sysfs thermal & power probes.   | |                      |
+| | [OMNICODE ENHANCEMENT]   : Guaranteed `min` (*_fallback.h parity),    | | ENHANCE: @[-8] cap   |
+| |   `@[-8]` (`cap`) `{ ]` bitmask latched at t=0, Zero-Brick egress=no. | |                      |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 2.2]           |
+| | ROOM 2.2: GLOBAL PHYSICAL FLOOR & CEILING BOUNDS                      | | GLOBAL ENVELOPE      |
+| +-----------------------------------------------------------------------+ |                      |
+| | tiers             : min / ideal / max  (fallback = min, surfaces = 7) | | range: deterministic |
+| | sector_size_bytes : 512       | stage2_arena_bytes     : 1488896      | | arena: 1.42 MB       |
+| | ram_headless_mib  : 64        | ram_desktop_floor_mib  : 3072         | | vram_floor: 350 MiB  |
+| | clock_hz (min/id/x): 1/60/240 | audio_hz (min/id/max)  : 9600/48k/192k| | 1..240Hz | 9.6..192k |
+| | zero_brick_probes : true      | allow_global_egress    : false        | | airlock: sealed      |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 2.3]           |
+| | ROOM 2.3: 16 DETERMINISTIC BIT POSITIONS FOR CSR `@[ -8 ]` (`cap`)    | | CSR @[-8] CAP MASK   |
+| +-----+--------+-----------------------------+--------------------------+ |                      |
+| | BIT | MASK   | SYMBOL                      | SURFACE / LATCH ROLE     | | GUTTER TRIGGER       |
+| +-----+--------+-----------------------------+--------------------------+ |                      |
+| |   0 | 0x0001 | CAP_CLOCK_MONOTONIC         | clock_entropy            | | Monotonic tick live  |
+| |   1 | 0x0002 | CAP_ENTROPY_HW              | clock_entropy            | | HW RNG/RDSEED ready  |
+| |   2 | 0x0004 | CAP_DISPLAY_LINEAR_FB       | display                  | | VGA/GOP/raster ok    |
+| |   3 | 0x0008 | CAP_DISPLAY_GPU_ACCEL       | display                  | | GPU meets floor      |
+| |   4 | 0x0010 | CAP_AUDIO_AFSK_9600         | audio                    | | FaithNet 9600Hz ok   |
+| |   5 | 0x0020 | CAP_AUDIO_FULL_DUPLEX_48K   | audio                    | | 48kHz+ TX/RX ok      |
+| |   6 | 0x0040 | CAP_INPUT_ASCII_TTY         | input                    | | COM1/ASCII tty ok    |
+| |   7 | 0x0080 | CAP_INPUT_HID_RING          | input                    | | Zero-heap HID ring   |
+| |   8 | 0x0100 | CAP_STORAGE_SECTOR_512      | storage                  | | 512B/ROM read ok     |
+| |   9 | 0x0200 | CAP_STORAGE_NVME_DIRECT     | storage                  | | NVMe telemetry ok    |
+| |  10 | 0x0400 | CAP_COMMS_UART_SLIP         | comms                    | | RFC1055 SLIP/IPC ok  |
+| |  11 | 0x0800 | CAP_COMMS_WIFI_ZEROBRICK    | comms                    | | STA+AP safe probe ok |
+| |  12 | 0x1000 | CAP_POWER_LIVE_TELEMETRY    | power_thermal            | | sysfs power/therm ok |
+| |  13 | 0x2000 | CAP_VIRT_HW_ACCEL           | clock_entropy            | | VT-x / KVM ready     |
+| |  14 | 0x4000 | CAP_AI_GPU_COMPUTE          | display                  | | dGPU > 350MiB floor  |
+| |  15 | 0x8000 | CAP_HOST_IN_WAITING         | power_thermal            | | Hosted atop host OS  |
+| +-----+--------+-----------------------------+--------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 3: BODY | Three Elasticity Tiers & Seven HAL Surfaces               | [B3] BODY            |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 3.1]           |
+| | ROOM 3.1: VERTICAL TIER ENVELOPES  (min -> ideal -> max)              | | TIER ENVELOPE MATRIX |
+| +-------+------+---------+--------+---------+---------------------------+ |                      |
+| | TIER  | RANK | RAM_MIB | CLK_HZ | AUD_HZ  | REGIME ROLE               | | TARGET PROFILE       |
+| +-------+------+---------+--------+---------+---------------------------+ |                      |
+| | min   |    0 |      64 |      1 |    9600 | Survival / headless / QEMU| | [TIER 0] SURVIVAL    |
+| | ideal |    1 |    3072 |     60 |   48000 | Daily workstation sweet   | | [TIER 1] WORKSTATION |
+| | max   |    2 |   65536 |    240 |  192000 | Multi-GPU / NPU / 4K+     | | [TIER 2] APEX        |
+| +-------+------+---------+--------+---------+---------------------------+ |                      |
+| | [min]   display : headless_serial_com1_vga_or_cpu_fb                  | | Unconditional floor: |
+| |         ai/comms: deterministic_tryte5_arena | rung1_uart_slip_afsk   | | never crashes if GPU |
+| |         aside   : Survival tier for rescue shells or degraded laptops.| | or desktop fails.    |
+| +-----------------------------------------------------------------------+ |                      |
+| | [ideal] display : double_buffered_wayland_x11_kms_plus_350mib_floor   | | Daily workstation:   |
+| |         ai/comms: clamped_local_gguf_05b_to_7b | rungs1_3_ipc_udp_wifi| | protects desktop and |
+| |         aside   : Drops cleanly to min if thermal/VRAM/WiFi trips.    | | drops smoothly.      |
+| +-----------------------------------------------------------------------+ |                      |
+| | [max]   display : multi_monitor_4k_hdr_vulkan_dx12_metal              | | Abundant silicon:    |
+| |         ai/comms: multi_gpu_npu_cpisi_swarms | multi_gig_mesh_airlock | | cascades down ideal  |
+| |         aside   : High-end ceiling active with zero code rewrites.    | | -> min frame-safe.   |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 3.2]           |
+| | ROOM 3.2: SEVEN REQUIRED TRACK 0 HAL SURFACES  (Rank 0..6)            | | SURFACE CONTRACTS    |
+| +-----------------------------------------------------------------------+ |                      |
+| | [0] clock_entropy  | consumers: Cornerstone, FaithNet, Track 1        | | [SURF 0] HEARTBEAT   |
+| |     min     : Poll counter / PIT + static seed  | degrade: no backward| |                      |
+| |     ideal   : CLOCK_MONOTONIC / RDTSC + OS/HW RNG                     | | Time steps strictly  |
+| |     max     : Invariant TSC + RDSEED / hardware cryptographic entropy | | forward on rollback. |
+| +-----------------------------------------------------------------------+ |                      |
+| | [1] display        | consumers: Cornerstone, Track 5 Login & Desktop  | | [SURF 1] DISPLAY     |
+| |     min     : Headless, COM1 TTY, 80x25 VGA 0xB8000, or GOP FB        | |                      |
+| |     ideal   : Double-buffered 60-144Hz Wayland/X11/KMS + 350MiB floor | | GPU -> FB -> TTY ->  |
+| |     max     : Multi-monitor 4K/HDR high-refresh + GPU compute shaders | | silent with 0 crash. |
+| +-----------------------------------------------------------------------+ |                      |
+| | [2] audio          | consumers: Cornerstone TX, FaithNet Rung1 TX+RX  | | [SURF 2] AUDIO BUS   |
+| |     min     : Silent null sink or PC-speaker / 9600 Hz mono PCM       | |                      |
+| |     ideal   : Full-duplex 48 kHz stereo PCM (cAVS/PipeWire/ALSA) 7-bus| | Mute zero-heap ring  |
+| |     max     : 192 kHz low-latency spatial DSP / hardware HDA          | | keeps frame pace.    |
+| +-----------------------------------------------------------------------+ |                      |
+| | [3] input          | consumers: Cornerstone, Desktop, OmniCode REPL   | | [SURF 3] INPUT HID   |
+| |     min     : 7-bit plain ASCII TTY (COM1 / stdin) Standard Keyboard  | |                      |
+| |     ideal   : Keyboard + pointer + USB HID gamepad ring (ZERO_HEAP)   | | Standard keyboard    |
+| |     max     : Multi-touch, stylus, voice mic, haptics, XR controllers | | always guarantees in.|
+| +-----------------------------------------------------------------------+ |                      |
+| | [4] storage        | consumers: Track 0 ROMs, Track 3 Pre-Login VFS   | | [SURF 4] STORAGE     |
+| |     min     : 512B physical sectors + compiled `.rodata` Config ROMs  | |                      |
+| |     ideal   : NVMe block I/O (DRAM-less flush safe) + Track 3 VFS     | | `.rodata` defaults   |
+| |     max     : Multi-NVMe direct-IO streaming + archival vessels       | | (loaded_data=false). |
+| +-----------------------------------------------------------------------+ |                      |
+| | [5] comms          | consumers: FaithNet FNP/1, Track 4 Networking    | | [SURF 5] COMMS/FNP1  |
+| |     min     : Copper UART (COM1/tty* SLIP), AFSK PCM, island IPC      | |                      |
+| |     ideal   : Rung 2-3 IPC/LAN UDP + single-channel Zero-Brick Wi-Fi  | | Yields cleanly to    |
+| |     max     : Multi-gig LAN mesh + operator-unlocked Rung 4 airlock   | | 0:AWAIT / island.    |
+| +-----------------------------------------------------------------------+ |                      |
+| | [6] power_thermal  | consumers: Local AI Calib, Scheduler, BodyProbe  | | [SURF 6] POWER/THERM |
+| |     min     : Fixed-AC neutral (T4 = 0:AWAIT) when sensors absent     | |                      |
+| |     ideal   : Live /sys/class/power_supply AC/battery + thermal zones | | TRAP_THERMAL (0xFD)  |
+| |     max     : Package power capping + quiet/sustained telemetry       | | eases max -> min.    |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 4: AUDIT PROCEDURES | Range & Mandatory Min-Fallback Proofs         | [B4] AUDIT           |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 4.1]           |
+| | ROOM 4.1: MACHINE-VERIFIED ELASTICITY INVARIANTS                      | | AUDIT PROOFS         |
+| +-----------------------------------------------------------------------+ |                      |
+| | expected_tiers               = 3     (min, ideal, max)                | | PASS (3 tiers)       |
+| | expected_surfaces            = 7     (rank 0..6 matches track.toml)   | | PASS (7 surfaces)    |
+| | expected_capability_bits     = 16    (0x0001..0x8000 in @[-8])        | | PASS (16 bits)       |
+| | monotonic_envelopes          = true  (64 <= 3072 <= 65536; Hz order)  | | PASS (monotonic)     |
+| | mandatory_min_fallback       = true  (zero-crash survival floor)      | | PASS (ALL 7 safe)    |
+| | zero_heap_surface_contracts  = true  (ALLOC_ZERO_HEAP)                | | PASS (0 allocs)      |
+| | parity_targets : bedrock/capabilities/{mod.rs,.h}, hal/surfaces/      | | PASS (armed Leg 0)   |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 5: CLOSING | TOML Pairing, Downstream Handoff & Contract Seal       | [B5] CLOSING         |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 5.1]           |
+| | ROOM 5.1: CANONICAL PROJECTION & LIFECYCLE SEAL                       | | SEAL [+1:PROCEED]    |
+| +-----------------------------------------------------------------------+ |                      |
+| | interchange_toml     : data/profiles/elasticity_tiers.toml            | | sync: 1:1 lossless   |
+| | downstream_consumers : track_0:bedrock/capabilities & hal/surfaces,   | |                      |
+| |                        track_4:faithnet_profile, track_5:cornerstone  | | baton: ready         |
+| | coordinate           : v0.1.3-dev  |  t4_state : +1:PROCEED           | | [^ WITNESS]          |
+| | status               : TRACK_0_DATA_ELASTICITY_TABLET_SEALED          | | STATUS: CLEAN        |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++==================================================================================================+

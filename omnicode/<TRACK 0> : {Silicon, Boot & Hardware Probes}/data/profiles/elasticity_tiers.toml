@@ -1,0 +1,351 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Track 0 Profile Schema: Min <-> Ideal <-> Max Elasticity & Surface Bits )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/elasticity_tiers.toml
+# @id            omnicode.track0.data.profiles.elasticity_tiers
+# @layer         Track 0 Layer 0 - Declarative Data & Hardware Envelopes
+# @archetype     data | vertical_elasticity_profile
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-21
+# @updated       2026-11-21
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        OmniCode Track 0 Vertical Elasticity (`Min <-> Ideal <-> Max`)
+# @role          Seven Hardware Surface Contracts & 16 Capability Latch Bits
+# @audience      Non-Programmers, Cornerstone Engine & FaithNet Builders
+# @tablet_pair   elasticity_tiers.tablet
+# @seams         in: ../../track.toml |
+#                out: ../../bedrock/capabilities/, ../../hal/surfaces/, Track 5
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
+#                2. 100% pure 7-bit printable ASCII; zero executable code (W^X).
+#                3. Every surface declares an unconditional `min` safe fallback.
+#                4. Monotonic envelopes (`min <= ideal <= max`) across RAM/Hz/PCM.
+# ==============================================================================
+
+# Machine-readable schema identity locking Track 0's capability envelopes.
+[schema]
+id = "omnicode.track0.data.profiles.elasticity_tiers"
+name = "vertical_elasticity_and_surfaces"
+layer = "data/profiles"
+rank = 0
+version = "0.1.3-dev"
+coordinate = "13% of Cycle 0 toward 1.0.0"
+interface_rev = "Rev 5"
+tablet_pair = "elasticity_tiers.tablet"
+passivity = "pure_data_wx_safe"
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Dual-Audience Philosophy, Physical Envelopes & CSR `@[-8]` Cap Bits )
+# ==============================================================================
+# For Everyday Builders & Learners:
+#   Software shouldn't crash on a humble machine or waste power on a strong
+#   workstation. Think of `Min <-> Ideal <-> Max` like a car's transmission:
+#   - `min` keeps you rolling safely through mud (serial console / rescue mode).
+#   - `ideal` cruises smoothly on everyday hardware while protecting screen RAM.
+#   - `max` opens full multi-core speed, high-refresh GPUs, and studio sound
+#     without rewriting a single line of application code.
+#
+# For Cornerstone, FaithNet & OS Systems Architects:
+#   - [STANDARD OS BEDROCK]: POSIX/bare-metal clocks, linear GOP/Wayland/Vulkan
+#     framebuffers, ALSA/PipeWire PCM, HID rings, 512B sectors, and UART/NICs.
+#   - [OMNICODE ENHANCEMENT]: Fixed `Min` fallback guarantees (`*_fallback.h`
+#     parity), CSR `@[ -8 ]` (`cap`) 64-bit boot latch `{ ]`, and read-only
+#     Zero-Brick probes with global network egress disabled by default.
+
+# --- Sub-Assembly 2.1: Global Physical Floor & Ceiling Envelope ---------------
+
+[bounds]
+tiers = ["min", "ideal", "max"]
+fallback_tier = "min"
+required_surfaces = 7
+sector_size_bytes = 512
+stage2_arena_bytes = 1488896
+ram_headless_floor_mib = 64
+ram_desktop_floor_mib = 3072
+vram_display_floor_mib = 350
+clock_hz_min = 1
+clock_hz_ideal = 60
+clock_hz_max = 240
+audio_hz_min = 9600
+audio_hz_ideal = 48000
+audio_hz_max = 192000
+zero_brick_read_only_probes = true
+allow_global_egress_default = false
+
+# --- Sub-Assembly 2.2: 16 Deterministic Bit Positions for CSR `@[ -8 ]` (`cap`)
+
+[[capability_bits]]
+bit = 0
+mask_hex = "0x0001"
+symbol = "CAP_CLOCK_MONOTONIC"
+surface = "clock_entropy"
+aside = "Set when non-decreasing monotonic tick source is live."
+
+[[capability_bits]]
+bit = 1
+mask_hex = "0x0002"
+symbol = "CAP_ENTROPY_HW"
+surface = "clock_entropy"
+aside = "Set when hardware RNG/RDSEED entropy is available."
+
+[[capability_bits]]
+bit = 2
+mask_hex = "0x0004"
+symbol = "CAP_DISPLAY_LINEAR_FB"
+surface = "display"
+aside = "Set when VGA/UEFI GOP or software raster framebuffer is writable."
+
+[[capability_bits]]
+bit = 3
+mask_hex = "0x0008"
+symbol = "CAP_DISPLAY_GPU_ACCEL"
+surface = "display"
+aside = "Set when compositor/GPU acceleration meets display safety floor."
+
+[[capability_bits]]
+bit = 4
+mask_hex = "0x0010"
+symbol = "CAP_AUDIO_AFSK_9600"
+surface = "audio"
+aside = "Set when 9600 Hz mono PCM meets FaithNet Rung 1 acoustic floor."
+
+[[capability_bits]]
+bit = 5
+mask_hex = "0x0020"
+symbol = "CAP_AUDIO_FULL_DUPLEX_48K"
+surface = "audio"
+aside = "Set when full-duplex 48 kHz+ TX/RX PCM audio is active."
+
+[[capability_bits]]
+bit = 6
+mask_hex = "0x0040"
+symbol = "CAP_INPUT_ASCII_TTY"
+surface = "input"
+aside = "Set when 7-bit ASCII keyboard or serial COM1/stdin input is ready."
+
+[[capability_bits]]
+bit = 7
+mask_hex = "0x0080"
+symbol = "CAP_INPUT_HID_RING"
+surface = "input"
+aside = "Set when zero-heap pointer, gamepad, or USB HID ring is active."
+
+[[capability_bits]]
+bit = 8
+mask_hex = "0x0100"
+symbol = "CAP_STORAGE_SECTOR_512"
+surface = "storage"
+aside = "Set when 512-byte sector or `.rodata` ROM reads succeed."
+
+[[capability_bits]]
+bit = 9
+mask_hex = "0x0200"
+symbol = "CAP_STORAGE_NVME_DIRECT"
+surface = "storage"
+aside = "Set when NVMe/block storage telemetry and bounded streaming work."
+
+[[capability_bits]]
+bit = 10
+mask_hex = "0x0400"
+symbol = "CAP_COMMS_UART_SLIP"
+surface = "comms"
+aside = "Set when RFC 1055 SLIP serial (`COM1` / `tty*`) or IPC ring works."
+
+[[capability_bits]]
+bit = 11
+mask_hex = "0x0800"
+symbol = "CAP_COMMS_WIFI_ZEROBRICK"
+surface = "comms"
+aside = "Set when read-only LAN/Wi-Fi probe validates STA+AP safety."
+
+[[capability_bits]]
+bit = 12
+mask_hex = "0x1000"
+symbol = "CAP_POWER_LIVE_TELEMETRY"
+surface = "power_thermal"
+aside = "Set when `/sys/class/power_supply` or thermal sysfs sensors read."
+
+[[capability_bits]]
+bit = 13
+mask_hex = "0x2000"
+symbol = "CAP_VIRT_HW_ACCEL"
+surface = "clock_entropy"
+aside = "Set when VT-x / KVM hardware virtualization accelerates QEMU verification."
+
+[[capability_bits]]
+bit = 14
+mask_hex = "0x4000"
+symbol = "CAP_AI_GPU_COMPUTE"
+surface = "display"
+aside = "Set when discrete/AI compute VRAM exceeds the 350 MiB display floor."
+
+[[capability_bits]]
+bit = 15
+mask_hex = "0x8000"
+symbol = "CAP_HOST_IN_WAITING"
+surface = "power_thermal"
+aside = "Set when running hosted atop Linux/Windows/macOS before native metal."
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Three Elasticity Tiers & Seven Track 0 HAL Surfaces )
+# ==============================================================================
+
+# --- Sub-Assembly 3.1: Vertical Tier Envelopes (min -> ideal -> max) ----------
+# Defines how systems step down safely when hardware shrinks or rise smoothly
+# when abundant workstation or multi-GPU resources appear.
+
+[[tiers]]
+id = "min"
+rank = 0
+ram_floor_mib = 64
+clock_hz = 1
+audio_hz = 9600
+display_mode = "headless_serial_com1_vga_or_cpu_fb"
+ai_mode = "deterministic_cpu_tryte5_safe_arena"
+comms_mode = "faithnet_rung1_uart_slip_or_afsk"
+fallback_rule = "Unconditional floor; never crashes when desktop, GPU, or NICs fail."
+aside = "Survival tier for rescue shells, minimal QEMU, or degraded laptops."
+
+[[tiers]]
+id = "ideal"
+rank = 1
+ram_floor_mib = 3072
+clock_hz = 60
+audio_hz = 48000
+display_mode = "double_buffered_wayland_x11_kms_plus_350mib_floor"
+ai_mode = "calibration_clamped_local_gguf_05b_to_7b"
+comms_mode = "faithnet_rungs1_to_3_ipc_udp_and_zerobrick_wifi"
+fallback_rule = "Step down gracefully to min if thermal, VRAM, or Wi-Fi guard trips."
+aside = "Daily workstation sweet spot protecting interactive responsiveness."
+
+[[tiers]]
+id = "max"
+rank = 2
+ram_floor_mib = 65536
+clock_hz = 240
+audio_hz = 192000
+display_mode = "multi_monitor_4k_hdr_vulkan_dx12_metal"
+ai_mode = "multi_gpu_npu_parallel_cpisi_and_local_swarms"
+comms_mode = "multi_gig_mesh_plus_explicit_operator_airlock"
+fallback_rule = "Cascade smoothly through ideal down to min with zero dropped frames."
+aside = "High-end multi-core/NPU workstation ceiling ready without code changes."
+
+# --- Sub-Assembly 3.2: The Seven Required Track 0 HAL Surfaces ----------------
+# Ranked identically to `track.toml`; every surface pairs downstream consumers
+# with explicit `Min`, `Ideal`, and `Max` hardware implementations.
+
+[[surfaces]]
+id = "clock_entropy"
+rank = 0
+consumers = ["Cornerstone", "FaithNet", "Track 1"]
+min_contract = "Poll counter or PIT + deterministic static seed"
+ideal_contract = "CLOCK_MONOTONIC / RDTSC + OS/hardware RNG"
+max_contract = "Invariant TSC + RDSEED / hardware cryptographic entropy"
+degrade_behavior = "Hold monotonic software beat counters; never walk clock backwards."
+aside = "Heartbeat of the whole machine; rollback still steps forward in time."
+
+[[surfaces]]
+id = "display"
+rank = 1
+consumers = ["Cornerstone", "Track 5 Login", "Track 5 Desktop"]
+min_contract = "Headless sink, COM1 serial TTY, 80x25 VGA 0xB8000, or GOP FB"
+ideal_contract = "Double-buffered 60-144 Hz Wayland/X11/DRM-KMS + 350 MiB floor"
+max_contract = "Multi-monitor 4K/HDR high-refresh + GPU compute/mesh shaders"
+degrade_behavior = "Drop GPU -> CPU linear framebuffer -> serial TTY -> silent headless."
+aside = "Cornerstone's visual motor falls back cleanly with zero game/OS crash."
+
+[[surfaces]]
+id = "audio"
+rank = 2
+consumers = ["Cornerstone TX", "FaithNet Rung 1 TX+RX"]
+min_contract = "Silent null sink or PC-speaker / 9600 Hz mono PCM"
+ideal_contract = "Full-duplex 48 kHz stereo PCM (cAVS / PipeWire / ALSA) 7-bus"
+max_contract = "192 kHz low-latency multi-channel spatial DSP / HDA"
+degrade_behavior = "Mute cleanly to silent zero-heap ring rather than blocking frame pace."
+aside = "Serves both Cornerstone 7-bus audio and FaithNet acoustic AFSK/Morse."
+
+[[surfaces]]
+id = "input"
+rank = 3
+consumers = ["Cornerstone", "Desktop", "OmniCode REPL"]
+min_contract = "7-bit plain ASCII TTY (`COM1` / `stdin`) Standard-Keyboard Floor"
+ideal_contract = "Keyboard + trackpad/mouse + USB HID gamepad ring (`ALLOC_ZERO_HEAP`)"
+max_contract = "Multi-touch, pressure stylus, voice mic, haptics, XR controllers"
+degrade_behavior = "Fall back to standard keyboard + ASCII line input seamlessly."
+aside = "Guarantees no child or operator is locked out without special hardware."
+
+[[surfaces]]
+id = "storage"
+rank = 4
+consumers = ["Track 0 ROMs", "Track 3 Pre-Login Storage"]
+min_contract = "512B physical sectors + compiled `.rodata` Config ROM tables"
+ideal_contract = "NVMe block I/O respecting DRAM-less flush discipline + Track 3 VFS"
+max_contract = "Multi-NVMe direct-IO streaming + hot-plug archival vessels"
+degrade_behavior = "Serve read-only `.rodata` defaults cleanly (`loaded_from_data = false`)."
+aside = "Powers bootable floppies/ISOs and prevents thrashing DRAM-less SSDs."
+
+[[surfaces]]
+id = "comms"
+rank = 5
+consumers = ["FaithNet FNP/1", "Track 4 Networking"]
+min_contract = "Copper UART (`COM1`/`tty*` RFC 1055 SLIP), AFSK PCM, island IPC"
+ideal_contract = "Rung 2-3 IPC/LAN UDP + single-channel STA+AP Zero-Brick Wi-Fi guard"
+max_contract = "Multi-gig LAN mesh + operator-unlocked Rung 4 TLS airlock"
+degrade_behavior = "Yield to `0:AWAIT` / local `island` mode cleanly on radio/link loss."
+aside = "Gives FaithNet `HardwareProfile` truth while protecting host Wi-Fi."
+
+[[surfaces]]
+id = "power_thermal"
+rank = 6
+consumers = ["Local AI Calibration", "Track 1 Scheduler", "BodyProbe"]
+min_contract = "Fixed-AC neutral assumption (`T4 = 0:AWAIT`) when sensors are absent"
+ideal_contract = "Live `/sys/class/power_supply` AC/battery + thermal zone monitoring"
+max_contract = "Granular package power capping + quiet/sustained thermal telemetry"
+degrade_behavior = "Emit `TRAP_THERMAL_POWER` (`0xFD`) so workloads ease from max -> min."
+aside = "Stops runaway compute from draining batteries or overheating laptops."
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Completeness, Monotonic Range & Safe-Fallback Verification )
+# ==============================================================================
+
+[audit.invariants]
+expected_tiers = 3
+expected_surfaces = 7
+expected_capability_bits = 16
+monotonic_envelopes = true
+mandatory_min_fallback = true
+require_zero_heap_surface_contracts = true
+
+[audit.checks]
+omnicheck_cmd = "omnicheck toml data/profiles/elasticity_tiers.toml"
+parity_targets = [
+    "bedrock/capabilities/mod.rs",
+    "bedrock/capabilities/capabilities.h",
+    "hal/surfaces/",
+]
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Tablet Pairing, Downstream Track Handoff & Seal )
+# ==============================================================================
+
+[closing.handoff]
+source_of_truth_pair = "data/profiles/elasticity_tiers.tablet"
+downstream_consumers = [
+    "track_0:bedrock/capabilities",
+    "track_0:hal/surfaces",
+    "track_4:faithnet_hardware_profile",
+    "track_5:cornerstone_display_floor",
+]
+
+[closing.seal]
+coordinate = "v0.1.3-dev"
+t4_state = "+1:PROCEED"
+status = "TRACK_0_DATA_ELASTICITY_TOML_SEALED"

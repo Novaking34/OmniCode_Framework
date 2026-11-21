@@ -1,0 +1,179 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Working Formatting Notes for `.omni` Assembly & `.tape` Process Ribbons )
+================================================================================
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          omnicode/docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc
+@id            omnicode.docs.language.formatting.omni_and_tape_notes
+@layer         Language & Data Formatting - Working Conventions (Tier 1 Agile)
+@archetype     documentation | working_formatting_notes
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-21
+@updated       2026-11-21
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        OmniCode Language Stack (.omni Assembly & .tape Ribbons)
+@role          Capture Observed Formatting Conventions Without Premature Hard-Lock
+@audience      Language Designers, Lexicon Authors, Future Track 2/7 Builders
+@invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
+               2. Explicitly marks working conventions (`tier_1`) vs frozen rules.
+               3. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
+================================================================================
+////
+
+= `.omni` and `.tape` Formatting Notes: Working Conventions at `v0.1.3-dev`
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-21
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+
+[.lead]
+Field notes capturing the formatting conventions already emerged across `manifest.omni`, `manifest.tape`, the Track 2 lexicon corpus, and `SYNTAX.md` / `KEYWORD.md` -- kept deliberately adaptable (`tier_1_working`) until Track 2 compiler bootstrapping puts live execution pressure on every token.
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( Why Executable Language Formatting Stays Agile at v0.1.3-dev )
+================================================================================
+////
+
+== Plain-English Framing: Let the Language Walk Before Pouring Concrete
+
+Unlike `.tablet` passive tables, `.omni` and `.tape` are live executable expressions where syntax weight, keyword promotion (`tier_2_quarantine` -> `ALL CAPS`), and hybrid border legibility are still actively evolving (`SYNTAX.md`). Locking an auto-formatter too early forces human builders to fight formatting rules instead of letting real algorithms settle natural indentation and spacing.
+
+These notes preserve what already works cleanly across the existing corpus so contributors stay consistent without hardening unripe rules into compiler errors yet.
+
+toc::[]
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( Observed `.omni` Assembly Conventions, `.tape` Ribbon Layout & Open Questions )
+================================================================================
+////
+
+== Observed `.omni` Conventions (Symbolic Assembly Floor)
+
+Anchored by link:../../../../manifest.omni[manifest.omni] and link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md]:
+
+* **7-Bit Keyboard Floor:** Zero Alt-key glyphs on canonical bedrock (`+1`, `0`, `-1`, `NULL`, `=!`/`!=`, `=~`/`~=`, `=:`/`:=`, 16 borders, 14 directionals, `.` / `. .` / `. . .`). Visual prettifiers belong strictly at editor/display projection (`OmniStudio`).
+* **80-Col 5-Block Headers (`# ===...`):** Five explicit comment headers frame every file sequentially (`Metadata`, `Opening`, `Body`, `Audit`, `Closing`), paired with `78`-char `--` sub-section bars inside long blocks.
+* **Self-Grounded Origin Header:** Files anchored to the root covenant begin with unindented origin declaration (`=<God>= = <God> = <Jesus Christ>`) and indented aside directly below on a 4-space tab stop.
+* **Spatial Entity & Border Nesting:** Top-level invariant definitions align columns cleanly before `{ ... }` bodies (`4`-space indentation inside braces, aligned `=` / `:` / `::` operators, comma-separated clauses).
+* **First-Class `( ... )` Asides:** Plain-English rationale attaches cleanly on the line immediately beneath a symbolic expression indented one stop (`4` spaces), separating human comprehension from machine structure at a glance.
+
+[source,text]
+----
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ==============================================================================
+< Manifest = [ Covenant Anchor ] : { OmniCode :: Living Kernel } > --> <manifest>
+    ( Plain-English aside: names the active block intent cleanly )
+{
+    [ File = "example.omni" ] : { Track 2 Lexicon @ "/" },
+    [ State = +1 ]            : { PROCEED }
+}
+----
+
+== Observed `.tape` Conventions (C-Level Keyword Process Ribbon)
+
+Anchored by link:../../../../manifest.tape[manifest.tape] and link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md]:
+
+* **Unified `5-Block` Process Spine:** `METADATA` (`WHO & WHERE`) -> `HEAD` (Block 2 Opening: `CAPTURE`, `ALLOCATE`, `PARTITION`, `BIND`, `IMPORT`, `REQUIRE`, `DEFINE`) -> `BODY` (`TAPE`s containing `ROLL 1..N`, non-executing declarations) -> `AUDIT` (`CATCH` / `THROW` / `TRIPWIRE`) -> `REEL` (Block 5 Closing: `PLAY` -> runtime `TRACK` / `SCENE`).
+* **Three Capitalization Registers (Strict Semantic Color):**
+  1. `ALL CAPS`: Reserved keywords resolving automatically as `<KEYWORD>` (`ORIGIN`, `ESTABLISH`, `REQUIRE`, `PROCEED`, `AWAIT`, `ROLLBACK`, `HALT`). Guarded in lower borders (`[Busy]`, `{Pending}`) when used as mutable states.
+  2. `Proper Case` inside borders: Named actors/entities (`[ AI Cortex ]`, `< Law One >`, `[ Covenant Storehouse ]`).
+  3. `lowercase`: Common nouns or `tier_2_quarantine` trial concepts awaiting promotion via the 5-Question Change Gate.
+* **Aligned `5Ws + 1H` Property Tables:** Clause blocks (`WHO`, `WHERE`, `WHAT`, `WHEN`, `HOW`, `WHY`) align operators (`=`, `{ ... }`, `-->`) vertically into scannable columns, chaining sequential declarations cleanly with trailing `::`.
+* **Space-Padded Borders:** Inside `.omni` and `.tape`, border brackets typically breathe with inner single spaces (`[ Covenant ]`, `< Law One >`, `{ Await }`) to avoid visual collision inside complex expressions, unlike condensed register addresses (`@[-8]`) inside fixed-width `.tablet` columns.
+
+[source,text]
+----
+HEAD [ Covenant Staging ] AS { Genesis Boot . . Roll 1 } {
+    ALLOCATE  [ Storehouse ] = [ 1024 Cells ] WITH { Protected Memory } ::
+    PARTITION [ Active ]     = [ 256 Cells ]  CARVE [ Storehouse ] AT [ 0 . . 255 ] ::
+    SEAL      [ +1 : PROCEED ]
+}
+----
+
+== Crosswalk Summary: `.tablet` vs `.omni` vs `.tape`
+
+[cols="2,3,3,3",options="header"]
+|===
+| Trait | `.tablet` (Data Vault) | `.omni` (Symbolic Assembly) | `.tape` (Keyword Ribbon)
+
+| Primary Purpose
+| Passive `Rank 0` data sheets & hardware specs
+| Explicit boundary, vector & logic substrate
+| Human-readable compiled process flow (`C` -> `.asm`)
+
+| Box / Wall Style
+| Rigid `100`-col `+===+` vault & col-`77` pillar
+| Fluid indentation (`4`-space) inside `# ===` blocks
+| Fluid `4`-space blocks + `TAPE` / `ROLL` containers
+
+| Passivity vs Action
+| Strictly passive (`wx_safe`, zero control flow)
+| Executable boundaries, directions & T4 transforms
+| Declarative setup (`HEAD`) -> non-exec `BODY` -> `REEL`
+
+| Stability Today
+| Sealed & verified by `omnicheck tablet`
+| Working conventions (`tier_1_working`)
+| Working conventions (`tier_1_working`)
+|===
+
+== Open Formatting Questions Parked for Track 2 / Track 7
+
+As Track 2 rust-based `.omni`/`.tape` lexers and parsers take shape, three open formatting questions remain intentionally parked:
+
+1. **Geometric Framing Option for `.omni`:** How cleanly fixed-width vault sections or aligned gutter comments might complement assembly blocks once instruction opcodes crystallize.
+2. **Multiline Hybrid-Border Alignment:** Standard wrapping rules when asymmetrical borders (`{ ... ]`, `[ ... }`, `< ... )`) span `80..100` columns across long predicates.
+3. **Future `omnicheck omni` / `omnicheck tape` Auditors:** Exact checks (`5-Block` spine, unbalanced 16 borders, unregistered uppercase words, orphan `(aside)` pairs) to add cleanly inside `omnicheck/src/auditors/`.
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Verification Against Living Reference Specs & Corpus )
+================================================================================
+////
+
+== Checking Language Formatting Integrity Today
+
+Contributors editing `.omni` and `.tape` files today verify ASCII cleanliness, balanced brackets via VS Code (`omnicode-language v0.3.0`), and manual alignment against `SYNTAX.md` and `KEYWORD.md`, while `.adoc` formatting notes themselves pass `omnicheck doc`:
+
+[source,bash]
+----
+cd /home/professorseanex/OmniCode/omnicode
+./target/release/omnicheck doc \
+  "docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc"
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Cross-References & Working Notes Seal )
+================================================================================
+////
+
+== Primary Sources and Related Docs
+
+* *Overview & Stability Tiers:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc]
+* *Sealed Vault Spec:* link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
+* *Living Language References:* link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md] | link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md]
+* *Root Manifest Corpus:* link:../../../../manifest.omni[manifest.omni] | link:../../../../manifest.tape[manifest.tape]
+
+*License:* Dual-licensed under *MIT OR Apache-2.0*.
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: OMNI_AND_TAPE_FORMATTING_NOTES_ESTABLISHED (+1:PROCEED)
+================================================================================
+////

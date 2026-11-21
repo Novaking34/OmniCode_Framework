@@ -1,0 +1,240 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Track 0 Profile Schema: Verified Reference Host Inspiron-16-5640 )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          <TRACK 0>/data/profiles/host_inspiron_16_5640.toml
+# @id            omnicode.track0.data.profiles.host_inspiron_16_5640
+# @layer         Track 0 Layer 0 - Reference Physical Host Telemetry Profile
+# @archetype     data | physical_host_reference_profile
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-21
+# @updated       2026-11-21
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        Dell Inspiron 16 5640 Host-in-Waiting Parity Anchor
+# @role          Pinned Hardware Baseline for BodyProbe, Cornerstone & FaithNet
+# @audience      Operators, BodyProbe Contributors, Local Model Calibrators
+# @tablet_pair   host_inspiron_16_5640.tablet
+# @seams         in: ../../../.agents/host/hardware_calibration.json |
+#                out: ../../hal/probes/, Track 1 Calibration, Track 4 Wi-Fi Guard
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
+#                2. 100% pure 7-bit printable ASCII; zero executable code (W^X).
+#                3. Matches verified live probes (never invent GPU/RAM budgets).
+#                4. Enforces >=3072 MiB RAM and >=350 MiB display VRAM guards.
+# ==============================================================================
+
+# Machine-readable schema identity tying host reality straight into Track 0.
+[schema]
+id = "omnicode.track0.data.profiles.host_inspiron_16_5640"
+name = "reference_host_inspiron_16_5640"
+layer = "data/profiles"
+rank = 0
+version = "0.1.3-dev"
+coordinate = "13% of Cycle 0 toward 1.0.0"
+interface_rev = "Rev 5"
+tablet_pair = "host_inspiron_16_5640.tablet"
+passivity = "pure_data_wx_safe"
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Host Identity, Live Safety Guards & Upstream Calibration Seam )
+# ==============================================================================
+# For Everyday Builders & Learners:
+#   Even a grand operating system runs on real physical laptops sitting on a
+#   desk. This file captures the exact physical measurements of our primary
+#   development laptop (`Inspiron-16-5640`) so Track 0 probes, Cornerstone,
+#   and local Qwen models respect desktop responsiveness, SSD life, and Wi-Fi.
+#
+# For Systems Engineers & BodyProbe Verification:
+#   - [STANDARD OS BEDROCK]: Live Linux 7.0 sysfs/procfs hardware facts (hybrid
+#     Core 7 150U P+E topology, Intel + NVIDIA hybrid graphics, zram priority
+#     over NVMe swap, Micron 2550 DRAM-less NVMe, RTL8852CE single-radio STA+AP).
+#   - [OMNICODE ENHANCEMENT]: Serves as Track 0's immutable `{ ]` (`CAPTURE`)
+#     reference fixture so `hal/probes/` tests compare live reads cleanly
+#     against pinned host math without pulling JSON parsers into Track 0.
+
+# --- Sub-Assembly 2.1: Active Reference Host Identity -------------------------
+
+[host]
+hostname = "professorseanex-Inspiron-16-5640"
+chassis = "Dell Inspiron 16 5640"
+arch = "x86_64"
+os_distro = "Ubuntu 26.04.1 LTS"
+kernel_baseline = "7.0.0-44-generic"
+desktop_session = "wayland"
+desktop_env = "ubuntu:GNOME"
+elasticity_tier = "ideal"
+probe_policy = "read_only_zero_brick"
+upstream_ssot = "../../../.agents/host/hardware_calibration.json"
+
+# --- Sub-Assembly 2.2: Non-Headless Safety Guardrails -------------------------
+
+[safety_guards]
+desktop_ram_reserve_mib = 3072
+vram_display_floor_mib = 350
+usable_compute_vram_mib = 1387
+continue_min_ctx = 4096
+allow_global_egress = false
+avoid_dramless_nvme_thrash = true
+single_channel_wifi_guard = true
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Subsystem Telemetry: Hybrid CPU, Memory/Swap, Dual GPUs & Peripheral Buses )
+# ==============================================================================
+
+# --- Sub-Assembly 3.1: Hybrid CPU Topology & Cache Budget ---------------------
+# Two fast P-cores (threads 0..3) drive interactive work while eight E-cores
+# (threads 4..11) absorb background builds and verification loops cleanly.
+
+[cpu]
+model_name = "Intel(R) Core(TM) 7 150U"
+vendor_id = "GenuineIntel"
+family = 6
+model = 186
+stepping = 3
+physical_cores = 10
+logical_threads = 12
+numa_nodes = 1
+virtualization = "VT-x"
+min_freq_mhz = 400
+max_freq_mhz = 5400
+p_cores = 2
+p_threads = [0, 1, 2, 3]
+p_max_freq_mhz = 5400
+e_cores = 8
+e_threads = [4, 5, 6, 7, 8, 9, 10, 11]
+e_max_freq_mhz = 4000
+l1d_kib = 352
+l1i_kib = 576
+l2_kib = 6656
+l3_kib = 12288
+aside = "2P+8E hybrid silicon lets interactive UI stay responsive during builds."
+
+# --- Sub-Assembly 3.2: System RAM Reserve & Priority-Ordered Swap -------------
+# Compressed `/dev/zram0` at priority 100 catches transient spikes inside RAM
+# long before overflow touches the DRAM-less NVMe `/swap.img` at priority -1.
+
+[memory]
+ram_total_mib = 15160
+non_headless_reserve_mib = 3072
+compute_budget_mib = 11064
+swap_total_mib = 11676
+aside = "Protects >=3072 MiB RAM for Wayland/GNOME, audio, and terminal tools."
+
+[[memory.swap_devices]]
+name = "/dev/zram0"
+device_type = "partition"
+size = "7.4G"
+priority = 100
+aside = "High-priority compressed RAM swap shields flash from burst writes."
+
+[[memory.swap_devices]]
+name = "/swap.img"
+device_type = "file"
+size = "4G"
+priority = -1
+aside = "Last-resort backing file kept at lowest priority on DRAM-less NVMe."
+
+# --- Sub-Assembly 3.3: Hybrid Display iGPU + Bounded Compute dGPU -------------
+# Intel Raptor Lake-U handles Wayland scanout cleanly so NVIDIA MX570 A keeps
+# `2048 - 311 (hw reserve) - 350 (display floor) = 1387 MiB` compute VRAM.
+
+[gpu.display_igpu]
+name = "Intel Corporation Raptor Lake-U [Intel Graphics]"
+revision = "04"
+pci_slot = "00:02.0"
+role = "Primary Wayland / GNOME display scanout"
+aside = "Dedicated integrated GPU keeps desktop frames silky under compute load."
+
+[gpu.compute_dgpu]
+name = "NVIDIA GeForce MX570 A"
+architecture = "GA107M"
+revision = "a1"
+pci_slot = "01:00.0"
+pci_bus_id = "0000:01:00.0"
+driver_version = "595.99.02"
+total_vram_mib = 2048
+hw_reserve_mib = 311
+addressable_vram_mib = 1737
+display_floor_mib = 350
+usable_compute_vram_mib = 1387
+aside = "1387 MiB ceiling runs 0.5b-1.5b fully offloaded without starving display."
+
+# --- Sub-Assembly 3.4: Storage, Audio cAVS & Zero-Brick Wi-Fi Radio -----------
+# Concrete I/O constraints honored by Track 3 storage, FaithNet FNP/1, and HAL.
+
+[storage]
+block_device = "nvme0n1"
+model = "Micron Technology Inc 2550 NVMe SSD (DRAM-less)"
+revision = "01"
+pci_slot = "02:00.0"
+capacity_gb = 1024
+dram_cache = false
+root_partition = "/dev/nvme0n1p2"
+aside = "DRAM-less flash prefers bounded, batched writes over tiny unbuffered churn."
+
+[audio]
+model = "Intel Corporation Raptor Lake-P/U/H cAVS"
+revision = "01"
+pci_slot = "00:1f.3"
+ideal_hz = 48000
+afsk_floor_hz = 9600
+aside = "Drives 7-bus Cornerstone mixing and FaithNet Rung 1 AFSK/Morse audio."
+
+[network]
+controller = "Realtek RTL8852CE"
+full_model = "Realtek Semiconductor Co., Ltd. RTL8852CE PCIe 802.11ax Wireless"
+driver = "rtw89_8852ce"
+pci_slot = "03:00.0"
+interfaces = ["lo", "wlp3s0", "ap0"]
+faithnet_ap_ssid = "FaithNet-HomeRoom"
+single_channel_sta_ap = true
+powersave_disabled = true
+weak_uplink_band = "2.4 GHz"
+beacon_int_weak_uplink = 200
+aside = "Single-channel radio shares wlp3s0 + ap0 safely via Zero-Brick rules."
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Hardware Arithmetic Invariants & Probe Parity Checks )
+# ==============================================================================
+
+[audit.invariants]
+vram_partition_check = "2048 - 311 - 350 == 1387"
+cpu_thread_sum_check = "4 + 8 == 12"
+cpu_core_sum_check = "2 + 8 == 10"
+non_headless_ram_reserve_mib = 3072
+zero_brick_network_guard = true
+require_zero_external_deps = true
+
+[audit.checks]
+omnicheck_cmd = "omnicheck toml data/profiles/host_inspiron_16_5640.toml"
+parity_targets = [
+    "hal/probes/cpu/",
+    "hal/probes/memory/",
+    "hal/probes/gpu/",
+    "hal/probes/network/",
+]
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Tablet Pairing, Downstream Track Handoff & Seal )
+# ==============================================================================
+
+[closing.handoff]
+source_of_truth_pair = "data/profiles/host_inspiron_16_5640.tablet"
+downstream_consumers = [
+    "track_0:hal/probes",
+    "track_0:verify/qemu",
+    "track_1:cognitive/calibration",
+    "track_4:faithnet_wifi_guard",
+]
+
+[closing.seal]
+coordinate = "v0.1.3-dev"
+t4_state = "+1:PROCEED"
+status = "TRACK_0_DATA_HOST_PROFILE_TOML_SEALED"

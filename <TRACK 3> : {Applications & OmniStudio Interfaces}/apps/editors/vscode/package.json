@@ -1,14 +1,16 @@
 {
   "name": "omnicode-language",
   "displayName": "OmniCode Language Support",
-  "description": "Syntax highlighting, boundary morphology, and 4-block architecture support for the OmniCode language",
-  "version": "0.2.0",
+  "description": "Syntax highlighting, boundary morphology, geometric .tablet data vaults, and 5-Block architecture support for OmniCode",
+  "version": "0.3.0",
   "publisher": "omnicode",
   "main": "./extension.js",
   "activationEvents": [
     "workspaceContains:**/*.omni",
     "workspaceContains:**/*.tape",
-    "workspaceContains:**/*.scroll"
+    "workspaceContains:**/*.scroll",
+    "workspaceContains:**/*.tablet",
+    "onLanguage:omnicode-tablet"
   ],
   "engines": {
     "vscode": "^1.75.0"
@@ -37,6 +39,18 @@
           ".tape"
         ],
         "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "omnicode-tablet",
+        "aliases": [
+          "OmniCode Tablet",
+          "omnicode-tablet",
+          "tablet"
+        ],
+        "extensions": [
+          ".tablet"
+        ],
+        "configuration": "./tablet-language-configuration.json"
       }
     ],
     "grammars": [
@@ -44,12 +58,21 @@
         "language": "omnicode",
         "scopeName": "source.omnicode",
         "path": "./syntaxes/omnicode.tmLanguage.json"
+      },
+      {
+        "language": "omnicode-tablet",
+        "scopeName": "source.omnicode.tablet",
+        "path": "./syntaxes/omnicode-tablet.tmLanguage.json"
       }
     ],
     "snippets": [
       {
         "language": "omnicode",
         "path": "./snippets/omnicode.json"
+      },
+      {
+        "language": "omnicode-tablet",
+        "path": "./snippets/omnicode-tablet.json"
       }
     ],
     "commands": [
@@ -59,7 +82,11 @@
       },
       {
         "command": "omnicode.lint",
-        "title": "OmniCode: Lint 4-Block File Compliance"
+        "title": "OmniCode: Lint 5-Block / Tablet Compliance"
+      },
+      {
+        "command": "omnicode.validateTablet",
+        "title": "OmniCode: Validate Geometric Tablet (.tablet)"
       },
       {
         "command": "omnicode.assemble",
@@ -79,6 +106,11 @@
           "default": "",
           "description": "Custom absolute path to the omnicode CLI binary (leave blank for automatic workspace detection)"
         },
+        "omnicode.omnicheckPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom absolute path to the Track 7 omnicheck CLI binary for .tablet validation (leave blank for automatic workspace detection)"
+        },
         "omnicode.serverUrl": {
           "type": "string",
           "default": "http://127.0.0.1:8080",
@@ -87,12 +119,12 @@
         "omnicode.enableHover": {
           "type": "boolean",
           "default": true,
-          "description": "Enable rich 3-tier hover inspection for .omni, .tape, and .scroll files"
+          "description": "Enable rich hover inspection for .omni, .tape, .scroll, and .tablet files"
         },
         "omnicode.enableLintOnSave": {
           "type": "boolean",
           "default": true,
-          "description": "Automatically run 4-Block structural linter on save"
+          "description": "Automatically run 5-Block / geometric .tablet structural linter on save"
         }
       }
     }

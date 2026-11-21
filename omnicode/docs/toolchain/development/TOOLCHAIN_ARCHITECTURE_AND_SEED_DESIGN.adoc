@@ -1,0 +1,287 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Track 7 Development Guide: Toolchain Architecture, Weight & Monolith Design )
+================================================================================
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          omnicode/docs/toolchain/development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc
+@id            omnicode.docs.toolchain.development.seed_architecture
+@layer         Track 7 Toolchain Documentation - Development Side
+@archetype     documentation | architecture_and_contributor_design
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-21
+@updated       2026-11-21
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        Track 7 Automated Toolchain (`omnicheck` Monolithic Seed)
+@role          Architectural Design, { weight } Discipline, Engine & Audit Guide
+@audience      Systems Engineers, Toolchain Contributors, Future Track 7 Builders
+@invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
+               2. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
+               3. Explicitly separates [STANDARD BEDROCK] vs [OMNICODE ENHANCEMENT].
+               4. All file spans, structs, and invariants verified against main.rs.
+================================================================================
+////
+
+= Track 7 Toolchain Architecture: `{ weight }`, Monolith Seams, and `omnicheck` Design
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-21
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: highlight.js
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+
+[.lead]
+How Track 7 starts lean -- replacing ad-hoc Python checks with one zero-dependency 5-Block Rust monolith (`omnicheck`) whose lived `{ weight }` reveals natural module seams for future Git hooks, `.tablet` auditors, and AsciiDoc Book compilers.
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( File Pair Profile, Chassis Summary & Core Reasoning )
+================================================================================
+////
+
+== Chassis Profile (`v0.1.3-dev`)
+
+Before touching any line of code inside Track 7, orient around the settled file boundaries and compiler constraints verified on disk:
+
+[cols="1,3",options="header"]
+|===
+| Dimension | Verified Contract (`omnicode.track7.validator.omnicheck`)
+
+| Crate Manifest
+| link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/Cargo.toml[validator/omnicheck/Cargo.toml] (`124` lines) -- `[lib]` + `[[bin]]`, `[workspace]` isolated, zero dependencies.
+
+| Modular Crate Tree
+| `9` `.rs` modules (`3,583` Rust lines across full Rev 5 5-Block upgrades): link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/lib.rs[src/lib.rs], `core.rs`, `auditors/{mod,adoc,toml,tablet,rust_src,track}.rs`, thin `src/main.rs` (see link:OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[Auditor Suite Reference]).
+
+| Workspace Router
+| link:../../../.cargo/config.toml[omnicode/.cargo/config.toml] -- shared colon-free `target-dir = "target"` + `lint`/`docs` aliases.
+
+| Compiler Ladder
+| Rust Edition `2024`, MSRV `1.93.1` (Ubuntu host floor), verified `1.100.0` (`clippy --all-targets -- -D warnings` + `cargo doc -- -D warnings`, `45` unit tests green).
+
+| External Dependencies
+| `0` third-party crates (`std`-only; release LTO `540,104` B / `527 KiB`).
+
+| Downstream Gates
+| `asciidoctor --failure-level=WARN`, native `.tablet` geometric vault collider, `gcc -std={c99,c11,c17,c23}`, `g++ -std={c++20,c++23}`.
+|===
+
+toc::[]
+
+== Why Zero-Dependency Rust Now
+
+Ad-hoc `python3 -c` verification scripts work during quick exploration, yet they leak interpreter startup latency, break bare-metal rescue parity (`python_allowed = false`), and leave structural knowledge locked inside disposable shell one-liners. Track 7 exists so every cross-cutting rule (`ASCII`, `5-Block`, `[80, 100]` rulers, broken links, TOML contracts, polyglot `.h` syntax) compiles once into a deterministic binary under `480 KiB` that runs identically on full developer laptops, CI runners, and rescue shells.
+
+[TIP]
+====
+*New to using the CLI first?* Start on the Application Side in link:../usage/OMNICHECK_OPERATOR_GUIDE.adoc[OMNICHECK_OPERATOR_GUIDE.adoc]. Explore per-module mechanics in link:OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc], or inspect measured latency, RSS, and LOC tables in link:../benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc[OMNICHECK_BASELINE_BENCHMARKS.adoc].
+====
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( { weight } Philosophy, Bedrock/Enhancement Seam, 5-Block Map & Contributor Guide )
+================================================================================
+////
+
+[[principle-of-weight]]
+== The Principle of `{ weight }` in Code and Documentation
+
+Across CreativeWorkzStudio's methodology (`verbose` -> `build up / break down around anchor` -> `distilled`) and our documentation lineage (`CWS-STD-003`, `CWS-GDE-001`), structure follows real mass rather than guesswork. `{ weight }` applies equally to source files and to docs:
+
+* **Code `{ weight }` (Monolith First -> Split Along Earned Seams):** Starting `omnicheck` in a single 5-Block `src/main.rs` (`1,232` lines) exposed exactly which Sub-Assemblies carried real mass (`3.2` AsciiDoc at `154` L, `3.3` TOML at `150` L, `3.5` Track/Polyglot at `124` L). As soon as Track 0 added geometric `.tablet` vaults (`+363` lines), those natural seams graduated cleanly into `src/lib.rs`, `src/core.rs`, and `src/auditors/{mod,adoc,toml,tablet,rust_src,track}.rs` -- leaving thin CLI dispatch in `src/main.rs`.
+* **Documentation `{ weight }` (Three Focused Anchors, Zero Empty Scaffolding):** Dumping operator recipes, internal state machines, and benchmark sweeps into one `1,500`-line file buries every audience (`Just starting` vs `Advanced`). Equally, minting `5+` thin `README.adoc` index wrappers for a single folder containing one validator binary creates map-without-territory bloat. Three crisp roles match our current single-tool Track 7 folder:
+  1. *Usage* (Application Side -- human command loop & error fixes).
+  2. *Development* (Architecture & Contributor Side -- internal mechanics & module extraction).
+  3. *Benchmarks* (Empirical Ledger -- LOC weight, ELF size, latency/RSS, and regression history).
+
+[STANDARD BEDROCK] vs [OMNICODE ENHANCEMENT]::
+Explicitly separating universal OS/toolchain physics from OmniCode conventions keeps contributors sharp on standard POSIX/Rust systems as well as MillenniumOS (`CWS-STD-003` + `OMNICODE_ARCHITECTURE_AND_VISION.adoc`).
+
+[cols="2,4,4",options="header"]
+|===
+| Engineering Seam | `[STANDARD OS/TOOLCHAIN BEDROCK]` | `[OMNICODE ENHANCEMENT]`
+
+| Colon-Free Builds (`omnicode/.cargo/config.toml`)
+| Unix dynamic linker `LD_LIBRARY_PATH` treats `:` as an entry separator, failing when Cargo executes tests inside paths containing `:`. Cargo also walks upward from `CWD` to join workspace roots.
+| Named clean-room staging folders `<TRACK N> : {...}` force explicit `[workspace]` isolation in Track/Tool `Cargo.toml` files and shared `target-dir = "target"` routing under `omnicode/`.
+
+| Structural Verification (`audit_common_hygiene`)
+| UTF-8 byte streams, lexical file sorting (`collect_headers`), exit status codes (`0`, `1`, `2`), and `asciidoctor` CLI exit warnings.
+| 7-bit printable ASCII floor, sequential `Block 1..5` comment banners, `[80, 100]` rulers, `T4Verdict` tokens, and uniform 60-col ASCII diagnostic dump cards.
+
+| Polyglot C/C++ Sweeps (`sweep_polyglot_header`)
+| `gcc -x c -fsyntax-only` and `g++ -x c++ -fsyntax-only` reading `#include` probes via `stdin` under `-Wall -Wextra -Wpedantic -Werror`.
+| Empirically locked `C99 / C11 / C17 / C23` + `C++20 / C++23` compatibility ladder (with nonexistent `-std=c20` explicitly excluded) supporting Track 0 headers down to corner-case bare silicon.
+
+| Four-Section Pre-Flight & Tests (`Block 4`)
+| Standard `#[cfg(test)]` Rust unit runner and deterministic pure-function assertions.
+| Four-section ontological discipline (`Always Pass`, `Never Fail`, `Invariants & Bounds`, `Emergence`) inherited from Tenebris and Lux and FaithNet.
+|===
+
+== Modular Extraction Map (`Monolith -> lib.rs + auditors/`)
+
+When geometric `.tablet` auditing (`auditors/tablet.rs`) joined Track 7 and every crate module graduated to full Rev 5 `Sub-Assembly 4.1`/`5.1..5.2` contracts, the earlier `1,232`-line monolith split cleanly along its existing seam boundaries into a `9`-module library crate (`3,583` Rust lines, `45` unit tests; see link:OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc]):
+
+[cols="2,1,4,3",options="header"]
+|===
+| Refactored Module | Lines | Owned Responsibilities | Next Growth Horizon (`Track 7`)
+
+| `src/core.rs`
+| `592`
+| Constants (`BANNER_COLS=80`, `MAX_LINE_COLS=100`, `.tablet` pillar geometry), `T4Verdict`, `CheckReport`, stateless predicates, `audit_common_hygiene`, `core_self_audit()`, `is_core_ready()`.
+| Shared `standards` crate & Track 5 diagnostic bus.
+
+| `src/auditors/mod.rs`
+| `209`
+| Non-flat submodule portal, `ACTIVE_AUDITORS` registry, cascading `auditors_self_audit()` & `is_auditors_suite_ready()`.
+| Dynamic plugin / extension auditor table.
+
+| `src/auditors/adoc.rs`
+| `434`
+| Dual-state `////` vs `----` FSM, scaffold-heading guard, `%XX` link verifier, `asciidoctor` hook, `adoc_self_audit()`.
+| `publishing/guide_builder` Chapter compiler.
+
+| `src/auditors/toml.rs`
+| `400`
+| Multiline `"""`/`[]` state tracker, zero-dep firewall, `track.toml`/`Cargo.toml` Block 4/5 checks, `toml_self_audit()`.
+| TOML parity cross-checker against lowered `.tablet`.
+
+| `src/auditors/tablet.rs`
+| `501`
+| `O(N)` `100`-col visual collider, pillars `[1, 3, 75, 77, 100]`, monotonic 5-Block spine, W^X passivity, sibling `.toml` pair check, `tablet_self_audit()`.
+| `.tablet -> .toml` deterministic generator & `.rodata` exporter.
+
+| `src/auditors/rust_src.rs`
+| `248`
+| 5-Block framing, `[80, 100]` rulers, mandatory `//!`/`///` docstring warning, `rust_self_audit()`.
+| Track 0..7 Rust pre-commit gate.
+
+| `src/auditors/track.rs`
+| `426`
+| Sorted file discovery, Track root manifests, `data/` 1:1 `.toml`/`.tablet` pairing, 6-std `gcc`/`g++` header sweeps, `track_self_audit()`.
+| `git_hooks` staged diff & full Track matrix runner.
+
+| `src/lib.rs`
+| `391`
+| Dual-audience crate docs, `run_self_audit()` cascading across `core` + all `5` auditors + `10` crate files, `is_omnicheck_ready()`, 60-col dump card.
+| Public Rust library consumed by hooks & IDEs.
+
+| `src/main.rs`
+| `382`
+| Thin CLI `REEL` dispatcher (`status`, `self-audit`, `doc`, `toml`, `tablet`, `rust`, `track`), `cli_self_audit()`, `is_cli_ready()`, `ExitCode` `0/1/2`.
+| Stays a thin operational CLI wrapper.
+|===
+
+== Deep Dive: Core Parsing and Safety Mechanics
+
+=== Dual-State AsciiDoc Fence Machine (`Sub-Assembly 3.2`)
+
+A naive line scanner either checks links inside code listings (breaking on example prose) or miscounts `////` inside literal `----` blocks. `audit_adoc_content` solves this with two orthogonal state flags:
+
+* `////` toggles `in_comment` **only when `!in_listing`**, bounding comment-wall length to `100` columns without triggering on example blocks.
+* `----` toggles `in_listing` **only when `!in_comment`**.
+* Headings starting with `=` are fed to `is_scaffold_heading` strictly when `!in_comment && !in_listing`. Furthermore, `is_scaffold_heading` inspects **only the first word** of the heading (`Block <N>` or `PLAY` / `PROJECT` / `RECORD` / `COMMIT`), avoiding false positives when syntax domain terms appear mid-heading (such as `Statically Dynamic ([ } PROJECT)`).
+* Relative AsciiDoc `link:` macros outside `----` strip `#anchor` fragments and run `url_decode_ascii`, enforcing `val <= 127` so `%80..%FF` percent sequences never smuggle raw non-ASCII bytes into checked filesystem paths.
+
+=== Native State-Aware TOML Scanning (`Sub-Assembly 3.3`)
+
+Rather than pulling an external TOML parser crate into a kernel-adjacent validator, `audit_toml_content` tracks `current_section`, `in_multiline_str` (`"""..."""`), and `in_array` (`[ ... ]` spanning multiple lines). Multiline array elements beginning with strings or brackets never masquerade as `[table]` headers, and `[[layers]]` vs `[table]` syntax is validated directly. Manifest-specific checks enforce:
+
+* Zero entries inside `[dependencies]` or `[dev-dependencies]` for Track 0 and `omnicheck`.
+* Explicit `[audit.*]` + `[closing.*]` + `python_allowed = false` inside `track.toml`.
+* Explicit `[package.metadata.audit]` + `[package.metadata.closing]` inside `Cargo.toml`.
+
+=== Geometric `.tablet` Vault Verifier (`src/auditors/tablet.rs`)
+
+Instead of relying on ad-hoc shell/AWK scripts to inspect fixed-width `.tablet` layouts, `audit_tablet_content` verifies Sovereign Vellum geometry directly in O(N) single-pass Rust byte indexing:
+
+* **T-Joint Caps & `100`-Col Collider:** Line `1` and the final line must match the exact 100-char `+===...===+` roof/floor; every row must measure exact length `100` (`TABLET_VAULT_COLS`) with `+` or `|` on cols `1` and `100`.
+* **Solid Central Pillar (`X = 77`):** Every interior line must carry `+` or `|` at column `77` (`TABLET_PILLAR_COL`), cleanly separating Inner Court data from the Outer Court Symbolic Gutter.
+* **Inner Room Wall Symmetry (`[3, 75]`):** Whenever an enclosed room border or row starts at column `3`, column `75` must close symmetrically with `+` or `|`.
+* **W^X Passivity & `data/` Pairing:** Forbids executable `#!` shebangs, requires `wx_safe`/`pure_data` inside Block 1, checks `audit_tablet_with_pair` sibling `.toml` references, and enforces 1:1 `.toml` <-> `.tablet` pairing inside `audit_track_dir`.
+
+=== Zero-Temp-File Polyglot C/C++ Sweeps (`src/auditors/track.rs`)
+
+`sweep_polyglot_header` checks every `.h` header found deterministically under `bedrock/` and `boot/common/` across all six pinned standards (`gcc` `-std=c99`, `c11`, `c17`, `c23` and `g++` `-std=c++20`, `c++23`) by feeding a minimal `#include "<canonical_path>"` probe directly into each compiler's `stdin` (`-x c -fsyntax-only` / `-x c++ -fsyntax-only`). Zero temporary `.c`/`.cpp` files touch disk, and all warnings promote to errors via `-Wall -Wextra -Wpedantic -Werror`.
+
+== Verification Discipline: Macro vs. Micro Gates
+
+Following the cross-repo pattern established in link:../../../../Tenebris-and-Lux/docs/code/test_suite.adoc[Tenebris-and-Lux test_suite.adoc] and link:../../../../FaithNet/docs/04_PLAYTESTING_BENCHMARKS_AND_GAPS.adoc[FaithNet Verification & Benchmarks], `omnicheck` keeps fast micro correctness separate from heavy macro environment sweeps:
+
+1. **Block 4.1 (`run_self_audit` / `self_audit`):** Instant runtime self-check executed by `status`, `self-audit`, and `is_omnicheck_ready()`, verifying golden URL decoding, fault inversion on non-ASCII bytes (`0xE2 0x80 0x94`), dependency firewall rejection, and self-checks of its own `Cargo.toml` and `src/main.rs` via `CARGO_MANIFEST_DIR`.
+2. **Block 4.2 (`mod tests` -- `< 5 ms` execution):** Runs four strictly pure-memory tests (`test_section_1..4`) with zero disk mutations and zero `asciidoctor` or `gcc` spawns. Placing Block 4 ahead of Block 5 triggers Rust `clippy::items-after-test-module`; rather than breaking universal 5-Block order, `src/main.rs` applies `#[allow(clippy::items_after_test_module)]` with an explicit architectural comment.
+3. **Dual-Audience API Docstrings (`missing_docs = "warn"`):** Public ontology symbols carry `### For Everyday Builders & Non-Programmers` alongside `### For Systems Programmers & Future API Consumers`, compiled cleanly via `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --document-private-items`.
+
+== Contributor Playbook: Extending `omnicheck`
+
+The next scheduled Track 7 extensions build right atop the modular library (`validator/omnicheck/src/lib.rs`): deterministic `.tablet -> .toml` / `.rodata` projection, staged pre-commit Git hooks (`validator/git_hooks/`), and AsciiDoc Book snapshot extraction (`publishing/guide_builder/`). When adding a new auditor module, keep this order strict:
+
+1. **Define the Contract in Data/Docs First:** Document the format invariants and pillar rules cleanly before coding branches.
+2. **Keep `[dependencies]` Empty (`0` Crates):** Implement new auditors under `src/auditors/` using Tier-1 `std` + `crate::core::audit_common_hygiene` + `CheckReport`.
+3. **Cover All Four Ontological Sections in `mod tests`:** Add valid pass cases (`Sec. 1`), malformed fault-inversion cases (`Sec. 2`), exact boundary/invariant cases (`Sec. 3`), and emergence cases (`Sec. 4`).
+4. **Register in `auditors/mod.rs` & `lib.rs` Self-Audit:** Add the new file path to `OMNICHECK_SELF_FILES`, keep `execute_omnicheck_dump_card` and `print_usage` synchronized, wire `<name>_self_audit()?` into `auditors_self_audit()`, and verify `cargo clippy --all-targets -- -D warnings` + `cargo test` (`45` tests green).
+5. **Measure `{ weight }` Delta in Doc 3:** Record LOC, release binary size, and 100-file throughput in link:../benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc[OMNICHECK_BASELINE_BENCHMARKS.adoc].
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Contributor Build, Lint, Doc, Test & Self-Check Ladder )
+================================================================================
+////
+
+== Developer Gate Ladder
+
+Every change inside `validator/omnicheck/` must pass the complete six-step gate ladder from `/home/professorseanex/OmniCode/omnicode` with zero warnings:
+
+[source,bash]
+----
+cd /home/professorseanex/OmniCode/omnicode
+export PATH="$HOME/.cargo/bin:$PATH"
+T7="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck"
+M="$T7/Cargo.toml"
+
+cargo clippy --manifest-path "$M" --all-targets -- -D warnings
+cargo test --manifest-path "$M"
+RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --document-private-items --manifest-path "$M"
+cargo build --release --manifest-path "$M"
+
+./target/release/omnicheck status
+./target/release/omnicheck rust "$T7"/src/*.rs "$T7"/src/auditors/*.rs
+./target/release/omnicheck doc \
+  "docs/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc" \
+  "docs/toolchain/development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc" \
+  "docs/toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc" \
+  "docs/toolchain/benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc"
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Ecosystem Seams, Sibling Precedents & Seal )
+================================================================================
+////
+
+== Cross-References and Sibling Precedents
+
+* *Application Guide:* link:../usage/OMNICHECK_OPERATOR_GUIDE.adoc[OMNICHECK_OPERATOR_GUIDE.adoc]
+* *Per-Format Auditor Suite Reference:* link:OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc]
+* *Empirical Telemetry & `{ weight }` Ledger:* link:../benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc[OMNICHECK_BASELINE_BENCHMARKS.adoc]
+* *Track 7 Modular Crate:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/lib.rs[src/lib.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/core.rs[src/core.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/tablet.rs[auditors/tablet.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/main.rs[src/main.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/Cargo.toml[Cargo.toml]
+* *Clean-Room Architecture & Track 0:* link:../../architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc] | link:../../plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[TRACK_0_SILICON_SKELETON_PLAN.adoc]
+* *Submodule Benchmarks & Testing Precedents:* link:../../../../Tenebris-and-Lux/docs/code/test_suite.adoc[Tenebris-and-Lux test_suite.adoc] | link:../../../../Tenebris-and-Lux/docs/architecture/preflight_and_manifest_spec.adoc[Cornerstone Preflight Spec] | link:../../../../FaithNet/docs/04_PLAYTESTING_BENCHMARKS_AND_GAPS.adoc[FaithNet Verification & Benchmarks]
+
+*License:* Dual-licensed under *MIT OR Apache-2.0*.
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: TRACK7_TOOLCHAIN_SEED_ARCHITECTURE_ESTABLISHED (+1:PROCEED)
+================================================================================
+////

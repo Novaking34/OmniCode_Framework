@@ -272,7 +272,7 @@
       "patterns": [
         {
           "name": "keyword.control.block.omnicode",
-          "match": "\\b(Module|Scroll|Opening|Body|Closing|BLOCK\\s+[1-4]:\\s+[A-Z]+|SCRIPTURAL\\s+WITNESS|ARCHITECTURAL\\s+TOPOLOGY)\\b"
+          "match": "\\b(Module|Scroll|Opening|Body|Closing|BLOCK\\s+[1-5]:\\s+[A-Z]+(?:\\s+[A-Z]+)*|SCRIPTURAL\\s+WITNESS|ARCHITECTURAL\\s+TOPOLOGY)\\b"
         },
         {
           "name": "keyword.other.declaration.omnicode",

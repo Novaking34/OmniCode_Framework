@@ -1,0 +1,176 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Track 7 Auditor Suite Reference: Per-Format Engines, FSMs & Cascade Contracts )
+================================================================================
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          omnicode/docs/toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc
+@id            omnicode.docs.toolchain.development.auditor_suite_reference
+@layer         Track 7 Toolchain Documentation - Format Auditor Suite
+@archetype     documentation | module_suite_reference
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-21
+@updated       2026-11-21
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        Track 7 Automated Toolchain (`omnicheck::auditors`)
+@role          Document All 5 Format Auditors, Portal Cascade & Extension Seam
+@audience      Systems Engineers, Contributors, Track Owners, Local AI Models
+@invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
+               2. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
+               3. Every module ID, symbol name, and LOC verified on disk.
+================================================================================
+////
+
+= `omnicheck` Auditor Suite Reference: Portal, Contracts, and Extension Pattern
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-21
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+
+[.lead]
+Complete per-module guide to `omnicheck::auditors` (`mod.rs`, `adoc.rs`, `toml.rs`, `tablet.rs`, `rust_src.rs`, `track.rs`) -- covering how the five Rev 5 format inspectors operate, self-audit in O(1) memory, cascade readiness to `lib.rs`, and accept future language modules (`.omni`, `.tape`, C23/C++23 AST).
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( Plain-English Suite Mental Model, Portal Registry & Shared Rev 5 Anatomy )
+================================================================================
+////
+
+== Plain-English Role: Five Specialists Behind One Reception Desk
+
+Whereas `src/core.rs` holds shared rulers and verdicts, `src/auditors/` houses five focused inspectors -- one per artifact family (`AsciiDoc`, `TOML`, `Geometric .tablet`, `Rust`, and `Track Directories`). Instead of forcing one giant parser to swallow everything, each specialist stays under ~500 lines and answers one central switchboard in link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/mod.rs[auditors/mod.rs].
+
+At startup (`omnicheck status` or `is_omnicheck_ready()`), every specialist runs its own instant in-memory preflight check *before* touching repository files.
+
+toc::[]
+
+== Portal Registry & Self-Audit Cascade (`auditors/mod.rs`)
+
+`src/auditors/mod.rs` (`209` lines) acts as the non-flat portal uniting the suite:
+
+1. **Submodule Exports (`Sub-Assembly 2.1`):** Exposes `adoc`, `rust_src`, `tablet`, `toml`, and `track` cleanly under `omnicheck::auditors`.
+2. **Active Registry (`ACTIVE_AUDITORS`):** Pins the ordered `5`-element static array of canonical module identifiers (`omnicode.track7.validator.omnicheck.auditors.<name>`).
+3. **Suite Cascade (`auditors_self_audit` -> `is_auditors_suite_ready`):** Verifies registry length (`5`), uniqueness, and non-emptiness, then calls every specialist's `*_self_audit()` sequentially in O(1) memory with zero disk writes or subprocess spawns. `src/lib.rs` invokes `auditors_self_audit()` inside `audit_library_invariants()`.
+
+== Shared Rev 5 Anatomy Across Every Auditor
+
+Every file inside `src/auditors/` obeys an identical 5-Block internal shape so contributors can jump cleanly to any seam without reading whole files:
+
+[cols="1,3,4",options="header"]
+|===
+| Block | Shared Sub-Assemblies | Purpose in Each Auditor File
+
+| *Opening*
+| `2.1` Imports (`std` + `crate::core`) + optional `2.2` constants/builders
+| Pins all dependencies and format-specific constants up front.
+
+| *Body*
+| `3.1+` Public `audit_*` entrypoints and small isolated helpers
+| Pure verification mechanics with dual-audience Rustdoc docs.
+
+| *Audit*
+| `4.1` `<name>_self_audit()` + `4.2` 4-Section `mod tests`
+| `4.1` verifies nominal + fault inversion in memory; `4.2` separates `Always Pass`, `Never Fail`, `Invariants`, and `Emergence`.
+
+| *Closing*
+| `5.1` `is_<name>_auditor_ready()` & `<name>_auditor_status()` + `5.2` ID constant
+| Exposes non-panicking boolean readiness and canonical module seal (`<NAME>_AUDITOR_ID`).
+|===
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( Detailed Per-Auditor Matrix, Mechanics & Extension Blueprint )
+================================================================================
+////
+
+== Format Auditor Matrix (`5` Active Submodules)
+
+[cols="2,1,4,3",options="header"]
+|===
+| Module & Anchor | Lines | Core Verification Mechanics | Sub-Assembly `4.1` Probe & `5.x` Seal
+
+| link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/adoc.rs[adoc.rs]
+| `434`
+| Independent `////` comment (`<= 100` cols) vs `----` listing FSM; rejects exposed scaffold headings (`== Block N`, `PLAY`/`PROJECT`/`RECORD`/`COMMIT`); checks local `link:` targets via `%XX` ASCII decoding; runs `asciidoctor --failure-level=WARN` when `run_compiler = true`.
+| `adoc_self_audit()` (implicit pass + unclosed `----` + exposed scaffold); `is_adoc_auditor_ready()`, `ADOC_AUDITOR_ID`.
+
+| link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/toml.rs[toml.rs]
+| `400`
+| Tracks multiline `"""..."""` strings & `[...]` arrays; validates `[table]` / `[[array]]` syntax; blocks `[dependencies]` / `[dev-dependencies]`; verifies `track.toml` (`[audit.*]`, `[closing.*]`, `python_allowed = false`) and `Cargo.toml` (`[package.metadata.audit]`, `.closing`).
+| `toml_self_audit()` (clean `track.toml` + `Cargo.toml` dep trap + `python_allowed = true` trap); `is_toml_auditor_ready()`, `TOML_AUDITOR_ID`.
+
+| link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/tablet.rs[tablet.rs]
+| `501`
+| O(N) byte-indexed `100`-col visual collider (`+===...===+` roof/floor); solid pillar at col `77`; symmetric Inner Room walls `[3, 75]`; unique monotonic `BLOCK 1..5`; `ROOM ` framing; Block 1 `wx_safe`/`pure_data` + no `#!`; `audit_tablet_with_pair` sibling `.toml` check.
+| `tablet_self_audit()` (`expected_vault_roof` = `100` + nominal vault + `97`-col fracture + missing `wx_safe`); `is_tablet_auditor_ready()`, `TABLET_AUDITOR_ID`.
+
+| link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/rust_src.rs[rust_src.rs]
+| `248`
+| Delegates 7-bit ASCII, monotonic 5-Block markers, `<= 80`-col `====` dividers, and `<= 100`-col source lines to `audit_common_hygiene`; emits `Severity::Warn` if both `//!` and `///` docstrings are missing.
+| `rust_self_audit()` (documented clean pass + `101`-col Rollback + undocumented Warn); `is_rust_auditor_ready()`, `RUST_AUDITOR_ID`.
+
+| link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/track.rs[track.rs]
+| `426`
+| Audits `track.toml`, `Cargo.toml`, and `TRACK.adoc`; discovers sorted `.toml`/`.tablet` pairs under `data/` and flags orphans (`find_unpaired_data_stems`); sweeps `.h` headers under `bedrock/` and `boot/common/` via piped `stdin` across `gcc` (`c99`, `c11`, `c17`, `c23`) and `g++` (`c++20`, `c++23`).
+| `track_self_audit()` (excludes invalid `"c20"`, balanced set = `0` diffs, orphaned stems sorted); `is_track_auditor_ready()`, `TRACK_AUDITOR_ID`.
+|===
+
+== Surgical Design Decisions Inside `auditors/`
+
+* **Why `[STANDARD BEDROCK]` Compiler Probes Use `stdin` (`track.rs`):** Piping `#include "<abs_path>"` directly into `gcc`/`g++` `-x c -fsyntax-only` / `-x c++ -fsyntax-only` eliminates temporary files on disk, avoiding workspace pollution and race conditions across parallel builds.
+* **Why `Sub-Assembly 4.1` Never Touches Disk or External Compilers:** `adoc_self_audit()` sets `run_compiler = false`, `track_self_audit()` validates `C_POLYGLOT_STDS`/`CXX_POLYGLOT_STDS` and `find_unpaired_data_stems` purely in memory, and `tablet_self_audit()` builds a synthetic `100`-col vault in RAM (`build_valid_sample_tablet`). Result: full suite cascade runs inside `~14.9 ms` during `omnicheck status`.
+* **How 5-Block Sectioning Simplifies Future Additions:** Adding `.omni` or `.tape` auditors later requires only creating `src/auditors/omni.rs`, appending its ID to `ACTIVE_AUDITORS` (`mod.rs`), adding `omni_self_audit()?` into `auditors_self_audit()`, and adding one match arm in `main.rs` -- zero edits to `core.rs`, `tablet.rs`, `toml.rs`, or `adoc.rs`.
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Live Suite & Compiler Gate Commands )
+================================================================================
+////
+
+== Verifying the Complete Auditor Suite
+
+From `/home/professorseanex/OmniCode/omnicode`, confirm Clippy, Rustdoc, all `45` unit tests (`41` library tests across `core`/`lib`/`auditors` + `4` CLI tests), and live self-audits pass together:
+
+[source,bash]
+----
+cd /home/professorseanex/OmniCode/omnicode
+export PATH="$HOME/.cargo/bin:$PATH"
+M="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml"
+
+cargo clippy --manifest-path "$M" --all-targets -- -D warnings
+cargo test --manifest-path "$M"
+RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path "$M" --no-deps --document-private-items
+./target/release/omnicheck status
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Cross-References & Auditor Suite Seal )
+================================================================================
+////
+
+== Connected Toolchain and Language Guides
+
+* *Toolchain Design & Weight Ledger:* link:TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc[TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc] | link:../benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc[OMNICHECK_BASELINE_BENCHMARKS.adoc]
+* *Operator Field Manual:* link:../usage/OMNICHECK_OPERATOR_GUIDE.adoc[OMNICHECK_OPERATOR_GUIDE.adoc]
+* *Language & Vault Formatting Specs:* link:../../language/formatting/FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:../../language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
+* *Auditors Namespace Source:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/mod.rs[auditors/mod.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/lib.rs[src/lib.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/core.rs[src/core.rs]
+
+*License:* Dual-licensed under *MIT OR Apache-2.0*.
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: OMNICHECK_AUDITOR_SUITE_REFERENCE_SEALED (+1:PROCEED)
+================================================================================
+////

@@ -1,8 +1,8 @@
 # OmniCode VS Code & IDE Extension
 
-> **Official Language Support Package for Visual Studio Code, Cursor, and Google Antigravity IDE.**
+> **Official Language Support Package for Visual Studio Code, Cursor, and Google Antigravity IDE (`v0.3.0`, Rev 5).**
 
-Provides morphological boundary colorization, 3D coordinate operator grammar, balanced ternary literals, and universal 4-Block file templates.
+Provides 5-Block structural syntax highlighting, morphological boundary colorization, 3D coordinate operators, balanced ternary / T4 literals, and full support for **100-column geometric `.tablet` passive data vaults** backed live by Track 7 `omnicheck`.
 
 ---
 
@@ -11,68 +11,53 @@ Provides morphological boundary colorization, 3D coordinate operator grammar, ba
 ### File Topology
 
 ```text
-editors/vscode/
-├── package.json                   # Extension manifest (v0.1.2, .omni & .scroll associations)
-├── language-configuration.json    # Brackets, auto-closing pairs, comment syntax
+apps/editors/vscode/
+├── package.json                          # Manifest (v0.3.0; .omni, .scroll, .tape, .tablet)
+├── extension.js                          # 5-Block extension host, hovers, outline, omnicheck bridge
+├── language-configuration.json           # OmniCode bracket/aside pairs & line comment (#)
+├── tablet-language-configuration.json    # Geometric .tablet safe pairs (preserves col-100 grid)
 ├── snippets/
-│   └── omnicode.json             # 4-Block auto-population snippets (omni-file & omni-scroll)
+│   ├── omnicode.json                     # 4-Block & Rev 5 5-Block templates (.omni/.scroll)
+│   └── omnicode-tablet.json              # 100-col geometric vault, room & row templates
 └── syntaxes/
-    └── omnicode.tmLanguage.json  # TextMate syntax grammar scopes & keyword rules
+    ├── omnicode.tmLanguage.json          # Grammar scopes for .omni, .scroll, .tape
+    └── omnicode-tablet.tmLanguage.json   # Grammar scopes for 100-col vaults, pillar X=77 & gutters
 ```
 
-### Installation
+### Packaging & Sync
 
 ```bash
-# Package the VSIX extension
-npx -y @vscode/vsce package --allow-missing-repository
+# Validate JSON and JS syntax cleanly
+jq empty package.json tablet-language-configuration.json syntaxes/*.json snippets/*.json
+node --check extension.js
 
-# Install into Antigravity IDE / VS Code
-code --install-extension editors/vscode/omnicode-language-0.1.2.vsix
+# Optional VSIX package build
+npx -y @vscode/vsce package --allow-missing-repository
 ```
 
 ---
 
 ## 2. Core Capabilities & Grammar
 
-### Morphological Boundary Highlighting
+### Geometric `.tablet` Passive Vault Support (`omnicode-tablet`)
 
-Visually distinguishes all six ontological boundary types to eliminate bracket blindness:
+* **100-Column Sovereign Vault Highlighting:** Distinguishes outer vault walls (`+===...===+`), solid central pillar at column `77`, Inner Court (`cols 2..76`), and Outer Court Gutter (`cols 78..99`).
+* **Architectural & Control Tokens:** Highlights `BLOCK 1`..`BLOCK 5`, `ROOM X.Y`, `[STANDARD OS BEDROCK]`, `[OMNICODE ENHANCEMENT]`, T4 verdicts (`+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`), signed tribble values, hex literals, `@[-8]` register addressing, `wx_safe`/`pure_data`, and `(asides)`.
+* **2-Level Outline Tree:** Groups `BLOCK 1..5` headers with nested `ROOM X.Y` chambers in the IDE Outline view.
+* **Built-In Hover Cards & Live `omnicheck tablet` Diagnostics:** Auto-resolves workspace `omnicode/target/{release,debug}/omnicheck` (or `omnicode.omnicheckPath`) to surface line-accurate `[ERR ]` / `[WARN]` diagnostics on open and save.
 
-* `[ ... ]` : **Denotation** (Fixed definitions, physical registers)
-* `< ... >` : **Invariant** (Immutable axioms, process types)
-* `{ ... }` : **Connotation** (Ambient context, scoped universes)
-* `{ ... ]` : **Top-Down** (Context dictates definition / Absorber)
-* `[ ... }` : **Bottom-Up** (Definition emerges from context / Generator)
-* `( ... )` : **Aside** (Machine-readable intent and AI reasoning traces)
+### OmniCode Language Grammar (`omnicode`: `.omni`, `.scroll`, `.tape`)
 
-### 3D Coordinate Operator Colorization
-
-* **Y-Axis (Being/Identity):** `=`, `!=`, `~=` / `≈`
-* **X-Axis (Dynamics/Causality):** `-->` (Act upon forward), `<--` (Retroactive feedback/rollback)
-* **Z-Axis (Scale/Hierarchy):** `^--` (Builds to / Layer up), `v--` (Breaks down from / Layer down)
-* **Connectives:** `!` (Adversative caveat), `::` (And), `:` (In relation to), `|` (Or), `--` (Not)
-
-### Balanced Ternary Truth Literals
-
-* `+1`, `YES`, `PROCEED` (Monotonic commit)
-* `0`, `OK`, `AWAIT` (Asynchronous yield / equilibrium)
-* `-1`, `NO`, `ROLLBACK` (State unwinding)
-* `NULL`, `VOID`, `HALT` (Terminal trap)
-
-### Universal 4-Block Auto-Population Snippets
-
-* `omni-file` / `omni-4block`: Complete compliant `.omni` module template with interactive tab stops.
-* `omni-scroll` / `scroll`: Complete compliant `.scroll` episodic trace and learning template.
-* `block-1`: Scaffolds Block 1: Metadata Block.
-* `block-2`: Scaffolds Block 2: Opening Block.
-* `block-3`: Scaffolds Block 3: Body Block.
-* `block-4`: Scaffolds Block 4: Closing Block.
+* **Morphological Boundaries:** `[ ... ]` (Denotation), `< ... >` (Invariant), `{ ... }` (Connotation), `{ ... ]` (Top-Down), `[ ... }` (Bottom-Up), and `( ... )` (Aside).
+* **3D Operators & T4 Literals:** `-->`, `<--`, `^--`, `v--`, `=`, `!=`, `~=`, `+1`/`PROCEED`, `0`/`AWAIT`, `-1`/`ROLLBACK`, `NULL`/`HALT`.
+* **Rev 5 5-Block Snippets:** `omni-5block`, `block-4-audit`, `block-5` alongside legacy `omni-file`, `omni-scroll`, `block-1..4`, plus `tablet-vault`, `tablet-room`, `tablet-row`.
 
 ---
 
 ## 3. Verified Extension State & Invariants
 
-* **Language ID:** `omnicode`
-* **File Associations:** `*.omni`, `*.scroll`
-* **Grammar Version:** `0.1.2`
-* **Editor Integration:** Tested on VS Code 1.75+ and Antigravity IDE.
+* **Version:** `0.3.0` (Rev 5)
+* **Language IDs & Associations:**
+  * `omnicode`: `*.omni`, `*.scroll`, `*.tape`
+  * `omnicode-tablet`: `*.tablet`
+* **Editor Integration:** Tested on Antigravity IDE / VS Code `^1.75.0`.

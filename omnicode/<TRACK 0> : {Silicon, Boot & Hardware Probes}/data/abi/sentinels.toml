@@ -1,0 +1,311 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Track 0 ABI Schema: Unified Tryte5 Control & Fault Sentinels 243..255 )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/sentinels.toml
+# @id            omnicode.track0.data.abi.sentinels
+# @layer         Track 0 Layer 0 - Declarative Data & ABI Schemas
+# @archetype     data | declarative_sentinel_contract
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-21
+# @updated       2026-11-21
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        OmniCode Tryte5 Control Plane (`243..255` / `0xF3..0xFF`)
+# @role          Zero-Collision Control Signals, Escape Byte & 7 Hardware Traps
+# @audience      Non-Programmers, Network/OS Builders, FaithNet Parity Authors
+# @tablet_pair   sentinels.tablet
+# @seams         in: ../../track.toml, ../../../../FaithNet/engine/trit.go |
+#                out: ../../bedrock/sentinels/, Track 1, Track 3, Track 4
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
+#                2. 100% pure 7-bit printable ASCII; zero executable code (W^X).
+#                3. Data payloads own 0..242 (`3^5 = 243`); sentinels own 243..255.
+#                4. Byte 255 (`0xFF`) stays locked to FaithNet `TritNullSentinel`.
+# ==============================================================================
+
+# Machine-readable schema identity locking Tryte5 wire/memory boundaries.
+[schema]
+id = "omnicode.track0.data.abi.sentinels"
+name = "tryte5_sentinel_table"
+layer = "data/abi"
+rank = 0
+version = "0.1.3-dev"
+coordinate = "13% of Cycle 0 toward 1.0.0"
+interface_rev = "Rev 5"
+tablet_pair = "sentinels.tablet"
+passivity = "pure_data_wx_safe"
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Plain-English Purpose, Tryte5 Packing Math & Sentinel Band Map )
+# ==============================================================================
+# For Everyday Builders & Learners:
+#   Standard computer bytes run from 0 to 255 (`256` possible patterns). When
+#   OmniCode packs 5 three-way signals (trits: -1, 0, +1) into a single byte,
+#   that uses `3^5 = 243` slots (`0..242`), leaving exactly 13 free slots at
+#   the top (`243..255`). Instead of wasting them or colliding with normal
+#   text/numbers, Track 0 dedicates those 13 bytes to clear OS control signals.
+#
+# For Systems Engineers, FaithNet Bridge & Track 3 Storage:
+#   - [STANDARD OS BEDROCK]: An 8-bit unsigned octet offers 256 values, and
+#     lossless binary transport requires 6 trits (`3^6 = 729 > 256`).
+#   - [OMNICODE ENHANCEMENT]: `Tryte5` packs 5 balanced trits (`-121..+121`)
+#     into `0x00..0xF2`, giving bytes `0xF3..0xFF` (`13` slots) an out-of-band
+#     control plane shared bitwise across Track 0 silicon traps, Track 1 `T4`
+#     verdicts, Track 3 `VX02` escapes, and `FaithNet/engine/trit.go` (`0xFF`).
+
+# --- Sub-Assembly 2.1: Tryte5 Radix Geometry & FaithNet Parity Constants ------
+
+[tryte5]
+trits_per_tryte = 5
+radix_states = 243
+signed_min = -121
+signed_max = 121
+data_byte_min = 0
+data_byte_max = 242
+data_byte_max_hex = "0xF2"
+sentinel_byte_min = 243
+sentinel_byte_min_hex = "0xF3"
+sentinel_byte_max = 255
+sentinel_byte_max_hex = "0xFF"
+sentinel_count = 13
+binary_bridge_trits_per_byte = 6
+binary_bridge_states = 729
+faithnet_parity_ref = "FaithNet/engine/trit.go"
+
+# --- Sub-Assembly 2.2: Contiguous Sentinel Sub-Band Partition -----------------
+
+[[bands]]
+id = "t4_verdicts"
+byte_min = 243
+byte_max = 246
+slot_count = 4
+role = "Quad-state verdict tokens (HALT, ROLLBACK, AWAIT, PROCEED)."
+
+[[bands]]
+id = "domain_escape"
+byte_min = 247
+byte_max = 247
+slot_count = 1
+role = "Typed stream prefix avoiding VX02/scripture byte collisions."
+
+[[bands]]
+id = "hardware_traps"
+byte_min = 248
+byte_max = 254
+slot_count = 7
+role = "Seven Track 0 bare-metal and host probe fault syndromes."
+
+[[bands]]
+id = "null_anchor"
+byte_min = 255
+byte_max = 255
+slot_count = 1
+role = "Universal sentinel matching FaithNet `TritNullSentinel = 0xFF`."
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Canonical 13-Slot Sentinel Map 243..255 / 0xF3..0xFF )
+# ==============================================================================
+# Ordered contiguously from `243` (`0xF3`) through `255` (`0xFF`). Every record
+# fixes decimal, hex, Rust/Omni symbol, C/C++ macro identifier, `T4` judgment
+# state, recoverability flag, and an educational `aside`.
+
+# --- Sub-Assembly 3.1: T4 Verdict Signals (243 .. 246 / 0xF3 .. 0xF6) ---------
+# Maps balanced ternary quad-state execution verdicts onto single-byte tokens.
+
+[[sentinels]]
+byte_dec = 243
+byte_hex = "0xF3"
+band = "t4_verdicts"
+symbol = "HALT"
+c_macro = "OMNI_SENTINEL_HALT"
+t4_state = "NULL:HALT"
+recoverable = false
+summary = "Immediate protective halt due to an unrecoverable tripwire breach."
+aside = "Emergency brake byte; forces shutdown or safe quarantine rather than guessing."
+
+[[sentinels]]
+byte_dec = 244
+byte_hex = "0xF4"
+band = "t4_verdicts"
+symbol = "ROLLBACK"
+c_macro = "OMNI_SENTINEL_ROLLBACK"
+t4_state = "-1:ROLLBACK"
+recoverable = true
+summary = "Active contradiction or invariant breach; revert step and repair."
+aside = "Reverse-gear signal telling runtime and Immune DAR to step back cleanly."
+
+[[sentinels]]
+byte_dec = 245
+byte_hex = "0xF5"
+band = "t4_verdicts"
+symbol = "AWAIT"
+c_macro = "OMNI_SENTINEL_AWAIT"
+t4_state = "0:AWAIT"
+recoverable = true
+summary = "Neutral pause awaiting human review, clock alignment, or missing data."
+aside = "Present-tense equilibrium checkpoint ('park here safely until ready')."
+
+[[sentinels]]
+byte_dec = 246
+byte_hex = "0xF6"
+band = "t4_verdicts"
+symbol = "PROCEED"
+c_macro = "OMNI_SENTINEL_PROCEED"
+t4_state = "+1:PROCEED"
+recoverable = true
+summary = "All prerequisites verified; forward progression authorized."
+aside = "Green-light pulse emitted only after audit gates pass cleanly."
+
+# --- Sub-Assembly 3.2: Cross-Domain Stream Escape (247 / 0xF7) ----------------
+# Clean delimiter solving legacy hardcoded offset/signature overlap.
+
+[[sentinels]]
+byte_dec = 247
+byte_hex = "0xF7"
+band = "domain_escape"
+symbol = "ESCAPE_DOMAIN"
+c_macro = "OMNI_SENTINEL_ESCAPE_DOMAIN"
+t4_state = "0:AWAIT"
+recoverable = true
+summary = "Marks boundary entry into Track 3 Scripture or multi-byte wire headers."
+aside = "Keeps raw `VX02` scripture blocks or UTF-8 spans from mimicking raw Tryte5."
+
+# --- Sub-Assembly 3.3: Seven Silicon Hardware & Fault Traps (248 .. 254) ------
+# Directly captured into CSR `@[ -4 ]` (`truth`) during Track 0 faults.
+
+[[sentinels]]
+byte_dec = 248
+byte_hex = "0xF8"
+band = "hardware_traps"
+symbol = "TRAP_BUS"
+c_macro = "OMNI_TRAP_BUS"
+t4_state = "-1:ROLLBACK"
+recoverable = true
+summary = "MMIO, PCI, UART, or peripheral bus alignment/ack fault."
+aside = "Signals a hardware bus mismatch before stale peripheral state corrupts RAM."
+
+[[sentinels]]
+byte_dec = 249
+byte_hex = "0xF9"
+band = "hardware_traps"
+symbol = "TRAP_BOUNDS"
+c_macro = "OMNI_TRAP_BOUNDS"
+t4_state = "-1:ROLLBACK"
+recoverable = true
+summary = "Arena, buffer, ring-queue, or register bounds ceiling exceeded."
+aside = "Enforces `bound` (`@+10`) and `ALLOC_ZERO_HEAP` size limits without leaks."
+
+[[sentinels]]
+byte_dec = 250
+byte_hex = "0xFA"
+band = "hardware_traps"
+symbol = "TRAP_IRQ_PREEMPT"
+c_macro = "OMNI_TRAP_IRQ_PREEMPT"
+t4_state = "0:AWAIT"
+recoverable = true
+summary = "Asynchronous hardware interrupt or cooperative yield request."
+aside = "Pauses active work cleanly so timers or peripherals receive immediate service."
+
+[[sentinels]]
+byte_dec = 251
+byte_hex = "0xFB"
+band = "hardware_traps"
+symbol = "TRAP_PARITY_CRC"
+c_macro = "OMNI_TRAP_PARITY_CRC"
+t4_state = "-1:ROLLBACK"
+recoverable = true
+summary = "FNV-1a checksum, ECC, or wire-sector integrity verification failure."
+aside = "Matches FaithNet's strict corruption rejection (zero leaking bad sectors)."
+
+[[sentinels]]
+byte_dec = 252
+byte_hex = "0xFC"
+band = "hardware_traps"
+symbol = "TRAP_WATCHDOG"
+c_macro = "OMNI_TRAP_WATCHDOG"
+t4_state = "NULL:HALT"
+recoverable = false
+summary = "Monotonic `clock` (`@-6`) stall or unyielding infinite-loop watchdog trip."
+aside = "Trips when time stops progressing or a locked task refuses to yield."
+
+[[sentinels]]
+byte_dec = 253
+byte_hex = "0xFD"
+band = "hardware_traps"
+symbol = "TRAP_THERMAL_POWER"
+c_macro = "OMNI_TRAP_THERMAL_POWER"
+t4_state = "0:AWAIT"
+recoverable = true
+summary = "Battery critical, thermal ceiling, or non-headless power throttle event."
+aside = "Lets schedulers drop cleanly from `max` toward `min` before silicon throttles."
+
+[[sentinels]]
+byte_dec = 254
+byte_hex = "0xFE"
+band = "hardware_traps"
+symbol = "TRAP_RESERVED"
+c_macro = "OMNI_TRAP_RESERVED"
+t4_state = "0:AWAIT"
+recoverable = true
+summary = "Future hardware fault slot guarded cleanly inside the sentinel band."
+aside = "Prevents ad-hoc magic numbers from grabbing unassigned control bytes."
+
+# --- Sub-Assembly 3.4: Universal Null Anchor (255 / 0xFF) ---------------------
+# Uninitialized wire/register marker pinned 1:1 with FaithNet.
+
+[[sentinels]]
+byte_dec = 255
+byte_hex = "0xFF"
+band = "null_anchor"
+symbol = "TRIT_NULL_SENTINEL"
+c_macro = "OMNI_SENTINEL_NULL"
+t4_state = "NULL:HALT"
+recoverable = false
+summary = "Universal Void/NULL marker; identical to FaithNet `TritNullSentinel`."
+aside = "Marks absent or uninitialized state without pretending it equals false or zero."
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Exhaustiveness, Disjointness & FaithNet Cross-Repo Parity )
+# ==============================================================================
+
+[audit.invariants]
+expected_bands = 4
+expected_sentinels = 13
+contiguous_range = [243, 255]
+zero_overlap_with_data_bytes = true
+faithnet_null_byte = 255
+require_unique_c_macros = true
+
+[audit.checks]
+omnicheck_cmd = "omnicheck toml data/abi/sentinels.toml"
+parity_targets = [
+    "bedrock/sentinels/mod.rs",
+    "bedrock/sentinels/sentinels.h",
+    "../../FaithNet/engine/trit.go",
+]
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Tablet Pairing, Downstream Track Handoff & Seal )
+# ==============================================================================
+
+[closing.handoff]
+source_of_truth_pair = "data/abi/sentinels.tablet"
+pass_b_role = "Compact 13-row test candidate for shaping `.tablet` syntax first"
+downstream_consumers = [
+    "track_0:bedrock/sentinels",
+    "track_1:primitives/tryte5",
+    "track_3:bedrock/scripture",
+    "track_4:bridges/faithnet_seam",
+]
+
+[closing.seal]
+coordinate = "v0.1.3-dev"
+t4_state = "+1:PROCEED"
+status = "TRACK_0_DATA_SENTINELS_TOML_SEALED"

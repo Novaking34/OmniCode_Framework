@@ -1,0 +1,426 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Track 7 Empirical Benchmarks: LOC Weight, ELF Size, Latency & Scale Ledger )
+================================================================================
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          omnicode/docs/toolchain/benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc
+@id            omnicode.docs.toolchain.benchmarks.omnicheck_baseline
+@layer         Track 7 Toolchain Documentation - Empirical Benchmarks & Weight
+@archetype     documentation | empirical_benchmark_and_weight_ledger
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-21
+@updated       2026-11-21
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        Track 7 Zero-Dependency Structural Validator (`omnicheck`)
+@role          Live Baseline Metrics Tracking Structural Weight & Tool Scaling
+@audience      Systems Engineers, Operators, Performance Reviewers, Local AI Models
+@invariants    1. Zero fabricated metrics: every number comes from a live command run.
+               2. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
+               3. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
+               4. Explicitly states unmeasured strata until Track 0/7 cogs land.
+================================================================================
+////
+
+= `omnicheck` Baseline Benchmarks: `{ weight }`, Build Velocity, and Scaling Ledger
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-21
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: highlight.js
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+
+[.lead]
+Empirical `t = 0` telemetry (`v0.1.3-dev`) for Track 7's monolithic validator seed -- pinning exact line weight, ELF binary footprint, subcommand latency, peak RSS, and 100-file throughput so future growth gets measured rather than guessed.
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( Plain-English Why, What This Tracks Over Time & Pinned Measurement Host )
+================================================================================
+////
+
+== Why Measure a 1,232-Line Seed Right at the Start?
+
+Benchmarking a tool *only* after it feels slow leaves engineers guessing whether a slowdown came from new features, new crate dependencies, external compilers, or splitting one file into ten modules. Recording an honest baseline at **`v0.1.3-dev`** gives OmniCode four concrete tracking advantages as Track 7 and Tracks `0..6` grow:
+
+1. **Guard Fast Everyday Loops (Humans & Local `0.5B-7B` Models):** Pure-Rust audits run in `~5.1-5.6 ms` today; tracking every change against this baseline ensures future `.tablet` validators and Git pre-commit hooks stay instant (`< 50 ms`) instead of drifting into multi-second stalls.
+2. **Quantify the Cost of Splitting the Monolith:** When `src/main.rs` eventually earns extraction into `lib.rs`, `validator/syntax`, `validator/rules`, and `git_hooks`, comparing against Stratum 1 & Stratum 2 tells us exactly how modularization changed LOC, incremental build times, and binary size.
+3. **Separate Pure-Rust `O(N)` Speed from Subprocess Physics:** Our measurements already prove a `~100x` latency gap (`~5.2 ms` pure Rust vs `~108-569 ms` spawning Ruby `asciidoctor`). Tracking these two regimes separately guides smart Track 7 batching and hook design.
+4. **Evidence for Rust Port `Phases 2-4` and Master Dissertation:** Provides reproducible data comparing compiled zero-dependency Rust tooling against legacy Python orchestrator checks (mirroring link:../../../../FaithNet/docs/04_PLAYTESTING_BENCHMARKS_AND_GAPS.adoc[FaithNet's empirical benchmark discipline]).
+
+toc::[]
+
+== Measurement Host and Methodology
+
+Every timing, memory figure, and byte count in this ledger was measured live on `2026-11-21` from `/home/professorseanex/OmniCode/omnicode` using native shell timing (`date +%s%N`), `/usr/bin/time -v` (`Maximum resident set size`), `stat`, `size`, and `awk` with **zero Python harnesses**:
+
+[cols="2,4",options="header"]
+|===
+| Environment Dimension | Observed Specification (`v0.1.3-dev` Run)
+
+| Host CPU & OS
+| `Intel(R) Core(TM) 7 150U` (`12` logical CPUs), `Linux 7.0.0-44-generic x86_64`
+
+| Rust Toolchain
+| `rustc 1.100.0 (0ef1bc386 2026-11-09)` (`edition = "2024"`, MSRV `1.93.1`), `0` external crates
+
+| External Subprocess Tools
+| `Asciidoctor 2.0.26` (Ruby), `gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0`
+
+| Latency Protocol
+| `1` unmeasured warmup run + `10` warm sequential iterations (`5` iterations for `100`-file stress); reported as `min / median / max` wall-clock milliseconds.
+
+| Memory Protocol
+| Single clean run wrapped by `/usr/bin/time -v` extracting `Maximum resident set size (kbytes)` across the process wait tree.
+|===
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( Strata 1-4: Structural Weight, Build/ELF, Runtime & Scale, Unmeasured Gaps )
+================================================================================
+////
+
+== Stratum 1: Source `{ weight }` Profile (`1,351` Total Crate Lines)
+
+Measuring line distribution across `validator/omnicheck/src/main.rs` (`1,232` lines) and `validator/omnicheck/Cargo.toml` (`119` lines) shows exactly where implementation mass sits today inside the 5-Block monolith:
+
+[cols="3,2,1,1,4",options="header"]
+|===
+| Block / Sub-Assembly | Line Span (`main.rs`) | Lines | Share | Weight Interpretation & Future Extraction Signal
+
+| *Block 1: Metadata & Crate Docs*
+| `1-52`
+| `52`
+| `4.2%`
+| Identity header + dual-audience `//!` overview.
+
+| *Block 2: Opening Block*
+| `53-303`
+| `251`
+| `20.4%`
+| Shared foundation (`2.1` rulers `32L`, `2.2` `T4Verdict`/`CheckReport` `130L`, `2.3` pure predicates `84L`, `5L` banner).
+
+| *Block 3: Body Block (Total)*
+| `304-836`
+| `533`
+| `43.3%`
+| Heaviest stratum; contains all 5 core domain auditors (`5L` banner + sub-assemblies below).
+
+| `  3.1` Common Hygiene
+| `309-384`
+| `76`
+| `6.2%`
+| Compact universal pass (`ASCII`, `5-Block`, `[80, 100]`).
+
+| `  3.2` AsciiDoc Auditor
+| `385-538`
+| `154`
+| `12.5%`
+| **#1 extraction candidate:** delimiter FSM + `%XX` link checker + `asciidoctor` hook.
+
+| `  3.3` Native TOML Auditor
+| `539-688`
+| `150`
+| `12.2%`
+| **#2 extraction candidate:** multiline state parser + Block 4/5 contract enforcement.
+
+| `  3.4` Rust Source Auditor
+| `689-712`
+| `24`
+| `1.9%`
+| Featherweight guard (`5-Block` + docstring presence); ready neighbor for future `.tablet` `3.6`.
+
+| `  3.5` Track & C/C++ Sweeper
+| `713-836`
+| `124`
+| `10.1%`
+| **#3 extraction candidate:** recursive header discovery + 6-standard `gcc`/`g++` subprocess probes.
+
+| *Block 4: Audit Procedures*
+| `837-1059`
+| `223`
+| `18.1%`
+| `4.1` pre-flight self-audit (`90L`) + `4.2` 4-section ontological tests (`128L`, `5L` banner).
+
+| *Block 5: Closing Block*
+| `1060-1232`
+| `173`
+| `14.0%`
+| `5.1` readiness & 60-col card (`57L`) + `5.2` CLI dispatcher (`111L`, `5L` banner).
+
+| *Total Monolith (`src/main.rs`)*
+| `1-1232`
+| `1,232`
+| `100.0%`
+| Paired with `119`-line `Cargo.toml` = `1,351` total lines (`0` external crates).
+|===
+
+== Stratum 2: Build Velocity and ELF Binary Weight
+
+Release builds enable `[profile.release]` (`opt-level = 3`, `lto = true`, `codegen-units = 1`, `panic = "abort"`, `strip = "debuginfo"`), shrinking disk binary footprint by **`11.9x`** compared to unoptimized debug artifacts:
+
+[cols="3,2,4",options="header"]
+|===
+| Build / Gate Metric | Measured Value | Notes & Engineering Observation
+
+| Release Clean Build (`cargo build --release`)
+| `5,089.3 ms`
+| Full thin-LTO release link (`~5.1 s`); one-time cost between source edits.
+
+| Incremental Debug Build (`cargo build`)
+| `30.2 ms`
+| Near-instant edit loop when up-to-date.
+
+| Incremental Clippy (`cargo clippy --all-targets -- -D warnings`)
+| `92.6 ms`
+| Checks both binary and test targets strictly in under `0.1 s`.
+
+| Incremental Unit Suite (`cargo test`)
+| `70.1 ms`
+| Includes test invocation (`4/4` tests pass in `< 10 ms` inside binary).
+
+| Incremental API Docs (`RUSTDOCFLAGS="-D warnings" cargo doc`)
+| `32.4 ms`
+| Compiles dual-audience public + private API manuals with zero warnings.
+
+| Debug Binary (`omnicode/target/debug/omnicheck`)
+| `5,826,512` B (`5.6 MiB`)
+| ELF sections: `.text = 568,208 B`, `.data = 19,952 B`, `.bss = 3,754 B`, total `591,914 B`.
+
+| Release Binary (`omnicode/target/release/omnicheck`)
+| `489,352` B (`478 KiB`)
+| ELF sections: `.text = 387,703 B`, `.data = 11,184 B`, `.bss = 466 B`, total `399,353 B`.
+|===
+
+== Stratum 3: Runtime Latency, Peak RSS, and 100-File Scale
+
+Pure-Rust subcommands (`status`, `self-audit`, `rust`, `toml`) finish in **`~5.1-5.6 ms`**, whereas subcommands invoking external Ruby `asciidoctor` (`doc`, `track`) spend `~95%` of their wall time and `~91%` of their peak RSS inside child Ruby interpreter processes:
+
+[cols="2,2,2,2,2,2",options="header"]
+|===
+| Subcommand & Workload | Debug Median (Min-Max) | Debug Peak RSS | Release Median (Min-Max) | Release Peak RSS | Dominant Cost Driver
+
+| `status` (pre-flight + card)
+| `8.655 ms` (`6.246-10.028`)
+| `2,492 KB`
+| `5.618 ms` (`4.997-5.854`)
+| `2,316 KB`
+| Process exec + reading own `Cargo.toml`/`main.rs`.
+
+| `self-audit` (pre-flight only)
+| `7.806 ms` (`6.810-8.907`)
+| `2,464 KB`
+| `5.093 ms` (`4.412-5.524`)
+| `2,460 KB`
+| Process exec + in-memory 4-section self-check.
+
+| `rust` (`1` file, `1,232` lines)
+| `7.072 ms` (`6.100-7.722`)
+| `2,516 KB`
+| `5.176 ms` (`4.845-5.438`)
+| `2,276 KB`
+| Pure Rust byte/line scan (`~2.2 MiB` peak RSS).
+
+| `toml` (`4` tracked TOMLs)
+| `6.269 ms` (`5.530-6.568`)
+| `2,552 KB`
+| `5.212 ms` (`4.412-6.218`)
+| `2,280 KB`
+| Pure Rust state scan across `4` manifests.
+
+| `track` (`<TRACK 0>` pre-`.h` state)
+| `166.374 ms` (`116.338-199.758`)
+| `26,288 KB`
+| `108.516 ms` (`103.528-129.228`)
+| `26,552 KB`
+| `1` Ruby `asciidoctor` spawn for `TRACK.adoc`.
+
+| `doc` (`4` `.adoc` files on disk)
+| `505.966 ms` (`464.447-621.368`)
+| `26,500 KB`
+| `568.577 ms` (`469.122-674.219`)
+| `26,600 KB`
+| `4` sequential Ruby `asciidoctor` spawns (`~110-140 ms` each).
+|===
+
+=== Synthetic 100-File Scale Stress Sweep (Release Binary)
+
+To separate process startup overhead (`~5.1 ms`) from per-line scanning speed, we ran `target/release/omnicheck` over `100` temporary copies of `omnicode/.cargo/config.toml` (`4,800` total TOML lines) and `100` copies of `src/main.rs` (`123,200` total Rust lines) inside `/tmp/omnicheck_bench_scale`:
+
+[cols="3,2,2,2,2",options="header"]
+|===
+| Scale Workload (1 Batch Invocation) | Median (Min-Max) | Throughput (Files/s) | Throughput (Lines/s) | Peak RSS
+
+| `omnicheck toml` (`100` files / `4,800` lines)
+| `6.002 ms` (`5.134-6.290`)
+| `16,661.4 files/s`
+| `799,748 lines/s`
+| `2,252 KB`
+
+| `omnicheck rust` (`100` files / `123,200` lines)
+| `18.744 ms` (`15.198-20.333`)
+| `5,335.1 files/s`
+| `6,572,866 lines/s`
+| `2,268 KB`
+|===
+
+[IMPORTANT]
+====
+**Key Engineering Finding for Future Git Hooks (`Track 7`) and `guide_builder`:** Inspecting `123,200` lines of Rust across `100` files takes only **`18.744 ms`** at **`2,268 KB`** peak RSS (~`13.5 ms` marginal CPU work above process startup = **`6.57M lines/sec`**). In contrast, invoking `asciidoctor` four times costs `~568.6 ms` and `~26.6 MB` child RSS. Future Git pre-commit hooks should therefore run pure-Rust structural hygiene unconditionally (`< 20 ms`), while only invoking external compilers (`asciidoctor` / `gcc`) selectively on modified `.adoc` / `.h` targets!
+====
+
+== Stratum 4: Modular Refactor Comparison and Unmeasured Strata
+
+Splitting the initial `1,232`-line monolith into `lib.rs` + `core.rs` + `auditors/` (`9` `.rs` files, `2,208` Rust lines) while adding full `100`-col `.tablet` geometry auditing and `data/` `1:1` pairing cost only **`+28,608` bytes (`+5.8%`)** in release LTO binary size:
+
+[cols="3,2,2,3",options="header"]
+|===
+| Metric | Initial Monolith (`1` `.rs`) | Modular + `.tablet` (`9` `.rs`) | Engineering Delta & Takeaway
+
+| Source Weight (Rust + `Cargo.toml`)
+| `1,232` L + `119` L = `1,351` L
+| `2,208` L + `124` L = `2,332` L
+| Modular per-format unit tests expanded `4 -> 27` tests (`0.01s` run).
+
+| Release LTO Binary (`omnicheck`)
+| `489,352` B (`478 KiB`)
+| `517,960` B (`506 KiB`)
+| Only `+28.6 KiB`; `.text = 413,179 B`, `.data = 11,496 B`, `.bss = 3,338 B`.
+
+| `omnicheck status` (Release Median)
+| `5.618 ms` (`5` checks, `2,316 KB`)
+| `8.334 ms` (`13` checks, `2,328 KB`)
+| Reads & audits all `10` crate files live in `+2.7 ms` with `+12 KB` RSS.
+
+| `omnicheck tablet` (`4` Track 0 files)
+| *(not implemented)*
+| `7.752 ms` (`5.573-8.980`, `2,332 KB`)
+| Replaces ad-hoc AWK scripts cleanly in sub-8 ms native Rust.
+
+| `omnicheck track` (`<TRACK 0>`)
+| `108.516 ms` (`3` items)
+| `156.937 ms` (`11` items, `26,360 KB`)
+| Adds `4` TOMLs + `4` `.tablet` vaults + 1:1 pairing under `160 ms`.
+
+| `100x` `.tablet` Scale (`15,200` L)
+| *(not implemented)*
+| `14.178 ms` (`13.368-16.623`, `2,360 KB`)
+| **`7,053.2 files/s`**, **`1,072,089 lines/s`** pure byte-indexed pass.
+|===
+
+=== Unmeasured Strata Awaiting Upstream Targets
+
+For strict empirical honesty (mirroring FaithNet's unmeasured field-kit log), three downstream workloads remain **unmeasured** at `v0.1.3-dev` because their upstream targets do not exist on disk yet:
+
+[cols="2,4,2",options="header"]
+|===
+| Unmeasured Stratum | Reason Not Measured Yet | Opens At Milestone
+
+| Live 6-Standard `.h` Polyglot Sweep (`gcc`/`g++`)
+| Track 0 `bedrock/` and `boot/common/` currently contain zero `.h` headers (`v0.1.3-dev` pre-code hold).
+| Track 0 Leg 0 Pass 1
+
+| `.tablet -> .toml` / `.rodata` Code Generator
+| `.tablet` geometric validation is live (`auditors/tablet.rs`); deterministic emitter follows next.
+| Track 0 Leg 0 Pass 1 / Track 7 Wave B+
+
+| Staged `git_hooks` Pre-Commit Latency
+| `validator/git_hooks/` installs once Track 0 source cogs activate commit verification.
+| Track 7 Hook Activation
+|===
+
+=== Coordinate Evolution Ledger
+
+Append one row at each milestone coordinate so regressions, binary bloat, or speedup wins across Track 7 remain transparent forever:
+
+[cols="2,1,1,1,2,2,2",options="header"]
+|===
+| Coordinate & Architecture State | Total Rust LOC | Ext Deps | Release Bin (`bytes`) | `status` Median | `100x` Batch Scale | `track` (`Track 0`)
+
+| `v0.1.3-dev` (`2026-11-21`, Monolith Seed)
+| `1,232`
+| `0`
+| `489,352`
+| `5.618 ms` (`2,316 KB`)
+| `18.744 ms` Rust (`6.57M L/s`)
+| `108.516 ms` (`3` items)
+
+| `v0.1.3-dev` (`2026-11-21`, Modular + `.tablet`)
+| `2,208`
+| `0`
+| `517,960`
+| `8.334 ms` (`2,328 KB`)
+| `14.178 ms` Tablet (`1.07M L/s`)
+| `156.937 ms` (`11` items)
+
+| `v0.1.3-dev` (`2026-11-21`, Rev 5 5-Block Suite, `45` tests)
+| `3,583`
+| `0`
+| `540,104`
+| `14.866 ms` (`2,256 KB`)
+| `12.206 ms` Tablet (`4` files, `2,348 KB`)
+| `--` (Track unchanged)
+
+| *Target Budget (Pure-Rust Pre-Commit Hook)*
+| `--`
+| `0`
+| `< 1.0 MiB`
+| `< 15 ms`
+| `< 50 ms`
+| `< 250 ms`
+|===
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Reproducible Live Benchmark & Weight Commands )
+================================================================================
+////
+
+== Reproducing This Benchmark Run (Zero Python)
+
+Run these commands from `/home/professorseanex/OmniCode/omnicode` to re-verify LOC distribution, release binary sizes, and `/usr/bin/time -v` peak memory without Python helpers:
+
+[source,bash]
+----
+cd /home/professorseanex/OmniCode/omnicode
+export PATH="$HOME/.cargo/bin:$PATH"
+
+MANIFEST="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml"
+MAIN_RS="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/main.rs"
+
+wc -l "$MAIN_RS" "$MANIFEST"
+cargo build --release --manifest-path "$MANIFEST"
+stat -c "release_bytes=%s" target/release/omnicheck && size target/release/omnicheck
+/usr/bin/time -v ./target/release/omnicheck status 2>&1 | grep -E "OMNICHECK|Maximum resident"
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Cross-References & Telemetry Seal )
+================================================================================
+////
+
+== Related Anchors
+
+* *Operator Usage & Error Fixes:* link:../usage/OMNICHECK_OPERATOR_GUIDE.adoc[OMNICHECK_OPERATOR_GUIDE.adoc]
+* *Architecture, `{ weight }` & Future Extraction Map:* link:../development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc[TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc] | link:../development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc]
+* *Audited Source & Manifest:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/main.rs[src/main.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/Cargo.toml[Cargo.toml]
+* *Sibling Benchmark Precedents:* link:../../../../FaithNet/docs/04_PLAYTESTING_BENCHMARKS_AND_GAPS.adoc[FaithNet Verification & Benchmarks] | link:../../../../Tenebris-and-Lux/docs/code/test_suite.adoc[Tenebris-and-Lux test_suite.adoc]
+
+*License:* Dual-licensed under *MIT OR Apache-2.0*.
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: OMNICHECK_BASELINE_BENCHMARKS_SEALED (+1:PROCEED)
+================================================================================
+////

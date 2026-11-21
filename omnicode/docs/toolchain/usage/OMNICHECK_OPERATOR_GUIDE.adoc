@@ -1,0 +1,398 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Track 7 Application Guide: Operating `omnicheck` Day to Day )
+================================================================================
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          omnicode/docs/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc
+@id            omnicode.docs.toolchain.usage.omnicheck_operator_guide
+@layer         Track 7 Toolchain Documentation - Application Side
+@archetype     documentation | operator_guide_and_cookbook
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-21
+@updated       2026-11-21
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        Track 7 Zero-Dependency Structural Validator (`omnicheck`)
+@role          Plain-English CLI Reference, T4 Verdicts & Error Recovery Cookbook
+@audience      Everyday Builders, Non-Programmers, Track Authors, Small Models
+@invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
+               2. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
+               3. Every CLI flag, verdict token, and error message matches main.rs.
+               4. Serves Just Starting and Growing readers with zero gatekeeping.
+================================================================================
+////
+
+= `omnicheck` Operator Guide: Using the Track 7 Building Inspector
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-21
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: highlight.js
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+
+[.lead]
+Practical field manual for running `omnicheck` across OmniCode docs, manifests, Rust crates, and Track hardware headers -- written so everyday builders, teachers, and small local models (`0.5B-7B`) never stall on cryptic toolchains.
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( Plain-English Purpose, Audience Levels & Three-Step Quickstart )
+================================================================================
+////
+
+== What `omnicheck` Does for You
+
+Think of `omnicheck` like a municipal **building inspector** walking a job site before concrete gets poured. Before a doc compiles into a Book or a C header compiles into kernel code, `omnicheck` checks five plain-English things:
+
+1. **Readable Anywhere (7-Bit ASCII):** No hidden smart quotes, fancy dashes, or non-ASCII glyphs that break serial consoles, plain editors, or small offline models.
+2. **Consistent 5-Block Structure:** Every file carries ordered `Block 1` through `Block 5` sections so any reader knows where identity, setup, main logic, tests, and closing contracts live.
+3. **Clean Line Geometry (`[80, 100]` Rulers):** Structural `====` banners stay at or under `80` columns, while code and `.toml` lines stay at or under `100` columns so split panes stay readable.
+4. **Live Links and Clean Compilers:** AsciiDoc docs compile cleanly with `asciidoctor` and contain zero broken file links; `.h` headers pass strict `gcc` (`C99..C23`) and `g++` (`C++20/C++23`) syntax checks.
+5. **Honest Zero-Bloat Contracts:** Manifests (`track.toml`, `Cargo.toml`) declare real audit/closing tables, forbid `python_allowed = true`, and block unapproved third-party crates.
+
+toc::[]
+
+[NOTE]
+====
+**Who This Guide Serves (`CWS-STD-003` Understanding Levels):**
+
+* **Just Starting:** Copy-paste commands in <<quickstart>> and match errors in <<cookbook>>.
+* **Growing:** Understand `T4` verdicts, Cargo workspace isolation, and why running from `omnicode/` keeps builds colon-free.
+* **Looking Under the Hood?** Step into link:../development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc[Toolchain Architecture and Seed Design], link:../development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[Auditor Suite Reference], or inspect real timings in link:../benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc[Omnicheck Baseline Benchmarks].
+====
+
+[[quickstart]]
+== Three-Step Quickstart
+
+All clean-room Cargo commands run from `/home/professorseanex/OmniCode/omnicode` so Cargo automatically picks up link:../../../.cargo/config.toml[.cargo/config.toml] and routes compiled files into colon-free `omnicode/target/`:
+
+[source,bash]
+----
+cd /home/professorseanex/OmniCode/omnicode
+export PATH="$HOME/.cargo/bin:$PATH"
+
+# 1. Build the fast release validator binary once (~5s cold, ~30ms debug inc)
+cargo build --release \
+  --manifest-path "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml" # <1>
+
+# 2. Ask the inspector to verify itself and print its 60-column status card
+./target/release/omnicheck status                                                                       # <2>
+
+# 3. Inspect a whole Track folder (track.toml + Cargo.toml + TRACK.adoc + .h)
+./target/release/omnicheck track "<TRACK 0> : {Silicon, Boot & Hardware Probes}"                        # <3>
+----
+<1> Building with `--release` strips debug symbols and produces a compact ~478 KiB binary that checks 100 files in milliseconds. Debug builds (`target/debug/omnicheck`) work identically for local iteration.
+<2> Runs all four internal self-audit checks (`run_self_audit`) and renders the uniform 60-column ASCII status card.
+<3> Audits Track 0's `track.toml`, `Cargo.toml`, `TRACK.adoc`, and any C/C++ headers under `bedrock/` and `boot/common/`.
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( Building, CLI Reference, T4 Verdicts, Cookbook & Daily Loops )
+================================================================================
+////
+
+== Standard Cargo Aliases for Contributors
+
+Because link:../../../.cargo/config.toml[.cargo/config.toml] defines shared aliases inside `omnicode/`, anyone working on Rust crates inside clean-room Tracks can run short, consistent commands instead of memorizing compiler flags:
+
+[cols="2,3,4",options="header"]
+|===
+| Command (from `omnicode/`) | Expands To | When to Run It
+
+| `cargo build --manifest-path ...`
+| Standard debug build into `omnicode/target/debug/`
+| Daily compile-edit cycles during active development.
+
+| `cargo build --release --manifest-path ...`
+| Optimized LTO binary into `omnicode/target/release/`
+| Fast everyday validation, benchmarking, or future Git hooks.
+
+| `cargo lint --manifest-path ...`
+| `cargo clippy --all-targets -- -D warnings`
+| Before opening a review gate; treats every compiler/Clippy lint as a blocker.
+
+| `cargo docs --manifest-path ...`
+| `cargo doc --no-deps --document-private-items`
+| Generates offline HTML API manuals (`target/doc/omnicheck/index.html`). Prefix `RUSTDOCFLAGS="-D warnings"` to catch broken doc links.
+
+| `cargo test --manifest-path ...`
+| Runs all four-section micro unit tests inside the crate
+| Right after any edit; passes cleanly in milliseconds with zero temp dirs.
+|===
+
+[IMPORTANT]
+====
+**Why `cd /home/professorseanex/OmniCode/omnicode` Matters:** Clean-room Track folders intentionally use readable names with colons, such as `<TRACK 0> : {Silicon, Boot & Hardware Probes}`. On Unix, `$LD_LIBRARY_PATH` uses `:` as a path separator, so building tests *inside* a colon-named directory causes Cargo test runners to exit `101`. Running from `omnicode/` picks up `.cargo/config.toml` (`target-dir = "target"`), keeping every build output path completely colon-free.
+====
+
+== Complete CLI Command Reference
+
+`omnicheck` keeps its command surface small and predictable. Every subcommand inspects its targets cleanly without mutating repository files on disk:
+
+[cols="3,4,2",options="header"]
+|===
+| Subcommand | What It Inspects | Typical Speed (`release`)
+
+| `omnicheck status`
+| Runs all 4 internal pre-flight checks (self-auditing `Cargo.toml` + `9` `.rs` files) + prints the 60-col card.
+| `~8.3 ms`
+
+| `omnicheck self-audit`
+| Same 4-section pre-flight check against embedded fixtures and `omnicheck`'s own modular crate, without the box card.
+| `~5-8 ms`
+
+| `omnicheck doc <file.adoc...>`
+| Checks ASCII, 5-Block `////` headers, `[80, 100]` comment-wall limits, balanced `////` and `----`, hidden scaffold headings, local `link:` targets on disk, and `asciidoctor --failure-level=WARN`.
+| `~110-140 ms` per `.adoc` (Ruby `asciidoctor`)
+
+| `omnicheck toml <file.toml...>`
+| Checks ASCII, 5-Block `#` headers, `[80, 100]` limits, balanced `[table]`/`[[array]]` headers, forbidden `[dependencies]`/`[dev-dependencies]`, `python_allowed = false`, and structured Block 4/5 tables.
+| `~5.2 ms` (`4` TOMLs)
+
+| `omnicheck tablet <file.tablet.>`
+| Checks ASCII, W^X passivity (`no #!`, `wx_safe`), exact `100`-col visual collider, pillars at cols `1`, `77`, `100`, Inner Room symmetry `[3, 75]`, monotonic Block 1..5 spine, and sibling `.toml` pairing.
+| `~7.8 ms` (`4` tablets)
+
+| `omnicheck rust <file.rs...>`
+| Checks ASCII, 5-Block `//` headers, `[80, 100]` code line ceiling, and presence of API docstrings (`//!` or `///`).
+| `~5.2 ms` (`1,232` lines)
+
+| `omnicheck track <track_dir>`
+| Runs full Track gate: `track.toml`, `Cargo.toml`, `TRACK.adoc`, `data/` 1:1 `.toml`/`.tablet` pairing + audits, plus `gcc` (`c99..c23`) and `g++` (`c++20..c23`) sweeps on any `.h` files under `bedrock/` and `boot/common/`.
+| `~156.9 ms` (`Track 0`, `11` items)
+
+| `omnicheck --help` / `-h` / `help`
+| Prints usage banner and exits cleanly (`0`). Invalid flags or missing arguments print usage and exit `2`.
+| `< 5 ms`
+|===
+
+=== Anatomy of `omnicheck status` Output
+
+Running `./target/release/omnicheck status` emits three uniform parts designed for both human eyes and automated parsers:
+
+[source,text]
+----
++------------------------------------------------------------+
+| OMNICODE TRACK 7 OMNICHECK VALIDATOR CARD                  | # <1>
++------------------------------------------------------------+
+| Module:   omnicode.track7.validator.omnicheck              |
+| Rulers:   7-bit ASCII | 5-Block | [80, 100] cols           |
+| Gates:    adoc | toml | tablet | rust | C99..23/C++20..23  | # <2>
+| Audit:    13 checked / 0 err                               |
+| Verdict:  READY (+1:PROCEED)                               |
++------------------------------------------------------------+
+[INFO] omnicheck passed all 4 ontological pre-flight sections  # <3>
+OMNICHECK [status] checked=13 errors=0 VERDICT: +1:PROCEED     # <4>
+----
+<1> Fixed 60-column inner-width status card matching Cornerstone (`log_execute_dump_card`) and FaithNet (`ExecuteSerialDumpCard`) diagnostics so Cockpit HUDs and serial TTYs display identically.
+<2> Summarizes the active structural rulers and polyglot compiler gates built into the binary.
+<3> Diagnostic note prefixes: `[INFO]` (status note), `[WARN]` (advisory notice that does not fail the run, e.g., missing optional `asciidoctor`), and `[ERR ]` (blocking defect with `<file>:<line>` location).
+<4> Deterministic final machine-readable footer reporting item count checked, blocking error count, and canonical `T4` verdict token.
+
+== Understanding `T4` Verdicts and Exit Codes
+
+OmniCode tools never reduce complex readiness into vague booleans alone. Every `omnicheck` invocation concludes with one of four canonical **Quad-State (`T4`) Verdicts** mapped directly onto shell exit codes:
+
+[cols="2,1,5",options="header"]
+|===
+| `T4` Verdict Token | Exit Code | Meaning and Operator Next Action
+
+| `+1:PROCEED`
+| `0`
+| Every check passed with zero blocking errors. Safe to move forward or clear a milestone gate.
+
+| `0:AWAIT`
+| `1`
+| Intentionally parked awaiting prerequisites or operator review before continuing.
+
+| `-1:ROLLBACK`
+| `1`
+| One or more blocking `[ERR ]` defects found. Inspect reported file/line locations, fix them, and re-run.
+
+| `NULL:HALT`
+| `1`
+| Reserved hard safety/boundary tripwire verdict for unrecoverable fault conditions.
+
+| *(Usage / Arg Error)*
+| `2`
+| Missing subcommand or invalid argument count; `omnicheck` printed usage help without mutating anything.
+|===
+
+[[cookbook]]
+== Diagnostic and Error Recovery Cookbook
+
+Every `[ERR ]` or `[WARN]` line emitted by `omnicheck` points straight to the invariant it protects. Use the table below to fix any reported issue in seconds:
+
+[cols="3,3,4",options="header"]
+|===
+| Reported Message Pattern | Why It Fired | Exact Plain-English Fix
+
+| `Non-ASCII byte 0x.. violates 7-bit plain-ASCII floor`
+| A file contains bytes above `127` (em-dash, curly quotes, Unicode arrow, section symbol, box glyphs).
+| Jump to the printed line number and replace with ASCII (`--`, `"`, `->`, `us`, `<=`, `+---+`).
+
+| `Missing mandatory 5-Block banner 'BLOCK N:'`
+| One of the five structural markers (`Block 1` .. `Block 5`) is absent or mislabeled.
+| Add all five structural comment walls (`////`, `#`, or `//`) in monotonic order `1` -> `5`.
+
+| `Out-of-order structural banner 'BLOCK N:'`
+| A later block marker appears before an earlier one in the file (or in early prose).
+| Reorder structural comment walls strictly `Block 1` -> `Block 2` -> `Block 3` -> `Block 4` -> `Block 5`.
+
+| `Structural divider banner <N> cols exceeds 80 cols`
+| A `====` divider line (`16+` consecutive `=`) inside comments runs past `80` characters.
+| Trim `=` characters so the full line (`# ====...` or `// ====...` or `====...`) is `<= 80` columns.
+
+| `Line length <N> cols exceeds 100 cols`
+| A `.toml`, `.rs`, or `////...////` comment block line exceeds `100` columns.
+| Wrap the long comment, string (Rust `\` continuation), or array across two clean lines.
+
+| `Exposed Block scaffold heading '...' (must be implicit)`
+| A visible AsciiDoc heading (`== Block 2` or `== PROJECT ...`) leaked outside `////` comments.
+| Rename the visible heading to speak directly to the subject (`== Purpose`), leaving `BLOCK N:` inside `////` comments.
+
+| `Unclosed AsciiDoc comment delimiter '////'` or `'----'`
+| An opening `////` or `----` fence lacks its matching closing fence.
+| Add the missing closing `////` or `----` delimiter; verify listings inside code samples do not conflict.
+
+| `Broken AsciiDoc link target '<path>' -> <resolved>`
+| An AsciiDoc `link:` macro outside `----` code fences points to a nonexistent path on disk.
+| Fix the relative path (remember `%20`, `%3C`, `%3E`, `%7B`, `%7D` encoding for Track folders) or wrap synthetic examples inside `----`.
+
+| `Tablet visual collider fractured: len <N> != 100 cols`
+| A line inside a `.tablet` geometric vault is shorter or longer than `100` columns.
+| Pad or wrap the row inside cols `1..100` so the right wall (`+` or `{vbar}`) stays aligned vertically.
+
+| `Central solid pillar fractured at col 77` or `Inner Room right wall misaligned at col 75`
+| Column `77` (Inner Court / Gutter divider) or column `75` (Inner Room wall) shifted off its lane.
+| Restore `+` or `{vbar}` at column `77` across middle lines and align Inner Room walls cleanly on `[3, 75]`.
+
+| `Block 1 missing W^X passivity marker` or `unreferenced inside .tablet`
+| A `.tablet` lacks `wx_safe`/`pure_data` in Block 1 or fails to name its companion `<stem>.toml` file.
+| Keep `.tablet` purely passive (`no #!` shebang, declare `passivity: wx_safe`) and record `toml_pair`.
+
+| `Data contract '<stem>.toml' missing companion '<stem>.tablet'`
+| Inside `track <dir>`, `data/` contains an orphaned `.toml` or `.tablet` without its 1:1 pair.
+| Create or restore the matching `.tablet` / `.toml` pair under `data/` so schemas stay synced.
+
+| `Malformed TOML table header '...'`
+| A `[section]` or `[[array]]` line is missing closing `]` / `]]` or is too short.
+| Close `[table]` with `]` or `[[table]]` with `]]` on the same line.
+
+| `Forbidden dependency entry inside [dependencies]`
+| A dependency was placed inside `[dependencies]` or `[dev-dependencies]` of a zero-dep crate.
+| Keep Track 0 and Track 7 `omnicheck` strictly free of third-party crates; use standard library only.
+
+| `track.toml missing structured [audit.*]` / `[closing.*]`
+| Block 4/5 in `track.toml` was left as comments instead of machine-readable TOML tables.
+| Add real `[audit.<name>]` and `[closing.<name>]` tables under Block 4 and Block 5.
+
+| `Cargo.toml missing structured [package.metadata.audit]` / `.closing`
+| Block 4/5 in `Cargo.toml` lacks `[package.metadata.audit]` or `[package.metadata.closing]`.
+| Add real `[package.metadata.audit]` and `[package.metadata.closing]` tables so Cargo and `omnicheck` both parse them cleanly.
+
+| `track.toml must keep python_allowed = false`
+| `python_allowed` is missing or not `false` in `[track]`.
+| Explicitly declare `python_allowed = false` under `[track]`.
+
+| `[WARN] Rust source contains no doc comments`
+| A `.rs` file has neither `//!` crate docs nor `///` item doc comments.
+| Add clear `//!` module and `///` symbol docstrings explaining purpose to learners and engineers.
+
+| `asciidoctor --failure-level=WARN failed`
+| Asciidoctor itself reported a heading-level jump, missing include, or malformed table/callout.
+| Read the printed stderr line and fix the AsciiDoc markup until `asciidoctor` emits zero warnings.
+
+| `gcc/g++ -std=... polyglot check failed`
+| A Track `.h` header uses non-portable C++ keywords, GNU extensions, or constructs rejected by `C99..C23` or `C++20..23`.
+| Add `extern "C"` guards, standard fixed-width headers, and portable syntax so all 6 standards pass under `-Wall -Wextra -Wpedantic -Werror`.
+|===
+
+=== Troubleshooting Questions and Answers
+
+[qanda]
+Why did `cargo test` fail with `$LD_LIBRARY_PATH` contains separator `:`?::
+You ran `cargo test` from outside `omnicode/` (such as repo root) without picking up link:../../../.cargo/config.toml[.cargo/config.toml], or an old `target/` folder still lived inside `<TRACK N> : {...}/`. Remove any local `target/` folder inside the colon-named track directory, `cd /home/professorseanex/OmniCode/omnicode`, and re-run `cargo test --manifest-path ...`.
+
+Why did `omnicheck doc` flag a link I only mentioned as an example in text?::
+Because `verify_adoc_links_on_line` treats every `link:...` outside `----` code fences as a real relative link that must exist on disk. Move synthetic documentation examples inside a `[source,asciidoc]` `----` block, or point real `link:` macros at existing files.
+
+What if `asciidoctor` is missing on a minimal rescue machine?::
+`omnicheck doc` degrades gracefully: pure-Rust checks (`ASCII`, `5-Block`, `80/100` rulers, balanced fences, local file links) still run and enforce contracts while emitting an advisory `[WARN] asciidoctor unavailable in PATH`.
+
+.Daily Pre-Save Loop for Humans and Local Models (`0.5B-7B`)
+****
+Instead of guessing whether a documentation or manifest edit is clean:
+
+1. Run `./target/release/omnicheck doc <edited_file.adoc>` right after editing any AsciiDoc file.
+2. Run `./target/release/omnicheck toml <edited_file.toml>` and `./target/release/omnicheck tablet <edited_file.tablet>` after editing data files.
+3. Run `./target/release/omnicheck status && ./target/release/omnicheck track "<TRACK 0> : {Silicon, Boot & Hardware Probes}"` before proposing any handoff or commit.
+****
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Self-Contained Operator Verification Checklist )
+================================================================================
+////
+
+== Operator Verification Checklist
+
+Run the full clean-room verification sweep from `/home/professorseanex/OmniCode/omnicode` to confirm your local build matches every rule documented above:
+
+[source,bash]
+----
+cd /home/professorseanex/OmniCode/omnicode
+export PATH="$HOME/.cargo/bin:$PATH"
+
+OMNICHECK=./target/release/omnicheck
+T0="<TRACK 0> : {Silicon, Boot & Hardware Probes}"
+T7="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck"
+
+"$OMNICHECK" status
+"$OMNICHECK" rust "$T7"/src/*.rs "$T7"/src/auditors/*.rs
+"$OMNICHECK" toml ".cargo/config.toml" "$T7/Cargo.toml" "$T0/track.toml" "$T0/Cargo.toml" "$T0"/data/*/*.toml
+"$OMNICHECK" tablet "$T0"/data/*/*.tablet
+"$OMNICHECK" doc \
+  "README.adoc" \
+  "docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc" \
+  "docs/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc" \
+  "docs/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc" \
+  "docs/toolchain/development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc" \
+  "docs/toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc" \
+  "docs/toolchain/benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc" \
+  "docs/language/formatting/FORMATTING_OVERVIEW_AND_STABILITY.adoc" \
+  "docs/language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc" \
+  "docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc" \
+  "$T0/TRACK.adoc"
+"$OMNICHECK" track "$T0"
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Cross-References, Dual License & Publication Seal )
+================================================================================
+////
+
+== Related Toolchain and Track References
+
+* *Next (Development Side):* link:../development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc[Toolchain Architecture and Seed Design] | link:../development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[Auditor Suite Reference]
+* *Baseline Telemetry & `{ weight }` Ledger:* link:../benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc[Omnicheck Baseline Benchmarks]
+* *Clean-Room Source & Config:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/lib.rs[omnicheck/src/lib.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/tablet.rs[auditors/tablet.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/main.rs[omnicheck/src/main.rs] | link:../../../.cargo/config.toml[omnicode/.cargo/config.toml]
+* *Ecosystem Architecture & Track 0:* link:../../architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc] | link:../../plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[TRACK_0_SILICON_SKELETON_PLAN.adoc] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/TRACK.adoc[Track 0 TRACK.adoc]
+
+*License:* Dual-licensed under *MIT OR Apache-2.0*.
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: OMNICHECK_OPERATOR_GUIDE_ESTABLISHED (+1:PROCEED)
+================================================================================
+////

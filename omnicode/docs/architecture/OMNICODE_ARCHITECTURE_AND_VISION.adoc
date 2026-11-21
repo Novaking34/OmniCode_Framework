@@ -1,0 +1,314 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Identity, Vision Scope, Living Staging Architecture & Baseline Invariants )
+================================================================================
+@project       OmniCode Framework
+@file          omnicode/docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc
+@id            omnicode.docs.architecture.vision_and_baseline
+@layer         Official Architecture Vision & Master Baseline
+@archetype     official_vision_and_baseline_plan
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-19
+@updated       2026-11-20
+@author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        OmniCode Core (Track 0..7) + FaithNet (FNP/1) + Cornerstone/T&L
+@role          Official Vision, Architectural Baseline & Clean Staging Guide
+@maturity      Official Vision & Baseline Blueprint | Staging Tree at omnicode/
+@chassis       multi-machine | Rust 2024 + Go 1.26 (0 deps) + ISO C23/C11
+@seams         in: ../../README.md, ../../README.adoc, ../../.agents/,
+                   ../../../manifest.omni, ../../../manifest.tape,
+                   ../../../FaithNet/, ../../../Tenebris-and-Lux/
+@invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, implicit prose,
+                  <=80 col comment walls, 100% pure 7-bit ASCII).
+               2. Compass Over Checklist: implementation paths adapt as we
+                  build and learn, while the architectural baseline holds firm.
+               3. The OS Is the Model: AI lives inside native OS processes,
+                  memory bounds, and transactions rather than external wrappers.
+               4. Clean Sovereignty: FaithNet owns FNP/1; Tenebris-and-Lux owns
+                  its TRPG game cartridge; OmniCode owns shared OS, engine ABI,
+                  and toolchain ground.
+               5. Strangler Fig Staging: the ideal tree grows cleanly inside
+                  omnicode/ without breaking existing working suites before
+                  folding over root as a clean-room v1.0.0 baseline.
+================================================================================
+////
+
+= OmniCode Framework: Official Architecture Vision and Baseline
+CreativeWorkzStudio LLC / Seanje Lenox-Wise (ProfessorSeanEX)
+v0.1.3-dev, 2026-11-20
+:doctype: article
+:toc: left
+:toc-title: Contents
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: highlight.js
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+:core_cargo_dep: rustyline
+:ram_floor: 3,072 MiB
+:vram_display_floor: 350 MiB
+
+[.lead]
+Where we are taking the Big House, why every piece fits together across hardware, language, networking, games, and grounded AI, and what holds steady as active implementation plans evolve.
+
+*"You learn more when having fun." -- Compatibility with the modern world, without dependency on it.*
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( Vision Statement, Compass vs. Checklist Framing & Core Operating Principles )
+================================================================================
+////
+
+== Purpose and Architectural Baseline
+
+CreativeWorkzStudio LLC is an independent, sovereign publishing house building games (*Tenebris and Lux*), stories, art, and practical community software -- not a commercial SaaS vendor chasing cloud lock-in or monthly subscriptions. When commercial clouds go down, or tools get yanked behind paywalls, or black-box AI models guess blindly and drift across sessions, regular builders and families get left stranded.
+
+The way to fix that is not patching more wrappers onto fragile software. The move is to own the whole floor cleanly -- *MillenniumOS / OmniCode*, *FaithNet*, and *Cornerstone* -- written clearly enough that both systems engineers and everyday people picking up a keyboard can follow how hardware, software, networking, games, and AI work together.
+
+[NOTE]
+====
+*Compass Over Checklist:* This document is the settled architectural vision and baseline compass, not a frozen task checklist. Individual folder refinements, schedules, and implementation tactics adapt whenever real hardware testing teaches a cleaner path, while the invariants and contracts below keep every cog honest. For the active Track 0 silicon entry plan, see link:../plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[TRACK_0_SILICON_SKELETON_PLAN.adoc].
+====
+
+.Dual-Audience Literacy Contract Across Tracks
+****
+*For Everyday Builders and Non-Programmers:* Architecture is explained through physical spaces, pronouncing registers like human pronouns, bounded boxes `[ ]`, directional pipes `-->`, and boot floors stacked from silicon up -- turning computing literacy into something intuitive and joyful.
+
+*For Systems Engineers and Grounded AI Partners:* Every Track declares strict downward dependencies in its `.toml` manifest, enforces zero-heap `ALLOC_ZERO_HEAP` boundaries where metal demands it, separates `[STANDARD OS BEDROCK]` from `[OMNICODE ENHANCEMENT]`, and verifies claims through empirical test suites.
+****
+
+== Core Principles Behind the Design
+
+=== The OS Is the Model (Rooted Processes Over Cloud APIs)
+
+Traditional tech bolts an AI chatbot on top of an oblivious operating system and hopes huge parameter counts guess the right commands. Here, *the OS IS the Model* (see link:../../.agents/reports/cognitive_and_behavioral/cpi_si_os_model_synthesis_report.md[cpi_si_os_model_synthesis_report.md]): intelligence shares the exact same clock, memory bounds, transactional debuggers, and storage vaults as the operating system itself.
+
+When an AI substrate runs through real rooted OS processes in Rust (`probes`, `exoskeleton`, `symbol_index`, `DAR` rollbacks, `5-Block` validation) instead of blind HTTP API loops:
+
+Bloated Glue Disappears:: The model calls deterministic microsecond OS tools instead of inventing throwaway glue scripts or burning context re-reading raw dumps.
+Small Local Models Gain Real Leverage:: Disconnected chat windows need huge parameter counts largely to guess missing project rules and machine limits. Grounded in deterministic OS truth and link:../../.agents/host/host_pc_hardware_profile.md[host_pc_hardware_profile.md], compact open models (`0.5B` to `7B` running offline within `{vram_display_floor}` display and `{ram_floor}` RAM safety floors) become genuinely capable right now while clearing the runway for native *CPI-SI*.
+Offline Sovereignty Becomes Normal Life:: Zero mandatory cloud roundtrips, zero subscription paywalls, and persistent context across sessions.
+
+=== Boot Chronology With Organic Earned Layers
+
+Our original `<TRACK 0>` through `<TRACK 5>` folder layout was an early snapshot that taught a practical lesson: arbitrary track numbering and cookie-cutter `L0_`..`L4_` folder prefixes end up distorting how a real PC boots.
+
+Reorganizing into *eight Tracks (`Track 0 .. Track 7`)* follows the natural baton passed from cold silicon up to real software:
+
+1. *First Goal (`Boot -> Login -> Desktop Home`):* Power on bare metal or Host-in-Waiting (`Track 0`) -> initialize the kernel, language, memory, and networking (`Tracks 1..4`) -> cross the *Initial Login Screen* (`CPI-SI` individualization handshake anchored in link:../../.agents/identity/profiles/operator/operator_database.json[operator_database.json]) -> land cleanly on *Desktop Home (`Track 5`)*.
+2. *Second Goal (`Open Application`):* Launch sandboxed workloads from Desktop Home (`Track 5 -> Track 6`) -- starting with the *Cornerstone Engine* and *Tenebris and Lux*.
+3. *Organic Earned Layers:* Inside each Track, folders earn plain-English modular names (`data`, `bedrock`, `hal`, `primitives`, `compiler`, `runtime`, `cognitive`, `immune`), with strict downward dependency order enforced in each Track's `.toml` contract rather than flattened files or rigid numerical prefixes.
+
+=== Plain-English Readability Without Compromising Engineering
+
+Mapping OS mechanics to everyday speech -- hardware registers aligned to human pronouns (`02_pronouns/`), locked records `[ ]`, directional pipes `-->`, quad-state scales `+1 / 0 / -1 / NULL`, and tape decks `HEAD -> BODY -> AUDIT -> REEL` -- hands computing literacy back to learners while acting as a blunt engineering filter: if a Track seam cannot be stated clearly in plain words, the boundary still needs sharpening.
+
+=== Clean Sovereignty Between OS Organs and Standalone Products
+
+* *link:../../../FaithNet/README.md[FaithNet/]:* Remains its own standalone 0-dependency Go repo so experimental walkie-talkie/AFSK routers, serial SLIP links, `FaithNet-HomeRoom` beacons, and `The Well` iterate fast without jeopardizing OS stability. General OS networking lives in `Track 4`; `FaithNet` sovereignty stays in `FaithNet/`.
+* *link:../../../Tenebris-and-Lux/README.md[Tenebris-and-Lux/]:* Remains its own standalone TRPG product (Sacyra lore, combat, relics, assets, campaign), while the reusable zero-heap *Cornerstone Engine* powers presentation and cartridge execution across MillenniumOS.
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( Boot-to-App Baton Diagram, Clean-Room Tree, 5 Pillars & Cutover Strategy )
+================================================================================
+////
+
+== The 8-Track Boot-to-App Ladder and Baton Pipeline
+
+[source,text]
+----
++-----------------------------------------------------------------------------+
+| CONSTITUTION & LIVING SPEC: manifest.omni | manifest.tape | SYNTAX/KEYWORD  |
++-----------------------------------------------------------------------------+
+                                      |
+                                      v  (Constitutional Ground)
++-----------------------------------------------------------------------------+
+| TRACK 0: Silicon, Boot, HAL & HW Probes (data -> bedrock -> hal -> boot)    | <1>
++-----------------------------------------------------------------------------+
+                                      |
+                                      v  Baton 1: RegBank, Probes & BootInfo
++-----------------------------------------------------------------------------+
+| TRACK 1: Core Runtime, VM, Cognitive Kernel & DAR (+1 / 0 / -1 / NULL)      |
+|   <===> Baton 2A: Native Lexicon & Boot Tapes <===> [TRACK 2: Language]     |
++-----------------------------------------------------------------------------+
+                                      |
+                                      v  Baton 2B: Armed VM, T4 & DAR
++-----------------------------------------------------------------------------+
+| TRACK 3: Storage, VFS & Grounded Memory (Scripture, ROMs, Scrolls, Weights) |
++-----------------------------------------------------------------------------+
+                                      |
+                                      v  Baton 3A: Mounted Vaults & Config ROMs
++-----------------------------------------------------------------------------+
+| TRACK 4: Networking & Sovereign Comms (Wire, Firewall, DNS, IPC, Bridges)   | <2>
+|   <===[ Frozen 512B 0xFA17 / IPC Seam ]===> FaithNet/ (Standalone FNP/1)    |
++-----------------------------------------------------------------------------+
+                                      |
+                                      v  Baton 3B: Peer Context & Airlock Guard
++-----------------------------------------------------------------------------+
+| TRACK 5 [GOAL #1]: Login, Session, Display & Desktop Home (CPI-SI -> HUD)   | <3>
++-----------------------------------------------------------------------------+
+                                      |
+                                      v  Baton 4: Bounded Session & VRAM Floor
++-----------------------------------------------------------------------------+
+| TRACK 6 [GOAL #2]: Engines, Studios & Apps (Cornerstone Cartridge ABI)      | <4>
+|   <===[ Frozen cornerstone_cartridge_v1 C ABI ]===> Tenebris-and-Lux/       |
++-----------------------------------------------------------------------------+
+
+CROSS-CUTTING RAIL: <5>
+  [TRACK 7: Validator, Git Hooks, Guide/PDF Publishing, Infra & Archives]
+  Audits and publishes Track 0..6 without inflating kernel/runtime binaries.
+
+FAILURE RECOVERY LADDER: <6>
+  Track 6 (-1 ROLLBACK) -> Track 5 (Safe Mode) -> Track 4 (0:AWAIT / Island)
+  -> Track 3 (Safe ROMs) -> Track 1/0 (State 0 Safe Beacon / Serial COM1)
+----
+<1> Track 0 begins with fixed-scope silicon contracts (`Min <-> Ideal <-> Max` elasticity and signed `-13..0..+13` pronoun/CSR registers) documented in link:../plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[TRACK_0_SILICON_SKELETON_PLAN.adoc].
+<2> Mounts cleanly *before* user Login so peer verification, sovereign firewall walls, and offline `FaithNet` bridging exist when the session opens.
+<3> Delivers Goal #1 (`Boot -> Login -> Desktop Home`) while honoring `{ram_floor}` RAM and `{vram_display_floor}` display floors.
+<4> Cornerstone acts as the console/backbone presentation motor (`*_fallback.h` resilience down to software raster), snapping `Tenebris-and-Lux/` in via `cornerstone_cartridge_v1`.
+<5> `Track 7` enforces Rev 5 structure, `.toml` downward-dependency rules, Git hooks, and `asciidoctor` / PDF book publishing.
+<6> Every seam degrades gracefully downward (`Max -> Ideal -> Min`) on hardware loss and climbs back up cleanly when capabilities return.
+
+== The Clean-Room `omnicode/` Staging Tree
+
+The Strangler-Fig clean tree stands on disk under `omnicode/` alongside standalone `FaithNet/` and `Tenebris-and-Lux/`. Track 0 and `omnicode/docs/` are actively unlocked in link:../../../.gitignore[.gitignore] for Wave B skeleton construction while Tracks 1..7 remain staged cleanly for graduated cutover:
+
+[source,text]
+----
+OmniCode/                                  # Existing working repo (/, FaithNet/, Tenebris-and-Lux/)
+|-- docs/                                  # Root living language refs (SYNTAX.md, KEYWORD.md)
+|-- .agents/                               # Portable Cognitive BIOS (6-mirror synced)
+|-- FaithNet/                              # Standalone FNP/1 networking repo (plugs into Track 4)
+|-- Tenebris-and-Lux/                      # Standalone TRPG cartridge repo (plugs into Track 6)
++-- omnicode/                              # CLEAN STRANGLER-FIG STAGING TREE (folds at v1.0.0)
+    |-- README.md / README.adoc            # Clean-room front door & Master Omnibus cover
+    |-- docs/                              # Pure-ASCII AsciiDoc specs & pre-plans
+    |   |-- architecture/                  # Master baseline vision (.adoc)
+    |   +-- plans/track_0/                 # Track 0 fixed-scope skeleton reasoning plan (.adoc)
+    |-- .agents/                           # Synchronized agent substrate mirror
+    |-- <TRACK 0> : {Silicon, Boot & Hardware Probes}/
+    |   |-- track.toml / Cargo.toml / TRACK.adoc
+    |   |-- data/{abi, profiles}/          # Declarative ABI & Min/Ideal/Max schemas
+    |   |-- bedrock/{registers, sentinels, capabilities, landmarks}/
+    |   |-- hal/{platform/{arch,host}, surfaces/{7 domains}, probes/{6 domains}, mmio/{serial,vga}}/
+    |   |-- boot/{common, bios, stage2, multiboot, uefi}/
+    |   |-- images/{esp, roms}/
+    |   |-- verify/{qemu, tripwires}/
+    |   +-- tests/{common, unit/{bedrock,surfaces,probes}, integrated, functional, system}/
+    |-- <TRACK 1> : {Core Runtime, VM, Cognitive Kernel & DAR}/
+    |   +-- primitives/, compiler/, runtime/, cognitive/, immune/, tests/
+    |-- <TRACK 2> : {Language, Lexicon & Standard Library}/
+    |   +-- grammar/, lexicon/01..08/, stdlib/{core,covenant}/, tapes/, examples/
+    |-- <TRACK 3> : {Storage, VFS & Grounded Memory}/
+    |   +-- bedrock/{scripture, rom_schemas}/, vfs/, episodic/, cognitive_store/, benchmarks/
+    |-- <TRACK 4> : {Networking & Sovereign Comms}/
+    |   +-- wire/, drivers/, security/{firewall,trust_airlock,certs}/, services/, bridges/
+    |-- <TRACK 5> : {Login, Session, Display & Desktop Home}/
+    |   +-- contracts/, display/, login/, shell/, desktop/
+    |-- <TRACK 6> : {Engines, Studios & Applications}/
+    |   +-- cartridge_abi/, engines/cornerstone_runtime/, studios/, sandbox/, showcase/
+    +-- <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/
+        +-- standards/, validator/, publishing/, infra/, archives/
+----
+
+== Five Architectural Pillars Holding the Baseline
+
+=== Data-Driven Design and Polyglot `.toml` Workspaces
+
+Each Track owns its own `.toml` contract (`track.toml` and `Cargo.toml`) linked under a clean workspace orchestrator. Every Track declares its ordered modular layers, dependency ceiling, test commands, and Safe-Mode `.rodata` baseline in data first. Compile-time Cargo boundaries lock `omnicode` (`Track 1`) to `{core_cargo_dep}` as its sole production dependency, while `Track 0` stays at *zero external crate dependencies* and `Track 7` tooling stays isolated so publishing dependencies never enter kernel binaries.
+
+=== The Cartridge Model (`Cornerstone` <-> `Tenebris and Lux`)
+
+*Cornerstone* provides the real-time presentation and simulation engine (`ALLOC_ZERO_HEAP`, fixed timestep clock pacer, double-buffered display surface, 7-bus audio ring, `FNV-1a` replay hashing, and `*_fallback.h` graceful degradation). As MillenniumOS matures across `Track 5` and `Track 6`, Cornerstone serves as the shared motor behind Login, Desktop Home, OmniStudio, and sandboxed applications, while *Tenebris and Lux* snaps cleanly into `Track 6/cartridge_abi/` via `cornerstone_cartridge_v1` with zero game lore leaked into OS layers.
+
+=== Zero-Downtime Standalone `FaithNet`
+
+link:../../../FaithNet/README.md[FaithNet/] evolves independently in zero-dependency Go 1.26 (`FNP/1` `0xFA17` `512B` sectors, `RFC 1055` SLIP serial, `9600 Hz` Goertzel AFSK audio, `HomeRoom` beacon, `The Well`), bound strictly behind `Track 4/bridges/faithnet_seam/` as an out-of-process supervised daemon that yields cleanly to `0:AWAIT` or `island` mode without risking the desktop or active cartridges.
+
+=== Native Rust Exoskeleton and 4-Rung Substrate Router
+
+[source,text]
+----
+Native Rust Kernel Substrate (Track 0 Probes + Track 1 Exoskeleton/DAR + Track 3 Index)
+                                         |
+                             [ 4-RUNG SUBSTRATE ROUTER ]
+     +-----------------------+-----------------------+-----------------------+
+     v                       v                       v                       v
+Rung 1: Native CPI-SI   Rung 2: Local Open      Rung 3: Thin Python     Rung 4: Opt-In Cloud
+Ternary Core            Models (GGUF / Ollama)  Plug-In Bridge          Frontier API
+(1.42MB Safe Arena)     (0.5B..7B Direct Rust)  (Py-Only Tools Only)    (Explicit Opt-In)
+----
+
+Moving hardware probes, AST skeletonization, validation, and memory indexing out of operational Python into native Rust gives `0.5B..7B` local models deterministic rails offline today with zero lock-in as Rung 1 matures.
+
+=== Single Source of Truth, AsciiDoc Compilation, and Track Books
+
+Write-SSOT contracts stay pinned cleanly across layers (`track.toml` / `data/` schemas -> code, `Track 3` unified store, `Track 1/primitives/golden_vectors/` cross-language fixtures). Pure-ASCII `.adoc` manuals (`TRACK.adoc` per Track and `docs/`) allow `Track 7` (`publishing/guide_builder/`) to compile live architecture prose and verified code spans via `asciidoctor` / `asciidoctor-pdf` into self-contained Books distinguishing `[STANDARD OS BEDROCK]` from `[OMNICODE ENHANCEMENT]`.
+
+== The Strangler Fig Staging Path to `v1.0.0`
+
+1. Keep existing root suites intact (`OmniCode` Cargo suite, `FaithNet` `-race` tests, `Tenebris-and-Lux` CTest + Rust tools).
+2. Stage clean-room cogs inside `omnicode/` track by track, starting with Track 0's skeleton (`track.toml`, `Cargo.toml`, `TRACK.adoc`, `data/`, `bedrock/`, `hal/`, `boot/`, `verify/`, `tests/`).
+3. Fold `omnicode/` cleanly onto repository root only after `Goal #1` (`Boot -> Login -> Desktop Home`), `Goal #2` (`Cornerstone` Cartridge Launch), and cross-repo golden-vector checks pass end to end -- offshoring deprecated top-level folders to `/run/media/professorseanex/Project` when sealing `v1.0.0`.
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( The Baseline Guarantee & Verification Gate )
+================================================================================
+////
+
+== Baseline Guarantee and Structural Audit
+
+As long as the invariants above hold, six outcomes remain guaranteed across changing hardware:
+
+1. No single-vendor, cloud, or model lock-in.
+2. Bounded end-to-end OS execution from silicon (`Track 0`) to desktop (`Track 5`) and applications (`Track 6`).
+3. Zero-brick resilience (`Max -> Ideal -> Min`) across communication drops, hardware degradation, or edit faults (`DAR`).
+4. Clean multi-repo decoupling (`OmniCode` + `FaithNet` + `Tenebris-and-Lux`).
+5. Causal OS literacy (`[STANDARD OS BEDROCK]` vs. `[OMNICODE ENHANCEMENT]`) built into every Track Book.
+6. A zero-bloat clean-room `v1.0.0` cutover.
+
+To verify AsciiDoc structural compliance (`<= 80`-column 5-Block comment walls, pure 7-bit ASCII, zero broken links) from repository root:
+
+[source,bash]
+----
+asciidoctor --failure-level=WARN -o /dev/null \
+  omnicode/docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc \
+  omnicode/docs/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc \
+  "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/TRACK.adoc"
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Living Horizon & Canonical References )
+================================================================================
+////
+
+== Living Horizon and Related References
+
+At `{coordinate}`, this baseline pairs directly with link:../../README.adoc[omnicode/README.adoc], link:../../README.md[omnicode/README.md], link:../plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[TRACK_0_SILICON_SKELETON_PLAN.adoc], and Track 0's foundational contract at link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/TRACK.adoc[Track 0 TRACK.adoc].
+
+* link:../../.agents/plans/active/omnicode_v1_clean_room_runway.md[Active Clean-Room Runway (`Waves A-E`)]
+* link:../../.agents/plans/active/toolchain_rust_port_phases_2_to_4.md[Toolchain Rust Port Roadmap (`Phases 2-4`)]
+* link:../../.agents/plans/completed/toolchain_rust_foundation_phases_1_to_1_5.md[Completed Toolchain Phases `1-1.5`]
+* link:../../../manifest.omni[Root `manifest.omni`] | link:../../../manifest.tape[Root `manifest.tape`]
+* link:../../.agents/language/reference/SYNTAX.md[SYNTAX.md] | link:../../.agents/language/reference/KEYWORD.md[KEYWORD.md]
+* link:../../.agents/host/host_pc_hardware_profile.md[Host PC Hardware Profile (`Inspiron-16-5640`)]
+* link:../../.agents/identity/voice_tone_and_cpi_si_paradox.md[Authorial Voice & CPI-SI Paradox]
+* link:../../.agents/skills/cpi-si-covenant/SKILL.md[CPI-SI Covenant Skill]
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: OFFICIAL_VISION_BASELINE_ADOC_ESTABLISHED (+1:PROCEED)
+================================================================================
+////

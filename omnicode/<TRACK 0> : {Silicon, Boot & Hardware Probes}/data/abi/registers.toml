@@ -1,0 +1,565 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Track 0 ABI Schema: Signed Tribble Register Bank -13..0..+13 )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/registers.toml
+# @id            omnicode.track0.data.abi.registers
+# @layer         Track 0 Layer 0 - Declarative Data & ABI Schemas
+# @archetype     data | declarative_abi_contract
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-21
+# @updated       2026-11-21
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        OmniCode Track 0 Silicon ABI (`RegBank` / `omnicode_regbank_t`)
+# @role          Authoritative 27-Slot Register Table & Multi-ISA Mapping
+# @audience      Non-Programmers, Compiler Learners, OS & VM Engineers
+# @tablet_pair   registers.tablet
+# @seams         in: ../../track.toml |
+#                out: ../../bedrock/registers/, Track 1 VM, Volume 0 Book
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
+#                2. 100% pure 7-bit printable ASCII; zero executable code (W^X).
+#                3. 27 signed tribble slots (-13..0..+13); 26 stored x 8B = 208B.
+#                4. Address syntax uses `@`; `%` stays reserved for ABOUT/RATIO.
+# ==============================================================================
+
+# Machine-readable schema identity matching Track 0's downward Layer 0 contract.
+[schema]
+id = "omnicode.track0.data.abi.registers"
+name = "signed_tribble_register_bank"
+layer = "data/abi"
+rank = 0
+version = "0.1.3-dev"
+coordinate = "13% of Cycle 0 toward 1.0.0"
+interface_rev = "Rev 5"
+tablet_pair = "registers.tablet"
+passivity = "pure_data_wx_safe"
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Dual-Audience Mental Model, RegBank Layout & Ternary Plane Taxonomy )
+# ==============================================================================
+# For Everyday Builders & Learners:
+#   Every CPU uses tiny high-speed scratchpads called registers. Instead of
+#   cryptic register names alone, OmniCode organizes 27 slots symmetrically
+#   from -13 to +13 around zero (`discard`), using familiar pronouns (`self`,
+#   `caller`, `other`, `it`) on the positive side so intent reads naturally.
+#
+# For Systems Engineers, Codegen & Book Snapshots:
+#   - [STANDARD OS BEDROCK]: Maps cleanly onto general-purpose registers and
+#     control registers across x86_64, ARM64 (aarch64), and RISC-V (riscv64),
+#     keeping host stack pointers (RSP/SP) untouched.
+#   - [OMNICODE ENHANCEMENT]: `(3^3 - 1) / 2 = 13` yields 27 balanced-ternary
+#     tribble indices (`-13..0..+13`). Slot `0` (`discard`) requires no backing
+#     RAM, leaving 26 Word64 slots packed in a 208-byte `#[repr(C)] RegBank`
+#     with zero heap allocations (`ALLOC_ZERO_HEAP`) -- fitting inside half of
+#     one 512-byte sector or FaithNet `FNP/1` frame.
+
+# --- Sub-Assembly 2.1: Core Memory Footprint & ABI Bounds ----------------------
+
+[layout]
+register_address_min = -13
+register_address_max = 13
+register_slots_total = 27
+stored_slots = 26
+zero_sink_index = 0
+word_bits = 64
+word_bytes = 8
+regbank_size_bytes = 208
+exec_plane_offset_bytes = 0
+exec_plane_size_bytes = 104
+csr_plane_offset_bytes = 104
+csr_plane_size_bytes = 104
+sector_size_bytes = 512
+fits_half_sector = true
+address_prefix = "@"
+retired_prefix = "%"
+heap_allocations_allowed = false
+rust_struct = "RegBank"
+c_struct = "omnicode_regbank_t"
+
+# --- Sub-Assembly 2.2: Symmetric Polarity Plane Taxonomy ----------------------
+
+[[planes]]
+id = "center_equilibrium"
+polarity = 0
+index_min = 0
+index_max = 0
+slot_count = 1
+storage_offset_min = -1
+storage_offset_max = -1
+role = "Zero-sink center anchor; reads 0 and discards writes without storage."
+
+[[planes]]
+id = "exec_positive"
+polarity = 1
+index_min = 1
+index_max = 13
+slot_count = 13
+storage_offset_min = 0
+storage_offset_max = 96
+role = "Execution cursor, value accumulator, pronouns, state, flow, and link."
+
+[[planes]]
+id = "csr_negative"
+polarity = -1
+index_min = -8
+index_max = -1
+slot_count = 8
+storage_offset_min = 104
+storage_offset_max = 160
+role = "Track 0 silicon CSRs anchoring memory tables, clocks, faults, and caps."
+
+[[planes]]
+id = "ext_reserved"
+polarity = -1
+index_min = -13
+index_max = -9
+slot_count = 5
+storage_offset_min = 168
+storage_offset_max = 200
+role = "Reserved extension lanes for IRQ, DMA, SIMD, GPU/VRAM, and power."
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Canonical 27-Slot Signed Tribble Register Table & Multi-ISA Bindings )
+# ==============================================================================
+# Each entry below pins one architectural register across OmniCode syntax (`@`),
+# packed 208B struct offsets, and three CPU architectures. Every record carries
+# an `aside` string ready to graduate into native `(...)` asides in `.tablet`.
+
+# --- Sub-Assembly 3.1: Center Equilibrium Sink (Index 0) ----------------------
+# Unbacked hardware zero sink: absorbs unwanted results with zero RAM cost.
+
+[[registers]]
+index = 0
+tribble = "000"
+code = "Z0"
+name = "discard"
+plane = "center_equilibrium"
+group = "zero_sink"
+role = "Reads 0, writes drop silently"
+x86_64 = "xor/drop"
+arm64 = "XZR"
+riscv64 = "x0"
+storage_offset_bytes = -1
+aside = "Neutral center equilibrium; maps natively onto ARM64 XZR and RISC-V x0."
+
+# --- Sub-Assembly 3.2: Positive Execution & Pronoun Plane (+1 .. +13) ---------
+# Stored in bytes 0..103 (`13 * 8B`). Handles navigation, primary value (`it`),
+# human pronouns (`self`, `caller`, `other`), loop cadence, and stream flow.
+
+[[registers]]
+index = 1
+tribble = "00+"
+code = "X+1"
+name = "head"
+plane = "exec_positive"
+group = "nav"
+role = "Active tape or instruction cursor"
+x86_64 = "RBX/RIP"
+arm64 = "X19"
+riscv64 = "s1"
+storage_offset_bytes = 0
+aside = "Points to what the tape head is reading right now (distinct from value it)."
+
+[[registers]]
+index = 2
+tribble = "0+-"
+code = "X+2"
+name = "home"
+plane = "exec_positive"
+group = "nav"
+role = "Current scope frame base ('here')"
+x86_64 = "RBP"
+arm64 = "X29/FP"
+riscv64 = "s0/fp"
+storage_offset_bytes = 8
+aside = "Anchors the active scope base so local offsets resolve cleanly."
+
+[[registers]]
+index = 3
+tribble = "0+0"
+code = "X+3"
+name = "spool"
+plane = "exec_positive"
+group = "nav"
+role = "Active ribbon or execution stack pointer"
+x86_64 = "R12"
+arm64 = "X20"
+riscv64 = "s2"
+storage_offset_bytes = 16
+aside = "Tracks the ribbon cursor without touching the host C/Rust call stack."
+
+[[registers]]
+index = 4
+tribble = "0++"
+code = "X+4"
+name = "it"
+plane = "exec_positive"
+group = "value"
+role = "Primary accumulator and active working value"
+x86_64 = "RAX"
+arm64 = "X0/X21"
+riscv64 = "a0/s3"
+storage_offset_bytes = 24
+aside = "Owns the accumulator slot; answers 'what value am I holding right now?'."
+
+[[registers]]
+index = 5
+tribble = "+--"
+code = "X+5"
+name = "self"
+plane = "exec_positive"
+group = "pronoun"
+role = "Active actor handle (fixed Word64 ID)"
+x86_64 = "RDI"
+arm64 = "X22"
+riscv64 = "s4"
+storage_offset_bytes = 32
+aside = "Identifies the current actor by bounded 64-bit ID with zero heap strings."
+
+[[registers]]
+index = 6
+tribble = "+-0"
+code = "X+6"
+name = "caller"
+plane = "exec_positive"
+group = "pronoun"
+role = "Invoker or parent handle (fixed Word64 ID)"
+x86_64 = "RSI"
+arm64 = "X23"
+riscv64 = "s5"
+storage_offset_bytes = 40
+aside = "Remembers who invoked this step for accountability and clean handbacks."
+
+[[registers]]
+index = 7
+tribble = "+-+"
+code = "X+7"
+name = "other"
+plane = "exec_positive"
+group = "pronoun"
+role = "Peer or target entity handle (fixed Word64 ID)"
+x86_64 = "RDX"
+arm64 = "X24"
+riscv64 = "s6"
+storage_offset_bytes = 48
+aside = "Holds the destination peer or partner object in subject-verb-object flows."
+
+[[registers]]
+index = 8
+tribble = "+0-"
+code = "X+8"
+name = "state"
+plane = "exec_positive"
+group = "state"
+role = "Live T4 quad-state latch (-1/0/+1/NULL)"
+x86_64 = "RCX"
+arm64 = "X25"
+riscv64 = "s7"
+storage_offset_bytes = 56
+aside = "Mirrors the active judgment state without converting nuance into a bool."
+
+[[registers]]
+index = 9
+tribble = "+00"
+code = "X+9"
+name = "turn"
+plane = "exec_positive"
+group = "state"
+role = "Step and beat iteration counter"
+x86_64 = "R8"
+arm64 = "X26"
+riscv64 = "s8"
+storage_offset_bytes = 64
+aside = "Counts deterministic steps inside a bounded frame or simulation turn."
+
+[[registers]]
+index = 10
+tribble = "+0+"
+code = "X+10"
+name = "bound"
+plane = "exec_positive"
+group = "state"
+role = "Active loop ceiling or capacity guardrail"
+x86_64 = "R9"
+arm64 = "X27"
+riscv64 = "s9"
+storage_offset_bytes = 72
+aside = "Stops runaway loops cold when turn approaches the hardware or data ceiling."
+
+[[registers]]
+index = 11
+tribble = "++-"
+code = "X+11"
+name = "from"
+plane = "exec_positive"
+group = "flow"
+role = "Source stream handle or origin descriptor"
+x86_64 = "R10"
+arm64 = "X28"
+riscv64 = "s10"
+storage_offset_bytes = 80
+aside = "Binds the upstream origin in directional copy and transducer pipelines."
+
+[[registers]]
+index = 12
+tribble = "++0"
+code = "X+12"
+name = "into"
+plane = "exec_positive"
+group = "flow"
+role = "Destination handle or sink descriptor"
+x86_64 = "R11"
+arm64 = "X9"
+riscv64 = "s11"
+storage_offset_bytes = 88
+aside = "Binds the receiving vessel or peripheral destination cleanly."
+
+[[registers]]
+index = 13
+tribble = "+++"
+code = "X+13"
+name = "link"
+plane = "exec_positive"
+group = "link"
+role = "Return cursor; spill-free scratch kept in R14/R15 ABI"
+x86_64 = "R13"
+arm64 = "X30/LR"
+riscv64 = "ra/x1"
+storage_offset_bytes = 96
+aside = "Holds return flow while ABI rules reserve host scratch free of stack spill."
+
+# --- Sub-Assembly 3.3: Negative Silicon CSR Plane (-1 .. -8) ------------------
+# Stored in bytes 104..167 (`8 * 8B`). Mirrors control/status hardware truth so
+# higher tracks inspect silicon safely through immutable snapshots.
+
+[[registers]]
+index = -1
+tribble = "00-"
+code = "S-1"
+name = "root"
+plane = "csr_negative"
+group = "csr"
+role = "Root page-table or Safe-Mode arena anchor"
+x86_64 = "CR3/ptr"
+arm64 = "TTBR0_EL1"
+riscv64 = "satp"
+storage_offset_bytes = 104
+aside = "Points to the root address space map at bare metal or hosted arena base."
+
+[[registers]]
+index = -2
+tribble = "0-+"
+code = "S-2"
+name = "part"
+plane = "csr_negative"
+group = "csr"
+role = "Descriptor table or active memory partition base"
+x86_64 = "GDT/ptr"
+arm64 = "VBAR/ptr"
+riscv64 = "region_base"
+storage_offset_bytes = 112
+aside = "Pins segment, vector, or bounded arena partition tables at startup."
+
+[[registers]]
+index = -3
+tribble = "0-0"
+code = "S-3"
+name = "trans"
+plane = "csr_negative"
+group = "csr"
+role = "Active codec transducer mode (bin/tryte/utf8)"
+x86_64 = "csr_slot"
+arm64 = "csr_slot"
+riscv64 = "csr_slot"
+storage_offset_bytes = 120
+aside = "Records how bytes and balanced trits translate along the active bus."
+
+[[registers]]
+index = -4
+tribble = "0--"
+code = "S-4"
+name = "truth"
+plane = "csr_negative"
+group = "csr"
+role = "Hardware condition flags and last fault syndrome"
+x86_64 = "RFLAGS/err"
+arm64 = "NZCV/ESR"
+riscv64 = "scause"
+storage_offset_bytes = 128
+aside = "Captures CPU flags or trap codes verbatim before diagnostic unwinding."
+
+[[registers]]
+index = -5
+tribble = "-++"
+code = "S-5"
+name = "guard"
+plane = "csr_negative"
+group = "csr"
+role = "Watchdog, safety fence, and protection mask"
+x86_64 = "CR0/CR4"
+arm64 = "SCTLR_EL1"
+riscv64 = "mstatus"
+storage_offset_bytes = 136
+aside = "Tracks write-protection and watchdog fences shielding host hardware."
+
+[[registers]]
+index = -6
+tribble = "-+0"
+code = "S-6"
+name = "clock"
+plane = "csr_negative"
+group = "csr"
+role = "Monotonic hardware cycle or tick counter"
+x86_64 = "RDTSC"
+arm64 = "CNTVCT_EL0"
+riscv64 = "rdcycle"
+storage_offset_bytes = 144
+aside = "Guarantees strictly non-decreasing hardware ticks across rollback recovery."
+
+[[registers]]
+index = -7
+tribble = "-+-"
+code = "S-7"
+name = "bus"
+plane = "csr_negative"
+group = "csr"
+role = "Active HAL surface dispatch or peripheral bus handle"
+x86_64 = "hal_ptr"
+arm64 = "hal_ptr"
+riscv64 = "hal_ptr"
+storage_offset_bytes = 152
+aside = "Identifies the selected HAL bus descriptor routing min/ideal/max I/O."
+
+[[registers]]
+index = -8
+tribble = "-0+"
+code = "S-8"
+name = "cap"
+plane = "csr_negative"
+group = "csr"
+role = "Latched 64-bit BodyProbe Min/Ideal/Max capability mask"
+x86_64 = "u64_flags"
+arm64 = "u64_flags"
+riscv64 = "u64_flags"
+storage_offset_bytes = 160
+aside = "Latched dynamically-static `{ ]` at t=0; pins live machine capabilities."
+
+# --- Sub-Assembly 3.4: Reserved Hardware Extension Lanes (-9 .. -13) ----------
+# Stored in bytes 168..207 (`5 * 8B`). Fixed slots ready for IRQ, DMA, vector,
+# discrete GPU compute budgets, and power/thermal telemetry without ABI churn.
+
+[[registers]]
+index = -9
+tribble = "-00"
+code = "E-9"
+name = "ext1"
+plane = "ext_reserved"
+group = "ext"
+role = "Reserved lane for interrupt request (IRQ) vectoring"
+x86_64 = "XMM/IRQ"
+arm64 = "NEON/IRQ"
+riscv64 = "RVV/IRQ"
+storage_offset_bytes = 168
+aside = "Receives interrupt vector summary words across Track 0 HAL handlers."
+
+[[registers]]
+index = -10
+tribble = "-0-"
+code = "E-10"
+name = "ext2"
+plane = "ext_reserved"
+group = "ext"
+role = "Reserved lane for bounded DMA ring transfer descriptors"
+x86_64 = "XMM/DMA"
+arm64 = "NEON/DMA"
+riscv64 = "RVV/DMA"
+storage_offset_bytes = 176
+aside = "Holds bounded DMA descriptor pointers without dynamic allocation."
+
+[[registers]]
+index = -11
+tribble = "--+"
+code = "E-11"
+name = "ext3"
+plane = "ext_reserved"
+group = "ext"
+role = "Reserved lane for SIMD/vector capability flags"
+x86_64 = "XMM/AVX"
+arm64 = "NEON/SVE"
+riscv64 = "RVV"
+storage_offset_bytes = 184
+aside = "Tracks CPU vector width so batch codecs scale safely when supported."
+
+[[registers]]
+index = -12
+tribble = "--0"
+code = "E-12"
+name = "ext4"
+plane = "ext_reserved"
+group = "ext"
+role = "Reserved lane for GPU display vs compute VRAM cap"
+x86_64 = "gpu_cap"
+arm64 = "gpu_cap"
+riscv64 = "gpu_cap"
+storage_offset_bytes = 192
+aside = "Protects non-headless desktop display VRAM before AI compute claims space."
+
+[[registers]]
+index = -13
+tribble = "---"
+code = "E-13"
+name = "ext5"
+plane = "ext_reserved"
+group = "ext"
+role = "Reserved lane for AC/battery power and thermal headroom"
+x86_64 = "pwr_csr"
+arm64 = "pwr_csr"
+riscv64 = "pwr_csr"
+storage_offset_bytes = 200
+aside = "Reports thermal or battery throttling early so schedulers ease load."
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Parity Invariants, Offset Contiguity & Automated Check Commands )
+# ==============================================================================
+
+# Machine-checked structural invariants verified before lowering into `bedrock/`.
+[audit.invariants]
+expected_planes = 4
+expected_registers = 27
+expected_stored_slots = 26
+expected_regbank_bytes = 208
+contiguous_byte_offsets = true
+require_tribble_negation_symmetry = true
+forbid_percent_prefix = true
+forbid_heap_strings = true
+
+[audit.checks]
+omnicheck_cmd = "omnicheck toml data/abi/registers.toml"
+parity_targets = ["bedrock/registers/mod.rs", "bedrock/registers/registers.h"]
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Tablet Pairing, Downstream Track Handoff & Seal )
+# ==============================================================================
+
+[closing.handoff]
+source_of_truth_pair = "data/abi/registers.tablet"
+pass_b_role = "Canonical pattern source for shaping native `.tablet` syntax"
+downstream_consumers = [
+    "track_0:bedrock/registers",
+    "track_0:boot/common",
+    "track_1:vm/regbank",
+    "track_7:publishing/volume_0",
+]
+
+[closing.seal]
+coordinate = "v0.1.3-dev"
+t4_state = "+1:PROCEED"
+status = "TRACK_0_DATA_REGISTERS_TOML_SEALED"

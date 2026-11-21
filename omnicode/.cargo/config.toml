@@ -1,0 +1,48 @@
+# ==============================================================================
+# BLOCK 1: METADATA / IDENTITY / PURPOSE
+# ( Shared Clean-Room Cargo Configuration )
+# ==============================================================================
+# Why this file exists:
+# Clean-room OmniCode tracks live under paths containing spaces and colons
+# (such as "<TRACK 0> : {Silicon, Boot & Hardware Probes}"). On Unix, Cargo
+# joins the target directory onto LD_LIBRARY_PATH using ":" as a separator,
+# which fails when the target path itself contains a colon. Routing build
+# outputs to a shared "omnicode/target" directory keeps paths colon-free.
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Shared Colon-Free Build Directory Layout )
+# ==============================================================================
+# Cargo resolves relative target-dir paths from the parent of ".cargo/",
+# placing compiled artifacts cleanly in "omnicode/target/".
+[build]
+target-dir = "target"
+
+# ==============================================================================
+# BLOCK 3: BODY / IMPLEMENTATION
+# ( Standard Clean-Room Cargo Aliases )
+# ==============================================================================
+# Short, memorable commands for strict linting and zero-warning API docs
+# across every clean-room crate.
+[alias]
+lint = "clippy --all-targets -- -D warnings"
+docs = "doc --no-deps --document-private-items"
+
+# ==============================================================================
+# BLOCK 4: AUDIT / TESTING
+# ( Clean-Room Gate Discipline Notes )
+# ==============================================================================
+# Verification gates run strictly from each crate's manifest via:
+# - cargo lint  (strict Clippy gate with warnings denied)
+# - cargo test  (fast pure-micro unit tests and suite checks)
+# - cargo docs  (Rustdoc build with broken links and missing docs denied)
+# Run "cargo lint" and "cargo test" explicitly before elevating a stage verdict.
+
+# ==============================================================================
+# BLOCK 5: CLOSING / EPILOGUE
+# ( Diagnostic Terminal Presentation )
+# ==============================================================================
+# Keep diagnostic colors adaptive when running inside interactive terminals
+# or clean-room CI logs.
+[term]
+color = "auto"
