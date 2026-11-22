@@ -188,6 +188,27 @@ pub fn audit_adoc_content_with_rules(
         rules,
         report,
     );
+    crate::auditors::body::audit_body_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Adoc,
+        rules,
+        report,
+    );
+    crate::auditors::audit::audit_audit_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Adoc,
+        rules,
+        report,
+    );
+    crate::auditors::closing::audit_closing_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Adoc,
+        rules,
+        report,
+    );
 
     let line_count = text.lines().count();
     let mode = if run_compiler {

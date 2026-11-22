@@ -122,7 +122,7 @@ fn sample_valid_frame() -> String {
 // =============================================================================
 
 fn func_auditors_self_audit() -> Result<(), &'static str> {
-    if FUNC_AUDITORS_ID.is_empty() || ACTIVE_AUDITORS.len() != 11 {
+    if FUNC_AUDITORS_ID.is_empty() || ACTIVE_AUDITORS.len() != 14 {
         return Err("functional auditors constants drifted");
     }
     auditors_self_audit()
@@ -133,8 +133,8 @@ fn test_func_auditors_sec1_always_pass_all_ten_surfaces() {
     let mut r = CheckReport::default();
     let adoc = "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n";
     let toml = concat!(
-        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
-        "[package]\nname = \"x\"\n",
+        "# BLOCK 1:\n[package]\nname = \"x\"\n",
+        "# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
     );
     let tablet = sample_valid_tablet();
     let frame = sample_valid_frame();
@@ -180,14 +180,17 @@ fn test_func_auditors_sec2_never_fail_rejects_broken_formats() {
 }
 
 #[test]
-fn test_func_auditors_sec3_invariants_eleven_registered() {
-    assert_eq!(ACTIVE_AUDITORS.len(), 11);
+fn test_func_auditors_sec3_invariants_fourteen_registered() {
+    assert_eq!(ACTIVE_AUDITORS.len(), 14);
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::tablet::TABLET_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::frame::FRAME_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::slate::SLATE_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::track::TRACK_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::metadata::METADATA_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::opening::OPENING_AUDITOR_ID));
+    assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::body::BODY_AUDITOR_ID));
+    assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::audit::AUDIT_AUDITOR_ID));
+    assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::closing::CLOSING_AUDITOR_ID));
 }
 
 #[test]

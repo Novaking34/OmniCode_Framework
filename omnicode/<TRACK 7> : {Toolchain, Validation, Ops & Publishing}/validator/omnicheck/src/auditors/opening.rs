@@ -59,11 +59,11 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use crate::auditors::metadata::{
-    MetadataFileKind, contains_z_compact, inspect_sovereign_140_span, strip_metadata_line_decor,
+    MetadataFileKind, contains_z_compact, strip_metadata_line_decor,
 };
 use crate::core::{
     CheckReport, OpeningTier, find_opening_vestibule_span, is_block_banner_line,
-    is_sovereign_framed_code_line, strip_vault_comment_prefix,
+    strip_unquoted_hash, strip_vault_comment_prefix,
 };
 use crate::rules::RuleSet;
 
@@ -222,9 +222,14 @@ fn inspect_opening_vestibule_geometry(
     ) {
         prof.has_140_vestibule = true;
         let span = &lines[start_ln - 1..end_ln];
-        let errs = inspect_sovereign_140_span(span, start_ln, "Opening Image", rules.vault_cols);
+        let errs = crate::auditors::metadata::inspect_framed_image_span(
+            span,
+            start_ln,
+            "Opening Image",
+            kind == MetadataFileKind::Frame,
+            rules,
+        );
         prof.vestibule_geometry_errors.extend(errs);
-        check_opening_image_lines(span, start_ln, kind, rules, &mut prof.vestibule_geometry_errors);
         return;
     }
 
@@ -247,85 +252,6 @@ fn inspect_opening_vestibule_geometry(
             ));
             break;
         }
-    }
-}
-
-fn check_opening_image_lines(
-    span: &[&str],
-    start_ln: usize,
-    kind: MetadataFileKind,
-    rules: &RuleSet,
-    errs: &mut Vec<(usize, String)>,
-) {
-    let mut z0_open = 0usize;
-    let mut zm1_open = 0usize;
-
-    for (rel_idx, &raw_line) in span.iter().enumerate() {
-        let line_no = start_ln + rel_idx;
-        if raw_line.len() != rules.vault_cols || raw_line.get(119..121) != Some("||") {
-            continue;
-        }
-        let body = strip_vault_comment_prefix(raw_line);
-        let is_hull_row = body.starts_with("+==") || body.starts_with("||");
-
-        if !is_hull_row {
-            let valid_framed =
-                is_sovereign_framed_code_line(raw_line, rules.max_line_cols, rules.vault_cols);
-            if !valid_framed {
-                let kind_note = if kind == MetadataFileKind::Frame {
-                    "frame interior row (<= 100-col payload closed by col-118 `|`)"
-                } else {
-                    "active code lane (<= 100-col code closed by col-118 `# |`)"
-                };
-                errs.push((
-                    line_no,
-                    format!("Opening Image violates {kind_note}"),
-                ));
-            }
-            continue;
-        }
-
-        let court = strip_vault_comment_prefix(&raw_line[..119]).trim();
-        let inner = court.trim_start_matches("||").trim();
-        if inner.starts_with("+---[") && inner.ends_with('+') {
-            z0_open += 1;
-        } else if inner.starts_with("+---") && !inner.contains('[') && inner.ends_with('+') {
-            if z0_open == 0 {
-                errs.push((
-                    line_no,
-                    "Opening Image closes Z=0 chamber box without matching `+---[ ... ]---+` roof"
-                        .into(),
-                ));
-            } else {
-                z0_open -= 1;
-            }
-        } else if inner.starts_with("+ - [") && inner.ends_with('+') {
-            zm1_open += 1;
-        } else if inner.starts_with("+ - -") && !inner.contains('[') && inner.ends_with('+') {
-            if zm1_open == 0 {
-                errs.push((
-                    line_no,
-                    "Opening Image closes Z=-1 sanctuary box without matching `+ - [ ... ]` roof"
-                        .into(),
-                ));
-            } else {
-                zm1_open -= 1;
-            }
-        }
-    }
-
-    let end_ln = start_ln + span.len().saturating_sub(1);
-    if z0_open > 0 {
-        errs.push((
-            end_ln,
-            format!("Opening Image leaves {z0_open} unclosed Z=0 chamber box(es)"),
-        ));
-    }
-    if zm1_open > 0 {
-        errs.push((
-            end_ln,
-            format!("Opening Image leaves {zm1_open} unclosed Z=-1 sanctuary box(es)"),
-        ));
     }
 }
 
@@ -385,21 +311,6 @@ fn count_orphan_preamble_lines(
         count += 1;
     }
     count
-}
-
-fn strip_unquoted_hash(line: &str) -> &str {
-    let bytes = line.as_bytes();
-    let mut in_quote = false;
-    let mut i = 0usize;
-    while i < bytes.len() {
-        if bytes[i] == b'"' && (i == 0 || bytes[i - 1] != b'\\') {
-            in_quote = !in_quote;
-        } else if bytes[i] == b'#' && !in_quote {
-            return &line[..i];
-        }
-        i += 1;
-    }
-    line
 }
 
 fn detect_chamber_decl(clean: &str) -> Option<usize> {

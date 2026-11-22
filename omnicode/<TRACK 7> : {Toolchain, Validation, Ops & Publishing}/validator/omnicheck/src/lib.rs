@@ -78,7 +78,10 @@ pub mod core;
 pub mod rules;
 pub mod scripture;
 
-pub use crate::core::{CheckIssue, CheckReport, MetadataTier, OpeningTier, Severity, T4Verdict};
+pub use crate::core::{
+    AuditTier, BodyTier, CheckIssue, CheckReport, ClosingTier, MetadataTier, OpeningTier, Severity,
+    T4Verdict,
+};
 pub use crate::rules::{RuleSet, RuleSource, TrackLayer, TrackPolicy};
 
 /// Crate semantic version compiled from Cargo package metadata.
@@ -111,7 +114,7 @@ use crate::rules::{load_ruleset_from_dir, rules_self_audit};
 // -----------------------------------------------------------------------------
 
 /// Exhaustive list of clean-room Rust source and manifest files inside `omnicheck`.
-pub const OMNICHECK_SELF_FILES: [&str; 20] = [
+pub const OMNICHECK_SELF_FILES: [&str; 23] = [
     "Cargo.toml",
     "src/lib.rs",
     "src/main.rs",
@@ -123,6 +126,9 @@ pub const OMNICHECK_SELF_FILES: [&str; 20] = [
     "src/auditors/mod.rs",
     "src/auditors/metadata.rs",
     "src/auditors/opening.rs",
+    "src/auditors/body.rs",
+    "src/auditors/audit.rs",
+    "src/auditors/closing.rs",
     "src/auditors/adoc.rs",
     "src/auditors/toml.rs",
     "src/auditors/tablet.rs",
@@ -309,7 +315,7 @@ mod tests {
         assert!(audit_library_invariants().is_ok());
         assert_eq!(CRATE_VERSION, "0.1.3");
         assert!(CRATE_STANDARD.contains("Rev 5"));
-        assert_eq!(OMNICHECK_SELF_FILES.len(), 20);
+        assert_eq!(OMNICHECK_SELF_FILES.len(), 23);
         assert_eq!(LIB_MODULE_ID, "omnicode.track7.validator.omnicheck.lib");
     }
 
@@ -374,6 +380,21 @@ mod tests {
             + usize::from(
                 manifest_dir
                     .join("../rules/opening_standard.toml")
+                    .is_file(),
+            ) * 2
+            + usize::from(
+                manifest_dir
+                    .join("../rules/body_standard.toml")
+                    .is_file(),
+            ) * 2
+            + usize::from(
+                manifest_dir
+                    .join("../rules/audit_standard.toml")
+                    .is_file(),
+            ) * 2
+            + usize::from(
+                manifest_dir
+                    .join("../rules/closing_standard.toml")
                     .is_file(),
             ) * 2;
         assert_eq!(

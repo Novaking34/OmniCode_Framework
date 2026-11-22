@@ -450,6 +450,88 @@ pub(crate) fn inspect_sovereign_140_span(
     errs
 }
 
+/// Validates any full `140`-col Sovereign Terminal-Image span (`Block 2` Opening
+/// or `Block 3` Body): hull geometry, `<= max_line_cols` active code lanes, and
+/// balanced closed `Z=0` / `Z=-1` inner boxes.
+pub(crate) fn inspect_framed_image_span(
+    span: &[&str],
+    start_ln: usize,
+    label: &str,
+    is_frame: bool,
+    rules: &RuleSet,
+) -> Vec<(usize, String)> {
+    let mut errs = inspect_sovereign_140_span(span, start_ln, label, rules.vault_cols);
+    let mut z0_open = 0usize;
+    let mut zm1_open = 0usize;
+
+    for (rel_idx, &raw_line) in span.iter().enumerate() {
+        let line_no = start_ln + rel_idx;
+        if raw_line.len() != rules.vault_cols || raw_line.get(119..121) != Some("||") {
+            continue;
+        }
+        let body = strip_vault_comment_prefix(raw_line);
+        let is_hull_row = body.starts_with("+==") || body.starts_with("||");
+
+        if !is_hull_row {
+            let valid_framed = crate::core::is_sovereign_framed_code_line(
+                raw_line,
+                rules.max_line_cols,
+                rules.vault_cols,
+            );
+            if !valid_framed {
+                let kind_note = if is_frame {
+                    "frame interior row (<= 100-col payload closed by col-118 `|`)"
+                } else {
+                    "active code lane (<= 100-col code closed by col-118 `# |`)"
+                };
+                errs.push((line_no, format!("{label} violates {kind_note}")));
+            }
+            continue;
+        }
+
+        let court = strip_vault_comment_prefix(&raw_line[..119]).trim();
+        let inner = court.trim_start_matches("||").trim();
+        if inner.starts_with("+---[") && inner.ends_with('+') {
+            z0_open += 1;
+        } else if inner.starts_with("+---") && !inner.contains('[') && inner.ends_with('+') {
+            if z0_open == 0 {
+                errs.push((
+                    line_no,
+                    format!("{label} closes Z=0 chamber box without matching `+---[ ... ]---+`"),
+                ));
+            } else {
+                z0_open -= 1;
+            }
+        } else if inner.starts_with("+ - [") && inner.ends_with('+') {
+            zm1_open += 1;
+        } else if inner.starts_with("+ - -") && !inner.contains('[') && inner.ends_with('+') {
+            if zm1_open == 0 {
+                errs.push((
+                    line_no,
+                    format!("{label} closes Z=-1 sanctuary box without matching `+ - [ ... ]`"),
+                ));
+            } else {
+                zm1_open -= 1;
+            }
+        }
+    }
+
+    let end_ln = start_ln + span.len().saturating_sub(1);
+    if z0_open > 0 {
+        errs.push((
+            end_ln,
+            format!("{label} leaves {z0_open} unclosed Z=0 chamber box(es)"),
+        ));
+    }
+    if zm1_open > 0 {
+        errs.push((
+            end_ln,
+            format!("{label} leaves {zm1_open} unclosed Z=-1 sanctuary box(es)"),
+        ));
+    }
+    errs
+}
+
 // -----------------------------------------------------------------------------
 // Sub-Assembly 3.2: Three-Tier Classifier & Cryptographic Unseal Gate
 // -----------------------------------------------------------------------------
@@ -789,12 +871,33 @@ pub fn audit_cmake_content_with_rules(
         rules,
         report,
     );
+    crate::auditors::body::audit_body_with_rules(
+        path,
+        &text,
+        MetadataFileKind::Cmake,
+        rules,
+        report,
+    );
+    crate::auditors::audit::audit_audit_with_rules(
+        path,
+        &text,
+        MetadataFileKind::Cmake,
+        rules,
+        report,
+    );
+    crate::auditors::closing::audit_closing_with_rules(
+        path,
+        &text,
+        MetadataFileKind::Cmake,
+        rules,
+        report,
+    );
 
     report.push_trace(
         "cmake",
         path,
         format!(
-            "{} lines; 5-Block + Sovereign metadata & opening",
+            "{} lines; 5-Block + Sovereign meta, open, body, audit & closing",
             text.lines().count()
         ),
     );

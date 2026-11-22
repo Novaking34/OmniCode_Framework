@@ -244,6 +244,96 @@ pub struct RuleSet {
     pub open_vestibule_markers: Vec<String>,
     /// Canonical `@intake_posture` key names verified against Block 2 wiring.
     pub open_posture_keys: Vec<String>,
+    /// Canonical body conformance token emitted for `FAILED` violations.
+    pub body_tier_failed: String,
+    /// Canonical body conformance token emitted for `PASSED (Outdated)` files.
+    pub body_tier_outdated: String,
+    /// Canonical body conformance token emitted for full `STANDARD` bodies.
+    pub body_tier_standard: String,
+    /// Minimum baseline gate requiring monotonic `BLOCK 3:` presence.
+    pub body_require_block3: bool,
+    /// Full standard gate requiring a `140`-col Sovereign Body Card.
+    pub body_require_frame_140: bool,
+    /// Full standard gate requiring `[B.0]` Internal Org Chart navigation map.
+    pub body_require_org_chart: bool,
+    /// Full standard gate requiring at least one `B.1..B.K` cog room.
+    pub body_require_non_empty: bool,
+    /// Full standard gate requiring `[EXEC]` / `SYNTYNE` and `BODY --> AUDIT`.
+    pub body_require_flow_gate: bool,
+    /// Full standard gate requiring dual-audience `WHY` rationale in Block 3.
+    pub body_require_dual_audience: bool,
+    /// Full standard gate requiring declared `@body_contract` handshake.
+    pub body_require_contract: bool,
+    /// Honesty gate rejecting any contradiction between `@body_contract` and code.
+    pub body_require_contract_honesty: bool,
+    /// Firewall forbidding Block 2/4/5 sections from leaking inside Block 3.
+    pub body_forbid_block_leakage: bool,
+    /// Allowed `@body_contract archetype=...` taxonomy tokens.
+    pub body_archetypes: Vec<String>,
+    /// Mandatory Block 3 flow tokens (`EXEC`, `BODY`, `AUDIT`).
+    pub body_flow_markers: Vec<String>,
+    /// Core `@body_contract` keys verified against active Block 3 cogs.
+    pub body_contract_keys: Vec<String>,
+    /// Failure status string reported for broken/dishonest Block 4 Audit QA.
+    pub audit_tier_failed: String,
+    /// Advisory tier string reported for valid legacy Block 4 sections.
+    pub audit_tier_outdated: String,
+    /// Target tier string reported for full `140`-col Block 4 QA Bench.
+    pub audit_tier_standard: String,
+    /// Minimum gate requiring a `BLOCK 4:` banner.
+    pub audit_require_block4: bool,
+    /// Minimum gate requiring a `140`-col Sovereign Audit Frame.
+    pub audit_require_frame_140: bool,
+    /// Minimum gate requiring `A.0:` QA Index inside Block 4.
+    pub audit_require_qa_map: bool,
+    /// Minimum gate requiring non-empty Block 4 QA rooms (`A.1..A.K`).
+    pub audit_require_non_empty: bool,
+    /// Full standard gate requiring explicit `AUDIT --> CLOSING` flow handoff.
+    pub audit_require_flow_gate: bool,
+    /// Full standard gate requiring dual-audience WHY prose inside Block 4.
+    pub audit_require_dual_audience: bool,
+    /// Full standard gate requiring declared `@audit_contract` handshake.
+    pub audit_require_contract: bool,
+    /// Honesty gate rejecting any contradiction between `@audit_contract` and Block 4.
+    pub audit_require_contract_honesty: bool,
+    /// Firewall gate rejecting Block 2/3/5 sections leaked inside Block 4.
+    pub audit_forbid_block_leakage: bool,
+    /// Non-destructive law rejecting `rm -rf` or `file(REMOVE` in Block 4.
+    pub audit_require_non_destructive: bool,
+    /// Required Block 4 flow-handoff tokens (`AUDIT`, `CLOSING`, `T4`).
+    pub audit_flow_markers: Vec<String>,
+    /// Core `@audit_contract` keys verified against active Block 4 QA checks.
+    pub audit_contract_keys: Vec<String>,
+    /// Failure status string reported for broken/dishonest Block 5 Closing.
+    pub closing_tier_failed: String,
+    /// Advisory tier string reported for valid legacy Block 5 sections.
+    pub closing_tier_outdated: String,
+    /// Target tier string reported for full `140`-col Block 5 Closing Output.
+    pub closing_tier_standard: String,
+    /// Minimum gate requiring a `BLOCK 5:` banner.
+    pub closing_require_block5: bool,
+    /// Minimum gate requiring a `140`-col Sovereign Closing Frame.
+    pub closing_require_frame_140: bool,
+    /// Minimum gate requiring `C.0:` Closing Index inside Block 5.
+    pub closing_require_closing_map: bool,
+    /// Minimum gate requiring non-empty Block 5 rooms (`C.1..C.K`).
+    pub closing_require_non_empty: bool,
+    /// Full standard gate requiring `AUDIT --> CLOSING` flow handoff.
+    pub closing_require_flow_gate: bool,
+    /// Full standard gate requiring dual-audience WHY prose inside Block 5.
+    pub closing_require_dual_audience: bool,
+    /// Full standard gate requiring declared `@closing_contract` handshake.
+    pub closing_require_contract: bool,
+    /// Honesty gate rejecting any contradiction between `@closing_contract` and Block 5.
+    pub closing_require_contract_honesty: bool,
+    /// Firewall gate rejecting Block 1..4 sections leaked inside Block 5.
+    pub closing_forbid_block_leakage: bool,
+    /// Full standard gate requiring all 4 explicit `T4` switch positions.
+    pub closing_require_t4_positions: bool,
+    /// Required Block 5 flow-handoff tokens (`AUDIT`, `CLOSING`, `T4`).
+    pub closing_flow_markers: Vec<String>,
+    /// Core `@closing_contract` keys verified against live Block 5 output ports.
+    pub closing_contract_keys: Vec<String>,
 }
 
 impl RuleSet {
@@ -337,6 +427,80 @@ impl RuleSet {
                 "read_only",
                 "egress",
                 "python",
+            ]),
+            body_tier_failed: "-1:ROLLBACK".to_string(),
+            body_tier_outdated: "0:PASSED_OUTDATED".to_string(),
+            body_tier_standard: "+1:STANDARD".to_string(),
+            body_require_block3: true,
+            body_require_frame_140: true,
+            body_require_org_chart: true,
+            body_require_non_empty: true,
+            body_require_flow_gate: true,
+            body_require_dual_audience: true,
+            body_require_contract: true,
+            body_require_contract_honesty: true,
+            body_forbid_block_leakage: true,
+            body_archetypes: svec(&[
+                "operational",
+                "pure_types",
+                "facade_umbrella",
+                "quarantined_fallback",
+                "documentation",
+            ]),
+            body_flow_markers: svec(&["EXEC", "BODY", "AUDIT"]),
+            body_contract_keys: svec(&[
+                "archetype",
+                "acyclic_dag",
+                "no_leak",
+                "strict_lints",
+                "strict_link",
+            ]),
+            audit_tier_failed: "-1:ROLLBACK".to_string(),
+            audit_tier_outdated: "0:PASSED_OUTDATED".to_string(),
+            audit_tier_standard: "+1:STANDARD".to_string(),
+            audit_require_block4: true,
+            audit_require_frame_140: true,
+            audit_require_qa_map: true,
+            audit_require_non_empty: true,
+            audit_require_flow_gate: true,
+            audit_require_dual_audience: true,
+            audit_require_contract: true,
+            audit_require_contract_honesty: true,
+            audit_forbid_block_leakage: true,
+            audit_require_non_destructive: true,
+            audit_flow_markers: svec(&["AUDIT", "CLOSING", "T4"]),
+            audit_contract_keys: svec(&[
+                "archetype",
+                "verify",
+                "validate",
+                "t4_tripwires",
+                "dev_deps_empty",
+                "ctest_targets",
+                "non_destructive",
+                "no_leak",
+            ]),
+            closing_tier_failed: "-1:ROLLBACK".to_string(),
+            closing_tier_outdated: "0:PASSED_OUTDATED".to_string(),
+            closing_tier_standard: "+1:STANDARD".to_string(),
+            closing_require_block5: true,
+            closing_require_frame_140: true,
+            closing_require_closing_map: true,
+            closing_require_non_empty: true,
+            closing_require_flow_gate: true,
+            closing_require_dual_audience: true,
+            closing_require_contract: true,
+            closing_require_contract_honesty: true,
+            closing_forbid_block_leakage: true,
+            closing_require_t4_positions: true,
+            closing_flow_markers: svec(&["AUDIT", "CLOSING", "T4"]),
+            closing_contract_keys: svec(&[
+                "archetype",
+                "profiles",
+                "baton_consumers",
+                "t4_state",
+                "t4_positions",
+                "web_echo",
+                "no_leak",
             ]),
         }
     }
@@ -1128,6 +1292,322 @@ pub fn parse_opening_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
     Ok(())
 }
 
+/// Parses `body_standard.toml` bytes into `out` [`RuleSet`].
+pub fn parse_body_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {
+    for entry in parse_toml_entries(raw)? {
+        let sec = entry.section.as_str();
+        let key = entry.key.as_str();
+        match (sec, key) {
+            ("body_tiers", "body_tier_failed") => {
+                out.body_tier_failed = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("body_tiers", "body_tier_outdated") => {
+                out.body_tier_outdated = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("body_tiers", "body_tier_standard") => {
+                out.body_tier_standard = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("body_pass_minimum", "body_require_block3") => {
+                out.body_require_block3 = parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_pass_minimum", "body_require_frame_140") => {
+                out.body_require_frame_140 =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_pass_minimum", "body_require_org_chart") => {
+                out.body_require_org_chart =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_pass_minimum", "body_require_non_empty") => {
+                out.body_require_non_empty =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_full_standard", "body_require_flow_gate") => {
+                out.body_require_flow_gate =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_full_standard", "body_require_dual_audience") => {
+                out.body_require_dual_audience =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_full_standard", "body_require_contract") => {
+                out.body_require_contract =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_full_standard", "body_require_contract_honesty") => {
+                out.body_require_contract_honesty =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_full_standard", "body_forbid_block_leakage") => {
+                out.body_forbid_block_leakage =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_full_standard", "body_archetypes") => {
+                out.body_archetypes = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_flow_markers") => {
+                out.body_flow_markers = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_contract_keys") => {
+                out.body_contract_keys = expect_list(&entry.val, key)?;
+            }
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
+/// Parses `body_standard.tablet` bytes into `out` [`RuleSet`].
+pub fn parse_body_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {
+    for (k, v) in parse_tablet_kv_pairs(raw)? {
+        match k.as_str() {
+            "body_tier_failed" => out.body_tier_failed = v,
+            "body_tier_outdated" => out.body_tier_outdated = v,
+            "body_tier_standard" => out.body_tier_standard = v,
+            "body_require_block3" => out.body_require_block3 = parse_bool_field(&v, &k)?,
+            "body_require_frame_140" => out.body_require_frame_140 = parse_bool_field(&v, &k)?,
+            "body_require_org_chart" => out.body_require_org_chart = parse_bool_field(&v, &k)?,
+            "body_require_non_empty" => out.body_require_non_empty = parse_bool_field(&v, &k)?,
+            "body_require_flow_gate" => out.body_require_flow_gate = parse_bool_field(&v, &k)?,
+            "body_require_dual_audience" => {
+                out.body_require_dual_audience = parse_bool_field(&v, &k)?;
+            }
+            "body_require_contract" => out.body_require_contract = parse_bool_field(&v, &k)?,
+            "body_require_contract_honesty" => {
+                out.body_require_contract_honesty = parse_bool_field(&v, &k)?;
+            }
+            "body_forbid_block_leakage" => {
+                out.body_forbid_block_leakage = parse_bool_field(&v, &k)?;
+            }
+            "body_archetypes" => out.body_archetypes = split_pipe_list(&v),
+            "body_archetypes_ext" => out.body_archetypes.extend(split_pipe_list(&v)),
+            "body_flow_markers" => out.body_flow_markers = split_pipe_list(&v),
+            "body_contract_keys" => out.body_contract_keys = split_pipe_list(&v),
+            "body_contract_more" => out.body_contract_keys.extend(split_pipe_list(&v)),
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
+/// Parses `audit_standard.toml` bytes into `out` [`RuleSet`].
+pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {
+    for entry in parse_toml_entries(raw)? {
+        let key = entry.key.as_str();
+        match (entry.section.as_str(), key) {
+            ("schema", _) | ("audit.parity", _) | ("closing.seal", _) => {}
+            ("audit_tiers", "audit_tier_failed") => {
+                out.audit_tier_failed = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("audit_tiers", "audit_tier_outdated") => {
+                out.audit_tier_outdated = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("audit_tiers", "audit_tier_standard") => {
+                out.audit_tier_standard = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("audit_pass_minimum", "audit_require_block4") => {
+                out.audit_require_block4 = parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_pass_minimum", "audit_require_frame_140") => {
+                out.audit_require_frame_140 =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_pass_minimum", "audit_require_qa_map") => {
+                out.audit_require_qa_map = parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_pass_minimum", "audit_require_non_empty") => {
+                out.audit_require_non_empty =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_full_standard", "audit_require_flow_gate") => {
+                out.audit_require_flow_gate =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_full_standard", "audit_require_dual_audience") => {
+                out.audit_require_dual_audience =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_full_standard", "audit_require_contract") => {
+                out.audit_require_contract =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_full_standard", "audit_require_contract_honesty") => {
+                out.audit_require_contract_honesty =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_full_standard", "audit_forbid_block_leakage") => {
+                out.audit_forbid_block_leakage =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_full_standard", "audit_require_non_destructive") => {
+                out.audit_require_non_destructive =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_full_standard", "audit_flow_markers") => {
+                out.audit_flow_markers = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_contract_keys") => {
+                out.audit_contract_keys = expect_list(&entry.val, key)?;
+            }
+            (tbl, _) => {
+                return Err(format!("unknown key [{tbl}].{key} in audit_standard.toml"));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Parses `audit_standard.tablet` bytes into `out` [`RuleSet`].
+pub fn parse_audit_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {
+    for (k, v) in parse_tablet_kv_pairs(raw)? {
+        match k.as_str() {
+            "audit_tier_failed" => out.audit_tier_failed = v,
+            "audit_tier_outdated" => out.audit_tier_outdated = v,
+            "audit_tier_standard" => out.audit_tier_standard = v,
+            "audit_require_block4" => out.audit_require_block4 = parse_bool_field(&v, &k)?,
+            "audit_require_frame_140" => out.audit_require_frame_140 = parse_bool_field(&v, &k)?,
+            "audit_require_qa_map" => out.audit_require_qa_map = parse_bool_field(&v, &k)?,
+            "audit_require_non_empty" => out.audit_require_non_empty = parse_bool_field(&v, &k)?,
+            "audit_require_flow_gate" => out.audit_require_flow_gate = parse_bool_field(&v, &k)?,
+            "audit_require_dual_audience" => {
+                out.audit_require_dual_audience = parse_bool_field(&v, &k)?;
+            }
+            "audit_require_contract" => out.audit_require_contract = parse_bool_field(&v, &k)?,
+            "audit_require_contract_honesty" => {
+                out.audit_require_contract_honesty = parse_bool_field(&v, &k)?;
+            }
+            "audit_forbid_block_leakage" => {
+                out.audit_forbid_block_leakage = parse_bool_field(&v, &k)?;
+            }
+            "audit_require_non_destructive" => {
+                out.audit_require_non_destructive = parse_bool_field(&v, &k)?;
+            }
+            "audit_flow_markers" => out.audit_flow_markers = split_pipe_list(&v),
+            "audit_contract_keys" => out.audit_contract_keys = split_pipe_list(&v),
+            "audit_contract_more" | "audit_contract_tail" => {
+                out.audit_contract_keys.extend(split_pipe_list(&v));
+            }
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
+/// Parses `closing_standard.toml` bytes into `out` [`RuleSet`].
+pub fn parse_closing_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {
+    for entry in parse_toml_entries(raw)? {
+        let key = entry.key.as_str();
+        match (entry.section.as_str(), key) {
+            ("schema", _) | ("audit.parity", _) | ("closing.seal", _) => {}
+            ("closing_tiers", "closing_tier_failed") => {
+                out.closing_tier_failed = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("closing_tiers", "closing_tier_outdated") => {
+                out.closing_tier_outdated = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("closing_tiers", "closing_tier_standard") => {
+                out.closing_tier_standard = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("closing_pass_minimum", "closing_require_block5") => {
+                out.closing_require_block5 =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_pass_minimum", "closing_require_frame_140") => {
+                out.closing_require_frame_140 =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_pass_minimum", "closing_require_closing_map") => {
+                out.closing_require_closing_map =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_pass_minimum", "closing_require_non_empty") => {
+                out.closing_require_non_empty =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_full_standard", "closing_require_flow_gate") => {
+                out.closing_require_flow_gate =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_full_standard", "closing_require_dual_audience") => {
+                out.closing_require_dual_audience =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_full_standard", "closing_require_contract") => {
+                out.closing_require_contract =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_full_standard", "closing_require_contract_honesty") => {
+                out.closing_require_contract_honesty =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_full_standard", "closing_forbid_block_leakage") => {
+                out.closing_forbid_block_leakage =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_full_standard", "closing_require_t4_positions") => {
+                out.closing_require_t4_positions =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_full_standard", "closing_flow_markers") => {
+                out.closing_flow_markers = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_contract_keys") => {
+                out.closing_contract_keys = expect_list(&entry.val, key)?;
+            }
+            (tbl, _) => {
+                return Err(format!(
+                    "unknown key [{tbl}].{key} in closing_standard.toml"
+                ));
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Parses `closing_standard.tablet` bytes into `out` [`RuleSet`].
+pub fn parse_closing_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), String> {
+    for (k, v) in parse_tablet_kv_pairs(raw)? {
+        match k.as_str() {
+            "closing_tier_failed" => out.closing_tier_failed = v,
+            "closing_tier_outdated" => out.closing_tier_outdated = v,
+            "closing_tier_standard" => out.closing_tier_standard = v,
+            "closing_require_block5" => out.closing_require_block5 = parse_bool_field(&v, &k)?,
+            "closing_require_frame_140" => {
+                out.closing_require_frame_140 = parse_bool_field(&v, &k)?;
+            }
+            "closing_require_closing_map" => {
+                out.closing_require_closing_map = parse_bool_field(&v, &k)?;
+            }
+            "closing_require_non_empty" => {
+                out.closing_require_non_empty = parse_bool_field(&v, &k)?;
+            }
+            "closing_require_flow_gate" => {
+                out.closing_require_flow_gate = parse_bool_field(&v, &k)?;
+            }
+            "closing_require_dual_audience" => {
+                out.closing_require_dual_audience = parse_bool_field(&v, &k)?;
+            }
+            "closing_require_contract" => {
+                out.closing_require_contract = parse_bool_field(&v, &k)?;
+            }
+            "closing_require_contract_honesty" => {
+                out.closing_require_contract_honesty = parse_bool_field(&v, &k)?;
+            }
+            "closing_forbid_block_leakage" => {
+                out.closing_forbid_block_leakage = parse_bool_field(&v, &k)?;
+            }
+            "closing_require_t4_positions" => {
+                out.closing_require_t4_positions = parse_bool_field(&v, &k)?;
+            }
+            "closing_flow_markers" => out.closing_flow_markers = split_pipe_list(&v),
+            "closing_contract_keys" => out.closing_contract_keys = split_pipe_list(&v),
+            "closing_contract_more" => out.closing_contract_keys.extend(split_pipe_list(&v)),
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
 // -----------------------------------------------------------------------------
 // Sub-Assembly 3.3: Disk Rule Directory Loader, Discovery & TrackPolicy Parser
 // -----------------------------------------------------------------------------
@@ -1146,6 +1626,15 @@ pub fn load_ruleset_from_dir(rules_dir: &Path, report: &mut CheckReport) -> (Rul
     let open_toml_p = rules_dir.join("opening_standard.toml");
     let open_tab_p = rules_dir.join("opening_standard.tablet");
     let has_open_pair = open_toml_p.is_file() || open_tab_p.is_file();
+    let body_toml_p = rules_dir.join("body_standard.toml");
+    let body_tab_p = rules_dir.join("body_standard.tablet");
+    let has_body_pair = body_toml_p.is_file() || body_tab_p.is_file();
+    let audit_toml_p = rules_dir.join("audit_standard.toml");
+    let audit_tab_p = rules_dir.join("audit_standard.tablet");
+    let has_audit_pair = audit_toml_p.is_file() || audit_tab_p.is_file();
+    let close_toml_p = rules_dir.join("closing_standard.toml");
+    let close_tab_p = rules_dir.join("closing_standard.tablet");
+    let has_closing_pair = close_toml_p.is_file() || close_tab_p.is_file();
 
     let mut read_checked = |p: &Path, is_tablet: bool| -> Option<Vec<u8>> {
         match fs::read(p) {
@@ -1188,12 +1677,45 @@ pub fn load_ruleset_from_dir(rules_dir: &Path, report: &mut CheckReport) -> (Rul
     } else {
         None
     };
+    let bt = if has_body_pair {
+        read_checked(&body_toml_p, false)
+    } else {
+        None
+    };
+    let btab = if has_body_pair {
+        read_checked(&body_tab_p, true)
+    } else {
+        None
+    };
+    let qt = if has_audit_pair {
+        read_checked(&audit_toml_p, false)
+    } else {
+        None
+    };
+    let qtab = if has_audit_pair {
+        read_checked(&audit_tab_p, true)
+    } else {
+        None
+    };
+    let clt = if has_closing_pair {
+        read_checked(&close_toml_p, false)
+    } else {
+        None
+    };
+    let cltab = if has_closing_pair {
+        read_checked(&close_tab_p, true)
+    } else {
+        None
+    };
 
     let (Some(rt), Some(rtab), Some(pt), Some(ptab)) = (rt, rtab, pt, ptab) else {
         return (bootstrap, RuleSource::BuiltinRev5);
     };
     if (has_meta_pair && (mt.is_none() || mtab.is_none()))
         || (has_open_pair && (ot.is_none() || otab.is_none()))
+        || (has_body_pair && (bt.is_none() || btab.is_none()))
+        || (has_audit_pair && (qt.is_none() || qtab.is_none()))
+        || (has_closing_pair && (clt.is_none() || cltab.is_none()))
     {
         return (bootstrap, RuleSource::BuiltinRev5);
     }
@@ -1216,6 +1738,27 @@ pub fn load_ruleset_from_dir(rules_dir: &Path, report: &mut CheckReport) -> (Rul
                 Ok(())
             }
         })
+        .and_then(|()| {
+            if let Some(ref bytes) = bt {
+                parse_body_standard_toml(bytes, &mut from_toml)
+            } else {
+                Ok(())
+            }
+        })
+        .and_then(|()| {
+            if let Some(ref bytes) = qt {
+                parse_audit_standard_toml(bytes, &mut from_toml)
+            } else {
+                Ok(())
+            }
+        })
+        .and_then(|()| {
+            if let Some(ref bytes) = clt {
+                parse_closing_standard_toml(bytes, &mut from_toml)
+            } else {
+                Ok(())
+            }
+        })
     {
         report.push_error(&rulers_toml_p, None, format!("TOML rule parse error: {e}"));
         return (bootstrap, RuleSource::BuiltinRev5);
@@ -1232,6 +1775,27 @@ pub fn load_ruleset_from_dir(rules_dir: &Path, report: &mut CheckReport) -> (Rul
         .and_then(|()| {
             if let Some(ref bytes) = otab {
                 parse_opening_standard_tablet(bytes, &mut from_tablet)
+            } else {
+                Ok(())
+            }
+        })
+        .and_then(|()| {
+            if let Some(ref bytes) = btab {
+                parse_body_standard_tablet(bytes, &mut from_tablet)
+            } else {
+                Ok(())
+            }
+        })
+        .and_then(|()| {
+            if let Some(ref bytes) = qtab {
+                parse_audit_standard_tablet(bytes, &mut from_tablet)
+            } else {
+                Ok(())
+            }
+        })
+        .and_then(|()| {
+            if let Some(ref bytes) = cltab {
+                parse_closing_standard_tablet(bytes, &mut from_tablet)
             } else {
                 Ok(())
             }
@@ -1601,6 +2165,48 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         || open_out.open_standard_chambers.len() != 2
     {
         return Err("rules self-audit failed: opening_standard.toml parse drifted");
+    }
+
+    let body_toml = concat!(
+        "[body_tiers]\nbody_tier_standard = \"+1:STANDARD\"\n",
+        "[body_full_standard]\nbody_archetypes = [\"operational\", \"pure_types\"]\n"
+    );
+    let mut body_out = RuleSet::builtin_rev5();
+    body_out.body_tier_standard.clear();
+    body_out.body_archetypes.clear();
+    if parse_body_standard_toml(body_toml.as_bytes(), &mut body_out).is_err()
+        || body_out.body_tier_standard != "+1:STANDARD"
+        || body_out.body_archetypes.len() != 2
+    {
+        return Err("rules self-audit failed: body_standard.toml parse drifted");
+    }
+
+    let audit_toml = concat!(
+        "[audit_tiers]\naudit_tier_standard = \"+1:STANDARD\"\n",
+        "[audit_full_standard]\naudit_flow_markers = [\"AUDIT\", \"CLOSING\", \"T4\"]\n"
+    );
+    let mut audit_out = RuleSet::builtin_rev5();
+    audit_out.audit_tier_standard.clear();
+    audit_out.audit_flow_markers.clear();
+    if parse_audit_standard_toml(audit_toml.as_bytes(), &mut audit_out).is_err()
+        || audit_out.audit_tier_standard != "+1:STANDARD"
+        || audit_out.audit_flow_markers.len() != 3
+    {
+        return Err("rules self-audit failed: audit_standard.toml parse drifted");
+    }
+
+    let close_toml = concat!(
+        "[closing_tiers]\nclosing_tier_standard = \"+1:STANDARD\"\n",
+        "[closing_full_standard]\nclosing_flow_markers = [\"AUDIT\", \"CLOSING\", \"T4\"]\n"
+    );
+    let mut close_out = RuleSet::builtin_rev5();
+    close_out.closing_tier_standard.clear();
+    close_out.closing_flow_markers.clear();
+    if parse_closing_standard_toml(close_toml.as_bytes(), &mut close_out).is_err()
+        || close_out.closing_tier_standard != "+1:STANDARD"
+        || close_out.closing_flow_markers.len() != 3
+    {
+        return Err("rules self-audit failed: closing_standard.toml parse drifted");
     }
 
     let sample_toml = concat!(

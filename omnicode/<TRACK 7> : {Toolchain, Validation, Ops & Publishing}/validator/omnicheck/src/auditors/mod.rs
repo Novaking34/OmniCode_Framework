@@ -54,7 +54,10 @@
 // -----------------------------------------------------------------------------
 
 pub mod adoc;
+pub mod audit;
+pub mod body;
 pub mod c_src;
+pub mod closing;
 pub mod frame;
 pub mod metadata;
 pub mod omni_tape;
@@ -75,7 +78,7 @@ pub mod track;
 // -----------------------------------------------------------------------------
 
 /// Ordered list of active format auditor submodule identifiers.
-pub const ACTIVE_AUDITORS: [&str; 11] = [
+pub const ACTIVE_AUDITORS: [&str; 14] = [
     adoc::ADOC_AUDITOR_ID,
     toml::TOML_AUDITOR_ID,
     tablet::TABLET_AUDITOR_ID,
@@ -87,6 +90,9 @@ pub const ACTIVE_AUDITORS: [&str; 11] = [
     track::TRACK_AUDITOR_ID,
     metadata::METADATA_AUDITOR_ID,
     opening::OPENING_AUDITOR_ID,
+    body::BODY_AUDITOR_ID,
+    audit::AUDIT_AUDITOR_ID,
+    closing::CLOSING_AUDITOR_ID,
 ];
 
 // =============================================================================
@@ -99,15 +105,14 @@ pub const ACTIVE_AUDITORS: [&str; 11] = [
 // -----------------------------------------------------------------------------
 
 /// Verifies registry uniqueness and cascades in-memory self-audits across all
-/// eleven auditor modules (`adoc`, `toml`, `tablet`, `frame`, `slate`,
-/// `rust_src`, `c_src`, `omni_tape`, `track`, `metadata`, `opening`).
+/// fourteen auditor modules (`adoc` through `audit` and `closing`).
 ///
 /// # Errors
 /// Returns the first encountered invariant violation across [`ACTIVE_AUDITORS`]
 /// or any child format auditor's `Sub-Assembly 4.1` probe.
 pub fn auditors_self_audit() -> Result<(), &'static str> {
-    if ACTIVE_AUDITORS.len() != 11 {
-        return Err("auditors suite self-audit failed: expected 11 active auditors");
+    if ACTIVE_AUDITORS.len() != 14 {
+        return Err("auditors suite self-audit failed: expected 14 active auditors");
     }
     for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {
         if id_a.is_empty() {
@@ -131,6 +136,9 @@ pub fn auditors_self_audit() -> Result<(), &'static str> {
     track::track_self_audit()?;
     metadata::metadata_self_audit()?;
     opening::opening_self_audit()?;
+    body::body_self_audit()?;
+    audit::audit_self_audit()?;
+    closing::closing_self_audit()?;
 
     Ok(())
 }
@@ -176,6 +184,9 @@ mod tests {
         assert!(track::is_track_auditor_ready());
         assert!(metadata::is_metadata_auditor_ready());
         assert!(opening::is_opening_auditor_ready());
+        assert!(body::is_body_auditor_ready());
+        assert!(audit::is_audit_auditor_ready());
+        assert!(closing::is_closing_auditor_ready());
     }
 
     // -------------------------------------------------------------------------
@@ -184,7 +195,7 @@ mod tests {
 
     #[test]
     fn test_auditors_sec3_invariants_unique_ids_and_count() {
-        assert_eq!(ACTIVE_AUDITORS.len(), 11);
+        assert_eq!(ACTIVE_AUDITORS.len(), 14);
         for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {
             assert!(!id_a.is_empty());
             for id_b in ACTIVE_AUDITORS.iter().skip(i + 1) {

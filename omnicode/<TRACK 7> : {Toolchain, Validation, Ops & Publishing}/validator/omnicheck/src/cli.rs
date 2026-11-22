@@ -1105,6 +1105,9 @@ fn render_report(label: &str, report: &CheckReport, opts: &GlobalOpts, out: &mut
                  \"checked\":{},\"warnings\":{},\"errors\":{},\
                  \"meta_standard\":{},\"meta_outdated\":{},\"meta_misaligned\":{},\
                  \"open_standard\":{},\"open_outdated\":{},\"open_misaligned\":{},\
+                 \"body_standard\":{},\"body_outdated\":{},\"body_misaligned\":{},\
+                 \"audit_standard\":{},\"audit_outdated\":{},\"audit_misaligned\":{},\
+                 \"closing_standard\":{},\"closing_outdated\":{},\"closing_misaligned\":{},\
                  \"verdict\":\"{}\",\"issues\":[",
                 escape_json_str(label),
                 report.items_checked,
@@ -1116,6 +1119,15 @@ fn render_report(label: &str, report: &CheckReport, opts: &GlobalOpts, out: &mut
                 report.opening_standard,
                 report.opening_outdated,
                 report.opening_misaligned,
+                report.body_standard,
+                report.body_outdated,
+                report.body_misaligned,
+                report.audit_standard,
+                report.audit_outdated,
+                report.audit_misaligned,
+                report.closing_standard,
+                report.closing_outdated,
+                report.closing_misaligned,
                 escape_json_str(verdict.as_token())
             );
             for (idx, issue) in report.issues.iter().enumerate() {
@@ -1230,6 +1242,34 @@ fn render_report(label: &str, report: &CheckReport, opts: &GlobalOpts, out: &mut
                     report.opening_standard, report.opening_outdated, report.opening_misaligned
                 );
             }
+            if !opts.quiet
+                && (report.body_standard + report.body_outdated + report.body_misaligned) > 0
+            {
+                let _ = writeln!(
+                    out,
+                    "[BODY] standard={} outdated={} misaligned={}",
+                    report.body_standard, report.body_outdated, report.body_misaligned
+                );
+            }
+            if !opts.quiet
+                && (report.audit_standard + report.audit_outdated + report.audit_misaligned) > 0
+            {
+                let _ = writeln!(
+                    out,
+                    "[AUDIT] standard={} outdated={} misaligned={}",
+                    report.audit_standard, report.audit_outdated, report.audit_misaligned
+                );
+            }
+            if !opts.quiet
+                && (report.closing_standard + report.closing_outdated + report.closing_misaligned)
+                    > 0
+            {
+                let _ = writeln!(
+                    out,
+                    "[CLOSING] standard={} outdated={} misaligned={}",
+                    report.closing_standard, report.closing_outdated, report.closing_misaligned
+                );
+            }
             let _ = writeln!(
                 out,
                 "{}",
@@ -1318,14 +1358,17 @@ pub fn run_check_invocation(
                     let _ = writeln!(
                         out,
                         "Active RuleSet [{}]: banner={} line={} vault={} pillar={} spine={} \
-                         open_chambers={}",
+                         open_chambers={} body_archetypes={} audit_keys={} closing_keys={}",
                         src.describe(),
                         loaded.banner_cols,
                         loaded.max_line_cols,
                         loaded.tablet_vault_cols,
                         loaded.tablet_pillar_col,
                         loaded.tape_spine.len(),
-                        loaded.open_standard_chambers.len()
+                        loaded.open_standard_chambers.len(),
+                        loaded.body_archetypes.len(),
+                        loaded.audit_contract_keys.len(),
+                        loaded.closing_contract_keys.len()
                     );
                 }
             } else {
@@ -1668,6 +1711,15 @@ fn execute_seal_command(
                         let fkind = MetadataFileKind::from_path(p);
                         let a = audit_metadata_with_rules(p, &text, fkind, rules, report);
                         let o = audit_opening_with_rules(p, &text, fkind, rules, report);
+                        let b = crate::auditors::body::audit_body_with_rules(
+                            p, &text, fkind, rules, report,
+                        );
+                        let q = crate::auditors::audit::audit_audit_with_rules(
+                            p, &text, fkind, rules, report,
+                        );
+                        let cl = crate::auditors::closing::audit_closing_with_rules(
+                            p, &text, fkind, rules, report,
+                        );
                         if opts.format == OutputFormat::Text && !opts.quiet {
                             let id_str = a
                                 .extracted
@@ -1685,22 +1737,60 @@ fn execute_seal_command(
                             } else {
                                 "verified"
                             };
+                            let contract_state = if !b.profile.contradictions.is_empty() {
+                                "CONTRADICTION"
+                            } else if b.profile.declared_contract.is_empty() {
+                                "unsealed"
+                            } else {
+                                "verified"
+                            };
+                            let qa_state = if !q.profile.contradictions.is_empty() {
+                                "CONTRADICTION"
+                            } else if q.profile.declared_contract.is_empty() {
+                                "unsealed"
+                            } else {
+                                "verified"
+                            };
+                            let sendoff_state = if !cl.profile.contradictions.is_empty() {
+                                "CONTRADICTION"
+                            } else if cl.profile.declared_contract.is_empty() {
+                                "unsealed"
+                            } else {
+                                "verified"
+                            };
                             let _ = writeln!(
                                 out,
-                                "[{}] {} | open={} | id={} | crypto={} | ledger={} | posture={}",
+                                "[{}] {} | open={} | body={} | audit={} | closing={} | id={} \
+                                 | crypto={} | ledger={} | posture={} | contract={} | qa={} \
+                                 | sendoff={}",
                                 a.tier.as_token(),
                                 p.display(),
                                 o.tier.as_token(),
+                                b.tier.as_token(),
+                                q.tier.as_token(),
+                                cl.tier.as_token(),
                                 id_str,
                                 a.seal_verified_crypto,
                                 in_ledger,
-                                posture_state
+                                posture_state,
+                                contract_state,
+                                qa_state,
+                                sendoff_state
                             );
                             if !a.gaps.is_empty() {
                                 let _ = writeln!(out, "  meta_gaps: {}", a.gaps.join(", "));
                             }
                             if !o.gaps.is_empty() {
                                 let _ = writeln!(out, "  open_gaps: {}", o.gaps.join(", "));
+                            }
+                            if !b.gaps.is_empty() {
+                                let _ = writeln!(out, "  body_gaps: {}", b.gaps.join(", "));
+                            }
+                            if !q.gaps.is_empty() {
+                                let _ = writeln!(out, "  audit_gaps: {}", q.gaps.join(", "));
+                            }
+                            if !cl.gaps.is_empty() {
+                                let _ = writeln!(out, "  closing_gaps: {}", cl.gaps.join(", "));
                             }
                         }
                     }

@@ -72,6 +72,10 @@ fn test_sys_auditors_sec1_always_pass_live_track0_no_tools_and_readme_doc() {
     assert_eq!(c0, 0, "Track 0 no-tools sweep failed:\n{o0}");
     assert!(o0.contains("VERDICT: +1:PROCEED"));
     assert!(o0.contains("[policy-pair]"));
+    assert!(o0.contains("[AUDIT] standard="));
+    assert!(o0.contains("[audit-summary]"));
+    assert!(o0.contains("[CLOSING] standard="));
+    assert!(o0.contains("[closing-summary]"));
 
     let t0_frame = common::track0_dir().join("track.frame").display().to_string();
     let (cf, of, _) = common::run_bin("omnicheck", &["frame", "-v", &t0_frame]);
@@ -99,6 +103,8 @@ fn test_sys_auditors_sec3_invariants_self_track_passes_fast() {
     let (c7, o7, _) = common::run_bin("omnicheck", &["--no-tools", "track", "-v", &t7]);
     assert_eq!(c7, 0, "Track 7 self-sweep failed:\n{o7}");
     assert!(o7.contains("VERDICT: +1:PROCEED"));
+    assert!(o7.contains("[audit-summary]"));
+    assert!(o7.contains("[closing-summary]"));
 }
 
 #[test]

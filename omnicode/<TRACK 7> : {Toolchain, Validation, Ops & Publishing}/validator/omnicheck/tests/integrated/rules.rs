@@ -67,6 +67,12 @@ fn copy_rules_to(guard: &TempDirGuard) {
         "metadata_standard.tablet",
         "opening_standard.toml",
         "opening_standard.tablet",
+        "body_standard.toml",
+        "body_standard.tablet",
+        "audit_standard.toml",
+        "audit_standard.tablet",
+        "closing_standard.toml",
+        "closing_standard.tablet",
     ] {
         let bytes = fs::read(src_dir.join(name)).expect("repo rule file must exist");
         guard.write(name, &bytes);

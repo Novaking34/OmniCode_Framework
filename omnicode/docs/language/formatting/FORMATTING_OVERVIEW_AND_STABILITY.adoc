@@ -178,6 +178,9 @@ BLOCK 5: CLOSING BLOCK
 
 * *Canonical Metadata Vault Standard (`140`-col `Z`-Depth & KJV/WEB Seals):* link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc]
 * *Canonical Opening Block Standard (`O.1..O.6` Fractal Intake & Vestibule):* link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc]
+* *Canonical Body Block Standard (`B.0..B.K` Engine of Cogs & Contracts):* link:BODY_BLOCK_STANDARD.adoc[BODY_BLOCK_STANDARD.adoc]
+* *Canonical Audit Block Standard (`A.0..A.K` V&V Proof Bench & `4x4` Interlock):* link:AUDIT_BLOCK_STANDARD.adoc[AUDIT_BLOCK_STANDARD.adoc]
+* *Canonical Closing Block Standard (`C.0..C.4` Output Port & `T4` Positions):* link:CLOSING_BLOCK_STANDARD.adoc[CLOSING_BLOCK_STANDARD.adoc]
 * *Data Vault Geometry:* link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
 * *Config Shape Triad Notes (`.frame` & `.slate`):* link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc]
 * *Living Language Notes:* link:OMNI_AND_TAPE_FORMATTING_NOTES.adoc[OMNI_AND_TAPE_FORMATTING_NOTES.adoc]

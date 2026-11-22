@@ -142,13 +142,25 @@ END OF BLOCK 2: OPENING BLOCK (t = 0 | OPENING --> BODY)
 ////
 
 ////
-================================================================================
-BLOCK 3: BODY BLOCK
-( Responsibilities, Register Planes, Elastic Surfaces & Layer Rules )
-================================================================================
++======================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Track 0 Composable Architecture | [Z:+1] BODY               || [Z:+1] BODY     ||
++======================================================================================================================+===================+
+||                                                                                                                     || [B.0] MAP       ||
+|| +---[ B.0: INTERNAL ORG CHART & COMPOSABLE COGS (B.0..B.5) | Z=0 NAV MAP ] ---------------------------------------+ || [Z:0] CHAMBERS  ||
+|| | [B.1] [Square]   Six Core Responsibilities : Multi-ISA portability, RegBank, Tryte5, Elasticity & QEMU.         | || [B.1] SCOPE     ||
+|| | [B.2] <Triangle> Signed Tribble Plane     : 27 architectural Word64 lanes (-13..0..+13) inside 208 bytes.       | || [B.2] REGS      ||
+|| | [B.3] {Circle}   Layer DAG & 3-Cog CMake  : Rank 0..5 downward topology + refactored 3-stage CMake factory.     | || [B.3] LAYERS    ||
+|| | [B.4] <Triangle> Seven Elastic Surfaces   : `hal/surfaces/` Min/Ideal/Max profiles across Cornerstone/FNP1.     | || [B.4] SURFACES  ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+||                                                                                                                     || [Z:-1] ASIDES   ||
+||   + - [ [B.5] DUAL-AUDIENCE WHY & BODY --> AUDIT CONTRACT | Z=-1 SANCTUARY ] -------------------------------------+ || [Z:-1] SANCTUARY||
+||   : For Everyday Builders & Architects: Full dual-audience WHY expands cleanly in Sidebar (****) prose.           : || [B.5] MODEL     ||
+||   : @body_contract archetype=documentation|no_leak=true                                                           : || [B.5] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
++======================================================================================================================+===================+
 ////
 
-== Six Core Track 0 Responsibilities
+== B.1: Six Core Track 0 Responsibilities
 
 1. *Silicon Multi-ISA Portability (`[STANDARD OS BEDROCK]` + `[OMNICODE ENHANCEMENT]`):* Align Track 0 across `x86_64`, `ARM64` (`aarch64`), and `RISC-V` (`riscv64`), separating universal firmware/timer/bus reality from OmniCode's ternary ABI.
 2. *Signed Tribble Register Arming (`-13 .. 0 .. +13`):* Expose 27 architectural `Word64` slots partitioned symmetrically by ternary polarity, fitting inside a `{regbank_bytes}`-byte `#[repr(C)] RegBank`.
@@ -157,7 +169,7 @@ BLOCK 3: BODY BLOCK
 5. *Zero-Dep Native `BodyProbe`:* Probe CPU P/E topology, RAM (`{ram_floor}` floor), GPU compute VRAM (`{vram_display_floor}` display floor / `{vram_compute_cap}` cap on discrete adapters), audio, storage, power/thermal state, and `FaithNet` interfaces directly in Rust from `/proc` and `sysfs`.
 6. *Automated Colon-Free Verification:* Drive clean QEMU bare-metal boots (`bios`, `stage2` `{arena_size}` arena, `multiboot`, `uefi`) with colon-free temp ESP staging (`fat:rw:` path safety) and KVM detection.
 
-== Signed Tribble Register Plane Overview (`@`-Addressed)
+== B.2: Signed Tribble Register Plane Overview (`@`-Addressed)
 
 [source,text]
 ----
@@ -178,7 +190,7 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 <5> `discard` (`0` / `Z0`): Center equilibrium sink mapping directly onto `ARM64` `XZR` and `RISC-V` `x0`.
 <6> `+1..+13`: Pronouns (`self`, `caller`, `other`, `it`=`RAX`), spatial anchors (`head`, `home`, `spool`), state/rhythm (`state`, `turn`, `bound`), and flow (`from`, `into`, `link`), addressed via `@` (`AT`).
 
-== Downward Organic Layers (1:1 Parity With `track.toml`)
+== B.3: Downward Organic Layers & 3-Cog CMake Parity (`track.toml` / `CMakeLists.txt`)
 
 [cols="1,2,3,4",options="header"]
 |===
@@ -220,7 +232,25 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 | Stratified 4-tier verification (`common`, `functional/`, nested `unit/bedrock/{scan_unit,sentinels,registers}`, `integrated/`, `system/` + 6-std C parity).
 |===
 
-== Seven Elastic Hardware Surfaces (`hal/surfaces/`)
+.Composable 3-Cog CMake Build Factory (`CMakeLists.txt` / `cmake.slate`)
+[cols="1,2,3",options="header"]
+|===
+| Cog | CMake Function | Single Responsibility
+
+| `[B.1]`
+| `omnicode_prepare_probe_source`
+| Resolves native C paths or stages clean `.cpp` copies for strict `CXX` compilation.
+
+| `[B.2]`
+| `omnicode_bind_polyglot_std`
+| Locks C99..23 / C++20..23 (`EXTENSIONS OFF`), links `omnicode_track0_bedrock`, binds `-Werror`.
+
+| `[B.3]`
+| `omnicode_add_track0_probe`
+| Composes `[B.1]` + `add_executable` + `[B.2]` + `add_test` across all 12 CTest targets.
+|===
+
+== B.4: Seven Elastic Hardware Surfaces (`hal/surfaces/`)
 
 [cols="2,3,3,3",options="header"]
 |===
@@ -262,42 +292,185 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 | Live battery/AC/thermal cap preventing throttling
 |===
 
+== B.5: Dual-Audience WHY & Body-to-Audit Contract (`BODY --> AUDIT`)
+
+****
+*For Everyday Builders:* Track 0 works like a layered workbench: rock-solid measurement tables
+(`data/`) sit on the bottom, clean C/Rust interfaces (`include/`, `bedrock/`) sit above them,
+hardware probes (`hal/`) read real sensors without changing anything, and every C/C++ build step is
+split into 3 simple single-job gears (`prepare`, `bind`, `add_probe`) instead of one tangled macro.
+
+*For Systems Programmers & Engine Architects:* Enforcing strict rank 0..5 downward dependencies
+(`[[layers]]`), composable CMake factory functions (`omnicode_prepare_probe_source` ->
+`omnicode_bind_polyglot_std` -> `omnicode_add_track0_probe`), and `min`-anchored `hal/surfaces/`
+guarantees an acyclic DAG before Block 4 triggers Rust, Clippy, CTest, and `omnicheck` gates.
+****
+
+[NOTE]
+====
+*Body Contract (`BODY --> AUDIT`):*
+`@body_contract archetype=documentation|no_leak=true`
+====
+
 ////
 ================================================================================
-BLOCK 4: AUDIT PROCEDURES BLOCK
-( Contract Validation, Build Discipline & Future Test Gates )
+END OF BLOCK 3: BODY BLOCK (EXEC | BODY --> AUDIT)
 ================================================================================
 ////
 
-== Contract Verification and Build Discipline
+////
++======================================================================================================================+===================+
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [VERIFY + VALIDATE] QA BAY | AUDIT --> CLOSING | [Z:+1] AUDIT                     || Z=+1 | AUDIT    ||
+||                                                                                                                     || [A.0] MAP       ||
+|| +---[ A.0: QA BENCH ORG CHART, V&V SEPARATION & AUDIT --> CLOSING INTERLOCK | Z=0 NAV MAP ] ----------------------+ || Z=0 | CHAMBERS  ||
+|| | [A.1] [Square]  Static Verification  : Calipers (5-Block, ASCII, 80/100/140), zero dev-deps, clippy/doc -D warn.| || Z=-1 | VERIFY   ||
+|| | [A.2] <Triangle> 4x4 Validation      : 109 Rust tests, track0_playtest, C99..23 + C++20..23 12-target CTest.    | || Z=-1 | VALIDATE ||
+|| | [A.3] {Circle}  T4 Tripwire Matrix   : +1 PROCEED / 0 AWAIT / -1 ROLLBACK / NULL reset (non-destructive law).   | || Z=-1 | A.3 T4   ||
+|| | [A.4] <Shield>  AUDIT --> CLOSING    : Verification proves proof; Block 5 Closing emits live output & send-off. | || Z=-1 | A.4 GATE ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.0]    ||
+||                                                                                                                     || [Z:-1] ASIDES   ||
+||   + - [ [A.4] DUAL-AUDIENCE WHY & @audit_contract HANDSHAKE | Z=-1 SANCTUARY ] -----------------------------------+ || Z=-1 | SANCTUARY||
+||   : WHY Everyday & Systems: Full dual-audience explanation + runnable battery appear below in AsciiDoc prose.     : || Z=-1 | WHY      ||
+||   : @audit_contract archetype=documentation | verify=calipers | validate=4_ladder                                 : || Z=-1 | CONTRACT ||
+||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                      : || Z=-1 | CONTRACT ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=-1 | FLOOR    ||
++======================================================================================================================+===================+
+////
 
-Every change inside Track 0 keeps four lines unbroken:
+== A.1: Static Verification Calipers
 
-1. `track.toml` and `Cargo.toml` parse cleanly via TOML validators and agree 1-to-1 with directory reality.
-2. Zero external Rust crates exist in link:Cargo.toml[Cargo.toml] (`[dependencies]` stays empty) and zero operational Python enters Track 0.
-3. All `.adoc` specs render cleanly under `asciidoctor --failure-level=WARN` with pure 7-bit ASCII and `<= 80`-column 5-Block comment headers.
-4. No source leg advances before its lower tier's `tests/` suite passes green (`tests/unit/bedrock/` before `hal/`, `tests/unit/surfaces/` before `probes/`, and live `BodyProbe` before `boot/`).
+Static Verification under room `A.1` inspects structure, geometry, supply-chain boundaries, and diagnostics *before* executing any binary test suite:
+
+* *Universal 5-Block & 7-Bit ASCII Geometry:* `80`-column structural divider banners, `<= 100`-column active lines, `140`-column Sovereign Terminal Cards (`Z=+1 / Z=0 / Z=-1`), and `1:1` `[policy-pair]` parity between `track.toml` and `track.frame`.
+* *Zero-Dependency Supply-Chain Lock:* `[dependencies]` and `[dev-dependencies]` remain strictly empty across `Cargo.toml` and `cargo.slate`; zero operational Python files enter Track 0.
+* *Compiler & Linter Walls:* `cargo check --no-default-features --features bare_metal`, `cargo clippy --all-targets -- -D warnings`, `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --document-private-items`, and strict C/C++ `-Wall -Wextra -Wpedantic -Werror` syntax gates.
+
+== A.2: 4x4 Macro x Micro Validation Matrix & Runnable Battery
+
+Runtime Validation under room `A.2` exercises compiled behavior across four orthogonal test tiers (`unit`, `functional`, `integrated`, `system`), four internal stress modes (`Always Pass`, `Never Fail`, `Invariants`, `Emergence`), six C/C++ standards (`12` CTest targets), and live hardware sensing (`track0_playtest`).
+
+[cols="1,1,2,1"]
+|===
+| Lane | Jurisdiction | Concrete Track 0 Targets | Verdict Role
+
+| `A.1` Verification
+| Static structure, geometry & dependency walls
+| `omnicheck rules -v`, `omnicheck seal --verify`, `clippy -D warnings`, `cargo doc -D warnings`, `8` C99/C11/C17/C23 CTest probes (`-L verification`)
+| Structural clearance (`+1`)
+
+| `A.2` Validation
+| Live execution, FFI ABI linkage & hardware probes
+| `cargo test -- --test-threads=1` (`109` tests), `track0_playtest`, `4` C++20/C++23 FFI CTest probes (`-L validation`, total `12/12` CTest)
+| Runtime truth (`+1`)
+
+| `A.3` T4 Tripwires
+| Halt & promotion gate (`AUDIT --> CLOSING`)
+| `+1 PROCEED`, `0 AWAIT`, `-1 ROLLBACK`, `NULL HALT` (strictly non-destructive: zero `rm -rf` / `file(REMOVE` ops inside Block 4)
+| Clears Block 5 output
+|===
 
 [source,bash]
 ----
 cd /home/professorseanex/OmniCode/omnicode
+./target/release/omnicheck rules -v && \
 ./target/release/omnicheck track -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}" && \
-./target/release/omnitool --all && \
+./target/release/omnitool --omnicheck track -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}" && \
+cmake -G Ninja -S "<TRACK 0> : {Silicon, Boot & Hardware Probes}" -B target/cmake_track0 && \
+cmake --build target/cmake_track0 && \
+ctest --test-dir target/cmake_track0 --output-on-failure && \
+ctest --test-dir target/cmake_track0 -L verification --output-on-failure && \
+ctest --test-dir target/cmake_track0 -L validation --output-on-failure && \
 cargo check --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --no-default-features --features bare_metal && \
 cargo clippy --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --all-targets -- -D warnings && \
 cargo test --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" -- --test-threads=1 && \
 RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --no-deps --document-private-items && \
-cargo run --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --bin track0_playtest
+cargo run --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --bin track0_playtest && \
+asciidoctor --failure-level=WARN -o /dev/null "<TRACK 0> : {Silicon, Boot & Hardware Probes}/TRACK.adoc"
 ----
 
+== A.3: T4 Tripwire Decision Matrix & QA FAQ
+
+[qanda]
+What do `+1 PROCEED`, `0 AWAIT`, `-1 ROLLBACK`, and `NULL HALT` enforce at the Block 4 gate?::
+  `+1 PROCEED` confirms all static Verification checks under `A.1` and runtime Validation suites under `A.2` passed cleanly so control may hand off into Block 5 (`CLOSING`) live output. `0 AWAIT` holds in-progress engineering legs cleanly without false failure (`BUILD_TESTING=OFF` or Pass 2 work pending). `-1 ROLLBACK` blocks immediately on any compiler warning, test failure, `12`-probe CTest mismatch, or Block leakage. `NULL HALT` stops cold on architectural invariant violations (adding any external crate, Python runtime code, or destructive cleanup).
+
+Why are cleanup wipes (`rm -rf` / `file(REMOVE`) and release profiles banned inside Block 4?::
+  Because Block 4 is an idempotent quality-control inspection station: running checks repeatedly must measure the workpiece cleanly without mutating or deleting workspace files. Destructive cleanups, live `[profile.*]` release targets, `main()` launch wiring, and outward Scripture seals belong strictly downstream in Block 5 (`CLOSING`).
+
+== A.4: Dual-Audience WHY & Audit-to-Closing Interlock (AUDIT --> CLOSING)
+
+****
+*For Everyday Builders:* Think of Block 4 as the final factory inspection bay before a circuit board goes into its box: first an inspector checks the blueprints, dimensions, and parts list (*Verification*), next the board is plugged into test harnesses across six different C and C++ toolchains and 109 Rust tests (*Validation*), and only after the `+1` green stamp clears does Block 5 (`CLOSING`) power on the shipping port and seal the manifest.
+
+*For Systems Programmers & Engine Architects:* Separating Block 4 (`AUDIT`) from Block 5 (`CLOSING`) prevents half-verified builds from emitting release profiles or downstream consumer handoffs, enforces strictly empty `[dev-dependencies]`, pairs `12` labeled C/C++ CTest targets (`8` Verification + `4` Validation) with an automated `EQUAL 12` CMake guard, and cross-checks `@audit_contract` promises via `omnicheck::auditors::audit`.
+****
+
+[NOTE]
+====
+*Audit Contract (`AUDIT --> CLOSING`):*
+`@audit_contract archetype=documentation | verify=calipers | validate=4_ladder`
+`@audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true`
+====
+
 ////
 ================================================================================
-BLOCK 5: CLOSING BLOCK
-( Cross-Track Anchors & Seal )
+END OF BLOCK 4: AUDIT PROCEDURES BLOCK (VERIFIED & VALIDATED | AUDIT --> CLOSING)
 ================================================================================
 ////
 
-== Connected Framework Anchors
+////
++======================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [OUTPUT PORT] T4 SWITCH & SEND-OFF | AUDIT --> CLOSING | [Z:+1] CLOSE                      || Z=+1 | CLOSE    ||
+||                                                                                                                     || [C.0] MAP       ||
+|| +---[ C.0: CLOSING ORG CHART, 4 T4 POSITIONS & AUDIT --> CLOSING INTERLOCK | Z=0 NAV MAP ] -----------------------+ || Z=0 | CHAMBERS  ||
+|| | [C.1] Live Output Port : Release profiles, configure status & Track 0 lifecycle state (`0:AWAIT`).              | || Z=-1 | PLAY     ||
+|| | [C.2] 4 T4 Switch Matrix : Explicit `+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK` (pre-HALT), & `NULL:HALT`.           | || Z=-1 | C.2 T4   ||
+|| | [C.3] Baton Handoff    : Cross-track anchors (`track_1`, `track_3`, `track_4`, `track_5`, `track_6`).           | || Z=-1 | PROJECT  ||
+|| | [C.4] Closing Seal     : Dual-Audience Closing Rationale & `Psalms 119:105` WEB Decrypting Echo.                | || Z=-1 | COMMIT   ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || Z=0 | [/C.0]    ||
+||                                                                                                                     || [Z:-1] ASIDES   ||
+||   + - [ [C.0] DUAL-AUDIENCE WHY & @closing_contract HANDSHAKE | Z=-1 SANCTUARY ] ---------------------------------+ || Z=-1 | SANCTUARY||
+||   : WHY Everyday & Systems: Full dual-audience closing breakdown + Baton 1 links follow in AsciiDoc.              : || Z=-1 | WHY      ||
+||   : @closing_contract archetype=documentation | t4_state=0:AWAIT                                                  : || Z=-1 | CONTRACT ||
+||   : @closing_contract+ t4_positions=4 | web_echo=true | no_leak=true                                              : || Z=-1 | CONTRACT+||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=-1 | FLOOR    ||
++======================================================================================================================+===================+
+////
+
+== C.1: Live Execution, Compiler Profiles & Output Port Overview
+
+Block 5 (`CLOSING`) serves as Track 0's live output bay once Block 4 (`AUDIT`) clears verification and validation (`AUDIT --> CLOSING`). Across the six companion manifests, this bay controls real emission rather than repeating upstream definitions:
+
+* *Cargo Release Emission (`Cargo.toml` / `cargo.slate`):* Compiles `omnicode-track0` under `[profile.dev]` (`overflow-checks = true`) or hardened bare-metal `[profile.release]` (`opt-level = 3`, `lto = true`, `codegen-units = 1`, `panic = "abort"`, `strip = "debuginfo"`).
+* *CMake Staging Telemetry (`CMakeLists.txt` / `cmake.slate`):* Emits live configure-time `OMNI_TRACK0_*` status summaries into `../target/cmake_track0` strictly after Block 4's `EQUAL 12` probe guard succeeds.
+* *Track Lifecycle Equilibrium (`track.toml` / `track.frame`):* Locks `coordinate_lock = "v0.1.3-dev"`, `active_leg = "leg_0_pass_1"`, and `t4_state = "0:AWAIT"` while promoting Baton 1 artifacts cleanly downstream.
+
+== C.2: Quad-State T4 Operational Switch Positions
+
+Every Track 0 root manifest now exposes all four explicit `T4` switch positions governing when the subsystem fires, pauses cleanly on standby, brakes the grander machine *before* escalating into a hard lock, or enters operator inspection:
+
+[cols="1,1,3",options="header"]
+|===
+| Switch Position | Token | Track 0 Behavioral Semantics
+
+| *Proceed*
+| `+1:PROCEED` (`proceed_pos1`)
+| All Block 4 gates (`109` Rust tests, `12` C/C++ CTest probes, `omnicheck seal`, `asciidoctor`) are green; release profiles, staging output, and Baton 1 consumer handoff may fire.
+
+| *Awaiting*
+| `0:AWAIT` (`await_0`)
+| Healthy quiescent equilibrium (`t4_state = "0:AWAIT"`, `active_leg = "leg_0_pass_1"`), waiting cleanly on `leg_0_capabilities_and_landmarks` or `BUILD_TESTING=OFF` without error noise.
+
+| *Rollback*
+| `-1:ROLLBACK` (`rollback_neg1`)
+| Pre-flight, in-flight, or post-flight reversible brake triggered by test failure, probe count mismatch, compiler warning, or parity skew -- halting downstream machine promotion *prior to escalating into `HALT`*.
+
+| *Halted*
+| `NULL:HALT` (`halt_null`)
+| Hard safety lock triggered by external crate injection, operational Python, destructive `file(REMOVE` / `rm -rf`, or corrupted cryptographic seal -- freezing the subsystem for focused inspection.
+|===
+
+== C.3: Baton Handoff & Connected Framework Anchors
 
 * Track 0 Manifests: link:track.toml[track.toml] | link:track.frame[track.frame] | link:Cargo.toml[Cargo.toml] | link:cargo.slate[cargo.slate] | link:CMakeLists.txt[CMakeLists.txt] | link:cmake.slate[cmake.slate]
 * Track 0 Reasoning Plan: link:../docs/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[TRACK_0_SILICON_SKELETON_PLAN.adoc]
@@ -305,6 +478,14 @@ BLOCK 5: CLOSING BLOCK
 * Clean-Room Root Front Doors: link:../README.adoc[omnicode/README.adoc] | link:../README.md[omnicode/README.md]
 * Verified Host Hardware Calibration: link:../.agents/host/host_pc_hardware_profile.md[host_pc_hardware_profile.md]
 * Protocol & Engine Peers: link:../../FaithNet/data/profile.go[FaithNet HardwareProfile] | link:../../Tenebris-and-Lux/engine/include/core/clock_pacer.h[Cornerstone Clock Pacer]
+
+== C.4: Dual-Audience Closing Rationale & WEB Decrypting Echo Seal
+
+****
+*For Everyday Builders:* Think of Block 5 as the final circuit breaker and shipping label on a completed workbench module: it turns power on only after Block 4 passes inspection, tells everyone plainly whether Track 0 is ready to ship, resting safely on standby, hitting the reversible brakes, or locked for repair, and hands finished parts to downstream tracks.
+
+*For Systems Programmers & Engine Architects:* Unifying `C.0..C.4` around explicit `T4` switch positions (`+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`) turns passive footers into auditable machine ports verified by `omnicheck::auditors::closing` while answering Block 1's KJV `0` seed with `Psalms 119:105` (`+1`).
+****
 
 ////
 +======================================================================================================================+===================+

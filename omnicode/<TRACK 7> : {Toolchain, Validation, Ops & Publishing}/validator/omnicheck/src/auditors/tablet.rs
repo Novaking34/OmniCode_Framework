@@ -477,6 +477,27 @@ pub fn audit_tablet_content_with_rules(
         rules,
         report,
     );
+    crate::auditors::body::audit_body_with_rules(
+        path,
+        text,
+        crate::auditors::metadata::MetadataFileKind::Tablet,
+        rules,
+        report,
+    );
+    crate::auditors::audit::audit_audit_with_rules(
+        path,
+        text,
+        crate::auditors::metadata::MetadataFileKind::Tablet,
+        rules,
+        report,
+    );
+    crate::auditors::closing::audit_closing_with_rules(
+        path,
+        text,
+        crate::auditors::metadata::MetadataFileKind::Tablet,
+        rules,
+        report,
+    );
 
     report.push_trace(
         "tablet",

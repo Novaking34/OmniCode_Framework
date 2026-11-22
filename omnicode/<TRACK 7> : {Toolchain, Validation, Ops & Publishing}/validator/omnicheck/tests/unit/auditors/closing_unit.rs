@@ -1,0 +1,191 @@
+// =============================================================================
+// BLOCK 1: METADATA BLOCK
+// ( Track 7 Tier-2 Unit Suite: 1:1 Mirror For `src/auditors/closing.rs` )
+// =============================================================================
+// @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+// @file          validator/omnicheck/tests/unit/auditors/closing_unit.rs
+// @id            omnicode.track7.validator.omnicheck.tests.unit.auditors.closing
+// @layer         Track 7: Automated Toolchain - Tier-2 Isolated Unit Suite
+// @archetype     verification | unit_mirror_suite
+// @version       0.1.3-dev
+// @coordinate    13% of Cycle 0 toward 1.0.0
+// @interface_rev Rev 5
+// @created       2026-11-22
+// @updated       2026-11-22
+// @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+// @repository    https://github.com/Novaking34/OmniCode_Framework
+// @system        OmniCode Track 7 Closing Auditor (`omnicheck::auditors::closing`)
+// @role          Stress 4 T4 Positions, Baton Counts, Profiles & @closing_contract
+// @maturity      Rev 5 5-Block Hardened | Paired 1:1 With src/auditors/closing.rs
+// @chassis       zero-deps | Rust 2024 | std-only
+// @scale         O(N) isolated in-memory Block 5 output & switch verification
+// @seams         tests_unit_of: src/auditors/closing.rs
+// @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
+//                2. Zero external crates, zero network I/O, zero mutations.
+//
+// PURPOSE & ARCHITECTURAL ROLE:
+//   Isolated Tier-2 unit suite exercising `src/auditors/closing.rs`: multi-line
+//   `baton_consumers` parsing, all 4 explicit `T4` switch states, upstream
+//   Block 1..4 leakage rejection, and clean legacy `0:PASSED_OUTDATED` handling.
+// =============================================================================
+
+//! Tier-2 unit tests mirroring `src/auditors/closing.rs`.
+
+// =============================================================================
+// BLOCK 2: OPENING BLOCK
+// ( Shared Imports & Unit Mirror Anchor )
+// =============================================================================
+
+use std::path::Path;
+
+use omnicheck::auditors::closing::{
+    CLOSING_AUDITOR_ID, audit_closing_with_rules, closing_self_audit,
+    extract_closing_profile_with_rules, is_closing_auditor_ready,
+};
+use omnicheck::auditors::metadata::MetadataFileKind;
+use omnicheck::{CheckReport, ClosingTier, RuleSet, T4Verdict};
+
+// =============================================================================
+// BLOCK 3: BODY BLOCK
+// ( Module Identifier Constant )
+// =============================================================================
+
+const UNIT_CLOSING_ID: &str = "omnicode.track7.validator.omnicheck.tests.unit.auditors.closing";
+
+// =============================================================================
+// BLOCK 4: AUDIT PROCEDURES BLOCK
+// ( Four-Section Ontological Unit Tests )
+// =============================================================================
+
+fn unit_closing_self_audit() -> Result<(), &'static str> {
+    if UNIT_CLOSING_ID.is_empty() || CLOSING_AUDITOR_ID.is_empty() {
+        return Err("closing unit ID empty");
+    }
+    closing_self_audit()
+}
+
+// -----------------------------------------------------------------------------
+// Section 1: Always Pass (Multi-Line Baton Array & 4 T4 Switch Positions)
+// -----------------------------------------------------------------------------
+
+#[test]
+fn test_unit_closing_sec1_always_pass_baton_and_four_positions() {
+    let rules = RuleSet::builtin_rev5();
+    let sample = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        "# AUDIT --> CLOSING | T4 Switch\n",
+        "# WHY Everyday: Clear output. WHY Systems: Consumers + 4 positions.\n",
+        "# @closing_contract archetype=manifest_handoff | baton_consumers=5\n",
+        "# @closing_contract+ t4_state=0:AWAIT | t4_positions=4 | web_echo=true | no_leak=true\n",
+        "[closing.lifecycle]\n",
+        "t4_state = \"0:AWAIT\"\n",
+        "[closing.positions]\n",
+        "proceed_pos1 = \"+1:PROCEED\"\n",
+        "await_0 = \"0:AWAIT\"\n",
+        "rollback_neg1 = \"-1:ROLLBACK\"\n",
+        "halt_null = \"NULL:HALT\"\n",
+        "[closing.handoff]\n",
+        "baton_consumers = [\n",
+        "  \"track_1\",\n  \"track_3\",\n  \"track_4\",\n  \"track_5\",\n  \"track_6\",\n",
+        "]\n",
+        "# @scripture_web_echo Proverbs 24:3 :: \"Through wisdom a house is built\"\n",
+    );
+    let prof = extract_closing_profile_with_rules(sample, MetadataFileKind::Toml, &rules);
+    assert_eq!(prof.observed_baton_consumers, Some(5));
+    assert_eq!(prof.observed_t4_positions.len(), 4);
+    assert_eq!(prof.observed_t4_state.as_deref(), Some("0:AWAIT"));
+    assert!(prof.has_web_echo);
+    assert!(prof.contradictions.is_empty(), "{:?}", prof.contradictions);
+}
+
+// -----------------------------------------------------------------------------
+// Section 2: Never Fail (Rejects Switch Omissions, Baton Lies & Leaks)
+// -----------------------------------------------------------------------------
+
+#[test]
+fn test_unit_closing_sec2_never_fail_rejects_lies_and_leaks() {
+    let rules = RuleSet::builtin_rev5();
+    let bad_switch = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        "# @closing_contract t4_positions=4\n",
+        "proceed_pos1 = \"+1:PROCEED\"\n",
+        "await_0 = \"0:AWAIT\"\n",
+    );
+    let mut r1 = CheckReport::default();
+    let a1 = audit_closing_with_rules(
+        Path::new("bad_sw.toml"),
+        bad_switch,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r1,
+    );
+    assert_eq!(a1.tier, ClosingTier::Misaligned);
+    assert_eq!(r1.verdict(), T4Verdict::Rollback);
+
+    let cmake_leak = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        "omnicode_add_track0_probe(\"illegal_in_b5\")\n",
+    );
+    let mut r2 = CheckReport::default();
+    let a2 = audit_closing_with_rules(
+        Path::new("CMakeLists.txt"),
+        cmake_leak,
+        MetadataFileKind::Cmake,
+        &rules,
+        &mut r2,
+    );
+    assert_eq!(a2.tier, ClosingTier::Misaligned);
+    assert!(a2.profile.has_block_leakage);
+
+    let no_echo = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        "# @closing_contract web_echo=true\n",
+    );
+    let mut r3 = CheckReport::default();
+    let a3 = audit_closing_with_rules(
+        Path::new("noecho.toml"),
+        no_echo,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r3,
+    );
+    assert_eq!(a3.tier, ClosingTier::Misaligned);
+    assert!(r3.error_count() >= 1);
+}
+
+// -----------------------------------------------------------------------------
+// Section 3: Invariants (Legacy Rev 5 Files Pass Cleanly as 0:PASSED_OUTDATED)
+// -----------------------------------------------------------------------------
+
+#[test]
+fn test_unit_closing_sec3_invariants_legacy_rev5_outdated_clean() {
+    let rules = RuleSet::builtin_rev5();
+    let legacy =
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n[closing.seal]\n";
+    let mut r = CheckReport::default();
+    let a = audit_closing_with_rules(
+        Path::new("leg.toml"),
+        legacy,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r,
+    );
+    assert_eq!(a.tier, ClosingTier::AlignedOutdated);
+    assert_eq!(r.error_count(), 0);
+    assert_eq!(r.closing_outdated, 1);
+}
+
+// -----------------------------------------------------------------------------
+// Section 4: Emergence (Self-Audit & Mirror Readiness)
+// -----------------------------------------------------------------------------
+
+#[test]
+fn test_unit_closing_sec4_emergence_readiness() {
+    assert!(unit_closing_self_audit().is_ok());
+    assert!(is_closing_auditor_ready());
+}
+
+// =============================================================================
+// BLOCK 5: CLOSING BLOCK
+// =============================================================================
+// Handshake: Closing Tier-2 unit suite complete.

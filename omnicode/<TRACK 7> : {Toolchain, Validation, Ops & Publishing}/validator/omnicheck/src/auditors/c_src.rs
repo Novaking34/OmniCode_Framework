@@ -283,6 +283,27 @@ pub fn audit_c_content_with_rules(
         rules,
         report,
     );
+    crate::auditors::body::audit_body_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::C,
+        rules,
+        report,
+    );
+    crate::auditors::audit::audit_audit_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::C,
+        rules,
+        report,
+    );
+    crate::auditors::closing::audit_closing_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::C,
+        rules,
+        report,
+    );
 
     report.push_trace(
         "c-src",

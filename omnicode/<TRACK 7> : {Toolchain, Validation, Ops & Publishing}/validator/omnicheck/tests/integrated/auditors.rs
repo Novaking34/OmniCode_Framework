@@ -262,6 +262,10 @@ fn test_int_auditors_sec3_invariants_no_tools_skips_compiler_probes() {
     audit_track_dir_with_options(g.path(), &rules, false, &mut r);
     assert_eq!(r.verdict(), T4Verdict::Proceed);
     assert!(!r.traces.iter().any(|t| t.contains("[c-abi]")));
+    assert!(r.traces.iter().any(|t| t.contains("[audit-summary]")));
+    assert!(r.audit_standard + r.audit_outdated + r.audit_misaligned > 0);
+    assert!(r.traces.iter().any(|t| t.contains("[closing-summary]")));
+    assert!(r.closing_standard + r.closing_outdated + r.closing_misaligned > 0);
 }
 
 #[test]

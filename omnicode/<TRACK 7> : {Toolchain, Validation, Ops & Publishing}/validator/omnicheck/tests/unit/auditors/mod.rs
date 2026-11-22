@@ -40,13 +40,18 @@
 
 // =============================================================================
 // BLOCK 2: OPENING BLOCK
-// ( Nine 1:1 Per-Auditor Unit Modules & Portal Imports )
+// ( Fourteen 1:1 Per-Auditor Unit Modules & Portal Imports )
 // =============================================================================
 
 mod adoc_unit;
+mod audit_unit;
+mod body_unit;
 mod c_src_unit;
+mod closing_unit;
 mod frame_unit;
+mod metadata_unit;
 mod omni_tape_unit;
+mod opening_unit;
 mod rust_src_unit;
 mod slate_unit;
 mod tablet_unit;
@@ -71,7 +76,7 @@ const UNIT_AUDITORS_ID: &str = "omnicode.track7.validator.omnicheck.tests.unit.a
 // =============================================================================
 
 fn unit_auditors_self_audit() -> Result<(), &'static str> {
-    if ACTIVE_AUDITORS.len() != 11 || UNIT_AUDITORS_ID.is_empty() {
+    if ACTIVE_AUDITORS.len() != 14 || UNIT_AUDITORS_ID.is_empty() {
         return Err("unit auditors umbrella drifted");
     }
     auditors_self_audit()
@@ -79,7 +84,7 @@ fn unit_auditors_self_audit() -> Result<(), &'static str> {
 
 #[test]
 fn test_unit_auditors_sec1_always_pass_registry_entries() {
-    assert_eq!(ACTIVE_AUDITORS.len(), 11);
+    assert_eq!(ACTIVE_AUDITORS.len(), 14);
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::adoc::ADOC_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::frame::FRAME_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::slate::SLATE_AUDITOR_ID));
@@ -87,6 +92,9 @@ fn test_unit_auditors_sec1_always_pass_registry_entries() {
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::omni_tape::OMNI_TAPE_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::metadata::METADATA_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::opening::OPENING_AUDITOR_ID));
+    assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::body::BODY_AUDITOR_ID));
+    assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::audit::AUDIT_AUDITOR_ID));
+    assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::closing::CLOSING_AUDITOR_ID));
 }
 
 #[test]
@@ -98,7 +106,7 @@ fn test_unit_auditors_sec2_never_fail_rejects_unknown_name() {
 #[test]
 fn test_unit_auditors_sec3_invariants_module_id_and_count() {
     assert_eq!(AUDITORS_MODULE_ID, "omnicode.track7.validator.omnicheck.auditors");
-    assert_eq!(ACTIVE_AUDITORS.len(), 11);
+    assert_eq!(ACTIVE_AUDITORS.len(), 14);
 }
 
 #[test]

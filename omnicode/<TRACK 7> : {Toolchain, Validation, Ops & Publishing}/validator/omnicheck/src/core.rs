@@ -204,6 +204,79 @@ impl OpeningTier {
     }
 }
 
+/// Three-tier Body Block (Block 3 Engine of Cogs) conformance classification.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BodyTier {
+    /// Full `140`-col Body Card, `B.0` Org Chart, monotonic `B.1..B.K`, zero leaks & contract.
+    Standard,
+    /// Clean Rev 5 Block 3 passing baseline gates with itemized upgrade debt.
+    AlignedOutdated,
+    /// Missing `BLOCK 3:`, fractured frame, leaked Block 2/4/5 sections, or contract contradiction.
+    Misaligned,
+}
+
+impl BodyTier {
+    /// Returns the canonical token string (`+1:STANDARD`, `0:PASSED_OUTDATED`, `-1:ROLLBACK`).
+    pub const fn as_token(self) -> &'static str {
+        match self {
+            Self::Standard => "+1:STANDARD",
+            Self::AlignedOutdated => "0:PASSED_OUTDATED",
+            Self::Misaligned => "-1:ROLLBACK",
+        }
+    }
+}
+
+/// Three-state conformance tier classifying Block 4 (`AUDIT BLOCK`) QA health
+/// across sovereign OmniCode files without breaking clean legacy Rev 5 files.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AuditTier {
+    /// Full `140`-col `A.0..A.K` QA Bench, V&V separation, `T4` tripwires,
+    /// `AUDIT --> CLOSING` interlock, and honest `@audit_contract` (`+1`).
+    Standard,
+    /// Valid legacy Rev 5 Block 4 with zero leaks, zero destructive ops, and
+    /// zero lies (`0:PASSED_OUTDATED`).
+    AlignedOutdated,
+    /// Missing `BLOCK 4:`, malformed `140`-col frame, destructive command, block
+    /// leakage, or false `@audit_contract` claim (`-1:ROLLBACK`).
+    Misaligned,
+}
+
+impl AuditTier {
+    /// Returns the canonical token string (`+1:STANDARD`, `0:PASSED_OUTDATED`, `-1:ROLLBACK`).
+    pub const fn as_token(self) -> &'static str {
+        match self {
+            Self::Standard => "+1:STANDARD",
+            Self::AlignedOutdated => "0:PASSED_OUTDATED",
+            Self::Misaligned => "-1:ROLLBACK",
+        }
+    }
+}
+
+/// Three-state conformance tier classifying Block 5 (`CLOSING BLOCK`) health
+/// across sovereign OmniCode files without breaking clean legacy Rev 5 files.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ClosingTier {
+    /// Full `140`-col `C.0..C.4` Output Port, 4 explicit `T4` switch positions,
+    /// `AUDIT --> CLOSING` gate, Dual-Audience `WHY`, and honest `@closing_contract` (`+1`).
+    Standard,
+    /// Valid legacy Rev 5 Block 5 with zero leaks and zero lies (`0:PASSED_OUTDATED`).
+    AlignedOutdated,
+    /// Missing `BLOCK 5:`, malformed `140`-col frame, upstream block leakage, or
+    /// false `@closing_contract` claim (`-1:ROLLBACK`).
+    Misaligned,
+}
+
+impl ClosingTier {
+    /// Returns the canonical token string (`+1:STANDARD`, `0:PASSED_OUTDATED`, `-1:ROLLBACK`).
+    pub const fn as_token(self) -> &'static str {
+        match self {
+            Self::Standard => "+1:STANDARD",
+            Self::AlignedOutdated => "0:PASSED_OUTDATED",
+            Self::Misaligned => "-1:ROLLBACK",
+        }
+    }
+}
+
 /// Aggregated validation outcome collected across one or more audited targets.
 #[derive(Debug, Default)]
 pub struct CheckReport {
@@ -221,6 +294,24 @@ pub struct CheckReport {
     pub opening_outdated: usize,
     /// Count of audited files failing (`-1:ROLLBACK`) Opening Block checks.
     pub opening_misaligned: usize,
+    /// Count of audited files achieving full `+1:STANDARD` Body Block conformance.
+    pub body_standard: usize,
+    /// Count of audited files passing as `0:PASSED_OUTDATED` for Body Block upgrades.
+    pub body_outdated: usize,
+    /// Count of audited files failing (`-1:ROLLBACK`) Body Block checks.
+    pub body_misaligned: usize,
+    /// Count of audited files achieving full `+1:STANDARD` Audit Block QA Bench.
+    pub audit_standard: usize,
+    /// Count of audited files passing as `0:PASSED_OUTDATED` for Audit Block upgrades.
+    pub audit_outdated: usize,
+    /// Count of audited files failing (`-1:ROLLBACK`) Audit Block checks.
+    pub audit_misaligned: usize,
+    /// Count of audited files achieving full `+1:STANDARD` Closing Block output port.
+    pub closing_standard: usize,
+    /// Count of audited files passing as `0:PASSED_OUTDATED` for Closing Block upgrades.
+    pub closing_outdated: usize,
+    /// Count of audited files failing (`-1:ROLLBACK`) Closing Block checks.
+    pub closing_misaligned: usize,
     /// Informational notes emitted during execution (e.g., pending C headers).
     pub notes: Vec<String>,
     /// Ordered provenance traces recording what each auditor read and verified.
@@ -293,6 +384,33 @@ impl CheckReport {
             OpeningTier::Standard => self.opening_standard += 1,
             OpeningTier::AlignedOutdated => self.opening_outdated += 1,
             OpeningTier::Misaligned => self.opening_misaligned += 1,
+        }
+    }
+
+    /// Increments the Body Block conformance counter corresponding to `tier`.
+    pub fn record_body_tier(&mut self, tier: BodyTier) {
+        match tier {
+            BodyTier::Standard => self.body_standard += 1,
+            BodyTier::AlignedOutdated => self.body_outdated += 1,
+            BodyTier::Misaligned => self.body_misaligned += 1,
+        }
+    }
+
+    /// Increments the Audit Block conformance counter corresponding to `tier`.
+    pub fn record_audit_tier(&mut self, tier: AuditTier) {
+        match tier {
+            AuditTier::Standard => self.audit_standard += 1,
+            AuditTier::AlignedOutdated => self.audit_outdated += 1,
+            AuditTier::Misaligned => self.audit_misaligned += 1,
+        }
+    }
+
+    /// Increments the Closing Block conformance counter corresponding to `tier`.
+    pub fn record_closing_tier(&mut self, tier: ClosingTier) {
+        match tier {
+            ClosingTier::Standard => self.closing_standard += 1,
+            ClosingTier::AlignedOutdated => self.closing_outdated += 1,
+            ClosingTier::Misaligned => self.closing_misaligned += 1,
         }
     }
 }
@@ -492,17 +610,33 @@ fn has_sovereign_vault_hull(text: &str, max_cols: usize, vault_cols: usize) -> b
     })
 }
 
-/// Locates optional `1..`-based `[start, end]` span of a wide Opening Vestibule /
-/// full Block 2 Terminal-Image Card framing `BLOCK 2:` up to its final closing hull
-/// strictly before `block3_line`.
-pub fn find_opening_vestibule_span(
+/// Strips unquoted trailing `# ...` comments cleanly across TOML, CMake, and Slate.
+pub fn strip_unquoted_hash(line: &str) -> &str {
+    let bytes = line.as_bytes();
+    let mut in_quote = false;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if bytes[i] == b'"' && (i == 0 || bytes[i - 1] != b'\\') {
+            in_quote = !in_quote;
+        } else if bytes[i] == b'#' && !in_quote {
+            return &line[..i];
+        }
+        i += 1;
+    }
+    line
+}
+
+/// Locates optional `1..`-based `[start, end]` span of a wide `140`-col Sovereign
+/// Terminal-Image card framing `block_line` (`BLOCK 2:` or `BLOCK 3:`) strictly
+/// before `next_block_line`.
+pub fn find_sovereign_block_span(
     text: &str,
-    block2_line: usize,
-    block3_line: usize,
+    block_line: usize,
+    next_block_line: usize,
     max_cols: usize,
     vault_cols: usize,
 ) -> Option<(usize, usize)> {
-    if block2_line == usize::MAX || block2_line >= block3_line {
+    if block_line == usize::MAX || block_line >= next_block_line {
         return None;
     }
     let lines: Vec<&str> = text.lines().collect();
@@ -514,8 +648,10 @@ pub fn find_opening_vestibule_span(
             && b.ends_with('+')
             && b.len() > max_cols
     };
-    let search_lo = block2_line.saturating_sub(2);
-    let search_hi = (block2_line + 1).min(lines.len()).min(block3_line.saturating_sub(1));
+    let search_lo = block_line.saturating_sub(2);
+    let search_hi = (block_line + 1)
+        .min(lines.len())
+        .min(next_block_line.saturating_sub(1));
     let mut open_idx = None;
     for (idx, line) in lines
         .iter()
@@ -526,7 +662,7 @@ pub fn find_opening_vestibule_span(
         if is_wide_cap(line) {
             let prev_is_hull = idx > 0
                 && strip_vault_comment_prefix(lines[idx - 1]).starts_with("||");
-            let shared_frame_joint = idx + 1 == block2_line.saturating_sub(1)
+            let shared_frame_joint = idx + 1 == block_line.saturating_sub(1)
                 && idx + 1 < lines.len()
                 && strip_vault_comment_prefix(lines[idx + 1]).starts_with("||");
             if !prev_is_hull || shared_frame_joint {
@@ -536,7 +672,7 @@ pub fn find_opening_vestibule_span(
         }
     }
     let open_idx = open_idx?;
-    let max_scan = lines.len().min(block3_line.saturating_sub(1));
+    let max_scan = lines.len().min(next_block_line.saturating_sub(1));
     let mut close_idx = open_idx;
     for (idx, line) in lines.iter().enumerate().take(max_scan).skip(open_idx + 1) {
         let b = strip_vault_comment_prefix(line);
@@ -559,6 +695,60 @@ pub fn find_opening_vestibule_span(
         }
     }
     (close_idx > open_idx).then_some((open_idx + 1, close_idx + 1))
+}
+
+/// Locates optional `1..`-based `[start, end]` span of a wide Opening Card
+/// framing `BLOCK 2:` up to its final closing hull strictly before `block3_line`.
+pub fn find_opening_vestibule_span(
+    text: &str,
+    block2_line: usize,
+    block3_line: usize,
+    max_cols: usize,
+    vault_cols: usize,
+) -> Option<(usize, usize)> {
+    find_sovereign_block_span(text, block2_line, block3_line, max_cols, vault_cols)
+}
+
+/// Locates optional `1..`-based `[start, end]` span of a wide Body Terminal-Image
+/// Card framing `BLOCK 3:` up to its final closing hull strictly before `block4_line`.
+pub fn find_body_frame_span(
+    text: &str,
+    block3_line: usize,
+    block4_line: usize,
+    max_cols: usize,
+    vault_cols: usize,
+) -> Option<(usize, usize)> {
+    find_sovereign_block_span(text, block3_line, block4_line, max_cols, vault_cols)
+}
+
+/// Locates optional `1..`-based `[start, end]` span of a wide Audit QA Frame
+/// framing `BLOCK 4:` up to its final closing hull strictly before `block5_line`.
+pub fn find_audit_frame_span(
+    text: &str,
+    block4_line: usize,
+    block5_line: usize,
+    max_cols: usize,
+    vault_cols: usize,
+) -> Option<(usize, usize)> {
+    find_sovereign_block_span(text, block4_line, block5_line, max_cols, vault_cols)
+}
+
+/// Locates optional `1..`-based `[start, end]` span of a wide Closing Output Frame
+/// framing `BLOCK 5:` through its final closing hull at EOF.
+pub fn find_closing_frame_span(
+    text: &str,
+    block5_line: usize,
+    total_lines: usize,
+    max_cols: usize,
+    vault_cols: usize,
+) -> Option<(usize, usize)> {
+    find_sovereign_block_span(
+        text,
+        block5_line,
+        total_lines.saturating_add(1),
+        max_cols,
+        vault_cols,
+    )
 }
 
 /// Enforces cross-language hygiene parameterized by a loaded [`RuleSet`].
@@ -621,24 +811,16 @@ pub fn audit_common_hygiene_with_rules(
     }
 
     let has_vault_hull = has_sovereign_vault_hull(text, rules.max_line_cols, rules.vault_cols);
-    let block2_line = text
-        .lines()
-        .enumerate()
-        .find(|(_, l)| is_block_banner_line(l, "BLOCK 2:"))
-        .map(|(i, _)| i + 1)
-        .unwrap_or(usize::MAX);
-    let block5_line = text
-        .lines()
-        .enumerate()
-        .find(|(_, l)| is_block_banner_line(l, "BLOCK 5:"))
-        .map(|(i, _)| i + 1)
-        .unwrap_or(usize::MAX);
-    let block3_line = text
-        .lines()
-        .enumerate()
-        .find(|(_, l)| is_block_banner_line(l, "BLOCK 3:"))
-        .map(|(i, _)| i + 1)
-        .unwrap_or(block5_line);
+    let find_blk = |m: &str| {
+        text.lines()
+            .enumerate()
+            .find(|(_, l)| is_block_banner_line(l, m))
+            .map(|(i, _)| i + 1)
+    };
+    let block2_line = find_blk("BLOCK 2:").unwrap_or(usize::MAX);
+    let block5_line = find_blk("BLOCK 5:").unwrap_or(usize::MAX);
+    let block4_line = find_blk("BLOCK 4:").unwrap_or(block5_line);
+    let block3_line = find_blk("BLOCK 3:").unwrap_or(block4_line);
     let opening_vestibule_span = find_opening_vestibule_span(
         text,
         block2_line,
@@ -646,12 +828,38 @@ pub fn audit_common_hygiene_with_rules(
         rules.max_line_cols,
         rules.vault_cols,
     );
+    let body_frame_span = find_body_frame_span(
+        text,
+        block3_line,
+        block4_line,
+        rules.max_line_cols,
+        rules.vault_cols,
+    );
+    let audit_frame_span = find_audit_frame_span(
+        text,
+        block4_line,
+        block5_line,
+        rules.max_line_cols,
+        rules.vault_cols,
+    );
+    let total_lines = text.lines().count();
+    let closing_frame_span = find_closing_frame_span(
+        text,
+        block5_line,
+        total_lines,
+        rules.max_line_cols,
+        rules.vault_cols,
+    );
 
     for (idx, line) in text.lines().enumerate() {
         let line_no = idx + 1;
-        let in_opening_vestibule = opening_vestibule_span
+        let in_opening = opening_vestibule_span
             .is_some_and(|(s, e)| line_no >= s && line_no <= e);
-        let in_vault_zone = line_no < block2_line || in_opening_vestibule || line_no >= block5_line;
+        let in_body = body_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
+        let in_audit = audit_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
+        let in_closing = closing_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
+        let in_framed_block = in_opening || in_body || in_audit || in_closing;
+        let in_vault_zone = line_no < block2_line || in_framed_block || line_no >= block5_line;
         if let Some(len) = banner_line_over_limit_with(line, rules.banner_cols) {
             report.push_error(
                 path,
@@ -666,7 +874,7 @@ pub fn audit_common_hygiene_with_rules(
             && !(has_vault_hull
                 && in_vault_zone
                 && (is_sovereign_vault_line(line, rules.vault_cols)
-                    || (in_opening_vestibule
+                    || (in_framed_block
                         && is_sovereign_framed_code_line(
                             line,
                             rules.max_line_cols,

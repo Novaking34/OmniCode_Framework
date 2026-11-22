@@ -1,0 +1,91 @@
++==================================================================================================+
+| BLOCK 1: METADATA | Track 7 Three-Tier Closing Standard & T4 Positions    | [B1] METADATA        |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 1.1]           |
+| | ROOM 1.1: RULE SCHEMA IDENTITY & PROVENANCE                           | | SCHEMA_CONTRACT      |
+| +-----------------------------------------------------------------------+ |                      |
+| | id            : omnicode.track7.validator.rules.closing_standard      | | layer: rules         |
+| | name          : closing_standard                                      | | rank:  0 (pure)      |
+| | version       : 0.1.3-dev  (13% of Cycle 0 toward 1.0.0 | Rev 5)      | | passivity: wx_safe   |
+| | toml_pair     : closing_standard.toml                                 | | pair: 1:1 exact      |
+| | seams_out     : validator/omnicheck/src/auditors/closing.rs           | | date: 2026-11-22     |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 1.2]           |
+| | ROOM 1.2: CLOSING STANDARD VALIDATION INVARIANTS                      | | INVARIANTS [!]       |
+| +-----------------------------------------------------------------------+ |                      |
+| | 1. Enforces C.0..C.4 output port & 4 T4 switch positions.             | | floor: 7-bit ASCII   |
+| | 2. Mirrors closing_standard.toml 1:1 with RuleSet::builtin_rev5().    | | parity: +1:PROCEED   |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 2: OPENING | Conformance Tiers & Pass Minimum Bounds                | [B2] OPENING         |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 2.1]           |
+| | ROOM 2.1: THREE-STATE CLOSING TIER TOKENS                             | | TIER TOKENS          |
+| +-----------------------------------------------------------------------+ |                      |
+| | closing_tier_failed   : -1:ROLLBACK                                   | | broken or leaking    |
+| | closing_tier_outdated : 0:PASSED_OUTDATED                             | | legacy valid debt    |
+| | closing_tier_standard : +1:STANDARD                                   | | full C.0..C.4 seal   |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 2.2]           |
+| | ROOM 2.2: MINIMUM CLOSING GATES & 140-COL / MAP RAILS                 | | THRESHOLD GATES      |
+| +-----------------------------------------------------------------------+ |                      |
+| | closing_require_block5      : true                                    | | BLOCK 5 mandatory    |
+| | closing_require_frame_140   : true                                    | | 140-col Z=+1 frame   |
+| | closing_require_closing_map : true                                    | | C.0 map required     |
+| | closing_require_non_empty   : true                                    | | C.1..C.K or notice   |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 3: BODY | Output Port Standard, 4 T4 Positions & Contract Keys      | [B3] BODY            |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 3.1]           |
+| | ROOM 3.1: FULL STANDARD CLOSING GATES                                 | | FULL STANDARD        |
+| +-----------------------------------------------------------------------+ |                      |
+| | closing_require_flow_gate        : true                               | | AUDIT --> CLOSING    |
+| | closing_require_dual_audience    : true                               | | WHY human + systems  |
+| | closing_require_contract         : true                               | | @closing_contract    |
+| | closing_require_contract_honesty : true                               | | zero contradictions  |
+| | closing_forbid_block_leakage     : true                               | | no B1..B4 bleed      |
+| | closing_require_t4_positions     : true                               | | +1 / 0 / -1 / NULL   |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 3.2]           |
+| | ROOM 3.2: FLOW MARKERS & VERIFIED CONTRACT KEYS                       | | ONTOLOGY LISTS       |
+| +-----------------------------------------------------------------------+ |                      |
+| | closing_flow_markers  : AUDIT|CLOSING|T4                              | | AUDIT --> CLOSING    |
+| | closing_contract_keys : archetype|profiles|baton_consumers|t4_state   | | live checked keys    |
+| | closing_contract_more : t4_positions|web_echo|no_leak                 | | T4 switch + WEB seal |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 4: AUDIT | Expected Parity Counts & Standard Integrity Checks       | [B4] AUDIT           |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 4.1]           |
+| | ROOM 4.1: MACHINE-READABLE PARITY BOUNDS                              | | SELF-CHECK           |
+| +-----------------------------------------------------------------------+ |                      |
+| | expected_closing_tier_count        : 3                                | | FAIL/OUTDATED/STD    |
+| | expected_closing_flow_marker_count : 3                                | | AUDIT/CLOSING/T4     |
+| | expected_closing_contract_key_count: 7                                | | 7 honesty keys       |
+| | require_tablet_pair                : true                             | | 1:1 TOML <-> tablet  |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 5: CLOSING | Rule Seal & Consumer Handshake                         | [B5] CLOSING         |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 5.1]           |
+| | ROOM 5.1: TRACK 7 CONSUMER & CLOSING STANDARD SEAL                    | | PROCEED_SEAL         |
+| +-----------------------------------------------------------------------+ |                      |
+| | consumer : track_7:validator/omnicheck                                | | verified consumer    |
+| | t4_state : +1:PROCEED                                                 | | active parity lock   |
+| | status   : TRACK7_CLOSING_STANDARD_SEALED                             | | Rev 5 100-col clean  |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++==================================================================================================+

@@ -55,7 +55,7 @@
 use std::path::Path;
 
 use crate::core::{
-    CheckReport, DataPairIdentity, T4Verdict, audit_common_hygiene_with_rules,
+    CheckReport, DataPairIdentity, T4Verdict, audit_common_hygiene_with_rules, strip_unquoted_hash,
 };
 use crate::rules::RuleSet;
 
@@ -105,22 +105,6 @@ impl TomlManifestFlags {
             t4_state: self.seal_t4_state.unwrap_or_default(),
         })
     }
-}
-
-/// Strips unquoted trailing `# ...` comments cleanly.
-fn strip_unquoted_hash(line: &str) -> &str {
-    let bytes = line.as_bytes();
-    let mut in_quote = false;
-    let mut i = 0usize;
-    while i < bytes.len() {
-        if bytes[i] == b'"' && (i == 0 || bytes[i - 1] != b'\\') {
-            in_quote = !in_quote;
-        } else if bytes[i] == b'#' && !in_quote {
-            return &line[..i];
-        }
-        i += 1;
-    }
-    line
 }
 
 /// Unquotes matching `"..."` TOML scalar literals cleanly.
@@ -290,6 +274,27 @@ pub fn audit_toml_content_with_rules(
         report,
     );
     crate::auditors::opening::audit_opening_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Toml,
+        rules,
+        report,
+    );
+    crate::auditors::body::audit_body_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Toml,
+        rules,
+        report,
+    );
+    crate::auditors::audit::audit_audit_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Toml,
+        rules,
+        report,
+    );
+    crate::auditors::closing::audit_closing_with_rules(
         path,
         &text,
         crate::auditors::metadata::MetadataFileKind::Toml,

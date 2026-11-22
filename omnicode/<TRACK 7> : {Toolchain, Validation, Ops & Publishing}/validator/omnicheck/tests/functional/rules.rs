@@ -94,6 +94,10 @@ fn test_func_rules_sec3_invariants_rev5_rulers() {
     assert_eq!(r.max_line_cols, 100);
     assert_eq!(r.tablet_vault_cols, 100);
     assert_eq!(r.tablet_pillar_col, 77);
+    assert_eq!(r.audit_flow_markers, vec!["AUDIT", "CLOSING", "T4"]);
+    assert_eq!(r.audit_contract_keys.len(), 8);
+    assert_eq!(r.closing_flow_markers, vec!["AUDIT", "CLOSING", "T4"]);
+    assert_eq!(r.closing_contract_keys.len(), 7);
 }
 
 #[test]

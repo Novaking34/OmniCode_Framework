@@ -198,6 +198,7 @@ BLOCK 5: CLOSING BLOCK
 == Companion Guides & Primary Enforcement Sources
 
 * *Block 1 Sovereign Vault Standard (`M.1..M.8` & `ALGO-02`):* link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc]
+* *Block 3 Body Block Standard (`B.0..B.K` Engine of Simple Cogs):* link:BODY_BLOCK_STANDARD.adoc[BODY_BLOCK_STANDARD.adoc]
 * *Formatting Stability Overview:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc]
 * *Config Shape Triad Notes (`.frame` & `.slate`):* link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc]
 * *Sealed `.tablet` Vault Spec:* link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]

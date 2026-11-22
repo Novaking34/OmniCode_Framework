@@ -229,6 +229,27 @@ pub fn audit_slate_content_with_rules(
         rules,
         report,
     );
+    crate::auditors::body::audit_body_with_rules(
+        path,
+        &text,
+        MetadataFileKind::Slate,
+        rules,
+        report,
+    );
+    crate::auditors::audit::audit_audit_with_rules(
+        path,
+        &text,
+        MetadataFileKind::Slate,
+        rules,
+        report,
+    );
+    crate::auditors::closing::audit_closing_with_rules(
+        path,
+        &text,
+        MetadataFileKind::Slate,
+        rules,
+        report,
+    );
 
     report.push_trace(
         "slate",

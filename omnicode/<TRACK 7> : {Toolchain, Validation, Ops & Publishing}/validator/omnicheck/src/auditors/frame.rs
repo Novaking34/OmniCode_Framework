@@ -261,6 +261,27 @@ pub fn audit_frame_content_with_rules(
         rules,
         report,
     );
+    crate::auditors::body::audit_body_with_rules(
+        path,
+        &text,
+        MetadataFileKind::Frame,
+        rules,
+        report,
+    );
+    crate::auditors::audit::audit_audit_with_rules(
+        path,
+        &text,
+        MetadataFileKind::Frame,
+        rules,
+        report,
+    );
+    crate::auditors::closing::audit_closing_with_rules(
+        path,
+        &text,
+        MetadataFileKind::Frame,
+        rules,
+        report,
+    );
 
     report.push_trace(
         "frame",

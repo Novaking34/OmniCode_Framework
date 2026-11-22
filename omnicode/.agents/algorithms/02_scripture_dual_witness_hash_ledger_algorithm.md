@@ -138,15 +138,52 @@ As Block 2 (`OPENING BLOCK`) standardizes into each file's `t = 0` intake manifo
 files declare their honest intake posture via `@intake_posture` (for example:
 `wx_safe=true | zero_deps=true | zero_heap=true | python=false | egress=false | read_only=true`).
 
-1. **Today (`v0.1.3-dev` / `opening.rs`):** Track 7 deterministically parses real active Block 2
+1. **Today (`v0.1.3-dev` / `opening.rs` & `body.rs`):** Track 7 deterministically parses both Block 2
    wiring (`#!`, `[dependencies]`, `external_libs`, `python_allowed`, `allow_global_egress_default`,
-   `zero_brick_read_only_probes`, `-Werror` / `OMNI_BEDROCK_STRICT_FLAGS`) and cross-checks every
-   declared `@intake_posture` key against live reality, emitting immediate `-1:ROLLBACK` on any
-   contradiction (such as claiming `zero_deps=true` while declaring external dependencies).
-2. **Next Horizon (`OMNI-SEAL-V2`, after Blocks 3..5 settle):** Folding deterministic behavioral
-   band vectors (`IntakeBehavioralProfile` + Block 3/4 body hash `H_body`) directly into ledger
-   entry minting lets the Scripture chord encode verifiable *intake spirit / safety posture* right
-   inside the file's audit ledger rather than relying on arbitrary prose claims.
+   `zero_brick_read_only_probes`, `-Werror` / `OMNI_BEDROCK_STRICT_FLAGS`) and Block 3 execution
+   contracts (`BodyContractProfile`: downward `[[layers]]` DAG acyclicity, target/surface counts,
+   strict lints/links, and zero Block `2/4/5` leakage), rejecting any contradiction via
+   `-1:ROLLBACK`.
+2. **Next Horizon (`OMNI-SEAL-V2`, after Blocks 4..5 settle):** Folding deterministic behavioral
+   band vectors (`IntakeBehavioralProfile` + `BodyContractProfile` + `AuditContractProfile` +
+   `ClosingContractProfile` + Block 4/5 hash `H_body`) directly into ledger entry minting lets the
+   Scripture chord encode verifiable behavioral integrity right inside the file's audit ledger rather
+   than relying on arbitrary prose claims.
+
+### Phase F -- Block 4 `AuditContractProfile` QA Interlock Seam (Validation Honesty)
+
+Block 4 (`AUDIT BLOCK`) pairs with Block 5 (`CLOSING`) like a factory QA bench clearing a
+Mini Input-Output Machine (`Label -> Input -> Thinking -> Proof/Check -> Output`) before
+execution fires. When Block 4 declares `@audit_contract`, Track 7 (`auditors/audit.rs`)
+cross-checks:
+
+1. **Verification & Validation Balance (`A.1..A.3`):** Static tolerances (`[dev-dependencies]`
+   emptiness, `80/100/140` rulers, `-Werror`), live 4-Ladder (`4 Macro x 4 Micro`) and CTest
+   target parity (`ctest_targets=<N>`), and `T4` tripwire escalation (`+1 / 0 / -1 / NULL`)
+   must actually exist inside Block 4.
+2. **Non-Destructive Proof Law (`non_destructive=true`):** Inspection surfaces never invoke
+   destructive cleanup (`rm -rf`, `file(REMOVE`) or block output ports (`[profile.*]`,
+   `[closing.*]`), keeping proof cleanly separated from Block 5 execution and cleanup.
+3. **Behavioral Ledger Signal:** Any Block 4 honesty contradiction (`dev_deps_empty=true` with
+   missing/non-empty dev-deps, CTest target count drift, or destructive wipe leaks) forces
+   `-1:ROLLBACK` (`qa=CONTRADICTION`) ahead of `OMNI-SEAL-V2` ledger binding.
+
+### Phase G -- Block 5 `ClosingContractProfile` Output, `T4` Positions & WEB Echo Seam
+
+Block 5 (`CLOSING BLOCK` / `REEL`) completes the Mini Input-Output Machine (`Label -> Input ->
+Thinking -> Proof/Check -> Output & Send-Off`). When Block 5 declares `@closing_contract`, Track 7
+(`auditors/closing.rs`) verifies:
+
+1. **Quad-State `T4` Operational Switch (`t4_positions=4`):** Every standard file explicitly names
+   all four operational positions for its subsystem -- **Proceed (`+1:PROCEED`)** execution gate,
+   **Awaiting (`0:AWAIT`)** standby posture, **Rollback (`-1:ROLLBACK`)** pre/in/post-flight brake
+   before escalation, and **Halted (`NULL:HALT`)** locked fault inspection state.
+2. **Output Port & Downstream Baton Honesty:** Declared compiler profiles (`profiles=dev+release`),
+   active lifecycle state (`t4_state`), and downstream `baton_consumers=<N>` count must match
+   actual Block 5 declarations with zero upstream Block 1-4 leakage.
+3. **Block 1 `0` <-> Block 5 `+1` Cryptographic Loop (`web_echo=true`):** `@scripture_web_echo`
+   remains intact inside Block 5 (`C.4`), preserving `OMNI-SEAL-V1` unseal integrity while preparing
+   `ClosingContractProfile` for unified `OMNI-SEAL-V2` ledger signing.
 
 <!--
 ================================================================================
