@@ -9,7 +9,7 @@
 | | name          : vertical_elasticity_and_surfaces                      | | rank:  0 (pure)      |
 | | version       : 0.1.3-dev  (13% of Cycle 0 toward 1.0.0 | Rev 5)      | | passivity: wx_safe   |
 | | toml_pair     : elasticity_tiers.toml                                 | | pair: 1:1 exact      |
-| | seams_out     : bedrock/capabilities/, hal/surfaces/, Track 4, Track5 | | date: 2026-11-21     |
+| | seams_out     : include/bedrock/capabilities/ | hal/surfaces | docs   | | date: 2026-11-21     |
 | +-----------------------------------------------------------------------+ |                      |
 |                                                                           |                      |
 | +-----------------------------------------------------------------------+ | [ROOM 1.2]           |
@@ -18,6 +18,7 @@
 | | 1. Pure 7-bit ASCII; 100-col Vault collider with solid pillar @ X=77. | | floor: 7-bit ASCII   |
 | | 2. Every surface declares an unconditional `min` safe fallback.       | | fallback_tier: min   |
 | | 3. Monotonic envelopes (min <= ideal <= max) across RAM/Hz/audio PCM. | | 7 surfaces | 16 bits |
+| | 4. Z relief: Z=+1 (beams/tags), Z=0 (vault), Z=-1 (inner/outer pad).  | | z_relief: +1/0/-1    |
 | +-----------------------------------------------------------------------+ |                      |
 |                                                                           |                      |
 +===========================================================================+======================+
@@ -42,7 +43,8 @@
 | | tiers             : min / ideal / max  (fallback = min, surfaces = 7) | | range: deterministic |
 | | sector_size_bytes : 512       | stage2_arena_bytes     : 1488896      | | arena: 1.42 MB       |
 | | ram_headless_mib  : 64        | ram_desktop_floor_mib  : 3072         | | vram_floor: 350 MiB  |
-| | clock_hz (min/id/x): 1/60/240 | audio_hz (min/id/max)  : 9600/48k/192k| | 1..240Hz | 9.6..192k |
+| | clock_hz (min/ideal/max) : 1 / 60 / 240  (Hz beat cadence band)       | | 1..240 Hz monotonic  |
+| | audio_hz (min/ideal/max) : 9600 / 48000 / 192000  (PCM sample band)   | | AFSK..studio duplex  |
 | | zero_brick_probes : true      | allow_global_egress    : false        | | airlock: sealed      |
 | +-----------------------------------------------------------------------+ |                      |
 |                                                                           |                      |
@@ -147,7 +149,8 @@
 | | monotonic_envelopes          = true  (64 <= 3072 <= 65536; Hz order)  | | PASS (monotonic)     |
 | | mandatory_min_fallback       = true  (zero-crash survival floor)      | | PASS (ALL 7 safe)    |
 | | zero_heap_surface_contracts  = true  (ALLOC_ZERO_HEAP)                | | PASS (0 allocs)      |
-| | parity_targets : bedrock/capabilities/{mod.rs,.h}, hal/surfaces/      | | PASS (armed Leg 0)   |
+| | parity_active  : include/bedrock/capabilities/capabilities.h (Leg 0)  | | PASS (armed Leg 0)   |
+| | parity_planned : bedrock/capabilities/mod.rs, hal/surfaces/           | | SPEC (reserved)      |
 | +-----------------------------------------------------------------------+ |                      |
 |                                                                           |                      |
 +===========================================================================+======================+
@@ -160,6 +163,9 @@
 | | interchange_toml     : data/profiles/elasticity_tiers.toml            | | sync: 1:1 lossless   |
 | | downstream_consumers : track_0:bedrock/capabilities & hal/surfaces,   | |                      |
 | |                        track_4:faithnet_profile, track_5:cornerstone  | | baton: ready         |
+| | contract_role        : passive data contract (SSOT elasticity caps)   | | SSOT: [T4] +1        |
+| | doc_ref              : docs/architecture/                             | |                      |
+| |     TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc                   | | Arch SSOT contract   |
 | | coordinate           : v0.1.3-dev  |  t4_state : +1:PROCEED           | | [^ WITNESS]          |
 | | status               : TRACK_0_DATA_ELASTICITY_TABLET_SEALED          | | STATUS: CLEAN        |
 | +-----------------------------------------------------------------------+ |                      |

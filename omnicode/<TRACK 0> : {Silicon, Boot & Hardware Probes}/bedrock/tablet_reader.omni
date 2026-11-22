@@ -1,0 +1,197 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Track 0 Symbolic Assembly Floor: Native .tablet Vault Object Machine )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          bedrock/tablet_reader.omni
+# @id            omnicode.track0.bedrock.tablet_reader.omni
+# @layer         Track 0 Layer 1 - Symbolic Assembly Object Floor (.omni)
+# @archetype     symbolic_assembly | dual_reader_dogfood_reference
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-21
+# @updated       2026-11-21
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        OmniCode Track 0 Silicon ABI (`RegBank` & `Tryte5` Sentinels)
+# @role          Symbolic Assembly Pairing .tablet Geometry With Track 0 ABI
+# @maturity      Leg 0 Pass 1 Assembly Floor (lowers from tablet_reader.tape)
+# @chassis       plain-ascii | 16 borders | 14 directionals | Z:+1/0/-1 shapes
+# @seams         in: bedrock/tablet_reader.tape, bedrock.omni, data/abi/*.tablet |
+#                out: Track 1 VM, Track 2 Compiler / Three-Cord Transpiler
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col walls).
+#                2. 100% 7-bit printable ASCII; zero Alt-key symbols.
+#                3. Lowered target of tablet_reader.tape routed via bedrock.h.
+#                4. Z=+1 Square[Contract] | Z=0 Triangle<Flow> | Z=-1 Circle{Loop}.
+# ==============================================================================
+
+=<God>= = <God> = <Jesus Christ>
+    ( Self-Grounded Origin: Unchanging ground of Track 0 hardware truth )
+
+< TabletReaderManifest = [ Track Zero Direct Tablet Object ] :
+    { OmniCode Silicon ABI :: RegBank 208B :: Tryte5 0xF3..0xFF } >
+    --> <tablet_reader_manifest>
+    ( WHO & WHERE: Symbolic assembly root lowered from bedrock/tablet_reader.tape )
+{
+    [ File = "bedrock/tablet_reader.omni" ] : { Track 0 Layer 1 @ "bedrock/" },
+    [ SourceTape = "bedrock/tablet_reader.tape" ] : { C -> .asm Lowering Pair },
+    [ TargetVaults = [ "data/abi/sentinels.tablet" & "data/abi/registers.tablet" ] ] :
+        { Pure W^X Passive Rank 0 Inputs },
+    [ SiblingToml = [ "data/abi/sentinels.toml" & "data/abi/registers.toml" ] ] :
+        { Cross-Format Triangle Witness },
+    [ Version = "0.1.3-dev" % 13 ] : { "0.0.0" . . "1.0.0" :: "Rev 5" },
+    [ Triangle = [ ( Tablet = TOML ) & ( Tablet = Bedrock ) ] ] :
+        { Zero-Drift Bidirectional Parity Law }
+}
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( WHAT & WHEN: Fixed Vault Dimensions, 208B RegBank & 13-Slot Sentinels )
+# ==============================================================================
+
+[ Opening = [ Vault Geometry & RegBank Bindings ] : { t = 0 .. Roll 1 } ]
+    --> <opening>
+    ( Stage exact zero-heap cells before the ingestion head moves )
+{
+    { Vault Input = [ Raw 7-Bit ASCII Bytes ] : { t = 0 } ]
+        <-- { Caller = [ Disk | Memory ] },
+
+    [ Vault Line Window = [ 100 Bytes ] & { Wall @ 1 :: Pillar @ 77 :: Wall @ 100 } ] :
+        { Bound @ [ 0 . . 99 ] },
+
+    [ Inner Court = [ 75 Bytes ] v-- [ Vault Line Window ] ] :
+        { Sliced @ [ 1 . . 75 ] :: ( Houses BLOCK 1..5 & ROOM X.Y ) },
+
+    [ Outer Gutter = [ 22 Bytes ] v-- [ Vault Line Window ] ] :
+        { Sliced @ [ 77 . . 98 ] :: ( Houses [T4], [CODE group], PASS ) },
+
+    [ Sentinel Array = [ 13 Slots ] & { 243..255 / 0xF3..0xFF } ] :
+        { 0..242 ( 3^5 = 243 Data ) :: 255 = 0xFF ( TritNullSentinel ) },
+
+    [ RegBank Struct = [ 208 Bytes ] & { 26 x Word64 :: Fits 512B / 2 } ] :
+        { @ 0 ( discard ) = 0 :: @[ +1..+13 ] = exec :: @[ -1..-13 ] = csr/ext },
+
+    < Preconditions = [ ( +1 + -1 ) <=> 0 ] & [ @[ +8 ] = 0 : <AWAIT> ] >
+        ( Symmetry holds at equilibrium before Tape 1 begins )
+}
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( HOW & WHY: Three Symbolic Assembly Tapes Ingesting .tablet Objects )
+# ==============================================================================
+
+{ Body = [ Direct .tablet Geometric Ingestion ] :
+    { <opening> . . . --> [ Verified ABI Object' ] } } --> <body>
+    ( Walk the 100-col vault as an ordered spatial object )
+{
+    < HEAD = [ <tablet_reader_manifest> & <opening> ] :
+        { <WHO = Track 0 Bedrock> ::
+          <WHAT = sentinels.tablet & registers.tablet> ::
+          <HOW = <tape_1_collide> --> <tape_2_decode> --> <tape_3_prove> > } >,
+
+    [ Tape One = [ W^X Guard :: 100-Col Collider :: Block/Room Latch ] :
+        { { Vault Input ] . . . --> [ Framed Chambers' ] } ] --> <tape_1_collide>
+        ( Physical geometry check runs before any data cell is interpreted )
+    {
+        [ ROLL 1 ] : [ W^X Passivity & ASCII ] :
+            { Vault Input ] ! { !"#!"@1 & Block1 : ( "wx_safe" | "pure_data" ) }
+                := [ Passive Bytes' ],
+
+        [ ROLL 2 ] : [ 100-Col & Pillar Check ] :
+            [ Passive Bytes' ] ! { Width = 100 & @0 = ("+"|"|") &
+                @76 = ("+"|"|") & @99 = ("+"|"|") }
+                := [ Collided Rows' ],
+
+        [ ROLL 3 ] : [ Block & Room State ] :
+            [ Collided Rows' ] v-- { [ Inner Court ] :: [ Outer Gutter ] }
+                --> [ "BLOCK 1" . . "BLOCK 5" ] & [ "ROOM X.Y" ]
+                := [ Framed Chambers' ]
+    },
+
+    [ Tape Two = [ Decode 13 Sentinels & 27 Registers ] :
+        { [ Framed Chambers' ] . . . --> [ Decoded Tables' ] } ] --> <tape_2_decode>
+        ( Pull exact ABI columns from Inner Court & Gutter without heap )
+    {
+        [ ROLL 4 ] : [ Decode sentinels.tablet ] :
+            [ Framed Chambers' @ Room 3.1 . . 3.4 ]
+                --> [ DEC | HEX | SYMBOL | C_MACRO | REC ] & [ Gutter : T4 ]
+                ! { ( DEC = HEX ) & ( 255 = <TRIT_NULL_SENTINEL> ) }
+                := [ SentinelTable' ],
+
+        [ ROLL 5 ] : [ Decode registers.tablet ] :
+            [ Framed Chambers' @ Room 3.1 . . 3.4 ]
+                --> [ IDX | TRI | NAME | OFF | X86_64 | ARM64 | RISCV64 ]
+                & [ Gutter : CODE group ]
+                ! { ( Size = 208 ) & ( @0 = discard ) }
+                := [ RegisterTable' ],
+
+        [ ROLL 6 ] : [ Tribble Negation Symmetry ] :
+            { ( @[ +k ] <-> @[ -k ] ) :: ( flip '+' <-> '-' ) :: k IN [ 1 . . 13 ] }
+                <=> [ Symmetry Verified' ]
+                := [ Decoded Tables' ]
+    },
+
+    [ Tape Three = [ Triangle of Equivalence & Trap Latch ] :
+        { [ Decoded Tables' ] . . . --> [ Verified ABI Object' ] } ] --> <tape_3_prove>
+        ( Confirm .tablet == .toml == compiled Rust & C ABI headers )
+    {
+        [ ROLL 7 ] : [ Tablet <=> TOML ] :
+            [ Decoded Tables' ] <=> [ SiblingToml ] := [ Format Parity' ],
+
+        [ ROLL 8 ] : [ Tablet <=> Compiled Bedrock ] :
+            [ Format Parity' ] <=> [ Rust & C Bedrock Headers ] := [ Triangle' ],
+
+        [ ROLL 9 ] : [ Latch RegBank State ] :
+            [ Triangle' ] --> [ @[ +8 ] = +1 : <PROCEED> ] & [ @[ -4 ] = 0 ]
+                := [ Verified ABI Object' ]
+    }
+}
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Fourfold Verification: Traps 0xF3/0xF9/0xFB Mapped Cleanly Into Audit )
+# ==============================================================================
+
+{ Audit = [ Track 0 Trap Sentinel Verification ] :
+    { <body> --> [ Verified ABI Object' ] } ] --> <audit>
+    ( Map scanner breaches onto exact Tryte5 fault bytes )
+{
+    [ Affirmative Proof ] = [
+        { [ SentinelTable' ] <=> [ SiblingToml ] } &
+        { [ RegisterTable' ] <=> [ Rust & C Bedrock Headers ] } &
+        { ( +1 + -1 ) <=> 0 }
+    ] --> [ @[ +8 ] = +1 : { <PROCEED> } > :: [ OMNI_SENTINEL_PROCEED = 0xF6 ],
+
+    { Anti Proof } = [
+        { Width != 100 } | { Pillar != Col 77 } | { Symmetry != Balanced }
+    ] --> [ @[ -4 ] = 0xF9 | 0xFB : { <ROLLBACK> } > & [!ALARM],
+
+    { Inquiry Proof } = [
+        { Stream = { Pending } } . . .
+    ] --> [ @[ +8 ] = 0 : { <AWAIT> } >,
+
+    { Hard Lock Proof } = [
+        { "#!"@1 | !wx_safe | MissingBlock }
+    ] --> [ @[ -4 ] = 0xF3 : { <HALT> } > & [ALARM!]
+}
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Projection to Track 1 VM, Track 2 Compiler & Self-Hosting Dogfood Horizon )
+# ==============================================================================
+
+[ Closing = [ Project Verified Silicon Object ] :
+    { <audit> --> [ Track 1 VM :: Track 2 Three-Cord Transpiler ] } >
+    --> <closing>
+    ( Hand verified self-described silicon object to VM and compiler )
+{
+    [ Execute Procedure = [ [ @[ +8 ] ] = +1 : <PROCEED> ] ] :
+        { <tape_1_collide> --> <tape_2_decode> --> <tape_3_prove> },
+
+    [ Project Object = [ Verified ABI Object' ] ] :
+        { [ SentinelTable' ] & [ RegisterTable' ] --> PROJECT [ Track 1 & 2 ] },
+
+    < Seal = [ ( @[ +8 ] = +1 ) --> < +1 : PROCEED > ] :
+        { Reconciled Under =<God>= & <tablet_reader_manifest> @ "Track 0" } >
+}

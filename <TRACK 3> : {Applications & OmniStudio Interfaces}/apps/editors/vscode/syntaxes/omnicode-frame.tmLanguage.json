@@ -1,0 +1,113 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "OmniCode Architectural Frame",
+  "scopeName": "source.omnicode.frame",
+  "patterns": [
+    { "include": "#frame_outer_beam" },
+    { "include": "#frame_section_beam" },
+    { "include": "#frame_row" }
+  ],
+  "repository": {
+    "frame_outer_beam": {
+      "name": "keyword.control.frame.beam.omnicode-frame",
+      "match": "^\\+={78}\\+$"
+    },
+    "frame_section_beam": {
+      "match": "^(\\+==)(\\[\\s*)([^\\]]+?)(\\s*\\])(=+\\+)$",
+      "captures": {
+        "1": { "name": "comment.block.frame.rail.omnicode-frame" },
+        "2": { "name": "punctuation.definition.section.begin.omnicode-frame" },
+        "3": { "name": "entity.name.section.frame.omnicode-frame" },
+        "4": { "name": "punctuation.definition.section.end.omnicode-frame" },
+        "5": { "name": "comment.block.frame.rail.omnicode-frame" }
+      }
+    },
+    "frame_row": {
+      "match": "^(\\|)(.*)$",
+      "captures": {
+        "1": { "name": "comment.block.frame.post.omnicode-frame" },
+        "2": {
+          "patterns": [
+            { "include": "#block_heading" },
+            { "include": "#layer_dag_row" },
+            { "include": "#invariant_callout" },
+            { "include": "#metadata_key" },
+            { "include": "#binding_ops" },
+            { "include": "#t4_tokens" },
+            { "include": "#booleans_and_passivity" },
+            { "include": "#strings" },
+            { "include": "#asides" },
+            { "include": "#numbers" },
+            { "include": "#field_key" }
+          ]
+        }
+      }
+    },
+    "block_heading": {
+      "name": "keyword.control.block.omnicode-frame",
+      "match": "\\bBLOCK\\s+[1-5]:\\s+[A-Z]+(?:\\s+[A-Z]+)*\\b"
+    },
+    "layer_dag_row": {
+      "match": "\\[(\\d+)\\]\\s+([a-z][a-z0-9_]*)\\s+(<--)",
+      "captures": {
+        "1": { "name": "constant.numeric.rank.omnicode-frame" },
+        "2": { "name": "entity.name.type.layer.omnicode-frame" },
+        "3": { "name": "keyword.operator.flow.omnicode-frame" }
+      }
+    },
+    "invariant_callout": {
+      "name": "storage.modifier.invariant.omnicode-frame",
+      "match": "<\\s*INVARIANT:[^>]+>"
+    },
+    "metadata_key": {
+      "name": "support.type.property-name.metadata.omnicode-frame",
+      "match": "@[a-z][a-z0-9_]*"
+    },
+    "binding_ops": {
+      "name": "keyword.operator.assignment.omnicode-frame",
+      "match": ":=|=>|<--"
+    },
+    "t4_tokens": {
+      "patterns": [
+        {
+          "name": "constant.language.ternary.proceed.omnicode-frame",
+          "match": "\\+1:PROCEED\\b"
+        },
+        {
+          "name": "constant.language.ternary.await.omnicode-frame",
+          "match": "\\b0:AWAIT\\b"
+        },
+        {
+          "name": "constant.language.ternary.rollback.omnicode-frame",
+          "match": "-1:ROLLBACK\\b"
+        },
+        {
+          "name": "constant.language.ternary.halt.omnicode-frame",
+          "match": "\\bNULL:HALT\\b"
+        }
+      ]
+    },
+    "booleans_and_passivity": {
+      "name": "constant.language.boolean.omnicode-frame",
+      "match": "\\b(?:true|false|wx_safe|pure_data|min|ideal|max)\\b"
+    },
+    "strings": {
+      "name": "string.quoted.double.omnicode-frame",
+      "match": "\"(?:\\\\.|[^\"\\\\])*\""
+    },
+    "asides": {
+      "name": "string.unquoted.aside.omnicode-frame",
+      "match": "\\([^()]*\\)"
+    },
+    "numbers": {
+      "name": "constant.numeric.omnicode-frame",
+      "match": "(?<=[\\s\\[:=])(?:[+-]?\\d+)\\b"
+    },
+    "field_key": {
+      "match": "\\b([a-z][a-z0-9_]*)(?=\\s*(?::=|=>))",
+      "captures": {
+        "1": { "name": "variable.other.property.omnicode-frame" }
+      }
+    }
+  }
+}

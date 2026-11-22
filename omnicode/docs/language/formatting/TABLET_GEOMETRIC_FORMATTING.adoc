@@ -49,7 +49,7 @@ Instead of burying critical ABI facts (register indices, byte offsets, fallback 
 
 * **Left Pane (`Inner Court`, `cols 2..76`):** Contains self-contained `ROOM X.Y` chambers with aligned key-value specs, dual-audience explanations (`Builders`, `[STANDARD OS BEDROCK]`, `[OMNICODE ENHANCEMENT]`), and aligned tables.
 * **Right Pane (`Outer Court Gutter`, `cols 78..99`):** Displays fast visual scan tags (`[B1]..[B5]`, `[ROOM X.Y]`, `[X+N nav]`, `[+1:PROCEED]`, `PASS`, `[^ WITNESS]`) so both human reviewers and small local models (`0.5B-7B`) grasp each row in one glance.
-* **Sovereign Pillar (`col 77`) & Outer Walls (`cols 1` and `100`):** Every single line measures exactly `100` bytes (`7`-bit ASCII), creating a deterministic geometric grid enforced natively in link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/tablet.rs[auditors/tablet.rs].
+* **Sovereign Pillar (`col 77`) & Outer Walls (`cols 1` and `100`):** Every single line measures exactly `100` bytes (`7`-bit ASCII), creating a deterministic geometric grid with `ROOM B.N:` matching outer `BLOCK B:` and closed `[3, 75]` inner boxes enforced natively in link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/tablet.rs[auditors/tablet.rs]. Across the Z axis, horizontal vault caps, room frames, and gutter badges pop to `Z = +1`, Inner Court content sits at `Z = 0`, and whitespace breathing pads sink to `Z = -1`.
 
 toc::[]
 
@@ -123,8 +123,8 @@ Col: 1 3                                                                    75 7
 == Passivity (`W^X`), 1:1 TOML Pairing & IDE Rulers
 
 * **Strict `W^X` Non-Executable Data:** Executable `#!` shebangs on line `1` are forbidden, and Block 1 must declare `wx_safe` or `pure_data`.
-* **Lossless 1:1 `.toml` Twin Requirement:** Whenever `<stem>.tablet` shares a directory with `<stem>.toml`, `audit_tablet_with_pair` requires `<stem>.toml` to appear inside the `.tablet`, and `omnicheck track` requires every file in `data/` to maintain an exact `1:1` pair.
-* **IDE Visual Rulers & Snippets:** Enabling link:../../../../%3CTRACK%203%3E%20%3A%20%7BApplications%20%26%20OmniStudio%20Interfaces%7D/apps/editors/vscode/package.json[omnicode-language v0.3.0] activates column guides at `77` and `100`, live `omnicheck tablet` squiggles, `BLOCK 1..5 -> ROOM X.Y` outline nesting, and exact `100`-col snippets (`tablet-vault`, `tablet-room`, `tablet-row`).
+* **Lossless 1:1 `.toml` Twin & Identity Parity:** Whenever `<stem>.tablet` shares a directory with `<stem>.toml`, `audit_tablet_with_pair` requires `<stem>.toml` to appear inside the `.tablet`; under `[data_contract_policy]` in link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.tablet[language_policies.tablet] (`ROOM 3.5`), `omnicheck track` enforces `1:1` pairing plus `DataPairIdentity` (`id`, `name`, bidirectional pair refs, and closing `t4_state`) across every `data/` twin.
+* **IDE Visual Rulers & Snippets:** Enabling link:../../../../%3CTRACK%203%3E%20%3A%20%7BApplications%20%26%20OmniStudio%20Interfaces%7D/apps/editors/vscode/package.json[omnicode-language v0.4.0] activates column guides at `77` and `100`, live `omnicheck tablet` squiggles, `BLOCK 1..5 -> ROOM X.Y` outline nesting, and exact `100`-col snippets (`tablet-vault`, `tablet-room`, `tablet-row`).
 
 ////
 ================================================================================
@@ -137,10 +137,10 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 All four verified geometric vaults live under Track 0 and pass `omnicheck tablet` with zero warnings:
 
-* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers.tablet[registers.tablet] (`180` lines -- 27 signed tribble registers, `208 B` `RegBank`)
-* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/sentinels.tablet[sentinels.tablet] (`152` lines -- radix `243` `Tryte5` + `13` sentinels `0xF3..0xFF`)
-* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/elasticity_tiers.tablet[elasticity_tiers.tablet] (`167` lines -- `min` <-> `ideal` <-> `max`, `@[-8]` bits, 7 surfaces)
-* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640.tablet[host_inspiron_16_5640.tablet] (`135` lines -- pinned `Inspiron-16-5640` baseline telemetry)
+* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers.tablet[registers.tablet] (`183` lines -- 27 signed tribble registers, `208 B` `RegBank`)
+* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/sentinels.tablet[sentinels.tablet] (`155` lines -- radix `243` `Tryte5` + `13` sentinels `0xF3..0xFF`)
+* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/elasticity_tiers.tablet[elasticity_tiers.tablet] (`172` lines -- `min` <-> `ideal` <-> `max`, `@[-8]` bits, 7 surfaces)
+* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640.tablet[host_inspiron_16_5640.tablet] (`150` lines -- pinned `Inspiron-16-5640` baseline telemetry & calibration)
 
 [source,bash]
 ----

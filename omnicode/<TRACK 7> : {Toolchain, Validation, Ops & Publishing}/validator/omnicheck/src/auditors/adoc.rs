@@ -57,9 +57,10 @@ use std::path::Path;
 use std::process::Command;
 
 use crate::core::{
-    CheckReport, MAX_LINE_COLS, T4Verdict, audit_common_hygiene, is_scaffold_heading,
+    CheckReport, T4Verdict, audit_common_hygiene_with_rules, is_scaffold_heading_with,
     url_decode_ascii,
 };
+use crate::rules::RuleSet;
 
 // =============================================================================
 // BLOCK 3: BODY BLOCK
@@ -70,7 +71,7 @@ use crate::core::{
 // Sub-Assembly 3.1: Dual-State Comment & Listing Delimiter Engine
 // -----------------------------------------------------------------------------
 
-/// Audits an AsciiDoc document for implicit 5-Block hygiene, delimiters, and links.
+/// Audits an AsciiDoc document using a supplied [`RuleSet`].
 ///
 /// ### For Everyday Builders & Non-Programmers
 /// Scans `.adoc` guides line by line to make sure invisible comment walls close
@@ -80,28 +81,17 @@ use crate::core::{
 /// ### For Systems Programmers & Future API Consumers
 /// Tracks `////` comment blocks independently of `----` listing blocks so
 /// example snippets never toggle comment parsing (and vice versa). Inside `////`
-/// walls, line length stays bounded at [`MAX_LINE_COLS`]; outside listings,
+/// walls, line length stays bounded at `rules.max_line_cols`; outside listings,
 /// every local `link:<target>[...]` resolves on disk via [`verify_adoc_links_on_line`].
-///
-/// # Arguments
-/// * `path` - File path or synthetic test identifier for diagnostic reporting.
-/// * `raw` - Raw byte slice of the `.adoc` file.
-/// * `run_compiler` - Invoke `asciidoctor --failure-level=WARN` when `true`
-///   (pass `false` for pure in-memory fixtures and `adoc_self_audit`).
-/// * `report` - Mutable [`CheckReport`] accumulating errors and warnings.
-///
-/// # Invariants
-/// - Never writes temp files or mutates repository docs.
-/// - Never fails noisily if `asciidoctor` is missing; emits
-///   [`Severity::Warn`](crate::core::Severity::Warn).
-pub fn audit_adoc_content(
+pub fn audit_adoc_content_with_rules(
     path: &Path,
     raw: &[u8],
     run_compiler: bool,
+    rules: &RuleSet,
     report: &mut CheckReport,
 ) {
     report.items_checked += 1;
-    let Some(text) = audit_common_hygiene(path, raw, false, report) else {
+    let Some(text) = audit_common_hygiene_with_rules(path, raw, false, rules, report) else {
         return;
     };
 
@@ -130,11 +120,16 @@ pub fn audit_adoc_content(
         }
 
         if in_comment {
-            if line.len() > MAX_LINE_COLS {
+            let allow_vault = crate::core::is_sovereign_vault_line(line, rules.vault_cols);
+            if line.len() > rules.max_line_cols && !allow_vault {
                 report.push_error(
                     path,
                     Some(line_no),
-                    format!("Comment block line {} > {MAX_LINE_COLS} cols", line.len()),
+                    format!(
+                        "Comment block line {} > {} cols",
+                        line.len(),
+                        rules.max_line_cols
+                    ),
                 );
             }
             continue;
@@ -143,7 +138,10 @@ pub fn audit_adoc_content(
         if !in_listing && trimmed.starts_with('=') {
             let hashes = trimmed.bytes().take_while(|&b| b == b'=').count();
             let rest = &trimmed[hashes..];
-            if hashes <= 6 && rest.starts_with(' ') && is_scaffold_heading(rest.trim()) {
+            if hashes <= 6
+                && rest.starts_with(' ')
+                && is_scaffold_heading_with(rest.trim(), &rules.scaffold_heads)
+            {
                 report.push_error(
                     path,
                     Some(line_no),
@@ -175,6 +173,40 @@ pub fn audit_adoc_content(
     if run_compiler {
         run_asciidoctor_warn_check(path, report);
     }
+
+    crate::auditors::metadata::audit_metadata_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Adoc,
+        rules,
+        report,
+    );
+    crate::auditors::opening::audit_opening_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Adoc,
+        rules,
+        report,
+    );
+
+    let line_count = text.lines().count();
+    let mode = if run_compiler {
+        "5-Block + ASCII + links + asciidoctor"
+    } else {
+        "5-Block + ASCII + links"
+    };
+    report.push_trace("adoc", path, format!("{line_count} lines; {mode}"));
+}
+
+/// Audits an AsciiDoc document using compiled Rev 5 defaults.
+pub fn audit_adoc_content(
+    path: &Path,
+    raw: &[u8],
+    run_compiler: bool,
+    report: &mut CheckReport,
+) {
+    let defaults = RuleSet::builtin_rev5();
+    audit_adoc_content_with_rules(path, raw, run_compiler, &defaults, report);
 }
 
 // -----------------------------------------------------------------------------

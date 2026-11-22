@@ -1,0 +1,100 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Track 7 Structural Rulers & Rev 5 Vault Geometry Data Contract )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          validator/rules/structural_rulers.toml
+# @id            omnicode.track7.validator.rules.structural_rulers
+# @layer         Track 7 Layer 0 - Data-Driven Validation Rules
+# @archetype     data_contract | structural_rulers
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-21
+# @updated       2026-11-22
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)
+# @role          Authoritative Rulers, Vault Bounds, Envelopes & T4 Verdicts
+# @maturity      Rev 5 5-Block Hardened | 1:1 Paired With structural_rulers.tablet
+# @chassis       plain-ascii | W^X pure data | zero-deps TOML contract
+# @seams         pairs: structural_rulers.tablet | out: omnicheck::rules
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col).
+#                2. 100% pure 7-bit printable ASCII; <=100-col lines.
+#                3. Exact 1:1 equivalence with structural_rulers.tablet and
+#                   RuleSet::builtin_rev5().
+# ==============================================================================
+
+# Passivity and pairing identity verifying W^X safety before rule ingestion.
+[schema]
+id = "omnicode.track7.validator.rules.structural_rulers"
+name = "structural_rulers"
+version = "0.1.3-dev"
+coordinate = "13% of Cycle 0 toward 1.0.0"
+interface_rev = "Rev 5"
+passivity = "wx_safe"
+tablet_pair = "structural_rulers.tablet"
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Core Ruler Ceilings & Sovereign Vellum Vault Coordinate Constants )
+# ==============================================================================
+
+[rulers]
+banner_cols = 80
+max_line_cols = 100
+tablet_vault_cols = 100
+tablet_pillar_col = 77
+tablet_room_left_col = 3
+tablet_room_right_col = 75
+vault_cols = 140
+vault_inner_cols = 120
+vault_gutter_cols = 20
+vault_center_col = 70
+lucas_inner_cols = 121
+require_5block = true
+ascii_only = true
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Mandatory 5-Block Spine, W^X Tokens, Scaffold Guards & T4 Verdicts )
+# ==============================================================================
+
+[envelopes]
+required_blocks = [
+  "BLOCK 1:",
+  "BLOCK 2:",
+  "BLOCK 3:",
+  "BLOCK 4:",
+  "BLOCK 5:",
+]
+wx_markers = ["wx_safe", "pure_data"]
+scaffold_heads = ["PLAY", "PROJECT", "RECORD", "COMMIT"]
+
+[verdicts]
+proceed = "+1:PROCEED"
+await = "0:AWAIT"
+rollback = "-1:ROLLBACK"
+halt = "NULL:HALT"
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Machine-Readable Parity Bounds & Verification Counts )
+# ==============================================================================
+
+[audit.parity]
+expected_block_count = 5
+expected_wx_marker_count = 2
+expected_scaffold_count = 4
+expected_verdict_count = 4
+require_tablet_pair = true
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Lifecycle Handoff & Data Contract Seal )
+# ==============================================================================
+
+[closing.seal]
+consumer = "track_7:validator/omnicheck"
+t4_state = "+1:PROCEED"
+status = "TRACK7_STRUCTURAL_RULERS_SEALED"

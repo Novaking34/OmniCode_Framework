@@ -1,0 +1,104 @@
++==================================================================================================+
+| BLOCK 1: METADATA | Track 7 Structural Rulers & Rev 5 Vault Geometry      | [B1] METADATA        |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 1.1]           |
+| | ROOM 1.1: RULE SCHEMA IDENTITY & PROVENANCE                           | | SCHEMA_CONTRACT      |
+| +-----------------------------------------------------------------------+ |                      |
+| | id            : omnicode.track7.validator.rules.structural_rulers     | | layer: rules         |
+| | name          : structural_rulers                                     | | rank:  0 (pure)      |
+| | version       : 0.1.3-dev  (13% of Cycle 0 toward 1.0.0 | Rev 5)      | | passivity: wx_safe   |
+| | toml_pair     : structural_rulers.toml                                | | pair: 1:1 exact      |
+| | seams_out     : validator/omnicheck/src/rules.rs | Tracks 0..7        | | date: 2026-11-22     |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 1.2]           |
+| | ROOM 1.2: GEOMETRIC & DATA-DRIVEN RULE INVARIANTS                     | | INVARIANTS [!]       |
+| +-----------------------------------------------------------------------+ |                      |
+| | 1. Pure 7-bit ASCII; 100-col Vault collider with solid pillar @ X=77. | | floor: 7-bit ASCII   |
+| | 2. Mirror structural_rulers.toml 1:1 with RuleSet::builtin_rev5().    | | parity: +1:PROCEED   |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 2: OPENING | Plain-English Purpose & Vault Geometry Rulers          | [B2] OPENING         |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 2.1]           |
+| | ROOM 2.1: WHY VALIDATOR RULERS LIVE IN PASSIVE DATA                   | | MENTAL MODEL         |
+| +-----------------------------------------------------------------------+ |                      |
+| | Builders: Instead of burying column limits inside compiled Rust       | | Plain-English first  |
+| |   alone, omnicheck reads its own rulers from this geometric cabinet   | |                      |
+| |   and cross-checks it 1:1 against TOML and compiled defaults.         | |                      |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 2.2]           |
+| | ROOM 2.2: CANONICAL RULERS & VAULT COORDINATE BOUNDS                  | | GEOMETRY RULERS      |
+| +-----------------------------------------------------------------------+ |                      |
+| | banner_cols           : 80                                            | | divider <= 80 cols   |
+| | max_line_cols         : 100                                           | | source <= 100 cols   |
+| | tablet_vault_cols     : 100                                           | | exact row width      |
+| | tablet_pillar_col     : 77                                            | | court/gutter wall    |
+| | tablet_room_left_col  : 3                                             | | inner left rail      |
+| | tablet_room_right_col : 75                                            | | inner right rail     |
+| | vault_cols            : 140                                           | | full Sovereign Vault |
+| | vault_inner_cols      : 120                                           | | Inner Court (Logos)  |
+| | vault_gutter_cols     : 20                                            | | Outer Court (Rhema)  |
+| | vault_center_col      : 70                                            | | symmetry center X=70 |
+| | lucas_inner_cols      : 121                                           | | L(10) = 11^2 court   |
+| | require_5block        : true                                          | | monotonic 1..5       |
+| | ascii_only            : true                                          | | 0x20..=0x7E floor    |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 3: BODY | Envelope Spine, W^X Passivity & T4 Verdict Tokens         | [B3] BODY            |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 3.1]           |
+| | ROOM 3.1: MANDATORY MONOTONIC 5-BLOCK ENVELOPE MARKERS                | | ENVELOPE SPINE       |
+| +-----------------------------------------------------------------------+ |                      |
+| | required_blocks: BLOCK 1: | BLOCK 2: | BLOCK 3: | BLOCK 4: | BLOCK 5: | | ordered transitions  |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 3.2]           |
+| | ROOM 3.2: W^X PASSIVITY MARKERS & LEAKED SCAFFOLD HEADINGS            | | PASSIVITY & HEADS    |
+| +-----------------------------------------------------------------------+ |                      |
+| | wx_markers     : wx_safe | pure_data                                  | | block 1 W^X gate     |
+| | scaffold_heads : PLAY | PROJECT | RECORD | COMMIT                     | | keep implicit in doc |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 3.3]           |
+| | ROOM 3.3: CANONICAL QUAD-STATE T4 VERDICT TOKENS                      | | T4 VERDICT MATRIX    |
+| +-----------------------------------------------------------------------+ |                      |
+| | proceed  : +1:PROCEED                                                 | | exit 0 (green)       |
+| | await    : 0:AWAIT                                                    | | exit 1 (parked)      |
+| | rollback : -1:ROLLBACK                                                | | exit 1 (repair)      |
+| | halt     : NULL:HALT                                                  | | exit 1 (hard stop)   |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 4: AUDIT | Parity Assertions & Expected Rule Counts                 | [B4] AUDIT           |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 4.1]           |
+| | ROOM 4.1: MACHINE-READABLE PARITY BOUNDS                              | | SELF-CHECK           |
+| +-----------------------------------------------------------------------+ |                      |
+| | expected_block_count    : 5                                           | | all 5 envelopes      |
+| | expected_wx_marker_count: 2                                           | | wx_safe / pure_data  |
+| | expected_scaffold_count : 4                                           | | scaffold leak guards |
+| | expected_verdict_count  : 4                                           | | quad-state closed    |
+| | require_tablet_pair     : true                                        | | 1:1 TOML <-> tablet  |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++===========================================================================+======================+
+| BLOCK 5: CLOSING | Rule Seal & Consumer Handshake                         | [B5] CLOSING         |
++===========================================================================+======================+
+|                                                                           |                      |
+| +-----------------------------------------------------------------------+ | [ROOM 5.1]           |
+| | ROOM 5.1: TRACK 7 CONSUMER & TRIANGLE PARITY SEAL                     | | PROCEED_SEAL         |
+| +-----------------------------------------------------------------------+ |                      |
+| | consumer : track_7:validator/omnicheck                                | | verified consumer    |
+| | t4_state : +1:PROCEED                                                 | | active parity lock   |
+| | status   : TRACK7_STRUCTURAL_RULERS_SEALED                            | | Rev 5 100-col clean  |
+| +-----------------------------------------------------------------------+ |                      |
+|                                                                           |                      |
++==================================================================================================+

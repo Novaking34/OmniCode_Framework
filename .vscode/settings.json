@@ -1,7 +1,7 @@
 {
     // =========================================================================
     // BLOCK 1: METADATA BLOCK
-    // ( Workspace Identity, Column Geometry Rulers & Multi-Track Parity )
+    // ( Workspace Identity, Sovereign Vellum Visual Rulers & Multi-Track Parity )
     // =========================================================================
     // @project       OmniCode Framework
     // @file          .vscode/settings.json
@@ -9,17 +9,21 @@
     // @layer         Root Developer Workstation Configuration (Track 3 / 5)
     // @archetype     ide_config | operational
     // @version       0.1.3-dev
+    // @coordinate    13% of Cycle 0 toward 1.0.0
     // @interface_rev Rev 5
-    // @date          2026-11-18
+    // @created       2026-10-07
+    // @updated       2026-11-22
     // @author        CreativeWorkzStudio LLC / ProfessorSeanEX
     // @repository    https://github.com/Novaking34/OmniCode_Framework
     // @system        OmniCode Big House (Core + FaithNet + Tenebris-and-Lux)
-    // @role          Enforces 80/100 Column Rulers, Multi-Lang & Preview Rules
+    // @role          Enforces 70/80/100/120/140 Sovereign Vellum Rulers & Parity
     // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
-    //                2. Column Rulers: 80 = framing/comment/VGA bedrock (teal);
-    //                   100 = hard code-line ceiling (coral).
+    //                2. Rulers: 70 = Yashar gravity center; 80 = compact framing;
+    //                   100 = compact code ceiling / .tablet wall;
+    //                   120 = Sovereign Vellum Inner/Outer Court pillar;
+    //                   140 = Full Canonical Sovereign Vellum Outer Wall.
     //                3. Zero hardcoded user-home paths (${workspaceFolder}).
-    //                4. Strict link/fragment validation for Markdown docs.
+    //                4. Strict link/fragment validation for Markdown & AsciiDoc.
     // =========================================================================
 
     // =========================================================================
@@ -31,6 +35,9 @@
         "*.scroll": "omnicode",
         "*.tape": "omnicode",
         "*.tablet": "omnicode-tablet",
+        "*.frame": "omnicode-frame",
+        "*.slate": "omnicode-slate",
+        "CMakeLists.txt": "cmake",
         "*.adoc": "asciidoc",
         "*.asciidoc": "asciidoc"
     },
@@ -40,17 +47,23 @@
 
     // =========================================================================
     // BLOCK 3: BODY BLOCK
-    // ( 80/100 Column Rulers, Multi-Track Language Settings & Doc Previews )
+    // ( Sovereign Vellum 70/80/100/120/140 Rulers, Language Profiles & Previews )
     // =========================================================================
     "editor.bracketPairColorization.enabled": true,
     "editor.guides.bracketPairs": true,
     "editor.renderWhitespace": "selection",
-    // Column Geometry:
-    //   80  -> Framing bedrock (5-Block borders, headers, comments, VGA 80x25)
-    //   100 -> Hard code ceiling (dense expressions; exempt unbreakable paths)
+    // Canonical Sovereign Vellum Visual Grid:
+    //   70  -> Yashar center of gravity inside 140-col Vault
+    //   80  -> Compact 5-Block divider / rescue TTY bedrock
+    //   100 -> Compact source code ceiling & .tablet outer wall
+    //   120 -> Sovereign Vellum Inner Court / Outer Court `||` pillar
+    //   140 -> Full Canonical Sovereign Vellum Metadata Vault outer wall
     "editor.rulers": [
+        { "column": 70, "color": "#569cd633" },
         { "column": 80, "color": "#4ec9b066" },
-        { "column": 100, "color": "#f4474788" }
+        { "column": 100, "color": "#dcdcaa66" },
+        { "column": 120, "color": "#c586c077" },
+        { "column": 140, "color": "#f4474788" }
     ],
     "editor.minimap.enabled": false,
     "editor.wordWrap": "off",
@@ -62,8 +75,11 @@
     // --- Track-Specific & Submodule Language Profiles ---
     "[omnicode]": {
         "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
             { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
         ],
         "editor.wordWrap": "off",
         "editor.tabSize": 4,
@@ -78,8 +94,12 @@
     },
     "[omnicode-tablet]": {
         "editor.rulers": [
+            { "column": 3, "color": "#569cd644" },
+            { "column": 75, "color": "#569cd644" },
             { "column": 77, "color": "#dcdcaa66" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#f4474788" },
+            { "column": 120, "color": "#c586c055" },
+            { "column": 140, "color": "#569cd644" }
         ],
         "editor.wordWrap": "off",
         "editor.tabSize": 4,
@@ -87,10 +107,49 @@
         "editor.hover.enabled": "on",
         "editor.hover.delay": 300
     },
+    "[omnicode-frame]": {
+        "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
+            { "column": 80, "color": "#4ec9b066" },
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
+        ],
+        "editor.wordWrap": "off",
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+    },
+    "[omnicode-slate]": {
+        "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
+            { "column": 80, "color": "#4ec9b066" },
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
+        ],
+        "editor.wordWrap": "off",
+        "editor.tabSize": 2,
+        "editor.insertSpaces": true
+    },
+    "[cmake]": {
+        "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
+            { "column": 80, "color": "#4ec9b066" },
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
+        ],
+        "editor.wordWrap": "off",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+    },
     "[rust]": {
         "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
             { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
         ],
         "editor.tabSize": 4,
         "editor.insertSpaces": true,
@@ -98,48 +157,66 @@
     },
     "[c]": {
         "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
             { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
         ],
         "editor.tabSize": 4,
         "editor.insertSpaces": true
     },
     "[cpp]": {
         "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
             { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
         ],
         "editor.tabSize": 4,
         "editor.insertSpaces": true
     },
     "[go]": {
         "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
             { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
         ],
         "editor.insertSpaces": false,
         "editor.tabSize": 4
     },
     "[shellscript]": {
         "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
             { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
         ],
         "editor.tabSize": 2,
         "editor.insertSpaces": true
     },
     "[python]": {
         "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
             { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
         ],
         "editor.tabSize": 4,
         "editor.insertSpaces": true
     },
     "[toml]": {
         "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
             { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
         ],
         "editor.tabSize": 4,
         "editor.insertSpaces": true
@@ -150,8 +227,11 @@
     },
     "[markdown]": {
         "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
             { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
         ],
         "editor.wordWrap": "on",
         "editor.tabSize": 2,
@@ -165,8 +245,11 @@
     },
     "[asciidoc]": {
         "editor.rulers": [
+            { "column": 70, "color": "#569cd633" },
             { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#f4474788" }
+            { "column": 100, "color": "#dcdcaa66" },
+            { "column": 120, "color": "#c586c077" },
+            { "column": 140, "color": "#f4474788" }
         ],
         "editor.wordWrap": "on",
         "editor.tabSize": 2,
@@ -238,8 +321,9 @@
     // BLOCK 5: CLOSING BLOCK
     // ( Workstation Invariants & Status Seal )
     // =========================================================================
-    // - 80-column framing target (teal) + 100-column code ceiling (coral).
+    // - Full Sovereign Vellum rulers: 70 (center), 80 (banner), 100 (tablet/
+    //   code), 120 (Inner/Outer Court pillar), 140 (Full Canonical Vault wall).
     // - Portable ${workspaceFolder} submodule binding; zero machine lock-in.
-    // Status: VSCODE_SETTINGS_SEALED (+1:PROCEED)
+    // Status: VSCODE_SETTINGS_SOVEREIGN_VELLUM_140_SEALED (+1:PROCEED)
     // =========================================================================
 }

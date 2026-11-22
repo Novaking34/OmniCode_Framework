@@ -1,8 +1,8 @@
 {
   "name": "omnicode-language",
   "displayName": "OmniCode Language Support",
-  "description": "Syntax highlighting, boundary morphology, geometric .tablet data vaults, and 5-Block architecture support for OmniCode",
-  "version": "0.3.0",
+  "description": "Syntax highlighting, boundary morphology, geometric .tablet data vaults, .frame architectural envelopes, .slate rosters, and 5-Block compliance via omnicheck",
+  "version": "0.4.0",
   "publisher": "omnicode",
   "main": "./extension.js",
   "activationEvents": [
@@ -10,7 +10,11 @@
     "workspaceContains:**/*.tape",
     "workspaceContains:**/*.scroll",
     "workspaceContains:**/*.tablet",
-    "onLanguage:omnicode-tablet"
+    "workspaceContains:**/*.frame",
+    "workspaceContains:**/*.slate",
+    "onLanguage:omnicode-tablet",
+    "onLanguage:omnicode-frame",
+    "onLanguage:omnicode-slate"
   ],
   "engines": {
     "vscode": "^1.75.0"
@@ -51,6 +55,30 @@
           ".tablet"
         ],
         "configuration": "./tablet-language-configuration.json"
+      },
+      {
+        "id": "omnicode-frame",
+        "aliases": [
+          "OmniCode Frame",
+          "omnicode-frame",
+          "frame"
+        ],
+        "extensions": [
+          ".frame"
+        ],
+        "configuration": "./frame-language-configuration.json"
+      },
+      {
+        "id": "omnicode-slate",
+        "aliases": [
+          "OmniCode Slate",
+          "omnicode-slate",
+          "slate"
+        ],
+        "extensions": [
+          ".slate"
+        ],
+        "configuration": "./slate-language-configuration.json"
       }
     ],
     "grammars": [
@@ -63,6 +91,16 @@
         "language": "omnicode-tablet",
         "scopeName": "source.omnicode.tablet",
         "path": "./syntaxes/omnicode-tablet.tmLanguage.json"
+      },
+      {
+        "language": "omnicode-frame",
+        "scopeName": "source.omnicode.frame",
+        "path": "./syntaxes/omnicode-frame.tmLanguage.json"
+      },
+      {
+        "language": "omnicode-slate",
+        "scopeName": "source.omnicode.slate",
+        "path": "./syntaxes/omnicode-slate.tmLanguage.json"
       }
     ],
     "snippets": [
@@ -73,6 +111,14 @@
       {
         "language": "omnicode-tablet",
         "path": "./snippets/omnicode-tablet.json"
+      },
+      {
+        "language": "omnicode-frame",
+        "path": "./snippets/omnicode-frame.json"
+      },
+      {
+        "language": "omnicode-slate",
+        "path": "./snippets/omnicode-slate.json"
       }
     ],
     "commands": [
@@ -82,11 +128,19 @@
       },
       {
         "command": "omnicode.lint",
-        "title": "OmniCode: Lint 5-Block / Tablet Compliance"
+        "title": "OmniCode: Lint 5-Block / Tablet / Frame / Slate Compliance"
       },
       {
         "command": "omnicode.validateTablet",
         "title": "OmniCode: Validate Geometric Tablet (.tablet)"
+      },
+      {
+        "command": "omnicode.validateFrame",
+        "title": "OmniCode: Validate Architectural Frame (.frame)"
+      },
+      {
+        "command": "omnicode.validateSlate",
+        "title": "OmniCode: Validate Working Slate (.slate)"
       },
       {
         "command": "omnicode.assemble",
@@ -109,7 +163,7 @@
         "omnicode.omnicheckPath": {
           "type": "string",
           "default": "",
-          "description": "Custom absolute path to the Track 7 omnicheck CLI binary for .tablet validation (leave blank for automatic workspace detection)"
+          "description": "Custom absolute path to the Track 7 omnicheck CLI binary for .tablet/.frame/.slate validation (leave blank for automatic workspace detection)"
         },
         "omnicode.serverUrl": {
           "type": "string",
@@ -119,12 +173,12 @@
         "omnicode.enableHover": {
           "type": "boolean",
           "default": true,
-          "description": "Enable rich hover inspection for .omni, .tape, .scroll, and .tablet files"
+          "description": "Enable rich hover inspection for .omni, .tape, .scroll, .tablet, .frame, and .slate files"
         },
         "omnicode.enableLintOnSave": {
           "type": "boolean",
           "default": true,
-          "description": "Automatically run 5-Block / geometric .tablet structural linter on save"
+          "description": "Automatically run 5-Block / .tablet / .frame / .slate linter on open and save"
         }
       }
     }

@@ -1,0 +1,57 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Shared Clean-Room Cargo Workspace Slate - 1:1 Twin of config.toml )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          omnicode/.cargo/config.slate
+# @id            omnicode.workspace.cargo_config.slate
+# @layer         Clean-Room Multi-Track Build Routing & Lint Roster
+# @archetype     config_slate | wx_safe | tier_2_quarantine
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-21
+# @updated       2026-11-21
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @seams         pairs: config.toml | serves: Track 0..7 Cargo crates
+# @invariants    1. Strictly passive (passivity: wx_safe, zero #! shebangs).
+#                2. Routes targets into colon-free omnicode/target/.
+#                3. Pure 7-bit printable ASCII; <=80-col trim; <=100-col lines.
+# ==============================================================================
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Colon-Free Shared Target Directory Routing )
+# ==============================================================================
+
+[ [build] ]
+  target-dir := "target"                        ( avoids ':' in LD_LIBRARY_PATH )
+  z_relief   => "Z=+1:headers | Z=0:rosters | Z=-1:notes"
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Standard Clean-Room Cargo Aliases )
+# ==============================================================================
+
+[ [alias] ]
+  . lint => "clippy --all-targets -- -D warnings"
+  . docs => "doc --no-deps --document-private-items"
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Clean-Room Gate Discipline )
+# ==============================================================================
+
+[ [audit.gates] ]
+  . cargo_lint => "cargo lint"                  ( zero-warning Clippy gate )
+  . cargo_test => "cargo test"                  ( 4-tier external suites )
+  . cargo_docs => "cargo docs"                  ( RUSTDOCFLAGS='-D warnings' )
+  . validator  => "omnicheck / omnitool"        ( Rev 5 cross-Track gate )
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Terminal Presentation & Workspace Slate Seal )
+# ==============================================================================
+
+[ [term] ]
+  color := "auto"

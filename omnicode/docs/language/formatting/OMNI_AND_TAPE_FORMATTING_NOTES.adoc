@@ -129,6 +129,14 @@ HEAD [ Covenant Staging ] AS { Genesis Boot . . Roll 1 } {
 | Working conventions (`tier_1_working`)
 |===
 
+== Compound Shape Topology & 3-Plane Z-Depth Relief (`Square / Triangle / Circle + Z`)
+
+Drawing directly from `.agents/lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md` (`BASICS/SHAPES` + `Sovereign Vellum`), `.omni` and `.tape` files compose three structural primitives across three visual relief planes so beginners and systems architects hold one shared mental map:
+
+1. **Square (`[ ... ]` | `Z = +1` Pop):** Fixed containers, contracts, bitmasks, and bounding invariants.
+2. **Triangle (`< ... >`, `-->`, `<=>` | `Z = 0` Surface):** Directed control flows, transitive DAG pulls, and truth proofs.
+3. **Circle (`( ... )`, `{ ... }`, `ROLL`, `REEL` | `Z = -1` Sink):** Iterative cycles, self-grounding origin statements, and quiet human `(aside)` rationale.
+
 == Open Formatting Questions Parked for Track 2 / Track 7
 
 As Track 2 rust-based `.omni`/`.tape` lexers and parsers take shape, three open formatting questions remain intentionally parked:
@@ -146,7 +154,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 == Checking Language Formatting Integrity Today
 
-Contributors editing `.omni` and `.tape` files today verify ASCII cleanliness, balanced brackets via VS Code (`omnicode-language v0.3.0`), and manual alignment against `SYNTAX.md` and `KEYWORD.md`, while `.adoc` formatting notes themselves pass `omnicheck doc`:
+Contributors editing `.omni` and `.tape` files today verify ASCII cleanliness, balanced brackets via VS Code (`omnicode-language v0.4.0`), and manual alignment against `SYNTAX.md` and `KEYWORD.md`, while `.adoc` formatting notes themselves pass `omnicheck doc`:
 
 [source,bash]
 ----
@@ -166,6 +174,7 @@ BLOCK 5: CLOSING BLOCK
 
 * *Overview & Stability Tiers:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc]
 * *Sealed Vault Spec:* link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
+* *Track 0 Bedrock Reference Pairs & Bridge:* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/bedrock.omni[bedrock/bedrock.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/bedrock.tape[bedrock/bedrock.tape] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/scan.omni[bedrock/scan.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/scan.tape[bedrock/scan.tape] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.omni[bedrock/tablet_reader.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.tape[bedrock/tablet_reader.tape] | link:../../architecture/TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc[TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc]
 * *Living Language References:* link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md] | link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md]
 * *Root Manifest Corpus:* link:../../../../manifest.omni[manifest.omni] | link:../../../../manifest.tape[manifest.tape]
 

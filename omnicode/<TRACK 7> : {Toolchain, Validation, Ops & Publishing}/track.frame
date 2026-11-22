@@ -1,0 +1,107 @@
++==============================================================================+
+| BLOCK 1: METADATA | Track 7 Architectural Frame ( track.frame )              |
++==[ metadata ]================================================================+
+|   @project       := "OmniCode Framework / MillenniumOS (Big House Ecosystem)"
+|   @file          := "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/track.frame"
+|   @id            := "omnicode.track7.contract"
+|   @layer         := "Track 7 Architectural Context Frame & Layer DAG"
+|   @archetype     := "config_frame | wx_safe | tier_2_quarantine"
+|   @version       := "0.1.3-dev"
+|   @coordinate    := "13% of Cycle 0 toward 1.0.0"
+|   @interface_rev := "Rev 5"
+|   @created       := "2026-11-21"
+|   @updated       := "2026-11-21"
+|   @author        := "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren"
+|   @chassis       := "clean-room | Rust 2024 | zero-deps | passivity: wx_safe"
+|   @seams         := "pairs: track.toml | slate: validator/omnicheck/cargo.slate | doc: TRACK.adoc"
+|   @z_relief      => "Z=+1:beams | Z=0:contract | Z=-1:rails"
++==[ track ]===================================================================+
+|   id               := "track_7"               ( Cross-cutting toolchain rail )
+|   number           := 7
+|   name             := "Toolchain, Validation, Ops & Publishing"
+|   version          := "0.1.3-dev"
+|   coordinate       := "13% of Cycle 0 toward 1.0.0"
+|   interface_rev    := "Rev 5"
+|   status           := "data_driven_validator_active"
+|   primary_doc      := "TRACK.adoc"
+|   architecture_doc := "../docs/toolchain/development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc"
+|   operator_guide   := "../docs/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc"
+|   cargo_manifest   := "validator/omnicheck/Cargo.toml"
+|   languages        := [ "rust" ]
+|   python_allowed   := false                   < INVARIANT: zero Python in Track 7 >
++==[ toolchains ]==============================================================+
+|   rust_edition         := "2024"
+|   rust_msrv            := "1.93.1"
+|   rust_verified        := "1.100.0"
+|   c_standards          := [ "c99", "c11", "c17", "c23" ]
+|   cpp_compat_standards := [ "c++20", "c++23" ]
+|   header_dirs          := []
+|   doc_compiler         := "asciidoctor"
++==============================================================================+
+| BLOCK 2: OPENING | Rule Contracts, CLI Units & Extension Family              |
++==[ filesystem ]==============================================================+
+|   data_dirs             := [ "validator/rules" ]
+|   data_ext              := ".tablet"
+|   frame_ext             := ".frame"
+|   slate_ext             := ".slate"
+|   transpile_text_target := ".toml"
+|   code_ext              := [ ".omni", ".tape" ]
++==[ toolchain_units ]=========================================================+
+|   standalone_validator := "omnicheck"
+|   unified_chain        := "omnitool"
+|   auditors             => [ "adoc", "toml", "tablet", "frame", "slate",
+|                             "rust_src", "c_src", "omni_tape", "track" ]
++==============================================================================+
+| BLOCK 3: BODY | Downward Track 7 Layer DAG & Cross-Track Seams               |
++==[ layers ]==================================================================+
+|   [0] standards       <-- [] ( path: "standards" )
+|   [0] validator_rules <-- [] ( path: "validator/rules" )
+|   [1] validator       <-- [ "standards", "validator_rules" ]
+|                           ( path: "validator/omnicheck/src" )
+|   [2] validator_tests <-- [ "standards", "validator_rules", "validator" ]
+|                           ( path: "validator/omnicheck/tests" )
+|   [2] publishing      <-- [ "standards", "validator_rules", "validator" ]
+|                           ( path: "publishing" )
+|   [3] infra           <-- [ "standards", "validator_rules", "validator",
+|                             "publishing" ] ( path: "infra" )
++==[ seams ]===================================================================+
+|   inbound  => [ "../docs/toolchain/", "validator/rules/" ]
+|   outbound => [ "track_0", "track_1", "track_2", "track_3", "track_4", "track_5", "track_6" ]
++==============================================================================+
+| BLOCK 4: AUDIT | Structural Invariants, Commands & T4 Tripwires              |
++==[ audit.invariants ]========================================================+
+|   require_5block         := true
+|   ascii_only             := true
+|   structural_banner_cols := 80
+|   max_line_cols          := 100
+|   max_external_rust_deps := 0
+|   python_allowed         := false
++==[ audit.commands ]==========================================================+
+|   omnicheck_status     => "omnicheck status -v"
+|   omnicheck_rules      => "omnicheck rules -v"
+|   omnicheck_self_track => "omnicheck track -v ."
+|   omnitool_all         => "omnitool --all"
+|   omnitool_check       => "omnitool --omnicheck status"
+|   doc_check            => "asciidoctor --failure-level=WARN -o /dev/null TRACK.adoc"
+|   rust_clippy          => "cargo clippy --all-targets -- -D warnings"
+|   rust_test            => "cargo test"
+|   rust_doc         => "RUSTDOCFLAGS='-D warnings' cargo doc --no-deps --document-private-items"
++==[ audit.tripwires ]=========================================================+
+|   proceed_pos1  := "All rules pair 1:1, crate self-audits green, docs warn-free"
+|   await_0       := "Track 7 governance armed awaiting downstream Track activation"
+|   rollback_neg1 := "TOML/tablet/frame rule drift, crate dependency added, or framing break"
+|   halt_null     := "Operational Python introduced or W^X rule violated"
++==============================================================================+
+| BLOCK 5: CLOSING | Lifecycle State, Handoff & Frame Seal                     |
++==[ closing.lifecycle ]=======================================================+
+|   t4_state        := "+1:PROCEED"
+|   active_phase    := "data_driven_validator_v0_1_3"
+|   coordinate_lock := "v0.1.3-dev"
+|   next_gate       := "track2_syntax_tables_and_git_hooks"
++==[ closing.handoff ]=========================================================+
+|   binaries          => [ "omnicheck", "omnitool" ]
+|   primary_artifacts => [ "validator/rules/*", "validator/omnicheck", "validator/omnicheck/tests" ]
++==[ closing.seal ]============================================================+
+|   status         := "TRACK_7_CONTRACT_FRAME_SEALED"
+|   reconciliation := "+1:PROCEED"
++==============================================================================+

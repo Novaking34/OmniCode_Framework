@@ -1,0 +1,221 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Track 0 Leg 0 Dual Reader Architecture & Dogfooding Transpiler Bridge )
+================================================================================
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          omnicode/docs/architecture/TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc
+@id            omnicode.docs.architecture.track0_bedrock_dual_reader_bridge
+@layer         Track 0 Bedrock Architecture & Transpiler Bootstrap Lineage
+@archetype     documentation | architecture_and_lineage_bridge
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-21
+@updated       2026-11-21
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        OmniCode Track 0 Bedrock + Track 1/2 Transpiler Runway
+@role          Explain Triangle of Equivalence & Three-Cord Self-Hosting Link
+@audience      Everyday Builders, Compiler Engineers, OS & Runtime Maintainers
+@invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
+               2. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
+               3. Zero operational Python inside verification commands.
+               4. Keeps Project drive citations read-only with exact provenance.
+================================================================================
+////
+
+= Track 0 Bedrock Dual Reader and the Dogfooding Transpiler Bridge
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-21
+:doctype: article
+:toc: left
+:toc-title: Contents
+:toclevels: 3
+:sectnums:
+:icons: font
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+
+[.lead]
+How Track 0 Leg 0 Pass 1 turns one passive source of truth (`sentinels` and `registers`) into a verified **Triangle of Equivalence** across C99..C23, C++20..C++23, zero-dep `no_std` Rust, and native `.tape` / `.omni` -- opening the clean dogfooding runway toward OmniCode's Three-Cord universal transpiler and self-hosting bootstrap chain.
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( Plain-English Concept, Triangle of Equivalence & Why Dual Readers Matter )
+================================================================================
+////
+
+== Plain-English Intuition: One Truth Verified Three Ways
+
+Every operating system relies on bedrock tables: which numeric slots hold registers, which byte codes act as emergency trap signals, and how big those tables sit in memory. Usually a project writes those facts in a config file, copies them by hand into a C header, copies them again into Rust, and hopes nothing ever goes stale.
+
+Leg 0 Pass 1 replaces hope with an automated **Triangle of Equivalence**:
+
+[source,text]
+----
+                     [ Passive Rank 0 Data on Disk ]
+               data/abi/{sentinels,registers}.{toml,tablet}
+                      /                           \
+          (.toml Reader)                     (.tablet Vault Reader)
+                    /                               \
+                   v                                 v
+      +-----------------------+         +-------------------------+
+      | Parsed From .toml     | <=====> | Parsed From .tablet     |
+      | (Standard Key-Value)  |  exact  | (100-Col Geometric Room)|
+      +-----------------------+  match  +-------------------------+
+                   \                                 /
+                    \   (Bitwise POD Parity Check)  /
+                     v                             v
+                   +---------------------------------+
+                   |   Compiled Zero-Heap Bedrock    |
+                   | C99..23/C++20..23 & no_std Rust |
+                   +---------------------------------+
+                                   ^
+                                   | (Reference Object Model)
+                                   |
+                   +---------------------------------+
+                   | Paired .tape -> .omni Machine   |
+                   | (Reading .tablet Directly)      |
+                   +---------------------------------+
+----
+
+* **Traditional Code Reads BOTH Formats:** Both freestanding C/C++ (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/tablet_reader.h[tablet_reader.h]) and `no_std` Rust (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/lib.rs[bedrock/lib.rs]) ingest plain `.toml` AND geometric `100`-column `.tablet` vaults using zero heap allocations (`ALLOC_ZERO_HEAP`), proving `from_toml == from_tablet == compiled_bedrock` and recording exact disk provenance (`SourceFormat`, `SourceZone`, `SourceOrigin`).
+* **Native `.tape` / `.omni` Treats `.tablet` Directly as a Machine Object:** Paired with C and Rust, link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.tape[tablet_reader.tape] and link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.omni[tablet_reader.omni] express the OmniCode machine colliding outer walls (`100` cols), latching `BLOCK 1..5` and `ROOM X.Y`, decoding the `13` sentinels and `27` register slots, and raising `Tryte5` traps (`0xF3`, `0xF9`, `0xFB`) on violation.
+
+== Track 0 vs. Track 7 Separation and the Permanent Playtest Bridge
+
+Keeping responsibilities cleanly separated prevents tooling from swallowing semantics and prevents bedrock code from turning into an unobservable black box:
+
+[cols="2,4,4",options="header"]
+|===
+| Boundary | What It Owns | Why This Split Holds
+
+| *Track 0* (`bedrock/` + `verify/` + `tests/`)
+| *ABI Semantics & Read Provenance:* Parses `sentinels.{toml,tablet}` & `registers.{toml,tablet}` into fixed zero-heap structs (`SentinelTrace`, `RegisterTrace`, `SourceOrigin`) showing the exact `Block`, `Room`, `Zone`, and `Line` read for every entry, and checks hardware parity.
+| Hardware bedrock and boot layers must run `no_std` with zero heap (`ALLOC_ZERO_HEAP`) and know *meaning* (codes, offsets, tribble negation, traps), independent of host filesystem tooling.
+
+| *Track 7* (`validator/omnicheck`)
+| *Structural & Framing Validator:* Inspects `.adoc`, `.toml`, `.tablet`, `.rs`, `.h`/`.c`, `.omni`/`.tape`, and whole Track directories (1:1 pairs + 6-std C/C++ compiler syntax sweeps) with `-v`/`--verbose` `[TRACE]` telemetry.
+| Format and layout rules span *all* Tracks (`0..7`), whereas only Track 0 knows `Tryte5` and `RegBank` silicon semantics.
+
+| *Playtest File Bridge* (`track0_playtest`, `c_dual_reader_parity -v`)
+| *Live Observable Witness:* Lets humans, small local models (`0.5B-7B`), and compilers actually watch the machine read passive files on disk, verify 1:1 equivalence (`from_toml == from_tablet == bedrock`), and report exact provenance locations.
+| Passive files are only trustworthy if the machine can *ingest, verify invariants on, and explain* them on demand without opaque assertions. Keeping the playtest runnable permanently prevents silent drift as `hal/` and Track 2 transpilers grow.
+|===
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( Substrate Implementations, Three-Cord Transpiler Lineage & Self-Hosting Runway )
+================================================================================
+////
+
+== Implemented Track 0 Bedrock Substrate (`v0.1.3-dev`)
+
+[cols="2,3,4",options="header"]
+|===
+| File / Artifact | Target Languages & Standards | Architectural Responsibility
+
+| `include/bedrock/scan.h` & `bedrock/scan.rs`
+| `no_std` Rust + `C99..C23` / `C++20..C++23`
+| `FixedStr<N>`, `SourceFormat`/`SourceZone`/`SourceOrigin` provenance (`omnicode_source_origin_t`), `ScanError` (`0xF3`/`0xF9`/`0xFB`), `100`-col collider, slice & TOML helpers.
+
+| `bedrock/sentinels/` + `include/bedrock/sentinels/` (`mod.rs`, `reader.rs`, `sentinels.h`, `reader.h`)
+| `no_std` Rust + `C99..C23` / `C++20..C++23`
+| `Tryte5` `243 + 13` control plane (`0xF3..0xFF`), `SentinelTrace`, dual `.toml`/`.tablet` parser + C parity comparators, link:../../../FaithNet/engine/trit.go[FaithNet/engine/trit.go] `0xFF` parity.
+
+| `bedrock/registers/` + `include/bedrock/registers/` (`mod.rs`, `reader.rs`, `registers.h`, `reader.h`)
+| `no_std` Rust + `C99..C23` / `C++20..C++23`
+| `208`-byte `RegBank` / `omnicode_regbank_t` (`-13..0..+13`), `RegisterTrace`, `Z0` discard sink, tribble negation proofs, dual C/Rust readers + bitwise comparators.
+
+| `include/bedrock/tablet_reader.h`
+| Freestanding Polyglot C/C++
+| Thin zero-libc (`0` stdio/stdlib/malloc) umbrella facade re-exporting `bedrock/scan.h`, `bedrock/sentinels/reader.h`, and `bedrock/registers/reader.h` with compile-time `208B` RegBank checks.
+
+| `bedrock/tablet_reader.tape` & `bedrock/tablet_reader.omni`
+| `tier_1_working` Ribbon & `tier_0` Assembly
+| Reference OmniCode program modeling `.tablet` vaults directly as geometric objects for Track 1 VM and Track 2 dogfooding.
+
+| `verify/tripwires/playtest_abi.rs` & `tests/unit/bedrock/c_dual_reader_parity.c`
+| Host `std` Rust (`track0_playtest`) & C99..C23/C++20..23
+| Live human-readable provenance playtest witnesses displaying loaded disk bytes, `B3/R3.x:L` `.tablet` vs `.toml` line traces, live `RegBank` traps, and parity cards.
+|===
+
+=== Dogfooding Parity Inside Track 7 (`validator/rules/`)
+
+The same dual-format `from_toml == from_tablet == builtin` proof pattern now drives Track 7's own rule contracts under link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/structural_rulers.toml[validator/rules/structural_rulers.{toml,tablet}] and link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.toml[language_policies.{toml,tablet}], while `omnicheck track` reads `<TRACK N>/track.toml` (`TrackPolicy`) dynamically across both Track 0 and Track 7.
+
+== Lineage Context: Setting Up the Universal Transpiler and Dogfood Step
+
+Inspecting the ancestral compiler & transpiler architecture preserved read-only on `/run/media/professorseanex/Project` clarifies why Track 0 starts with *passive data plus a real multi-target ABI*:
+
+1. **Three-Cord Transpiler Architecture (`three-cord-transpiler.md`, Bereshit):** Separates compilation cleanly into **Structure Cord** (*shapes* -- 3/4/5-Block skeletons independent of language), **Content Cord** (*fills* -- target syntax rules for Rust, C, Go, etc.), and **Index Cord** (*composition* -- pragma-driven target recipes where `#!omni type --format -form` acts as portable IR while holding *Structure* invariant).
+2. **C + `libtrit` Seed Transpiler (`omni_transpiler.h`, MillenniumOS):** Demonstrated how parsed OmniCode AST structures transpile deterministically into clean `.h`/`.c` artifacts backed by compile-time layout assertions and native verification checks.
+3. **The Self-Hosting Trust Chain (`BOOTSTRAP.md`, MillenniumOS):** Models Stage `0` (external host C/Rust seed compiler) compiling Stage `1` (`omnic.omni` written in OmniCode) -> Stage `2` (self-compiled) -> Stage `3` (`diff stage2 stage3 == empty`), proving structural conservation back to bedrock without hidden host shortcuts.
+
+=== Why Step 1 Unlocks Dogfooding Without Premature Syntax Lock
+
+By pinning **identical semantics across `.toml`, `.tablet`, `C99..C23`/`C++20..C++23`, `no_std` Rust, and `.tape`/`.omni`** right at Leg 0:
+
+* **Structure Comes Before Emitter:** Track 2's future transpiler can read link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers.tablet[registers.tablet] and link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.tape[tablet_reader.tape] knowing the *exact bitwise `.toml`, `.h`, and `.rs` output it must reproduce* (`Triangle of Equivalence`), instead of guessing against toy strings.
+* **Agile `tier_1` Working Grammar:** link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.tape[tablet_reader.tape] uses settled `tier_1_working` and `tier_0_bedrock` constructs while keeping domain nouns cleanly inside borders until Track 2 compiler bootstrapping puts real execution pressure on them.
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Automated Rust, no_std, C99..C23, C++20..C++23 & Track 7 Verification )
+================================================================================
+////
+
+== Full Cross-Language Verification Gate
+
+Run inside `/home/professorseanex/OmniCode/omnicode` to verify `no_std` compilation, strict Clippy, unit disk parity, zero-warning docs, live Rust playtest (`track0_playtest`), `omnicheck track -v`, and live C/C++ provenance execution:
+
+[source,bash]
+----
+cd /home/professorseanex/OmniCode/omnicode
+
+# 1. Verify no_std bare_metal build, strict clippy, unit tests & live Rust playtest
+cargo check --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" \
+  --no-default-features --features bare_metal
+cargo clippy --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" \
+  --all-targets -- -D warnings
+cargo test --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" \
+  -- --test-threads=1
+cargo run --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" \
+  --bin track0_playtest
+
+# 2. Sweep Track 0 manifests, data/ & .omni/.tape pairs, .rs/.c/.h + 6-std C/C++ with traces
+./target/release/omnicheck track -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}"
+
+# 3. Execute live compiled C99 / C23 / C++23 parity binary with -v provenance trace into target/
+gcc -std=c23 -Wall -Wextra -Wpedantic -Werror \
+  -I "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include" \
+  "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/c_dual_reader_parity.c" \
+  -o target/c_dual_reader_parity_c23 && \
+./target/c_dual_reader_parity_c23 -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}"
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Cross-References & Architecture Bridge Seal )
+================================================================================
+////
+
+== Connected Framework Anchors
+
+* Clean-Room Architecture Baseline: link:OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc]
+* Track 0 Master Specification & Plan: link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/TRACK.adoc[Track 0 TRACK.adoc] | link:../plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[TRACK_0_SILICON_SKELETON_PLAN.adoc]
+* Formatting Specifications: link:../language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc] | link:../language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc[OMNI_AND_TAPE_FORMATTING_NOTES.adoc]
+* Abstraction Stack & Provenance Bridge: link:../../.agents/lineage/proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md[03_omnicode_abstraction_stack_assembly_to_prose.md] | link:../../.agents/lineage/proofs_and_bridges/05_empirical_proof_run_and_c99_vs_c23_bridge.md[05_empirical_proof_run_and_c99_vs_c23_bridge.md]
+
+*License:* Dual-licensed under *MIT OR Apache-2.0*.
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: TRACK_0_BEDROCK_DUAL_READER_BRIDGE_ESTABLISHED (+1:PROCEED)
+================================================================================
+////

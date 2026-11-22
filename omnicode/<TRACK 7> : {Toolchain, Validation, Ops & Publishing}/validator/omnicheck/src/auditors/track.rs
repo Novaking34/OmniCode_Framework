@@ -28,8 +28,8 @@
 // PURPOSE & ARCHITECTURAL ROLE:
 //   Orchestrates whole-Track verification across root contracts (`track.toml`,
 //   `Cargo.toml`, `TRACK.adoc`), `data/` 1:1 `.toml`/`.tablet` schema parity,
-//   and zero-temp-file polyglot `gcc`/`g++` header compilation sweeps under
-//   `bedrock/` and `boot/common/`.
+//   and zero-temp-file polyglot `gcc`/`g++` header compilation sweeps with
+//   `-I` flags across declared `header_dirs` (e.g. `include/`).
 //
 //   ### For Everyday Builders & Non-Programmers:
 //   Walks an entire Track folder in predictable alphabetical order -- verifying
@@ -54,15 +54,25 @@
 // Sub-Assembly 2.1: Standard Library & Sibling Auditor Imports
 // -----------------------------------------------------------------------------
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use crate::auditors::adoc::audit_adoc_content;
-use crate::auditors::tablet::audit_tablet_with_pair;
-use crate::auditors::toml::audit_toml_content;
+use crate::auditors::adoc::audit_adoc_content_with_rules;
+use crate::auditors::c_src::audit_c_content_with_rules;
+use crate::auditors::frame::audit_frame_with_pair_with_rules;
+use crate::auditors::omni_tape::audit_omni_tape_content_with_rules;
+use crate::auditors::rust_src::audit_rust_content_with_rules;
+use crate::auditors::slate::audit_slate_with_pair_with_rules;
+use crate::auditors::tablet::{audit_tablet_with_pair_with_rules, extract_tablet_data_identity};
+use crate::auditors::toml::{audit_toml_content_with_rules, extract_toml_data_identity};
 use crate::core::CheckReport;
+use crate::rules::{RuleSet, TrackPolicy, parse_track_policy_frame, parse_track_policy_toml};
+
+/// Fallback source subdirectories when a `track.toml` omits `[[layers]]`.
+const CODE_LAYER_DIRS: [&str; 5] = ["bedrock", "hal", "boot", "verify", "tests"];
 
 // -----------------------------------------------------------------------------
 // Sub-Assembly 2.2: Pinned C/C++ Polyglot Standard Matrix Constants
@@ -130,22 +140,68 @@ pub fn find_unpaired_data_stems(
 // Sub-Assembly 3.2: Zero-Temp-File C/C++ Polyglot Header Sweeper
 // -----------------------------------------------------------------------------
 
-/// Syntax-checks a polyglot `.h` header across `C99..C23` and `C++20..C++23`.
+/// Syntax-checks a polyglot `.h` header across custom `include_dirs`, `c_stds`, and `cpp_stds`.
 ///
 /// Pipes a synthetic `#include "<canonical_header>"` wrapper straight into each
-/// compiler's standard input so zero temporary `.c`/`.cpp` files touch disk.
-pub fn sweep_polyglot_header(header: &Path, report: &mut CheckReport) {
+/// compiler's standard input with `-I <dir>` roots so zero temporary files touch disk.
+pub fn sweep_polyglot_header_with_includes(
+    header: &Path,
+    include_dirs: &[PathBuf],
+    c_stds: &[String],
+    cpp_stds: &[String],
+    report: &mut CheckReport,
+) {
+    let before_errors = report.error_count();
     let abs_header = fs::canonicalize(header).unwrap_or_else(|_| header.to_path_buf());
     let mut probe_c = String::from("#include \"");
     probe_c.push_str(&abs_header.display().to_string());
     probe_c.push_str("\"\nint omnicheck_header_ok(void) { return 0; }\n");
 
-    for std in C_POLYGLOT_STDS {
-        run_syntax_compiler("gcc", "c", std, header, probe_c.as_bytes(), report);
+    for std in c_stds {
+        run_syntax_compiler("gcc", "c", std, include_dirs, header, probe_c.as_bytes(), report);
     }
-    for std in CXX_POLYGLOT_STDS {
-        run_syntax_compiler("g++", "c++", std, header, probe_c.as_bytes(), report);
+    for std in cpp_stds {
+        run_syntax_compiler(
+            "g++",
+            "c++",
+            std,
+            include_dirs,
+            header,
+            probe_c.as_bytes(),
+            report,
+        );
     }
+    if report.error_count() == before_errors {
+        report.push_trace(
+            "c-abi",
+            header,
+            format!(
+                "polyglot -fsyntax-only C({}) + C++({}) OK",
+                c_stds.join(","),
+                cpp_stds.join(",")
+            ),
+        );
+    }
+}
+
+/// Syntax-checks a polyglot `.h` header across custom `c_stds` and `cpp_stds`.
+pub fn sweep_polyglot_header_with_stds(
+    header: &Path,
+    c_stds: &[String],
+    cpp_stds: &[String],
+    report: &mut CheckReport,
+) {
+    sweep_polyglot_header_with_includes(header, &[], c_stds, cpp_stds, report);
+}
+
+/// Syntax-checks a polyglot `.h` header across default `C99..C23` and `C++20..C++23`.
+///
+/// Pipes a synthetic `#include "<canonical_header>"` wrapper straight into each
+/// compiler's standard input so zero temporary `.c`/`.cpp` files touch disk.
+pub fn sweep_polyglot_header(header: &Path, report: &mut CheckReport) {
+    let c_stds: Vec<String> = C_POLYGLOT_STDS.iter().map(|s| (*s).to_string()).collect();
+    let cpp_stds: Vec<String> = CXX_POLYGLOT_STDS.iter().map(|s| (*s).to_string()).collect();
+    sweep_polyglot_header_with_includes(header, &[], &c_stds, &cpp_stds, report);
 }
 
 /// Runs `compiler -std=<std_flag> -x <lang> -fsyntax-only` over an in-memory probe.
@@ -153,19 +209,26 @@ fn run_syntax_compiler(
     compiler: &str,
     lang: &str,
     std_flag: &str,
+    include_dirs: &[PathBuf],
     header: &Path,
     source_bytes: &[u8],
     report: &mut CheckReport,
 ) {
-    let mut child = match Command::new(compiler)
-        .arg(format!("-std={std_flag}"))
+    let mut cmd = Command::new(compiler);
+    cmd.arg(format!("-std={std_flag}"))
         .arg("-x")
         .arg(lang)
         .arg("-fsyntax-only")
         .arg("-Wall")
         .arg("-Wextra")
         .arg("-Wpedantic")
-        .arg("-Werror")
+        .arg("-Werror");
+    for inc in include_dirs {
+        if inc.is_dir() {
+            cmd.arg("-I").arg(inc);
+        }
+    }
+    let mut child = match cmd
         .arg("-")
         .stdin(std::process::Stdio::piped())
         .stdout(std::process::Stdio::null())
@@ -202,55 +265,352 @@ fn run_syntax_compiler(
 // Sub-Assembly 3.3: Whole-Track Directory Contract Orchestrator
 // -----------------------------------------------------------------------------
 
-/// Runs full Track verification: root contracts, `data/` 1:1 `.toml`/`.tablet`
-/// pairing + audits, and `bedrock/` / `boot/common/` C/C++ polyglot sweeps.
-///
-/// # Arguments
-/// * `track_dir` - Path to `<TRACK N> : {...}` directory under `omnicode/`.
-/// * `report` - Mutable [`CheckReport`] collecting notes, warnings, and errors.
-pub fn audit_track_dir(track_dir: &Path, report: &mut CheckReport) {
-    let track_toml = track_dir.join("track.toml");
-    let cargo_toml = track_dir.join("Cargo.toml");
-    let track_adoc = track_dir.join("TRACK.adoc");
+/// Reads `path` bytes and dispatches `audit_fn` using `rules`.
+fn read_track_item_with_rules(
+    path: &Path,
+    rules: &RuleSet,
+    report: &mut CheckReport,
+    audit_fn: impl FnOnce(&Path, &[u8], &RuleSet, &mut CheckReport),
+) {
+    match fs::read(path) {
+        Ok(bytes) => audit_fn(path, &bytes, rules, report),
+        Err(e) => report.push_error(path, None, format!("Failed to read Track item: {e}")),
+    }
+}
 
-    for p in [&track_toml, &cargo_toml, &track_adoc] {
-        match fs::read(p) {
-            Ok(bytes) => {
-                if p.extension().and_then(|s| s.to_str()) == Some("adoc") {
-                    audit_adoc_content(p, &bytes, true, report);
-                } else {
-                    audit_toml_content(p, &bytes, report);
-                }
+/// Deduplicates and sorts collected paths lexically across overlapping roots.
+fn dedup_sorted(paths: &mut Vec<PathBuf>) {
+    let unique: BTreeSet<PathBuf> = paths.drain(..).collect();
+    paths.extend(unique);
+}
+
+/// Sweeps `.rs`, `.c`, `.omni`/`.tape` pairs, and `.h` headers for `policy`.
+fn sweep_track_layers_with(
+    track_dir: &Path,
+    policy: &TrackPolicy,
+    rules: &RuleSet,
+    run_external_tools: bool,
+    report: &mut CheckReport,
+) {
+    let mut scan_roots: Vec<PathBuf> = Vec::new();
+    if !policy.layers.is_empty() {
+        for layer in &policy.layers {
+            if !policy.data_dirs.iter().any(|d| d == &layer.path) {
+                scan_roots.push(track_dir.join(&layer.path));
             }
-            Err(e) => report.push_error(p, None, format!("Missing required Track file: {e}")),
+        }
+    } else {
+        for layer in CODE_LAYER_DIRS {
+            scan_roots.push(track_dir.join(layer));
+        }
+    }
+    dedup_sorted(&mut scan_roots);
+
+    let mut rs_files = Vec::new();
+    let mut c_files = Vec::new();
+    let mut omni_files = Vec::new();
+    let mut tape_files = Vec::new();
+
+    for dir in &scan_roots {
+        collect_files_by_ext(dir, "rs", &mut rs_files);
+        collect_files_by_ext(dir, "c", &mut c_files);
+        collect_files_by_ext(dir, "omni", &mut omni_files);
+        collect_files_by_ext(dir, "tape", &mut tape_files);
+    }
+    dedup_sorted(&mut rs_files);
+    dedup_sorted(&mut c_files);
+    dedup_sorted(&mut omni_files);
+    dedup_sorted(&mut tape_files);
+
+    for p in rs_files {
+        read_track_item_with_rules(&p, rules, report, audit_rust_content_with_rules);
+    }
+    for p in c_files {
+        read_track_item_with_rules(&p, rules, report, audit_c_content_with_rules);
+    }
+
+    let mut omni_stems = Vec::with_capacity(omni_files.len());
+    for p in &omni_files {
+        if let Ok(rel) = p.strip_prefix(track_dir) {
+            omni_stems.push(rel.with_extension("").to_string_lossy().into_owned());
+        }
+        read_track_item_with_rules(p, rules, report, audit_omni_tape_content_with_rules);
+    }
+
+    let mut tape_stems = Vec::with_capacity(tape_files.len());
+    for p in &tape_files {
+        if let Ok(rel) = p.strip_prefix(track_dir) {
+            tape_stems.push(rel.with_extension("").to_string_lossy().into_owned());
+        }
+        read_track_item_with_rules(p, rules, report, audit_omni_tape_content_with_rules);
+    }
+
+    let (missing_tapes, missing_omnis) = find_unpaired_data_stems(&omni_stems, &tape_stems);
+    for stem in missing_tapes {
+        report.push_error(
+            track_dir,
+            None,
+            format!("OmniCode object '{stem}.omni' missing companion '{stem}.tape'"),
+        );
+    }
+    for stem in missing_omnis {
+        report.push_error(
+            track_dir,
+            None,
+            format!("OmniCode ribbon '{stem}.tape' missing companion '{stem}.omni'"),
+        );
+    }
+
+    let mut header_roots: Vec<PathBuf> = Vec::new();
+    if policy.has_explicit_header_dirs {
+        for rel in &policy.header_dirs {
+            header_roots.push(track_dir.join(rel));
+        }
+    } else if !policy.layers.is_empty() {
+        header_roots = scan_roots;
+        let inc_dir = track_dir.join("include");
+        if inc_dir.is_dir() {
+            header_roots.push(inc_dir);
+        }
+    } else {
+        header_roots.push(track_dir.join("include"));
+        header_roots.push(track_dir.join("bedrock"));
+        header_roots.push(track_dir.join("boot/common"));
+    }
+    dedup_sorted(&mut header_roots);
+
+    if header_roots.is_empty() {
+        return;
+    }
+
+    let mut headers = Vec::new();
+    for dir in &header_roots {
+        collect_files_by_ext(dir, "h", &mut headers);
+    }
+    dedup_sorted(&mut headers);
+    if headers.is_empty() {
+        report.notes.push(
+            "No .h headers found under declared header_dirs (C/C++ polyglot sweep ready)"
+                .to_string(),
+        );
+    } else {
+        for h in headers {
+            read_track_item_with_rules(&h, rules, report, audit_c_content_with_rules);
+            if run_external_tools {
+                sweep_polyglot_header_with_includes(
+                    &h,
+                    &header_roots,
+                    &rules.c_standards,
+                    &rules.cpp_standards,
+                    report,
+                );
+            }
+        }
+    }
+}
+
+/// Runs data-driven Track verification with optional external compiler/doc tool execution.
+pub fn audit_track_dir_with_options(
+    track_dir: &Path,
+    base_rules: &RuleSet,
+    run_external_tools: bool,
+    report: &mut CheckReport,
+) {
+    let track_toml = track_dir.join("track.toml");
+    let mut root_docs: Vec<(PathBuf, Vec<u8>)> = Vec::new();
+
+    let policy = match fs::read(&track_toml) {
+        Ok(bytes) => {
+            audit_toml_content_with_rules(&track_toml, &bytes, base_rules, report);
+            let parsed = match parse_track_policy_toml(&bytes, base_rules) {
+                Ok(p) => {
+                    report.push_trace(
+                        "policy",
+                        &track_toml,
+                        format!(
+                            "track={} layers={} data_dirs={} max_cols={}",
+                            p.track_id,
+                            p.layers.len(),
+                            p.data_dirs.len(),
+                            p.max_line_cols
+                        ),
+                    );
+                    p
+                }
+                Err(e) => {
+                    report.push_error(&track_toml, None, format!("TrackPolicy parse failed: {e}"));
+                    TrackPolicy::defaults_from(base_rules)
+                }
+            };
+            root_docs.push((track_toml.clone(), bytes));
+            parsed
+        }
+        Err(e) => {
+            report.push_error(
+                &track_toml,
+                None,
+                format!("Missing required Track file: {e}"),
+            );
+            TrackPolicy::defaults_from(base_rules)
+        }
+    };
+
+    let eff_rules = policy.effective_ruleset(base_rules);
+    let track_frame = track_dir.join("track.frame");
+    if track_frame.is_file() {
+        match fs::read(&track_frame) {
+            Ok(bytes) => {
+                audit_frame_with_pair_with_rules(&track_frame, &bytes, &eff_rules, report);
+                match parse_track_policy_frame(&bytes, base_rules) {
+                    Ok(frame_pol) if frame_pol == policy => {
+                        report.push_trace(
+                            "policy-pair",
+                            &track_frame,
+                            format!(
+                                "track.toml == track.frame (track={} layers={})",
+                                policy.track_id,
+                                policy.layers.len()
+                            ),
+                        );
+                    }
+                    Ok(_) => report.push_error(
+                        &track_frame,
+                        None,
+                        "Policy parity mismatch: track.frame contract diverges from track.toml",
+                    ),
+                    Err(e) => report.push_error(
+                        &track_frame,
+                        None,
+                        format!("TrackPolicy .frame parse failed: {e}"),
+                    ),
+                }
+                root_docs.push((track_frame, bytes));
+            }
+            Err(e) => report.push_error(
+                &track_frame,
+                None,
+                format!("Failed to read Track frame: {e}"),
+            ),
         }
     }
 
-    let data_dir = track_dir.join("data");
-    if data_dir.is_dir() {
+    let cargo_toml = track_dir.join(&policy.cargo_manifest);
+    let track_adoc = track_dir.join(&policy.primary_doc);
+
+    match fs::read(&cargo_toml) {
+        Ok(bytes) => {
+            audit_toml_content_with_rules(&cargo_toml, &bytes, &eff_rules, report);
+            root_docs.push((cargo_toml.clone(), bytes));
+        }
+        Err(e) => report.push_error(
+            &cargo_toml,
+            None,
+            format!("Missing required Track Cargo manifest: {e}"),
+        ),
+    }
+    let cmake_path = cargo_toml.with_file_name("CMakeLists.txt");
+    if cmake_path.is_file() {
+        match fs::read(&cmake_path) {
+            Ok(bytes) => {
+                crate::auditors::metadata::audit_cmake_content_with_rules(
+                    &cmake_path,
+                    &bytes,
+                    &eff_rules,
+                    report,
+                );
+                root_docs.push((cmake_path, bytes));
+            }
+            Err(e) => report.push_error(
+                &cmake_path,
+                None,
+                format!("Failed to read Track CMakeLists.txt: {e}"),
+            ),
+        }
+    }
+    for (slate_name, kind_label) in [("cargo.slate", "Cargo"), ("cmake.slate", "CMake")] {
+        let slate_path = cargo_toml.with_file_name(slate_name);
+        if slate_path.is_file() {
+            match fs::read(&slate_path) {
+                Ok(bytes) => {
+                    audit_slate_with_pair_with_rules(&slate_path, &bytes, &eff_rules, report);
+                    root_docs.push((slate_path, bytes));
+                }
+                Err(e) => report.push_error(
+                    &slate_path,
+                    None,
+                    format!("Failed to read Track {kind_label} slate: {e}"),
+                ),
+            }
+        }
+    }
+    match fs::read(&track_adoc) {
+        Ok(bytes) => {
+            audit_adoc_content_with_rules(
+                &track_adoc,
+                &bytes,
+                run_external_tools,
+                &eff_rules,
+                report,
+            );
+            root_docs.push((track_adoc, bytes));
+        }
+        Err(e) => report.push_error(
+            &track_adoc,
+            None,
+            format!("Missing required Track primary manual: {e}"),
+        ),
+    }
+
+    verify_unique_track_scripture_pairs(&root_docs, &eff_rules, report);
+
+    for rel_data in &policy.data_dirs {
+        let data_dir = track_dir.join(rel_data);
+        if !data_dir.is_dir() {
+            continue;
+        }
         let mut tomls = Vec::new();
         let mut tablets = Vec::new();
         collect_files_by_ext(&data_dir, "toml", &mut tomls);
         collect_files_by_ext(&data_dir, "tablet", &mut tablets);
 
         let mut toml_stems = Vec::with_capacity(tomls.len());
+        let mut toml_cache: BTreeMap<String, Vec<u8>> = BTreeMap::new();
         for p in &tomls {
-            if let Ok(rel) = p.strip_prefix(&data_dir) {
-                toml_stems.push(rel.with_extension("").to_string_lossy().into_owned());
+            let stem = p
+                .strip_prefix(&data_dir)
+                .ok()
+                .map(|rel| rel.with_extension("").to_string_lossy().into_owned());
+            if let Some(ref s) = stem {
+                toml_stems.push(s.clone());
             }
             match fs::read(p) {
-                Ok(bytes) => audit_toml_content(p, &bytes, report),
+                Ok(bytes) => {
+                    audit_toml_content_with_rules(p, &bytes, &eff_rules, report);
+                    if let Some(s) = stem {
+                        toml_cache.insert(s, bytes);
+                    }
+                }
                 Err(e) => report.push_error(p, None, format!("Failed to read data toml: {e}")),
             }
         }
 
         let mut tablet_stems = Vec::with_capacity(tablets.len());
+        let mut tablet_cache: BTreeMap<String, Vec<u8>> = BTreeMap::new();
         for p in &tablets {
-            if let Ok(rel) = p.strip_prefix(&data_dir) {
-                tablet_stems.push(rel.with_extension("").to_string_lossy().into_owned());
+            let stem = p
+                .strip_prefix(&data_dir)
+                .ok()
+                .map(|rel| rel.with_extension("").to_string_lossy().into_owned());
+            if let Some(ref s) = stem {
+                tablet_stems.push(s.clone());
             }
             match fs::read(p) {
-                Ok(bytes) => audit_tablet_with_pair(p, &bytes, report),
+                Ok(bytes) => {
+                    audit_tablet_with_pair_with_rules(p, &bytes, &eff_rules, report);
+                    if let Some(s) = stem {
+                        tablet_cache.insert(s, bytes);
+                    }
+                }
                 Err(e) => report.push_error(p, None, format!("Failed to read data tablet: {e}")),
             }
         }
@@ -271,22 +631,183 @@ pub fn audit_track_dir(track_dir: &Path, report: &mut CheckReport) {
                 format!("Data schema '{stem}.tablet' missing companion '{stem}.toml'"),
             );
         }
-    }
 
-    let mut headers = Vec::new();
-    collect_files_by_ext(&track_dir.join("bedrock"), "h", &mut headers);
-    collect_files_by_ext(&track_dir.join("boot/common"), "h", &mut headers);
-    if headers.is_empty() {
-        report.notes.push(
-            "No .h headers under bedrock/ or boot/common/ yet (C99..23/C++20..23 ready)"
-                .to_string(),
-        );
-    } else {
-        for h in headers {
-            report.items_checked += 1;
-            sweep_polyglot_header(&h, report);
+        if eff_rules.enforce_pair_identity_parity {
+            for (stem, toml_bytes) in &toml_cache {
+                if let Some(tab_bytes) = tablet_cache.get(stem) {
+                    verify_data_pair_identity(&data_dir, stem, toml_bytes, tab_bytes, report);
+                }
+            }
         }
     }
+
+    sweep_track_layers_with(track_dir, &policy, &eff_rules, run_external_tools, report);
+
+    report.push_trace(
+        "meta-summary",
+        track_dir,
+        format!(
+            "standard={} outdated={} misaligned={}",
+            report.metadata_standard, report.metadata_outdated, report.metadata_misaligned
+        ),
+    );
+    report.push_trace(
+        "open-summary",
+        track_dir,
+        format!(
+            "standard={} outdated={} misaligned={}",
+            report.opening_standard, report.opening_outdated, report.opening_misaligned
+        ),
+    );
+}
+
+/// Verifies every Track root file claiming `(KJV, WEB)` Scripture witnesses uses a unique pair.
+fn verify_unique_track_scripture_pairs(
+    docs: &[(PathBuf, Vec<u8>)],
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    let mut seen: BTreeMap<(String, String), PathBuf> = BTreeMap::new();
+    for (path, raw) in docs {
+        let Ok(text) = std::str::from_utf8(raw) else {
+            continue;
+        };
+        let meta = crate::auditors::metadata::extract_metadata_with_rules(
+            text,
+            crate::auditors::metadata::MetadataFileKind::from_path(path),
+            rules,
+        );
+        if let (Some(kjv), Some(web)) = (
+            meta.tags.get("scripture_kjv"),
+            meta.tags.get("scripture_web"),
+        ) {
+            let key = (kjv.clone(), web.clone());
+            if let Some(prev) = seen.get(&key) {
+                report.push_error(
+                    path,
+                    None,
+                    format!(
+                        "Duplicate Scripture witness pair (KJV={}, WEB={}) already used by {}",
+                        key.0,
+                        key.1,
+                        prev.display()
+                    ),
+                );
+            } else {
+                seen.insert(key, path.clone());
+            }
+        }
+    }
+}
+
+/// Checks schema ID, schema name, bidirectional companion filenames, and Block 5
+/// closing verdict parity across a paired `<stem>.{toml,tablet}` contract.
+fn verify_data_pair_identity(
+    data_dir: &Path,
+    stem: &str,
+    toml_bytes: &[u8],
+    tab_bytes: &[u8],
+    report: &mut CheckReport,
+) {
+    let toml_id = extract_toml_data_identity(toml_bytes);
+    let tab_id = extract_tablet_data_identity(tab_bytes);
+    match (toml_id, tab_id) {
+        (Some(tl), Some(tb)) => {
+            let base = Path::new(stem)
+                .file_name()
+                .and_then(|s| s.to_str())
+                .unwrap_or(stem);
+            let exp_tablet = format!("{base}.tablet");
+            let exp_toml = format!("{base}.toml");
+            let pair_path = data_dir.join(&exp_toml);
+
+            if tl.id != tb.id || tl.id.is_empty() {
+                report.push_error(
+                    &pair_path,
+                    None,
+                    format!(
+                        "Data pair id mismatch ({stem}): .toml '{}' != .tablet '{}'",
+                        tl.id, tb.id
+                    ),
+                );
+            }
+            if tl.name != tb.name || tl.name.is_empty() {
+                report.push_error(
+                    &pair_path,
+                    None,
+                    format!(
+                        "Data pair name mismatch ({stem}): .toml '{}' != .tablet '{}'",
+                        tl.name, tb.name
+                    ),
+                );
+            }
+            if tl.pair_ref != exp_tablet {
+                report.push_error(
+                    &pair_path,
+                    None,
+                    format!(
+                        "Data contract '{stem}.toml' tablet_pair '{}' != '{exp_tablet}'",
+                        tl.pair_ref
+                    ),
+                );
+            }
+            if !tb.pair_ref.is_empty() && tb.pair_ref != exp_toml {
+                report.push_error(
+                    &data_dir.join(format!("{stem}.tablet")),
+                    None,
+                    format!(
+                        "Data tablet '{stem}.tablet' toml_pair '{}' != '{exp_toml}'",
+                        tb.pair_ref
+                    ),
+                );
+            }
+            if !tl.t4_state.is_empty() && !tb.t4_state.is_empty() && tl.t4_state != tb.t4_state {
+                report.push_error(
+                    &pair_path,
+                    None,
+                    format!(
+                        "Data pair t4_state mismatch ({stem}): .toml '{}' != .tablet '{}'",
+                        tl.t4_state, tb.t4_state
+                    ),
+                );
+            }
+            report.push_trace(
+                "data-pair",
+                &data_dir.join(stem),
+                format!("{stem}.toml == {stem}.tablet (id={})", tl.id),
+            );
+        }
+        (Some(_), None) => report.push_error(
+            &data_dir.join(format!("{stem}.tablet")),
+            None,
+            format!("Data tablet '{stem}.tablet' missing Block 1 id/name for paired [schema]"),
+        ),
+        (None, Some(_)) => report.push_error(
+            &data_dir.join(format!("{stem}.toml")),
+            None,
+            format!("Data contract '{stem}.toml' missing [schema] table for paired .tablet"),
+        ),
+        (None, None) => {}
+    }
+}
+
+/// Runs data-driven Track verification: reads `<TRACK N>/track.toml` into a
+/// [`TrackPolicy`], merges it with `base_rules`, audits root contracts,
+/// verifies `1:1` `.toml`/`.tablet` pairs across declared `data_dirs`, sweeps
+/// `.rs`/`.c`/`.omni`/`.tape` across declared layers, and probes `.h` headers.
+pub fn audit_track_dir_with_rules(
+    track_dir: &Path,
+    base_rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    audit_track_dir_with_options(track_dir, base_rules, true, report);
+}
+
+/// Runs full Track verification using compiled Rev 5 default rules merged with
+/// the target Track's `track.toml` [`TrackPolicy`].
+pub fn audit_track_dir(track_dir: &Path, report: &mut CheckReport) {
+    let defaults = RuleSet::builtin_rev5();
+    audit_track_dir_with_rules(track_dir, &defaults, report);
 }
 
 // =============================================================================

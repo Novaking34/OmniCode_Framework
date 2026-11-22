@@ -1,0 +1,203 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Track 0 Passive Data Contracts, [data_contract_policy] & Schema Standard )
+================================================================================
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          omnicode/docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc
+@id            omnicode.docs.architecture.track_0_data_contracts_standard
+@layer         Track 0 Architecture & Data Specification (Layer 0 Contracts)
+@archetype     documentation | data_contract_and_schema_standard
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-21
+@updated       2026-11-21
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        Track 0 Data Contracts (data/*/*.{toml,tablet}) <-> Track 7 Gates
+@role          Define Rev 5 Passive Data Schema Standard, Non-Brittle Structural
+               Checks, and All Four Paired Track 0 Contracts (ABI & Profiles)
+@seams         in:  <TRACK 7>/validator/rules/language_policies.{toml,tablet},
+                    <TRACK 0>/data/abi/{registers,sentinels}.{toml,tablet},
+                    <TRACK 0>/data/profiles/*.{toml,tablet} |
+               out: Track 0 bedrock/ readers, include/bedrock/ headers, tests/
+@invariants    1. Universal 5-Block AsciiDoc Envelope (Rev 5, implicit prose).
+               2. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
+               3. Data precedes code (W^X passive storage before Rust/C/Tape).
+================================================================================
+////
+
+= Track 0 Data Contracts and Rev 5 Schema Standard (`data/abi/` and `data/profiles/`)
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-21
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+
+[.lead]
+Canonical specification of Track 0's Layer 0 passive data contracts -- governing every paired `.toml` and `.tablet` file inside link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/TRACK.adoc[Track 0], the Rev 5 `[data_contract_policy]` / `ROOM 3.5` validation standard enforced by Track 7's `omnicheck`, and the non-brittle structural provenance discipline shared by zero-heap Rust and polyglot C/C++ dual-readers.
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( Plain-English Purpose: Data First, Non-Brittle Contracts, W^X Passivity )
+================================================================================
+////
+
+== Plain-English Role: Single-Source Silicon Truth Before Code
+
+Track 0 places passive data at *Layer Rank 0* (`(none)` in Allowed Dependencies), strictly beneath `include/` and `bedrock/` (`Rank 1`). Register layouts, sentinel bytes, elasticity floors, and physical workstation limits live as readable, auditable artifacts *before* a single line of Rust, C, C++, or `.omni`/`.tape` runs.
+
+Every Track 0 dataset exists as a balanced `1:1` twin:
+
+* **`<stem>.toml` (Machine Interchange Twin):** Structured, comment-rich data organized in 5-Block TOML (`[schema]`, metadata, constants, ordered `[[records]]` / sections, `[audit.*]`, and `[closing.*]`).
+* **`<stem>.tablet` (Sovereign Geometric Vault):** Exact `100`-column plain ASCII spatial blueprint with col-`77` central pillar, Inner Court (`cols 2..76`) `ROOM B.N:` chambers, and Outer Court Gutter (`cols 78..99`) `[TAG]` / `PASS` / `[T4]` signals -- readable equally by human engineers and small local models (`0.5B-7B`).
+
+[IMPORTANT]
+====
+**Standards Without Brittleness:** Enforcing structure must never punish documentation growth or row refactoring. Instead of brittle hardcoded disk line numbers or rigid prose matching, the Rev 5 standard enforces *contractual invariants*: opt-in `[schema]` completeness, `W^X` passivity, geometric frame alignment (`ROOM B.N:` inside `BLOCK B:`, closed `[3, 75]` room boxes), cross-format `DataPairIdentity` parity, and monotonic reader provenance spans.
+====
+
+toc::[]
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( Rev 5 [data_contract_policy] Standard, Corpus Ledger & Dual-Reader Discipline )
+================================================================================
+////
+
+== The Rev 5 `[data_contract_policy]` Standard (`ROOM 3.5`)
+
+Track 7 pins the passive data standard cleanly across paired policy tables in link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.toml[language_policies.toml] and link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.tablet[language_policies.tablet] (`ROOM 3.5`), mirrored in `RuleSet::builtin_rev5()`:
+
+[cols="2,2,4",options="header"]
+|===
+| Policy Key (`[data_contract_policy]`) | Default Value (`Rev 5`) | Enforced Invariant & Auditor Implementation
+
+| `schema_keys` (`schema_key_count = 6`)
+| `id`, `name`, `version`, `interface_rev`, `passivity`, `tablet_pair`
+| Checked in link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/toml.rs[toml.rs] whenever a `.toml` file opts in by declaring `[schema]` (non-schema files like `Cargo.toml` and rules TOMLs remain unaffected). Additionally, `passivity` must be non-empty and `forbid_shebang` bars `#!` on line `1`.
+
+| `require_data_audit_closing`
+| `true`
+| Any `.toml` declaring `[schema]` must seal itself with both `[audit.*]` and `[closing.*]` table headers, matching the 5-Block contract shape.
+
+| `enforce_room_block_alignment`
+| `true`
+| Checked in link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/tablet.rs[tablet.rs]: every `ROOM B.N:` banner inside `BLOCK B:` must carry matching major block number `B`, and every opened inner room box (`cols [3, 75]`) must close on a bottom `+---+` border before the next `BLOCK` banner or bottom roof (`track` / vault floor).
+
+| `enforce_pair_identity_parity`
+| `true`
+| Checked across every `<stem>.{toml,tablet}` pair inside `data_dirs` by link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/track.rs[track.rs] (`verify_data_pair_identity`). Compares `DataPairIdentity` (`id`, `name`, bidirectional `pair_ref`, and closing `t4_state`) extracted independently from TOML and `.tablet`, emitting `[TRACE] [data-pair]`.
+|===
+
+=== Minimum Opt-In `[schema]` Shape (`.toml` Side)
+
+[source,toml]
+----
+[schema]
+id = "omnicode.track0.data.<subdir>.<stem>"
+name = "<machine_readable_schema_name>"
+layer = "data/<subdir>"
+rank = 0
+version = "0.1.3-dev"
+interface_rev = "Rev 5"
+status = "<lifecycle_status>"
+tablet_pair = "<stem>.tablet"
+passivity = "pure_data_wx_safe"
+----
+
+On the companion `.tablet` side, `BLOCK 1` / `ROOM 1.1` mirrors `id`, `name`, `toml_pair : <stem>.toml`, and a Block 1 `wx_safe` / `pure_data` marker, while `BLOCK 5` / `ROOM 5.1` seals `t4_state : +1:PROCEED`, `contract_role`, and `doc_ref`.
+
+== Verified Track 0 Data Corpus (`data/abi/` and `data/profiles/`)
+
+All four Track 0 data pairs currently pass `omnicheck toml`, `omnicheck tablet`, `omnicheck track -v`, Rust unit/functional/integrated/system suites, and polyglot C/C++ dual-reader parity checks:
+
+[cols="2,2,1,1,4",options="header"]
+|===
+| Contract Pair | Canonical Schema `id` | `.toml` LOC | `.tablet` LOC / Rooms | Domain Scope & Active Parity Targets
+
+| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers.toml[data/abi/registers.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers.tablet[.tablet])
+| `omnicode.track0.data.abi.registers`
+| `586`
+| `183` / `22`
+| `27` signed tribble registers (`-13..0..+13`); `26` stored `x 8B = 208B` `RegBank` / `omnicode_regbank_t`; parsed live by zero-heap Rust (`bedrock/registers/reader.rs`) and C (`include/bedrock/registers/reader.h`).
+
+| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/sentinels.toml[data/abi/sentinels.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/sentinels.tablet[.tablet])
+| `omnicode.track0.data.abi.sentinels`
+| `329`
+| `155` / `22`
+| Tryte5 radix `243` (`3^5`) payload space (`0..242`) + `13` contiguous sentinels (`243..255` / `0xF3..0xFF`), locking `0xF7` (`ESCAPE_DOMAIN`) and `0xFF` (`TRIT_NULL_SENTINEL`) with FaithNet; parsed live by Rust and C dual-readers.
+
+| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/elasticity_tiers.toml[data/profiles/elasticity_tiers.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/elasticity_tiers.tablet[.tablet])
+| `omnicode.track0.data.profiles.elasticity_tiers`
+| `366`
+| `172` / `18`
+| Three vertical envelopes (`min`, `ideal`, `max`), `16` deterministic CSR `@[ -8 ]` (`cap`) bits (`0x0001..0x8000`, high 48 bits `0`), and `7` required Track 0 HAL surfaces matching `track.toml` rank `0..6`. Active Leg 0 header target: `include/bedrock/capabilities/capabilities.h`; planned targets: `bedrock/capabilities/mod.rs`, `hal/surfaces/`.
+
+| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640.toml[data/profiles/host_inspiron_16_5640.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640.tablet[.tablet])
+| `omnicode.track0.data.profiles.host_inspiron_16_5640`
+| `267`
+| `150` / `22`
+| Verified reference workstation fixture (`Dell Inspiron 16 5640`, Core 5 120U `10C/12T`, `16 GiB` RAM, RTX 2050/MX570 `2048 - 311 - 350 = 1387 MiB` compute VRAM, RTL8852CE zero-brick Wi-Fi) plus `ROOM 3.5` / `[calibration_envelope]` capping parallel builds at `8/12` threads. Documents live kernel probe delta alongside `.agents/host/` snapshot (link:../../.agents/host/hardware_calibration.json[hardware_calibration.json]).
+|===
+
+=== Dual-Reader Parser Contracts & Non-Brittle Provenance Tests
+
+The dual-reader implementation in link:TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc[TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc] reads Block 3 records directly from both `.toml` and `.tablet`:
+
+* **Tablet Parser Hooks (`ROOM 2.2`, `ROOM 2.3`, `ROOM 3.1..3.4`):** `.tablet` table rows inside ABI files preserve exact inner-room column positions, `[CODE group]` gutter markers (`registers.tablet`), and `[T4]` gutter badges (`sentinels.tablet`), so prose upgrades in `ROOM 1.*`, `ROOM 4.*`, and `ROOM 5.*` never disturb the Block 3 parser.
+* **Structural Provenance Assertions (No Brittle Disk Line Pinning):** Unit tests in link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/tests/unit/bedrock/registers/reader_unit.rs[registers/reader_unit.rs], link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/tests/unit/bedrock/sentinels/reader_unit.rs[sentinels/reader_unit.rs], and link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/tests/unit/bedrock/c_dual_reader_parity.c[c_dual_reader_parity.c] assert *structural invariants* (`block == 3`, `room_major == 3`, `room_minor == 1..4`, strictly increasing `line_start` across all `27` registers / `13` sentinels, non-inverted `line_end >= line_start`, and symbol substring presence in recorded spans) instead of fragile hardcoded file line numbers.
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Live Verification Commands Across Data, Dual Readers & Policy Parity )
+================================================================================
+////
+
+== Verifying Track 0 Data Contracts and Policy Parity
+
+From `/home/professorseanex/OmniCode/omnicode`, run the complete Track 7 rule check, Track 0 `data/` schema & `.tablet` sweep, and Rust + polyglot C/C++ verification together:
+
+[source,bash]
+----
+cd /home/professorseanex/OmniCode/omnicode
+export PATH="$HOME/.cargo/bin:$PATH"
+T0="<TRACK 0> : {Silicon, Boot & Hardware Probes}"
+T7="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
+
+cargo run --manifest-path "$T7/validator/omnicheck/Cargo.toml" --bin omnicheck -- rules -v
+cargo run --manifest-path "$T7/validator/omnicheck/Cargo.toml" --bin omnicheck -- toml -v \
+  "$T0"/data/*/*.toml
+cargo run --manifest-path "$T7/validator/omnicheck/Cargo.toml" --bin omnicheck -- tablet -v \
+  "$T0"/data/*/*.tablet
+cargo run --manifest-path "$T7/validator/omnicheck/Cargo.toml" --bin omnicheck -- track -v "$T0"
+cargo test --manifest-path "$T0/Cargo.toml" -- --test-threads=1
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Cross-References & Specification Seal )
+================================================================================
+////
+
+== Connected Framework Anchors
+
+* *Track 0 Master Spec & Dual-Reader Design:* link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/TRACK.adoc[Track 0 TRACK.adoc] | link:TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc[TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc] | link:OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc]
+* *Language & Geometric Format Specs:* link:../language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc] | link:../language/formatting/FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc]
+* *Toolchain & Policy Validators:* link:../toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc] | link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.toml[language_policies.toml] | link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.tablet[language_policies.tablet]
+
+*License:* Dual-licensed under *MIT OR Apache-2.0*.
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD_SEALED (+1:PROCEED)
+================================================================================
+////

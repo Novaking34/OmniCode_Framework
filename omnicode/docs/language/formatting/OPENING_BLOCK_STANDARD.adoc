@@ -1,0 +1,213 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Canonical Opening Block Standard: Fractal Mini-Machines, O.1..O.6 & Z-Depth )
+================================================================================
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          omnicode/docs/language/formatting/OPENING_BLOCK_STANDARD.adoc
+@id            omnicode.docs.language.formatting.opening_block_standard
+@layer         Language & Validator Formatting Specification (Track 7 <-> All Tracks)
+@archetype     documentation | canonical_opening_standard
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-22
+@updated       2026-11-22
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        OmniCode Fractal Mini-Machine Intake Standard (`O.1..O.6`)
+@role          Define Block 2 Intake Spine, Vestibule Z-Depth & 3-Tier Audit
+@invariants    1. Pure 7-bit printable ASCII across all walls and prose.
+               2. Full Closed 140-Col Terminal-Image Card: Block 2 stays enclosed inside
+                  a single finite 140-col frame (`Z=+1` lintel/floor, `Z=0` closed O.1..O.4
+                  boxes wrapping <=100-col active code + `# |` / `|` col-118 room wall,
+                  `||` col-120..121 pillar, 16-col Symbolic Gutter, `||` col-140 hull, and
+                  `Z=-1` closed O.5..O.6 dual-audience & posture sanctuary boxes).
+               3. Strictly monotonic `O.1 -> O.2 -> O.3 -> O.4 -> O.5 -> O.6` order and
+                  zero unclosed Z=0/Z=-1 inner boxes or orphan preambles before Block 2
+                  (respecting AsciiDoc's native parser header doorway).
+               4. Three-State Validator Ladder: FAILED / PASSED (Outdated) / STANDARD.
+================================================================================
+////
+
+= OmniCode Opening Block Standard: The Fractal Mini-Machine Intake Manifold (`O.1..O.6`)
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-22
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+
+[.lead]
+Formal unification of OmniCode's **Block 2 (`OPENING BLOCK` / `SETUP` / `HEAD`)** across Track 0..7 manifests, build scripts, source code, and documentation -- treating every individual file as a self-contained **fractal mini-machine** powering on cleanly at `t = 0` (`[V-SPACE] 0 SHALEM`, `OPENING --> BODY`) with explicit `O.1..O.6` intake chambers, rich dual-audience rationale, and machine-verified `@intake_posture` honesty.
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( What Block 2 Means in a Data-Driven Fractal System & Closing the Preamble )
+================================================================================
+////
+
+== Plain-English Intuition: Every File Is Its Own Mini-Machine
+
+In OmniCode (`manifest.omni`, `wireframe_example.rs`, `FaithNet`, `Cornerstone`, and `Bereshit`), **Block 1 (`METADATA` = `WHO & WHERE`)** bolts the nameplate and Scriptural covenant seal onto the chassis. **Block 2 (`OPENING` = `WHAT & WHEN`)** is the **power-on intake manifold at `t = 0`** -- everything a mini-machine must declare, isolate, bound, switch on, explain, and settle *before* Block 3 (`BODY` = `HOW & WHY`) executes a single probe or build target.
+
+Reading only Block 1 and Block 2 of any file should already tell a newcomer, a senior architect, a validator, or a compact local model (`0.5B-7B`):
+
+1. **What machine is powering on** and where its logical anchors live (`O.1`),
+2. **What external inputs or dependencies are allowed or firewalled out** (`O.2`),
+3. **What physical hardware, memory, and compiler limits cage it** (`O.3`),
+4. **What capability switches, features, and public types it exposes** (`O.4`),
+5. **Why these constraints exist** in plain everyday speech alongside systems architecture (`O.5`), and
+6. **What honest `t = 0` behavioral posture (`@intake_posture`) enters Block 3** (`O.6`).
+
+toc::[]
+
+== Closing the Orphan Preamble Gap Between Block 1 and Block 2
+
+Before this standard, manifests and build files frequently left machine-identity tables dangling in no-man's-land *after* Block 1's Sovereign Vault and *before* `BLOCK 2: OPENING`:
+
+* `[track]` and `[toolchains]` outside Block 2 in `track.toml` / `track.frame`,
+* `[package]` and `[workspace]` outside Block 2 in `Cargo.toml` / `cargo.slate`, and
+* `cmake_minimum_required(...)` and `project(...)` outside Block 2 in `CMakeLists.txt` / `cmake.slate`.
+
+Following `Bereshit`'s native CMake convention where `cmake_minimum_required()` and `project()` belong directly inside Block 2 **`O.1: Threshold Declarations`**, folding those initial identity tables cleanly inside Block 2 leaves **Block 1 100% pure Vault Metadata** and makes **Block 2 100% the complete Power-On Intake Manifold**.
+
+*(Format-Aware Parser Exception: AsciiDoc requires `= Document Title`, `:attributes:`, and `[.lead]` directly after Block 1's closing `////` Vault for native `asciidoctor` rendering, and C headers/Rust crates may keep top `#ifndef`/`//!` guards above Block 2.)*
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( O.1..O.6 Fractal Intake Spine, Vestibule Z-Depth & Why Comments Hold Power )
+================================================================================
+////
+
+== The Six Universal Fractal Chambers (`O.1..O.6`)
+
+Every `STANDARD` Block 2 Opening Block maps naturally onto six chambers adapted to its file syntax:
+
+[cols="1,2,3,3,3",options="header"]
+|===
+| Chamber | Mini-Machine Role (`t = 0`) | Manifest / Roster (`toml`, `frame`, `slate`) | Build (`CMakeLists.txt`, `cmake.slate`) | Source & Manuals (`.rs`, `.h`, `.omni`, `.adoc`)
+
+| **`O.1`**
+| Threshold Declarations & Anchor
+| `[track]`+`[toolchains]` or `[package]`+`[workspace]`
+| `cmake_minimum_required` + `project()`
+| `ModuleID*`, header/mod portal, caller `CAPTURE`, Adoc `Overview` + `Audience`
+
+| **`O.2`**
+| Intake Deps & Zero-Bloat Firewall
+| Empty `[dependencies]`, `python_allowed = false`, `allow_global_egress_default = false`
+| `include(CTest)`, `external_libs => []`
+| 3-Tier ordered imports (`Stdlib -> External [None] -> Internal`), Adoc `Scope` + `Prerequisites`
+
+| **`O.3`**
+| Physical Bounds, Constants & Floor
+| `[architecture]`, `[elasticity]` (`208B`, `243`, `512B`, `Min/Ideal/Max`)
+| `OMNI_BEDROCK_STRICT_FLAGS`, `include_paths`
+| Fixed constants, sentinels, `ALLOCATE` vessels, Adoc `Key Terms` + bounds
+
+| **`O.4`**
+| Switches, Capabilities & Types
+| `[features]`, `[filesystem]` extension map
+| `add_library(... INTERFACE)`, options
+| Public `enum`/`struct`/`typedef`/`pub mod`/`BIND`, Adoc Consumers + `Contents`
+
+| **`O.5`**
+| Dual-Audience Mental Model (`()`)
+| `For Everyday Builders` + `For Systems Programmers`
+| Dual-audience warning wall rationale
+| Same dual-audience docstrings/comments or AsciiDoc sidebar (`****`)
+
+| **`O.6`**
+| `t = 0` Equilibrium & Posture Gate
+| `@intake_posture` (`wx_safe`, `zero_deps`, `zero_heap`, `python`, `egress`, `read_only`) + `OPENING --> BODY`
+| `@intake_posture` (`strict_warnings=true`, `zero_deps=true`) + `OPENING --> BODY`
+| Pre-Body equilibrium check & declared `@intake_posture` handshake
+|===
+
+== Full Closed `140`-Col Terminal-Image Building-Block Card
+
+Whereas Block 1 forms a closed `140`-column Sovereign Vault (`120` Inner Court + `20` Gutter), Block 2 scales that same status-card architecture across the **entire opening block** so a file's setup reads like a single finite architectural blueprint in any terminal or editor (`<= 100`-col active code on the left, continuous right margin/pillar/gutter framing on the right):
+
+[source,text]
+----
++=== LEVEL 4: FILE CHASSIS (5-Block Envelope: Block 1 -> 2 -> 3 -> 4 -> 5) ===+===================+
+|| +--- LEVEL 3: 140-COL TERMINAL-IMAGE OPENING CARD (Z=+1 Lintel..Floor) ---+ || [Z:+1] OPENING  ||
+|| | +--- LEVEL 2: SIX MONOTONIC CHAMBERS (O.1 -> O.2 -> O.3 -> O.4 -> O.5 -> O.6) |               ||
+|| | |   * Z=0 Active Code Lane : cols 1..100 (real TOML/CMake/Slate/Frame)  | || [O.1] CODE      ||
+|| | |   * Right Margin + Wall  : cols 101..118 (spaces + `# |` or `|`)      | || [O.2] FIREWALL  ||
+|| | |   * Continuous Pillar    : cols 120..121 (`||`) + 16-char Gutter      | || [O.3] BOUNDS    ||
+|| | |   * Closed Z=-1 Boxes    : `+ - [ O.5 / O.6 ] - +` .. `+ - - - +`     | || [Z:-1] ASIDE    ||
++==============================================================================+===================+
+----
+
+Three depth planes keep every Block 2 card balanced and unobstructed:
+
+1. **`Z = +1` (Terminal Card Lintel & Closing Floor -- `140` cols):** Opens and closes the *entire* Block 2 inside `+===...===+===================+` caps (`120` Inner Court + `20` Gutter) with continuous col-`120..121` `||` Pillar and col-`139..140` `||` outer hull down every line of Block 2 (`.frame` files share one clean single horizontal `+===...===+` joint between Block 1 and Block 2).
+2. **`Z = 0` (Closed `O.1..O.4` Chamber Boxes + `<= 100`-col Active Code):** Real active TOML, `.slate`, CMake, and `.frame` declarations stay strictly `<= 100` cols on the left, closed on the right at col `118` (`# |` for `#`-commented files or `|` for `.frame`), feeding the unbroken col `120..121` `||` Gutter Pillar.
+3. **`Z = -1` (Closed Recessed Sanctuary Boxes -- `O.5` & `O.6`):** Dual-audience builder rationale (`O.5`) and verified `@intake_posture` / equilibrium (`O.6`) close cleanly inside `+ - [ ... ] - +` .. `+ - - ... - +` recessed frames before Block 3 starts.
+
+No chamber roof (`+---[`) may hang unclosed over bare unframed lines, and chambers MUST appear in **strictly monotonic order** (`O.1 -> O.2 -> O.3 -> O.4 -> O.5 -> O.6`).
+
+== Why Comments & Docstrings Are First-Class Architectural Power
+
+Rich comments and docstrings inside Block 2 are not cosmetic filler:
+
+1. **Preserving the "Why" Tail Against Attrition:** Code preserves *that* `regbank_size_bytes = 208` or `[dependencies]` is empty; comments preserve *why* (`26 * 8 = 208` fits half of one `512`-byte FaithNet sector; zero crates keep cold probes deterministic in milliseconds), preventing well-meaning future refactors from eroding rare domain constraints ("tail loss").
+2. **Tri-Audience Alignment:** Serves everyday learners (human mental models), senior reviewers (instant firewall/layer inspection), and compact local AI runtimes (`0.5B-7B` models operating inside `1,387 MiB` compute caps).
+3. **Future Template & Documentation Synthesis:** Structured docstrings (`///`, `//!`, `/**`, `O.1..O.6`) power `cargo doc -D warnings` today and give future `.omni`/`.tape` scaffold generators clean machine-readable rails.
+4. **Testable Intent Witnesses:** Declared `@intake_posture` keys act as explicit promises cross-checked against real Block 2 code by `omnicheck` (`opening.rs`), catching dishonest or drifted wiring immediately.
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Three-Tier Opening Standard Model & Live Posture Verification Commands )
+================================================================================
+////
+
+== Three-State Opening Conformance Ladder (`opening_standard.{toml,tablet}`)
+
+`omnicheck` audits Block 2 uniformly across every file skin via `opening_standard.{toml,tablet}`:
+
+1. **`FAILED` (`-1:ROLLBACK`, Blocking Error):** Missing `BLOCK 2:` banner, fractured `140`-col Opening Image (`width != 140`, broken `||` col-`120` pillar, active code `> 100` cols, unclosed `Z=0`/`Z=-1` chamber boxes, or out-of-order `O.1..O.6` chambers), external dependencies bypassing `[dependencies]` firewall, or **any `@intake_posture` contradiction** (such as claiming `zero_deps=true` while declaring dependencies, `python=false` while `python_allowed = true`, `egress=false` while egress is enabled, or `wx_safe=true` alongside `#!`).
+2. **`PASSED (Outdated)` (`0:PASSED_OUTDATED`, Zero Errors, Visible Debt):** Valid Rev 5 Block 2 passing baseline gates with itemized gaps (`vestibule-140`, `orphan-preamble`, `chambers-o1-o6`, `dual-audience-opening`, `flow-gate`, `intake-posture`).
+3. **`STANDARD` (`+1:STANDARD`, Zero Errors, Full Conformance):** Zero orphan preamble between Block 1 and Block 2, full closed `140`-col Block 2 Terminal-Image Card wrapping `<= 100`-col active code, strictly monotonic closed `O.1..O.6` chambers, dual-audience mental model, `[V-SPACE] 0 SHALEM` / `OPENING --> BODY` gate, and verified contradiction-free `@intake_posture`.
+
+[source,bash]
+----
+cd /home/professorseanex/OmniCode/omnicode
+./target/release/omnicheck rules -v
+./target/release/omnicheck seal --verify \
+  "<TRACK 0> : {Silicon, Boot & Hardware Probes}"/track.toml \
+  "<TRACK 0> : {Silicon, Boot & Hardware Probes}"/Cargo.toml \
+  "<TRACK 0> : {Silicon, Boot & Hardware Probes}"/CMakeLists.txt \
+  "<TRACK 0> : {Silicon, Boot & Hardware Probes}"/TRACK.adoc
+./target/release/omnicheck track -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}"
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Cross-References, Opening Principle & Standard Seal )
+================================================================================
+////
+
+== Companion Guides & Primary Enforcement Sources
+
+* *Block 1 Sovereign Vault Standard (`M.1..M.8` & `ALGO-02`):* link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc]
+* *Formatting Stability Overview:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc]
+* *Config Shape Triad Notes (`.frame` & `.slate`):* link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc]
+* *Sealed `.tablet` Vault Spec:* link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
+* *Track 7 Rule Data Contracts:* link:../../../%3CTRACK%207%3E%20:%20%7BToolchain,%20Validation,%20Ops%20&%20Publishing%7D/validator/rules/opening_standard.toml[opening_standard.toml] | link:../../../%3CTRACK%207%3E%20:%20%7BToolchain,%20Validation,%20Ops%20&%20Publishing%7D/validator/rules/opening_standard.tablet[opening_standard.tablet]
+
+*Closing Principle (`t = 0` Honesty):* Every file operates as its own fractal mini-machine -- wiring dependencies, bounds, switches, plain-English intent, and verified posture cleanly inside Block 2 before Block 3 turns a single gear.
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: OPENING_BLOCK_STANDARD_ESTABLISHED (+1:PROCEED)
+================================================================================
+////

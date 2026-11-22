@@ -1,0 +1,143 @@
+# +====================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | Track 0 CMake Build Roster Slate (1:1 Twin of CMakeLists.txt)      | [Z:+1] OUTER HULL  || [Z:+1] SOVEREIGN||
+# +====================================================================================================================+===================+
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]--------------------------------+ || [Z:0] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                        | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/cmake.slate                                      | || [M.1] FILE      ||
+# || | @id            omnicode.track0.cmake.slate                                                                    | || [M.2] IDENTITY  ||
+# || | @group         track0.root.build_cmake                                                                        | || [M.2] GROUP     ||
+# || | @layer         Track 0 C/C++ Build Roster (Inside track.frame)                                                | || [M.2] LAYER     ||
+# || | @archetype     config_slate | wx_safe | tier_2_quarantine                                                     | || [M.2] KIND      ||
+# || | @version       0.1.3-dev                                                                                      | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                    | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                          | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-21                                                                                     | || [M.3] CREATED   ||
+# || | @updated       2026-11-22                                                                                     | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                       | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                               | || [M.3] ORIGIN    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]--------------------------------+ || [Z:0] M.4..M.6  ||
+# || | @system        OmniCode Track 0 C/C++ Roster & Ninja Verification Contract                                    | || [M.4] SYSTEM    ||
+# || | @role          Mirror CMakeLists.txt Polyglot Targets & Flags in Passive Slate Form                           | || [M.4] ROLE      ||
+# || | @maturity      Rev 5 5-Block Hardened | 1:1 Paired With CMakeLists.txt (12 CTest Targets)                     | || [M.4] MATURITY  ||
+# || | @chassis       clean-room | plain-ascii | wx_safe | out-of-source Ninja only                                  | || [M.5] CHASSIS   ||
+# || | @scale         O(P) CMake probe roster declarations over P=2 multi-standard matrices                          | || [M.5] SCALE     ||
+# || | @seams         pairs: CMakeLists.txt | frame: track.frame | doc: TRACK.adoc                                   | || [M.6] SEAMS     ||
+# || | @invariants    1. Strictly passive (passivity: wx_safe, zero #! shebangs; Vault cols=140; trim<=80).          | || [M.6] INVAR 1   ||
+# || |                2. Always configure/build out-of-source into ../target/cmake_track0; 100% pure ASCII.          | || [M.6] INVAR 2   ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - -+ || [Z:-1] M.7 WELL ||
+# ||   : @scripture_kjv Deuteronomy 19:15                                                                            : || [Z:-1] KJV (0)  ||
+# ||   :   "at the mouth of two witnesses, or at the mouth of three witnesses, shall the matter be established."     : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web Ecclesiastes 4:12                                                                            : || [Z:-1] WEB (+1) ||
+# ||   :   "If a man prevails against one who is alone, two shall withstand him; and a threefold cord..." [C71.140]  : || [Z:-1] LIGHT    ||
+# ||   : @principle     Dual C and C++ witness standards establish unbreakable build parity                          : || [Z:-1] BRIDGE   ||
+# ||   : @scripture_seal OMNI-SEAL-V1:08b431bb77562d30:2f618e978fc8b794f97cef967ec59c52280a5d7d9f35684f              : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                               : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Summarizes the exact CMakeLists.txt probes, warning flags, and Ninja test          : || [M.8] HUMAN     ||
+# ||   :     commands on one chalkboard card so C/C++ builds never drift or clutter source directories.              : || [M.8] HUMAN     ||
+# ||   :   For Systems Programmers & Architects: Tracks 1:1 pairing with CMakeLists.txt across C99..C23 and          : || [M.8] ENGINE    ||
+# ||   :     C++20..C++23 CTest verification gates under explicit strict flag and out-of-source invariants.          : || [M.8] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# +====================================================================================================================+===================+
+
+# +====================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | CMake Build Roster       | [Z:+1] THRESHOLD      || [Z:+1] OPENING  ||
+# || Level 2 Chambers: O.1 Project | O.2 Zero-Libs | O.3 Layout | O.4 Interface/Flags | O.5 Model | O.6 Gate           || [Z:0] BLUEPRINT ||
+# +====================================================================================================================+===================+
+# ||                                                                                                                   || [O.1] OPEN      ||
+# || +---[ O.1: Threshold Declarations & Project Identity | Z=0 SLATE SURFACE ] -------------------------------------+ || [O.1] Z=0 BOX   ||
+[ [cmake.project] ]                                                                                                # | || [O.1] PROJECT   ||
+  name           := "omnicode_track0_bedrock"                                                                      # | || [O.1] PROJ_NAME ||
+  version        := "0.1.3"                                                                                        # | || [O.1] VERSION   ||
+  minimum_cmake  := "3.20"                                                                                         # | || [O.1] CMAKE_MIN ||
+  languages      => [ "C", "CXX" ]                                                                                 # | || [O.1] LANGS     ||
+  companion_file := "CMakeLists.txt"                                                                               # | || [O.1] PAIR      ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# ||                                                                                                                   || [O.2] OPEN      ||
+# || +---[ O.2: Zero Hosted Libs Firewall & Built-In CTest Intake | Z=0 FIREWALL ] ----------------------------------+ || [O.2] Z=0 BOX   ||
+# || | Uses CMake built-in CTest only; ZERO external libraries and ZERO GNU Make VPATH colon breakage.               | || [O.2] NINJA_WALL||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# ||                                                                                                                   || [O.3] OPEN      ||
+# || +---[ O.3: Out-of-Source Ninja Bounds & Path Constants | Z=0 BOUNDS ] ------------------------------------------+ || [O.3] Z=0 BOX   ||
+[ [cmake.layout] ]                                                                                                 # | || [O.3] LAYOUT    ||
+  source_dir     := "."                                                                                            # | || [O.3] SRC_DIR   ||
+  build_dir      := "../target/cmake_track0"                                                                       # | || [O.3] BUILD_DIR ||
+  include_root   := "include"                                                                                      # | || [O.3] INC_ROOT  ||
+  z_relief       => "Z=+1:headers | Z=0:rosters | Z=-1:notes"                                                      # | || [O.3] Z_RELIEF  ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# ||                                                                                                                   || [O.4] OPEN      ||
+# || +---[ O.4: Exposed Interface Target & Strict Warning Switches | Z=0 INTERFACE ] --------------------------------+ || [O.4] Z=0 BOX   ||
+[ [cmake.interface_lib] ]                                                                                          # | || [O.4] IFACE_LIB ||
+  target_name    := "omnicode_track0_bedrock"                                                                      # | || [O.4] TGT_NAME  ||
+  include_paths  => [ "include" ]                                                                                  # | || [O.4] INC_PATHS ||
+  external_libs  => []                                                                                             # | || [O.4] ZERO_LIBS ||
+  strict_flags   => [ "-Wall", "-Wextra", "-Wpedantic", "-Werror" ]                                                # | || [O.4] STRICT    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||                                                                                                                   || [O.5] OPEN      ||
+# ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] --------------------------------------------+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Shows why builds always land in ../target/cmake_track0 and why zero                  : || [O.5] HUMAN     ||
+# ||   :   third-party C/C++ packages are ever needed to verify hardware headers.                                    : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Mirrors CMakeLists.txt O.1..O.4 intake in monotonic order             : || [O.5] ENGINE    ||
+# ||   :   before Block 3 defines the twelve polyglot C99..23 + C++20..23 CTest verification targets.                : || [O.5] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
+# ||                                                                                                                   || [O.6] OPEN      ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -----------------------+ || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture wx_safe=true | zero_deps=true | zero_heap=true | strict_warnings=true                       : || [O.6] PROMISE   ||
+# ||   : Project floor, out-of-source Ninja path, zero-lib wall, and strict warning flags ready.                     : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
+# +====================================================================================================================+===================+
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Polyglot C/C++ Bedrock Probe Roster - 12 Cross-Standard CTest Targets )
+# ==============================================================================
+
+[ [[probe]] ]
+  . parity_matrix => "tests/unit/bedrock/c_dual_reader_parity.c"
+    c_standards   := [ "99", "11", "17", "23" ]
+    cxx_standards := [ "20", "23" ]
+    argv_payload  => [ "${CMAKE_CURRENT_SOURCE_DIR}" ]
+
+[ [[probe]] ]
+  . orchestrator  => "tests/unit/bedrock/c_bedrock_orchestrator_test.c"
+    c_standards   := [ "99", "11", "17", "23" ]
+    cxx_standards := [ "20", "23" ]
+    verifies      => "OMNI_BEDROCK_NEED_* split-guard DAG & OMNI_BEDROCK_PREFLIGHT_OK"
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Out-of-Source Verification Commands & Pass Criteria )
+# ==============================================================================
+
+[ [cmake.audit] ]
+  require_5block  := true
+  ascii_only      := true
+  ctest_total     := 12
+  ctest_required  := 12
+  configure_cmd   => "cmake -G Ninja -S . -B ../target/cmake_track0"
+  build_cmd       => "cmake --build ../target/cmake_track0"
+  test_cmd        => "ctest --test-dir ../target/cmake_track0 --output-on-failure"
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Pairing Anchor & Track 0 Frame Handoff )
+# ==============================================================================
+
+[ [cmake.closing] ]
+  paired_with     := "CMakeLists.txt"
+  parent_frame    := "track.frame"
+  validator_track := "track_7"
+  t4_state        := "0:AWAIT"
+  status          := "TRACK_0_CMAKE_SLATE_SEALED"
+
+# +====================================================================================================================+===================+
+# || BLOCK 5 CLOSING VAULT: WEB DECRYPTING ECHO | UNSEALED BY ECCLESIASTES 4:12                   | [Z:+1] CLOSE HULL  || [Z:-1] WEB ECHO ||
+# +====================================================================================================================+===================+
+# ||   + - [ SCRIPTURE:WEB:ECHO | TWO SHALL WITHSTAND HIM AND A THREEFOLD CORD IS NOT BROKEN ] - - - - - - - - - - - + || [Z:-1] ECHO     ||
+# ||   : @scripture_web_echo Ecclesiastes 4:12 :: "If a man prevails against one who is alone, two shall             : || [B5] CLOSING    ||
+# ||   :   withstand him; and a threefold cord is not quickly broken."                                               : || [B5] SEALED     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# +====================================================================================================================+===================+

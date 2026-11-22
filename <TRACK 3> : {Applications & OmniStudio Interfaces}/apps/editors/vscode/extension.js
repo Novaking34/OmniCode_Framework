@@ -1,12 +1,12 @@
 // =============================================================================
 // BLOCK 1: METADATA BLOCK
-// ( OmniCode VS Code Extension: Language Engine, Hover & .tablet Diagnostics )
+// ( OmniCode VS Code Extension: Language Engine, Hover, Frame, Slate & Tablet )
 // =============================================================================
 // @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
 // @file          apps/editors/vscode/extension.js
 // @id            omnicode.track3.apps.editors.vscode.extension
 // @layer         Track 3: Applications & OmniStudio Interfaces
-// @version       0.3.0
+// @version       0.4.0
 // @interface_rev Rev 5
 //
 // SCRIPTURAL WITNESS:
@@ -15,21 +15,21 @@
 //
 // ARCHITECTURAL TOPOLOGY:
 //   Connects VS Code / Antigravity editors to the OmniCode compiler, linter,
-//   and Track 7 `omnicheck` geometric vault validator across 5-Block workspaces:
-//     - 3-Tier Composite Hover Provider (.omni, .tape, .scroll) + .tablet Hovers.
+//   and Track 7 `omnicheck` validator across 5-Block workspaces:
+//     - 3-Tier Composite Hover Provider (.omni, .tape, .scroll) + Passive Hovers.
 //     - Cross-Scale Definition Provider (F12: .tape roll -> .omni contract).
-//     - Document Symbol & Outline Providers (4/5-Blocks, Rooms, Modules, Rolls).
-//     - Real-Time Structural Diagnostics Collection (omnicode lint + omnicheck).
+//     - Document Symbol & Outline Providers (.omni, .tablet, .frame, .slate).
+//     - Real-Time Structural Diagnostics Collection (omnicode + omnicheck).
 //     - Multi-Tier Binary Locator (omnicode/target/, target/, ~/.cargo/bin, $PATH).
 // =============================================================================
 
 // =============================================================================
 // BLOCK 2: OPENING BLOCK
-// ( Dependencies, Runtime Channels & .tablet Hover Glossary )
+// ( Dependencies, Runtime Channels & Passive Format Hover Glossary )
 // =============================================================================
 
 // -----------------------------------------------------------------------------
-// Sub-Assembly 2.1: Modules, State Handles & Built-In .tablet Hover Cards
+// Sub-Assembly 2.1: Modules, Language Maps & Built-In Static Hover Cards
 // -----------------------------------------------------------------------------
 
 const vscode = require('vscode');
@@ -38,28 +38,44 @@ const http = require('http');
 const path = require('path');
 const fs = require('fs');
 
-const EXTENSION_VERSION = '0.3.0';
+const EXTENSION_VERSION = '0.4.0';
 const DIAGNOSTIC_WITH_LINE_RE = /^\[(ERR |WARN)\]\s+(.+?):(\d+):\s+(.*)$/;
 const DIAGNOSTIC_NO_LINE_RE = /^\[(ERR |WARN)\]\s+(.*?\S):\s+(.*)$/;
 
-const TABLET_HOVER_CARDS = {
-    'BLOCK 1': '**BLOCK 1: METADATA** -- Vault schema identity, 1:1 TOML pair, `wx_safe` passivity, and geometric invariants.',
-    'BLOCK 2': '**BLOCK 2: OPENING** -- Dual-audience orientation, physical bounds, polarity planes, and `@[-8]` `cap` latches.',
-    'BLOCK 3': '**BLOCK 3: BODY** -- Sovereign 100-column verified tables, registers, tiers, or host silicon measurements.',
-    'BLOCK 4': '**BLOCK 4: AUDIT PROCEDURES** -- Static machine-checked invariants proving geometry, symmetry, and zero-heap bounds.',
-    'BLOCK 5': '**BLOCK 5: CLOSING** -- Lossless `.toml` interchange link, downstream Track/Vol seam handoff, and `+1:PROCEED` seal.',
+const OMNICHECK_LANG_SUBCMDS = {
+    'omnicode-tablet': 'tablet',
+    'omnicode-frame': 'frame',
+    'omnicode-slate': 'slate'
+};
+
+const STATIC_HOVER_CARDS = {
+    'BLOCK 1': '**BLOCK 1: METADATA** -- Identity, companion `.toml` pair, `wx_safe` passivity, and structural invariants.',
+    'BLOCK 2': '**BLOCK 2: OPENING** -- Dual-audience orientation, elastic physical bounds, feature switches, and filesystem scope.',
+    'BLOCK 3': '**BLOCK 3: BODY** -- Sovereign 100-col tables (`.tablet`), downward layer DAGs (`.frame`), or build target rosters (`.slate`).',
+    'BLOCK 4': '**BLOCK 4: AUDIT PROCEDURES** -- Machine-checked invariants, dependency firewalls, and structural collision proofs.',
+    'BLOCK 5': '**BLOCK 5: CLOSING** -- Lossless `.toml` interchange link, downstream Track handoff, and `+1:PROCEED` seal.',
     '+1:PROCEED': '**T4 Quad-State (`+1:PROCEED`)** -- Clean commit verdict (`exit 0`): all structural and safety gates passed.',
     '0:AWAIT': '**T4 Quad-State (`0:AWAIT`)** -- Deliberative hold / stasis checkpoint awaiting operator clearance.',
     '-1:ROLLBACK': '**T4 Quad-State (`-1:ROLLBACK`)** -- Validation or contract defect detected; revert and repair before commit.',
     'NULL:HALT': '**T4 Quad-State (`NULL:HALT`)** -- Hard boundary or safety breaker tripped; fail closed immediately.',
-    'wx_safe': '**Passivity Contract (`wx_safe`)** -- Vault data is non-executable (`W^X` Write-XOR-Execute clean) passive truth.',
+    'wx_safe': '**Passivity Contract (`wx_safe`)** -- Data is non-executable (`W^X` Write-XOR-Execute clean) passive truth.',
     'pure_data': '**Rank 0 Pure Data (`pure_data`)** -- Side-effect-free declarative specification with zero heap or runtime hooks.',
+    'config_frame': '**Config Shape (`.frame` Timber Envelope)** -- Architectural context & layer DAG boundary framed by 80-col `+===+` beams.',
+    'config_slate': '**Config Shape (`.slate` Working Roster)** -- Crate/workspace bill of materials organized under `[ [table] ]` & `[ [[array]] ]` headers.',
+    ':=': '**Frame/Slate Declaration (`:=`)** -- Declares a binding policy value inside a `.frame` context or `.slate` table.',
+    '=>': '**Frame/Slate Routing (`=>`)** -- Points a bulleted target or telemetry band (`min .. ideal .. max`) to its artifact or band.',
+    'frame_beam_cols': '**Frame Ruler (`frame_beam_cols = 80`)** -- Canonical width enforced across `+===+` and `+==[ sec ]==+` `.frame` beams.',
+    'slate_trim_cols': '**Slate Ruler (`slate_trim_cols = 80`)** -- Maximum width ceiling for `# ====` trim dividers in `.slate` files.',
     'STANDARD OS BEDROCK': '**`[STANDARD OS BEDROCK]`** -- Industry-standard POSIX, CPU ISA, HAL, or firmware substrate anchored underneath.',
     'OMNICODE ENHANCEMENT': '**`[OMNICODE ENHANCEMENT]`** -- Deterministic OmniCode ternary, T4, zero-heap, or Sovereign Vellum extension.'
 };
 
 let outputChannel;
 let diagnosticCollection;
+
+function isSupportedLanguageId(languageId) {
+    return languageId === 'omnicode' || Boolean(OMNICHECK_LANG_SUBCMDS[languageId]);
+}
 
 // -----------------------------------------------------------------------------
 // Sub-Assembly 2.2: Multi-Tier Binary Resolvers (omnicode & omnicheck)
@@ -241,11 +257,11 @@ function parseOmnicheckDiagnostics(output, document) {
 }
 
 /**
- * Runs the appropriate structural validator on `.omni`/`.tape`/`.scroll` or
- * `.tablet` documents and publishes diagnostics without throwing on missing CLI.
+ * Runs the appropriate structural validator across `.omni`/`.tape`/`.scroll`,
+ * `.tablet`, `.frame`, or `.slate` documents without throwing on missing CLI.
  */
 async function runDocumentLinter(document) {
-    if (!document || !['omnicode', 'omnicode-tablet'].includes(document.languageId)) {
+    if (!document || !isSupportedLanguageId(document.languageId)) {
         return;
     }
 
@@ -255,13 +271,14 @@ async function runDocumentLinter(document) {
     }
 
     const filePath = document.fileName;
-    if (document.languageId === 'omnicode-tablet') {
+    const omnicheckSubcmd = OMNICHECK_LANG_SUBCMDS[document.languageId];
+    if (omnicheckSubcmd) {
         try {
             const binary = resolveOmnicheckBinary();
-            execFile(binary, ['tablet', filePath], { timeout: 5000 }, (err, stdout, stderr) => {
+            execFile(binary, [omnicheckSubcmd, filePath], { timeout: 5000 }, (err, stdout, stderr) => {
                 if (err && err.code === 'ENOENT') {
                     if (outputChannel) {
-                        outputChannel.appendLine(`[Tablet Linter]: omnicheck binary not found (${binary}).`);
+                        outputChannel.appendLine(`[${omnicheckSubcmd} Linter]: omnicheck binary not found (${binary}).`);
                     }
                     return;
                 }
@@ -270,7 +287,7 @@ async function runDocumentLinter(document) {
             });
         } catch (e) {
             if (outputChannel) {
-                outputChannel.appendLine(`[Tablet Linter Error]: ${e.message}`);
+                outputChannel.appendLine(`[${omnicheckSubcmd} Linter Error]: ${e.message}`);
             }
         }
         return;
@@ -312,15 +329,15 @@ async function runDocumentLinter(document) {
 }
 
 // -----------------------------------------------------------------------------
-// Sub-Assembly 3.2: Language Hover & Geometric .tablet Hover Providers
+// Sub-Assembly 3.2: Language Hover & Static Passive Format Hover Providers
 // -----------------------------------------------------------------------------
 
-function resolveTabletHoverMarkdown(token) {
+function resolveStaticHoverMarkdown(token) {
     if (!token) {
         return null;
     }
-    if (TABLET_HOVER_CARDS[token]) {
-        return TABLET_HOVER_CARDS[token];
+    if (STATIC_HOVER_CARDS[token]) {
+        return STATIC_HOVER_CARDS[token];
     }
     if (/^ROOM\s+\d+\.\d+$/.test(token)) {
         return `**Geometric Chamber (\`${token}\`)** -- Inner Court chamber framed at columns \`[3..75]\` with sovereign pillar at \`X=77\` and right Gutter semantics at \`[78..99]\`.`;
@@ -378,34 +395,101 @@ function registerHoverProviders() {
         }
     });
 
-    const tabletHover = vscode.languages.registerHoverProvider('omnicode-tablet', {
-        provideHover(document, position) {
-            const config = vscode.workspace.getConfiguration('omnicode');
-            if (!config.get('enableHover', true)) {
-                return null;
-            }
+    const tokenRegex = /(?:\+1:PROCEED|0:AWAIT|-1:ROLLBACK|NULL:HALT|:=|=>|@\[[+-]?\d+\]|@[+-]?\d+|BLOCK\s+[1-5]|ROOM\s+\d+\.\d+|STANDARD OS BEDROCK|OMNICODE ENHANCEMENT|[A-Za-z0-9_]+)/;
+    const passiveHoverIds = Object.keys(OMNICHECK_LANG_SUBCMDS);
+    const passiveHovers = passiveHoverIds.map((langId) =>
+        vscode.languages.registerHoverProvider(langId, {
+            provideHover(document, position) {
+                const config = vscode.workspace.getConfiguration('omnicode');
+                if (!config.get('enableHover', true)) {
+                    return null;
+                }
 
-            const tokenRegex = /(?:\+1:PROCEED|0:AWAIT|-1:ROLLBACK|NULL:HALT|@\[[+-]?\d+\]|@[+-]?\d+|BLOCK\s+[1-5]|ROOM\s+\d+\.\d+|STANDARD OS BEDROCK|OMNICODE ENHANCEMENT|[A-Za-z0-9_]+)/;
-            const range = document.getWordRangeAtPosition(position, tokenRegex);
-            if (!range) {
-                return null;
-            }
+                const range = document.getWordRangeAtPosition(position, tokenRegex);
+                if (!range) {
+                    return null;
+                }
 
-            const token = document.getText(range);
-            const markdownText = resolveTabletHoverMarkdown(token);
-            if (!markdownText) {
-                return null;
+                const token = document.getText(range);
+                const markdownText = resolveStaticHoverMarkdown(token);
+                if (!markdownText) {
+                    return null;
+                }
+                return new vscode.Hover(new vscode.MarkdownString(markdownText), range);
             }
-            return new vscode.Hover(new vscode.MarkdownString(markdownText), range);
-        }
-    });
+        })
+    );
 
-    return [omniHover, tabletHover];
+    return [omniHover, ...passiveHovers];
 }
 
 // -----------------------------------------------------------------------------
 // Sub-Assembly 3.3: Definition & Document Symbol Outline Providers
 // -----------------------------------------------------------------------------
+
+function provideBlockOutline(document, blockRe, sectionRe, blockDetail, sectionDetail, sectionKind) {
+    const blocks = [];
+    const lines = document.getText().split('\n');
+    let currentBlock = null;
+    let currentSection = null;
+
+    for (let i = 0; i < lines.length; i++) {
+        const rawLine = lines[i];
+
+        const blockMatch = rawLine.match(blockRe);
+        if (blockMatch) {
+            const headerRange = new vscode.Range(i, 0, i, rawLine.length);
+            currentBlock = new vscode.DocumentSymbol(
+                blockMatch[1].trim(),
+                blockDetail,
+                vscode.SymbolKind.Namespace,
+                headerRange,
+                headerRange
+            );
+            blocks.push(currentBlock);
+            currentSection = null;
+            continue;
+        }
+
+        if (currentBlock) {
+            currentBlock.range = new vscode.Range(
+                currentBlock.selectionRange.start.line,
+                0,
+                i,
+                rawLine.length
+            );
+        }
+
+        const secMatch = rawLine.match(sectionRe);
+        if (secMatch) {
+            const headerRange = new vscode.Range(i, 0, i, rawLine.length);
+            currentSection = new vscode.DocumentSymbol(
+                secMatch[1].trim(),
+                sectionDetail,
+                sectionKind,
+                headerRange,
+                headerRange
+            );
+            if (currentBlock) {
+                currentBlock.children.push(currentSection);
+            } else {
+                blocks.push(currentSection);
+            }
+            continue;
+        }
+
+        if (currentSection) {
+            currentSection.range = new vscode.Range(
+                currentSection.selectionRange.start.line,
+                0,
+                i,
+                rawLine.length
+            );
+        }
+    }
+
+    return blocks;
+}
 
 function registerNavigationProviders() {
     const definitionProvider = vscode.languages.registerDefinitionProvider('omnicode', {
@@ -518,79 +602,67 @@ function registerNavigationProviders() {
 
     const tabletSymbolProvider = vscode.languages.registerDocumentSymbolProvider('omnicode-tablet', {
         provideDocumentSymbols(document) {
-            const blocks = [];
-            const lines = document.getText().split('\n');
-            let currentBlock = null;
-            let currentRoom = null;
-
-            for (let i = 0; i < lines.length; i++) {
-                const rawLine = lines[i];
-
-                const blockMatch = rawLine.match(/^\|\s+(BLOCK\s+[1-5]:\s+[^|]+?)\s*\|/);
-                if (blockMatch) {
-                    const headerRange = new vscode.Range(i, 0, i, rawLine.length);
-                    currentBlock = new vscode.DocumentSymbol(
-                        blockMatch[1].trim(),
-                        'Geometric Vault Block',
-                        vscode.SymbolKind.Namespace,
-                        headerRange,
-                        headerRange
-                    );
-                    blocks.push(currentBlock);
-                    currentRoom = null;
-                    continue;
-                }
-
-                if (currentBlock) {
-                    currentBlock.range = new vscode.Range(
-                        currentBlock.selectionRange.start.line,
-                        0,
-                        i,
-                        rawLine.length
-                    );
-                }
-
-                const roomMatch = rawLine.match(/^\|\s+\|\s+(ROOM\s+\d+\.\d+:[^|]+?)\s*\|/);
-                if (roomMatch) {
-                    const headerRange = new vscode.Range(i, 0, i, rawLine.length);
-                    currentRoom = new vscode.DocumentSymbol(
-                        roomMatch[1].trim(),
-                        'Inner Court Chamber',
-                        vscode.SymbolKind.Struct,
-                        headerRange,
-                        headerRange
-                    );
-                    if (currentBlock) {
-                        currentBlock.children.push(currentRoom);
-                    } else {
-                        blocks.push(currentRoom);
-                    }
-                    continue;
-                }
-
-                if (currentRoom) {
-                    currentRoom.range = new vscode.Range(
-                        currentRoom.selectionRange.start.line,
-                        0,
-                        i,
-                        rawLine.length
-                    );
-                    if (/^\|\s+\+[-+]+\+\s+\|/.test(rawLine)) {
-                        currentRoom = null;
-                    }
-                }
-            }
-
-            return blocks;
+            return provideBlockOutline(
+                document,
+                /^\|\s+(BLOCK\s+[1-5]:\s+[^|]+?)\s*\|/,
+                /^\|\s+\|\s+(ROOM\s+\d+\.\d+:[^|]+?)\s*\|/,
+                'Geometric Vault Block',
+                'Inner Court Chamber',
+                vscode.SymbolKind.Struct
+            );
         }
     });
 
-    return [definitionProvider, omniSymbolProvider, tabletSymbolProvider];
+    const frameSymbolProvider = vscode.languages.registerDocumentSymbolProvider('omnicode-frame', {
+        provideDocumentSymbols(document) {
+            return provideBlockOutline(
+                document,
+                /^\|\s+(BLOCK\s+[1-5]:\s+[^|]+?)\s*(?:\||$)/,
+                /^\+==\[\s*([^\]]+?)\s*\]/,
+                'Frame Structural Block',
+                'Architectural Frame Section',
+                vscode.SymbolKind.Module
+            );
+        }
+    });
+
+    const slateSymbolProvider = vscode.languages.registerDocumentSymbolProvider('omnicode-slate', {
+        provideDocumentSymbols(document) {
+            return provideBlockOutline(
+                document,
+                /^#\s+(BLOCK\s+[1-5]:\s+.+?)$/,
+                /^\[\s*(\[\[?[^\]]+\]?)\s*\]$/,
+                'Slate Structural Block',
+                'Working Slate Section',
+                vscode.SymbolKind.Object
+            );
+        }
+    });
+
+    return [
+        definitionProvider,
+        omniSymbolProvider,
+        tabletSymbolProvider,
+        frameSymbolProvider,
+        slateSymbolProvider
+    ];
 }
 
 // -----------------------------------------------------------------------------
 // Sub-Assembly 3.4: Activation, Commands & Workspace Hooks
 // -----------------------------------------------------------------------------
+
+function registerOmnicheckCommand(commandId, expectedLangId, label) {
+    return vscode.commands.registerCommand(commandId, async () => {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor || editor.document.languageId !== expectedLangId) {
+            vscode.window.showWarningMessage(`OmniCode: Active file is not a ${label}.`);
+            return;
+        }
+        await runDocumentLinter(editor.document);
+        vscode.window.showInformationMessage(`OmniCode: ${label} validation complete.`);
+    });
+}
 
 function activate(context) {
     outputChannel = vscode.window.createOutputChannel('OmniCode Language Engine');
@@ -617,18 +689,12 @@ function activate(context) {
             const editor = vscode.window.activeTextEditor;
             if (editor) {
                 await runDocumentLinter(editor.document);
-                vscode.window.showInformationMessage('OmniCode: 5-Block / Tablet verification complete.');
+                vscode.window.showInformationMessage('OmniCode: 5-Block / structural verification complete.');
             }
         }),
-        vscode.commands.registerCommand('omnicode.validateTablet', async () => {
-            const editor = vscode.window.activeTextEditor;
-            if (!editor || editor.document.languageId !== 'omnicode-tablet') {
-                vscode.window.showWarningMessage('OmniCode: Active file is not a geometric .tablet vault.');
-                return;
-            }
-            await runDocumentLinter(editor.document);
-            vscode.window.showInformationMessage('OmniCode: Geometric .tablet validation complete.');
-        }),
+        registerOmnicheckCommand('omnicode.validateTablet', 'omnicode-tablet', 'geometric .tablet vault'),
+        registerOmnicheckCommand('omnicode.validateFrame', 'omnicode-frame', 'architectural .frame envelope'),
+        registerOmnicheckCommand('omnicode.validateSlate', 'omnicode-slate', 'working .slate roster'),
         vscode.commands.registerCommand('omnicode.assemble', async () => {
             const editor = vscode.window.activeTextEditor;
             if (!editor) return;
@@ -655,19 +721,19 @@ function activate(context) {
             terminal.sendText(`"${binary}" studio "${filePath}"`);
         }),
         vscode.workspace.onDidSaveTextDocument((doc) => {
-            if (['omnicode', 'omnicode-tablet'].includes(doc.languageId)) {
+            if (isSupportedLanguageId(doc.languageId)) {
                 runDocumentLinter(doc);
             }
         }),
         vscode.workspace.onDidOpenTextDocument((doc) => {
-            if (['omnicode', 'omnicode-tablet'].includes(doc.languageId)) {
+            if (isSupportedLanguageId(doc.languageId)) {
                 runDocumentLinter(doc);
             }
         })
     );
 
     const activeEditor = vscode.window.activeTextEditor;
-    if (activeEditor && ['omnicode', 'omnicode-tablet'].includes(activeEditor.document.languageId)) {
+    if (activeEditor && isSupportedLanguageId(activeEditor.document.languageId)) {
         runDocumentLinter(activeEditor.document);
     }
 
@@ -676,23 +742,48 @@ function activate(context) {
 
 // =============================================================================
 // BLOCK 4: AUDIT PROCEDURES BLOCK
-// ( In-Memory Diagnostic Parser & Hover Registry Self-Audit Probe )
+// ( In-Memory Diagnostic Parser, Passive Routing & Hover Self-Audit Probe )
 // =============================================================================
 
 /**
  * Verifies internal extension invariants without spawning external processes.
  */
 function selfAuditExtension() {
-    if (!EXTENSION_VERSION || !TABLET_HOVER_CARDS['BLOCK 1'] || !TABLET_HOVER_CARDS['+1:PROCEED']) {
+    if (
+        EXTENSION_VERSION !== '0.4.0' ||
+        !STATIC_HOVER_CARDS['BLOCK 1'] ||
+        !STATIC_HOVER_CARDS['+1:PROCEED'] ||
+        !STATIC_HOVER_CARDS[':='] ||
+        !STATIC_HOVER_CARDS['config_frame'] ||
+        !STATIC_HOVER_CARDS['config_slate']
+    ) {
         throw new Error('Extension self-audit failed: missing version or hover glossaries');
     }
-    const sample = '[ERR ] <TRACK 0> : {Silicon}/registers.tablet:12: Collider width 98\n[WARN] registers.toml: Advisory';
+    if (
+        OMNICHECK_LANG_SUBCMDS['omnicode-tablet'] !== 'tablet' ||
+        OMNICHECK_LANG_SUBCMDS['omnicode-frame'] !== 'frame' ||
+        OMNICHECK_LANG_SUBCMDS['omnicode-slate'] !== 'slate' ||
+        !resolveStaticHoverMarkdown(':=') ||
+        !resolveStaticHoverMarkdown('=>')
+    ) {
+        throw new Error('Extension self-audit failed: frame/slate routing or hover drifted');
+    }
+    const sample = [
+        '[ERR ] <TRACK 0> : {Silicon}/registers.tablet:12: Collider width 98',
+        '[ERR ] <TRACK 7>/track.frame:18: Beam len 79 != 80',
+        '[WARN] registers.toml: Advisory'
+    ].join('\n');
     const fakeDoc = {
-        lineCount: 20,
+        lineCount: 25,
         lineAt: () => ({ text: '+===+' })
     };
     const parsed = parseOmnicheckDiagnostics(sample, fakeDoc);
-    if (parsed.length !== 2 || parsed[0].range.start.line !== 11 || parsed[1].range.start.line !== 0) {
+    if (
+        parsed.length !== 3 ||
+        parsed[0].range.start.line !== 11 ||
+        parsed[1].range.start.line !== 17 ||
+        parsed[2].range.start.line !== 0
+    ) {
         throw new Error('Extension self-audit failed: diagnostic parser mismatch');
     }
     return true;
@@ -722,6 +813,7 @@ module.exports = {
     deactivate,
     parseOmnicheckDiagnostics,
     resolveOmnicheckBinary,
+    resolveStaticHoverMarkdown,
     selfAuditExtension,
     isExtensionReady
 };

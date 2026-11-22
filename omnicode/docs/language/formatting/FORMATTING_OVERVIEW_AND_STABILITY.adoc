@@ -15,16 +15,16 @@ BLOCK 1: METADATA BLOCK
 @updated       2026-11-21
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
-@system        OmniCode Language Stack (.omni, .tape, .tablet)
-@role          Explain Why .tablet Locked First While .omni & .tape Stay Agile
+@system        OmniCode Language Stack (.omni, .tape, .tablet, .frame, .slate)
+@role          Explain Why .tablet Locked First While Code & Config Stay Agile
 @audience      Language Builders, Track Authors, Tooling Engineers, Local Models
 @invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
                2. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
-               3. Separates crystallized .tablet data from working .omni/.tape.
+               3. Separates crystallized .tablet data from working code & config.
 ================================================================================
 ////
 
-= OmniCode Formatting Philosophy: Stability Tiers Across `.tablet`, `.omni`, and `.tape`
+= OmniCode Formatting Philosophy: Stability Tiers Across Formats
 CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 v0.1.3-dev, 2026-11-21
 :toc: macro
@@ -34,7 +34,7 @@ v0.1.3-dev, 2026-11-21
 :coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
 
 [.lead]
-Why passive geometric `.tablet` data locked down early under machine-enforced `100`-column vault formatting, while `.omni` assembly and `.tape` ribbons intentionally record working conventions (`tier_1_working`) without premature calcification.
+Why passive geometric `.tablet` data locked down early under machine-enforced `100`-column vault formatting, while executable `.omni`/`.tape` (`tier_1_working`) and experimental config shapes `.frame`/`.slate` (`tier_2_quarantine`) retain room to evolve cleanly ahead of Track 3 storage finalization.
 
 ////
 ================================================================================
@@ -81,7 +81,7 @@ Regardless of file extension, every clean-room OmniCode language or data artifac
 
 | Editor Integration
 | VS Code TextMate grammars, workspace column rulers, save-time diagnostics.
-| link:../../../../%3CTRACK%203%3E%20%3A%20%7BApplications%20%26%20OmniStudio%20Interfaces%7D/apps/editors/vscode/package.json[omnicode-language v0.3.0] highlighting + live `omnicheck` feedback.
+| link:../../../../%3CTRACK%203%3E%20%3A%20%7BApplications%20%26%20OmniStudio%20Interfaces%7D/apps/editors/vscode/package.json[omnicode-language v0.4.0] highlighting + live `omnicheck` feedback.
 |===
 
 ////
@@ -111,8 +111,18 @@ Following OmniCode's Living Grammar rules (link:../../../.agents/language/refere
 
 | `.tape`
 | **Living Process Ribbon (`tier_1_working`)**
-| Observed patterns across `manifest.tape` & Lexicon tapes; `F12` + snippet aware; linter pending Track 2.
+| Observed patterns across `manifest.tape`, `tablet_reader.tape`, and Lexicon tapes; `omnicheck omni` checks `5-Block` spine and `W^X`.
 | link:OMNI_AND_TAPE_FORMATTING_NOTES.adoc[OMNI_AND_TAPE_FORMATTING_NOTES.adoc]
+
+| `.frame`
+| **Track Architectural Frame (`tier_2_quarantine`)**
+| Enforced live by `omnicheck frame` (`80`-col timber beams, continuous left `\|` rail, `1:1` `track.toml` `TrackPolicy` parity).
+| link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc]
+
+| `.slate`
+| **Working Crate/Config Roster (`tier_2_quarantine`)**
+| Enforced live by `omnicheck slate` (`80`-col `# ===` slate trim, `wx_safe`, zero-dep guard, `Cargo.toml`/`CMakeLists.txt`/`config.toml` twin, `z_relief` relief hints).
+| link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc]
 |===
 
 == The Assembly-to-Prose Stack and Passive Vaults
@@ -166,7 +176,10 @@ BLOCK 5: CLOSING BLOCK
 
 == Companion Guides and Primary Files
 
+* *Canonical Metadata Vault Standard (`140`-col `Z`-Depth & KJV/WEB Seals):* link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc]
+* *Canonical Opening Block Standard (`O.1..O.6` Fractal Intake & Vestibule):* link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc]
 * *Data Vault Geometry:* link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
+* *Config Shape Triad Notes (`.frame` & `.slate`):* link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc]
 * *Living Language Notes:* link:OMNI_AND_TAPE_FORMATTING_NOTES.adoc[OMNI_AND_TAPE_FORMATTING_NOTES.adoc]
 * *Syntax & Keyword Anchors:* link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md] | link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md]
 * *Toolchain & Validator Guides:* link:../../toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc[OMNICHECK_OPERATOR_GUIDE.adoc] | link:../../architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc] | link:../../../README.adoc[omnicode/README.adoc]

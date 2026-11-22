@@ -10,7 +10,7 @@
 | | version       : 0.1.3-dev  (13% of Cycle 0 toward 1.0.0 | Rev 5)      | | passivity: wx_safe   |
 | | toml_pair     : sentinels.toml                                        | | pair: 1:1 exact      |
 | | parity_ref    : FaithNet/engine/trit.go                               | | null: 0xFF locked    |
-| | seams_out     : bedrock/sentinels/ | Track 1 | Track 3 | Track 4      | | date: 2026-11-21     |
+| | seams_out     : include/bedrock/sentinels/ | FaithNet/trit.go | docs  | | date: 2026-11-21     |
 | +-----------------------------------------------------------------------+ |                      |
 |                                                                           |                      |
 | +-----------------------------------------------------------------------+ | [ROOM 1.2]           |
@@ -19,6 +19,7 @@
 | | 1. Pure 7-bit ASCII; 100-col Vault collider with solid pillar @ X=77. | | floor: 7-bit ASCII   |
 | | 2. Data payloads own 0..242 (3^5 = 243); sentinels own 243..255.      | | range: 243..255      |
 | | 3. Byte 255 (0xFF) stays locked 1:1 to FaithNet TritNullSentinel.     | | parity: +1:ALIGNED   |
+| | 4. Z relief: Z=+1 (beams/tags), Z=0 (vault), Z=-1 (inner/outer pad).  | | z_relief: +1/0/-1    |
 | +-----------------------------------------------------------------------+ |                      |
 |                                                                           |                      |
 +===========================================================================+======================+
@@ -132,7 +133,8 @@
 | | zero_overlap_with_data_bytes = true      (disjoint from 0..242)       | | PASS (disjoint)      |
 | | faithnet_null_byte           = 255       (TritNullSentinel == 0xFF)   | | PASS (1:1 FaithNet)  |
 | | require_unique_c_macros      = true                                   | | PASS (13 unique)     |
-| | parity_targets : bedrock/sentinels/{mod.rs,sentinels.h}, trit.go      | | PASS (armed Leg 0)   |
+| | parity_targets : include/bedrock/sentinels/{sentinels.h,reader.h}     | | PASS (C99..C++23)    |
+| | parity_rust    : bedrock/sentinels/{mod.rs,reader.rs} + trit.go       | | PASS (no_std + Go)   |
 | +-----------------------------------------------------------------------+ |                      |
 |                                                                           |                      |
 +===========================================================================+======================+
@@ -143,6 +145,8 @@
 | | ROOM 5.1: CANONICAL PROJECTION & LIFECYCLE SEAL                       | | SEAL [+1:PROCEED]    |
 | +-----------------------------------------------------------------------+ |                      |
 | | interchange_toml     : data/abi/sentinels.toml                        | | sync: 1:1 lossless   |
+| | contract_role        : Tryte5 control truth read by C, Rust & FaithNet| | ssot: Leg 0 Pass 1   |
+| | doc_ref              : TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD     | | docs/architecture/   |
 | | downstream_consumers : track_0:bedrock/sentinels, track_1:tryte5,     | |                      |
 | |                        track_3:bedrock/scripture, track_4:faithnet    | | baton: ready         |
 | | coordinate           : v0.1.3-dev  |  t4_state : +1:PROCEED           | | [^ WITNESS]          |

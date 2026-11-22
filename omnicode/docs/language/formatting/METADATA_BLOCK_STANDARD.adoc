@@ -1,0 +1,199 @@
+////
+================================================================================
+BLOCK 1: METADATA BLOCK
+( Canonical Metadata Vault Standard, 140-Col Sovereign Vellum, Z-Relief & Dual-Witness Seals )
+================================================================================
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          omnicode/docs/language/formatting/METADATA_BLOCK_STANDARD.adoc
+@id            omnicode.docs.language.formatting.metadata_block_standard
+@layer         Language & Validator Formatting Specification (Track 7 <-> All Tracks)
+@archetype     documentation | canonical_metadata_standard
+@version       0.1.3-dev
+@coordinate    13% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-22
+@updated       2026-11-22
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
+@system        OmniCode Sovereign Vellum Metadata Vault (`M.1..M.8` & `ALGO-02`)
+@role          Define What Block 1 Holds, 140-Col Z-Depth Geometry & 3-Tier Audit Standard
+@invariants    1. Pure 7-bit printable ASCII across all Vault walls (`0x20..0x7E`).
+               2. Width Tiers: 80 (compact), 100 (.tablet/code), 121 (Lucas Inner),
+                  140 (Full Sovereign Vellum Metadata Vault = 120 Inner + 20 Gutter).
+               3. Z-Axis Optical Relief: Z=+1 (||/==), Z=0 (|/--), Z=-1 (:/- -).
+               4. Three-State Validator Ladder: FAILED / PASSED (Outdated) / STANDARD.
+================================================================================
+////
+
+= OmniCode Metadata Block Standard: The 140-Column Sovereign Vellum Vault
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-22
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
+
+[.lead]
+Formal unification of OmniCode's **Block 1 (`METADATA`)** contract across Track 0..7 manifests, source files, documentation, and passive configs -- restoring the canonical **`140`-column Sovereign Vellum Visual Vault** (`120` Inner Court + `20` Outer Court Gutter), pure-ASCII **`Z = +1 / 0 / -1` optical relief**, asymmetric **`KJV -> WEB` dual-witness Scripture seals**, and `omnicheck`'s **three-state conformance ladder** (`FAILED` / `PASSED (Outdated)` / `STANDARD`).
+
+////
+================================================================================
+BLOCK 2: OPENING BLOCK
+( What Block 1 Is, Width Tier Hierarchy & Visual Z-Depth Grammar )
+================================================================================
+////
+
+== Plain-English Intuition: What the Metadata Block Actually Is
+
+In OmniCode (`manifest.omni`, Tenebris/Cornerstone `manifest.h`, FaithNet `trit.go`, and Project Drive's Sovereign Vellum), **Block 1 (`METADATA`) is never dead header boilerplate**. It is the file's **Jurisdictional Vault & Living Cognitive Anchor (`WHO & WHERE`)**:
+
+* Before a single compiler parses a line or an AI assistant proposes a change, Block 1 declares **who owns this file**, **where it sits in the layer hierarchy**, **what bounds it refuses to cross (`@invariants`)**, **why it exists for both non-programmers and engine architects (`PURPOSE & ARCHITECTURAL ROLE`)**, and **which unique Scriptural law-to-light witness pair (`@scripture_kjv -> @scripture_web`) seals it**.
+
+toc::[]
+
+== The Four Canonical Width Tiers (Why `140` Is a Magic Number)
+
+Instead of forcing every format into one cramped width, OmniCode harmonizes four derived visual tiers tuned in `.vscode/settings.json` (`70 / 80 / 100 / 120 / 140`):
+
+[cols="1,2,3,4",options="header"]
+|===
+| Width | Ontological Root | Visual Role | Format Usage
+
+| **`80` cols**
+| Serial TTY / compact banner
+| Centers symmetrically at cols `30..110` around `X_center = 70`
+| Compact 5-Block section trim & serial rescue screens
+
+| **`100` cols**
+| Dense code / narrow vault ceiling
+| `[76 + 24]` compact vault (`col 77` pillar)
+| Compact `.tablet` vaults, body source code outside vaults
+
+| **`121` cols**
+| Lucas Single-Witness Court (`11^2`)
+| Pure inner structural court without Outer Court margin
+| Internal Sovereign Inner Court width before the `20`-col margin
+
+| **`140` cols**
+| **Full Sovereign Vellum Vault**
+| `120` Inner Court (`Logos`) + `20` Outer Court Gutter (`Rhema`), `X_center = 70`
+| Canonical **Block 1 Metadata Vault** & Block 5 Seal Echo across formats
+|===
+
+== Pure-ASCII Optical `Z`-Depth Relief (`Pop / Surface / Sink`)
+
+Drawing from `Sovereign Vellum` and `Architecture of the Logos` without breaking pure 7-bit printable ASCII, concentric frames carve three physical elevation planes along the Z axis:
+
+1. **`Z = +1` (Pop Out -- Double Hull & Gutter Pillar):** `+===...===+` top/bottom caps and `|| ... ||` outer hull separating the `120`-col Inner Court from the `20`-col Outer Court Gutter (`cols 121..140`).
+2. **`Z = 0` (Surface Plane -- Solid Structural Boxes):** `+---...---+` and `| ... |` indented inward to frame `M.1..M.3` Identity and `M.4..M.6` System, Seams & Invariants.
+3. **`Z = -1` (Sink In -- Recessed Sanctuary Wells):** `+ - - ... - - +` and `: ... :` recessed frames carving visual depth for `M.7` Asymmetric KJV/WEB Grounding and `M.8` Dual-Audience Purpose.
+
+Glancing at the right-hand margin gives $O(1)$ spatial depth (`||` = outer hull, `| ||` = surface chamber, `: ||` = recessed sanctuary).
+
+////
+================================================================================
+BLOCK 3: BODY BLOCK
+( M.1..M.8 Field Ontology, Asymmetric KJV/WEB Seals & Per-File Adaptation )
+================================================================================
+////
+
+== The Four Chambers & `M.1..M.8` Canonical Ontology
+
+Every `STANDARD` Block 1 Vault organizes its metadata into four readable chambers inside the `140`-column hull:
+
+* **Chamber 1 (`Z = 0` | `M.1..M.3` Identity, Lifecycle & Attribution):**
+  `@project`, `@file`, `@id`, `@layer`, `@archetype`, `@version`, `@coordinate`, `@interface_rev`, `@created`, `@updated`, `@author`, `@repository`.
+  *(Bare single `@date` is deprecated as legacy; `STANDARD` requires explicit `@created` and `@updated`.)*
+* **Chamber 2 (`Z = 0` | `M.4..M.6` System, Telemetry, Seams & Invariants):**
+  `@system`, `@role`, `@maturity`, `@chassis`, `@scale`, `@seams`, `@invariants`.
+* **Chamber 3 (`Z = -1` | `M.7` Asymmetric KJV/WEB Dual-Witness Grounding & Seal):**
+  `@scripture_kjv` (Encrypting Anchor `0`), `@scripture_web` (Decrypting Light `+1` -- may be a distinct verse!), `@principle`, `@scripture_seal` (`OMNI-SEAL-V1:<16hex>:<48hex>`).
+* **Chamber 4 (`Z = -1` | `M.8` Dual-Audience Intent):**
+  `PURPOSE & ARCHITECTURAL ROLE:` separating plain-English intuition (`For Everyday Builders`) from machine contracts (`For Systems Programmers & Architects`).
+
+== Inward Anchor + Outward Echo Pairing: Asymmetric KJV -> WEB Reversible Cryptography
+
+1. **Inward Seal (Block 1):** Pairs the file's canonical KJV Anchor (`0`) and WEB Light (`+1`) with `file_id`, `group_tag`, and `@principle` via Track 7's pure zero-dep SHA-256 engine (`scripture.rs`, `ALGO-02`), writing `@scripture_seal` inside Block 1 and logging the entry to the append-only growing hash ledger (`validator/ledger/scripture_hash_ledger.toml`).
+2. **Outward Unseal Echo (Block 5):** Every `STANDARD` file closes Block 5 with its matching **WEB Decrypting Echo** (`@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`), keeping Block 1 (inward law) and Block 5 (outward practice) cryptographically bound end-to-end.
+3. **Unbounded Unique Keyspace:** Single pairs (`31,102 x 31,115 ~= 9.68e8`), multi-verse chords (`"RefA + RefB"`), and ledger Merkle chaining prevent cross-file collisions while teaching both authors and AI models Scripture as code grows.
+
+== Per-File-Type Adaptation Matrix (`omnicheck metadata`)
+
+Every format wraps the exact same `M.1..M.8` 140-col interior inside its native safe syntax:
+
+[cols="2,3,4",options="header"]
+|===
+| File Type | Block 1 / Block 5 Delimiter Skin | Format-Specific Auditor Guarantee
+
+| `.toml` / `CMakeLists.txt`
+| `# +===...` (`# ` prefix)
+| Preserves zero external `[dependencies]`, TOML `[table]` rules, and CMake Ninja build discipline.
+
+| `.slate`
+| `# +===...` (`# ` prefix)
+| Allows `140`-col Vault Block 1/5 lines alongside `80`-col `# ===` roster trims; preserves `:=` / `=>` ops & companion link.
+
+| `.frame`
+| Full `140`-col `+===...===+` beams & `\|` post
+| Allows either compact `80`-col or full `140`-col beam geometry consistently while preserving exact `track.toml == track.frame` `TrackPolicy` parity.
+
+| `.adoc`
+| `////` comment wall housing `140`-col Vault (`+===...`)
+| Exempts Vault lines cleanly inside `////` headers while keeping rendered `asciidoctor --failure-level=WARN` spotless (with optional visible WEB/KJV epigraph).
+
+| `.rs`, `.c`, `.h`, `.omni`, `.tape`
+| Native `//`, `/* */`, or `#` Vault hull
+| Body source code keeps `<= 100`-col ceilings (except explicit `140`-col Block 1/5 Vault headers), header guards, and zero-heap `bedrock/` rules.
+
+| `.tablet`
+| Exact `100`-col / `col-77` Stone Vault
+| Keeps `tablet.rs`'s `100`-col `ROOM 1.1..5.1` geometry natively (`z_relief: +1/0/-1`).
+|===
+
+////
+================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK
+( Three-Tier Conformance Model: FAILED vs PASSED Outdated vs STANDARD )
+================================================================================
+////
+
+== Three-State Validation Model (`metadata_standard.{toml,tablet}`)
+
+`omnicheck` separates structural breakage from upgrade debt using three clear states:
+
+1. **`FAILED` (`-1:ROLLBACK`, Blocking Error):** Triggered when a file lacks mandatory `BLOCK 1:` core identity tags, or explicitly adopts a `140`-col Sovereign Vault / `@scripture_seal` whose geometry (`width != 140`, broken `||` pillar), missing `Z=0`/`Z=-1` chambers, duplicate KJV/WEB pair within a Track, missing Block 5 WEB echo, or `OMNI-SEAL-V1` decryption fails verification against Track 4 Scripture.
+2. **`PASSED (Outdated)` (`0:PASSED_OUTDATED`, Zero Errors, Visible Diagnostic):** Legacy clean files that satisfy baseline `BLOCK 1..5`, pure ASCII, and minimum identity tags (`@project`, `@file`, `@id`, `@version`, `@interface_rev`) pass cleanly without breaking builds while reporting exact missing `STANDARD` fields (e.g., `vault-140`, `@scale`, `dual-witness-kjv-web`, `purpose-dual-audience`, `block5-web-echo`) so upgrades happen systematically file by file.
+3. **`STANDARD` (`+1:STANDARD`, Zero Errors, Full Conformance):** Satisfies all `M.1..M.8` tags (`@created`, `@updated`, `@scale`, zero bare `@date`), full `140`-col `Z = +1 / 0 / -1` optical relief, live verified `OMNI-SEAL-V1` KJV/WEB cipher binding, `PURPOSE & ARCHITECTURAL ROLE`, and matching Block 5 WEB echo.
+
+[source,bash]
+----
+cd /home/professorseanex/OmniCode/omnicode
+./target/release/omnicheck rules -v
+./target/release/omnicheck seal --study "wisdom"
+./target/release/omnicheck track -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}"
+----
+
+////
+================================================================================
+BLOCK 5: CLOSING BLOCK
+( Cross-References, WEB Echo Seal & Standard Verification )
+================================================================================
+////
+
+== Companion Guides & Primary Enforcement Sources
+
+* *Formatting Stability Overview:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc]
+* *Config Shape Triad Notes (`.frame` & `.slate`):* link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc]
+* *Sealed `.tablet` Vault Spec:* link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
+* *Track 7 Rule Data Contracts:* link:../../../%3CTRACK%207%3E%20:%20%7BToolchain,%20Validation,%20Ops%20&%20Publishing%7D/validator/rules/metadata_standard.toml[metadata_standard.toml] | link:../../../%3CTRACK%207%3E%20:%20%7BToolchain,%20Validation,%20Ops%20&%20Publishing%7D/validator/rules/metadata_standard.tablet[metadata_standard.tablet]
+* *VS Code Sovereign Vellum Rulers:* link:../../../../.vscode/settings.json[.vscode/settings.json]
+
+*Closing Principle (`WEB` Echo Horizon):* Every Sovereign Vellum vault joins precision measurement (`80 / 100 / 121 / 140`) with transparent teaching so both human stewards and structured intelligence walk cleanly together.
+
+////
+================================================================================
+END OF BLOCK 5: CLOSING SEAL
+Status: METADATA_BLOCK_STANDARD_ESTABLISHED (+1:PROCEED)
+================================================================================
+////

@@ -1,109 +1,151 @@
-# ==============================================================================
-# BLOCK 1: METADATA BLOCK
-# ( Track 0 Zero-Dependency Rust 2024 Crate Contract )
-# ==============================================================================
-# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-# @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml
-# @id            omnicode.track0.cargo
-# @layer         Track 0 Rust Silicon Substrate Manifest
-# @archetype     manifest | zero_dep_rust_crate
-# @version       0.1.3-dev
-# @coordinate    13% of Cycle 0 toward 1.0.0
-# @interface_rev Rev 5
-# @created       2026-11-20
-# @updated       2026-11-20
-# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-# @repository    https://github.com/Novaking34/OmniCode_Framework
-# @system        OmniCode Track 0 Silicon, HAL Surfaces & Hardware Probes
-# @role          Enforce Zero External Dependencies & Edition 2024 Hygiene
-# @maturity      Skeleton Manifest Ready (Source Targets Armed at Leg 0 Pass 1)
-# @chassis       zero-deps | Rust 2024 (MSRV 1.93.1 / Verified 1.100.0)
-# @seams         pairs: ./track.toml, ./TRACK.adoc
-# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col).
-#                2. Strictly zero external Rust crate dependencies.
-#                3. Auto-discovery disabled so targets enter explicitly per Leg.
-#                4. 100% pure 7-bit printable ASCII.
-# ==============================================================================
+# +====================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | Track 0 Zero-Dependency Rust 2024 Crate Contract                   | [Z:+1] OUTER HULL  || [Z:+1] SOVEREIGN||
+# +====================================================================================================================+===================+
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]--------------------------------+ || [Z:0] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                        | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml                                       | || [M.1] FILE      ||
+# || | @id            omnicode.track0.cargo                                                                          | || [M.2] IDENTITY  ||
+# || | @group         track0.root.build_rust                                                                         | || [M.2] GROUP     ||
+# || | @layer         Track 0 Rust Silicon Substrate Manifest                                                        | || [M.2] LAYER     ||
+# || | @archetype     manifest | zero_dep_rust_crate                                                                 | || [M.2] KIND      ||
+# || | @version       0.1.3-dev                                                                                      | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                    | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                          | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-20                                                                                     | || [M.3] CREATED   ||
+# || | @updated       2026-11-22                                                                                     | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                       | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                               | || [M.3] ORIGIN    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]--------------------------------+ || [Z:0] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Silicon, HAL Surfaces & Hardware Probes                                       | || [M.4] SYSTEM    ||
+# || | @role          Enforce Zero External Dependencies & Edition 2024 Hygiene                                      | || [M.4] ROLE      ||
+# || | @maturity      Leg 0 Pass 1 Sealed (Dual-Reader, include/bedrock/, Playtest & 4-Tier Tests)                   | || [M.4] MATURITY  ||
+# || | @chassis       zero-deps | Rust 2024 (MSRV 1.93.1 / Verified 1.100.0) | wx_safe                               | || [M.5] CHASSIS   ||
+# || | @scale         O(T) explicit declaration over T targets (0 external crates, offline build)                    | || [M.5] SCALE     ||
+# || | @seams         pairs: ./track.toml, ./cargo.slate, ./TRACK.adoc | dirs: data, include, bedrock, verify        | || [M.6] SEAMS     ||
+# || | @invariants    1. Universal 5-Block Protocol (Rev 5; 140-col Block 1/5 Vaults; [80, 100] code body).          | || [M.6] INVAR 1   ||
+# || |                2. Strictly zero external Rust dependencies; auto-discovery disabled per Leg.                  | || [M.6] INVAR 2   ||
+# || |                3. 100% pure 7-bit printable ASCII across manifest, code, and profiles.                        | || [M.6] INVAR 3   ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - -+ || [Z:-1] M.7 WELL ||
+# ||   : @scripture_kjv Proverbs 16:11                                                                               : || [Z:-1] KJV (0)  ||
+# ||   :   "A just weight and balance are the LORD's: all the weights of the bag are his work." [C69.84]             : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web 1 Thessalonians 5:21                                                                         : || [Z:-1] WEB (+1) ||
+# ||   :   "Test all things, and hold firmly that which is good." [C121.239]                                         : || [Z:-1] LIGHT    ||
+# ||   : @principle     Honest zero-dependency weights prove every crate target cleanly                              : || [Z:-1] BRIDGE   ||
+# ||   : @scripture_seal OMNI-SEAL-V1:20d799626efd2916:c8eb639a897a115c975811d0b215ef7131b72e6632c76dda              : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                               : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Guarantees Track 0 hardware code compiles completely offline using only            : || [M.8] HUMAN     ||
+# ||   :     standard Rust with zero hidden third-party downloads or surprise crates.                                : || [M.8] HUMAN     ||
+# ||   :   For Systems Programmers & Architects: Pins Edition 2024, MSRV 1.93.1, explicit [[test]]/[[bin]]           : || [M.8] ENGINE    ||
+# ||   :     entries, bare_metal no_std feature isolation, and strict warning/doc lint gates.                        : || [M.8] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# +====================================================================================================================+===================+
 
-# Package identity for Cargo: pins Rust Edition 2024 and stock floor 1.93.1,
-# while turning off auto-scanning (`autobins` etc.) so targets enter explicitly.
-[package]
-name = "omnicode-track0"
-version = "0.1.3"
-edition = "2024"
-rust-version = "1.93.1"
-authors = ["ProfessorSeanEX", "Novaking34", "CreativeWorkzStudio LLC"]
-description = """\
-Track 0 Silicon ABI, Elastic Hardware Surfaces, Native BodyProbe, and Boot \
-Verification Floor for OmniCode and MillenniumOS"""
-readme = "TRACK.adoc"
-license = "MIT OR Apache-2.0"
-repository = "https://github.com/Novaking34/OmniCode_Framework"
-keywords = [
-    "omnicode",
-    "millenniumos",
-    "bare-metal",
-    "hal",
-    "hardware-probes",
-]
-categories = ["os", "no-std", "hardware-support"]
-autobins = false
-autotests = false
-autobenches = false
-autoexamples = false
-# Keep generated boot images out of package archives so clones stay lightweight.
-exclude = [
-    "images/esp/**",
-    "images/roms/**",
-]
-
-# Isolate this clean-room crate from upward root Cargo.toml workspace discovery.
-[workspace]
-
-# ==============================================================================
-# BLOCK 2: OPENING BLOCK
-# ( Feature Matrix & Strict Zero-Bloat Dependency Firewall )
-# ==============================================================================
-
-# Build modes:
-#   - `std` (default): Host-in-Waiting `/proc` + `sysfs` probes & QEMU harness.
-#   - `bare_metal`:    `no_std` pure ABI structs & direct MMIO targets.
-[features]
-default = ["std"]
-std = []
-bare_metal = []
-
-# Zero external crates: keeping `[dependencies]` empty prevents supply-chain
-# churn and keeps hardware probes compiling offline in milliseconds.
-[dependencies]
+# +====================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Zero-Dep Crate Intake   | [Z:+1] THRESHOLD       || [Z:+1] OPENING  ||
+# || Level 2 Chambers: O.1 Package | O.2 Zero-Deps | O.3 Bounds | O.4 Features | O.5 Model | O.6 Posture               || [Z:0] BLUEPRINT ||
+# +====================================================================================================================+===================+
+# ||                                                                                                                   || [O.1] OPEN      ||
+# || +---[ O.1: Threshold Declarations & Workspace Isolation | Z=0 CRATE SURFACE ] ----------------------------------+ || [O.1] Z=0 BOX   ||
+# || | Crate identity, MSRV, explicit target discovery disables, and workspace isolation power on here.              | || [O.1] INTENT    ||
+[package]                                                                                                          # | || [O.1] PACKAGE   ||
+name = "omnicode-track0"                                                                                           # | || [O.1] CRATE_NAME||
+version = "0.1.3"                                                                                                  # | || [O.1] VERSION   ||
+edition = "2024"                                                                                                   # | || [O.1] EDITION   ||
+rust-version = "1.93.1"                                                                                            # | || [O.1] MSRV      ||
+authors = ["ProfessorSeanEX", "Novaking34", "CreativeWorkzStudio LLC"]                                             # | || [O.1] AUTHORS   ||
+description = "Track 0 Silicon ABI, Elastic HAL Surfaces, BodyProbe & Boot Floor for OmniCode"                     # | || [O.1] DESC      ||
+readme = "TRACK.adoc"                                                                                              # | || [O.1] README    ||
+license = "MIT OR Apache-2.0"                                                                                      # | || [O.1] LICENSE   ||
+repository = "https://github.com/Novaking34/OmniCode_Framework"                                                    # | || [O.1] REPO      ||
+keywords = [                                                                                                       # | || [O.1] KEYWORDS  ||
+    "omnicode",                                                                                                    # | || [O.1] KW_1      ||
+    "millenniumos",                                                                                                # | || [O.1] KW_2      ||
+    "bare-metal",                                                                                                  # | || [O.1] KW_3      ||
+    "hal",                                                                                                         # | || [O.1] KW_4      ||
+    "hardware-probes",                                                                                             # | || [O.1] KW_5      ||
+]                                                                                                                  # | || [O.1] KW_END    ||
+categories = ["os", "no-std", "hardware-support"]                                                                  # | || [O.1] CATEGORIES||
+autobins = false                                                                                                   # | || [O.1] AUTOBINS  ||
+autotests = false                                                                                                  # | || [O.1] AUTOTESTS ||
+autobenches = false                                                                                                # | || [O.1] AUTOBENCH ||
+autoexamples = false                                                                                               # | || [O.1] AUTOEX    ||
+exclude = [                                                                                                        # | || [O.1] EXCLUDE   ||
+    "images/esp/**",                                                                                               # | || [O.1] EXCL_ESP  ||
+    "images/roms/**",                                                                                              # | || [O.1] EXCL_ROM  ||
+]                                                                                                                  # | || [O.1] EXCL_END  ||
+# ||                                                                                                                   || [O.1] WORKSPACE ||
+[workspace]                                                                                                        # | || [O.1] ISOLATE   ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# ||                                                                                                                   || [O.2] OPEN      ||
+# || +---[ O.2: Strict Zero-Dependency Supply-Chain Firewall | Z=0 FIREWALL ] ---------------------------------------+ || [O.2] Z=0 BOX   ||
+# || | Tier 1: Rust `core` / optional `std` only. Tier 2 (External Third-Party Crates): STRICTLY EMPTY.              | || [O.2] TIER_WALL ||
+[dependencies]                                                                                                     # | || [O.2] ZERO_DEPS ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# ||                                                                                                                   || [O.3] OPEN      ||
+# || +---[ O.3: Compilation, Memory & Archive Footprint Bounds | Z=0 BOUNDS ] ---------------------------------------+ || [O.3] Z=0 BOX   ||
+# || | - Compiler Envelope : Edition 2024 | MSRV 1.93.1 (Ubuntu stock rustc) -> verified 1.100.0 stable.             | || [O.3] COMPILER  ||
+# || | - Runtime Discipline: Zero heap allocation inside bedrock/ & bare_metal targets (208B RegBank).               | || [O.3] ZERO_HEAP ||
+# || | - Archive Hygiene   : Heavy ESP/ROM build artifacts excluded so clean clones stay small.                      | || [O.3] ARCHIVE   ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# ||                                                                                                                   || [O.4] OPEN      ||
+# || +---[ O.4: Feature Switches & Compilation Modes | Z=0 SWITCHES ] -----------------------------------------------+ || [O.4] Z=0 BOX   ||
+# || | `std` (default) enables Host-in-Waiting /proc + sysfs probes; `bare_metal` compiles no_std MMIO.              | || [O.4] MODES     ||
+[features]                                                                                                         # | || [O.4] FEATURES  ||
+default = ["std"]                                                                                                  # | || [O.4] DEFAULT   ||
+std = []                                                                                                           # | || [O.4] STD_MODE  ||
+bare_metal = []                                                                                                    # | || [O.4] NO_STD    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||                                                                                                                   || [O.5] OPEN      ||
+# ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] --------------------------------------------+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Keeping features clean and dependencies empty means this crate builds                : || [O.5] HUMAN     ||
+# ||   :   anywhere offline with zero mysterious third-party downloads or internet requirements.                     : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Keeps [package]/[workspace] out of orphan preambles and               : || [O.5] ENGINE    ||
+# ||   :   gates std vs bare_metal cleanly before Block 3 registers targets and strict compiler lints.               : || [O.5] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
+# ||                                                                                                                   || [O.6] OPEN      ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -----------------------+ || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture wx_safe=true | zero_deps=true | zero_heap=true | python=false                               : || [O.6] PROMISE   ||
+# ||   : Crate identity, MSRV 1.93.1, zero-dep firewall, and feature switches aligned cleanly at t = 0.              : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
+# +====================================================================================================================+===================+
 
 # ==============================================================================
 # BLOCK 3: BODY BLOCK
-# ( Explicit Target Slot Blueprint & Strict Compiler Lint Policy )
+# ( Declared Crate Targets & Strict Compiler Lint Policy )
 # ==============================================================================
-# Target Entry Blueprint:
-#   Zero dummy `.rs` files are created before Leg 0 approval. As Leg 0..Leg 3
-#   land real code, uncomment the explicit targets below one by one:
-#
-#   [lib]
-#   name = "omnicode_track0"
-#   path = "bedrock/lib.rs"
-#
-#   [[test]]
-#   name = "unit_tests"
-#   path = "tests/unit/main.rs"
-#
-#   [[test]]
-#   name = "integrated_tests"
-#   path = "tests/integrated/main.rs"
-#
-#   [[test]]
-#   name = "functional_tests"
-#   path = "tests/functional/main.rs"
-#
-#   [[test]]
-#   name = "system_tests"
-#   path = "tests/system/main.rs"
+
+# Declared Crate Targets:
+#   Leg 0 Pass 1 arms `omnicode_track0` (`bedrock/lib.rs`), the 4-tier external
+#   test suite (`functional`, `unit`, `integrated`, `system`), and the live ABI
+#   witness CLI (`track0_playtest` at `verify/tripwires/playtest_abi.rs`).
+[lib]
+name = "omnicode_track0"
+path = "bedrock/lib.rs"
+
+[[test]]
+name = "functional_tests"
+path = "tests/functional/main.rs"
+
+[[test]]
+name = "unit_tests"
+path = "tests/unit/main.rs"
+
+[[test]]
+name = "integrated_tests"
+path = "tests/integrated/main.rs"
+
+[[test]]
+name = "system_tests"
+path = "tests/system/main.rs"
+
+[[bin]]
+name = "track0_playtest"
+path = "verify/tripwires/playtest_abi.rs"
+required-features = ["std"]
 
 # Safety and documentation warnings: forces clear docstrings on public hardware
 # items and explicit `unsafe {}` blocks inside any unsafe silicon functions.
@@ -132,10 +174,12 @@ max_line_cols = 100
 max_external_deps = 0
 rust_msrv = "1.93.1"
 rust_verified = "1.100.0"
+rustdoc_deny_warnings = true
+header_dirs = ["include"]
 c_compat_standards = ["c99", "c11", "c17", "c23"]
 cpp_compat_standards = ["c++20", "c++23"]
 native_data_ext = ".tablet"
-test_tiers = ["unit", "integrated", "functional", "system"]
+test_tiers = ["functional", "unit", "integrated", "system"]
 t4_halt_conditions = [
     "external_crate_added",
     "operational_python_added",
@@ -167,7 +211,16 @@ strip = "debuginfo"
 track_id = "track_0"
 track_manifest = "track.toml"
 primary_doc = "TRACK.adoc"
+validator_track = "track_7"
 coordinate = "v0.1.3-dev"
 t4_state = "0:AWAIT"
 baton_consumers = ["track_1", "track_3", "track_4", "track_5", "track_6"]
 status = "TRACK_0_CARGO_MANIFEST_SEALED"
+
+# +====================================================================================================================+===================+
+# || BLOCK 5 CLOSING VAULT: WEB DECRYPTING ECHO | UNSEALED BY 1 THESSALONIANS 5:21                | [Z:+1] CLOSE HULL  || [Z:-1] WEB ECHO ||
+# +====================================================================================================================+===================+
+# ||   + - [ SCRIPTURE:WEB:ECHO | TEST ALL THINGS, HOLD FIRMLY THAT WHICH IS GOOD ] - - - - - - - - - - - - - - - - -+ || [Z:-1] ECHO     ||
+# ||   : @scripture_web_echo 1 Thessalonians 5:21 :: "Test all things, and hold firmly that which is good."          : || [B5] CLOSING    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# +====================================================================================================================+===================+

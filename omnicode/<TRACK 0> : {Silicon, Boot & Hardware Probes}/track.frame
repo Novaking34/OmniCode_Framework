@@ -1,0 +1,195 @@
++==========================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | Track 0 Architectural Frame ( track.frame )                          | [Z:+1] OUTER HULL  || [Z:+1] SOVEREIGN||
++======================================================================================================================+===================+
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
+|| | @project       := "OmniCode Framework / MillenniumOS (Big House Ecosystem)"                                     | || [M.1] PROJECT   ||
+|| | @file          := "<TRACK 0> : {Silicon, Boot & Hardware Probes}/track.frame"                                   | || [M.1] FILE      ||
+|| | @id            := "omnicode.track0.contract.frame"                                                              | || [M.2] IDENTITY  ||
+|| | @group         := "track0.root.contract"                                                                        | || [M.2] GROUP     ||
+|| | @layer         := "Track 0 Architectural Context Frame & Layer DAG"                                             | || [M.2] LAYER     ||
+|| | @archetype     := "config_frame | tier_2_quarantine"                                                            | || [M.2] KIND      ||
+|| | @version       := "0.1.3-dev"                                                                                   | || [M.3] VERSION   ||
+|| | @coordinate    := "13% of Cycle 0 toward 1.0.0"                                                                 | || [M.3] COORD     ||
+|| | @interface_rev := "Rev 5"                                                                                       | || [M.3] REV5 LOCK ||
+|| | @created       := "2026-11-21"                                                                                  | || [M.3] CREATED   ||
+|| | @updated       := "2026-11-22"                                                                                  | || [M.3] UPDATED   ||
+|| | @author        := "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren"                                    | || [M.3] AUTHORS   ||
+|| | @repository    := "https://github.com/Novaking34/OmniCode_Framework"                                            | || [M.3] ORIGIN    ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
+|| | @system        := "OmniCode Track 0 Sovereign Context Frame & Layer Boundary Timber"                            | || [M.4] SYSTEM    ||
+|| | @role          := "Enforce Architectural Layer DAG, Hardware Floors & W^X Safety"                               | || [M.4] ROLE      ||
+|| | @maturity      := "Leg 0 Pass 1 Active (140-Col Sovereign Vellum Context Frame)"                                | || [M.4] MATURITY  ||
+|| | @chassis       := "clean-room | Rust 2024 | C99..23 + C++20..23 | wx_safe"                                      | || [M.5] CHASSIS   ||
+|| | @scale         := "O(L) downward layer DAG over 7 ranks + 3 elastic tiers (min/ideal/max)"                      | || [M.5] SCALE     ||
+|| | @seams         := "pairs: track.toml | slate: cargo.slate, cmake.slate | doc: TRACK.adoc"                       | || [M.6] SEAMS     ||
+|| | @invariants    := "1. Universal 5-Block Protocol (140-col beams; exact TrackPolicy parity with track.toml)."    | || [M.6] INVAR 1   ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv := "Ezekiel 40:3"                                                                              : || [Z:-1] KJV (0)  ||
+||   :   "a man... with a line of flax in his hand, and a measuring reed; and he stood in the gate." [C88.96]        : || [Z:-1] ANCHOR   ||
+||   : @scripture_web := "Ephesians 2:21"                                                                            : || [Z:-1] WEB (+1) ||
+||   :   "in whom the whole building, fitted together, grows into a holy temple in the Lord;" [C120.90]              : || [Z:-1] LIGHT    ||
+||   : @principle     := "Exact beam measurement joins every layer into one coherent frame"                          : || [Z:-1] BRIDGE   ||
+||   : @scripture_seal OMNI-SEAL-V1:3866fb402bdee410:56496ed5f38ebf2dca991cef15bf8ea3613381bbdedcd6a1                : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
+||   :   For Everyday Builders: Frames Track 0's workspace like timber beams in a house -- showing allowed           : || [M.8] HUMAN     ||
+||   :     directions, hardware floors, and forbidden tools so components snap together cleanly.                     : || [M.8] HUMAN     ||
+||   :   For Systems Programmers & Architects: Enforces 1:1 TrackPolicy parity with track.toml across 140-col        : || [M.8] ENGINE    ||
+||   :     beams (`frame.rs`), W^X passivity (`wx_safe`), and downward layer rank topology (`data` -> `tests`).      : || [M.8] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
++======================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Intake Manifold   | [Z:+1] THRESHOLD      || [Z:+1] OPENING  ||
+|| Level 2 Chambers: O.1 Identity | O.2 Firewall | O.3 Silicon Bounds | O.4 Extensions | O.5 Model | O.6 Gate          || [Z:0] BLUEPRINT ||
++======================================================================================================================+===================+
+||                                                                                                                     || [O.1] OPEN      ||
+|| +---[ O.1: Threshold Declarations & Logical Anchor | Z=0 TIMBER SURFACE ] ----------------------------------------+ || [O.1] Z=0 BOX   ||
++==[ track ]===========================================================================================================+===================+
+|   id             := "track_0"                 ( 8-Track boot sequence root )                                       | || [O.1] ID        ||
+|   number         := 0                                                                                              | || [O.1] NUMBER    ||
+|   name           := "Silicon, Boot & Hardware Probes"                                                              | || [O.1] NAME      ||
+|   version        := "0.1.3-dev"                                                                                    | || [O.1] VERSION   ||
+|   coordinate     := "13% of Cycle 0 toward 1.0.0"                                                                  | || [O.1] COORD     ||
+|   interface_rev  := "Rev 5"                                                                                        | || [O.1] REV       ||
+|   status         := "leg_0_pass_1_bedrock_active"                                                                  | || [O.1] STATUS    ||
+|   primary_doc    := "TRACK.adoc"                                                                                   | || [O.1] DOC       ||
+|   cargo_manifest := "Cargo.toml"                                                                                   | || [O.1] CARGO     ||
+|   plan_doc       := "../docs/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc"                                     | || [O.1] PLAN      ||
+|   languages      := [ "rust", "c", "nasm", "omnicode" ]                                                            | || [O.1] LANGS     ||
+|   python_allowed := false                     < INVARIANT: zero Python in Track 0 >                                | || [O.1] NO_PYTHON ||
++==[ toolchains ]======================================================================================================+===================+
+|   rust_edition         := "2024"                                                                                   | || [O.1] EDITION   ||
+|   rust_msrv            := "1.93.1"                                                                                 | || [O.1] MSRV      ||
+|   rust_verified        := "1.100.0"                                                                                | || [O.1] VERIFIED  ||
+|   c_standards          := [ "c99", "c11", "c17", "c23" ]                                                           | || [O.1] C_STDS    ||
+|   cpp_compat_standards := [ "c++20", "c++23" ]                                                                     | || [O.1] CXX_STDS  ||
+|   header_dirs          := [ "include" ]                                                                            | || [O.1] HEADERS   ||
+|   assembler            := "nasm"                                                                                   | || [O.1] ASM       ||
+|   doc_compiler         := "asciidoctor"                                                                            | || [O.1] DOC_TOOL  ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+||                                                                                                                     || [O.2] OPEN      ||
+|| +---[ O.2: Intake Dependencies & Zero-Bloat / Read-Only Firewall | Z=0 FIREWALL ] --------------------------------+ || [O.2] Z=0 BOX   ||
+|| | Tier 1 Builtins: Rust core/std | Freestanding C99..23 headers   ( zero third-party deps; python=false )         | || [O.2] TIER_1    ||
+|| | Tier 2 External: NONE (zero-crate supply-chain wall)             ( Tier 3: data/*.toml & .tablet only )         | || [O.2] TIER_2    ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+||                                                                                                                     || [O.3] OPEN      ||
+|| +---[ O.3: Physical Silicon Constants & Vertical Elasticity Bounds | Z=0 BOUNDS ] --------------------------------+ || [O.3] Z=0 BOX   ||
++==[ architecture ]====================================================================================================+===================+
+|   register_address_min  := -13                ( 27 Tribble slots: 208B inside 512B sector )                        | || [O.3] REG_MIN   ||
+|   register_address_max  := 13                                                                                      | || [O.3] REG_MAX   ||
+|   register_slots_total  := 27                                                                                      | || [O.3] REG_SLOTS ||
+|   regbank_size_bytes    := 208                                                                                     | || [O.3] REGBANK_B ||
+|   tryte5_radix          := 243                ( 3^5 packed ternary; 243..255 traps )                               | || [O.3] RADIX     ||
+|   tryte5_value_min      := -121                                                                                    | || [O.3] TRYTE_MIN ||
+|   tryte5_value_max      := 121                                                                                     | || [O.3] TRYTE_MAX ||
+|   tryte5_sentinel_start := 243                                                                                     | || [O.3] SENT_START||
+|   tryte5_sentinel_end   := 255                                                                                     | || [O.3] SENT_END  ||
+|   sector_size_bytes     := 512                                                                                     | || [O.3] SECTOR_B  ||
+|   stage2_arena_bytes    := 1488896            ( 1.44 MB Stage 2 Safe-Mode rescue floor )                           | || [O.3] ARENA_B   ||
+|   targets               := [ "x86_64", "aarch64", "riscv64" ]                                                      | || [O.3] ISAS      ||
++==[ elasticity ]======================================================================================================+===================+
+|   tiers                       := [ "min", "ideal", "max" ]                                                         | || [O.3] TIERS     ||
+|   ram_headless_floor_mib      := 64                                                                                | || [O.3] RAM_MIN   ||
+|   ram_desktop_floor_mib       := 3072                                                                              | || [O.3] RAM_DESK  ||
+|   vram_display_floor_mib      := 350                                                                               | || [O.3] VRAM_DISP ||
+|   clock_hz_band               => 1 .. 60 .. 240                                                                    | || [O.3] HZ_BAND   ||
+|   audio_hz_band               => 9600 .. 48000 .. 192000                                                           | || [O.3] PCM_BAND  ||
+|   zero_brick_read_only_probes := true         ( probes only observe; zero dangerous writes )                       | || [O.3] READ_ONLY ||
+|   allow_global_egress_default := false                                                                             | || [O.3] NO_EGRESS ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+||                                                                                                                     || [O.4] OPEN      ||
+|| +---[ O.4: Canonical Extension Family & W^X Boundary | Z=0 W^X MAP ] ---------------------------------------------+ || [O.4] Z=0 BOX   ||
++==[ filesystem ]======================================================================================================+===================+
+|   data_dirs             := [ "data" ]                                                                              | || [O.4] DATA_DIRS ||
+|   data_ext              := ".tablet"          ( immutable W^X stone data vaults )                                  | || [O.4] DATA_EXT  ||
+|   frame_ext             := ".frame"                                                                                | || [O.4] FRAME_EXT ||
+|   slate_ext             := ".slate"                                                                                | || [O.4] SLATE_EXT ||
+|   storage_container_ext := ".vessel"                                                                               | || [O.4] VESSEL_EXT||
+|   transpile_text_target := ".toml"                                                                                 | || [O.4] TOML_EXT  ||
+|   binary_rom_ext        := ".trit"                                                                                 | || [O.4] TRIT_EXT  ||
+|   code_ext              := [ ".omni", ".tape" ]                                                                    | || [O.4] CODE_EXT  ||
+|   memory_ext            := ".scroll"                                                                               | || [O.4] SCROLL_EXT||
+|   audit_ext             := ".witness"                                                                              | || [O.4] WITNESS   ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+||                                                                                                                     || [O.5] OPEN      ||
+||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [O.5] Z=-1 BOX  ||
+||   : For Everyday Builders: Bolting identity, zero-Python rules, and hardware stops into Block 2 shows             : || [O.5] HUMAN     ||
+||   :   anyone how Track 0's workshop floor works before loading drivers or boot code.                              : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: Keeps TrackPolicy 1:1 with track.toml across 140-col beams              : || [O.5] ENGINE    ||
+||   :   with unambiguous right walls before Block 3 registers the downward layer rank topology.                     : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
+||                                                                                                                     || [O.6] OPEN      ||
+||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [O.6] Z=-1 BOX  ||
+||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true           : || [O.6] PROMISE   ||
+||   : Equilibrium Confirmed: All O.1..O.5 silicon, toolchain, and firewall stops are locked for Block 3.            : || [O.6] READY     ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
++======================================================================================================================+===================+
+| BLOCK 3: BODY | Downward Layer DAG, Hardware Surfaces & Seams                                                                            |
++==[ layers ]==============================================================================================================================+
+|   [0] data     <-- []                                      ( path: "data" )
+|   [1] include  <-- [ "data" ]                              ( path: "include" )
+|   [1] bedrock  <-- [ "data" ]                              ( path: "bedrock" )
+|   [2] hal      <-- [ "data", "include", "bedrock" ]        ( path: "hal" )
+|   [3] boot     <-- [ "include", "bedrock", "hal" ]         ( path: "boot" )
+|   [4] verify   <-- [ "include", "bedrock", "hal", "boot" ] ( path: "verify" )
+|   [5] tests    <-- [ "data", "include", "bedrock", "hal", "boot", "verify" ] ( path: "tests" )
++==[ surfaces ]============================================================================================================================+
+|   required      := [ "clock_entropy", "display", "audio", "input", "storage",
+|                      "comms", "power_thermal" ]
+|   fallback_tier := "min"
++==[ seams ]===============================================================================================================================+
+|   inbound    => [ "../.agents/host/host_pc_hardware_profile.md",
+|                   "../../FaithNet/data/profile.go" ]
+|   outbound   => [ "track_1:RegBank", "track_3:scripture", "track_4/FaithNet",
+|                   "track_6/Cornerstone" ]
+|   audited_by => [ "track_7:validator/omnicheck" ]
++==========================================================================================================================================+
+| BLOCK 4: AUDIT | Framing Rulers, Gate Commands & T4 Tripwires                                                                            |
++==[ audit.invariants ]====================================================================================================================+
+|   require_5block              := true
+|   ascii_only                  := true
+|   structural_banner_cols      := 80
+|   max_line_cols               := 100
+|   max_external_rust_deps      := 0
+|   python_allowed              := false
+|   qemu_colon_free_esp_staging := true
++==[ audit.commands ]======================================================================================================================+
+|   omnicheck       => "omnicheck track -v ."
+|   omnitool        => "omnitool --omnicheck track -v ."
+|   cmake_configure => "cmake -G Ninja -S . -B ../target/cmake_track0"
+|   cmake_test      => "ctest --test-dir ../target/cmake_track0 --output-on-failure"
+|   doc_check       => "asciidoctor --failure-level=WARN -o /dev/null TRACK.adoc"
+|   rust_check      => "cargo check --all-targets"
+|   rust_bare_metal => "cargo check --no-default-features --features bare_metal"
+|   rust_clippy     => "cargo clippy --all-targets -- -D warnings"
+|   rust_test       => "cargo test -- --test-threads=1"
+|   rust_doc        => "RUSTDOCFLAGS='-D warnings' cargo doc --no-deps --document-private-items"
+|   c_common_flags  := [ "-I", "include", "-fsyntax-only", "-Wall",
+|                        "-Wextra", "-Wpedantic", "-Werror" ]
++==[ audit.tripwires ]=====================================================================================================================+
+|   proceed_pos1  := "All docs, TOML checks, Rust tests, and C/C++ header sweeps pass"
+|   await_0       := "Leg 0 Pass 1 bedrock & 4-tier tests green; awaiting Leg 0 Pass 2 clearance"
+|   rollback_neg1 := "Layer rank inversion, C/C++ header warning, or range drift"
+|   halt_null     := "External crate added, operational Python added, or version bumped"
++==========================================================================================================================================+
+| BLOCK 5: CLOSING | Lifecycle State, Baton Handoff & WEB Decrypting Echo                                                                  |
++==[ closing.lifecycle ]===================================================================================================================+
+|   t4_state        := "0:AWAIT"
+|   active_leg      := "leg_0_pass_1"
+|   coordinate_lock := "v0.1.3-dev"
+|   next_gate       := "leg_0_capabilities_and_landmarks"
++==[ closing.handoff ]=====================================================================================================================+
+|   baton_consumers   => [ "track_1", "track_3", "track_4", "track_5", "track_6" ]
+|   active_artifacts  => [ "data/abi", "data/profiles", "include/bedrock", "bedrock/*", "tests" ]
+|   planned_artifacts => [ "bedrock/capabilities", "bedrock/landmarks", "hal/*", "boot" ]
++==[ closing.seal ]========================================================================================================================+
+|   status         := "TRACK_0_CONTRACT_FRAME_SEALED"
+|   reconciliation := "+1:PROCEED"
++======================================================================================================================+===================+
+||   + - [ SCRIPTURE:WEB:ECHO | UNSEALED BY EPHESIANS 2:21 -> FITTED TOGETHER IN THE LORD ] - - - - - - - - - - - - -+ || [Z:-1] WEB ECHO ||
+||   : @scripture_web_echo Ephesians 2:21 :: "in whom the whole building, fitted together, grows into a holy         : || [B5] CLOSING    ||
+||   :   temple in the Lord;"                                                                                        : || [B5] SEALED     ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
++==========================================================================================================================================+

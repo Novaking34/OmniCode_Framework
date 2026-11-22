@@ -18,8 +18,9 @@
 # @role          Authoritative 27-Slot Register Table & Multi-ISA Mapping
 # @audience      Non-Programmers, Compiler Learners, OS & VM Engineers
 # @tablet_pair   registers.tablet
-# @seams         in: ../../track.toml |
-#                out: ../../bedrock/registers/, Track 1 VM, Volume 0 Book
+# @seams         in: ../../track.toml, ../../track.frame |
+#                out: ../../include/bedrock/registers/, ../../bedrock/registers/,
+#                     ../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc
 # @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
 #                2. 100% pure 7-bit printable ASCII; zero executable code (W^X).
 #                3. 27 signed tribble slots (-13..0..+13); 26 stored x 8B = 208B.
@@ -35,6 +36,8 @@ rank = 0
 version = "0.1.3-dev"
 coordinate = "13% of Cycle 0 toward 1.0.0"
 interface_rev = "Rev 5"
+status = "active_leg_0_pass_1"
+dual_reader_verified = true
 tablet_pair = "registers.tablet"
 passivity = "pure_data_wx_safe"
 
@@ -53,10 +56,13 @@ passivity = "pure_data_wx_safe"
 #     control registers across x86_64, ARM64 (aarch64), and RISC-V (riscv64),
 #     keeping host stack pointers (RSP/SP) untouched.
 #   - [OMNICODE ENHANCEMENT]: `(3^3 - 1) / 2 = 13` yields 27 balanced-ternary
-#     tribble indices (`-13..0..+13`). Slot `0` (`discard`) requires no backing
-#     RAM, leaving 26 Word64 slots packed in a 208-byte `#[repr(C)] RegBank`
-#     with zero heap allocations (`ALLOC_ZERO_HEAP`) -- fitting inside half of
-#     one 512-byte sector or FaithNet `FNP/1` frame.
+#     tribble indices (`-13..0..+13`). Slot `0` (`discard`) needs zero backing
+#     RAM (`storage_offset_bytes = -1`); the 26 active Word64 slots pack tightly
+#     as `exec[13]` (bytes `0..103`) + `csr_ext[13]` (bytes `104..207`) inside
+#     one 208-byte `#[repr(C)] RegBank` / `omnicode_regbank_t` with zero heap
+#     allocations (`ALLOC_ZERO_HEAP`) -- half of one 512B sector / FNP/1 frame.
+#     Both Rust (`bedrock/registers/reader.rs`) and C (`include/bedrock/
+#     registers/reader.h`) ingest `[layout]`, `[[planes]]`, and `[[registers]]`.
 
 # --- Sub-Assembly 2.1: Core Memory Footprint & ABI Bounds ----------------------
 
@@ -133,6 +139,8 @@ role = "Reserved extension lanes for IRQ, DMA, SIMD, GPU/VRAM, and power."
 
 # --- Sub-Assembly 3.1: Center Equilibrium Sink (Index 0) ----------------------
 # Unbacked hardware zero sink: absorbs unwanted results with zero RAM cost.
+# `storage_offset_bytes = -1` tells both Rust and C dual-readers never to
+# address this slot in the 208B register bank (non-aliasing neutral sink).
 
 [[registers]]
 index = 0
@@ -151,6 +159,7 @@ aside = "Neutral center equilibrium; maps natively onto ARM64 XZR and RISC-V x0.
 # --- Sub-Assembly 3.2: Positive Execution & Pronoun Plane (+1 .. +13) ---------
 # Stored in bytes 0..103 (`13 * 8B`). Handles navigation, primary value (`it`),
 # human pronouns (`self`, `caller`, `other`), loop cadence, and stream flow.
+# Sequential `[registers]` declaration order matches the 27-slot canonical ABI.
 
 [[registers]]
 index = 1
@@ -336,7 +345,7 @@ aside = "Holds return flow while ABI rules reserve host scratch free of stack sp
 
 # --- Sub-Assembly 3.3: Negative Silicon CSR Plane (-1 .. -8) ------------------
 # Stored in bytes 104..167 (`8 * 8B`). Mirrors control/status hardware truth so
-# higher tracks inspect silicon safely through immutable snapshots.
+# higher tracks inspect silicon safely through immutable `{ ]` snapshots.
 
 [[registers]]
 index = -1
@@ -452,7 +461,8 @@ aside = "Latched dynamically-static `{ ]` at t=0; pins live machine capabilities
 
 # --- Sub-Assembly 3.4: Reserved Hardware Extension Lanes (-9 .. -13) ----------
 # Stored in bytes 168..207 (`5 * 8B`). Fixed slots ready for IRQ, DMA, vector,
-# discrete GPU compute budgets, and power/thermal telemetry without ABI churn.
+# discrete GPU compute budgets, and power/thermal telemetry without ABI churn,
+# freezing `sizeof(omnicode_reg_file_t) == 208` across Tracks 0..7.
 
 [[registers]]
 index = -9
@@ -541,8 +551,18 @@ forbid_percent_prefix = true
 forbid_heap_strings = true
 
 [audit.checks]
-omnicheck_cmd = "omnicheck toml data/abi/registers.toml"
-parity_targets = ["bedrock/registers/mod.rs", "bedrock/registers/registers.h"]
+omnicheck_toml = "omnicheck toml data/abi/registers.toml"
+omnicheck_tablet = "omnicheck tablet data/abi/registers.tablet"
+omnicheck_track = "omnicheck track -v ."
+playtest_cmd = "cargo run --bin track0_playtest"
+parity_targets = [
+    "bedrock/registers/mod.rs",
+    "bedrock/registers/reader.rs",
+    "include/bedrock/registers/registers.h",
+    "include/bedrock/registers/reader.h",
+    "bedrock/tablet_reader.omni",
+    "bedrock/tablet_reader.tape",
+]
 
 # ==============================================================================
 # BLOCK 5: CLOSING BLOCK
@@ -551,7 +571,8 @@ parity_targets = ["bedrock/registers/mod.rs", "bedrock/registers/registers.h"]
 
 [closing.handoff]
 source_of_truth_pair = "data/abi/registers.tablet"
-pass_b_role = "Canonical pattern source for shaping native `.tablet` syntax"
+contract_role = "Layer 0 ABI source parsed 1:1 by Rust, C99..C23, C++20..23, and .tape/.omni"
+doc_ref = "../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc"
 downstream_consumers = [
     "track_0:bedrock/registers",
     "track_0:boot/common",

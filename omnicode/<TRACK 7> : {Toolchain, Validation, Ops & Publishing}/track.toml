@@ -1,0 +1,195 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Track 7 Contract: Toolchain, Data-Driven Validator, Docs & Ops )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/track.toml
+# @id            omnicode.track7.contract
+# @layer         Track 7 Control Contract & Layer Topology
+# @archetype     manifest | data_driven_track_contract
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-21
+# @updated       2026-11-21
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        OmniCode Track 7 Automated Toolchain (`omnicheck` & `omnitool`)
+# @role          Authoritative Track 7 Governance, Rule Pairing & Layer Matrix
+# @maturity      Rev 5 Data-Driven 7-Auditor Validator, Unified CLI & 4-Tier Tests
+# @chassis       clean-room | Rust 2024 (1.93.1+/1.100.0) | zero-deps
+# @seams         pairs: validator/omnicheck/Cargo.toml, ./TRACK.adoc | rules: validator/rules/
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
+#                2. Strictly downward dependencies across declared layers.
+#                3. Zero operational Python permitted inside Track 7.
+#                4. 100% pure 7-bit printable ASCII.
+# ==============================================================================
+
+# Track identity: names the cross-cutting validator, CLI chain, and publishing
+# track alongside its primary manuals and zero-Python policy.
+[track]
+id = "track_7"
+number = 7
+name = "Toolchain, Validation, Ops & Publishing"
+version = "0.1.3-dev"
+coordinate = "13% of Cycle 0 toward 1.0.0"
+interface_rev = "Rev 5"
+status = "data_driven_validator_active"
+primary_doc = "TRACK.adoc"
+architecture_doc = "../docs/toolchain/development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc"
+operator_guide = "../docs/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc"
+cargo_manifest = "validator/omnicheck/Cargo.toml"
+languages = ["rust"]
+# Keeping operational Python disabled keeps Track 7 self-contained in native Rust.
+python_allowed = false
+
+# Supported Rust toolchain floor, external C/C++ probe targets, and doc build.
+[toolchains]
+rust_edition = "2024"
+rust_msrv = "1.93.1"
+rust_verified = "1.100.0"
+c_standards = ["c99", "c11", "c17", "c23"]
+cpp_compat_standards = ["c++20", "c++23"]
+header_dirs = []
+doc_compiler = "asciidoctor"
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Data Rule Contracts, CLI Units & Canonical Track 7 Extensions )
+# ==============================================================================
+
+# Passive data rule pairs under `validator/rules/` enforce 1:1 `.tablet` <->
+# `.toml` parity while native `.omni` and `.tape` stay separated under W^X.
+[filesystem]
+data_dirs = ["validator/rules"]
+data_ext = ".tablet"
+frame_ext = ".frame"
+slate_ext = ".slate"
+transpile_text_target = ".toml"
+code_ext = [".omni", ".tape"]
+
+# Active binaries and specialist auditor modules shipped by this Track.
+[toolchain_units]
+standalone_validator = "omnicheck"
+unified_chain = "omnitool"
+auditors = ["adoc", "toml", "tablet", "frame", "slate", "rust_src", "c_src", "omni_tape", "track"]
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Downward Organic Track 7 Layers & Cross-Track Validator Seams )
+# ==============================================================================
+
+# Layer order: rank 0 holds declarative standards & rule contracts; rank 1+ may
+# only depend strictly downward onto settled foundation layers.
+[[layers]]
+name = "standards"
+rank = 0
+allowed_dependencies = []
+path = "standards"
+
+[[layers]]
+name = "validator_rules"
+rank = 0
+allowed_dependencies = []
+path = "validator/rules"
+
+[[layers]]
+name = "validator"
+rank = 1
+allowed_dependencies = ["standards", "validator_rules"]
+path = "validator/omnicheck/src"
+
+[[layers]]
+name = "validator_tests"
+rank = 2
+allowed_dependencies = ["standards", "validator_rules", "validator"]
+path = "validator/omnicheck/tests"
+
+[[layers]]
+name = "publishing"
+rank = 2
+allowed_dependencies = ["standards", "validator_rules", "validator"]
+path = "publishing"
+
+[[layers]]
+name = "infra"
+rank = 3
+allowed_dependencies = ["standards", "validator_rules", "validator", "publishing"]
+path = "infra"
+
+# Seams connecting Track 7 rules/docs inward to the validator and outward to
+# every downstream OS Track.
+[seams]
+inbound = [
+  "../docs/toolchain/",
+  "validator/rules/",
+]
+outbound = [
+  "track_0",
+  "track_1",
+  "track_2",
+  "track_3",
+  "track_4",
+  "track_5",
+  "track_6",
+]
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Executable Audit Matrices, Invariant Gates & T4 Tripwires )
+# ==============================================================================
+
+# Structural geometry and zero-bloat bounds checked across Track 7 itself.
+[audit.invariants]
+require_5block = true
+ascii_only = true
+structural_banner_cols = 80
+max_line_cols = 100
+max_external_rust_deps = 0
+python_allowed = false
+
+# Exact CLI commands verifying Track 7 rules, binaries, self-track, and docs.
+[audit.commands]
+omnicheck_status = "omnicheck status -v"
+omnicheck_rules = "omnicheck rules -v"
+omnicheck_self_track = "omnicheck track -v ."
+omnitool_all = "omnitool --all"
+omnitool_check = "omnitool --omnicheck status"
+doc_check = "asciidoctor --failure-level=WARN -o /dev/null TRACK.adoc"
+rust_clippy = "cargo clippy --all-targets -- -D warnings"
+rust_test = "cargo test"
+rust_doc = "RUSTDOCFLAGS='-D warnings' cargo doc --no-deps --document-private-items"
+
+# Quad-state T4 decision contracts for automated validator and chain runs.
+[audit.tripwires]
+proceed_pos1 = "All rules pair 1:1, crate self-audits green, docs warn-free"
+await_0 = "Track 7 governance armed awaiting downstream Track activation"
+rollback_neg1 = "TOML/tablet rule drift, crate dependency added, or framing break"
+halt_null = "Operational Python introduced or W^X rule violated"
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Lifecycle State, Downstream Handoff & Contract Seal )
+# ==============================================================================
+
+# Active release coordinate and upcoming grammar/hook gate.
+[closing.lifecycle]
+t4_state = "+1:PROCEED"
+active_phase = "data_driven_validator_v0_1_3"
+coordinate_lock = "v0.1.3-dev"
+next_gate = "track2_syntax_tables_and_git_hooks"
+
+# Delivered artifacts handed off cleanly across Tracks 0..6.
+[closing.handoff]
+binaries = ["omnicheck", "omnitool"]
+primary_artifacts = [
+  "validator/rules/structural_rulers",
+  "validator/rules/language_policies",
+  "validator/omnicheck",
+  "validator/omnicheck/tests",
+]
+
+# Sealing stamp confirming Track 7 contract alignment at v0.1.3-dev.
+[closing.seal]
+status = "TRACK_7_CONTRACT_TOML_SEALED"
+reconciliation = "+1:PROCEED"

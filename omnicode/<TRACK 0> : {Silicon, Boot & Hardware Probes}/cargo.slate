@@ -1,0 +1,174 @@
+# +====================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | Track 0 Working Cargo Roster Slate (1:1 Twin of Cargo.toml)        | [Z:+1] OUTER HULL  || [Z:+1] SOVEREIGN||
+# +====================================================================================================================+===================+
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]--------------------------------+ || [Z:0] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                        | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/cargo.slate                                      | || [M.1] FILE      ||
+# || | @id            omnicode.track0.cargo.slate                                                                    | || [M.2] IDENTITY  ||
+# || | @group         track0.root.build_rust                                                                         | || [M.2] GROUP     ||
+# || | @layer         Track 0 Working Build Roster (Inside track.frame)                                              | || [M.2] LAYER     ||
+# || | @archetype     config_slate | wx_safe | tier_2_quarantine                                                     | || [M.2] KIND      ||
+# || | @version       0.1.3-dev                                                                                      | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                    | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                          | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-21                                                                                     | || [M.3] CREATED   ||
+# || | @updated       2026-11-22                                                                                     | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                       | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                               | || [M.3] ORIGIN    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]--------------------------------+ || [Z:0] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Rust Roster & Zero-Dependency Twin                                            | || [M.4] SYSTEM    ||
+# || | @role          Mirror Cargo.toml Crate Roster & Lints in Human-Readable Double-Bracket Syntax                 | || [M.4] ROLE      ||
+# || | @maturity      Rev 5 5-Block Hardened | W^X Passive Roster Slate (1:1 Paired With Cargo.toml)                 | || [M.4] MATURITY  ||
+# || | @chassis       clean-room | plain-ascii | wx_safe | zero external crates                                      | || [M.5] CHASSIS   ||
+# || | @scale         O(N) single-pass slate roster scan across package/features/targets/lints                       | || [M.5] SCALE     ||
+# || | @seams         pairs: Cargo.toml | frame: track.frame | doc: TRACK.adoc                                       | || [M.6] SEAMS     ||
+# || | @invariants    1. Strictly passive (passivity: wx_safe, zero #! shebangs; Vault cols=140; trim<=80).          | || [M.6] INVAR 1   ||
+# || |                2. [ [dependencies] ] and [ [dev-dependencies] ] stay empty; pure 7-bit ASCII <=100 body.      | || [M.6] INVAR 2   ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - -+ || [Z:-1] M.7 WELL ||
+# ||   : @scripture_kjv Habakkuk 2:2                                                                                 : || [Z:-1] KJV (0)  ||
+# ||   :   "Write the vision, and make it plain upon tables, that he may run that readeth it." [C93.151]             : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web 1 Corinthians 14:40                                                                          : || [Z:-1] WEB (+1) ||
+# ||   :   "Let all things be done decently and in order." [C118.44]                                                 : || [Z:-1] LIGHT    ||
+# ||   : @principle     Plainly inscribed working rosters keep builds ordered and passive                            : || [Z:-1] BRIDGE   ||
+# ||   : @scripture_seal OMNI-SEAL-V1:a9087056d113e21d:90dc61bfbad15419d8b453ac19d64786475cf95a244f72c7              : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                               : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Presents Cargo.toml as a clean chalkboard bill of materials showing every          : || [M.8] HUMAN     ||
+# ||   :     crate target and safety rule at a glance without fighting TOML syntax noise.                            : || [M.8] HUMAN     ||
+# ||   :   For Systems Programmers & Architects: Enforces 1:1 slate pairing with Cargo.toml, W^X passivity,          : || [M.8] ENGINE    ||
+# ||   :     and empty dependency firewalls across double-bracket [ [table] ] rosters.                               : || [M.8] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# +====================================================================================================================+===================+
+
+# +====================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Track 0 Crate Roster     | [Z:+1] THRESHOLD      || [Z:+1] OPENING  ||
+# || Level 2 Chambers: O.1 Package | O.2 Firewall | O.3 Bounds | O.4 Features | O.5 Model | O.6 Gate                   || [Z:0] BLUEPRINT ||
+# +====================================================================================================================+===================+
+# ||                                                                                                                   || [O.1] OPEN      ||
+# || +---[ O.1: Threshold Declarations & Workspace Anchor | Z=0 SLATE SURFACE ] -------------------------------------+ || [O.1] Z=0 BOX   ||
+[ [package] ]                                                                                                      # | || [O.1] PACKAGE   ||
+  name         := "omnicode-track0"                                                                                # | || [O.1] CRATE_NAME||
+  version      := "0.1.3"                                                                                          # | || [O.1] VERSION   ||
+  edition      := "2024"                                                                                           # | || [O.1] EDITION   ||
+  rust-version := "1.93.1"                                                                                         # | || [O.1] MSRV      ||
+  readme       := "TRACK.adoc"                                                                                     # | || [O.1] README    ||
+  license      := "MIT OR Apache-2.0"                                                                              # | || [O.1] LICENSE   ||
+  autobins     := false                                                                                            # | || [O.1] AUTOBINS  ||
+  autotests    := false                                                                                            # | || [O.1] AUTOTESTS ||
+  exclude      => [ "images/esp/**", "images/roms/**" ]                                                            # | || [O.1] EXCLUDE   ||
+[ [workspace] ]                                                                                                    # | || [O.1] WORKSPACE ||
+  isolated     := true                                                                                             # | || [O.1] ISOLATE   ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# ||                                                                                                                   || [O.2] OPEN      ||
+# || +---[ O.2: Zero-Dependency Firewall (Tier 1 Rust Std/Core Only) | Z=0 FIREWALL ] -------------------------------+ || [O.2] Z=0 BOX   ||
+[ [dependencies] ]                                                                                                 # | || [O.2] ZERO_DEPS ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# ||                                                                                                                   || [O.3] OPEN      ||
+# || +---[ O.3: Discovery, MSRV & Archive Bounds | Z=0 BOUNDS ] -----------------------------------------------------+ || [O.3] Z=0 BOX   ||
+# || | - MSRV 1.93.1 -> verified 1.100.0 | zero heap in bedrock/ | explicit [[test]]/[[bin]] discovery only.         | || [O.3] ENVELOPE  ||
+# || | - Z-Relief Map: Z=+1 hull headers | Z=0 slate rosters | Z=-1 human & architect explanations.                  | || [O.3] Z_RELIEF  ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# ||                                                                                                                   || [O.4] OPEN      ||
+# || +---[ O.4: Feature Switches (std vs bare_metal) | Z=0 SWITCHES ] -----------------------------------------------+ || [O.4] Z=0 BOX   ||
+[ [features] ]                                                                                                     # | || [O.4] FEATURES  ||
+  . default    => [ "std" ]                                                                                        # | || [O.4] DEFAULT   ||
+  . std        => []                                                                                               # | || [O.4] STD_MODE  ||
+  . bare_metal => []                                                                                               # | || [O.4] NO_STD    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||                                                                                                                   || [O.5] OPEN      ||
+# ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] --------------------------------------------+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Chalkboard bill of materials mirrors Cargo.toml so you can inspect                   : || [O.5] HUMAN     ||
+# ||   :   switches and zero-dependency guarantees at a glance without syntax noise.                                 : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Enforces empty [ [dependencies] ] and strict MSRV bounds              : || [O.5] ENGINE    ||
+# ||   :   in strict O.1..O.4 order inside the 140-col frame before Block 3 registers active targets.                : || [O.5] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
+# ||                                                                                                                   || [O.6] OPEN      ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -----------------------+ || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture wx_safe=true | zero_deps=true | zero_heap=true | python=false                               : || [O.6] PROMISE   ||
+# ||   : Crate identity, empty dependency wall, and switches verified cleanly for Block 3 custody.                   : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
+# +====================================================================================================================+===================+
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Active Target Roster & Compiler Lint Switches )
+# ==============================================================================
+
+[ [lib] ]
+  name := "omnicode_track0"
+  path := "bedrock/lib.rs"
+
+[ [[test]] ]
+  . functional_tests => "tests/functional/main.rs"
+  . unit_tests       => "tests/unit/main.rs"
+  . integrated_tests => "tests/integrated/main.rs"
+  . system_tests     => "tests/system/main.rs"
+
+[ [[bin]] ]
+  . track0_playtest  => "verify/tripwires/playtest_abi.rs"   { std }
+
+[ [lints.rust] ]
+  unsafe_op_in_unsafe_fn := "warn"
+  missing_docs           := "warn"
+
+[ [lints.clippy] ]
+  all                    := "warn"
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Verification Bounds & Empty Dev-Dependencies )
+# ==============================================================================
+
+[ [dev-dependencies] ]
+
+[ [package.metadata.audit] ]
+  require_5block         := true
+  ascii_only             := true
+  structural_banner_cols := 80
+  max_line_cols          := 100
+  max_external_deps      := 0
+  rust_msrv              := "1.93.1"
+  rust_verified          := "1.100.0"
+  rustdoc_deny_warnings  := true
+  header_dirs            := [ "include" ]
+  c_compat_standards     := [ "c99", "c11", "c17", "c23" ]
+  cpp_compat_standards   := [ "c++20", "c++23" ]
+  native_data_ext        := ".tablet"
+  test_tiers             := [ "functional", "unit", "integrated", "system" ]
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Compiler Profiles, Baton Consumers & Slate Seal )
+# ==============================================================================
+
+[ [profile.dev] ]
+  opt-level       := 0
+  debug           := true
+  overflow-checks := true
+
+[ [profile.release] ]
+  opt-level       := 3
+  lto             := true
+  codegen-units   := 1
+  panic           := "abort"
+  strip           := "debuginfo"
+
+[ [package.metadata.closing] ]
+  track_id        := "track_0"
+  track_manifest  := "track.toml"
+  primary_doc     := "TRACK.adoc"
+  validator_track := "track_7"
+  t4_state        := "0:AWAIT"
+  baton_consumers => [ "track_1", "track_3", "track_4", "track_5", "track_6" ]
+  status          := "TRACK_0_CARGO_SLATE_SEALED"
+
+# +====================================================================================================================+===================+
+# || BLOCK 5 CLOSING VAULT: WEB DECRYPTING ECHO | UNSEALED BY 1 CORINTHIANS 14:40                 | [Z:+1] CLOSE HULL  || [Z:-1] WEB ECHO ||
+# +====================================================================================================================+===================+
+# ||   + - [ SCRIPTURE:WEB:ECHO | LET ALL THINGS BE DONE DECENTLY AND IN ORDER ] - - - - - - - - - - - - - - - - - - + || [Z:-1] ECHO     ||
+# ||   : @scripture_web_echo 1 Corinthians 14:40 :: "Let all things be done decently and in order."                  : || [B5] CLOSING    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# +====================================================================================================================+===================+

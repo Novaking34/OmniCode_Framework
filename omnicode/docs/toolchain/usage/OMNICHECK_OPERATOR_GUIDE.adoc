@@ -15,12 +15,12 @@ BLOCK 1: METADATA BLOCK
 @updated       2026-11-21
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
-@system        Track 7 Zero-Dependency Structural Validator (`omnicheck`)
+@system        Track 7 Zero-Dependency Structural CLI (`omnicheck` & `omnitool`)
 @role          Plain-English CLI Reference, T4 Verdicts & Error Recovery Cookbook
 @audience      Everyday Builders, Non-Programmers, Track Authors, Small Models
 @invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
                2. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
-               3. Every CLI flag, verdict token, and error message matches main.rs.
+               3. Every CLI flag, verdict token, and fix matches cli.rs & main.rs.
                4. Serves Just Starting and Growing readers with zero gatekeeping.
 ================================================================================
 ////
@@ -80,15 +80,15 @@ export PATH="$HOME/.cargo/bin:$PATH"
 cargo build --release \
   --manifest-path "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml" # <1>
 
-# 2. Ask the inspector to verify itself and print its 60-column status card
-./target/release/omnicheck status                                                                       # <2>
+# 2. Ask the inspector to verify itself and print its 60-column status card (-v shows [TRACE])
+./target/release/omnicheck status -v                                                                    # <2>
 
-# 3. Inspect a whole Track folder (track.toml + Cargo.toml + TRACK.adoc + .h)
-./target/release/omnicheck track "<TRACK 0> : {Silicon, Boot & Hardware Probes}"                        # <3>
+# 3. Inspect a whole Track folder (.toml + .adoc + .tablet + .rs + .c + .omni/.tape + .h)
+./target/release/omnicheck track -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}"                     # <3>
 ----
-<1> Building with `--release` strips debug symbols and produces a compact ~478 KiB binary that checks 100 files in milliseconds. Debug builds (`target/debug/omnicheck`) work identically for local iteration.
-<2> Runs all four internal self-audit checks (`run_self_audit`) and renders the uniform 60-column ASCII status card.
-<3> Audits Track 0's `track.toml`, `Cargo.toml`, `TRACK.adoc`, and any C/C++ headers under `bedrock/` and `boot/common/`.
+<1> Building with `--release` strips debug symbols and produces a compact release binary that checks dozens of files in milliseconds. Debug builds (`target/debug/omnicheck`) work identically for local iteration.
+<2> Runs all four internal self-audit checks (`run_self_audit`), renders the uniform 60-column ASCII status card, and with `-v`/`--verbose` prints every `[TRACE]` line explaining what each auditor checked.
+<3> Audits Track 0's `track.toml`, `Cargo.toml`, `TRACK.adoc`, `data/` pairs, layer `.rs`/`.c` sources, 1:1 `.omni`/`.tape` pairs, and `.h` headers across `C99..C23` + `C++20..C++23`.
 
 ////
 ================================================================================
@@ -140,41 +140,65 @@ Because link:../../../.cargo/config.toml[.cargo/config.toml] defines shared alia
 | Subcommand | What It Inspects | Typical Speed (`release`)
 
 | `omnicheck status`
-| Runs all 4 internal pre-flight checks (self-auditing `Cargo.toml` + `9` `.rs` files) + prints the 60-col card.
-| `~8.3 ms`
+| Runs all 4 internal pre-flight checks (`run_self_audit`, self-auditing crate sources and paired rule contracts) + prints the 60-col card.
+| `< 35 ms`
 
 | `omnicheck self-audit`
-| Same 4-section pre-flight check against embedded fixtures and `omnicheck`'s own modular crate, without the box card.
-| `~5-8 ms`
+| Same 4-section pre-flight check + rule parity verification against `omnicheck`'s modular crate, without the box card.
+| `< 30 ms`
+
+| `omnicheck rules [dir]`
+| Audits and cross-verifies `validator/rules/{structural_rulers,language_policies}.{toml,tablet}` parity against `RuleSet::builtin_rev5()`.
+| `~13.6 ms` (`4` files)
 
 | `omnicheck doc <file.adoc...>`
 | Checks ASCII, 5-Block `////` headers, `[80, 100]` comment-wall limits, balanced `////` and `----`, hidden scaffold headings, local `link:` targets on disk, and `asciidoctor --failure-level=WARN`.
 | `~110-140 ms` per `.adoc` (Ruby `asciidoctor`)
 
 | `omnicheck toml <file.toml...>`
-| Checks ASCII, 5-Block `#` headers, `[80, 100]` limits, balanced `[table]`/`[[array]]` headers, forbidden `[dependencies]`/`[dev-dependencies]`, `python_allowed = false`, and structured Block 4/5 tables.
-| `~5.2 ms` (`4` TOMLs)
+| Checks ASCII, 5-Block `#` headers, `[80, 100]` limits, balanced `[table]`/`[[array]]` headers, `max_external_deps == 0`, `python_allowed = false`, and structured Block 4/5 tables.
+| `~16.3 ms` (`7` TOMLs)
 
-| `omnicheck tablet <file.tablet.>`
-| Checks ASCII, W^X passivity (`no #!`, `wx_safe`), exact `100`-col visual collider, pillars at cols `1`, `77`, `100`, Inner Room symmetry `[3, 75]`, monotonic Block 1..5 spine, and sibling `.toml` pairing.
-| `~7.8 ms` (`4` tablets)
+| `omnicheck tablet <file.tablet...>`
+| Checks ASCII, W^X passivity (`no #!`, `wx_safe`), exact `100`-col visual collider, pillars at cols `1`, `77`, `100`, Inner Room symmetry `[3, 75]`, line-aware monotonic Block 1..5 spine, and sibling `.toml` pairing.
+| `~15.2 ms` (`4` tablets)
+
+| `omnicheck frame <file.frame...>`
+| Checks ASCII, W^X (`no #!`, `wx_safe`), `80`-col `+===+` / `+==[ ]==+` timber beams, continuous left `\|` spine, `<= 100`-col ceiling, monotonic `BLOCK 1..5`, binding ops, and sibling `.toml` pair.
+| `< 10 ms`
+
+| `omnicheck slate <file.slate...>`
+| Checks ASCII, W^X (`no #!`, `wx_safe`), `<= 80`-col `# ===` slate trim, `<= 100`-col ceiling, balanced `[ [section] ]` headers, zero-dep guard on `[ [dependencies] ]`, binding ops, and sibling `.toml` pair.
+| `< 10 ms`
 
 | `omnicheck rust <file.rs...>`
 | Checks ASCII, 5-Block `//` headers, `[80, 100]` code line ceiling, and presence of API docstrings (`//!` or `///`).
-| `~5.2 ms` (`1,232` lines)
+| `~5.2 ms` (`1,232` lines baseline)
+
+| `omnicheck c <file.h\|c...>`
+| Checks ASCII, 5-Block comments, `[80, 100]` limits, `.h` include guards + `__cplusplus` advisories, and freestanding `ALLOC_ZERO_HEAP` rules (`<stdio.h>`/`<stdlib.h>`/`malloc` forbidden in non-test `bedrock/`).
+| `~21.9 ms` (`7` files)
+
+| `omnicheck omni <file.omni\|tape...>`
+| Checks ASCII, W^X (`no #!`), `[80, 100]` limits, spatial delimiters (`[ ]`, `{ }`, `< >`), and non-comment `.tape` `METADATA -> HEAD -> BODY -> AUDIT -> REEL` spine without freezing `tier_1` grammar.
+| `~16.5 ms` (`2` files)
 
 | `omnicheck track <track_dir>`
-| Runs full Track gate: `track.toml`, `Cargo.toml`, `TRACK.adoc`, `data/` 1:1 `.toml`/`.tablet` pairing + audits, plus `gcc` (`c99..c23`) and `g++` (`c++20..c23`) sweeps on any `.h` files under `bedrock/` and `boot/common/`.
-| `~156.9 ms` (`Track 0`, `11` items)
+| Reads `<TRACK N>/track.toml` (`TrackPolicy`) and verifies `1:1` `track.frame` parity when present; sweeps `data_dirs`, `layers` (`.rs`/`.c`/`.omni`/`.tape` pairs), `header_dirs` (`-I <dir>` across C99..C23 + C++20..C++23), `cargo_manifest` (`+ cargo.slate`), and `primary_doc`.
+| `~373 ms` (`Track 7`) / `~1.5 s` (`Track 0` + 6-std C probes)
 
-| `omnicheck --help` / `-h` / `help`
-| Prints usage banner and exits cleanly (`0`). Invalid flags or missing arguments print usage and exit `2`.
-| `< 5 ms`
+| `omnitool` (`--omnicheck` / `-c` / `all` / `status`)
+| Unified Track 7 chain entrypoint wrapping `omnicheck` subcommands (`omnitool --omnicheck status`, `omnitool -c track -v ...`, `omnitool --all`) while preserving global flags.
+| `< 30 ms` (`--all`)
+
+| POSIX Flags (`-v`, `-q`, `-s`, `-r`, `-f`, `--no-tools`, `--`, `-h`, `-V`)
+| `-v`/`--verbose` traces, `-q`/`--quiet` minimal mode, `-s`/`--strict` (warnings fail), `-r`/`--rules <dir>`, `-f`/`--format <text\|compact\|json>`, `--no-tools` skips external `gcc`/`asciidoctor`, `--` ends option parsing; unknown flags exit `2`.
+| *(flags)*
 |===
 
 === Anatomy of `omnicheck status` Output
 
-Running `./target/release/omnicheck status` emits three uniform parts designed for both human eyes and automated parsers:
+Running `./target/release/omnicheck status -v` emits four uniform parts designed for both human eyes and automated parsers:
 
 [source,text]
 ----
@@ -183,17 +207,20 @@ Running `./target/release/omnicheck status` emits three uniform parts designed f
 +------------------------------------------------------------+
 | Module:   omnicode.track7.validator.omnicheck              |
 | Rulers:   7-bit ASCII | 5-Block | [80, 100] cols           |
-| Gates:    adoc | toml | tablet | rust | C99..23/C++20..23  | # <2>
-| Audit:    13 checked / 0 err                               |
+| Gates:    adoc|toml|tablet|rust|c/h|omni/tape [data-rules] | # <2>
+| Audit:    20 checked / 0 err                               |
 | Verdict:  READY (+1:PROCEED)                               |
 +------------------------------------------------------------+
 [INFO] omnicheck passed all 4 ontological pre-flight sections  # <3>
-OMNICHECK [status] checked=13 errors=0 VERDICT: +1:PROCEED     # <4>
+[TRACE] [rules] .../validator/rules: loaded ... parity=exact   # <4>
+...
+OMNICHECK [status] checked=20 errors=0 VERDICT: +1:PROCEED     # <5>
 ----
 <1> Fixed 60-column inner-width status card matching Cornerstone (`log_execute_dump_card`) and FaithNet (`ExecuteSerialDumpCard`) diagnostics so Cockpit HUDs and serial TTYs display identically.
-<2> Summarizes the active structural rulers and polyglot compiler gates built into the binary.
+<2> Summarizes the active structural rulers and polyglot format/compiler gates built into the binary.
 <3> Diagnostic note prefixes: `[INFO]` (status note), `[WARN]` (advisory notice that does not fail the run, e.g., missing optional `asciidoctor`), and `[ERR ]` (blocking defect with `<file>:<line>` location).
-<4> Deterministic final machine-readable footer reporting item count checked, blocking error count, and canonical `T4` verdict token.
+<4> With `-v`/`--verbose`, `[TRACE]` lines record exact file paths, measured line counts, and active checks per audited unit.
+<5> Deterministic final machine-readable footer reporting item count checked, blocking error count, and canonical `T4` verdict token.
 
 == Understanding `T4` Verdicts and Exit Codes
 
@@ -312,6 +339,18 @@ Every `[ERR ]` or `[WARN]` line emitted by `omnicheck` points straight to the in
 | `gcc/g++ -std=... polyglot check failed`
 | A Track `.h` header uses non-portable C++ keywords, GNU extensions, or constructs rejected by `C99..C23` or `C++20..23`.
 | Add `extern "C"` guards, standard fixed-width headers, and portable syntax so all 6 standards pass under `-Wall -Wextra -Wpedantic -Werror`.
+
+| `Header missing include guard` or `Bedrock C forbids hosted header` / `ALLOC_ZERO_HEAP`
+| A `.h` lacks `#ifndef`/`#define` (or `#pragma once`) or non-test `bedrock/` C code includes `<stdio.h>`/`<stdlib.h>`/`malloc`.
+| Wrap headers in `#ifndef ... #define ... #endif` + `#ifdef __cplusplus` and keep `bedrock/` strictly freestanding and caller-buffer-only.
+
+| `W^X violation: OmniCode .omni/.tape` or `Tape missing mandatory top-level` or `missing companion`
+| A `.omni`/`.tape` begins with `#!`, omits one of `METADATA`/`HEAD`/`BODY`/`AUDIT`/`REEL`, or lacks its 1:1 `.omni`/`.tape` partner.
+| Keep OmniCode files passive (no `#!`), order all five `.tape` spine sections cleanly, and maintain 1:1 `.omni`/`.tape` pairs.
+
+| `Rule parity mismatch:` or unknown `--rules` directory error
+| A `.toml` rule file in `validator/rules/` diverges from its `.tablet` twin, or `--rules <dir>` cannot load both pairs cleanly.
+| Run `omnicheck rules -v` and align `structural_rulers.{toml,tablet}` and `language_policies.{toml,tablet}` to exact 1:1 parity.
 |===
 
 === Troubleshooting Questions and Answers
@@ -331,8 +370,8 @@ What if `asciidoctor` is missing on a minimal rescue machine?::
 Instead of guessing whether a documentation or manifest edit is clean:
 
 1. Run `./target/release/omnicheck doc <edited_file.adoc>` right after editing any AsciiDoc file.
-2. Run `./target/release/omnicheck toml <edited_file.toml>` and `./target/release/omnicheck tablet <edited_file.tablet>` after editing data files.
-3. Run `./target/release/omnicheck status && ./target/release/omnicheck track "<TRACK 0> : {Silicon, Boot & Hardware Probes}"` before proposing any handoff or commit.
+2. Run `./target/release/omnicheck toml <edited_file.toml>` and `./target/release/omnicheck tablet <edited_file.tablet>` after editing data files (plus `./target/release/omnicheck rules -v` after editing rule pairs).
+3. Run `./target/release/omnicheck status -v` and `./target/release/omnicheck track -v` on `"<TRACK 0> : {Silicon, Boot & Hardware Probes}"` and `"<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"` before proposing any handoff or commit.
 ****
 
 ////
@@ -352,16 +391,25 @@ cd /home/professorseanex/OmniCode/omnicode
 export PATH="$HOME/.cargo/bin:$PATH"
 
 OMNICHECK=./target/release/omnicheck
+OMNITOOL=./target/release/omnitool
 T0="<TRACK 0> : {Silicon, Boot & Hardware Probes}"
-T7="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck"
+T7_ROOT="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
+T7="$T7_ROOT/validator/omnicheck"
 
-"$OMNICHECK" status
-"$OMNICHECK" rust "$T7"/src/*.rs "$T7"/src/auditors/*.rs
-"$OMNICHECK" toml ".cargo/config.toml" "$T7/Cargo.toml" "$T0/track.toml" "$T0/Cargo.toml" "$T0"/data/*/*.toml
-"$OMNICHECK" tablet "$T0"/data/*/*.tablet
+"$OMNICHECK" status -v
+"$OMNICHECK" rules -v
+"$OMNITOOL" --all
+"$OMNICHECK" rust "$T7"/src/*.rs "$T7"/src/bin/*.rs "$T7"/src/auditors/*.rs
+"$OMNICHECK" c "$T0"/include/bedrock/*.h "$T0"/include/bedrock/*/*.h "$T0"/tests/unit/bedrock/*.c
+"$OMNICHECK" omni "$T0"/bedrock/tablet_reader.omni "$T0"/bedrock/tablet_reader.tape
+"$OMNICHECK" toml ".cargo/config.toml" "$T7_ROOT/track.toml" "$T7/Cargo.toml" "$T7_ROOT"/validator/rules/*.toml "$T0/track.toml" "$T0/Cargo.toml" "$T0"/data/*/*.toml
+"$OMNICHECK" tablet "$T7_ROOT"/validator/rules/*.tablet "$T0"/data/*/*.tablet
+"$OMNICHECK" frame "$T0/track.frame" "$T7_ROOT/track.frame"
+"$OMNICHECK" slate ".cargo/config.slate" "$T0/cargo.slate" "$T7/cargo.slate"
 "$OMNICHECK" doc \
   "README.adoc" \
   "docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc" \
+  "docs/architecture/TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc" \
   "docs/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc" \
   "docs/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc" \
   "docs/toolchain/development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc" \
@@ -370,8 +418,11 @@ T7="<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck"
   "docs/language/formatting/FORMATTING_OVERVIEW_AND_STABILITY.adoc" \
   "docs/language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc" \
   "docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc" \
-  "$T0/TRACK.adoc"
-"$OMNICHECK" track "$T0"
+  "docs/language/formatting/FRAME_AND_SLATE_CONFIG_NOTES.adoc" \
+  "$T0/TRACK.adoc" \
+  "$T7_ROOT/TRACK.adoc"
+"$OMNICHECK" track -v "$T7_ROOT"
+"$OMNICHECK" track -v "$T0"
 ----
 
 ////

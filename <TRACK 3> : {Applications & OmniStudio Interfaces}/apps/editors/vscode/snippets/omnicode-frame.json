@@ -1,0 +1,59 @@
+{
+  "OmniCode Architectural Track Frame (80-Col 5-Block)": {
+    "prefix": ["frame-track", "frame"],
+    "description": "Insert an 80-column pure-ASCII 5-Block architectural .frame envelope",
+    "body": [
+      "+==============================================================================+",
+      "| BLOCK 1: METADATA | Track ${1:N} Architectural Frame ( track.frame )              |",
+      "+==[ metadata ]================================================================+",
+      "|   @project       := \"OmniCode Framework / MillenniumOS (Big House Ecosystem)\"",
+      "|   @file          := \"<TRACK ${1:N}> : {${2:Track Title}}/track.frame\"",
+      "|   @id            := \"omnicode.track${1:N}.contract\"",
+      "|   @archetype     := \"config_frame | wx_safe | tier_2_quarantine\"",
+      "|   @version       := \"0.1.3-dev\"",
+      "|   @interface_rev := \"Rev 5\"",
+      "|   @seams         := \"pairs: track.toml | slate: cargo.slate | doc: TRACK.adoc\"",
+      "+==[ track ]===================================================================+",
+      "|   id             := \"track_${1:N}\"",
+      "|   primary_doc    := \"TRACK.adoc\"",
+      "|   cargo_manifest := \"Cargo.toml\"",
+      "|   python_allowed := false                     < INVARIANT: zero Python >",
+      "+==[ toolchains ]==============================================================+",
+      "|   rust_edition         := \"2024\"",
+      "|   c_standards          := [ \"c99\", \"c11\", \"c17\", \"c23\" ]",
+      "|   cpp_compat_standards := [ \"c++20\", \"c++23\" ]",
+      "|   header_dirs          := [ \"${3:include}\" ]",
+      "+==============================================================================+",
+      "| BLOCK 2: OPENING | Boundaries & Filesystem Contract                          |",
+      "+==[ filesystem ]==============================================================+",
+      "|   data_dirs := [ \"data\" ]",
+      "|   frame_ext := \".frame\"",
+      "|   slate_ext := \".slate\"",
+      "+==============================================================================+",
+      "| BLOCK 3: BODY | Downward Layer DAG & Seams                                   |",
+      "+==[ layers ]==================================================================+",
+      "|   [0] data <-- [] ( path: \"data\" )",
+      "+==============================================================================+",
+      "| BLOCK 4: AUDIT | Invariants & Gate Bounds                                    |",
+      "+==[ audit.invariants ]========================================================+",
+      "|   require_5block         := true",
+      "|   ascii_only             := true",
+      "|   structural_banner_cols := 80",
+      "|   max_line_cols          := 100",
+      "|   max_external_rust_deps := 0",
+      "+==============================================================================+",
+      "| BLOCK 5: CLOSING | Lifecycle State & Seal                                    |",
+      "+==[ closing.seal ]============================================================+",
+      "|   t4_state := \"0:AWAIT\"",
+      "|   status   := \"TRACK_${1:N}_CONTRACT_FRAME_SEALED\"",
+      "+==============================================================================+"
+    ]
+  },
+  "OmniCode Frame Section Beam (80-Col)": {
+    "prefix": "frame-section",
+    "description": "Insert an 80-column +==[ section ]===+ interior timber beam",
+    "body": [
+      "+==[ ${1:section} ]=================================================================+"
+    ]
+  }
+}

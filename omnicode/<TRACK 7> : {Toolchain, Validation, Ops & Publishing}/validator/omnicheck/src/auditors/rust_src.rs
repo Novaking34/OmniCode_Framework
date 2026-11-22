@@ -53,7 +53,8 @@
 
 use std::path::Path;
 
-use crate::core::{CheckReport, Severity, T4Verdict, audit_common_hygiene};
+use crate::core::{CheckReport, Severity, T4Verdict, audit_common_hygiene_with_rules};
+use crate::rules::RuleSet;
 
 // =============================================================================
 // BLOCK 3: BODY BLOCK
@@ -64,29 +65,71 @@ use crate::core::{CheckReport, Severity, T4Verdict, audit_common_hygiene};
 // Sub-Assembly 3.1: Rust Framing, Line Ruler & Docstring Presence Pass
 // -----------------------------------------------------------------------------
 
-/// Audits Rust source files for 5-Block framing, ASCII, `[80, 100]` rulers, and docs.
+/// Audits Rust source files using a data-driven [`RuleSet`].
 ///
 /// ### For Everyday Builders & Non-Programmers
 /// Ensures `.rs` modules keep clean Block 1..5 section dividers, fit cleanly
-/// on 100-column screens, and carry docstrings so builders understand every seam.
+/// on configured screen columns, and carry docstrings so builders understand every seam.
 ///
 /// ### For Systems Programmers & Future API Consumers
-/// Increments `report.items_checked`, invokes [`audit_common_hygiene`] with strict
-/// 100-column enforcement, and emits [`Severity::Warn`] when neither `//!` nor `///`
-/// documentation comments appear anywhere in the module.
-pub fn audit_rust_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
+/// Increments `report.items_checked`, invokes [`audit_common_hygiene_with_rules`]
+/// with strict column enforcement, and emits [`Severity::Warn`] when none of
+/// `rules.rust_doc_prefixes` appear in the module.
+pub fn audit_rust_content_with_rules(
+    path: &Path,
+    raw: &[u8],
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
     report.items_checked += 1;
-    let Some(text) = audit_common_hygiene(path, raw, true, report) else {
+    let Some(text) = audit_common_hygiene_with_rules(path, raw, true, rules, report) else {
         return;
     };
 
-    if !text.lines().any(|l| l.starts_with("//!") || l.starts_with("///")) {
+    let has_docs = text.lines().any(|l| {
+        rules
+            .rust_doc_prefixes
+            .iter()
+            .any(|pfx| l.starts_with(pfx.as_str()))
+    });
+    if !has_docs {
         report.push_warn(
             path,
             None,
             "Rust source contains no doc comments (`//!` or `///`)",
         );
     }
+
+    crate::auditors::metadata::audit_metadata_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Rust,
+        rules,
+        report,
+    );
+    crate::auditors::opening::audit_opening_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Rust,
+        rules,
+        report,
+    );
+
+    report.push_trace(
+        "rust",
+        path,
+        format!(
+            "{} lines; 5-Block, <={} cols, docs={has_docs}",
+            text.lines().count(),
+            rules.max_line_cols
+        ),
+    );
+}
+
+/// Audits Rust source files using compiled Rev 5 defaults.
+pub fn audit_rust_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
+    let defaults = RuleSet::builtin_rev5();
+    audit_rust_content_with_rules(path, raw, &defaults, report);
 }
 
 // =============================================================================

@@ -1,0 +1,103 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Track 7 Per-Language Validation Policies Data Contract )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          validator/rules/language_policies.toml
+# @id            omnicode.track7.validator.rules.language_policies
+# @layer         Track 7 Layer 0 - Data-Driven Validation Rules
+# @archetype     data_contract | language_policies
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-21
+# @updated       2026-11-21
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)
+# @role          Authoritative C/C++, Rust, and .omni/.tape Auditor Policies
+# @maturity      Rev 5 5-Block Hardened | 1:1 Paired With language_policies.tablet
+# @chassis       plain-ascii | W^X pure data | zero-deps TOML contract
+# @seams         pairs: language_policies.tablet | out: omnicheck::rules
+# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col).
+#                2. 100% pure 7-bit printable ASCII; <=100-col lines.
+#                3. Keeps tier_1 OmniCode expressions un-frozen while checking
+#                   the 5-Block .tape spine and W^X safety.
+# ==============================================================================
+
+# Passivity and pairing identity verifying W^X safety before rule ingestion.
+[schema]
+id = "omnicode.track7.validator.rules.language_policies"
+name = "language_policies"
+version = "0.1.3-dev"
+coordinate = "13% of Cycle 0 toward 1.0.0"
+interface_rev = "Rev 5"
+passivity = "wx_safe"
+tablet_pair = "language_policies.tablet"
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Policy Rationale & Cross-Language Coverage Scope )
+# ==============================================================================
+
+[scope]
+targets = ["c", "cpp", "rust", "omni", "tape", "frame", "slate"]
+keep_tier1_unfrozen = true
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( C/C++ Freestanding & Polyglot, .omni/.tape Spine & Rust Hygiene )
+# ==============================================================================
+
+[c_policy]
+c_standards = ["c99", "c11", "c17", "c23"]
+cpp_standards = ["c++20", "c++23"]
+zero_heap_layers = ["bedrock"]
+test_exempt_dirs = ["tests"]
+forbidden_includes = ["<stdio.h>", "<stdlib.h>", "<string.h>"]
+forbidden_allocs = ["malloc", "calloc", "realloc", "free"]
+doc_markers = ["/**", "///", "@role", "PURPOSE & ARCHITECTURAL ROLE:"]
+
+[omni_policy]
+tape_spine = ["METADATA", "HEAD", "BODY", "AUDIT", "REEL"]
+flow_operators = ["-->", "<--", ":=", "<=>", "v--"]
+forbid_shebang = true
+
+[rust_policy]
+doc_prefixes = ["//!", "///"]
+max_external_deps = 0
+
+[config_policy]
+frame_beam_cols = 80
+slate_trim_cols = 80
+config_binding_ops = [":=", "=>"]
+
+[data_contract_policy]
+schema_keys = ["id", "name", "version", "interface_rev", "passivity", "tablet_pair"]
+require_data_audit_closing = true
+enforce_room_block_alignment = true
+enforce_pair_identity_parity = true
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Machine-Readable Parity Bounds & Policy Matrix Counts )
+# ==============================================================================
+
+[audit.parity]
+c_std_count = 4
+cpp_std_count = 2
+tape_spine_count = 5
+flow_op_count = 5
+config_op_count = 2
+schema_key_count = 6
+require_tablet_pair = true
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Lifecycle Handoff & Data Contract Seal )
+# ==============================================================================
+
+[closing.seal]
+consumer = "track_7:validator/omnicheck"
+t4_state = "+1:PROCEED"
+status = "TRACK7_LANGUAGE_POLICIES_SEALED"

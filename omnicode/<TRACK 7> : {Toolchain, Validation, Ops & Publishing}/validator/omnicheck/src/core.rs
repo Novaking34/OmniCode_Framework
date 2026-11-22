@@ -57,6 +57,8 @@
 
 use std::path::{Path, PathBuf};
 
+use crate::rules::RuleSet;
+
 /// Canonical width of structural `====` comment banners (`[STANDARD BEDROCK]`).
 ///
 /// Kept at 80 columns so block dividers align cleanly in classic split panes,
@@ -158,18 +160,85 @@ pub struct CheckIssue {
     pub message: String,
 }
 
+/// Three-tier Sovereign Metadata Standard classification verdict.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MetadataTier {
+    /// Full `140`-col Sovereign Vellum Vault (`M.1..M.8`, `Z=+1/0/-1`, seal + echo).
+    Standard,
+    /// Clean Rev 5 file passing baseline gates with itemized upgrade debt.
+    AlignedOutdated,
+    /// Broken metadata syntax, tampered seal, or missing mandatory core structure.
+    Misaligned,
+}
+
+impl MetadataTier {
+    /// Returns the canonical token string (`+1:STANDARD`, `0:PASSED_OUTDATED`, `-1:ROLLBACK`).
+    pub const fn as_token(self) -> &'static str {
+        match self {
+            Self::Standard => "+1:STANDARD",
+            Self::AlignedOutdated => "0:PASSED_OUTDATED",
+            Self::Misaligned => "-1:ROLLBACK",
+        }
+    }
+}
+
+/// Three-tier Opening Block (Block 2 Fractal Intake) conformance classification.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum OpeningTier {
+    /// Full `140`-col Opening Vestibule, `O.1..O.6`, zero orphan preamble, honest posture.
+    Standard,
+    /// Clean Rev 5 Block 2 passing baseline gates with itemized upgrade debt.
+    AlignedOutdated,
+    /// Missing `BLOCK 2:`, broken Vestibule hull, or dishonest posture claim.
+    Misaligned,
+}
+
+impl OpeningTier {
+    /// Returns the canonical token string (`+1:STANDARD`, `0:PASSED_OUTDATED`, `-1:ROLLBACK`).
+    pub const fn as_token(self) -> &'static str {
+        match self {
+            Self::Standard => "+1:STANDARD",
+            Self::AlignedOutdated => "0:PASSED_OUTDATED",
+            Self::Misaligned => "-1:ROLLBACK",
+        }
+    }
+}
+
 /// Aggregated validation outcome collected across one or more audited targets.
 #[derive(Debug, Default)]
 pub struct CheckReport {
     /// Count of files, Track directories, or fixture suites inspected.
     pub items_checked: usize,
+    /// Count of audited files achieving full `+1:STANDARD` Sovereign Vellum metadata.
+    pub metadata_standard: usize,
+    /// Count of audited files passing as `0:PASSED_OUTDATED` needing Sovereign upgrade.
+    pub metadata_outdated: usize,
+    /// Count of audited files failing (`-1:ROLLBACK`) Metadata Standard checks.
+    pub metadata_misaligned: usize,
+    /// Count of audited files achieving full `+1:STANDARD` Opening Block intake.
+    pub opening_standard: usize,
+    /// Count of audited files passing as `0:PASSED_OUTDATED` for Opening Block upgrades.
+    pub opening_outdated: usize,
+    /// Count of audited files failing (`-1:ROLLBACK`) Opening Block checks.
+    pub opening_misaligned: usize,
     /// Informational notes emitted during execution (e.g., pending C headers).
     pub notes: Vec<String>,
+    /// Ordered provenance traces recording what each auditor read and verified.
+    pub traces: Vec<String>,
     /// Ordered list of warnings and errors discovered across checked items.
     pub issues: Vec<CheckIssue>,
 }
 
 impl CheckReport {
+    /// Records an observable read-provenance trace surfaced under `-v`/`--verbose`.
+    pub fn push_trace(&mut self, tag: &str, file: &Path, detail: impl Into<String>) {
+        self.traces.push(format!(
+            "[TRACE] [{tag}] {}: {}",
+            file.display(),
+            detail.into()
+        ));
+    }
+
     /// Records a blocking [`Severity::Error`] tied to `file` and optional `line`.
     pub fn push_error(&mut self, file: &Path, line: Option<usize>, msg: impl Into<String>) {
         self.issues.push(CheckIssue {
@@ -195,6 +264,11 @@ impl CheckReport {
         self.issues.iter().filter(|i| i.severity == Severity::Error).count()
     }
 
+    /// Returns the total count of non-blocking advisory warnings recorded in this report.
+    pub fn warning_count(&self) -> usize {
+        self.issues.iter().filter(|i| i.severity == Severity::Warn).count()
+    }
+
     /// Computes the overall [`T4Verdict`] (`Proceed` only when zero errors exist).
     pub fn verdict(&self) -> T4Verdict {
         if self.error_count() == 0 {
@@ -203,6 +277,38 @@ impl CheckReport {
             T4Verdict::Rollback
         }
     }
+
+    /// Increments the report counter corresponding to `tier`.
+    pub fn record_metadata_tier(&mut self, tier: MetadataTier) {
+        match tier {
+            MetadataTier::Standard => self.metadata_standard += 1,
+            MetadataTier::AlignedOutdated => self.metadata_outdated += 1,
+            MetadataTier::Misaligned => self.metadata_misaligned += 1,
+        }
+    }
+
+    /// Increments the Opening Block conformance counter corresponding to `tier`.
+    pub fn record_opening_tier(&mut self, tier: OpeningTier) {
+        match tier {
+            OpeningTier::Standard => self.opening_standard += 1,
+            OpeningTier::AlignedOutdated => self.opening_outdated += 1,
+            OpeningTier::Misaligned => self.opening_misaligned += 1,
+        }
+    }
+}
+
+/// Shared schema identity and lifecycle seal metadata extracted from paired
+/// `.toml` (`[schema]`) and `.tablet` (`ROOM 1.1` / `ROOM 5.1`) data files.
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
+pub struct DataPairIdentity {
+    /// Canonical dot-separated schema identifier (`omnicode.trackN.data...`).
+    pub id: String,
+    /// Machine-readable schema name (`signed_tribble_register_bank`, etc.).
+    pub name: String,
+    /// Declared companion twin filename (`<stem>.tablet` or `<stem>.toml`).
+    pub pair_ref: String,
+    /// Closing lifecycle verdict token (`+1:PROCEED`, `0:AWAIT`, etc.) when present.
+    pub t4_state: String,
 }
 
 // -----------------------------------------------------------------------------
@@ -250,11 +356,11 @@ pub fn url_decode_ascii(raw: &str) -> String {
     out
 }
 
-/// Identifies leaked explicit scaffold headings (`== Block N`, `=== PLAY`, etc.).
+/// Identifies leaked explicit scaffold headings using custom scaffold words.
 ///
 /// Inspects strictly the *leading* word of a visible heading so domain terms
 /// mid-title (such as `PROJECT` in syntax tables) never false-positive.
-pub fn is_scaffold_heading(trimmed_heading_text: &str) -> bool {
+pub fn is_scaffold_heading_with(trimmed_heading_text: &str, heads: &[String]) -> bool {
     let words: Vec<&str> = trimmed_heading_text.split_whitespace().collect();
     let Some(&first) = words.first() else {
         return false;
@@ -264,19 +370,30 @@ pub fn is_scaffold_heading(trimmed_heading_text: &str) -> bool {
     {
         return second.trim_end_matches(':').chars().all(|c| c.is_ascii_digit());
     }
-    matches!(first, "PLAY" | "PROJECT" | "RECORD" | "COMMIT")
+    heads.iter().any(|h| h == first)
 }
 
-/// Returns `Some(len)` if a comment `====` structural banner exceeds [`BANNER_COLS`].
-pub fn banner_line_over_limit(line: &str) -> Option<usize> {
+/// Identifies leaked explicit scaffold headings (`== Block N`, `=== PLAY`, etc.).
+pub fn is_scaffold_heading(trimmed_heading_text: &str) -> bool {
+    let defaults = RuleSet::builtin_rev5();
+    is_scaffold_heading_with(trimmed_heading_text, &defaults.scaffold_heads)
+}
+
+/// Returns `Some(len)` if a comment `====` structural banner exceeds `banner_cols`.
+pub fn banner_line_over_limit_with(line: &str, banner_cols: usize) -> Option<usize> {
     let stripped = line
         .trim_start_matches("//")
         .trim_start_matches('#')
         .trim();
-    if stripped.len() >= 16 && stripped.bytes().all(|b| b == b'=') && line.len() > BANNER_COLS {
+    if stripped.len() >= 16 && stripped.bytes().all(|b| b == b'=') && line.len() > banner_cols {
         return Some(line.len());
     }
     None
+}
+
+/// Returns `Some(len)` if a comment `====` structural banner exceeds [`BANNER_COLS`].
+pub fn banner_line_over_limit(line: &str) -> Option<usize> {
+    banner_line_over_limit_with(line, BANNER_COLS)
 }
 
 // =============================================================================
@@ -288,31 +405,177 @@ pub fn banner_line_over_limit(line: &str) -> Option<usize> {
 // Sub-Assembly 3.1: Universal Cross-Format Hygiene Pass
 // -----------------------------------------------------------------------------
 
-/// Enforces cross-language hygiene common to `.adoc`, `.toml`, `.rs`, and `.tablet`.
+/// Returns `true` when `line` opens a structural banner beginning with `marker`.
 ///
-/// Verifies 7-bit printable ASCII, monotonic 5-Block envelope markers,
-/// 80-column `====` structural dividers, and optional 100-column line limits.
+/// Strips leading comment/vault markers (`//`, `/*`, `*`, `#`, `|`) and space
+/// so quoted strings mid-line never pose as out-of-order block transitions.
+pub fn is_block_banner_line(line: &str, marker: &str) -> bool {
+    let mut s = line.trim();
+    loop {
+        let next = s
+            .trim_start_matches("//")
+            .trim_start_matches("/*")
+            .trim_start_matches('*')
+            .trim_start_matches('#')
+            .trim_start_matches('|')
+            .trim_start();
+        if next.len() == s.len() {
+            break;
+        }
+        s = next;
+    }
+    s.starts_with(marker)
+}
+
+/// Strips optional language comment leaders (`//`, `#`, `/*`, `*`) cleanly to expose
+/// raw Sovereign Vellum Vault border geometry (`+===...`, `||...`, `| ...`).
+pub fn strip_vault_comment_prefix(line: &str) -> &str {
+    let mut s = line.trim_start();
+    for pfx in ["//", "#", "/*"] {
+        if let Some(rest) = s.strip_prefix(pfx) {
+            s = rest.trim_start();
+            break;
+        }
+    }
+    s
+}
+
+/// Returns `true` when `line` is a bordered Sovereign Vellum Vault line fitting within
+/// `vault_cols` (`140` by default) via valid outer hull/frame delimiters (`+`, `|`).
+pub fn is_sovereign_vault_line(line: &str, vault_cols: usize) -> bool {
+    if line.len() > vault_cols {
+        return false;
+    }
+    let body = strip_vault_comment_prefix(line);
+    (body.starts_with("+===") && body.ends_with('+'))
+        || (body.starts_with("+==[") && body.ends_with('+'))
+        || (body.starts_with("+---") && body.ends_with('+'))
+        || (body.starts_with("||") && body.ends_with("||"))
+        || (body.starts_with('|') && body.ends_with('|'))
+}
+
+/// Returns `true` when `line` is an active Block 2 code/config line enclosed inside a
+/// full `140`-col Terminal-Image Opening Card (`<= max_cols` payload closed on the
+/// right by `# | || <gutter> ||`, `// | || <gutter> ||`, or `.frame` `| || <gutter> ||`).
+pub fn is_sovereign_framed_code_line(line: &str, max_cols: usize, vault_cols: usize) -> bool {
+    if line.len() != vault_cols || vault_cols < 121 {
+        return false;
+    }
+    if &line.as_bytes()[119..121] != b"||" || !line.ends_with("||") {
+        return false;
+    }
+    let inner = line[..119].trim_end();
+    if let Some(code) = inner
+        .strip_suffix("# |")
+        .or_else(|| inner.strip_suffix("// |"))
+    {
+        return code.trim_end().len() <= max_cols;
+    }
+    if line.starts_with('|')
+        && !line.starts_with("||")
+        && let Some(code) = inner.strip_suffix('|')
+    {
+        return code.trim_end().len() <= max_cols;
+    }
+    false
+}
+
+/// Returns `true` if `text` opens or closes a wide (`> max_cols`) Sovereign Vault hull.
+fn has_sovereign_vault_hull(text: &str, max_cols: usize, vault_cols: usize) -> bool {
+    text.lines().any(|l| {
+        let b = strip_vault_comment_prefix(l);
+        l.len() <= vault_cols
+            && l.len() > max_cols
+            && b.starts_with("+===")
+            && b.ends_with('+')
+            && b.len() > max_cols
+    })
+}
+
+/// Locates optional `1..`-based `[start, end]` span of a wide Opening Vestibule /
+/// full Block 2 Terminal-Image Card framing `BLOCK 2:` up to its final closing hull
+/// strictly before `block3_line`.
+pub fn find_opening_vestibule_span(
+    text: &str,
+    block2_line: usize,
+    block3_line: usize,
+    max_cols: usize,
+    vault_cols: usize,
+) -> Option<(usize, usize)> {
+    if block2_line == usize::MAX || block2_line >= block3_line {
+        return None;
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    let is_wide_cap = |line: &str| -> bool {
+        let b = strip_vault_comment_prefix(line);
+        line.len() <= vault_cols
+            && line.len() > max_cols
+            && b.starts_with("+===")
+            && b.ends_with('+')
+            && b.len() > max_cols
+    };
+    let search_lo = block2_line.saturating_sub(2);
+    let search_hi = (block2_line + 1).min(lines.len()).min(block3_line.saturating_sub(1));
+    let mut open_idx = None;
+    for (idx, line) in lines
+        .iter()
+        .enumerate()
+        .take(search_hi)
+        .skip(search_lo)
+    {
+        if is_wide_cap(line) {
+            let prev_is_hull = idx > 0
+                && strip_vault_comment_prefix(lines[idx - 1]).starts_with("||");
+            let shared_frame_joint = idx + 1 == block2_line.saturating_sub(1)
+                && idx + 1 < lines.len()
+                && strip_vault_comment_prefix(lines[idx + 1]).starts_with("||");
+            if !prev_is_hull || shared_frame_joint {
+                open_idx = Some(idx);
+                break;
+            }
+        }
+    }
+    let open_idx = open_idx?;
+    let max_scan = lines.len().min(block3_line.saturating_sub(1));
+    let mut close_idx = open_idx;
+    for (idx, line) in lines.iter().enumerate().take(max_scan).skip(open_idx + 1) {
+        let b = strip_vault_comment_prefix(line);
+        if is_wide_cap(line) {
+            close_idx = idx;
+            continue;
+        }
+        let framed_row = (line.contains("# | ||")
+            || line.contains("// | ||")
+            || line.contains("| ||"))
+            && line.ends_with("||");
+        let keeps_span = (b.starts_with("+==[") && line.len() <= vault_cols && b.ends_with('+'))
+            || b.starts_with("||")
+            || b.starts_with('|')
+            || b.starts_with('+')
+            || b.starts_with(':')
+            || framed_row;
+        if !keeps_span {
+            break;
+        }
+    }
+    (close_idx > open_idx).then_some((open_idx + 1, close_idx + 1))
+}
+
+/// Enforces cross-language hygiene parameterized by a loaded [`RuleSet`].
 ///
-/// # Arguments
-/// * `path` - File path or synthetic test identifier attached to diagnostics.
-/// * `raw` - Raw file byte slice to audit in memory.
-/// * `enforce_line_limit` - When `true`, flags lines exceeding [`MAX_LINE_COLS`].
-/// * `report` - Mutable [`CheckReport`] collecting discovered errors/warnings.
-///
-/// # Returns
-/// * `Some(String)` containing validated UTF-8 ASCII text when decoding succeeds.
-/// * `None` if non-ASCII bytes or invalid UTF-8 halt structural scanning.
-///
-/// # Invariants
-/// - Never panics on empty, malformed, or binary payloads.
-/// - Every recorded [`CheckIssue`] carries `path` and explicit 1-based lines when applicable.
-pub fn audit_common_hygiene(
+/// Verifies optional 7-bit printable ASCII, monotonic 5-Block markers, custom
+/// structural divider ceilings (`rules.banner_cols`), and optional source line
+/// limits (`rules.max_line_cols`).
+pub fn audit_common_hygiene_with_rules(
     path: &Path,
     raw: &[u8],
     enforce_line_limit: bool,
+    rules: &RuleSet,
     report: &mut CheckReport,
 ) -> Option<String> {
-    if let Some((line_no, byte_val)) = find_non_ascii(raw) {
+    if rules.ascii_only
+        && let Some((line_no, byte_val)) = find_non_ascii(raw)
+    {
         report.push_error(
             path,
             Some(line_no),
@@ -329,45 +592,116 @@ pub fn audit_common_hygiene(
         }
     };
 
-    let mut prev_pos = 0usize;
-    for marker in REQUIRED_BLOCKS {
-        match text.find(marker) {
-            Some(pos) => {
-                if pos < prev_pos {
-                    report.push_error(
-                        path,
-                        None,
-                        format!("Out-of-order structural banner '{marker}'"),
-                    );
+    if rules.require_5block {
+        let mut prev_line = 0usize;
+        for marker in &rules.required_blocks {
+            let found = text
+                .lines()
+                .enumerate()
+                .find(|(_, line)| is_block_banner_line(line, marker));
+            match found {
+                Some((idx, _)) => {
+                    let line_no = idx + 1;
+                    if line_no < prev_line {
+                        report.push_error(
+                            path,
+                            Some(line_no),
+                            format!("Out-of-order structural banner '{marker}'"),
+                        );
+                    }
+                    prev_line = line_no;
                 }
-                prev_pos = pos;
+                None => report.push_error(
+                    path,
+                    None,
+                    format!("Missing mandatory 5-Block banner '{marker}'"),
+                ),
             }
-            None => report.push_error(
-                path,
-                None,
-                format!("Missing mandatory 5-Block banner '{marker}'"),
-            ),
         }
     }
 
+    let has_vault_hull = has_sovereign_vault_hull(text, rules.max_line_cols, rules.vault_cols);
+    let block2_line = text
+        .lines()
+        .enumerate()
+        .find(|(_, l)| is_block_banner_line(l, "BLOCK 2:"))
+        .map(|(i, _)| i + 1)
+        .unwrap_or(usize::MAX);
+    let block5_line = text
+        .lines()
+        .enumerate()
+        .find(|(_, l)| is_block_banner_line(l, "BLOCK 5:"))
+        .map(|(i, _)| i + 1)
+        .unwrap_or(usize::MAX);
+    let block3_line = text
+        .lines()
+        .enumerate()
+        .find(|(_, l)| is_block_banner_line(l, "BLOCK 3:"))
+        .map(|(i, _)| i + 1)
+        .unwrap_or(block5_line);
+    let opening_vestibule_span = find_opening_vestibule_span(
+        text,
+        block2_line,
+        block3_line,
+        rules.max_line_cols,
+        rules.vault_cols,
+    );
+
     for (idx, line) in text.lines().enumerate() {
         let line_no = idx + 1;
-        if let Some(len) = banner_line_over_limit(line) {
+        let in_opening_vestibule = opening_vestibule_span
+            .is_some_and(|(s, e)| line_no >= s && line_no <= e);
+        let in_vault_zone = line_no < block2_line || in_opening_vestibule || line_no >= block5_line;
+        if let Some(len) = banner_line_over_limit_with(line, rules.banner_cols) {
             report.push_error(
                 path,
                 Some(line_no),
-                format!("Structural divider banner {len} cols exceeds {BANNER_COLS} cols"),
+                format!(
+                    "Structural divider banner {len} cols exceeds {} cols",
+                    rules.banner_cols
+                ),
             );
-        } else if enforce_line_limit && line.len() > MAX_LINE_COLS {
+        } else if enforce_line_limit
+            && line.len() > rules.max_line_cols
+            && !(has_vault_hull
+                && in_vault_zone
+                && (is_sovereign_vault_line(line, rules.vault_cols)
+                    || (in_opening_vestibule
+                        && is_sovereign_framed_code_line(
+                            line,
+                            rules.max_line_cols,
+                            rules.vault_cols,
+                        ))))
+        {
             report.push_error(
                 path,
                 Some(line_no),
-                format!("Line length {} cols exceeds {MAX_LINE_COLS} cols", line.len()),
+                format!(
+                    "Line length {} cols exceeds {} cols",
+                    line.len(),
+                    rules.max_line_cols
+                ),
             );
         }
     }
 
     Some(text.to_string())
+}
+
+/// Enforces cross-language hygiene common to `.adoc`, `.toml`, `.rs`, and `.tablet`
+/// using the compiled Rev 5 default [`RuleSet`].
+///
+/// # Invariants
+/// - Never panics on empty, malformed, or binary payloads.
+/// - Every recorded [`CheckIssue`] carries `path` and explicit 1-based lines when applicable.
+pub fn audit_common_hygiene(
+    path: &Path,
+    raw: &[u8],
+    enforce_line_limit: bool,
+    report: &mut CheckReport,
+) -> Option<String> {
+    let defaults = RuleSet::builtin_rev5();
+    audit_common_hygiene_with_rules(path, raw, enforce_line_limit, &defaults, report)
 }
 
 // =============================================================================
@@ -418,6 +752,13 @@ pub fn core_self_audit() -> Result<(), &'static str> {
     );
     if decoded.is_none() || clean_report.verdict() != T4Verdict::Proceed {
         return Err("core self-audit failed: nominal fixture rejected");
+    }
+
+    clean_report.push_trace("core", Path::new("core.probe.ok"), "self-audit trace probe");
+    if clean_report.traces.len() != 1
+        || !clean_report.traces[0].starts_with("[TRACE] [core] core.probe.ok:")
+    {
+        return Err("core self-audit failed: provenance trace buffer drifted");
     }
 
     let mut dirty_report = CheckReport::default();
@@ -526,6 +867,11 @@ mod tests {
         assert_eq!(url_decode_ascii("guard_%80"), "guard_%80");
         assert!(!is_scaffold_heading("Statically Dynamic (`[ }` `PROJECT`)"));
         assert!(is_scaffold_heading("PROJECT -- Seams"));
+
+        let quoted = sample_block("    ( \"BLOCK 1:\" . . \"BLOCK 5:\" )");
+        let mut qr = CheckReport::default();
+        audit_common_hygiene(Path::new("quoted.tape"), quoted.as_bytes(), true, &mut qr);
+        assert_eq!(qr.verdict(), T4Verdict::Proceed);
     }
 
     #[test]
@@ -545,6 +891,9 @@ mod tests {
     fn test_core_sec4_emergence_report_warning_vs_error() {
         let mut r = CheckReport::default();
         r.push_warn(Path::new("a.rs"), None, "advisory");
+        r.push_trace("rust", Path::new("a.rs"), "8 lines");
+        assert_eq!(r.traces.len(), 1);
+        assert!(r.traces[0].contains("[TRACE] [rust] a.rs: 8 lines"));
         assert_eq!(r.error_count(), 0);
         assert_eq!(r.verdict(), T4Verdict::Proceed);
         r.push_error(Path::new("a.rs"), Some(1), "blocker");

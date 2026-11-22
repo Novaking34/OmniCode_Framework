@@ -1,0 +1,114 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Track 7 Working Cargo Roster Slate - 1:1 Twin of Cargo.toml )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          <TRACK 7>/validator/omnicheck/cargo.slate
+# @id            omnicode.track7.omnicheck.cargo.slate
+# @layer         Track 7 Working Build Roster (Inside track.frame)
+# @archetype     config_slate | wx_safe | tier_2_quarantine
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-21
+# @updated       2026-11-21
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @seams         pairs: Cargo.toml | frame: ../../track.frame | doc: ../../TRACK.adoc
+# @invariants    1. Strictly passive (passivity: wx_safe, zero #! shebangs).
+#                2. [ [dependencies] ] and [ [dev-dependencies] ] stay empty.
+#                3. Pure 7-bit printable ASCII; <=80-col trim; <=100-col lines.
+# ==============================================================================
+
+[ [package] ]
+  name         := "omnicheck"
+  version      := "0.1.3"
+  edition      := "2024"
+  rust-version := "1.93.1"
+  readme       := "../../TRACK.adoc"
+  license      := "MIT OR Apache-2.0"
+  autobins     := false
+  autotests    := false
+  z_relief     => "Z=+1:headers | Z=0:rosters | Z=-1:notes"
+
+[ [workspace] ]
+  isolated     := true                          ( stops upward Cargo walk )
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Strict Zero-Dependency Firewall )
+# ==============================================================================
+
+[ [dependencies] ]
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Active Target Roster & Compiler Lint Switches )
+# ==============================================================================
+
+[ [lib] ]
+  name := "omnicheck"
+  path := "src/lib.rs"
+
+[ [[bin]] ]
+  . omnicheck => "src/main.rs"                  ( standalone validator )
+  . omnitool  => "src/bin/omnitool.rs"          ( unified Track 7 chain )
+
+[ [[test]] ]
+  . functional_tests => "tests/functional/main.rs"
+  . unit_tests       => "tests/unit/main.rs"
+  . integrated_tests => "tests/integrated/main.rs"
+  . system_tests     => "tests/system/main.rs"
+
+[ [lints.rust] ]
+  unsafe_op_in_unsafe_fn := "warn"
+  missing_docs           := "warn"
+
+[ [lints.clippy] ]
+  all                    := "warn"
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Verification Bounds & Empty Dev-Dependencies )
+# ==============================================================================
+
+[ [dev-dependencies] ]
+
+[ [package.metadata.audit] ]
+  require_5block         := true
+  ascii_only             := true
+  structural_banner_cols := 80
+  max_line_cols          := 100
+  max_external_deps      := 0
+  rust_msrv              := "1.93.1"
+  rust_verified          := "1.100.0"
+  rustdoc_deny_warnings  := true
+  c_compat_standards     := [ "c99", "c11", "c17", "c23" ]
+  cpp_compat_standards   := [ "c++20", "c++23" ]
+  native_data_ext        := ".tablet"
+  test_tiers             := [ "functional", "unit", "integrated", "system" ]
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( Compiler Profiles, Unified Toolchain Handoff & Slate Seal )
+# ==============================================================================
+
+[ [profile.dev] ]
+  opt-level       := 0
+  debug           := true
+  overflow-checks := true
+
+[ [profile.release] ]
+  opt-level       := 3
+  lto             := true
+  codegen-units   := 1
+  panic           := "abort"
+  strip           := "debuginfo"
+
+[ [package.metadata.closing] ]
+  track_id       := "track_7"
+  track_manifest := "../../track.toml"
+  primary_doc    := "../../TRACK.adoc"
+  subsystem      := "validator/omnicheck"
+  binaries       => [ "omnicheck", "omnitool" ]
+  t4_state       := "+1:PROCEED"
+  status         := "TRACK_7_CARGO_SLATE_SEALED"

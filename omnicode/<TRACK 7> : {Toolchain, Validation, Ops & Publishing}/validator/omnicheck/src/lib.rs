@@ -23,44 +23,45 @@
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
 //                2. Zero external Rust crate dependencies (`std`-only).
 //                3. Audits pure ASCII, 5-Block walls, rulers, .tablet vaults,
-//                   TOMLs, AsciiDoc links, Rust docstrings, and Track parity.
+//                   .frame beams, .slate rosters, TOMLs, AsciiDoc, Rust & C.
 //                4. All crate and std `use` imports dwell strictly in Opening.
-//                5. Self-audit cascades across core and all 5 format auditors.
+//                5. Self-audit cascades across core and all 9 format auditors.
 //
 // PURPOSE & ARCHITECTURAL ROLE:
 //   Central library facade uniting `core` shared ontology/rulers with per-format
-//   `auditors`, cascading preflight probes (`core` + `adoc`/`toml`/`tablet`/
-//   `rust_src`/`track`) into deterministic 60-col telemetry cards.
+//   `auditors`, cascading preflight probes (`core` + 9 auditors) into
+//   deterministic 60-col telemetry cards.
 //
 //   ### For Everyday Builders & Non-Programmers:
-//   `omnicheck` reads documents, manifests, data tablets, and source files
-//   like an impartial building inspector -- verifying plain ASCII, 5-Block
-//   boundaries, and working links with zero third-party downloads.
+//   `omnicheck` reads documents, manifests, data tablets, frames, slates, and
+//   source files like an impartial building inspector -- verifying plain
+//   ASCII, 5-Block boundaries, and working links with zero third-party deps.
 //
 //   ### For Systems Programmers & Engine Architects:
-//   Separates format auditors along explicit module boundaries (`adoc`,
-//   `toml`, `tablet`, `rust_src`, `track`), keeping library execution pure and
-//   decoupled from CLI argument parsing in `src/main.rs`.
+//   Separates all nine format auditors along explicit module boundaries
+//   (`adoc`, `toml`, `tablet`, `frame`, `slate`, `rust_src`, `c_src`,
+//   `omni_tape`, `track`), keeping library execution pure and decoupled.
 // =============================================================================
 
 //! # `omnicheck`: Track 7 Zero-Dependency Structural Validator Library
 //!
 //! Pure standard-library Rust library powering Track 7 validation across clean-room
-//! `omnicode/` tracks, AsciiDoc manuals, TOML manifests, and geometric `.tablet`
-//! passive data vaults.
+//! `omnicode/` tracks, AsciiDoc manuals, TOML manifests, `.frame`/`.slate`
+//! configuration files, and geometric `.tablet` passive data vaults.
 //!
 //! ## Dual-Audience Architecture
 //!
 //! * **For Everyday Builders, Educators & Small Local Models (`0.5B-7B`):**
-//!   `omnicheck` reads documents, manifests, data vaults, and source files like
-//!   a building inspector -- enforcing plain ASCII, clear 5-Block walls, and
-//!   working file links with zero cryptic toolchain dependencies.
+//!   `omnicheck` reads documents, manifests, frames, slates, data vaults, and
+//!   source files like a building inspector -- enforcing plain ASCII, clear
+//!   5-Block walls, and working file links with zero cryptic dependencies.
 //! * **For Systems Engineers & Future Track 7 Library Consumers:**
 //!   Cleanly split along natural architectural seams:
 //!   - [`core`]: Shared constants, `[80, 100]` & `[1, 3, 75, 77, 100]` geometry
 //!     rulers, [`T4Verdict`], [`CheckIssue`], [`CheckReport`], and hygiene pass.
-//!   - [`auditors`]: Focused submodules (`adoc`, `toml`, `tablet`, `rust_src`,
-//!     `track`) ready for future Git hooks and `guide_builder` integration.
+//!   - [`auditors`]: Focused submodules (`adoc`, `toml`, `tablet`, `frame`,
+//!     `slate`, `rust_src`, `c_src`, `omni_tape`, `track`) ready for future
+//!     Git hooks and `guide_builder` integration.
 
 // =============================================================================
 // BLOCK 2: OPENING BLOCK
@@ -72,9 +73,13 @@
 // -----------------------------------------------------------------------------
 
 pub mod auditors;
+pub mod cli;
 pub mod core;
+pub mod rules;
+pub mod scripture;
 
-pub use crate::core::{CheckIssue, CheckReport, Severity, T4Verdict};
+pub use crate::core::{CheckIssue, CheckReport, MetadataTier, OpeningTier, Severity, T4Verdict};
+pub use crate::rules::{RuleSet, RuleSource, TrackLayer, TrackPolicy};
 
 /// Crate semantic version compiled from Cargo package metadata.
 pub const CRATE_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -94,6 +99,7 @@ use crate::auditors::rust_src::audit_rust_content;
 use crate::auditors::tablet::audit_tablet_content;
 use crate::auditors::toml::audit_toml_content;
 use crate::core::{audit_common_hygiene, core_self_audit, url_decode_ascii};
+use crate::rules::{load_ruleset_from_dir, rules_self_audit};
 
 // =============================================================================
 // BLOCK 3: BODY BLOCK
@@ -105,16 +111,26 @@ use crate::core::{audit_common_hygiene, core_self_audit, url_decode_ascii};
 // -----------------------------------------------------------------------------
 
 /// Exhaustive list of clean-room Rust source and manifest files inside `omnicheck`.
-pub const OMNICHECK_SELF_FILES: [&str; 10] = [
+pub const OMNICHECK_SELF_FILES: [&str; 20] = [
     "Cargo.toml",
     "src/lib.rs",
     "src/main.rs",
+    "src/bin/omnitool.rs",
+    "src/cli.rs",
     "src/core.rs",
+    "src/rules.rs",
+    "src/scripture.rs",
     "src/auditors/mod.rs",
+    "src/auditors/metadata.rs",
+    "src/auditors/opening.rs",
     "src/auditors/adoc.rs",
     "src/auditors/toml.rs",
     "src/auditors/tablet.rs",
+    "src/auditors/frame.rs",
+    "src/auditors/slate.rs",
     "src/auditors/rust_src.rs",
+    "src/auditors/c_src.rs",
+    "src/auditors/omni_tape.rs",
     "src/auditors/track.rs",
 ];
 
@@ -152,7 +168,7 @@ pub fn audit_crate_sources(manifest_dir: &Path, report: &mut CheckReport) {
 /// # Errors
 /// Returns a static diagnostic reason if [`CRATE_VERSION`] is empty,
 /// [`CRATE_STANDARD`] loses its Rust 2024 / OmniCode markers,
-/// [`core_self_audit`] fails, or [`auditors_self_audit`] fails.
+/// [`core_self_audit`] fails, [`rules_self_audit`] fails, or [`auditors_self_audit`] fails.
 pub fn audit_library_invariants() -> Result<(), &'static str> {
     if CRATE_VERSION.is_empty() {
         return Err("CRATE_VERSION invariant violated: empty version string");
@@ -164,6 +180,9 @@ pub fn audit_library_invariants() -> Result<(), &'static str> {
         return Err("OMNICHECK_SELF_FILES invariant violated: empty manifest");
     }
     core_self_audit()?;
+    rules_self_audit()?;
+    crate::scripture::scripture_self_audit()?;
+    crate::cli::cli_self_audit()?;
     auditors_self_audit()
 }
 
@@ -237,9 +256,22 @@ pub fn run_self_audit() -> CheckReport {
     }
     report.items_checked += 1;
 
-    // Section 4 probe (Emergence): Self-audit Cargo.toml + all 9 modular .rs files.
+    // Section 4 probe (Emergence): Self-audit Cargo.toml + all 12 modular .rs files
+    // and verify validator/rules/*.{toml,tablet} parity when present.
     let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
     audit_crate_sources(manifest_dir, &mut report);
+
+    let rules_dir = manifest_dir.join("../rules");
+    if rules_dir.join("structural_rulers.toml").is_file() {
+        let (loaded, _src) = load_ruleset_from_dir(&rules_dir, &mut report);
+        if loaded != RuleSet::builtin_rev5() {
+            report.push_error(
+                &rules_dir,
+                None,
+                "Disk rule parity check diverged from compiled builtin-rev5",
+            );
+        }
+    }
 
     report
         .notes
@@ -277,7 +309,7 @@ mod tests {
         assert!(audit_library_invariants().is_ok());
         assert_eq!(CRATE_VERSION, "0.1.3");
         assert!(CRATE_STANDARD.contains("Rev 5"));
-        assert_eq!(OMNICHECK_SELF_FILES.len(), 10);
+        assert_eq!(OMNICHECK_SELF_FILES.len(), 20);
         assert_eq!(LIB_MODULE_ID, "omnicode.track7.validator.omnicheck.lib");
     }
 
@@ -328,7 +360,26 @@ mod tests {
     fn test_lib_sec4_emergence_full_crate_self_audit_and_readiness() {
         let r = run_self_audit();
         assert_eq!(r.verdict(), T4Verdict::Proceed, "issues: {:?}", r.issues);
-        assert_eq!(r.items_checked, OMNICHECK_SELF_FILES.len() + 3);
+        let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let extra_rule_files = usize::from(
+            manifest_dir
+                .join("../rules/structural_rulers.toml")
+                .is_file(),
+        ) * 4
+            + usize::from(
+                manifest_dir
+                    .join("../rules/metadata_standard.toml")
+                    .is_file(),
+            ) * 2
+            + usize::from(
+                manifest_dir
+                    .join("../rules/opening_standard.toml")
+                    .is_file(),
+            ) * 2;
+        assert_eq!(
+            r.items_checked,
+            OMNICHECK_SELF_FILES.len() + 3 + extra_rule_files
+        );
         assert!(auditors::is_auditors_suite_ready());
         assert!(is_omnicheck_ready());
         assert_eq!(omnicheck_status(), "READY");
@@ -391,7 +442,7 @@ pub fn execute_omnicheck_dump_card(report: &CheckReport) -> String {
         "OMNICODE TRACK 7 OMNICHECK VALIDATOR CARD",
         "omnicode.track7.validator.omnicheck",
         "7-bit ASCII | 5-Block | [80, 100] cols",
-        "adoc | toml | tablet | rust | C99..23/C++20..23",
+        "doc|toml|tablet|frm|slt|rs|c/h|omni|trk [rules]",
         counts,
         status,
     )

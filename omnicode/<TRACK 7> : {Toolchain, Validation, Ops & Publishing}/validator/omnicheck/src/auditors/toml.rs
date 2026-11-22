@@ -54,20 +54,83 @@
 
 use std::path::Path;
 
-use crate::core::{CheckReport, T4Verdict, audit_common_hygiene};
+use crate::core::{
+    CheckReport, DataPairIdentity, T4Verdict, audit_common_hygiene_with_rules,
+};
+use crate::rules::RuleSet;
 
 // -----------------------------------------------------------------------------
 // Sub-Assembly 2.2: Private Manifest Table State Aggregate
 // -----------------------------------------------------------------------------
 
-/// Observed presence of mandatory Block 4/5 contract tables during TOML scan.
+/// Observed presence of mandatory Block 1/4/5 contract tables during TOML scan.
 #[derive(Default)]
 struct TomlManifestFlags {
+    has_schema_table: bool,
+    schema_kv: Vec<(String, String)>,
+    seal_t4_state: Option<String>,
     has_audit_table: bool,
     has_closing_table: bool,
     has_pkg_audit: bool,
     has_pkg_closing: bool,
     saw_python_false: bool,
+}
+
+impl TomlManifestFlags {
+    fn schema_val(&self, key: &str) -> Option<&str> {
+        self.schema_kv
+            .iter()
+            .rev()
+            .find(|(k, _)| k == key)
+            .map(|(_, v)| v.as_str())
+    }
+
+    fn into_identity(self) -> Option<DataPairIdentity> {
+        if !self.has_schema_table {
+            return None;
+        }
+        let id = self.schema_val("id").unwrap_or("").trim().to_string();
+        let name = self.schema_val("name").unwrap_or("").trim().to_string();
+        if id.is_empty() && name.is_empty() {
+            return None;
+        }
+        Some(DataPairIdentity {
+            id,
+            name,
+            pair_ref: self
+                .schema_val("tablet_pair")
+                .unwrap_or("")
+                .trim()
+                .to_string(),
+            t4_state: self.seal_t4_state.unwrap_or_default(),
+        })
+    }
+}
+
+/// Strips unquoted trailing `# ...` comments cleanly.
+fn strip_unquoted_hash(line: &str) -> &str {
+    let bytes = line.as_bytes();
+    let mut in_quote = false;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if bytes[i] == b'"' && (i == 0 || bytes[i - 1] != b'\\') {
+            in_quote = !in_quote;
+        } else if bytes[i] == b'#' && !in_quote {
+            return &line[..i];
+        }
+        i += 1;
+    }
+    line
+}
+
+/// Unquotes matching `"..."` TOML scalar literals cleanly.
+fn unquote_toml_scalar(raw: &str) -> String {
+    let t = strip_unquoted_hash(raw).trim();
+    if t.len() >= 2 && t.starts_with('"') && t.ends_with('"') {
+        t[1..t.len() - 1].to_string()
+    } else {
+        t.to_string()
+    }
 }
 
 // =============================================================================
@@ -79,28 +142,14 @@ struct TomlManifestFlags {
 // Sub-Assembly 3.1: State-Aware TOML Line & Dependency Firewall Scanner
 // -----------------------------------------------------------------------------
 
-/// Validates TOML table framing, zero external deps, and real Block 4/5 sections.
-///
-/// ### For Everyday Builders & Non-Programmers
-/// Scans `.toml` manifests and Track data schemas to verify clean ASCII formatting,
-/// valid section brackets, zero hidden third-party dependencies, and `python_allowed = false`.
-///
-/// ### For Systems Programmers & Future API Consumers
-/// Tracks multi-line `"""..."""` strings and multi-line `[...]` arrays so lines
-/// inside string values or array elements never parse falsely as `[table]`
-/// headers or stray entries inside empty `[dependencies]` sections.
-///
-/// # Arguments
-/// * `path` - File path or synthetic fixture name (`track.toml` / `Cargo.toml`
-///   trigger manifest-specific Block 4/5 table requirements).
-/// * `raw` - Raw byte slice of the `.toml` file.
-/// * `report` - Mutable [`CheckReport`] collecting discovered issues.
-pub fn audit_toml_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
-    report.items_checked += 1;
-    let Some(text) = audit_common_hygiene(path, raw, true, report) else {
-        return;
-    };
-
+/// Scans TOML content into [`TomlManifestFlags`], optionally recording structural
+/// errors onto `report` when `rules` and `path` are supplied.
+fn scan_toml_structure(
+    text: &str,
+    path: Option<&Path>,
+    rules: Option<&RuleSet>,
+    mut report: Option<&mut CheckReport>,
+) -> TomlManifestFlags {
     let mut current_section = String::new();
     let mut in_multiline_str = false;
     let mut in_array = false;
@@ -108,15 +157,28 @@ pub fn audit_toml_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
 
     for (idx, line) in text.lines().enumerate() {
         let line_no = idx + 1;
-        let trimmed = line.trim();
+        let raw_trimmed = line.trim();
+
+        if line_no == 1
+            && raw_trimmed.starts_with("#!")
+            && let (Some(p), Some(rl), Some(rep)) = (path, rules, report.as_deref_mut())
+            && rl.forbid_shebang
+        {
+            rep.push_error(
+                p,
+                Some(1),
+                "TOML contract must remain W^X passive (executable `#!` shebang forbidden)",
+            );
+        }
 
         if in_multiline_str {
-            if trimmed.ends_with("\"\"\"") {
+            if raw_trimmed.ends_with("\"\"\"") {
                 in_multiline_str = false;
             }
             continue;
         }
-        if trimmed.is_empty() || trimmed.starts_with('#') {
+        let trimmed = strip_unquoted_hash(line).trim();
+        if trimmed.is_empty() {
             continue;
         }
         if in_array {
@@ -133,11 +195,13 @@ pub fn audit_toml_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
                 trimmed.ends_with(']') && trimmed.len() > 2
             };
             if !valid {
-                report.push_error(
-                    path,
-                    Some(line_no),
-                    format!("Malformed TOML table header '{trimmed}'"),
-                );
+                if let (Some(p), Some(rep)) = (path, report.as_deref_mut()) {
+                    rep.push_error(
+                        p,
+                        Some(line_no),
+                        format!("Malformed TOML table header '{trimmed}'"),
+                    );
+                }
                 continue;
             }
             let inner = trimmed
@@ -145,16 +209,15 @@ pub fn audit_toml_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
                 .trim_end_matches(']')
                 .trim();
             current_section = inner.to_string();
-            if current_section.starts_with("audit.") || current_section == "audit" {
+            if current_section == "schema" {
+                flags.has_schema_table = true;
+            } else if current_section.starts_with("audit.") || current_section == "audit" {
                 flags.has_audit_table = true;
-            }
-            if current_section.starts_with("closing.") || current_section == "closing" {
+            } else if current_section.starts_with("closing.") || current_section == "closing" {
                 flags.has_closing_table = true;
-            }
-            if current_section == "package.metadata.audit" {
+            } else if current_section == "package.metadata.audit" {
                 flags.has_pkg_audit = true;
-            }
-            if current_section == "package.metadata.closing" {
+            } else if current_section == "package.metadata.closing" {
                 flags.has_pkg_closing = true;
             }
             continue;
@@ -162,44 +225,114 @@ pub fn audit_toml_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
 
         if trimmed.contains("\"\"\"") && trimmed.matches("\"\"\"").count() == 1 {
             in_multiline_str = true;
-        } else if let Some((_, rhs)) = trimmed.split_once('=') {
+        } else if let Some((lhs, rhs)) = trimmed.split_once('=') {
             let rhs_t = rhs.trim();
             if rhs_t.starts_with('[') && !rhs_t.contains(']') {
                 in_array = true;
             }
+            let key = lhs.trim();
+            if current_section == "schema" && !key.is_empty() {
+                flags
+                    .schema_kv
+                    .push((key.to_string(), unquote_toml_scalar(rhs_t)));
+            } else if current_section == "closing.seal" && key == "t4_state" {
+                flags.seal_t4_state = Some(unquote_toml_scalar(rhs_t));
+            }
         }
 
-        if current_section == "dependencies" || current_section == "dev-dependencies" {
-            report.push_error(
-                path,
-                Some(line_no),
-                format!("Forbidden dependency entry inside [{current_section}]: {trimmed}"),
-            );
-        }
-        if current_section == "track" && trimmed.starts_with("python_allowed") {
-            if trimmed.ends_with("false") {
-                flags.saw_python_false = true;
-            } else {
-                report.push_error(
-                    path,
+        if let (Some(p), Some(rl), Some(rep)) = (path, rules, report.as_deref_mut()) {
+            if rl.max_external_deps == 0
+                && (current_section == "dependencies" || current_section == "dev-dependencies")
+            {
+                rep.push_error(
+                    p,
                     Some(line_no),
-                    "track.toml must keep python_allowed = false",
+                    format!("Forbidden dependency entry inside [{current_section}]: {trimmed}"),
                 );
+            }
+            if current_section == "track" && trimmed.starts_with("python_allowed") {
+                if trimmed.ends_with("false") {
+                    flags.saw_python_false = true;
+                } else {
+                    rep.push_error(
+                        p,
+                        Some(line_no),
+                        "track.toml must keep python_allowed = false",
+                    );
+                }
             }
         }
     }
 
-    verify_manifest_tables(path, &flags, report);
+    flags
+}
+
+/// Validates TOML table framing, dependency firewall, `[schema]` standard,
+/// and Block 4/5 sections using rules loaded into `rules`.
+pub fn audit_toml_content_with_rules(
+    path: &Path,
+    raw: &[u8],
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    report.items_checked += 1;
+    let Some(text) = audit_common_hygiene_with_rules(path, raw, true, rules, report) else {
+        return;
+    };
+
+    let flags = scan_toml_structure(&text, Some(path), Some(rules), Some(report));
+    verify_manifest_tables(path, &flags, rules, report);
+    crate::auditors::metadata::audit_metadata_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Toml,
+        rules,
+        report,
+    );
+    crate::auditors::opening::audit_opening_with_rules(
+        path,
+        &text,
+        crate::auditors::metadata::MetadataFileKind::Toml,
+        rules,
+        report,
+    );
+
+    let kind = path
+        .file_name()
+        .and_then(|s| s.to_str())
+        .unwrap_or("toml");
+    report.push_trace(
+        "toml",
+        path,
+        format!(
+            "{} lines; 5-Block + [tables] + zero-deps ({kind})",
+            text.lines().count()
+        ),
+    );
+}
+
+/// Extracts `[schema]` and `[closing.seal]` identity metadata from a `.toml`
+/// data contract buffer for cross-pair `.toml` <-> `.tablet` parity checks.
+pub fn extract_toml_data_identity(raw: &[u8]) -> Option<DataPairIdentity> {
+    let text = std::str::from_utf8(raw).ok()?;
+    scan_toml_structure(text, None, None, None).into_identity()
+}
+
+/// Validates TOML content against compiled Rev 5 default rules.
+pub fn audit_toml_content(path: &Path, raw: &[u8], report: &mut CheckReport) {
+    let defaults = RuleSet::builtin_rev5();
+    audit_toml_content_with_rules(path, raw, &defaults, report);
 }
 
 // -----------------------------------------------------------------------------
-// Sub-Assembly 3.2: Manifest-Specific Block 4/5 & Zero-Python Gate
+// Sub-Assembly 3.2: Manifest-Specific & Passive Data Contract Gates
 // -----------------------------------------------------------------------------
 
-/// Enforces real machine-readable Block 4/5 sections on `track.toml` and `Cargo.toml`.
+/// Enforces real Block 4/5 sections on manifests and `[schema]` data contracts.
 fn verify_manifest_tables(
     path: &Path,
     flags: &TomlManifestFlags,
+    rules: &RuleSet,
     report: &mut CheckReport,
 ) {
     let file_name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
@@ -235,6 +368,61 @@ fn verify_manifest_tables(
                 None,
                 "Cargo.toml missing structured [package.metadata.closing] for Block 5",
             );
+        }
+    }
+
+    if flags.has_schema_table {
+        for req_key in &rules.data_schema_keys {
+            if flags
+                .schema_val(req_key)
+                .is_none_or(|v| v.trim().is_empty())
+            {
+                report.push_error(
+                    path,
+                    None,
+                    format!("Passive data contract [schema] missing non-empty '{req_key}'"),
+                );
+            }
+        }
+        if let Some(pass) = flags.schema_val("passivity")
+            && !rules.wx_markers.iter().any(|m| pass.contains(m.as_str()))
+        {
+            report.push_error(
+                path,
+                None,
+                "Data contract [schema].passivity missing W^X token ('wx_safe' or 'pure_data')",
+            );
+        }
+        if rules.require_data_audit_closing {
+            if !flags.has_audit_table {
+                report.push_error(
+                    path,
+                    None,
+                    "Passive data contract missing Block 4 [audit.*] verification table",
+                );
+            }
+            if !flags.has_closing_table {
+                report.push_error(
+                    path,
+                    None,
+                    "Passive data contract missing Block 5 [closing.*] handoff/seal table",
+                );
+            }
+        }
+        if let Some(t4) = &flags.seal_t4_state {
+            let valid = [
+                rules.verdict_proceed.as_str(),
+                rules.verdict_await.as_str(),
+                rules.verdict_rollback.as_str(),
+                rules.verdict_halt.as_str(),
+            ];
+            if !valid.contains(&t4.as_str()) {
+                report.push_error(
+                    path,
+                    None,
+                    format!("Data contract [closing.seal].t4_state '{t4}' is not a T4 verdict"),
+                );
+            }
         }
     }
 }
@@ -287,6 +475,26 @@ pub fn toml_self_audit() -> Result<(), &'static str> {
     audit_toml_content(Path::new("track.toml"), bad_py.as_bytes(), &mut py_report);
     if py_report.verdict() != T4Verdict::Rollback {
         return Err("toml self-audit failed: python_allowed = true escaped");
+    }
+
+    let valid_schema = concat!(
+        "# BLOCK 1:\n[schema]\nid = \"omnicode.demo\"\nname = \"demo\"\n",
+        "version = \"0.1.3-dev\"\ninterface_rev = \"Rev 5\"\n",
+        "passivity = \"wx_safe\"\ntablet_pair = \"demo.tablet\"\n",
+        "# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n[audit.invariants]\n",
+        "# BLOCK 5:\n[closing.seal]\nt4_state = \"+1:PROCEED\"\n"
+    );
+    let mut sch_ok = CheckReport::default();
+    audit_toml_content(Path::new("demo.toml"), valid_schema.as_bytes(), &mut sch_ok);
+    if sch_ok.verdict() != T4Verdict::Proceed {
+        return Err("toml self-audit failed: valid [schema] contract rejected");
+    }
+
+    let bad_schema = valid_schema.replacen("tablet_pair = \"demo.tablet\"\n", "", 1);
+    let mut sch_err = CheckReport::default();
+    audit_toml_content(Path::new("demo.toml"), bad_schema.as_bytes(), &mut sch_err);
+    if sch_err.verdict() != T4Verdict::Rollback {
+        return Err("toml self-audit failed: missing [schema].tablet_pair escaped");
     }
 
     Ok(())
@@ -362,6 +570,25 @@ mod tests {
 
     #[test]
     fn test_toml_sec4_emergence_self_audit_and_readiness() {
+        let pad = " ".repeat(70);
+        let ok_framed = format!(
+            "# BLOCK 1:\n# BLOCK 2:\n\
+             [package]{pad}# | || [O.1] PKG        ||\n\
+             [dependencies]{pad}# | || [O.2] ZERO_DEPS  ||\n\
+             # BLOCK 3:\n# BLOCK 4:\n[package.metadata.audit]\n\
+             # BLOCK 5:\n[package.metadata.closing]\n",
+        );
+        let mut r_framed = CheckReport::default();
+        let f_flags = scan_toml_structure(
+            &ok_framed,
+            Some(Path::new("Cargo.toml")),
+            None,
+            Some(&mut r_framed),
+        );
+        assert_eq!(r_framed.error_count(), 0);
+        assert!(f_flags.has_pkg_audit);
+        assert!(f_flags.has_pkg_closing);
+
         assert!(toml_self_audit().is_ok());
         assert!(is_toml_auditor_ready());
         assert_eq!(toml_auditor_status(), "READY");

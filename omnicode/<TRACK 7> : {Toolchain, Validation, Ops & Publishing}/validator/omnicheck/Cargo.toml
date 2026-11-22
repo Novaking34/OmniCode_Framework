@@ -1,6 +1,6 @@
 # ==============================================================================
 # BLOCK 1: METADATA BLOCK
-# ( Track 7 Zero-Dependency Modular Validator Library & CLI Manifest )
+# ( Track 7 Zero-Dependency Modular Validator Library & Toolchain CLI )
 # ==============================================================================
 # @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
 # @file          validator/omnicheck/Cargo.toml
@@ -14,18 +14,19 @@
 # @updated       2026-11-21
 # @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 # @repository    https://github.com/Novaking34/OmniCode_Framework
-# @system        OmniCode Clean-Room Track 7 Validator CLI (`omnicheck`)
-# @role          Enforce 5-Block Hygiene, ASCII, Rulers, Tablets, Links & TOML
-# @maturity      Rev 5 5-Block Hardened Modular Suite + Native .tablet Auditor
+# @system        OmniCode Clean-Room Track 7 Toolchain CLI (`omnicheck` & `omnitool`)
+# @role          Enforce Rev 5 Hygiene Across Docs, TOML, Tablet, Rust, C/C++, Tracks
+# @maturity      Rev 5 Data-Driven 7-Auditor Suite, Dual-Mode POSIX CLI & 4-Tier Tests
 # @chassis       zero-deps | Rust 2024 (MSRV 1.93.1 / Verified 1.100.0)
+# @seams         pairs: ../../track.toml, ../../TRACK.adoc | rules: ../rules/ | tests/
 # @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
 #                2. Strictly zero external Rust crate dependencies.
 #                3. Auto-discovery disabled (`autobins = false`).
 #                4. 100% pure 7-bit printable ASCII.
 # ==============================================================================
 
-# Package identity for `omnicheck`: compiles fast offline with zero third-party
-# crates so every developer and small local model can verify files cleanly.
+# Package identity for Track 7's clean-room toolchain crate (`omnicheck` &
+# `omnitool`), disabling target auto-discovery so all binaries enter cleanly.
 [package]
 name = "omnicheck"
 version = "0.1.3"
@@ -33,10 +34,14 @@ edition = "2024"
 rust-version = "1.93.1"
 authors = ["ProfessorSeanEX", "Novaking34", "CreativeWorkzStudio LLC"]
 description = """\
-Zero-dependency Rev 5 structural validator for OmniCode docs, TOMLs, Rust \
-sources, and Track manifests"""
+Zero-dependency Rev 5 validator (`omnicheck`) and unified Track 7 toolchain \
+CLI (`omnitool`) covering Docs, TOML, Tablets, Rust, C/C++, .omni/.tape, \
+and Track topology"""
+readme = "../../TRACK.adoc"
 license = "MIT OR Apache-2.0"
 repository = "https://github.com/Novaking34/OmniCode_Framework"
+keywords = ["omnicode", "validator", "toolchain", "zero-deps", "rev5"]
+categories = ["command-line-utilities", "development-tools"]
 autobins = false
 autotests = false
 autobenches = false
@@ -47,27 +52,49 @@ autoexamples = false
 
 # ==============================================================================
 # BLOCK 2: OPENING BLOCK
-# ( Binary Entry Declaration & Strict Zero-Dependency Firewall )
+# ( Strict Zero-Dependency Firewall )
 # ==============================================================================
 
-# Shared zero-dependency library exposing clean-room auditors and T4 ontology.
-[lib]
-name = "omnicheck"
-path = "src/lib.rs"
-
-# Thin CLI binary entry point (`src/main.rs`).
-[[bin]]
-name = "omnicheck"
-path = "src/main.rs"
-
-# Keep external crates at zero so `omnicheck` bootstraps before any network or
-# vendor tooling is touched.
+# Keep external crates at zero so `omnicheck` and `omnitool` compile offline
+# in milliseconds before any network or third-party vendor tooling is touched.
 [dependencies]
 
 # ==============================================================================
 # BLOCK 3: BODY BLOCK
-# ( Compiler Warning Discipline & Structural Quality Lints )
+# ( Declared Crate Targets & Strict Compiler Lint Policy )
 # ==============================================================================
+
+# Shared zero-dependency library exposing rules, auditors, POSIX CLI, and T4.
+[lib]
+name = "omnicheck"
+path = "src/lib.rs"
+
+# Thin standalone CLI binary entry point (`src/main.rs`).
+[[bin]]
+name = "omnicheck"
+path = "src/main.rs"
+
+# Unified Track 7 chain CLI binary (`src/bin/omnitool.rs`) sharing `cli.rs`.
+[[bin]]
+name = "omnitool"
+path = "src/bin/omnitool.rs"
+
+# Stratified 4-tier external verification suites (Tier 1..Tier 4).
+[[test]]
+name = "functional_tests"
+path = "tests/functional/main.rs"
+
+[[test]]
+name = "unit_tests"
+path = "tests/unit/main.rs"
+
+[[test]]
+name = "integrated_tests"
+path = "tests/integrated/main.rs"
+
+[[test]]
+name = "system_tests"
+path = "tests/system/main.rs"
 
 # Require explicit `unsafe` annotations and docstrings on public symbols.
 [lints.rust]
@@ -82,7 +109,7 @@ all = "warn"
 # ( Structured Tool Audit Metadata & Self-Check Guarantees )
 # ==============================================================================
 
-# Keep test dependencies empty so `cargo test` runs completely standalone.
+# Keep test dependencies empty so unit through system checks run standalone.
 [dev-dependencies]
 
 # Machine-readable audit metadata verified directly by `omnicheck` itself.
@@ -94,6 +121,17 @@ max_line_cols = 100
 max_external_deps = 0
 rust_msrv = "1.93.1"
 rust_verified = "1.100.0"
+rustdoc_deny_warnings = true
+c_compat_standards = ["c99", "c11", "c17", "c23"]
+cpp_compat_standards = ["c++20", "c++23"]
+native_data_ext = ".tablet"
+test_tiers = ["functional", "unit", "integrated", "system"]
+t4_halt_conditions = [
+    "external_crate_added",
+    "operational_python_added",
+    "warning_under_deny",
+    "rule_tablet_toml_skew",
+]
 
 # ==============================================================================
 # BLOCK 5: CLOSING BLOCK
@@ -106,7 +144,7 @@ opt-level = 0
 debug = true
 overflow-checks = true
 
-# Compact optimized release binary for everyday CLI and Git hook invocation.
+# Compact optimized release binaries for everyday CLI and Git hook invocation.
 [profile.release]
 opt-level = 3
 lto = true
@@ -117,8 +155,11 @@ strip = "debuginfo"
 # Structured closing handoff tying `omnicheck` cleanly to Track 7 governance.
 [package.metadata.closing]
 track_id = "track_7"
+track_manifest = "../../track.toml"
+primary_doc = "../../TRACK.adoc"
 subsystem = "validator/omnicheck"
+binaries = ["omnicheck", "omnitool"]
 coordinate = "v0.1.3-dev"
 t4_state = "+1:PROCEED"
 replaces = "ad_hoc_python3_and_awk_checks"
-status = "OMNICHECK_MODULAR_TABLET_READY"
+status = "TRACK_7_TOOLCHAIN_CLI_AND_VALIDATOR_SEALED"

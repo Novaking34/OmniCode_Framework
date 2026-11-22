@@ -16,28 +16,30 @@
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
 // @role          Export Domain Auditors & Cascade Pre-Flight Across Suite
-// @maturity      Rev 5 5-Block Hardened | 5-Auditor Portal & Cascade Probe
+// @maturity      Rev 5 5-Block Hardened | 9-Auditor Portal & Cascade Probe
 // @chassis       zero-deps | Rust 2024 std-only
-// @scale         O(M) O(1)-cost cascade over M=5 registered format auditors
-// @seams         in: adoc, toml, tablet, rust_src, track | out: lib + main
+// @scale         O(M) O(1)-cost cascade over M=9 registered format auditors
+// @seams         in: adoc, toml, tablet, frame, slate, rust, c, omni, track | out: lib
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
 //                2. Non-flat per-format isolation mirroring future Track crates.
 //                3. Unique non-empty module IDs registered inside ACTIVE_AUDITORS.
 //
 // PURPOSE & ARCHITECTURAL ROLE:
-//   Single portal organizing `omnicheck`'s five domain auditors (`adoc`,
-//   `toml`, `tablet`, `rust_src`, `track`) and aggregating their O(1) self-audit
-//   probes into [`auditors_self_audit`] and [`is_auditors_suite_ready`].
+//   Single portal organizing `omnicheck`'s nine domain auditors (`adoc`,
+//   `toml`, `tablet`, `frame`, `slate`, `rust_src`, `c_src`, `omni_tape`, and
+//   `track`) and aggregating their O(1) self-audit probes into
+//   [`auditors_self_audit`] and [`is_auditors_suite_ready`].
 //
 //   ### For Everyday Builders & Non-Programmers:
 //   Acts like the supervisor's checklist at the start of every shift: makes
-//   sure all five format inspectors (manuals, manifests, data tablets, Rust
-//   files, and Track folders) report `READY` before inspecting your files.
+//   sure all nine format inspectors (manuals, manifests, tablets, frames,
+//   slates, Rust, C/C++ headers, `.omni`/`.tape`, and Tracks) report `READY`
+//   before inspecting your files.
 //
 //   ### For Systems Programmers & Crate Architects:
-//   Prevents future auditor additions (`.omni`, `.tape`, C/C++ AST) from
-//   bloating `lib.rs` by enforcing 1:1 module ownership, explicit registry
-//   indexing (`ACTIVE_AUDITORS`), and recursive self-audit cascading.
+//   Prevents future auditor additions from bloating `lib.rs` by enforcing 1:1
+//   module ownership, explicit registry indexing (`ACTIVE_AUDITORS`), and
+//   recursive self-audit cascading.
 // =============================================================================
 
 //! Modular per-format structural auditors powering `omnicheck`.
@@ -52,7 +54,13 @@
 // -----------------------------------------------------------------------------
 
 pub mod adoc;
+pub mod c_src;
+pub mod frame;
+pub mod metadata;
+pub mod omni_tape;
+pub mod opening;
 pub mod rust_src;
+pub mod slate;
 pub mod tablet;
 pub mod toml;
 pub mod track;
@@ -67,12 +75,18 @@ pub mod track;
 // -----------------------------------------------------------------------------
 
 /// Ordered list of active format auditor submodule identifiers.
-pub const ACTIVE_AUDITORS: [&str; 5] = [
+pub const ACTIVE_AUDITORS: [&str; 11] = [
     adoc::ADOC_AUDITOR_ID,
     toml::TOML_AUDITOR_ID,
     tablet::TABLET_AUDITOR_ID,
+    frame::FRAME_AUDITOR_ID,
+    slate::SLATE_AUDITOR_ID,
     rust_src::RUST_AUDITOR_ID,
+    c_src::C_AUDITOR_ID,
+    omni_tape::OMNI_TAPE_AUDITOR_ID,
     track::TRACK_AUDITOR_ID,
+    metadata::METADATA_AUDITOR_ID,
+    opening::OPENING_AUDITOR_ID,
 ];
 
 // =============================================================================
@@ -85,14 +99,15 @@ pub const ACTIVE_AUDITORS: [&str; 5] = [
 // -----------------------------------------------------------------------------
 
 /// Verifies registry uniqueness and cascades in-memory self-audits across all
-/// five format auditor submodules (`adoc`, `toml`, `tablet`, `rust_src`, `track`).
+/// eleven auditor modules (`adoc`, `toml`, `tablet`, `frame`, `slate`,
+/// `rust_src`, `c_src`, `omni_tape`, `track`, `metadata`, `opening`).
 ///
 /// # Errors
 /// Returns the first encountered invariant violation across [`ACTIVE_AUDITORS`]
 /// or any child format auditor's `Sub-Assembly 4.1` probe.
 pub fn auditors_self_audit() -> Result<(), &'static str> {
-    if ACTIVE_AUDITORS.len() != 5 {
-        return Err("auditors suite self-audit failed: expected 5 active auditors");
+    if ACTIVE_AUDITORS.len() != 11 {
+        return Err("auditors suite self-audit failed: expected 11 active auditors");
     }
     for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {
         if id_a.is_empty() {
@@ -108,8 +123,14 @@ pub fn auditors_self_audit() -> Result<(), &'static str> {
     adoc::adoc_self_audit()?;
     toml::toml_self_audit()?;
     tablet::tablet_self_audit()?;
+    frame::frame_self_audit()?;
+    slate::slate_self_audit()?;
     rust_src::rust_self_audit()?;
+    c_src::c_src_self_audit()?;
+    omni_tape::omni_tape_self_audit()?;
     track::track_self_audit()?;
+    metadata::metadata_self_audit()?;
+    opening::opening_self_audit()?;
 
     Ok(())
 }
@@ -131,7 +152,11 @@ mod tests {
     fn test_auditors_sec1_always_pass_registry_populated() {
         assert_eq!(ACTIVE_AUDITORS[0], adoc::ADOC_AUDITOR_ID);
         assert_eq!(ACTIVE_AUDITORS[2], tablet::TABLET_AUDITOR_ID);
-        assert_eq!(ACTIVE_AUDITORS[4], track::TRACK_AUDITOR_ID);
+        assert_eq!(ACTIVE_AUDITORS[3], frame::FRAME_AUDITOR_ID);
+        assert_eq!(ACTIVE_AUDITORS[4], slate::SLATE_AUDITOR_ID);
+        assert_eq!(ACTIVE_AUDITORS[6], c_src::C_AUDITOR_ID);
+        assert_eq!(ACTIVE_AUDITORS[7], omni_tape::OMNI_TAPE_AUDITOR_ID);
+        assert_eq!(ACTIVE_AUDITORS[8], track::TRACK_AUDITOR_ID);
     }
 
     // -------------------------------------------------------------------------
@@ -139,12 +164,18 @@ mod tests {
     // -------------------------------------------------------------------------
 
     #[test]
-    fn test_auditors_sec2_never_fail_all_five_sub_audits_ok() {
+    fn test_auditors_sec2_never_fail_all_nine_sub_audits_ok() {
         assert!(adoc::is_adoc_auditor_ready());
         assert!(toml::is_toml_auditor_ready());
         assert!(tablet::is_tablet_auditor_ready());
+        assert!(frame::is_frame_auditor_ready());
+        assert!(slate::is_slate_auditor_ready());
         assert!(rust_src::is_rust_auditor_ready());
+        assert!(c_src::is_c_auditor_ready());
+        assert!(omni_tape::is_omni_tape_auditor_ready());
         assert!(track::is_track_auditor_ready());
+        assert!(metadata::is_metadata_auditor_ready());
+        assert!(opening::is_opening_auditor_ready());
     }
 
     // -------------------------------------------------------------------------
@@ -153,7 +184,7 @@ mod tests {
 
     #[test]
     fn test_auditors_sec3_invariants_unique_ids_and_count() {
-        assert_eq!(ACTIVE_AUDITORS.len(), 5);
+        assert_eq!(ACTIVE_AUDITORS.len(), 11);
         for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {
             assert!(!id_a.is_empty());
             for id_b in ACTIVE_AUDITORS.iter().skip(i + 1) {
@@ -187,7 +218,7 @@ mod tests {
 // Sub-Assembly 5.1: Epilogue Readiness Probe & Status Handshake
 // -----------------------------------------------------------------------------
 
-/// Returns `true` when all five format auditors pass [`auditors_self_audit`].
+/// Returns `true` when all nine format auditors pass [`auditors_self_audit`].
 pub fn is_auditors_suite_ready() -> bool {
     auditors_self_audit().is_ok()
 }

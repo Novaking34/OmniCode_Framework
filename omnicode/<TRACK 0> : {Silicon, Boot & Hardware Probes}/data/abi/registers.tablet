@@ -10,7 +10,7 @@
 | | version       : 0.1.3-dev  (13% of Cycle 0 toward 1.0.0 | Rev 5)      | | passivity: wx_safe   |
 | | toml_pair     : registers.toml                                        | | pair: 1:1 exact      |
 | | structs       : RegBank (Rust) / omnicode_regbank_t (C99..23/C++20+)  | | heap: 0 allocs       |
-| | seams_out     : bedrock/registers/ | boot/common | Track 1 VM | Vol 0 | | date: 2026-11-21     |
+| | seams_out     : include/bedrock/registers/ | Track 1 | docs/arch      | | date: 2026-11-21     |
 | +-----------------------------------------------------------------------+ |                      |
 |                                                                           |                      |
 | +-----------------------------------------------------------------------+ | [ROOM 1.2]           |
@@ -19,6 +19,7 @@
 | | 1. Pure 7-bit ASCII; 100-col Vault collider with solid pillar @ X=77. | | floor: 7-bit ASCII   |
 | | 2. 27 signed tribble slots (-13..0..+13); 26 stored x 8B = 208 bytes. | | regbank: 208 bytes   |
 | | 3. Address syntax uses `@`; `%` stays reserved strictly for ABOUT.    | | prefix: @ (no %)     |
+| | 4. Z relief: Z=+1 (beams/tags), Z=0 (vault), Z=-1 (inner/outer pad).  | | z_relief: +1/0/-1    |
 | +-----------------------------------------------------------------------+ |                      |
 |                                                                           |                      |
 +===========================================================================+======================+
@@ -160,7 +161,8 @@
 | | tribble_negation_symmetry     = true (flip + <-> - matches (-k, +k))  | | PASS (all 13 pairs)  |
 | | forbid_percent_prefix         = true (@ addresses; % = ABOUT/RATIO)   | | PASS (@ enforced)    |
 | | forbid_heap_strings           = true (ALLOC_ZERO_HEAP fixed Word64)   | | PASS (0 heap allocs) |
-| | parity_targets : bedrock/registers/{mod.rs,registers.h}               | | PASS (armed Leg 0)   |
+| | parity_targets : include/bedrock/registers/{registers.h,reader.h}     | | PASS (C99..C++23)    |
+| | parity_rust    : bedrock/registers/{mod.rs,reader.rs} + tablet_reader | | PASS (no_std + tape) |
 | +-----------------------------------------------------------------------+ |                      |
 |                                                                           |                      |
 +===========================================================================+======================+
@@ -171,6 +173,8 @@
 | | ROOM 5.1: CANONICAL PROJECTION & LIFECYCLE SEAL                       | | SEAL [+1:PROCEED]    |
 | +-----------------------------------------------------------------------+ |                      |
 | | interchange_toml     : data/abi/registers.toml                        | | sync: 1:1 lossless   |
+| | contract_role        : ABI truth read 1:1 by C, Rust & .omni/.tape    | | ssot: Leg 0 Pass 1   |
+| | doc_ref              : TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD     | | docs/architecture/   |
 | | downstream_consumers : track_0:bedrock/registers, track_0:boot/common,| |                      |
 | |                        track_1:vm/regbank, track_7:publishing/vol_0   | | baton: ready         |
 | | coordinate           : v0.1.3-dev  |  t4_state : +1:PROCEED           | | [^ WITNESS]          |
