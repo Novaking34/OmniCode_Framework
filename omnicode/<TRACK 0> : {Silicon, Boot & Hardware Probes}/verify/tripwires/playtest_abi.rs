@@ -282,7 +282,11 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {
         println!("  Trap 2 (99-col wall)   : {err:?} -> 0x{:02X}", err.trap_sentinel());
     }
     let s_tab_text = String::from_utf8(s_tab_raw.clone()).map_err(|e| e.to_string())?;
-    let bad_pillar = s_tab_text.replacen("| [B1] METADATA        |", "X [B1] METADATA        |", 1);
+    let bad_pillar = s_tab_text.replacen(
+        "|| [Z:+1] METADATA ||",
+        "|X [Z:+1] METADATA ||",
+        1,
+    );
     if let Err(err) = parse_sentinels_tablet_with_trace(bad_pillar.as_bytes()) {
         faults_caught += 1;
         println!("  Trap 3 (pillar shift)  : {err:?} -> 0x{:02X}", err.trap_sentinel());

@@ -87,7 +87,7 @@ fn test_func_bedrock_sec2_never_fail_trap_sentinel_mapping() {
 
 #[test]
 fn test_func_bedrock_sec3_invariants_vault_cols_and_status() {
-    assert_eq!(TABLET_VAULT_COLS, 100);
+    assert_eq!(TABLET_VAULT_COLS, 140);
     assert_eq!(bedrock_status(), "READY");
 }
 

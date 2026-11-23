@@ -413,7 +413,9 @@ pub fn parse_sentinels_tablet_with_trace(
             active_room = (0, 0);
             continue;
         }
-        let is_wx_marker = row.gutter.contains("wx_safe") || row.gutter.contains("pure_data");
+        let is_wx_marker = row.gutter.contains("wx_safe")
+            || row.gutter.contains("pure_data")
+            || row.inner.contains("wx_safe");
         if active_block == 1 && is_wx_marker {
             wx_safe = true;
         }
@@ -470,8 +472,12 @@ pub fn parse_sentinels_tablet_with_trace(
             let Some(band) = SentinelBand::from_body_room(active_room.1) else {
                 continue;
             };
-            if let Some([dec_str, hex_str, sym_str, mac_str, rec_str]) = split_pipes::<5>(row.inner)
-            {
+            let row5 = if let Some(c6) = split_pipes::<6>(row.inner) {
+                Some([c6[0], c6[1], c6[2], c6[3], c6[4]])
+            } else {
+                split_pipes::<5>(row.inner)
+            };
+            if let Some([dec_str, hex_str, sym_str, mac_str, rec_str]) = row5 {
                 if dec_str == "DEC" {
                     continue;
                 }

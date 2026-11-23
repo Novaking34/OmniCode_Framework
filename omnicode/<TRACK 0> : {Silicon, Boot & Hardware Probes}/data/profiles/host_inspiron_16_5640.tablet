@@ -1,151 +1,123 @@
-+==================================================================================================+
-| BLOCK 1: METADATA | Reference Host Profile (Dell Inspiron 16 5640)        | [B1] METADATA        |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 1.1]           |
-| | ROOM 1.1: SCHEMA IDENTITY & UPSTREAM SSOT                             | | SCHEMA_CONTRACT      |
-| +-----------------------------------------------------------------------+ |                      |
-| | id            : omnicode.track0.data.profiles.host_inspiron_16_5640   | | layer: data/profiles |
-| | name          : reference_host_inspiron_16_5640                       | | rank:  0 (pure)      |
-| | version       : 0.1.3-dev  (13% of Cycle 0 toward 1.0.0 | Rev 5)      | | passivity: wx_safe   |
-| | toml_pair     : host_inspiron_16_5640.toml                            | | pair: 1:1 exact      |
-| | upstream_ssot : .agents/host/hardware_calibration.json                | | tier: ideal (live)   |
-| | seams_out     : hal/probes/, verify/qemu, Track 1/4, docs/arch        | | date: 2026-11-21     |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 1.2]           |
-| | ROOM 1.2: NON-HEADLESS SAFETY & REALITY INVARIANTS                    | | INVARIANTS [!]       |
-| +-----------------------------------------------------------------------+ |                      |
-| | 1. Pure 7-bit ASCII; 100-col Vault collider with solid pillar @ X=77. | | floor: 7-bit ASCII   |
-| | 2. Never invent cloud GPUs/X11: active session runs Wayland + MX570 A.| | guard: >=3072MiB RAM |
-| | 3. Protect >=3072 MiB system RAM and >=350 MiB display VRAM always.   | | guard: >=350MiB VRAM |
-| | 4. Z relief: Z=+1 (beams/tags), Z=0 (vault), Z=-1 (inner/outer pad).  | | z_relief: +1/0/-1    |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 2: OPENING | Reference Host Identity & Non-Headless Safety Guards   | [B2] OPENING         |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 2.1]           |
-| | ROOM 2.1: DUAL-AUDIENCE ORIENTATION                                   | | MENTAL MODEL         |
-| +-----------------------------------------------------------------------+ |                      |
-| | Builders: Every OS must respect the real laptop on the desk. These    | | Respect live silicon |
-| |   measured limits keep the desktop responsive, shield DRAM-less SSDs, | |                      |
-| |   and protect live STA+AP Wi-Fi while local builds and models run.    | |                      |
-| | [STANDARD OS BEDROCK]    : Linux 7.0 sysfs/procfs telemetry across    | | BEDROCK: Linux 7.0   |
-| |   hybrid P+E CPU, Intel/NVIDIA GPUs, zram0 swap, NVMe, and RTL8852CE. | |                      |
-| | [OMNICODE ENHANCEMENT]   : Immutable `{ ]` (`CAPTURE`) baseline so    | | ENHANCE: { ] CAPTURE |
-| |   hal/probes/ tests verify live reads without parsing JSON in Track0. | |                      |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 2.2]           |
-| | ROOM 2.2: ACTIVE HOST IDENTITY & NON-HEADLESS GUARDRAILS              | | SAFETY GUARDS        |
-| +-----------------------------------------------------------------------+ |                      |
-| | hostname        : professorseanex-Inspiron-16-5640                    | | x86_64 | ideal tier  |
-| | chassis / os    : Dell Inspiron 16 5640  |  Ubuntu 26.04.1 LTS        | | kernel: 7.0.0-44     |
-| | session         : wayland (ubuntu:GNOME) |  policy: read_only_zerobrk | | egress: false (shut) |
-| | kernel_probe    : 7.0.0-44 live vs 7.0.0-43 json ssot (compute=11064M)| | RAM: 15160-3072-1024 |
-| +-----------------------------------------------------------------------+ |                      |
-| | desktop_ram_reserve_mib : 3072   | vram_display_floor_mib : 350       | | Desktop always safe  |
-| | usable_compute_vram_mib : 1387   | continue_min_ctx       : 4096      | | GPU headroom pinned  |
-| | avoid_dramless_nvme_thrash: true | single_channel_wifi_guard: true    | | Zero-Brick active    |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 3: BODY | Verified Subsystem Telemetry (CPU, RAM, GPU, I/O, Radio)  | [B3] BODY            |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.1]           |
-| | ROOM 3.1: HYBRID CPU TOPOLOGY & CACHE HIERARCHY                       | | CPU: Core 7 150U     |
-| +-----------------------------------------------------------------------+ |                      |
-| | model / vendor  : Intel(R) Core(TM) 7 150U  (GenuineIntel)            | | fam=6 mod=186 stp=3  |
-| | cores / threads : 10 physical / 12 logical  (1 NUMA node | VT-x)      | | freq: 400..5400 MHz  |
-| | p_cores         : 2 cores | threads [0,1,2,3]     | max: 5400 MHz     | | Sprint mechanics     |
-| | e_cores         : 8 cores | threads [4..11]       | max: 4000 MHz     | | Steady build workers |
-| | caches (KiB)    : L1d=352  |  L1i=576  |  L2=6656  |  L3=12288        | | 10/10/4/1 instances  |
-| | (aside)         : 2P+8E silicon keeps UI silky during parallel builds.| | [CPU PASS]           |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.2]           |
-| | ROOM 3.2: SYSTEM RAM & PRIORITY-ORDERED SWAP                          | | MEM: 15160 MiB       |
-| +-----------------------------------------------------------------------+ |                      |
-| | ram_total_mib   : 15160  | non_headless_reserve : 3072 MiB            | | Protected OS floor   |
-| | compute_budget  : 11064  | swap_total_mib       : 11676 MiB           | | Safe compute cap     |
-| +-------------------+-----------+--------+-------+----------------------+ |                      |
-| | SWAP_DEVICE       | TYPE      | SIZE   | PRIO  | FLASH PROTECTION     | | SWAP TIER            |
-| +-------------------+-----------+--------+-------+----------------------+ |                      |
-| | /dev/zram0        | partition | 7.4G   |   100 | RAM zram catches 1st | | [PRIO 100] ZRAM FIRST|
-| | /swap.img         | file      | 4G     |    -1 | Last-resort NVMe file| | [PRIO -1]  NVME LAST |
-| +-------------------+-----------+--------+-------+----------------------+ |                      |
-| | (aside)         : zram0 catches bursts in RAM before flash sees swap. | | [MEM PASS]           |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.3]           |
-| | ROOM 3.3: HYBRID DISPLAY iGPU + BOUNDED COMPUTE dGPU                  | | GPU: Intel + MX570 A |
-| +-----------------------------------------------------------------------+ |                      |
-| | display_igpu    : Intel Corporation Raptor Lake-U [Intel Graphics]    | | PCI 00:02.0 (rev 04) |
-| | role / aside    : Primary Wayland scanout; frees dGPU for compute.    | | Desktop isolated     |
-| +-----------------------------------------------------------------------+ |                      |
-| | compute_dgpu    : NVIDIA GeForce MX570 A (GA107M, rev a1, drv 595.99) | | PCI 01:00.0          |
-| | vram_partition  : 2048 total - 311 hw_resv = 1737 addr - 350 display  | | = 1387 MiB compute   |
-| | usable_compute  : 1387 MiB GDDR6 (runs 0.5b-1.5b fully offloaded)     | | [GPU PASS]           |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.4]           |
-| | ROOM 3.4: STORAGE, AUDIO cAVS & ZERO-BRICK WI-FI RADIO                | | BUS: NVMe / cAVS / RF|
-| +-----------------------------------------------------------------------+ |                      |
-| | storage : nvme0n1 | Micron Technology Inc 2550 NVMe SSD (rev 01)      | | PCI 02:00.0 | 1024GB |
-| |           dram_cache = false | root = /dev/nvme0n1p2 (batch writes!)  | | [NVME NO-THRASH]     |
-| +-----------------------------------------------------------------------+ |                      |
-| | audio   : Intel Corporation Raptor Lake-P/U/H cAVS (rev 01)           | | PCI 00:1f.3          |
-| |           ideal = 48000 Hz | afsk_floor = 9600 Hz (7-bus + AFSK/CW)   | | [AUDIO 9.6k/48k]     |
-| +-----------------------------------------------------------------------+ |                      |
-| | network : Realtek RTL8852CE (driver: rtw89_8852ce | PCI 03:00.0)      | | lo | wlp3s0 | ap0    |
-| |           ssid: FaithNet-HomeRoom | single_channel_sta_ap = true      | | powersave_dis = true |
-| |           weak_uplink = 2.4 GHz   | beacon_int_weak_uplink = 200      | | [ZERO-BRICK WI-FI]   |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.5]           |
-| | ROOM 3.5: LOCAL AI THRESHING-FLOOR CALIBRATION ENVELOPE               | | CALIBRATION GUARD    |
-| +-----------------------------------------------------------------------+ |                      |
-| | continue_min_ctx = 4096    | safe_parallel_build_jobs = 8             | | caps build at 8/12   |
-| | model_tiers      = [0.5b, 1.5b, 3b, 7b] | default_coding = 1.5b       | | 1387 MiB VRAM safe   |
-| | tiers : fast=0.5b, balanced=3b, heavy=7b | zero_threshing = true      | | [GGUF/ZERO-THRESH]   |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 4: AUDIT PROCEDURES | Arithmetic & Zero-Brick Probe Invariants      | [B4] AUDIT           |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 4.1]           |
-| | ROOM 4.1: MACHINE-VERIFIED SILICON ARITHMETIC CHECKS                  | | AUDIT PROOFS         |
-| +-----------------------------------------------------------------------+ |                      |
-| | vram_partition_check         = "2048 - 311 - 350 == 1387"             | | PASS (1387 MiB)      |
-| | cpu_thread_sum_check         = "4 + 8 == 12"                          | | PASS (12 threads)    |
-| | cpu_core_sum_check           = "2 + 8 == 10"                          | | PASS (10 cores)      |
-| | parallel_jobs_within_threads = "8 <= 12"                              | | PASS (8/12 jobs)     |
-| | non_headless_ram_reserve_mib = 3072                                   | | PASS (protected)     |
-| | zero_brick_network_guard     = true                                   | | PASS (no drops)      |
-| | parity_active  : .agents/host/{hardware_calibration.json,             | |                      |
-| |                  host_pc_hardware_profile.md} (and .toml pair)        | | PASS (host synced)   |
-| | parity_planned : hal/probes/{cpu,memory,gpu,network}/                 | | SPEC (Leg 2 armed)   |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 5: CLOSING | TOML Pairing, Downstream Handoff & Contract Seal       | [B5] CLOSING         |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 5.1]           |
-| | ROOM 5.1: CANONICAL PROJECTION & LIFECYCLE SEAL                       | | SEAL [+1:PROCEED]    |
-| +-----------------------------------------------------------------------+ |                      |
-| | interchange_toml     : data/profiles/host_inspiron_16_5640.toml       | | sync: 1:1 lossless   |
-| | downstream_consumers : track_0:hal/probes & verify/qemu,              | |                      |
-| |                        track_1:calibration, track_4:wifi_guard        | | baton: ready         |
-| | contract_role        : passive data contract (SSOT host silicon)      | | SSOT: [T4] +1        |
-| | doc_ref              : docs/architecture/                             | |                      |
-| |     TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc                   | | Arch SSOT contract   |
-| | coordinate           : v0.1.3-dev  |  t4_state : +1:PROCEED           | | [^ WITNESS]          |
-| | status               : TRACK_0_DATA_HOST_PROFILE_TABLET_SEALED        | | STATUS: CLEAN        |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+==================================================================================================+
++==========================================================================================================================================+
+|| BLOCK 1: METADATA VAULT ( Z=+1 Outer Court | Track 0 Sovereign Geometric Vault: Host Inspiron-16-5640 Baseline )    || [Z:+1] METADATA ||
+|| +---[ ROOM 1.1: M.1: HEADER M.2: ID M.3: LIFE M.4: SYS M.5: CHASSIS M.6: SEAMS (Z=0 / wx_safe) ]------------------+ || [M.1..M.6] Z=0  ||
+|| | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                         | || [M.1] PROJECT   ||
+|| | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/host_inspiron_16_5640.tablet        | || [M.1] FILE      ||
+|| | @id             omnicode.track0.data.profiles.host_inspiron_16_5640.tablet                                      | || [M.2] IDENTITY  ||
+|| | @group          track0.data.profiles                                                                            | || [M.2] GROUP     ||
+|| | @layer          Track 0 Layer 0 - Reference Physical Host Telemetry Vault                                       | || [M.2] LAYER     ||
+|| | @archetype      data_contract | pure_data_wx_safe                                                               | || [M.2] KIND      ||
+|| | @version        0.1.3-dev                                                                                       | || [M.3] VERSION   ||
+|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                     | || [M.3] COORD     ||
+|| | @interface_rev  Rev 5                                                                                           | || [M.3] REV5 LOCK ||
+|| | @created        2026-11-21                                                                                      | || [M.3] CREATED   ||
+|| | @updated        2026-11-22                                                                                      | || [M.3] UPDATED   ||
+|| | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                        | || [M.3] AUTHORS   ||
+|| | @repository     https://github.com/Novaking34/OmniCode_Framework                                                | || [M.3] ORIGIN    ||
+|| | @system         Dell Inspiron 16 5640 Host-in-Waiting Parity Anchor                                             | || [M.4] SYSTEM    ||
+|| | @role           Pinned Physical Host Silicon Baseline Stone Table (BodyProbe, Cornerstone & FaithNet)           | || [M.4] ROLE      ||
+|| | @maturity       Leg 0 Pass 1 Sovereign 140-Col Vault (Verified Host Telemetry Anchor)                           | || [M.4] MATURITY  ||
+|| | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 140-col Sovereign Vellum                            | || [M.5] CHASSIS   ||
+|| | @scale          5 subsystems (CPU 2P+8E, RAM/Swap, Dual GPUs, NVMe/cAVS/Wi-Fi, AI Calibration)                  | || [M.5] SCALE     ||
+|| | @seams          pairs: ./host_inspiron_16_5640.toml | out: hal/probes/, Track 1 Calibration, Track 4 Wi-Fi      | || [M.6] SEAMS     ||
+|| | @wx_safe        true                                                                                            | || [M.6] wx_safe   ||
+|| | @invariants     140-col vault (120+20); >=3072 MiB RAM + >=350 MiB display VRAM guards; M.2..M.7 verified.      | || [M.6] M.7 LOCK  ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/1.1]    ||
+||   + - [ ROOM 1.2: M.7: SEAL & M.8: PURPOSE / DUAL-AUDIENCE STEWARDSHIP (Z=-1 SANCTUARY) ] - - - - - - - - - - - - + || [M.7/M.8] Z=-1  ||
+||   : @scripture_kjv Job 38:5                                                                                       : || [Z:-1] KJV (0)  ||
+||   :   "Who hath laid the measures thereof, if thou knowest? or who hath stretched the line upon it?" [C56.190]    : || [Z:-1] ANCHOR   ||
+||   : @scripture_web James 1:17                                                                                     : || [Z:-1] WEB (+1) ||
+||   :   "Every good gift and every perfect gift is from above, coming down from the Father of lights, with whom     : || [Z:-1] LIGHT    ||
+||   :    can be no variation, nor turning shadow." [C124.151]                                                       : || [Z:-1] LIGHT+   ||
+||   : @principle     Exact silicon baselines protect desktop headroom without hidden drift                          : || [Z:-1] BRIDGE   ||
+||   : @scripture_seal OMNI-SEAL-V1:38834ee7e5e62e8a:7f0c96d49a264601b704318f5807717142ae9a4a78d17c55                : || [Z:-1] CIPHER   ||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
+||   :   For Everyday Builders: Hardware scorecard showing our laptop limits so apps leave room for desktop UI.      : || [M.8] HUMAN     ||
+||   :   For Systems Architects: Immutable `{ ]` reference baseline paired 1:1 with `host_inspiron_16_5640.toml`.    : || [M.8] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/1.2]   ||
++======================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK ( Z=+1 Outer Court | V-SPACE | OPENING --> BODY | Host Identity & Safety Guardrails )        || [Z:+1] OPENING  ||
+|| +---[ ROOM 2.1: O.1: SCHEMA IDENTITY ([schema]) & O.2: PASSIVITY POLICY (Z=0) ]-----------------------------------+ || [O.1/O.2] Z=0   ||
+|| | id : omnicode.track0.data.profiles.host_inspiron_16_5640 | name : reference_host_inspiron_16_5640               | || [O.1] SCHEMA    ||
+|| | layer : data/profiles | version : 0.1.3-dev | rank : 0 | toml_pair : host_inspiron_16_5640.toml                 | || [O.1] LAYER/VER ||
+|| | passivity : pure_data_wx_safe | status : verified_live_host_baseline | interface_rev : Rev 5                    | || [O.1] MODE      ||
+|| | python_allowed : false | allow_global_egress : false | zero_brick_probes : true | O.2 Policy Verified           | || [O.2] W^X GUARD ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/2.1]    ||
+|| +---[ ROOM 2.2: O.3: REFERENCE HOST IDENTITY & O.4: SAFETY GUARDRAILS (Z=0) ]-------------------------------------+ || [O.3/O.4] Z=0   ||
+|| | hostname : professorseanex-Inspiron-16-5640  | chassis : Dell Inspiron 16 5640 | arch : x86_64                  | || [HOST]          ||
+|| | os_distro : Ubuntu 26.04.1 LTS               | kernel : 7.0.0-44-generic | session : wayland (ubuntu:GNOME)     | || [OS KERNEL]     ||
+|| | elasticity_tier : ideal | probe_policy : read_only_zero_brick | ssot : .agents/host/hardware_calibration.json   | || [POLICY]        ||
+|| | desktop_ram_reserve_mib : 3072 | vram_display_floor_mib : 350 | usable_compute_vram_mib : 1387 | min_ctx : 4096 | || [GUARDS]        ||
+|| | avoid_dramless_nvme_thrash : true | single_channel_wifi_guard : true | allow_global_egress : false              | || [FLASH/WIFI]    ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/2.2]    ||
+||   + - [ ROOM 2.3: O.5: DUAL-AUDIENCE MENTAL WHY & O.6: STOP GATE / @intake_posture (Z=-1 SANCTUARY) ] - - - - - - + || [O.5/O.6] Z=-1  ||
+||   : O.5: For Everyday Builders: Measured laptop limits; For Systems Engineers: immutable `{ ]` probe baseline.    : || [O.5] WHY       ||
+||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true           : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/2.3]   ||
++======================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK ( Z=+1 Outer Court | EXEC | BODY --> AUDIT | 5 Physical Host Subsystems Baseline )              || [Z:+1] BODY     ||
+|| +---[ ROOM 3.0: B.0: INTERNAL ORG CHART, DUAL-AUDIENCE WHY & SUBSYSTEM OVERVIEW (Z=0) ]---------------------------+ || [B.0] ORG CHART ||
+|| | B.0: [B.1] CPU 2P+8E | [B.2] RAM & Swap | [B.3] Dual GPUs | [B.4] Storage/Audio/Wi-Fi | [B.5] AI Clamp Envelope | || [B.0] MAP       ||
+|| | For Everyday Builders: Five hardware chapters pinning exact cores, memory, graphics, flash, and AI headroom.    | || [B.0] HUMAN WHY ||
+|| | For Systems Architects: `subsystems=5` golden hardware fixture for `hal/probes/` without JSON dependencies.     | || [B.0] SYS WHY   ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.0]    ||
+|| +---[ ROOM 3.1: B.1: HYBRID CPU TOPOLOGY & CACHE BUDGET (Z=0) ]---------------------------------------------------+ || [B.1] CPU 2P+8E ||
+|| | model_name : Intel(R) Core(TM) 7 150U | vendor : GenuineIntel | family=6 model=186 stepping=3 | virt : VT-x     | || [CPU ID]        ||
+|| | cores : 10 (2 P-cores + 8 E-cores) | threads : 12 (P: 0..3 @ 5400 MHz, E: 4..11 @ 4000 MHz) | min : 400 MHz     | || [2P+8E 12T]     ||
+|| | caches_kib : L1d=352 | L1i=576 | L2=6656 | L3=12288 | numa_nodes=1                                              | || [CACHES]        ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.1]    ||
+|| +---[ ROOM 3.2: B.2: SYSTEM RAM RESERVE & PRIORITY-ORDERED SWAP (Z=0) ]-------------------------------------------+ || [B.2] RAM/SWAP  ||
+|| | ram_total_mib : 15160 | non_headless_reserve_mib : 3072 | compute_budget_mib : 11064 | swap_total_mib : 11676   | || [RAM BUDGET]    ||
+|| | /dev/zram0 (partition, size=7.4G, priority=100) shields flash; /swap.img (file, size=4G, priority=-1) backup    | || [SWAP PRIO]     ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.2]    ||
+|| +---[ ROOM 3.3: B.3: HYBRID DISPLAY iGPU + BOUNDED COMPUTE dGPU (Z=0) ]-------------------------------------------+ || [B.3] DUAL GPU  ||
+|| | display_igpu : Intel Corporation Raptor Lake-U [Intel Graphics] (rev=04, pci=00:02.0) -> Wayland/GNOME scanout  | || [IGPU SCANOUT]  ||
+|| | compute_dgpu : NVIDIA GeForce MX570 A (GA107M rev a1, pci=0000:01:00.0, driver=595.99.02)                       | || [DGPU MX570]    ||
+|| | vram_split_mib : total=2048 | hw_reserve=311 | addressable=1737 | display_floor=350 | usable_compute=1387       | || [VRAM=1387 MiB] ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.3]    ||
+|| +---[ ROOM 3.4: B.4: STORAGE, AUDIO cAVS & ZERO-BRICK WI-FI RADIO (Z=0) ]-----------------------------------------+ || [B.4] PERIPHS   ||
+|| | storage : nvme0n1 Micron 2550 NVMe 1024 GB (rev=01, pci=02:00.0, dram_cache=false, root=/dev/nvme0n1p2)         | || [NVME 2550]     ||
+|| | audio   : Intel Raptor Lake-P/U/H cAVS (rev=01, pci=00:1f.3, ideal=48000 Hz, afsk_floor=9600 Hz)                | || [CAVS 48KHZ]    ||
+|| | network : Realtek RTL8852CE (`rtw89_8852ce`, pci=03:00.0, ifaces=[lo,wlp3s0,ap0], SSID=FaithNet-HomeRoom)       | || [WIFI STA+AP]   ||
+|| | radio   : single_channel_sta_ap=true | powersave_disabled=true | weak_uplink_band=2.4 GHz | beacon_int=200      | || [ZERO-BRICK]    ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.4]    ||
+|| +---[ ROOM 3.5: B.5: LOCAL AI THRESHING-FLOOR CALIBRATION ENVELOPE (Z=0) ]----------------------------------------+ || [B.5] AI CLAMP  ||
+|| | continue_min_ctx : 4096 | safe_parallel_build_jobs : 8 (<=12) | calibrated_tiers : [0.5b, 1.5b, 3b, 7b]         | || [CAL ENVELOPE]  ||
+|| | tier_roles : fast=0.5b | coding=1.5b | balanced=3b | heavy=7b | zero_threshing_delta_verified : true            | || [MODELS 0.5..7B]||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.5]    ||
+||   + - [ BODY CONTRACT SANCTUARY (BODY --> AUDIT | Z=-1 SANCTUARY) ] - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : @body_contract archetype=data_contract|subsystems=5|no_leak=true                                              : || [BODY CONTRACT] ||
+||   : Five host subsystem measurements aligned 1:1 with `host_inspiron_16_5640.toml`; yielding to Block 4 Audit.    : || [Z:-1] HANDOFF  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/SANC]  ||
++======================================================================================================================+===================+
+|| BLOCK 4: AUDIT BLOCK ( Z=+1 Outer Court | T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation )      || [Z:+1] AUDIT    ||
+|| +---[ ROOM 4.1: A.0: QA INDEX & S.1..S.4 HOST VERIFY/VALIDATE (Z=0) ]---------------------------------------------+ || [A.0..A.3]  Z=0 ||
+|| | WHY Everyday: Confirms all hardware math adds up before builds or inference touch disk, RAM, or GPU.            | || [A.0] HUMAN WHY ||
+|| | WHY Systems: Verification (VRAM `2048-311-350==1387`, CPU `4+8==12`) + Validation (`hardware_calibration`).     | || [A.0] SYS WHY   ||
+|| | A.1: (S.1) always_pass : vram_partition_check: 2048 - 311 - 350 == 1387 | cpu_threads: 4+8==12 | cores: 2+8==10 | || [S.1] VERIFY    ||
+|| | A.2: (S.2) never_fail  : ascii_only=true | immutable_vault=true | exec_lines=0 | parallel_jobs: 8 <= 12         | || [S.2] GUARD     ||
+|| | A.2: (S.3) invariants: non_headless_ram_reserve_mib=3072 | zero_brick_network_guard=true | zero_external_deps=1 | || [S.3] CALIPER   ||
+|| | A.3: (S.4) validate    : ssot_calibration_match=true | 140col_toml_pair=true | T4 tripwires: +1/0/-1/NULL active| || [S.4] PARITY    ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/4.1]    ||
+||   + - [ ROOM 4.2: AUDIT CONTRACT SANCTUARY (Z=-1 SANCTUARY) ] - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                              : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                      : || [AUDIT+ CTR]    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/4.2]   ||
++======================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK ( Z=+1 Outer Court | AUDIT --> CLOSING | 4-Position Relay & Consumer Baton )                 || [Z:+1] CLOSING  ||
+|| +---[ ROOM 5.1: C.1: C.2: C.3: C.4: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON (Z=0) ]-------------------------+ || [C.1..C.4] Z=0  ||
+|| | C.0: Closing Index | C.1: WHY & Consumers | C.2: T4 Switch Positions | C.3: Seal State | C.4: Downstream Baton  | || [C.0] MAP       ||
+|| | C.1: For Everyday Builders: Shipping bay sign-off confirming the laptop limits protect display and Wi-Fi.       | || [C.1] HUMAN WHY ||
+|| | C.2: For Systems Engineers: Delivers verified host reference fixture to 4 consumers with 4 T4 positions.        | || [C.2] SYS WHY   ||
+|| | proceed : +1:PROCEED -> 5 subsystems & guards verified 1:1 | await : 0:AWAIT -> standby pending live probes     | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> reserve drop or math mismatch aborts | halt : NULL:HALT -> bad seal/egress locks      | || [POS -1/NULL]   ||
+|| | C.3: Seal | t4_state : +1:PROCEED | toml_pair : host_inspiron_16_5640.toml | status : TRACK_0_HOST_SEALED       | || [C.3] STATE     ||
+|| | C.4: Baton | downstream_consumers : [track_0:hal/probes, track_0:qemu, track_1:calibration, track_4:wifi]       | || [C.4] BATON=4   ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/5.1]    ||
+||   + - [ ROOM 5.2: CLOSING CONTRACT & JAMES 1:17 WEB ECHO (Z=-1 SANCTUARY) ] - - - - - - - - - - - - - - - - - - - + || [Z:-1] CLOSING  ||
+||   : @closing_contract archetype=data_contract_closing | baton_consumers=4                                         : || [CONTRACT]      ||
+||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                        : || [CONTRACT+]     ||
+||   : @scripture_web_echo James 1:17 :: "Every good gift and every perfect gift is from above, coming down from     : || [Z:-1] WEB ECHO ||
+||   :   the Father of lights, with whom can be no variation, nor turning shadow."                                   : || [Z:-1] ECHO+    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/5.2]   ||
++==========================================================================================================================================+

@@ -57,14 +57,15 @@
     { Vault Input = [ Raw 7-Bit ASCII Bytes ] : { t = 0 } ]
         <-- { Caller = [ Disk | Memory ] },
 
-    [ Vault Line Window = [ 100 Bytes ] & { Wall @ 1 :: Pillar @ 77 :: Wall @ 100 } ] :
-        { Bound @ [ 0 . . 99 ] },
+    [ Vault Line Window = [ 140 Bytes | Legacy 100 ] &
+        { Wall @ 1..2 :: Pillar @ 120..121 :: Wall @ 139..140 } ] :
+        { Bound @ [ 0 . . 139 ] },
 
-    [ Inner Court = [ 75 Bytes ] v-- [ Vault Line Window ] ] :
-        { Sliced @ [ 1 . . 75 ] :: ( Houses BLOCK 1..5 & ROOM X.Y ) },
+    [ Inner Court = [ 117 Bytes | Legacy 75 ] v-- [ Vault Line Window ] ] :
+        { Sliced @ [ 2 . . 118 ] :: ( Houses BLOCK 1..5 & ROOM X.Y ) },
 
-    [ Outer Gutter = [ 22 Bytes ] v-- [ Vault Line Window ] ] :
-        { Sliced @ [ 77 . . 98 ] :: ( Houses [T4], [CODE group], PASS ) },
+    [ Outer Gutter = [ 17 Bytes | Legacy 22 ] v-- [ Vault Line Window ] ] :
+        { Sliced @ [ 121 . . 137 ] :: ( Houses [T4], [CODE group], PASS ) },
 
     [ Sentinel Array = [ 13 Slots ] & { 243..255 / 0xF3..0xFF } ] :
         { 0..242 ( 3^5 = 243 Data ) :: 255 = 0xFF ( TritNullSentinel ) },
@@ -83,24 +84,24 @@
 
 { Body = [ Direct .tablet Geometric Ingestion ] :
     { <opening> . . . --> [ Verified ABI Object' ] } } --> <body>
-    ( Walk the 100-col vault as an ordered spatial object )
+    ( Walk the 140-col Sovereign or 100-col legacy vault spatially )
 {
     < HEAD = [ <tablet_reader_manifest> & <opening> ] :
         { <WHO = Track 0 Bedrock> ::
           <WHAT = sentinels.tablet & registers.tablet> ::
           <HOW = <tape_1_collide> --> <tape_2_decode> --> <tape_3_prove> > } >,
 
-    [ Tape One = [ W^X Guard :: 100-Col Collider :: Block/Room Latch ] :
+    [ Tape One = [ W^X Guard :: 140/100 Collider :: Block/Room Latch ] :
         { { Vault Input ] . . . --> [ Framed Chambers' ] } ] --> <tape_1_collide>
         ( Physical geometry check runs before any data cell is interpreted )
     {
         [ ROLL 1 ] : [ W^X Passivity & ASCII ] :
-            { Vault Input ] ! { !"#!"@1 & Block1 : ( "wx_safe" | "pure_data" ) }
+            { Block 1 Input ] ! { !"#!"@1 & Block1 : ( "wx_safe" | "pure_data" ) }
                 := [ Passive Bytes' ],
 
-        [ ROLL 2 ] : [ 100-Col & Pillar Check ] :
-            [ Passive Bytes' ] ! { Width = 100 & @0 = ("+"|"|") &
-                @76 = ("+"|"|") & @99 = ("+"|"|") }
+        [ ROLL 2 ] : [ 140/100 Wall & Pillar Check ] :
+            [ Passive Bytes' ] ! { (Width = 140 & Pillar = 120..121) |
+                (Width = 100 & Pillar = 77) }
                 := [ Collided Rows' ],
 
         [ ROLL 3 ] : [ Block & Room State ] :
@@ -164,7 +165,7 @@
     ] --> [ @[ +8 ] = +1 : { <PROCEED> } > :: [ OMNI_SENTINEL_PROCEED = 0xF6 ],
 
     { Anti Proof } = [
-        { Width != 100 } | { Pillar != Col 77 } | { Symmetry != Balanced }
+        { Width != (140|100) } | { Pillar Shifted } | { Symmetry != Balanced }
     ] --> [ @[ -4 ] = 0xF9 | 0xFB : { <ROLLBACK> } > & [!ALARM],
 
     { Inquiry Proof } = [

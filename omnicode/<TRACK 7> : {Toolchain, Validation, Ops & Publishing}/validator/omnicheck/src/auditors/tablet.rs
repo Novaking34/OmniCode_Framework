@@ -139,7 +139,7 @@ fn parse_outer_block_num(line: &str, room_l_idx: usize) -> Option<usize> {
     if b.first().copied() != Some(b'|') || room_l_idx >= b.len() || b[room_l_idx] == b'|' {
         return None;
     }
-    let after = line[1..].trim_start().strip_prefix("BLOCK ")?;
+    let after = line[1..].trim_start_matches(['|', ' ']).strip_prefix("BLOCK ")?;
     let digits: String = after.chars().take_while(char::is_ascii_digit).collect();
     let num: usize = digits.parse().ok()?;
     after[digits.len()..].starts_with(':').then_some(num)
@@ -156,46 +156,95 @@ fn parse_inner_room_coords(inner: &str) -> Option<(usize, usize)> {
     Some((maj, min))
 }
 
-/// Extracts schema identity and closing `t4_state` from Block 1/5 Inner Rooms.
+/// Extracts shared schema identity (Block 2 `ROOM 2.1` or legacy Block 1) and closing `t4_state`.
 pub fn extract_tablet_data_identity(raw: &[u8]) -> Option<DataPairIdentity> {
     let text = std::str::from_utf8(raw).ok()?;
-    let mut ident = DataPairIdentity::default();
+    let mut b1_ident = DataPairIdentity::default();
+    let mut b2_ident = DataPairIdentity::default();
+    let mut t4_state = String::new();
     let mut active_block = 0usize;
 
     for line in text.lines() {
-        if let Some(b) = parse_outer_block_num(line, 2) {
+        let room_l_idx = if line.starts_with("||") { 3 } else { 2 };
+        if let Some(b) = parse_outer_block_num(line, room_l_idx) {
             active_block = b;
             continue;
         }
-        if !line.starts_with("| | ") || line.len() < 76 {
-            continue;
-        }
-        let court = &line[4..74];
-        for seg in court.split('|') {
-            let Some((lhs, rhs)) = seg.split_once(':') else {
+        let court = if line.starts_with("|| | ")
+            && line.len() >= 121
+            && line.get(119..121) == Some("||")
+        {
+            let Some(c) = line.get(4..117) else {
                 continue;
             };
-            let k = lhs.trim();
+            c
+        } else if line.starts_with("| | ") && line.len() >= 76 {
+            let Some(c) = line.get(4..74) else {
+                continue;
+            };
+            c
+        } else {
+            continue;
+        };
+        for seg in court.split('|') {
+            let Some((mut lhs, mut rhs)) = seg.split_once(':') else {
+                continue;
+            };
+            let mut k = lhs.trim();
+            if k.len() == 3
+                && matches!(k.as_bytes()[0], b'M' | b'O' | b'B' | b'S' | b'C')
+                && k.as_bytes()[1] == b'.'
+                && k.as_bytes()[2].is_ascii_digit()
+                && let Some((inner_lhs, inner_rhs)) = rhs.split_once(':')
+            {
+                lhs = inner_lhs;
+                let _ = lhs;
+                rhs = inner_rhs;
+                k = inner_lhs.trim();
+            }
             let val = rhs
                 .split(['(', '['])
                 .next()
                 .unwrap_or(rhs)
                 .split_whitespace()
                 .next()
-                .unwrap_or("");
-            if active_block == 1 {
+                .unwrap_or("")
+                .trim_matches('"');
+            let target = if active_block == 1 {
+                Some(&mut b1_ident)
+            } else if active_block == 2 {
+                Some(&mut b2_ident)
+            } else {
+                None
+            };
+            if let Some(id_dst) = target {
                 match k {
-                    "id" => ident.id = val.to_string(),
-                    "name" => ident.name = val.to_string(),
-                    "toml_pair" => ident.pair_ref = val.to_string(),
+                    "id" => id_dst.id = val.to_string(),
+                    "name" => id_dst.name = val.to_string(),
+                    "toml_pair" => id_dst.pair_ref = val.to_string(),
                     _ => {}
                 }
             } else if active_block == 5 && k == "t4_state" {
-                ident.t4_state = val.to_string();
+                t4_state = val.to_string();
             }
         }
     }
 
+    let ident = if !b2_ident.id.is_empty() || !b2_ident.name.is_empty() {
+        DataPairIdentity {
+            id: if b2_ident.id.is_empty() { b1_ident.id } else { b2_ident.id },
+            name: if b2_ident.name.is_empty() { b1_ident.name } else { b2_ident.name },
+            pair_ref: if b2_ident.pair_ref.is_empty() {
+                b1_ident.pair_ref
+            } else {
+                b2_ident.pair_ref
+            },
+            t4_state,
+        }
+    } else {
+        b1_ident.t4_state = t4_state;
+        b1_ident
+    };
     if ident.id.is_empty() && ident.name.is_empty() {
         None
     } else {
@@ -259,7 +308,28 @@ pub fn audit_tablet_content_with_rules(
         );
     }
 
-    let vault_cols = rules.tablet_vault_cols.max(4);
+    let is_standard_140 = lines[0].len() == rules.vault_cols && rules.vault_cols >= 120;
+    let vault_cols = if is_standard_140 {
+        rules.vault_cols
+    } else {
+        rules.tablet_vault_cols.max(4)
+    };
+    let pillar_col = if is_standard_140 {
+        rules.vault_inner_cols
+    } else {
+        rules.tablet_pillar_col
+    };
+    let room_left_col = if is_standard_140 {
+        4
+    } else {
+        rules.tablet_room_left_col
+    };
+    let room_right_col = if is_standard_140 {
+        118
+    } else {
+        rules.tablet_room_right_col
+    };
+
     let roof = expected_vault_roof_cols(vault_cols);
     if lines[0] != roof {
         report.push_error(
@@ -276,13 +346,13 @@ pub fn audit_tablet_content_with_rules(
         );
     }
 
-    let pillar_idx = rules.tablet_pillar_col.saturating_sub(1);
-    let room_l_idx = rules.tablet_room_left_col.saturating_sub(1);
-    let room_r_idx = rules.tablet_room_right_col.saturating_sub(1);
+    let pillar_idx = pillar_col.saturating_sub(1);
+    let room_l_idx = room_left_col.saturating_sub(1);
+    let room_r_idx = room_right_col.saturating_sub(1);
     let right_wall_idx = vault_cols.saturating_sub(1);
 
     let mut active_block = 0usize;
-    let mut last_room_minor = 0usize;
+    let mut last_room_minor: Option<usize> = None;
     let mut room_open_line: Option<usize> = None;
     let mut last_room_row_was_border = false;
 
@@ -308,6 +378,13 @@ pub fn audit_tablet_content_with_rules(
                 format!("Left outer wall broken at col 1 ('{}')", b[0] as char),
             );
         }
+        if is_standard_140 && b[0] == b'|' && b.get(1).copied() != Some(b'|') {
+            report.push_error(
+                path,
+                Some(line_no),
+                "Left Sovereign Vellum double wall broken at col 2",
+            );
+        }
         if right_wall_idx < b.len() && !matches!(b[right_wall_idx], b'+' | b'|') {
             report.push_error(
                 path,
@@ -318,6 +395,20 @@ pub fn audit_tablet_content_with_rules(
                 ),
             );
         }
+        if is_standard_140
+            && right_wall_idx >= 2
+            && b[right_wall_idx] == b'|'
+            && b[right_wall_idx - 1] != b'|'
+        {
+            report.push_error(
+                path,
+                Some(line_no),
+                format!(
+                    "Right Sovereign Vellum double wall broken at col {}",
+                    vault_cols - 1
+                ),
+            );
+        }
 
         let is_outer_cap = idx == 0 || idx + 1 == lines.len();
         if !is_outer_cap && pillar_idx < b.len() && !matches!(b[pillar_idx], b'+' | b'|') {
@@ -325,8 +416,23 @@ pub fn audit_tablet_content_with_rules(
                 path,
                 Some(line_no),
                 format!(
-                    "Central solid pillar fractured at col {} ('{}')",
-                    rules.tablet_pillar_col, b[pillar_idx] as char
+                    "Central solid pillar fractured at col {pillar_col} ('{}')",
+                    b[pillar_idx] as char
+                ),
+            );
+        }
+        if is_standard_140
+            && !is_outer_cap
+            && b[0] == b'|'
+            && pillar_idx + 1 < b.len()
+            && (b[pillar_idx] != b'|' || b[pillar_idx + 1] != b'|')
+        {
+            report.push_error(
+                path,
+                Some(line_no),
+                format!(
+                    "Sovereign Vellum central pillar broken at cols {pillar_col}..{}",
+                    pillar_col + 1
                 ),
             );
         }
@@ -341,8 +447,8 @@ pub fn audit_tablet_content_with_rules(
                 path,
                 Some(line_no),
                 format!(
-                    "Inner Room right wall misaligned at col {} ('{}')",
-                    rules.tablet_room_right_col, b[room_r_idx] as char
+                    "Inner Room right wall misaligned at col {room_right_col} ('{}')",
+                    b[room_r_idx] as char
                 ),
             );
         }
@@ -363,7 +469,7 @@ pub fn audit_tablet_content_with_rules(
                 room_open_line = None;
                 last_room_row_was_border = false;
                 active_block = blk_num;
-                last_room_minor = 0;
+                last_room_minor = None;
             } else if idx + 1 == lines.len()
                 && let Some(open_ln) = room_open_line
                 && !last_room_row_was_border
@@ -378,7 +484,9 @@ pub fn audit_tablet_content_with_rules(
                     if room_open_line.is_none() {
                         room_open_line = Some(line_no);
                     }
-                    last_room_row_was_border = true;
+                    let inner_border = b.get(room_l_idx + 1..room_r_idx).unwrap_or(&[]);
+                    last_room_row_was_border = !inner_border.is_empty()
+                        && inner_border.iter().all(|&c| c == b'-' || c == b'+');
                 } else if b[room_l_idx] == b'|' {
                     if room_open_line.is_some() {
                         last_room_row_was_border = false;
@@ -394,7 +502,7 @@ pub fn audit_tablet_content_with_rules(
                                 Some(line_no),
                                 format!("Room 'ROOM {maj}.{min}' placed in BLOCK {active_block}"),
                             );
-                        } else if min <= last_room_minor {
+                        } else if last_room_minor.is_some_and(|prev| min <= prev) {
                             report.push_error(
                                 path,
                                 Some(line_no),
@@ -403,7 +511,7 @@ pub fn audit_tablet_content_with_rules(
                                 ),
                             );
                         }
-                        last_room_minor = min;
+                        last_room_minor = Some(min);
                     }
                 }
             }
@@ -503,9 +611,8 @@ pub fn audit_tablet_content_with_rules(
         "tablet",
         path,
         format!(
-            "{} lines ({vault_cols} cols, pillar@{}, {} rooms)",
+            "{} lines ({vault_cols} cols, pillar@{pillar_col}, {} rooms)",
             lines.len(),
-            rules.tablet_pillar_col,
             text.matches("ROOM ").count()
         ),
     );
@@ -564,11 +671,271 @@ pub fn audit_tablet_with_pair(path: &Path, raw: &[u8], report: &mut CheckReport)
 // Sub-Assembly 4.1: Internal Tablet Auditor Self-Audit Probe
 // -----------------------------------------------------------------------------
 
+fn build_valid_140_sample_tablet() -> String {
+    let cap = format!("+{}+", "=".repeat(138));
+    let tjoint = format!("+{}+{}+", "=".repeat(118), "=".repeat(19));
+    let row = |court: &str, gut: &str| format!("|| {:<115} || {:<15} ||\n", court, gut);
+    let box_open = |title: &str| {
+        let p = format!("+---[ {title} ]");
+        format!("{p}{}+", "-".repeat(114usize.saturating_sub(p.len())))
+    };
+    let box_row = |txt: &str| format!("| {:<111} |", txt);
+    let box_close = format!("+{}+", "-".repeat(113));
+    let sanc_open = |title: &str| {
+        let mut s = format!("  + - [ {title} ]");
+        while s.len() + 2 <= 114 {
+            s.push_str(" -");
+        }
+        while s.len() < 114 {
+            s.push(' ');
+        }
+        s.push('+');
+        s
+    };
+    let sanc_row = |txt: &str| format!("  : {:<109} :", txt);
+    let sanc_close = format!("  + {}- +", "- ".repeat(54));
+    let tbl_sep = format!(
+        "+{}+{}+{}+{}+{}+{}+",
+        "-".repeat(10),
+        "-".repeat(10),
+        "-".repeat(10),
+        "-".repeat(10),
+        "-".repeat(10),
+        "-".repeat(58)
+    );
+
+    let mut out = String::new();
+    let tag_line = |k: &str, v: &str| row(&box_row(&format!("{k:<16}{v}")), "[META]");
+    out.push_str(&cap);
+    out.push('\n');
+    out.push_str(&row(
+        "BLOCK 1: METADATA BLOCK ( Z=+1 Outer Court | Sample 140-Col )",
+        "[STAGE 1]",
+    ));
+    out.push_str(&row(&box_open("ROOM 1.1: M.1: SOVEREIGN METADATA (Z=0 / wx_safe)"), "[M.1]"));
+    out.push_str(&tag_line("@project", "OmniCode"));
+    out.push_str(&tag_line("@file", "data/abi/demo.tablet"));
+    out.push_str(&tag_line("@id", "omnicode.track0.data.abi.demo.tablet"));
+    out.push_str(&tag_line("@layer", "Track 0"));
+    out.push_str(&tag_line("@archetype", "data_contract"));
+    out.push_str(&tag_line("@version", "0.1.3-dev"));
+    out.push_str(&tag_line("@coordinate", "13%"));
+    out.push_str(&tag_line("@interface_rev", "Rev 5"));
+    out.push_str(&tag_line("@created", "2026-11-22"));
+    out.push_str(&tag_line("@updated", "2026-11-22"));
+    out.push_str(&tag_line("@author", "CreativeWorkzStudio LLC"));
+    out.push_str(&tag_line("@repository", "https://github.com/Novaking34/OmniCode"));
+    out.push_str(&tag_line("@system", "OmniCode Hardware Schema"));
+    out.push_str(&tag_line("@role", "Demo 140-col register contract vault"));
+    out.push_str(&tag_line("@maturity", "Rev 5 Standardized"));
+    out.push_str(&tag_line("@chassis", "pure_data_wx_safe"));
+    out.push_str(&tag_line("@scale", "O(1) table lookup"));
+    out.push_str(&tag_line("@seams", "in:demo.toml | out:Track 0 readers"));
+    out.push_str(&tag_line("@invariants", "M.2: File  M.3: State  M.4: Craft"));
+    out.push_str(&tag_line("@wx_safe", "true"));
+    out.push_str(&row(
+        &box_row("M.5: Physics  M.6: Purpose  M.7: Everyday Builders & Systems Architects"),
+        "[M.5..M.7]",
+    ));
+    out.push_str(&row(
+        &box_row("For Everyday Builders: static lookup sheet. For Systems: W^X vault."),
+        "[WHY]",
+    ));
+    out.push_str(&row(&box_close, "[CLOSE 1.1]"));
+    let (kjv_w, web_w) = if let Some(root) = crate::scripture::discover_scripture_root() {
+        (
+            crate::scripture::load_witness_from_store(&root, "KJV", "Proverbs 22:28")
+                .unwrap_or(crate::scripture::LoadedWitness {
+                    reference: "Proverbs 22:28".into(),
+                    text: "Remove not the ancient landmark, which thy fathers have set.".into(),
+                    coord: crate::scripture::coord_from_ordinal(17034),
+                }),
+            crate::scripture::load_witness_from_store(&root, "WEB", "Proverbs 24:3")
+                .unwrap_or(crate::scripture::LoadedWitness {
+                    reference: "Proverbs 24:3".into(),
+                    text: concat!(
+                        "Through wisdom a house is built; ",
+                        "by understanding it is established;",
+                    )
+                    .into(),
+                    coord: crate::scripture::coord_from_ordinal(17080),
+                }),
+        )
+    } else {
+        (
+            crate::scripture::LoadedWitness {
+                reference: "Proverbs 22:28".into(),
+                text: "Remove not the ancient landmark, which thy fathers have set.".into(),
+                coord: crate::scripture::coord_from_ordinal(17034),
+            },
+            crate::scripture::LoadedWitness {
+                reference: "Proverbs 24:3".into(),
+                text: concat!(
+                    "Through wisdom a house is built; ",
+                    "by understanding it is established;",
+                )
+                .into(),
+                coord: crate::scripture::coord_from_ordinal(17080),
+            },
+        )
+    };
+    let principle = "Balanced weights anchor hardware tables cleanly.";
+    let tok = crate::scripture::seal_metadata_payload(
+        &kjv_w,
+        &web_w,
+        "omnicode.track0.data.abi.demo.tablet",
+        "track0.data.abi",
+        principle,
+    );
+
+    out.push_str(&row(&sanc_open("ROOM 1.2: M.8: SEAL SANCTUARY (Z=-1)"), "[M.8]"));
+    out.push_str(&row(&sanc_row("PURPOSE & ARCHITECTURAL ROLE:"), "[PURPOSE]"));
+    out.push_str(&row(
+        &sanc_row("For Everyday Builders: static lookup sheet. For Systems Architects: W^X."),
+        "[WHY]",
+    ));
+    out.push_str(&row(&sanc_row("@scripture_kjv Proverbs 22:28"), "[KJV]"));
+    out.push_str(&row(&sanc_row(&format!("KJV: \"{}\"", kjv_w.text)), "[KJV]"));
+    out.push_str(&row(&sanc_row("@scripture_web Proverbs 24:3"), "[WEB]"));
+    out.push_str(&row(&sanc_row(&format!("WEB: \"{}\"", web_w.text)), "[WEB]"));
+    out.push_str(&row(&sanc_row(&format!("@principle \"{principle}\"")), "[PRINC]"));
+    out.push_str(&row(
+        &sanc_row(&format!("@scripture_seal {}", tok.token)),
+        "[SEAL]",
+    ));
+    out.push_str(&row(&sanc_row("@group track0.data.abi"), "[GROUP]"));
+    out.push_str(&row(&sanc_close, "[CLOSE 1.2]"));
+    out.push_str(&tjoint);
+    out.push('\n');
+
+    out.push_str(&row(
+        "BLOCK 2: OPENING BLOCK ( Z=+1 Outer Court | V-SPACE | OPENING --> BODY )",
+        "[STAGE 2]",
+    ));
+    out.push_str(&row(&box_open("ROOM 2.1: O.1: SCHEMA IDENTITY [schema] (Z=0)"), "[O.1]"));
+    out.push_str(&row(
+        &box_row("id : omnicode.track0.data.abi.demo | name : demo | toml_pair : demo.toml"),
+        "[SCHEMA]",
+    ));
+    out.push_str(&row(
+        &box_row("O.2: Policy | python_allowed : false | allow_global_egress : false"),
+        "[O.2]",
+    ));
+    out.push_str(&row(
+        &box_row("@intake_posture phase=t0_standing | mode=passive | python_allowed=false"),
+        "[POSTURE]",
+    ));
+    out.push_str(&row(
+        &box_row("O.3: Boundaries | zero_brick_probes : false | Outputs: static slices"),
+        "[O.3]",
+    ));
+    out.push_str(&row(
+        &box_row("O.4: Inputs 140-col lines | O.5: For Everyday: vestibule. For Systems: W^X"),
+        "[O.4/O.5]",
+    ));
+    out.push_str(&row(&box_close, "[CLOSE 2.1]"));
+    out.push_str(&row(&sanc_open("ROOM 2.2: O.6: STOP GATE (Z=-1)"), "[O.6]"));
+    out.push_str(&row(&sanc_row("Stops on exec shebang or unsealed data."), "[Z=-1]"));
+    out.push_str(&row(&sanc_close, "[CLOSE 2.2]"));
+    out.push_str(&tjoint);
+    out.push('\n');
+
+    out.push_str(&row(
+        "BLOCK 3: BODY BLOCK ( Z=+1 | EXEC | BODY --> AUDIT )",
+        "[STAGE 3]",
+    ));
+    out.push_str(&row(&box_open("ROOM 3.0: B.0: SUMMARY & CONTRACT (Z=0)"), "[B.0]"));
+    out.push_str(&row(
+        &box_row("@body_contract archetype=data_contract|records=1|no_leak=true"),
+        "[CONTRACT]",
+    ));
+    out.push_str(&row(
+        &box_row("For Everyday Builders: static table. For Systems Architects: fixed lanes."),
+        "[WHY]",
+    ));
+    out.push_str(&row(&box_close, "[CLOSE 3.0]"));
+    out.push_str(&row(&box_open("ROOM 3.1: B.1: REGISTERS (Z=0)"), "[B.1]"));
+    out.push_str(&row(&box_row("IDX | TRIB | CODE | NAME | PLANE | GROUP"), "[HDR]"));
+    out.push_str(&row(&tbl_sep, "[DIV]"));
+    out.push_str(&row(&box_row("+14 | +--  | P+14 | tmp5 | pos   | tmp"), "[REC]"));
+    out.push_str(&row(&box_close, "[CLOSE 3.1]"));
+    out.push_str(&row(&sanc_open("ROOM 3.2: SANCTUARY INVARIANT (Z=-1)"), "[Z=-1]"));
+    out.push_str(&row(&sanc_row("No heap allocation or active dispatch."), "[INV]"));
+    out.push_str(&row(&sanc_close, "[CLOSE 3.2]"));
+    out.push_str(&tjoint);
+    out.push('\n');
+
+    out.push_str(&row(
+        "BLOCK 4: AUDIT BLOCK ( Z=+1 | T4 Gate | AUDIT --> CLOSING )",
+        "[STAGE 4]",
+    ));
+    out.push_str(&row(&box_open("ROOM 4.1: S.1..S.4 DATA INVARIANTS (Z=0)"), "[S.1..S.4]"));
+    out.push_str(&row(
+        &box_row("@audit_contract tiers=1,2,3,4|max_errors=0|no_leak=true"),
+        "[CONTRACT]",
+    ));
+    out.push_str(&row(
+        &box_row("For Everyday Builders: 4 inspection gates. For Systems QA: T1..T4 checks."),
+        "[WHY]",
+    ));
+    out.push_str(&row(
+        &box_row("(S.1) always_pass: true | (S.2) never_fail: true | (S.3) ascii_only : true"),
+        "[T4]",
+    ));
+    out.push_str(&row(&box_row("(S.4) exec_lines : 0 | zero_heap : true"), "[S.4]"));
+    out.push_str(&row(&box_close, "[CLOSE 4.1]"));
+    out.push_str(&row(&sanc_open("ROOM 4.2: ROLLBACK SANCTUARY (Z=-1)"), "[Z=-1]"));
+    out.push_str(&row(
+        &sanc_row("T1..T4 verify exact width and zero exec opcodes."),
+        "[Z=-1]",
+    ));
+    out.push_str(&row(&sanc_close, "[CLOSE 4.2]"));
+    out.push_str(&tjoint);
+    out.push('\n');
+
+    out.push_str(&row(
+        "BLOCK 5: CLOSING BLOCK ( Z=+1 | 4-Position Relay | CLOSING --> CONSUMERS )",
+        "[STAGE 5]",
+    ));
+    out.push_str(&row(&box_open("ROOM 5.1: C.1: HANDSHAKE & SEAL (Z=0)"), "[C.1]"));
+    out.push_str(&row(
+        &box_row("@closing_contract positions=halt,await,proceed,rollback|web_echo=true"),
+        "[CONTRACT]",
+    ));
+    out.push_str(&row(
+        &box_row("C.2: For Everyday Builders: sign-off. C.3: For Systems Engineers: exit."),
+        "[WHY]",
+    ));
+    out.push_str(&row(
+        &box_row("halt : fracture | await : pending | proceed : clean | rollback : bad_row"),
+        "[POSITIONS]",
+    ));
+    out.push_str(&row(
+        &box_row("C.4: Verdict Handshake & Baton Delivery"),
+        "[C.4]",
+    ));
+    out.push_str(&row(
+        &box_row("t4_state : +1:STANDARD | downstream_consumers : [Track 0]"),
+        "[READY]",
+    ));
+    out.push_str(&row(&box_close, "[CLOSE 5.1]"));
+    out.push_str(&row(&sanc_open("ROOM 5.2: WEB ECHO SANCTUARY (Z=-1)"), "[Z=-1]"));
+    let echo = concat!(
+        "@scripture_web_echo Proverbs 24:3 :: ",
+        "\"Through wisdom a house is built; by understanding it is established;\"",
+    );
+    out.push_str(&row(&sanc_row(echo), "[WEB]"));
+    out.push_str(&row(&sanc_close, "[CLOSE 5.2]"));
+    out.push_str(&cap);
+    out.push('\n');
+    out
+}
+
 /// Executes O(1) pure in-memory verification of `.tablet` collider logic.
 ///
-/// Checks `expected_vault_roof().len() == TABLET_VAULT_COLS`, nominal vault
-/// acceptance via an in-memory probe, and fault inversion on width fractures
-/// and missing Block 1 `W^X` markers.
+/// Checks `expected_vault_roof().len() == TABLET_VAULT_COLS`, nominal `100`-col
+/// and `140`-col vault acceptance via in-memory probes, and fault inversion on
+/// width fractures and missing Block 1 `W^X` markers.
 ///
 /// # Errors
 /// Returns a static diagnostic string if roof width or collider gates drift.
@@ -582,6 +949,18 @@ pub fn tablet_self_audit() -> Result<(), &'static str> {
     audit_tablet_content(Path::new("probe.ok.tablet"), valid.as_bytes(), &mut ok_report);
     if ok_report.verdict() != T4Verdict::Proceed {
         return Err("tablet self-audit failed: valid 100-col probe rejected");
+    }
+
+    let valid_140 = build_valid_140_sample_tablet();
+    let mut ok_140 = CheckReport::default();
+    audit_tablet_content(Path::new("probe140.ok.tablet"), valid_140.as_bytes(), &mut ok_140);
+    if ok_140.verdict() != T4Verdict::Proceed {
+        return Err("tablet self-audit failed: valid 140-col probe rejected");
+    }
+    if extract_tablet_data_identity(valid_140.as_bytes()).map(|i| i.id)
+        != Some("omnicode.track0.data.abi.demo".to_string())
+    {
+        return Err("tablet self-audit failed: 140-col Block 2 schema id extraction drifted");
     }
 
     let width_broken = valid.replacen("BOUNDS", "BND", 1);
@@ -628,6 +1007,18 @@ mod tests {
         let mut r = CheckReport::default();
         audit_tablet_content(Path::new("sample.tablet"), doc.as_bytes(), &mut r);
         assert_eq!(r.verdict(), T4Verdict::Proceed, "issues: {:?}", r.issues);
+    }
+
+    #[test]
+    fn test_tablet_sec1_always_pass_140col_vault() {
+        let doc = build_valid_140_sample_tablet();
+        let mut r = CheckReport::default();
+        audit_tablet_content(Path::new("sample_140.tablet"), doc.as_bytes(), &mut r);
+        assert_eq!(r.verdict(), T4Verdict::Proceed, "issues: {:?}", r.issues);
+        let ident = extract_tablet_data_identity(doc.as_bytes()).expect("140-col identity");
+        assert_eq!(ident.id, "omnicode.track0.data.abi.demo");
+        assert_eq!(ident.pair_ref, "demo.toml");
+        assert_eq!(ident.t4_state, "+1:STANDARD");
     }
 
     // -------------------------------------------------------------------------

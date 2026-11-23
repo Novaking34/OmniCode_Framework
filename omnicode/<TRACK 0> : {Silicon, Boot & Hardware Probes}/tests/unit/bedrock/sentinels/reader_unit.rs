@@ -45,7 +45,9 @@
 // =============================================================================
 
 use crate::common;
-use omnicode_track0::scan::{ScanError, SourceFormat, SourceZone};
+use omnicode_track0::scan::{
+    ScanError, SourceFormat, SourceZone, strip_toml_comment, trim_ascii,
+};
 use omnicode_track0::sentinels::SentinelCode;
 use omnicode_track0::sentinels::reader::{
     SENTINEL_READER_MODULE_ID, is_sentinel_reader_ready, parse_sentinels_tablet,
@@ -129,10 +131,8 @@ fn test_unit_sent_reader_sec3_invariants_exact_entry_origins() {
     assert!(null_line.contains("TRIT_NULL_SENTINEL"));
 
     let null_toml = &tr_toml.entry_origins[12];
-    assert_eq!(
-        toml_lines[(tr_toml.entry_origins[0].line_start - 1) as usize].trim(),
-        "[[sentinels]]"
-    );
+    let first_toml_line = toml_lines[(tr_toml.entry_origins[0].line_start - 1) as usize];
+    assert_eq!(trim_ascii(strip_toml_comment(first_toml_line)), "[[sentinels]]");
     let null_start = (null_toml.line_start - 1) as usize;
     let null_end = (null_toml.line_end - 1) as usize;
     let null_span = toml_lines[null_start..=null_end].join("\n");

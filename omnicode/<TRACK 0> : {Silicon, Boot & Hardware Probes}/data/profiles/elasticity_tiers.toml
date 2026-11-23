@@ -1,366 +1,451 @@
-# ==============================================================================
-# BLOCK 1: METADATA BLOCK
-# ( Track 0 Profile Schema: Min <-> Ideal <-> Max Elasticity & Surface Bits )
-# ==============================================================================
-# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-# @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/elasticity_tiers.toml
-# @id            omnicode.track0.data.profiles.elasticity_tiers
-# @layer         Track 0 Layer 0 - Declarative Data & Hardware Envelopes
-# @archetype     data | vertical_elasticity_profile
-# @version       0.1.3-dev
-# @coordinate    13% of Cycle 0 toward 1.0.0
-# @interface_rev Rev 5
-# @created       2026-11-21
-# @updated       2026-11-21
-# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-# @repository    https://github.com/Novaking34/OmniCode_Framework
-# @system        OmniCode Track 0 Vertical Elasticity (`Min <-> Ideal <-> Max`)
-# @role          Seven Hardware Surface Contracts & 16 Capability Latch Bits
-# @audience      Non-Programmers, Cornerstone Engine & FaithNet Builders
-# @tablet_pair   elasticity_tiers.tablet
-# @seams         in: ../../track.toml, ../../track.frame |
-#                out: ../../include/bedrock/capabilities/, ../../bedrock/capabilities/,
-#                     ../../hal/surfaces/, ../docs/architecture/
-# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
-#                2. 100% pure 7-bit printable ASCII; zero executable code (W^X).
-#                3. Every surface declares an unconditional `min` safe fallback.
-#                4. Monotonic envelopes (`min <= ideal <= max`) across RAM/Hz/PCM.
-# ==============================================================================
+# +====================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | Track 0 Profile Schema: Min <-> Ideal <-> Max Elasticity & Caps     | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+# +====================================================================================================================+===================+
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]--------------------------------+ || [Z:0] M.1..M.3  ||
+# || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                       | || [M.1] PROJECT   ||
+# || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/elasticity_tiers.toml             | || [M.1] FILE      ||
+# || | @id             omnicode.track0.data.profiles.elasticity_tiers                                                | || [M.2] IDENTITY  ||
+# || | @group          track0.data.profiles                                                                          | || [M.2] GROUP     ||
+# || | @layer          Track 0 Layer 0 - Declarative Data & Hardware Envelopes                                       | || [M.2] LAYER     ||
+# || | @archetype      data | vertical_elasticity_profile                                                            | || [M.2] KIND      ||
+# || | @version        0.1.3-dev                                                                                     | || [M.3] VERSION   ||
+# || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                   | || [M.3] COORD     ||
+# || | @interface_rev  Rev 5                                                                                         | || [M.3] REV5 LOCK ||
+# || | @created        2026-11-21                                                                                    | || [M.3] CREATED   ||
+# || | @updated        2026-11-22                                                                                    | || [M.3] UPDATED   ||
+# || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                      | || [M.3] AUTHORS   ||
+# || | @repository     https://github.com/Novaking34/OmniCode_Framework                                              | || [M.3] ORIGIN    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]--------------------------------+ || [Z:0] M.4..M.6  ||
+# || | @system         OmniCode Track 0 Vertical Elasticity (`Min <-> Ideal <-> Max`)                                | || [M.4] SYSTEM    ||
+# || | @role           Seven Hardware Surface Contracts & 16 Capability Latch Bits                                   | || [M.4] ROLE      ||
+# || | @maturity       Leg 0 Pass 1 Sovereign 140-Col Data Contract (Cornerstone + FaithNet Ready)                   | || [M.4] MATURITY  ||
+# || | @chassis        clean-room | pure_data_wx_safe | zero_heap | zero_exec                                        | || [M.5] CHASSIS   ||
+# || | @scale          3 monotonic tiers (min -> ideal -> max) x 7 HAL surfaces x 16 CSR @[-8] latch bits            | || [M.5] SCALE     ||
+# || | @seams          pairs: ./elasticity_tiers.tablet | out: hal/surfaces/, bedrock/capabilities/, Track 4/5       | || [M.6] SEAMS     ||
+# || | @wx_safe        true                                                                                          | || [M.6] wx_safe   ||
+# || | @invariants     1. Universal 5-Block Protocol (Rev 5; 140-col Sovereign Vaults; <=100-col TOML code).         | || [M.6] INVAR 1   ||
+# || |                 2. 100% pure 7-bit printable ASCII; zero executable code (`W^X` pure data).                   | || [M.6] INVAR 2   ||
+# || |                 3. Unconditional `min` fallback across all 7 surfaces (`min <= ideal <= max`).                | || [M.6] INVAR 3   ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - -+ || [Z:-1] M.7 WELL ||
+# ||   : @scripture_kjv Job 28:25                                                                                    : || [Z:-1] KJV (0)  ||
+# ||   :   "To make the weight for the winds; and he weigheth the waters by measure." [C55.164]                      : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web Isaiah 33:6                                                                                  : || [Z:-1] WEB (+1) ||
+# ||   :   "There will be stability in your times, abundance of salvation, wisdom, and knowledge. The fear of        : || [Z:-1] LIGHT    ||
+# ||   :    Yahweh is your treasure." [C75.60]                                                                       : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Measured min-to-max hardware envelopes keep systems stable across scale                      : || [Z:-1] BRIDGE   ||
+# ||   : @scripture_seal OMNI-SEAL-V1:baefc9b76c08ecf3:a339e5e5d54f6aa39d2c77a74ae562db630c30a1ac56d9e4              : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                               : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Sets software like a car transmission so `min` keeps humble machines safe while    : || [M.8] HUMAN     ||
+# ||   :     `ideal` and `max` unlock desktop smoothness or workstation power cleanly with zero code changes.        : || [M.8] HUMAN+    ||
+# ||   :   For Systems Programmers & Architects: Binds 7 HAL surfaces (`clock_entropy..power_thermal`) and all 16    : || [M.8] ENGINE    ||
+# ||   :     CSR `@[-8]` (`cap`) hardware bits into static zero-heap limits (`min <= ideal <= max`).                 : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+# +====================================================================================================================+===================+
 
-# Machine-readable schema identity locking Track 0's capability envelopes.
-[schema]
-id = "omnicode.track0.data.profiles.elasticity_tiers"
-name = "vertical_elasticity_and_surfaces"
-layer = "data/profiles"
-rank = 0
-version = "0.1.3-dev"
-coordinate = "13% of Cycle 0 toward 1.0.0"
-interface_rev = "Rev 5"
-status = "ready_for_leg_0_pass_2"
-tablet_pair = "elasticity_tiers.tablet"
-passivity = "pure_data_wx_safe"
+# +====================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Schema, Physical Bounds & 16 `@[-8]` Cap Bits    || [Z:+1] OPENING  ||
+# || Chambers: O.1 Schema | O.2 Policy | O.3 Global Bounds | O.4 Cap Bits (0..15) | O.5 Why | O.6 Intake               || [Z:0] BLUEPRINT ||
+# +====================================================================================================================+===================+
+# ||                                                                                                                   || [O.1] OPEN      ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ] -----------------------------------------+ || [Z:0] O.1 ID    ||
+# || | Pairs 1:1 with `elasticity_tiers.tablet` ROOM 2.1 `[schema]` under Track 0 Layer 0.                           | || [Z:-1] PAIR     ||
+[schema]                                                                                                           # | || Z=+1 | TABLE    ||
+id = "omnicode.track0.data.profiles.elasticity_tiers"                                                              # | || Z=0 | ID        ||
+name = "vertical_elasticity_and_surfaces"                                                                          # | || Z=0 | NAME      ||
+layer = "data/profiles"                                                                                            # | || Z=0 | LAYER     ||
+rank = 0                                                                                                           # | || Z=0 | RANK=0    ||
+version = "0.1.3-dev"                                                                                              # | || Z=0 | VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                         # | || Z=0 | COORD     ||
+interface_rev = "Rev 5"                                                                                            # | || Z=0 | REV5      ||
+status = "ready_for_leg_0_pass_2"                                                                                  # | || Z=0 | STATUS    ||
+tablet_pair = "elasticity_tiers.tablet"                                                                            # | || Z=0 | PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                    # | || Z=0 | PASSIVE   ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.1]    ||
+# ||                                                                                                                   || [O.2] OPEN      ||
+# || +---[ O.2: OPENING PASSIVITY & STANDING BOUNDARIES ([opening.policy]) | Z=0 CHAMBER ] --------------------------+ || [Z:0] O.2 GUARD ||
+# || | Locks Python prohibition, global egress closure, and read-only Zero-Brick probes at intake.                   | || [Z:-1] POLICY   ||
+[opening.policy]                                                                                                   # | || Z=+1 | POLICY   ||
+python_allowed = false                                                                                             # | || Z=0 | NO PYTHON ||
+allow_global_egress = false                                                                                        # | || Z=0 | EGRESS=NO ||
+zero_brick_probes = true                                                                                           # | || Z=0 | READ-ONLY ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.2]    ||
+# ||                                                                                                                   || [O.3] OPEN      ||
+# || +---[ O.3: GLOBAL PHYSICAL FLOOR & CEILING ENVELOPE ([bounds]) | Z=0 CHAMBER ] ---------------------------------+ || [Z:0] O.3 BOUNDS||
+# || | Fixes stage-2 arena, 64/3072 MiB RAM floors, 350 MiB display VRAM reserve, clocks, and read-only egress.      | || [Z:-1] FLOORS   ||
+[bounds]                                                                                                           # | || Z=+1 | TABLE    ||
+tiers = ["min", "ideal", "max"]                                                                                    # | || Z=0 | TIERS     ||
+fallback_tier = "min"                                                                                              # | || Z=0 | FALLBACK  ||
+required_surfaces = 7                                                                                              # | || Z=0 | SURFS=7   ||
+sector_size_bytes = 512                                                                                            # | || Z=0 | SECTOR    ||
+stage2_arena_bytes = 1488896                                                                                       # | || Z=0 | ARENA     ||
+ram_headless_floor_mib = 64                                                                                        # | || Z=0 | RAM MIN   ||
+ram_desktop_floor_mib = 3072                                                                                       # | || Z=0 | RAM IDEAL ||
+vram_display_floor_mib = 350                                                                                       # | || Z=0 | VRAM RESV ||
+clock_hz_min = 1                                                                                                   # | || Z=0 | HZ MIN    ||
+clock_hz_ideal = 60                                                                                                # | || Z=0 | HZ IDEAL  ||
+clock_hz_max = 240                                                                                                 # | || Z=0 | HZ MAX    ||
+audio_hz_min = 9600                                                                                                # | || Z=0 | PCM MIN   ||
+audio_hz_ideal = 48000                                                                                             # | || Z=0 | PCM IDEAL ||
+audio_hz_max = 192000                                                                                              # | || Z=0 | PCM MAX   ||
+zero_brick_read_only_probes = true                                                                                 # | || Z=0 | READ-ONLY ||
+allow_global_egress_default = false                                                                                # | || Z=0 | EGRESS=NO ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.3]    ||
+# ||                                                                                                                   || [O.4] OPEN      ||
+# || +---[ O.4: SIXTEEN DETERMINISTIC CAPABILITY LATCH BITS FOR CSR `@[-8]` (`cap`) | Z=0 CHAMBER ] -----------------+ || [Z:0] O.4 CAP   ||
+# || | Bits `0..15` latch hardware traits dynamically-static `{ ]` at t=0; upper `16..63` stay zeroed cleanly.       | || [Z:-1] LATCH    ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT 0 ||
+bit = 0                                                                                                            # | || Z=0 | BIT 0     ||
+mask_hex = "0x0001"                                                                                                # | || Z=0 | MASK 0x1  ||
+symbol = "CAP_CLOCK_MONOTONIC"                                                                                     # | || Z=0 | CLOCK     ||
+surface = "clock_entropy"                                                                                          # | || Z=0 | SURFACE   ||
+aside = "Set when non-decreasing monotonic tick source is live."                                                   # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT 1 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT 1 ||
+bit = 1                                                                                                            # | || Z=0 | BIT 1     ||
+mask_hex = "0x0002"                                                                                                # | || Z=0 | MASK 0x2  ||
+symbol = "CAP_ENTROPY_HW"                                                                                          # | || Z=0 | ENTROPY   ||
+surface = "clock_entropy"                                                                                          # | || Z=0 | SURFACE   ||
+aside = "Set when hardware RNG/RDSEED entropy is available."                                                       # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT 2 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT 2 ||
+bit = 2                                                                                                            # | || Z=0 | BIT 2     ||
+mask_hex = "0x0004"                                                                                                # | || Z=0 | MASK 0x4  ||
+symbol = "CAP_DISPLAY_LINEAR_FB"                                                                                   # | || Z=0 | LINEAR FB ||
+surface = "display"                                                                                                # | || Z=0 | SURFACE   ||
+aside = "Set when VGA/UEFI GOP or software raster framebuffer is writable."                                        # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT 3 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT 3 ||
+bit = 3                                                                                                            # | || Z=0 | BIT 3     ||
+mask_hex = "0x0008"                                                                                                # | || Z=0 | MASK 0x8  ||
+symbol = "CAP_DISPLAY_GPU_ACCEL"                                                                                   # | || Z=0 | GPU ACCEL ||
+surface = "display"                                                                                                # | || Z=0 | SURFACE   ||
+aside = "Set when compositor/GPU acceleration meets display safety floor."                                         # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT 4 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT 4 ||
+bit = 4                                                                                                            # | || Z=0 | BIT 4     ||
+mask_hex = "0x0010"                                                                                                # | || Z=0 | MASK 0x10 ||
+symbol = "CAP_AUDIO_AFSK_9600"                                                                                     # | || Z=0 | AFSK 9600 ||
+surface = "audio"                                                                                                  # | || Z=0 | SURFACE   ||
+aside = "Set when 9600 Hz mono PCM meets FaithNet Rung 1 acoustic floor."                                          # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT 5 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT 5 ||
+bit = 5                                                                                                            # | || Z=0 | BIT 5     ||
+mask_hex = "0x0020"                                                                                                # | || Z=0 | MASK 0x20 ||
+symbol = "CAP_AUDIO_FULL_DUPLEX_48K"                                                                               # | || Z=0 | 48K AUDIO ||
+surface = "audio"                                                                                                  # | || Z=0 | SURFACE   ||
+aside = "Set when full-duplex 48 kHz+ TX/RX PCM audio is active."                                                  # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT 6 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT 6 ||
+bit = 6                                                                                                            # | || Z=0 | BIT 6     ||
+mask_hex = "0x0040"                                                                                                # | || Z=0 | MASK 0x40 ||
+symbol = "CAP_INPUT_ASCII_TTY"                                                                                     # | || Z=0 | ASCII TTY ||
+surface = "input"                                                                                                  # | || Z=0 | SURFACE   ||
+aside = "Set when 7-bit ASCII keyboard or serial COM1/stdin input is ready."                                       # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT 7 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT 7 ||
+bit = 7                                                                                                            # | || Z=0 | BIT 7     ||
+mask_hex = "0x0080"                                                                                                # | || Z=0 | MASK 0x80 ||
+symbol = "CAP_INPUT_HID_RING"                                                                                      # | || Z=0 | HID RING  ||
+surface = "input"                                                                                                  # | || Z=0 | SURFACE   ||
+aside = "Set when zero-heap pointer, gamepad, or USB HID ring is active."                                          # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT 8 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT 8 ||
+bit = 8                                                                                                            # | || Z=0 | BIT 8     ||
+mask_hex = "0x0100"                                                                                                # | || Z=0 | MASK 0x100||
+symbol = "CAP_STORAGE_SECTOR_512"                                                                                  # | || Z=0 | SECTOR 512||
+surface = "storage"                                                                                                # | || Z=0 | SURFACE   ||
+aside = "Set when 512-byte sector or `.rodata` ROM reads succeed."                                                 # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT 9 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT 9 ||
+bit = 9                                                                                                            # | || Z=0 | BIT 9     ||
+mask_hex = "0x0200"                                                                                                # | || Z=0 | MASK 0x200||
+symbol = "CAP_STORAGE_NVME_DIRECT"                                                                                 # | || Z=0 | NVME IO   ||
+surface = "storage"                                                                                                # | || Z=0 | SURFACE   ||
+aside = "Set when NVMe/block storage telemetry and bounded streaming work."                                        # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT10 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT10 ||
+bit = 10                                                                                                           # | || Z=0 | BIT 10    ||
+mask_hex = "0x0400"                                                                                                # | || Z=0 | MASK 0x400||
+symbol = "CAP_COMMS_UART_SLIP"                                                                                     # | || Z=0 | UART SLIP ||
+surface = "comms"                                                                                                  # | || Z=0 | SURFACE   ||
+aside = "Set when RFC 1055 SLIP serial (`COM1` / `tty*`) or IPC ring works."                                       # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT11 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT11 ||
+bit = 11                                                                                                           # | || Z=0 | BIT 11    ||
+mask_hex = "0x0800"                                                                                                # | || Z=0 | MASK 0x800||
+symbol = "CAP_COMMS_WIFI_ZEROBRICK"                                                                                # | || Z=0 | WIFI GUARD||
+surface = "comms"                                                                                                  # | || Z=0 | SURFACE   ||
+aside = "Set when read-only LAN/Wi-Fi probe validates STA+AP safety."                                              # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT12 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT12 ||
+bit = 12                                                                                                           # | || Z=0 | BIT 12    ||
+mask_hex = "0x1000"                                                                                                # | || Z=0 | MASK0x1000||
+symbol = "CAP_POWER_LIVE_TELEMETRY"                                                                                # | || Z=0 | POWER SYS ||
+surface = "power_thermal"                                                                                          # | || Z=0 | SURFACE   ||
+aside = "Set when `/sys/class/power_supply` or thermal sysfs sensors read."                                        # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT13 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT13 ||
+bit = 13                                                                                                           # | || Z=0 | BIT 13    ||
+mask_hex = "0x2000"                                                                                                # | || Z=0 | MASK0x2000||
+symbol = "CAP_VIRT_HW_ACCEL"                                                                                       # | || Z=0 | VTX KVM   ||
+surface = "clock_entropy"                                                                                          # | || Z=0 | SURFACE   ||
+aside = "Set when VT-x / KVM hardware virtualization accelerates QEMU verification."                               # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT14 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT14 ||
+bit = 14                                                                                                           # | || Z=0 | BIT 14    ||
+mask_hex = "0x4000"                                                                                                # | || Z=0 | MASK0x4000||
+symbol = "CAP_AI_GPU_COMPUTE"                                                                                      # | || Z=0 | AI VRAM   ||
+surface = "display"                                                                                                # | || Z=0 | SURFACE   ||
+aside = "Set when discrete/AI compute VRAM exceeds the 350 MiB display floor."                                     # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | CAP BIT15 ||
+[[capability_bits]]                                                                                                # | || Z=0 | CAP BIT15 ||
+bit = 15                                                                                                           # | || Z=0 | BIT 15    ||
+mask_hex = "0x8000"                                                                                                # | || Z=0 | MASK0x8000||
+symbol = "CAP_HOST_IN_WAITING"                                                                                     # | || Z=0 | HOSTED    ||
+surface = "power_thermal"                                                                                          # | || Z=0 | SURFACE   ||
+aside = "Set when running hosted atop Linux/Windows/macOS before native metal."                                    # | || Z=-1 | ASIDE    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.4]    ||
+# ||                                                                                                                   || [O.5] OPEN      ||
+# || +---[ O.5: DUAL-AUDIENCE OPENING MENTAL MODEL & BEDROCK ENHANCEMENT | Z=0 CHAMBER ] ----------------------------+ || [Z:0] O.5 WHY   ||
+# || | For Everyday Builders: Think of `Min <-> Ideal <-> Max` like gears on one truck: crawl on minimal parts or    | || [O.5] HUMAN     ||
+# || |   cruise at full multi-GPU speed without rewriting the engine.                                                | || [O.5] HUMAN+    ||
+# || | For Cornerstone, FaithNet & OS Systems Architects:                                                            | || [O.5] SYSTEMS   ||
+# || |   - [STANDARD OS BEDROCK]: POSIX/bare-metal clocks, linear/DRM display, ALSA PCM, HID, 512B storage, NICs.    | || [O.5] BEDROCK   ||
+# || |   - [OMNICODE ENHANCEMENT]: Unconditional `Min` fallback contracts + read-only Zero-Brick probes under `-8`.  | || [O.5] ENHANCE   ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.5]    ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -----------------------+ || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true         : || [O.6] PROMISE   ||
+# ||   : All global bounds and 16 CSR `@[-8]` cap bits latched cleanly; yielding custody to Block 3 tiers.           : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
+# +====================================================================================================================+===================+
 
-# ==============================================================================
-# BLOCK 2: OPENING BLOCK
-# ( Dual-Audience Philosophy, Physical Envelopes & CSR `@[-8]` Cap Bits )
-# ==============================================================================
-# For Everyday Builders & Learners:
-#   Software shouldn't crash on a humble machine or waste power on a strong
-#   workstation. Think of `Min <-> Ideal <-> Max` like a car's transmission:
-#   - `min` keeps you rolling safely through mud (serial console / rescue mode).
-#   - `ideal` cruises smoothly on everyday hardware while protecting screen RAM.
-#   - `max` opens full multi-core speed, high-refresh GPUs, and studio sound
-#     without rewriting a single line of application code.
-#
-# For Cornerstone, FaithNet & OS Systems Architects:
-#   - [STANDARD OS BEDROCK]: POSIX/bare-metal clocks, linear GOP/Wayland/Vulkan
-#     framebuffers, ALSA/PipeWire PCM, HID rings, 512B sectors, and UART/NICs.
-#   - [OMNICODE ENHANCEMENT]: Fixed `Min` fallback guarantees (`*_fallback.h`
-#     parity), CSR `@[ -8 ]` (`cap`) 64-bit boot latch `{ ]` (bits `0..15`
-#     assigned below, upper bits `16..63` kept zero until Track 1..5 bind),
-#     and read-only Zero-Brick probes with global network egress shut.
+# +====================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Three Elasticity Tiers & Seven Track 0 HAL Surfaces       || [Z:+1] BODY     ||
+# || Cogs: [B.0] Org Map | [B.1] Vertical Tier Envelopes (3 Tiers) | [B.2] Seven HAL Surfaces | [B.3] Contract         || [Z:0] BLUEPRINT ||
+# +====================================================================================================================+===================+
+# ||                                                                                                                   || [B.0] OPEN      ||
+# || +---[ B.0: INTERNAL ORG CHART, DUAL-AUDIENCE WHY & CONTRACT MAP | Z=0 CHAMBER ] --------------------------------+ || [B.0] Z=0 BOX   ||
+# || | - [B.1] Vertical Tier Envelopes (`[[tiers]]`, 3 ranks 0..2): `min` (64M), `ideal` (3072M), `max` (65536M).    | || [B.0] COG_1     ||
+# || | - [B.2] Seven HAL Surface Contracts (`[[surfaces]]`, 7 ranks 0..6): clock..power_thermal with safe degrade.   | || [B.0] COG_2     ||
+# || | - [B.3] Z=-1 Body Contract Sanctuary: Declares `tiers=3|surfaces=7|no_leak=true` yielding to Block 4 QA.      | || [B.0] COG_3     ||
+# || | For Everyday Builders: Lists exact minimum, everyday, and workstation gear levels so apps never crash.        | || [B.0] HUMAN WHY ||
+# || | For Systems Architects: Static `min <= ideal <= max` contracts eliminating heap allocations (`ALLOC_ZERO`).   | || [B.0] SYS WHY   ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [B.0] [/B.0]    ||
+# ||                                                                                                                   || [B.1] OPEN      ||
+# || +---[ B.1: Sub-Assembly 3.1: Vertical Tier Envelopes (`min` -> `ideal` -> `max`) | Z=0 CHAMBER ] ---------------+ || [B.1] 3 TIERS   ||
+# || | Monotonic RAM (`64 -> 3072 -> 65536` MiB), clock (`1 -> 60 -> 240` Hz), audio (`9600 -> 48k -> 192k` Hz).     | || [B.1] MONOTONIC ||
+[[tiers]]                                                                                                          # | || [TIER 1] MIN    ||
+id = "min"                                                                                                         # | || Z=0 | RANK=0    ||
+rank = 0                                                                                                           # | || Z=0 | MIN TIER  ||
+ram_floor_mib = 64                                                                                                 # | || Z=0 | 64 MiB    ||
+clock_hz = 1                                                                                                       # | || Z=0 | 1 Hz      ||
+audio_hz = 9600                                                                                                    # | || Z=0 | 9600 Hz   ||
+display_mode = "headless_serial_com1_vga_or_cpu_fb"                                                                # | || Z=0 | DISPLAY   ||
+ai_mode = "deterministic_cpu_tryte5_safe_arena"                                                                    # | || Z=0 | AI SAFE   ||
+comms_mode = "faithnet_rung1_uart_slip_or_afsk"                                                                    # | || Z=0 | COMMS     ||
+fallback_rule = "Unconditional floor; never crashes when desktop, GPU, or NICs fail."                              # | || Z=0 | RULE      ||
+aside = "Survival tier for rescue shells, minimal QEMU, or degraded laptops."                                      # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | TIER IDEAL||
+[[tiers]]                                                                                                          # | || [TIER 2] IDEAL  ||
+id = "ideal"                                                                                                       # | || Z=0 | RANK=1    ||
+rank = 1                                                                                                           # | || Z=0 | IDEAL     ||
+ram_floor_mib = 3072                                                                                               # | || Z=0 | 3072 MiB  ||
+clock_hz = 60                                                                                                      # | || Z=0 | 60 Hz     ||
+audio_hz = 48000                                                                                                   # | || Z=0 | 48000 Hz  ||
+display_mode = "double_buffered_wayland_x11_kms_plus_350mib_floor"                                                 # | || Z=0 | DISPLAY   ||
+ai_mode = "calibration_clamped_local_gguf_05b_to_7b"                                                               # | || Z=0 | AI LOCAL  ||
+comms_mode = "faithnet_rungs1_to_3_ipc_udp_and_zerobrick_wifi"                                                     # | || Z=0 | COMMS     ||
+fallback_rule = "Step down gracefully to min if thermal, VRAM, or Wi-Fi guard trips."                              # | || Z=0 | RULE      ||
+aside = "Daily workstation sweet spot protecting interactive responsiveness."                                      # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | TIER MAX  ||
+[[tiers]]                                                                                                          # | || [TIER 3] MAX    ||
+id = "max"                                                                                                         # | || Z=0 | RANK=2    ||
+rank = 2                                                                                                           # | || Z=0 | MAX TIER  ||
+ram_floor_mib = 65536                                                                                              # | || Z=0 | 65536 MiB ||
+clock_hz = 240                                                                                                     # | || Z=0 | 240 Hz    ||
+audio_hz = 192000                                                                                                  # | || Z=0 | 192000 Hz ||
+display_mode = "multi_monitor_4k_hdr_vulkan_dx12_metal"                                                            # | || Z=0 | DISPLAY   ||
+ai_mode = "multi_gpu_npu_parallel_cpisi_and_local_swarms"                                                          # | || Z=0 | AI SWARM  ||
+comms_mode = "multi_gig_mesh_plus_explicit_operator_airlock"                                                       # | || Z=0 | COMMS     ||
+fallback_rule = "Cascade smoothly through ideal down to min with zero dropped frames."                             # | || Z=0 | RULE      ||
+aside = "High-end multi-core/NPU workstation ceiling ready without code changes."                                  # | || Z=-1 | ASIDE    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [B.1] [/B.1]    ||
+# ||                                                                                                                   || [B.2] OPEN      ||
+# || +---[ B.2: Sub-Assembly 3.2: Seven Required Track 0 HAL Surfaces (`rank 0..6`) | Z=0 CHAMBER ] -----------------+ || [B.2] 7 SURFS   ||
+# || | Pairs downstream consumers with explicit `min`, `ideal`, and `max` hardware contracts (`ALLOC_ZERO_HEAP`).    | || [B.2] ZERO HEAP ||
+[[surfaces]]                                                                                                       # | || [SURF 1] CLOCK  ||
+id = "clock_entropy"                                                                                               # | || Z=0 | RANK=0    ||
+rank = 0                                                                                                           # | || Z=0 | SURFACE 0 ||
+consumers = ["Cornerstone", "FaithNet", "Track 1"]                                                                 # | || Z=0 | CONSUMERS ||
+min_contract = "Poll counter or PIT + deterministic static seed"                                                   # | || Z=0 | MIN       ||
+ideal_contract = "CLOCK_MONOTONIC / RDTSC + OS/hardware RNG"                                                       # | || Z=0 | IDEAL     ||
+max_contract = "Invariant TSC + RDSEED / hardware cryptographic entropy"                                           # | || Z=0 | MAX       ||
+degrade_behavior = "Hold monotonic software beat counters; never walk clock backwards."                            # | || Z=0 | DEGRADE   ||
+aside = "Heartbeat of the whole machine; rollback still steps forward in time."                                    # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | SURF NEXT ||
+[[surfaces]]                                                                                                       # | || [SURF 2] DISPLAY||
+id = "display"                                                                                                     # | || Z=0 | RANK=1    ||
+rank = 1                                                                                                           # | || Z=0 | SURFACE 1 ||
+consumers = ["Cornerstone", "Track 5 Login", "Track 5 Desktop"]                                                    # | || Z=0 | CONSUMERS ||
+min_contract = "Headless sink, COM1 serial TTY, 80x25 VGA 0xB8000, or GOP FB"                                      # | || Z=0 | MIN       ||
+ideal_contract = "Double-buffered 60-144 Hz Wayland/X11/DRM-KMS + 350 MiB floor"                                   # | || Z=0 | IDEAL     ||
+max_contract = "Multi-monitor 4K/HDR high-refresh + GPU compute/mesh shaders"                                      # | || Z=0 | MAX       ||
+degrade_behavior = "Drop GPU -> CPU linear framebuffer -> serial TTY -> silent headless."                          # | || Z=0 | DEGRADE   ||
+aside = "Cornerstone's visual motor falls back cleanly with zero game/OS crash."                                   # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | SURF NEXT ||
+[[surfaces]]                                                                                                       # | || [SURF 3] AUDIO  ||
+id = "audio"                                                                                                       # | || Z=0 | RANK=2    ||
+rank = 2                                                                                                           # | || Z=0 | SURFACE 2 ||
+consumers = ["Cornerstone TX", "FaithNet Rung 1 TX+RX"]                                                            # | || Z=0 | CONSUMERS ||
+min_contract = "Silent null sink or PC-speaker / 9600 Hz mono PCM"                                                 # | || Z=0 | MIN       ||
+ideal_contract = "Full-duplex 48 kHz stereo PCM (cAVS / PipeWire / ALSA) 7-bus"                                    # | || Z=0 | IDEAL     ||
+max_contract = "192 kHz low-latency multi-channel spatial DSP / HDA"                                               # | || Z=0 | MAX       ||
+degrade_behavior = "Mute cleanly to silent zero-heap ring rather than blocking frame pace."                        # | || Z=0 | DEGRADE   ||
+aside = "Serves both Cornerstone 7-bus audio and FaithNet acoustic AFSK/Morse."                                    # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | SURF NEXT ||
+[[surfaces]]                                                                                                       # | || [SURF 4] INPUT  ||
+id = "input"                                                                                                       # | || Z=0 | RANK=3    ||
+rank = 3                                                                                                           # | || Z=0 | SURFACE 3 ||
+consumers = ["Cornerstone", "Desktop", "OmniCode REPL"]                                                            # | || Z=0 | CONSUMERS ||
+min_contract = "7-bit plain ASCII TTY (`COM1` / `stdin`) Standard-Keyboard Floor"                                  # | || Z=0 | MIN       ||
+ideal_contract = "Keyboard + trackpad/mouse + USB HID gamepad ring (`ALLOC_ZERO_HEAP`)"                            # | || Z=0 | IDEAL     ||
+max_contract = "Multi-touch, pressure stylus, voice mic, haptics, XR controllers"                                  # | || Z=0 | MAX       ||
+degrade_behavior = "Fall back to standard keyboard + ASCII line input seamlessly."                                 # | || Z=0 | DEGRADE   ||
+aside = "Guarantees no child or operator is locked out without special hardware."                                  # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | SURF NEXT ||
+[[surfaces]]                                                                                                       # | || [SURF 5] STORE  ||
+id = "storage"                                                                                                     # | || Z=0 | RANK=4    ||
+rank = 4                                                                                                           # | || Z=0 | SURFACE 4 ||
+consumers = ["Track 0 ROMs", "Track 3 Pre-Login Storage"]                                                          # | || Z=0 | CONSUMERS ||
+min_contract = "512B physical sectors + compiled `.rodata` Config ROM tables"                                      # | || Z=0 | MIN       ||
+ideal_contract = "NVMe block I/O respecting DRAM-less flush discipline + Track 3 VFS"                              # | || Z=0 | IDEAL     ||
+max_contract = "Multi-NVMe direct-IO streaming + hot-plug archival vessels"                                        # | || Z=0 | MAX       ||
+degrade_behavior = "Serve read-only `.rodata` defaults cleanly (`loaded_from_data = false`)."                      # | || Z=0 | DEGRADE   ||
+aside = "Powers bootable floppies/ISOs and prevents thrashing DRAM-less SSDs."                                     # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | SURF NEXT ||
+[[surfaces]]                                                                                                       # | || [SURF 6] COMMS  ||
+id = "comms"                                                                                                       # | || Z=0 | RANK=5    ||
+rank = 5                                                                                                           # | || Z=0 | SURFACE 5 ||
+consumers = ["FaithNet FNP/1", "Track 4 Networking"]                                                               # | || Z=0 | CONSUMERS ||
+min_contract = "Copper UART (`COM1`/`tty*` RFC 1055 SLIP), AFSK PCM, island IPC"                                   # | || Z=0 | MIN       ||
+ideal_contract = "Rung 2-3 IPC/LAN UDP + single-channel STA+AP Zero-Brick Wi-Fi guard"                             # | || Z=0 | IDEAL     ||
+max_contract = "Multi-gig LAN mesh + operator-unlocked Rung 4 TLS airlock"                                         # | || Z=0 | MAX       ||
+degrade_behavior = "Yield to `0:AWAIT` / local `island` mode cleanly on radio/link loss."                          # | || Z=0 | DEGRADE   ||
+aside = "Gives FaithNet `HardwareProfile` truth while protecting host Wi-Fi."                                      # | || Z=-1 | ASIDE    ||
+                                                                                                                   # | || Z=0 | SURF NEXT ||
+[[surfaces]]                                                                                                       # | || [SURF 7] POWER  ||
+id = "power_thermal"                                                                                               # | || Z=0 | RANK=6    ||
+rank = 6                                                                                                           # | || Z=0 | SURFACE 6 ||
+consumers = ["Local AI Calibration", "Track 1 Scheduler", "BodyProbe"]                                             # | || Z=0 | CONSUMERS ||
+min_contract = "Fixed-AC neutral assumption (`T4 = 0:AWAIT`) when sensors are absent"                              # | || Z=0 | MIN       ||
+ideal_contract = "Live `/sys/class/power_supply` AC/battery + thermal zone monitoring"                             # | || Z=0 | IDEAL     ||
+max_contract = "Granular package power capping + quiet/sustained thermal telemetry"                                # | || Z=0 | MAX       ||
+degrade_behavior = "Emit `TRAP_THERMAL_POWER` (`0xFD`) so workloads ease from max -> min."                         # | || Z=0 | DEGRADE   ||
+aside = "Stops runaway compute from draining batteries or overheating laptops."                                    # | || Z=-1 | ASIDE    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [B.2] [/B.2]    ||
+# ||   + - [ B.3: Body Contract Sanctuary | BODY --> AUDIT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - -+ || [B.3] Z=-1 BOX  ||
+# ||   : @body_contract archetype=data_contract|tiers=3|surfaces=7|no_leak=true                                      : || [B.3] CONTRACT  ||
+# ||   : All 3 monotonic tiers and 7 HAL surfaces verified; handing over cleanly to Block 4 Audit Gate.              : || [B.3] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.3] FLOOR     ||
+# +====================================================================================================================+===================+
 
-# --- Sub-Assembly 2.1: Global Physical Floor & Ceiling Envelope ---------------
+# +====================================================================================================================+===================+
+# || BLOCK 4: AUDIT BLOCK | Envelope Monotonicity, Cap Latch & Safe-Fallback Verification Gate                         || [Z:+1] AUDIT    ||
+# ||                                                                                                                   || [A.0] OPEN      ||
+# || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] ---------------------------------+ || Z=0 | A.0: MAP  ||
+# || | [A.1] [audit.invariants] | [A.2] [audit.checks] | [A.3] Quad-State T4 Tripwire Matrix                         | || Z=-1 | MAP      ||
+# ||   + - [ [A.0] DUAL-AUDIENCE WHY & @audit_contract HANDSHAKE | Z=-1 SANCTUARY ] ---------------------------------+ || Z=-1 | SANCTUARY||
+# ||   : WHY Everyday: Checks `min <= ideal <= max` arithmetic and ensures every device has a working rescue gear.   : || Z=-1 | WHY      ||
+# ||   : WHY Systems: Pairs Verification (3 tiers, 7 surfaces, 16 cap bits) + Validation (Track 0/4/5 parity).       : || Z=-1 | WHY      ||
+# ||   : GATE: AUDIT VERIFIED & VALIDATED (+1:PROCEED) --> CLOSING BLOCK (Live Handoff State & Seal).                : || Z=-1 | HANDOFF  ||
+# ||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                            : || Z=-1 | CONTRACT ||
+# ||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                    : || Z=-1 | CONTRACT+||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=0 | [/ASIDE]  ||
+# || +---------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.0]    ||
+# ||                                                                                                                   || [A.1] OPEN      ||
+# || +---[ A.1: MACHINE-CHECKED ENVELOPE INVARIANTS ([audit.invariants]) | Z=0 CHAMBER ] ----------------------------+ || Z=0 | A.1 VERIFY||
+[audit.invariants]                                                                                                 # | || Z=+1 | TABLE    ||
+expected_tiers = 3                                                                                                 # | || Z=0 | TIERS=3   ||
+expected_surfaces = 7                                                                                              # | || Z=0 | SURFS=7   ||
+expected_capability_bits = 16                                                                                      # | || Z=0 | BITS=16   ||
+monotonic_envelopes = true                                                                                         # | || Z=0 | MONOTONIC ||
+mandatory_min_fallback = true                                                                                      # | || Z=0 | MIN SAFE  ||
+zero_heap_surface_contracts = true                                                                                 # | || Z=0 | ZERO HEAP ||
+# || +---------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.1]    ||
+# ||                                                                                                                   || [A.2] OPEN      ||
+# || +---[ A.2: VERIFICATION & VALIDATION MATRIX ([audit.checks]) | Z=0 CHAMBER ] -----------------------------------+ || Z=0 | A.2 CHECK ||
+[audit.checks]                                                                                                     # | || Z=+1 | VALIDATE ||
+omnicheck_toml = "omnicheck toml data/profiles/elasticity_tiers.toml"                                              # | || Z=0 | TOML CHK  ||
+omnicheck_tablet = "omnicheck tablet data/profiles/elasticity_tiers.tablet"                                        # | || Z=0 | TAB CHK   ||
+omnicheck_track = "omnicheck track -v ."                                                                           # | || Z=0 | TRACK CHK ||
+active_parity_targets = [                                                                                          # | || Z=0 | ACTIVE    ||
+    "track.toml",                                                                                                  # | || Z=0 | TRACK TOML||
+    "track.frame",                                                                                                 # | || Z=0 | TRACK FRM ||
+    "data/profiles/elasticity_tiers.tablet",                                                                       # | || Z=0 | PAIR TAB  ||
+]                                                                                                                  # | || Z=0 | END LIST  ||
+planned_parity_targets = [                                                                                         # | || Z=0 | PLANNED   ||
+    "bedrock/capabilities/mod.rs",                                                                                 # | || Z=0 | PASS 2 RS ||
+    "include/bedrock/capabilities/capabilities.h",                                                                 # | || Z=0 | PASS 2 H  ||
+    "hal/surfaces/",                                                                                               # | || Z=0 | HAL SURFS ||
+]                                                                                                                  # | || Z=0 | END LIST  ||
+# || +---------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.2]    ||
+# ||                                                                                                                   || [A.3] OPEN      ||
+# || +---[ A.3: QUAD-STATE T4 TRIPWIRE MATRIX ([audit.tripwires]) | Z=0 CHAMBER ] -----------------------------------+ || Z=0 | A.3 T4    ||
+[audit.tripwires]                                                                                                  # | || Z=+1 | TRIPWIRES||
+proceed_pos1 = "3 tiers (`min<=ideal<=max`), 7 surfaces, 16 cap bits, and 140-col pair pass"                       # | || Z=+1 | +1 OK    ||
+await_0 = "Envelope ready on standby pending Leg 0 Pass 2 capabilities codegen"                                    # | || Z=0 |  0 AWAIT  ||
+rollback_neg1 = "Any non-monotonic floor or missing min degrade path aborts pre-HALT"                              # | || Z=-1 | -1 BRAKE ||
+halt_null = "Shebang injection, broken seal, or non-ASCII byte locks envelope profile"                             # | || Z=-1 | NULL HALT||
+# || +---------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.3]    ||
+# +====================================================================================================================+===================+
 
-[bounds]
-tiers = ["min", "ideal", "max"]
-fallback_tier = "min"
-required_surfaces = 7
-sector_size_bytes = 512
-stage2_arena_bytes = 1488896
-ram_headless_floor_mib = 64
-ram_desktop_floor_mib = 3072
-vram_display_floor_mib = 350
-clock_hz_min = 1
-clock_hz_ideal = 60
-clock_hz_max = 240
-audio_hz_min = 9600
-audio_hz_ideal = 48000
-audio_hz_max = 192000
-zero_brick_read_only_probes = true
-allow_global_egress_default = false
-
-# --- Sub-Assembly 2.2: 16 Deterministic Bit Positions for CSR `@[ -8 ]` (`cap`)
-
-[[capability_bits]]
-bit = 0
-mask_hex = "0x0001"
-symbol = "CAP_CLOCK_MONOTONIC"
-surface = "clock_entropy"
-aside = "Set when non-decreasing monotonic tick source is live."
-
-[[capability_bits]]
-bit = 1
-mask_hex = "0x0002"
-symbol = "CAP_ENTROPY_HW"
-surface = "clock_entropy"
-aside = "Set when hardware RNG/RDSEED entropy is available."
-
-[[capability_bits]]
-bit = 2
-mask_hex = "0x0004"
-symbol = "CAP_DISPLAY_LINEAR_FB"
-surface = "display"
-aside = "Set when VGA/UEFI GOP or software raster framebuffer is writable."
-
-[[capability_bits]]
-bit = 3
-mask_hex = "0x0008"
-symbol = "CAP_DISPLAY_GPU_ACCEL"
-surface = "display"
-aside = "Set when compositor/GPU acceleration meets display safety floor."
-
-[[capability_bits]]
-bit = 4
-mask_hex = "0x0010"
-symbol = "CAP_AUDIO_AFSK_9600"
-surface = "audio"
-aside = "Set when 9600 Hz mono PCM meets FaithNet Rung 1 acoustic floor."
-
-[[capability_bits]]
-bit = 5
-mask_hex = "0x0020"
-symbol = "CAP_AUDIO_FULL_DUPLEX_48K"
-surface = "audio"
-aside = "Set when full-duplex 48 kHz+ TX/RX PCM audio is active."
-
-[[capability_bits]]
-bit = 6
-mask_hex = "0x0040"
-symbol = "CAP_INPUT_ASCII_TTY"
-surface = "input"
-aside = "Set when 7-bit ASCII keyboard or serial COM1/stdin input is ready."
-
-[[capability_bits]]
-bit = 7
-mask_hex = "0x0080"
-symbol = "CAP_INPUT_HID_RING"
-surface = "input"
-aside = "Set when zero-heap pointer, gamepad, or USB HID ring is active."
-
-[[capability_bits]]
-bit = 8
-mask_hex = "0x0100"
-symbol = "CAP_STORAGE_SECTOR_512"
-surface = "storage"
-aside = "Set when 512-byte sector or `.rodata` ROM reads succeed."
-
-[[capability_bits]]
-bit = 9
-mask_hex = "0x0200"
-symbol = "CAP_STORAGE_NVME_DIRECT"
-surface = "storage"
-aside = "Set when NVMe/block storage telemetry and bounded streaming work."
-
-[[capability_bits]]
-bit = 10
-mask_hex = "0x0400"
-symbol = "CAP_COMMS_UART_SLIP"
-surface = "comms"
-aside = "Set when RFC 1055 SLIP serial (`COM1` / `tty*`) or IPC ring works."
-
-[[capability_bits]]
-bit = 11
-mask_hex = "0x0800"
-symbol = "CAP_COMMS_WIFI_ZEROBRICK"
-surface = "comms"
-aside = "Set when read-only LAN/Wi-Fi probe validates STA+AP safety."
-
-[[capability_bits]]
-bit = 12
-mask_hex = "0x1000"
-symbol = "CAP_POWER_LIVE_TELEMETRY"
-surface = "power_thermal"
-aside = "Set when `/sys/class/power_supply` or thermal sysfs sensors read."
-
-[[capability_bits]]
-bit = 13
-mask_hex = "0x2000"
-symbol = "CAP_VIRT_HW_ACCEL"
-surface = "clock_entropy"
-aside = "Set when VT-x / KVM hardware virtualization accelerates QEMU verification."
-
-[[capability_bits]]
-bit = 14
-mask_hex = "0x4000"
-symbol = "CAP_AI_GPU_COMPUTE"
-surface = "display"
-aside = "Set when discrete/AI compute VRAM exceeds the 350 MiB display floor."
-
-[[capability_bits]]
-bit = 15
-mask_hex = "0x8000"
-symbol = "CAP_HOST_IN_WAITING"
-surface = "power_thermal"
-aside = "Set when running hosted atop Linux/Windows/macOS before native metal."
-
-# ==============================================================================
-# BLOCK 3: BODY BLOCK
-# ( Three Elasticity Tiers & Seven Track 0 HAL Surfaces )
-# ==============================================================================
-
-# --- Sub-Assembly 3.1: Vertical Tier Envelopes (min -> ideal -> max) ----------
-# Defines how systems step down safely when hardware shrinks or rise smoothly
-# when abundant workstation or multi-GPU resources appear. Ranks `0..2` enforce
-# monotonic RAM (`64 -> 3072 -> 65536` MiB), clock (`1 -> 60 -> 240` Hz), and
-# audio (`9600 -> 48000 -> 192000` Hz) floors without dynamic heap allocation.
-
-[[tiers]]
-id = "min"
-rank = 0
-ram_floor_mib = 64
-clock_hz = 1
-audio_hz = 9600
-display_mode = "headless_serial_com1_vga_or_cpu_fb"
-ai_mode = "deterministic_cpu_tryte5_safe_arena"
-comms_mode = "faithnet_rung1_uart_slip_or_afsk"
-fallback_rule = "Unconditional floor; never crashes when desktop, GPU, or NICs fail."
-aside = "Survival tier for rescue shells, minimal QEMU, or degraded laptops."
-
-[[tiers]]
-id = "ideal"
-rank = 1
-ram_floor_mib = 3072
-clock_hz = 60
-audio_hz = 48000
-display_mode = "double_buffered_wayland_x11_kms_plus_350mib_floor"
-ai_mode = "calibration_clamped_local_gguf_05b_to_7b"
-comms_mode = "faithnet_rungs1_to_3_ipc_udp_and_zerobrick_wifi"
-fallback_rule = "Step down gracefully to min if thermal, VRAM, or Wi-Fi guard trips."
-aside = "Daily workstation sweet spot protecting interactive responsiveness."
-
-[[tiers]]
-id = "max"
-rank = 2
-ram_floor_mib = 65536
-clock_hz = 240
-audio_hz = 192000
-display_mode = "multi_monitor_4k_hdr_vulkan_dx12_metal"
-ai_mode = "multi_gpu_npu_parallel_cpisi_and_local_swarms"
-comms_mode = "multi_gig_mesh_plus_explicit_operator_airlock"
-fallback_rule = "Cascade smoothly through ideal down to min with zero dropped frames."
-aside = "High-end multi-core/NPU workstation ceiling ready without code changes."
-
-# --- Sub-Assembly 3.2: The Seven Required Track 0 HAL Surfaces ----------------
-# Ranked identically (`0..6`) to `track.toml`; every surface pairs downstream
-# consumers with explicit `min`, `ideal`, and `max` hardware contracts under
-# one zero-heap capability mask (`ALLOC_ZERO_HEAP`).
-
-[[surfaces]]
-id = "clock_entropy"
-rank = 0
-consumers = ["Cornerstone", "FaithNet", "Track 1"]
-min_contract = "Poll counter or PIT + deterministic static seed"
-ideal_contract = "CLOCK_MONOTONIC / RDTSC + OS/hardware RNG"
-max_contract = "Invariant TSC + RDSEED / hardware cryptographic entropy"
-degrade_behavior = "Hold monotonic software beat counters; never walk clock backwards."
-aside = "Heartbeat of the whole machine; rollback still steps forward in time."
-
-[[surfaces]]
-id = "display"
-rank = 1
-consumers = ["Cornerstone", "Track 5 Login", "Track 5 Desktop"]
-min_contract = "Headless sink, COM1 serial TTY, 80x25 VGA 0xB8000, or GOP FB"
-ideal_contract = "Double-buffered 60-144 Hz Wayland/X11/DRM-KMS + 350 MiB floor"
-max_contract = "Multi-monitor 4K/HDR high-refresh + GPU compute/mesh shaders"
-degrade_behavior = "Drop GPU -> CPU linear framebuffer -> serial TTY -> silent headless."
-aside = "Cornerstone's visual motor falls back cleanly with zero game/OS crash."
-
-[[surfaces]]
-id = "audio"
-rank = 2
-consumers = ["Cornerstone TX", "FaithNet Rung 1 TX+RX"]
-min_contract = "Silent null sink or PC-speaker / 9600 Hz mono PCM"
-ideal_contract = "Full-duplex 48 kHz stereo PCM (cAVS / PipeWire / ALSA) 7-bus"
-max_contract = "192 kHz low-latency multi-channel spatial DSP / HDA"
-degrade_behavior = "Mute cleanly to silent zero-heap ring rather than blocking frame pace."
-aside = "Serves both Cornerstone 7-bus audio and FaithNet acoustic AFSK/Morse."
-
-[[surfaces]]
-id = "input"
-rank = 3
-consumers = ["Cornerstone", "Desktop", "OmniCode REPL"]
-min_contract = "7-bit plain ASCII TTY (`COM1` / `stdin`) Standard-Keyboard Floor"
-ideal_contract = "Keyboard + trackpad/mouse + USB HID gamepad ring (`ALLOC_ZERO_HEAP`)"
-max_contract = "Multi-touch, pressure stylus, voice mic, haptics, XR controllers"
-degrade_behavior = "Fall back to standard keyboard + ASCII line input seamlessly."
-aside = "Guarantees no child or operator is locked out without special hardware."
-
-[[surfaces]]
-id = "storage"
-rank = 4
-consumers = ["Track 0 ROMs", "Track 3 Pre-Login Storage"]
-min_contract = "512B physical sectors + compiled `.rodata` Config ROM tables"
-ideal_contract = "NVMe block I/O respecting DRAM-less flush discipline + Track 3 VFS"
-max_contract = "Multi-NVMe direct-IO streaming + hot-plug archival vessels"
-degrade_behavior = "Serve read-only `.rodata` defaults cleanly (`loaded_from_data = false`)."
-aside = "Powers bootable floppies/ISOs and prevents thrashing DRAM-less SSDs."
-
-[[surfaces]]
-id = "comms"
-rank = 5
-consumers = ["FaithNet FNP/1", "Track 4 Networking"]
-min_contract = "Copper UART (`COM1`/`tty*` RFC 1055 SLIP), AFSK PCM, island IPC"
-ideal_contract = "Rung 2-3 IPC/LAN UDP + single-channel STA+AP Zero-Brick Wi-Fi guard"
-max_contract = "Multi-gig LAN mesh + operator-unlocked Rung 4 TLS airlock"
-degrade_behavior = "Yield to `0:AWAIT` / local `island` mode cleanly on radio/link loss."
-aside = "Gives FaithNet `HardwareProfile` truth while protecting host Wi-Fi."
-
-[[surfaces]]
-id = "power_thermal"
-rank = 6
-consumers = ["Local AI Calibration", "Track 1 Scheduler", "BodyProbe"]
-min_contract = "Fixed-AC neutral assumption (`T4 = 0:AWAIT`) when sensors are absent"
-ideal_contract = "Live `/sys/class/power_supply` AC/battery + thermal zone monitoring"
-max_contract = "Granular package power capping + quiet/sustained thermal telemetry"
-degrade_behavior = "Emit `TRAP_THERMAL_POWER` (`0xFD`) so workloads ease from max -> min."
-aside = "Stops runaway compute from draining batteries or overheating laptops."
-
-# ==============================================================================
-# BLOCK 4: AUDIT PROCEDURES BLOCK
-# ( Completeness, Monotonic Range & Safe-Fallback Verification )
-# ==============================================================================
-
-[audit.invariants]
-expected_tiers = 3
-expected_surfaces = 7
-expected_capability_bits = 16
-monotonic_envelopes = true
-mandatory_min_fallback = true
-zero_heap_surface_contracts = true
-
-[audit.checks]
-omnicheck_toml = "omnicheck toml data/profiles/elasticity_tiers.toml"
-omnicheck_tablet = "omnicheck tablet data/profiles/elasticity_tiers.tablet"
-omnicheck_track = "omnicheck track -v ."
-active_parity_targets = [
-    "track.toml",
-    "track.frame",
-    "data/profiles/elasticity_tiers.tablet",
-]
-planned_parity_targets = [
-    "bedrock/capabilities/mod.rs",
-    "include/bedrock/capabilities/capabilities.h",
-    "hal/surfaces/",
-]
-
-# ==============================================================================
-# BLOCK 5: CLOSING BLOCK
-# ( Tablet Pairing, Downstream Track Handoff & Seal )
-# ==============================================================================
-
-[closing.handoff]
-source_of_truth_pair = "data/profiles/elasticity_tiers.tablet"
-contract_role = "Pin vertical Min<->Ideal<->Max bounds and @[-8] cap mask before Leg 0 Pass 2"
-doc_ref = "../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc"
-downstream_consumers = [
-    "track_0:bedrock/capabilities",
-    "track_0:hal/surfaces",
-    "track_4:faithnet_hardware_profile",
-    "track_5:cornerstone_display_floor",
-]
-
-[closing.seal]
-coordinate = "v0.1.3-dev"
-t4_state = "+1:PROCEED"
-status = "TRACK_0_DATA_ELASTICITY_TOML_SEALED"
+# +====================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | Baton Delivery, 4 T4 Switch Positions & Isaiah 33:6 Seal                                 || [Z:+1] CLOSING  ||
+# ||                                                                                                                   || [C.0] OPEN      ||
+# || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] ----------------------------+ || Z=0 | C.0: MAP  ||
+# || | [C.1] [closing.handoff] | [C.2] [closing.positions] (+1 / 0 / -1 / NULL) | [C.3] [closing.seal] & WEB Echo    | || Z=-1 | MAP      ||
+# ||   + - [ [C.0] DUAL-AUDIENCE WHY & @closing_contract HANDSHAKE | Z=-1 SANCTUARY ] -------------------------------+ || Z=-1 | SANCTUARY||
+# ||   : WHY Everyday: Clears verified min/ideal/max envelopes for Track 0 HAL, FaithNet, and Cornerstone.           : || Z=-1 | WHY      ||
+# ||   : WHY Systems: Pairs 1:1 with `elasticity_tiers.tablet`, locking 4 consumers and all 4 T4 positions.          : || Z=-1 | WHY      ||
+# ||   : GATE: AUDIT VERIFIED (+1:PROCEED) --> CLOSING OUTPUT PORT --> 4 Downstream Elasticity Consumers.            : || Z=-1 | HANDOFF  ||
+# ||   : @closing_contract archetype=data_contract_closing | baton_consumers=4                                       : || Z=-1 | CONTRACT ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                      : || Z=-1 | CONTRACT+||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=0 | [/ASIDE]  ||
+# || +---------------------------------------------------------------------------------------------------------------+ || Z=0 | [/C.0]    ||
+# ||                                                                                                                   || [C.1] OPEN      ||
+# || +---[ C.1: TABLET PAIRING & BATON HANDOFF ([closing.handoff]) | Z=0 CHAMBER ] ----------------------------------+ || Z=0 | C.1 BATON ||
+[closing.handoff]                                                                                                  # | || Z=+1 | HANDOFF  ||
+source_of_truth_pair = "data/profiles/elasticity_tiers.tablet"                                                     # | || Z=0 | PAIR REF  ||
+contract_role = "Pin vertical Min<->Ideal<->Max bounds and @[-8] cap mask before Leg 0 Pass 2"                     # | || Z=0 | ROLE      ||
+doc_ref = "../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc"                                   # | || Z=0 | DOC REF   ||
+downstream_consumers = [                                                                                           # | || Z=0 | CONSUMERS ||
+    "track_0:bedrock/capabilities",                                                                                # | || Z=0 | CAPS 0    ||
+    "track_0:hal/surfaces",                                                                                        # | || Z=0 | SURFS 0   ||
+    "track_4:faithnet_hardware_profile",                                                                           # | || Z=0 | TRACK 4   ||
+    "track_5:cornerstone_display_floor",                                                                           # | || Z=0 | TRACK 5   ||
+]                                                                                                                  # | || Z=0 | END LIST  ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.1]    ||
+# ||                                                                                                                   || [C.2] OPEN      ||
+# || +---[ C.2: QUAD-STATE T4 OPERATIONAL SWITCH POSITIONS ([closing.positions]) | Z=0 CHAMBER ] --------------------+ || Z=0 | C.2 T4    ||
+[closing.positions]                                                                                                # | || Z=+1 | SWITCHES ||
+proceed_pos1 = "+1:PROCEED -> 3 tiers and 7 HAL surfaces verified 1:1 with elasticity_tiers.tablet"                # | || Z=+1 | +1 OK    ||
+await_0 = "0:AWAIT -> standby pending Leg 0 Pass 2 capability latch lowering"                                      # | || Z=0 |  0 AWAIT  ||
+rollback_neg1 = "-1:ROLLBACK -> any non-monotonic floor or missing min fallback aborts pre-HALT"                   # | || Z=-1 | -1 BRAKE ||
+halt_null = "NULL:HALT -> corrupt seal or egress default breach locks Track 0 elasticity"                          # | || Z=-1 | NULL HALT||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.2]    ||
+# ||                                                                                                                   || [C.3] OPEN      ||
+# || +---[ C.3: RECONCILIATION SEAL & WEB ECHO ([closing.seal]) | Z=0 CHAMBER ] -------------------------------------+ || [C.3] SEAL      ||
+[closing.seal]                                                                                                     # | || Z=+1 | SEAL     ||
+coordinate = "v0.1.3-dev"                                                                                          # | || Z=0 | COORD     ||
+t4_state = "+1:PROCEED"                                                                                            # | || Z=0 | T4 STATE  ||
+status = "TRACK_0_DATA_ELASTICITY_TOML_SEALED"                                                                     # | || Z=0 | SEALED    ||
+# ||   + - [ SCRIPTURE:WEB:ECHO | UNSEALED BY ISAIAH 33:6 ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=-1 | WEB ECHO ||
+# ||   : @scripture_web_echo Isaiah 33:6 :: "There will be stability in your times, abundance of salvation,          : || Z=-1 | CLOSING  ||
+# ||   :   wisdom, and knowledge. The fear of Yahweh is your treasure."                                              : || Z=-1 | B5 SEALED||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=-1 | FLOOR    ||
+# || +---------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.3]    ||
+# +====================================================================================================================+===================+

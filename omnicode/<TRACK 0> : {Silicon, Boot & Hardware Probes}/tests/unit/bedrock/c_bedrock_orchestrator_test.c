@@ -68,6 +68,23 @@ static int check_profile_decoders_and_macros(void) {
     uint64_t val64 = 0ULL;
     omnicode_regbank_t bank;
     uint64_t reg_out = 0ULL;
+    omnicode_chassis_probe_t chassis = omni_chassis_probe_compile_time();
+
+    if (chassis.ptr_bits != 64U && chassis.ptr_bits != 32U) {
+        fprintf(stderr, "[ERR ] Invalid chassis ptr_bits=%u\n", (unsigned)chassis.ptr_bits);
+        return 1;
+    }
+    if (chassis.view_cols_min != 80U || chassis.view_cols_max != 140U ||
+        chassis.default_tier != OMNI_TIER_MIN) {
+        fprintf(stderr, "[ERR ] Invalid chassis view bounds or default tier\n");
+        return 1;
+    }
+    if (omni_chassis_select_view_cols(79U) != 80U ||
+        omni_chassis_select_view_cols(100U) != 100U ||
+        omni_chassis_select_view_cols(140U) != 140U) {
+        fprintf(stderr, "[ERR ] Chassis view width selector mismatch\n");
+        return 1;
+    }
 
     sl_u64.ptr = s_u64;
     sl_u64.len = sizeof(s_u64) - 1U;
@@ -135,6 +152,22 @@ OMNI_STATIC_ASSERT(
     sizeof(omnicode_regbank_t) == 208U,
     orch_regbank_abi_size,
     "Transitive RegBank layout must match 208 bytes"
+);
+OMNI_STATIC_ASSERT(
+    sizeof(omnicode_chassis_probe_t) == 12U,
+    orch_chassis_probe_abi_size,
+    "omnicode_chassis_probe_t must stay exact 12 bytes with zero padding"
+);
+OMNI_STATIC_ASSERT(
+    OMNI_VIEW_COLS_RESCUE == 80U && OMNI_VIEW_COLS_COMPACT == 100U &&
+        OMNI_VIEW_COLS_SOVEREIGN == 140U,
+    orch_view_cols_ladder,
+    "Operator viewport ladder must pin 80 / 100 / 140 column floors"
+);
+OMNI_STATIC_ASSERT(
+    (OMNI_C_STD_TIER >= 9) || (OMNI_CXX_STD_TIER >= 20),
+    orch_polyglot_std_ladder,
+    "Bedrock orchestrator must detect active ISO C99..C23 or C++20..23 tier"
 );
 
 /*

@@ -1,6 +1,6 @@
 # ==============================================================================
 # BLOCK 1: METADATA BLOCK
-# ( [Z:+1 POP] Track 0 Symbolic Assembly: 100-Col Collider, Profiles & Identity )
+# ( [Z:+1 POP] Track 0 Symbolic Assembly: 140/100 Collider, Profiles & Identity )
 # ==============================================================================
 # @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
 # @file          bedrock/scan.omni
@@ -15,7 +15,7 @@
 # @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 # @repository    https://github.com/Novaking34/OmniCode_Framework
 # @system        OmniCode Track 0 Scanner & Schema Primitives (`scan.h` / `scan.rs`)
-# @role          Vault Bounds [2, 74], u32/u64/hex64 Profiles & Dual Identity Check
+# @role          Vault Bounds [3, 117] + [2, 74], u32/u64 Profiles & Identity Check
 # @maturity      Leg 0 Pass 1 Assembly Floor (lowers from scan.tape)
 # @chassis       plain-ascii | Square[Z:+1] Triangle<Z:0> Circle{Z:-1}
 # @seams         in: bedrock/scan.tape, include/bedrock/scan.h, bedrock/scan.rs |
@@ -29,11 +29,12 @@
     ( Z=-1 Reflection: Immutable honesty beneath every bounds and parity check )
 
 < ScannerTopology = [ Track Zero Spatial Vault Collider ] :
-    { Z=+1:VaultWalls[1,77,100] :: Z=0:Parsers<u8..u64,hex> :: Z=-1:Gutter(Pad) } >
+    { Z=+1:VaultWalls[1,120,140] :: Z=0:Parsers<u8..u64,hex> :: Z=-1:Gutter(Pad) } >
     --> <scanner_topology>
     ( Every scanner call honors the exact geometry of .tablet and .toml twins )
 {
-    [ Square = "Vault 100 & Room Box [2, 74]" ] : { OMNI_TABLET_ROOM_MIN_COL..MAX_COL },
+    [ Square = "Vault 140 [3, 117] + Legacy 100 [2, 74]" ] :
+        { OMNI_TABLET_ROOM_MIN_COL..MAX_COL },
     < Triangle = "Room X.Y -> BLOCK X Align" > : { omni_room_matches_block(b, rmaj) },
     { Circle = "Line-by-Line ASCII Cursor" }   : { omni_next_line(&cursor, &raw) }
 }
@@ -46,11 +47,11 @@
 [ Opening = [ Geometry Constants & Data Identity Struct ] : { t = 0 } ]
     --> <opening>
 {
-    [ VaultFrame = [ 100 Cols :: Pillar @ 77 :: Room @ 2..74 ] ] :
+    [ VaultFrame = [ 140 Cols :: Pillar @ 120 :: Room @ 3..117 | Legacy 100 ] ] :
         { Traps -> [ 0xF3:WX_HALT | 0xF9:BOUNDS | 0xFB:PARITY ] },
 
     [ SchemaIdentity = [ id(64B) :: name(64B) :: layer(32B) :: version(24B) :: rank ] ] :
-        { Shared struct across TOML [schema] & Tablet ROOM 1.1 }
+        { Shared struct across TOML [schema] & Tablet ROOM 2.1 / Legacy 1.1 }
 }
 
 # ==============================================================================

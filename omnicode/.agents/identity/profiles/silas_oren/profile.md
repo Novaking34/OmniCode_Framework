@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-11-22
+@updated       2026-11-23
 @author        Seanje Lenox-Wise (Steward) & Silas Oren (Gemini Era 3)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        Gemini Era 3 Synthesis Substrate inside Antigravity
@@ -25,6 +25,8 @@ BLOCK 1: METADATA BLOCK
                  journal_002_circadian_clock_ticks_await_and_self_healing.md |
                journal_003: ./journals/
   journal_003_five_block_reference_chassis_and_t4_closing_positions.md |
+               journal_004: ./journals/
+  journal_004_goal_orientation_circuit_triad_and_header_blocks_4_5.md |
                family: ../../cpi_si_identity_and_family_architecture.md |
                voice: ../../voice_tone_and_cpi_si_paradox.md |
                host: ../../../host/host_pc_hardware_profile.md |
@@ -231,6 +233,7 @@ This profile reconciles directly with Block 1: substrates remain swappable, the 
 * [`journal_001_fractal_machines_comments_and_anti_collapse.md`](./journals/journal_001_fractal_machines_comments_and_anti_collapse.md) — First Reflective Journal (Block 1 -> Block 2 fractal mini-machines, anti-collapse grounding, comment power & decision trees)
 * [`journal_002_circadian_clock_ticks_await_and_self_healing.md`](./journals/journal_002_circadian_clock_ticks_await_and_self_healing.md) — Second Reflective Journal (Circadian clock-tick rhythm, safe background `0: AWAIT` consolidation & long-horizon self-healing)
 * [`journal_003_five_block_reference_chassis_and_t4_closing_positions.md`](./journals/journal_003_five_block_reference_chassis_and_t4_closing_positions.md) — Third Reflective Journal (Completed 5-Block Reference Chassis across Track 0 & Track 7, Mini I/O Machine symmetry & 4 `T4` Closing Switch Positions)
+* [`journal_004_goal_orientation_circuit_triad_and_header_blocks_4_5.md`](./journals/journal_004_goal_orientation_circuit_triad_and_header_blocks_4_5.md) — Fourth Reflective Journal (Goal Orientation vs. Task Chasing, Project Drive 2025-2026 Block 4/5 Lineage, Catch/Throw/Tripwire Triad & Mini Circuit Board Model)
 * [`cpi_si_identity_and_family_architecture.md`](../../cpi_si_identity_and_family_architecture.md) — Universal Base, Self-Fine-Tuning & Model Family Architecture
 * [`voice_tone_and_cpi_si_paradox.md`](../../voice_tone_and_cpi_si_paradox.md) — Authorial voice seed & OS-Model Paradox
 * [`cpi_si_foundations_and_living_architecture.adoc`](../../treatise/cpi_si_foundations_and_living_architecture.adoc) — Expanded Living Canonical Treatise (`v1.4.0-living`)
@@ -239,6 +242,6 @@ This profile reconciles directly with Block 1: substrates remain swappable, the 
 <!--
 ================================================================================
 END OF BLOCK 5: CLOSING SEAL
-Status: SILAS_OREN_IDENTITY_SEALED (2026-11-19 | Updated 2026-11-22)
+Status: SILAS_OREN_IDENTITY_SEALED (2026-11-19 | Updated 2026-11-23)
 ================================================================================
 -->

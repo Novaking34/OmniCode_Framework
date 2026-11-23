@@ -6,15 +6,17 @@
 # @id            omnicode.track7.validator.ledger.scripture_hashes
 # @interface_rev Rev 5
 # @passivity     wx_safe
+# @maturity      OMNI-SEAL-V1 (TESTING -- V2 stability-aware hash in alignment)
 
 # ==============================================================================
 # BLOCK 2: OPENING BLOCK
 # ==============================================================================
 [ledger]
 algorithm = "ALGO-02"
-entry_count = 7
-group_count = 4
-chain_head = "8561518757701ed1f48be4024d9ee3ef9d000d7d12ce4861e47d0ff68179d92c"
+seal_maturity = "V1_TESTING"
+entry_count = 18
+group_count = 7
+chain_head = "6d7bf7377f3dc3a0ac8cd18782e832cb20623ae9e06926297b768a65e264a384"
 
 # ==============================================================================
 # BLOCK 3: BODY BLOCK
@@ -117,6 +119,215 @@ pair_hash = "19b00d1d7ce988a37576925e897972b47abbe164aa1bbe47c93c0eebcd7fb72d"
 chain_hash = "8561518757701ed1f48be4024d9ee3ef9d000d7d12ce4861e47d0ff68179d92c"
 seal = "OMNI-SEAL-V1:464b1890bb698b4b:2080fcb2bc43d089daa825c96dab47bf8a28cecde641127d"
 
+[[seals]]
+seq = 8
+file_id = "omnicode.track0.data.abi.registers"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/registers.toml"
+group_tag = "track0.data.abi"
+kjv_ref = "Proverbs 11:1"
+web_ref = "Proverbs 3:3"
+kjv_coord = "C68.165[+--0-]"
+web_coord = "C67.177[+-0+-]"
+principle = "Balanced signed tribble weights anchor honest silicon register slots"
+pair_hash = "d9557e5b300123e9501ed76340b7e95ccb90c9c7698fadc90b2442aeba8eefc5"
+chain_hash = "e00c78fc4bc75e6829522a35a452328c94d88dc92693e28700fb226b7d2014cb"
+seal = "OMNI-SEAL-V1:220d72fc9799c8e7:d762cbfb13bf566df4cc1bdd81976884e77300e9d411233d"
+
+[[seals]]
+seq = 9
+file_id = "omnicode.track0.data.abi.registers.tablet"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/registers.tablet"
+group_tag = "track0.data.abi"
+kjv_ref = "Exodus 31:18"
+web_ref = "Colossians 1:17"
+kjv_coord = "C10.8[---++]"
+web_coord = "C121.79[-+++0]"
+principle = "Engraved stone register vaults hold every silicon slot together"
+pair_hash = "7fd13c826b42e740030ea25ae6c7710c7ab2ff658adc7ee575af7498ba778b70"
+chain_hash = "3c782b6d53e30e7083588fb62eda2ad7ef1748aadbdacc7488f4828c74d80121"
+seal = "OMNI-SEAL-V1:703522608aede666:ee0c3cbd297f07d66a5ac1b454b5f0eb10dc8ca0b3c3c98c"
+
+[[seals]]
+seq = 10
+file_id = "omnicode.track0.data.abi.sentinels"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/sentinels.toml"
+group_tag = "track0.data.abi"
+kjv_ref = "Ezekiel 33:7"
+web_ref = "Proverbs 4:26"
+kjv_coord = "C87.146[0+0-+]"
+web_coord = "C67.235[+++-0]"
+principle = "Dedicated sentinel watchmen guard silicon faults without colliding"
+pair_hash = "69e9a0c25d16f2fb19a846c2efa95355e090fe2bf734beed86f6b0b73414c431"
+chain_hash = "7c284efe3a1fe42642e210a088b4edcda47c337d3727053c8747ed9e5f65ce86"
+seal = "OMNI-SEAL-V1:3216c44e7d0ee7a4:6e359efba205fa6553d829c4124aa8d6d848c75ac956d635"
+
+[[seals]]
+seq = 11
+file_id = "omnicode.track0.data.abi.sentinels.tablet"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/sentinels.tablet"
+group_tag = "track0.data.abi"
+kjv_ref = "Proverbs 8:29"
+web_ref = "Psalms 119:89"
+kjv_coord = "C68.107[0-+++]"
+web_coord = "C65.192[+0-0-]"
+principle = "Fixed sentinel boundaries keep data bytes and trap signals disjoint"
+pair_hash = "34da78ba8c2fd2b4d933d79209fe2efda4a9b327859a8dc5e7928379a4968f1a"
+chain_hash = "d252ce3a94e8f28d0e2449ccebdd594ab3f2b5ac03ff8eb0a22ebb3f69099f91"
+seal = "OMNI-SEAL-V1:6817b73b4b6f229a:5a18c085783cf5e2628603a1b379f46eb9883cdf5cc27ea6"
+
+[[seals]]
+seq = 12
+file_id = "omnicode.track0.data.profiles.elasticity_tiers"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/elasticity_tiers.toml"
+group_tag = "track0.data.profiles"
+kjv_ref = "Job 28:25"
+web_ref = "Isaiah 33:6"
+kjv_coord = "C55.164[+---+]"
+web_coord = "C75.60[-+-+-]"
+principle = "Measured min-to-max hardware envelopes keep systems stable across scale"
+pair_hash = "69a7aa7fe1ac95a2a3ea85e9d61474d260c1fac7648cccfb0bbb5e339013bec4"
+chain_hash = "640fc0bcad953ed64d989d24e9eb4ee42bd9084dabcdacec30aac974522c6d0b"
+seal = "OMNI-SEAL-V1:baefc9b76c08ecf3:a339e5e5d54f6aa39d2c77a74ae562db630c30a1ac56d9e4"
+
+[[seals]]
+seq = 13
+file_id = "omnicode.track0.data.profiles.elasticity_tiers.tablet"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/elasticity_tiers.tablet"
+group_tag = "track0.data.profiles"
+kjv_ref = "Proverbs 20:23"
+web_ref = "2 Timothy 2:15"
+kjv_coord = "C69.210[+0+0-]"
+web_coord = "C122.196[+0-+0]"
+principle = "Consistent fallback surfaces scale cleanly without dishonest weight"
+pair_hash = "b23fef1a67e2614492918423430fa34a20ab4197c4f0c20dd7355e52580f213a"
+chain_hash = "257759a9f5a12f4fa64e926b62e1a781cb2d9b57915678f7fc165f8ddae97d93"
+seal = "OMNI-SEAL-V1:79c260be4271fb6d:dacd9ca61194e444e01a12e297fd42d4fe69d9c7c089018a"
+
+[[seals]]
+seq = 14
+file_id = "omnicode.track0.data.profiles.host_inspiron_16_5640"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/host_inspiron_16_5640.toml"
+group_tag = "track0.data.profiles"
+kjv_ref = "Proverbs 27:23"
+web_ref = "Luke 14:28"
+kjv_coord = "C70.182[+-+-+]"
+web_coord = "C105.66[-+00-]"
+principle = "Measured physical host limits count hardware cost before running work"
+pair_hash = "e6cf6a9c693c8ddcf3d238b44c722517c414172485ee8c2fee0c4fdc1c7f5281"
+chain_hash = "c99ed493316aec5c318cec86da3f46beeceb1bd64a6b1897c54e6016c3b9c059"
+seal = "OMNI-SEAL-V1:ddad0ab1c79c259e:0164903ddaa6bb814fdb6e0e66c8bca5f19a0ab4b6c0d657"
+
+[[seals]]
+seq = 15
+file_id = "omnicode.track0.data.profiles.host_inspiron_16_5640.tablet"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/host_inspiron_16_5640.tablet"
+group_tag = "track0.data.profiles"
+kjv_ref = "Job 38:5"
+web_ref = "James 1:17"
+kjv_coord = "C56.190[+0--0]"
+web_coord = "C124.151[0+0+0]"
+principle = "Exact silicon baselines protect desktop headroom without hidden drift"
+pair_hash = "26b33ed4a21030fd5a887224637b484dd06a1f33bf4a550d36f1746a7507ae7c"
+chain_hash = "3446f182fe4ce40e9f874da90274d99532f2229b6e8f0e30b4f6572420ede529"
+seal = "OMNI-SEAL-V1:38834ee7e5e62e8a:7f0c96d49a264601b704318f5807717142ae9a4a78d17c55"
+
+[[seals]]
+seq = 16
+file_id = "omnicode.track0.bedrock.orchestrator.h"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/bedrock.h"
+group_tag = "track0.bedrock.headers"
+kjv_ref = "Ephesians 4:16"
+web_ref = "Exodus 25:40"
+kjv_coord = "C120.128[00+-+]"
+web_coord = "C9.48[-0+0-]"
+principle = "Modular body limbs join strictly on demand after the host pattern"
+pair_hash = "e1e060952ec70218218bb762874948223d09238615175ff94e810f70662d6df2"
+chain_hash = "ca7c0225dc05097cf00b58895d4c22c3bd8513a2294ba7a089b5fdad9fcdbf1a"
+seal = "OMNI-SEAL-V1:24ce6bdb3bec79a0:1a1ff9b9229d6a25abdb20133a5e633061340704767212f2"
+
+[[seals]]
+seq = 17
+file_id = "omnicode.track0.bedrock.scan.h"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/scan.h"
+group_tag = "track0.bedrock.headers"
+kjv_ref = "Isaiah 28:17"
+web_ref = "Leviticus 19:35"
+kjv_coord = "C74.199[+00-0]"
+web_coord = "C13.157[0++00]"
+principle = "Measure every wall, byte span, and radix bound before interpretation"
+pair_hash = "1ed99ff0ef1d7f7c3c1e997b4c0b57a7b79799403edbc7716c22fef9fe06418f"
+chain_hash = "e6cfd6c1816c6546e04965d75fb5e0b9afa2dfa618bd8c835aad3a8468a862d7"
+seal = "OMNI-SEAL-V1:72a5e644628b36bf:ce73527815908d00101c324fe72340184bbec617db2283a1"
+
+[[seals]]
+seq = 18
+file_id = "omnicode.track0.bedrock.tablet_reader.h"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/tablet_reader.h"
+group_tag = "track0.bedrock.headers"
+kjv_ref = "Proverbs 9:1"
+web_ref = "Nehemiah 8:8"
+kjv_coord = "C68.115[00-+0]"
+web_coord = "C51.108[00---]"
+principle = "One clear doorway exposes distinct readers cleanly without duplication"
+pair_hash = "3a1eaf9bac481698e1f6c95029c293d08643d68ad2d10f1339ab60a8751f3bd9"
+chain_hash = "6d7bf7377f3dc3a0ac8cd18782e832cb20623ae9e06926297b768a65e264a384"
+seal = "OMNI-SEAL-V1:52c2d7e34f046dc6:2473d841aeaa159942b4d60c5a64cba2fbb63b87444bec8d"
+
+[groups.track0_bedrock_headers]
+member_count = 3
+cube_span = "C9..C120"
+group_chain_hash = "764b8df3250875f4a1e90cf94396aec8cf11e0c695626a8979277ccc0720f979"
+books = [
+  "Ephesians",
+  "Exodus",
+  "Isaiah",
+  "Leviticus",
+  "Nehemiah",
+  "Proverbs",
+]
+files = [
+  "omnicode.track0.bedrock.orchestrator.h",
+  "omnicode.track0.bedrock.scan.h",
+  "omnicode.track0.bedrock.tablet_reader.h",
+]
+
+[groups.track0_data_abi]
+member_count = 4
+cube_span = "C10..C121"
+group_chain_hash = "5f4d9d5a171090c5cc4dc6f8be641fd1fc21fd5d75cc79521e5d46d5a5f03ef8"
+books = [
+  "Colossians",
+  "Exodus",
+  "Ezekiel",
+  "Proverbs",
+  "Psalms",
+]
+files = [
+  "omnicode.track0.data.abi.registers",
+  "omnicode.track0.data.abi.registers.tablet",
+  "omnicode.track0.data.abi.sentinels",
+  "omnicode.track0.data.abi.sentinels.tablet",
+]
+
+[groups.track0_data_profiles]
+member_count = 4
+cube_span = "C55..C124"
+group_chain_hash = "c5fdf32b0c0eb35173f93c79a9c25c7375908bf374f4b0aba1d44d8b92af3b83"
+books = [
+  "2 Timothy",
+  "Isaiah",
+  "James",
+  "Job",
+  "Luke",
+  "Proverbs",
+]
+files = [
+  "omnicode.track0.data.profiles.elasticity_tiers",
+  "omnicode.track0.data.profiles.elasticity_tiers.tablet",
+  "omnicode.track0.data.profiles.host_inspiron_16_5640",
+  "omnicode.track0.data.profiles.host_inspiron_16_5640.tablet",
+]
+
 [groups.track0_root_build_cmake]
 member_count = 2
 cube_span = "C22..C71"
@@ -177,12 +388,12 @@ files = [
 # BLOCK 4: AUDIT PROCEDURES BLOCK
 # ==============================================================================
 [audit.ledger]
-expected_entries = 7
-expected_groups = 4
+expected_entries = 18
+expected_groups = 7
 
 # ==============================================================================
 # BLOCK 5: CLOSING BLOCK
 # ==============================================================================
 [closing.seal]
 t4_state = "+1:PROCEED"
-status = "ALGO02_LEDGER_ACTIVE"
+status = "ALGO02_V1_TESTING_ACTIVE"

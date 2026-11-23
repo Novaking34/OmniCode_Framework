@@ -49,7 +49,9 @@ use omnicode_track0::registers::reader::{
     parse_registers_tablet_with_trace, parse_registers_toml, parse_registers_toml_with_trace,
     register_reader_self_audit, register_reader_status,
 };
-use omnicode_track0::scan::{ScanError, SourceFormat, SourceZone};
+use omnicode_track0::scan::{
+    ScanError, SourceFormat, SourceZone, strip_toml_comment, trim_ascii,
+};
 
 // =============================================================================
 // BLOCK 3: BODY BLOCK
@@ -127,7 +129,10 @@ fn test_unit_reg_reader_sec3_invariants_exact_slot_line_provenance() {
 
     let z0_toml = &tr_toml.entry_origins[0];
     let ext5_toml = &tr_toml.entry_origins[26];
-    assert_eq!(toml_lines[(z0_toml.line_start - 1) as usize].trim(), "[[registers]]");
+    assert_eq!(
+        trim_ascii(strip_toml_comment(toml_lines[(z0_toml.line_start - 1) as usize])),
+        "[[registers]]"
+    );
     let ext5_start = (ext5_toml.line_start - 1) as usize;
     let ext5_end = (ext5_toml.line_end - 1) as usize;
     let ext5_span = toml_lines[ext5_start..=ext5_end].join("\n");

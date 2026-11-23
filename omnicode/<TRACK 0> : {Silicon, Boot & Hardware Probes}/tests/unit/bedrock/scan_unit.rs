@@ -82,6 +82,7 @@ fn test_unit_scan_sec1_always_pass_radix_kv_and_markers() {
     assert_eq!(unquote_toml_str("\"head\""), Some("head"));
     assert_eq!(parse_block_marker("BLOCK 3: BODY"), Some(3));
     assert_eq!(parse_room_marker("| ROOM 2.4: DATA"), Some((2, 4)));
+    assert_eq!(parse_room_marker("+---[ ROOM 3.0: MAP ]---+"), Some((3, 0)));
     assert_eq!(extract_gutter_bracket(" [B3] CTRL"), Some("B3"));
 }
 
@@ -100,16 +101,24 @@ fn test_unit_scan_sec2_never_fail_rejects_wall_pillar_and_unicode() {
         validate_tablet_line(&bad_pillar, 8),
         Err(ScanError::PillarFracture(8))
     );
+    let bad_140_pillar = format!("||{}X {}||", " ".repeat(117), " ".repeat(17));
+    assert_eq!(
+        validate_tablet_line(&bad_140_pillar, 9),
+        Err(ScanError::PillarFracture(9))
+    );
     assert!(FixedStr::<4>::from_checked_str("too_long", 2).is_err());
 }
 
 #[test]
 fn test_unit_scan_sec3_invariants_cols_pipes_and_origins() {
-    assert_eq!(TABLET_VAULT_COLS, 100);
-    assert_eq!(TABLET_PILLAR_IDX, 76);
+    assert_eq!(TABLET_VAULT_COLS, 140);
+    assert_eq!(TABLET_PILLAR_IDX, 119);
     let row = build_row(" | a | b | c | ", "[B3]");
     let parsed = validate_tablet_line(&row, 5).unwrap().unwrap();
     assert_eq!(split_pipes::<3>(parsed.inner), Some(["a", "b", "c"]));
+    let row140 = format!("|| {:<115} || {:<16}||", "| x | y | z |", "[140]");
+    let parsed140 = validate_tablet_line(&row140, 6).unwrap().unwrap();
+    assert_eq!(split_pipes::<3>(parsed140.inner), Some(["x", "y", "z"]));
 
     let orig = SourceOrigin::tablet_row(SourceZone::TabletInnerAndGutter, 3, 3, 2, 79);
     assert_eq!(orig.format, SourceFormat::Tablet);

@@ -1,156 +1,132 @@
-+==================================================================================================+
-| BLOCK 1: METADATA | Unified Tryte5 Control & Fault Sentinels (243..255)   | [B1] METADATA        |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 1.1]           |
-| | ROOM 1.1: SCHEMA IDENTITY & PROVENANCE                                | | SCHEMA_CONTRACT      |
-| +-----------------------------------------------------------------------+ |                      |
-| | id            : omnicode.track0.data.abi.sentinels                    | | layer: data/abi      |
-| | name          : tryte5_sentinel_table                                 | | rank:  0 (pure)      |
-| | version       : 0.1.3-dev  (13% of Cycle 0 toward 1.0.0 | Rev 5)      | | passivity: wx_safe   |
-| | toml_pair     : sentinels.toml                                        | | pair: 1:1 exact      |
-| | parity_ref    : FaithNet/engine/trit.go                               | | null: 0xFF locked    |
-| | seams_out     : include/bedrock/sentinels/ | FaithNet/trit.go | docs  | | date: 2026-11-21     |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 1.2]           |
-| | ROOM 1.2: GEOMETRIC & ABI INVARIANTS                                  | | INVARIANTS [!]       |
-| +-----------------------------------------------------------------------+ |                      |
-| | 1. Pure 7-bit ASCII; 100-col Vault collider with solid pillar @ X=77. | | floor: 7-bit ASCII   |
-| | 2. Data payloads own 0..242 (3^5 = 243); sentinels own 243..255.      | | range: 243..255      |
-| | 3. Byte 255 (0xFF) stays locked 1:1 to FaithNet TritNullSentinel.     | | parity: +1:ALIGNED   |
-| | 4. Z relief: Z=+1 (beams/tags), Z=0 (vault), Z=-1 (inner/outer pad).  | | z_relief: +1/0/-1    |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 2: OPENING | Plain-English Radix Geometry & Four Band Partitions    | [B2] OPENING         |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 2.1]           |
-| | ROOM 2.1: DUAL-AUDIENCE ORIENTATION                                   | | MENTAL MODEL         |
-| +-----------------------------------------------------------------------+ |                      |
-| | Builders: Normal bytes span 0..255 (256 slots). Packing 5 three-way   | | Plain-English first  |
-| |   signals (-1, 0, +1) fills 0..242 (243 slots), leaving 13 open       | |                      |
-| |   slots (243..255) for unambiguous OS verdict and hardware traps.     | |                      |
-| | [STANDARD OS BEDROCK]    : 8-bit unsigned octet (256 states);         | | BEDROCK: 8-bit byte  |
-| |   lossless binary bridge requires 6 balanced trits (3^6 = 729 > 256). | |                      |
-| | [OMNICODE ENHANCEMENT]   : Tryte5 maps -121..+121 into 0x00..0xF2;    | | ENHANCE: 0xF3..0xFF  |
-| |   0xF3..0xFF forms a shared zero-collision hardware & FaithNet plane. | |                      |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 2.2]           |
-| | ROOM 2.2: TRYTE5 RADIX & BRIDGE CONSTANTS                             | | RADIX GEOMETRY       |
-| +-----------------------------------------------------------------------+ |                      |
-| | trits_per_tryte     : 5         | binary_bridge_trits  : 6            | | radix: 3^5 = 243     |
-| | radix_states        : 243       | binary_bridge_states : 729          | | signed: -121..+121   |
-| | data_byte_range     : 0..242    | data_hex_range       : 0x00..0xF2   | | slots: 243 data      |
-| | sentinel_byte_range : 243..255  | sentinel_hex_range   : 0xF3..0xFF   | | slots: 13 control    |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 2.3]           |
-| | ROOM 2.3: FOUR CONTIGUOUS SENTINEL BANDS                              | | BAND MAP             |
-| +-----------------+----------+-------+----------------------------------+ |                      |
-| | BAND            | BYTES    | SLOTS | ARCHITECTURAL ROLE               | | GUTTER TAG           |
-| +-----------------+----------+-------+----------------------------------+ |                      |
-| | t4_verdicts     | 243..246 |     4 | HALT, ROLLBACK, AWAIT, PROCEED   | | [BAND 1] T4_STATES   |
-| | domain_escape   | 247..247 |     1 | Prefix avoiding VX02 collision   | | [BAND 2] ESCAPE      |
-| | hardware_traps  | 248..254 |     7 | Track 0 bare-metal/host faults   | | [BAND 3] HW_TRAPS    |
-| | null_anchor     | 255..255 |     1 | FaithNet TritNullSentinel = 0xFF | | [BAND 4] NULL_ANCHOR |
-| +-----------------+----------+-------+----------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 3: BODY | Canonical 13-Slot Sentinel Map (243..255 / 0xF3..0xFF)    | [B3] BODY            |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.1]           |
-| | ROOM 3.1: T4 VERDICT SIGNALS  (243..246 / 0xF3..0xF6 | 4 slots)       | | BAND: t4_verdicts    |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | DEC | HEX  | SYMBOL             | C_MACRO                     | REC   | | T4 VERDICT LATCH     |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | 243 | 0xF3 | HALT               | OMNI_SENTINEL_HALT          | false | | [NULL:HALT]          |
-| | 244 | 0xF4 | ROLLBACK           | OMNI_SENTINEL_ROLLBACK      | true  | | [-1:ROLLBACK]        |
-| | 245 | 0xF5 | AWAIT              | OMNI_SENTINEL_AWAIT         | true  | | [0:AWAIT]            |
-| | 246 | 0xF6 | PROCEED            | OMNI_SENTINEL_PROCEED       | true  | | [+1:PROCEED]         |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | HALT     : Unrecoverable tripwire breach -> immediate protective halt | | (Emergency brake)    |
-| | ROLLBACK : Active contradiction or breach -> revert step and repair   | | (Reverse-gear signal)|
-| | AWAIT    : Neutral pause awaiting review, clock, or missing data      | | (Park cleanly here)  |
-| | PROCEED  : All prerequisites verified -> forward progress authorized  | | (Green-light pulse)  |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.2]           |
-| | ROOM 3.2: CROSS-DOMAIN STREAM ESCAPE  (247 / 0xF7 | 1 slot)           | | BAND: domain_escape  |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | DEC | HEX  | SYMBOL             | C_MACRO                     | REC   | | T4 VERDICT LATCH     |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | 247 | 0xF7 | ESCAPE_DOMAIN      | OMNI_SENTINEL_ESCAPE_DOMAIN | true  | | [0:AWAIT]            |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | ESCAPE_DOMAIN : Entry prefix for Track 3 VX02 Scripture or wire frames| | (Zero UTF8/VX02 hit) |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.3]           |
-| | ROOM 3.3: SEVEN SILICON HARDWARE TRAPS  (248..254 / 0xF8..0xFE | 7)   | | BAND: hardware_traps |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | DEC | HEX  | SYMBOL             | C_MACRO                     | REC   | | T4 / TRAP CAPTURE    |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | 248 | 0xF8 | TRAP_BUS           | OMNI_TRAP_BUS               | true  | | [-1:ROLLBACK] @[-4]  |
-| | 249 | 0xF9 | TRAP_BOUNDS        | OMNI_TRAP_BOUNDS            | true  | | [-1:ROLLBACK] @+10   |
-| | 250 | 0xFA | TRAP_IRQ_PREEMPT   | OMNI_TRAP_IRQ_PREEMPT       | true  | | [0:AWAIT] IRQ yield  |
-| | 251 | 0xFB | TRAP_PARITY_CRC    | OMNI_TRAP_PARITY_CRC        | true  | | [-1:ROLLBACK] FNV-1a |
-| | 252 | 0xFC | TRAP_WATCHDOG      | OMNI_TRAP_WATCHDOG          | false | | [NULL:HALT] @[-6]    |
-| | 253 | 0xFD | TRAP_THERMAL_POWER | OMNI_TRAP_THERMAL_POWER     | true  | | [0:AWAIT] max -> min |
-| | 254 | 0xFE | TRAP_RESERVED      | OMNI_TRAP_RESERVED          | true  | | [0:AWAIT] guarded    |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | TRAP_BUS           : MMIO/PCI/UART bus alignment or ack fault         | | (Shield stale RAM)   |
-| | TRAP_BOUNDS        : Arena, ring, or register bounds ceiling exceeded | | (ALLOC_ZERO_HEAP)    |
-| | TRAP_IRQ_PREEMPT   : Async hardware IRQ or cooperative yield request  | | (Pause cleanly)      |
-| | TRAP_PARITY_CRC    : FNV-1a checksum, ECC, or wire integrity failure  | | (FaithNet parity)    |
-| | TRAP_WATCHDOG      : Monotonic clock @[-6] stall or lock watchdog     | | (Halt infinite loop) |
-| | TRAP_THERMAL_POWER : Battery critical or thermal ceiling throttle     | | (Ease load smoothly) |
-| | TRAP_RESERVED      : Future hardware fault slot guarded inside band   | | (No magic bytes)     |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.4]           |
-| | ROOM 3.4: UNIVERSAL NULL ANCHOR  (255 / 0xFF | 1 slot)                | | BAND: null_anchor    |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | DEC | HEX  | SYMBOL             | C_MACRO                     | REC   | | T4 / FAITHNET LOCK   |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | 255 | 0xFF | TRIT_NULL_SENTINEL | OMNI_SENTINEL_NULL          | false | | [NULL:HALT] == 0xFF  |
-| +-----+------+--------------------+-----------------------------+-------+ |                      |
-| | TRIT_NULL_SENTINEL : Void/NULL marker identical to FaithNet 0xFF      | | (Never false/zero)   |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 4: AUDIT PROCEDURES | Exhaustiveness & FaithNet Parity Proofs       | [B4] AUDIT           |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 4.1]           |
-| | ROOM 4.1: MACHINE-VERIFIED PARITY & COLLISION PROOFS                  | | AUDIT PROOFS         |
-| +-----------------------------------------------------------------------+ |                      |
-| | expected_bands               = 4                                      | | PASS (t4,esc,trp,0)  |
-| | expected_sentinels           = 13                                     | | PASS (243..255)      |
-| | contiguous_range             = 243..255  (0xF3..0xFF)                 | | PASS (zero gaps)     |
-| | zero_overlap_with_data_bytes = true      (disjoint from 0..242)       | | PASS (disjoint)      |
-| | faithnet_null_byte           = 255       (TritNullSentinel == 0xFF)   | | PASS (1:1 FaithNet)  |
-| | require_unique_c_macros      = true                                   | | PASS (13 unique)     |
-| | parity_targets : include/bedrock/sentinels/{sentinels.h,reader.h}     | | PASS (C99..C++23)    |
-| | parity_rust    : bedrock/sentinels/{mod.rs,reader.rs} + trit.go       | | PASS (no_std + Go)   |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 5: CLOSING | TOML Pairing, Downstream Handoff & Contract Seal       | [B5] CLOSING         |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 5.1]           |
-| | ROOM 5.1: CANONICAL PROJECTION & LIFECYCLE SEAL                       | | SEAL [+1:PROCEED]    |
-| +-----------------------------------------------------------------------+ |                      |
-| | interchange_toml     : data/abi/sentinels.toml                        | | sync: 1:1 lossless   |
-| | contract_role        : Tryte5 control truth read by C, Rust & FaithNet| | ssot: Leg 0 Pass 1   |
-| | doc_ref              : TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD     | | docs/architecture/   |
-| | downstream_consumers : track_0:bedrock/sentinels, track_1:tryte5,     | |                      |
-| |                        track_3:bedrock/scripture, track_4:faithnet    | | baton: ready         |
-| | coordinate           : v0.1.3-dev  |  t4_state : +1:PROCEED           | | [^ WITNESS]          |
-| | status               : TRACK_0_DATA_SENTINELS_TABLET_SEALED           | | STATUS: CLEAN        |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+==================================================================================================+
++==========================================================================================================================================+
+|| BLOCK 1: METADATA VAULT ( Z=+1 Outer Court | Track 0 Sovereign Geometric Vault: Sentinels ABI 243..255 )            || [Z:+1] METADATA ||
+|| +---[ ROOM 1.1: M.1: HEADER M.2: ID M.3: LIFE M.4: SYS M.5: CHASSIS M.6: SEAMS (Z=0 / wx_safe) ]------------------+ || [M.1..M.6] Z=0  ||
+|| | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                         | || [M.1] PROJECT   ||
+|| | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/sentinels.tablet                         | || [M.1] FILE      ||
+|| | @id             omnicode.track0.data.abi.sentinels.tablet                                                       | || [M.2] IDENTITY  ||
+|| | @group          track0.data.abi                                                                                 | || [M.2] GROUP     ||
+|| | @layer          Track 0 Layer 0 - Sovereign Geometric ABI Vault (Truth Source)                                  | || [M.2] LAYER     ||
+|| | @archetype      data_contract | pure_data_wx_safe                                                               | || [M.2] KIND      ||
+|| | @version        0.1.3-dev                                                                                       | || [M.3] VERSION   ||
+|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                     | || [M.3] COORD     ||
+|| | @interface_rev  Rev 5                                                                                           | || [M.3] REV5 LOCK ||
+|| | @created        2026-11-21                                                                                      | || [M.3] CREATED   ||
+|| | @updated        2026-11-22                                                                                      | || [M.3] UPDATED   ||
+|| | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                        | || [M.3] AUTHORS   ||
+|| | @repository     https://github.com/Novaking34/OmniCode_Framework                                                | || [M.3] ORIGIN    ||
+|| | @system         OmniCode Tryte5 Control Plane (`243..255` / `0xF3..0xFF`)                                       | || [M.4] SYSTEM    ||
+|| | @role           Physical 13-Slot Out-of-Band Control, Escape & Fault Trap Stone Table                           | || [M.4] ROLE      ||
+|| | @maturity       Leg 0 Pass 1 Sovereign 140-Col Vault (Rust/C99/FaithNet Dual Read)                              | || [M.4] MATURITY  ||
+|| | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 140-col Sovereign Vellum                            | || [M.5] CHASSIS   ||
+|| | @scale          O(1) 13 contiguous control slots (`243..255`); zero overlap with `0..242` Tryte5 data           | || [M.5] SCALE     ||
+|| | @seams          pairs: ./sentinels.toml, FaithNet/engine/trit.go | out: bedrock/sentinels/, Track 1/3/4         | || [M.6] SEAMS     ||
+|| | @wx_safe        true                                                                                            | || [M.6] wx_safe   ||
+|| | @invariants     140-col vault (120+20); payload `0..242`, sentinels `243..255`, `0xFF` = FaithNet NULL.         | || [M.6] M.7 LOCK  ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/1.1]    ||
+||   + - [ ROOM 1.2: M.7: SEAL & M.8: PURPOSE / DUAL-AUDIENCE STEWARDSHIP (Z=-1 SANCTUARY) ] - - - - - - - - - - - - + || [M.7/M.8] Z=-1  ||
+||   : @scripture_kjv Proverbs 8:29                                                                                  : || [Z:-1] KJV (0)  ||
+||   :   "When he gave to the sea his decree, that the waters should not pass his commandment: when he appointed     : || [Z:-1] ANCHOR   ||
+||   :    the foundations of the earth:" [C68.107]                                                                   : || [Z:-1] ANCHOR+  ||
+||   : @scripture_web Psalms 119:89                                                                                  : || [Z:-1] WEB (+1) ||
+||   :   "Yahweh, your word is settled in heaven forever." [C65.192]                                                 : || [Z:-1] LIGHT    ||
+||   : @principle     Fixed sentinel boundaries keep data bytes and trap signals disjoint                            : || [Z:-1] BRIDGE   ||
+||   : @scripture_seal OMNI-SEAL-V1:6817b73b4b6f229a:5a18c085783cf5e2628603a1b379f46eb9883cdf5cc27ea6                : || [Z:-1] CIPHER   ||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
+||   :   For Everyday Builders: Stone control table giving every fault and stop signal a fixed reserved byte.        : || [M.8] HUMAN     ||
+||   :   For Systems Architects: Canonical W^X geometric truth parsed 1:1 with `sentinels.toml` in zero-heap C.      : || [M.8] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/1.2]   ||
++======================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK ( Z=+1 Outer Court | V-SPACE | OPENING --> BODY | Schema Identity & Tryte5 Boundaries )      || [Z:+1] OPENING  ||
+|| +---[ ROOM 2.1: O.1: SCHEMA IDENTITY ([schema]) & O.2: PASSIVITY POLICY (Z=0) ]-----------------------------------+ || [O.1/O.2] Z=0   ||
+|| | id : omnicode.track0.data.abi.sentinels | name : tryte5_sentinel_table | toml_pair : sentinels.toml             | || [O.1] SCHEMA    ||
+|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_leg_0_pass_1| || [O.1] MODE      ||
+|| | python_allowed : false | allow_global_egress : false | zero_brick_probes : true | O.2 Policy Verified           | || [O.2] W^X GUARD ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/2.1]    ||
+|| +---[ ROOM 2.2: O.3: TRYTE5 RADIX GEOMETRY & FAITHNET PARITY CONSTANTS (Z=0) ]------------------------------------+ || [O.3] TRYTE5    ||
+|| | trits_per_tryte : 5                          | radix_states : 243                                               | || [3^5 = 243]     ||
+|| | data_byte_range : 0..242                     | sentinel_byte_range : 243..255                                   | || [DISJOINT=13]   ||
+|| | binary_bridge_trits : 6                      | binary_bridge_states : 729                                       | || [3^6 = 729]     ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/2.2]    ||
+|| +---[ ROOM 2.3: O.4: CONTIGUOUS SENTINEL SUB-BAND PARTITION (Z=0) ]-----------------------------------------------+ || [O.4] BANDS     ||
+|| | BAND           | BYTES    | SLOTS | ARCHITECTURAL ROLE                                                          | || [HDR] BANDS     ||
+|| +----------------+----------+-------+-----------------------------------------------------------------------------+ || [DIV] TABLE     ||
+|| | t4_verdicts    | 243..246 |     4 | Quad-state verdict tokens (HALT, ROLLBACK, AWAIT, PROCEED)                  | || [BAND 1] T4     ||
+|| | domain_escape  | 247..247 |     1 | Typed stream escape preventing VX02/UTF-8 confusion with raw Tryte5         | || [BAND 2] ESCAPE ||
+|| | hardware_traps | 248..254 |     7 | Seven Track 0 bare-metal and host probe fault syndromes                     | || [BAND 3] TRAPS  ||
+|| | null_anchor    | 255..255 |     1 | Universal sentinel matching FaithNet `TritNullSentinel = 0xFF`              | || [BAND 4] NULL   ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/2.3]    ||
+||   + - [ ROOM 2.4: O.5: DUAL-AUDIENCE WHY / O.6 STOP GATE (Z=-1 SANCTUARY) ] - - - - - - - - - - - - - - - - - - - + || [O.5/O.6] Z=-1  ||
+||   : O.5: For Everyday Builders: 243..255 never look like text; For Systems Engineers: Tryte5 disjointness.        : || [O.5] WHY       ||
+||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true           : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/2.4]   ||
++======================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK ( Z=+1 Outer Court | EXEC | BODY --> AUDIT | Canonical 13-Slot Sentinel Map 243..255 )          || [Z:+1] BODY     ||
+|| +---[ ROOM 3.0: B.0: INTERNAL ORG CHART, DUAL-AUDIENCE WHY & ARCHITECTURE OVERVIEW (Z=0) ]------------------------+ || [B.0] ORG CHART ||
+|| | B.0: [B.1] T4 Verdicts (243..246) | [B.2] Escape (247) | [B.3] HW Traps (248..254) | [B.4] NULL Anchor (255)    | || [B.0] MAP       ||
+|| | For Everyday Builders: Dedicated top byte values act like non-spoofable highway road signs.                     | || [B.0] HUMAN WHY ||
+|| | For Systems Architects: Fixed 6-col table parsed O(1) (`byte - 243`) directly into C/Rust `SentinelTable`.      | || [B.0] SYS WHY   ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.0]    ||
+|| +---[ ROOM 3.1: B.1: T4 VERDICT SIGNALS (243..246 / 0xF3..0xF6 / 4 Slots) | Z=0 CHAMBER ]-------------------------+ || [B.1] VERDICTS  ||
+|| | DEC | HEX  | SYMBOL             | C_MACRO                     | REC   | ARCHITECTURAL SUMMARY                   | || [HDR]           ||
+|| +-----+------+--------------------+-----------------------------+-------+-----------------------------------------+ || [DIV]           ||
+|| | 243 | 0xF3 | HALT               | OMNI_SENTINEL_HALT          | false | Protective halt on breach tripwire      | || [NULL:HALT]     ||
+|| | 244 | 0xF4 | ROLLBACK           | OMNI_SENTINEL_ROLLBACK      | true  | Invariant breach; revert and repair     | || [-1:ROLLBACK]   ||
+|| | 245 | 0xF5 | AWAIT              | OMNI_SENTINEL_AWAIT         | true  | Neutral pause awaiting review/data      | || [0:AWAIT]       ||
+|| | 246 | 0xF6 | PROCEED            | OMNI_SENTINEL_PROCEED       | true  | Prerequisites verified; authorized      | || [+1:PROCEED]    ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.1]    ||
+|| +---[ ROOM 3.2: B.2: CROSS-DOMAIN STREAM ESCAPE (247 / 0xF7 / 1 Slot) | Z=0 CHAMBER ]-----------------------------+ || [B.2] ESCAPE    ||
+|| | DEC | HEX  | SYMBOL             | C_MACRO                     | REC   | ARCHITECTURAL SUMMARY                   | || [HDR]           ||
+|| +-----+------+--------------------+-----------------------------+-------+-----------------------------------------+ || [DIV]           ||
+|| | 247 | 0xF7 | ESCAPE_DOMAIN      | OMNI_SENTINEL_ESCAPE_DOMAIN | true  | Marks VX02 scripture/UTF-8 header       | || [0:AWAIT]       ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.2]    ||
+|| +---[ ROOM 3.3: B.3: SEVEN SILICON HARDWARE & FAULT TRAPS (248..254 / 0xF8..0xFE) | Z=0 CHAMBER ]-----------------+ || [B.3] HW TRAPS  ||
+|| | DEC | HEX  | SYMBOL             | C_MACRO                     | REC   | ARCHITECTURAL SUMMARY                   | || [HDR]           ||
+|| +-----+------+--------------------+-----------------------------+-------+-----------------------------------------+ || [DIV]           ||
+|| | 248 | 0xF8 | TRAP_BUS           | OMNI_TRAP_BUS               | true  | MMIO, PCI, UART bus align/ack fault     | || [-1:ROLLBACK]   ||
+|| | 249 | 0xF9 | TRAP_BOUNDS        | OMNI_TRAP_BOUNDS            | true  | Arena, ring, or register ceiling trip   | || [-1:ROLLBACK]   ||
+|| | 250 | 0xFA | TRAP_IRQ_PREEMPT   | OMNI_TRAP_IRQ_PREEMPT       | true  | Async hardware IRQ or coop yield        | || [0:AWAIT]       ||
+|| | 251 | 0xFB | TRAP_PARITY_CRC    | OMNI_TRAP_PARITY_CRC        | true  | FNV-1a checksum or ECC verify fault     | || [-1:ROLLBACK]   ||
+|| | 252 | 0xFC | TRAP_WATCHDOG      | OMNI_TRAP_WATCHDOG          | false | Monotonic clock stall watchdog trip     | || [NULL:HALT]     ||
+|| | 253 | 0xFD | TRAP_THERMAL_POWER | OMNI_TRAP_THERMAL_POWER     | true  | Battery/thermal ceiling throttle trap   | || [0:AWAIT]       ||
+|| | 254 | 0xFE | TRAP_RESERVED      | OMNI_TRAP_RESERVED          | true  | Reserved slot preventing ad-hoc bytes   | || [0:AWAIT]       ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.3]    ||
+|| +---[ ROOM 3.4: B.4: UNIVERSAL NULL ANCHOR (255 / 0xFF / 1 Slot) | Z=0 CHAMBER ]----------------------------------+ || [B.4] NULL 0xFF ||
+|| | DEC | HEX  | SYMBOL             | C_MACRO                     | REC   | ARCHITECTURAL SUMMARY                   | || [HDR]           ||
+|| +-----+------+--------------------+-----------------------------+-------+-----------------------------------------+ || [DIV]           ||
+|| | 255 | 0xFF | TRIT_NULL_SENTINEL | OMNI_SENTINEL_NULL          | false | FaithNet TritNullSentinel anchor        | || [NULL:HALT]     ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/3.4]    ||
+||   + - [ ROOM 3.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT | Z=-1 SANCTUARY) ] - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : @body_contract archetype=data_contract|records=13|no_leak=true                                                : || [BODY CONTRACT] ||
+||   : All 13 sentinels contiguous (`243..255`), disjoint from `0..242`; handing over cleanly to Block 4 Audit.      : || [Z:-1] HANDOFF  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/3.5]   ||
++======================================================================================================================+===================+
+|| BLOCK 4: AUDIT BLOCK ( Z=+1 Outer Court | T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation )      || [Z:+1] AUDIT    ||
+|| +---[ ROOM 4.1: A.0: QA INDEX & S.1..S.4 SENTINEL VERIFY/VALIDATE (Z=0) ]-----------------------------------------+ || [A.0..A.3]  Z=0 ||
+|| | WHY Everyday: Confirms all 13 control bytes sit cleanly above `0..242` with zero overlap.                       | || [A.0] HUMAN WHY ||
+|| | WHY Systems: Verification (140-col collider + 243..255 bounds) + Validation (C99/Rust/FaithNet parity).         | || [A.0] SYS WHY   ||
+|| | A.1: (S.1) always_pass : expected_bands=4 | expected_sentinels=13 | contiguous_range=[243,255]                  | || [S.1] VERIFY    ||
+|| | A.2: (S.2) never_fail  : ascii_only=true | immutable_vault=true | exec_lines=0 | faithnet_null_byte=255         | || [S.2] GUARD     ||
+|| | A.2: (S.3) invariants  : zero_overlap_with_data_bytes=true | unique_c_macros=true | recoverability_locked=true  | || [S.3] CALIPER   ||
+|| | A.3: (S.4) validate    : c_dual_reader_parity=true | track0_playtest=true | T4 tripwires: +1/0/-1/NULL active   | || [S.4] PARITY    ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/4.1]    ||
+||   + - [ ROOM 4.2: AUDIT CONTRACT SANCTUARY (Z=-1 SANCTUARY) ] - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                              : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                      : || [AUDIT+ CTR]    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/4.2]   ||
++======================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK ( Z=+1 Outer Court | AUDIT --> CLOSING | 4-Position Relay & Consumer Baton )                 || [Z:+1] CLOSING  ||
+|| +---[ ROOM 5.1: C.1: C.2: C.3: C.4: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON (Z=0) ]-------------------------+ || [C.1..C.4] Z=0  ||
+|| | C.0: Closing Index | C.1: WHY & Consumers | C.2: T4 Switch Positions | C.3: Seal State | C.4: Downstream Baton  | || [C.0] MAP       ||
+|| | C.1: For Everyday Builders: Shipping bay clearance confirming all 13 control signals are clean and unique.      | || [C.1] HUMAN WHY ||
+|| | C.2: For Systems Engineers: Delivers verified SentinelTable to 4 downstream consumers with 4 T4 positions.      | || [C.2] SYS WHY   ||
+|| | proceed : +1:PROCEED -> SentinelTable verified 1:1 | await : 0:AWAIT -> standby pending Tryte5 transport        | || [POS +1/0]      ||
+|| | rollback : -1:ROLLBACK -> byte overlap aborts | halt : NULL:HALT -> corrupt seal or `0xFF` drift locks OS       | || [POS -1/NULL]   ||
+|| | C.3: Seal | t4_state : +1:PROCEED | toml_pair : sentinels.toml | status : TRACK_0_DATA_SENTINELS_SEALED         | || [C.3] STATE     ||
+|| | C.4: Baton | downstream_consumers : [track_0:bedrock/sentinels, track_1:tryte5, track_3:scripture, track_4]     | || [C.4] BATON=4   ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/5.1]    ||
+||   + - [ ROOM 5.2: CLOSING CONTRACT & PSALMS 119:89 WEB ECHO (Z=-1 SANCTUARY) ] - - - - - - - - - - - - - - - - - -+ || [Z:-1] CLOSING  ||
+||   : @closing_contract archetype=data_contract_closing | baton_consumers=4                                         : || [CONTRACT]      ||
+||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                        : || [CONTRACT+]     ||
+||   : @scripture_web_echo Psalms 119:89 :: "Yahweh, your word is settled in heaven forever."                        : || [Z:-1] WEB ECHO ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/5.2]   ||
++==========================================================================================================================================+

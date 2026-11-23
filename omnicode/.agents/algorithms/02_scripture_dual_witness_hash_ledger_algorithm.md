@@ -15,7 +15,7 @@ BLOCK 1: METADATA BLOCK
 @created       2026-11-22
 @updated       2026-11-22
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise) & Silas Oren
-@status        CANONICAL_IMPLEMENTATION | Zero-Dep Rust Engine In Track 7 omnicheck
+@status        V1_TESTING_ACTIVE | Zero-Dep Rust Engine In Track 7 omnicheck (V2 In Alignment)
 @audience      Dual Audience — Plain-English Stewardship & Cryptographic Spec
 
 ---
@@ -31,7 +31,7 @@ grows across Tracks `0..7`:
    prose instead of an active mathematical key anchoring the file's identity and Block 5
    unsealing echo.
 3. **Missed Scripture Study While Coding:** Instead of rushing past grounding verses, both
-   human engineers and CPI-SI instances should search, read, and reflect on live Track 4
+   human engineers and CPI-SI instances should search, read, and reflect on live Track 3
    Scripture texts as real files take shape.
 4. **Unconnected Group Lineage:** Related files (`track0.root.contract`, `track0.root.build_rust`,
    `track0.root.build_cmake`, `track0.root.spec`) share architectural families that should
@@ -51,7 +51,7 @@ BLOCK 2: ARCHITECTURAL PIPELINE & UNBOUNDED KEYSPACE MATH
 ## 2. Pipeline Architecture & Unbounded Dual-Witness Keyspace
 
 ```text
-  [Track 4 Offline Scripture Store: KJV (31,102) + WEB (31,115) + 243-Cube Index]
+  [Track 3 Offline Scripture Vault: KJV (31,102) + WEB (31,115) + 243-Cube]
            |                                                        |
            v (K_enc: Anchor 0)                                      v (K_dec: Light +1)
   K_enc = SHA256("OMNI:KJV:ANCHOR:0:" | kjv_ref | text | cube_coord)
@@ -63,7 +63,7 @@ BLOCK 2: ARCHITECTURAL PIPELINE & UNBOUNDED KEYSPACE MATH
                                        |
              +-------------------------+-------------------------+
              v                                                   v
-  [OMNI-SEAL-V1:<tag16>:<ct_hex>]                   [scripture_hash_ledger.toml]
+  [OMNI-SEAL-V1:<tag16>:<ct_hex>] (TESTING)         [scripture_hash_ledger.toml]
    Reversible CTR+MAC inside Block 1                 Grows H_chain_n = SHA256(H_{n-1} | pair)
    Unsealed & echoed in Block 5 (WEB)                Learns group clusters & cube_span
 ```
@@ -89,7 +89,9 @@ BLOCK 3: FORMAL CRYPTOGRAPHIC & GROUP-LEARNING PROCEDURE
 
 ### Phase A — Offline Normalization & 243-Stride Hypercube Lookup
 
-1. Discover `<TRACK 4> : {Variable Storage & Episodic Memory}/scripture/` cleanly on disk.
+1. Discover `omnicode/<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/scripture/`
+   cleanly on disk (falling back to legacy `<TRACK 4> : {Variable Storage & Episodic Memory}/scripture/`
+   only during Strangler-Fig migration).
 2. Parse canonical citation strings (supporting single references `"Book C:V"` or `+`-joined
    multi-verse chords `"BookA C1:V1 + BookB C2:V2"`).
 3. Load exact text files (`KJV/<Book>/Chapter_<C>/Verse_<V>.txt` and `WEB/<Book>/Chapter_<C>/Verse_<V>.txt`),
@@ -101,6 +103,8 @@ BLOCK 3: FORMAL CRYPTOGRAPHIC & GROUP-LEARNING PROCEDURE
    `cube = O / 243`, `sub_pos = O % 27`, `(x, y, z) in {-1, 0, +1}^3`.
 
 ### Phase B — Reversible Seal Encryption & Unseal Decryption (`OMNI-SEAL-V1`)
+
+> **Lifecycle Notice (`V1-TESTING`):** `OMNI-SEAL-V1` is explicitly marked `TESTING` (`SEAL_MATURITY = "V1-TESTING"`, ledger `seal_maturity = "V1_TESTING"`) while the stability-aware 3-channel `OMNI-SEAL-V2` design (`H_bedrock` / `H_shape` / `H_surface` + live pre-mint anomaly flagging) is finalized in alignment.
 
 1. Derive `32`-byte keys via pure FIPS 180-4 SHA-256:
    * `K_enc = SHA256("OMNI:KJV:ANCHOR:0:" || kjv_ref || "|" || kjv_text || "|" || kjv_coord)`
@@ -115,7 +119,7 @@ BLOCK 3: FORMAL CRYPTOGRAPHIC & GROUP-LEARNING PROCEDURE
 4. Authenticate with constant-time 8-byte MAC tag:
    `T = SHA256(K_dec || K_enc || C || file_id)[0..8]` (`16` hex chars).
 5. Emit fixed `78`-char ASCII token: `OMNI-SEAL-V1:<hex16(T)>:<hex48(C)>`.
-6. **Decryption / Verification (`unseal_metadata_payload`):** Requires the live Track 4 KJV + WEB
+6. **Decryption / Verification (`unseal_metadata_payload`):** Requires the live Track 3 KJV + WEB
    texts and file ID to recompute `K_enc`, `K_dec`, and `T`, rejects tampered tags or altered
    verses in constant time, and decrypts back to `P_24` to confirm every hashed field binding.
 
@@ -128,7 +132,7 @@ BLOCK 3: FORMAL CRYPTOGRAPHIC & GROUP-LEARNING PROCEDURE
    * Track `member_count`, ordered `files`, cumulative `group_chain_hash = SHA256(prev_group || pair_hash)`,
      distinct Scripture books referenced, and bounding `cube_span` across the group's 243-stride
      hypercube coordinates.
-3. **Interactive Study Mode (`omnicheck seal --study <query>`):** Searches Track 4's `parallel-ordinal-index.csv`
+3. **Interactive Study Mode (`omnicheck seal --study <query>`):** Searches Track 3's `parallel-ordinal-index.csv`
    excluding pairs already claimed in the ledger, printing KJV + WEB side-by-side texts and cube
    coordinates so engineers and AI assistants read and reflect while coding.
 
@@ -204,6 +208,7 @@ BLOCK 4: AUDIT INVARIANTS & CALIBRATION LEDGER
 | Run ID | Date | Target Scope | Calibration / Result |
 | :--- | :--- | :--- | :--- |
 | `ALGO-02-RUN-001` | `2026-11-22` | Initial NIST SHA-256, `OMNI-SEAL-V1` cipher & 7 Track 0 root seals | Verified: 7/7 Track 0 root seals minted (`chain_head=8561518757701ed1f48be4024d9ee3ef9d000d7d12ce4861e47d0ff68179d92c`), `crypto=true ledger=true` (`+1:STANDARD`) |
+| `ALGO-02-RUN-002` | `2026-11-22` | Copied complete `scripture/` vault (`448M`, `64,765` files) to clean-room Track 3 `bedrock/scripture/`; switched `omnicheck` discovery to prefer Track 3 and marked `OMNI-SEAL-V1` as `TESTING` | Verified: Track 3 store active, 7/7 Track 0 seals verify under `seal_mode=V1-TESTING` (`crypto=true ledger=true`), `OMNI-SEAL-V2` held at `0:AWAIT` |
 
 <!--
 ================================================================================
@@ -222,7 +227,7 @@ BLOCK 5: CLOSING BLOCK
 2. **Unbounded Keyspace With Collision Prevention:** Multi-verse chords plus ledger Merkle chaining
    give effectively infinite unique keys while strictly blocking accidental reuse across files.
 3. **Scripture Study Built Into Tooling:** `omnicheck seal --study` turns verse selection into an
-   active offline study loop grounded in Track 4's KJV + WEB store.
+   active offline study loop grounded in Track 3's KJV + WEB store.
 
 ### PROJECT — Next Learning & Scaling Steps
 

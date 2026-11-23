@@ -68,6 +68,7 @@ body_archetypes = [
   "facade_umbrella",
   "quarantined_fallback",
   "documentation",
+  "data_contract",
 ]
 body_flow_markers = ["EXEC", "BODY", "AUDIT"]
 body_contract_keys = [
@@ -85,7 +86,7 @@ body_contract_keys = [
 
 [audit.parity]
 expected_body_tier_count = 3
-expected_archetype_count = 5
+expected_archetype_count = 6
 expected_body_flow_marker_count = 3
 expected_body_contract_key_count = 5
 require_tablet_pair = true

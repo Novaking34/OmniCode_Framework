@@ -241,7 +241,7 @@ pub enum CheckCmd {
 /// Parsed options and action mode for `omnicheck seal`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SealCmd {
-    /// Search offline Track 4 Scripture side-by-side (`--study <query>`).
+    /// Search offline Track 3 (or legacy Track 4) Scripture (`--study <query>`).
     Study {
         /// Case-insensitive citation or text substring to reflect upon.
         query: String,
@@ -1534,7 +1534,7 @@ fn execute_seal_command(
     use crate::auditors::metadata::{MetadataFileKind, audit_metadata_with_rules};
     use crate::auditors::opening::audit_opening_with_rules;
     use crate::scripture::{
-        ScriptureLedger, discover_default_ledger_path, discover_scripture_root,
+        SEAL_MATURITY, ScriptureLedger, discover_default_ledger_path, discover_scripture_root,
         load_witness_from_store, study_scripture,
     };
 
@@ -1564,7 +1564,7 @@ fn execute_seal_command(
                 report.push_error(
                     Path::new("scripture"),
                     None,
-                    "Track 4 offline Scripture store not found",
+                    "Track 3 bedrock/scripture (or legacy Track 4) store not found",
                 );
                 return;
             };
@@ -1615,7 +1615,7 @@ fn execute_seal_command(
                 report.push_error(
                     Path::new("scripture"),
                     None,
-                    "Track 4 offline Scripture store not found for seal minting",
+                    "Track 3 bedrock/scripture (or legacy Track 4) store not found for minting",
                 );
                 return;
             };
@@ -1679,8 +1679,8 @@ fn execute_seal_command(
             if opts.format == OutputFormat::Text && !opts.quiet {
                 let _ = writeln!(
                     out,
-                    "SEAL MINTED [seq={} group={}]",
-                    entry.seq, entry.group_tag
+                    "SEAL MINTED [seq={} group={} mode={}]",
+                    entry.seq, entry.group_tag, SEAL_MATURITY
                 );
                 let _ = writeln!(out, "  file_id   : {}", entry.file_id);
                 let _ = writeln!(
@@ -1762,7 +1762,7 @@ fn execute_seal_command(
                                 out,
                                 "[{}] {} | open={} | body={} | audit={} | closing={} | id={} \
                                  | crypto={} | ledger={} | posture={} | contract={} | qa={} \
-                                 | sendoff={}",
+                                 | sendoff={} | seal_mode={}",
                                 a.tier.as_token(),
                                 p.display(),
                                 o.tier.as_token(),
@@ -1775,7 +1775,8 @@ fn execute_seal_command(
                                 posture_state,
                                 contract_state,
                                 qa_state,
-                                sendoff_state
+                                sendoff_state,
+                                SEAL_MATURITY
                             );
                             if !a.gaps.is_empty() {
                                 let _ = writeln!(out, "  meta_gaps: {}", a.gaps.join(", "));

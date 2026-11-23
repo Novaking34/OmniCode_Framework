@@ -108,6 +108,12 @@ pub struct IntakeBehavioralProfile {
     pub vestibule_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between declared `@intake_posture` and live wiring.
     pub contradictions: Vec<String>,
+    /// True when active Block 2 C/C++ code exposes an `extern "C"` or `__cplusplus` guard.
+    pub observed_has_extern_c: bool,
+    /// True when active Block 2 C/C++ code includes `<stdio.h>`, `<stdlib.h>`, or `<string.h>`.
+    pub observed_has_hosted_c_include: bool,
+    /// True when active Block 2 C/C++ code calls `malloc`, `calloc`, `realloc`, or `free`.
+    pub observed_has_heap_alloc: bool,
     /// True when `BLOCK 2:` banner exists in the buffer.
     pub has_block2_banner: bool,
 }
@@ -226,7 +232,7 @@ fn inspect_opening_vestibule_geometry(
             span,
             start_ln,
             "Opening Image",
-            kind == MetadataFileKind::Frame,
+            matches!(kind, MetadataFileKind::Frame | MetadataFileKind::Tablet),
             rules,
         );
         prof.vestibule_geometry_errors.extend(errs);
@@ -343,6 +349,7 @@ fn scan_block2_chambers_and_wiring(
     let mut active_toml_sec = String::new();
     let mut active_frame_sec = String::new();
     let mut last_chamber = 0usize;
+    let mut in_c_block_comment = false;
 
     for (rel_idx, raw_line) in block2_lines.iter().enumerate() {
         let line_no = scan_start_ln + rel_idx;
@@ -408,12 +415,16 @@ fn scan_block2_chambers_and_wiring(
             prof.observed_strict_warnings = true;
         }
 
-        if matches!(
+        if kind == MetadataFileKind::C {
+            let active_c = strip_c_comments_on_line(raw_line, &mut in_c_block_comment);
+            inspect_c_wiring_line(&active_c, rules, prof);
+        } else if matches!(
             kind,
             MetadataFileKind::Toml
                 | MetadataFileKind::Slate
                 | MetadataFileKind::Frame
                 | MetadataFileKind::Cmake
+                | MetadataFileKind::Tablet
         ) {
             inspect_active_wiring_line(
                 raw_line,
@@ -440,6 +451,31 @@ fn inspect_active_wiring_line(
     in_deps_section: &mut bool,
     prof: &mut IntakeBehavioralProfile,
 ) {
+    if kind == MetadataFileKind::Tablet {
+        if raw_line.len() == vault_cols
+            && raw_line.starts_with("|| | ")
+            && raw_line.get(119..121) == Some("||")
+            && let Some(court) = raw_line.get(4..117).map(str::trim)
+        {
+            for seg in court.split('|') {
+                if let Some((lhs, rhs)) = seg.split_once(':') {
+                    match lhs.trim() {
+                        "python_allowed" => {
+                            prof.observed_python_allowed = parse_bool_prefix(rhs);
+                        }
+                        "allow_global_egress" | "allow_global_egress_default" => {
+                            prof.observed_egress_allowed = parse_bool_prefix(rhs);
+                        }
+                        "zero_brick_probes" | "zero_brick_read_only_probes" => {
+                            prof.observed_read_only_probes = parse_bool_prefix(rhs);
+                        }
+                        _ => {}
+                    }
+                }
+            }
+        }
+        return;
+    }
     let trim = raw_line.trim();
     if kind == MetadataFileKind::Frame {
         if let Some(rest) = trim.strip_prefix("+==[") {
@@ -460,7 +496,7 @@ fn inspect_active_wiring_line(
         if let Some((lhs, rhs)) = body.split_once(":=") {
             match lhs.trim() {
                 "python_allowed" => prof.observed_python_allowed = parse_bool_prefix(rhs),
-                "allow_global_egress_default" => {
+                "allow_global_egress" | "allow_global_egress_default" => {
                     prof.observed_egress_allowed = parse_bool_prefix(rhs);
                 }
                 "zero_brick_read_only_probes" => {
@@ -514,7 +550,7 @@ fn inspect_active_wiring_line(
         if let Some((lhs, rhs)) = active.split_once('=') {
             match lhs.trim() {
                 "python_allowed" => prof.observed_python_allowed = parse_bool_prefix(rhs),
-                "allow_global_egress_default" => {
+                "allow_global_egress" | "allow_global_egress_default" => {
                     prof.observed_egress_allowed = parse_bool_prefix(rhs);
                 }
                 "zero_brick_read_only_probes" => {
@@ -523,6 +559,86 @@ fn inspect_active_wiring_line(
                 _ => {}
             }
         }
+    }
+}
+
+pub(crate) fn strip_c_comments_on_line(line: &str, in_block_comment: &mut bool) -> String {
+    let bytes = line.as_bytes();
+    let mut out = String::new();
+    let mut in_string = false;
+    let mut i = 0usize;
+
+    while i < bytes.len() {
+        let b = bytes[i];
+        if *in_block_comment {
+            if b == b'*' && i + 1 < bytes.len() && bytes[i + 1] == b'/' {
+                *in_block_comment = false;
+                i += 2;
+            } else {
+                i += 1;
+            }
+            continue;
+        }
+        if !in_string && b == b'/' && i + 1 < bytes.len() {
+            if bytes[i + 1] == b'/' {
+                break;
+            }
+            if bytes[i + 1] == b'*' {
+                *in_block_comment = true;
+                i += 2;
+                continue;
+            }
+        }
+        if b == b'"' {
+            let escaped = i > 0 && bytes[i - 1] == b'\\';
+            if !escaped {
+                in_string = !in_string;
+            }
+        }
+        out.push(b as char);
+        i += 1;
+    }
+    out
+}
+
+pub(crate) fn has_c_call_token(code: &str, sym: &str) -> bool {
+    let bytes = code.as_bytes();
+    let mut offset = 0usize;
+    while let Some(pos) = code[offset..].find(sym) {
+        let start = offset + pos;
+        let end = start + sym.len();
+        let left_ok = start == 0
+            || !(bytes[start - 1].is_ascii_alphanumeric() || bytes[start - 1] == b'_');
+        if left_ok && code[end..].trim_start().starts_with('(') {
+            return true;
+        }
+        offset = end;
+    }
+    false
+}
+
+fn inspect_c_wiring_line(active: &str, rules: &RuleSet, prof: &mut IntakeBehavioralProfile) {
+    let trimmed = active.trim();
+    if trimmed.is_empty() {
+        return;
+    }
+    if trimmed.contains("extern \"C\"") || trimmed.contains("__cplusplus") {
+        prof.observed_has_extern_c = true;
+    }
+    if trimmed.starts_with("#include")
+        && rules
+            .forbidden_includes
+            .iter()
+            .any(|inc| trimmed.contains(inc.as_str()))
+    {
+        prof.observed_has_hosted_c_include = true;
+    }
+    if rules
+        .forbidden_allocs
+        .iter()
+        .any(|alloc| has_c_call_token(trimmed, alloc))
+    {
+        prof.observed_has_heap_alloc = true;
     }
 }
 
@@ -596,6 +712,25 @@ fn verify_posture_consistency(prof: &mut IntakeBehavioralProfile) {
         prof.contradictions.push(
             "@intake_posture claims strict_warnings=true without -Werror/strict warning wall"
                 .into(),
+        );
+    }
+    if (decl.get("freestanding").map(String::as_str) == Some("true")
+        || decl.get("zero_deps").map(String::as_str) == Some("true"))
+        && prof.observed_has_hosted_c_include
+    {
+        prof.contradictions.push(
+            "@intake_posture claims freestanding/zero_deps=true while hosted C header included"
+                .into(),
+        );
+    }
+    if decl.get("zero_heap").map(String::as_str) == Some("true") && prof.observed_has_heap_alloc {
+        prof.contradictions.push(
+            "@intake_posture claims zero_heap=true while heap allocator call detected".into(),
+        );
+    }
+    if decl.get("extern_c").map(String::as_str) == Some("true") && !prof.observed_has_extern_c {
+        prof.contradictions.push(
+            "@intake_posture claims extern_c=true without __cplusplus extern \"C\" guard".into(),
         );
     }
 }
@@ -735,6 +870,43 @@ pub fn opening_self_audit() -> Result<(), &'static str> {
     );
     if a_bad.tier != OpeningTier::Misaligned || r_bad.error_count() == 0 {
         return Err("opening self-audit failed: posture contradiction escaped detection");
+    }
+
+    let c_dishonest = concat!(
+        "/* BLOCK 1: */\n/* BLOCK 2: */\n",
+        "// @intake_posture freestanding=true|extern_c=true|zero_heap=true\n",
+        "#include <stdio.h>\n",
+        "/* BLOCK 3: */\n/* BLOCK 4: */\n/* BLOCK 5: */\n",
+    );
+    let mut r_c_bad = CheckReport::default();
+    let a_c_bad = audit_opening_with_rules(
+        Path::new("dishonest.h"),
+        c_dishonest,
+        MetadataFileKind::C,
+        &rules,
+        &mut r_c_bad,
+    );
+    if a_c_bad.tier != OpeningTier::Misaligned || a_c_bad.profile.contradictions.len() < 2 {
+        return Err("opening self-audit failed: C posture contradiction escaped detection");
+    }
+
+    let c_honest = concat!(
+        "/* BLOCK 1: */\n/* BLOCK 2: */\n",
+        "#include <stddef.h>\n",
+        "#ifdef __cplusplus\nextern \"C\" {\n#endif\n",
+        "// @intake_posture freestanding=true|zero_deps=true|zero_heap=true|extern_c=true\n",
+        "/* BLOCK 3: */\n/* BLOCK 4: */\n/* BLOCK 5: */\n",
+    );
+    let mut r_c_ok = CheckReport::default();
+    let a_c_ok = audit_opening_with_rules(
+        Path::new("honest.h"),
+        c_honest,
+        MetadataFileKind::C,
+        &rules,
+        &mut r_c_ok,
+    );
+    if !a_c_ok.profile.contradictions.is_empty() || r_c_ok.error_count() != 0 {
+        return Err("opening self-audit failed: honest C posture flagged false error");
     }
 
     Ok(())

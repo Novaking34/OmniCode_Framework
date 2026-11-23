@@ -446,6 +446,7 @@ impl RuleSet {
                 "facade_umbrella",
                 "quarantined_fallback",
                 "documentation",
+                "data_contract",
             ]),
             body_flow_markers: svec(&["EXEC", "BODY", "AUDIT"]),
             body_contract_keys: svec(&[

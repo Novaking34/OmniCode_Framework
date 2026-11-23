@@ -68,17 +68,17 @@ HEAD [ Tablet Reader Staging ] AS { Genesis Scan . . Roll 1 } {
     HOW   [ Tape One ] --> [ Tape Two ] --> [ Tape Three ] ABOUT [ 9 Rolls ] ::
 
     # 1. Fixed Memory Bounds (Zero Dynamic Heap Allocations)
-    ALLOCATE [ Vault Line Buffer ] = [ 100 Bytes ] WITH { ASCII Only }
+    ALLOCATE [ Vault Line Buffer ] = [ 140 Bytes ] WITH { ASCII & 100 Legacy }
         AT { @[ +1 ] : head }
-        ( Fixed 100-col vault line window matching TABLET_VAULT_COLS = 100 ) ::
+        ( Sovereign 140-col window matching TABLET_VAULT_COLS = 140 ) ::
 
-    PARTITION [ Inner Court ] = [ 75 Bytes ]
-        CARVE [ Vault Line Buffer ] AT [ 1 . . 75 ]
-        ( Left chamber cols 2..76 holding BLOCK headers, ROOMs, and tables ) ::
+    PARTITION [ Inner Court ] = [ 117 Bytes ]
+        CARVE [ Vault Line Buffer ] AT [ 2 . . 118 ]
+        ( Left chamber cols 3..119 holding BLOCK headers, ROOMs, and tables ) ::
 
-    PARTITION [ Outer Gutter ] = [ 22 Bytes ]
-        CARVE [ Vault Line Buffer ] AT [ 77 . . 98 ]
-        ( Right margin cols 78..99 holding [T4] verdict tags & [CODE group] ) ::
+    PARTITION [ Outer Gutter ] = [ 17 Bytes ]
+        CARVE [ Vault Line Buffer ] AT [ 121 . . 137 ]
+        ( Right margin cols 122..138 holding [T4] verdict tags & [CODE group] ) ::
 
     ALLOCATE [ RegBank Snapshot ] = [ 208 Bytes ] WITH { Zero Heap }
         AT { @[ +2 ] : home }
@@ -90,7 +90,7 @@ HEAD [ Tablet Reader Staging ] AS { Genesis Scan . . Roll 1 } {
 
     # 2. Structural & Passivity Requirements Before Roll 1 Spins
     REQUIRE [ Vault Geometry ] = {
-        [ Outer Width ] IS 100 WITH [ Pillar Column ] IS 77 WITH
+        [ Outer Width ] IS 140 WITH [ Pillar Column ] IS 120 WITH
         FORBID { Shebang "#!" AT Line 1 } WITH
         FORBID { Bytes Outside 0x20 . . 0x7E }
     } ::
@@ -123,7 +123,7 @@ BODY [ Direct Tablet Ingestion Machine ] FROM [ HEAD ] {
     # --------------------------------------------------------------------------
     TAPE [ Tape One : Vault Collider And Framing ]
         AS { [ Tablet Stream ] . . . --> [ Framed Chambers' ] }
-        ( WHY: Treat 100-col walls & col-77 pillar as physical machine rails )
+        ( WHY: Treat 140/100-col walls & pillars as physical machine rails )
     {
         ROLL 1 AS [ Verify Passivity And 7-Bit ASCII ] {
             GUARD { [ Tablet Stream ] NOT_IS { "#!" AT Line 1 } }
@@ -133,23 +133,21 @@ BODY [ Direct Tablet Ingestion Machine ] FROM [ HEAD ] {
             ( WHY: Enforce W^X so passive data tablets never masquerade as code )
         } ::
 
-        ROLL 2 AS [ Collide 100-Col Outer Walls And Col-77 Pillar ] {
+        ROLL 2 AS [ Collide 140/100-Col Outer Walls And Pillar ] {
             DEFINE [ bound ] = [ Line Count ] WITH [ turn ] = [ 1 . . bound ]
             EVALUATE [ Vault Line Buffer ] AT [ from ] {
-                REQUIRE { Width IS 100 } ::
-                REQUIRE { Col 1 IS ( "+" OR "|" ) } ::
-                REQUIRE { Col 77 IS ( "+" OR "|" ) } ::
-                REQUIRE { Col 100 IS ( "+" OR "|" ) }
+                REQUIRE { Width IS 140 OR Width IS 100 } ::
+                REQUIRE { Outer And Pillar Walls Match "+" OR "|" }
             } BECOME [ Verified Row' ]
             ( WHY: Fire TRAP_BOUNDS 0xF9 into @[ -4 ] on any shifted wall )
         } ::
 
         ROLL 3 AS [ Latch Monotonic Blocks And Room Coordinates ] {
             CARVE [ Verified Row' ] -->
-                [ Inner Court @ 2 . . 76 ] WITH [ Outer Gutter @ 78 . . 99 ]
+                [ Inner Court (117B | 75B) ] WITH [ Outer Gutter (17B | 22B) ]
             EVALUATE [ Inner Court ] {
                 ( "BLOCK 1:" . . "BLOCK 5:" ) BECOME [ Active Block' ] ::
-                ( "| ROOM X.Y:" )            BECOME [ Active Room' ]
+                ( "ROOM X.Y:" )                BECOME [ Active Room' ]
             } BECOME [ Framed Chambers' ]
             ( WHY: Mirror OmniCode's own 5-Block skeleton as deterministic state )
         }
@@ -237,7 +235,7 @@ AUDIT [ Fourfold Dual-Reader Trap Proof ] FROM [ BODY ] {
         ( Map W^X or structural spine break straight to OMNI_SENTINEL_HALT ) ::
 
     FALSIFY [ ColliderAndParityAntiProof ] FROM [ Verified ABI Frame' ] {
-        { Width NOT_IS 100 } OR { Pillar NOT_IS Col 77 } OR
+        { Width NOT_IN (140 | 100) } OR { Pillar Shifted } OR
         { Parsed Tablet NOT_IS Parsed TOML } OR
         { Parsed Tablet NOT_IS Compiled Bedrock } OR
         { Byte NOT_IS Hex } OR { OffsetsMisaligned }

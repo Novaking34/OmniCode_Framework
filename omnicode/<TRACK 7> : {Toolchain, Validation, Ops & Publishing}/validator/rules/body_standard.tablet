@@ -58,7 +58,7 @@
 | | ROOM 3.2: ARCHETYPES, FLOW MARKERS & VERIFIED CONTRACT KEYS           | | ONTOLOGY LISTS       |
 | +-----------------------------------------------------------------------+ |                      |
 | | body_archetypes      : operational|pure_types|facade_umbrella         | | core archetypes      |
-| | body_archetypes_ext  : quarantined_fallback|documentation             | | fallback + docs      |
+| | body_archetypes_ext: quarantined_fallback|documentation|data_contract | | fallback + docs+data |
 | | body_flow_markers    : EXEC|BODY|AUDIT                                | | BODY --> AUDIT       |
 | | body_contract_keys   : archetype|acyclic_dag|no_leak|strict_lints     | | live checked keys    |
 | | body_contract_more   : strict_link                                    | | strict CMake wall    |
@@ -72,7 +72,7 @@
 | | ROOM 4.1: MACHINE-READABLE PARITY BOUNDS                              | | SELF-CHECK           |
 | +-----------------------------------------------------------------------+ |                      |
 | | expected_body_tier_count        : 3                                   | | FAIL/OUTDATED/STD    |
-| | expected_archetype_count        : 5                                   | | 5 canonical kinds    |
+| | expected_archetype_count        : 6                                   | | 6 canonical kinds    |
 | | expected_body_flow_marker_count : 3                                   | | EXEC/BODY/AUDIT      |
 | | expected_body_contract_key_count: 5                                   | | 5 honesty keys       |
 | | require_tablet_pair             : true                                | | 1:1 TOML <-> tablet  |

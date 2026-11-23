@@ -24,7 +24,7 @@
 //                2. Classifies every audited file into -1:ROLLBACK (FAILED),
 //                   0:PASSED_OUTDATED, or +1:STANDARD cleanly.
 //                3. Verifies 140-col Z-relief Vault geometry (120 + 20) &
-//                   live Track 4 OMNI-SEAL-V1 decryption when claimed.
+//                   live Track 3 OMNI-SEAL-V1 (TESTING) decryption when claimed.
 //
 // PURPOSE & ARCHITECTURAL ROLE:
 //   Centralizes Block 1 / Block 5 Metadata Vault auditing across all OmniCode
@@ -42,7 +42,7 @@
 //   Performs unified border-stripping over native comment skins, validates
 //   `140`-col / col-120 gutter pillar alignment (`Z=+1 / Z=0 / Z=-1`), verifies
 //   `YYYY-MM-DD` lifecycle causality, and invokes `scripture::unseal_metadata_payload`
-//   against Track 4 KJV/WEB witness texts + Block 5 WEB Decrypting Echoes.
+//   against Track 3 KJV/WEB witness texts + Block 5 WEB Decrypting Echoes.
 // =============================================================================
 
 //! Sovereign Vellum Metadata Vault & three-tier conformance auditor.
@@ -114,7 +114,8 @@ impl MetadataFileKind {
 
     /// Returns `true` when this format supports full `140`-col Block 1 Vaults.
     pub const fn supports_vault_140(self) -> bool {
-        !matches!(self, Self::Tablet)
+        let _ = self;
+        true
     }
 }
 
@@ -329,7 +330,7 @@ fn parse_at_tag_line(after_at: &str, line_no: usize, meta: &mut ExtractedMetadat
 
 fn extract_tablet_fallback_tags(block1_lines: &[&str], meta: &mut ExtractedMetadata) {
     for line in block1_lines {
-        if !line.starts_with("| | ") || line.len() < 75 {
+        if line.len() != 100 || !line.starts_with("| | ") {
             continue;
         }
         let inner = line[4..74].trim();
@@ -491,9 +492,14 @@ pub(crate) fn inspect_framed_image_span(
 
         let court = strip_vault_comment_prefix(&raw_line[..119]).trim();
         let inner = court.trim_start_matches("||").trim();
+        let is_solid_box_floor = inner.starts_with("+---")
+            && !inner.contains('[')
+            && inner.ends_with('+')
+            && inner.len() >= 6
+            && inner[1..inner.len() - 1].bytes().all(|b| b == b'-');
         if inner.starts_with("+---[") && inner.ends_with('+') {
             z0_open += 1;
-        } else if inner.starts_with("+---") && !inner.contains('[') && inner.ends_with('+') {
+        } else if is_solid_box_floor {
             if z0_open == 0 {
                 errs.push((
                     line_no,

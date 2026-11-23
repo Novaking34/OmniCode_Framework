@@ -55,17 +55,29 @@
 use core::fmt;
 use core::str;
 
-/// Required line byte width of every `.tablet` vault row (`100` ASCII bytes).
-pub const TABLET_VAULT_COLS: usize = 100;
+/// Canonical line byte width of Sovereign `.tablet` vault rows (`140` ASCII bytes).
+pub const TABLET_VAULT_COLS: usize = 140;
 
-/// Zero-based byte index (`76`, 1-based col `77`) of the solid central pillar.
-pub const TABLET_PILLAR_IDX: usize = 76;
+/// Zero-based byte index (`119`, 1-based col `120`) of the Sovereign `||` pillar.
+pub const TABLET_PILLAR_IDX: usize = 119;
 
-/// Zero-based byte index (`2`, 1-based col `3`) of inner room left walls.
-pub const TABLET_ROOM_LEFT_IDX: usize = 2;
+/// Zero-based byte index (`3`, 1-based col `4`) of Sovereign inner room walls.
+pub const TABLET_ROOM_LEFT_IDX: usize = 3;
 
-/// Zero-based byte index (`74`, 1-based col `75`) of inner room right walls.
-pub const TABLET_ROOM_RIGHT_IDX: usize = 74;
+/// Zero-based byte index (`117`, 1-based col `118`) of Sovereign room right walls.
+pub const TABLET_ROOM_RIGHT_IDX: usize = 117;
+
+/// Legacy compatibility `.tablet` vault line width (`100` ASCII bytes).
+pub const TABLET_LEGACY_COLS: usize = 100;
+
+/// Legacy 100-col `.tablet` central pillar index (`76`, 1-based col `77`).
+pub const TABLET_LEGACY_PILLAR_IDX: usize = 76;
+
+/// Legacy 100-col `.tablet` inner room left wall index (`2`).
+pub const TABLET_LEGACY_ROOM_LEFT_IDX: usize = 2;
+
+/// Legacy 100-col `.tablet` inner room right wall index (`74`).
+pub const TABLET_LEGACY_ROOM_RIGHT_IDX: usize = 74;
 
 /// Tryte5 `HALT` sentinel byte (`243` / `0xF3`) for unrecoverable W^X breaches.
 const TRAP_SENTINEL_HALT: u8 = 0xF3;
@@ -596,16 +608,15 @@ pub fn unquote_toml_str(v: &str) -> Option<&str> {
 // Sub-Assembly 3.4: Geometric `.tablet` Line Collider & Row Extractors
 // -----------------------------------------------------------------------------
 
-/// Validates a single 100-column `.tablet` line for W^X passivity, outer walls,
-/// and the solid column-77 central pillar.
+/// Validates a `140`-col Sovereign or `100`-col legacy `.tablet` vault line.
 ///
 /// Outer cap rows (`+===...===+`) and block divider rows (`+===...+===+`) return
 /// `Ok(None)`. Body rows return `Ok(Some(TabletRow))` slicing Inner Court and
 /// Outer Gutter cleanly.
 ///
 /// # Errors
-/// Returns `ExecutableViolation` for `#!` on line 1, `WallFracture` if byte width
-/// `!= 100` or outer `+`/`|` walls break, or `PillarFracture` if col `77` shifts.
+/// Returns `ExecutableViolation` for `#!` on line 1, `WallFracture` if byte
+/// width or outer walls break, or `PillarFracture` if the central pillar shifts.
 pub fn validate_tablet_line(
     line: &str,
     line_no: usize,
@@ -614,32 +625,59 @@ pub fn validate_tablet_line(
     if line_no == 1 && b.starts_with(b"#!") {
         return Err(ScanError::ExecutableViolation(line_no));
     }
-    if b.len() != TABLET_VAULT_COLS {
-        return Err(ScanError::WallFracture(line_no));
-    }
-    if b[0] == b'+' && b[TABLET_VAULT_COLS - 1] == b'+' {
-        let is_cap = b[1..TABLET_VAULT_COLS - 1].iter().all(|&c| c == b'=');
-        let is_div = b[TABLET_PILLAR_IDX] == b'+'
-            && b[1..TABLET_PILLAR_IDX].iter().all(|&c| c == b'=')
-            && b[TABLET_PILLAR_IDX + 1..TABLET_VAULT_COLS - 1]
-                .iter()
-                .all(|&c| c == b'=');
-        if !is_cap && !is_div {
+    if b.len() == TABLET_VAULT_COLS {
+        if b[0] == b'+' && b[TABLET_VAULT_COLS - 1] == b'+' {
+            let p = TABLET_PILLAR_IDX;
+            let is_cap = b[1..TABLET_VAULT_COLS - 1].iter().all(|&c| c == b'=');
+            let is_div = b[p] == b'+'
+                && b[1..p].iter().all(|&c| c == b'=')
+                && b[p + 1..TABLET_VAULT_COLS - 1].iter().all(|&c| c == b'=');
+            if !is_cap && !is_div {
+                return Err(ScanError::PillarFracture(line_no));
+            }
+            return Ok(None);
+        }
+        if b[0] != b'|'
+            || b[1] != b'|'
+            || b[TABLET_VAULT_COLS - 2] != b'|'
+            || b[TABLET_VAULT_COLS - 1] != b'|'
+        {
+            return Err(ScanError::WallFracture(line_no));
+        }
+        if b[TABLET_PILLAR_IDX] != b'|' || b[TABLET_PILLAR_IDX + 1] != b'|' {
             return Err(ScanError::PillarFracture(line_no));
         }
-        return Ok(None);
+        return Ok(Some(TabletRow {
+            line_no,
+            inner: &line[2..TABLET_PILLAR_IDX],
+            gutter: &line[TABLET_PILLAR_IDX + 2..TABLET_VAULT_COLS - 2],
+        }));
     }
-    if b[0] != b'|' || b[TABLET_VAULT_COLS - 1] != b'|' {
-        return Err(ScanError::WallFracture(line_no));
+    if b.len() == TABLET_LEGACY_COLS {
+        let p = TABLET_LEGACY_PILLAR_IDX;
+        if b[0] == b'+' && b[TABLET_LEGACY_COLS - 1] == b'+' {
+            let is_cap = b[1..TABLET_LEGACY_COLS - 1].iter().all(|&c| c == b'=');
+            let is_div = b[p] == b'+'
+                && b[1..p].iter().all(|&c| c == b'=')
+                && b[p + 1..TABLET_LEGACY_COLS - 1].iter().all(|&c| c == b'=');
+            if !is_cap && !is_div {
+                return Err(ScanError::PillarFracture(line_no));
+            }
+            return Ok(None);
+        }
+        if b[0] != b'|' || b[TABLET_LEGACY_COLS - 1] != b'|' {
+            return Err(ScanError::WallFracture(line_no));
+        }
+        if b[p] != b'|' {
+            return Err(ScanError::PillarFracture(line_no));
+        }
+        return Ok(Some(TabletRow {
+            line_no,
+            inner: &line[1..p],
+            gutter: &line[p + 1..TABLET_LEGACY_COLS - 1],
+        }));
     }
-    if b[TABLET_PILLAR_IDX] != b'|' {
-        return Err(ScanError::PillarFracture(line_no));
-    }
-    Ok(Some(TabletRow {
-        line_no,
-        inner: &line[1..TABLET_PILLAR_IDX],
-        gutter: &line[TABLET_PILLAR_IDX + 1..TABLET_VAULT_COLS - 1],
-    }))
+    Err(ScanError::WallFracture(line_no))
 }
 
 /// Splits a framed `.tablet` Inner Court table row into exactly `K` trimmed cells.
@@ -688,9 +726,14 @@ pub fn parse_block_marker(inner: &str) -> Option<u8> {
     }
 }
 
-/// Parses `ROOM X.Y:` chamber coordinate `(major, minor)` from a room title row.
+/// Parses `ROOM X.Y:` chamber coordinate `(major, minor)` from Sovereign or legacy headers.
 pub fn parse_room_marker(inner: &str) -> Option<(u8, u8)> {
-    let body = trim_ascii(trim_ascii(inner).strip_prefix('|')?);
+    let t = trim_ascii(inner);
+    let after_prefix = t
+        .strip_prefix('|')
+        .or_else(|| t.strip_prefix("+---["))
+        .or_else(|| t.strip_prefix("+ - ["))?;
+    let body = trim_ascii(after_prefix);
     let rest = body.strip_prefix("ROOM ")?;
     let b = rest.as_bytes();
     if b.len() >= 4
@@ -718,7 +761,7 @@ pub fn parse_room_marker(inner: &str) -> Option<(u8, u8)> {
 ///
 /// # Errors
 /// Returns a static diagnostic string if fixed string truncation, radix decoding,
-/// or 100-col vault collider enforcement drifts.
+/// or 140/100-col vault collider enforcement drifts.
 pub fn scan_self_audit() -> Result<(), &'static str> {
     let fs = FixedStr::<8>::from_str_trunc("OMNI_OK");
     if fs.as_str() != "OMNI_OK" || parse_u8_hex("0xFF", 1) != Ok(255) {
@@ -727,14 +770,21 @@ pub fn scan_self_audit() -> Result<(), &'static str> {
     if parse_i8_dec("-13", 1) != Ok(-13) || parse_i8_dec("+13", 1) != Ok(13) {
         return Err("scan self-audit failed: signed tribble parser drifted");
     }
-    let mut cap_buf = [b'='; 100];
-    cap_buf[0] = b'+';
-    cap_buf[99] = b'+';
-    let cap = core::str::from_utf8(&cap_buf).unwrap_or("");
-    if validate_tablet_line(cap, 1) != Ok(None) {
-        return Err("scan self-audit failed: valid 100-col cap rejected");
+    let mut cap140 = [b'='; 140];
+    cap140[0] = b'+';
+    cap140[139] = b'+';
+    let s140 = core::str::from_utf8(&cap140).unwrap_or("");
+    if validate_tablet_line(s140, 1) != Ok(None) {
+        return Err("scan self-audit failed: valid 140-col cap rejected");
     }
-    if validate_tablet_line(&cap[..99], 1) != Err(ScanError::WallFracture(1)) {
+    let mut cap100 = [b'='; 100];
+    cap100[0] = b'+';
+    cap100[99] = b'+';
+    let s100 = core::str::from_utf8(&cap100).unwrap_or("");
+    if validate_tablet_line(s100, 1) != Ok(None) {
+        return Err("scan self-audit failed: valid 100-col legacy cap rejected");
+    }
+    if validate_tablet_line(&s100[..99], 1) != Err(ScanError::WallFracture(1)) {
         return Err("scan self-audit failed: 99-col wall fracture escaped");
     }
     if ScanError::WallFracture(1).trap_sentinel() != TRAP_SENTINEL_BOUNDS

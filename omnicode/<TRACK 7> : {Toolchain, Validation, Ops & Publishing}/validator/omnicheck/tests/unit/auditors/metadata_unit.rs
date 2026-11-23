@@ -72,7 +72,7 @@ fn test_unit_metadata_sec1_always_pass_kind_detection_and_tags() {
     assert_eq!(MetadataFileKind::from_path(Path::new("CMakeLists.txt")), MetadataFileKind::Cmake);
     assert_eq!(MetadataFileKind::from_path(Path::new("track.toml")), MetadataFileKind::Toml);
     assert_eq!(MetadataFileKind::from_path(Path::new("x.tablet")), MetadataFileKind::Tablet);
-    assert!(!MetadataFileKind::Tablet.supports_vault_140());
+    assert!(MetadataFileKind::Tablet.supports_vault_140());
     assert!(MetadataFileKind::Toml.supports_vault_140());
 
     let rules = RuleSet::builtin_rev5();

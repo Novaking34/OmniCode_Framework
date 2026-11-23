@@ -60,6 +60,7 @@ use std::path::Path;
 use crate::auditors::metadata::{
     MetadataFileKind, contains_z_compact, inspect_framed_image_span, strip_metadata_line_decor,
 };
+use crate::auditors::opening::{has_c_call_token, strip_c_comments_on_line};
 use crate::core::{
     BodyTier, CheckReport, find_body_frame_span, is_block_banner_line, strip_unquoted_hash,
     strip_vault_comment_prefix,
@@ -99,6 +100,10 @@ pub struct BodyContractProfile {
     pub observed_layers: Vec<(String, u8, Vec<String>)>,
     /// Observed required elastic surfaces count from `[surfaces]` / `+==[ surfaces ]`.
     pub observed_surfaces: usize,
+    /// Observed architectural data records (`[[registers]]` / `[[sentinels]]` / table rows).
+    pub observed_records: usize,
+    /// Observed declared elasticity tiers (`[[tiers]]` / `[TIER N]`) inside Block 3.
+    pub observed_tiers: usize,
     /// Observed `[lib]` / `[ [lib] ]` count inside Block 3.
     pub observed_lib: usize,
     /// Observed `[[test]]` / `[ [[test]] ]` count inside Block 3.
@@ -111,6 +116,10 @@ pub struct BodyContractProfile {
     pub observed_strict_link: bool,
     /// CMake `function(...)` or `.slate` `[ [cmake.cogs] ]` cog identifiers seen in Block 3.
     pub observed_factories: Vec<String>,
+    /// True when heap allocator calls (`malloc`, `free`, etc.) appear in Block 3.
+    pub observed_has_heap_alloc: bool,
+    /// Count of `static inline` C/C++ definitions found directly in Block 3.
+    pub observed_c_inline_fns: usize,
     /// Jurisdiction leakage findings (Block 2/4/5 sections placed inside Block 3).
     pub leakage_violations: Vec<(usize, String)>,
     /// Hard geometry or monotonic ordering errors on a declared `140`-col Body Image.
@@ -264,6 +273,7 @@ struct BodyScanState {
     saw_clippy_lint: bool,
     last_room: usize,
     pending_frame_layer: String,
+    in_c_block_comment: bool,
 }
 
 impl BodyScanState {
@@ -373,7 +383,7 @@ fn scan_block3_cogs_and_wiring(
             prof.has_content = true;
         }
 
-        inspect_block3_active_line(raw_line, line_no, kind, rules.vault_cols, &mut st, prof);
+        inspect_block3_active_line(raw_line, line_no, kind, rules, &mut st, prof);
     }
 
     st.flush_layer(prof);
@@ -391,15 +401,23 @@ fn inspect_block3_active_line(
     raw_line: &str,
     line_no: usize,
     kind: MetadataFileKind,
-    vault_cols: usize,
+    rules: &RuleSet,
     st: &mut BodyScanState,
     prof: &mut BodyContractProfile,
 ) {
-    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Tablet) {
+    if kind == MetadataFileKind::Adoc {
+        return;
+    }
+    if kind == MetadataFileKind::Tablet {
+        inspect_tablet_block3_line(raw_line, rules.vault_cols, prof);
         return;
     }
     if kind == MetadataFileKind::Frame {
-        inspect_frame_block3_line(raw_line, line_no, vault_cols, st, prof);
+        inspect_frame_block3_line(raw_line, line_no, rules.vault_cols, st, prof);
+        return;
+    }
+    if kind == MetadataFileKind::C {
+        inspect_c_block3_line(raw_line, line_no, rules, st, prof);
         return;
     }
 
@@ -426,9 +444,115 @@ fn inspect_block3_active_line(
     }
 }
 
+fn inspect_tablet_block3_line(
+    raw_line: &str,
+    vault_cols: usize,
+    prof: &mut BodyContractProfile,
+) {
+    if raw_line.len() != vault_cols || !raw_line.starts_with("|| ") {
+        return;
+    }
+    if let Some(gutter) = raw_line.get(122..138).map(str::trim) {
+        if gutter.contains("[TIER ") {
+            prof.observed_tiers += 1;
+        }
+        if gutter.contains("[SURF ") {
+            prof.observed_surfaces += 1;
+        }
+    }
+    if raw_line.starts_with("|| | ")
+        && raw_line.get(119..121) == Some("||")
+        && let Some(court) = raw_line.get(4..117).map(str::trim)
+        && court.matches('|').count() >= 5
+    {
+        let first = court.split('|').next().map(str::trim).unwrap_or("");
+        let is_hdr = matches!(
+            first,
+            "" | "IDX"
+                | "DEC"
+                | "PLANE"
+                | "BAND"
+                | "SWAP_DEVICE"
+                | "TIER"
+                | "BIT"
+                | "ID"
+                | "KEY"
+                | "SLOT"
+        );
+        if !is_hdr {
+            prof.observed_records += 1;
+        }
+    }
+}
+
+fn check_c_include_and_alloc_leak(
+    active: &str,
+    line_no: usize,
+    rules: &RuleSet,
+    prof: &mut BodyContractProfile,
+) {
+    if active.starts_with("#include")
+        && rules
+            .forbidden_includes
+            .iter()
+            .any(|inc| active.contains(inc.as_str()))
+    {
+        prof.leakage_violations.push((
+            line_no,
+            "Hosted C header include belongs outside freestanding Block 3".into(),
+        ));
+    }
+    if rules
+        .forbidden_allocs
+        .iter()
+        .any(|alloc| has_c_call_token(active, alloc))
+    {
+        prof.observed_has_heap_alloc = true;
+        prof.leakage_violations.push((
+            line_no,
+            "Heap allocator call violates zero-heap freestanding Block 3".into(),
+        ));
+    }
+}
+
+fn inspect_c_block3_line(
+    raw_line: &str,
+    line_no: usize,
+    rules: &RuleSet,
+    st: &mut BodyScanState,
+    prof: &mut BodyContractProfile,
+) {
+    if raw_line.contains("@scripture_web_echo") {
+        prof.leakage_violations.push((
+            line_no,
+            "Block 3 contains Block 5 `@scripture_web_echo` marker".into(),
+        ));
+    }
+    let code = strip_c_comments_on_line(raw_line, &mut st.in_c_block_comment);
+    let active = code.trim();
+    if active.is_empty() {
+        return;
+    }
+    check_c_include_and_alloc_leak(active, line_no, rules, prof);
+    if has_c_call_token(active, "OMNI_STATIC_ASSERT")
+        || has_c_call_token(active, "static_assert")
+        || has_c_call_token(active, "_Static_assert")
+        || has_c_call_token(active, "main")
+    {
+        prof.leakage_violations.push((
+            line_no,
+            "Compile-time assert or entrypoint belongs in Block 4, not Block 3".into(),
+        ));
+    }
+    if active.contains("static inline") {
+        prof.observed_c_inline_fns += 1;
+    }
+}
+
 fn check_section_leakage(sec: &str, line_no: usize, prof: &mut BodyContractProfile) {
     let leaked = sec == "dependencies"
         || sec == "dev-dependencies"
+        || sec == "schema"
         || sec.starts_with("profile.")
         || sec.starts_with("audit.")
         || sec == "audit"
@@ -526,6 +650,12 @@ fn inspect_toml_block3_line(
             prof.observed_tests += 1;
         } else if active.starts_with("[[bin]]") {
             prof.observed_bins += 1;
+        } else if active.starts_with("[[registers]]") || active.starts_with("[[sentinels]]") {
+            prof.observed_records += 1;
+        } else if active.starts_with("[[tiers]]") {
+            prof.observed_tiers += 1;
+        } else if active.starts_with("[[surfaces]]") {
+            prof.observed_surfaces += 1;
         } else if sec == "lib" {
             prof.observed_lib += 1;
         } else if sec == "lints.rust" {
@@ -760,6 +890,19 @@ fn verify_body_contract_consistency(
         check_exact_count_claim(decl, "lib", prof.observed_lib, &mut prof.contradictions);
         check_exact_count_claim(decl, "tests", prof.observed_tests, &mut prof.contradictions);
         check_exact_count_claim(decl, "bins", prof.observed_bins, &mut prof.contradictions);
+        check_exact_count_claim(
+            decl,
+            "records",
+            prof.observed_records,
+            &mut prof.contradictions,
+        );
+        check_exact_count_claim(decl, "tiers", prof.observed_tiers, &mut prof.contradictions);
+        check_exact_count_claim(
+            decl,
+            "subsystems",
+            prof.rooms_found.len(),
+            &mut prof.contradictions,
+        );
     }
 
     if decl.get("strict_lints").map(String::as_str) == Some("true") && !prof.observed_strict_lints
@@ -787,6 +930,23 @@ fn verify_body_contract_consistency(
         prof.contradictions.push(format!(
             "@body_contract claims factory={factory} but no matching function/cog was declared"
         ));
+    }
+
+    if decl.get("zero_heap").map(String::as_str) == Some("true") && prof.observed_has_heap_alloc {
+        prof.contradictions.push(
+            "@body_contract claims zero_heap=true while heap allocator call was detected".into(),
+        );
+    }
+
+    if kind == MetadataFileKind::C
+        && decl.get("archetype").map(String::as_str) == Some("facade_umbrella")
+        && prof.observed_c_inline_fns > 0
+    {
+        prof.contradictions.push(
+            "@body_contract claims archetype=facade_umbrella while Block 3 defines inline C \
+             functions"
+                .into(),
+        );
     }
 }
 
@@ -1000,6 +1160,24 @@ pub fn body_self_audit() -> Result<(), &'static str> {
         return Err("body self-audit failed: upward layer dependency escaped detection");
     }
 
+    let bad_c_umbrella = concat!(
+        "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n",
+        "// @body_contract archetype=facade_umbrella|no_leak=true|zero_heap=true\n",
+        "static inline int drift(void) { return 1; }\n",
+        "// BLOCK 4:\n// BLOCK 5:\n",
+    );
+    let mut r_c_bad = CheckReport::default();
+    let a_c_bad = audit_body_with_rules(
+        Path::new("bad_umbrella.h"),
+        bad_c_umbrella,
+        MetadataFileKind::C,
+        &rules,
+        &mut r_c_bad,
+    );
+    if a_c_bad.tier != BodyTier::Misaligned || r_c_bad.error_count() == 0 {
+        return Err("body self-audit failed: C facade_umbrella inline drift escaped detection");
+    }
+
     Ok(())
 }
 
@@ -1008,6 +1186,81 @@ pub fn body_self_audit() -> Result<(), &'static str> {
 mod tests {
     use super::*;
     use crate::core::T4Verdict;
+
+    fn sample_standard_body_c(archetype: &str, code_line: &str) -> String {
+        let cap = format!("// +{}+{}+", "=".repeat(115), "=".repeat(19));
+        let row = |left: &str, right: &str| -> String {
+            let lpad = format!("{left:<113}");
+            let rpad = format!("{right:<16}");
+            format!("// || {lpad}|| {rpad}||")
+        };
+        let box_roof = |title: &str, right: &str| -> String {
+            let head = format!("+---[ {title} ]");
+            let dashes = "-".repeat(111usize.saturating_sub(head.len()));
+            row(&format!("{head}{dashes}+"), right)
+        };
+        let box_floor = |right: &str| -> String {
+            row(&format!("+{}+", "-".repeat(110)), right)
+        };
+        let code = |src: &str, right: &str| -> String {
+            let lpad = format!("{src:<114}");
+            let rpad = format!("{right:<16}");
+            format!("{lpad}// | || {rpad}||")
+        };
+        let aside_roof = |title: &str, right: &str| -> String {
+            let head = format!("  + - [ {title} ] ");
+            let dashes = "-".repeat(110usize.saturating_sub(head.len()));
+            row(&format!("{head}{dashes}+"), right)
+        };
+        let aside_floor = |right: &str| -> String {
+            let body = " -".repeat(52);
+            row(&format!("  +{body} - +"), right)
+        };
+        let mut out = vec![
+            "// BLOCK 1: METADATA".to_string(),
+            "// BLOCK 2: OPENING".to_string(),
+            "".to_string(),
+            cap.clone(),
+            row(
+                "BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | C Header Body",
+                "[Z:+1] BODY",
+            ),
+            cap.clone(),
+            box_roof("B.0: Internal Org Chart | Z=0 HEAD", "[B.0] ORG CHART"),
+            row("| Room [B.1] Header Contract", "[B.0] MAP"),
+            box_floor("[B.0] END"),
+            box_roof("B.1: Header Contract | Z=0 COGS", "[B.1] Z=0 BOX"),
+        ];
+        if !code_line.is_empty() {
+            out.push(code(code_line, "[B.1] CODE"));
+        } else {
+            out.push(row("| Pure delegation surface with zero inline bodies.", "[B.1] MAP"));
+        }
+        out.extend([
+            box_floor("[B.1] END"),
+            aside_roof("WHY: Dual-Audience Rationale | Z=-1 SANCTUARY", "[Z:-1] WHY"),
+            row("  : For Everyday Builders: Keeps C rules clear.", "[Z:-1] HUMAN"),
+            row(
+                "  : For Systems Programmers & Architects: Zero-heap freestanding C.",
+                "[Z:-1] ENGINE",
+            ),
+            aside_floor("[Z:-1] FLOOR"),
+            aside_roof("Contract & Block 4 Handoff | Z=-1 SANCTUARY", "[Z:-1] CONTRACT"),
+            row(
+                &format!(
+                    "  : @body_contract archetype={archetype}|subsystems=1|\
+                     no_leak=true|zero_heap=true"
+                ),
+                "[Z:-1] PROMISE",
+            ),
+            row("  : BODY --> AUDIT staged cleanly without Block 2/4/5 leaks.", "[Z:-1] READY"),
+            aside_floor("[Z:-1] FLOOR"),
+            cap,
+            "// BLOCK 4: AUDIT".to_string(),
+            "// BLOCK 5: CLOSING".to_string(),
+        ]);
+        out.join("\n")
+    }
 
     fn sample_standard_body_toml() -> String {
         let cap = format!("# +{}+{}+", "=".repeat(116), "=".repeat(19));
@@ -1110,6 +1363,34 @@ mod tests {
         assert_eq!(r.body_standard, 1);
         assert_eq!(a.profile.observed_layers.len(), 2);
         assert_eq!(a.profile.observed_surfaces, 2);
+
+        let c_fac = sample_standard_body_c("facade_umbrella", "");
+        let mut r_cf = CheckReport::default();
+        let a_cf = audit_body_with_rules(
+            Path::new("facade.h"),
+            &c_fac,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_cf,
+        );
+        assert_eq!(r_cf.verdict(), T4Verdict::Proceed, "{:?}", r_cf.issues);
+        assert_eq!(a_cf.tier, BodyTier::Standard, "gaps: {:?}", a_cf.gaps);
+
+        let c_op = sample_standard_body_c(
+            "operational",
+            "static inline int ok(void) { return 0; }",
+        );
+        let mut r_co = CheckReport::default();
+        let a_co = audit_body_with_rules(
+            Path::new("op.h"),
+            &c_op,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_co,
+        );
+        assert_eq!(r_co.verdict(), T4Verdict::Proceed, "{:?}", r_co.issues);
+        assert_eq!(a_co.tier, BodyTier::Standard, "gaps: {:?}", a_co.gaps);
+        assert_eq!(a_co.profile.observed_c_inline_fns, 1);
     }
 
     // -------------------------------------------------------------------------
@@ -1210,6 +1491,26 @@ mod tests {
             &mut r5,
         );
         assert_eq!(a5.tier, BodyTier::Misaligned);
+
+        for (tag, arch, bad_line) in [
+            ("c_stdio.h", "operational", "#include <stdio.h>"),
+            ("c_heap.h", "operational", "void *p = malloc(8U);"),
+            ("c_assert.h", "operational", "OMNI_STATIC_ASSERT(1, x, \"leak\");"),
+            ("c_echo.h", "operational", "// @scripture_web_echo John 1:1"),
+            ("c_umbrella.h", "facade_umbrella", "static inline int x(void) { return 1; }"),
+        ] {
+            let bad = sample_standard_body_c(arch, bad_line);
+            let mut rc = CheckReport::default();
+            let ac = audit_body_with_rules(
+                Path::new(tag),
+                &bad,
+                MetadataFileKind::C,
+                &rules,
+                &mut rc,
+            );
+            assert_eq!(ac.tier, BodyTier::Misaligned, "missed {tag}");
+            assert!(rc.error_count() > 0, "expected error for {tag}");
+        }
     }
 
     // -------------------------------------------------------------------------

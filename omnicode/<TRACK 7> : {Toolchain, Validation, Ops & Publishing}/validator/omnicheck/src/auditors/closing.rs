@@ -11,7 +11,7 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-22
-// @updated       2026-11-22
+// @updated       2026-11-23
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
@@ -60,6 +60,7 @@ use std::path::Path;
 use crate::auditors::metadata::{
     MetadataFileKind, contains_z_compact, inspect_framed_image_span, strip_metadata_line_decor,
 };
+use crate::auditors::opening::{has_c_call_token, strip_c_comments_on_line};
 use crate::core::{
     CheckReport, ClosingTier, find_closing_frame_span, is_block_banner_line, strip_unquoted_hash,
 };
@@ -108,6 +109,14 @@ pub struct ClosingContractProfile {
     pub observed_t4_state: Option<String>,
     /// True when Block 5 carries `@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`.
     pub has_web_echo: bool,
+    /// True when active C Block 5 defines an `OMNI_` or `OMNICODE_` seal macro.
+    pub observed_c_seal_macro: bool,
+    /// True when active C Block 5 closes a header guard (`#endif`).
+    pub observed_c_guard_close: bool,
+    /// True when active C Block 5 closes `extern "C"` (`#ifdef __cplusplus` + `}`).
+    pub observed_c_extern_c_close: bool,
+    /// True when forbidden heap allocator calls appear in active Block 5 C code.
+    pub observed_has_heap_alloc: bool,
     /// Hard geometry faults observed inside a declared `140`-col Block 5 Frame.
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between `@closing_contract` and live Block 5 code.
@@ -169,7 +178,7 @@ pub fn extract_closing_profile_with_rules(
             span,
             start_ln,
             "BLOCK 5 (Closing Frame)",
-            kind == MetadataFileKind::Frame,
+            matches!(kind, MetadataFileKind::Frame | MetadataFileKind::Tablet),
             rules,
         );
     }
@@ -178,6 +187,13 @@ pub fn extract_closing_profile_with_rules(
     scan_block5_slice(block_slice, b5_line, kind, rules, &mut prof);
     verify_closing_contract_consistency(kind, &mut prof);
     prof
+}
+
+#[derive(Default)]
+struct CBlock5State {
+    in_block_comment: bool,
+    saw_cpp_guard: bool,
+    saw_close_brace: bool,
 }
 
 /// Scans Block 5 lines for `C.0..C.9` rooms, `Z`-markers, flow/audience cues,
@@ -195,6 +211,7 @@ fn scan_block5_slice(
     let mut has_arrow = false;
     let mut flow_seen: BTreeSet<String> = BTreeSet::new();
     let mut last_room: usize = 0;
+    let mut c_state = CBlock5State::default();
 
     let mut in_baton_array = false;
     let mut baton_buf = String::new();
@@ -241,6 +258,9 @@ fn scan_block5_slice(
             }
         }
         collect_t4_position_tokens(&upper, &mut prof.observed_t4_positions);
+        if kind == MetadataFileKind::C {
+            inspect_c_block5_line(raw_line, rules, &mut c_state, prof);
+        }
 
         let Some(active) = extract_active_closing_line(raw_line, kind) else {
             continue;
@@ -266,8 +286,59 @@ fn scan_block5_slice(
     prof.has_dual_audience = has_why && has_everyday && has_systems;
     prof.has_flow_gate =
         has_arrow && rules.closing_flow_markers.iter().all(|m| flow_seen.contains(m));
+    prof.observed_c_extern_c_close = c_state.saw_cpp_guard && c_state.saw_close_brace;
     if !prof.rooms_found.is_empty() {
         prof.has_content = true;
+    }
+}
+
+/// Inspects a C/C++ Block 5 line for leaked upstream items/allocs and captures
+/// seal macros, header guard closure (`#endif`), and `extern "C"` closures.
+fn inspect_c_block5_line(
+    raw_line: &str,
+    rules: &RuleSet,
+    st: &mut CBlock5State,
+    prof: &mut ClosingContractProfile,
+) {
+    let code = strip_c_comments_on_line(raw_line, &mut st.in_block_comment);
+    let active = code.trim();
+    if active.is_empty() {
+        return;
+    }
+    prof.has_content = true;
+    if active.starts_with("#include")
+        && rules
+            .forbidden_includes
+            .iter()
+            .any(|inc| active.contains(inc.as_str()))
+    {
+        prof.has_block_leakage = true;
+    }
+    if rules
+        .forbidden_allocs
+        .iter()
+        .any(|alloc| has_c_call_token(active, alloc))
+    {
+        prof.observed_has_heap_alloc = true;
+        prof.has_block_leakage = true;
+    }
+    if has_c_call_token(active, "OMNI_STATIC_ASSERT")
+        || has_c_call_token(active, "static_assert")
+        || has_c_call_token(active, "_Static_assert")
+    {
+        prof.has_block_leakage = true;
+    }
+    if active.starts_with("#define OMNI_") || active.starts_with("#define OMNICODE_") {
+        prof.observed_c_seal_macro = true;
+    }
+    if active.starts_with("#endif") {
+        prof.observed_c_guard_close = true;
+    }
+    if active.contains("__cplusplus") {
+        st.saw_cpp_guard = true;
+    }
+    if active == "}" || active.starts_with('}') {
+        st.saw_close_brace = true;
     }
 }
 
@@ -383,7 +454,16 @@ fn detect_closing_room_and_markers(
 
 /// Extracts active code payload from a Block 5 line, ignoring pure comment prose.
 fn extract_active_closing_line(raw_line: &str, kind: MetadataFileKind) -> Option<&str> {
-    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Tablet) {
+    if kind == MetadataFileKind::Adoc {
+        return None;
+    }
+    if kind == MetadataFileKind::Tablet {
+        if raw_line.len() >= 140
+            && raw_line.starts_with("|| | ")
+            && raw_line.get(119..121) == Some("||")
+        {
+            return Some(raw_line[4..117].trim());
+        }
         return None;
     }
     if kind == MetadataFileKind::Frame {
@@ -466,38 +546,66 @@ fn scan_closing_profiles_and_state(
         prof.has_profile_release = true;
     }
 
-    if let Some((lhs, rhs)) = split_assignment(active)
-        && lhs == "t4_state"
-    {
-        let clean = rhs.trim().trim_matches('"').to_string();
-        if !clean.is_empty() {
-            prof.observed_t4_state = Some(clean);
-        }
-    }
-
     if *in_baton_array {
         baton_buf.push(' ');
         baton_buf.push_str(active);
         if active.contains(']') {
-            *in_baton_array = false;
             prof.observed_baton_consumers = Some(count_bracket_items(baton_buf));
+            *in_baton_array = false;
             baton_buf.clear();
         }
         return;
     }
 
-    if let Some((lhs, rhs)) = split_assignment(active)
-        && lhs == "baton_consumers"
-        && rhs.contains('[')
-    {
-        baton_buf.clear();
-        baton_buf.push_str(rhs);
-        if rhs.contains(']') {
-            prof.observed_baton_consumers = Some(count_bracket_items(baton_buf));
-            baton_buf.clear();
-        } else {
-            *in_baton_array = true;
+    for seg in active.split('|') {
+        let seg_t = seg.trim();
+        if let Some((lhs, rhs)) = split_closing_kv(seg_t) {
+            if lhs == "t4_state" {
+                let clean = rhs.trim().trim_matches('"').to_string();
+                if !clean.is_empty() {
+                    prof.observed_t4_state = Some(clean);
+                }
+            } else if (lhs == "baton_consumers" || lhs == "downstream_consumers")
+                && !*in_baton_array
+            {
+                if rhs.contains('[') {
+                    baton_buf.clear();
+                    baton_buf.push_str(rhs);
+                    if rhs.contains(']') {
+                        prof.observed_baton_consumers = Some(count_bracket_items(baton_buf));
+                        baton_buf.clear();
+                    } else {
+                        *in_baton_array = true;
+                    }
+                } else {
+                    let clean_csv = rhs.trim().trim_end_matches(',').trim();
+                    if !clean_csv.is_empty() {
+                        let cnt = clean_csv
+                            .split(',')
+                            .map(str::trim)
+                            .filter(|s| !s.is_empty())
+                            .count();
+                        if cnt > 0 {
+                            prof.observed_baton_consumers = Some(cnt);
+                        }
+                    }
+                }
+            }
         }
+    }
+}
+
+/// Splits `key (= | := | => | :) rhs` cleanly without mis-splitting `t4_state : +1:PROCEED`.
+fn split_closing_kv(line: &str) -> Option<(&str, &str)> {
+    if let Some(pair) = split_assignment(line) {
+        return Some(pair);
+    }
+    let (lhs, rhs) = line.split_once(':')?;
+    let k = lhs.trim();
+    if matches!(k, "t4_state" | "baton_consumers" | "downstream_consumers") {
+        Some((k, rhs.trim()))
+    } else {
+        None
     }
 }
 
@@ -570,7 +678,10 @@ fn verify_closing_contract_consistency(
             "baton_consumers" => match v.parse::<usize>() {
                 Ok(expected) if matches!(
                     kind,
-                    MetadataFileKind::Toml | MetadataFileKind::Slate | MetadataFileKind::Frame
+                    MetadataFileKind::Toml
+                        | MetadataFileKind::Slate
+                        | MetadataFileKind::Frame
+                        | MetadataFileKind::Tablet
                 ) => {
                     match prof.observed_baton_consumers {
                         Some(actual) if actual != expected => {
@@ -593,7 +704,10 @@ fn verify_closing_contract_consistency(
             },
             "t4_state" if matches!(
                 kind,
-                MetadataFileKind::Toml | MetadataFileKind::Slate | MetadataFileKind::Frame
+                MetadataFileKind::Toml
+                    | MetadataFileKind::Slate
+                    | MetadataFileKind::Frame
+                    | MetadataFileKind::Tablet
             ) => {
                 if prof.observed_t4_state.as_deref() != Some(v.as_str()) {
                     prof.contradictions.push(format!(
@@ -615,6 +729,36 @@ fn verify_closing_contract_consistency(
                     "@closing_contract key 't4_positions={v}' is not an unsigned integer"
                 )),
             },
+            "seal_macro"
+                if v == "true" && kind == MetadataFileKind::C && !prof.observed_c_seal_macro =>
+            {
+                prof.contradictions.push(
+                    "@closing_contract claims seal_macro=true without #define OMNI_*".to_string(),
+                );
+            }
+            "guard_close"
+                if v == "true" && kind == MetadataFileKind::C && !prof.observed_c_guard_close =>
+            {
+                prof.contradictions.push(
+                    "@closing_contract claims guard_close=true without #endif closure".to_string(),
+                );
+            }
+            "extern_c_close"
+                if v == "true"
+                    && kind == MetadataFileKind::C
+                    && !prof.observed_c_extern_c_close =>
+            {
+                prof.contradictions.push(
+                    "@closing_contract claims extern_c_close=true without __cplusplus }"
+                        .to_string(),
+                );
+            }
+            "zero_heap" if v == "true" && prof.observed_has_heap_alloc => {
+                prof.contradictions.push(
+                    "@closing_contract claims zero_heap=true while heap allocator appeared"
+                        .to_string(),
+                );
+            }
             _ => {}
         }
     }
@@ -646,7 +790,7 @@ pub fn audit_closing_with_rules(
         report.push_error(path, Some(ln), msg.clone());
     }
 
-    let enforce_guard = !matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Tablet);
+    let enforce_guard = kind != MetadataFileKind::Adoc;
     if rules.closing_forbid_block_leakage && enforce_guard && profile.has_block_leakage {
         hard_failed = true;
         report.push_error(
@@ -854,6 +998,114 @@ mod tests {
         .join("\n")
     }
 
+    fn sample_standard_c_closing_header() -> String {
+        fn row_hull(left: &str, right: &str) -> String {
+            format!("// || {left:<113}|| {right:<16}||")
+        }
+        fn row_code(code: &str, right: &str) -> String {
+            format!("{code:<114}// | || {right:<16}||")
+        }
+        let cap = format!("// +{}+{}+", "=".repeat(115), "=".repeat(19));
+        let box_bot = format!("+{}+", "-".repeat(110));
+        [
+            "// BLOCK 1: METADATA BLOCK".to_string(),
+            "// BLOCK 2: OPENING BLOCK".to_string(),
+            "// BLOCK 3: BODY BLOCK".to_string(),
+            "// BLOCK 4: AUDIT PROCEDURES BLOCK".to_string(),
+            cap.clone(),
+            row_hull(
+                "BLOCK 5: CLOSING BLOCK (Seal, 4 T4 Positions & Guard Closure)",
+                "Z=+1 | [B5]",
+            ),
+            row_hull(
+                &format!(
+                    "+---[ C.0: CLOSING INDEX & AUDIT --> CLOSING PORT ] {}+",
+                    "-".repeat(57)
+                ),
+                "Z=0 | [C.0]",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<109}|",
+                    concat!(
+                        "WHY Everyday: Closes header bus cleanly. ",
+                        "WHY Systems: 4 T4 switches & extern C close."
+                    )
+                ),
+                "Z=-1 | WHY",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<109}|",
+                    "[C.1] Seal | [C.2] T4 Switch | [C.3] Extern C | [C.4] WEB Echo"
+                ),
+                "Z=-1 | MAP",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<109}|",
+                    concat!(
+                        "@closing_contract archetype=c_header|seal_macro=true|",
+                        "guard_close=true|extern_c_close=true"
+                    )
+                ),
+                "Z=-1 | CONTRACT",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<109}|",
+                    "@closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true"
+                ),
+                "Z=-1 | CONTRACT+",
+            ),
+            row_hull(&box_bot, "Z=0 | [/C.0]"),
+            row_hull(
+                &format!("+---[ C.1: SEAL MACRO ] {}+", "-".repeat(86)),
+                "Z=0 | C.1: SEAL",
+            ),
+            row_code(
+                "#define OMNI_TEST_HEADER_ID \"omnicode.track0.test.h\"",
+                "Z=+1 | ID",
+            ),
+            row_hull(&box_bot, "Z=0 | [/C.1]"),
+            row_hull(
+                &format!("+---[ C.2: T4 SWITCH ] {}+", "-".repeat(87)),
+                "Z=0 | C.2: T4",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<109}|",
+                    "+1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT"
+                ),
+                "Z=-1 | SWITCH",
+            ),
+            row_hull(&box_bot, "Z=0 | [/C.2]"),
+            row_hull(
+                &format!("+---[ C.3: EXTERN C CLOSURE ] {}+", "-".repeat(80)),
+                "Z=0 | C.3: CPP",
+            ),
+            row_code("#ifdef __cplusplus", "Z=0 | CPP"),
+            row_code("}", "Z=0 | CPP_END"),
+            row_code("#endif", "Z=0 | ENDIF"),
+            row_hull(&box_bot, "Z=0 | [/C.3]"),
+            row_hull(
+                &format!("+---[ C.4: SCRIPTURE ECHO ] {}+", "-".repeat(82)),
+                "Z=0 | C.4: ECHO",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<109}|",
+                    "@scripture_web_echo Leviticus 19:35 -- \"Just weights...\""
+                ),
+                "Z=-1 | WEB",
+            ),
+            row_code("#endif /* OMNI_TEST_H */", "Z=-1 | EOF"),
+            row_hull(&box_bot, "Z=0 | [/C.4]"),
+            cap,
+        ]
+        .join("\n")
+    }
+
     // -------------------------------------------------------------------------
     // Section 1: Always Pass (Full +1:STANDARD 140-Col Block 5 & 4 T4 Switch)
     // -------------------------------------------------------------------------
@@ -883,6 +1135,26 @@ mod tests {
         assert_eq!(a.profile.observed_baton_consumers, Some(2));
         assert!(a.profile.has_profile_dev && a.profile.has_profile_release);
         assert!(a.profile.has_web_echo);
+
+        let c_src = sample_standard_c_closing_header();
+        let mut rc = CheckReport::default();
+        let ac = audit_closing_with_rules(
+            Path::new("std.h"),
+            &c_src,
+            MetadataFileKind::C,
+            &rules,
+            &mut rc,
+        );
+        assert_eq!(
+            ac.tier,
+            ClosingTier::Standard,
+            "c gaps: {:?}, issues: {:?}",
+            ac.gaps,
+            rc.issues
+        );
+        assert!(ac.profile.observed_c_seal_macro);
+        assert!(ac.profile.observed_c_guard_close);
+        assert!(ac.profile.observed_c_extern_c_close);
     }
 
     // -------------------------------------------------------------------------
@@ -966,6 +1238,38 @@ mod tests {
             &mut r5,
         );
         assert_eq!(a5.tier, ClosingTier::Misaligned);
+
+        let c_no_brace = sample_standard_c_closing_header().replacen(
+            "}",
+            "// }",
+            1,
+        );
+        let mut rc1 = CheckReport::default();
+        let ac1 = audit_closing_with_rules(
+            Path::new("no_brace.h"),
+            &c_no_brace,
+            MetadataFileKind::C,
+            &rules,
+            &mut rc1,
+        );
+        assert_eq!(ac1.tier, ClosingTier::Misaligned);
+        assert!(!ac1.profile.observed_c_extern_c_close);
+
+        let c_leak_assert = sample_standard_c_closing_header().replacen(
+            "#endif /* OMNI_TEST_H */",
+            "OMNI_STATIC_ASSERT(1 == 1, leak, \"bad\");",
+            1,
+        );
+        let mut rc2 = CheckReport::default();
+        let ac2 = audit_closing_with_rules(
+            Path::new("leak_b5.h"),
+            &c_leak_assert,
+            MetadataFileKind::C,
+            &rules,
+            &mut rc2,
+        );
+        assert_eq!(ac2.tier, ClosingTier::Misaligned);
+        assert!(ac2.profile.has_block_leakage);
     }
 
     // -------------------------------------------------------------------------

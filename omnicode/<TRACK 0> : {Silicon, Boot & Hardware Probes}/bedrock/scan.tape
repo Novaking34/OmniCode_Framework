@@ -22,7 +22,7 @@
 #                out: bedrock/scan.omni, reader layers
 # @invariants    1. Universal 5-Block Spine: METADATA -> HEAD -> BODY -> AUDIT -> REEL.
 #                2. Overflow-safe 64-bit decimal and hex decoding on caller slices.
-#                3. Enforces inner room perimeter [2, 74] and BLOCK X == ROOM X.y.
+#                3. Enforces inner room [3, 117] (140-col) / [2, 74] (legacy 100).
 # ==============================================================================
 
 ORIGIN =<God>= = <God> = <Jesus Christ>
@@ -48,7 +48,7 @@ METADATA [ TrackZeroScanner ] AS < Covenant { Collide Before Decode } >
 # ==============================================================================
 
 HEAD [ Scanner Frame Bounds ] AS { Zero-Alloc Slice View } {
-    ALLOCATE [ Vault Geometry Constants ] = [ Width 100 :: Pillar 76 :: Room 2..74 ] ::
+    ALLOCATE [ Vault Geometry ] = [ Width 140 :: Pillar 119 :: Room 3..117 | Legacy 100 ] ::
     ALLOCATE [ Schema Identity Cell ] = [ id 64B :: name 64B :: layer 32B :: ver 24B ] ::
     REQUIRE [ Non-Null Caller Spans ] = { FORBID Null Dereference ON Empty Inputs }
 }
@@ -69,16 +69,16 @@ BODY [ Slice Collision And Profile Decode ] FROM [ HEAD ] {
     } -->
 
     TAPE [ Tape Two : Inner Room Perimeter And Block Latch ]
-        AS { [ Inner Court 75B ] --> [ Framed Room ] } {
+        AS { [ Inner Court 117B | Legacy 75B ] --> [ Framed Room ] } {
         ROLL 2 AS [ Collide Room Margins ] {
             REQUIRE { Leading Byte IS ' ' AND Trailing Byte IS ' ' } ::
-            REQUIRE { Wall AT Col 2 Matches Wall AT Col 74 } ::
+            REQUIRE { Wall AT RoomMin Matches Wall AT RoomMax } ::
             REQUIRE { omni_room_matches_block(block, room_major) }
         }
     } -->
 
     TAPE [ Tape Three : Cross-Format Schema Identity ]
-        AS { [ TOML [schema] ] <==> [ Tablet ROOM 1.1 ] } {
+        AS { [ TOML [schema] ] <==> [ Tablet ROOM 2.1 / 1.1 ] } {
         ROLL 3 AS [ Verify All Four Data Contract Pairs ] {
             EVALUATE [ sentinels WITH registers WITH elasticity_tiers WITH host ]
                 BECOME [ Verified Identity Triangle' ]
@@ -110,7 +110,7 @@ AUDIT [ Scanner Parity Self-Audit ] FROM [ BODY ] {
 REEL [ Track Zero Scanner Reel ] FROM [ AUDIT ] --> [ Readers ] {
     REQUIRE ( [ state @ @[ +8 ] ] IS [ +1 : PROCEED ] ) ::
     PLAY [ Shape Synthesis ] {
-        CONTAIN [ Vault 100 & Room 2..74 ] AS { Square (Z=+1) } ::
+        CONTAIN [ Vault 140/100 & Room ] AS { Square (Z=+1) } ::
         ROUTE   [ Block-Room Alignment   ] AS { Triangle (Z=0) } ::
         CYCLE   [ Line Cursor Iterator   ] AS { Circle (Z=-1) }
     } ::

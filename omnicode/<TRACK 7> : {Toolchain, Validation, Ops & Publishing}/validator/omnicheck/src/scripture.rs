@@ -15,11 +15,11 @@
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
-// @role          FIPS 180-4 SHA-256, OMNI-SEAL-V1 Cipher, Hash Ledger & Study Loop
+// @role          FIPS 180-4 SHA-256, OMNI-SEAL-V1 (TESTING), Hash Ledger & Study Loop
 // @maturity      Rev 5 5-Block Hardened | Zero-Dep ALGO-02 Cryptographic Core
 // @chassis       zero-deps | Rust 2024 std-only
 // @scale         O(N) SHA-256 CTR+MAC + O(S) offline CSV & verse study scan
-// @seams         in: Track 4 scripture + ledger TOML | out: metadata + cli seal
+// @seams         in: Track 3 scripture + ledger TOML | out: metadata + cli seal
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
 //                2. Zero external crates; FIPS 180-4 test vector verified.
 //                3. Unique (KJV, WEB) pair enforcement across ledger entries.
@@ -27,14 +27,14 @@
 //
 // PURPOSE & ARCHITECTURAL ROLE:
 //   Implements ALGO-02 cleanly inside zero-dep Rust: FIPS 180-4 SHA-256,
-//   Track 4 offline KJV (Anchor 0) and WEB (Light +1) verse loading with
-//   243-stride hypercube coordinates, reversible OMNI-SEAL-V1 CTR+MAC sealing
-//   and decryption, an append-only growing hash ledger with automatic
+//   Track 3 offline KJV (Anchor 0) and WEB (Light +1) verse loading with
+//   243-stride hypercube coordinates, reversible OMNI-SEAL-V1 (TESTING) CTR+MAC
+//   sealing and decryption, an append-only growing hash ledger with automatic
 //   code-group clustering, and interactive offline Scripture study search.
 //
 //   ### For Everyday Builders & Non-Programmers:
 //   Turns Block 1 Bible grounding verses from static quotes into living,
-//   tamper-evident seals paired with Track 4's offline KJV and WEB Bibles,
+//   tamper-evident seals paired with Track 3's offline KJV and WEB Bibles,
 //   while helping you search and read Scripture right inside your build loop.
 //
 //   ### For Systems Programmers & Cryptographers:
@@ -43,7 +43,7 @@
 //   chaining across ledger rows, and zero-allocation SHA-256 state rounds.
 // =============================================================================
 
-//! Pure zero-dep ALGO-02 Scripture cipher, hash ledger, and offline study engine.
+//! Pure zero-dep ALGO-02 Scripture cipher (OMNI-SEAL-V1 TESTING) and study engine.
 
 // =============================================================================
 // BLOCK 2: OPENING BLOCK
@@ -63,6 +63,9 @@ pub const SEAL_PREFIX: &str = "OMNI-SEAL-V1";
 
 /// Expected character length of a sealed `OMNI-SEAL-V1:<16hex>:<48hex>` token.
 pub const SEAL_TOKEN_LEN: usize = 78;
+
+/// Lifecycle maturity label for the V1 cipher while V2 is in alignment.
+pub const SEAL_MATURITY: &str = "V1-TESTING";
 
 const SHA256_K: [u32; 64] = [
     0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4,
@@ -197,7 +200,7 @@ pub struct StudyHit {
 
 // =============================================================================
 // BLOCK 3: BODY BLOCK
-// ( FIPS 180-4 SHA-256, Track 4 Loader, OMNI-SEAL-V1 Cipher & Ledger Engine )
+// ( FIPS 180-4 SHA-256, Track 3 Loader, OMNI-SEAL-V1 TESTING & Ledger Engine )
 // =============================================================================
 
 // -----------------------------------------------------------------------------
@@ -338,14 +341,15 @@ pub fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
 }
 
 // -----------------------------------------------------------------------------
-// Sub-Assembly 3.2: Track 4 Scripture Discovery, Verse Loader & Hypercube
+// Sub-Assembly 3.2: Track 3/4 Scripture Discovery, Verse Loader & Hypercube
 // -----------------------------------------------------------------------------
 
-/// Discovers the offline Track 4 Scripture store directory on disk.
+/// Discovers the offline Track 3 (or legacy Track 4) Scripture store on disk.
 ///
-/// Checks `OMNICODE_SCRIPTURE_DIR` (if set and existing), then walks ancestors
-/// of CWD and `CARGO_MANIFEST_DIR` checking both `<TRACK 4> .../scripture` and
-/// `omnicode/<TRACK 4> .../scripture`.
+/// Checks `OMNICODE_SCRIPTURE_DIR` (if set and existing), then runs two passes
+/// over ancestors of CWD and `CARGO_MANIFEST_DIR`: first preferring clean-room
+/// `<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/scripture`, then
+/// falling back to legacy `<TRACK 4> : {Variable Storage & Episodic Memory}/scripture`.
 pub fn discover_scripture_root() -> Option<PathBuf> {
     if let Ok(explicit) = env::var("OMNICODE_SCRIPTURE_DIR") {
         let p = PathBuf::from(explicit);
@@ -354,6 +358,7 @@ pub fn discover_scripture_root() -> Option<PathBuf> {
         }
     }
 
+    let t3_rel = "<TRACK 3> : {Storage, VFS & Grounded Memory}/bedrock/scripture";
     let t4_rel = "<TRACK 4> : {Variable Storage & Episodic Memory}/scripture";
     let mut seeds = Vec::new();
     if let Ok(cwd) = env::current_dir() {
@@ -361,11 +366,13 @@ pub fn discover_scripture_root() -> Option<PathBuf> {
     }
     seeds.push(PathBuf::from(env!("CARGO_MANIFEST_DIR")));
 
-    for start in seeds {
-        for anc in start.ancestors() {
-            for candidate in [anc.join(t4_rel), anc.join("omnicode").join(t4_rel)] {
-                if candidate.join("KJV").is_dir() && candidate.join("WEB").is_dir() {
-                    return Some(candidate);
+    for rel in [t3_rel, t4_rel] {
+        for start in &seeds {
+            for anc in start.ancestors() {
+                for candidate in [anc.join(rel), anc.join("omnicode").join(rel)] {
+                    if candidate.join("KJV").is_dir() && candidate.join("WEB").is_dir() {
+                        return Some(candidate);
+                    }
                 }
             }
         }
@@ -570,7 +577,7 @@ pub fn load_witness_from_store(
         }
         let text = loaded_text.ok_or_else(|| {
             format!(
-                "Verse not found in offline Track 4 {translation}: {book} {chap}:{verse}"
+                "Verse not found in offline {translation} store: {book} {chap}:{verse}"
             )
         })?;
         texts.push(text);
@@ -1120,7 +1127,10 @@ impl ScriptureLedger {
         out.push_str("# @project       OmniCode Framework / MillenniumOS\n");
         out.push_str("# @id            omnicode.track7.validator.ledger.scripture_hashes\n");
         out.push_str("# @interface_rev Rev 5\n");
-        out.push_str("# @passivity     wx_safe\n\n");
+        out.push_str("# @passivity     wx_safe\n");
+        out.push_str(
+            "# @maturity      OMNI-SEAL-V1 (TESTING -- V2 stability-aware hash in alignment)\n\n",
+        );
         out.push_str(
             "# ==============================================================================\n",
         );
@@ -1130,6 +1140,7 @@ impl ScriptureLedger {
         );
         out.push_str("[ledger]\n");
         out.push_str(&format!("algorithm = \"{}\"\n", escape_toml(&self.algorithm)));
+        out.push_str("seal_maturity = \"V1_TESTING\"\n");
         out.push_str(&format!("entry_count = {}\n", self.entries.len()));
         out.push_str(&format!("group_count = {}\n", self.groups.len()));
         out.push_str(&format!(
@@ -1203,7 +1214,7 @@ impl ScriptureLedger {
         );
         out.push_str("[closing.seal]\n");
         out.push_str("t4_state = \"+1:PROCEED\"\n");
-        out.push_str("status = \"ALGO02_LEDGER_ACTIVE\"\n");
+        out.push_str("status = \"ALGO02_V1_TESTING_ACTIVE\"\n");
         out
     }
 }
@@ -1230,8 +1241,8 @@ fn escape_toml(s: &str) -> String {
 // Sub-Assembly 3.5: Offline Scripture Study & Reflection Query Engine
 // -----------------------------------------------------------------------------
 
-/// Searches Track 4's `parallel-ordinal-index.csv` offline for `query` matches
-/// in citation, KJV text, or WEB text, flagging already-claimed ledger citations.
+/// Searches offline `parallel-ordinal-index.csv` (Track 3 bedrock or fallback)
+/// for `query` matches in citation, KJV text, or WEB text, flagging ledger claims.
 pub fn study_scripture(
     scripture_root: &Path,
     query: &str,
@@ -1499,6 +1510,8 @@ mod tests {
             .unwrap();
         let serialized = ldg.to_toml_string();
         assert!(serialized.is_ascii());
+        assert!(serialized.contains("seal_maturity = \"V1_TESTING\""));
+        assert!(serialized.contains("ALGO02_V1_TESTING_ACTIVE"));
         let reparsed = ScriptureLedger::from_toml_bytes(serialized.as_bytes()).unwrap();
         assert_eq!(reparsed.entries.len(), 1);
         assert_eq!(reparsed.groups.len(), 1);
@@ -1506,14 +1519,23 @@ mod tests {
     }
 
     // -------------------------------------------------------------------------
-    // Section 4: Emergence (Self-Audit & Track 4 Store Discovery Check)
+    // Section 4: Emergence (Self-Audit & Track 3 Store Discovery Check)
     // -------------------------------------------------------------------------
 
     #[test]
-    fn test_scripture_sec4_emergence_self_audit_and_track4_live_probe() {
+    fn test_scripture_sec4_emergence_self_audit_and_track3_live_probe() {
+        assert_eq!(SEAL_MATURITY, "V1-TESTING");
         assert!(scripture_self_audit().is_ok());
         assert!(is_scripture_ready());
         if let Some(root) = discover_scripture_root() {
+            if env::var_os("OMNICODE_SCRIPTURE_DIR").is_none() {
+                assert!(
+                    root.to_string_lossy().contains("<TRACK 3>"),
+                    "expected clean-room Track 3 scripture root, got {}",
+                    root.display()
+                );
+                assert!(root.ends_with(Path::new("bedrock").join("scripture")));
+            }
             let kjv = load_witness_from_store(&root, "KJV", "Proverbs 22:28").unwrap();
             let web = load_witness_from_store(&root, "WEB", "Proverbs 24:3").unwrap();
             let tok = seal_metadata_payload(&kjv, &web, "live.probe", "live.grp", "truth");

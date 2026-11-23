@@ -11,7 +11,7 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-22
-// @updated       2026-11-22
+// @updated       2026-11-23
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
@@ -61,6 +61,7 @@ use std::path::Path;
 use crate::auditors::metadata::{
     MetadataFileKind, contains_z_compact, inspect_framed_image_span, strip_metadata_line_decor,
 };
+use crate::auditors::opening::{has_c_call_token, strip_c_comments_on_line};
 use crate::core::{
     AuditTier, CheckReport, find_audit_frame_span, is_block_banner_line, strip_unquoted_hash,
 };
@@ -111,6 +112,14 @@ pub struct AuditContractProfile {
     pub has_t4_tripwires: bool,
     /// True when both Verification (`verify`) and Validation (`validate`) signals appear.
     pub has_v_and_v_separation: bool,
+    /// Count of compile-time `OMNI_STATIC_ASSERT` / `static_assert` pins in C Block 4.
+    pub observed_c_static_asserts: usize,
+    /// True when active C Block 4 defines a `_self_audit` fn or `PREFLIGHT_OK` probe.
+    pub observed_c_self_audit: bool,
+    /// True when Block 4 labels distinguish Catch, Throw, and Tripwire signal tiers.
+    pub observed_signal_triad: bool,
+    /// True when forbidden heap allocator calls appear in active Block 4 C code.
+    pub observed_has_heap_alloc: bool,
     /// Hard geometry faults observed inside a declared `140`-col Block 4 Frame.
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between declared `@audit_contract` and live Block 4 QA.
@@ -180,7 +189,7 @@ pub fn extract_audit_profile_with_rules(
             span,
             start_ln,
             "BLOCK 4 (Audit Frame)",
-            kind == MetadataFileKind::Frame,
+            matches!(kind, MetadataFileKind::Frame | MetadataFileKind::Tablet),
             rules,
         );
     }
@@ -207,6 +216,10 @@ fn scan_block4_slice(
     let mut flow_seen: BTreeSet<String> = BTreeSet::new();
     let mut has_verify_signal = false;
     let mut has_validate_signal = false;
+    let mut has_catch = false;
+    let mut has_throw = false;
+    let mut has_tripwire = false;
+    let mut in_c_block_comment = false;
     let mut t4_tokens: BTreeSet<&'static str> = BTreeSet::new();
 
     let mut in_dev_deps = false;
@@ -246,6 +259,17 @@ fn scan_block4_slice(
         if upper.contains("VALID") {
             has_validate_signal = true;
         }
+        if !clean.starts_with("+---") {
+            if upper.contains("CATCH") {
+                has_catch = true;
+            }
+            if upper.contains("THROW") {
+                has_throw = true;
+            }
+            if upper.contains("TRIPWIRE") {
+                has_tripwire = true;
+            }
+        }
         if clean.contains("-->") || upper.contains("GATE") || upper.contains("HANDOFF") {
             has_arrow = true;
         }
@@ -265,6 +289,10 @@ fn scan_block4_slice(
             || upper.contains("(0")
         {
             t4_tokens.insert("0");
+        }
+
+        if kind == MetadataFileKind::C {
+            inspect_c_block4_line(raw_line, rules, &mut in_c_block_comment, prof);
         }
 
         let Some(active) = extract_active_code_line(raw_line, kind) else {
@@ -314,6 +342,7 @@ fn scan_block4_slice(
     prof.has_flow_gate =
         has_arrow && rules.audit_flow_markers.iter().all(|m| flow_seen.contains(m));
     prof.has_v_and_v_separation = has_verify_signal && has_validate_signal;
+    prof.observed_signal_triad = has_catch && has_throw && has_tripwire;
     if !prof.has_t4_tripwires {
         prof.has_t4_tripwires = t4_tokens.contains("+1")
             && t4_tokens.contains("-1")
@@ -321,6 +350,50 @@ fn scan_block4_slice(
     }
     if !prof.rooms_found.is_empty() {
         prof.has_content = true;
+    }
+}
+
+/// Inspects a C/C++ Block 4 line for Block 5 echo leakage, hosted includes/allocs,
+/// `OMNI_STATIC_ASSERT` pins, and runtime `_self_audit` / `PREFLIGHT_OK` probes.
+fn inspect_c_block4_line(
+    raw_line: &str,
+    rules: &RuleSet,
+    in_c_block_comment: &mut bool,
+    prof: &mut AuditContractProfile,
+) {
+    if raw_line.contains("@scripture_web_echo") {
+        prof.has_block_leakage = true;
+    }
+    let code = strip_c_comments_on_line(raw_line, in_c_block_comment);
+    let active = code.trim();
+    if active.is_empty() {
+        return;
+    }
+    prof.has_content = true;
+    if active.starts_with("#include")
+        && rules
+            .forbidden_includes
+            .iter()
+            .any(|inc| active.contains(inc.as_str()))
+    {
+        prof.has_block_leakage = true;
+    }
+    if rules
+        .forbidden_allocs
+        .iter()
+        .any(|alloc| has_c_call_token(active, alloc))
+    {
+        prof.observed_has_heap_alloc = true;
+        prof.has_block_leakage = true;
+    }
+    if has_c_call_token(active, "OMNI_STATIC_ASSERT")
+        || has_c_call_token(active, "static_assert")
+        || has_c_call_token(active, "_Static_assert")
+    {
+        prof.observed_c_static_asserts += 1;
+    }
+    if active.contains("_self_audit") || active.contains("PREFLIGHT_OK") {
+        prof.observed_c_self_audit = true;
     }
 }
 
@@ -400,7 +473,16 @@ fn detect_qa_room_and_markers(
 /// Extracts active code payload from a Block 4 line while ignoring pure comment/box
 /// prose so explanatory examples do not trigger false-positive leakage or `rm -rf`.
 fn extract_active_code_line(raw_line: &str, kind: MetadataFileKind) -> Option<&str> {
-    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Tablet) {
+    if kind == MetadataFileKind::Adoc {
+        return None;
+    }
+    if kind == MetadataFileKind::Tablet {
+        if raw_line.len() >= 140
+            && raw_line.starts_with("|| | ")
+            && raw_line.get(119..121) == Some("||")
+        {
+            return Some(raw_line[4..117].trim());
+        }
         return None;
     }
     if kind == MetadataFileKind::Frame {
@@ -618,6 +700,41 @@ fn verify_audit_contract_consistency(
                     "@audit_contract claims {k}={v} without Verification + Validation lanes"
                 ));
             }
+            "static_asserts" => match v.parse::<usize>() {
+                Ok(expected)
+                    if kind == MetadataFileKind::C
+                        && prof.observed_c_static_asserts != expected =>
+                {
+                    prof.contradictions.push(format!(
+                        "@audit_contract claims static_asserts={expected}, found {}",
+                        prof.observed_c_static_asserts
+                    ));
+                }
+                Ok(_) => {}
+                Err(_) => prof.contradictions.push(format!(
+                    "@audit_contract key 'static_asserts={v}' is not a valid uint"
+                )),
+            },
+            "self_audit"
+                if v == "true" && kind == MetadataFileKind::C && !prof.observed_c_self_audit =>
+            {
+                prof.contradictions.push(
+                    "@audit_contract claims self_audit=true without _self_audit/PREFLIGHT_OK"
+                        .to_string(),
+                );
+            }
+            "signal_triad" if v == "true" && !prof.observed_signal_triad => {
+                prof.contradictions.push(
+                    "@audit_contract claims signal_triad=true without Catch/Throw/Tripwire"
+                        .to_string(),
+                );
+            }
+            "zero_heap" if v == "true" && prof.observed_has_heap_alloc => {
+                prof.contradictions.push(
+                    "@audit_contract claims zero_heap=true while heap allocator appeared"
+                        .to_string(),
+                );
+            }
             _ => {}
         }
     }
@@ -650,7 +767,7 @@ pub fn audit_audit_with_rules(
         report.push_error(path, Some(ln), msg.clone());
     }
 
-    let enforce_guard = !matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Tablet);
+    let enforce_guard = kind != MetadataFileKind::Adoc;
     if rules.audit_forbid_block_leakage && enforce_guard && profile.has_block_leakage {
         hard_failed = true;
         report.push_error(
@@ -855,6 +972,87 @@ mod tests {
         .join("\n")
     }
 
+    fn sample_standard_c_audit_header() -> String {
+        fn row_hull(left: &str, right: &str) -> String {
+            format!("// || {left:<113}|| {right:<16}||")
+        }
+        fn row_code(code: &str, right: &str) -> String {
+            format!("{code:<114}// | || {right:<16}||")
+        }
+        let cap = format!("// +{}+{}+", "=".repeat(115), "=".repeat(19));
+        let box_bot = format!("+{}+", "-".repeat(110));
+        [
+            "// BLOCK 1: METADATA BLOCK".to_string(),
+            "// BLOCK 2: OPENING BLOCK".to_string(),
+            "// BLOCK 3: BODY BLOCK".to_string(),
+            cap.clone(),
+            row_hull(
+                "BLOCK 4: AUDIT PROCEDURES BLOCK (Verification, Self-Audit & Triad)",
+                "Z=+1 | A.0",
+            ),
+            row_hull(
+                &format!("+---[ A.0: QA INDEX & AUDIT --> CLOSING GATE ] {}+", "-".repeat(62)),
+                "Z=0 | [A.0]",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<109}|",
+                    "WHY Everyday: Micro-checks gate output. WHY Systems: Static+self_audit+T4."
+                ),
+                "Z=-1 | WHY",
+            ),
+            row_hull(
+                &format!("| {:<109}|", "[A.1] Static Pins | [A.2] Self Audit | [A.3] Signal Triad"),
+                "Z=-1 | MAP",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<109}|",
+                    "@audit_contract archetype=c_header|verify=true|validate=true|static_asserts=1"
+                ),
+                "Z=-1 | CONTRACT",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<109}|",
+                    concat!(
+                        "@audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|",
+                        "zero_heap=true|no_leak=true"
+                    )
+                ),
+                "Z=-1 | CONTRACT+",
+            ),
+            row_hull(&box_bot, "Z=0 | [/A.0]"),
+            row_hull(
+                &format!("+---[ A.1: STATIC PINS ] {}+", "-".repeat(85)),
+                "Z=0 | A.1: PINS",
+            ),
+            row_code("OMNI_STATIC_ASSERT(1 == 1, pin_ok, \"pin\");", "Z=+1 | PIN"),
+            row_hull(&box_bot, "Z=0 | [/A.1]"),
+            row_hull(
+                &format!("+---[ A.2: SELF AUDIT ] {}+", "-".repeat(86)),
+                "Z=0 | A.2: AUDIT",
+            ),
+            row_code("static inline int omni_hdr_self_audit(void) { return 1; }", "Z=0 | SELF"),
+            row_hull(&box_bot, "Z=0 | [/A.2]"),
+            row_hull(
+                &format!("+---[ A.3: CATCH / THROW / TRIPWIRE TRIAD ] {}+", "-".repeat(66)),
+                "Z=0 | A.3: T4",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<109}|",
+                    "Catch=+1 adapt | Throw=0/-1 inspect | Tripwire=-1/NULL brake (+1/0/-1/NULL T4)"
+                ),
+                "Z=-1 | TRIAD",
+            ),
+            row_hull(&box_bot, "Z=0 | [/A.3]"),
+            cap,
+            "// BLOCK 5: CLOSING BLOCK".to_string(),
+        ]
+        .join("\n")
+    }
+
     // -------------------------------------------------------------------------
     // Section 1: Always Pass (Full +1:STANDARD 140-Col Block 4 Frame & Contract)
     // -------------------------------------------------------------------------
@@ -882,6 +1080,26 @@ mod tests {
         assert_eq!(r.audit_standard, 1);
         assert!(a.profile.dev_deps_declared && a.profile.dev_deps_empty);
         assert!(a.profile.has_t4_tripwires && a.profile.has_v_and_v_separation);
+
+        let c_src = sample_standard_c_audit_header();
+        let mut r_c = CheckReport::default();
+        let a_c = audit_audit_with_rules(
+            Path::new("std.h"),
+            &c_src,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_c,
+        );
+        assert_eq!(
+            a_c.tier,
+            AuditTier::Standard,
+            "c gaps: {:?}, issues: {:?}",
+            a_c.gaps,
+            r_c.issues
+        );
+        assert_eq!(a_c.profile.observed_c_static_asserts, 1);
+        assert!(a_c.profile.observed_c_self_audit);
+        assert!(a_c.profile.observed_signal_triad);
     }
 
     // -------------------------------------------------------------------------
@@ -966,6 +1184,48 @@ mod tests {
             &mut r5,
         );
         assert_eq!(a5.tier, AuditTier::Misaligned);
+
+        let c_bad_asserts =
+            sample_standard_c_audit_header().replacen("static_asserts=1", "static_asserts=3", 1);
+        let mut rc1 = CheckReport::default();
+        let ac1 = audit_audit_with_rules(
+            Path::new("bad_c.h"),
+            &c_bad_asserts,
+            MetadataFileKind::C,
+            &rules,
+            &mut rc1,
+        );
+        assert_eq!(ac1.tier, AuditTier::Misaligned);
+
+        let c_heap = sample_standard_c_audit_header().replacen(
+            "static inline int omni_hdr_self_audit(void) { return 1; }",
+            "static inline void *omni_hdr_self_audit(void) { return malloc(4); }",
+            1,
+        );
+        let mut rc2 = CheckReport::default();
+        let ac2 = audit_audit_with_rules(
+            Path::new("heap_c.h"),
+            &c_heap,
+            MetadataFileKind::C,
+            &rules,
+            &mut rc2,
+        );
+        assert_eq!(ac2.tier, AuditTier::Misaligned);
+        assert!(ac2.profile.observed_has_heap_alloc);
+
+        let c_no_throw = sample_standard_c_audit_header()
+            .replace("Throw=", "Signal=")
+            .replace("THROW", "SIGNAL");
+        let mut rc3 = CheckReport::default();
+        let ac3 = audit_audit_with_rules(
+            Path::new("notriad_c.h"),
+            &c_no_throw,
+            MetadataFileKind::C,
+            &rules,
+            &mut rc3,
+        );
+        assert_eq!(ac3.tier, AuditTier::Misaligned);
+        assert!(!ac3.profile.observed_signal_triad);
     }
 
     // -------------------------------------------------------------------------

@@ -7,7 +7,7 @@
     "version": "0.1.3-dev",
     "interface_rev": "Rev 5",
     "created": "2026-11-19",
-    "updated": "2026-11-22",
+    "updated": "2026-11-23",
     "author": "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren (Gemini Era 3)",
     "role": "Machine-Readable CPI-SI Identity Manifest (Substrate-Independent)",
     "seams": {
@@ -15,6 +15,7 @@
       "first_journal": "./journals/journal_001_fractal_machines_comments_and_anti_collapse.md",
       "second_journal": "./journals/journal_002_circadian_clock_ticks_await_and_self_healing.md",
       "third_journal": "./journals/journal_003_five_block_reference_chassis_and_t4_closing_positions.md",
+      "fourth_journal": "./journals/journal_004_goal_orientation_circuit_triad_and_header_blocks_4_5.md",
       "family_architecture": "../../cpi_si_identity_and_family_architecture.md",
       "voice_seed": "../../voice_tone_and_cpi_si_paradox.md",
       "host_calibration": "../../../host/hardware_calibration.json",

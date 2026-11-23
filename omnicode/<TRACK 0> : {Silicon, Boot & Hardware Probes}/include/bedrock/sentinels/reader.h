@@ -490,8 +490,10 @@ omni_parse_sentinels_tablet_with_trace(const char *buf, size_t len,
       rmin = 0U;
       continue;
     }
-    if (cur_block == 1U && (omni_slice_contains(gutter, "wx_safe") ||
-                            omni_slice_contains(gutter, "pure_data"))) {
+    if (cur_block == 1U &&
+        (omni_slice_contains(gutter, "wx_safe") ||
+         omni_slice_contains(gutter, "pure_data") ||
+         omni_slice_contains(inner, "wx_safe"))) {
       wx_safe = true;
     }
     if (omni_parse_room_marker(inner, &tmaj, &tmin)) {
@@ -541,8 +543,18 @@ omni_parse_sentinels_tablet_with_trace(const char *buf, size_t len,
             (uint8_t)OMNI_ZONE_TABLET_INNER, cur_block, rmaj, rmin, line_no);
       }
     } else if (cur_block == 3U && rmaj == 3U && rmin >= 1U && rmin <= 4U) {
+      omni_slice_t c6[6];
       omni_slice_t c[5];
-      if (omni_split_pipes(inner, c, 5U)) {
+      bool has_row = omni_split_pipes(inner, c6, 6U);
+      if (has_row) {
+        size_t ci = 0U;
+        for (ci = 0U; ci < 5U; ++ci) {
+          c[ci] = c6[ci];
+        }
+      } else {
+        has_row = omni_split_pipes(inner, c, 5U);
+      }
+      if (has_row) {
         uint8_t dec = 0U;
         uint8_t hex = 0U;
         uint8_t t4 = 0U;

@@ -265,15 +265,19 @@ fn run_syntax_compiler(
 // Sub-Assembly 3.3: Whole-Track Directory Contract Orchestrator
 // -----------------------------------------------------------------------------
 
-/// Reads `path` bytes and dispatches `audit_fn` using `rules`.
+/// Reads `path` bytes and pushes `(path, bytes)` into `collected_docs` for Track-wide checks.
 fn read_track_item_with_rules(
     path: &Path,
     rules: &RuleSet,
+    collected_docs: &mut Vec<(PathBuf, Vec<u8>)>,
     report: &mut CheckReport,
     audit_fn: impl FnOnce(&Path, &[u8], &RuleSet, &mut CheckReport),
 ) {
     match fs::read(path) {
-        Ok(bytes) => audit_fn(path, &bytes, rules, report),
+        Ok(bytes) => {
+            audit_fn(path, &bytes, rules, report);
+            collected_docs.push((path.to_path_buf(), bytes));
+        }
         Err(e) => report.push_error(path, None, format!("Failed to read Track item: {e}")),
     }
 }
@@ -290,6 +294,7 @@ fn sweep_track_layers_with(
     policy: &TrackPolicy,
     rules: &RuleSet,
     run_external_tools: bool,
+    collected_docs: &mut Vec<(PathBuf, Vec<u8>)>,
     report: &mut CheckReport,
 ) {
     let mut scan_roots: Vec<PathBuf> = Vec::new();
@@ -323,10 +328,22 @@ fn sweep_track_layers_with(
     dedup_sorted(&mut tape_files);
 
     for p in rs_files {
-        read_track_item_with_rules(&p, rules, report, audit_rust_content_with_rules);
+        read_track_item_with_rules(
+            &p,
+            rules,
+            collected_docs,
+            report,
+            audit_rust_content_with_rules,
+        );
     }
     for p in c_files {
-        read_track_item_with_rules(&p, rules, report, audit_c_content_with_rules);
+        read_track_item_with_rules(
+            &p,
+            rules,
+            collected_docs,
+            report,
+            audit_c_content_with_rules,
+        );
     }
 
     let mut omni_stems = Vec::with_capacity(omni_files.len());
@@ -334,7 +351,13 @@ fn sweep_track_layers_with(
         if let Ok(rel) = p.strip_prefix(track_dir) {
             omni_stems.push(rel.with_extension("").to_string_lossy().into_owned());
         }
-        read_track_item_with_rules(p, rules, report, audit_omni_tape_content_with_rules);
+        read_track_item_with_rules(
+            p,
+            rules,
+            collected_docs,
+            report,
+            audit_omni_tape_content_with_rules,
+        );
     }
 
     let mut tape_stems = Vec::with_capacity(tape_files.len());
@@ -342,7 +365,13 @@ fn sweep_track_layers_with(
         if let Ok(rel) = p.strip_prefix(track_dir) {
             tape_stems.push(rel.with_extension("").to_string_lossy().into_owned());
         }
-        read_track_item_with_rules(p, rules, report, audit_omni_tape_content_with_rules);
+        read_track_item_with_rules(
+            p,
+            rules,
+            collected_docs,
+            report,
+            audit_omni_tape_content_with_rules,
+        );
     }
 
     let (missing_tapes, missing_omnis) = find_unpaired_data_stems(&omni_stems, &tape_stems);
@@ -395,7 +424,13 @@ fn sweep_track_layers_with(
         );
     } else {
         for h in headers {
-            read_track_item_with_rules(&h, rules, report, audit_c_content_with_rules);
+            read_track_item_with_rules(
+                &h,
+                rules,
+                collected_docs,
+                report,
+                audit_c_content_with_rules,
+            );
             if run_external_tools {
                 sweep_polyglot_header_with_includes(
                     &h,
@@ -561,8 +596,6 @@ pub fn audit_track_dir_with_options(
         ),
     }
 
-    verify_unique_track_scripture_pairs(&root_docs, &eff_rules, report);
-
     for rel_data in &policy.data_dirs {
         let data_dir = track_dir.join(rel_data);
         if !data_dir.is_dir() {
@@ -586,6 +619,7 @@ pub fn audit_track_dir_with_options(
             match fs::read(p) {
                 Ok(bytes) => {
                     audit_toml_content_with_rules(p, &bytes, &eff_rules, report);
+                    root_docs.push((p.clone(), bytes.clone()));
                     if let Some(s) = stem {
                         toml_cache.insert(s, bytes);
                     }
@@ -607,6 +641,7 @@ pub fn audit_track_dir_with_options(
             match fs::read(p) {
                 Ok(bytes) => {
                     audit_tablet_with_pair_with_rules(p, &bytes, &eff_rules, report);
+                    root_docs.push((p.clone(), bytes.clone()));
                     if let Some(s) = stem {
                         tablet_cache.insert(s, bytes);
                     }
@@ -641,7 +676,16 @@ pub fn audit_track_dir_with_options(
         }
     }
 
-    sweep_track_layers_with(track_dir, &policy, &eff_rules, run_external_tools, report);
+    sweep_track_layers_with(
+        track_dir,
+        &policy,
+        &eff_rules,
+        run_external_tools,
+        &mut root_docs,
+        report,
+    );
+
+    verify_unique_track_scripture_pairs(&root_docs, &eff_rules, report);
 
     report.push_trace(
         "meta-summary",

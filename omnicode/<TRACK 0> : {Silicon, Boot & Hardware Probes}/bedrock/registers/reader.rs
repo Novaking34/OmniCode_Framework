@@ -463,7 +463,9 @@ pub fn parse_registers_tablet_with_trace(
             active_room = (0, 0);
             continue;
         }
-        let is_wx_marker = row.gutter.contains("wx_safe") || row.gutter.contains("pure_data");
+        let is_wx_marker = row.gutter.contains("wx_safe")
+            || row.gutter.contains("pure_data")
+            || row.inner.contains("wx_safe");
         if active_block == 1 && is_wx_marker {
             wx_safe = true;
         }
@@ -520,9 +522,12 @@ pub fn parse_registers_tablet_with_trace(
             let Some(plane) = RegisterPlane::from_body_room(active_room.1) else {
                 continue;
             };
-            if let Some([idx_str, tri_str, name_str, off_str, x86_str, arm_str, rv_str]) =
+            let row7 = if let Some(c8) = split_pipes::<8>(row.inner) {
+                Some([c8[0], c8[1], c8[2], c8[3], c8[4], c8[5], c8[6]])
+            } else {
                 split_pipes::<7>(row.inner)
-            {
+            };
+            if let Some([idx_str, tri_str, name_str, off_str, x86_str, arm_str, rv_str]) = row7 {
                 if idx_str == "IDX" {
                     continue;
                 }

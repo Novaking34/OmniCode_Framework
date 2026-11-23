@@ -93,7 +93,11 @@ fn test_int_sentinels_sec1_always_pass_toml_tablet_triangle_and_traces() {
 fn test_int_sentinels_sec2_never_fail_all_mutation_traps() {
     let tab = common::track0_file("data/abi/sentinels.tablet");
     let text = String::from_utf8(tab.clone()).unwrap();
-    let broken_pillar = text.replacen("| [B1] METADATA        |", "X [B1] METADATA        |", 1);
+    let broken_pillar = text.replacen(
+        "|| [Z:+1] METADATA ||",
+        "|X [Z:+1] METADATA ||",
+        1,
+    );
     let err = parse_sentinels_tablet(broken_pillar.as_bytes()).unwrap_err();
     assert_eq!(err, ScanError::PillarFracture(2));
     assert_eq!(err.trap_sentinel(), SentinelCode::TrapBounds as u8);

@@ -12,21 +12,21 @@ BLOCK 1: METADATA BLOCK
 @coordinate    13% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-11-21
-@updated       2026-11-21
+@updated       2026-11-22
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Geometric Data Vaults (.tablet <-> .toml)
-@role          Specify Exact 100-Col Vault Walls, Col-77 Pillar, Rooms & W^X
+@role          Specify 140-Col Sovereign Vaults (120+20), Z-Depths & 100-Col Legacy
 @audience      Data Authors, Track 0/1 Engineers, Validator Maintainers
 @invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
-               2. Exact match to constants in omnicode core.rs & tablet.rs.
+               2. Exact match to Track 7 rules & Track 0 scan.{rs,h} constants.
                3. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
 ================================================================================
 ////
 
-= Geometric `.tablet` Formatting Specification (`100`-Column Sovereign Vaults)
+= Geometric `.tablet` Formatting Specification (`140`-Column Sovereign Vaults)
 CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-11-21
+v0.1.3-dev, 2026-11-22
 :toc: macro
 :toclevels: 3
 :sectnums:
@@ -34,7 +34,7 @@ v0.1.3-dev, 2026-11-21
 :coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
 
 [.lead]
-Spatial, machine-verified ASCII layout contract for `.tablet` passive data files -- combining exact `100`-column physical wall collision, column-`77` central pillar separation, Inner Court (`cols 2..76`) tables, and Outer Court Gutter (`cols 78..99`) quick-glance semantics.
+Spatial, machine-verified ASCII layout contract for `.tablet` passive data vaults -- upgraded to the **`140`-column Sovereign Vellum (`120` Inner Court + `20` Outer Gutter)** geometry with central `{vbar}{vbar}` pillar (`cols 120..121`), explicit `Z = +1 / 0 / -1` spatial relief, live `OMNI-SEAL-V1 [TESTING]` dual-witness seals, and backwards-compatible recognition for legacy `100`-column vaults (`0:PASSED_OUTDATED`).
 
 ////
 ================================================================================
@@ -45,11 +45,11 @@ BLOCK 2: OPENING BLOCK
 
 == Plain-English Concept: Sovereign Stone Tablets in Plain ASCII
 
-Instead of burying critical ABI facts (register indices, byte offsets, fallback tiers) in unstructured markdown prose or unreadable minified config blobs, a `.tablet` file turns every hardware contract into a **human-readable architectural blueprint**:
+Instead of burying critical ABI facts (register indices, byte offsets, fallback tiers, or host calibration ceilings) in unstructured markdown prose or minified config blobs, a `.tablet` vault turns every hardware contract into a **human-readable architectural blueprint**:
 
-* **Left Pane (`Inner Court`, `cols 2..76`):** Contains self-contained `ROOM X.Y` chambers with aligned key-value specs, dual-audience explanations (`Builders`, `[STANDARD OS BEDROCK]`, `[OMNICODE ENHANCEMENT]`), and aligned tables.
-* **Right Pane (`Outer Court Gutter`, `cols 78..99`):** Displays fast visual scan tags (`[B1]..[B5]`, `[ROOM X.Y]`, `[X+N nav]`, `[+1:PROCEED]`, `PASS`, `[^ WITNESS]`) so both human reviewers and small local models (`0.5B-7B`) grasp each row in one glance.
-* **Sovereign Pillar (`col 77`) & Outer Walls (`cols 1` and `100`):** Every single line measures exactly `100` bytes (`7`-bit ASCII), creating a deterministic geometric grid with `ROOM B.N:` matching outer `BLOCK B:` and closed `[3, 75]` inner boxes enforced natively in link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/tablet.rs[auditors/tablet.rs]. Across the Z axis, horizontal vault caps, room frames, and gutter badges pop to `Z = +1`, Inner Court content sits at `Z = 0`, and whitespace breathing pads sink to `Z = -1`.
+* **Left Pane (`Inner Court`, `cols 3..119`, `115`-char interior):** Contains self-contained `ROOM X.Y:` chambers (`Z = 0`), indented `Z = -1` sanctuary boxes (`  + - [` / `  :` / `  + -`), dual-audience rationales (`For Everyday Builders` / `For Systems Architects`), and fixed-width pipe tables.
+* **Right Pane (`Outer Court Gutter`, `cols 122..138`, `16`-char tag slot):** Displays fast visual scan badges (`[Z:+1] METADATA`, `[M.1] PROJECT`, `[O.1] SCHEMA`, `[X+1 nav]`, `[TIER 1] MIN`, `[SURF 1] CLOCK`, `[+1:PROCEED]`, `[C.4] BATON=4`) so both human reviewers and small local models (`0.5B-7B`) grasp each row in one glance.
+* **Sovereign Pillar (`cols 120..121`) & Double Outer Walls (`cols 1..2`, `139..140`):** Every line measures exactly `140` bytes (`7`-bit ASCII). Across the Z axis, outer `BLOCK 1..5` hulls pop at `Z = +1`, boxed chambers sit at `Z = 0`, and reflection/contract sanctuaries sink to `Z = -1`. Enforced natively in link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/tablet.rs[auditors/tablet.rs] and Track 0 `scan.{rs,h}`.
 
 toc::[]
 
@@ -59,25 +59,33 @@ toc::[]
 |===
 | Coordinate Constant | 1-Based Col | Structural Role (`+`, `-`, `=`, `{vbar}`)
 
-| `col 1`
-| `1`
-| Left outer wall (`+` on vault caps and section dividers, `{vbar}` on all body rows).
+| Outer Left Wall
+| `1..2`
+| Double outer hull wall (`+` on cap col `1`, `{vbar}{vbar}` on all body rows).
 
 | `TABLET_ROOM_LEFT_COL`
-| `3`
-| Left wall of enclosed Inner Rooms (`+---...---+` horizontal rails, `{vbar}` vertical walls).
+| `4` (`0`-based `3`)
+| Left wall of enclosed `Z = 0` Inner Rooms (`+---[ ... ]---+`, `{vbar}` vertical rails; `1` space pad inside `{vbar}{vbar}`).
 
 | `TABLET_ROOM_RIGHT_COL`
-| `75`
-| Right wall of enclosed Inner Rooms; must close whenever `col 3` opens inside a `{vbar}` row.
+| `118` (`0`-based `117`)
+| Right wall of enclosed `Z = 0` Inner Rooms (`115`-char box width: `+` + `113` chars + `+`).
 
 | `TABLET_PILLAR_COL`
-| `77`
-| Unbroken solid central pillar (`+` on block dividers, `{vbar}` everywhere between outer caps).
+| `120..121` (`0`-based `119`)
+| Unbroken Sovereign central pillar (`+` at col `120` on block dividers, `{vbar}{vbar}` on all body rows).
+
+| Outer Gutter Tag Span
+| `122..138`
+| `17` bytes (`1` leading space + `16`-char padded badge before closing `{vbar}{vbar}`).
 
 | `TABLET_VAULT_COLS`
-| `100`
-| Right outer collider wall (`+` on vault caps and section dividers, `{vbar}` on all body rows).
+| `140` (wall `139..140`)
+| Closing right outer collider wall (`+` on col `140` of caps/dividers, `{vbar}{vbar}` on all body rows).
+
+| `TABLET_LEGACY_COLS`
+| `100` (pillar `77`, `[2, 74]`)
+| Legacy `.tablet` compatibility tier: parsed cleanly by Track 0 readers and reported `0:PASSED_OUTDATED` by `omnicheck`.
 |===
 
 ////
@@ -87,44 +95,51 @@ BLOCK 3: BODY BLOCK
 ================================================================================
 ////
 
-== Canonical 100-Column Vault Blueprint
+== Canonical 140-Column Vault Blueprint
 
-Every line in a `.tablet` vault conforms strictly to one of four structural row shapes:
+Every line in a Standard Sovereign `.tablet` vault conforms strictly to one of six structural row shapes (`140` exact bytes):
 
 [source,text]
 ----
-Col: 1 3                                                                    75 77                  100
-     | |                                                                     | |                     |
-1) Outer Cap (Roof on line 1, Floor on final line; exact 100 chars):
-+==================================================================================================+
+Col: 1 3                                                                                                             118 120             140
+1) Outer Cap (Roof on line 1, Floor on final line; '+' + 138*'=' + '+'):
++==========================================================================================================================================+
 
-2) Block Header Row (`BLOCK 1`..`BLOCK 5` in monotonic order):
-| BLOCK 1: METADATA | Short Summary Title Here                              | [B1] METADATA        |
+2) Outer Block Header Row ('|| ' + 115 + ' || ' + 16 + '||'):
+|| BLOCK 1: METADATA VAULT ( Z=+1 Outer Court | Track 0 Sovereign Geometric Vault )                                    || [Z:+1] METADATA ||
 
-3) Block Divider Row (`75` '=' + `+` + `22` '=' + `+`):
-+===========================================================================+======================+
+3) Block Divider Row (between Blocks 1..5 ONLY; '+' + 118*'=' + '+' + 19*'=' + '+'):
++======================================================================================================================+===================+
 
-4) Framed Inner Room Row (`cols 3..75` width = 73 chars = `+` + 71 `-` + `+`):
-| +-----------------------------------------------------------------------+ | [ROOM 1.1]           |
-| | ROOM 1.1: CHAMBER HEADING IN UPPERCASE                                | | CHAMBER TAG          |
-| +-----------------------------------------------------------------------+ |                      |
-| | key_name      : exact_aligned_value_or_contract                       | | gutter: summary      |
-| +-----------------------------------------------------------------------+ |                      |
+4) Framed Z=0 Chamber Box ('+---[ ... ]---+ ' width 115; inner row '| ' + 111 + ' |'; floor '+' + 113*'-' + '+'):
+|| +---[ ROOM 2.1: O.1: SCHEMA IDENTITY ([schema]) & O.2: PASSIVITY POLICY (Z=0) ]-----------------------------------+ || [O.1/O.2] Z=0   ||
+|| | id : omnicode.track0.data.abi.registers | name : signed_tribble_register_bank | toml_pair : registers.toml      | || [O.1] SCHEMA    ||
+|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] [/2.1]    ||
+
+5) Indented Z=-1 Sanctuary Box ('  + - [ ... ] - +' width 115; inner '  : ' + 109 + ' :'; floor '  +' + 55*' -' + ' +'):
+||   + - [ ROOM 1.2: M.7: SEAL & M.8: PURPOSE (Z=-1 SANCTUARY) ] - - - - - - - - - - - - - - - - - - - - - - - - - - + || [M.7/M.8] Z=-1  ||
+||   : @scripture_seal OMNI-SEAL-V1:<16hex>:<48hex>                                                                  : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] [/1.2]   ||
 ----
+
+[NOTE]
+====
+*Pipe Tables Inside Chambers:* Multi-row pipe tables use `+---+---...---+` ONLY for the header divider (`[DIV]`) under column names; the closing rail of a `Z = 0` chamber uses solid `+---...---+` (`[Z:0] [/X.Y]`) and any internal separators inside multi-item lists (`ROOM 3.1` / `ROOM 3.2`) use `| ---...--- |` so `Z = 0` open/close nesting balances identically across `tablet.rs`, `opening.rs`, and `body.rs`.
+====
 
 == Five-Block Spine Inside `.tablet` Vaults
 
-1. **`Block 1` (`[B1] METADATA`):** Declares `id`, `name`, `version`, `toml_pair`, `structs`, `seams_out`, mandatory `W^X` passivity marker (`wx_safe` or `pure_data` must appear before `Block 2`), and geometric invariants (`ROOM 1.2`).
-2. **`Block 2` (`[B2] OPENING`):** Opens with `ROOM 2.1: DUAL-AUDIENCE ORIENTATION` (`Builders:`, `[STANDARD OS BEDROCK]`, `[OMNICODE ENHANCEMENT]`), followed by physical bounds and bitmask/taxonomy tables.
-3. **`Block 3` (`[B3] BODY`):** Houses the primary canonical data tables (`registers`, `sentinels`, `tiers`, `surfaces`, `inspiron` hardware measurements) organized cleanly into numbered `ROOM 3.X` chambers.
-4. **`Block 4` (`[B4] AUDIT`):** Records static machine-verifiable assertions (`expected_*`, `forbid_*`, `parity_targets`) paired with `PASS` badges in the right Gutter.
-5. **`Block 5` (`[B5] CLOSING`):** Links `interchange_toml` back to its sibling `.toml`, lists downstream Track/Vol consumers, records `t4_state : +1:PROCEED` with `[^ WITNESS]`, and seals with `STATUS: CLEAN`.
+1. **`Block 1` (`[Z:+1] METADATA`):** `ROOM 1.1` declares unique `@id` (`*.tablet`), `@group`, `@layer`, `@archetype data_contract | pure_data_wx_safe`, `@version`, `@seams`, and mandatory `@wx_safe true`; `ROOM 1.2` (`Z = -1`) anchors `M.7` dual-witness `@scripture_kjv` (0), `@scripture_web` (+1), `@principle`, live `@scripture_seal` (`OMNI-SEAL-V1` testing mode), and `M.8` dual-audience purpose (`For Everyday Builders` + `For Systems Architects`).
+2. **`Block 2` (`[Z:+1] OPENING`):** `ROOM 2.1` holds the **shared `[schema]` identity** (`id`, `name`, `layer`, `version`, `rank`, `toml_pair`, `passivity`, `status`) matching the sibling `.toml` `[schema]` 1:1 alongside `O.2` passivity flags (`python_allowed : false`, `allow_global_egress : false`, `zero_brick_probes : true`). Subsequent `Z = 0` rooms capture bounds/tables, and the `Z = -1` sanctuary declares `O.5` `WHY` and `@intake_posture`.
+3. **`Block 3` (`[Z:+1] BODY`):** Opens with `ROOM 3.0: B.0:` internal org chart listing chambers in square brackets (`[B.1]..[B.K]`) plus dual-audience `WHY`, holds canonical ABI/tier/surface/subsystem tables (`ROOM 3.1..`), and seals in the `Z = -1` Sanctuary with `@body_contract`.
+4. **`Block 4` (`[Z:+1] AUDIT`):** `ROOM 4.1` declares `A.0:` QA Index inside the inner court, explicit `WHY Everyday:` + `WHY Systems:`, and monotonic `A.1..A.3` Verification (`(S.1)..(S.3)`) + Validation (`(S.4)`) assertions; `ROOM 4.2` (`Z = -1`) seals `@audit_contract` + `@audit_contract+` (`t4_tripwires=true`).
+5. **`Block 5` (`[Z:+1] CLOSING`):** `ROOM 5.1` declares `C.0:` Closing Index inside the inner court, `C.1:` / `C.2:` dual-audience handoff rationale, all four `T4` switch positions (`proceed : +1:PROCEED`, `await : 0:AWAIT`, `rollback : -1:ROLLBACK`, `halt : NULL:HALT`), `C.3: Seal` (`t4_state : +1:PROCEED`, `toml_pair`), and `C.4: Baton` (`downstream_consumers : [...]`); `ROOM 5.2` (`Z = -1`) seals `@closing_contract` and `@scripture_web_echo`.
 
 == Passivity (`W^X`), 1:1 TOML Pairing & IDE Rulers
 
 * **Strict `W^X` Non-Executable Data:** Executable `#!` shebangs on line `1` are forbidden, and Block 1 must declare `wx_safe` or `pure_data`.
-* **Lossless 1:1 `.toml` Twin & Identity Parity:** Whenever `<stem>.tablet` shares a directory with `<stem>.toml`, `audit_tablet_with_pair` requires `<stem>.toml` to appear inside the `.tablet`; under `[data_contract_policy]` in link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.tablet[language_policies.tablet] (`ROOM 3.5`), `omnicheck track` enforces `1:1` pairing plus `DataPairIdentity` (`id`, `name`, bidirectional pair refs, and closing `t4_state`) across every `data/` twin.
-* **IDE Visual Rulers & Snippets:** Enabling link:../../../../%3CTRACK%203%3E%20%3A%20%7BApplications%20%26%20OmniStudio%20Interfaces%7D/apps/editors/vscode/package.json[omnicode-language v0.4.0] activates column guides at `77` and `100`, live `omnicheck tablet` squiggles, `BLOCK 1..5 -> ROOM X.Y` outline nesting, and exact `100`-col snippets (`tablet-vault`, `tablet-room`, `tablet-row`).
+* **Lossless 1:1 `.toml` Twin & Identity Parity:** Both `.tablet` and `.toml` carry `140`-col Sovereign Vellum framing (`.toml` active code stays `<= 100` cols followed by `# | || <tag>||`). `extract_tablet_data_identity()` in `tablet.rs` and `omni_parse_schema_identity_tablet()` in `scan.h` prioritize Block 2 `ROOM 2.1` shared `[schema]` over Block 1 `.tablet` `@id`, verifying `DataPairIdentity` (`id`, `name`, `layer`, `version`, `rank`, `pair_ref`, `t4_state`) `1:1` across every pair.
+* **IDE Visual Rulers & Snippets:** Enabling link:../../../../%3CTRACK%203%3E%20%3A%20%7BApplications%20%26%20OmniStudio%20Interfaces%7D/apps/editors/vscode/package.json[omnicode-language v0.4.0] provides column guides (`100` code ceiling, `120` central pillar, `140` Sovereign vault boundary) and live `omnicheck tablet` diagnostics.
 
 ////
 ================================================================================
@@ -135,18 +150,20 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 == Living Track 0 `.tablet` Reference Corpus
 
-All four verified geometric vaults live under Track 0 and pass `omnicheck tablet` with zero warnings:
+All four `140`-col Sovereign geometric vaults under Track 0 pass `omnicheck seal --verify`, `omnicheck tablet`, `omnicheck track -v`, Rust unit/functional/integrated/system tests, and C99..C23 / C++20..C++23 CTest parity suites with zero warnings:
 
-* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers.tablet[registers.tablet] (`183` lines -- 27 signed tribble registers, `208 B` `RegBank`)
-* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/sentinels.tablet[sentinels.tablet] (`155` lines -- radix `243` `Tryte5` + `13` sentinels `0xF3..0xFF`)
-* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/elasticity_tiers.tablet[elasticity_tiers.tablet] (`172` lines -- `min` <-> `ideal` <-> `max`, `@[-8]` bits, 7 surfaces)
-* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640.tablet[host_inspiron_16_5640.tablet] (`150` lines -- pinned `Inspiron-16-5640` baseline telemetry & calibration)
+* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers.tablet[registers.tablet] (`147` lines -- 27 signed tribble registers, `208 B` `RegBank`, `OMNI-SEAL-V1` `seq=9`)
+* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/sentinels.tablet[sentinels.tablet] (`132` lines -- radix `243` `Tryte5` + `13` sentinels `0xF3..0xFF`, `OMNI-SEAL-V1` `seq=11`)
+* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/elasticity_tiers.tablet[elasticity_tiers.tablet] (`177` lines -- `min` <-> `ideal` <-> `max`, `16` `@[-8]` cap bits, `7` HAL surfaces, `OMNI-SEAL-V1` `seq=13`)
+* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640.tablet[host_inspiron_16_5640.tablet] (`123` lines -- pinned `Inspiron-16-5640` `Core 7 150U` + `MX570 A` hardware fixture, `OMNI-SEAL-V1` `seq=15`)
 
 [source,bash]
 ----
 cd /home/professorseanex/OmniCode/omnicode
 ./target/release/omnicheck tablet \
   "<TRACK 0> : {Silicon, Boot & Hardware Probes}"/data/*/*.tablet
+./target/release/omnicheck seal --verify \
+  "<TRACK 0> : {Silicon, Boot & Hardware Probes}"/data/*/*.{toml,tablet}
 ----
 
 ////

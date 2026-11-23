@@ -36,7 +36,7 @@ BLOCK 2: OPENING BLOCK
 
 #include <stdio.h>
 
-#define OMNI_TEST_BUF_CAP 32768U
+#define OMNI_TEST_BUF_CAP 131072U
 
 static bool join_path_fixed(
     char *dst,
@@ -89,7 +89,7 @@ static size_t read_file_stack(
     nread = fread(buf, 1U, cap, fp);
     fclose(fp);
     if (nread == 0U || nread >= cap) {
-        fprintf(stderr, "[ERR ] Fixture empty or overflows 32 KiB stack cap: %s\n", path);
+        fprintf(stderr, "[ERR ] Fixture empty or overflows 128 KiB buffer cap: %s\n", path);
         return 0U;
     }
     buf[nread] = '\0';
@@ -118,8 +118,8 @@ static bool str_eq_c(const char *a, const char *b) {
 }
 
 static int verify_sentinels_triangle(const char *base, bool verbose) {
-    char toml_buf[OMNI_TEST_BUF_CAP];
-    char tab_buf[OMNI_TEST_BUF_CAP];
+    static char toml_buf[OMNI_TEST_BUF_CAP];
+    static char tab_buf[OMNI_TEST_BUF_CAP];
     size_t toml_len = read_file_stack(base, "data/abi/sentinels.toml", toml_buf, sizeof(toml_buf));
     size_t tab_len = read_file_stack(base, "data/abi/sentinels.tablet", tab_buf, sizeof(tab_buf));
     omnicode_sentinel_table_t from_toml;
@@ -192,8 +192,8 @@ static int verify_sentinels_triangle(const char *base, bool verbose) {
 }
 
 static int verify_registers_triangle(const char *base, bool verbose) {
-    char toml_buf[OMNI_TEST_BUF_CAP];
-    char tab_buf[OMNI_TEST_BUF_CAP];
+    static char toml_buf[OMNI_TEST_BUF_CAP];
+    static char tab_buf[OMNI_TEST_BUF_CAP];
     size_t toml_len = read_file_stack(base, "data/abi/registers.toml", toml_buf, sizeof(toml_buf));
     size_t tab_len = read_file_stack(base, "data/abi/registers.tablet", tab_buf, sizeof(tab_buf));
     omnicode_reg_table_t from_toml;
@@ -325,8 +325,8 @@ static int verify_one_schema_pair(
     const char *tab_rel,
     bool verbose
 ) {
-    char toml_buf[OMNI_TEST_BUF_CAP];
-    char tab_buf[OMNI_TEST_BUF_CAP];
+    static char toml_buf[OMNI_TEST_BUF_CAP];
+    static char tab_buf[OMNI_TEST_BUF_CAP];
     size_t toml_len = read_file_stack(base, toml_rel, toml_buf, sizeof(toml_buf));
     size_t tab_len = read_file_stack(base, tab_rel, tab_buf, sizeof(tab_buf));
     omnicode_data_identity_t id_toml;
