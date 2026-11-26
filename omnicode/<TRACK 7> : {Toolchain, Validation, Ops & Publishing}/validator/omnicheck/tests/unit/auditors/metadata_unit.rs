@@ -120,14 +120,29 @@ fn test_unit_metadata_sec2_never_fail_rejects_empty_tags_and_bad_dates() {
 }
 
 // -----------------------------------------------------------------------------
-// Section 3: Invariants (Legacy Rev 5 Files Yield 0:PASSED_OUTDATED Cleanly)
+// Section 3: Invariants (0:MINIMAL Skeletons & -1:OUTDATED Legacy Files)
 // -----------------------------------------------------------------------------
 
 #[test]
-fn test_unit_metadata_sec3_invariants_legacy_rev5_zero_errors() {
+fn test_unit_metadata_sec3_invariants_minimal_and_legacy_zero_errors() {
     let rules = RuleSet::builtin_rev5();
-    let legacy =
-        "# BLOCK 1:\n# @id omnicode.legacy\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+    let skeleton =
+        "# BLOCK 1:\n# @id omnicode.skeleton\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+    let mut r_skel = CheckReport::default();
+    let a_skel = audit_metadata_with_rules(
+        Path::new("skel.toml"),
+        skeleton,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r_skel,
+    );
+    assert_eq!(a_skel.tier, MetadataTier::Minimal);
+    assert_eq!(a_skel.tier.as_token(), "0:MINIMAL");
+    assert_eq!(r_skel.error_count(), 0);
+    assert_eq!(r_skel.metadata_minimal, 1);
+
+    let legacy = "# BLOCK 1:\n# @id omnicode.legacy\n# @date 2026-11-21\n\
+                  # BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
     let mut r = CheckReport::default();
     let a = audit_metadata_with_rules(
         Path::new("leg.toml"),
@@ -137,6 +152,7 @@ fn test_unit_metadata_sec3_invariants_legacy_rev5_zero_errors() {
         &mut r,
     );
     assert_eq!(a.tier, MetadataTier::AlignedOutdated);
+    assert_eq!(a.tier.as_token(), "-1:OUTDATED");
     assert_eq!(r.error_count(), 0);
     assert_eq!(r.metadata_outdated, 1);
 }

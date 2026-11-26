@@ -11,36 +11,37 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-22
-// @updated       2026-11-22
+// @updated       2026-11-25
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
 // @role          Classify Block 3 Conformance, Verify DAG & Block Leakage
-// @maturity      Rev 5 5-Block Hardened | Variable-K Cogs & Contract Verifier
+// @maturity      Option A Active | Quad-State T4 & Open-Ended B.0..B.N Parser
 // @chassis       zero-deps | Rust 2024 std-only
 // @scale         O(N + L^2) single-pass Block 3 scanner & layer DAG verifier
 // @seams         in: core + rules + metadata | out: all format auditors + cli
-// @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
-//                2. Classifies Block 3 cleanly into -1:ROLLBACK, 0:PASSED_OUTDATED,
-//                   or +1:STANDARD without breaking clean legacy Rev 5 files.
-//                3. Verifies @body_contract honesty (acyclic downward DAGs,
-//                   target counts, strict flags, and zero Block 2/4/5 leakage).
+// @invariants    1. Universal 5-Block Lifecycle Protocol (Option A 143+1 LF).
+//                2. Quad-State Block 3 classification: +1:STANDARD, 0:MINIMAL,
+//                   -1:OUTDATED ([EXEC]/140/legacy), or NULL:ERROR without
+//                   breaking clean legacy Rev 5 or minimal skeleton buffers.
+//                3. Verifies B.0 -> B.1..B.N order/shapes and @body_contract
+//                   honesty (DAGs, target counts, no_inline, zero leaks).
 //
 // PURPOSE & ARCHITECTURAL ROLE:
 //   Validates Block 3 (`BODY BLOCK` -- `HOW & WHY`) as a composable engine of
-//   simple single-purpose cogs across manifests, CMake recipes, source code,
-//   and manuals using `B.0` Org Charts and monotonic `B.1..B.K` chambers.
+//   protocols and functional rooms across manifests, CMake recipes, C/Rust,
+//   and manuals using `B.0` ordered lists and open-ended `B.1..B.N` chambers.
 //
 //   ### For Everyday Builders & Non-Programmers:
 //   Checks the main workshop room of each file to confirm there is a clear
-//   contents map (`B.0`), cleanly labeled cog boxes (`B.1..B.K`), plain-English
-//   "why" notes before heavy details, and zero test/setup clutter sneaking in.
+//   ordered index (`B.0`), tagged cog/protocol rooms (`B.1..B.N`), plain
+//   rationale notes, and zero setup or verification/closing clutter inside.
 //
 //   ### For Systems Programmers & Validator Architects:
 //   Reuses `core::find_body_frame_span` and `metadata::inspect_framed_image_span`,
-//   extracts `BodyContractProfile` telemetry (`[[layers]]` DAG ranks, `[surfaces]`,
-//   Crate targets, CMake strict flags, and jurisdiction leaks), and rejects
-//   any contradiction against declared `@body_contract` promises.
+//   cross-checks `B.0` `[Square]`/`<Triangle>`/`{Circle}` manifests against
+//   `B.1..B.N` rooms, enforces Quad-State T4 (`+1`/`0`/`-1`/`NULL`), and
+//   rejects any contradiction against declared `@body_contract` promises.
 // =============================================================================
 
 //! Fractal Block 3 (`BODY BLOCK`) engine-of-cogs & contract honesty auditor.
@@ -60,10 +61,14 @@ use std::path::Path;
 use crate::auditors::metadata::{
     MetadataFileKind, contains_z_compact, inspect_framed_image_span, strip_metadata_line_decor,
 };
-use crate::auditors::opening::{has_c_call_token, strip_c_comments_on_line};
+use crate::auditors::opening::{
+    has_c_call_token, has_rust_heap_alloc, has_rust_std_import, has_standalone_c_ident,
+    has_standalone_rust_ident, strip_c_comments_on_line, strip_rust_comments_on_line,
+};
 use crate::core::{
-    BodyTier, CheckReport, find_body_frame_span, is_block_banner_line, strip_unquoted_hash,
-    strip_vault_comment_prefix,
+    BodyTier, CheckReport, find_body_frame_span, is_block_banner_line, is_supported_vault_width,
+    strip_unquoted_hash, strip_vault_comment_prefix, vault_pillar_idx_for_width,
+    vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 
@@ -82,16 +87,30 @@ pub struct BodyContractProfile {
     pub declared_contract: BTreeMap<String, String>,
     /// True when `BLOCK 3:` banner exists in the buffer.
     pub has_block3_banner: bool,
-    /// True when `BLOCK 3:` opens a wide `140`-col Body Terminal-Image Card.
+    /// True when `BLOCK 3:` opens a wide Sovereign Body Terminal-Image Card (`140` or `143` cols).
     pub has_140_frame: bool,
+    /// Detected width of the Body Card (`143`, `140`, or `0`).
+    pub detected_vault_cols: usize,
     /// True when `[B.0]` / `B.0:` Internal Org Chart navigation map appears.
     pub has_org_chart: bool,
-    /// Detected ordered room indices (`1..=9`) declared via `B.1..B.K`.
+    /// Ordered `(room_idx, shape_class)` pairs parsed from `B.0` (e.g. `B.1..B.N`).
+    pub org_chart_rooms: Vec<(usize, Option<String>)>,
+    /// Detected ordered room indices (`1..=N`) declared via `B.1..B.N` below `B.0`.
     pub rooms_found: Vec<usize>,
+    /// Shape classifications observed directly on `B.1..B.N` headings below `B.0`.
+    pub room_shapes: BTreeMap<usize, Option<String>>,
     /// Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 3.
     pub z_markers_found: Vec<String>,
-    /// True when `[EXEC]` / `SYNTYNE` and `BODY --> AUDIT` flow gate appear.
+    /// True when canonical `[PROTO]` + `BODY --> AUDIT` flow gate appears.
+    pub has_proto_flow: bool,
+    /// True when legacy `[EXEC]` + `BODY --> AUDIT` flow marker appears without `[PROTO]`.
+    pub has_legacy_exec_flow: bool,
+    /// True when either canonical `[PROTO]` or legacy `[EXEC]` `BODY --> AUDIT` gate appears.
     pub has_flow_gate: bool,
+    /// True when minimal/skeleton marker (`@archetype skeleton` / `@body_skeleton`) appears.
+    pub has_skeleton_marker: bool,
+    /// True when unframed Block 3 holds active legacy code/tables or `Sub-Assembly 3.x`.
+    pub has_legacy_active_code: bool,
     /// True when dual-audience Block 3 rationale (`Everyday` + `Systems`/`Architect`) appears.
     pub has_dual_audience: bool,
     /// True when Block 3 carries non-empty structural or operational content.
@@ -118,8 +137,16 @@ pub struct BodyContractProfile {
     pub observed_factories: Vec<String>,
     /// True when heap allocator calls (`malloc`, `free`, etc.) appear in Block 3.
     pub observed_has_heap_alloc: bool,
+    /// True when active Block 3 C code uses raw `NULL` instead of `OMNI_NULL`.
+    pub observed_c_raw_null: bool,
     /// Count of `static inline` C/C++ definitions found directly in Block 3.
     pub observed_c_inline_fns: usize,
+    /// Count of `pub fn` / `pub const fn` Rust definitions found directly in Block 3.
+    pub observed_rust_pub_fns: usize,
+    /// True when active Block 3 Rust code imports `std::` / `alloc::`.
+    pub observed_rust_std_import: bool,
+    /// True when active Block 3 Rust code uses standalone `unsafe`.
+    pub observed_rust_unsafe: bool,
     /// Jurisdiction leakage findings (Block 2/4/5 sections placed inside Block 3).
     pub leakage_violations: Vec<(usize, String)>,
     /// Hard geometry or monotonic ordering errors on a declared `140`-col Body Image.
@@ -128,10 +155,10 @@ pub struct BodyContractProfile {
     pub contradictions: Vec<String>,
 }
 
-/// Complete three-tier Block 3 assessment outcome for a single audited file.
+/// Complete quad-state Block 3 assessment outcome for a single audited file.
 #[derive(Debug, Clone)]
 pub struct BodyAssessment {
-    /// Final three-tier classification (`Standard`, `AlignedOutdated`, `Misaligned`).
+    /// Final quad-state classification (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
     pub tier: BodyTier,
     /// Extracted cogs, DAG topology, leakage checks, and contract profile.
     pub profile: BodyContractProfile,
@@ -196,6 +223,14 @@ pub fn extract_body_profile_with_rules(
         block3_idx
     };
 
+    if lines[..block3_idx].iter().any(|l| {
+        let lower = l.to_ascii_lowercase();
+        lower.contains("@archetype") && lower.contains("skeleton")
+            || lower.contains("@body_skeleton")
+    }) {
+        prof.has_skeleton_marker = true;
+    }
+
     let block3_lines = &lines[scan_start..block4_idx];
     scan_block3_cogs_and_wiring(block3_lines, scan_start + 1, kind, rules, &mut prof);
     verify_body_contract_consistency(&lines[..block3_idx], kind, rules, &mut prof);
@@ -221,6 +256,7 @@ fn inspect_body_frame_geometry(
     ) {
         prof.has_140_frame = true;
         let span = &lines[start_ln - 1..end_ln];
+        prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
         let errs = inspect_framed_image_span(
             span,
             start_ln,
@@ -274,6 +310,8 @@ struct BodyScanState {
     last_room: usize,
     pending_frame_layer: String,
     in_c_block_comment: bool,
+    in_c_macro_def: bool,
+    rust_block_depth: usize,
 }
 
 impl BodyScanState {
@@ -293,19 +331,112 @@ impl BodyScanState {
     }
 }
 
-fn detect_room_decl(clean: &str) -> Option<usize> {
+fn extract_shape_tag(clean: &str) -> Option<String> {
+    let lower = clean.to_ascii_lowercase();
+    if lower.contains("[square]") || lower.contains("{square}") {
+        Some("square".to_string())
+    } else if lower.contains("<triangle>") || lower.contains("[triangle]") {
+        Some("triangle".to_string())
+    } else if lower.contains("{circle}") || lower.contains("[circle]") {
+        Some("circle".to_string())
+    } else {
+        None
+    }
+}
+
+fn extract_b_numbers(s: &str, accept_brackets: bool) -> Vec<usize> {
+    let mut nums = Vec::new();
+    let bytes = s.as_bytes();
+    let mut i = 0usize;
+    while i + 2 < bytes.len() {
+        if bytes[i] == b'B' && bytes[i + 1] == b'.' {
+            let prev_ok = i == 0
+                || (!bytes[i - 1].is_ascii_alphanumeric()
+                    && bytes[i - 1] != b'.'
+                    && bytes[i - 1] != b'/'
+                    && bytes[i - 1] != b'_');
+            let mut j = i + 2;
+            while j < bytes.len() && bytes[j].is_ascii_digit() {
+                j += 1;
+            }
+            if prev_ok && j > i + 2 {
+                let is_range = j + 1 < bytes.len() && bytes[j] == b'.' && bytes[j + 1] == b'.';
+                let next_ok = !is_range
+                    && j < bytes.len()
+                    && (bytes[j] == b':'
+                        || bytes[j] == b')'
+                        || (bytes[j] == b'`' && j + 1 < bytes.len() && bytes[j + 1] == b')')
+                        || (accept_brackets && bytes[j] == b']'));
+                if next_ok
+                    && let Ok(n) = s[i + 2..j].parse::<usize>()
+                    && n >= 1
+                    && !nums.contains(&n)
+                {
+                    nums.push(n);
+                }
+            }
+            i = j;
+        } else {
+            i += 1;
+        }
+    }
+    nums
+}
+
+fn detect_room_decl_and_shape(clean: &str) -> Option<(usize, Option<String>)> {
     if clean.contains("BLOCK 3:") || clean.contains("SYNTYNE") {
         return None;
     }
-    for n in 0..=9usize {
-        let colon = format!("B.{n}:");
-        let paren = format!("(B.{n})");
-        let code = format!("(`B.{n}`)");
-        if clean.contains(&colon) || clean.contains(&paren) || clean.contains(&code) {
-            return Some(n);
+    let nums = extract_b_numbers(clean, false);
+    nums.first().map(|&n| (n, extract_shape_tag(clean)))
+}
+
+fn is_b0_header_line(clean: &str) -> bool {
+    !clean.contains("Level 2 ")
+        && !clean.contains("BLOCK 3:")
+        && (clean.contains("B.0:") || clean.contains("[B.0]") || clean.contains("(B.0)"))
+}
+
+fn is_b0_closing_boundary(clean: &str) -> bool {
+    clean.starts_with("+===")
+        || ((clean.starts_with("+---") || clean.starts_with("+-")) && !clean.contains('['))
+}
+
+fn verify_b0_room_contract(scan_start_ln: usize, prof: &mut BodyContractProfile) {
+    let mut prev_b0 = 0usize;
+    for (idx, (n, decl_shape)) in prof.org_chart_rooms.iter().enumerate() {
+        if idx > 0 && *n <= prev_b0 {
+            prof.frame_geometry_errors.push((
+                scan_start_ln,
+                format!(
+                    "Block 3 B.0 org chart lists B.{n} out of monotonic order after B.{prev_b0}"
+                ),
+            ));
+        }
+        prev_b0 = *n;
+
+        if !prof.rooms_found.contains(n) {
+            prof.frame_geometry_errors.push((
+                scan_start_ln,
+                format!(
+                    "Block 3 B.0 org chart lists B.{n}, which has no matching B.{n} chamber below"
+                ),
+            ));
+            continue;
+        }
+
+        if let Some(ds) = decl_shape
+            && let Some(Some(rs)) = prof.room_shapes.get(n)
+            && ds != rs
+        {
+            prof.frame_geometry_errors.push((
+                scan_start_ln,
+                format!(
+                    "Block 3 room B.{n} shape mismatch: B.0 declares {ds} while B.{n} declares {rs}"
+                ),
+            ));
         }
     }
-    None
 }
 
 fn scan_block3_cogs_and_wiring(
@@ -317,25 +448,58 @@ fn scan_block3_cogs_and_wiring(
 ) {
     let mut has_everyday = false;
     let mut has_systems = false;
+    let mut has_proto = false;
     let mut has_exec = false;
     let mut has_flow_arrow = false;
+    let mut in_b0_box = false;
     let mut st = BodyScanState::default();
 
     for (rel_idx, &raw_line) in block3_lines.iter().enumerate() {
         let line_no = scan_start_ln + rel_idx;
         if kind == MetadataFileKind::Adoc && raw_line.trim() == "////" {
             st.last_room = 0;
+            in_b0_box = false;
             continue;
         }
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
+        if clean.contains("@body_skeleton")
+            || clean.to_ascii_lowercase().contains("archetype=skeleton")
+        {
+            prof.has_skeleton_marker = true;
+        }
+        if clean.contains("Sub-Assembly 3.") || clean.contains("Sub-Cog") {
+            prof.has_legacy_active_code = true;
+        }
         if clean.contains("B.0:") || clean.contains("[B.0]") || clean.contains("(B.0)") {
             prof.has_org_chart = true;
         }
-        if let Some(n) = detect_room_decl(&clean)
+
+        if is_b0_header_line(&clean) {
+            in_b0_box = true;
+        } else if in_b0_box {
+            if is_b0_closing_boundary(&clean) || detect_room_decl_and_shape(&clean).is_some() {
+                in_b0_box = false;
+            } else {
+                let b0_nums = extract_b_numbers(&clean, true);
+                let shape = extract_shape_tag(&clean);
+                for n in b0_nums {
+                    if !prof.org_chart_rooms.iter().any(|(existing, _)| *existing == n) {
+                        prof.org_chart_rooms.push((n, shape.clone()));
+                    }
+                }
+            }
+        }
+
+        if !in_b0_box
+            && let Some((n, shape)) = detect_room_decl_and_shape(&clean)
             && n >= 1
         {
             if !prof.rooms_found.contains(&n) {
                 prof.rooms_found.push(n);
+            }
+            let entry = prof.room_shapes.entry(n).or_insert(None);
+            if entry.is_none() {
+                *entry = shape;
             }
             if prof.has_140_frame && n < st.last_room {
                 prof.frame_geometry_errors.push((
@@ -356,16 +520,25 @@ fn scan_block3_cogs_and_wiring(
                 prof.z_markers_found.push(z.clone());
             }
         }
-        if raw_line.contains("EXEC") || raw_line.contains("SYNTYNE") {
-            has_exec = true;
+        if is_block_banner_line(raw_line, "BLOCK 3:")
+            || raw_line.contains("SYNTYNE")
+            || (raw_line.contains("BODY") && raw_line.contains("AUDIT"))
+        {
+            if raw_line.contains("[PROTO]") || raw_line.contains("PROTO") {
+                has_proto = true;
+            }
+            if raw_line.contains("[EXEC]") || raw_line.contains("EXEC") {
+                has_exec = true;
+            }
+            if raw_line.contains("-->") && raw_line.contains("BODY") && raw_line.contains("AUDIT") {
+                has_flow_arrow = true;
+            }
         }
-        if raw_line.contains("-->") && raw_line.contains("BODY") && raw_line.contains("AUDIT") {
-            has_flow_arrow = true;
-        }
-        if raw_line.contains("For Everyday") {
+        if raw_line.contains("For Everyday") || raw_line.contains("Everyday:") {
             has_everyday = true;
         }
         if raw_line.contains("For Systems")
+            || raw_line.contains("Systems :")
             || raw_line.contains("Engine Architects")
             || raw_line.contains("Systems Architects")
         {
@@ -394,7 +567,13 @@ fn scan_block3_cogs_and_wiring(
         prof.observed_strict_lints = true;
     }
     prof.has_dual_audience = has_everyday && has_systems;
-    prof.has_flow_gate = has_exec && has_flow_arrow;
+    prof.has_proto_flow = has_proto && has_flow_arrow;
+    prof.has_legacy_exec_flow = !has_proto && has_exec && has_flow_arrow;
+    prof.has_flow_gate = prof.has_proto_flow || prof.has_legacy_exec_flow;
+
+    if prof.has_140_frame && prof.has_proto_flow && kind != MetadataFileKind::Adoc {
+        verify_b0_room_contract(scan_start_ln, prof);
+    }
 }
 
 fn inspect_block3_active_line(
@@ -420,6 +599,10 @@ fn inspect_block3_active_line(
         inspect_c_block3_line(raw_line, line_no, rules, st, prof);
         return;
     }
+    if kind == MetadataFileKind::Rust {
+        inspect_rust_block3_line(raw_line, line_no, st, prof);
+        return;
+    }
 
     let raw_trim = raw_line.trim();
     if kind == MetadataFileKind::Rust && raw_trim == "#[cfg(test)]" {
@@ -432,14 +615,17 @@ fn inspect_block3_active_line(
         return;
     }
     if kind == MetadataFileKind::Cmake {
+        prof.has_legacy_active_code = true;
         inspect_cmake_block3_line(active, line_no, prof);
         return;
     }
     if kind == MetadataFileKind::Slate {
+        prof.has_legacy_active_code = true;
         inspect_slate_block3_line(active, line_no, st, prof);
         return;
     }
     if kind == MetadataFileKind::Toml {
+        prof.has_legacy_active_code = true;
         inspect_toml_block3_line(active, line_no, st, prof);
     }
 }
@@ -449,10 +635,15 @@ fn inspect_tablet_block3_line(
     vault_cols: usize,
     prof: &mut BodyContractProfile,
 ) {
-    if raw_line.len() != vault_cols || !raw_line.starts_with("|| ") {
+    if !is_supported_vault_width(raw_line.len(), vault_cols) || !raw_line.starts_with("|| ") {
         return;
     }
-    if let Some(gutter) = raw_line.get(122..138).map(str::trim) {
+    let p = vault_pillar_idx_for_width(raw_line.len());
+    let r = vault_room_right_idx_for_width(raw_line.len());
+    if let Some(gutter) = raw_line
+        .get(p + 3..raw_line.len().saturating_sub(2))
+        .map(str::trim)
+    {
         if gutter.contains("[TIER ") {
             prof.observed_tiers += 1;
         }
@@ -461,8 +652,8 @@ fn inspect_tablet_block3_line(
         }
     }
     if raw_line.starts_with("|| | ")
-        && raw_line.get(119..121) == Some("||")
-        && let Some(court) = raw_line.get(4..117).map(str::trim)
+        && raw_line.get(p..p + 2) == Some("||")
+        && let Some(court) = raw_line.get(4..r).map(str::trim)
         && court.matches('|').count() >= 5
     {
         let first = court.split('|').next().map(str::trim).unwrap_or("");
@@ -533,19 +724,97 @@ fn inspect_c_block3_line(
     if active.is_empty() {
         return;
     }
+    prof.has_legacy_active_code = true;
     check_c_include_and_alloc_leak(active, line_no, rules, prof);
-    if has_c_call_token(active, "OMNI_STATIC_ASSERT")
-        || has_c_call_token(active, "static_assert")
-        || has_c_call_token(active, "_Static_assert")
-        || has_c_call_token(active, "main")
+    let starts_sa_macro = active.starts_with("#define")
+        && (active.contains("OMNI_STATIC_ASSERT") || active.contains("OMNI_TRIPWIRE"));
+    let inside_sa_macro = st.in_c_macro_def || starts_sa_macro;
+    st.in_c_macro_def = inside_sa_macro && active.ends_with('\\');
+    if !inside_sa_macro
+        && (has_c_call_token(active, "OMNI_STATIC_ASSERT")
+            || has_c_call_token(active, "OMNI_TRIPWIRE")
+            || has_c_call_token(active, "static_assert")
+            || has_c_call_token(active, "_Static_assert"))
     {
         prof.leakage_violations.push((
             line_no,
-            "Compile-time assert or entrypoint belongs in Block 4, not Block 3".into(),
+            "Compile-time assertion belongs in Block 4 (AUDIT), not Block 3 (BODY)".into(),
+        ));
+    }
+    if has_c_call_token(active, "main") {
+        prof.leakage_violations.push((
+            line_no,
+            "Execution entrypoint `main` belongs in Block 5 (CLOSING), not Block 3 (BODY)".into(),
         ));
     }
     if active.contains("static inline") {
         prof.observed_c_inline_fns += 1;
+    }
+    if has_standalone_c_ident(active, "NULL") {
+        prof.observed_c_raw_null = true;
+    }
+}
+
+fn inspect_rust_block3_line(
+    raw_line: &str,
+    line_no: usize,
+    st: &mut BodyScanState,
+    prof: &mut BodyContractProfile,
+) {
+    let trimmed_raw = raw_line.trim_start();
+    if (trimmed_raw.starts_with("//") || trimmed_raw.starts_with("/*") || st.rust_block_depth > 0)
+        && raw_line.contains("@scripture_web_echo")
+    {
+        prof.leakage_violations.push((
+            line_no,
+            "Block 3 contains Block 5 `@scripture_web_echo` marker".into(),
+        ));
+    }
+    let code = strip_rust_comments_on_line(raw_line, &mut st.rust_block_depth);
+    let active = code.trim();
+    if active.is_empty() {
+        return;
+    }
+    prof.has_legacy_active_code = true;
+    if active.contains("#[cfg(test)]") || active.contains("#[test]") {
+        prof.leakage_violations.push((
+            line_no,
+            "Block 3 contains `#[cfg(test)]` / `#[test]` leaked from Block 4".into(),
+        ));
+    }
+    if active.contains("const _: () = assert!(") {
+        prof.leakage_violations.push((
+            line_no,
+            "Compile-time `const _: () = assert!` belongs in Block 4 (AUDIT), not Block 3 (BODY)"
+                .into(),
+        ));
+    }
+    if active.starts_with("fn main(") || active.contains(" fn main(") {
+        prof.leakage_violations.push((
+            line_no,
+            "Execution entrypoint `fn main` belongs in Block 5 (CLOSING), not Block 3 (BODY)"
+                .into(),
+        ));
+    }
+    if has_rust_heap_alloc(active) {
+        prof.observed_has_heap_alloc = true;
+        prof.leakage_violations.push((
+            line_no,
+            "Heap allocation violates zero-heap freestanding Rust Block 3".into(),
+        ));
+    }
+    if has_rust_std_import(active) {
+        prof.observed_rust_std_import = true;
+    }
+    if has_standalone_rust_ident(active, "unsafe") {
+        prof.observed_rust_unsafe = true;
+    }
+    if active.starts_with("pub fn ")
+        || active.starts_with("pub const fn ")
+        || active.contains(" pub fn ")
+        || active.contains(" pub const fn ")
+    {
+        prof.observed_rust_pub_fns += 1;
     }
 }
 
@@ -728,12 +997,18 @@ fn inspect_frame_block3_line(
     if trim.starts_with("+==") || trim.starts_with("+--") || trim.starts_with("||") {
         return;
     }
-    let room = if raw_line.len() == vault_cols && raw_line.get(119..121) == Some("||") {
-        raw_line[..118]
-            .trim_end()
-            .strip_suffix('|')
-            .unwrap_or(&raw_line[..118])
-            .trim()
+    let room = if is_supported_vault_width(raw_line.len(), vault_cols) {
+        let p = vault_pillar_idx_for_width(raw_line.len());
+        let r = vault_room_right_idx_for_width(raw_line.len());
+        if raw_line.get(p..p + 2) == Some("||") {
+            raw_line[..=r]
+                .trim_end()
+                .strip_suffix('|')
+                .unwrap_or(&raw_line[..r])
+                .trim()
+        } else {
+            trim
+        }
     } else {
         trim
     };
@@ -938,15 +1213,49 @@ fn verify_body_contract_consistency(
         );
     }
 
+    let arch = decl.get("archetype").map(String::as_str);
+    let forbid_inline = matches!(arch, Some("facade_umbrella") | Some("protocol_prelude"))
+        || decl.get("no_inline").map(String::as_str) == Some("true");
+
+    if kind == MetadataFileKind::C && forbid_inline && prof.observed_c_inline_fns > 0 {
+        let tag = arch.unwrap_or("no_inline=true");
+        prof.contradictions.push(format!(
+            "@body_contract declares {tag} while Block 3 defines inline C functions"
+        ));
+    }
+
     if kind == MetadataFileKind::C
-        && decl.get("archetype").map(String::as_str) == Some("facade_umbrella")
-        && prof.observed_c_inline_fns > 0
+        && decl.get("omni_null").map(String::as_str) == Some("true")
+        && prof.observed_c_raw_null
     {
         prof.contradictions.push(
-            "@body_contract claims archetype=facade_umbrella while Block 3 defines inline C \
-             functions"
+            "@body_contract claims omni_null=true while raw NULL token appeared in Block 3"
                 .into(),
         );
+    }
+
+    if kind == MetadataFileKind::Rust {
+        if decl.get("no_std").map(String::as_str) == Some("true")
+            && prof.observed_rust_std_import
+        {
+            prof.contradictions.push(
+                "@body_contract claims no_std=true while std::/alloc:: import appeared in Block 3"
+                    .into(),
+            );
+        }
+        if decl.get("zero_unsafe").map(String::as_str) == Some("true")
+            && prof.observed_rust_unsafe
+        {
+            prof.contradictions.push(
+                "@body_contract claims zero_unsafe=true while unsafe appeared in Block 3".into(),
+            );
+        }
+        if forbid_inline && prof.observed_rust_pub_fns > 0 {
+            let tag = arch.unwrap_or("no_inline=true");
+            prof.contradictions.push(format!(
+                "@body_contract declares {tag} while Block 3 defines pub fns"
+            ));
+        }
     }
 }
 
@@ -1065,14 +1374,17 @@ pub fn audit_body_with_rules(
 
     if kind.supports_vault_140() {
         if rules.body_require_frame_140 && !profile.has_140_frame {
-            gaps.push(format!("frame-{} (missing 140-col Block 3 Card)", rules.vault_cols));
+            gaps.push(format!(
+                "frame-{} (missing Option A {}-col Block 3 Card)",
+                rules.vault_cols, rules.vault_cols
+            ));
         }
         if rules.body_require_org_chart && !profile.has_org_chart {
             gaps.push("org-chart-b0 (missing B.0 navigation map)".into());
         }
         if rules.body_require_non_empty && (profile.rooms_found.is_empty() || !profile.has_content)
         {
-            gaps.push("rooms-b1-bk (missing monotonic B.1..B.K cogs)".into());
+            gaps.push("rooms-b1-bn (missing monotonic B.1..B.N cogs)".into());
         }
         for z in &rules.meta_z_markers {
             if !profile.z_markers_found.contains(z) {
@@ -1080,7 +1392,7 @@ pub fn audit_body_with_rules(
             }
         }
         if rules.body_require_flow_gate && !profile.has_flow_gate {
-            gaps.push("flow-gate (EXEC / BODY --> AUDIT)".into());
+            gaps.push("flow-gate (PROTO / BODY --> AUDIT)".into());
         }
         if rules.body_require_dual_audience && !profile.has_dual_audience {
             gaps.push("dual-audience-body (Everyday + Systems WHY)".into());
@@ -1091,12 +1403,49 @@ pub fn audit_body_with_rules(
         if profile.has_140_frame && !gaps.is_empty() {
             hard_errors.push((
                 None,
-                format!("Incomplete 140-col Body Image missing: {}", gaps.join(", ")),
+                format!(
+                    "Incomplete {}-col Body Image missing: {}",
+                    profile.detected_vault_cols,
+                    gaps.join(", ")
+                ),
             ));
+        }
+        if profile.has_140_frame && hard_errors.is_empty() {
+            if profile.detected_vault_cols != 0 && profile.detected_vault_cols != rules.vault_cols {
+                gaps.push(format!(
+                    "frame-{} (transitional {}-col hull; upgrade to Option A {}+1 LF = {} B)",
+                    rules.vault_cols,
+                    profile.detected_vault_cols,
+                    rules.vault_cols,
+                    rules.vault_cols + 1
+                ));
+            }
+            if profile.has_legacy_exec_flow && !profile.has_proto_flow {
+                gaps.push(
+                    "flow-proto (legacy [EXEC] flow marker; upgrade to [PROTO] SYNTYNE)".into(),
+                );
+            }
+            if kind != MetadataFileKind::Adoc
+                && !profile.org_chart_rooms.is_empty()
+                && profile.org_chart_rooms.iter().all(|(_, s)| s.is_none())
+            {
+                gaps.push(
+                    "org-chart-shapes (legacy B.0 missing [Square]/<Triangle>/{Circle} tags)"
+                        .into(),
+                );
+            }
         }
     } else if rules.body_require_contract && profile.declared_contract.is_empty() {
         gaps.push("body-contract (@body_contract declaration)".into());
     }
+
+    let is_transitional_140 = profile.has_140_frame
+        && profile.detected_vault_cols != 0
+        && profile.detected_vault_cols != rules.vault_cols;
+    let is_legacy_rev5 = !profile.has_skeleton_marker
+        && (profile.has_legacy_exec_flow
+            || profile.has_legacy_active_code
+            || (profile.has_140_frame && !gaps.is_empty()));
 
     let tier = if !hard_errors.is_empty() {
         for (line_no, msg) in hard_errors {
@@ -1105,8 +1454,10 @@ pub fn audit_body_with_rules(
         BodyTier::Misaligned
     } else if gaps.is_empty() {
         BodyTier::Standard
-    } else {
+    } else if !rules.body_allow_minimal_skeleton || is_transitional_140 || is_legacy_rev5 {
         BodyTier::AlignedOutdated
+    } else {
+        BodyTier::Minimal
     };
     report.record_body_tier(tier);
     BodyAssessment {
@@ -1121,13 +1472,27 @@ pub fn audit_body_with_rules(
 // ( Pure In-Memory Self-Audit Probe & Four-Section Ontological Unit Tests )
 // =============================================================================
 
-/// Executes O(1) in-memory verification of Block 3 3-tier classification,
-/// downward DAG checks, and `@body_contract` contradiction catching.
+/// Executes O(1) in-memory verification of Block 3 4-tier classification
+/// (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`), `B.0 -> B.1..B.N`
+/// contracts, downward DAGs, and `@body_contract` contradiction catching.
 ///
 /// # Errors
 /// Returns a static diagnostic string if classification or honesty gates drift.
 pub fn body_self_audit() -> Result<(), &'static str> {
     let rules = RuleSet::builtin_rev5();
+    let skeleton = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+    let mut r_skel = CheckReport::default();
+    let a_skel = audit_body_with_rules(
+        Path::new("skel.toml"),
+        skeleton,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r_skel,
+    );
+    if a_skel.tier != BodyTier::Minimal || r_skel.error_count() != 0 {
+        return Err("body self-audit failed: clean skeleton did not yield 0:MINIMAL");
+    }
+
     let legacy = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n[lib]\n# BLOCK 4:\n# BLOCK 5:\n";
     let mut r_leg = CheckReport::default();
     let a_leg = audit_body_with_rules(
@@ -1138,7 +1503,7 @@ pub fn body_self_audit() -> Result<(), &'static str> {
         &mut r_leg,
     );
     if a_leg.tier != BodyTier::AlignedOutdated || r_leg.error_count() != 0 {
-        return Err("body self-audit failed: clean legacy did not yield PASSED_OUTDATED");
+        return Err("body self-audit failed: clean legacy did not yield -1:OUTDATED");
     }
 
     let bad_dag = concat!(
@@ -1162,20 +1527,20 @@ pub fn body_self_audit() -> Result<(), &'static str> {
 
     let bad_c_umbrella = concat!(
         "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n",
-        "// @body_contract archetype=facade_umbrella|no_leak=true|zero_heap=true\n",
+        "// @body_contract archetype=protocol_prelude|no_leak=true|zero_heap=true\n",
         "static inline int drift(void) { return 1; }\n",
         "// BLOCK 4:\n// BLOCK 5:\n",
     );
     let mut r_c_bad = CheckReport::default();
     let a_c_bad = audit_body_with_rules(
-        Path::new("bad_umbrella.h"),
+        Path::new("bad_prelude.h"),
         bad_c_umbrella,
         MetadataFileKind::C,
         &rules,
         &mut r_c_bad,
     );
     if a_c_bad.tier != BodyTier::Misaligned || r_c_bad.error_count() == 0 {
-        return Err("body self-audit failed: C facade_umbrella inline drift escaped detection");
+        return Err("body self-audit failed: C protocol_prelude inline drift escaped detection");
     }
 
     Ok(())
@@ -1188,32 +1553,32 @@ mod tests {
     use crate::core::T4Verdict;
 
     fn sample_standard_body_c(archetype: &str, code_line: &str) -> String {
-        let cap = format!("// +{}+{}+", "=".repeat(115), "=".repeat(19));
+        let cap = format!("// +{}+{}+", "=".repeat(118), "=".repeat(19));
         let row = |left: &str, right: &str| -> String {
-            let lpad = format!("{left:<113}");
+            let lpad = format!("{left:<116}");
             let rpad = format!("{right:<16}");
             format!("// || {lpad}|| {rpad}||")
         };
         let box_roof = |title: &str, right: &str| -> String {
             let head = format!("+---[ {title} ]");
-            let dashes = "-".repeat(111usize.saturating_sub(head.len()));
+            let dashes = "-".repeat(114usize.saturating_sub(head.len()));
             row(&format!("{head}{dashes}+"), right)
         };
         let box_floor = |right: &str| -> String {
-            row(&format!("+{}+", "-".repeat(110)), right)
+            row(&format!("+{}+", "-".repeat(113)), right)
         };
         let code = |src: &str, right: &str| -> String {
-            let lpad = format!("{src:<114}");
+            let lpad = format!("{src:<117}");
             let rpad = format!("{right:<16}");
             format!("{lpad}// | || {rpad}||")
         };
         let aside_roof = |title: &str, right: &str| -> String {
             let head = format!("  + - [ {title} ] ");
-            let dashes = "-".repeat(110usize.saturating_sub(head.len()));
+            let dashes = "-".repeat(113usize.saturating_sub(head.len()));
             row(&format!("{head}{dashes}+"), right)
         };
         let aside_floor = |right: &str| -> String {
-            let body = " -".repeat(52);
+            let body = " -".repeat(53);
             row(&format!("  +{body} - +"), right)
         };
         let mut out = vec![
@@ -1222,14 +1587,14 @@ mod tests {
             "".to_string(),
             cap.clone(),
             row(
-                "BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | C Header Body",
+                "BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | C Header Body",
                 "[Z:+1] BODY",
             ),
             cap.clone(),
             box_roof("B.0: Internal Org Chart | Z=0 HEAD", "[B.0] ORG CHART"),
-            row("| Room [B.1] Header Contract", "[B.0] MAP"),
+            row("| - [B.1] [Square] Header Contract", "[B.0] MAP"),
             box_floor("[B.0] END"),
-            box_roof("B.1: Header Contract | Z=0 COGS", "[B.1] Z=0 BOX"),
+            box_roof("B.1: [Square] Header Contract | Z=0 COGS", "[B.1] Z=0 BOX"),
         ];
         if !code_line.is_empty() {
             out.push(code(code_line, "[B.1] CODE"));
@@ -1263,32 +1628,32 @@ mod tests {
     }
 
     fn sample_standard_body_toml() -> String {
-        let cap = format!("# +{}+{}+", "=".repeat(116), "=".repeat(19));
+        let cap = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
         let row = |left: &str, right: &str| -> String {
-            let lpad = format!("{left:<114}");
+            let lpad = format!("{left:<117}");
             let rpad = format!("{right:<16}");
             format!("# || {lpad}|| {rpad}||")
         };
         let box_roof = |title: &str, right: &str| -> String {
             let head = format!("+---[ {title} ]");
-            let dashes = "-".repeat(112usize.saturating_sub(head.len()));
+            let dashes = "-".repeat(115usize.saturating_sub(head.len()));
             row(&format!("{head}{dashes}+"), right)
         };
         let box_floor = |right: &str| -> String {
-            row(&format!("+{}+", "-".repeat(111)), right)
+            row(&format!("+{}+", "-".repeat(114)), right)
         };
         let code = |src: &str, right: &str| -> String {
-            let lpad = format!("{src:<115}");
+            let lpad = format!("{src:<118}");
             let rpad = format!("{right:<16}");
             format!("{lpad}# | || {rpad}||")
         };
         let aside_roof = |title: &str, right: &str| -> String {
             let head = format!("  + - [ {title} ] ");
-            let dashes = "-".repeat(111usize.saturating_sub(head.len()));
+            let dashes = "-".repeat(114usize.saturating_sub(head.len()));
             row(&format!("{head}{dashes}+"), right)
         };
         let aside_floor = |right: &str| -> String {
-            let body = " -".repeat(53);
+            let body = " -".repeat(54);
             row(&format!("  +{body} - +"), right)
         };
         let out = vec![
@@ -1297,14 +1662,15 @@ mod tests {
             "".to_string(),
             cap.clone(),
             row(
-                "BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Composable Cogs",
+                "BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Composable Cogs",
                 "[Z:+1] BODY",
             ),
             cap.clone(),
             box_roof("B.0: Internal Org Chart | Z=0 HEAD", "[B.0] ORG CHART"),
-            row("| Room [B.1] Downward Layer DAG (0..2) -> [B.2] Surfaces", "[B.0] MAP"),
+            row("| - [B.1] [Square]   Downward Layer DAG (0..2)", "[B.0] MAP_1"),
+            row("| - [B.2] <Triangle> Elastic Surfaces Contract", "[B.0] MAP_2"),
             box_floor("[B.0] END"),
-            box_roof("B.1: Downward Layer DAG | Z=0 COGS", "[B.1] Z=0 BOX"),
+            box_roof("B.1: [Square] Downward Layer DAG | Z=0 COGS", "[B.1] Z=0 BOX"),
             code("[[layers]]", "[B.1] LAYER"),
             code("name = \"data\"", "[B.1] NAME"),
             code("rank = 0", "[B.1] RANK"),
@@ -1314,7 +1680,7 @@ mod tests {
             code("rank = 1", "[B.1] RANK"),
             code("allowed_dependencies = [\"data\"]", "[B.1] DEPS"),
             box_floor("[B.1] END"),
-            box_roof("B.2: Elastic Surfaces | Z=0 CONTRACT", "[B.2] Z=0 BOX"),
+            box_roof("B.2: <Triangle> Elastic Surfaces | Z=0 CONTRACT", "[B.2] Z=0 BOX"),
             code("[surfaces]", "[B.2] SURFACES"),
             code("required = [\"clock_entropy\", \"display\"]", "[B.2] REQ"),
             box_floor("[B.2] END"),
@@ -1378,7 +1744,12 @@ mod tests {
 
         let c_op = sample_standard_body_c(
             "operational",
-            "static inline int ok(void) { return 0; }",
+            "static inline bool ok(const void *p) { return p == OMNI_NULL; }",
+        )
+        .replacen(
+            "zero_heap=true               ",
+            "zero_heap=true|omni_null=true",
+            1,
         );
         let mut r_co = CheckReport::default();
         let a_co = audit_body_with_rules(
@@ -1391,6 +1762,52 @@ mod tests {
         assert_eq!(r_co.verdict(), T4Verdict::Proceed, "{:?}", r_co.issues);
         assert_eq!(a_co.tier, BodyTier::Standard, "gaps: {:?}", a_co.gaps);
         assert_eq!(a_co.profile.observed_c_inline_fns, 1);
+        assert!(!a_co.profile.observed_c_raw_null);
+
+        let c_proto = sample_standard_body_c(
+            "protocol_prelude",
+            "#define OMNI_STATIC_ASSERT(c, u, m) static_assert((c), m)",
+        );
+        let mut r_cp = CheckReport::default();
+        let a_cp = audit_body_with_rules(
+            Path::new("prelude_proto.h"),
+            &c_proto,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_cp,
+        );
+        assert_eq!(r_cp.verdict(), T4Verdict::Proceed, "{:?}", r_cp.issues);
+        assert_eq!(a_cp.tier, BodyTier::Standard, "gaps: {:?}", a_cp.gaps);
+
+        let tail_row = format!(
+            "# || {:<117}|| {:<16}||",
+            "| - [B.10] {Circle} Tail Extension", "[B.0] MAP_10"
+        );
+        let b10_head = "+---[ B.10: {Circle} Tail Extension | Z=0 EXT ]";
+        let b10_hdr = format!(
+            "# || {:<117}|| {:<16}||",
+            format!("{b10_head}{}+", "-".repeat(114usize.saturating_sub(b10_head.len()))),
+            "[B.10] Z=0 BOX"
+        );
+        let b10_row = format!("# || {:<117}|| {:<16}||", "| Pure B.10 marker.", "[B.10] INFO");
+        let b10_floor = format!("+{}+", "-".repeat(114));
+        let b10_end = format!("# || {:<117}|| {:<16}||", b10_floor, "[B.10] END");
+        let end_b0 = format!("# || {:<117}|| {:<16}||", b10_floor, "[B.0] END");
+        let end_b2 = format!("# || {:<117}|| {:<16}||", b10_floor, "[B.2] END");
+        let open_ended = sample_standard_body_toml()
+            .replacen(&end_b0, &format!("{tail_row}\n{end_b0}"), 1)
+            .replacen(&end_b2, &format!("{end_b2}\n{b10_hdr}\n{b10_row}\n{b10_end}"), 1);
+        let mut r_ext = CheckReport::default();
+        let a_ext = audit_body_with_rules(
+            Path::new("b10.toml"),
+            &open_ended,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_ext,
+        );
+        assert_eq!(r_ext.verdict(), T4Verdict::Proceed, "{:?}", r_ext.issues);
+        assert_eq!(a_ext.tier, BodyTier::Standard, "gaps: {:?}", a_ext.gaps);
+        assert_eq!(a_ext.profile.rooms_found, vec![1, 2, 10]);
     }
 
     // -------------------------------------------------------------------------
@@ -1418,7 +1835,7 @@ mod tests {
 
         let leak_row = format!(
             "[dev-dependencies]{}# | || [B.2] LEAK       ||",
-            " ".repeat(97)
+            " ".repeat(100)
         );
         let leaked: String = sample_standard_body_toml()
             .lines()
@@ -1458,9 +1875,9 @@ mod tests {
         assert_eq!(a3.tier, BodyTier::Misaligned);
 
         let swapped = sample_standard_body_toml()
-            .replacen("B.1: Downward", "B.9_TMP", 1)
-            .replacen("B.2: Elastic", "B.1: Downward", 1)
-            .replacen("B.9_TMP", "B.2: Elastic", 1);
+            .replacen("B.1: [Square] Downward", "B.9_TMP", 1)
+            .replacen("B.2: <Triangle> Elastic", "B.1: [Square] Downward", 1)
+            .replacen("B.9_TMP", "B.2: <Triangle> Elastic", 1);
         let mut r4 = CheckReport::default();
         let a4 = audit_body_with_rules(
             Path::new("swap.toml"),
@@ -1471,12 +1888,41 @@ mod tests {
         );
         assert_eq!(a4.tier, BodyTier::Misaligned);
 
+        let shape_drift = sample_standard_body_toml()
+            .replacen("B.1: [Square] Downward", "B.1: <Triangle> Downward", 1);
+        let mut r_sd = CheckReport::default();
+        let a_sd = audit_body_with_rules(
+            Path::new("shape_drift.toml"),
+            &shape_drift,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_sd,
+        );
+        assert_eq!(a_sd.tier, BodyTier::Misaligned);
+        assert!(r_sd.error_count() > 0);
+
+        let missing_room = sample_standard_body_toml().replacen(
+            "| - [B.2] <Triangle> Elastic Surfaces Contract",
+            "| - [B.3] <Triangle> Missing Room Contract  ",
+            1,
+        );
+        let mut r_mr = CheckReport::default();
+        let a_mr = audit_body_with_rules(
+            Path::new("missing_b3.toml"),
+            &missing_room,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_mr,
+        );
+        assert_eq!(a_mr.tier, BodyTier::Misaligned);
+        assert!(r_mr.error_count() > 0);
+
         let long_code = format!(
             "name = \"{}\"{}# | || [B.1] LONG      ||",
             "x".repeat(95),
-            " ".repeat(11)
+            " ".repeat(14)
         );
-        assert_eq!(long_code.len(), 140);
+        assert_eq!(long_code.len(), 143);
         let over100: String = sample_standard_body_toml()
             .lines()
             .map(|l| if l.contains("name = \"data\"") { long_code.as_str() } else { l })
@@ -1496,8 +1942,11 @@ mod tests {
             ("c_stdio.h", "operational", "#include <stdio.h>"),
             ("c_heap.h", "operational", "void *p = malloc(8U);"),
             ("c_assert.h", "operational", "OMNI_STATIC_ASSERT(1, x, \"leak\");"),
+            ("c_tripwire.h", "operational", "OMNI_TRIPWIRE(1, x, \"leak\");"),
+            ("c_main.h", "operational", "int main(void) { return 0; }"),
             ("c_echo.h", "operational", "// @scripture_web_echo John 1:1"),
             ("c_umbrella.h", "facade_umbrella", "static inline int x(void) { return 1; }"),
+            ("c_prelude.h", "protocol_prelude", "static inline int y(void) { return 2; }"),
         ] {
             let bad = sample_standard_body_c(arch, bad_line);
             let mut rc = CheckReport::default();
@@ -1511,15 +1960,73 @@ mod tests {
             assert_eq!(ac.tier, BodyTier::Misaligned, "missed {tag}");
             assert!(rc.error_count() > 0, "expected error for {tag}");
         }
+
+        let bad_null = sample_standard_body_c(
+            "operational",
+            "static inline bool bad(const void *p) { return p == NULL; }",
+        )
+        .replacen(
+            "zero_heap=true               ",
+            "zero_heap=true|omni_null=true",
+            1,
+        );
+        let mut r_null = CheckReport::default();
+        let a_null = audit_body_with_rules(
+            Path::new("c_null.h"),
+            &bad_null,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_null,
+        );
+        assert_eq!(a_null.tier, BodyTier::Misaligned);
+        assert!(a_null.profile.observed_c_raw_null);
+
+        let rs_bad = concat!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n",
+            "// @",
+            "body_contract archetype=operational|no_std=true|zero_heap=true|zero_unsafe=true\n",
+            "use std::vec::Vec;\nunsafe fn x() { let _ = Vec::<u8>::new(); }\n",
+            "// BLOCK 4:\n// BLOCK 5:\n",
+        );
+        let mut rs_r = CheckReport::default();
+        let rs_a = audit_body_with_rules(
+            Path::new("bad.rs"),
+            rs_bad,
+            MetadataFileKind::Rust,
+            &rules,
+            &mut rs_r,
+        );
+        assert_eq!(rs_a.tier, BodyTier::Misaligned);
+        assert!(rs_a.profile.observed_rust_std_import);
+        assert!(rs_a.profile.observed_rust_unsafe);
+        assert!(rs_a.profile.observed_has_heap_alloc);
     }
 
     // -------------------------------------------------------------------------
-    // Section 3: Invariants (Legacy Rev 5 Passes Outdated Zero Errors)
+    // Section 3: Invariants (Quad-State 0:MINIMAL & -1:OUTDATED Pass 0 Errors)
     // -------------------------------------------------------------------------
 
     #[test]
-    fn test_body_sec3_invariants_legacy_rev5_outdated_zero_errors() {
+    fn test_body_sec3_invariants_legacy_rev5_outdated_and_minimal_zero_errors() {
         let rules = RuleSet::builtin_rev5();
+        let skeleton = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n",
+            "# (skeleton stub)\n# BLOCK 4:\n# BLOCK 5:\n",
+        );
+        let mut r_skel = CheckReport::default();
+        let a_skel = audit_body_with_rules(
+            Path::new("skeleton.toml"),
+            skeleton,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_skel,
+        );
+        assert_eq!(a_skel.tier, BodyTier::Minimal);
+        assert_eq!(a_skel.tier.as_token(), "0:MINIMAL");
+        assert_eq!(r_skel.body_minimal, 1);
+        assert_eq!(r_skel.error_count(), 0);
+        assert_eq!(r_skel.verdict(), T4Verdict::Proceed);
+
         let legacy = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n[lib]\n# BLOCK 4:\n# BLOCK 5:\n";
         let mut r = CheckReport::default();
         let a = audit_body_with_rules(
@@ -1530,8 +2037,23 @@ mod tests {
             &mut r,
         );
         assert_eq!(a.tier, BodyTier::AlignedOutdated);
+        assert_eq!(a.tier.as_token(), "-1:OUTDATED");
         assert_eq!(r.verdict(), T4Verdict::Proceed);
-        assert!(a.gaps.iter().any(|g| g.contains("frame-140")));
+        assert!(a.gaps.iter().any(|g| g.contains("frame-143")));
+
+        let legacy_exec = sample_standard_body_c("operational", "")
+            .replacen("[PROTO] SYNTYNE", "[EXEC] SYNTYNE ", 1);
+        let mut r_ex = CheckReport::default();
+        let a_ex = audit_body_with_rules(
+            Path::new("legacy_exec.h"),
+            &legacy_exec,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_ex,
+        );
+        assert_eq!(a_ex.tier, BodyTier::AlignedOutdated);
+        assert_eq!(r_ex.error_count(), 0);
+        assert!(a_ex.gaps.iter().any(|g| g.contains("flow-proto")));
     }
 
     // -------------------------------------------------------------------------

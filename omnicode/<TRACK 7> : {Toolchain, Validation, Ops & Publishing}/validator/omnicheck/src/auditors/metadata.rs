@@ -58,7 +58,8 @@ use std::path::Path;
 
 use crate::core::{
     CheckReport, MetadataTier, audit_common_hygiene_with_rules, is_block_banner_line,
-    strip_vault_comment_prefix,
+    is_supported_vault_width, strip_vault_comment_prefix, vault_pillar_idx_for_width,
+    vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 use crate::scripture::{
@@ -136,20 +137,32 @@ pub struct ExtractedMetadata {
     pub z_markers_found: Vec<String>,
     /// True if dual-audience `PURPOSE & ARCHITECTURAL ROLE` is present in Block 1.
     pub has_purpose_dual_audience: bool,
-    /// True if Block 1 opens a `vault_cols`-wide (`140`-col) `+===...===+` hull.
+    /// True if Block 1 opens a Sovereign (`140` or `143`-col) `+===...===+` hull.
     pub has_140_vault_hull: bool,
-    /// Line-level geometry faults observed inside a declared `140`-col Block 1 Vault.
+    /// Detected width of the Block 1 Sovereign hull (`140`, `143`, or `0` if unframed).
+    pub detected_vault_cols: usize,
+    /// Line-level geometry faults observed inside a declared Block 1 Sovereign Vault.
     pub vault_geometry_errors: Vec<(usize, String)>,
+    /// True when `BLOCK 1:` banner exists in the buffer.
+    pub has_block1_banner: bool,
+    /// True when `BLOCK 5:` banner exists in the buffer.
+    pub has_block5_banner: bool,
+    /// True when Block 1 explicitly declares skeleton / minimal / wireframe mode.
+    pub has_skeleton_marker: bool,
     /// True if Block 5 holds a WEB Echo (`@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`).
     pub has_block5_web_echo: bool,
     /// Extracted Block 5 WEB echo line content.
     pub block5_echo_line: String,
+    /// Exploratory domain `@tag` keys declared beyond the 23 canonical Vault tags.
+    pub custom_tags: Vec<String>,
+    /// Optional exploratory Block 1 chambers (`M.9`..`M.99`, `M.X`) beyond `M.1..M.8`.
+    pub exploratory_modules: Vec<String>,
 }
 
-/// Complete three-tier assessment outcome for a single audited file.
+/// Complete quad-state Block 1 assessment outcome for a single audited file.
 #[derive(Debug, Clone)]
 pub struct MetadataAssessment {
-    /// Final three-tier classification (`Standard`, `AlignedOutdated`, `Misaligned`).
+    /// Final quad-state tier (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
     pub tier: MetadataTier,
     /// Parsed Sovereign Metadata fields and geometry flags.
     pub extracted: ExtractedMetadata,
@@ -182,12 +195,14 @@ pub fn extract_metadata_with_rules(
         .iter()
         .position(|l| is_block_banner_line(l, "BLOCK 2:"))
         .unwrap_or(lines.len());
-    let block5_idx = lines
-        .iter()
-        .position(|l| is_block_banner_line(l, "BLOCK 5:"))
-        .unwrap_or(lines.len());
+    let block5_opt = lines.iter().position(|l| is_block_banner_line(l, "BLOCK 5:"));
+    let block5_idx = block5_opt.unwrap_or(lines.len());
+    meta.has_block5_banner = block5_opt.is_some();
 
     let block1_lines = &lines[..block2_idx];
+    meta.has_block1_banner = block1_lines
+        .iter()
+        .any(|l| is_block_banner_line(l, "BLOCK 1:"));
     if kind.supports_vault_140() {
         inspect_block1_vault_geometry(block1_lines, rules, &mut meta);
     }
@@ -199,11 +214,19 @@ pub fn extract_metadata_with_rules(
     for (idx, raw_line) in block1_lines.iter().enumerate() {
         let line_no = idx + 1;
         let inner = strip_metadata_line_decor(raw_line, rules.vault_cols);
+        if raw_line.contains("SKELETON") || raw_line.contains("MINIMAL SKELETON") {
+            meta.has_skeleton_marker = true;
+        }
 
         for m in &rules.meta_standard_modules {
             if contains_module_token(&inner, m) && !meta.modules_found.contains(m) {
                 meta.modules_found.push(m.clone());
             }
+        }
+        if let Some(ext_m) = extract_exploratory_module(&inner)
+            && !meta.exploratory_modules.contains(&ext_m)
+        {
+            meta.exploratory_modules.push(ext_m);
         }
         for z in &rules.meta_z_markers {
             if (raw_line.contains(z.as_str()) || contains_z_compact(raw_line, z))
@@ -216,10 +239,14 @@ pub fn extract_metadata_with_rules(
         if inner.contains("PURPOSE & ARCHITECTURAL ROLE") {
             has_purpose = true;
         }
-        if inner.contains("For Everyday Builders") {
+        if inner.contains("For Everyday Builders") || inner.contains("Everyday:") {
             has_everyday = true;
         }
-        if inner.contains("For Systems") || inner.contains("Architect") {
+        if inner.contains("For Systems")
+            || inner.contains("Architect")
+            || inner.contains("Systems:")
+            || inner.contains("Systems :")
+        {
             has_systems = true;
         }
 
@@ -228,9 +255,25 @@ pub fn extract_metadata_with_rules(
         }
     }
 
+    for tag_key in ["archetype", "maturity"] {
+        if let Some(val) = meta.tags.get(tag_key) {
+            let low = val.to_ascii_lowercase();
+            if low.contains("skeleton") || low.contains("minimal") || low.contains("wireframe") {
+                meta.has_skeleton_marker = true;
+            }
+        }
+    }
+
     if kind == MetadataFileKind::Tablet {
         extract_tablet_fallback_tags(block1_lines, &mut meta);
     }
+    let std_tags = rules.all_standard_metadata_tags();
+    meta.custom_tags = meta
+        .tags
+        .keys()
+        .filter(|k| k.as_str() != "group" && !std_tags.contains(&k.as_str()))
+        .cloned()
+        .collect();
     meta.has_purpose_dual_audience = has_purpose && has_everyday && has_systems;
 
     for raw_line in &lines[block5_idx..] {
@@ -257,21 +300,71 @@ fn contains_module_token(line: &str, module_id: &str) -> bool {
     line.contains(&colon) || line.contains(&bracket) || line.contains(&space)
 }
 
+/// Detects optional exploratory Block 1 chambers (`M.9`..`M.99` or `M.X`).
+fn extract_exploratory_module(line: &str) -> Option<String> {
+    let bytes = line.as_bytes();
+    let mut i = 0usize;
+    while i + 2 < bytes.len() {
+        if bytes[i] == b'M' && bytes[i + 1] == b'.' {
+            let prev_ok = i == 0 || !(bytes[i - 1].is_ascii_alphanumeric() || bytes[i - 1] == b'_');
+            let mut j = i + 2;
+            if bytes[j] == b'X'
+                && (j + 1 >= bytes.len() || matches!(bytes[j + 1], b':' | b']' | b' '))
+            {
+                if prev_ok {
+                    return Some("M.X".to_string());
+                }
+            } else {
+                while j < bytes.len() && bytes[j].is_ascii_digit() {
+                    j += 1;
+                }
+                if prev_ok
+                    && j > i + 2
+                    && j < bytes.len()
+                    && matches!(bytes[j], b':' | b']' | b' ')
+                    && let Ok(n) = line[i + 2..j].parse::<usize>()
+                    && n >= 9
+                {
+                    return Some(format!("M.{n}"));
+                }
+            }
+        }
+        i += 1;
+    }
+    None
+}
+
 /// Checks gutter tag forms like `[Z:+1]` alongside `Z=+1`.
 pub(crate) fn contains_z_compact(line: &str, z_marker: &str) -> bool {
     let bracketed = format!("[{}]", z_marker.replace('=', ":"));
     line.contains(&bracketed)
 }
 
-/// Strips language comment leaders, right-hand Outer Gutter after col 119,
+/// Strips language comment leaders, right-hand Outer Gutter after pillar `||`,
 /// and concentric Vault wall characters (`|`, `:`) to expose clean text.
 pub(crate) fn strip_metadata_line_decor(line: &str, vault_cols: usize) -> String {
     let body = strip_vault_comment_prefix(line);
-    let left_court = if line.len() == vault_cols
-        && let Some(pillar) = line.get(119..121)
-        && (pillar == "||" || pillar == "+=")
+    let left_court = if is_supported_vault_width(line.len(), vault_cols) {
+        let p = vault_pillar_idx_for_width(line.len());
+        if let Some(pillar) = line.get(p..p + 2)
+            && (pillar == "||" || pillar == "+=")
+        {
+            strip_vault_comment_prefix(&line[..p])
+        } else {
+            body
+        }
+    } else if body.ends_with("||")
+        && (body.starts_with("||") || body.starts_with('|') || line.contains("| ||"))
+        && body.len() > 75
     {
-        strip_vault_comment_prefix(&line[..119])
+        let prefix = &body[..body.len() - 2];
+        if let Some(rel) = prefix.rfind("||")
+            && rel >= 70
+        {
+            prefix[..rel].trim_end()
+        } else {
+            body
+        }
     } else {
         body
     };
@@ -363,6 +456,12 @@ fn inspect_block1_vault_geometry(
         return;
     };
     meta.has_140_vault_hull = true;
+    let span_cols = if is_supported_vault_width(block1_lines[open_idx].len(), rules.vault_cols) {
+        block1_lines[open_idx].len()
+    } else {
+        rules.vault_cols
+    };
+    meta.detected_vault_cols = span_cols;
 
     let mut close_idx = open_idx;
     for (idx, raw_line) in block1_lines.iter().enumerate().skip(open_idx + 1) {
@@ -388,13 +487,12 @@ fn inspect_block1_vault_geometry(
         &block1_lines[open_idx..=close_idx],
         open_idx + 1,
         "Vault",
-        rules.vault_cols,
+        span_cols,
     ));
 }
 
-/// Validates exact `vault_cols` width, col-`120..121` pillar continuity, and right
-/// `||` walls across any `140`-col Sovereign Vellum frame span (`Block 1` Vault or
-/// `Block 2` Opening Vestibule).
+/// Validates exact `vault_cols` width (`143` or transitional `140`), `||` pillar
+/// continuity, and right `||` walls across any Sovereign Vellum frame span.
 pub(crate) fn inspect_sovereign_140_span(
     span: &[&str],
     start_line_no: usize,
@@ -402,6 +500,8 @@ pub(crate) fn inspect_sovereign_140_span(
     vault_cols: usize,
 ) -> Vec<(usize, String)> {
     let mut errs = Vec::new();
+    let p = vault_pillar_idx_for_width(vault_cols);
+    let pillar_col_1b = p + 1;
     for (rel_idx, raw_line) in span.iter().enumerate() {
         let line_no = start_line_no + rel_idx;
         if raw_line.len() != vault_cols {
@@ -417,11 +517,13 @@ pub(crate) fn inspect_sovereign_140_span(
         let b = raw_line.as_bytes();
         let trimmed = strip_vault_comment_prefix(raw_line);
         if trimmed.starts_with("+==") {
-            let col120 = b[119];
-            if !(col120 == b'=' || col120 == b'+') {
+            let col_p = b[p];
+            if !(col_p == b'=' || col_p == b'+') {
                 errs.push((
                     line_no,
-                    format!("{label} horizontal hull malformed across col 120 pillar joint"),
+                    format!(
+                        "{label} horizontal hull malformed across col {pillar_col_1b} pillar joint"
+                    ),
                 ));
             }
             if !trimmed.ends_with('+') {
@@ -431,14 +533,13 @@ pub(crate) fn inspect_sovereign_140_span(
                 ));
             }
         } else {
-            let pillar = &raw_line[119..121];
+            let pillar = &raw_line[p..p + 2];
             if pillar != "||" {
-                errs.push((
-                    line_no,
-                    format!(
-                        "{label} missing col 120..121 gutter pillar `||` (found '{pillar}')"
-                    ),
-                ));
+                let msg = format!(
+                    "{label} missing col {pillar_col_1b}..{} gutter pillar `||` ('{pillar}')",
+                    pillar_col_1b + 1
+                );
+                errs.push((line_no, msg));
             }
             if !trimmed.ends_with("||") {
                 errs.push((
@@ -451,9 +552,9 @@ pub(crate) fn inspect_sovereign_140_span(
     errs
 }
 
-/// Validates any full `140`-col Sovereign Terminal-Image span (`Block 2` Opening
-/// or `Block 3` Body): hull geometry, `<= max_line_cols` active code lanes, and
-/// balanced closed `Z=0` / `Z=-1` inner boxes.
+/// Validates any full Option A (`143`-col) or transitional (`140`-col) Sovereign
+/// Terminal-Image span (`Block 2..5`): hull geometry, `<= max_line_cols` active
+/// code lanes, and balanced closed `Z=0` / `Z=-1` inner boxes.
 pub(crate) fn inspect_framed_image_span(
     span: &[&str],
     start_ln: usize,
@@ -461,13 +562,21 @@ pub(crate) fn inspect_framed_image_span(
     is_frame: bool,
     rules: &RuleSet,
 ) -> Vec<(usize, String)> {
-    let mut errs = inspect_sovereign_140_span(span, start_ln, label, rules.vault_cols);
+    let span_cols = span
+        .first()
+        .copied()
+        .filter(|l| is_supported_vault_width(l.len(), rules.vault_cols))
+        .map_or(rules.vault_cols, str::len);
+    let p = vault_pillar_idx_for_width(span_cols);
+    let room_right_1b = vault_room_right_idx_for_width(span_cols) + 1;
+    let mut errs = inspect_sovereign_140_span(span, start_ln, label, span_cols);
     let mut z0_open = 0usize;
+    let mut z0_sub_open = 0usize;
     let mut zm1_open = 0usize;
 
     for (rel_idx, &raw_line) in span.iter().enumerate() {
         let line_no = start_ln + rel_idx;
-        if raw_line.len() != rules.vault_cols || raw_line.get(119..121) != Some("||") {
+        if raw_line.len() != span_cols || raw_line.get(p..p + 2) != Some("||") {
             continue;
         }
         let body = strip_vault_comment_prefix(raw_line);
@@ -477,28 +586,55 @@ pub(crate) fn inspect_framed_image_span(
             let valid_framed = crate::core::is_sovereign_framed_code_line(
                 raw_line,
                 rules.max_line_cols,
-                rules.vault_cols,
+                span_cols,
             );
             if !valid_framed {
                 let kind_note = if is_frame {
-                    "frame interior row (<= 100-col payload closed by col-118 `|`)"
+                    format!(
+                        "frame interior row (<= {} payload closed by col-{room_right_1b} `|`)",
+                        rules.max_line_cols
+                    )
                 } else {
-                    "active code lane (<= 100-col code closed by col-118 `# |`)"
+                    format!(
+                        "active code lane (<= {} code closed by col-{room_right_1b} `# |`)",
+                        rules.max_line_cols
+                    )
                 };
                 errs.push((line_no, format!("{label} violates {kind_note}")));
+            }
+            if !is_frame
+                && let Some((code_lane, _)) = raw_line
+                    .split_once("// | ||")
+                    .or_else(|| raw_line.split_once("// ==| ||"))
+                    .or_else(|| raw_line.split_once("// =| ||"))
+                && code_lane.trim_end().ends_with('\\')
+            {
+                errs.push((
+                    line_no,
+                    format!(
+                        "{label} uses trailing `\\` line continuation inside framed C code lane"
+                    ),
+                ));
             }
             continue;
         }
 
-        let court = strip_vault_comment_prefix(&raw_line[..119]).trim();
+        let court = strip_vault_comment_prefix(&raw_line[..p]).trim();
         let inner = court.trim_start_matches("||").trim();
         let is_solid_box_floor = inner.starts_with("+---")
             && !inner.contains('[')
             && inner.ends_with('+')
             && inner.len() >= 6
             && inner[1..inner.len() - 1].bytes().all(|b| b == b'-');
+        let is_subbox_floor = inner.starts_with("+---")
+            && !inner.contains('[')
+            && inner.ends_with("====+")
+            && inner.len() >= 9
+            && inner[1..inner.len() - 5].bytes().all(|b| b == b'-');
         if inner.starts_with("+---[") && inner.ends_with('+') {
             z0_open += 1;
+        } else if inner.starts_with("+--[") && inner.ends_with('+') {
+            z0_sub_open += 1;
         } else if is_solid_box_floor {
             if z0_open == 0 {
                 errs.push((
@@ -507,6 +643,15 @@ pub(crate) fn inspect_framed_image_span(
                 ));
             } else {
                 z0_open -= 1;
+            }
+        } else if is_subbox_floor {
+            if z0_sub_open == 0 {
+                errs.push((
+                    line_no,
+                    format!("{label} closes notched sub-box without matching `+--[ ... ]`"),
+                ));
+            } else {
+                z0_sub_open -= 1;
             }
         } else if inner.starts_with("+ - [") && inner.ends_with('+') {
             zm1_open += 1;
@@ -527,6 +672,12 @@ pub(crate) fn inspect_framed_image_span(
         errs.push((
             end_ln,
             format!("{label} leaves {z0_open} unclosed Z=0 chamber box(es)"),
+        ));
+    }
+    if z0_sub_open > 0 {
+        errs.push((
+            end_ln,
+            format!("{label} leaves {z0_sub_open} unclosed notched sub-box(es)"),
         ));
     }
     if zm1_open > 0 {
@@ -554,6 +705,15 @@ pub fn audit_metadata_with_rules(
     let meta = extract_metadata_with_rules(text, kind, rules);
     let mut hard_errors: Vec<(Option<usize>, String)> = Vec::new();
     let mut gaps: Vec<String> = Vec::new();
+
+    if rules.require_5block && rules.meta_require_block1_5 {
+        if !meta.has_block1_banner {
+            hard_errors.push((None, "Missing BLOCK 1: METADATA envelope banner".into()));
+        }
+        if !meta.has_block5_banner {
+            hard_errors.push((None, "Missing BLOCK 5: CLOSING envelope banner".into()));
+        }
+    }
 
     for (line_no, key) in &meta.empty_tags {
         hard_errors.push((
@@ -634,6 +794,7 @@ pub fn audit_metadata_with_rules(
                     hard_errors,
                     gaps,
                     false,
+                    rules,
                     report,
                 );
             };
@@ -645,6 +806,7 @@ pub fn audit_metadata_with_rules(
                     hard_errors,
                     gaps,
                     false,
+                    rules,
                     report,
                 );
             };
@@ -656,6 +818,7 @@ pub fn audit_metadata_with_rules(
                     hard_errors,
                     gaps,
                     false,
+                    rules,
                     report,
                 );
             };
@@ -667,6 +830,7 @@ pub fn audit_metadata_with_rules(
                     hard_errors,
                     gaps,
                     false,
+                    rules,
                     report,
                 );
             };
@@ -695,6 +859,7 @@ pub fn audit_metadata_with_rules(
                         hard_errors,
                         gaps,
                         false,
+                        rules,
                         report,
                     );
                 };
@@ -763,13 +928,37 @@ pub fn audit_metadata_with_rules(
         hard_errors.push((
             None,
             format!(
-                "Incomplete 140-col Sovereign Vault missing: {}",
+                "Incomplete {}-col Sovereign Vault missing: {}",
+                meta.detected_vault_cols,
                 gaps.join(", ")
             ),
         ));
     }
 
-    finalize_assessment(path, meta, hard_errors, gaps, seal_verified_crypto, report)
+    if kind.supports_vault_140()
+        && meta.has_140_vault_hull
+        && meta.detected_vault_cols != 0
+        && meta.detected_vault_cols != rules.vault_cols
+        && hard_errors.is_empty()
+    {
+        gaps.push(format!(
+            "vault-{} (transitional {}-col hull; upgrade to Option A {}+1 LF = {} B)",
+            rules.vault_cols,
+            meta.detected_vault_cols,
+            rules.vault_cols,
+            rules.vault_cols + 1
+        ));
+    }
+
+    finalize_assessment(
+        path,
+        meta,
+        hard_errors,
+        gaps,
+        seal_verified_crypto,
+        rules,
+        report,
+    )
 }
 
 fn finalize_assessment(
@@ -778,8 +967,17 @@ fn finalize_assessment(
     hard_errors: Vec<(Option<usize>, String)>,
     gaps: Vec<String>,
     seal_verified_crypto: bool,
+    rules: &RuleSet,
     report: &mut CheckReport,
 ) -> MetadataAssessment {
+    let is_transitional_140 = extracted.has_140_vault_hull
+        && extracted.detected_vault_cols != 0
+        && extracted.detected_vault_cols != rules.vault_cols;
+    let is_legacy_rev5 = !extracted.has_skeleton_marker
+        && (extracted.bare_date_line.is_some()
+            || extracted.has_purpose_dual_audience
+            || extracted.tags.len() > rules.meta_minimal_max_tags);
+
     let tier = if !hard_errors.is_empty() {
         for (line_no, msg) in hard_errors {
             report.push_error(path, line_no, msg);
@@ -787,8 +985,10 @@ fn finalize_assessment(
         MetadataTier::Misaligned
     } else if gaps.is_empty() {
         MetadataTier::Standard
-    } else {
+    } else if !rules.meta_allow_minimal_skeleton || is_transitional_140 || is_legacy_rev5 {
         MetadataTier::AlignedOutdated
+    } else {
+        MetadataTier::Minimal
     };
     report.record_metadata_tier(tier);
     MetadataAssessment {
@@ -914,12 +1114,26 @@ pub fn audit_cmake_content_with_rules(
 // ( Pure In-Memory Self-Audit Probe & Four-Section Ontological Unit Tests )
 // =============================================================================
 
-/// Verifies O(1) 3-Tier Metadata classification (`STANDARD`, `PASSED_OUTDATED`, `FAILED`)
-/// purely in memory without touching disk.
+/// Verifies O(1) Quad-State Metadata classification (`+1:STANDARD`, `0:MINIMAL`,
+/// `-1:OUTDATED`, `NULL:ERROR`) purely in memory without touching disk.
 pub fn metadata_self_audit() -> Result<(), &'static str> {
     let rules = RuleSet::builtin_rev5();
-    let legacy = "// BLOCK 1:\n// @version 0.1.3-dev\n// BLOCK 2:\n// BLOCK 3:\n\
-                  // BLOCK 4:\n// BLOCK 5:\n";
+    let skeleton = "// BLOCK 1:\n// @id omnicode.skeleton\n// BLOCK 2:\n// BLOCK 3:\n\
+                    // BLOCK 4:\n// BLOCK 5:\n";
+    let mut r_skel = CheckReport::default();
+    let a_skel = audit_metadata_with_rules(
+        Path::new("skeleton.rs"),
+        skeleton,
+        MetadataFileKind::Rust,
+        &rules,
+        &mut r_skel,
+    );
+    if a_skel.tier != MetadataTier::Minimal || r_skel.error_count() != 0 {
+        return Err("metadata self-audit failed: clean skeleton did not yield 0:MINIMAL");
+    }
+
+    let legacy = "// BLOCK 1:\n// @version 0.1.3-dev\n// @date 2026-11-21\n// BLOCK 2:\n\
+                  // BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n";
     let mut r_legacy = CheckReport::default();
     let a_legacy = audit_metadata_with_rules(
         Path::new("legacy.rs"),
@@ -929,7 +1143,7 @@ pub fn metadata_self_audit() -> Result<(), &'static str> {
         &mut r_legacy,
     );
     if a_legacy.tier != MetadataTier::AlignedOutdated || r_legacy.error_count() != 0 {
-        return Err("metadata self-audit failed: clean legacy did not yield PASSED_OUTDATED");
+        return Err("metadata self-audit failed: clean legacy did not yield -1:OUTDATED");
     }
 
     let broken = "// BLOCK 1:\n// @created bad-date\n// @scripture_kjv Gen 1:1\n\
@@ -943,7 +1157,7 @@ pub fn metadata_self_audit() -> Result<(), &'static str> {
         &mut r_bad,
     );
     if a_bad.tier != MetadataTier::Misaligned || r_bad.error_count() == 0 {
-        return Err("metadata self-audit failed: broken metadata did not yield ROLLBACK");
+        return Err("metadata self-audit failed: broken metadata did not yield NULL:ERROR");
     }
 
     Ok(())
@@ -985,9 +1199,9 @@ mod tests {
             "Truthful geometry holds",
         );
 
-        let top = format!("# +{}+{}+", "=".repeat(116), "=".repeat(19));
+        let top = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
         let row = |left: &str, right: &str| {
-            let lpad = format!("{left:<114}");
+            let lpad = format!("{left:<117}");
             let rpad = format!("{right:<16}");
             format!("# || {lpad}|| {rpad}||")
         };
@@ -1058,6 +1272,53 @@ mod tests {
         assert_eq!(r.verdict(), T4Verdict::Proceed, "{:?}", r.issues);
         assert_eq!(a.tier, MetadataTier::Standard, "gaps: {:?}", a.gaps);
         assert_eq!(r.metadata_standard, 1);
+
+        let row = |left: &str, right: &str| -> String {
+            format!("# || {left:<117}|| {right:<16}||")
+        };
+        let ext_block = [
+            row("| @width_ladder  16b..64b <=> 8t..32t", "[EXT] LADDER"),
+            row("| @envelope      NULL..MIN..IDEAL..MAX", "[EXT] ENVELOPE"),
+            row("| @format        multi_target | polyglot", "[EXT] FORMAT"),
+            row("+---[ M.9: EXPLORATORY DOMAIN PROFILE ]---+", "[M.9] EXPLORE"),
+            row("| @tags          tier_elastic,dar_sensor", "[M.9] TAGS"),
+        ]
+        .join("\n");
+        let with_ext = src.replacen(
+            &row("| @scale         O(1)", "[M.5] BIG-O"),
+            &format!("{}\n{ext_block}", row("| @scale         O(1)", "[M.5] BIG-O")),
+            1,
+        );
+        let mut r_ext = CheckReport::default();
+        let a_ext = audit_metadata_with_rules(
+            Path::new("ext_meta.toml"),
+            &with_ext,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_ext,
+        );
+        assert_eq!(r_ext.verdict(), T4Verdict::Proceed, "{:?}", r_ext.issues);
+        assert_eq!(a_ext.tier, MetadataTier::Standard, "gaps: {:?}", a_ext.gaps);
+        assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "width_ladder"));
+        assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "envelope"));
+        assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "format"));
+        assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "tags"));
+        assert_eq!(a_ext.extracted.exploratory_modules, vec!["M.9"]);
+
+        let empty_ext = with_ext.replacen(
+            &row("| @envelope      NULL..MIN..IDEAL..MAX", "[EXT] ENVELOPE"),
+            &row("| @envelope", "[EXT] EMPTY"),
+            1,
+        );
+        let mut r_empty = CheckReport::default();
+        let a_empty = audit_metadata_with_rules(
+            Path::new("empty_ext.toml"),
+            &empty_ext,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_empty,
+        );
+        assert_eq!(a_empty.tier, MetadataTier::Misaligned);
     }
 
     // -------------------------------------------------------------------------
@@ -1093,13 +1354,124 @@ mod tests {
         assert_eq!(r2.verdict(), T4Verdict::Rollback);
     }
 
+    #[test]
+    fn test_metadata_sec2_never_fail_rejects_trailing_backslash_in_framed_c() {
+        let rules = RuleSet::builtin_rev5();
+        let ok_code = "#define OMNI_GOOD_OK 1U";
+        let ok_line = format!("{ok_code:<117}// | || [O.1] GOOD_DEF  ||");
+        let bad_code = "#define OMNI_BAD(x) \\";
+        let bad_line = format!("{bad_code:<117}// | || [O.1] BAD_DEF   ||");
+        assert_eq!(ok_line.len(), 143);
+        assert_eq!(bad_line.len(), 143);
+
+        let ok_errs = inspect_framed_image_span(&[ok_line.as_str()], 1, "C Frame", false, &rules);
+        assert!(ok_errs.is_empty(), "unexpected errors: {ok_errs:?}");
+
+        let bad_errs = inspect_framed_image_span(&[bad_line.as_str()], 1, "C Frame", false, &rules);
+        assert!(
+            bad_errs.iter().any(|(_, m)| m.contains("line continuation")),
+            "expected trailing backslash error, got {bad_errs:?}"
+        );
+
+        let key_code = "#define OMNI_KEY_OK 1U";
+        let key_line = format!("{key_code:<115}// ==| || [O.1] KEY_DEF   ||");
+        let dox_line = format!(
+            concat!(
+                "/// ||   + - [ O.2: Recessed Doxygen ] - - - - - - - - - - - - ",
+                "- - - - {}+ || [O.2] DOX       ||"
+            ),
+            "- ".repeat(26)
+        );
+        assert_eq!(key_line.len(), 143);
+        let key_errs = inspect_framed_image_span(&[key_line.as_str()], 1, "C Key", false, &rules);
+        assert!(key_errs.is_empty(), "key border failed: {key_errs:?}");
+        assert_eq!(strip_vault_comment_prefix(&dox_line).get(0..2), Some("||"));
+
+        let cap_row = format!("// +{}+{}+", "=".repeat(118), "=".repeat(19));
+        let room_open = format!(
+            "// || +---[ O.1: Room ]{}+ ||                 ||",
+            "-".repeat(97)
+        );
+        let sub_open = format!(
+            "// || +--[ KEY ]{}====+ || >> KEY          ||",
+            "-".repeat(100)
+        );
+        let sub_close = format!(
+            "// || +{}====+ ||                 ||",
+            "-".repeat(109)
+        );
+        let room_close = format!("// || +{}+ ||                 ||", "-".repeat(113));
+        let nest_errs = inspect_framed_image_span(
+            &[&cap_row, &room_open, &sub_open, &key_line, &sub_close, &room_close, &cap_row],
+            1,
+            "Nested C",
+            false,
+            &rules,
+        );
+        assert!(nest_errs.is_empty(), "nested subbox failed: {nest_errs:?}");
+    }
+
+    #[test]
+    fn test_metadata_sec2_offwidth_seal_avoids_malformed_seal_cascade() {
+        let rules = RuleSet::builtin_rev5();
+        let src = sample_140_standard_toml();
+        let offwidth: String = src
+            .lines()
+            .map(|l| {
+                if l.contains("@scripture_seal") {
+                    l.replacen(" || [M.7]", "|| [M.7]", 1)
+                } else {
+                    l.to_string()
+                }
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let mut r = CheckReport::default();
+        let a = audit_metadata_with_rules(
+            Path::new("offwidth.toml"),
+            &offwidth,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r,
+        );
+        assert_eq!(a.tier, MetadataTier::Misaligned);
+        assert!(
+            r.issues
+                .iter()
+                .any(|i| i.message.contains("line width 142 != canonical 143 cols")),
+            "expected width error, got: {:?}",
+            r.issues
+        );
+        assert!(
+            !r.issues
+                .iter()
+                .any(|i| i.message.contains("Malformed @scripture_seal")),
+            "unexpected cascade: {:?}",
+            r.issues
+        );
+    }
+
     // -------------------------------------------------------------------------
-    // Section 3: Invariants (Legacy AlignedOutdated Preserves Zero Errors)
+    // Section 3: Invariants (Minimal Skeleton & Legacy Outdated Zero Errors)
     // -------------------------------------------------------------------------
 
     #[test]
-    fn test_metadata_sec3_invariants_outdated_passes_with_itemized_gaps() {
+    fn test_metadata_sec3_invariants_minimal_skeleton_and_legacy_outdated() {
         let rules = RuleSet::builtin_rev5();
+        let skeleton = "# BLOCK 1:\n# @id omnicode.skel\n# BLOCK 2:\n# BLOCK 3:\n\
+                        # BLOCK 4:\n# BLOCK 5:\n";
+        let mut r_skel = CheckReport::default();
+        let a_skel = audit_metadata_with_rules(
+            Path::new("skel.toml"),
+            skeleton,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_skel,
+        );
+        assert_eq!(a_skel.tier, MetadataTier::Minimal);
+        assert_eq!(r_skel.verdict(), T4Verdict::Proceed);
+        assert_eq!(r_skel.metadata_minimal, 1);
+
         let outdated = "# BLOCK 1:\n# @project OmniCode\n# @date 2026-11-21\n\
                         # BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
         let mut r = CheckReport::default();
@@ -1113,7 +1485,7 @@ mod tests {
         assert_eq!(a.tier, MetadataTier::AlignedOutdated);
         assert_eq!(r.verdict(), T4Verdict::Proceed);
         assert_eq!(r.metadata_outdated, 1);
-        assert!(a.gaps.iter().any(|g| g.contains("vault-140")));
+        assert!(a.gaps.iter().any(|g| g.contains("vault-143")));
         assert!(a.gaps.iter().any(|g| g.contains("legacy:@date")));
     }
 

@@ -1,93 +1,176 @@
-# ==============================================================================
-# BLOCK 1: METADATA BLOCK
-# ( Track 7 Three-Tier Metadata Standard & 140-Col Sovereign Vellum Policy )
-# ==============================================================================
-# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-# @file          validator/rules/metadata_standard.toml
-# @id            omnicode.track7.validator.rules.metadata_standard
-# @layer         Track 7 Layer 0 - Data-Driven Validation Rules
-# @archetype     data_contract | metadata_standard
-# @version       0.1.3-dev
-# @coordinate    13% of Cycle 0 toward 1.0.0
-# @interface_rev Rev 5
-# @created       2026-11-22
-# @updated       2026-11-22
-# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-# @repository    https://github.com/Novaking34/OmniCode_Framework
-# @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)
-# @role          Define Three-State Metadata Ladder & M.1..M.8 Vault Requirements
-# @maturity      Rev 5 5-Block Hardened | 1:1 Paired With metadata_standard.tablet
-# @chassis       plain-ascii | W^X pure data | zero-deps TOML contract
-# @seams         pairs: metadata_standard.tablet | out: omnicheck::rules,metadata
-# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col).
-#                2. 100% pure 7-bit printable ASCII; <=100-col lines.
-#                3. Exact 1:1 equivalence with metadata_standard.tablet and
-#                   RuleSet::builtin_rev5().
-# ==============================================================================
-
-# Passivity and pairing identity verifying W^X safety before rule ingestion.
-[schema]
-id = "omnicode.track7.validator.rules.metadata_standard"
-name = "metadata_standard"
-version = "0.1.3-dev"
-coordinate = "13% of Cycle 0 toward 1.0.0"
-interface_rev = "Rev 5"
-passivity = "wx_safe"
-tablet_pair = "metadata_standard.tablet"
-
-# ==============================================================================
-# BLOCK 2: OPENING BLOCK
-# ( Conformance Tiers & Pass Minimum Bounds )
-# ==============================================================================
-
-[conformance_tiers]
-tier_failed = "-1:ROLLBACK"
-tier_outdated = "0:PASSED_OUTDATED"
-tier_standard = "+1:STANDARD"
-seal_prefix = "OMNI-SEAL-V1"
-
-[metadata_pass_minimum]
-require_block1_5 = true
-pass_min_identity = true
-
-# ==============================================================================
-# BLOCK 3: BODY BLOCK
-# ( Full 140-Col Sovereign Vellum Vault Standard, Z-Relief & Chamber Tags )
-# ==============================================================================
-
-[metadata_full_standard]
-require_vault_140 = true
-require_dual_witness = true
-require_web_echo = true
-reject_bare_date = true
-standard_modules = ["M.1", "M.2", "M.3", "M.4", "M.5", "M.6", "M.7", "M.8"]
-z_markers = ["Z=+1", "Z=0", "Z=-1"]
-m1_id_tags = ["project", "file", "id", "layer", "archetype"]
-m2_ver_tags = ["version", "coordinate", "interface_rev"]
-m3_time_tags = ["created", "updated", "author", "repository"]
-m4_sys_tags = ["system", "role", "maturity", "chassis", "scale"]
-m5_seam_tags = ["seams", "invariants"]
-m6_kjv_tags = ["scripture_kjv", "scripture_web"]
-m7_seal_tags = ["principle", "scripture_seal"]
-
-# ==============================================================================
-# BLOCK 4: AUDIT PROCEDURES BLOCK
-# ( Machine-Readable Parity Bounds & Module Counts )
-# ==============================================================================
-
-[audit.parity]
-expected_tier_count = 3
-expected_module_count = 8
-expected_z_marker_count = 3
-expected_standard_tag_count = 23
-require_tablet_pair = true
-
-# ==============================================================================
-# BLOCK 5: CLOSING BLOCK
-# ( Lifecycle Handoff & Data Contract Seal )
-# ==============================================================================
-
-[closing.seal]
-consumer = "track_7:validator/omnicheck"
-t4_state = "+1:PROCEED"
-status = "TRACK7_METADATA_STANDARD_SEALED"
+# +===========================================================================================================================================+
+# || BLOCK 1: METADATA VAULT | Track 7 Quad-State Metadata Standard & Option A Vault Policy           | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+# +=======================================================================================================================+===================+
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-----------------------------------+ || [Z:0] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          validator/rules/metadata_standard.toml                                                            | || [M.1] FILE      ||
+# || | @id            omnicode.track7.validator.rules.metadata_standard                                                 | || [M.2] IDENTITY  ||
+# || | @group         track7.validator.rules                                                                            | || [M.2] GROUP     ||
+# || | @layer         Track 7 Layer 0 - Data-Driven Validation Rules                                                    | || [M.2] LAYER     ||
+# || | @archetype     data_contract | metadata_standard | wx_safe                                                       | || [M.2] KIND      ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-22                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-11-25                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-----------------------------------+ || [Z:0] M.4..M.6  ||
+# || | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)                                              | || [M.4] SYSTEM    ||
+# || | @role          Define Quad-State Metadata Ladder & M.1..M.8 Vault Requirements                                   | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B Vault; 1:1 Twin of metadata_standard.tablet)      | || [M.4] MATURITY  ||
+# || | @chassis       plain-ascii | W^X pure data | zero-deps TOML contract                                             | || [M.5] CHASSIS   ||
+# || | @scale         O(1) Block 1 rule contract governing M.1..M.8 tags, Z-relief & ALGO-02 seals                      | || [M.5] SCALE     ||
+# || | @seams         pairs: metadata_standard.tablet | out: omnicheck::rules, metadata                                 | || [M.6] SEAMS     ||
+# || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; max_line_cols=100; banner=80).     | || [M.6] INVAR 1   ||
+# || | 2. Grades +1:STANDARD, 0:MINIMAL (skeleton), -1:OUTDATED (legacy), and NULL:ERROR (broken/misaligned).           | || [M.6] INVAR 2   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+# ||   : @scripture_kjv Genesis 5:1                                                                                     : || [Z:-1] KJV (0)  ||
+# ||   : @scripture_web Proverbs 30:5                                                                                   : || [Z:-1] WEB (+1) ||
+# ||   :   "Every word of God is flawless. He is a shield to those who take refuge in him."                             : || [Z:-1] LIGHT    ||
+# ||   :   Coordinates: [C0.106] (Genesis 5:1) | [C71.3] (Proverbs 30:5) dual-witness vault coordinates                 : || [Z:-1] ANCHOR   ||
+# ||   : @principle     Lineage plates verify pure metadata provenance on every file entry                              : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V1:06a7afe2336e8440:29ba344f29d3e9e261528a3e35bed549eecc1af1da66af8e                 : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Sets fair grading for file headers so older valid files stay usable while new ones    : || [M.8] HUMAN     ||
+# ||   :     carry full provenance, timestamps, and tamper-evident scripture seals.                                     : || [M.8] HUMAN     ||
+# ||   :   For Systems Programmers & Architects: Specifies Block 1's 4-tier verdict ladder, M.1..M.8 modules,           : || [M.8] ENGINE    ||
+# ||   :     23 canonical tags, Z=+1/0/-1 depth markers, and ALGO-02 dual-witness seal rules for `metadata.rs`.         : || [M.8] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Tiers & Pass Minimum    | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Conformance Tiers | O.4 Pass Minimum | O.5 Model | O.6 Gate        || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.1: Folded Passivity & Schema Identity | Z=0 VESTIBULE SURFACE ]--------------------------------------------+ || [O.1] SCHEMA    ||
+[schema]                                                                                                              # | || [O.1] SCHEMA_TB ||
+id = "omnicode.track7.validator.rules.metadata_standard"                                                              # | || [O.1] ID        ||
+name = "metadata_standard"                                                                                            # | || [O.1] NAME      ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV       ||
+passivity = "wx_safe"                                                                                                 # | || [O.1] WX_SAFE   ||
+tablet_pair = "metadata_standard.tablet"                                                                              # | || [O.1] PAIR      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: W^X & Graceful Legacy Debt Firewall | Z=0 FIREWALL ]----------------------------------------------------+ || [O.2] FIREWALL  ||
+# || | Clean skeletons pass 0:MINIMAL; legacy 140/Rev5 pass -1:OUTDATED; broken/tampered metadata fails NULL:ERROR.     | || [O.2] GUARD     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: Quad-State Metadata Conformance Tiers | Z=0 TIERS ]-----------------------------------------------------+ || [O.3] TIERS     ||
+[conformance_tiers]                                                                                                   # | || [O.3] TIERS_TB  ||
+tier_standard = "+1:STANDARD"                                                                                         # | || [O.3] STANDARD  ||
+tier_minimal = "0:MINIMAL"                                                                                            # | || [O.3] MINIMAL   ||
+tier_outdated = "-1:OUTDATED"                                                                                         # | || [O.3] OUTDATED  ||
+tier_failed = "NULL:ERROR"                                                                                            # | || [O.3] FAILED    ||
+seal_prefix = "OMNI-SEAL-V1"                                                                                          # | || [O.3] SEAL_PRE  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: Minimum Passing Baseline Gates | Z=0 PASS_MIN ]---------------------------------------------------------+ || [O.4] PASS_MIN  ||
+[metadata_pass_minimum]                                                                                               # | || [O.4] MIN_TB    ||
+require_block1_5 = true                                                                                               # | || [O.4] BLK1_5    ||
+pass_min_identity = true                                                                                              # | || [O.4] IDENT     ||
+allow_minimal_skeleton = true                                                                                         # | || [O.4] MIN_SKEL  ||
+minimal_max_tags = 6                                                                                                  # | || [O.4] MIN_TAGS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+# ||   : For Everyday Builders: Distinguishes missing/corrupt headers from older formatting waiting to be upgraded.     : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Establishes exact tier tokens and pass-minimum predicates consumed       : || [O.5] ENGINE    ||
+# ||   :   by `metadata.rs` before evaluating full Option A M.1..M.8 and cryptographic seal checks.                     : || [O.5] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] GATE      ||
+# ||   : @intake_posture wx_safe=true | zero_deps=true | python=false | width_ceiling=143 | record_bytes=144            : || [O.6] POSTURE   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | M.1..M.8 Vault Standard & 23 Tags             | [Z:+1] BODY || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Chart | [B.1] Full Metadata Standard (M.1..M.8 + 23 Tags) | [B.2] Dual-Audience WHY          || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Org Chart & Standard Cogs | Z=0 NAVIGATION MAP ]-----------------------------------------------+ || [B.0] ORG_CHART ||
+# || | - [B.1] [Square]   Full Standard (`[metadata_full_standard]`): Vault flag, Z-markers, M.1..M.8 & 23 tag keys.    | || [B.0] COG_1     ||
+# || | - [B.2] {Circle}   Z=-1 WHY & @body_contract: Non-leaking declarative rule engine for Block 1 auditing.          | || [B.0] COG_2     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Full Vault Standard, Z-Relief & 23 Chamber Tags | Z=0 COGS ]-----------------------------------+ || [B.1] FULL_STD  ||
+[metadata_full_standard]                                                                                              # | || [B.1] FULL_TB   ||
+require_vault_140 = true                                                                                              # | || [B.1] VAULT_REQ ||
+require_dual_witness = true                                                                                           # | || [B.1] DUAL_WIT  ||
+require_web_echo = true                                                                                               # | || [B.1] WEB_ECHO  ||
+reject_bare_date = true                                                                                               # | || [B.1] BARE_DATE ||
+standard_modules = ["M.1", "M.2", "M.3", "M.4", "M.5", "M.6", "M.7", "M.8"]                                           # | || [B.1] MODULES   ||
+z_markers = ["Z=+1", "Z=0", "Z=-1"]                                                                                   # | || [B.1] Z_MK      ||
+m1_id_tags = ["project", "file", "id", "layer", "archetype"]                                                          # | || [B.1] M1_TAGS   ||
+m2_ver_tags = ["version", "coordinate", "interface_rev"]                                                              # | || [B.1] M2_TAGS   ||
+m3_time_tags = ["created", "updated", "author", "repository"]                                                         # | || [B.1] M3_TAGS   ||
+m4_sys_tags = ["system", "role", "maturity", "chassis", "scale"]                                                      # | || [B.1] M4_TAGS   ||
+m5_seam_tags = ["seams", "invariants"]                                                                                # | || [B.1] M5_TAGS   ||
+m6_kjv_tags = ["scripture_kjv", "scripture_web"]                                                                      # | || [B.1] M6_TAGS   ||
+m7_seal_tags = ["principle", "scripture_seal"]                                                                        # | || [B.1] M7_TAGS   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# ||   + - [ B.2: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [B.2] WHY       ||
+# ||   : For Everyday Builders: Names all 8 header boxes and 23 fields clearly so every document carries full context.  : || [B.2] HUMAN     ||
+# ||   : For Systems Programmers & Architects: `require_vault_140` activates vault geometry checks (`143+1 Option A`    : || [B.2] ENGINE    ||
+# ||   :   or legacy `140`) while locking exact M.1..M.7 tag sets and KJV<->WEB<->WEB_ECHO cryptographic witnesses.     : || [B.2] ENGINE    ||
+# ||   : @body_contract archetype=data_contract | no_leak=true                                                          : || [B.2] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.2] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Parity Bounds & Tripwires  | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] QA Index | [A.1] Parity Counts | [A.2] Verify & Tripwires | [A.3] WHY & Contract                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: QA INDEX & Metadata Standard Verification Bench | Z=0 BENCH ]-------------------------------------------+ || [A.0] QA_INDEX  ||
+# || | [A.1] Enforce `[audit.parity]` exact counts matching `metadata_standard.tablet` Room 4.1.                        | || [A.0] STEP_1    ||
+# || | [A.2] Verify via `omnicheck rules -v` & `omnicheck seal --verify` (non-destructive, read-only).                  | || [A.0] STEP_2    ||
+# || | [A.3] Confirm `@audit_contract` honesty and quad-state T4 tripwire bindings before Block 5 closing seal.         | || [A.0] STEP_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: Machine-Readable Parity Bounds | Z=0 PARITY ]-----------------------------------------------------------+ || [A.1] PARITY    ||
+[audit.parity]                                                                                                        # | || [A.1] PAR_TB    ||
+expected_tier_count = 4                                                                                               # | || [A.1] TIER_CNT  ||
+expected_module_count = 8                                                                                             # | || [A.1] MOD_CNT   ||
+expected_z_marker_count = 3                                                                                           # | || [A.1] Z_CNT     ||
+expected_standard_tag_count = 23                                                                                      # | || [A.1] TAG_CNT   ||
+require_tablet_pair = true                                                                                            # | || [A.1] PAIR_REQ  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: Verification Bench & Quad-State T4 Tripwires | Z=0 TRIPWIRES ]------------------------------------------+ || [A.2] TRIPWIRES ||
+# || | Verify Command : ./target/release/omnicheck rules -v  (checks M.1..M.8, Z-relief & 23 tags against tablet pair)  | || [A.2] CMD       ||
+# || | +1:PROCEED     : All 4 tiers, 8 modules, 3 Z-markers, and 23 standard tags align 1:1 across TOML and tablet.     | || [A.2] TRIP_POS1 ||
+# || | 0:AWAIT        : Clean skeletons pass 0:MINIMAL; legacy valid files pass -1:OUTDATED cleanly while queuing debt. | || [A.2] TRIP_0    ||
+# || | -1:ROLLBACK    : Asymmetric witness pair, invalid date, corrupt seal, or tag-count mismatch.                     | || [A.2] TRIP_NEG1 ||
+# || | NULL:HALT      : Missing metadata_standard.tablet pair or tampered ALGO-02 ledger breach.                        | || [A.2] TRIP_NULL ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# ||   + - [ A.3: Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [A.3] WHY       ||
+# ||   : For Everyday Builders: Ensures all header modules and counts match between rule docs before checking files.    : || [A.3] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Non-destructive count gate locking 1:1 TOML <-> tablet <-> Rust parity.    : || [A.3] ENGINE    ||
+# ||   : @audit_contract archetype=data_contract | non_destructive=true | no_leak=true | t4_tripwires=true              : || [A.3] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]--------------------------------------------------------------------+ || [C.0] INDEX     ||
+# || | C.1 Closing Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo          | || [C.0] MAP       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: Closing Seal, Quad-State T4 Switch & Consumers | Z=0 PORT ]---------------------------------------------+ || [C.1] PORT_BOX  ||
+[closing.seal]                                                                                                        # | || [C.1] SEAL_TB   ||
+consumer = "track_7:validator/omnicheck"                                                                              # | || [C.1] CONSUMER  ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.1] T4_STATE  ||
+status = "TRACK7_METADATA_STANDARD_SEALED"                                                                            # | || [C.1] STATUS    ||
+# || | - proceed  : +1:PROCEED   ( M.1..M.8, 3 Z-markers & ALGO-02 witness rules locked 1:1 with tablet pair )          | || [C.1] POS_1     ||
+# || | - await    : 0:AWAIT      ( Skeletons pass 0:MINIMAL; legacy valid headers pass -1:OUTDATED cleanly )            | || [C.1] POS_2     ||
+# || | - rollback : -1:ROLLBACK  ( Tag count skew, asymmetric scripture witness, or failed MAC authentication )         | || [C.1] POS_3     ||
+# || | - halt     : NULL:HALT    ( Unpaired rule sheet or tampered ledger halting validator startup )                   | || [C.1] POS_4     ||
+# || | - batons   : omnicheck::rules | auditors::metadata | scripture.rs | metadata_standard.tablet                     | || [C.1] CONSUMERS ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# ||   + - [ C.2: Dual-Audience Closing WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
+# ||   : For Everyday Builders: Confirms metadata grading rules are clear, fair, and verified across both rule files.   : || [C.2] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Releases authoritative Block 1 conformance schema to omnicheck::metadata. : || [C.2] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
+# ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
+# ||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true: || [C.3] VERDICT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
+# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
+# ||   : @scripture_web_echo Proverbs 30:5                                                                              : || [C.4] ECHO_REF  ||
+# ||   :   "Every word of God is flawless. He is a shield to those who take refuge in him."                             : || [C.4] ECHO_TXT  ||
+# ||   :   WEB=+1 unseal coordinate: [C71.3] (Proverbs 30:5)                                                            : || [C.4] ANCHOR    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# +=======================================================================================================================+===================+

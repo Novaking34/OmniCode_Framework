@@ -1103,29 +1103,36 @@ fn render_report(label: &str, report: &CheckReport, opts: &GlobalOpts, out: &mut
             let mut s = format!(
                 "{{\"tool\":\"{BINARY_NAME}\",\"label\":\"{}\",\
                  \"checked\":{},\"warnings\":{},\"errors\":{},\
-                 \"meta_standard\":{},\"meta_outdated\":{},\"meta_misaligned\":{},\
-                 \"open_standard\":{},\"open_outdated\":{},\"open_misaligned\":{},\
-                 \"body_standard\":{},\"body_outdated\":{},\"body_misaligned\":{},\
-                 \"audit_standard\":{},\"audit_outdated\":{},\"audit_misaligned\":{},\
-                 \"closing_standard\":{},\"closing_outdated\":{},\"closing_misaligned\":{},\
-                 \"verdict\":\"{}\",\"issues\":[",
+                 \"meta_standard\":{},\"meta_minimal\":{},\"meta_outdated\":{},\
+                 \"meta_misaligned\":{},\"open_standard\":{},\"open_minimal\":{},\
+                 \"open_outdated\":{},\"open_misaligned\":{},\
+                 \"body_standard\":{},\"body_minimal\":{},\"body_outdated\":{},\
+                 \"body_misaligned\":{},\"audit_standard\":{},\"audit_minimal\":{},\
+                 \"audit_outdated\":{},\"audit_misaligned\":{},\
+                 \"closing_standard\":{},\"closing_minimal\":{},\"closing_outdated\":{},\
+                 \"closing_misaligned\":{},\"verdict\":\"{}\",\"issues\":[",
                 escape_json_str(label),
                 report.items_checked,
                 report.warning_count(),
                 report.error_count(),
                 report.metadata_standard,
+                report.metadata_minimal,
                 report.metadata_outdated,
                 report.metadata_misaligned,
                 report.opening_standard,
+                report.opening_minimal,
                 report.opening_outdated,
                 report.opening_misaligned,
                 report.body_standard,
+                report.body_minimal,
                 report.body_outdated,
                 report.body_misaligned,
                 report.audit_standard,
+                report.audit_minimal,
                 report.audit_outdated,
                 report.audit_misaligned,
                 report.closing_standard,
+                report.closing_minimal,
                 report.closing_outdated,
                 report.closing_misaligned,
                 escape_json_str(verdict.as_token())
@@ -1220,54 +1227,82 @@ fn render_report(label: &str, report: &CheckReport, opts: &GlobalOpts, out: &mut
             }
             if !opts.quiet
                 && (report.metadata_standard
+                    + report.metadata_minimal
                     + report.metadata_outdated
                     + report.metadata_misaligned)
                     > 0
             {
                 let _ = writeln!(
                     out,
-                    "[META] standard={} outdated={} misaligned={}",
-                    report.metadata_standard, report.metadata_outdated, report.metadata_misaligned
+                    "[META] standard={} minimal={} outdated={} misaligned={}",
+                    report.metadata_standard,
+                    report.metadata_minimal,
+                    report.metadata_outdated,
+                    report.metadata_misaligned
                 );
             }
             if !opts.quiet
                 && (report.opening_standard
+                    + report.opening_minimal
                     + report.opening_outdated
                     + report.opening_misaligned)
                     > 0
             {
                 let _ = writeln!(
                     out,
-                    "[OPEN] standard={} outdated={} misaligned={}",
-                    report.opening_standard, report.opening_outdated, report.opening_misaligned
+                    "[OPEN] standard={} minimal={} outdated={} misaligned={}",
+                    report.opening_standard,
+                    report.opening_minimal,
+                    report.opening_outdated,
+                    report.opening_misaligned
                 );
             }
             if !opts.quiet
-                && (report.body_standard + report.body_outdated + report.body_misaligned) > 0
-            {
-                let _ = writeln!(
-                    out,
-                    "[BODY] standard={} outdated={} misaligned={}",
-                    report.body_standard, report.body_outdated, report.body_misaligned
-                );
-            }
-            if !opts.quiet
-                && (report.audit_standard + report.audit_outdated + report.audit_misaligned) > 0
-            {
-                let _ = writeln!(
-                    out,
-                    "[AUDIT] standard={} outdated={} misaligned={}",
-                    report.audit_standard, report.audit_outdated, report.audit_misaligned
-                );
-            }
-            if !opts.quiet
-                && (report.closing_standard + report.closing_outdated + report.closing_misaligned)
+                && (report.body_standard
+                    + report.body_minimal
+                    + report.body_outdated
+                    + report.body_misaligned)
                     > 0
             {
                 let _ = writeln!(
                     out,
-                    "[CLOSING] standard={} outdated={} misaligned={}",
-                    report.closing_standard, report.closing_outdated, report.closing_misaligned
+                    "[BODY] standard={} minimal={} outdated={} misaligned={}",
+                    report.body_standard,
+                    report.body_minimal,
+                    report.body_outdated,
+                    report.body_misaligned
+                );
+            }
+            if !opts.quiet
+                && (report.audit_standard
+                    + report.audit_minimal
+                    + report.audit_outdated
+                    + report.audit_misaligned)
+                    > 0
+            {
+                let _ = writeln!(
+                    out,
+                    "[AUDIT] standard={} minimal={} outdated={} misaligned={}",
+                    report.audit_standard,
+                    report.audit_minimal,
+                    report.audit_outdated,
+                    report.audit_misaligned
+                );
+            }
+            if !opts.quiet
+                && (report.closing_standard
+                    + report.closing_minimal
+                    + report.closing_outdated
+                    + report.closing_misaligned)
+                    > 0
+            {
+                let _ = writeln!(
+                    out,
+                    "[CLOSING] standard={} minimal={} outdated={} misaligned={}",
+                    report.closing_standard,
+                    report.closing_minimal,
+                    report.closing_outdated,
+                    report.closing_misaligned
                 );
             }
             let _ = writeln!(

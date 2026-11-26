@@ -26,7 +26,8 @@
 // PURPOSE & ARCHITECTURAL ROLE:
 //   Isolated Tier-2 unit suite exercising `src/auditors/closing.rs`: multi-line
 //   `baton_consumers` parsing, all 4 explicit `T4` switch states, upstream
-//   Block 1..4 leakage rejection, and clean legacy `0:PASSED_OUTDATED` handling.
+//   Block 1..4 leakage rejection, Quad-State `Minimal`/`Outdated`/`Standard`/
+//   `Misaligned` tiers, `C.10+` open rooms, and EOF `#endif` guard closure.
 // =============================================================================
 
 //! Tier-2 unit tests mirroring `src/auditors/closing.rs`.
@@ -154,12 +155,31 @@ fn test_unit_closing_sec2_never_fail_rejects_lies_and_leaks() {
 }
 
 // -----------------------------------------------------------------------------
-// Section 3: Invariants (Legacy Rev 5 Files Pass Cleanly as 0:PASSED_OUTDATED)
+// Section 3: Invariants (Quad-State 0:MINIMAL Skeleton & -1:OUTDATED Legacy)
 // -----------------------------------------------------------------------------
 
 #[test]
 fn test_unit_closing_sec3_invariants_legacy_rev5_outdated_clean() {
     let rules = RuleSet::builtin_rev5();
+    let skeleton = concat!(
+        "// @archetype skeleton | closing_unit\n",
+        "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n",
+        "#endif /* OMNI_SKEL_H */\n",
+    );
+    let mut r_skel = CheckReport::default();
+    let a_skel = audit_closing_with_rules(
+        Path::new("skel.h"),
+        skeleton,
+        MetadataFileKind::C,
+        &rules,
+        &mut r_skel,
+    );
+    assert_eq!(a_skel.tier, ClosingTier::Minimal);
+    assert_eq!(a_skel.tier.as_token(), "0:MINIMAL");
+    assert!(a_skel.profile.observed_c_guard_close);
+    assert_eq!(r_skel.error_count(), 0);
+    assert_eq!(r_skel.closing_minimal, 1);
+
     let legacy =
         "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n[closing.seal]\n";
     let mut r = CheckReport::default();
@@ -171,6 +191,7 @@ fn test_unit_closing_sec3_invariants_legacy_rev5_outdated_clean() {
         &mut r,
     );
     assert_eq!(a.tier, ClosingTier::AlignedOutdated);
+    assert_eq!(a.tier.as_token(), "-1:OUTDATED");
     assert_eq!(r.error_count(), 0);
     assert_eq!(r.closing_outdated, 1);
 }

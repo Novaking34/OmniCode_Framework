@@ -16,15 +16,16 @@
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
 // @role          Classify Block 5 Conformance, Audit C.0..C.4 & T4 Switch Truth
-// @maturity      Rev 5 5-Block Hardened | 3-Tier Fractal Output Port Auditor
+// @maturity      Rev 5 5-Block Hardened | Quad-State Fractal Output Port Auditor
 // @chassis       zero-deps | Rust 2024 std-only
 // @scale         O(N) single-pass Block 5 output, profile & 4-position verifier
 // @seams         in: core + rules + metadata | out: all format auditors + cli
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
-//                2. Classifies Block 5 cleanly into -1:ROLLBACK, 0:PASSED_OUTDATED,
-//                   or +1:STANDARD without breaking clean legacy Rev 5 files.
-//                3. Enforces Quad-State T4 Positions (+1/0/-1/NULL), zero Block
-//                   1..4 leakage, WEB echo presence, and @closing_contract truth.
+//                2. Classifies Block 5 cleanly into NULL:ERROR, -1:OUTDATED,
+//                   0:MINIMAL, or +1:STANDARD without breaking clean legacy files.
+//                3. Enforces Quad-State T4 Positions (+1/0/-1/NULL), countable
+//                   C.0 -> C.1..C.N chambers, zero Block 1..4 leakage, WEB echo
+//                   presence, and @closing_contract truth.
 //
 // PURPOSE & ARCHITECTURAL ROLE:
 //   Validates Block 5 (`CLOSING BLOCK` / `REEL`) as each file's Output, Live
@@ -60,9 +61,13 @@ use std::path::Path;
 use crate::auditors::metadata::{
     MetadataFileKind, contains_z_compact, inspect_framed_image_span, strip_metadata_line_decor,
 };
-use crate::auditors::opening::{has_c_call_token, strip_c_comments_on_line};
+use crate::auditors::opening::{
+    has_c_call_token, has_rust_heap_alloc, strip_c_comments_on_line, strip_rust_comments_on_line,
+};
 use crate::core::{
-    CheckReport, ClosingTier, find_closing_frame_span, is_block_banner_line, strip_unquoted_hash,
+    CheckReport, ClosingTier, find_closing_frame_span, is_block_banner_line,
+    is_supported_vault_width, strip_unquoted_hash, vault_pillar_idx_for_width,
+    vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 
@@ -73,22 +78,34 @@ pub const CLOSING_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.audito
 // Sub-Assembly 2.2: Deterministic Closing Contract Profile & Assessment
 // -----------------------------------------------------------------------------
 
-/// Deterministic Block 5 vector extracted from `C.0..C.4` output ports, `T4`
+/// Deterministic Block 5 vector extracted from `C.0..C.N` output ports, `T4`
 /// switch positions, profiles, and WEB echoes for `@closing_contract` truth.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ClosingContractProfile {
     /// Declared `@closing_contract` key-value promises (lowercased keys).
     pub declared_contract: BTreeMap<String, String>,
-    /// Detected `C.1..C.9` closing room declarations inside Block 5.
+    /// Detected `C.1..C.N` closing room declarations inside Block 5 (`C.<N>`).
     pub rooms_found: Vec<String>,
+    /// Numeric `C.1..C.N` chamber indices in declaration order (`1..=N`).
+    pub room_numbers: Vec<usize>,
+    /// Chamber indices listed inside the `C.0` Closing Index box.
+    pub closing_index_rooms: Vec<usize>,
     /// Detected `Z=+1`, `Z=0`, `Z=-1` structural relief markers inside Block 5.
     pub z_markers_found: Vec<String>,
     /// Detected quad-state `T4` switch roles (`proceed`, `await`, `rollback`, `halt`).
     pub observed_t4_positions: BTreeSet<&'static str>,
     /// True when a `BLOCK 5:` banner line exists in the buffer.
     pub has_block5_banner: bool,
-    /// True when Block 5 opens a wide `140`-col Sovereign Closing Frame.
+    /// True when Block 5 opens a wide Sovereign Closing Frame (`140` or `143` cols).
     pub has_140_frame: bool,
+    /// Detected width of the Block 5 Closing Frame (`143`, `140`, or `0`).
+    pub detected_vault_cols: usize,
+    /// True when the file declares `@archetype ... skeleton` or `@closing_skeleton`.
+    pub has_skeleton_marker: bool,
+    /// True when unframed Block 5 contains legacy Rev 5 directives/sections/code.
+    pub has_legacy_active_code: bool,
+    /// True when Block 5 explicitly marks an optional chamber as `[OMITTED]` / `[RESERVED]`.
+    pub has_omitted_marker: bool,
     /// True when Block 5 declares `C.0` (`Closing Index` / `Closing Map`).
     pub has_closing_map: bool,
     /// True when Block 5 contains non-empty rooms or active output code.
@@ -115,18 +132,22 @@ pub struct ClosingContractProfile {
     pub observed_c_guard_close: bool,
     /// True when active C Block 5 closes `extern "C"` (`#ifdef __cplusplus` + `}`).
     pub observed_c_extern_c_close: bool,
-    /// True when forbidden heap allocator calls appear in active Block 5 C code.
+    /// True when forbidden heap allocator calls appear in active Block 5 code.
     pub observed_has_heap_alloc: bool,
-    /// Hard geometry faults observed inside a declared `140`-col Block 5 Frame.
+    /// True when active Rust Block 5 exposes `is_*_ready()` and `*_status()`.
+    pub observed_rust_readiness_probe: bool,
+    /// True when active Rust Block 5 declares a `pub const *_MODULE_ID` / `*_ID`.
+    pub observed_rust_module_id: bool,
+    /// Hard geometry faults observed inside a declared Closing Frame.
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between `@closing_contract` and live Block 5 code.
     pub contradictions: Vec<String>,
 }
 
-/// Complete three-tier Block 5 assessment outcome for a single audited file.
+/// Complete quad-state Block 5 assessment outcome for a single audited file.
 #[derive(Debug, Clone)]
 pub struct ClosingAssessment {
-    /// Final three-tier classification (`Standard`, `AlignedOutdated`, `Misaligned`).
+    /// Final quad-state classification (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
     pub tier: ClosingTier,
     /// Extracted Block 5 output rooms, `T4` positions, and contract honesty profile.
     pub profile: ClosingContractProfile,
@@ -143,8 +164,8 @@ pub struct ClosingAssessment {
 // Sub-Assembly 3.1: Format-Aware Block 5 Frame & Output Port Extractor
 // -----------------------------------------------------------------------------
 
-/// Extracts Block 5 Closing rooms, `140`-col frame geometry, `T4` switch
-/// positions, profiles, and [`ClosingContractProfile`] honesty signals.
+/// Extracts Block 5 Closing rooms (`C.0 -> C.1..C.N`), `143`-col frame geometry,
+/// `T4` switch positions, profiles, and [`ClosingContractProfile`] honesty signals.
 pub fn extract_closing_profile_with_rules(
     text: &str,
     kind: MetadataFileKind,
@@ -155,7 +176,7 @@ pub fn extract_closing_profile_with_rules(
 
     let Some(b5_idx) = lines
         .iter()
-        .position(|line| is_block_banner_line(line, "BLOCK 5:"))
+        .rposition(|line| is_block_banner_line(line, "BLOCK 5:"))
     else {
         return prof;
     };
@@ -174,6 +195,7 @@ pub fn extract_closing_profile_with_rules(
     {
         prof.has_140_frame = true;
         let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
+        prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
         prof.frame_geometry_errors = inspect_framed_image_span(
             span,
             start_ln,
@@ -181,6 +203,14 @@ pub fn extract_closing_profile_with_rules(
             matches!(kind, MetadataFileKind::Frame | MetadataFileKind::Tablet),
             rules,
         );
+    }
+
+    if lines[..b5_idx].iter().any(|l| {
+        let lower = l.to_ascii_lowercase();
+        (lower.contains("@archetype") && lower.contains("skeleton"))
+            || lower.contains("@closing_skeleton")
+    }) {
+        prof.has_skeleton_marker = true;
     }
 
     let block_slice = &lines[b5_idx..];
@@ -196,8 +226,17 @@ struct CBlock5State {
     saw_close_brace: bool,
 }
 
-/// Scans Block 5 lines for `C.0..C.9` rooms, `Z`-markers, flow/audience cues,
-/// all 4 `T4` switch positions, profiles, `baton_consumers`, and leak guards.
+#[derive(Default)]
+struct RustBlock5State {
+    block_depth: usize,
+    saw_ready_fn: bool,
+    saw_status_fn: bool,
+    saw_rust_leak: bool,
+}
+
+/// Scans Block 5 lines for countable `C.0 -> C.1..C.N` rooms, `Z`-markers,
+/// flow/audience cues, all 4 `T4` switch positions, profiles, `baton_consumers`,
+/// logical EOF guard closure, and Block 1..4 leak guards.
 fn scan_block5_slice(
     block_slice: &[&str],
     b5_line: usize,
@@ -211,7 +250,9 @@ fn scan_block5_slice(
     let mut has_arrow = false;
     let mut flow_seen: BTreeSet<String> = BTreeSet::new();
     let mut last_room: usize = 0;
+    let mut in_c0_box = false;
     let mut c_state = CBlock5State::default();
+    let mut rust_state = RustBlock5State::default();
 
     let mut in_baton_array = false;
     let mut baton_buf = String::new();
@@ -220,6 +261,7 @@ fn scan_block5_slice(
         let line_no = b5_line + rel_idx;
         if kind == MetadataFileKind::Adoc && raw_line.trim() == "////" {
             last_room = 0;
+            in_c0_box = false;
         }
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
         parse_closing_contract_directives(raw_line, &clean, &mut prof.declared_contract);
@@ -236,8 +278,21 @@ fn scan_block5_slice(
         {
             prof.has_web_echo = true;
         }
+        let clean_low = clean.to_ascii_lowercase();
+        if clean.contains("[OMITTED]")
+            || clean.contains("[RESERVED]")
+            || clean_low.contains("omit=")
+        {
+            prof.has_omitted_marker = true;
+        }
 
-        detect_closing_room_and_markers(&clean, line_no, &mut last_room, prof);
+        detect_closing_room_and_markers(
+            &clean,
+            line_no,
+            &mut last_room,
+            &mut in_c0_box,
+            prof,
+        );
 
         let upper = clean.to_ascii_uppercase();
         if upper.contains("WHY") {
@@ -260,6 +315,8 @@ fn scan_block5_slice(
         collect_t4_position_tokens(&upper, &mut prof.observed_t4_positions);
         if kind == MetadataFileKind::C {
             inspect_c_block5_line(raw_line, rules, &mut c_state, prof);
+        } else if kind == MetadataFileKind::Rust {
+            inspect_rust_block5_line(raw_line, &mut rust_state, prof);
         }
 
         let Some(active) = extract_active_closing_line(raw_line, kind) else {
@@ -269,6 +326,9 @@ fn scan_block5_slice(
             continue;
         }
         prof.has_content = true;
+        if !prof.has_140_frame {
+            prof.has_legacy_active_code = true;
+        }
 
         let active_low = active.to_ascii_lowercase();
         if has_closing_block_leak(&active_low, kind) {
@@ -284,16 +344,27 @@ fn scan_block5_slice(
     }
 
     prof.has_dual_audience = has_why && has_everyday && has_systems;
-    prof.has_flow_gate =
-        has_arrow && rules.closing_flow_markers.iter().all(|m| flow_seen.contains(m));
+    prof.has_flow_gate = has_arrow
+        && rules
+            .closing_flow_markers
+            .iter()
+            .all(|m| flow_seen.contains(m));
     prof.observed_c_extern_c_close = c_state.saw_cpp_guard && c_state.saw_close_brace;
+    prof.observed_rust_readiness_probe = rust_state.saw_ready_fn && rust_state.saw_status_fn;
+    if kind == MetadataFileKind::Rust
+        && rust_state.saw_rust_leak
+        && (prof.has_140_frame
+            || prof.declared_contract.get("no_leak").map(String::as_str) == Some("true"))
+    {
+        prof.has_block_leakage = true;
+    }
     if !prof.rooms_found.is_empty() {
         prof.has_content = true;
     }
 }
 
-/// Inspects a C/C++ Block 5 line for leaked upstream items/allocs and captures
-/// seal macros, header guard closure (`#endif`), and `extern "C"` closures.
+/// Inspects a C/C++ Block 5 line for leaked upstream items/DAR checks/allocs
+/// and captures seal macros, header guard closure (`#endif`), and `extern "C"`.
 fn inspect_c_block5_line(
     raw_line: &str,
     rules: &RuleSet,
@@ -323,6 +394,10 @@ fn inspect_c_block5_line(
         prof.has_block_leakage = true;
     }
     if has_c_call_token(active, "OMNI_STATIC_ASSERT")
+        || has_c_call_token(active, "OMNI_TRIPWIRE")
+        || has_c_call_token(active, "OMNI_TRIPWIRE_GATE")
+        || has_c_call_token(active, "OMNI_THROW_IF")
+        || has_c_call_token(active, "OMNI_CATCH_OR")
         || has_c_call_token(active, "static_assert")
         || has_c_call_token(active, "_Static_assert")
     {
@@ -339,6 +414,40 @@ fn inspect_c_block5_line(
     }
     if active == "}" || active.starts_with('}') {
         st.saw_close_brace = true;
+    }
+}
+
+/// Inspects a Rust Block 5 line for leaked unit tests/asserts/heap allocs and
+/// captures readiness probes (`is_*_ready`, `*_status`) and `pub const *_ID`.
+fn inspect_rust_block5_line(
+    raw_line: &str,
+    st: &mut RustBlock5State,
+    prof: &mut ClosingContractProfile,
+) {
+    let code = strip_rust_comments_on_line(raw_line, &mut st.block_depth);
+    let active = code.trim();
+    if active.is_empty() {
+        return;
+    }
+    prof.has_content = true;
+    if active.contains("#[test]")
+        || active.contains("#[cfg(test)]")
+        || active.contains("const _: () = assert!(")
+    {
+        st.saw_rust_leak = true;
+    }
+    if has_rust_heap_alloc(active) {
+        prof.observed_has_heap_alloc = true;
+    }
+    if active.contains("fn is_") && active.contains("_ready(") {
+        st.saw_ready_fn = true;
+    }
+    if active.contains("fn ") && active.contains("_status(") {
+        st.saw_status_fn = true;
+    }
+    if active.contains("pub const ") && (active.contains("_MODULE_ID:") || active.contains("_ID:"))
+    {
+        prof.observed_rust_module_id = true;
     }
 }
 
@@ -399,7 +508,11 @@ fn parse_closing_contract_directives(
     let Some(rest) = payload else {
         return;
     };
-    let clean_tail = rest.trim().trim_end_matches(':').trim_end_matches('|').trim();
+    let clean_tail = rest
+        .trim()
+        .trim_end_matches(':')
+        .trim_end_matches('|')
+        .trim();
     for pair in clean_tail.split('|') {
         if let Some((k, v)) = pair.split_once('=') {
             let key = k.trim().to_ascii_lowercase();
@@ -411,39 +524,99 @@ fn parse_closing_contract_directives(
     }
 }
 
-/// Detects `C.0:` Closing Index and monotonic `C.1..C.9:` room declarations.
+fn extract_c_numbers(s: &str, accept_brackets: bool, accept_space: bool) -> Vec<usize> {
+    let mut out = Vec::new();
+    let bytes = s.as_bytes();
+    let mut i = 0usize;
+    while i + 2 < bytes.len() {
+        if bytes[i] == b'C' && bytes[i + 1] == b'.' {
+            let prev_ok = i == 0
+                || (!bytes[i - 1].is_ascii_alphanumeric()
+                    && bytes[i - 1] != b'.'
+                    && bytes[i - 1] != b'/'
+                    && bytes[i - 1] != b'_');
+            let mut j = i + 2;
+            while j < bytes.len() && bytes[j].is_ascii_digit() {
+                j += 1;
+            }
+            if prev_ok && j > i + 2 {
+                let is_range = j + 1 < bytes.len() && bytes[j] == b'.' && bytes[j + 1] == b'.';
+                let next_ok = !is_range
+                    && j < bytes.len()
+                    && (bytes[j] == b':'
+                        || bytes[j] == b')'
+                        || (bytes[j] == b'`' && j + 1 < bytes.len() && bytes[j + 1] == b')')
+                        || (accept_brackets && bytes[j] == b']')
+                        || (accept_space && bytes[j] == b' '));
+                if next_ok
+                    && let Ok(n) = s[i + 2..j].parse::<usize>()
+                    && n >= 1
+                    && !out.contains(&n)
+                {
+                    out.push(n);
+                }
+            }
+            i = j;
+        } else {
+            i += 1;
+        }
+    }
+    out
+}
+
+fn is_c0_header_line(clean: &str) -> bool {
+    !clean.contains("BLOCK 5:")
+        && !clean.contains("Level 2 ")
+        && (clean.contains("C.0:") || clean.contains("[C.0]") || clean.contains("(C.0)"))
+}
+
+fn is_closing_box_boundary(clean: &str) -> bool {
+    clean.starts_with("+===")
+        || ((clean.starts_with("+---") || clean.starts_with("+-")) && !clean.contains('['))
+}
+
+/// Detects `C.0:` Closing Index and open-ended monotonic `C.1..C.N:` room declarations.
 fn detect_closing_room_and_markers(
     clean: &str,
     line_no: usize,
     last_room: &mut usize,
+    in_c0_box: &mut bool,
     prof: &mut ClosingContractProfile,
 ) {
-    if !clean.contains("BLOCK 5:") {
-        for n in 0..=9usize {
-            let colon = format!("C.{n}:");
-            let paren = format!("(C.{n})");
-            let code = format!("(`C.{n}`)");
-            if clean.contains(&colon) || clean.contains(&paren) || clean.contains(&code) {
-                if n == 0 {
-                    prof.has_closing_map = true;
-                } else {
-                    let tag = format!("C.{n}");
-                    if !prof.rooms_found.iter().any(|r| r == &tag) {
-                        prof.rooms_found.push(tag.clone());
-                    }
-                    if prof.has_140_frame && n < *last_room {
-                        prof.frame_geometry_errors.push((
-                            line_no,
-                            format!(
-                                "Out-of-order Block 5 chambers: C.{} declared before {tag}",
-                                *last_room
-                            ),
-                        ));
-                    } else {
-                        *last_room = n;
-                    }
+    if is_c0_header_line(clean) {
+        prof.has_closing_map = true;
+        *in_c0_box = true;
+        return;
+    }
+    if *in_c0_box {
+        if is_closing_box_boundary(clean) {
+            *in_c0_box = false;
+        } else {
+            for n in extract_c_numbers(clean, true, true) {
+                if !prof.closing_index_rooms.contains(&n) {
+                    prof.closing_index_rooms.push(n);
                 }
-                break;
+            }
+            return;
+        }
+    }
+    if !clean.contains("BLOCK 5:") && !clean.contains("Level 2 ") {
+        for n in extract_c_numbers(clean, false, false) {
+            let tag = format!("C.{n}");
+            if !prof.rooms_found.iter().any(|r| r == &tag) {
+                prof.rooms_found.push(tag.clone());
+                prof.room_numbers.push(n);
+            }
+            if prof.has_140_frame && n < *last_room {
+                prof.frame_geometry_errors.push((
+                    line_no,
+                    format!(
+                        "Out-of-order Block 5 chambers: C.{} declared before {tag}",
+                        *last_room
+                    ),
+                ));
+            } else {
+                *last_room = n;
             }
         }
     }
@@ -458,11 +631,14 @@ fn extract_active_closing_line(raw_line: &str, kind: MetadataFileKind) -> Option
         return None;
     }
     if kind == MetadataFileKind::Tablet {
-        if raw_line.len() >= 140
+        if is_supported_vault_width(raw_line.len(), crate::core::SOVEREIGN_VAULT_COLS)
             && raw_line.starts_with("|| | ")
-            && raw_line.get(119..121) == Some("||")
         {
-            return Some(raw_line[4..117].trim());
+            let p = vault_pillar_idx_for_width(raw_line.len());
+            let r = vault_room_right_idx_for_width(raw_line.len());
+            if raw_line.get(p..p + 2) == Some("||") {
+                return Some(raw_line[4..r].trim());
+            }
         }
         return None;
     }
@@ -640,10 +816,7 @@ fn count_bracket_items(buf: &str) -> usize {
 // -----------------------------------------------------------------------------
 
 /// Verifies every declared `@closing_contract` promise against live Block 5 state.
-fn verify_closing_contract_consistency(
-    kind: MetadataFileKind,
-    prof: &mut ClosingContractProfile,
-) {
+fn verify_closing_contract_consistency(kind: MetadataFileKind, prof: &mut ClosingContractProfile) {
     if prof.declared_contract.is_empty() {
         return;
     }
@@ -676,13 +849,15 @@ fn verify_closing_contract_consistency(
                 }
             }
             "baton_consumers" => match v.parse::<usize>() {
-                Ok(expected) if matches!(
-                    kind,
-                    MetadataFileKind::Toml
-                        | MetadataFileKind::Slate
-                        | MetadataFileKind::Frame
-                        | MetadataFileKind::Tablet
-                ) => {
+                Ok(expected)
+                    if matches!(
+                        kind,
+                        MetadataFileKind::Toml
+                            | MetadataFileKind::Slate
+                            | MetadataFileKind::Frame
+                            | MetadataFileKind::Tablet
+                    ) =>
+                {
                     match prof.observed_baton_consumers {
                         Some(actual) if actual != expected => {
                             prof.contradictions.push(format!(
@@ -702,13 +877,15 @@ fn verify_closing_contract_consistency(
                     "@closing_contract key 'baton_consumers={v}' is not an unsigned integer"
                 )),
             },
-            "t4_state" if matches!(
-                kind,
-                MetadataFileKind::Toml
-                    | MetadataFileKind::Slate
-                    | MetadataFileKind::Frame
-                    | MetadataFileKind::Tablet
-            ) => {
+            "t4_state"
+                if matches!(
+                    kind,
+                    MetadataFileKind::Toml
+                        | MetadataFileKind::Slate
+                        | MetadataFileKind::Frame
+                        | MetadataFileKind::Tablet
+                ) =>
+            {
                 if prof.observed_t4_state.as_deref() != Some(v.as_str()) {
                     prof.contradictions.push(format!(
                         "@closing_contract claims t4_state={v}, observed {:?}",
@@ -757,6 +934,25 @@ fn verify_closing_contract_consistency(
                 prof.contradictions.push(
                     "@closing_contract claims zero_heap=true while heap allocator appeared"
                         .to_string(),
+                );
+            }
+            "readiness_probe"
+                if v == "true"
+                    && kind == MetadataFileKind::Rust
+                    && !prof.observed_rust_readiness_probe =>
+            {
+                prof.contradictions.push(
+                    "@closing_contract claims readiness_probe=true without is_*_ready/*_status"
+                        .to_string(),
+                );
+            }
+            "module_id"
+                if v == "true"
+                    && kind == MetadataFileKind::Rust
+                    && !prof.observed_rust_module_id =>
+            {
+                prof.contradictions.push(
+                    "@closing_contract claims module_id=true without pub const *_ID".to_string(),
                 );
             }
             _ => {}
@@ -809,8 +1005,21 @@ pub fn audit_closing_with_rules(
 
     if kind.supports_vault_140() && rules.closing_require_frame_140 && !profile.has_140_frame {
         gaps.push(format!(
-            "frame-{} (missing 140-col Block 5 Closing Frame)",
-            rules.vault_cols
+            "frame-{} (missing {}-col Block 5 Closing Frame)",
+            rules.vault_cols, rules.vault_cols
+        ));
+    } else if kind.supports_vault_140()
+        && rules.closing_require_frame_140
+        && profile.has_140_frame
+        && profile.detected_vault_cols != 0
+        && profile.detected_vault_cols != rules.vault_cols
+    {
+        gaps.push(format!(
+            "frame-{} (transitional {}-col hull; upgrade to Option A {}+1 LF = {} B)",
+            rules.vault_cols,
+            profile.detected_vault_cols,
+            rules.vault_cols,
+            rules.vault_cols + 1
         ));
     }
 
@@ -836,12 +1045,20 @@ pub fn audit_closing_with_rules(
         gaps.push("closing-contract (missing @closing_contract declaration)".to_string());
     }
 
+    let is_transitional_140 = profile.has_140_frame
+        && profile.detected_vault_cols != 0
+        && profile.detected_vault_cols != rules.vault_cols;
+    let is_legacy_rev5 = !profile.has_skeleton_marker
+        && (profile.has_legacy_active_code || (profile.has_140_frame && !gaps.is_empty()));
+
     let tier = if hard_failed {
         ClosingTier::Misaligned
     } else if gaps.is_empty() {
         ClosingTier::Standard
-    } else {
+    } else if !rules.closing_allow_minimal_skeleton || is_transitional_140 || is_legacy_rev5 {
         ClosingTier::AlignedOutdated
+    } else {
+        ClosingTier::Minimal
     };
     report.record_closing_tier(tier);
 
@@ -857,13 +1074,27 @@ pub fn audit_closing_with_rules(
 // ( Pure In-Memory Self-Audit Probe & Four-Section Ontological Unit Tests )
 // =============================================================================
 
-/// Executes O(1) in-memory verification of Block 5 3-tier classification and
-/// `@closing_contract` contradiction catching.
+/// Executes O(1) in-memory verification of Block 5 Quad-State T4 classification
+/// (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`) and `@closing_contract`
+/// contradiction catching.
 ///
 /// # Errors
 /// Returns a static diagnostic string if classification or honesty gates drift.
 pub fn closing_self_audit() -> Result<(), &'static str> {
     let rules = RuleSet::builtin_rev5();
+    let skeleton = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+    let mut r_skel = CheckReport::default();
+    let a_skel = audit_closing_with_rules(
+        Path::new("skel.toml"),
+        skeleton,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r_skel,
+    );
+    if a_skel.tier != ClosingTier::Minimal || r_skel.error_count() != 0 {
+        return Err("closing self-audit failed: clean skeleton did not yield 0:MINIMAL");
+    }
+
     let legacy = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n[closing.seal]\n";
     let mut r_leg = CheckReport::default();
     let a_leg = audit_closing_with_rules(
@@ -874,7 +1105,7 @@ pub fn closing_self_audit() -> Result<(), &'static str> {
         &mut r_leg,
     );
     if a_leg.tier != ClosingTier::AlignedOutdated || r_leg.error_count() != 0 {
-        return Err("closing self-audit failed: clean legacy did not yield PASSED_OUTDATED");
+        return Err("closing self-audit failed: clean legacy did not yield -1:OUTDATED");
     }
 
     let dishonest = concat!(
@@ -905,13 +1136,13 @@ mod tests {
 
     fn sample_standard_closing_toml() -> String {
         fn row_hull(left: &str, right: &str) -> String {
-            format!("# || {left:<114}|| {right:<16}||")
+            format!("# || {left:<117}|| {right:<16}||")
         }
         fn row_code(code: &str, right: &str) -> String {
-            format!("{code:<115}# | || {right:<16}||")
+            format!("{code:<118}# | || {right:<16}||")
         }
-        let cap = format!("# +{}+{}+", "=".repeat(116), "=".repeat(19));
-        let box_bot = format!("+{}+", "-".repeat(111));
+        let cap = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
+        let box_bot = format!("+{}+", "-".repeat(114));
         [
             "# BLOCK 1: METADATA BLOCK".to_string(),
             "# BLOCK 2: OPENING BLOCK".to_string(),
@@ -925,34 +1156,34 @@ mod tests {
             row_hull(
                 &format!(
                     "+---[ C.0: CLOSING INDEX & AUDIT --> CLOSING GATE ] {}+",
-                    "-".repeat(58)
+                    "-".repeat(61)
                 ),
                 "Z=0 | [C.0]",
             ),
             row_hull(
                 &format!(
-                    "| {:<110}|",
+                    "| {:<113}|",
                     "WHY Everyday: Fires output port. WHY Systems: 4 T4 positions & consumers."
                 ),
                 "Z=-1 | WHY",
             ),
             row_hull(
                 &format!(
-                    "| {:<110}|",
+                    "| {:<113}|",
                     "[C.1] Output Profiles | [C.2] 4 T4 Positions | [C.3] Handoff & WEB Echo"
                 ),
                 "Z=-1 | MAP",
             ),
             row_hull(
                 &format!(
-                    "| {:<110}|",
+                    "| {:<113}|",
                     "@closing_contract archetype=cargo | profiles=dev+release | baton_consumers=2"
                 ),
                 "Z=-1 | CONTRACT",
             ),
             row_hull(
                 &format!(
-                    "| {:<110}|",
+                    "| {:<113}|",
                     concat!(
                         "@closing_contract+ t4_state=0:AWAIT | t4_positions=4 | ",
                         "web_echo=true | no_leak=true"
@@ -962,32 +1193,47 @@ mod tests {
             ),
             row_hull(&box_bot, "Z=0 | [/C.0]"),
             row_hull(
-                &format!("+---[ C.1: COMPILER OUTPUT PROFILES ] {}+", "-".repeat(72)),
+                &format!("+---[ C.1: COMPILER OUTPUT PROFILES ] {}+", "-".repeat(75)),
                 "Z=0 | C.1: PORT",
             ),
             row_code("[profile.dev]", "Z=+1 | DEV"),
             row_code("[profile.release]", "Z=+1 | RELEASE"),
             row_hull(&box_bot, "Z=0 | [/C.1]"),
             row_hull(
-                &format!("+---[ C.2: QUAD-STATE T4 POSITIONS ] {}+", "-".repeat(73)),
+                &format!("+---[ C.2: QUAD-STATE T4 POSITIONS ] {}+", "-".repeat(76)),
                 "Z=0 | C.2: T4",
             ),
             row_code("[closing.positions]", "Z=0 | SWITCH"),
-            row_code("proceed_pos1 = \"+1:PROCEED -> all gates clear\"", "Z=+1 | +1 OK"),
-            row_code("await_0 = \"0:AWAIT -> standby equilibrium\"", "Z=0 |  0 AWAIT"),
-            row_code("rollback_neg1 = \"-1:ROLLBACK -> brake before halt\"", "Z=-1 | -1 BRAKE"),
-            row_code("halt_null = \"NULL:HALT -> lock for inspection\"", "Z=-1 | NULL HALT"),
+            row_code(
+                "proceed_pos1 = \"+1:PROCEED -> all gates clear\"",
+                "Z=+1 | +1 OK",
+            ),
+            row_code(
+                "await_0 = \"0:AWAIT -> standby equilibrium\"",
+                "Z=0 |  0 AWAIT",
+            ),
+            row_code(
+                "rollback_neg1 = \"-1:ROLLBACK -> brake before halt\"",
+                "Z=-1 | -1 BRAKE",
+            ),
+            row_code(
+                "halt_null = \"NULL:HALT -> lock for inspection\"",
+                "Z=-1 | NULL HALT",
+            ),
             row_hull(&box_bot, "Z=0 | [/C.2]"),
             row_hull(
-                &format!("+---[ C.3: HANDOFF & WEB ECHO ] {}+", "-".repeat(78)),
+                &format!("+---[ C.3: HANDOFF & WEB ECHO ] {}+", "-".repeat(81)),
                 "Z=0 | C.3: SEAL",
             ),
             row_code("[closing.handoff]", "Z=0 | HANDOFF"),
             row_code("t4_state = \"0:AWAIT\"", "Z=0 | STATE"),
-            row_code("baton_consumers = [\"track_1\", \"track_4\"]", "Z=0 | BATON"),
+            row_code(
+                "baton_consumers = [\"track_1\", \"track_4\"]",
+                "Z=0 | BATON",
+            ),
             row_hull(
                 &format!(
-                    "| {:<110}|",
+                    "| {:<113}|",
                     "@scripture_web_echo 1 Thessalonians 5:21 :: \"Test all things...\""
                 ),
                 "Z=-1 | WEB ECHO",
@@ -1000,13 +1246,13 @@ mod tests {
 
     fn sample_standard_c_closing_header() -> String {
         fn row_hull(left: &str, right: &str) -> String {
-            format!("// || {left:<113}|| {right:<16}||")
+            format!("// || {left:<116}|| {right:<16}||")
         }
         fn row_code(code: &str, right: &str) -> String {
-            format!("{code:<114}// | || {right:<16}||")
+            format!("{code:<117}// | || {right:<16}||")
         }
-        let cap = format!("// +{}+{}+", "=".repeat(115), "=".repeat(19));
-        let box_bot = format!("+{}+", "-".repeat(110));
+        let cap = format!("// +{}+{}+", "=".repeat(118), "=".repeat(19));
+        let box_bot = format!("+{}+", "-".repeat(113));
         [
             "// BLOCK 1: METADATA BLOCK".to_string(),
             "// BLOCK 2: OPENING BLOCK".to_string(),
@@ -1020,13 +1266,13 @@ mod tests {
             row_hull(
                 &format!(
                     "+---[ C.0: CLOSING INDEX & AUDIT --> CLOSING PORT ] {}+",
-                    "-".repeat(57)
+                    "-".repeat(60)
                 ),
                 "Z=0 | [C.0]",
             ),
             row_hull(
                 &format!(
-                    "| {:<109}|",
+                    "| {:<112}|",
                     concat!(
                         "WHY Everyday: Closes header bus cleanly. ",
                         "WHY Systems: 4 T4 switches & extern C close."
@@ -1036,14 +1282,14 @@ mod tests {
             ),
             row_hull(
                 &format!(
-                    "| {:<109}|",
+                    "| {:<112}|",
                     "[C.1] Seal | [C.2] T4 Switch | [C.3] Extern C | [C.4] WEB Echo"
                 ),
                 "Z=-1 | MAP",
             ),
             row_hull(
                 &format!(
-                    "| {:<109}|",
+                    "| {:<112}|",
                     concat!(
                         "@closing_contract archetype=c_header|seal_macro=true|",
                         "guard_close=true|extern_c_close=true"
@@ -1053,14 +1299,14 @@ mod tests {
             ),
             row_hull(
                 &format!(
-                    "| {:<109}|",
+                    "| {:<112}|",
                     "@closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true"
                 ),
                 "Z=-1 | CONTRACT+",
             ),
             row_hull(&box_bot, "Z=0 | [/C.0]"),
             row_hull(
-                &format!("+---[ C.1: SEAL MACRO ] {}+", "-".repeat(86)),
+                &format!("+---[ C.1: SEAL MACRO ] {}+", "-".repeat(89)),
                 "Z=0 | C.1: SEAL",
             ),
             row_code(
@@ -1069,19 +1315,19 @@ mod tests {
             ),
             row_hull(&box_bot, "Z=0 | [/C.1]"),
             row_hull(
-                &format!("+---[ C.2: T4 SWITCH ] {}+", "-".repeat(87)),
+                &format!("+---[ C.2: T4 SWITCH ] {}+", "-".repeat(90)),
                 "Z=0 | C.2: T4",
             ),
             row_hull(
                 &format!(
-                    "| {:<109}|",
+                    "| {:<112}|",
                     "+1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT"
                 ),
                 "Z=-1 | SWITCH",
             ),
             row_hull(&box_bot, "Z=0 | [/C.2]"),
             row_hull(
-                &format!("+---[ C.3: EXTERN C CLOSURE ] {}+", "-".repeat(80)),
+                &format!("+---[ C.3: EXTERN C CLOSURE ] {}+", "-".repeat(83)),
                 "Z=0 | C.3: CPP",
             ),
             row_code("#ifdef __cplusplus", "Z=0 | CPP"),
@@ -1089,12 +1335,12 @@ mod tests {
             row_code("#endif", "Z=0 | ENDIF"),
             row_hull(&box_bot, "Z=0 | [/C.3]"),
             row_hull(
-                &format!("+---[ C.4: SCRIPTURE ECHO ] {}+", "-".repeat(82)),
+                &format!("+---[ C.4: SCRIPTURE ECHO ] {}+", "-".repeat(85)),
                 "Z=0 | C.4: ECHO",
             ),
             row_hull(
                 &format!(
-                    "| {:<109}|",
+                    "| {:<112}|",
                     "@scripture_web_echo Leviticus 19:35 -- \"Just weights...\""
                 ),
                 "Z=-1 | WEB",
@@ -1155,6 +1401,58 @@ mod tests {
         assert!(ac.profile.observed_c_seal_macro);
         assert!(ac.profile.observed_c_guard_close);
         assert!(ac.profile.observed_c_extern_c_close);
+        assert_eq!(ac.profile.room_numbers, vec![1, 2, 3, 4]);
+
+        let c_eof_guard = format!(
+            "{}\n#endif /* OMNI_TEST_EOF_H */\n",
+            sample_standard_c_closing_header()
+                .replacen("#endif /* OMNI_TEST_H */", "/* guard closed below */", 1)
+        );
+        let mut rc_eof = CheckReport::default();
+        let ac_eof = audit_closing_with_rules(
+            Path::new("eof.h"),
+            &c_eof_guard,
+            MetadataFileKind::C,
+            &rules,
+            &mut rc_eof,
+        );
+        assert_eq!(
+            ac_eof.tier,
+            ClosingTier::Standard,
+            "eof gaps: {:?}, issues: {:?}",
+            ac_eof.gaps,
+            rc_eof.issues
+        );
+        assert!(ac_eof.profile.observed_c_guard_close);
+
+        let open_c10 = sample_standard_closing_toml().replacen(
+            &format!("# +{}+{}+", "=".repeat(119), "=".repeat(19)),
+            &format!(
+                "# || {:<117}|| {:<16}||\n# || {:<117}|| {:<16}||\n# +{}+{}+",
+                format!("+---[ C.10: EXTENDED SEAL ] {}+", "-".repeat(86)),
+                "Z=0 | C.10",
+                format!("+{}+", "-".repeat(114)),
+                "Z=0 | [/C.10]",
+                "=".repeat(119),
+                "=".repeat(19)
+            ),
+            2,
+        );
+        let open_c10 = open_c10.replacen(
+            "/* eof */",
+            "",
+            1,
+        );
+        let mut r_c10 = CheckReport::default();
+        let a_c10 = audit_closing_with_rules(
+            Path::new("c10.toml"),
+            &open_c10,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_c10,
+        );
+        assert_eq!(a_c10.tier, ClosingTier::Standard);
+        assert_eq!(a_c10.profile.room_numbers, vec![1, 2, 3, 10]);
     }
 
     // -------------------------------------------------------------------------
@@ -1165,11 +1463,8 @@ mod tests {
     fn test_closing_sec2_never_fail_rejects_lies_leaks_and_frame_faults() {
         let rules = RuleSet::builtin_rev5();
 
-        let bad_baton = sample_standard_closing_toml().replacen(
-            "baton_consumers=2",
-            "baton_consumers=5",
-            1,
-        );
+        let bad_baton =
+            sample_standard_closing_toml().replacen("baton_consumers=2", "baton_consumers=5", 1);
         let mut r1 = CheckReport::default();
         let a1 = audit_closing_with_rules(
             Path::new("baton.toml"),
@@ -1197,11 +1492,8 @@ mod tests {
         assert_eq!(a2.tier, ClosingTier::Misaligned);
         assert_eq!(r2.verdict(), T4Verdict::Rollback);
 
-        let no_release = sample_standard_closing_toml().replacen(
-            "[profile.release]",
-            "[profile.chk]",
-            1,
-        );
+        let no_release =
+            sample_standard_closing_toml().replacen("[profile.release]", "[profile.chk]", 1);
         let mut r3 = CheckReport::default();
         let a3 = audit_closing_with_rules(
             Path::new("norel.toml"),
@@ -1239,11 +1531,7 @@ mod tests {
         );
         assert_eq!(a5.tier, ClosingTier::Misaligned);
 
-        let c_no_brace = sample_standard_c_closing_header().replacen(
-            "}",
-            "// }",
-            1,
-        );
+        let c_no_brace = sample_standard_c_closing_header().replacen("}", "// }", 1);
         let mut rc1 = CheckReport::default();
         let ac1 = audit_closing_with_rules(
             Path::new("no_brace.h"),
@@ -1270,17 +1558,86 @@ mod tests {
         );
         assert_eq!(ac2.tier, ClosingTier::Misaligned);
         assert!(ac2.profile.has_block_leakage);
+
+        let c_leak_tripwire = sample_standard_c_closing_header().replacen(
+            "#endif /* OMNI_TEST_H */",
+            "OMNI_TRIPWIRE(1, \"leaked\");",
+            1,
+        );
+        let mut rc3 = CheckReport::default();
+        let ac3 = audit_closing_with_rules(
+            Path::new("trip_b5.h"),
+            &c_leak_tripwire,
+            MetadataFileKind::C,
+            &rules,
+            &mut rc3,
+        );
+        assert_eq!(ac3.tier, ClosingTier::Misaligned);
+        assert!(ac3.profile.has_block_leakage);
+
+        let ooo_c10 = sample_standard_closing_toml().replacen(
+            "C.2: QUAD-STATE T4 POSITIONS",
+            "C.10: OUT OF ORDER",
+            1,
+        );
+        let ooo_c10 = ooo_c10.replacen(
+            "C.3: HANDOFF & WEB ECHO",
+            "C.4: LATE ROOM",
+            1,
+        );
+        let mut r_ooo = CheckReport::default();
+        let a_ooo = audit_closing_with_rules(
+            Path::new("ooo.toml"),
+            &ooo_c10,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_ooo,
+        );
+        assert_eq!(a_ooo.tier, ClosingTier::Misaligned);
+        assert!(!a_ooo.profile.frame_geometry_errors.is_empty());
+
+        let rs_bad = concat!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n",
+            "// @",
+            "closing_contract readiness_probe=true|module_id=true|zero_heap=true|no_leak=true\n",
+            "#[test]\nfn leak_test() {}\npub fn is_x_ready() -> bool { true }\n",
+        );
+        let mut r_rs = CheckReport::default();
+        let a_rs = audit_closing_with_rules(
+            Path::new("bad.rs"),
+            rs_bad,
+            MetadataFileKind::Rust,
+            &rules,
+            &mut r_rs,
+        );
+        assert_eq!(a_rs.tier, ClosingTier::Misaligned);
+        assert!(a_rs.profile.has_block_leakage);
+        assert!(a_rs.profile.contradictions.len() >= 2);
     }
 
     // -------------------------------------------------------------------------
-    // Section 3: Invariants (Legacy Rev 5 Files Pass Cleanly as 0:PASSED_OUTDATED)
+    // Section 3: Invariants (Quad-State 0:MINIMAL Skeleton & -1:OUTDATED Legacy)
     // -------------------------------------------------------------------------
 
     #[test]
     fn test_closing_sec3_invariants_legacy_rev5_outdated_zero_errors() {
         let rules = RuleSet::builtin_rev5();
-        let legacy =
-            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n[closing.seal]\n";
+        let skeleton = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+        let mut r_skel = CheckReport::default();
+        let a_skel = audit_closing_with_rules(
+            Path::new("skel.toml"),
+            skeleton,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_skel,
+        );
+        assert_eq!(a_skel.tier, ClosingTier::Minimal);
+        assert_eq!(a_skel.tier.as_token(), "0:MINIMAL");
+        assert!(a_skel.tier.is_passing());
+        assert_eq!(r_skel.error_count(), 0);
+        assert_eq!(r_skel.closing_minimal, 1);
+
+        let legacy = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n[closing.seal]\n";
         let mut r = CheckReport::default();
         let a = audit_closing_with_rules(
             Path::new("legacy.toml"),
@@ -1290,6 +1647,8 @@ mod tests {
             &mut r,
         );
         assert_eq!(a.tier, ClosingTier::AlignedOutdated);
+        assert_eq!(a.tier.as_token(), "-1:OUTDATED");
+        assert!(a.tier.is_passing());
         assert_eq!(r.error_count(), 0);
         assert_eq!(r.closing_outdated, 1);
     }

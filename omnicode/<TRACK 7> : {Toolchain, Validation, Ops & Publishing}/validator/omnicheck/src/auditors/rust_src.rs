@@ -58,23 +58,95 @@ use crate::rules::RuleSet;
 
 // =============================================================================
 // BLOCK 3: BODY BLOCK
-// ( Rust Source Hygiene & Documentation Presence Auditor )
+// ( Rust Source Hygiene, Bedrock Zero-Heap & Docstring Presence Auditor )
 // =============================================================================
 
 // -----------------------------------------------------------------------------
-// Sub-Assembly 3.1: Rust Framing, Line Ruler & Docstring Presence Pass
+// Sub-Assembly 3.1: Rust Bedrock Path, Scope & Active-Line Extraction Helpers
+// -----------------------------------------------------------------------------
+
+/// Returns `true` when `path` enters any freestanding zero-heap layer outside
+/// declared test-exempt directories.
+fn is_bedrock_rust_path(path: &Path, zero_heap_layers: &[String], test_exempt: &[String]) -> bool {
+    let mut saw_zero_heap = false;
+    let mut saw_exempt = false;
+    for comp in path.components() {
+        let s = comp.as_os_str().to_string_lossy();
+        if zero_heap_layers.iter().any(|l| l == s.as_ref()) {
+            saw_zero_heap = true;
+        }
+        if test_exempt.iter().any(|t| t == s.as_ref()) {
+            saw_exempt = true;
+        }
+    }
+    saw_zero_heap && !saw_exempt
+}
+
+/// Extracts non-comment Rust code per 1-based line along with `#[cfg(test)]` scope.
+fn extract_rust_code_lines(text: &str) -> Vec<(usize, String, bool)> {
+    let mut out = Vec::new();
+    let mut block_depth = 0usize;
+    let mut pending_cfg_test = false;
+    let mut test_brace_depth = 0usize;
+
+    for (idx, raw_line) in text.lines().enumerate() {
+        let line_no = idx + 1;
+        let code =
+            crate::auditors::opening::strip_rust_comments_on_line(raw_line, &mut block_depth);
+        let trimmed = code.trim();
+        let line_in_test = if test_brace_depth > 0 || pending_cfg_test {
+            true
+        } else {
+            trimmed.contains("#[cfg(test)]")
+        };
+
+        if trimmed.contains("#[cfg(test)]") && test_brace_depth == 0 {
+            pending_cfg_test = true;
+        }
+
+        if pending_cfg_test || test_brace_depth > 0 {
+            let mut in_str = false;
+            let bytes = code.as_bytes();
+            let mut i = 0usize;
+            while i < bytes.len() {
+                let b = bytes[i];
+                if b == b'"' && (i == 0 || bytes[i - 1] != b'\\') {
+                    in_str = !in_str;
+                } else if !in_str {
+                    if b == b'{' {
+                        test_brace_depth += 1;
+                        pending_cfg_test = false;
+                    } else if b == b'}' && test_brace_depth > 0 {
+                        test_brace_depth -= 1;
+                    } else if b == b';' && pending_cfg_test && test_brace_depth == 0 {
+                        pending_cfg_test = false;
+                    }
+                }
+                i += 1;
+            }
+        }
+
+        out.push((line_no, code, line_in_test));
+    }
+    out
+}
+
+// -----------------------------------------------------------------------------
+// Sub-Assembly 3.2: Rust Framing, Line Ruler & Docstring Presence Pass
 // -----------------------------------------------------------------------------
 
 /// Audits Rust source files using a data-driven [`RuleSet`].
 ///
 /// ### For Everyday Builders & Non-Programmers
 /// Ensures `.rs` modules keep clean Block 1..5 section dividers, fit cleanly
-/// on configured screen columns, and carry docstrings so builders understand every seam.
+/// on configured screen columns, avoid accidental `std`/heap allocations in
+/// `bedrock/`, and carry docstrings so builders understand every seam.
 ///
 /// ### For Systems Programmers & Future API Consumers
 /// Increments `report.items_checked`, invokes [`audit_common_hygiene_with_rules`]
-/// with strict column enforcement, and emits [`Severity::Warn`] when none of
-/// `rules.rust_doc_prefixes` appear in the module.
+/// with strict column enforcement, enforces non-test zero-heap/`no_std` discipline
+/// inside `rules.zero_heap_layers`, and emits [`Severity::Warn`] when neither
+/// line (`//!`/`///`) nor block (`/*!`/`/**`) docstrings appear.
 pub fn audit_rust_content_with_rules(
     path: &Path,
     raw: &[u8],
@@ -87,10 +159,13 @@ pub fn audit_rust_content_with_rules(
     };
 
     let has_docs = text.lines().any(|l| {
+        let t = l.trim_start();
         rules
             .rust_doc_prefixes
             .iter()
-            .any(|pfx| l.starts_with(pfx.as_str()))
+            .any(|pfx| t.starts_with(pfx.as_str()))
+            || t.starts_with("/**")
+            || t.starts_with("/*!")
     });
     if !has_docs {
         report.push_warn(
@@ -98,6 +173,33 @@ pub fn audit_rust_content_with_rules(
             None,
             "Rust source contains no doc comments (`//!` or `///`)",
         );
+    }
+
+    let is_bedrock = is_bedrock_rust_path(path, &rules.zero_heap_layers, &rules.test_exempt_dirs);
+    if is_bedrock {
+        for (line_no, code, in_test) in extract_rust_code_lines(&text) {
+            if in_test {
+                continue;
+            }
+            let active = code.trim();
+            if active.is_empty() {
+                continue;
+            }
+            if crate::auditors::opening::has_rust_std_import(active) {
+                report.push_error(
+                    path,
+                    Some(line_no),
+                    "Bedrock Rust forbids hosted `std::` / `alloc::` imports outside tests",
+                );
+            }
+            if crate::auditors::opening::has_rust_heap_alloc(active) {
+                report.push_error(
+                    path,
+                    Some(line_no),
+                    "Bedrock Rust violates ALLOC_ZERO_HEAP via heap container or alloc macro",
+                );
+            }
+        }
     }
 
     crate::auditors::metadata::audit_metadata_with_rules(
@@ -195,9 +297,26 @@ pub fn rust_self_audit() -> Result<(), &'static str> {
     let no_docs = "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\nfn nodoc() {}\n\
                    // BLOCK 4:\n// BLOCK 5:\n";
     let mut warn_report = CheckReport::default();
-    audit_rust_content(Path::new("probe.nodoc.rs"), no_docs.as_bytes(), &mut warn_report);
+    audit_rust_content(
+        Path::new("probe.nodoc.rs"),
+        no_docs.as_bytes(),
+        &mut warn_report,
+    );
     if warn_report.issues.len() != 1 || warn_report.issues[0].severity != Severity::Warn {
         return Err("rust_src self-audit failed: missing-docstring warning absent");
+    }
+
+    let bad_bedrock = "// BLOCK 1:\n// BLOCK 2:\nuse std::vec::Vec;\n\
+                       // BLOCK 3:\n/** Probe. */\nfn f() { let _v = Vec::<u8>::new(); }\n\
+                       // BLOCK 4:\n// BLOCK 5:\n";
+    let mut bedrock_report = CheckReport::default();
+    audit_rust_content(
+        Path::new("bedrock/bad.rs"),
+        bad_bedrock.as_bytes(),
+        &mut bedrock_report,
+    );
+    if bedrock_report.verdict() != T4Verdict::Rollback {
+        return Err("rust_src self-audit failed: bedrock std/heap leak escaped");
     }
 
     Ok(())
@@ -267,6 +386,29 @@ mod tests {
         let mut r = CheckReport::default();
         audit_rust_content(Path::new("lib.rs"), src.as_bytes(), &mut r);
         assert!(r.issues.is_empty());
+
+        let block_doc = "// BLOCK 1:\n// BLOCK 2:\n/*! Inner docs. */\n// BLOCK 3:\n\
+                         /** Item docs. */\npub fn ok() {}\n\
+                         #[cfg(test)]\nmod tests { use std::vec::Vec; #[test] fn t() { \
+                         let _ = Vec::<u8>::new(); } }\n// BLOCK 4:\n// BLOCK 5:\n";
+        let mut r2 = CheckReport::default();
+        audit_rust_content(Path::new("bedrock/ok.rs"), block_doc.as_bytes(), &mut r2);
+        assert_eq!(r2.verdict(), T4Verdict::Proceed, "{:?}", r2.issues);
+        assert!(r2.issues.is_empty());
+
+        let leak = "// BLOCK 1:\n// BLOCK 2:\nuse std::fs;\n// BLOCK 3:\n/// doc.\n\
+                    fn f() {}\n// BLOCK 4:\n// BLOCK 5:\n";
+        let mut r3 = CheckReport::default();
+        audit_rust_content(Path::new("bedrock/leak.rs"), leak.as_bytes(), &mut r3);
+        assert_eq!(r3.verdict(), T4Verdict::Rollback);
+
+        let mut r4 = CheckReport::default();
+        audit_rust_content(
+            Path::new("tests/unit/bedrock/ok.rs"),
+            leak.as_bytes(),
+            &mut r4,
+        );
+        assert_eq!(r4.verdict(), T4Verdict::Proceed);
     }
 
     #[test]

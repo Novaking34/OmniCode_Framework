@@ -1,89 +1,172 @@
-+==================================================================================================+
-| BLOCK 1: METADATA | Track 7 Three-Tier Opening Standard & Fractal Intake  | [B1] METADATA        |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 1.1]           |
-| | ROOM 1.1: RULE SCHEMA IDENTITY & PROVENANCE                           | | SCHEMA_CONTRACT      |
-| +-----------------------------------------------------------------------+ |                      |
-| | id            : omnicode.track7.validator.rules.opening_standard      | | layer: rules         |
-| | name          : opening_standard                                      | | rank:  0 (pure)      |
-| | version       : 0.1.3-dev  (13% of Cycle 0 toward 1.0.0 | Rev 5)      | | passivity: wx_safe   |
-| | toml_pair     : opening_standard.toml                                 | | pair: 1:1 exact      |
-| | seams_out     : validator/omnicheck/src/auditors/opening.rs           | | date: 2026-11-22     |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 1.2]           |
-| | ROOM 1.2: OPENING STANDARD VALIDATION INVARIANTS                      | | INVARIANTS [!]       |
-| +-----------------------------------------------------------------------+ |                      |
-| | 1. Separates broken intake/lies (-1) from outdated debt (0) cleanly.  | | floor: 7-bit ASCII   |
-| | 2. Mirrors opening_standard.toml 1:1 with RuleSet::builtin_rev5().    | | parity: +1:PROCEED   |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 2: OPENING | Conformance Tiers & Pass Minimum Bounds                | [B2] OPENING         |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 2.1]           |
-| | ROOM 2.1: THREE-STATE OPENING TIER TOKENS                             | | TIER TOKENS          |
-| +-----------------------------------------------------------------------+ |                      |
-| | open_tier_failed   : -1:ROLLBACK                                      | | broken or dishonest  |
-| | open_tier_outdated : 0:PASSED_OUTDATED                                | | legacy valid debt    |
-| | open_tier_standard : +1:STANDARD                                      | | full O.1..O.6 intake |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 2.2]           |
-| | ROOM 2.2: MINIMUM OPENING GATES & VESTIBULE / PREAMBLE RAILS          | | THRESHOLD GATES      |
-| +-----------------------------------------------------------------------+ |                      |
-| | open_require_block2         : true                                    | | BLOCK 2 mandatory    |
-| | open_require_vestibule_140  : true                                    | | 140-col Z=+1 lintel  |
-| | open_forbid_orphan_preamble : true                                    | | fold into O.1 cleanly|
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 3: BODY | Full O.1..O.6 Mini-Machine Intake & Posture Honesty       | [B3] BODY            |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.1]           |
-| | ROOM 3.1: FULL STANDARD OPENING GATES                                 | | FULL STANDARD        |
-| +-----------------------------------------------------------------------+ |                      |
-| | open_require_flow_gate       : true                                   | | V-SPACE 0 SHALEM     |
-| | open_require_dual_audience   : true                                   | | O.5 human + systems  |
-| | open_require_intake_posture  : true                                   | | O.6 t=0 posture      |
-| | open_require_posture_honesty : true                                   | | zero contradictions  |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.2]           |
-| | ROOM 3.2: CHAMBER SPINE, VESTIBULE MARKERS & POSTURE KEYS             | | ONTOLOGY LISTS       |
-| +-----------------------------------------------------------------------+ |                      |
-| | open_standard_chambers : O.1|O.2|O.3|O.4|O.5|O.6                      | | 6 fractal chambers   |
-| | open_vestibule_markers : V-SPACE|OPENING|BODY                         | | OPENING --> BODY     |
-| | open_posture_keys:wx_safe|zero_deps|zero_heap|read_only|egress|python | | 6 posture tokens     |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 4: AUDIT | Expected Parity Counts & Standard Integrity Checks       | [B4] AUDIT           |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 4.1]           |
-| | ROOM 4.1: MACHINE-READABLE PARITY BOUNDS                              | | SELF-CHECK           |
-| +-----------------------------------------------------------------------+ |                      |
-| | expected_open_tier_count        : 3                                   | | FAIL/OUTDATED/STD    |
-| | expected_chamber_count          : 6                                   | | O.1 through O.6      |
-| | expected_vestibule_marker_count : 3                                   | | V-SPACE/OPENING/BODY |
-| | expected_posture_key_count      : 6                                   | | 6 intake honesty keys|
-| | require_tablet_pair             : true                                | | 1:1 TOML <-> tablet  |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 5: CLOSING | Rule Seal & Consumer Handshake                         | [B5] CLOSING         |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 5.1]           |
-| | ROOM 5.1: TRACK 7 CONSUMER & OPENING STANDARD SEAL                    | | PROCEED_SEAL         |
-| +-----------------------------------------------------------------------+ |                      |
-| | consumer : track_7:validator/omnicheck                                | | verified consumer    |
-| | t4_state : +1:PROCEED                                                 | | active parity lock   |
-| | status   : TRACK7_OPENING_STANDARD_SEALED                             | | Rev 5 100-col clean  |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+==================================================================================================+
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | Track 7 Quad-State Opening Standard & Fractal Mini-Machine Intake        | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
++=========================================================================================================================+===================+
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
+|| | ROOM 1.1: RULE SCHEMA IDENTITY & PROVENANCE                                                                        | || [ROOM 1.1] PROV ||
+|| | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
+|| | @file          validator/rules/opening_standard.tablet                                                             | || [M.1] FILE      ||
+|| | @id            omnicode.track7.validator.rules.opening_standard.tablet                                             | || [M.2] IDENTITY  ||
+|| | @group         track7.validator.rules                                                                              | || [M.2] GROUP     ||
+|| | @layer         Track 7 Layer 0 - Data-Driven Validation Rules                                                      | || [M.2] LAYER     ||
+|| | @archetype     data_contract | opening_standard | wx_safe                                                          | || [M.2] KIND      ||
+|| | @version       0.1.3-dev                                                                                           | || [M.3] VERSION   ||
+|| | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
+|| | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
+|| | @created       2026-11-22                                                                                          | || [M.3] CREATED   ||
+|| | @updated       2026-11-25                                                                                          | || [M.3] UPDATED   ||
+|| | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
+|| | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
+|| | @wx_safe       true                                                                                                | || [M.1] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
+|| | ROOM 1.2: OPENING STANDARD VALIDATION INVARIANTS                                                                   | || [ROOM 1.2] INVAR||
+|| | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)                                                | || [M.4] SYSTEM    ||
+|| | @role          Twin Stone Tablet Defining 4-State Opening Ladder, O.1..O.6 & Posture Truth                         | || [M.4] ROLE      ||
+|| | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B Vault; 1:1 Twin of opening_standard.toml)           | || [M.4] MATURITY  ||
+|| | @chassis       plain-ascii | W^X pure data | passive geometric .tablet contract                                    | || [M.5] CHASSIS   ||
+|| | @scale         O(1) Block 2 intake schema governing 6 chambers & 6 posture honesty keys                            | || [M.5] SCALE     ||
+|| | @seams         pairs: opening_standard.toml | out: omnicheck::rules, opening                                       | || [M.6] SEAMS     ||
+|| | @invariants    1. Pure 7-bit ASCII; grades +1:STANDARD, 0:MINIMAL, -1:OUTDATED, and NULL:ERROR cleanly.            | || [M.6] INVAR 1   ||
+|| | 2. Mirrors opening_standard.toml 1:1 with RuleSet::builtin_rev5().                                                 | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Genesis 28:18                                                                                     : || [Z:-1] KJV (0)  ||
+||   : @scripture_web Exodus 26:23                                                                                      : || [Z:-1] WEB (+1) ||
+||   :   "Two boards shall you make for the corners of the tent in the far part."                                       : || [Z:-1] LIGHT    ||
+||   :   Coordinates: [C3.62] (Genesis 28:18) | [C9.71] (Exodus 26:23) dual-witness tablet coordinates                  : || [Z:-1] ANCHOR   ||
+||   : @principle     Standing gate stones verify zero orphan lines and intake posture                                  : || [M.7] BRIDGE    ||
+||   : @scripture_seal OMNI-SEAL-V1:049bb1737753c83c:6c8d24b43854105bf7e6abc7d1f740627698f27b5b0377c4                   : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
+||   :   For Everyday Builders: Turns the opening vestibule of every file into a clear welcome mat that declares        : || [M.8] HUMAN     ||
+||   :     real safety posture without stray declarations leaking ahead of Block 2.                                     : || [M.8] HUMAN     ||
+||   :   For Systems Programmers & Architects: Pins Block 2's 4-tier ladder, threshold gates, O.1..O.6 chambers,        : || [M.8] ENGINE    ||
+||   :     vestibule flow markers, and 6 posture keys 1:1 with `opening_standard.toml` & `auditors/opening.rs`.         : || [M.8] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Tiers & Pass Minimum      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Tiers | O.4 Pass Minimum | O.5 Model | O.6 Gate                      || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.1: FOLDED SCHEMA IDENTITY & W^X PASSIVITY | Z=0 VESTIBULE SURFACE ]------------------------------------------+ || [O.1] SCHEMA    ||
+|| | ROOM 2.1: RULE SCHEMA IDENTITY & TWIN PAIRING CONTRACT                                                             | || [ROOM 2.1] HDR  ||
+|| | id            : omnicode.track7.validator.rules.opening_standard                                                   | || [ROOM 2.1] ID   ||
+|| | name          : opening_standard                                                                                   | || [ROOM 2.1] NAME ||
+|| | version       : 0.1.3-dev                                                                                          | || [ROOM 2.1] VER  ||
+|| | interface_rev : Rev 5                                                                                              | || [ROOM 2.1] REV  ||
+|| | passivity     : wx_safe                                                                                            | || [ROOM 2.1] PASS ||
+|| | toml_pair     : opening_standard.toml                                                                              | || [ROOM 2.1] PAIR ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+|| +---[ O.2: ORPHAN PREAMBLE & INTAKE FIREWALL | Z=0 FIREWALL ]--------------------------------------------------------+ || [O.2] FIREWALL  ||
+|| | Pure passive stone cabinet (`wx_safe`); active preamble declarations fold inside O.1 (`orphan_preamble == 0`).     | || [O.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+|| +---[ O.3: QUAD-STATE OPENING TIER TOKENS | Z=0 TIERS ]--------------------------------------------------------------+ || [O.3] TIERS     ||
+|| | ROOM 2.2: QUAD-STATE OPENING TIER TOKENS                                                                           | || [ROOM 2.2] HDR  ||
+|| | open_tier_standard : +1:STANDARD                                                                                   | || [O.3] STANDARD  ||
+|| | open_tier_minimal  : 0:MINIMAL                                                                                     | || [O.3] MINIMAL   ||
+|| | open_tier_outdated : -1:OUTDATED                                                                                   | || [O.3] OUTDATED  ||
+|| | open_tier_failed   : NULL:ERROR                                                                                    | || [O.3] FAILED    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+|| +---[ O.4: MINIMUM OPENING GATES & VESTIBULE / PREAMBLE RAILS | Z=0 PASS_MIN ]---------------------------------------+ || [O.4] PASS_MIN  ||
+|| | ROOM 2.3: MINIMUM OPENING GATES & VESTIBULE / PREAMBLE RAILS                                                       | || [ROOM 2.3] HDR  ||
+|| | open_require_block2         : true                                                                                 | || [O.4] BLK2      ||
+|| | open_require_vestibule_140  : true                                                                                 | || [O.4] VEST_REQ  ||
+|| | open_forbid_orphan_preamble : true                                                                                 | || [O.4] NO_ORPH   ||
+|| | open_allow_minimal_skeleton : true                                                                                 | || [O.4] MIN_SKEL  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+||   : For Everyday Builders: Keeps doorway setup inside Block 2 so nothing important hides in loose headers.           : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: Preserves `open_require_vestibule_140` key parity while grading Option A   : || [O.5] ENGINE    ||
+||   :   `143+1` vestibules cleanly against `0:MINIMAL` skeletons & `-1:OUTDATED` frames.                               : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
+||   : @intake_posture wx_safe=true | zero_deps=true | python=false | width_ceiling=143 | record_bytes=144              : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | O.1..O.6 Intake & Posture Honesty               | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Org Chart | [B.1] ROOM 3.1 Full Gates | [B.2] ROOM 3.2 Lists | [B.3] WHY & Contract                || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: INTERNAL ORG CHART & STANDARD ROOMS | Z=0 NAVIGATION MAP ]------------------------------------------------+ || [B.0] ORG_CHART ||
+|| | - [B.1] [Square]   ROOM 3.1: Full standard Boolean intake gates (flow gate, dual audience, posture honesty).       | || [B.0] COG_1     ||
+|| | - [B.2] <Triangle> ROOM 3.2: Canonical O.1..O.6 chamber list, V-SPACE markers & 6 posture honesty keys.            | || [B.0] COG_2     ||
+|| | - [B.3] {Circle}   Z=-1 WHY & @body_contract: Pure stone schema locking O.1..O.6 parity with zero leakage.         | || [B.0] COG_3     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+|| +---[ B.1: [Square] FULL STANDARD OPENING GATES | Z=0 COGS ]---------------------------------------------------------+ || [B.1] FULL_STD  ||
+|| | ROOM 3.1: FULL STANDARD OPENING GATES                                                                              | || [ROOM 3.1] HDR  ||
+|| | open_require_flow_gate       : true                                                                                | || [B.1] FLOW_REQ  ||
+|| | open_require_dual_audience   : true                                                                                | || [B.1] DUAL_REQ  ||
+|| | open_require_intake_posture  : true                                                                                | || [B.1] POST_REQ  ||
+|| | open_require_posture_honesty : true                                                                                | || [B.1] HON_REQ   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+|| +---[ B.2: <Triangle> CHAMBER SPINE, VESTIBULE MARKERS & POSTURE KEYS | Z=0 COGS ]-----------------------------------+ || [B.2] LISTS     ||
+|| | ROOM 3.2: CHAMBER SPINE, VESTIBULE MARKERS & POSTURE KEYS                                                          | || [ROOM 3.2] HDR  ||
+|| | open_standard_chambers : O.1 | O.2 | O.3 | O.4 | O.5 | O.6                                                         | || [B.2] CHAMBERS  ||
+|| | open_vestibule_markers : V-SPACE | OPENING | BODY                                                                  | || [B.2] V_MARKERS ||
+|| | open_posture_keys      : wx_safe | zero_deps | zero_heap | read_only | egress | python                             | || [B.2] POST_KEYS ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+||   + - [ B.3: DUAL-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.3] WHY       ||
+||   : For Everyday Builders: Checks that opening sections honestly state whether scripts or dependencies exist.        : || [B.3] HUMAN     ||
+||   : For Systems Programmers & Architects: Locks `O.1..O.6` chamber sequence, `V-SPACE | OPENING | BODY` gate,        : || [B.3] ENGINE    ||
+||   :   and 6 `@intake_posture` honesty flags 1:1 with `opening_standard.toml`.                                        : || [B.3] ENGINE    ||
+||   : @body_contract archetype=data_contract | no_leak=true                                                            : || [B.3] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Parity Bounds & Tripwires    | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index | [A.1] ROOM 4.1 Parity | [A.2] Verify & Tripwires | [A.3] WHY & Contract                || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & OPENING STANDARD VERIFICATION BENCH | Z=0 BENCH ]----------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | [A.1] Check ROOM 4.1 counts against `opening_standard.toml` `[audit.parity]` cleanly.                              | || [A.0] STEP_1    ||
+|| | [A.2] Verify via `./target/release/omnicheck rules -v` & `seal --verify` (non-destructive).                        | || [A.0] STEP_2    ||
+|| | [A.3] Confirm `@audit_contract` honesty and quad-state T4 tripwires before Block 5 closing seal.                   | || [A.0] STEP_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+|| +---[ A.1: MACHINE-READABLE PARITY BOUNDS | Z=0 PARITY ]-------------------------------------------------------------+ || [A.1] PARITY    ||
+|| | ROOM 4.1: MACHINE-READABLE PARITY BOUNDS                                                                           | || [ROOM 4.1] HDR  ||
+|| | expected_open_tier_count        : 4                                                                                | || [A.1] TIER_CNT  ||
+|| | expected_chamber_count          : 6                                                                                | || [A.1] CHAM_CNT  ||
+|| | expected_vestibule_marker_count : 3                                                                                | || [A.1] VEST_CNT  ||
+|| | expected_posture_key_count      : 6                                                                                | || [A.1] POST_CNT  ||
+|| | require_tablet_pair             : true                                                                             | || [A.1] PAIR_REQ  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+|| +---[ A.2: VERIFICATION BENCH & QUAD-STATE T4 TRIPWIRES | Z=0 TRIPWIRES ]--------------------------------------------+ || [A.2] TRIPWIRES ||
+|| | Verify Command : ./target/release/omnicheck rules -v  (checks O.1..O.6, 3 markers & 6 posture keys vs TOML)        | || [A.2] CMD       ||
+|| | +1:PROCEED     : All 4 tiers, 6 chambers, 3 markers & 6 posture keys match `opening_standard.toml` 1:1.            | || [A.2] TRIP_POS1 ||
+|| | 0:AWAIT        : Clean skeletons pass 0:MINIMAL; legacy valid Block 2 files pass -1:OUTDATED.                      | || [A.2] TRIP_0    ||
+|| | -1:ROLLBACK    : Orphan preamble leak, dishonest posture declaration, missing Block 2, or pair count drift.        | || [A.2] TRIP_NEG1 ||
+|| | NULL:HALT      : Missing companion `opening_standard.toml` or W^X corruption halting opening auditor.              | || [A.2] TRIP_NULL ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+||   + - [ A.3: DUAL-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
+||   : For Everyday Builders: Verifies that both rule tables agree on doorway requirements before checking files.       : || [A.3] HUMAN     ||
+||   : For Verifiers & Systems Architects: Non-destructive parity gate across 4 tiers, 6 chambers, 3 markers & 6 key    : || [A.3] ENGINE    ||
+||   : @audit_contract archetype=data_contract | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
++=========================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & T4 | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo            || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
+|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo           | || [C.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: TRACK 7 CONSUMER, QUAD-STATE T4 SWITCH & OPENING STANDARD SEAL | Z=0 PORT ]-------------------------------+ || [C.1] PORT_BOX  ||
+|| | ROOM 5.1: TRACK 7 CONSUMER & OPENING STANDARD SEAL                                                                 | || [ROOM 5.1] HDR  ||
+|| | consumer : track_7:validator/omnicheck                                                                             | || [C.1] CONSUMER  ||
+|| | t4_state : +1:PROCEED                                                                                              | || [C.1] T4_STATE  ||
+|| | status   : TRACK7_OPENING_STANDARD_SEALED                                                                          | || [C.1] STATUS    ||
+|| | - proceed  : +1:PROCEED   ( O.1..O.6 intake & posture honesty aligned 1:1 with opening_standard.toml )             | || [C.1] POS_1     ||
+|| | - await    : 0:AWAIT      ( Skeletons pass 0:MINIMAL; legacy Block 2 files pass -1:OUTDATED cleanly )              | || [C.1] POS_2     ||
+|| | - rollback : -1:ROLLBACK  ( Dishonest posture claim, orphan preamble, or TOML <-> tablet mismatch )                | || [C.1] POS_3     ||
+|| | - halt     : NULL:HALT    ( Unpaired tablet or corrupt seal halting opening auditor startup )                      | || [C.1] POS_4     ||
+|| | - batons   : omnicheck::rules | auditors::opening | opening_standard.toml                                          | || [C.1] CONSUMERS ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
+||   : For Everyday Builders: Seals the Block 2 doorway policy cleanly across both rule sheets.                         : || [C.2] HUMAN     ||
+||   : For Systems Programmers & Consumers: Releases verified Block 2 conformance schema to omnicheck::opening.         : || [C.2] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
+||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
+||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true  : || [C.3] VERDICT   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
+||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
+||   : @scripture_web_echo Exodus 26:23                                                                                 : || [C.4] ECHO_REF  ||
+||   :   "Two boards shall you make for the corners of the tent in the far part."                                       : || [C.4] ECHO_TXT  ||
+||   :   WEB=+1 unseal coordinate: [C9.71] (Exodus 26:23)                                                               : || [C.4] ANCHOR    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
++=============================================================================================================================================+

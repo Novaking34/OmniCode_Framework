@@ -192,7 +192,11 @@ fn test_int_auditors_sec2_never_fail_catches_unpaired_omni_and_missing_toml() {
     seed_mini_track(&g_drift);
     let drifted = std::fs::read_to_string(g_drift.path().join("track.frame"))
         .unwrap()
-        .replacen("id             := \"mini\"", "id             := \"other\"", 1);
+        .replacen(
+            "id             := \"mini\"",
+            "id             := \"other\"",
+            1,
+        );
     g_drift.write("track.frame", drifted.as_bytes());
     let mut r_drift = CheckReport::default();
     audit_track_dir_with_options(g_drift.path(), &rules, false, &mut r_drift);
@@ -223,7 +227,10 @@ fn test_int_auditors_sec2_never_fail_catches_unpaired_omni_and_missing_toml() {
         row("BLOCK 1: METADATA", "[B1] META"),
         div.clone(),
         rail.clone(),
-        room("ROOM 1.1: id : omnicode.mini.mismatch | [wx_safe]", "SCHEMA"),
+        room(
+            "ROOM 1.1: id : omnicode.mini.mismatch | [wx_safe]",
+            "SCHEMA",
+        ),
         room("name : demo | toml_pair : demo.toml", "PAIR"),
         rail.clone(),
         row("BLOCK 2: OPENING", "[B2] OPEN"),
@@ -263,9 +270,9 @@ fn test_int_auditors_sec3_invariants_no_tools_skips_compiler_probes() {
     assert_eq!(r.verdict(), T4Verdict::Proceed);
     assert!(!r.traces.iter().any(|t| t.contains("[c-abi]")));
     assert!(r.traces.iter().any(|t| t.contains("[audit-summary]")));
-    assert!(r.audit_standard + r.audit_outdated + r.audit_misaligned > 0);
+    assert!(r.audit_standard + r.audit_minimal + r.audit_outdated + r.audit_misaligned > 0);
     assert!(r.traces.iter().any(|t| t.contains("[closing-summary]")));
-    assert!(r.closing_standard + r.closing_outdated + r.closing_misaligned > 0);
+    assert!(r.closing_standard + r.closing_minimal + r.closing_outdated + r.closing_misaligned > 0);
 }
 
 #[test]

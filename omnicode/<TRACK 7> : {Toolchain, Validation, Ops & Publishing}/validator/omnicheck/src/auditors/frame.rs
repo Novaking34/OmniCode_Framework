@@ -55,7 +55,9 @@
 use std::path::Path;
 
 use crate::auditors::metadata::{MetadataFileKind, audit_metadata_with_rules};
-use crate::core::{CheckReport, T4Verdict, audit_common_hygiene_with_rules};
+use crate::core::{
+    CheckReport, LEGACY_VAULT_COLS, T4Verdict, audit_common_hygiene_with_rules,
+};
 use crate::rules::RuleSet;
 
 // -----------------------------------------------------------------------------
@@ -94,10 +96,18 @@ pub fn audit_frame_content_with_rules(
 ) {
     report.items_checked += 1;
     let vault_cap = expected_frame_beam_cols(rules.vault_cols);
-    let is_vault_frame = raw.starts_with(vault_cap.as_bytes());
+    let legacy_cap = expected_frame_beam_cols(LEGACY_VAULT_COLS);
+    let base_beam = rules.frame_beam_cols.max(8);
+    let detected_beam_cols = if raw.starts_with(vault_cap.as_bytes()) {
+        rules.vault_cols
+    } else if raw.starts_with(legacy_cap.as_bytes()) {
+        LEGACY_VAULT_COLS
+    } else {
+        base_beam
+    };
     let mut frame_rules = rules.clone();
-    if is_vault_frame {
-        frame_rules.max_line_cols = rules.vault_cols;
+    if detected_beam_cols >= LEGACY_VAULT_COLS {
+        frame_rules.max_line_cols = detected_beam_cols;
     }
     let Some(text) = audit_common_hygiene_with_rules(path, raw, true, &frame_rules, report)
     else {
@@ -122,9 +132,10 @@ pub fn audit_frame_content_with_rules(
         );
     }
 
-    let base_beam = rules.frame_beam_cols.max(8);
-    let beam_cols = if lines[0] == expected_frame_beam_cols(rules.vault_cols) {
+    let beam_cols = if lines[0] == vault_cap {
         rules.vault_cols
+    } else if lines[0] == legacy_cap {
+        LEGACY_VAULT_COLS
     } else {
         base_beam
     };

@@ -69,7 +69,7 @@ pub const BANNER_COLS: usize = 80;
 /// Maximum permitted column width for normal code, TOML lines, and comment prose.
 pub const MAX_LINE_COLS: usize = 100;
 
-/// Exact line length required on every row of a geometric `.tablet` vault.
+/// Exact line length required on every row of a legacy `100`-col `.tablet` vault.
 pub const TABLET_VAULT_COLS: usize = 100;
 
 /// One-based column index of the solid central pillar separating Inner Court
@@ -82,14 +82,23 @@ pub const TABLET_ROOM_LEFT_COL: usize = 3;
 /// One-based right outer column index of an Inner Room inside a `.tablet` vault.
 pub const TABLET_ROOM_RIGHT_COL: usize = 75;
 
+/// Transitional legacy Sovereign Vellum Vault column width (`140` cols).
+pub const LEGACY_VAULT_COLS: usize = 140;
+
+/// One-based starting column of `||` Pillar inside transitional `140`-col frames.
+pub const LEGACY_VAULT_PILLAR_COL: usize = 120;
+
+/// Option A Sovereign Vellum Vault visible column width (`143` + `1` LF = `144` B).
+pub const SOVEREIGN_VAULT_COLS: usize = 143;
+
+/// One-based starting column of `||` Pillar inside Option A `143`-col frames (`cols 123..124`).
+pub const SOVEREIGN_PILLAR_COL: usize = 123;
+
+/// One-based right rail column of Inner Room inside Option A `143`-col frames (`Lucas L(10)=121`).
+pub const SOVEREIGN_ROOM_RIGHT_COL: usize = 121;
+
 /// Sequential 5-Block envelope markers required across clean-room artifacts.
-pub const REQUIRED_BLOCKS: [&str; 5] = [
-    "BLOCK 1:",
-    "BLOCK 2:",
-    "BLOCK 3:",
-    "BLOCK 4:",
-    "BLOCK 5:",
-];
+pub const REQUIRED_BLOCKS: [&str; 5] = ["BLOCK 1:", "BLOCK 2:", "BLOCK 3:", "BLOCK 4:", "BLOCK 5:"];
 
 // -----------------------------------------------------------------------------
 // Sub-Assembly 2.2: Public Tagged Ontology (T4 Verdict, Severity & Report)
@@ -160,120 +169,161 @@ pub struct CheckIssue {
     pub message: String,
 }
 
-/// Three-tier Sovereign Metadata Standard classification verdict.
+/// Quad-state Sovereign Metadata Standard classification verdict.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MetadataTier {
-    /// Full `140`-col Sovereign Vellum Vault (`M.1..M.8`, `Z=+1/0/-1`, seal + echo).
+    /// Full `143`-col Option A Sovereign Vellum Vault (`M.1..M.8`, `Z=+1/0/-1`, seal + echo).
     Standard,
-    /// Clean Rev 5 file passing baseline gates with itemized upgrade debt.
+    /// Clean minimal / skeleton-mode Block 1 passing baseline gates awaiting uplift (`0:MINIMAL`).
+    Minimal,
+    /// Clean legacy Rev 5 or transitional `140`-col Block 1 passing with debt (`-1:OUTDATED`).
     AlignedOutdated,
-    /// Broken metadata syntax, tampered seal, or missing mandatory core structure.
+    /// Broken metadata syntax, tampered seal, missing blocks, or errors (`NULL:ERROR`).
     Misaligned,
 }
 
 impl MetadataTier {
-    /// Returns the canonical token string (`+1:STANDARD`, `0:PASSED_OUTDATED`, `-1:ROLLBACK`).
+    /// Returns the canonical token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`).
     pub const fn as_token(self) -> &'static str {
         match self {
             Self::Standard => "+1:STANDARD",
-            Self::AlignedOutdated => "0:PASSED_OUTDATED",
-            Self::Misaligned => "-1:ROLLBACK",
+            Self::Minimal => "0:MINIMAL",
+            Self::AlignedOutdated => "-1:OUTDATED",
+            Self::Misaligned => "NULL:ERROR",
         }
+    }
+
+    /// Returns `true` when Block 1 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`).
+    pub const fn is_passing(self) -> bool {
+        !matches!(self, Self::Misaligned)
     }
 }
 
-/// Three-tier Opening Block (Block 2 Fractal Intake) conformance classification.
+/// Quad-state Opening Block (Block 2 Fractal Intake) conformance classification.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum OpeningTier {
-    /// Full `140`-col Opening Vestibule, `O.1..O.6`, zero orphan preamble, honest posture.
+    /// Full `143`-col Option A Opening Vestibule, `O.1..O.6`, zero orphan preamble, honest posture.
     Standard,
-    /// Clean Rev 5 Block 2 passing baseline gates with itemized upgrade debt.
+    /// Clean minimal / skeleton-mode Block 2 passing baseline gates (`0:MINIMAL`).
+    Minimal,
+    /// Clean legacy Rev 5 or transitional `140`-col Block 2 passing with debt (`-1:OUTDATED`).
     AlignedOutdated,
-    /// Missing `BLOCK 2:`, broken Vestibule hull, or dishonest posture claim.
+    /// Missing `BLOCK 2:`, broken Vestibule hull, or dishonest posture claim (`NULL:ERROR`).
     Misaligned,
 }
 
 impl OpeningTier {
-    /// Returns the canonical token string (`+1:STANDARD`, `0:PASSED_OUTDATED`, `-1:ROLLBACK`).
+    /// Returns the canonical token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`).
     pub const fn as_token(self) -> &'static str {
         match self {
             Self::Standard => "+1:STANDARD",
-            Self::AlignedOutdated => "0:PASSED_OUTDATED",
-            Self::Misaligned => "-1:ROLLBACK",
+            Self::Minimal => "0:MINIMAL",
+            Self::AlignedOutdated => "-1:OUTDATED",
+            Self::Misaligned => "NULL:ERROR",
         }
+    }
+
+    /// Returns `true` when Block 2 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`).
+    pub const fn is_passing(self) -> bool {
+        !matches!(self, Self::Misaligned)
     }
 }
 
-/// Three-tier Body Block (Block 3 Engine of Cogs) conformance classification.
+/// Quad-state Body Block (Block 3 Engine of Cogs) conformance classification.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BodyTier {
-    /// Full `140`-col Body Card, `B.0` Org Chart, monotonic `B.1..B.K`, zero leaks & contract.
+    /// Full `143`-col Option A Body Card (`[PROTO]` / `SYNTYNE`), `B.0 -> B.1..B.N`,
+    /// zero leaks & honest `@body_contract`.
     Standard,
-    /// Clean Rev 5 Block 3 passing baseline gates with itemized upgrade debt.
+    /// Clean minimal / skeleton-mode Block 3 passing baseline gates awaiting uplift (`0:MINIMAL`).
+    Minimal,
+    /// Clean legacy Rev 5 (`[EXEC]` or transitional `140`-col hull) passing with upgrade debt
+    /// (`-1:OUTDATED`).
     AlignedOutdated,
-    /// Missing `BLOCK 3:`, fractured frame, leaked Block 2/4/5 sections, or contract contradiction.
+    /// Missing `BLOCK 3:`, fractured frame, leaked Block 2/4/5 sections, or contract drift
+    /// (`NULL:ERROR`).
     Misaligned,
 }
 
 impl BodyTier {
-    /// Returns the canonical token string (`+1:STANDARD`, `0:PASSED_OUTDATED`, `-1:ROLLBACK`).
+    /// Returns the canonical token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`).
     pub const fn as_token(self) -> &'static str {
         match self {
             Self::Standard => "+1:STANDARD",
-            Self::AlignedOutdated => "0:PASSED_OUTDATED",
-            Self::Misaligned => "-1:ROLLBACK",
+            Self::Minimal => "0:MINIMAL",
+            Self::AlignedOutdated => "-1:OUTDATED",
+            Self::Misaligned => "NULL:ERROR",
         }
+    }
+
+    /// Returns `true` when Block 3 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`).
+    pub const fn is_passing(self) -> bool {
+        !matches!(self, Self::Misaligned)
     }
 }
 
-/// Three-state conformance tier classifying Block 4 (`AUDIT BLOCK`) QA health
-/// across sovereign OmniCode files without breaking clean legacy Rev 5 files.
+/// Quad-state Audit Block (Block 4 DAR QA Bench) conformance classification.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AuditTier {
-    /// Full `140`-col `A.0..A.K` QA Bench, V&V separation, `T4` tripwires,
-    /// `AUDIT --> CLOSING` interlock, and honest `@audit_contract` (`+1`).
+    /// Full `143`-col Option A `A.0 -> A.1..A.N` QA Bench (`[VERIFY]`/`[VALIDATE]`/`[TRIAD]`,
+    /// optional `[EMERGE]`), `AUDIT --> CLOSING` interlock, and honest `@audit_contract` (`+1`).
     Standard,
-    /// Valid legacy Rev 5 Block 4 with zero leaks, zero destructive ops, and
-    /// zero lies (`0:PASSED_OUTDATED`).
+    /// Clean minimal / skeleton-mode Block 4 passing baseline gates (`0:MINIMAL`).
+    Minimal,
+    /// Valid legacy Rev 5 or transitional `140`-col Block 4 passing with debt (`-1:OUTDATED`).
     AlignedOutdated,
-    /// Missing `BLOCK 4:`, malformed `140`-col frame, destructive command, block
-    /// leakage, or false `@audit_contract` claim (`-1:ROLLBACK`).
+    /// Missing `BLOCK 4:`, malformed QA frame, destructive op, block leakage, out-of-order
+    /// `A.0..A.N`, or false `@audit_contract` claim (`NULL:ERROR`).
     Misaligned,
 }
 
 impl AuditTier {
-    /// Returns the canonical token string (`+1:STANDARD`, `0:PASSED_OUTDATED`, `-1:ROLLBACK`).
+    /// Returns the canonical token (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`).
     pub const fn as_token(self) -> &'static str {
         match self {
             Self::Standard => "+1:STANDARD",
-            Self::AlignedOutdated => "0:PASSED_OUTDATED",
-            Self::Misaligned => "-1:ROLLBACK",
+            Self::Minimal => "0:MINIMAL",
+            Self::AlignedOutdated => "-1:OUTDATED",
+            Self::Misaligned => "NULL:ERROR",
         }
+    }
+
+    /// Returns `true` when Block 4 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`).
+    pub const fn is_passing(self) -> bool {
+        !matches!(self, Self::Misaligned)
     }
 }
 
-/// Three-state conformance tier classifying Block 5 (`CLOSING BLOCK`) health
-/// across sovereign OmniCode files without breaking clean legacy Rev 5 files.
+/// Quad-state Closing Block (Block 5 Output Port & Seal) conformance classification
+/// across sovereign OmniCode files without breaking clean legacy or skeleton files.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ClosingTier {
-    /// Full `140`-col `C.0..C.4` Output Port, 4 explicit `T4` switch positions,
-    /// `AUDIT --> CLOSING` gate, Dual-Audience `WHY`, and honest `@closing_contract` (`+1`).
+    /// Full `143`-col Option A `C.0 -> C.1..C.N` Output Port, 4 explicit `T4`
+    /// positions, `AUDIT --> CLOSING` gate, WHY, and `@closing_contract` (`+1`).
     Standard,
-    /// Valid legacy Rev 5 Block 5 with zero leaks and zero lies (`0:PASSED_OUTDATED`).
+    /// Clean minimal / skeleton-mode Block 5 passing baseline gates (`0:MINIMAL`).
+    Minimal,
+    /// Valid legacy Rev 5 or transitional `140`-col Block 5 (`-1:OUTDATED`).
     AlignedOutdated,
-    /// Missing `BLOCK 5:`, malformed `140`-col frame, upstream block leakage, or
-    /// false `@closing_contract` claim (`-1:ROLLBACK`).
+    /// Missing `BLOCK 5:`, malformed Closing frame, upstream block leakage, out-of-order
+    /// `C.0..C.N`, or false `@closing_contract` claim (`NULL:ERROR`).
     Misaligned,
 }
 
 impl ClosingTier {
-    /// Returns the canonical token string (`+1:STANDARD`, `0:PASSED_OUTDATED`, `-1:ROLLBACK`).
+    /// Returns the token string (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`).
     pub const fn as_token(self) -> &'static str {
         match self {
             Self::Standard => "+1:STANDARD",
-            Self::AlignedOutdated => "0:PASSED_OUTDATED",
-            Self::Misaligned => "-1:ROLLBACK",
+            Self::Minimal => "0:MINIMAL",
+            Self::AlignedOutdated => "-1:OUTDATED",
+            Self::Misaligned => "NULL:ERROR",
         }
+    }
+
+    /// Returns `true` when Block 5 passed (`+1:STANDARD`, `0:MINIMAL`, or `-1:OUTDATED`).
+    pub const fn is_passing(self) -> bool {
+        !matches!(self, Self::Misaligned)
     }
 }
 
@@ -284,33 +334,43 @@ pub struct CheckReport {
     pub items_checked: usize,
     /// Count of audited files achieving full `+1:STANDARD` Sovereign Vellum metadata.
     pub metadata_standard: usize,
-    /// Count of audited files passing as `0:PASSED_OUTDATED` needing Sovereign upgrade.
+    /// Count of audited files passing in clean skeleton mode (`0:MINIMAL`).
+    pub metadata_minimal: usize,
+    /// Count of audited files passing as legacy/outdated (`-1:OUTDATED`).
     pub metadata_outdated: usize,
-    /// Count of audited files failing (`-1:ROLLBACK`) Metadata Standard checks.
+    /// Count of audited files failing (`NULL:ERROR`) Metadata Standard checks.
     pub metadata_misaligned: usize,
     /// Count of audited files achieving full `+1:STANDARD` Opening Block intake.
     pub opening_standard: usize,
-    /// Count of audited files passing as `0:PASSED_OUTDATED` for Opening Block upgrades.
+    /// Count of audited files passing in clean skeleton mode (`0:MINIMAL`).
+    pub opening_minimal: usize,
+    /// Count of audited files passing as legacy/outdated (`-1:OUTDATED`).
     pub opening_outdated: usize,
-    /// Count of audited files failing (`-1:ROLLBACK`) Opening Block checks.
+    /// Count of audited files failing (`NULL:ERROR`) Opening Block checks.
     pub opening_misaligned: usize,
     /// Count of audited files achieving full `+1:STANDARD` Body Block conformance.
     pub body_standard: usize,
-    /// Count of audited files passing as `0:PASSED_OUTDATED` for Body Block upgrades.
+    /// Count of audited files passing in clean skeleton mode (`0:MINIMAL`).
+    pub body_minimal: usize,
+    /// Count of audited files passing as `-1:OUTDATED` for Body Block upgrades.
     pub body_outdated: usize,
-    /// Count of audited files failing (`-1:ROLLBACK`) Body Block checks.
+    /// Count of audited files failing (`NULL:ERROR`) Body Block checks.
     pub body_misaligned: usize,
     /// Count of audited files achieving full `+1:STANDARD` Audit Block QA Bench.
     pub audit_standard: usize,
-    /// Count of audited files passing as `0:PASSED_OUTDATED` for Audit Block upgrades.
+    /// Count of audited files passing in clean skeleton mode (`0:MINIMAL`).
+    pub audit_minimal: usize,
+    /// Count of audited files passing as `-1:OUTDATED` for Audit Block upgrades.
     pub audit_outdated: usize,
-    /// Count of audited files failing (`-1:ROLLBACK`) Audit Block checks.
+    /// Count of audited files failing (`NULL:ERROR`) Audit Block checks.
     pub audit_misaligned: usize,
     /// Count of audited files achieving full `+1:STANDARD` Closing Block output port.
     pub closing_standard: usize,
-    /// Count of audited files passing as `0:PASSED_OUTDATED` for Closing Block upgrades.
+    /// Count of audited files passing in clean skeleton mode (`0:MINIMAL`).
+    pub closing_minimal: usize,
+    /// Count of audited files passing as `-1:OUTDATED` for Closing Block upgrades.
     pub closing_outdated: usize,
-    /// Count of audited files failing (`-1:ROLLBACK`) Closing Block checks.
+    /// Count of audited files failing (`NULL:ERROR`) Closing Block checks.
     pub closing_misaligned: usize,
     /// Informational notes emitted during execution (e.g., pending C headers).
     pub notes: Vec<String>,
@@ -352,12 +412,18 @@ impl CheckReport {
 
     /// Returns the total count of blocking errors recorded in this report.
     pub fn error_count(&self) -> usize {
-        self.issues.iter().filter(|i| i.severity == Severity::Error).count()
+        self.issues
+            .iter()
+            .filter(|i| i.severity == Severity::Error)
+            .count()
     }
 
     /// Returns the total count of non-blocking advisory warnings recorded in this report.
     pub fn warning_count(&self) -> usize {
-        self.issues.iter().filter(|i| i.severity == Severity::Warn).count()
+        self.issues
+            .iter()
+            .filter(|i| i.severity == Severity::Warn)
+            .count()
     }
 
     /// Computes the overall [`T4Verdict`] (`Proceed` only when zero errors exist).
@@ -373,6 +439,7 @@ impl CheckReport {
     pub fn record_metadata_tier(&mut self, tier: MetadataTier) {
         match tier {
             MetadataTier::Standard => self.metadata_standard += 1,
+            MetadataTier::Minimal => self.metadata_minimal += 1,
             MetadataTier::AlignedOutdated => self.metadata_outdated += 1,
             MetadataTier::Misaligned => self.metadata_misaligned += 1,
         }
@@ -382,6 +449,7 @@ impl CheckReport {
     pub fn record_opening_tier(&mut self, tier: OpeningTier) {
         match tier {
             OpeningTier::Standard => self.opening_standard += 1,
+            OpeningTier::Minimal => self.opening_minimal += 1,
             OpeningTier::AlignedOutdated => self.opening_outdated += 1,
             OpeningTier::Misaligned => self.opening_misaligned += 1,
         }
@@ -391,6 +459,7 @@ impl CheckReport {
     pub fn record_body_tier(&mut self, tier: BodyTier) {
         match tier {
             BodyTier::Standard => self.body_standard += 1,
+            BodyTier::Minimal => self.body_minimal += 1,
             BodyTier::AlignedOutdated => self.body_outdated += 1,
             BodyTier::Misaligned => self.body_misaligned += 1,
         }
@@ -400,6 +469,7 @@ impl CheckReport {
     pub fn record_audit_tier(&mut self, tier: AuditTier) {
         match tier {
             AuditTier::Standard => self.audit_standard += 1,
+            AuditTier::Minimal => self.audit_minimal += 1,
             AuditTier::AlignedOutdated => self.audit_outdated += 1,
             AuditTier::Misaligned => self.audit_misaligned += 1,
         }
@@ -409,6 +479,7 @@ impl CheckReport {
     pub fn record_closing_tier(&mut self, tier: ClosingTier) {
         match tier {
             ClosingTier::Standard => self.closing_standard += 1,
+            ClosingTier::Minimal => self.closing_minimal += 1,
             ClosingTier::AlignedOutdated => self.closing_outdated += 1,
             ClosingTier::Misaligned => self.closing_misaligned += 1,
         }
@@ -449,6 +520,43 @@ pub fn find_non_ascii(bytes: &[u8]) -> Option<(usize, u8)> {
     None
 }
 
+/// Scans raw bytes for carriage return (`0x0D` / `\r`), returning the 1-based line.
+pub fn find_carriage_return(bytes: &[u8]) -> Option<usize> {
+    let mut line = 1usize;
+    for &b in bytes {
+        if b == b'\n' {
+            line += 1;
+        } else if b == b'\r' {
+            return Some(line);
+        }
+    }
+    None
+}
+
+/// Returns `true` when `len` matches either the Option A `vault_cols` (`143`)
+/// target or transitional `LEGACY_VAULT_COLS` (`140`).
+pub const fn is_supported_vault_width(len: usize, vault_cols: usize) -> bool {
+    len == vault_cols || len == LEGACY_VAULT_COLS
+}
+
+/// Returns the 0-based byte offset of the two-byte `||` Sovereign Pillar
+/// (`122` for `143`-col Option A, `119` for transitional `140`-col).
+pub const fn vault_pillar_idx_for_width(line_len: usize) -> usize {
+    if line_len == SOVEREIGN_VAULT_COLS {
+        122
+    } else if line_len == LEGACY_VAULT_COLS {
+        119
+    } else {
+        line_len.saturating_sub(21)
+    }
+}
+
+/// Returns the 0-based byte offset of the Inner Room right rail (`120` = col `121`
+/// for `143`-col Option A; `117` = col `118` for transitional `140`-col).
+pub const fn vault_room_right_idx_for_width(line_len: usize) -> usize {
+    vault_pillar_idx_for_width(line_len).saturating_sub(2)
+}
+
 /// Decodes `%XX` ASCII escape sequences inside local AsciiDoc file links.
 ///
 /// High bytes (`val > 127`) remain percent-encoded so link resolution never
@@ -486,7 +594,10 @@ pub fn is_scaffold_heading_with(trimmed_heading_text: &str, heads: &[String]) ->
     if first.eq_ignore_ascii_case("block")
         && let Some(&second) = words.get(1)
     {
-        return second.trim_end_matches(':').chars().all(|c| c.is_ascii_digit());
+        return second
+            .trim_end_matches(':')
+            .chars()
+            .all(|c| c.is_ascii_digit());
     }
     heads.iter().any(|h| h == first)
 }
@@ -499,10 +610,7 @@ pub fn is_scaffold_heading(trimmed_heading_text: &str) -> bool {
 
 /// Returns `Some(len)` if a comment `====` structural banner exceeds `banner_cols`.
 pub fn banner_line_over_limit_with(line: &str, banner_cols: usize) -> Option<usize> {
-    let stripped = line
-        .trim_start_matches("//")
-        .trim_start_matches('#')
-        .trim();
+    let stripped = line.trim_start_matches("//").trim_start_matches('#').trim();
     if stripped.len() >= 16 && stripped.bytes().all(|b| b == b'=') && line.len() > banner_cols {
         return Some(line.len());
     }
@@ -525,13 +633,17 @@ pub fn banner_line_over_limit(line: &str) -> Option<usize> {
 
 /// Returns `true` when `line` opens a structural banner beginning with `marker`.
 ///
-/// Strips leading comment/vault markers (`//`, `/*`, `*`, `#`, `|`) and space
+/// Strips leading comment/vault markers (`///`, `//!`, `//`, `/*`, `*`, `#`, `|`)
 /// so quoted strings mid-line never pose as out-of-order block transitions.
 pub fn is_block_banner_line(line: &str, marker: &str) -> bool {
     let mut s = line.trim();
     loop {
-        let next = s
-            .trim_start_matches("//")
+        let slash_stripped = if s.starts_with("//") {
+            s.trim_start_matches('/').trim_start_matches('!')
+        } else {
+            s
+        };
+        let next = slash_stripped
             .trim_start_matches("/*")
             .trim_start_matches('*')
             .trim_start_matches('#')
@@ -545,11 +657,11 @@ pub fn is_block_banner_line(line: &str, marker: &str) -> bool {
     s.starts_with(marker)
 }
 
-/// Strips optional language comment leaders (`//`, `#`, `/*`, `*`) cleanly to expose
-/// raw Sovereign Vellum Vault border geometry (`+===...`, `||...`, `| ...`).
+/// Strips optional language comment leaders (`///`, `//!`, `//`, `#`, `/*`) cleanly
+/// to expose raw Sovereign Vellum Vault border geometry (`+===...`, `||...`, `| ...`).
 pub fn strip_vault_comment_prefix(line: &str) -> &str {
     let mut s = line.trim_start();
-    for pfx in ["//", "#", "/*"] {
+    for pfx in ["///", "//!", "//", "#", "/*"] {
         if let Some(rest) = s.strip_prefix(pfx) {
             s = rest.trim_start();
             break;
@@ -572,19 +684,25 @@ pub fn is_sovereign_vault_line(line: &str, vault_cols: usize) -> bool {
         || (body.starts_with('|') && body.ends_with('|'))
 }
 
-/// Returns `true` when `line` is an active Block 2 code/config line enclosed inside a
-/// full `140`-col Terminal-Image Opening Card (`<= max_cols` payload closed on the
-/// right by `# | || <gutter> ||`, `// | || <gutter> ||`, or `.frame` `| || <gutter> ||`).
+/// Returns `true` when `line` is an active Block 2..5 code/config line enclosed
+/// inside a full Option A (`143`-col) or transitional (`140`-col) Sovereign
+/// Terminal-Image Card (`<= max_cols` payload closed on the right by `# | ||`,
+/// `# ==| ||`, `// | ||`, `// ==| ||`, or `.frame` `| ||` plus Control Gutter).
 pub fn is_sovereign_framed_code_line(line: &str, max_cols: usize, vault_cols: usize) -> bool {
-    if line.len() != vault_cols || vault_cols < 121 {
+    if !is_supported_vault_width(line.len(), vault_cols) || line.len() < 121 {
         return false;
     }
-    if &line.as_bytes()[119..121] != b"||" || !line.ends_with("||") {
+    let p = vault_pillar_idx_for_width(line.len());
+    if line.as_bytes().get(p..p + 2) != Some(b"||") || !line.ends_with("||") {
         return false;
     }
-    let inner = line[..119].trim_end();
+    let inner = line[..p].trim_end();
     if let Some(code) = inner
-        .strip_suffix("# |")
+        .strip_suffix("# ==|")
+        .or_else(|| inner.strip_suffix("# =|"))
+        .or_else(|| inner.strip_suffix("# |"))
+        .or_else(|| inner.strip_suffix("// ==|"))
+        .or_else(|| inner.strip_suffix("// =|"))
         .or_else(|| inner.strip_suffix("// |"))
     {
         return code.trim_end().len() <= max_cols;
@@ -653,15 +771,10 @@ pub fn find_sovereign_block_span(
         .min(lines.len())
         .min(next_block_line.saturating_sub(1));
     let mut open_idx = None;
-    for (idx, line) in lines
-        .iter()
-        .enumerate()
-        .take(search_hi)
-        .skip(search_lo)
-    {
+    for (idx, line) in lines.iter().enumerate().take(search_hi).skip(search_lo) {
         if is_wide_cap(line) {
-            let prev_is_hull = idx > 0
-                && strip_vault_comment_prefix(lines[idx - 1]).starts_with("||");
+            let prev_is_hull =
+                idx > 0 && strip_vault_comment_prefix(lines[idx - 1]).starts_with("||");
             let shared_frame_joint = idx + 1 == block_line.saturating_sub(1)
                 && idx + 1 < lines.len()
                 && strip_vault_comment_prefix(lines[idx + 1]).starts_with("||");
@@ -680,10 +793,9 @@ pub fn find_sovereign_block_span(
             close_idx = idx;
             continue;
         }
-        let framed_row = (line.contains("# | ||")
-            || line.contains("// | ||")
-            || line.contains("| ||"))
-            && line.ends_with("||");
+        let framed_row =
+            (line.contains("# | ||") || line.contains("// | ||") || line.contains("| ||"))
+                && line.ends_with("||");
         let keeps_span = (b.starts_with("+==[") && line.len() <= vault_cols && b.ends_with('+'))
             || b.starts_with("||")
             || b.starts_with('|')
@@ -774,6 +886,15 @@ pub fn audit_common_hygiene_with_rules(
         return None;
     }
 
+    if let Some(cr_line) = find_carriage_return(raw) {
+        report.push_error(
+            path,
+            Some(cr_line),
+            "Carriage return byte 0x0D (CRLF) violates Option A 143+1 LF = 144 B Unix line ending",
+        );
+        return None;
+    }
+
     let text = match std::str::from_utf8(raw) {
         Ok(s) => s,
         Err(e) => {
@@ -853,8 +974,7 @@ pub fn audit_common_hygiene_with_rules(
 
     for (idx, line) in text.lines().enumerate() {
         let line_no = idx + 1;
-        let in_opening = opening_vestibule_span
-            .is_some_and(|(s, e)| line_no >= s && line_no <= e);
+        let in_opening = opening_vestibule_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
         let in_body = body_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
         let in_audit = audit_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
         let in_closing = closing_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
@@ -933,7 +1053,14 @@ pub fn core_self_audit() -> Result<(), &'static str> {
         && TABLET_VAULT_COLS == 100
         && TABLET_ROOM_LEFT_COL < TABLET_ROOM_RIGHT_COL
         && TABLET_ROOM_RIGHT_COL < TABLET_PILLAR_COL
-        && TABLET_PILLAR_COL < TABLET_VAULT_COLS;
+        && TABLET_PILLAR_COL < TABLET_VAULT_COLS
+        && LEGACY_VAULT_COLS == 140
+        && SOVEREIGN_VAULT_COLS == 143
+        && SOVEREIGN_ROOM_RIGHT_COL == 121
+        && SOVEREIGN_PILLAR_COL == 123
+        && vault_pillar_idx_for_width(143) == 122
+        && vault_pillar_idx_for_width(140) == 119
+        && find_carriage_return(b"a\r\nb\n") == Some(1);
     if !valid_geometry {
         return Err("core self-audit failed: ruler or tablet geometry out of order");
     }
@@ -1027,6 +1154,12 @@ mod tests {
         assert_eq!(TABLET_ROOM_LEFT_COL, 3);
         assert_eq!(TABLET_ROOM_RIGHT_COL, 75);
         assert_eq!(TABLET_PILLAR_COL, 77);
+        assert_eq!(LEGACY_VAULT_COLS, 140);
+        assert_eq!(SOVEREIGN_VAULT_COLS, 143);
+        assert_eq!(SOVEREIGN_ROOM_RIGHT_COL, 121);
+        assert_eq!(SOVEREIGN_PILLAR_COL, 123);
+        assert_eq!(vault_pillar_idx_for_width(143), 122);
+        assert_eq!(vault_pillar_idx_for_width(140), 119);
         assert_eq!(REQUIRED_BLOCKS.len(), 5);
     }
 
@@ -1040,6 +1173,16 @@ mod tests {
         let res = audit_common_hygiene(Path::new("bad.rs"), b"BLOCK 1:\n\xFF", false, &mut r1);
         assert!(res.is_none());
         assert_eq!(r1.verdict(), T4Verdict::Rollback);
+
+        let mut r_cr = CheckReport::default();
+        let res_cr = audit_common_hygiene(
+            Path::new("crlf.rs"),
+            b"// BLOCK 1:\r\n// BLOCK 2:\r\n",
+            true,
+            &mut r_cr,
+        );
+        assert!(res_cr.is_none());
+        assert_eq!(r_cr.verdict(), T4Verdict::Rollback);
 
         let mut r2 = CheckReport::default();
         let swapped = "# BLOCK 2:\n# BLOCK 1:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";

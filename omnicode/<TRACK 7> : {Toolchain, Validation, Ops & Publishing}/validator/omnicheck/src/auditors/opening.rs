@@ -15,14 +15,14 @@
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
-// @role          Classify Block 2 Conformance, Audit O.1..O.6 & Verify Posture
-// @maturity      Rev 5 5-Block Hardened | 3-Tier Fractal Mini-Machine Auditor
+// @role          Classify Block 2 Conformance, Audit O.1..O.K & Verify Posture
+// @maturity      Rev 5 5-Block Hardened | Quad-State Fractal Mini-Machine Auditor
 // @chassis       zero-deps | Rust 2024 std-only
 // @scale         O(N) single-pass Block 2 intake, preamble & posture analyzer
 // @seams         in: core + rules + metadata | out: all format auditors + cli
-// @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
-//                2. Classifies Block 2 cleanly into -1:ROLLBACK, 0:PASSED_OUTDATED,
-//                   or +1:STANDARD without breaking clean legacy Rev 5 files.
+// @invariants    1. Universal 5-Block Protocol (Rev 5, [80, 100] cols).
+//                2. Classifies Block 2 cleanly into NULL:ERROR, -1:OUTDATED,
+//                   0:MINIMAL, or +1:STANDARD without breaking clean Rev 5.
 //                3. Extracts deterministic IntakeBehavioralProfile and rejects
 //                   any contradiction between @intake_posture and live wiring.
 //
@@ -63,7 +63,8 @@ use crate::auditors::metadata::{
 };
 use crate::core::{
     CheckReport, OpeningTier, find_opening_vestibule_span, is_block_banner_line,
-    strip_unquoted_hash, strip_vault_comment_prefix,
+    is_supported_vault_width, strip_unquoted_hash, strip_vault_comment_prefix,
+    vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 
@@ -94,12 +95,18 @@ pub struct IntakeBehavioralProfile {
     pub observed_strict_warnings: bool,
     /// Count of active non-comment preamble lines stranded before `BLOCK 2:`.
     pub orphan_preamble_lines: usize,
-    /// Detected `O.1..O.6` chamber markers inside Block 2.
+    /// Detected `O.1..O.K` chamber markers inside Block 2.
     pub chambers_found: Vec<String>,
+    /// Ordered countable `O.1..O.K` chamber numbers extracted in Block 2.
+    pub chamber_numbers: Vec<usize>,
+    /// Explicitly omitted non-core chambers (`omit=O.x` or `O.x: [OMITTED]`).
+    pub omitted_chambers: Vec<String>,
     /// Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 2.
     pub z_markers_found: Vec<String>,
-    /// True when `BLOCK 2:` opens a wide `140`-col Sovereign Opening Vestibule.
+    /// True when `BLOCK 2:` opens a wide Sovereign Opening Vestibule (`140` or `143` cols).
     pub has_140_vestibule: bool,
+    /// Detected column width of the Opening Vestibule (`143`, `140`, or `0`).
+    pub detected_vault_cols: usize,
     /// True when Vestibule flow gate markers (`V-SPACE`, `OPENING`, `BODY`, `-->`) appear.
     pub has_flow_gate: bool,
     /// True when dual-audience Block 2 rationale (`Everyday` + `Systems`/`Architect`) appears.
@@ -110,18 +117,34 @@ pub struct IntakeBehavioralProfile {
     pub contradictions: Vec<String>,
     /// True when active Block 2 C/C++ code exposes an `extern "C"` or `__cplusplus` guard.
     pub observed_has_extern_c: bool,
+    /// True when active Block 2 C/C++ code guards C declarations with `__ASSEMBLER__`.
+    pub observed_has_asm_guard: bool,
     /// True when active Block 2 C/C++ code includes `<stdio.h>`, `<stdlib.h>`, or `<string.h>`.
     pub observed_has_hosted_c_include: bool,
     /// True when active Block 2 C/C++ code calls `malloc`, `calloc`, `realloc`, or `free`.
     pub observed_has_heap_alloc: bool,
+    /// True when active Block 2 Rust code declares `#![no_std]` or `#![cfg_attr(..., no_std)]`.
+    pub observed_rust_no_std_attr: bool,
+    /// True when active Block 2 Rust code imports `std::` / `alloc::` or `extern crate std`.
+    pub observed_rust_std_import: bool,
+    /// True when active Block 2 Rust code uses heap containers/macros (`Vec::`, `vec![`, etc.).
+    pub observed_rust_heap_alloc: bool,
+    /// True when active Block 2 Rust code uses `#[repr(C)]` or `#[repr(u8)]`.
+    pub observed_rust_repr_c: bool,
+    /// True when active Block 2 Rust code contains standalone `unsafe` tokens.
+    pub observed_rust_unsafe: bool,
     /// True when `BLOCK 2:` banner exists in the buffer.
     pub has_block2_banner: bool,
+    /// True when legacy Rev 5 `Sub-Assembly 2.` section headers appear in Block 2.
+    pub has_legacy_subassembly: bool,
+    /// True when Block 2 explicitly declares skeleton / minimal mode.
+    pub has_skeleton_marker: bool,
 }
 
-/// Complete three-tier Block 2 assessment outcome for a single audited file.
+/// Complete quad-state Block 2 assessment outcome for a single audited file.
 #[derive(Debug, Clone)]
 pub struct OpeningAssessment {
-    /// Final three-tier classification (`Standard`, `AlignedOutdated`, `Misaligned`).
+    /// Final quad-state tier (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
     pub tier: OpeningTier,
     /// Extracted fractal intake chambers, preamble count, and posture profile.
     pub profile: IntakeBehavioralProfile,
@@ -228,6 +251,7 @@ fn inspect_opening_vestibule_geometry(
     ) {
         prof.has_140_vestibule = true;
         let span = &lines[start_ln - 1..end_ln];
+        prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
         let errs = crate::auditors::metadata::inspect_framed_image_span(
             span,
             start_ln,
@@ -319,19 +343,101 @@ fn count_orphan_preamble_lines(
     count
 }
 
-fn detect_chamber_decl(clean: &str) -> Option<usize> {
-    if clean.contains("BLOCK 2:") || clean.contains("V-SPACE") {
-        return None;
+fn extract_o_numbers(clean: &str) -> Vec<usize> {
+    if clean.contains("BLOCK 2:")
+        || clean.contains("V-SPACE")
+        || clean.contains("Level 2 ")
+        || clean.contains("Chambers:")
+    {
+        return Vec::new();
     }
-    for n in 1..=6usize {
-        let colon = format!("O.{n}:");
-        let paren = format!("(O.{n})");
-        let code = format!("(`O.{n}`)");
-        if clean.contains(&colon) || clean.contains(&paren) || clean.contains(&code) {
-            return Some(n);
+    let mut nums = Vec::new();
+    let bytes = clean.as_bytes();
+    let mut i = 0usize;
+    while i + 2 < bytes.len() {
+        if bytes[i] == b'O' && bytes[i + 1] == b'.' {
+            let prev_ok = i == 0
+                || !(bytes[i - 1].is_ascii_alphanumeric()
+                    || bytes[i - 1] == b'.'
+                    || bytes[i - 1] == b'/'
+                    || bytes[i - 1] == b'_');
+            let mut j = i + 2;
+            while j < bytes.len() && bytes[j].is_ascii_digit() {
+                j += 1;
+            }
+            if prev_ok && j > i + 2 {
+                let is_range = j + 1 < bytes.len() && bytes[j] == b'.' && bytes[j + 1] == b'.';
+                let is_subchamber =
+                    j + 1 < bytes.len() && bytes[j] == b'.' && bytes[j + 1].is_ascii_digit();
+                let next_ok = !is_range
+                    && j < bytes.len()
+                    && (bytes[j] == b':'
+                        || bytes[j] == b')'
+                        || (bytes[j] == b'`' && j + 1 < bytes.len() && bytes[j + 1] == b')')
+                        || (i > 0 && bytes[i - 1] == b'[' && bytes[j] == b']')
+                        || is_subchamber);
+                if next_ok
+                    && let Ok(n) = clean[i + 2..j].parse::<usize>()
+                    && n >= 1
+                    && !nums.contains(&n)
+                {
+                    nums.push(n);
+                }
+            }
+            i = j;
+        } else {
+            i += 1;
         }
     }
-    None
+    nums
+}
+
+fn extract_omitted_chambers_on_line(
+    raw_line: &str,
+    clean: &str,
+    kind: MetadataFileKind,
+) -> Vec<String> {
+    let upper = clean.to_ascii_uppercase();
+    if !upper.contains("[OMITTED]") {
+        return Vec::new();
+    }
+    let trim = raw_line.trim_start();
+    if kind == MetadataFileKind::Adoc && !trim.starts_with("||") {
+        return Vec::new();
+    }
+    let mut out = Vec::new();
+    let bytes = upper.as_bytes();
+    let mut i = 0usize;
+    while i + 2 < bytes.len() {
+        if bytes[i] == b'O' && bytes[i + 1] == b'.' && bytes[i + 2].is_ascii_digit() {
+            let prev_ok = i == 0 || !bytes[i - 1].is_ascii_alphanumeric();
+            let mut j = i + 2;
+            while j < bytes.len() && bytes[j].is_ascii_digit() {
+                j += 1;
+            }
+            if prev_ok {
+                let rest = upper[j..].trim_start();
+                let is_box_header = clean.starts_with("+---[") || clean.starts_with("+ - [");
+                let explicit_omit = rest.starts_with("[OMITTED]")
+                    || rest.starts_with(": [OMITTED]")
+                    || rest.starts_with("] [OMITTED]")
+                    || (is_box_header && extract_o_numbers(clean).len() == 1);
+                if explicit_omit
+                    && let Ok(n) = upper[i + 2..j].parse::<usize>()
+                    && n >= 1
+                {
+                    let tag = format!("O.{n}");
+                    if !out.contains(&tag) {
+                        out.push(tag);
+                    }
+                }
+            }
+            i = j;
+        } else {
+            i += 1;
+        }
+    }
+    out
 }
 
 fn scan_block2_chambers_and_wiring(
@@ -349,13 +455,24 @@ fn scan_block2_chambers_and_wiring(
     let mut active_toml_sec = String::new();
     let mut active_frame_sec = String::new();
     let mut last_chamber = 0usize;
+    let mut combined_range: Option<(usize, usize)> = None;
+    let mut in_adoc_fence = false;
     let mut in_c_block_comment = false;
+    let mut rust_block_depth = 0usize;
 
     for (rel_idx, raw_line) in block2_lines.iter().enumerate() {
         let line_no = scan_start_ln + rel_idx;
-        if kind == MetadataFileKind::Adoc && raw_line.trim() == "////" {
-            last_chamber = 0;
-            continue;
+        if kind == MetadataFileKind::Adoc {
+            let trim = raw_line.trim();
+            if trim == "////" {
+                last_chamber = 0;
+                combined_range = None;
+                continue;
+            }
+            if trim == "----" {
+                in_adoc_fence = !in_adoc_fence;
+                continue;
+            }
         }
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
         for c in &rules.open_standard_chambers {
@@ -363,18 +480,46 @@ fn scan_block2_chambers_and_wiring(
                 prof.chambers_found.push(c.clone());
             }
         }
-        if prof.has_140_vestibule
-            && let Some(n) = detect_chamber_decl(&clean)
-        {
-            if n < last_chamber {
-                prof.vestibule_geometry_errors.push((
-                    line_no,
-                    format!(
-                        "Out-of-order Block 2 chambers: O.{last_chamber} declared before O.{n}"
-                    ),
-                ));
-            } else {
-                last_chamber = n;
+        if !in_adoc_fence {
+            for tag in extract_omitted_chambers_on_line(raw_line, &clean, kind) {
+                if !prof.omitted_chambers.contains(&tag) {
+                    prof.omitted_chambers.push(tag);
+                }
+            }
+            if clean.starts_with("+ - -") || clean.starts_with("+---") {
+                combined_range = None;
+            }
+            let nums = extract_o_numbers(&clean);
+            let is_combined_roof = (clean.starts_with("+ - [") || clean.starts_with("+---["))
+                && nums.len() >= 2
+                && nums.windows(2).all(|w| w[0] <= w[1]);
+            for &n in &nums {
+                let tag = format!("O.{n}");
+                if !prof.chambers_found.contains(&tag) {
+                    prof.chambers_found.push(tag);
+                }
+                if !prof.chamber_numbers.contains(&n) {
+                    prof.chamber_numbers.push(n);
+                }
+                if prof.has_140_vestibule {
+                    let in_open_combo =
+                        combined_range.is_some_and(|(lo, hi)| n >= lo && n <= hi);
+                    if n < last_chamber && !in_open_combo {
+                        prof.vestibule_geometry_errors.push((
+                            line_no,
+                            format!(
+                                "Out-of-order Block 2 chambers: O.{last_chamber} before O.{n}"
+                            ),
+                        ));
+                    } else if n > last_chamber {
+                        last_chamber = n;
+                    }
+                }
+            }
+            if is_combined_roof
+                && let (Some(&lo), Some(&hi)) = (nums.first(), nums.last())
+            {
+                combined_range = Some((lo, hi));
             }
         }
         for z in &rules.meta_z_markers {
@@ -387,15 +532,23 @@ fn scan_block2_chambers_and_wiring(
         if raw_line.contains("V-SPACE") || raw_line.contains("0 SHALEM") {
             has_vspace = true;
         }
+        if raw_line.contains("Sub-Assembly 2.") {
+            prof.has_legacy_subassembly = true;
+        }
+        if raw_line.contains("SKELETON") || raw_line.contains("MINIMAL SKELETON") {
+            prof.has_skeleton_marker = true;
+        }
         if raw_line.contains("-->") && raw_line.contains("OPENING") && raw_line.contains("BODY") {
             has_flow_arrow = true;
         }
-        if raw_line.contains("For Everyday") {
+        if raw_line.contains("For Everyday") || clean.contains("Everyday:") {
             has_everyday = true;
         }
         if raw_line.contains("For Systems")
             || raw_line.contains("Engine Architects")
             || raw_line.contains("Systems Architects")
+            || clean.contains("Systems:")
+            || clean.contains("Systems :")
         {
             has_systems = true;
         }
@@ -405,6 +558,22 @@ fn scan_block2_chambers_and_wiring(
             parse_posture_tokens(after, &mut prof.declared_posture);
         } else if let Some(after) = raw_line.trim().strip_prefix("// @intake_posture") {
             parse_posture_tokens(after, &mut prof.declared_posture);
+        }
+        if let Some(omit_val) = prof.declared_posture.get("omit").cloned() {
+            for item in omit_val.split(',') {
+                let norm = item.trim().to_ascii_uppercase();
+                if norm.starts_with("O.") && !prof.omitted_chambers.contains(&norm) {
+                    prof.omitted_chambers.push(norm);
+                }
+            }
+        }
+        if prof
+            .declared_posture
+            .get("skeleton")
+            .map(String::as_str)
+            == Some("true")
+        {
+            prof.has_skeleton_marker = true;
         }
 
         if raw_line.contains("OMNI_BEDROCK_STRICT_FLAGS")
@@ -418,6 +587,9 @@ fn scan_block2_chambers_and_wiring(
         if kind == MetadataFileKind::C {
             let active_c = strip_c_comments_on_line(raw_line, &mut in_c_block_comment);
             inspect_c_wiring_line(&active_c, rules, prof);
+        } else if kind == MetadataFileKind::Rust {
+            let active_rs = strip_rust_comments_on_line(raw_line, &mut rust_block_depth);
+            inspect_rust_wiring_line(&active_rs, prof);
         } else if matches!(
             kind,
             MetadataFileKind::Toml
@@ -452,24 +624,28 @@ fn inspect_active_wiring_line(
     prof: &mut IntakeBehavioralProfile,
 ) {
     if kind == MetadataFileKind::Tablet {
-        if raw_line.len() == vault_cols
+        if is_supported_vault_width(raw_line.len(), vault_cols)
             && raw_line.starts_with("|| | ")
-            && raw_line.get(119..121) == Some("||")
-            && let Some(court) = raw_line.get(4..117).map(str::trim)
         {
-            for seg in court.split('|') {
-                if let Some((lhs, rhs)) = seg.split_once(':') {
-                    match lhs.trim() {
-                        "python_allowed" => {
-                            prof.observed_python_allowed = parse_bool_prefix(rhs);
+            let p = vault_pillar_idx_for_width(raw_line.len());
+            let r = vault_room_right_idx_for_width(raw_line.len());
+            if raw_line.get(p..p + 2) == Some("||")
+                && let Some(court) = raw_line.get(4..r).map(str::trim)
+            {
+                for seg in court.split('|') {
+                    if let Some((lhs, rhs)) = seg.split_once(':') {
+                        match lhs.trim() {
+                            "python_allowed" => {
+                                prof.observed_python_allowed = parse_bool_prefix(rhs);
+                            }
+                            "allow_global_egress" | "allow_global_egress_default" => {
+                                prof.observed_egress_allowed = parse_bool_prefix(rhs);
+                            }
+                            "zero_brick_probes" | "zero_brick_read_only_probes" => {
+                                prof.observed_read_only_probes = parse_bool_prefix(rhs);
+                            }
+                            _ => {}
                         }
-                        "allow_global_egress" | "allow_global_egress_default" => {
-                            prof.observed_egress_allowed = parse_bool_prefix(rhs);
-                        }
-                        "zero_brick_probes" | "zero_brick_read_only_probes" => {
-                            prof.observed_read_only_probes = parse_bool_prefix(rhs);
-                        }
-                        _ => {}
                     }
                 }
             }
@@ -487,8 +663,18 @@ fn inspect_active_wiring_line(
         if trim.starts_with("+==") || trim.starts_with("+--") || trim.starts_with("||") {
             return;
         }
-        let court = if raw_line.len() == vault_cols && raw_line.get(119..121) == Some("||") {
-            raw_line[..118].trim_end().strip_suffix('|').unwrap_or(&raw_line[..118]).trim()
+        let court = if is_supported_vault_width(raw_line.len(), vault_cols) {
+            let p = vault_pillar_idx_for_width(raw_line.len());
+            let r = vault_room_right_idx_for_width(raw_line.len());
+            if raw_line.get(p..p + 2) == Some("||") {
+                raw_line[..=r]
+                    .trim_end()
+                    .strip_suffix('|')
+                    .unwrap_or(&raw_line[..r])
+                    .trim()
+            } else {
+                trim
+            }
         } else {
             trim
         };
@@ -617,6 +803,37 @@ pub(crate) fn has_c_call_token(code: &str, sym: &str) -> bool {
     false
 }
 
+pub(crate) fn has_standalone_c_ident(code: &str, ident: &str) -> bool {
+    let bytes = code.as_bytes();
+    let target = ident.as_bytes();
+    let mut in_string = false;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if b == b'"' {
+            let escaped = i > 0 && bytes[i - 1] == b'\\';
+            if !escaped {
+                in_string = !in_string;
+            }
+            i += 1;
+            continue;
+        }
+        if !in_string && i + target.len() <= bytes.len() && &bytes[i..i + target.len()] == target
+        {
+            let left_ok = i == 0
+                || !(bytes[i - 1].is_ascii_alphanumeric() || bytes[i - 1] == b'_');
+            let end = i + target.len();
+            let right_ok = end == bytes.len()
+                || !(bytes[end].is_ascii_alphanumeric() || bytes[end] == b'_');
+            if left_ok && right_ok {
+                return true;
+            }
+        }
+        i += 1;
+    }
+    false
+}
+
 fn inspect_c_wiring_line(active: &str, rules: &RuleSet, prof: &mut IntakeBehavioralProfile) {
     let trimmed = active.trim();
     if trimmed.is_empty() {
@@ -624,6 +841,9 @@ fn inspect_c_wiring_line(active: &str, rules: &RuleSet, prof: &mut IntakeBehavio
     }
     if trimmed.contains("extern \"C\"") || trimmed.contains("__cplusplus") {
         prof.observed_has_extern_c = true;
+    }
+    if trimmed.contains("__ASSEMBLER__") {
+        prof.observed_has_asm_guard = true;
     }
     if trimmed.starts_with("#include")
         && rules
@@ -639,6 +859,135 @@ fn inspect_c_wiring_line(active: &str, rules: &RuleSet, prof: &mut IntakeBehavio
         .any(|alloc| has_c_call_token(trimmed, alloc))
     {
         prof.observed_has_heap_alloc = true;
+    }
+}
+
+/// Strips `//` and nested `/* ... */` Rust comments on one line outside string literals.
+pub(crate) fn strip_rust_comments_on_line(line: &str, block_depth: &mut usize) -> String {
+    let bytes = line.as_bytes();
+    let mut out = String::new();
+    let mut in_string = false;
+    let mut i = 0usize;
+
+    while i < bytes.len() {
+        let b = bytes[i];
+        if *block_depth > 0 {
+            if b == b'/' && i + 1 < bytes.len() && bytes[i + 1] == b'*' {
+                *block_depth += 1;
+                i += 2;
+            } else if b == b'*' && i + 1 < bytes.len() && bytes[i + 1] == b'/' {
+                *block_depth -= 1;
+                i += 2;
+            } else {
+                i += 1;
+            }
+            continue;
+        }
+        if !in_string && b == b'/' && i + 1 < bytes.len() {
+            if bytes[i + 1] == b'/' {
+                break;
+            }
+            if bytes[i + 1] == b'*' {
+                *block_depth += 1;
+                i += 2;
+                continue;
+            }
+        }
+        if b == b'"' {
+            let escaped = i > 0 && bytes[i - 1] == b'\\';
+            if !escaped {
+                in_string = !in_string;
+            }
+        }
+        out.push(b as char);
+        i += 1;
+    }
+    out
+}
+
+/// Searches `code` for `pat` outside double-quoted strings with optional ident boundaries.
+fn find_unquoted_rust_token(code: &str, pat: &str, left_bound: bool, right_bound: bool) -> bool {
+    let bytes = code.as_bytes();
+    let target = pat.as_bytes();
+    if target.is_empty() || target.len() > bytes.len() {
+        return false;
+    }
+    let mut in_string = false;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if b == b'"' {
+            let escaped = i > 0 && bytes[i - 1] == b'\\';
+            if !escaped {
+                in_string = !in_string;
+            }
+            i += 1;
+            continue;
+        }
+        if !in_string && i + target.len() <= bytes.len() && &bytes[i..i + target.len()] == target
+        {
+            let left_ok = !left_bound
+                || i == 0
+                || !(bytes[i - 1].is_ascii_alphanumeric() || bytes[i - 1] == b'_');
+            let end = i + target.len();
+            let right_ok = !right_bound
+                || end == bytes.len()
+                || !(bytes[end].is_ascii_alphanumeric() || bytes[end] == b'_');
+            if left_ok && right_ok {
+                return true;
+            }
+        }
+        i += 1;
+    }
+    false
+}
+
+/// Returns `true` when standalone identifier `ident` appears outside Rust strings.
+pub(crate) fn has_standalone_rust_ident(code: &str, ident: &str) -> bool {
+    find_unquoted_rust_token(code, ident, true, true)
+}
+
+/// Returns `true` when hosted `std::` or `alloc::` imports/paths appear outside Rust strings.
+pub(crate) fn has_rust_std_import(code: &str) -> bool {
+    find_unquoted_rust_token(code, "use std::", true, false)
+        || find_unquoted_rust_token(code, "use alloc::", true, false)
+        || find_unquoted_rust_token(code, "extern crate std", true, true)
+        || find_unquoted_rust_token(code, "extern crate alloc", true, true)
+        || find_unquoted_rust_token(code, "std::", true, false)
+}
+
+/// Returns `true` when dynamic heap types or macros appear outside Rust strings.
+pub(crate) fn has_rust_heap_alloc(code: &str) -> bool {
+    find_unquoted_rust_token(code, "Vec::", true, false)
+        || find_unquoted_rust_token(code, "String::", true, false)
+        || find_unquoted_rust_token(code, "Box::", true, false)
+        || find_unquoted_rust_token(code, "BTreeMap::", true, false)
+        || find_unquoted_rust_token(code, "HashMap::", true, false)
+        || find_unquoted_rust_token(code, "vec![", true, false)
+        || find_unquoted_rust_token(code, "format!(", true, false)
+}
+
+fn inspect_rust_wiring_line(active: &str, prof: &mut IntakeBehavioralProfile) {
+    let trimmed = active.trim();
+    if trimmed.is_empty() {
+        return;
+    }
+    if trimmed.contains("#![no_std]")
+        || (trimmed.contains("#![cfg_attr(") && trimmed.contains("no_std"))
+    {
+        prof.observed_rust_no_std_attr = true;
+    }
+    if trimmed.contains("#[repr(C)]") || trimmed.contains("#[repr(u8)]") {
+        prof.observed_rust_repr_c = true;
+    }
+    if has_rust_std_import(trimmed) {
+        prof.observed_rust_std_import = true;
+    }
+    if has_rust_heap_alloc(trimmed) {
+        prof.observed_rust_heap_alloc = true;
+    }
+    if has_standalone_rust_ident(trimmed, "unsafe") {
+        prof.observed_rust_unsafe = true;
     }
 }
 
@@ -723,9 +1072,33 @@ fn verify_posture_consistency(prof: &mut IntakeBehavioralProfile) {
                 .into(),
         );
     }
-    if decl.get("zero_heap").map(String::as_str) == Some("true") && prof.observed_has_heap_alloc {
+    if decl.get("zero_heap").map(String::as_str) == Some("true")
+        && (prof.observed_has_heap_alloc || prof.observed_rust_heap_alloc)
+    {
         prof.contradictions.push(
             "@intake_posture claims zero_heap=true while heap allocator call detected".into(),
+        );
+    }
+    if decl.get("no_std").map(String::as_str) == Some("true") && prof.observed_rust_std_import {
+        prof.contradictions.push(
+            "@intake_posture claims no_std=true while hosted std::/alloc:: import appeared".into(),
+        );
+    }
+    if decl.get("no_std_crate").map(String::as_str) == Some("true")
+        && (!prof.observed_rust_no_std_attr || prof.observed_rust_std_import)
+    {
+        prof.contradictions.push(
+            "@intake_posture claims no_std_crate=true without #![no_std]/no_std gate".into(),
+        );
+    }
+    if decl.get("repr_c").map(String::as_str) == Some("true") && !prof.observed_rust_repr_c {
+        prof.contradictions.push(
+            "@intake_posture claims repr_c=true without #[repr(C)]/#[repr(u8)] declaration".into(),
+        );
+    }
+    if decl.get("zero_unsafe").map(String::as_str) == Some("true") && prof.observed_rust_unsafe {
+        prof.contradictions.push(
+            "@intake_posture claims zero_unsafe=true while unsafe keyword appeared".into(),
         );
     }
     if decl.get("extern_c").map(String::as_str) == Some("true") && !prof.observed_has_extern_c {
@@ -733,14 +1106,26 @@ fn verify_posture_consistency(prof: &mut IntakeBehavioralProfile) {
             "@intake_posture claims extern_c=true without __cplusplus extern \"C\" guard".into(),
         );
     }
+    if decl.get("asm_safe").map(String::as_str) == Some("true") && !prof.observed_has_asm_guard {
+        prof.contradictions.push(
+            "@intake_posture claims asm_safe=true without __ASSEMBLER__ guard".into(),
+        );
+    }
+    for core in ["O.1", "O.3"] {
+        if prof.omitted_chambers.iter().any(|c| c == core) {
+            prof.contradictions.push(format!(
+                "Load-bearing Block 2 core chamber {core} cannot be omitted via [OMITTED]/omit="
+            ));
+        }
+    }
 }
 
 // -----------------------------------------------------------------------------
-// Sub-Assembly 3.2: Three-Tier Opening Classifier
+// Sub-Assembly 3.2: Quad-State Opening Classifier
 // -----------------------------------------------------------------------------
 
 /// Audits Block 2 Opening Intake for one file, pushing hard errors on
-/// `FAILED` violations and recording `[OPEN]` tier counters cleanly on `report`.
+/// `NULL:ERROR` violations and recording `[OPEN]` tier counters cleanly on `report`.
 pub fn audit_opening_with_rules(
     path: &Path,
     text: &str,
@@ -780,7 +1165,7 @@ pub fn audit_opening_with_rules(
             ));
         }
         for c in &rules.open_standard_chambers {
-            if !profile.chambers_found.contains(c) {
+            if !profile.chambers_found.contains(c) && !profile.omitted_chambers.contains(c) {
                 gaps.push(format!("chamber:{c}"));
             }
         }
@@ -802,14 +1187,34 @@ pub fn audit_opening_with_rules(
             hard_errors.push((
                 None,
                 format!(
-                    "Incomplete 140-col Opening Vestibule missing: {}",
+                    "Incomplete {}-col Opening Vestibule missing: {}",
+                    profile.detected_vault_cols,
                     gaps.join(", ")
                 ),
+            ));
+        }
+        if profile.has_140_vestibule
+            && profile.detected_vault_cols != 0
+            && profile.detected_vault_cols != rules.vault_cols
+            && hard_errors.is_empty()
+        {
+            gaps.push(format!(
+                "vestibule-{} (transitional {}-col hull; upgrade to Option A {}+1 LF = {} B)",
+                rules.vault_cols,
+                profile.detected_vault_cols,
+                rules.vault_cols,
+                rules.vault_cols + 1
             ));
         }
     } else if rules.open_require_intake_posture && profile.declared_posture.is_empty() {
         gaps.push("intake-posture (@intake_posture t=0 declaration)".into());
     }
+
+    let is_transitional_140 = profile.has_140_vestibule
+        && profile.detected_vault_cols != 0
+        && profile.detected_vault_cols != rules.vault_cols;
+    let is_legacy_rev5 = !profile.has_skeleton_marker
+        && (profile.orphan_preamble_lines > 0 || profile.has_legacy_subassembly);
 
     let tier = if !hard_errors.is_empty() {
         for (line_no, msg) in hard_errors {
@@ -818,8 +1223,10 @@ pub fn audit_opening_with_rules(
         OpeningTier::Misaligned
     } else if gaps.is_empty() {
         OpeningTier::Standard
-    } else {
+    } else if !rules.open_allow_minimal_skeleton || is_transitional_140 || is_legacy_rev5 {
         OpeningTier::AlignedOutdated
+    } else {
+        OpeningTier::Minimal
     };
     report.record_opening_tier(tier);
     OpeningAssessment {
@@ -834,14 +1241,28 @@ pub fn audit_opening_with_rules(
 // ( Pure In-Memory Self-Audit Probe & Four-Section Ontological Unit Tests )
 // =============================================================================
 
-/// Executes O(1) in-memory verification of Block 2 3-tier classification and
-/// `@intake_posture` contradiction catching.
+/// Executes O(1) in-memory verification of Block 2 4-tier classification
+/// (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`) and posture checks.
 ///
 /// # Errors
 /// Returns a static diagnostic string if classification or honesty gates drift.
 pub fn opening_self_audit() -> Result<(), &'static str> {
     let rules = RuleSet::builtin_rev5();
-    let legacy = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+    let skeleton = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+    let mut r_skel = CheckReport::default();
+    let a_skel = audit_opening_with_rules(
+        Path::new("skel.toml"),
+        skeleton,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r_skel,
+    );
+    if a_skel.tier != OpeningTier::Minimal || r_skel.error_count() != 0 {
+        return Err("opening self-audit failed: clean skeleton did not yield 0:MINIMAL");
+    }
+
+    let legacy = "# BLOCK 1:\n# BLOCK 2:\n# Sub-Assembly 2.1: Legacy Intake\n\
+                  # BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
     let mut r_leg = CheckReport::default();
     let a_leg = audit_opening_with_rules(
         Path::new("leg.toml"),
@@ -851,7 +1272,7 @@ pub fn opening_self_audit() -> Result<(), &'static str> {
         &mut r_leg,
     );
     if a_leg.tier != OpeningTier::AlignedOutdated || r_leg.error_count() != 0 {
-        return Err("opening self-audit failed: clean legacy did not yield PASSED_OUTDATED");
+        return Err("opening self-audit failed: clean legacy did not yield -1:OUTDATED");
     }
 
     let dishonest = concat!(
@@ -919,32 +1340,32 @@ mod tests {
     use crate::core::T4Verdict;
 
     fn sample_standard_opening_toml() -> String {
-        let cap = format!("# +{}+{}+", "=".repeat(116), "=".repeat(19));
+        let cap = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
         let row = |left: &str, right: &str| -> String {
-            let lpad = format!("{left:<114}");
+            let lpad = format!("{left:<117}");
             let rpad = format!("{right:<16}");
             format!("# || {lpad}|| {rpad}||")
         };
         let box_roof = |title: &str, right: &str| -> String {
             let head = format!("+---[ {title} ]");
-            let dashes = "-".repeat(112usize.saturating_sub(head.len()));
+            let dashes = "-".repeat(115usize.saturating_sub(head.len()));
             row(&format!("{head}{dashes}+"), right)
         };
         let box_floor = |right: &str| -> String {
-            row(&format!("+{}+", "-".repeat(111)), right)
+            row(&format!("+{}+", "-".repeat(114)), right)
         };
         let code = |src: &str, right: &str| -> String {
-            let lpad = format!("{src:<115}");
+            let lpad = format!("{src:<118}");
             let rpad = format!("{right:<16}");
             format!("{lpad}# | || {rpad}||")
         };
         let aside_roof = |title: &str, right: &str| -> String {
             let head = format!("  + - [ {title} ] ");
-            let dashes = "-".repeat(111usize.saturating_sub(head.len()));
+            let dashes = "-".repeat(114usize.saturating_sub(head.len()));
             row(&format!("{head}{dashes}+"), right)
         };
         let aside_floor = |right: &str| -> String {
-            let body = " -".repeat(53);
+            let body = " -".repeat(54);
             row(&format!("  +{body} - +"), right)
         };
         let out = vec![
@@ -1016,6 +1437,92 @@ mod tests {
         assert_eq!(a.profile.orphan_preamble_lines, 0);
     }
 
+    #[test]
+    fn test_opening_sec1_always_pass_compact_dual_audience_and_minimal_skeleton() {
+        let rules = RuleSet::builtin_rev5();
+        let skeleton = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+        let mut r_skel = CheckReport::default();
+        let a_skel = audit_opening_with_rules(
+            Path::new("skel.toml"),
+            skeleton,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_skel,
+        );
+        assert_eq!(a_skel.tier, OpeningTier::Minimal);
+        assert_eq!(r_skel.opening_minimal, 1);
+        assert_eq!(r_skel.verdict(), T4Verdict::Proceed);
+
+        let compact = sample_standard_opening_toml()
+            .replace(
+                "  : For Everyday Builders: Plain checklist before running probes.",
+                "  : Everyday: Plain checklist before running probes.             ",
+            )
+            .replace(
+                "  : For Systems Programmers & Architects: Fixed bounds + zero external deps.",
+                "  : Systems : Fixed bounds + zero external deps.                            ",
+            );
+        let mut r_cmp = CheckReport::default();
+        let a_cmp = audit_opening_with_rules(
+            Path::new("compact.toml"),
+            &compact,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_cmp,
+        );
+        assert_eq!(a_cmp.tier, OpeningTier::Standard, "gaps: {:?}", a_cmp.gaps);
+        assert!(a_cmp.profile.has_dual_audience);
+
+        let expanded = sample_standard_opening_toml()
+            .replace(
+                "O.5: Dual-Audience Mental Model | Z=-1 SANCTUARY",
+                "O.7: Dual-Audience Mental Model | Z=-1 SANCTUARY",
+            )
+            .replace(
+                "O.6: Pre-Body Equilibrium & Intake Posture | Z=-1 SANCTUARY",
+                "O.8: Pre-Body Equilibrium & Intake Posture | Z=-1 SANCTUARY",
+            )
+            .replace("[O.5]", "[O.7]")
+            .replace("[O.6]", "[O.8]")
+            .replace(
+                "@intake_posture wx_safe=true | zero_deps=true | python=false",
+                "@intake_posture wx_safe=true | zero_deps=true | python=false | omit=O.5,O.6",
+            );
+        let row_line = format!(
+            "# || {:<117}|| {:<16}||",
+            "  : @intake_posture wx_safe=true | zero_deps=true | python=false | omit=O.5,O.6",
+            "[O.8] PROMISE"
+        );
+        let orig_line = format!(
+            "# || {:<117}|| {:<16}||",
+            "  : @intake_posture wx_safe=true | zero_deps=true | python=false",
+            "[O.8] PROMISE"
+        );
+        let post_line = expanded
+            .lines()
+            .find(|l| l.contains("@intake_posture"))
+            .unwrap_or(&orig_line);
+        let expanded_ok = expanded.replacen(post_line, &row_line, 1);
+        let mut r_exp = CheckReport::default();
+        let a_exp = audit_opening_with_rules(
+            Path::new("expanded_o8.toml"),
+            &expanded_ok,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_exp,
+        );
+        assert_eq!(
+            a_exp.tier,
+            OpeningTier::Standard,
+            "gaps: {:?}, issues: {:?}",
+            a_exp.gaps,
+            r_exp.issues
+        );
+        assert_eq!(a_exp.profile.chamber_numbers, vec![1, 2, 3, 4, 7, 8]);
+        assert!(a_exp.profile.omitted_chambers.contains(&"O.5".to_string()));
+        assert!(a_exp.profile.omitted_chambers.contains(&"O.6".to_string()));
+    }
+
     // -------------------------------------------------------------------------
     // Section 2: Never Fail (Fractured Image, Open Box, Reorder & Lies)
     // -------------------------------------------------------------------------
@@ -1080,9 +1587,9 @@ mod tests {
         let long_code = format!(
             "id = \"{}\"{}# | || [O.1] LONG_ID    ||",
             "x".repeat(97),
-            " ".repeat(10)
+            " ".repeat(13)
         );
-        assert_eq!(long_code.len(), 140);
+        assert_eq!(long_code.len(), 143);
         let over100: String = sample_standard_opening_toml()
             .lines()
             .map(|l| {
@@ -1103,6 +1610,98 @@ mod tests {
             &mut r5,
         );
         assert_eq!(a5.tier, OpeningTier::Misaligned);
+
+        let asm_ok = "// BLOCK 1:\n// BLOCK 2:\n#ifndef __ASSEMBLER__\n\
+                      #ifdef __cplusplus\nextern \"C\" {\n#endif\n#endif\n\
+                      // @intake_posture asm_safe=true|extern_c=true\n\
+                      // BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n";
+        let mut r6 = CheckReport::default();
+        let a6 = audit_opening_with_rules(
+            Path::new("asm_ok.h"),
+            asm_ok,
+            MetadataFileKind::C,
+            &rules,
+            &mut r6,
+        );
+        assert!(a6.profile.observed_has_asm_guard);
+        assert!(a6.profile.contradictions.is_empty());
+
+        let asm_bad = asm_ok.replace("#ifndef __ASSEMBLER__\n", "");
+        let mut r7 = CheckReport::default();
+        let a7 = audit_opening_with_rules(
+            Path::new("asm_bad.h"),
+            &asm_bad,
+            MetadataFileKind::C,
+            &rules,
+            &mut r7,
+        );
+        assert_eq!(a7.tier, OpeningTier::Misaligned);
+        assert!(a7.profile.contradictions.iter().any(|c| c.contains("asm_safe")));
+
+        let rs_ok = concat!(
+            "// BLOCK 1:\n// BLOCK 2:\n#![cfg_attr(not(feature = \"std\"), no_std)]\n",
+            "#[repr(C)]\npub struct S(u8);\n",
+            "// @",
+            "intake_posture no_std_crate=true|zero_heap=true|repr_c=true|zero_unsafe=true\n",
+            "// BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n",
+        );
+        let mut r8 = CheckReport::default();
+        let a8 = audit_opening_with_rules(
+            Path::new("ok.rs"),
+            rs_ok,
+            MetadataFileKind::Rust,
+            &rules,
+            &mut r8,
+        );
+        assert!(a8.profile.observed_rust_no_std_attr);
+        assert!(a8.profile.observed_rust_repr_c);
+        assert!(a8.profile.contradictions.is_empty(), "{:?}", a8.profile.contradictions);
+
+        let rs_bad = rs_ok.replace("pub struct S(u8);", "use std::vec::Vec;\nunsafe fn u() {}");
+        let mut r9 = CheckReport::default();
+        let a9 = audit_opening_with_rules(
+            Path::new("bad.rs"),
+            &rs_bad,
+            MetadataFileKind::Rust,
+            &rules,
+            &mut r9,
+        );
+        assert_eq!(a9.tier, OpeningTier::Misaligned);
+        assert!(a9.profile.contradictions.len() >= 2);
+
+        let core_omit = sample_standard_opening_toml().replacen(
+            "@intake_posture wx_safe=true | zero_deps=true | python=false",
+            "@intake_posture wx_safe=true|zero_deps=true|python=false|omit=O.3",
+            1,
+        );
+        let core_omit_ok = core_omit.replacen(
+            "@intake_posture wx_safe=true|zero_deps=true|python=false|omit=O.3   ",
+            "@intake_posture wx_safe=true|zero_deps=true|python=false|omit=O.3",
+            1,
+        );
+        let mut r10 = CheckReport::default();
+        let a10 = audit_opening_with_rules(
+            Path::new("omit_core.toml"),
+            &core_omit_ok,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r10,
+        );
+        assert_eq!(a10.tier, OpeningTier::Misaligned);
+        assert!(a10.profile.contradictions.iter().any(|c| c.contains("O.3")));
+
+        let o8_o7_bad = sample_standard_opening_toml()
+            .replace("O.5: Dual-Audience", "O.8: Dual-Audience")
+            .replace("O.6: Pre-Body", "O.7: Pre-Body");
+        let mut r11 = CheckReport::default();
+        let a11 = audit_opening_with_rules(
+            Path::new("o8_o7.toml"),
+            &o8_o7_bad,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r11,
+        );
+        assert_eq!(a11.tier, OpeningTier::Misaligned);
     }
 
     // -------------------------------------------------------------------------
@@ -1126,7 +1725,7 @@ mod tests {
         assert_eq!(r.verdict(), T4Verdict::Proceed);
         assert_eq!(a.profile.orphan_preamble_lines, 2);
         assert!(a.gaps.iter().any(|g| g.contains("orphan-preamble")));
-        assert!(a.gaps.iter().any(|g| g.contains("vestibule-140")));
+        assert!(a.gaps.iter().any(|g| g.contains("vestibule-143")));
     }
 
     // -------------------------------------------------------------------------

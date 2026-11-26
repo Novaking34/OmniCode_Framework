@@ -128,13 +128,28 @@ fn test_unit_opening_sec2_never_fail_rejects_posture_contradictions() {
 }
 
 // -----------------------------------------------------------------------------
-// Section 3: Invariants (Legacy Rev 5 Files Pass With 0 Errors)
+// Section 3: Invariants (0:MINIMAL Skeleton & -1:OUTDATED Legacy Files Pass)
 // -----------------------------------------------------------------------------
 
 #[test]
-fn test_unit_opening_sec3_invariants_legacy_rev5_outdated_clean() {
+fn test_unit_opening_sec3_invariants_minimal_and_legacy_clean() {
     let rules = RuleSet::builtin_rev5();
-    let legacy = "# BLOCK 1:\n# BLOCK 2:\n[dependencies]\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+    let skeleton = "# BLOCK 1:\n# BLOCK 2:\n[dependencies]\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+    let mut r_skel = CheckReport::default();
+    let a_skel = audit_opening_with_rules(
+        Path::new("skel.toml"),
+        skeleton,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r_skel,
+    );
+    assert_eq!(a_skel.tier, OpeningTier::Minimal);
+    assert_eq!(a_skel.tier.as_token(), "0:MINIMAL");
+    assert_eq!(r_skel.error_count(), 0);
+    assert_eq!(r_skel.opening_minimal, 1);
+
+    let legacy = "# BLOCK 1:\n# BLOCK 2:\n# Sub-Assembly 2.1: Legacy\n\
+                  [dependencies]\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
     let mut r = CheckReport::default();
     let a = audit_opening_with_rules(
         Path::new("leg.toml"),
@@ -144,6 +159,7 @@ fn test_unit_opening_sec3_invariants_legacy_rev5_outdated_clean() {
         &mut r,
     );
     assert_eq!(a.tier, OpeningTier::AlignedOutdated);
+    assert_eq!(a.tier.as_token(), "-1:OUTDATED");
     assert_eq!(r.error_count(), 0);
     assert_eq!(r.opening_outdated, 1);
 }

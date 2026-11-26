@@ -57,8 +57,9 @@
 use std::path::Path;
 
 use crate::core::{
-    CheckReport, DataPairIdentity, T4Verdict, TABLET_VAULT_COLS, find_non_ascii,
-    is_block_banner_line,
+    CheckReport, DataPairIdentity, LEGACY_VAULT_COLS, SOVEREIGN_VAULT_COLS, T4Verdict,
+    TABLET_VAULT_COLS, find_carriage_return, find_non_ascii, is_block_banner_line,
+    is_supported_vault_width, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 
@@ -171,10 +172,14 @@ pub fn extract_tablet_data_identity(raw: &[u8]) -> Option<DataPairIdentity> {
             continue;
         }
         let court = if line.starts_with("|| | ")
-            && line.len() >= 121
-            && line.get(119..121) == Some("||")
+            && is_supported_vault_width(line.len(), SOVEREIGN_VAULT_COLS)
         {
-            let Some(c) = line.get(4..117) else {
+            let p = vault_pillar_idx_for_width(line.len());
+            let r = vault_room_right_idx_for_width(line.len());
+            if line.get(p..p + 2) != Some("||") {
+                continue;
+            }
+            let Some(c) = line.get(4..r) else {
                 continue;
             };
             c
@@ -282,6 +287,15 @@ pub fn audit_tablet_content_with_rules(
         return;
     }
 
+    if let Some(cr_line) = find_carriage_return(raw) {
+        report.push_error(
+            path,
+            Some(cr_line),
+            "Carriage return byte 0x0D (CRLF) violates Option A 143+1 LF = 144 B Unix line ending",
+        );
+        return;
+    }
+
     let text = match std::str::from_utf8(raw) {
         Ok(s) => s,
         Err(e) => {
@@ -308,14 +322,18 @@ pub fn audit_tablet_content_with_rules(
         );
     }
 
-    let is_standard_140 = lines[0].len() == rules.vault_cols && rules.vault_cols >= 120;
-    let vault_cols = if is_standard_140 {
+    let is_option_a = lines[0].len() == rules.vault_cols && rules.vault_cols >= 123;
+    let is_legacy_wide = !is_option_a && lines[0].len() == LEGACY_VAULT_COLS;
+    let is_standard_140 = is_option_a || is_legacy_wide;
+    let vault_cols = if is_option_a {
         rules.vault_cols
+    } else if is_legacy_wide {
+        LEGACY_VAULT_COLS
     } else {
         rules.tablet_vault_cols.max(4)
     };
     let pillar_col = if is_standard_140 {
-        rules.vault_inner_cols
+        vault_pillar_idx_for_width(vault_cols) + 1
     } else {
         rules.tablet_pillar_col
     };
@@ -325,7 +343,7 @@ pub fn audit_tablet_content_with_rules(
         rules.tablet_room_left_col
     };
     let room_right_col = if is_standard_140 {
-        118
+        vault_room_right_idx_for_width(vault_cols) + 1
     } else {
         rules.tablet_room_right_col
     };
@@ -672,28 +690,28 @@ pub fn audit_tablet_with_pair(path: &Path, raw: &[u8], report: &mut CheckReport)
 // -----------------------------------------------------------------------------
 
 fn build_valid_140_sample_tablet() -> String {
-    let cap = format!("+{}+", "=".repeat(138));
-    let tjoint = format!("+{}+{}+", "=".repeat(118), "=".repeat(19));
-    let row = |court: &str, gut: &str| format!("|| {:<115} || {:<15} ||\n", court, gut);
+    let cap = format!("+{}+", "=".repeat(141));
+    let tjoint = format!("+{}+{}+", "=".repeat(121), "=".repeat(19));
+    let row = |court: &str, gut: &str| format!("|| {:<118} || {:<15} ||\n", court, gut);
     let box_open = |title: &str| {
         let p = format!("+---[ {title} ]");
-        format!("{p}{}+", "-".repeat(114usize.saturating_sub(p.len())))
+        format!("{p}{}+", "-".repeat(117usize.saturating_sub(p.len())))
     };
-    let box_row = |txt: &str| format!("| {:<111} |", txt);
-    let box_close = format!("+{}+", "-".repeat(113));
+    let box_row = |txt: &str| format!("| {:<114} |", txt);
+    let box_close = format!("+{}+", "-".repeat(116));
     let sanc_open = |title: &str| {
         let mut s = format!("  + - [ {title} ]");
-        while s.len() + 2 <= 114 {
+        while s.len() + 2 <= 117 {
             s.push_str(" -");
         }
-        while s.len() < 114 {
+        while s.len() < 117 {
             s.push(' ');
         }
         s.push('+');
         s
     };
-    let sanc_row = |txt: &str| format!("  : {:<109} :", txt);
-    let sanc_close = format!("  + {}- +", "- ".repeat(54));
+    let sanc_row = |txt: &str| format!("  : {:<112} :", txt);
+    let sanc_close = format!("  + - -{} -+", " -".repeat(54));
     let tbl_sep = format!(
         "+{}+{}+{}+{}+{}+{}+",
         "-".repeat(10),
@@ -701,7 +719,7 @@ fn build_valid_140_sample_tablet() -> String {
         "-".repeat(10),
         "-".repeat(10),
         "-".repeat(10),
-        "-".repeat(58)
+        "-".repeat(61)
     );
 
     let mut out = String::new();
@@ -709,7 +727,7 @@ fn build_valid_140_sample_tablet() -> String {
     out.push_str(&cap);
     out.push('\n');
     out.push_str(&row(
-        "BLOCK 1: METADATA BLOCK ( Z=+1 Outer Court | Sample 140-Col )",
+        "BLOCK 1: METADATA BLOCK ( Z=+1 Outer Court | Sample 143-Col )",
         "[STAGE 1]",
     ));
     out.push_str(&row(&box_open("ROOM 1.1: M.1: SOVEREIGN METADATA (Z=0 / wx_safe)"), "[M.1]"));
@@ -722,11 +740,11 @@ fn build_valid_140_sample_tablet() -> String {
     out.push_str(&tag_line("@coordinate", "13%"));
     out.push_str(&tag_line("@interface_rev", "Rev 5"));
     out.push_str(&tag_line("@created", "2026-11-22"));
-    out.push_str(&tag_line("@updated", "2026-11-22"));
+    out.push_str(&tag_line("@updated", "2026-11-24"));
     out.push_str(&tag_line("@author", "CreativeWorkzStudio LLC"));
     out.push_str(&tag_line("@repository", "https://github.com/Novaking34/OmniCode"));
     out.push_str(&tag_line("@system", "OmniCode Hardware Schema"));
-    out.push_str(&tag_line("@role", "Demo 140-col register contract vault"));
+    out.push_str(&tag_line("@role", "Demo 143-col Option A contract vault"));
     out.push_str(&tag_line("@maturity", "Rev 5 Standardized"));
     out.push_str(&tag_line("@chassis", "pure_data_wx_safe"));
     out.push_str(&tag_line("@scale", "O(1) table lookup"));

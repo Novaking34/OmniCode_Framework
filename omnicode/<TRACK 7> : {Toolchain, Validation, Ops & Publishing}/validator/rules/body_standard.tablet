@@ -1,93 +1,176 @@
-+==================================================================================================+
-| BLOCK 1: METADATA | Track 7 Three-Tier Body Standard & Engine of Cogs     | [B1] METADATA        |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 1.1]           |
-| | ROOM 1.1: RULE SCHEMA IDENTITY & PROVENANCE                           | | SCHEMA_CONTRACT      |
-| +-----------------------------------------------------------------------+ |                      |
-| | id            : omnicode.track7.validator.rules.body_standard         | | layer: rules         |
-| | name          : body_standard                                         | | rank:  0 (pure)      |
-| | version       : 0.1.3-dev  (13% of Cycle 0 toward 1.0.0 | Rev 5)      | | passivity: wx_safe   |
-| | toml_pair     : body_standard.toml                                    | | pair: 1:1 exact      |
-| | seams_out     : validator/omnicheck/src/auditors/body.rs              | | date: 2026-11-22     |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 1.2]           |
-| | ROOM 1.2: BODY STANDARD VALIDATION INVARIANTS                         | | INVARIANTS [!]       |
-| +-----------------------------------------------------------------------+ |                      |
-| | 1. Separates broken metabolism/leaks (-1) from outdated debt (0).     | | floor: 7-bit ASCII   |
-| | 2. Mirrors body_standard.toml 1:1 with RuleSet::builtin_rev5().       | | parity: +1:PROCEED   |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 2: OPENING | Conformance Tiers & Pass Minimum Bounds                | [B2] OPENING         |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 2.1]           |
-| | ROOM 2.1: THREE-STATE BODY TIER TOKENS                                | | TIER TOKENS          |
-| +-----------------------------------------------------------------------+ |                      |
-| | body_tier_failed   : -1:ROLLBACK                                      | | broken or leaking    |
-| | body_tier_outdated : 0:PASSED_OUTDATED                                | | legacy valid debt    |
-| | body_tier_standard : +1:STANDARD                                      | | full B.0..B.K cogs   |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 2.2]           |
-| | ROOM 2.2: MINIMUM BODY GATES & 140-COL / ORG-CHART RAILS              | | THRESHOLD GATES      |
-| +-----------------------------------------------------------------------+ |                      |
-| | body_require_block3    : true                                         | | BLOCK 3 mandatory    |
-| | body_require_frame_140 : true                                         | | 140-col Z=+1 frame   |
-| | body_require_org_chart : true                                         | | B.0 navigation map   |
-| | body_require_non_empty : true                                         | | B.1..B.K or notice   |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 3: BODY | Engine of Cogs, Jurisdiction Firewall & Contract Honesty  | [B3] BODY            |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.1]           |
-| | ROOM 3.1: FULL STANDARD BODY GATES                                    | | FULL STANDARD        |
-| +-----------------------------------------------------------------------+ |                      |
-| | body_require_flow_gate        : true                                  | | EXEC / BODY -> AUDIT |
-| | body_require_dual_audience    : true                                  | | WHY human + systems  |
-| | body_require_contract         : true                                  | | @body_contract       |
-| | body_require_contract_honesty : true                                  | | zero contradictions  |
-| | body_forbid_block_leakage     : true                                  | | no B2/B4/B5 bleed    |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 3.2]           |
-| | ROOM 3.2: ARCHETYPES, FLOW MARKERS & VERIFIED CONTRACT KEYS           | | ONTOLOGY LISTS       |
-| +-----------------------------------------------------------------------+ |                      |
-| | body_archetypes      : operational|pure_types|facade_umbrella         | | core archetypes      |
-| | body_archetypes_ext: quarantined_fallback|documentation|data_contract | | fallback + docs+data |
-| | body_flow_markers    : EXEC|BODY|AUDIT                                | | BODY --> AUDIT       |
-| | body_contract_keys   : archetype|acyclic_dag|no_leak|strict_lints     | | live checked keys    |
-| | body_contract_more   : strict_link                                    | | strict CMake wall    |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 4: AUDIT | Expected Parity Counts & Standard Integrity Checks       | [B4] AUDIT           |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 4.1]           |
-| | ROOM 4.1: MACHINE-READABLE PARITY BOUNDS                              | | SELF-CHECK           |
-| +-----------------------------------------------------------------------+ |                      |
-| | expected_body_tier_count        : 3                                   | | FAIL/OUTDATED/STD    |
-| | expected_archetype_count        : 6                                   | | 6 canonical kinds    |
-| | expected_body_flow_marker_count : 3                                   | | EXEC/BODY/AUDIT      |
-| | expected_body_contract_key_count: 5                                   | | 5 honesty keys       |
-| | require_tablet_pair             : true                                | | 1:1 TOML <-> tablet  |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+===========================================================================+======================+
-| BLOCK 5: CLOSING | Rule Seal & Consumer Handshake                         | [B5] CLOSING         |
-+===========================================================================+======================+
-|                                                                           |                      |
-| +-----------------------------------------------------------------------+ | [ROOM 5.1]           |
-| | ROOM 5.1: TRACK 7 CONSUMER & BODY STANDARD SEAL                       | | PROCEED_SEAL         |
-| +-----------------------------------------------------------------------+ |                      |
-| | consumer : track_7:validator/omnicheck                                | | verified consumer    |
-| | t4_state : +1:PROCEED                                                 | | active parity lock   |
-| | status   : TRACK7_BODY_STANDARD_SEALED                                | | Rev 5 100-col clean  |
-| +-----------------------------------------------------------------------+ |                      |
-|                                                                           |                      |
-+==================================================================================================+
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | Track 7 Four-State Body Standard & Engine of Composable Cogs             | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
++=========================================================================================================================+===================+
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
+|| | ROOM 1.1: RULE SCHEMA IDENTITY & PROVENANCE                                                                        | || [ROOM 1.1] PROV ||
+|| | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
+|| | @file          validator/rules/body_standard.tablet                                                                | || [M.1] FILE      ||
+|| | @id            omnicode.track7.validator.rules.body_standard.tablet                                                | || [M.2] IDENTITY  ||
+|| | @group         track7.validator.rules                                                                              | || [M.2] GROUP     ||
+|| | @layer         Track 7 Layer 0 - Data-Driven Validation Rules                                                      | || [M.2] LAYER     ||
+|| | @archetype     data_contract | body_standard | wx_safe                                                             | || [M.2] KIND      ||
+|| | @version       0.1.3-dev                                                                                           | || [M.3] VERSION   ||
+|| | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
+|| | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
+|| | @created       2026-11-22                                                                                          | || [M.3] CREATED   ||
+|| | @updated       2026-11-25                                                                                          | || [M.3] UPDATED   ||
+|| | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
+|| | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
+|| | @wx_safe       true                                                                                                | || [M.1] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
+|| | ROOM 1.2: BODY STANDARD VALIDATION INVARIANTS                                                                      | || [ROOM 1.2] INVAR||
+|| | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)                                                | || [M.4] SYSTEM    ||
+|| | @role          Twin Stone Tablet Defining Quad-State Body Ladder, B.0..B.N Cogs & Contract Truth                   | || [M.4] ROLE      ||
+|| | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B Vault; 1:1 Twin of body_standard.toml)              | || [M.4] MATURITY  ||
+|| | @chassis       plain-ascii | W^X pure data | passive geometric .tablet contract                                    | || [M.5] CHASSIS   ||
+|| | @scale         O(1) Block 3 engine schema governing 7 archetypes, B.0..B.N cogs & no_leak wall                     | || [M.5] SCALE     ||
+|| | @seams         pairs: body_standard.toml | out: omnicheck::rules, body                                             | || [M.6] SEAMS     ||
+|| | @invariants    1. Pure 7-bit ASCII; separates broken metabolism/leaks (-1) from legacy debt (0).                   | || [M.6] INVAR 1   ||
+|| | 2. Mirrors body_standard.toml 1:1 with RuleSet::builtin_rev5().                                                    | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv 1 Chronicles 28:12                                                                                : || [Z:-1] KJV (0)  ||
+||   : @scripture_web 2 Chronicles 29:35                                                                                : || [Z:-1] WEB (+1) ||
+||   :   "Also the burnt offerings were in abundance... So the service of the house of Yahweh was set in order."        : || [Z:-1] LIGHT    ||
+||   :   Coordinates: [C45.220] (1 Chronicles 28:12) | [C48.162] (2 Chronicles 29:35) dual-witness body                 : || [Z:-1] ANCHOR   ||
+||   : @principle     Chamber stone patterns verify count honesty and <=100 code limits                                 : || [M.7] BRIDGE    ||
+||   : @scripture_seal OMNI-SEAL-V1:8eb304250842306f:ca59d42180aa87527dd3ed1997b35e2aa91a1fd993fd54d2                   : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
+||   :   For Everyday Builders: Organizes the main working section of every file cleanly from an index down through     : || [M.8] HUMAN     ||
+||   :     isolated cog rooms while keeping test harness code or closing trailers out of working rooms.                 : || [M.8] HUMAN     ||
+||   :   For Systems Programmers & Architects: Pins Block 3's 4-tier ladder, B.0..B.N gates, 7 archetypes, `PROTO |     : || [M.8] ENGINE    ||
+||   :     BODY | AUDIT` markers, and 5 `@body_contract` honesty keys 1:1 with `body_standard.toml`.                    : || [M.8] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Tiers & Pass Minimum      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Tiers | O.4 Pass Minimum | O.5 Model | O.6 Gate                      || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.1: FOLDED SCHEMA IDENTITY & W^X PASSIVITY | Z=0 VESTIBULE SURFACE ]------------------------------------------+ || [O.1] SCHEMA    ||
+|| | ROOM 2.1: RULE SCHEMA IDENTITY & TWIN PAIRING CONTRACT                                                             | || [ROOM 2.1] HDR  ||
+|| | id            : omnicode.track7.validator.rules.body_standard                                                      | || [ROOM 2.1] ID   ||
+|| | name          : body_standard                                                                                      | || [ROOM 2.1] NAME ||
+|| | version       : 0.1.3-dev                                                                                          | || [ROOM 2.1] VER  ||
+|| | interface_rev : Rev 5                                                                                              | || [ROOM 2.1] REV  ||
+|| | passivity     : wx_safe                                                                                            | || [ROOM 2.1] PASS ||
+|| | toml_pair     : body_standard.toml                                                                                 | || [ROOM 2.1] PAIR ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+|| +---[ O.2: JURISDICTION FIREWALL | Z=0 FIREWALL ]--------------------------------------------------------------------+ || [O.2] FIREWALL  ||
+|| | Pure passive stone cabinet (`wx_safe`); enforces strict Block 3 boundaries with zero Block 2/4/5 leakage.          | || [O.2] GUARD     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+|| +---[ O.3: QUAD-STATE BODY TIER TOKENS | Z=0 TIERS ]-----------------------------------------------------------------+ || [O.3] TIERS     ||
+|| | ROOM 2.2: QUAD-STATE BODY TIER TOKENS                                                                              | || [ROOM 2.2] HDR  ||
+|| | body_tier_standard : +1:STANDARD                                                                                   | || [O.3] STANDARD  ||
+|| | body_tier_minimal  : 0:MINIMAL                                                                                     | || [O.3] MINIMAL   ||
+|| | body_tier_outdated : -1:OUTDATED                                                                                   | || [O.3] OUTDATED  ||
+|| | body_tier_failed   : NULL:ERROR                                                                                    | || [O.3] FAILED    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+|| +---[ O.4: MINIMUM BODY GATES & 140-COL / ORG-CHART RAILS | Z=0 PASS_MIN ]-------------------------------------------+ || [O.4] PASS_MIN  ||
+|| | ROOM 2.3: MINIMUM BODY GATES & 140-COL / ORG-CHART RAILS                                                           | || [ROOM 2.3] HDR  ||
+|| | body_require_block3         : true                                                                                 | || [O.4] BLK3      ||
+|| | body_require_frame_140      : true                                                                                 | || [O.4] FRM_REQ   ||
+|| | body_require_org_chart      : true                                                                                 | || [O.4] ORG_REQ   ||
+|| | body_require_non_empty      : true                                                                                 | || [O.4] NON_EMPTY ||
+|| | body_allow_minimal_skeleton : true                                                                                 | || [O.4] MIN_ALLOW ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+||   : For Everyday Builders: Requires a working index (`B.0`) and real cogs before Block 3 can pass cleanly.           : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: Preserves `body_require_frame_140` key parity while checking Option A      : || [O.5] ENGINE    ||
+||   :   `143+1` hulls cleanly against `-1:OUTDATED` legacy frames.                                                     : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
+||   : @intake_posture wx_safe=true | zero_deps=true | python=false | width_ceiling=143 | record_bytes=144              : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Engine of Cogs & Contract Honesty               | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Org Chart | [B.1] ROOM 3.1 Full Gates | [B.2] ROOM 3.2 Lists | [B.3] WHY & Contract                || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: INTERNAL ORG CHART & STANDARD ROOMS | Z=0 NAVIGATION MAP ]------------------------------------------------+ || [B.0] ORG_CHART ||
+|| | - [B.1] [Square]   ROOM 3.1: Full standard Boolean body gates (flow gate, dual audience, contract, no_leak).       | || [B.0] COG_1     ||
+|| | - [B.2] <Triangle> ROOM 3.2: 7 archetypes, `PROTO/BODY/AUDIT` flow markers & 5 `@body_contract` keys.              | || [B.0] COG_2     ||
+|| | - [B.3] {Circle} Z=-1 WHY & @body_contract: Pure stone schema locking Block 3 parity with zero leakage.            | || [B.0] COG_3     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+|| +---[ B.1: [Square] FULL STANDARD BODY GATES | Z=0 COGS ]------------------------------------------------------------+ || [B.1] FULL_STD  ||
+|| | ROOM 3.1: FULL STANDARD BODY GATES                                                                                 | || [ROOM 3.1] HDR  ||
+|| | body_require_flow_gate        : true                                                                               | || [B.1] FLOW_REQ  ||
+|| | body_require_dual_audience    : true                                                                               | || [B.1] DUAL_REQ  ||
+|| | body_require_contract         : true                                                                               | || [B.1] CONT_REQ  ||
+|| | body_require_contract_honesty : true                                                                               | || [B.1] HON_REQ   ||
+|| | body_forbid_block_leakage     : true                                                                               | || [B.1] NO_LEAK   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+|| +---[ B.2: <Triangle> ARCHETYPES, FLOW MARKERS & VERIFIED CONTRACT KEYS | Z=0 COGS ]---------------------------------+ || [B.2] LISTS     ||
+|| | ROOM 3.2: ARCHETYPES, FLOW MARKERS & VERIFIED CONTRACT KEYS                                                        | || [ROOM 3.2] HDR  ||
+|| | body_archetypes     : operational | pure_types | facade_umbrella                                                   | || [B.2] ARCH_CORE ||
+|| | body_archetypes_ext : quarantined_fallback | documentation | data_contract | protocol_prelude                      | || [B.2] ARCH_EXT  ||
+|| | body_flow_markers   : PROTO | BODY | AUDIT                                                                         | || [B.2] FLOW_MK   ||
+|| | body_contract_keys  : archetype | acyclic_dag | no_leak | strict_lints                                             | || [B.2] CONT_KEYS ||
+|| | body_contract_more  : strict_link                                                                                  | || [B.2] CONT_MORE ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+||   + - [ B.3: {Circle} DUAL WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.3] WHY       ||
+||   : For Everyday Builders: Ensures files pick their true role archetype so docs, data & kernels get fair checks.     : || [B.3] HUMAN     ||
+||   : For Systems Programmers & Architects: Locks 7 archetypes, `PROTO/BODY/AUDIT` gates, and 5 contract keys 1:1      : || [B.3] ENGINE    ||
+||   :   against `body_standard.toml` (`body_archetypes_ext` & `body_contract_more` joined cleanly by `rules.rs`).      : || [B.3] ENGINE    ||
+||   : @body_contract archetype=data_contract | no_leak=true                                                            : || [B.3] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Parity Bounds & Tripwires    | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index | [A.1] ROOM 4.1 Parity | [A.2] Verify & Tripwires | [A.3] WHY & Contract                || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & BODY STANDARD VERIFICATION BENCH | Z=0 BENCH ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | [A.1] Check ROOM 4.1 counts against `body_standard.toml` `[audit.parity]` cleanly.                                 | || [A.0] STEP_1    ||
+|| | [A.2] Verify via `./target/release/omnicheck rules -v` & `seal --verify` (non-destructive).                        | || [A.0] STEP_2    ||
+|| | [A.3] Confirm `@audit_contract` honesty and quad-state T4 tripwires before Block 5 closing seal.                   | || [A.0] STEP_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+|| +---[ A.1: MACHINE-READABLE PARITY BOUNDS | Z=0 PARITY ]-------------------------------------------------------------+ || [A.1] PARITY    ||
+|| | ROOM 4.1: MACHINE-READABLE PARITY BOUNDS                                                                           | || [ROOM 4.1] HDR  ||
+|| | expected_body_tier_count         : 4                                                                               | || [A.1] TIER_CNT  ||
+|| | expected_archetype_count         : 7                                                                               | || [A.1] ARCH_CNT  ||
+|| | expected_body_flow_marker_count  : 3                                                                               | || [A.1] FLOW_CNT  ||
+|| | expected_body_contract_key_count : 5                                                                               | || [A.1] KEY_CNT   ||
+|| | require_tablet_pair              : true                                                                            | || [A.1] PAIR_REQ  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+|| +---[ A.2: VERIFICATION BENCH & QUAD-STATE T4 TRIPWIRES | Z=0 TRIPWIRES ]--------------------------------------------+ || [A.2] TRIPWIRES ||
+|| | Verify Command : ./target/release/omnicheck rules -v  (checks B.0..B.N, 7 archetypes & 5 contract keys)            | || [A.2] CMD       ||
+|| | +1:PROCEED     : All 4 tiers, 7 archetypes, 3 flow markers & 5 keys match `body_standard.toml` 1:1.                | || [A.2] TRIP_POS1 ||
+|| | 0:AWAIT        : Minimal skeleton holds 0:MINIMAL; legacy [EXEC] bodies sit cleanly at -1:OUTDATED.                | || [A.2] TRIP_0    ||
+|| | -1:ROLLBACK    : Block leakage, empty Block 3, dishonest @body_contract, or pair count drift.                      | || [A.2] TRIP_NEG1 ||
+|| | NULL:HALT      : Missing companion `body_standard.toml` or W^X corruption halting body auditor.                    | || [A.2] TRIP_NULL ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+||   + - [ A.3: DUAL-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
+||   : For Everyday Builders: Confirms archetype & contract counts agree cleanly before scanning workspace bodies.      : || [A.3] HUMAN     ||
+||   : For Verifiers & Systems Architects: Non-destructive parity gate locking 4 tiers, 7 archetypes, 3 flow, 5 keys    : || [A.3] ENGINE    ||
+||   : @audit_contract archetype=data_contract | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
++=========================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & T4 | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo            || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
+|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo           | || [C.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: TRACK 7 CONSUMER, QUAD-STATE T4 SWITCH & BODY STANDARD SEAL | Z=0 PORT ]----------------------------------+ || [C.1] PORT_BOX  ||
+|| | ROOM 5.1: TRACK 7 CONSUMER & BODY STANDARD SEAL                                                                    | || [ROOM 5.1] HDR  ||
+|| | consumer : track_7:validator/omnicheck                                                                             | || [C.1] CONSUMER  ||
+|| | t4_state : +1:PROCEED                                                                                              | || [C.1] T4_STATE  ||
+|| | status   : TRACK7_BODY_STANDARD_SEALED                                                                             | || [C.1] STATUS    ||
+|| | - proceed  : +1:PROCEED   ( B.0..B.N cog gates & @body_contract truth aligned 1:1 with body_standard.toml )        | || [C.1] POS_1     ||
+|| | - await    : 0:AWAIT      ( Minimal Block 3 skeleton holds 0:MINIMAL; legacy [EXEC] bodies sit at -1:OUTDATED )    | || [C.1] POS_2     ||
+|| | - rollback : -1:ROLLBACK  ( Cross-block leakage, dishonest contract claim, or TOML <-> tablet mismatch )           | || [C.1] POS_3     ||
+|| | - halt     : NULL:HALT    ( Unpaired tablet or corrupt seal halting body auditor startup )                         | || [C.1] POS_4     ||
+|| | - batons   : omnicheck::rules | auditors::body | body_standard.toml                                                | || [C.1] CONSUMERS ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
+||   : For Everyday Builders: Seals the Block 3 engine policy cleanly across both reference files.                      : || [C.2] HUMAN     ||
+||   : For Systems Programmers & Consumers: Releases verified Block 3 conformance schema to omnicheck::body.            : || [C.2] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
+||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
+||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true  : || [C.3] VERDICT   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
+||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
+||   : @scripture_web_echo 2 Chronicles 29:35                                                                           : || [C.4] ECHO_REF  ||
+||   :   "Also the burnt offerings were in abundance... So the service of the house of Yahweh was set in order."        : || [C.4] ECHO_TXT  ||
+||   :   WEB=+1 unseal coordinate: [C48.162] (2 Chronicles 29:35)                                                       : || [C.4] ANCHOR    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
++=============================================================================================================================================+

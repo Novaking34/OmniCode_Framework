@@ -1,6 +1,6 @@
 // =============================================================================
 // BLOCK 1: METADATA BLOCK
-// ( Track 7 Fractal Audit Block Auditor: A.0..A.K QA Bench & V&V Honesty )
+// ( Track 7 Fractal Audit Auditor: Quad-State T4, A.0..A.N & DAR Cell Bench )
 // =============================================================================
 // @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
 // @file          validator/omnicheck/src/auditors/audit.rs
@@ -11,44 +11,43 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-22
-// @updated       2026-11-23
+// @updated       2026-11-26
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
-// @role          Classify Block 4 Conformance, Audit A.0..A.K QA & Contract Truth
-// @maturity      Rev 5 5-Block Hardened | 3-Tier Fractal QA Bench Auditor
+// @role          Classify Block 4 T4 Conformance, A.0..A.N & DAR Cell Honesty
+// @maturity      Option A Active | Quad-State T4 & Open-Ended A.0..A.N Parser
 // @chassis       zero-deps | Rust 2024 std-only
-// @scale         O(N) single-pass Block 4 QA extractor, V&V & T4 honesty verifier
+// @scale         O(N) single-pass Block 4 QA extractor, V&V & DAR truth oracle
 // @seams         in: core + rules + metadata | out: all format auditors + cli
-// @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
-//                2. Classifies Block 4 cleanly into -1:ROLLBACK, 0:PASSED_OUTDATED,
-//                   or +1:STANDARD without breaking clean legacy Rev 5 files.
-//                3. Enforces Non-Destructive QA (no rm -rf / file(REMOVE)), zero
-//                   Block 2/3/5 leakage, and honest @audit_contract guarantees.
+// @invariants    1. Universal 5-Block Lifecycle Protocol (Option A 143+1 LF).
+//                2. Quad-State Block 4 classification: +1:STANDARD, 0:MINIMAL,
+//                   -1:OUTDATED, or NULL:ERROR without breaking clean legacy.
+//                3. Enforces Non-Destructive QA, open-ended A.0 -> A.1..A.N
+//                   class contracts, zero leaks, and honest @audit_contract.
 //
 // PURPOSE & ARCHITECTURAL ROLE:
-//   Validates Block 4 (`AUDIT BLOCK`) as each file's fractal V&V inspection
-//   station and pre-flight QA interlock before execution leaves Block 4 for
-//   live output in Block 5 (`CLOSING BLOCK` = output & final send-off).
+//   Validates Block 4 (`AUDIT BLOCK`) as each file's cell-level DAR sensory
+//   membrane and pre-flight QA interlock (`A.0 -> A.1..A.N`: pass, fail,
+//   min/max bounds, and emergence probes) before `AUDIT --> CLOSING`.
 //
 //   ### For Everyday Builders & Non-Programmers:
-//   Checks the factory quality-assurance bay (`A.0..A.K`) of each file to make
-//   sure static build checks (Verification), live run suites (Validation), and
-//   `T4` emergency brakes (`+1/0/-1/NULL`) are separated, non-destructive, and
-//   truthful about what the test bay actually covers.
+//   Checks each file's inspection bench (`A.0..A.N`) so checks stay safe,
+//   never erase files, state clear pass/fail limits, and tell the truth.
 //
 //   ### For Systems Programmers & Validator Architects:
 //   Reuses `core::find_audit_frame_span` and `metadata::inspect_framed_image_span`
-//   to enforce `140`-col Sovereign Vellum QA frames, parses `[dev-dependencies]`
-//   emptiness, CMake `foreach(... IN ITEMS ...)` * `add_test(` arities, and
-//   verifies declared `@audit_contract` promises without silent false-greens.
+//   to verify Option A `143`-col Audit Frames, cross-checks `A.0` room classes
+//   (`[VERIFY]`/`[VALIDATE]`/`[TRIAD]`/`[EMERGE]`) against `A.1..A.N`, audits
+//   legacy split directives (`@audit_layers`/`@audit_guarantees`), and verifies
+//   all 10 `@audit_contract` keys (including `bounds_checked` & `dar_cell`).
 // =============================================================================
 
-//! Fractal Block 4 (`AUDIT BLOCK`) QA Bench, V&V & contract truth auditor.
+//! Fractal Block 4 (`AUDIT BLOCK`) Quad-State DAR Bench & contract auditor.
 
 // =============================================================================
 // BLOCK 2: OPENING BLOCK
-// ( Auditor Identifier, Audit Contract Profile & Three-Tier Assessment )
+// ( Auditor Identifier, Audit Contract Profile & Quad-State Assessment )
 // =============================================================================
 
 // -----------------------------------------------------------------------------
@@ -61,9 +60,13 @@ use std::path::Path;
 use crate::auditors::metadata::{
     MetadataFileKind, contains_z_compact, inspect_framed_image_span, strip_metadata_line_decor,
 };
-use crate::auditors::opening::{has_c_call_token, strip_c_comments_on_line};
+use crate::auditors::opening::{
+    has_c_call_token, has_rust_heap_alloc, has_standalone_c_ident, strip_c_comments_on_line,
+    strip_rust_comments_on_line,
+};
 use crate::core::{
-    AuditTier, CheckReport, find_audit_frame_span, is_block_banner_line, strip_unquoted_hash,
+    AuditTier, CheckReport, find_audit_frame_span, is_block_banner_line, is_supported_vault_width,
+    strip_unquoted_hash, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 
@@ -74,22 +77,38 @@ pub const AUDIT_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.auditors
 // Sub-Assembly 2.2: Deterministic Audit Contract Profile & Assessment
 // -----------------------------------------------------------------------------
 
-/// Deterministic Block 4 QA vector extracted from `A.0..A.K` rooms and active
+/// Deterministic Block 4 QA vector extracted from `A.0..A.N` rooms and active
 /// verification/validation definitions for `@audit_contract` honesty checks.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct AuditContractProfile {
     /// Declared `@audit_contract` key-value promises (lowercased keys).
     pub declared_contract: BTreeMap<String, String>,
-    /// Detected `A.1..A.9` QA room declarations inside Block 4.
+    /// Ordered `(room_idx, class_tag)` pairs declared inside `A.0` QA Index.
+    pub qa_index_rooms: Vec<(usize, Option<String>)>,
+    /// Ordered `A.1..A.N` chamber indices detected below `A.0`.
+    pub room_numbers: Vec<usize>,
+    /// Observed room classification tags (`VERIFY`, `VALIDATE`, `TRIAD`, `EMERGE`, `WHY`).
+    pub room_classes: BTreeMap<usize, Option<String>>,
+    /// Detected `A.1..A.N` QA room declarations (`"A.1"`, etc.) inside Block 4.
     pub rooms_found: Vec<String>,
     /// Detected `Z=+1`, `Z=0`, `Z=-1` structural relief markers inside Block 4.
     pub z_markers_found: Vec<String>,
     /// True when a `BLOCK 4:` banner line exists in the buffer.
     pub has_block4_banner: bool,
-    /// True when Block 4 opens a wide `140`-col Sovereign Audit Frame.
+    /// True when Block 4 opens a wide Sovereign Audit Frame (`140` or `143` cols).
     pub has_140_frame: bool,
+    /// Detected width of the Block 4 Audit Frame (`143`, `140`, or `0`).
+    pub detected_vault_cols: usize,
     /// True when Block 4 declares `A.0` (`QA Index`) inside its top atrium.
     pub has_qa_map: bool,
+    /// True when `A.0` entries carry explicit class tags (`[VERIFY]`..`[EMERGE]`).
+    pub has_qa_class_tags: bool,
+    /// True when legacy split directives (`@audit_layers` / `@audit_guarantees`) appear.
+    pub has_legacy_split_directives: bool,
+    /// True when minimal/skeleton marker (`@archetype skeleton` / `@audit_skeleton`) appears.
+    pub has_skeleton_marker: bool,
+    /// True when unframed Block 4 carries active legacy code/tables or `Sub-Assembly 4.x`.
+    pub has_legacy_active_code: bool,
     /// True when Block 4 contains non-empty QA rooms or active test code.
     pub has_content: bool,
     /// True when Block 4 flow-handoff markers (`AUDIT`, `CLOSING`, `T4`, `-->`) appear.
@@ -112,24 +131,38 @@ pub struct AuditContractProfile {
     pub has_t4_tripwires: bool,
     /// True when both Verification (`verify`) and Validation (`validate`) signals appear.
     pub has_v_and_v_separation: bool,
+    /// True when explicit min/max/parity/static_assert bounds appear in Block 4.
+    pub observed_bounds_checked: bool,
     /// Count of compile-time `OMNI_STATIC_ASSERT` / `static_assert` pins in C Block 4.
     pub observed_c_static_asserts: usize,
     /// True when active C Block 4 defines a `_self_audit` fn or `PREFLIGHT_OK` probe.
     pub observed_c_self_audit: bool,
     /// True when Block 4 labels distinguish Catch, Throw, and Tripwire signal tiers.
     pub observed_signal_triad: bool,
+    /// True when active C Block 4 executes `OMNI_CATCH_OR`/`OMNI_THROW_IF`/`OMNI_TRIPWIRE`.
+    pub observed_c_triad_code: bool,
     /// True when forbidden heap allocator calls appear in active Block 4 C code.
     pub observed_has_heap_alloc: bool,
-    /// Hard geometry faults observed inside a declared `140`-col Block 4 Frame.
+    /// True when active Block 4 C code uses raw `NULL` instead of `OMNI_NULL`.
+    pub observed_c_raw_null: bool,
+    /// Count of compile-time `const _: () = assert!` pins in Rust Block 4.
+    pub observed_rust_const_asserts: usize,
+    /// True when active Rust Block 4 defines a `_self_audit(` fn.
+    pub observed_rust_self_audit: bool,
+    /// Count of `#[test]` items inside Rust Block 4.
+    pub observed_rust_unit_tests: usize,
+    /// True when Block 4 declares Sections 1..4 (Always Pass..Emergence).
+    pub observed_rust_four_sections: bool,
+    /// Hard geometry or monotonic/class errors observed inside Block 4.
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between declared `@audit_contract` and live Block 4 QA.
     pub contradictions: Vec<String>,
 }
 
-/// Complete three-tier Block 4 assessment outcome for a single audited file.
+/// Complete quad-state Block 4 assessment outcome for a single audited file.
 #[derive(Debug, Clone)]
 pub struct AuditAssessment {
-    /// Final three-tier classification (`Standard`, `AlignedOutdated`, `Misaligned`).
+    /// Final quad-state classification (`Standard`, `Minimal`, `AlignedOutdated`, `Misaligned`).
     pub tier: AuditTier,
     /// Extracted Block 4 QA rooms, V&V counters, and contract honesty profile.
     pub profile: AuditContractProfile,
@@ -157,12 +190,9 @@ pub fn extract_audit_profile_with_rules(
     let lines: Vec<&str> = text.lines().collect();
 
     let mut block4_idx = None;
-    let mut block5_idx = lines.len();
     for (i, line) in lines.iter().enumerate() {
-        if block4_idx.is_none() && is_block_banner_line(line, "BLOCK 4:") {
+        if is_block_banner_line(line, "BLOCK 4:") {
             block4_idx = Some(i);
-        } else if block4_idx.is_some() && is_block_banner_line(line, "BLOCK 5:") {
-            block5_idx = i;
             break;
         }
     }
@@ -170,6 +200,12 @@ pub fn extract_audit_profile_with_rules(
     let Some(b4_idx) = block4_idx else {
         return prof;
     };
+    let block5_idx = lines
+        .iter()
+        .enumerate()
+        .skip(b4_idx + 1)
+        .rfind(|(_, line)| is_block_banner_line(line, "BLOCK 5:"))
+        .map_or(lines.len(), |(i, _)| i);
     prof.has_block4_banner = true;
     let b4_line = b4_idx + 1;
     let b5_line = block5_idx + 1;
@@ -185,6 +221,7 @@ pub fn extract_audit_profile_with_rules(
     {
         prof.has_140_frame = true;
         let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
+        prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
         prof.frame_geometry_errors = inspect_framed_image_span(
             span,
             start_ln,
@@ -194,14 +231,22 @@ pub fn extract_audit_profile_with_rules(
         );
     }
 
+    if lines[..b4_idx].iter().any(|l| {
+        let lower = l.to_ascii_lowercase();
+        (lower.contains("@archetype") && lower.contains("skeleton"))
+            || lower.contains("@audit_skeleton")
+    }) {
+        prof.has_skeleton_marker = true;
+    }
+
     let block_slice = &lines[b4_idx..block5_idx.min(lines.len())];
     scan_block4_slice(block_slice, b4_line, kind, rules, &mut prof);
     verify_audit_contract_consistency(block_slice, kind, rules, &mut prof);
     prof
 }
 
-/// Scans Block 4 lines for rooms, Z-markers, flow/audience/V&V cues, active code,
-/// CTest loop arity, `[dev-dependencies]` emptiness, leaks, and destructive ops.
+/// Scans Block 4 lines for `A.0 -> A.1..A.N` rooms, classes, Z-markers, V&V cues,
+/// active code, CTest arity, `[dev-dependencies]`, leaks, and destructive ops.
 fn scan_block4_slice(
     block_slice: &[&str],
     scan_start_ln: usize,
@@ -219,29 +264,50 @@ fn scan_block4_slice(
     let mut has_catch = false;
     let mut has_throw = false;
     let mut has_tripwire = false;
+    let mut has_bounds_line = false;
     let mut in_c_block_comment = false;
+    let mut c_triad = CTriadFlags::default();
+    let mut rust_st = RustBlock4State::default();
+    let mut sec1_always_pass = false;
+    let mut sec2_never_fail = false;
+    let mut sec3_invariants = false;
+    let mut sec4_emergence = false;
     let mut t4_tokens: BTreeSet<&'static str> = BTreeSet::new();
 
     let mut in_dev_deps = false;
     let mut cmake_foreach_arity: usize = 1;
     let mut cmake_add_tests: usize = 0;
     let mut last_room: usize = 0;
+    let mut in_a0_box = false;
 
     for (rel_idx, &raw_line) in block_slice.iter().enumerate() {
         let line_no = scan_start_ln + rel_idx;
         if kind == MetadataFileKind::Adoc && raw_line.trim() == "////" {
             last_room = 0;
+            in_a0_box = false;
         }
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
-        parse_audit_contract_directives(raw_line, &clean, &mut prof.declared_contract);
+        if clean.contains("@audit_skeleton")
+            || clean.to_ascii_lowercase().contains("archetype=skeleton")
+        {
+            prof.has_skeleton_marker = true;
+        }
+        if clean.contains("Sub-Assembly 4.") {
+            prof.has_legacy_active_code = true;
+        }
+        if parse_audit_contract_directives(raw_line, &clean, &mut prof.declared_contract) {
+            prof.has_legacy_split_directives = true;
+        }
 
         for z in ["Z=+1", "Z=0", "Z=-1"] {
-            if contains_z_compact(raw_line, z) && !prof.z_markers_found.iter().any(|x| x == z) {
+            if (raw_line.contains(z) || contains_z_compact(raw_line, z))
+                && !prof.z_markers_found.iter().any(|x| x == z)
+            {
                 prof.z_markers_found.push(z.to_string());
             }
         }
 
-        detect_qa_room_and_markers(&clean, line_no, &mut last_room, prof);
+        detect_qa_room_and_markers(&clean, line_no, &mut last_room, &mut in_a0_box, prof);
 
         let upper = clean.to_ascii_uppercase();
         if upper.contains("WHY") {
@@ -258,6 +324,18 @@ fn scan_block4_slice(
         }
         if upper.contains("VALID") {
             has_validate_signal = true;
+        }
+        if upper.contains("ALWAYS PASS") || upper.contains("ALWAYS_PASS") {
+            sec1_always_pass = true;
+        }
+        if upper.contains("NEVER FAIL") || upper.contains("NEVER_FAIL") {
+            sec2_never_fail = true;
+        }
+        if upper.contains("INVARIANT") {
+            sec3_invariants = true;
+        }
+        if upper.contains("EMERGENCE") {
+            sec4_emergence = true;
         }
         if !clean.starts_with("+---") {
             if upper.contains("CATCH") {
@@ -292,7 +370,16 @@ fn scan_block4_slice(
         }
 
         if kind == MetadataFileKind::C {
-            inspect_c_block4_line(raw_line, rules, &mut in_c_block_comment, prof);
+            inspect_c_block4_line(
+                raw_line,
+                rules,
+                &mut in_c_block_comment,
+                &mut has_bounds_line,
+                &mut c_triad,
+                prof,
+            );
+        } else if kind == MetadataFileKind::Rust {
+            inspect_rust_block4_line(raw_line, &mut rust_st, &mut has_bounds_line, prof);
         }
 
         let Some(active) = extract_active_code_line(raw_line, kind) else {
@@ -302,8 +389,14 @@ fn scan_block4_slice(
             continue;
         }
         prof.has_content = true;
+        if !prof.has_140_frame && !active.starts_with("assert") && !active.starts_with("fn ") {
+            prof.has_legacy_active_code = true;
+        }
 
         let active_low = active.to_ascii_lowercase();
+        if line_has_bounds_signal(&active_low) {
+            has_bounds_line = true;
+        }
         let is_destructive = if matches!(kind, MetadataFileKind::Rust | MetadataFileKind::C) {
             let scoped_tmp = active_low.contains("&tmp")
                 || active_low.contains("&dir")
@@ -338,11 +431,22 @@ fn scan_block4_slice(
     if cmake_add_tests > 0 {
         prof.observed_ctest_targets = Some(cmake_add_tests);
     }
+    prof.has_qa_class_tags = prof.qa_index_rooms.iter().any(|(_, c)| c.is_some());
+    if prof.has_140_frame && prof.has_qa_class_tags && kind != MetadataFileKind::Adoc {
+        verify_a0_room_contract(scan_start_ln, prof);
+    }
     prof.has_dual_audience = has_why && has_everyday && has_systems;
     prof.has_flow_gate =
         has_arrow && rules.audit_flow_markers.iter().all(|m| flow_seen.contains(m));
     prof.has_v_and_v_separation = has_verify_signal && has_validate_signal;
     prof.observed_signal_triad = has_catch && has_throw && has_tripwire;
+    prof.observed_c_triad_code = c_triad.has_catch && c_triad.has_throw && c_triad.has_tripwire;
+    prof.observed_bounds_checked = prof.observed_c_static_asserts > 0
+        || prof.observed_rust_const_asserts > 0
+        || prof.cmake_expected_total.is_some()
+        || has_bounds_line;
+    prof.observed_rust_four_sections =
+        sec1_always_pass && sec2_never_fail && sec3_invariants && sec4_emergence;
     if !prof.has_t4_tripwires {
         prof.has_t4_tripwires = t4_tokens.contains("+1")
             && t4_tokens.contains("-1")
@@ -353,12 +457,36 @@ fn scan_block4_slice(
     }
 }
 
-/// Inspects a C/C++ Block 4 line for Block 5 echo leakage, hosted includes/allocs,
-/// `OMNI_STATIC_ASSERT` pins, and runtime `_self_audit` / `PREFLIGHT_OK` probes.
+/// Returns `true` when an active Block 4 line checks min/max/parity/sizeof bounds.
+fn line_has_bounds_signal(active_low: &str) -> bool {
+    active_low.contains("expected_")
+        || active_low.contains("sizeof(")
+        || active_low.contains(">=")
+        || active_low.contains("<=")
+        || active_low.contains("min_")
+        || active_low.contains("max_")
+        || active_low.contains("_min")
+        || active_low.contains("_max")
+        || active_low.contains("floor")
+        || active_low.contains("ceiling")
+        || active_low.contains("bounds")
+}
+
+#[derive(Default)]
+struct CTriadFlags {
+    has_catch: bool,
+    has_throw: bool,
+    has_tripwire: bool,
+}
+
+/// Inspects a C/C++ Block 4 line for Block 5 leakage (`main`, echo), heap/includes,
+/// static pins, bounds checks, `_self_audit` / `PREFLIGHT_OK`, and Catch/Throw/Tripwire.
 fn inspect_c_block4_line(
     raw_line: &str,
     rules: &RuleSet,
     in_c_block_comment: &mut bool,
+    has_bounds_line: &mut bool,
+    c_triad: &mut CTriadFlags,
     prof: &mut AuditContractProfile,
 ) {
     if raw_line.contains("@scripture_web_echo") {
@@ -370,12 +498,18 @@ fn inspect_c_block4_line(
         return;
     }
     prof.has_content = true;
+    if line_has_bounds_signal(&active.to_ascii_lowercase()) {
+        *has_bounds_line = true;
+    }
     if active.starts_with("#include")
         && rules
             .forbidden_includes
             .iter()
             .any(|inc| active.contains(inc.as_str()))
     {
+        prof.has_block_leakage = true;
+    }
+    if has_c_call_token(active, "main") {
         prof.has_block_leakage = true;
     }
     if rules
@@ -387,24 +521,117 @@ fn inspect_c_block4_line(
         prof.has_block_leakage = true;
     }
     if has_c_call_token(active, "OMNI_STATIC_ASSERT")
+        || has_c_call_token(active, "OMNI_TRIPWIRE")
         || has_c_call_token(active, "static_assert")
         || has_c_call_token(active, "_Static_assert")
     {
         prof.observed_c_static_asserts += 1;
     }
+    if has_c_call_token(active, "OMNI_CATCH_OR") || has_c_call_token(active, "OMNI_CATCH") {
+        c_triad.has_catch = true;
+    }
+    if has_c_call_token(active, "OMNI_THROW_IF") || has_c_call_token(active, "OMNI_THROW") {
+        c_triad.has_throw = true;
+    }
+    if has_c_call_token(active, "OMNI_TRIPWIRE")
+        || has_c_call_token(active, "OMNI_TRIPWIRE_GATE")
+    {
+        c_triad.has_tripwire = true;
+    }
     if active.contains("_self_audit") || active.contains("PREFLIGHT_OK") {
         prof.observed_c_self_audit = true;
     }
+    if has_standalone_c_ident(active, "NULL") {
+        prof.observed_c_raw_null = true;
+    }
 }
 
-/// Parses `@audit_contract` and `@audit_contract+` continuation directives into `out`.
+#[derive(Default)]
+struct RustBlock4State {
+    block_depth: usize,
+    pending_cfg_test: bool,
+    test_brace_depth: usize,
+}
+
+/// Inspects a Rust Block 4 line for Block 5 leakage (`fn main`, echo), non-test
+/// heap allocations, `const _: () = assert!` pins, `_self_audit(`, and `#[test]`.
+fn inspect_rust_block4_line(
+    raw_line: &str,
+    st: &mut RustBlock4State,
+    has_bounds_line: &mut bool,
+    prof: &mut AuditContractProfile,
+) {
+    let in_test_scope = st.test_brace_depth > 0 || st.pending_cfg_test;
+    let trimmed_raw = raw_line.trim_start();
+    let is_comment_line = trimmed_raw.starts_with("//")
+        || trimmed_raw.starts_with("/*")
+        || st.block_depth > 0;
+    if !in_test_scope && is_comment_line && raw_line.contains("@scripture_web_echo") {
+        prof.has_block_leakage = true;
+    }
+    let code = strip_rust_comments_on_line(raw_line, &mut st.block_depth);
+    let active = code.trim();
+    if active.is_empty() {
+        return;
+    }
+    prof.has_content = true;
+    if line_has_bounds_signal(&active.to_ascii_lowercase()) {
+        *has_bounds_line = true;
+    }
+
+    let in_test = st.test_brace_depth > 0 || st.pending_cfg_test || active.contains("#[cfg(test)]");
+    if st.pending_cfg_test || st.test_brace_depth > 0 || active.contains("#[cfg(test)]") {
+        if active.contains("#[cfg(test)]") && st.test_brace_depth == 0 {
+            st.pending_cfg_test = true;
+        }
+        let mut in_str = false;
+        let bytes = code.as_bytes();
+        let mut i = 0usize;
+        while i < bytes.len() {
+            let b = bytes[i];
+            if b == b'"' && (i == 0 || bytes[i - 1] != b'\\') {
+                in_str = !in_str;
+            } else if !in_str {
+                if b == b'{' {
+                    st.test_brace_depth += 1;
+                    st.pending_cfg_test = false;
+                } else if b == b'}' && st.test_brace_depth > 0 {
+                    st.test_brace_depth -= 1;
+                } else if b == b';' && st.pending_cfg_test && st.test_brace_depth == 0 {
+                    st.pending_cfg_test = false;
+                }
+            }
+            i += 1;
+        }
+    }
+
+    if !in_test && (active.starts_with("fn main(") || active.contains(" fn main(")) {
+        prof.has_block_leakage = true;
+    }
+    if !in_test && has_rust_heap_alloc(active) {
+        prof.observed_has_heap_alloc = true;
+    }
+    if active.contains("const _: () = assert!(") {
+        prof.observed_rust_const_asserts += 1;
+    }
+    if active.contains("fn ") && active.contains("_self_audit(") {
+        prof.observed_rust_self_audit = true;
+    }
+    if active.contains("#[test]") {
+        prof.observed_rust_unit_tests += 1;
+    }
+}
+
+/// Parses `@audit_contract` / `@audit_contract+` and legacy `@audit_layers` /
+/// `@audit_guarantees` directives into `out`. Returns `true` when legacy split
+/// directives were matched so the classifier marks upgrade debt accurately.
 fn parse_audit_contract_directives(
     raw_line: &str,
     clean: &str,
     out: &mut BTreeMap<String, String>,
-) {
+) -> bool {
     let trimmed = raw_line.trim();
-    let payload = clean
+    let canonical = clean
         .strip_prefix("@audit_contract+")
         .or_else(|| clean.strip_prefix("@audit_contract"))
         .or_else(|| trimmed.strip_prefix("# @audit_contract+"))
@@ -414,8 +641,23 @@ fn parse_audit_contract_directives(
         .or_else(|| trimmed.strip_prefix(": @audit_contract+"))
         .or_else(|| trimmed.strip_prefix(": @audit_contract"));
 
+    let (is_legacy_split, payload) = if let Some(rest) = canonical {
+        (false, Some(rest))
+    } else {
+        let legacy = clean
+            .strip_prefix("@audit_layers")
+            .or_else(|| clean.strip_prefix("@audit_guarantees"))
+            .or_else(|| trimmed.strip_prefix("# @audit_layers"))
+            .or_else(|| trimmed.strip_prefix("# @audit_guarantees"))
+            .or_else(|| trimmed.strip_prefix("// @audit_layers"))
+            .or_else(|| trimmed.strip_prefix("// @audit_guarantees"))
+            .or_else(|| trimmed.strip_prefix(": @audit_layers"))
+            .or_else(|| trimmed.strip_prefix(": @audit_guarantees"));
+        (legacy.is_some(), legacy)
+    };
+
     let Some(rest) = payload else {
-        return;
+        return false;
     };
     let clean_tail = rest.trim().trim_end_matches(':').trim_end_matches('|').trim();
     for pair in clean_tail.split('|') {
@@ -427,46 +669,187 @@ fn parse_audit_contract_directives(
             }
         }
     }
+    is_legacy_split
 }
 
-/// Detects `A.0:` QA Index and monotonic `A.1..A.9:` QA room declarations cleanly.
+fn extract_audit_room_class(clean: &str) -> Option<String> {
+    let upper = clean.to_ascii_uppercase();
+    if upper.contains("[VERIFY]") {
+        Some("VERIFY".to_string())
+    } else if upper.contains("[VALIDATE]") {
+        Some("VALIDATE".to_string())
+    } else if upper.contains("[TRIAD]") {
+        Some("TRIAD".to_string())
+    } else if upper.contains("[EMERGE]") {
+        Some("EMERGE".to_string())
+    } else if upper.contains("[WHY]") || clean.to_ascii_lowercase().contains("{circle}") {
+        Some("WHY".to_string())
+    } else {
+        None
+    }
+}
+
+fn extract_a_number_spans(s: &str, accept_brackets: bool) -> Vec<(usize, usize)> {
+    let mut out: Vec<(usize, usize)> = Vec::new();
+    let bytes = s.as_bytes();
+    let mut i = 0usize;
+    while i + 2 < bytes.len() {
+        if bytes[i] == b'A' && bytes[i + 1] == b'.' {
+            let prev_ok = i == 0
+                || (!bytes[i - 1].is_ascii_alphanumeric()
+                    && bytes[i - 1] != b'.'
+                    && bytes[i - 1] != b'/'
+                    && bytes[i - 1] != b'_');
+            let mut j = i + 2;
+            while j < bytes.len() && bytes[j].is_ascii_digit() {
+                j += 1;
+            }
+            if prev_ok && j > i + 2 {
+                let is_range = j + 1 < bytes.len() && bytes[j] == b'.' && bytes[j + 1] == b'.';
+                let next_ok = !is_range
+                    && j < bytes.len()
+                    && (bytes[j] == b':'
+                        || bytes[j] == b')'
+                        || (bytes[j] == b'`' && j + 1 < bytes.len() && bytes[j + 1] == b')')
+                        || (accept_brackets && bytes[j] == b']'));
+                if next_ok
+                    && let Ok(n) = s[i + 2..j].parse::<usize>()
+                    && n >= 1
+                    && !out.iter().any(|&(_, existing)| existing == n)
+                {
+                    out.push((i, n));
+                }
+            }
+            i = j;
+        } else {
+            i += 1;
+        }
+    }
+    out
+}
+
+fn extract_a_numbers(s: &str, accept_brackets: bool) -> Vec<usize> {
+    extract_a_number_spans(s, accept_brackets)
+        .into_iter()
+        .map(|(_, n)| n)
+        .collect()
+}
+
+fn detect_qa_room_decl(clean: &str) -> Option<(usize, Option<String>)> {
+    if clean.contains("BLOCK 4:") || clean.contains("Level 2 ") {
+        return None;
+    }
+    let nums = extract_a_numbers(clean, false);
+    nums.first().map(|&n| (n, extract_audit_room_class(clean)))
+}
+
+fn is_a0_header_line(clean: &str) -> bool {
+    !clean.contains("BLOCK 4:")
+        && !clean.contains("Level 2 ")
+        && (clean.contains("A.0:") || clean.contains("[A.0]") || clean.contains("(A.0)"))
+}
+
+fn is_a0_closing_boundary(clean: &str) -> bool {
+    clean.starts_with("+===")
+        || ((clean.starts_with("+---") || clean.starts_with("+-")) && !clean.contains('['))
+}
+
+fn verify_a0_room_contract(scan_start_ln: usize, prof: &mut AuditContractProfile) {
+    let mut prev_a0 = 0usize;
+    for (idx, (n, decl_class)) in prof.qa_index_rooms.iter().enumerate() {
+        if idx > 0 && *n <= prev_a0 {
+            prof.frame_geometry_errors.push((
+                scan_start_ln,
+                format!("Block 4 A.0 QA index lists A.{n} out of order after A.{prev_a0}"),
+            ));
+        }
+        prev_a0 = *n;
+
+        if !prof.room_numbers.contains(n) {
+            prof.frame_geometry_errors.push((
+                scan_start_ln,
+                format!("Block 4 A.0 QA index lists A.{n} with no matching A.{n} chamber below"),
+            ));
+            continue;
+        }
+
+        if let Some(dc) = decl_class
+            && let Some(Some(rc)) = prof.room_classes.get(n)
+            && dc != rc
+        {
+            prof.frame_geometry_errors.push((
+                scan_start_ln,
+                format!(
+                    "Block 4 room A.{n} class mismatch: A.0 declares [{dc}] while A.{n} has [{rc}]"
+                ),
+            ));
+        }
+    }
+}
+
+/// Detects `A.0` QA Index and monotonic open-ended `A.1..A.N` room declarations.
 fn detect_qa_room_and_markers(
     clean: &str,
     line_no: usize,
     last_room: &mut usize,
+    in_a0_box: &mut bool,
     prof: &mut AuditContractProfile,
 ) {
-    if !clean.contains("BLOCK 4:") {
-        for n in 0..=9usize {
-            let colon = format!("A.{n}:");
-            let paren = format!("(A.{n})");
-            let code = format!("(`A.{n}`)");
-            if clean.contains(&colon) || clean.contains(&paren) || clean.contains(&code) {
-                if n == 0 {
-                    prof.has_qa_map = true;
-                } else {
-                    let tag = format!("A.{n}");
-                    if !prof.rooms_found.iter().any(|r| r == &tag) {
-                        prof.rooms_found.push(tag.clone());
-                    }
-                    if prof.has_140_frame && n < *last_room {
-                        prof.frame_geometry_errors.push((
-                            line_no,
-                            format!(
-                                "Out-of-order Block 4 chambers: A.{} declared before {tag}",
-                                *last_room
-                            ),
-                        ));
-                    } else {
-                        *last_room = n;
-                    }
-                }
-                break;
-            }
-        }
-    }
     if clean.contains("QA INDEX") || clean.contains("QA MAP") {
         prof.has_qa_map = true;
+    }
+    if is_a0_header_line(clean) {
+        prof.has_qa_map = true;
+        *in_a0_box = true;
+        return;
+    }
+    if *in_a0_box {
+        if is_a0_closing_boundary(clean) || detect_qa_room_decl(clean).is_some() {
+            *in_a0_box = false;
+        } else if !clean.contains("@audit_") && !clean.starts_with("For ") {
+            let spans = extract_a_number_spans(clean, true);
+            for (idx, &(pos, n)) in spans.iter().enumerate() {
+                let end = spans
+                    .get(idx + 1)
+                    .map_or(clean.len(), |&(next_pos, _)| next_pos);
+                let class_tag = extract_audit_room_class(&clean[pos..end]).or_else(|| {
+                    (spans.len() == 1)
+                        .then(|| extract_audit_room_class(clean))
+                        .flatten()
+                });
+                if !prof.qa_index_rooms.iter().any(|(existing, _)| *existing == n) {
+                    prof.qa_index_rooms.push((n, class_tag));
+                }
+            }
+            return;
+        } else {
+            return;
+        }
+    }
+
+    if let Some((n, class_tag)) = detect_qa_room_decl(clean) {
+        let tag = format!("A.{n}");
+        if !prof.rooms_found.iter().any(|r| r == &tag) {
+            prof.rooms_found.push(tag.clone());
+        }
+        if !prof.room_numbers.contains(&n) {
+            prof.room_numbers.push(n);
+        }
+        let entry = prof.room_classes.entry(n).or_insert(None);
+        if entry.is_none() {
+            *entry = class_tag;
+        }
+        if prof.has_140_frame && n < *last_room {
+            prof.frame_geometry_errors.push((
+                line_no,
+                format!(
+                    "Out-of-order Block 4 chambers: A.{} declared before {tag}",
+                    *last_room
+                ),
+            ));
+        } else {
+            *last_room = n;
+        }
     }
 }
 
@@ -477,11 +860,14 @@ fn extract_active_code_line(raw_line: &str, kind: MetadataFileKind) -> Option<&s
         return None;
     }
     if kind == MetadataFileKind::Tablet {
-        if raw_line.len() >= 140
+        if is_supported_vault_width(raw_line.len(), crate::core::SOVEREIGN_VAULT_COLS)
             && raw_line.starts_with("|| | ")
-            && raw_line.get(119..121) == Some("||")
         {
-            return Some(raw_line[4..117].trim());
+            let p = vault_pillar_idx_for_width(raw_line.len());
+            let r = vault_room_right_idx_for_width(raw_line.len());
+            if raw_line.get(p..p + 2) == Some("||") {
+                return Some(raw_line[4..r].trim());
+            }
         }
         return None;
     }
@@ -689,7 +1075,11 @@ fn verify_audit_contract_consistency(
                     "@audit_contract key 'ctest_targets={v}' is not a valid unsigned integer"
                 )),
             },
-            "t4_tripwires" if v == "true" && !prof.has_t4_tripwires => {
+            "t4_tripwires"
+                if v == "true"
+                    && !prof.has_t4_tripwires
+                    && !(prof.has_legacy_split_directives && prof.observed_signal_triad) =>
+            {
                 prof.contradictions.push(
                     "@audit_contract claims t4_tripwires=true without +1/0/-1/NULL tripwires"
                         .to_string(),
@@ -710,16 +1100,52 @@ fn verify_audit_contract_consistency(
                         prof.observed_c_static_asserts
                     ));
                 }
+                Ok(expected)
+                    if kind == MetadataFileKind::Rust
+                        && prof.observed_rust_const_asserts != expected =>
+                {
+                    prof.contradictions.push(format!(
+                        "@audit_contract claims static_asserts={expected}, found {}",
+                        prof.observed_rust_const_asserts
+                    ));
+                }
                 Ok(_) => {}
                 Err(_) => prof.contradictions.push(format!(
                     "@audit_contract key 'static_asserts={v}' is not a valid uint"
                 )),
             },
             "self_audit"
-                if v == "true" && kind == MetadataFileKind::C && !prof.observed_c_self_audit =>
+                if v == "true"
+                    && ((kind == MetadataFileKind::C && !prof.observed_c_self_audit)
+                        || (kind == MetadataFileKind::Rust && !prof.observed_rust_self_audit)) =>
             {
                 prof.contradictions.push(
                     "@audit_contract claims self_audit=true without _self_audit/PREFLIGHT_OK"
+                        .to_string(),
+                );
+            }
+            "unit_tests" => match v.parse::<usize>() {
+                Ok(expected)
+                    if kind == MetadataFileKind::Rust
+                        && prof.observed_rust_unit_tests != expected =>
+                {
+                    prof.contradictions.push(format!(
+                        "@audit_contract claims unit_tests={expected}, found {}",
+                        prof.observed_rust_unit_tests
+                    ));
+                }
+                Ok(_) => {}
+                Err(_) => prof.contradictions.push(format!(
+                    "@audit_contract key 'unit_tests={v}' is not a valid uint"
+                )),
+            },
+            "four_sections"
+                if v == "true"
+                    && matches!(kind, MetadataFileKind::Rust | MetadataFileKind::C)
+                    && !prof.observed_rust_four_sections =>
+            {
+                prof.contradictions.push(
+                    "@audit_contract claims four_sections=true without Always Pass..Emergence"
                         .to_string(),
                 );
             }
@@ -729,9 +1155,40 @@ fn verify_audit_contract_consistency(
                         .to_string(),
                 );
             }
+            "bounds_checked" if v == "true" && !prof.observed_bounds_checked => {
+                prof.contradictions.push(
+                    "@audit_contract claims bounds_checked=true without min/max/parity checks"
+                        .to_string(),
+                );
+            }
+            "dar_cell" if v == "true" => {
+                let c_or_rs_sensor = !matches!(kind, MetadataFileKind::C | MetadataFileKind::Rust)
+                    || prof.observed_c_self_audit
+                    || prof.observed_rust_self_audit
+                    || prof.observed_rust_unit_tests > 0;
+                if prof.has_destructive_ops
+                    || prof.has_block_leakage
+                    || !(prof.has_t4_tripwires || prof.observed_signal_triad)
+                    || !prof.observed_bounds_checked
+                    || !c_or_rs_sensor
+                {
+                    prof.contradictions.push(
+                        "@audit_contract claims dar_cell=true without full non-destructive \
+                         tripwire/bounds/self_audit coverage"
+                            .to_string(),
+                    );
+                }
+            }
             "zero_heap" if v == "true" && prof.observed_has_heap_alloc => {
                 prof.contradictions.push(
                     "@audit_contract claims zero_heap=true while heap allocator appeared"
+                        .to_string(),
+                );
+            }
+            "omni_null" if v == "true" && kind == MetadataFileKind::C && prof.observed_c_raw_null =>
+            {
+                prof.contradictions.push(
+                    "@audit_contract claims omni_null=true while raw NULL appeared in Block 4"
                         .to_string(),
                 );
             }
@@ -741,7 +1198,7 @@ fn verify_audit_contract_consistency(
 }
 
 /// Audits Block 4 QA Bench for one file, pushing blocking errors on `FAILED`
-/// violations and recording `[AUDIT]` tier counters cleanly on `report`.
+/// violations and recording `[AUDIT]` quad-state counters cleanly on `report`.
 pub fn audit_audit_with_rules(
     path: &Path,
     text: &str,
@@ -773,7 +1230,7 @@ pub fn audit_audit_with_rules(
         report.push_error(
             path,
             None,
-            "Block leakage in BLOCK 4: Block 2/3/5 tables or build defs in AUDIT BLOCK",
+            "Block leakage in BLOCK 4: Block 2/3/5 tables, main(), or build defs in AUDIT BLOCK",
         );
     }
 
@@ -795,16 +1252,36 @@ pub fn audit_audit_with_rules(
 
     if kind.supports_vault_140() && rules.audit_require_frame_140 && !profile.has_140_frame {
         gaps.push(format!(
-            "frame-{} (missing 140-col Block 4 QA Frame)",
-            rules.vault_cols
+            "frame-{} (missing {}-col Block 4 QA Frame)",
+            rules.vault_cols, rules.vault_cols
+        ));
+    } else if kind.supports_vault_140()
+        && rules.audit_require_frame_140
+        && profile.has_140_frame
+        && profile.detected_vault_cols != 0
+        && profile.detected_vault_cols != rules.vault_cols
+    {
+        gaps.push(format!(
+            "frame-{} (transitional {}-col hull; upgrade to Option A {}+1 LF = {} B)",
+            rules.vault_cols,
+            profile.detected_vault_cols,
+            rules.vault_cols,
+            rules.vault_cols + 1
         ));
     }
 
+    if kind.supports_vault_140() {
+        for z in &rules.meta_z_markers {
+            if !profile.z_markers_found.contains(z) {
+                gaps.push(format!("z-relief:{z}"));
+            }
+        }
+    }
     if rules.audit_require_qa_map && !profile.has_qa_map {
         gaps.push("qa-map (missing A.0: QA Index)".to_string());
     }
     if rules.audit_require_non_empty && (profile.rooms_found.is_empty() || !profile.has_content) {
-        gaps.push("rooms-content (missing A.1..A.K chambers or QA body)".to_string());
+        gaps.push("rooms-content (missing A.1..A.N chambers or QA body)".to_string());
     }
     if rules.audit_require_flow_gate && !profile.has_flow_gate {
         gaps.push("flow-gate (missing AUDIT --> CLOSING & T4 gate)".to_string());
@@ -815,13 +1292,51 @@ pub fn audit_audit_with_rules(
     if rules.audit_require_contract && profile.declared_contract.is_empty() {
         gaps.push("audit-contract (missing @audit_contract declaration)".to_string());
     }
+    if profile.has_legacy_split_directives {
+        gaps.push(
+            "legacy-audit-directives (consolidate @audit_layers/@audit_guarantees into \
+             @audit_contract)"
+                .to_string(),
+        );
+    }
+    if kind.supports_vault_140()
+        && kind != MetadataFileKind::Adoc
+        && profile.has_140_frame
+        && !profile.qa_index_rooms.is_empty()
+        && !profile.has_qa_class_tags
+    {
+        gaps.push(
+            "qa-class-tags (A.0 missing [VERIFY]/[VALIDATE]/[TRIAD]/[EMERGE] tags)".to_string(),
+        );
+    }
+    if kind == MetadataFileKind::C
+        && profile.has_140_frame
+        && profile.declared_contract.get("signal_triad").map(String::as_str) == Some("true")
+        && !profile.observed_c_triad_code
+    {
+        gaps.push(
+            "triad-code (C Block 4 A.3 declares signal_triad=true without active \
+             OMNI_CATCH_OR / OMNI_THROW_IF / OMNI_TRIPWIRE code)"
+                .to_string(),
+        );
+    }
+
+    let is_transitional_140 = profile.has_140_frame
+        && profile.detected_vault_cols != 0
+        && profile.detected_vault_cols != rules.vault_cols;
+    let is_legacy_rev5 = !profile.has_skeleton_marker
+        && (profile.has_legacy_split_directives
+            || profile.has_legacy_active_code
+            || (profile.has_140_frame && !gaps.is_empty()));
 
     let tier = if hard_failed {
         AuditTier::Misaligned
     } else if gaps.is_empty() {
         AuditTier::Standard
-    } else {
+    } else if !rules.audit_allow_minimal_skeleton || is_transitional_140 || is_legacy_rev5 {
         AuditTier::AlignedOutdated
+    } else {
+        AuditTier::Minimal
     };
     report.record_audit_tier(tier);
 
@@ -837,13 +1352,27 @@ pub fn audit_audit_with_rules(
 // ( Pure In-Memory Self-Audit Probe & Four-Section Ontological Unit Tests )
 // =============================================================================
 
-/// Executes O(1) in-memory verification of Block 4 3-tier classification and
-/// non-destructive / `@audit_contract` honesty checks.
+/// Executes O(1) in-memory verification of Block 4 Quad-State T4 classification
+/// (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`), `A.0 -> A.1..A.N`
+/// contracts, DAR cell honesty, and non-destructive law.
 ///
 /// # Errors
 /// Returns a static diagnostic string if classification or honesty gates drift.
 pub fn audit_self_audit() -> Result<(), &'static str> {
     let rules = RuleSet::builtin_rev5();
+    let skeleton = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+    let mut r_skel = CheckReport::default();
+    let a_skel = audit_audit_with_rules(
+        Path::new("skel.toml"),
+        skeleton,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r_skel,
+    );
+    if a_skel.tier != AuditTier::Minimal || r_skel.error_count() != 0 {
+        return Err("audit self-audit failed: clean skeleton did not yield 0:MINIMAL");
+    }
+
     let legacy = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n[dev-dependencies]\n# BLOCK 5:\n";
     let mut r_leg = CheckReport::default();
     let a_leg = audit_audit_with_rules(
@@ -854,7 +1383,7 @@ pub fn audit_self_audit() -> Result<(), &'static str> {
         &mut r_leg,
     );
     if a_leg.tier != AuditTier::AlignedOutdated || r_leg.error_count() != 0 {
-        return Err("audit self-audit failed: clean legacy did not yield PASSED_OUTDATED");
+        return Err("audit self-audit failed: clean legacy did not yield -1:OUTDATED");
     }
 
     let dishonest = concat!(
@@ -886,13 +1415,13 @@ mod tests {
 
     fn sample_standard_audit_toml() -> String {
         fn row_hull(left: &str, right: &str) -> String {
-            format!("# || {left:<114}|| {right:<16}||")
+            format!("# || {left:<117}|| {right:<16}||")
         }
         fn row_code(code: &str, right: &str) -> String {
-            format!("{code:<115}# | || {right:<16}||")
+            format!("{code:<118}# | || {right:<16}||")
         }
-        let cap = format!("# +{}+{}+", "=".repeat(116), "=".repeat(19));
-        let box_bot = format!("+{}+", "-".repeat(111));
+        let cap = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
+        let box_bot = format!("+{}+", "-".repeat(114));
         [
             "# BLOCK 1: METADATA BLOCK".to_string(),
             "# BLOCK 2: OPENING BLOCK".to_string(),
@@ -905,34 +1434,34 @@ mod tests {
             row_hull(
                 &format!(
                     "+---[ A.0: QA INDEX & AUDIT --> CLOSING GATE ] {}+",
-                    "-".repeat(63)
+                    "-".repeat(69)
                 ),
                 "Z=0 | [A.0]",
             ),
             row_hull(
                 &format!(
-                    "| {:<110}|",
+                    "| {:<113}|",
                     "WHY Everyday: Checks test gates. WHY Systems: V&V + T4 interlock."
                 ),
                 "Z=-1 | WHY",
             ),
             row_hull(
                 &format!(
-                    "| {:<110}|",
-                    "[A.1] Zero-Dep Firewall | [A.2] V&V & T4 Tripwires"
+                    "| {:<113}|",
+                    "[A.1] [VERIFY] Zero-Dep Firewall | [A.2] [VALIDATE] V&V & T4"
                 ),
                 "Z=-1 | MAP",
             ),
             row_hull(
                 &format!(
-                    "| {:<110}|",
+                    "| {:<113}|",
                     "@audit_contract archetype=qa_bench | verify=true | validate=true"
                 ),
                 "Z=-1 | CONTRACT",
             ),
             row_hull(
                 &format!(
-                    "| {:<110}|",
+                    "| {:<113}|",
                     "@audit_contract+ t4_tripwires=true | dev_deps_empty=true | \
                      non_destructive=true | no_leak=true"
                 ),
@@ -940,15 +1469,15 @@ mod tests {
             ),
             row_hull(&box_bot, "Z=0 | [/A.0]"),
             row_hull(
-                &format!("+---[ A.1: ZERO-DEP DEV FIREWALL ] {}+", "-".repeat(76)),
+                &format!("+---[ A.1: [VERIFY] ZERO-DEP DEV FIREWALL ] {}+", "-".repeat(72)),
                 "Z=0 | A.1: DEPS",
             ),
             row_code("[dev-dependencies]", "Z=+1 | [dev-dep]"),
             row_hull(&box_bot, "Z=0 | [/A.1]"),
             row_hull(
                 &format!(
-                    "+---[ A.2: T4 TRIPWIRE & V&V METADATA ] {}+",
-                    "-".repeat(71)
+                    "+---[ A.2: [VALIDATE] T4 TRIPWIRE & V&V METADATA ] {}+",
+                    "-".repeat(65)
                 ),
                 "Z=0 | A.2: V&V",
             ),
@@ -974,13 +1503,13 @@ mod tests {
 
     fn sample_standard_c_audit_header() -> String {
         fn row_hull(left: &str, right: &str) -> String {
-            format!("// || {left:<113}|| {right:<16}||")
+            format!("// || {left:<116}|| {right:<16}||")
         }
         fn row_code(code: &str, right: &str) -> String {
-            format!("{code:<114}// | || {right:<16}||")
+            format!("{code:<117}// | || {right:<16}||")
         }
-        let cap = format!("// +{}+{}+", "=".repeat(115), "=".repeat(19));
-        let box_bot = format!("+{}+", "-".repeat(110));
+        let cap = format!("// +{}+{}+", "=".repeat(118), "=".repeat(19));
+        let box_bot = format!("+{}+", "-".repeat(113));
         [
             "// BLOCK 1: METADATA BLOCK".to_string(),
             "// BLOCK 2: OPENING BLOCK".to_string(),
@@ -991,57 +1520,71 @@ mod tests {
                 "Z=+1 | A.0",
             ),
             row_hull(
-                &format!("+---[ A.0: QA INDEX & AUDIT --> CLOSING GATE ] {}+", "-".repeat(62)),
+                &format!("+---[ A.0: QA INDEX & AUDIT --> CLOSING GATE ] {}+", "-".repeat(68)),
                 "Z=0 | [A.0]",
             ),
             row_hull(
                 &format!(
-                    "| {:<109}|",
+                    "| {:<112}|",
                     "WHY Everyday: Micro-checks gate output. WHY Systems: Static+self_audit+T4."
                 ),
                 "Z=-1 | WHY",
             ),
             row_hull(
-                &format!("| {:<109}|", "[A.1] Static Pins | [A.2] Self Audit | [A.3] Signal Triad"),
+                &format!(
+                    "| {:<112}|",
+                    "[A.1] [VERIFY] Static | [A.2] [VALIDATE] Audit | [A.3] [TRIAD] T4"
+                ),
                 "Z=-1 | MAP",
             ),
             row_hull(
                 &format!(
-                    "| {:<109}|",
-                    "@audit_contract archetype=c_header|verify=true|validate=true|static_asserts=1"
+                    "| {:<112}|",
+                    "@audit_contract archetype=c_header|verify=true|validate=true|static_asserts=2"
                 ),
                 "Z=-1 | CONTRACT",
             ),
             row_hull(
                 &format!(
-                    "| {:<109}|",
+                    "| {:<112}|",
                     concat!(
                         "@audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|",
-                        "zero_heap=true|no_leak=true"
+                        "bounds_checked=true"
                     )
                 ),
                 "Z=-1 | CONTRACT+",
             ),
+            row_hull(
+                &format!(
+                    "| {:<112}|",
+                    "@audit_contract+ dar_cell=true|zero_heap=true|no_leak=true"
+                ),
+                "Z=-1 | DAR_CELL",
+            ),
             row_hull(&box_bot, "Z=0 | [/A.0]"),
             row_hull(
-                &format!("+---[ A.1: STATIC PINS ] {}+", "-".repeat(85)),
+                &format!("+---[ A.1: [VERIFY] STATIC PINS ] {}+", "-".repeat(81)),
                 "Z=0 | A.1: PINS",
             ),
-            row_code("OMNI_STATIC_ASSERT(1 == 1, pin_ok, \"pin\");", "Z=+1 | PIN"),
+            row_code("OMNI_STATIC_ASSERT(sizeof(int) >= 4U, pin_ok, \"pin\");", "Z=+1 | PIN"),
             row_hull(&box_bot, "Z=0 | [/A.1]"),
             row_hull(
-                &format!("+---[ A.2: SELF AUDIT ] {}+", "-".repeat(86)),
+                &format!("+---[ A.2: [VALIDATE] SELF AUDIT ] {}+", "-".repeat(80)),
                 "Z=0 | A.2: AUDIT",
             ),
             row_code("static inline int omni_hdr_self_audit(void) { return 1; }", "Z=0 | SELF"),
             row_hull(&box_bot, "Z=0 | [/A.2]"),
             row_hull(
-                &format!("+---[ A.3: CATCH / THROW / TRIPWIRE TRIAD ] {}+", "-".repeat(66)),
+                &format!("+---[ A.3: [TRIAD] CATCH / THROW / TRIPWIRE TRIAD ] {}+", "-".repeat(63)),
                 "Z=0 | A.3: T4",
             ),
+            row_code("OMNI_TRIPWIRE(sizeof(int) >= 4U, t_pin, \"triad_wire\");", "Z=0 | WIRE"),
+            row_code("static inline int omni_hdr_triad_gate(int ok) {", "Z=0 | GATE"),
+            row_code("  OMNI_TRIPWIRE_GATE(ok >= 0, -2); OMNI_THROW_IF(!ok, -1);", "Z=0 | THROW"),
+            row_code("  return OMNI_CATCH_OR(ok > 1, 1, 0); }", "Z=0 | CATCH"),
             row_hull(
                 &format!(
-                    "| {:<109}|",
+                    "| {:<112}|",
                     "Catch=+1 adapt | Throw=0/-1 inspect | Tripwire=-1/NULL brake (+1/0/-1/NULL T4)"
                 ),
                 "Z=-1 | TRIAD",
@@ -1097,9 +1640,10 @@ mod tests {
             a_c.gaps,
             r_c.issues
         );
-        assert_eq!(a_c.profile.observed_c_static_asserts, 1);
+        assert_eq!(a_c.profile.observed_c_static_asserts, 2);
         assert!(a_c.profile.observed_c_self_audit);
         assert!(a_c.profile.observed_signal_triad);
+        assert!(a_c.profile.observed_c_triad_code);
     }
 
     // -------------------------------------------------------------------------
@@ -1186,7 +1730,7 @@ mod tests {
         assert_eq!(a5.tier, AuditTier::Misaligned);
 
         let c_bad_asserts =
-            sample_standard_c_audit_header().replacen("static_asserts=1", "static_asserts=3", 1);
+            sample_standard_c_audit_header().replacen("static_asserts=2", "static_asserts=4", 1);
         let mut rc1 = CheckReport::default();
         let ac1 = audit_audit_with_rules(
             Path::new("bad_c.h"),
@@ -1226,28 +1770,192 @@ mod tests {
         );
         assert_eq!(ac3.tier, AuditTier::Misaligned);
         assert!(!ac3.profile.observed_signal_triad);
+
+        let c_raw_null = sample_standard_c_audit_header()
+            .replacen("no_leak=true", "no_leak=true|omni_null=true", 1)
+            .replacen(
+                "static inline int omni_hdr_self_audit(void) { return 1; }",
+                "static inline int omni_hdr_self_audit(void) { return NULL == NULL; }",
+                1,
+            );
+        let mut rc4 = CheckReport::default();
+        let ac4 = audit_audit_with_rules(
+            Path::new("null_c.h"),
+            &c_raw_null,
+            MetadataFileKind::C,
+            &rules,
+            &mut rc4,
+        );
+        assert_eq!(ac4.tier, AuditTier::Misaligned);
+        assert!(ac4.profile.observed_c_raw_null);
+
+        let rs_bad = concat!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n",
+            "// @",
+            "audit_contract static_asserts=1|self_audit=true|unit_tests=2|",
+            "four_sections=true|zero_heap=true\n",
+            "pub fn f_self_audit() -> Result<(), &'static str> { ",
+            "let _ = vec![1]; Ok(()) }\n",
+            "#[test]\nfn test_sec1_always_pass_x() {}\n// BLOCK 5:\n",
+        );
+        let mut r_rs = CheckReport::default();
+        let a_rs = audit_audit_with_rules(
+            Path::new("bad.rs"),
+            rs_bad,
+            MetadataFileKind::Rust,
+            &rules,
+            &mut r_rs,
+        );
+        assert_eq!(a_rs.tier, AuditTier::Misaligned);
+        assert!(a_rs.profile.contradictions.len() >= 3);
+
+        let c_class_mismatch = sample_standard_c_audit_header()
+            .replacen("A.2: [VALIDATE] SELF AUDIT", "A.2: [EMERGE] SELF AUDIT  ", 1);
+        let mut r_mm = CheckReport::default();
+        let a_mm = audit_audit_with_rules(
+            Path::new("mismatch_c.h"),
+            &c_class_mismatch,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_mm,
+        );
+        assert_eq!(a_mm.tier, AuditTier::Misaligned);
+        assert!(
+            a_mm.profile
+                .frame_geometry_errors
+                .iter()
+                .any(|(_, m)| m.contains("class mismatch"))
+        );
+
+        let c_missing_room = sample_standard_c_audit_header().replacen(
+            "[A.3] [TRIAD] T4",
+            "[A.3] [TRIAD] [A.4] [EMERGE]",
+            1,
+        );
+        let mut r_mr = CheckReport::default();
+        let a_mr = audit_audit_with_rules(
+            Path::new("missing_room.h"),
+            &c_missing_room,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_mr,
+        );
+        assert_eq!(a_mr.tier, AuditTier::Misaligned);
+
+        let c_bad_dar = concat!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n",
+            "// @audit_contract dar_cell=true|bounds_checked=true\n",
+            "int main(void) { return 0; }\n// BLOCK 5:\n",
+        );
+        let mut r_dar = CheckReport::default();
+        let a_dar = audit_audit_with_rules(
+            Path::new("bad_dar.h"),
+            c_bad_dar,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_dar,
+        );
+        assert_eq!(a_dar.tier, AuditTier::Misaligned);
+        assert!(a_dar.profile.has_block_leakage);
+        assert!(a_dar.profile.contradictions.len() >= 2);
     }
 
     // -------------------------------------------------------------------------
-    // Section 3: Invariants (Legacy Rev 5 Files Pass Cleanly as 0:PASSED_OUTDATED)
+    // Section 3: Invariants (Quad-State 0:MINIMAL, -1:OUTDATED, Open A.1..A.N)
     // -------------------------------------------------------------------------
 
     #[test]
-    fn test_audit_sec3_invariants_legacy_rev5_outdated_zero_errors() {
+    fn test_audit_sec3_invariants_quad_state_minimal_outdated_and_open_a_n() {
         let rules = RuleSet::builtin_rev5();
+
+        let skeleton = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n";
+        let mut r_skel = CheckReport::default();
+        let a_skel = audit_audit_with_rules(
+            Path::new("skel.toml"),
+            skeleton,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_skel,
+        );
+        assert_eq!(a_skel.tier, AuditTier::Minimal);
+        assert_eq!(r_skel.error_count(), 0);
+        assert_eq!(r_skel.audit_minimal, 1);
+
         let legacy =
             "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n[dev-dependencies]\n# BLOCK 5:\n";
-        let mut r = CheckReport::default();
-        let a = audit_audit_with_rules(
+        let mut r_leg = CheckReport::default();
+        let a_leg = audit_audit_with_rules(
             Path::new("legacy.toml"),
             legacy,
             MetadataFileKind::Toml,
             &rules,
-            &mut r,
+            &mut r_leg,
         );
-        assert_eq!(a.tier, AuditTier::AlignedOutdated);
-        assert_eq!(r.error_count(), 0);
-        assert_eq!(r.audit_outdated, 1);
+        assert_eq!(a_leg.tier, AuditTier::AlignedOutdated);
+        assert_eq!(r_leg.error_count(), 0);
+        assert_eq!(r_leg.audit_outdated, 1);
+
+        let split_legacy = concat!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n",
+            "// @audit_layers static_asserts=1\n",
+            "OMNI_STATIC_ASSERT(1 == 1, p, \"p\");\n// BLOCK 5:\n",
+        );
+        let mut r_sp = CheckReport::default();
+        let a_sp = audit_audit_with_rules(
+            Path::new("split.h"),
+            split_legacy,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_sp,
+        );
+        assert_eq!(a_sp.tier, AuditTier::AlignedOutdated);
+        assert_eq!(r_sp.error_count(), 0);
+
+        let open_an = concat!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n",
+            "// A.0: QA INDEX [A.1] [VERIFY] [A.12] [EMERGE]\n",
+            "// A.1: [VERIFY] Always Pass / Never Fail / Invariants / Emergence\n",
+            "// @audit_contract static_asserts=1|four_sections=true|bounds_checked=true\n",
+            "OMNI_STATIC_ASSERT(sizeof(int) >= 4U, ok, \"ok\");\n",
+            "// A.12: [EMERGE] Edge Probes\n// BLOCK 5:\n",
+        );
+        let mut r_an = CheckReport::default();
+        let a_an = audit_audit_with_rules(
+            Path::new("open_an.h"),
+            open_an,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_an,
+        );
+        assert_eq!(a_an.tier, AuditTier::AlignedOutdated);
+        assert_eq!(a_an.profile.room_numbers, vec![1, 12]);
+        assert!(a_an.profile.observed_rust_four_sections);
+        assert!(a_an.profile.observed_bounds_checked);
+        assert_eq!(r_an.error_count(), 0);
+
+        let comment_only_triad = sample_standard_c_audit_header()
+            .lines()
+            .filter(|l| {
+                !l.contains("OMNI_TRIPWIRE")
+                    && !l.contains("triad_gate")
+                    && !l.contains("OMNI_THROW_IF")
+                    && !l.contains("OMNI_CATCH_OR")
+            })
+            .collect::<Vec<_>>()
+            .join("\n")
+            .replacen("static_asserts=2", "static_asserts=1", 1);
+        let mut r_tr = CheckReport::default();
+        let a_tr = audit_audit_with_rules(
+            Path::new("comment_only_triad.h"),
+            &comment_only_triad,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_tr,
+        );
+        assert_eq!(a_tr.tier, AuditTier::AlignedOutdated);
+        assert_eq!(r_tr.error_count(), 0);
+        assert!(!a_tr.profile.observed_c_triad_code);
+        assert!(a_tr.gaps.iter().any(|g| g.contains("triad-code")));
     }
 
     // -------------------------------------------------------------------------

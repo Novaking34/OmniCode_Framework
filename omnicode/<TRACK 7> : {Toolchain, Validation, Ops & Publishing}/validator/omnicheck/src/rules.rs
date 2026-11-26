@@ -180,11 +180,13 @@ pub struct RuleSet {
     pub enforce_room_block_alignment: bool,
     /// Whether `omnicheck track` enforces `.toml` <-> `.tablet` schema identity parity.
     pub enforce_pair_identity_parity: bool,
-    /// Canonical metadata conformance token emitted for `FAILED` violations.
+    /// Canonical metadata conformance token emitted for `FAILED` (`NULL:ERROR`) violations.
     pub meta_tier_failed: String,
-    /// Canonical metadata conformance token emitted for `PASSED (Outdated)` files.
+    /// Canonical metadata conformance token emitted for `OUTDATED` (`-1:OUTDATED`) legacy files.
     pub meta_tier_outdated: String,
-    /// Canonical metadata conformance token emitted for full `STANDARD` vaults.
+    /// Canonical metadata conformance token emitted for clean skeleton mode (`0:MINIMAL`).
+    pub meta_tier_minimal: String,
+    /// Canonical metadata conformance token emitted for full `STANDARD` (`+1:STANDARD`) vaults.
     pub meta_tier_standard: String,
     /// Required cipher prefix for Block 1 `@scripture_seal` (`OMNI-SEAL-V1`).
     pub meta_seal_prefix: String,
@@ -192,6 +194,10 @@ pub struct RuleSet {
     pub meta_require_block1_5: bool,
     /// Minimum baseline gate rejecting corrupted identity fields.
     pub meta_pass_min_identity: bool,
+    /// Enables `0:MINIMAL` classification for clean lean skeletons without legacy flags.
+    pub meta_allow_minimal_skeleton: bool,
+    /// Maximum `@tag` count before an unframed Block 1 classifies as legacy `-1:OUTDATED`.
+    pub meta_minimal_max_tags: usize,
     /// Full standard gate requiring a `140`-col Sovereign Vellum Block 1 Vault.
     pub meta_require_vault_140: bool,
     /// Full standard gate requiring distinct/paired KJV + WEB + seal fields.
@@ -218,11 +224,13 @@ pub struct RuleSet {
     pub meta_m6_kjv_tags: Vec<String>,
     /// Mandatory M.7 governing principle & cryptographic seal tags.
     pub meta_m7_seal_tags: Vec<String>,
-    /// Canonical opening conformance token emitted for `FAILED` violations.
+    /// Canonical opening conformance token emitted for `FAILED` (`NULL:ERROR`) violations.
     pub open_tier_failed: String,
-    /// Canonical opening conformance token emitted for `PASSED (Outdated)` files.
+    /// Canonical opening conformance token emitted for `OUTDATED` (`-1:OUTDATED`) legacy files.
     pub open_tier_outdated: String,
-    /// Canonical opening conformance token emitted for full `STANDARD` openings.
+    /// Canonical opening conformance token emitted for clean skeleton mode (`0:MINIMAL`).
+    pub open_tier_minimal: String,
+    /// Canonical opening conformance token emitted for full `STANDARD` (`+1:STANDARD`) openings.
     pub open_tier_standard: String,
     /// Minimum baseline gate requiring monotonic `BLOCK 2:` presence.
     pub open_require_block2: bool,
@@ -230,6 +238,8 @@ pub struct RuleSet {
     pub open_require_vestibule_140: bool,
     /// Full standard gate forbidding orphan preamble declarations before `BLOCK 2:`.
     pub open_forbid_orphan_preamble: bool,
+    /// Enables `0:MINIMAL` classification for clean lean Block 2 skeletons.
+    pub open_allow_minimal_skeleton: bool,
     /// Full standard gate requiring `[V-SPACE] 0 SHALEM` / `OPENING --> BODY` gate.
     pub open_require_flow_gate: bool,
     /// Full standard gate requiring dual-audience mental model in Block 2.
@@ -244,21 +254,26 @@ pub struct RuleSet {
     pub open_vestibule_markers: Vec<String>,
     /// Canonical `@intake_posture` key names verified against Block 2 wiring.
     pub open_posture_keys: Vec<String>,
-    /// Canonical body conformance token emitted for `FAILED` violations.
+    /// Canonical body conformance token emitted for `FAILED` (`NULL:ERROR`) violations.
     pub body_tier_failed: String,
-    /// Canonical body conformance token emitted for `PASSED (Outdated)` files.
+    /// Canonical body conformance token emitted for legacy/outdated (`-1:OUTDATED`) files.
     pub body_tier_outdated: String,
-    /// Canonical body conformance token emitted for full `STANDARD` bodies.
+    /// Canonical body conformance token emitted for clean minimal skeleton (`0:MINIMAL`) files.
+    pub body_tier_minimal: String,
+    /// Canonical body conformance token emitted for full `+1:STANDARD` bodies.
     pub body_tier_standard: String,
     /// Minimum baseline gate requiring monotonic `BLOCK 3:` presence.
     pub body_require_block3: bool,
-    /// Full standard gate requiring a `140`-col Sovereign Body Card.
+    /// Full standard gate requiring a `143`-col Sovereign Body Card
+    /// (`140`-col hulls accepted cleanly as `-1:OUTDATED`).
     pub body_require_frame_140: bool,
     /// Full standard gate requiring `[B.0]` Internal Org Chart navigation map.
     pub body_require_org_chart: bool,
-    /// Full standard gate requiring at least one `B.1..B.K` cog room.
+    /// Full standard gate requiring at least one `B.1..B.N` cog room.
     pub body_require_non_empty: bool,
-    /// Full standard gate requiring `[EXEC]` / `SYNTYNE` and `BODY --> AUDIT`.
+    /// Permits clean minimal skeleton Block 3 buffers (`0:MINIMAL`) when zero errors exist.
+    pub body_allow_minimal_skeleton: bool,
+    /// Full standard gate requiring `[PROTO]` / `SYNTYNE` and `BODY --> AUDIT`.
     pub body_require_flow_gate: bool,
     /// Full standard gate requiring dual-audience `WHY` rationale in Block 3.
     pub body_require_dual_audience: bool,
@@ -274,20 +289,24 @@ pub struct RuleSet {
     pub body_flow_markers: Vec<String>,
     /// Core `@body_contract` keys verified against active Block 3 cogs.
     pub body_contract_keys: Vec<String>,
-    /// Failure status string reported for broken/dishonest Block 4 Audit QA.
+    /// Failure status string reported for broken/dishonest Block 4 Audit QA (`NULL:ERROR`).
     pub audit_tier_failed: String,
-    /// Advisory tier string reported for valid legacy Block 4 sections.
+    /// Advisory tier string reported for valid legacy Block 4 sections (`-1:OUTDATED`).
     pub audit_tier_outdated: String,
-    /// Target tier string reported for full `140`-col Block 4 QA Bench.
+    /// Canonical audit conformance token emitted for clean skeleton mode (`0:MINIMAL`).
+    pub audit_tier_minimal: String,
+    /// Target tier string reported for full `143`-col Block 4 QA Bench (`+1:STANDARD`).
     pub audit_tier_standard: String,
     /// Minimum gate requiring a `BLOCK 4:` banner.
     pub audit_require_block4: bool,
-    /// Minimum gate requiring a `140`-col Sovereign Audit Frame.
+    /// Minimum gate requiring a `143`-col Sovereign Audit Frame (`140`-col legacy `-1:OUTDATED`).
     pub audit_require_frame_140: bool,
     /// Minimum gate requiring `A.0:` QA Index inside Block 4.
     pub audit_require_qa_map: bool,
-    /// Minimum gate requiring non-empty Block 4 QA rooms (`A.1..A.K`).
+    /// Minimum gate requiring non-empty Block 4 QA rooms (`A.1..A.N`).
     pub audit_require_non_empty: bool,
+    /// Permits clean minimal skeleton Block 4 buffers (`0:MINIMAL`) when zero errors exist.
+    pub audit_allow_minimal_skeleton: bool,
     /// Full standard gate requiring explicit `AUDIT --> CLOSING` flow handoff.
     pub audit_require_flow_gate: bool,
     /// Full standard gate requiring dual-audience WHY prose inside Block 4.
@@ -300,24 +319,30 @@ pub struct RuleSet {
     pub audit_forbid_block_leakage: bool,
     /// Non-destructive law rejecting `rm -rf` or `file(REMOVE` in Block 4.
     pub audit_require_non_destructive: bool,
+    /// Canonical Block 4 QA room classification tags (`VERIFY`, `VALIDATE`, `TRIAD`, `EMERGE`).
+    pub audit_room_classes: Vec<String>,
     /// Required Block 4 flow-handoff tokens (`AUDIT`, `CLOSING`, `T4`).
     pub audit_flow_markers: Vec<String>,
     /// Core `@audit_contract` keys verified against active Block 4 QA checks.
     pub audit_contract_keys: Vec<String>,
-    /// Failure status string reported for broken/dishonest Block 5 Closing.
+    /// Failure status string reported for broken/dishonest Block 5 Closing (`NULL:ERROR`).
     pub closing_tier_failed: String,
-    /// Advisory tier string reported for valid legacy Block 5 sections.
+    /// Advisory tier string reported for valid legacy Block 5 sections (`-1:OUTDATED`).
     pub closing_tier_outdated: String,
-    /// Target tier string reported for full `140`-col Block 5 Closing Output.
+    /// Canonical closing conformance token emitted for clean skeleton mode (`0:MINIMAL`).
+    pub closing_tier_minimal: String,
+    /// Target tier string reported for full `143`-col Block 5 Closing Output (`+1:STANDARD`).
     pub closing_tier_standard: String,
     /// Minimum gate requiring a `BLOCK 5:` banner.
     pub closing_require_block5: bool,
-    /// Minimum gate requiring a `140`-col Sovereign Closing Frame.
+    /// Minimum gate requiring a `143`-col Sovereign Closing Frame (`140`-col legacy `-1:OUTDATED`).
     pub closing_require_frame_140: bool,
     /// Minimum gate requiring `C.0:` Closing Index inside Block 5.
     pub closing_require_closing_map: bool,
-    /// Minimum gate requiring non-empty Block 5 rooms (`C.1..C.K`).
+    /// Minimum gate requiring non-empty Block 5 rooms (`C.1..C.N`).
     pub closing_require_non_empty: bool,
+    /// Permits clean minimal skeleton Block 5 buffers (`0:MINIMAL`) when zero errors exist.
+    pub closing_allow_minimal_skeleton: bool,
     /// Full standard gate requiring `AUDIT --> CLOSING` flow handoff.
     pub closing_require_flow_gate: bool,
     /// Full standard gate requiring dual-audience WHY prose inside Block 5.
@@ -347,10 +372,10 @@ impl RuleSet {
             tablet_pillar_col: 77,
             tablet_room_left_col: 3,
             tablet_room_right_col: 75,
-            vault_cols: 140,
-            vault_inner_cols: 120,
+            vault_cols: 143,
+            vault_inner_cols: 123,
             vault_gutter_cols: 20,
-            vault_center_col: 70,
+            vault_center_col: 72,
             lucas_inner_cols: 121,
             require_5block: true,
             ascii_only: true,
@@ -387,12 +412,15 @@ impl RuleSet {
             require_data_audit_closing: true,
             enforce_room_block_alignment: true,
             enforce_pair_identity_parity: true,
-            meta_tier_failed: "-1:ROLLBACK".to_string(),
-            meta_tier_outdated: "0:PASSED_OUTDATED".to_string(),
+            meta_tier_failed: "NULL:ERROR".to_string(),
+            meta_tier_outdated: "-1:OUTDATED".to_string(),
+            meta_tier_minimal: "0:MINIMAL".to_string(),
             meta_tier_standard: "+1:STANDARD".to_string(),
             meta_seal_prefix: "OMNI-SEAL-V1".to_string(),
             meta_require_block1_5: true,
             meta_pass_min_identity: true,
+            meta_allow_minimal_skeleton: true,
+            meta_minimal_max_tags: 6,
             meta_require_vault_140: true,
             meta_require_dual_witness: true,
             meta_require_block5_web_echo: true,
@@ -408,12 +436,14 @@ impl RuleSet {
             meta_m5_seam_tags: svec(&["seams", "invariants"]),
             meta_m6_kjv_tags: svec(&["scripture_kjv", "scripture_web"]),
             meta_m7_seal_tags: svec(&["principle", "scripture_seal"]),
-            open_tier_failed: "-1:ROLLBACK".to_string(),
-            open_tier_outdated: "0:PASSED_OUTDATED".to_string(),
+            open_tier_failed: "NULL:ERROR".to_string(),
+            open_tier_outdated: "-1:OUTDATED".to_string(),
+            open_tier_minimal: "0:MINIMAL".to_string(),
             open_tier_standard: "+1:STANDARD".to_string(),
             open_require_block2: true,
             open_require_vestibule_140: true,
             open_forbid_orphan_preamble: true,
+            open_allow_minimal_skeleton: true,
             open_require_flow_gate: true,
             open_require_dual_audience: true,
             open_require_intake_posture: true,
@@ -428,13 +458,15 @@ impl RuleSet {
                 "egress",
                 "python",
             ]),
-            body_tier_failed: "-1:ROLLBACK".to_string(),
-            body_tier_outdated: "0:PASSED_OUTDATED".to_string(),
+            body_tier_failed: "NULL:ERROR".to_string(),
+            body_tier_outdated: "-1:OUTDATED".to_string(),
+            body_tier_minimal: "0:MINIMAL".to_string(),
             body_tier_standard: "+1:STANDARD".to_string(),
             body_require_block3: true,
             body_require_frame_140: true,
             body_require_org_chart: true,
             body_require_non_empty: true,
+            body_allow_minimal_skeleton: true,
             body_require_flow_gate: true,
             body_require_dual_audience: true,
             body_require_contract: true,
@@ -447,8 +479,9 @@ impl RuleSet {
                 "quarantined_fallback",
                 "documentation",
                 "data_contract",
+                "protocol_prelude",
             ]),
-            body_flow_markers: svec(&["EXEC", "BODY", "AUDIT"]),
+            body_flow_markers: svec(&["PROTO", "BODY", "AUDIT"]),
             body_contract_keys: svec(&[
                 "archetype",
                 "acyclic_dag",
@@ -456,19 +489,22 @@ impl RuleSet {
                 "strict_lints",
                 "strict_link",
             ]),
-            audit_tier_failed: "-1:ROLLBACK".to_string(),
-            audit_tier_outdated: "0:PASSED_OUTDATED".to_string(),
+            audit_tier_failed: "NULL:ERROR".to_string(),
+            audit_tier_outdated: "-1:OUTDATED".to_string(),
+            audit_tier_minimal: "0:MINIMAL".to_string(),
             audit_tier_standard: "+1:STANDARD".to_string(),
             audit_require_block4: true,
             audit_require_frame_140: true,
             audit_require_qa_map: true,
             audit_require_non_empty: true,
+            audit_allow_minimal_skeleton: true,
             audit_require_flow_gate: true,
             audit_require_dual_audience: true,
             audit_require_contract: true,
             audit_require_contract_honesty: true,
             audit_forbid_block_leakage: true,
             audit_require_non_destructive: true,
+            audit_room_classes: svec(&["VERIFY", "VALIDATE", "TRIAD", "EMERGE"]),
             audit_flow_markers: svec(&["AUDIT", "CLOSING", "T4"]),
             audit_contract_keys: svec(&[
                 "archetype",
@@ -479,14 +515,18 @@ impl RuleSet {
                 "ctest_targets",
                 "non_destructive",
                 "no_leak",
+                "bounds_checked",
+                "dar_cell",
             ]),
-            closing_tier_failed: "-1:ROLLBACK".to_string(),
-            closing_tier_outdated: "0:PASSED_OUTDATED".to_string(),
+            closing_tier_failed: "NULL:ERROR".to_string(),
+            closing_tier_outdated: "-1:OUTDATED".to_string(),
+            closing_tier_minimal: "0:MINIMAL".to_string(),
             closing_tier_standard: "+1:STANDARD".to_string(),
             closing_require_block5: true,
             closing_require_frame_140: true,
             closing_require_closing_map: true,
             closing_require_non_empty: true,
+            closing_allow_minimal_skeleton: true,
             closing_require_flow_gate: true,
             closing_require_dual_audience: true,
             closing_require_contract: true,
@@ -1011,6 +1051,9 @@ pub fn parse_metadata_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
             ("conformance_tiers", "tier_outdated") => {
                 out.meta_tier_outdated = expect_scalar(&entry.val, key)?.to_string();
             }
+            ("conformance_tiers", "tier_minimal") => {
+                out.meta_tier_minimal = expect_scalar(&entry.val, key)?.to_string();
+            }
             ("conformance_tiers", "tier_standard") => {
                 out.meta_tier_standard = expect_scalar(&entry.val, key)?.to_string();
             }
@@ -1023,6 +1066,14 @@ pub fn parse_metadata_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
             ("metadata_pass_minimum", "pass_min_identity") => {
                 out.meta_pass_min_identity =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("metadata_pass_minimum", "allow_minimal_skeleton") => {
+                out.meta_allow_minimal_skeleton =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("metadata_pass_minimum", "minimal_max_tags") => {
+                out.meta_minimal_max_tags =
+                    parse_usize_field(expect_scalar(&entry.val, key)?, key)?;
             }
             ("metadata_full_standard", "require_vault_140") => {
                 out.meta_require_vault_140 =
@@ -1085,6 +1136,9 @@ pub fn parse_opening_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             ("opening_tiers", "open_tier_outdated") => {
                 out.open_tier_outdated = expect_scalar(&entry.val, key)?.to_string();
             }
+            ("opening_tiers", "open_tier_minimal") => {
+                out.open_tier_minimal = expect_scalar(&entry.val, key)?.to_string();
+            }
             ("opening_tiers", "open_tier_standard") => {
                 out.open_tier_standard = expect_scalar(&entry.val, key)?.to_string();
             }
@@ -1097,6 +1151,10 @@ pub fn parse_opening_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             }
             ("opening_pass_minimum", "open_forbid_orphan_preamble") => {
                 out.open_forbid_orphan_preamble =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("opening_pass_minimum", "open_allow_minimal_skeleton") => {
+                out.open_allow_minimal_skeleton =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
             ("opening_full_standard", "open_require_flow_gate") => {
@@ -1131,14 +1189,42 @@ pub fn parse_opening_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
 }
 
 /// Extracts `snake_case_key : value` pairs from `.tablet` Inner Room content lines.
+///
+/// Supports legacy `100`-col `| | ... |` rule rows as well as transitional `140`-col
+/// and Option A `143`-col `|| | ... | ||` rows inside Blocks 2 & 3.
 fn parse_tablet_kv_pairs(raw: &[u8]) -> Result<Vec<(String, String)>, String> {
     let text = std::str::from_utf8(raw).map_err(|e| format!("Invalid UTF-8 .tablet: {e}"))?;
     let mut pairs = Vec::new();
+    let mut active_block = 0usize;
     for line in text.lines() {
-        if !line.starts_with("| | ") || line.len() < 75 {
-            continue;
+        if line.contains("BLOCK 1:") {
+            active_block = 1;
+        } else if line.contains("BLOCK 2:") {
+            active_block = 2;
+        } else if line.contains("BLOCK 3:") {
+            active_block = 3;
+        } else if line.contains("BLOCK 4:") {
+            active_block = 4;
+        } else if line.contains("BLOCK 5:") {
+            active_block = 5;
         }
-        let inner = line[4..74].trim();
+
+        let inner = if line.starts_with("| | ") && line.len() >= 75 {
+            line[4..74].trim()
+        } else if (active_block == 2 || active_block == 3)
+            && line.starts_with("|| | ")
+            && (line.len() == crate::core::SOVEREIGN_VAULT_COLS
+                || line.len() == crate::core::LEGACY_VAULT_COLS)
+        {
+            let p = crate::core::vault_pillar_idx_for_width(line.len());
+            let r = crate::core::vault_room_right_idx_for_width(line.len());
+            if line.get(p..p + 2) != Some("||") || line.as_bytes().get(r) != Some(&b'|') {
+                continue;
+            }
+            line[5..r].trim()
+        } else {
+            continue;
+        };
         let Some((lhs, rhs)) = inner.split_once(':') else {
             continue;
         };
@@ -1235,10 +1321,15 @@ pub fn parse_metadata_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
         match k.as_str() {
             "tier_failed" => out.meta_tier_failed = v,
             "tier_outdated" => out.meta_tier_outdated = v,
+            "tier_minimal" => out.meta_tier_minimal = v,
             "tier_standard" => out.meta_tier_standard = v,
             "seal_prefix" => out.meta_seal_prefix = v,
             "require_block1_5" => out.meta_require_block1_5 = parse_bool_field(&v, &k)?,
             "pass_min_identity" => out.meta_pass_min_identity = parse_bool_field(&v, &k)?,
+            "allow_minimal_skeleton" => {
+                out.meta_allow_minimal_skeleton = parse_bool_field(&v, &k)?;
+            }
+            "minimal_max_tags" => out.meta_minimal_max_tags = parse_usize_field(&v, &k)?,
             "require_vault_140" => out.meta_require_vault_140 = parse_bool_field(&v, &k)?,
             "require_dual_witness" => out.meta_require_dual_witness = parse_bool_field(&v, &k)?,
             "require_web_echo" => out.meta_require_block5_web_echo = parse_bool_field(&v, &k)?,
@@ -1264,6 +1355,7 @@ pub fn parse_opening_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
         match k.as_str() {
             "open_tier_failed" => out.open_tier_failed = v,
             "open_tier_outdated" => out.open_tier_outdated = v,
+            "open_tier_minimal" => out.open_tier_minimal = v,
             "open_tier_standard" => out.open_tier_standard = v,
             "open_require_block2" => out.open_require_block2 = parse_bool_field(&v, &k)?,
             "open_require_vestibule_140" => {
@@ -1271,6 +1363,9 @@ pub fn parse_opening_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
             }
             "open_forbid_orphan_preamble" => {
                 out.open_forbid_orphan_preamble = parse_bool_field(&v, &k)?;
+            }
+            "open_allow_minimal_skeleton" => {
+                out.open_allow_minimal_skeleton = parse_bool_field(&v, &k)?;
             }
             "open_require_flow_gate" => {
                 out.open_require_flow_gate = parse_bool_field(&v, &k)?;
@@ -1305,6 +1400,9 @@ pub fn parse_body_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), Str
             ("body_tiers", "body_tier_outdated") => {
                 out.body_tier_outdated = expect_scalar(&entry.val, key)?.to_string();
             }
+            ("body_tiers", "body_tier_minimal") => {
+                out.body_tier_minimal = expect_scalar(&entry.val, key)?.to_string();
+            }
             ("body_tiers", "body_tier_standard") => {
                 out.body_tier_standard = expect_scalar(&entry.val, key)?.to_string();
             }
@@ -1321,6 +1419,10 @@ pub fn parse_body_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), Str
             }
             ("body_pass_minimum", "body_require_non_empty") => {
                 out.body_require_non_empty =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_pass_minimum", "body_allow_minimal_skeleton") => {
+                out.body_allow_minimal_skeleton =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
             ("body_full_standard", "body_require_flow_gate") => {
@@ -1364,11 +1466,15 @@ pub fn parse_body_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), S
         match k.as_str() {
             "body_tier_failed" => out.body_tier_failed = v,
             "body_tier_outdated" => out.body_tier_outdated = v,
+            "body_tier_minimal" => out.body_tier_minimal = v,
             "body_tier_standard" => out.body_tier_standard = v,
             "body_require_block3" => out.body_require_block3 = parse_bool_field(&v, &k)?,
             "body_require_frame_140" => out.body_require_frame_140 = parse_bool_field(&v, &k)?,
             "body_require_org_chart" => out.body_require_org_chart = parse_bool_field(&v, &k)?,
             "body_require_non_empty" => out.body_require_non_empty = parse_bool_field(&v, &k)?,
+            "body_allow_minimal_skeleton" => {
+                out.body_allow_minimal_skeleton = parse_bool_field(&v, &k)?;
+            }
             "body_require_flow_gate" => out.body_require_flow_gate = parse_bool_field(&v, &k)?,
             "body_require_dual_audience" => {
                 out.body_require_dual_audience = parse_bool_field(&v, &k)?;
@@ -1396,12 +1502,15 @@ pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), St
     for entry in parse_toml_entries(raw)? {
         let key = entry.key.as_str();
         match (entry.section.as_str(), key) {
-            ("schema", _) | ("audit.parity", _) | ("closing.seal", _) => {}
+            ("schema", _) | ("audit.parity", _) | ("audit.tripwires", _) | ("closing.seal", _) => {}
             ("audit_tiers", "audit_tier_failed") => {
                 out.audit_tier_failed = expect_scalar(&entry.val, key)?.to_string();
             }
             ("audit_tiers", "audit_tier_outdated") => {
                 out.audit_tier_outdated = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("audit_tiers", "audit_tier_minimal") => {
+                out.audit_tier_minimal = expect_scalar(&entry.val, key)?.to_string();
             }
             ("audit_tiers", "audit_tier_standard") => {
                 out.audit_tier_standard = expect_scalar(&entry.val, key)?.to_string();
@@ -1418,6 +1527,10 @@ pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), St
             }
             ("audit_pass_minimum", "audit_require_non_empty") => {
                 out.audit_require_non_empty =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("audit_pass_minimum", "audit_allow_minimal_skeleton") => {
+                out.audit_allow_minimal_skeleton =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
             ("audit_full_standard", "audit_require_flow_gate") => {
@@ -1444,6 +1557,9 @@ pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), St
                 out.audit_require_non_destructive =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
+            ("audit_full_standard", "audit_room_classes") => {
+                out.audit_room_classes = expect_list(&entry.val, key)?;
+            }
             ("audit_full_standard", "audit_flow_markers") => {
                 out.audit_flow_markers = expect_list(&entry.val, key)?;
             }
@@ -1464,11 +1580,15 @@ pub fn parse_audit_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), 
         match k.as_str() {
             "audit_tier_failed" => out.audit_tier_failed = v,
             "audit_tier_outdated" => out.audit_tier_outdated = v,
+            "audit_tier_minimal" => out.audit_tier_minimal = v,
             "audit_tier_standard" => out.audit_tier_standard = v,
             "audit_require_block4" => out.audit_require_block4 = parse_bool_field(&v, &k)?,
             "audit_require_frame_140" => out.audit_require_frame_140 = parse_bool_field(&v, &k)?,
             "audit_require_qa_map" => out.audit_require_qa_map = parse_bool_field(&v, &k)?,
             "audit_require_non_empty" => out.audit_require_non_empty = parse_bool_field(&v, &k)?,
+            "audit_allow_minimal_skeleton" => {
+                out.audit_allow_minimal_skeleton = parse_bool_field(&v, &k)?;
+            }
             "audit_require_flow_gate" => out.audit_require_flow_gate = parse_bool_field(&v, &k)?,
             "audit_require_dual_audience" => {
                 out.audit_require_dual_audience = parse_bool_field(&v, &k)?;
@@ -1483,6 +1603,7 @@ pub fn parse_audit_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             "audit_require_non_destructive" => {
                 out.audit_require_non_destructive = parse_bool_field(&v, &k)?;
             }
+            "audit_room_classes" => out.audit_room_classes = split_pipe_list(&v),
             "audit_flow_markers" => out.audit_flow_markers = split_pipe_list(&v),
             "audit_contract_keys" => out.audit_contract_keys = split_pipe_list(&v),
             "audit_contract_more" | "audit_contract_tail" => {
@@ -1499,12 +1620,18 @@ pub fn parse_closing_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
     for entry in parse_toml_entries(raw)? {
         let key = entry.key.as_str();
         match (entry.section.as_str(), key) {
-            ("schema", _) | ("audit.parity", _) | ("closing.seal", _) => {}
+            ("schema", _)
+            | ("audit.parity", _)
+            | ("closing.positions", _)
+            | ("closing.seal", _) => {}
             ("closing_tiers", "closing_tier_failed") => {
                 out.closing_tier_failed = expect_scalar(&entry.val, key)?.to_string();
             }
             ("closing_tiers", "closing_tier_outdated") => {
                 out.closing_tier_outdated = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("closing_tiers", "closing_tier_minimal") => {
+                out.closing_tier_minimal = expect_scalar(&entry.val, key)?.to_string();
             }
             ("closing_tiers", "closing_tier_standard") => {
                 out.closing_tier_standard = expect_scalar(&entry.val, key)?.to_string();
@@ -1523,6 +1650,10 @@ pub fn parse_closing_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             }
             ("closing_pass_minimum", "closing_require_non_empty") => {
                 out.closing_require_non_empty =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("closing_pass_minimum", "closing_allow_minimal_skeleton") => {
+                out.closing_allow_minimal_skeleton =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
             ("closing_full_standard", "closing_require_flow_gate") => {
@@ -1571,6 +1702,7 @@ pub fn parse_closing_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
         match k.as_str() {
             "closing_tier_failed" => out.closing_tier_failed = v,
             "closing_tier_outdated" => out.closing_tier_outdated = v,
+            "closing_tier_minimal" => out.closing_tier_minimal = v,
             "closing_tier_standard" => out.closing_tier_standard = v,
             "closing_require_block5" => out.closing_require_block5 = parse_bool_field(&v, &k)?,
             "closing_require_frame_140" => {
@@ -1581,6 +1713,9 @@ pub fn parse_closing_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
             }
             "closing_require_non_empty" => {
                 out.closing_require_non_empty = parse_bool_field(&v, &k)?;
+            }
+            "closing_allow_minimal_skeleton" => {
+                out.closing_allow_minimal_skeleton = parse_bool_field(&v, &k)?;
             }
             "closing_require_flow_gate" => {
                 out.closing_require_flow_gate = parse_bool_field(&v, &k)?;
@@ -2081,10 +2216,18 @@ pub fn parse_track_policy_frame(raw: &[u8], defaults: &RuleSet) -> Result<TrackP
             pending.clear();
             continue;
         }
-        let room_slice = if line.len() == defaults.vault_cols
-            && line.as_bytes().get(119..121) == Some(b"||")
-        {
-            line[..118].trim_end().strip_suffix('|').unwrap_or(&line[..118]).trim()
+        let room_slice = if crate::core::is_supported_vault_width(line.len(), defaults.vault_cols) {
+            let p = crate::core::vault_pillar_idx_for_width(line.len());
+            let r = crate::core::vault_room_right_idx_for_width(line.len());
+            if line.as_bytes().get(p..p + 2) == Some(b"||") {
+                line[..=r]
+                    .trim_end()
+                    .strip_suffix('|')
+                    .unwrap_or(&line[..r])
+                    .trim()
+            } else {
+                line.trim()
+            }
         } else {
             trimmed
         };
@@ -2129,10 +2272,10 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         || base.max_line_cols != 100
         || base.tablet_vault_cols != 100
         || base.tablet_pillar_col != 77
-        || base.vault_cols != 140
-        || base.vault_inner_cols != 120
+        || base.vault_cols != 143
+        || base.vault_inner_cols != 123
         || base.vault_gutter_cols != 20
-        || base.vault_center_col != 70
+        || base.vault_center_col != 72
         || base.lucas_inner_cols != 121
         || base.all_standard_metadata_tags().len() != 23
         || base.required_blocks.len() != 5
@@ -2141,14 +2284,22 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
     }
 
     let meta_toml = concat!(
-        "[conformance_tiers]\ntier_standard = \"+1:STANDARD\"\n",
+        "[conformance_tiers]\ntier_standard = \"+1:STANDARD\"\ntier_minimal = \"0:MINIMAL\"\n",
+        "tier_outdated = \"-1:OUTDATED\"\ntier_failed = \"NULL:ERROR\"\n",
+        "[metadata_pass_minimum]\nallow_minimal_skeleton = true\nminimal_max_tags = 6\n",
         "[metadata_full_standard]\nm6_kjv_tags = [\"scripture_kjv\", \"scripture_web\"]\n"
     );
     let mut meta_out = RuleSet::builtin_rev5();
     meta_out.meta_tier_standard.clear();
+    meta_out.meta_tier_minimal.clear();
+    meta_out.meta_tier_outdated.clear();
+    meta_out.meta_tier_failed.clear();
     meta_out.meta_m6_kjv_tags.clear();
     if parse_metadata_standard_toml(meta_toml.as_bytes(), &mut meta_out).is_err()
         || meta_out.meta_tier_standard != "+1:STANDARD"
+        || meta_out.meta_tier_minimal != "0:MINIMAL"
+        || meta_out.meta_tier_outdated != "-1:OUTDATED"
+        || meta_out.meta_tier_failed != "NULL:ERROR"
         || meta_out.meta_m6_kjv_tags.len() != 2
     {
         return Err("rules self-audit failed: metadata_standard.toml parse drifted");
@@ -2156,27 +2307,43 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
 
     let open_toml = concat!(
         "[opening_tiers]\nopen_tier_standard = \"+1:STANDARD\"\n",
+        "open_tier_minimal = \"0:MINIMAL\"\nopen_tier_outdated = \"-1:OUTDATED\"\n",
+        "open_tier_failed = \"NULL:ERROR\"\n",
+        "[opening_pass_minimum]\nopen_allow_minimal_skeleton = true\n",
         "[opening_full_standard]\nopen_standard_chambers = [\"O.1\", \"O.2\"]\n"
     );
     let mut open_out = RuleSet::builtin_rev5();
     open_out.open_tier_standard.clear();
+    open_out.open_tier_minimal.clear();
+    open_out.open_tier_outdated.clear();
+    open_out.open_tier_failed.clear();
     open_out.open_standard_chambers.clear();
     if parse_opening_standard_toml(open_toml.as_bytes(), &mut open_out).is_err()
         || open_out.open_tier_standard != "+1:STANDARD"
+        || open_out.open_tier_minimal != "0:MINIMAL"
+        || open_out.open_tier_outdated != "-1:OUTDATED"
+        || open_out.open_tier_failed != "NULL:ERROR"
         || open_out.open_standard_chambers.len() != 2
     {
         return Err("rules self-audit failed: opening_standard.toml parse drifted");
     }
 
     let body_toml = concat!(
-        "[body_tiers]\nbody_tier_standard = \"+1:STANDARD\"\n",
-        "[body_full_standard]\nbody_archetypes = [\"operational\", \"pure_types\"]\n"
+        "[body_tiers]\nbody_tier_standard = \"+1:STANDARD\"\nbody_tier_minimal = \"0:MINIMAL\"\n",
+        "body_tier_outdated = \"-1:OUTDATED\"\nbody_tier_failed = \"NULL:ERROR\"\n",
+        "[body_full_standard]\nbody_archetypes = [\"operational\", \"protocol_prelude\"]\n"
     );
     let mut body_out = RuleSet::builtin_rev5();
     body_out.body_tier_standard.clear();
+    body_out.body_tier_minimal.clear();
+    body_out.body_tier_outdated.clear();
+    body_out.body_tier_failed.clear();
     body_out.body_archetypes.clear();
     if parse_body_standard_toml(body_toml.as_bytes(), &mut body_out).is_err()
         || body_out.body_tier_standard != "+1:STANDARD"
+        || body_out.body_tier_minimal != "0:MINIMAL"
+        || body_out.body_tier_outdated != "-1:OUTDATED"
+        || body_out.body_tier_failed != "NULL:ERROR"
         || body_out.body_archetypes.len() != 2
     {
         return Err("rules self-audit failed: body_standard.toml parse drifted");
@@ -2184,13 +2351,25 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
 
     let audit_toml = concat!(
         "[audit_tiers]\naudit_tier_standard = \"+1:STANDARD\"\n",
-        "[audit_full_standard]\naudit_flow_markers = [\"AUDIT\", \"CLOSING\", \"T4\"]\n"
+        "audit_tier_minimal = \"0:MINIMAL\"\naudit_tier_outdated = \"-1:OUTDATED\"\n",
+        "audit_tier_failed = \"NULL:ERROR\"\n",
+        "[audit_pass_minimum]\naudit_allow_minimal_skeleton = true\n",
+        "[audit_full_standard]\naudit_room_classes = [\"VERIFY\", \"VALIDATE\"]\n",
+        "audit_flow_markers = [\"AUDIT\", \"CLOSING\", \"T4\"]\n"
     );
     let mut audit_out = RuleSet::builtin_rev5();
     audit_out.audit_tier_standard.clear();
+    audit_out.audit_tier_minimal.clear();
+    audit_out.audit_tier_outdated.clear();
+    audit_out.audit_tier_failed.clear();
+    audit_out.audit_room_classes.clear();
     audit_out.audit_flow_markers.clear();
     if parse_audit_standard_toml(audit_toml.as_bytes(), &mut audit_out).is_err()
         || audit_out.audit_tier_standard != "+1:STANDARD"
+        || audit_out.audit_tier_minimal != "0:MINIMAL"
+        || audit_out.audit_tier_outdated != "-1:OUTDATED"
+        || audit_out.audit_tier_failed != "NULL:ERROR"
+        || audit_out.audit_room_classes.len() != 2
         || audit_out.audit_flow_markers.len() != 3
     {
         return Err("rules self-audit failed: audit_standard.toml parse drifted");
@@ -2198,13 +2377,24 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
 
     let close_toml = concat!(
         "[closing_tiers]\nclosing_tier_standard = \"+1:STANDARD\"\n",
+        "closing_tier_minimal = \"0:MINIMAL\"\nclosing_tier_outdated = \"-1:OUTDATED\"\n",
+        "closing_tier_failed = \"NULL:ERROR\"\n",
+        "[closing_pass_minimum]\nclosing_allow_minimal_skeleton = true\n",
         "[closing_full_standard]\nclosing_flow_markers = [\"AUDIT\", \"CLOSING\", \"T4\"]\n"
     );
     let mut close_out = RuleSet::builtin_rev5();
     close_out.closing_tier_standard.clear();
+    close_out.closing_tier_minimal.clear();
+    close_out.closing_tier_outdated.clear();
+    close_out.closing_tier_failed.clear();
+    close_out.closing_allow_minimal_skeleton = false;
     close_out.closing_flow_markers.clear();
     if parse_closing_standard_toml(close_toml.as_bytes(), &mut close_out).is_err()
         || close_out.closing_tier_standard != "+1:STANDARD"
+        || close_out.closing_tier_minimal != "0:MINIMAL"
+        || close_out.closing_tier_outdated != "-1:OUTDATED"
+        || close_out.closing_tier_failed != "NULL:ERROR"
+        || !close_out.closing_allow_minimal_skeleton
         || close_out.closing_flow_markers.len() != 3
     {
         return Err("rules self-audit failed: closing_standard.toml parse drifted");

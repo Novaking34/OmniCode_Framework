@@ -707,24 +707,30 @@ pub fn audit_track_dir_with_options(
         "body-summary",
         track_dir,
         format!(
-            "standard={} outdated={} misaligned={}",
-            report.body_standard, report.body_outdated, report.body_misaligned
+            "standard={} minimal={} outdated={} misaligned={}",
+            report.body_standard, report.body_minimal, report.body_outdated, report.body_misaligned
         ),
     );
     report.push_trace(
         "audit-summary",
         track_dir,
         format!(
-            "standard={} outdated={} misaligned={}",
-            report.audit_standard, report.audit_outdated, report.audit_misaligned
+            "standard={} minimal={} outdated={} misaligned={}",
+            report.audit_standard,
+            report.audit_minimal,
+            report.audit_outdated,
+            report.audit_misaligned
         ),
     );
     report.push_trace(
         "closing-summary",
         track_dir,
         format!(
-            "standard={} outdated={} misaligned={}",
-            report.closing_standard, report.closing_outdated, report.closing_misaligned
+            "standard={} minimal={} outdated={} misaligned={}",
+            report.closing_standard,
+            report.closing_minimal,
+            report.closing_outdated,
+            report.closing_misaligned
         ),
     );
 }

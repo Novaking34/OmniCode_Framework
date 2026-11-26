@@ -1,165 +1,222 @@
-# ==============================================================================
-# BLOCK 1: METADATA BLOCK
-# ( Track 7 Zero-Dependency Modular Validator Library & Toolchain CLI )
-# ==============================================================================
-# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-# @file          validator/omnicheck/Cargo.toml
-# @id            omnicode.track7.omnicheck.cargo
-# @layer         Track 7 Automated Toolchain - Modular Crate Manifest
-# @archetype     manifest | zero_dep_rust_crate
-# @version       0.1.3-dev
-# @coordinate    13% of Cycle 0 toward 1.0.0
-# @interface_rev Rev 5
-# @created       2026-11-20
-# @updated       2026-11-21
-# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-# @repository    https://github.com/Novaking34/OmniCode_Framework
-# @system        OmniCode Clean-Room Track 7 Toolchain CLI (`omnicheck` & `omnitool`)
-# @role          Enforce Rev 5 Hygiene Across Docs, TOML, Tablet, Rust, C/C++, Tracks
-# @maturity      Rev 5 Data-Driven 7-Auditor Suite, Dual-Mode POSIX CLI & 4-Tier Tests
-# @chassis       zero-deps | Rust 2024 (MSRV 1.93.1 / Verified 1.100.0)
-# @seams         pairs: ../../track.toml, ../../TRACK.adoc | rules: ../rules/ | tests/
-# @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
-#                2. Strictly zero external Rust crate dependencies.
-#                3. Auto-discovery disabled (`autobins = false`).
-#                4. 100% pure 7-bit printable ASCII.
-# ==============================================================================
-
-# Package identity for Track 7's clean-room toolchain crate (`omnicheck` &
-# `omnitool`), disabling target auto-discovery so all binaries enter cleanly.
-[package]
-name = "omnicheck"
-version = "0.1.3"
-edition = "2024"
-rust-version = "1.93.1"
-authors = ["ProfessorSeanEX", "Novaking34", "CreativeWorkzStudio LLC"]
-description = """\
-Zero-dependency Rev 5 validator (`omnicheck`) and unified Track 7 toolchain \
-CLI (`omnitool`) covering Docs, TOML, Tablets, Rust, C/C++, .omni/.tape, \
-and Track topology"""
-readme = "../../TRACK.adoc"
-license = "MIT OR Apache-2.0"
-repository = "https://github.com/Novaking34/OmniCode_Framework"
-keywords = ["omnicode", "validator", "toolchain", "zero-deps", "rev5"]
-categories = ["command-line-utilities", "development-tools"]
-autobins = false
-autotests = false
-autobenches = false
-autoexamples = false
-
-# Isolate this clean-room crate from upward root Cargo.toml workspace discovery.
-[workspace]
-
-# ==============================================================================
-# BLOCK 2: OPENING BLOCK
-# ( Strict Zero-Dependency Firewall )
-# ==============================================================================
-
-# Keep external crates at zero so `omnicheck` and `omnitool` compile offline
-# in milliseconds before any network or third-party vendor tooling is touched.
-[dependencies]
-
-# ==============================================================================
-# BLOCK 3: BODY BLOCK
-# ( Declared Crate Targets & Strict Compiler Lint Policy )
-# ==============================================================================
-
-# Shared zero-dependency library exposing rules, auditors, POSIX CLI, and T4.
-[lib]
-name = "omnicheck"
-path = "src/lib.rs"
-
-# Thin standalone CLI binary entry point (`src/main.rs`).
-[[bin]]
-name = "omnicheck"
-path = "src/main.rs"
-
-# Unified Track 7 chain CLI binary (`src/bin/omnitool.rs`) sharing `cli.rs`.
-[[bin]]
-name = "omnitool"
-path = "src/bin/omnitool.rs"
-
-# Stratified 4-tier external verification suites (Tier 1..Tier 4).
-[[test]]
-name = "functional_tests"
-path = "tests/functional/main.rs"
-
-[[test]]
-name = "unit_tests"
-path = "tests/unit/main.rs"
-
-[[test]]
-name = "integrated_tests"
-path = "tests/integrated/main.rs"
-
-[[test]]
-name = "system_tests"
-path = "tests/system/main.rs"
-
-# Require explicit `unsafe` annotations and docstrings on public symbols.
-[lints.rust]
-unsafe_op_in_unsafe_fn = "warn"
-missing_docs = "warn"
-
-[lints.clippy]
-all = "warn"
-
-# ==============================================================================
-# BLOCK 4: AUDIT PROCEDURES BLOCK
-# ( Structured Tool Audit Metadata & Self-Check Guarantees )
-# ==============================================================================
-
-# Keep test dependencies empty so unit through system checks run standalone.
-[dev-dependencies]
-
-# Machine-readable audit metadata verified directly by `omnicheck` itself.
-[package.metadata.audit]
-require_5block = true
-ascii_only = true
-structural_banner_cols = 80
-max_line_cols = 100
-max_external_deps = 0
-rust_msrv = "1.93.1"
-rust_verified = "1.100.0"
-rustdoc_deny_warnings = true
-c_compat_standards = ["c99", "c11", "c17", "c23"]
-cpp_compat_standards = ["c++20", "c++23"]
-native_data_ext = ".tablet"
-test_tiers = ["functional", "unit", "integrated", "system"]
-t4_halt_conditions = [
-    "external_crate_added",
-    "operational_python_added",
-    "warning_under_deny",
-    "rule_tablet_toml_skew",
-]
-
-# ==============================================================================
-# BLOCK 5: CLOSING BLOCK
-# ( Build Profiles, Lifecycle Handoff & Sealing Metadata )
-# ==============================================================================
-
-# Fast debug builds with runtime overflow checks for local engineering loops.
-[profile.dev]
-opt-level = 0
-debug = true
-overflow-checks = true
-
-# Compact optimized release binaries for everyday CLI and Git hook invocation.
-[profile.release]
-opt-level = 3
-lto = true
-codegen-units = 1
-panic = "abort"
-strip = "debuginfo"
-
-# Structured closing handoff tying `omnicheck` cleanly to Track 7 governance.
-[package.metadata.closing]
-track_id = "track_7"
-track_manifest = "../../track.toml"
-primary_doc = "../../TRACK.adoc"
-subsystem = "validator/omnicheck"
-binaries = ["omnicheck", "omnitool"]
-coordinate = "v0.1.3-dev"
-t4_state = "+1:PROCEED"
-replaces = "ad_hoc_python3_and_awk_checks"
-status = "TRACK_7_TOOLCHAIN_CLI_AND_VALIDATOR_SEALED"
+# +===========================================================================================================================================+
+# || BLOCK 1: METADATA VAULT | Track 7 Zero-Dep Cargo Manifest (`omnicheck` / `omnitool`, Option A)   | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+# +=======================================================================================================================+===================+
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-----------------------------------+ || [Z:0] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml              | || [M.1] FILE      ||
+# || | @id            omnicode.track7.omnicheck.cargo                                                                   | || [M.2] IDENTITY  ||
+# || | @group         track7.omnicheck.cargo                                                                            | || [M.2] GROUP     ||
+# || | @layer         Track 7 Layer 1 - Clean-Room Validator & Unified Toolchain Cargo Crate                            | || [M.2] LAYER     ||
+# || | @archetype     operational | cargo_manifest | zero_deps_crate | wx_safe                                          | || [M.2] KIND      ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-11-24                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-----------------------------------+ || [Z:0] M.4..M.6  ||
+# || | @system        OmniCode Track 7 Standalone Rust Validator (`omnicheck`) & Toolchain (`omnitool`) Cargo Package   | || [M.4] SYSTEM    ||
+# || | @role          Declare Zero-Dep Package Targets (1 lib, 2 bins, 4 test suites), Lints & Audit Profiles           | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of cargo.slate)                         | || [M.4] MATURITY  ||
+# || | @chassis       clean-room | Rust 2024 | MSRV 1.93.1 -> verified 1.100.0 | zero third-party crates | wx_safe      | || [M.5] CHASSIS   ||
+# || | @scale         1 lib + 2 binaries (`omnicheck`, `omnitool`) + 4 stratified test suites; 0 external dependencies  | || [M.5] SCALE     ||
+# || | @seams         pairs: cargo.slate | track: ../../track.toml | doc: ../../TRACK.adoc                              | || [M.6] SEAMS     ||
+# || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B Vault; <=100 code; zero CR 0x0D).        | || [M.6] INVAR 1   ||
+# || | 2. `[dependencies]` and `[dev-dependencies]` remain strictly empty; single-line description avoids string bleed. | || [M.6] INVAR 2   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+# ||   : @scripture_kjv 1 Corinthians 3:13                                                                              : || [Z:-1] KJV (0)  ||
+# ||   :   "Every man's work shall be made manifest: for the day shall declare it... and the fire shall try..." [C116]  : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web 2 Corinthians 13:5                                                                              : || [Z:-1] WEB (+1) ||
+# ||   :   "Test your own selves, whether you are in the faith. Test your own selves..." [C119.131]                     : || [Z:-1] LIGHT    ||
+# ||   : @principle     Zero-dependency Cargo manifests test every build artifact cleanly                               : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V1:8ea56d1161f7ca15:f43d8f173cfca27f7772acbf105b6f7f0a5564b36d2f76a7                 : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Lists everything Cargo builds for Track 7 (`omnicheck` and `omnitool`) while proving  : || [M.8] HUMAN     ||
+# ||   :     that zero outside internet packages are needed to compile or test the validator.                           : || [M.8] HUMAN     ||
+# ||   :   For Systems Programmers & Architects: Pins Rust 2024 isolated workspace boundary, empty `[dependencies]` /   : || [M.8] ENGINE    ||
+# ||   :     `[dev-dependencies]`, strict lints, dev/release profiles, and 1:1 `cargo.slate` parity at Option A 143+1.  : || [M.8] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Package Intake          | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: O.1 Package/Workspace | O.2 Zero-Deps | O.3 Bounds | O.4 Discovery | O.5 Model | O.6 Gate          || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.1: Folded Crate Identity & Isolated Workspace Anchor | Z=0 VESTIBULE SURFACE ]-----------------------------+ || [O.1] Z=0 BOX   ||
+[package]                                                                                                             # | || [O.1] PACKAGE   ||
+name = "omnicheck"                                                                                                    # | || [O.1] NAME      ||
+version = "0.1.3"                                                                                                     # | || [O.1] VERSION   ||
+edition = "2024"                                                                                                      # | || [O.1] EDITION   ||
+rust-version = "1.93.1"                                                                                               # | || [O.1] MSRV      ||
+authors = ["ProfessorSeanEX", "Novaking34", "CreativeWorkzStudio LLC"]                                                # | || [O.1] AUTHORS   ||
+description = "Zero-dep Rev 5 validator (omnicheck) and unified Track 7 toolchain CLI"                                # | || [O.1] DESC      ||
+readme = "../../TRACK.adoc"                                                                                           # | || [O.1] README    ||
+license = "MIT OR Apache-2.0"                                                                                         # | || [O.1] LICENSE   ||
+repository = "https://github.com/Novaking34/OmniCode_Framework"                                                       # | || [O.1] REPO      ||
+keywords = ["omnicode", "validator", "toolchain", "zero-deps", "rev5"]                                                # | || [O.1] KEYWORDS  ||
+categories = ["command-line-utilities", "development-tools"]                                                          # | || [O.1] CATEGORY  ||
+autobins = false                                                                                                      # | || [O.1] AUTOBINS  ||
+autotests = false                                                                                                     # | || [O.1] AUTOTESTS ||
+autobenches = false                                                                                                   # | || [O.1] AUTOBENCH ||
+autoexamples = false                                                                                                  # | || [O.1] AUTOEXAMP ||
+[workspace]                                                                                                           # | || [O.1] WORKSPACE ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: Strict Zero-Dependency Firewall (Rust std Only) | Z=0 FIREWALL ]----------------------------------------+ || [O.2] FIREWALL  ||
+[dependencies]                                                                                                        # | || [O.2] ZERO_DEPS ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: Option A Geometry & Compiler Bounds | Z=0 SILICON RULER ]-----------------------------------------------+ || [O.3] BOUNDS    ||
+# || | Option A Vault: 143+1 LF = 144 B (`L(10)=121` rail); Rust code <=100 cols / 80-col banners; MSRV 1.93.1->1.100.  | || [O.3] GEOMETRY  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: Explicit Discovery Map | Z=0 EXTENSION MAP ]------------------------------------------------------------+ || [O.4] DISCOVERY ||
+# || | `autobins=false` & `autotests=false` prevent accidental un-audited targets; `.tablet` twin rules drive runtime.  | || [O.4] EXPLICIT  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+# ||   : For Everyday Builders: Keeping `[dependencies]` empty means offline safety with zero third-party surprises.    : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Folding `[package]` & `[workspace]` into O.1 keeps 0 orphan lines while  : || [O.5] ENGINE    ||
+# ||   :   isolating this crate cleanly from parent Cargo workspaces with explicit 1:1 `cargo.slate` parity.            : || [O.5] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] GATE      ||
+# ||   : @intake_posture wx_safe=true | zero_deps=true | python=false | width_ceiling=143 | record_bytes=144            : || [O.6] POSTURE   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Crate Targets & Compiler Lint Wall             | [Z:+1] BODY || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Chart | [B.1] [lib] | [B.2] [[bin]] | [B.3] [[test]] | [B.4] [lints] | [B.5] WHY & Contract  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Org Chart & Cargo Crate Cogs | Z=0 NAVIGATION MAP ]--------------------------------------------+ || [B.0] ORG_CHART ||
+# || | - [B.1] [Square]   `[lib]`: Shared zero-dependency `omnicheck` rules, auditors, POSIX CLI & T4 library.          | || [B.0] COG_1     ||
+# || | - [B.2] {Circle}   `[[bin]]`: `omnicheck` standalone validator + `omnitool` unified Track 7 CLI chain.           | || [B.0] COG_2     ||
+# || | - [B.3] <Triangle> `[[test]]`: 4 stratified external verification suites (`functional`, `unit`, `integ`, `sys`). | || [B.0] COG_3     ||
+# || | - [B.4] <Triangle> `[lints.*]`: `unsafe_op_in_unsafe_fn`, `missing_docs`, and `clippy.all` warnings enforced.    | || [B.0] COG_4     ||
+# || | - [B.5] Z=-1 WHY & @body_contract: Quantitative target parity audited cleanly before Block 4 QA inspection.      | || [B.0] COG_5     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: Shared Core Library Target (`[lib]`) | Z=0 LIBRARY ]----------------------------------------------------+ || [B.1] LIB_BOX   ||
+[lib]                                                                                                                 # | || [B.1] LIB_SEC   ||
+name = "omnicheck"                                                                                                    # | || [B.1] LIB_NAME  ||
+path = "src/lib.rs"                                                                                                   # | || [B.1] LIB_PATH  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: Binary Entry Points (`[[bin]]` x 2) | Z=0 BINARIES ]----------------------------------------------------+ || [B.2] BIN_BOX   ||
+[[bin]]                                                                                                               # | || [B.2] BIN1_SEC  ||
+name = "omnicheck"                                                                                                    # | || [B.2] BIN1_NAME ||
+path = "src/main.rs"                                                                                                  # | || [B.2] BIN1_PATH ||
+[[bin]]                                                                                                               # | || [B.2] BIN2_SEC  ||
+name = "omnitool"                                                                                                     # | || [B.2] BIN2_NAME ||
+path = "src/bin/omnitool.rs"                                                                                          # | || [B.2] BIN2_PATH ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: Stratified 4-Tier External Test Suites (`[[test]]` x 4) | Z=0 TEST SUITES ]-----------------------------+ || [B.3] TEST_BOX  ||
+[[test]]                                                                                                              # | || [B.3] T1_SEC    ||
+name = "functional_tests"                                                                                             # | || [B.3] T1_NAME   ||
+path = "tests/functional/main.rs"                                                                                     # | || [B.3] T1_PATH   ||
+[[test]]                                                                                                              # | || [B.3] T2_SEC    ||
+name = "unit_tests"                                                                                                   # | || [B.3] T2_NAME   ||
+path = "tests/unit/main.rs"                                                                                           # | || [B.3] T2_PATH   ||
+[[test]]                                                                                                              # | || [B.3] T3_SEC    ||
+name = "integrated_tests"                                                                                             # | || [B.3] T3_NAME   ||
+path = "tests/integrated/main.rs"                                                                                     # | || [B.3] T3_PATH   ||
+[[test]]                                                                                                              # | || [B.3] T4_SEC    ||
+name = "system_tests"                                                                                                 # | || [B.3] T4_NAME   ||
+path = "tests/system/main.rs"                                                                                         # | || [B.3] T4_PATH   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: Compiler & Clippy Warnings Firewall (`[lints.*]`) | Z=0 LINT WALL ]-------------------------------------+ || [B.4] LINTS_BOX ||
+[lints.rust]                                                                                                          # | || [B.4] RUST_SEC  ||
+unsafe_op_in_unsafe_fn = "warn"                                                                                       # | || [B.4] UNSAFE_OP ||
+missing_docs = "warn"                                                                                                 # | || [B.4] MISS_DOCS ||
+[lints.clippy]                                                                                                        # | || [B.4] CLIP_SEC  ||
+all = "warn"                                                                                                          # | || [B.4] CLIP_ALL  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# ||   + - [ B.5: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [B.5] WHY       ||
+# ||   : For Everyday Builders: Explicit target lists guarantee every binary and test suite stays accounted for.        : || [B.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Locks 1 lib, 2 bins, 4 suites & strict lints 1:1 with `cargo.slate`.     : || [B.5] ENGINE    ||
+# ||   : @body_contract archetype=operational | binaries=2 | tests=4 | strict_lints=true | no_leak=true                 : || [B.5] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Cargo Audit & Empty Deps   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] QA Index | [A.1] Empty Dev-Deps | [A.2] Audit Metadata | [A.3] WHY & Contract    | [Z:0] BENCH  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: QA INDEX & Self-Check Bench | Z=0 BENCH ]---------------------------------------------------------------+ || [A.0] QA_INDEX  ||
+# || | [A.1] Enforce empty `[dev-dependencies]` so zero-dep test suites execute offline anywhere.                       | || [A.0] STEP_1    ||
+# || | [A.2] Verify `[package.metadata.audit]` bounds (`max_line_cols=100`, `structural_banner_cols=80`, `4` tiers).    | || [A.0] STEP_2    ||
+# || | [A.3] Audit cargo integrity non-destructively via `cargo test`, `clippy -D warnings`, `cargo doc`, `omnicheck`.  | || [A.0] STEP_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: Strict Empty Test Dependencies (`[dev-dependencies]`) | Z=0 FIREWALL ]----------------------------------+ || [A.1] DEV_DEPS  ||
+[dev-dependencies]                                                                                                    # | || [A.1] EMPTY_DEV ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: Machine-Readable Crate Audit Metadata (`[package.metadata.audit]`) | Z=0 BENCH ]------------------------+ || [A.2] META_AUD  ||
+[package.metadata.audit]                                                                                              # | || [A.2] AUD_SEC   ||
+require_5block = true                                                                                                 # | || [A.2] FIVE_BLK  ||
+ascii_only = true                                                                                                     # | || [A.2] ASCII     ||
+structural_banner_cols = 80                                                                                           # | || [A.2] BANNER_80 ||
+max_line_cols = 100                                                                                                   # | || [A.2] CODE_100  ||
+max_external_deps = 0                                                                                                 # | || [A.2] ZERO_DEPS ||
+rust_msrv = "1.93.1"                                                                                                  # | || [A.2] MSRV      ||
+rust_verified = "1.100.0"                                                                                             # | || [A.2] VERIFIED  ||
+rustdoc_deny_warnings = true                                                                                          # | || [A.2] RUSTDOC   ||
+c_compat_standards = ["c99", "c11", "c17", "c23"]                                                                     # | || [A.2] C_STDS    ||
+cpp_compat_standards = ["c++20", "c++23"]                                                                             # | || [A.2] CXX_STDS  ||
+native_data_ext = ".tablet"                                                                                           # | || [A.2] DATA_EXT  ||
+test_tiers = ["functional", "unit", "integrated", "system"]                                                           # | || [A.2] TIERS     ||
+t4_halt_conditions = [                                                                                                # | || [A.2] HALT_0    ||
+    "external_crate_added",                                                                                           # | || [A.2] HALT_1    ||
+    "operational_python_added",                                                                                       # | || [A.2] HALT_2    ||
+    "warning_under_deny",                                                                                             # | || [A.2] HALT_3    ||
+    "rule_tablet_toml_skew",                                                                                          # | || [A.2] HALT_4    ||
+]                                                                                                                     # | || [A.2] HALT_END  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# ||   + - [ A.3: Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [A.3] WHY       ||
+# ||   : For Everyday Builders: Confirms all 4 test tiers run offline with zero warnings and zero downloaded crates.    : || [A.3] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Binds Option A 143+1 framing with 100-col Rust invariants & T4 tripwires.  : || [A.3] ENGINE    ||
+# ||   : @audit_contract archetype=operational | dev_deps_empty=true | non_destructive=true                             : || [A.3] CONTRACT  ||
+# ||   : @audit_contract+ no_leak=true | t4_tripwires=true                                                              : || [A.3] CONTRACT+ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]--------------------------------------------------------------------+ || [C.0] INDEX     ||
+# || | C.1 Dev/Release Profiles, Closing Metadata & T4 Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 WEB Echo  | || [C.0] MAP       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: Build Profiles, Closing Metadata & Quad-State T4 Switch | Z=0 PORT ]------------------------------------+ || [C.1] PORT_BOX  ||
+[profile.dev]                                                                                                         # | || [C.1] DEV_SEC   ||
+opt-level = 0                                                                                                         # | || [C.1] DEV_OPT   ||
+debug = true                                                                                                          # | || [C.1] DEV_DBG   ||
+overflow-checks = true                                                                                                # | || [C.1] DEV_OVF   ||
+[profile.release]                                                                                                     # | || [C.1] REL_SEC   ||
+opt-level = 3                                                                                                         # | || [C.1] REL_OPT   ||
+lto = true                                                                                                            # | || [C.1] REL_LTO   ||
+codegen-units = 1                                                                                                     # | || [C.1] REL_CGU   ||
+panic = "abort"                                                                                                       # | || [C.1] REL_PANIC ||
+strip = "debuginfo"                                                                                                   # | || [C.1] REL_STRIP ||
+[package.metadata.closing]                                                                                            # | || [C.1] CLOSE_SEC ||
+track_id = "track_7"                                                                                                  # | || [C.1] TRACK_ID  ||
+track_manifest = "../../track.toml"                                                                                   # | || [C.1] MANIFEST  ||
+primary_doc = "../../TRACK.adoc"                                                                                      # | || [C.1] DOC       ||
+subsystem = "validator/omnicheck"                                                                                     # | || [C.1] SUBSYS    ||
+binaries = ["omnicheck", "omnitool"]                                                                                  # | || [C.1] BINARIES  ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.1] COORD     ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.1] T4_STATE  ||
+replaces = "ad_hoc_python3_and_awk_checks"                                                                            # | || [C.1] REPLACES  ||
+status = "TRACK_7_TOOLCHAIN_CLI_AND_VALIDATOR_SEALED"                                                                 # | || [C.1] STATUS    ||
+# || | - proceed  : +1:PROCEED   ( 0-dep crate, 2 bins, 4 suites, strict lints & Option A 143+1 Cargo manifest green )  | || [C.1] POS_1     ||
+# || | - await    : 0:AWAIT      ( Companion `cargo.slate` / `track.frame` queued at 0:PASSED_OUTDATED pending uplift ) | || [C.1] POS_2     ||
+# || | - rollback : -1:ROLLBACK  ( Any external crate added, clippy/doc warning, CR 0x0D byte, or target mismatch )     | || [C.1] POS_3     ||
+# || | - halt     : NULL:HALT    ( Corrupted Cargo manifest, broken toolchain, or W^X security violation )              | || [C.1] POS_4     ||
+# || | - batons   : omnicheck | omnitool | cargo.slate | Track 0..7 gates                                               | || [C.1] CONSUMERS ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# ||   + - [ C.2: Dual-Audience Closing WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
+# ||   : For Everyday Builders: Confirms fast debug checks and compact release binaries build safely offline.           : || [C.2] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.     : || [C.2] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
+# ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
+# ||   : @closing_contract archetype=operational | profiles=dev+release | t4_positions=4 | t4_state=+1:PROCEED          : || [C.3] VERDICT   ||
+# ||   : @closing_contract+ web_echo=true | no_leak=true | status=TRACK_7_TOOLCHAIN_CLI_AND_VALIDATOR_SEALED            : || [C.3] SEAL_ST   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
+# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
+# ||   : @scripture_web_echo 2 Corinthians 13:5 [C119.131]                                                              : || [C.4] ECHO_REF  ||
+# ||   :   "Test your own selves, whether you are in the faith. Test your own selves..."                                : || [C.4] ECHO_TXT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# +=======================================================================================================================+===================+

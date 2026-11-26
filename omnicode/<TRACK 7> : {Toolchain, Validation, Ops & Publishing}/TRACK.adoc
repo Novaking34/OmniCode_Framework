@@ -1,128 +1,159 @@
 ////
-================================================================================
-BLOCK 1: METADATA BLOCK
-( Volume 7 Master Specification: Toolchain, Validation, Ops & Publishing )
-================================================================================
-@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-@file          omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/TRACK.adoc
-@id            omnicode.track7.spec
-@layer         Track 7 Master Specification & Data-Driven Validator Home
-@archetype     documentation | track_specification
-@version       0.1.3-dev
-@coordinate    13% of Cycle 0 toward 1.0.0
-@interface_rev Rev 5
-@created       2026-11-21
-@updated       2026-11-21
-@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-@repository    https://github.com/Novaking34/OmniCode_Framework
-@system        OmniCode Track 7 Automated Toolchain (`omnicheck` & `omnitool`)
-@role          Canonical Specification of Track 7 Layers, Rules & Operations
-@maturity      Rev 5 Data-Driven 9-Auditor `omnicheck`, Unified `omnitool` CLI & 4-Tier Tests
-@chassis       clean-room | zero-deps Rust 2024 (1.93.1+/1.100.0)
-@seams         in: ./track.toml, ./track.frame, validator/rules/*,
-                   validator/omnicheck/Cargo.toml, validator/omnicheck/cargo.slate |
-               out: Tracks 0..6 verification + publishing & ops pipelines
-@invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections,
-                  <=80 col ==== comment banners, 100% pure 7-bit ASCII).
-               2. Zero external crates inside `validator/omnicheck/`.
-               3. Zero operational Python inside Track 7 automation.
-               4. Rule truth lives in `validator/rules/` before code.
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | Track 7 Master Specification: Toolchain, Validation & Ops (143+1 LF)     | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
++=========================================================================================================================+===================+
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
+|| | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
+|| | @file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/TRACK.adoc                                    | || [M.1] FILE      ||
+|| | @id            omnicode.track7.spec                                                                                | || [M.2] IDENTITY  ||
+|| | @group         track7.root.spec                                                                                    | || [M.2] GROUP     ||
+|| | @layer         Track 7: Automated Toolchain, Cross-Cutting Validator, Ops & Publishing                             | || [M.2] LAYER     ||
+|| | @archetype     documentation | track_specification | cross_cutting_spine                                           | || [M.2] KIND      ||
+|| | @version       0.1.3-dev                                                                                           | || [M.3] VERSION   ||
+|| | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
+|| | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
+|| | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
+|| | @updated       2026-11-24                                                                                          | || [M.3] UPDATED   ||
+|| | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
+|| | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
+|| | @system        OmniCode Track 7 Nervous System, Zero-Dep `omnicheck` Validator & `omnitool` Orchestrator           | || [M.4] SYSTEM    ||
+|| | @role          Define Track 7 Architecture, Zero-Python Law, Data-Driven Rules & Option A 143+1 Framing            | || [M.4] ROLE      ||
+|| | @maturity      Option A Active (+1:STANDARD Docs/Rules/Shapes = 143+1 LF = 144 B; <=100 Rust sources preserved)    | || [M.4] MATURITY  ||
+|| | @chassis       clean-room | Rust 2024 | zero external crates | C99..23 + C++20..23 | wx_safe                       | || [M.5] CHASSIS   ||
+|| | @scale         14 rule pairs (7 TOML + 7 Tablet) + Option A 143+1 LF = 144 B records & <=100-col Rust source       | || [M.5] SCALE     ||
+|| | @seams         track.toml | track.frame | validator/omnicheck/{Cargo.toml,cargo.slate} | validator/rules/*         | || [M.6] SEAMS     ||
+|| | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B Vaults; <=100-col active code lanes).      | || [M.6] INVAR 1   ||
+|| | 2. Zero external crates (`max_external_rust_deps = 0`); `python_allowed = false`; keeps Tier 1 `.omni` unfrozen.   | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Exodus 18:20                                                                                      : || [Z:-1] KJV (0)  ||
+||   :   "And thou shalt teach them ordinances and laws, and shalt shew them the way... and the work..." [C8.75]        : || [Z:-1] ANCHOR   ||
+||   : @scripture_web Titus 1:5                                                                                         : || [Z:-1] WEB (+1) ||
+||   :   "I left you in Crete for this reason, that you would set in order the things that were lacking..." [C123.8]    : || [Z:-1] LIGHT    ||
+||   : @principle     Clear track blueprints teach the work to be done before tools run                                 : || [M.7] BRIDGE    ||
+||   : @scripture_seal OMNI-SEAL-V1:8b89bdeff5160046:2d16ac018e582e4970e73b4c2974316a6ccca72d1643a9a6                   : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
+||   :   For Everyday Builders: Explains Track 7 as the automated inspector checking every manual, blueprint, and       : || [M.8] HUMAN     ||
+||   :     program across the whole repository with clear traffic-light verdicts (+1 / 0 / -1 / NULL).                  : || [M.8] HUMAN     ||
+||   :   For Systems Programmers & Architects: Specifies zero-dep Rust 2024 `omnicheck`/`omnitool`, data-driven TOML &  : || [M.8] ENGINE    ||
+||   :     Tablet rules parity, Option A 143+1 LF = 144 B structural law, and Track 0..7 downward layer enforcement.    : || [M.8] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
 ////
 
-= Track 7: Toolchain, Validation, Ops, and Publishing
-CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-11-21
-:doctype: article
+= Track 7: `{Toolchain, Validation, Ops & Publishing}`
 :toc: left
-:toc-title: Contents
-:toclevels: 3
 :sectnums:
-:icons: font
-:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
-
-[.lead]
-Where OmniCode's structural standards turn into fast, zero-dependency automation -- reading rules from passive `1:1` `.toml` and `.tablet` contracts, inspecting per-Track policies from `track.toml` / `track.frame`, dispatching standalone `omnicheck` or unified `omnitool`, and emitting observable `[TRACE]` verdicts across every Track (`0..7`).
+:icons:
 
 ////
-================================================================================
-BLOCK 2: OPENING BLOCK
-( Plain-English Orientation, Bedrock vs Enhancement Seam & Non-Flat Layers )
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Track 7 Intake Manifold   | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: O.1 Identity | O.2 Firewall | O.3 Silicon/Ruler Bounds | O.4 Matrix | O.5 Model | O.6 Gate           || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.1: Track 7 Scope & Bidirectional Nervous System | Z=0 VESTIBULE SURFACE ]------------------------------------+ || [O.1] IDENTITY  ||
+|| | Track 7 builds and runs `omnicheck` and `omnitool` in zero-dependency Rust without ever touching Track 0 silicon.  | || [O.1] ROLE      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+|| +---[ O.2: Zero-Dependency & Zero-Python Firewall | Z=0 FIREWALL ]---------------------------------------------------+ || [O.2] FIREWALL  ||
+|| | External Rust crates = 0; `python_allowed = false`; keeps Tier 1 `.omni`/`.tape` grammar completely unfrozen.      | || [O.2] NO_BLOAT  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+|| +---[ O.3: Dual Width Invariants (143+1 Governance + <=100 Source) | Z=0 SILICON RULER ]-----------------------------+ || [O.3] BOUNDS    ||
+|| | Governance/Docs/Rules: Option A 143+1 LF = 144 B (`L(10)=121`, `\|\|` @ 123..124); Rust `.rs`: <=100 cols / 80 ban.| || [O.3] GEOMETRY  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+|| +---[ O.4: Cross-Track Extension Coverage | Z=0 COVERAGE MATRIX ]----------------------------------------------------+ || [O.4] COVERAGE  ||
+|| | Audits `.adoc`, `.toml`, `.tablet`, `.frame`, `.slate`, `.rs`, `.c`/`.h`, `.omni`/`.tape`, and full Track DAGs.    | || [O.4] FORMATS   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+||   : For Everyday Builders: One self-contained inspector checks all blueprints and keeps safety standards honest.     : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: `validator/rules/` separates 1:1 TOML + `.tablet` policy truth from pure   : || [O.5] ENGINE    ||
+||   :   zero-dependency Rust verification modules across 6 acyclic architectural layers.                               : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
+||   : @intake_posture archetype=documentation | zero_deps=true | python=false | width_ceiling=143 | record_bytes=144   : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
++=========================================================================================================================+===================+
 ////
 
 == Plain-English Role: One Nervous System Inspecting All Eight Tracks
 
-An operating system with eight Tracks cannot rely on humans remembering fifty style and safety rules by hand, nor on Track 0 embedding format linters inside `#![no_std]` silicon firmware. **Track 7** sits at the outer validation and publishing perimeter:
+Think of Track 7 as the inspection bench and instrumentation harness for the entire OmniCode & MillenniumOS ecosystem:
 
-* **Reads Rules From Data (`validator/rules/`):** Structural geometry (`[80, 100]` rulers, `100`-col vault walls, `BLOCK 1..5`, `T4` tokens) and language policies (`C99..C23`, `C++20..23`, freestanding zero-heap rules, `.tape` 5-Block spine) live in passive `1:1` `.toml` and `.tablet` schemas parity-checked against compiled defaults.
-* **Reads Layout From Each Target Track (`track.toml` / `track.frame`):** Instead of hardcoding Track 0 folders, `omnicheck track` reads `<TRACK N>/track.toml` (and verifies `1:1` parity against `track.frame` when present) to discover declared layer paths, `data/` rule/schema directories, `Cargo.toml` (`+ cargo.slate`) location, `header_dirs`, C/C++ standard matrices, and policy overrides dynamically.
-* **Leaves Unready Seams Open Safely:** Folders like `validator/syntax/`, `validator/git_hooks/`, `publishing/`, and `infra/` remain cleanly staged without premature `tier_1` syntax lock or synthetic scripts.
-
-toc::[]
+* Instead of relying on fragile shell scripts or third-party package trees, Track 7 ships zero-dependency Rust tools (`omnicheck` and `omnitool`) that compile in seconds and verify every track's documentation, structural geometry, hardware tables, C/C++/Rust hygiene, and `.omni`/`.tape` envelopes.
+* All structural limits and block rules live transparently in *1:1 paired `.toml` and `.tablet` contracts* under `validator/rules/`, checked at runtime against compiled Rev 5 defaults.
 
 == Bedrock vs. OmniCode Enhancement Boundary
 
-[cols="2,4,4",options="header"]
-|===
-| Boundary Seam | `[STANDARD OS/TOOLCHAIN BEDROCK]` | `[OMNICODE ENHANCEMENT]`
-
-| Package & Build Isolation
-| Rust Edition `2024` Cargo manifests, colon-free `.cargo/config.toml` `target-dir` routing, `gcc`/`g++ -fsyntax-only` `stdin` pipes, `asciidoctor` CLI warnings.
-| Isolated `[workspace]` crates with `0` third-party dependencies, shared colon-free Track builds under `omnicode/`, and `T4Verdict` exit mapping.
-
-| Structural Governance
-| Plain UTF-8 text streams, sorted filesystem directory sweeps, header `#ifndef` include guards, and human-readable CLI flags (`-v`, `--rules`).
-| `7`-bit pure ASCII floor, monotonic `BLOCK 1..5` envelopes, `[80, 100]` rulers, `100`-col geometric `.tablet` collider, and `[TRACE]` provenance output.
-|===
+Track 7 strictly honors *Track 0 (`Silicon, Boot & Hardware Probes`)* as the freestanding floor (`no_std`, zero heap, C99..23).
+Track 7 runs hosted developer validation and publishing tooling without pulling external crates or mutating verified Track 0 code.
+Equally, `language_policies` keeps `keep_tier1_unfrozen = true` so Living `.omni` and `.tape` exploration remains unhindered.
 
 ////
-================================================================================
-BLOCK 3: BODY BLOCK
-( Active & Staged Subsystems Inside Track 7 )
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Track 7 Layout, Layer Topology & Validator       | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Index | [B.1] Contracts | [B.2] Rule Pairs | [B.3] Validator Binaries | [B.4] WHY & Seal           || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: Internal Org Chart & Track 7 Subsystems | Z=0 NAVIGATION MAP ]--------------------------------------------+ || [B.0] ORG_CHART ||
+|| | - [B.1] [Square]   Root Contracts: `track.toml`, `track.frame` & `TRACK.adoc` pinning 6 acyclic Track 7 layers.    | || [B.0] COG_1     ||
+|| | - [B.2] <Triangle> Rule Data Fleet (`validator/rules/`): 7 1:1 paired TOML+Tablet data contracts at 143+1 LF.      | || [B.0] COG_2     ||
+|| | - [B.3] {Circle}   Validator Crate (`validator/omnicheck/`): 0-dep `omnicheck` + `omnitool` binaries & 4-tier test.| || [B.0] COG_3     ||
+|| | - [B.4] Z=-1 WHY & @body_contract: Strict zero-dep Rust boundary + exact Option A 143+1 LF = 144 B governance.     | || [B.0] COG_4     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+||   + - [ B.4: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.4] WHY       ||
+||   : For Everyday Builders: Grouping governance, rules, and CLI tools keeps Track 7 simple to inspect and trust.      : || [B.4] HUMAN     ||
+||   : For Systems Programmers & Architects: Enforces 6 acyclic layers (`standards..infra`) & Option A 143+1 B records. : || [B.4] ENGINE    ||
+||   : @body_contract archetype=documentation | layers=6 | rule_pairs=7 | binaries=2 | no_leak=true                     : || [B.4] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
++=========================================================================================================================+===================+
 ////
 
 == Implemented & Staged Track 7 Layout (`v0.1.3-dev`)
 
-[cols="2,2,5",options="header"]
+[cols="1,2,3",options="header"]
 |===
-| Path / Seam | Maturity | Responsibility
+| Layer (`Rank`) | Anchor Files | Architectural Role
 
+| `standards` (`0`)
 | link:track.toml[track.toml] & link:track.frame[track.frame]
-| Active (`Rev 5`)
-| Declares Track 7 manifest path (`validator/omnicheck/Cargo.toml`), `validator/rules` data directory, `6` downward layers (including `validator_tests`), and `0`-Python invariant.
+| Option A `143+1 LF = 144 B` governance contracts pairing Track 7 policies and 6-layer DAG.
 
-| link:validator/rules/structural_rulers.toml[validator/rules/structural_rulers.{toml,tablet}] & link:validator/rules/language_policies.toml[language_policies.{toml,tablet}]
-| Active (`1:1` Parity)
-| Authoritative data contracts holding `[80, 100]` rulers, vault pillars, `.frame`/`.slate` config geometry, `T4` verdicts, C/C++ standards, Rust doc rules, and `.omni`/`.tape` spine tokens.
+| `validator_rules` (`0`)
+| link:validator/rules/structural_rulers.toml[validator/rules/structural_rulers.{toml,tablet}] & link:validator/rules/language_policies.toml[language_policies.{toml,tablet}] + 5 Block standards
+| `7` 1:1 paired TOML + Tablet W^X rule contracts verified identically against `RuleSet::builtin_rev5()`.
 
+| `validator` (`1`) & `validator_tests` (`2`)
 | link:validator/omnicheck/Cargo.toml[validator/omnicheck/] & link:validator/omnicheck/cargo.slate[cargo.slate]
-| Active (`Rev 5`)
-| Zero-dep modular Rust crate + dual-mode POSIX CLI (`omnicheck` standalone + `omnitool` chain) with 9 format auditors (`adoc`, `toml`, `tablet`, `frame`, `slate`, `rust`, `c`, `omni`, `track`) and 4-tier `tests/` mesh.
+| Zero-dependency Rust 2024 library + `omnicheck` / `omnitool` CLIs + stratified `4`-tier tests.
 
-| `validator/syntax/` & `validator/git_hooks/`
-| Staged (`t = 0`)
-| Reserved until Track 2 stabilizes keyword tables and Track 0/7 hooks are explicitly enabled.
-
-| `publishing/`, `infra/`, `standards/`, `archives/`
-| Staged (`t = 0`)
-| Future Book/PDF publishing pipelines, deployment tooling, standards mirrors, and archival baselines.
+| `publishing` (`2`) & `infra` (`3`)
+| Staged downstream layers (`publishing/`, `infra/`)
+| Strictly downward consumers for release packaging and CI/Git hooks once activated cleanly.
 |===
 
 == How the Bidirectional Pulse Starts Here
 
-Because Track 7's own `validator/rules/` contracts parse through the exact same dual `.toml` / `.tablet` parity gate verified on Track 0's `data/abi/` tables, the framework closes an authentic closed loop across **Data**, **Code**, and **Docs**:
-
-1. Rule data in `validator/rules/` defines structural invariants checked by `omnicheck`.
-2. `omnicheck track -v` enforces those invariants across both Track 0 and Track 7 itself.
-3. Every `[TRACE]`, benchmark, and architecture doc stays anchored to real observed files on disk rather than static promises.
+Every validation sweep follows one deterministic loop (`+1:PROCEED`, `0:PASSED_OUTDATED` / `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`):
+`omnicheck rules -v` proves `RuleSet` parity, `omnicheck seal --verify` proves `ALGO-02` dual-witness integrity against Track 4 Scripture, and `omnicheck track -v` sweeps all Track files without touching any file on disk.
 
 ////
-================================================================================
-BLOCK 4: AUDIT PROCEDURES BLOCK
-( Self-Contained Zero-Python Track 7 Gate Commands )
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Self-Contained Track 7 Gate  | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index | [A.1] Cargo & Rule Gates | [A.2] T4 Tripwires | [A.3] WHY & Contract    | [Z:0] BENCH  || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & Track 7 Verification Bench | Z=0 BENCH ]-------------------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | [A.1] Run `cargo clippy --all-targets -- -D warnings`, `cargo test`, `cargo doc -D warnings`, `cargo build`.       | || [A.0] STEP_1    ||
+|| | [A.2] Run `omnicheck status -v`, `omnicheck rules -v`, `omnitool --all`, and `omnicheck track -v` on T0 & T7.      | || [A.0] STEP_2    ||
+|| | [A.3] Confirm 0 external deps, 0 operational Python, 0 CR 0x0D bytes, and exact Option A 143+1 LF doc/rule parity. | || [A.0] STEP_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+||   + - [ A.3: Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
+||   : For Everyday Builders: Gives one copy-pasteable verification checklist proving Track 7 is healthy end-to-end.    : || [A.3] HUMAN     ||
+||   : For Verifiers & Systems Architects: Binds 4-tier Cargo tests cleanly to Option A 143+1 rule & doc checks.        : || [A.3] ENGINE    ||
+||   : @audit_contract archetype=documentation | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
++=========================================================================================================================+===================+
 ////
 
 == Full Track 7 Self-Verification Commands
@@ -148,13 +179,6 @@ cargo build --release --manifest-path "$M7"
 ./target/release/omnicheck track -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}"
 ----
 
-////
-================================================================================
-BLOCK 5: CLOSING BLOCK
-( Cross-References, Manuals & Volume 7 Seal )
-================================================================================
-////
-
 == Connected Framework & Documentation Anchors
 
 * *Track 7 Manifests & Rule Contracts:* link:track.toml[track.toml] | link:track.frame[track.frame] | link:validator/omnicheck/cargo.slate[cargo.slate] | link:validator/rules/structural_rulers.toml[structural_rulers.toml] | link:validator/rules/structural_rulers.tablet[structural_rulers.tablet] | link:validator/rules/language_policies.toml[language_policies.toml] | link:validator/rules/language_policies.tablet[language_policies.tablet]
@@ -164,8 +188,30 @@ BLOCK 5: CLOSING BLOCK
 *License:* Dual-licensed under *MIT OR Apache-2.0*.
 
 ////
-================================================================================
-END OF BLOCK 5: CLOSING SEAL
-Status: TRACK_7_MASTER_SPEC_ADOC_ESTABLISHED (+1:PROCEED)
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
+|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo                 | || [C.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
+|| | - proceed  : +1:PROCEED   ( Track 7 Option A docs/rules/manifests at +1:STANDARD & Rust suites verified clean )    | || [C.1] POS_1     ||
+|| | - await    : 0:AWAIT      ( Downstream Tracks holding cleanly at 0:PASSED_OUTDATED pending evaluation uplift )     | || [C.1] POS_2     ||
+|| | - rollback : -1:ROLLBACK  ( Rule skew, external crate leak, operational Python, CR 0x0D, or link break detected )  | || [C.1] POS_3     ||
+|| | - halt     : NULL:HALT    ( Unreadable source, corrupted ledger, or missing physical toolchain environment )       | || [C.1] POS_4     ||
+|| | - batons   : Track 0..6 specs | omnicheck | omnitool | Git hooks | CI pipelines                                    | || [C.1] CONSUMERS ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+||   + - [ C.2: Dual-Audience Closing WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
+||   : For Everyday Builders: Confirms Track 7's inspector guides and toolkits are green and ready to check any track.  : || [C.2] HUMAN     ||
+||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
+||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
+||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true                 : || [C.3] VERDICT   ||
+||   : status=TRACK_7_MASTER_SPEC_143_STANDARD                                                                          : || [C.3] STATUS    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
+||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
+||   : @scripture_web_echo Titus 1:5 [C123.8]                                                                           : || [C.4] ECHO_REF  ||
+||   :   "I left you in Crete for this reason, that you would set in order the things that were lacking..."             : || [C.4] ECHO_TXT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
++=========================================================================================================================+===================+
 ////
