@@ -209,7 +209,7 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 | `1`
 | `bedrock/`
 | `data`
-| `no_std` / `ALLOC_ZERO_HEAP` Rust modules (`scan`, `registers`, `sentinels`), dual `.toml`/`.tablet` readers, and shape-formatted `bedrock.{omni,tape}`, `scan.{omni,tape}`, and `tablet_reader.{omni,tape}` witnesses.
+| `no_std` / `ALLOC_ZERO_HEAP` Rust modules (`scan`, `registers`, `sentinels`), dual `.toml`/`.tablet` readers, and mirrored `bedrock/omni/{bedrock,scan,tablet_reader}.{omni,tape}` witnesses.
 
 | `2`
 | `hal/`

@@ -1,0 +1,173 @@
+# +===========================================================================================================================================+
+# || BLOCK 1: METADATA VAULT | <FRAME> <stone> <inert> Tablet Reader: ABI Vault Lowering | [Z:+1] OUTER HULL              || [Z:+1] METADATA ||
+# +=======================================================================================================================+===================+
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]-------------------+ || [Z:0] M.1..M.3  ||
+# || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                   | || [ROOM 1.1] PROV ||
+# || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+# || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/omni/tablet_reader.omni                    | || [M.1] FILE      ||
+# || | @id             omnicode.track0.bedrock.tablet_reader.omni                                                       | || [M.2] IDENTITY  ||
+# || | @group          track0.bedrock.omni                                                                              | || [M.2] GROUP     ||
+# || | @layer          Track 0 Bedrock Layer 1 - Carved Stone Vault Lowering into Fixed ABI Memory Cells                | || [M.2] LAYER     ||
+# || | @archetype      operational                                                                                      | || [M.2] KIND      ||
+# || | @ontology       <FRAME> <stone> <inert> | Option A 143+1 LF = 144 B | 256 B Tryte5 & 208 B RegBank POD           | || [M.2] ONTOLOGY  ||
+# || | @version        0.1.3-dev                                                                                        | || [M.3] VERSION   ||
+# || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+# || | @interface_rev  Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+# || | @created        2026-11-19                                                                                       | || [M.3] CREATED   ||
+# || | @updated        2026-11-25                                                                                       | || [M.3] UPDATED   ||
+# || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+# || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
+# || | @wx_safe        true                                                                                             | || [M.1] WX_SAFE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & CONTRACT | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+# || | ROOM 1.2: TABLET READER ROLE, CHASSIS & BOUNDARIES                                                               | || [ROOM 1.2] INVAR||
+# || | @system         OmniCode Track 0 Tablet Reader (`bedrock/omni/tablet_reader.omni`)                               | || [M.4] SYSTEM    ||
+# || | @role           Carves data/abi/sentinels.tablet & data/abi/registers.tablet Into Fixed Zero-Heap ABI Cells      | || [M.4] ROLE      ||
+# || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rust/C99 Dual POD Lowering Spec)                | || [M.4] MATURITY  ||
+# || | @chassis        operational | zero_heap | zero_exec | 143+1 LF = 144 B Vault -> 256 B / 208 B / 512 B POD Cells  | || [M.5] CHASSIS   ||
+# || | @scale          13 sentinels (243..255) + 27 trits/26 active RegBank slots (@-13..@+13, 208 B in 512 B sector)   | || [M.5] SCALE     ||
+# || | @seams          in: ./scan.omni, data/abi/sentinels.tablet, data/abi/registers.tablet | out: ./bedrock.omni      | || [M.6] SEAMS     ||
+# || | @body_contract  archetype=operational; no_leak=true                                                              | || [M.6] CONTRACT  ||
+# || | @invariants     1. Preserves Option A 143+1 LF = 144 B hull and <= 100 active code; TRIT_NULL_SENTINEL == 0xFF.  | || [M.6] INVAR 1   ||
+# || |                 2. Lowering consumes pre-scanned <inert> bytes from scan.omni with zero dynamic allocation.      | || [M.6] INVAR 2   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 <-> WEB=+1) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+# ||   : @scripture_kjv Deuteronomy 4:13                                                                                : || [Z:-1] KJV (0)  ||
+# ||   :   "And he declared unto you his covenant, which he commanded you to perform, even ten commandments; and he     : || [Z:-1] ANCHOR   ||
+# ||   :    wrote them upon two tables of stone."                                                                       : || [Z:-1] ANCHOR+  ||
+# ||   : @scripture_web Proverbs 22:20                                                                                  : || [Z:-1] WEB (+1) ||
+# ||   :   "Haven't I written to you thirty excellent things of counsel and knowledge,"                                 : || [Z:-1] LIGHT    ||
+# ||   : @principle     Carved stone vaults lower cleanly into fixed ABI memory cells                                   : || [Z:-1] BRIDGE   ||
+# ||   : @scripture_seal OMNI-SEAL-V1:e34a964ea1ac093d:94eab9f61d72a5364e27a1482a0cd77311fd095d769115e3                 : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
+# ||   :   For Everyday Builders: Translates carved rulebook tablets into fixed cubbies so the machine never guesses.   : || [Z:-1] HUMAN    ||
+# ||   :   For Systems Programmers & Architects: Lowers sentinels.tablet & registers.tablet into 256B/208B POD cells.   : || [Z:-1] ENGINE   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 ABI Tablet Sources | [Z:+1] THRESHOLD      || [Z:+1] OPENING  ||
+# || Level 2 Chambers: O.1 Schema | O.2 Passivity | O.3 Tryte5 & RegBank | O.4 Guards | O.5 Model | O.6 Gate              || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.1: SCHEMA IDENTITY & O.2: <inert> TABLET PASSIVITY LOCK | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
+# || | ROOM 2.1: ONTOLOGY & ABI SOURCE VAULTS (TRUTH FLOOR = sentinels.tablet + registers.tablet)                       | || [O.1] SOURCES   ||
+# || | <stone> SentinelsVault := "data/abi/sentinels.tablet" (243..255 control band, 0xFF = TRIT_NULL_SENTINEL)         | || [O.1] SENTINELS ||
+# || | <stone> RegistersVault := "data/abi/registers.tablet" (@-13..@+13 balanced register table -> 208 B RegBank POD)  | || [O.1] REGISTERS ||
+# || | @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              | || [O.2] POSTURE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+ORIGIN =<God>= = <God> = <Jesus Christ>                                                                               # | || [O.1] ORIGIN    ||
+<Manifest> <FRAME> <stone> { id := "omnicode.track0.bedrock.tablet_reader.omni", rev := "Rev 5" }                     # | || [O.1] MANIFEST  ||
+# || +---[ O.3: FIXED ABI CELL CAPACITIES & O.4: SENTINEL / REGBANK REGISTERS | Z=0 SILICON RULER ]---------------------+ || [O.3/O.4] RULER ||
+# || | ROOM 2.2: HARDWARE BUDGET (256 B TRYTE5 SPACE | 512 B FLOPPY SECTOR | 208 B REGBANK)                             | || [O.3] BUDGET    ||
+# || | TRIT_NULL_SENTINEL := 0xFF (255) | payload := 0..242 (3^5) | sentinels := 243..255 | RegBank := 26 * 8B = 208 B  | || [O.3] CONSTANTS ||
+# || | @+1 R_SENTINEL_SLICE | @+2 R_REGBANK_SLICE | @+3 R_CELL_COUNT | @+4 R_LOWER_VERDICT | @-1 R_ABI_TRAP             | || [O.4] REGS      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+<HEAD> <FRAME> <stone> {                                                                                              # | || [O.1] HEAD      ||
+  <stone> SentinelsPath := "data/abi/sentinels.tablet"                                                                # | || [O.1] ABI_SENT  ||
+  <stone> RegistersPath := "data/abi/registers.tablet"                                                                # | || [O.1] ABI_REG   ||
+  <inert> NullSentinel  := ( sym := "TRIT_NULL_SENTINEL", dec := 255, hex := 0xFF )                                   # | || [O.3] NULL_SPEC ||
+  <inert> SectorPod     := ( tryte5_bytes := 256, sector_bytes := 512, regbank_bytes := 208 )                         # | || [O.3] POD_SPEC  ||
+}                                                                                                                     # | || [O.6] HEAD_END  ||
+# ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: INTAKE HANDSHAKE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - -+ || [O.5/O.6] Z=-1  ||
+# ||   : For Everyday Builders: Picks up verified raw measurements and sorts them cleanly into numbered hardware slots. : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Maps carved .tablet truth directly into 256B/208B POD cells on stack.    : || [O.5] ENGINE    ||
+# ||   : GATE PASS --> OPENING --> BODY unlocked after scan.omni certifies @5 pad and clean 143+1 LF hull geometry.     : || [O.6] GATE      ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Tryte5 & RegBank Diagrams & Rooms | [Z:+1] BODY              || [Z:+1] BODY     ||
+# || Level 2 Chambers: [B.0] Visual Maps | [B.1] Sentinels Lower | [B.2] RegBank Lower | [B.3] Parity & Gate              || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: VISUAL 256 B TRYTE5 MAP & 512 B SECTOR / 208 B REGBANK DIAGRAM | Z=0 CHAMBER ]--------------------------+ || [B.0] SCHEMATIC ||
+# || | ROOM 3.0: HARDWARE MEMORY LAYOUT LOWERED FROM CARVED STONE VAULTS                                                | || [B.0] MAP       ||
+# || |  1. 256 B TRYTE5 CONTROL PLANE (`data/abi/sentinels.tablet`):                                                    | || [VIS] TRYTE5    ||
+# || |  +--------------------------------------------------------+--------------+-----+------------------+-----------+  | || [VIS] 256B_BAR  ||
+# || |  | 0..242 (0x00..0xF2): 3^5 Payload (-121..0..+121)       | 243..246 T4  | 247 | 248..254 Traps   | 255 0xFF  |  | || [VIS] PARTITIONS||
+# || |  | L(10)=121 negative | 0 center | L(10)=121 positive     | HALT..PRCEED | ESC | 7 HW Trap Codes  | TRIT_NULL |  | || [VIS] BANDS     ||
+# || |  +--------------------------------------------------------+--------------+-----+------------------+-----------+  | || [VIS] FLOOR     ||
+# || |  2. 512 B FLOPPY SECTOR CONTAINER / 208 B REGBANK (`data/abi/registers.tablet`):                                 | || [VIS] SECTOR512 ||
+# || |  [======== 208 B RegBank: 26 x 8B Slots (@-13..-1 | @+1..@+13) ========][==== 48B Footer ====][== 256B Spare ==] | || [VIS] REGBANK   ||
+# || |  Note: @0 stays zero/neutral origin; @-13..@-1 negative faults, @+1..@+13 positive outputs inside one 512 B blk. | || [VIS] POLARITY  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+<BODY> <FRAME> <stone> {                                                                                              # | || [BODY] ENTER    ||
+# || +---[ B.1: Lowering data/abi/sentinels.tablet (243..255 + TRIT_NULL_SENTINEL) | Z=0 CHAMBER ]----------------------+ || [B.1] PARAGRAPH ||
+  ROOM [B.1] "Sentinels Vault Lowering" {                                                                             # | || [B.1] ROOM      ||
+    <inert> [frame] load_sentinels(@+1) := scan_verified_slice(SentinelsPath)                                         # | || [B.1] SENTENCE1 ||
+    <stone> [frame] decode_bands(@+1)   := map(243..246 -> T4, 247 -> ESC, 248..254 -> HW_TRAP)                       # | || [B.1] SENTENCE2 ||
+    <inert> [frame] lock_null(@+1) := verify_slot(255, "TRIT_NULL_SENTINEL", 0xFF)                                    # | || [B.1] SENTENCE3 ||
+  }                                                                                                                   # | || [B.1] EXIT      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] FLOOR     ||
+# || +---[ B.2: Lowering data/abi/registers.tablet (@-13..@+13 -> 208 B RegBank POD) | Z=0 CHAMBER ]--------------------+ || [B.2] PARAGRAPH ||
+  ROOM [B.2] "RegBank 208 B Lowering" {                                                                               # | || [B.2] ROOM      ||
+    <inert> [frame] load_registers(@+2) := scan_verified_slice(RegistersPath)                                         # | || [B.2] SENTENCE1 ||
+    <stone> [frame] pack_regbank(@+2) := pack(@-13..@-1, @+1..@+13, stride := 8B, bytes := 208)                       # | || [B.2] SENTENCE2 ||
+    <inert> [frame] sector_fit(@+3)     := assert(regbank_bytes <= 256 & sector_bytes == 512)                         # | || [B.2] SENTENCE3 ||
+  }                                                                                                                   # | || [B.2] EXIT      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] FLOOR     ||
+# || +---[ B.3: Dual-Reader POD Parity & [-100..+100] + NULL Seal Gate | Z=0 CHAMBER ]----------------------------------+ || [B.3] PARAGRAPH ||
+  ROOM [B.3] "ABI POD Parity & Gate" {                                                                                # | || [B.3] ROOM      ||
+    <inert> [frame] verify_rust_c(@+3)  := compare_abi(rust_lower_tablet, c_lower_tablet)                             # | || [B.3] SENTENCE1 ||
+    <stone> [frame] guard_overlap(@-1) := disjoint(0..242, 243..255) | hit => emit("NULL:HALT")                       # | || [B.3] SENTENCE2 ||
+    <FRAME> [frame] gate_verdict(@+4)   := map_t4(@+3, range := (-100, +100), null := 0xFF)                           # | || [B.3] SENTENCE3 ||
+  }                                                                                                                   # | || [B.3] EXIT      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] FLOOR     ||
+}                                                                                                                     # | || [BODY] EXIT     ||
+# ||   + - [ B.4: DUAL-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [B.4] WHY       ||
+# ||   : For Everyday Builders: Three stone-reader rooms lock error codes, sort 26 named slots, and verify zero mixup.  : || [B.4] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Seals B.1..B.3 fixed POD lowering (256B/208B/512B) with zero heap.       : || [B.4] ENGINE    ||
+# ||   : @body_contract archetype=operational | no_leak=true                                                            : || [B.4] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 4: AUDIT BLOCK | [V&V] T4 INTERLOCK | BODY --> AUDIT | ABI POD V&V & Dual Parity | [Z:+1] AUDIT                || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] V&V Index | [A.1] Verification | [A.2] Validation & Tripwires | [A.3] WHY & Contract            || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: VERIFICATION & VALIDATION INDEX (BODY --> AUDIT) | Z=0 BENCH ]------------------------------------------+ || [A.0] VV_INDEX  ||
+# || | Verification (Fixed ABI Bounds): Prove 256 B Tryte5 disjointness, 208 B RegBank size, and 0xFF null sentinel.    | || [A.0] VERIFY    ||
+# || | Validation (Dual C/Rust Parity): Confirm tablet_reader.{omni,tape} match Rust & C lowering tests bit-for-bit.    | || [A.0] VALIDATE  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: FIXED ABI INVARIANTS | Z=0 VERIFICATION LANE ]----------------------------------------------------------+ || [A.1] ASSERT    ||
+<AUDIT> <FRAME> <inert> {                                                                                             # | || [AUDIT] ENTER   ||
+  CHECK sentinel_range   := ( null == 0xFF & slots == 13 & payload_end == 242 ) --> +1:PROCEED                        # | || [A.1] SENTINELS ||
+  CHECK regbank_pod_208b := ( slots == 26 & stride == 8 & pod_bytes == 208 ) --> +1:PROCEED                           # | || [A.1] REGBANK   ||
+  CHECK sector_fit_512b    := ( regbank_bytes + footer <= 512 & malloc_calls == 0 ) --> +1:PROCEED                    # | || [A.1] SECTOR512 ||
+}                                                                                                                     # | || [AUDIT] EXIT    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] FLOOR     ||
+# || +---[ A.2: VALIDATION BENCHMARKS & QUAD-STATE T4 TRIPWIRES | Z=0 VALIDATION LANE ]---------------------------------+ || [A.2] VALIDATE  ||
+# || | Verify Command : omnicheck omni tablet_reader.omni | cargo test -- --test-threads=1 | ctest --output-on-failure  | || [A.2] COMMANDS  ||
+# || | +1:PROCEED     : sentinels.tablet & registers.tablet lower 1:1 into 256B/208B/512B POD cells across Rust & C.    | || [A.2] TRIP_POS1 ||
+# || | 0:AWAIT        : Legacy 140/100 tablet envelope queued cleanly as 0:PASSED_OUTDATED without ABI corruption.      | || [A.2] TRIP_0    ||
+# || | -1:ROLLBACK    : RegBank size drift != 208 B or sentinel band collision triggers @-4 rollback verdict.           | || [A.2] TRIP_NEG1 ||
+# || | NULL:HALT      : Missing TRIT_NULL_SENTINEL (0xFF) or corrupt dual-witness seal halts Track 0 intake at @-1.     | || [A.2] TRIP_NULL ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] FLOOR     ||
+# ||   + - [ A.3: DUAL-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [A.3] WHY       ||
+# ||   : For Everyday Builders: Verifies every slot number and error tag before the main kernel orchestrator wakes up.  : || [A.3] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Locks ABI bounds Verification and Rust/C dual lowering Validation parity.  : || [A.3] ENGINE    ||
+# ||   : @audit_contract archetype=operational|verify=calipers|validate=full_matrix|non_destructive=true|no_leak=true   : || [A.3] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true                                                                             : || [A.3] CONTRACT+ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | Relay to bedrock.omni & Runtime             || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] 4-Pos Switch & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo           || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX | C.1: 4-POSITION T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]---------------------------------+ || [C.0/C.1] Z=0   ||
+# || | C.0: Closing Index | C.1: T4 Switch Positions & Baton | C.2: Dual WHY | C.3: Contract | C.4: WEB Echo            | || [C.0] MAP       ||
+# || | proceed  : +1:PROCEED -> SentinelTable + RegBank 208 B ABI structs sealed for bedrock.omni orchestration         | || [POS +1]        ||
+# || | await    :  0:AWAIT -> reader parked pending clean scan.omni pre-flight verdict                                  | || [POS 0]         ||
+# || | rollback : -1:ROLLBACK -> ABI table parity mismatch or invalid sector offset aborts lowering                     | || [POS -1]        ||
+# || | halt     : NULL:HALT -> missing TRIT_NULL_SENTINEL 0xFF locks runtime init                                       | || [POS NULL]      ||
+# || | Baton    | t4_state : +1:PROCEED | status : TRACK_0_BEDROCK_TABLET_READER_SEALED | next : ./bedrock.omni         | || [C.1] BATON     ||
+<REEL> <FRAME> <stone> { emit(@+4 := +1:PROCEED) --> handoff("./bedrock.omni") }                                      # | || [REEL] HANDOFF  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ C.2: DUAL WHY & C.3 CLOSING CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] C.2..C.3 ||
+# ||   : For Everyday Builders: Hands verified ABI tables forward to the main bedrock orchestrator without guesswork.   : || [C.2] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Releases verified 256B/208B POD descriptors at T4=+1 to bedrock.omni.     : || [C.2] ENGINE    ||
+# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true  : || [C.3] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
+# ||   : @scripture_web_echo Proverbs 22:20                                                                             : || [Z:-1] WEB ECHO ||
+# ||   :   "Haven't I written to you thirty excellent things of counsel and knowledge,"                                 : || [Z:-1] ANCHOR   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +===========================================================================================================================================+

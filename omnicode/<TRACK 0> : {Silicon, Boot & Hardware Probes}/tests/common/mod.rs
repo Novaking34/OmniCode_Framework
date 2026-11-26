@@ -1,248 +1,363 @@
-// =============================================================================
-// BLOCK 1: METADATA BLOCK
-// ( Track 0 Shared 4-Tier Verification Harness: Fixtures, Envelopes & C Probes )
-// =============================================================================
-// @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-// @file          tests/common/mod.rs
-// @id            omnicode.track0.tests.common
-// @layer         Track 0 Layer 5 - Shared 4-Tier Verification Common Harness
-// @archetype     verification | shared_test_harness
-// @version       0.1.3-dev
-// @coordinate    13% of Cycle 0 toward 1.0.0
-// @interface_rev Rev 5
-// @created       2026-11-21
-// @updated       2026-11-21
-// @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-// @repository    https://github.com/Novaking34/OmniCode_Framework
-// @system        OmniCode Track 0 Verification Floor
-// @role          Provide Fixture Readers, Envelope Checkers & C/C++ Runner
-// @maturity      Leg 0 Pass 1 Shared 4-Tier Verification Harness
-// @chassis       zero-deps | Rust 2024 std-only (temp-exe cleanup on return)
-// @scale         O(N) disk fixture reads + O(1) temp binary probe cleanup
-// @seams         used_by: tests/{functional,unit,integrated,system}/main.rs
-// @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
-//                2. Zero external test crates (pure `std`).
-//                3. C probes pass `-I include/` cleanly and never pollute repo.
-//
-// PURPOSE & ARCHITECTURAL ROLE:
-//   Centralizes shared disk fixture loaders, `.omni`/`.tape` structural
-//   envelope checks, `track0_playtest` binary lookup, and clean temporary
-//   `gcc`/`g++` C/C++ parity execution across all four Track 0 test tiers.
-//
-//   ### For Everyday Builders & Non-Programmers:
-//   Gives every Track 0 test tier one dependable set of workbench helpers so
-//   Rust, C, `.toml`, and `.tablet` checks run without duplicate code.
-//
-//   ### For Systems Programmers & Crate Architects:
-//   Uses atomic PID+counter filenames inside `std::env::temp_dir()` and
-//   removes probe binaries immediately after capture.
-// =============================================================================
+// +======================================================================================================================+===================+
+// || BLOCK 1: METADATA VAULT | Track 0 Shared 4-Tier Verification Harness: Fixtures & Probes         | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// +======================================================================================================================+===================+
+// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
+// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+// || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/common/mod.rs                                | || [M.1] FILE      ||
+// || | @id            omnicode.track0.tests.common                                                                     | || [M.2] IDENTITY  ||
+// || | @group         track0.tests.common                                                                              | || [M.2] GROUP     ||
+// || | @layer         Track 0 Layer 5 - Shared 4-Tier Verification Common Harness                                      | || [M.2] LAYER     ||
+// || | @archetype     verification | shared_test_harness                                                               | || [M.2] KIND      ||
+// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+// || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
+// || | @updated       2026-11-25                                                                                       | || [M.3] UPDATED   ||
+// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
+// || | @system        OmniCode Track 0 Verification Floor                                                              | || [M.4] SYSTEM    ||
+// || | @role          Centralize 4 Schema Pairs, 6 Omni Envelopes, Playtest Lookup & Temp-Safe C/C++ Probes            | || [M.4] ROLE      ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; Shared 4-Tier Verification Support)                           | || [M.4] MATURITY  ||
+// || | @chassis       zero-deps | Rust 2024 std-only (temp-exe cleanup on return)                                      | || [M.5] CHASSIS   ||
+// || | @scale         4 data schema pairs, 6 Option A omni envelopes, 1 playtest finder, PID+seq C/C++ probe cleanup   | || [M.5] SCALE     ||
+// || | @seams         used_by: tests/{functional,unit,integrated,system}/main.rs                                       | || [M.6] SEAMS     ||
+// || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
+// || |                2. Zero external test crates; strict -I include/ -Wall -Wextra -Wpedantic -Werror C/C++ builds.  | || [M.6] INVAR 2   ||
+// || |                3. Enforces Option A 143-col geometry, 4 schema twins, 6 omni files & atomic probe cleanup.      | || [M.6] INVAR 3   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+// ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
+// ||   : @scripture_kjv Proverbs 20:10                                                                                 : || [Z:-1] KJV (0)  ||
+// ||   :   "Divers weights, and divers measures, both of them are alike abomination to the LORD."                      : || [Z:-1] ANCHOR   ||
+// ||   : @scripture_web Proverbs 16:13                                                                                 : || [Z:-1] WEB (+1) ||
+// ||   :   "Righteous lips are the delight of kings. They value one who speaks the truth."                             : || [Z:-1] LIGHT    ||
+// ||   : @principle     Shared test harness enforces uniform weights, 143-col envelopes, and clean C/C++ probes        : || [Z:-1] BRIDGE   ||
+// ||   : @scripture_seal OMNI-SEAL-V1:940c7d06149f378c:803391c88af82fd64e45082d094d61079bace4fb5e426e4b                : || [Z:-1] CIPHER   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
+// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
+// ||   :   For Everyday Builders: Gives all four Track 0 test tiers one dependable workbench for loading files,        : || [Z:-1] HUMAN    ||
+// ||   :     checking 143-col blueprints, finding the playtester, and running real C/C++ compiler checks cleanly.      : || [Z:-1] HUMAN2   ||
+// ||   :   For Systems Programmers & Architects: Centralizes TRACK0_DATA_SCHEMA_PAIRS, TRACK0_BEDROCK_OMNI_FILES,      : || [Z:-1] ENGINE   ||
+// ||   :     strict Option A envelope calipers, and atomic PID+counter C/C++ compiler cleanup in std::env::temp_dir.   : || [Z:-1] ENGINE2  ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// +======================================================================================================================+===================+
 
-//! Shared helpers across Track 0 Tier-1..Tier-4 verification suites.
+// +======================================================================================================================+===================+
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Imports, Schema Tables & Counter                   || [Z:+1] OPENING  ||
+// || Chambers: O.1 Docs/Std | O.2 Bedrock API | O.3 Tables & Counter | O.4 Harness ID | O.5 Model | O.6 Posture          || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// ||                                                                                                                     || [O.1] OPEN      ||
+// || +---[ O.1: Module Documentation, Lint Gate & Hosted Standard Imports | Z=0 MACHINE SURFACE ]----------------------+ || [O.1] Z=0 BOX   ||
+/*! Shared helpers across Track 0 Tier-1..Tier-4 verification suites. */                                             // | || [O.1] DOC_M1    ||
+#![allow(dead_code)]                                                                                                 // | || [O.1] ALLOW_DC  ||
+use core::fmt::Write as _;                                                                                           // | || [O.1] USE_FMT   ||
+use std::fs;                                                                                                         // | || [O.1] USE_FS    ||
+use std::path::PathBuf;                                                                                              // | || [O.1] USE_PB    ||
+use std::process::{self, Command};                                                                                   // | || [O.1] USE_PROC  ||
+use std::sync::atomic::{AtomicUsize, Ordering};                                                                      // | || [O.1] USE_ATOM  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+// ||                                                                                                                     || [O.2] OPEN      ||
+// || +---[ O.2: Track 0 Scanner Validator Import | Z=0 FIREWALL ]------------------------------------------------------+ || [O.2] Z=0 BOX   ||
+use omnicode_track0::scan::validate_ascii;                                                                           // | || [O.2] USE_SCN   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+// ||                                                                                                                     || [O.3] OPEN      ||
+// || +---[ O.3: Canonical Four Data Schema Pairs, Six Omni Envelopes & Probe Counter | Z=0 BOUNDS ]--------------------+ || [O.3] Z=0 BOX   ||
+/** Monotonic sequence suffix preventing temporary C binary collisions. */                                           // | || [O.3] DOC_SEQ   ||
+static PROBE_SEQ: AtomicUsize = AtomicUsize::new(1);                                                                 // | || [O.3] STAT_SEQ  ||
+/** All four Track 0 `.toml` and `.tablet` schema pairs (`data/abi/` and `data/profiles/`). */                       // | || [O.3] DOC_PAIRS ||
+pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 4] = [                                                            // | || [O.3] PAIRS_1   ||
+    ("data/abi/sentinels.toml", "data/abi/sentinels.tablet"),                                                        // | || [O.3] PAIRS_2   ||
+    ("data/abi/registers.toml", "data/abi/registers.tablet"),                                                        // | || [O.3] PAIRS_3   ||
+    ("data/profiles/elasticity_tiers.toml", "data/profiles/elasticity_tiers.tablet"),                                // | || [O.3] PAIRS_4   ||
+    (                                                                                                                // | || [O.3] PAIRS_5A  ||
+        "data/profiles/host_inspiron_16_5640.toml",                                                                  // | || [O.3] PAIRS_5B  ||
+        "data/profiles/host_inspiron_16_5640.tablet",                                                                // | || [O.3] PAIRS_5C  ||
+    ),                                                                                                               // | || [O.3] PAIRS_5D  ||
+];                                                                                                                   // | || [O.3] PAIRS_END ||
+/** All six paired Option A `.tape` and `.omni` bedrock specifications under `bedrock/omni/`. */                     // | || [O.3] DOC_OMNI  ||
+pub const TRACK0_BEDROCK_OMNI_FILES: [&str; 6] = [                                                                   // | || [O.3] OMNI_1    ||
+    "bedrock/omni/tablet_reader.tape",                                                                               // | || [O.3] OMNI_2    ||
+    "bedrock/omni/tablet_reader.omni",                                                                               // | || [O.3] OMNI_3    ||
+    "bedrock/omni/bedrock.tape",                                                                                     // | || [O.3] OMNI_4    ||
+    "bedrock/omni/bedrock.omni",                                                                                     // | || [O.3] OMNI_5    ||
+    "bedrock/omni/scan.tape",                                                                                        // | || [O.3] OMNI_6    ||
+    "bedrock/omni/scan.omni",                                                                                        // | || [O.3] OMNI_7    ||
+];                                                                                                                   // | || [O.3] OMNI_END  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+// ||                                                                                                                     || [O.4] OPEN      ||
+// || +---[ O.4: Canonical Shared Harness Identifier | Z=0 SURFACE ]----------------------------------------------------+ || [O.4] Z=0 BOX   ||
+/** Canonical module identifier for Track 0 shared test helpers. */                                                  // | || [O.4] DOC_ID    ||
+pub const TRACK0_TEST_COMMON_ID: &str = "omnicode.track0.tests.common";                                              // | || [O.4] COMMON_ID ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+// ||                                                                                                                     || [O.5] OPEN      ||
+// ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [O.5] Z=-1 BOX  ||
+// ||   : For Everyday Builders: Keeps fixture paths, 143-col envelope rules, and compiler helpers in one toolbox.      : || [Z:-1] HUMAN    ||
+// ||   : For Systems Programmers & Architects: Exposes schema/omni constants and atomic temp-exe probe counters.       : || [Z:-1] ENGINE   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||                                                                                                                     || [O.6] OPEN      ||
+// ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [O.6] Z=-1 BOX  ||
+// ||   : @intake_posture hosted_std=true|zero_deps=true|temp_exe_cleanup=true                                          : || [Z:-1] PROMISE  ||
+// ||   : 4 schema pairs, 6 omni paths, and atomic PID+seq counter staged; entering Block 3 verification helpers.       : || [Z:-1] READY    ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// +======================================================================================================================+===================+
 
-#![allow(dead_code)]
+// +======================================================================================================================+===================+
+// || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Fixtures, 143-Col Envelopes & C/C++ Runner                  || [Z:+1] BODY     ||
+// || Org Map: [B.0] Index | [B.1] Paths & Disk Reads | [B.2] Envelope Calipers | [B.3] Playtest & C/C++ Probe Runner     || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// ||                                                                                                                     || [B.0] OPEN      ||
+// || +---[ B.0: Internal Org Chart & Shared Harness Cogs | Z=0 NAVIGATION MAP ]----------------------------------------+ || [B.0] Z=0 BOX   ||
+// || | - [B.1] [Square]   Track Root, Header Root & Disk Byte Loaders (`track0_root`, `track0_include_dir`, `...file`) | || [B.0] COG_1     ||
+// || | - [B.2] <Triangle> Shared 5-Block & Strict Option A 143-Col Omni Envelope Calipers                              | || [B.0] COG_2     ||
+// || | - [B.3] {Circle}   Playtest Binary Locator & Clean Temporary GCC/G++ Parity/Orchestrator Runners                | || [B.0] COG_3     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+// ||                                                                                                                     || [B.1] OPEN      ||
+// || +---[ B.1: [Square] Track Root Resolvers & Fixture Reader | Z=0 COGS ]--------------------------------------------+ || [B.1] Z=0 BOX   ||
+/** Returns `<TRACK 0> : {Silicon, Boot & Hardware Probes}` root directory. */                                       // | || [B.1] DOC_RT    ||
+pub fn track0_root() -> PathBuf {                                                                                    // | || [B.1] FN_RT     ||
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))                                                                        // | || [B.1] RT_BODY   ||
+}                                                                                                                    // | || [B.1] FN_RTE    ||
+/** Returns the Track 0 separated C/C++ header directory (`include/`). */                                            // | || [B.1] DOC_INC   ||
+pub fn track0_include_dir() -> PathBuf {                                                                             // | || [B.1] FN_INC    ||
+    track0_root().join("include")                                                                                    // | || [B.1] INC_BODY  ||
+}                                                                                                                    // | || [B.1] FN_INCE   ||
+/** Reads any relative file under `<TRACK 0>` into a byte vector cleanly. */                                         // | || [B.1] DOC_FL    ||
+pub fn track0_file(rel: &str) -> Vec<u8> {                                                                           // | || [B.1] FN_FL     ||
+    let path = track0_root().join(rel);                                                                              // | || [B.1] FL_P      ||
+    fs::read(&path).unwrap_or_else(|e| panic!("failed to read {}: {e}", path.display()))                             // | || [B.1] FL_RD     ||
+}                                                                                                                    // | || [B.1] FN_FLE    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+// ||                                                                                                                     || [B.2] OPEN      ||
+// || +---[ B.2: <Triangle> Shared 5-Block & Option A 143-Col Envelope Calipers | Z=0 COGS ]----------------------------+ || [B.2] Z=0 BOX   ||
+// Parameterized envelope scanner shared between general and strict Option A 143-col checks.                         // | || [B.2] ENV_WHY   ||
+fn scan_five_block_envelope(raw: &[u8], label: &str, strict_omni_143: bool) -> usize {                               // | || [B.2] FN_SCN    ||
+    let text = validate_ascii(raw).unwrap_or_else(|e| panic!("{label} non-ASCII: {e:?}"));                           // | || [B.2] SCN_ASC   ||
+    let mut next_block = 1u8;                                                                                        // | || [B.2] SCN_NB    ||
+    let mut non_empty = 0usize;                                                                                      // | || [B.2] SCN_NE    ||
+    for (idx, raw_line) in text.split('\n').enumerate() {                                                            // | || [B.2] SCN_LP    ||
+        let line_no = idx + 1;                                                                                       // | || [B.2] SCN_LN    ||
+        let line = raw_line.trim_end_matches('\r');                                                                  // | || [B.2] SCN_TR    ||
+        let is_sovereign = matches!(line.len(), 140 | 143)                                                           // | || [B.2] SCN_SV1   ||
+            && (line.starts_with("# +===")                                                                           // | || [B.2] SCN_SV2   ||
+                || line.starts_with("# ||")                                                                          // | || [B.2] SCN_SV3   ||
+                || line.starts_with("# +---")                                                                        // | || [B.2] SCN_SV4   ||
+                || (line.contains("# | ||") && line.ends_with("||")));                                               // | || [B.2] SCN_SV5   ||
+        if strict_omni_143 && !line.is_empty() {                                                                     // | || [B.2] SCN_ST1   ||
+            non_empty += 1;                                                                                          // | || [B.2] SCN_NEI   ||
+            assert_eq!(line.len(), 143, "{label}:{line_no} col={}", line.len());                                     // | || [B.2] SCN_L143  ||
+            assert!(is_sovereign, "{label}:{line_no} missing Option A framing");                                     // | || [B.2] SCN_FRAM  ||
+            if let Some(wing_at) = line.find("# | ||") {                                                             // | || [B.2] SCN_WNG   ||
+                let code_len = line[..wing_at].trim_end().len();                                                     // | || [B.2] SCN_CLEN  ||
+                assert!(code_len <= 100, "{label}:{line_no} active code > 100 cols ({code_len})");                   // | || [B.2] SCN_C100  ||
+            }                                                                                                        // | || [B.2] SCN_WNGE  ||
+            if line.starts_with("# ||") || line.contains("# | ||") {                                                 // | || [B.2] SCN_PIL1  ||
+                assert_eq!(&line.as_bytes()[122..124], b"||", "{label}:{line_no} pillar shifted");                   // | || [B.2] SCN_PIL2  ||
+            }                                                                                                        // | || [B.2] SCN_PILE  ||
+        } else {                                                                                                     // | || [B.2] SCN_ELS   ||
+            assert!(line.len() <= 100 || is_sovereign, "{label}:{line_no} >100 ({})", line.len());                   // | || [B.2] SCN_L100  ||
+            if !is_sovereign && line.contains("====") {                                                              // | || [B.2] SCN_BN1   ||
+                assert!(line.len() <= 80, "{label}:{line_no} banner > 80 cols ({})", line.len());                    // | || [B.2] SCN_BN2   ||
+            }                                                                                                        // | || [B.2] SCN_BNE   ||
+        }                                                                                                            // | || [B.2] SCN_STE   ||
+        let after_hash = line.trim_start_matches('#').trim_start();                                                  // | || [B.2] SCN_AH    ||
+        let clean = after_hash.strip_prefix("||").map(str::trim_start).unwrap_or(after_hash);                        // | || [B.2] SCN_CLN   ||
+        if let Some(rest) = clean.strip_prefix("BLOCK ")                                                             // | || [B.2] SCN_BLK1  ||
+            && let Some(&digit) = rest.as_bytes().first()                                                            // | || [B.2] SCN_BLK2  ||
+            && digit.is_ascii_digit()                                                                                // | || [B.2] SCN_BLK3  ||
+            && rest.as_bytes().get(1) == Some(&b':')                                                                 // | || [B.2] SCN_BLK4  ||
+        {                                                                                                            // | || [B.2] SCN_BLK5  ||
+            assert_eq!(digit - b'0', next_block, "{label}:{line_no} expected BLOCK {next_block}");                   // | || [B.2] SCN_BLK6  ||
+            next_block += 1;                                                                                         // | || [B.2] SCN_BLK7  ||
+        }                                                                                                            // | || [B.2] SCN_BLKE  ||
+    }                                                                                                                // | || [B.2] SCN_LPE   ||
+    assert_eq!(next_block, 6, "{label} missing one or more BLOCK 1..5 walls");                                       // | || [B.2] SCN_ALL   ||
+    if strict_omni_143 {                                                                                             // | || [B.2] SCN_OM1   ||
+        assert!(non_empty > 0, "{label} cannot be empty");                                                           // | || [B.2] SCN_OM2   ||
+        assert!(text.contains("@scripture_seal OMNI-SEAL-V1:"), "{label} missing V1 seal");                          // | || [B.2] SCN_OM3   ||
+    }                                                                                                                // | || [B.2] SCN_OME   ||
+    non_empty                                                                                                        // | || [B.2] SCN_RET   ||
+}                                                                                                                    // | || [B.2] FN_SCNE   ||
+/** Verifies ASCII, `[80, 100]` / `140|143`-col Sovereign framing, and monotonic `BLOCK 1..5`. */                    // | || [B.2] DOC_V5B   ||
+pub fn verify_five_block_code_envelope(raw: &[u8], label: &str) {                                                    // | || [B.2] FN_V5B    ||
+    let _ = scan_five_block_envelope(raw, label, false);                                                             // | || [B.2] V5B_CALL  ||
+}                                                                                                                    // | || [B.2] FN_V5BE   ||
+/** Strictly verifies Option A `143`-col `.omni`/`.tape` walls, pillars, seal & `BLOCK 1..5`. */                     // | || [B.2] DOC_VOA   ||
+pub fn verify_option_a_omni_envelope(raw: &[u8], label: &str) {                                                      // | || [B.2] FN_VOA    ||
+    let _ = scan_five_block_envelope(raw, label, true);                                                              // | || [B.2] VOA_CALL  ||
+}                                                                                                                    // | || [B.2] FN_VOAE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+// ||                                                                                                                     || [B.3] OPEN      ||
+// || +---[ B.3: {Circle} Playtest Binary Locator & Clean C/C++ Probe Runner | Z=0 COGS ]-------------------------------+ || [B.3] Z=0 BOX   ||
+fn bytes_to_utf8_string(raw: &[u8]) -> String {                                                                      // | || [B.3] FN_UTF8   ||
+    let mut out = "".to_owned();                                                                                     // | || [B.3] U8_OUT    ||
+    for chunk in raw.utf8_chunks() {                                                                                 // | || [B.3] U8_LP     ||
+        out.push_str(chunk.valid());                                                                                 // | || [B.3] U8_VAL    ||
+        if !chunk.invalid().is_empty() { out.push('\u{FFFD}'); }                                                     // | || [B.3] U8_INV    ||
+    }                                                                                                                // | || [B.3] U8_LPE    ||
+    out                                                                                                              // | || [B.3] U8_RET    ||
+}                                                                                                                    // | || [B.3] FN_UTF8E  ||
+/** Resolves the compiled `track0_playtest` binary path if present. */                                               // | || [B.3] DOC_RPT   ||
+pub fn resolve_playtest_bin() -> Option<PathBuf> {                                                                   // | || [B.3] FN_RPT    ||
+    if let Some(p) = option_env!("CARGO_BIN_EXE_track0_playtest") {                                                  // | || [B.3] RPT_ENV   ||
+        let path = PathBuf::from(p);                                                                                 // | || [B.3] RPT_PTH   ||
+        if path.is_file() { return Some(path); }                                                                     // | || [B.3] RPT_IS    ||
+    }                                                                                                                // | || [B.3] RPT_ENVE  ||
+    let omnicode_root = track0_root().parent()?.to_path_buf();                                                       // | || [B.3] RPT_RT    ||
+    for profile in ["debug", "release"] {                                                                            // | || [B.3] RPT_LP    ||
+        let cand = omnicode_root.join("target").join(profile).join("track0_playtest");                               // | || [B.3] RPT_CND   ||
+        if cand.is_file() { return Some(cand); }                                                                     // | || [B.3] RPT_FOUND ||
+    }                                                                                                                // | || [B.3] RPT_LPE   ||
+    None                                                                                                             // | || [B.3] RPT_NONE  ||
+}                                                                                                                    // | || [B.3] FN_RPTE   ||
+/** Compiles and executes a freestanding C/C++ test source relative to Track 0 root. */                              // | || [B.3] DOC_CSRC1 ||
+/** Passes `-Wall -Wextra -Wpedantic -Werror -I <track0_include_dir>`, cleans exe, returns tuple. */                 // | || [B.3] DOC_CSRC2 ||
+pub fn compile_and_run_c_source(                                                                                     // | || [B.3] FN_CSRC1  ||
+    src_rel: &str, compiler: &str, std_flag: &str, run_args: &[&str],                                                // | || [B.3] FN_CSRC2  ||
+) -> (i32, String, String) {                                                                                         // | || [B.3] FN_CSRC3  ||
+    let seq = PROBE_SEQ.fetch_add(1, Ordering::Relaxed);                                                             // | || [B.3] CSRC_SEQ  ||
+    let safe_std = std_flag.replace('+', "p");                                                                       // | || [B.3] CSRC_STD  ||
+    let mut exe_name = "track0_c_probe_".to_owned();                                                                 // | || [B.3] CSRC_EN   ||
+    let _ = write!(exe_name, "{safe_std}_{}_{seq}", process::id());                                                  // | || [B.3] CSRC_EW   ||
+    let exe = std::env::temp_dir().join(exe_name);                                                                   // | || [B.3] CSRC_EXE  ||
+    let src = track0_root().join(src_rel);                                                                           // | || [B.3] CSRC_SRC  ||
+    let inc = track0_include_dir();                                                                                  // | || [B.3] CSRC_INC  ||
+    let mut std_arg = "-std=".to_owned();                                                                            // | || [B.3] CSRC_SA1  ||
+    std_arg.push_str(std_flag);                                                                                      // | || [B.3] CSRC_SA2  ||
+    let comp = Command::new(compiler)                                                                                // | || [B.3] CSRC_CMD  ||
+        .arg(&std_arg)                                                                                               // | || [B.3] CSRC_ARG1 ||
+        .args(["-Wall", "-Wextra", "-Wpedantic", "-Werror", "-I"])                                                   // | || [B.3] CSRC_ARG2 ||
+        .arg(&inc)                                                                                                   // | || [B.3] CSRC_ARG3 ||
+        .arg(&src)                                                                                                   // | || [B.3] CSRC_ARG4 ||
+        .arg("-o")                                                                                                   // | || [B.3] CSRC_ARG5 ||
+        .arg(&exe)                                                                                                   // | || [B.3] CSRC_ARG6 ||
+        .output()                                                                                                    // | || [B.3] CSRC_OUT  ||
+        .unwrap_or_else(|e| panic!("failed spawning {compiler} -std={std_flag}: {e}"));                              // | || [B.3] CSRC_UNW  ||
+    assert!(                                                                                                         // | || [B.3] CSRC_ASRT ||
+        comp.status.success(),                                                                                       // | || [B.3] CSRC_OK   ||
+        "{compiler} -std={std_flag} ({src_rel}) compile failed:\n{}",                                                // | || [B.3] CSRC_MSG  ||
+        bytes_to_utf8_string(&comp.stderr)                                                                           // | || [B.3] CSRC_ERR  ||
+    );                                                                                                               // | || [B.3] CSRC_ASE  ||
+    let run = Command::new(&exe)                                                                                     // | || [B.3] CSRC_RUN  ||
+        .args(run_args)                                                                                              // | || [B.3] CSRC_RA   ||
+        .output()                                                                                                    // | || [B.3] CSRC_RO   ||
+        .unwrap_or_else(|e| panic!("failed running {}: {e}", exe.display()));                                        // | || [B.3] CSRC_RU   ||
+    let _ = fs::remove_file(&exe);                                                                                   // | || [B.3] CSRC_RM   ||
+    (                                                                                                                // | || [B.3] CSRC_RET1 ||
+        run.status.code().unwrap_or(-1),                                                                             // | || [B.3] CSRC_RET2 ||
+        bytes_to_utf8_string(&run.stdout),                                                                           // | || [B.3] CSRC_RET3 ||
+        bytes_to_utf8_string(&run.stderr),                                                                           // | || [B.3] CSRC_RET4 ||
+    )                                                                                                                // | || [B.3] CSRC_RET5 ||
+}                                                                                                                    // | || [B.3] FN_CSRCE  ||
+/** Compiles and executes `tests/unit/bedrock/c_dual_reader_parity.c` cleanly. */                                    // | || [B.3] DOC_CPAR  ||
+pub fn compile_and_run_c_parity(                                                                                     // | || [B.3] FN_CPAR1  ||
+    compiler: &str, std_flag: &str, run_args: &[&str],                                                               // | || [B.3] FN_CPAR2  ||
+) -> (i32, String, String) {                                                                                         // | || [B.3] FN_CPAR3  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CPAR4A ||
+        "tests/unit/bedrock/c_dual_reader_parity.c", compiler, std_flag, run_args,                                   // | || [B.3] FN_CPAR4B ||
+    )                                                                                                                // | || [B.3] FN_CPAR4C ||
+}                                                                                                                    // | || [B.3] FN_CPARE  ||
+/** Compiles and executes `tests/unit/bedrock/c_bedrock_orchestrator_test.c` cleanly. */                             // | || [B.3] DOC_CORC  ||
+pub fn compile_and_run_c_orchestrator(compiler: &str, std_flag: &str) -> (i32, String, String) {                     // | || [B.3] FN_CORC1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CORC2  ||
+        "tests/unit/bedrock/c_bedrock_orchestrator_test.c", compiler, std_flag, &[],                                 // | || [B.3] FN_CORC3  ||
+    )                                                                                                                // | || [B.3] FN_CORC4  ||
+}                                                                                                                    // | || [B.3] FN_CORCE  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+// ||   + - [ WHY: Dual-Audience Shared Harness Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] WHY      ||
+// ||   : For Everyday Builders: Keeps test fixture reading, 143-col checking, and C/C++ compiler runs in one helper.   : || [Z:-1] HUMAN    ||
+// ||   : For Systems Programmers & Architects: Parameterizes envelope caliper modes cleanly and sweeps temp binaries.  : || [Z:-1] ENGINE   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --+ || [Z:-1] FLOOR    ||
+// ||   + - [ BODY CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+// ||   : @body_contract archetype=operational|subsystems=3|no_leak=true                                                : || [Z:-1] PROMISE  ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --+ || [Z:-1] FLOOR    ||
+// +======================================================================================================================+===================+
 
-// =============================================================================
-// BLOCK 2: OPENING BLOCK
-// ( Standard Library Imports & Process Counter )
-// =============================================================================
+// +======================================================================================================================+===================+
+// || BLOCK 4: AUDIT PROCEDURES BLOCK | 2 Table Pins, Shared Disk Root Self-Audit & Tripwire Contract                     || [Z:+1] AUDIT    ||
+// || Chambers: [A.0] QA Index | [A.1] 2 Static Pins | [A.2] Self-Audit | [A.3] Signal Triad & T4                         || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// ||                                                                                                                     || [A.0] OPEN      ||
+// || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
+// || | WHY Everyday: Verifies Track 0 header, data, and omni folders are intact before test runners use this harness.  | || [A.0] HUMAN     ||
+// || | WHY Systems: Pins 4 schema pairs + 6 omni files statically and executes common_self_audit() cleanly.            | || [A.0] ENGINE    ||
+// || | Signal Triad: Catch=temp exe sweep | Throw=Result/panic on missing root | Tripwire=pin!=4/6 (+1/0/-1/NULL T4)   | || [A.0] TRIAD     ||
+// || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=self_audit                                  | || [A.0] CONTRACT  ||
+// || | @audit_contract+ static_asserts=2|self_audit=true|signal_triad=true|t4_tripwires=true|no_leak=true              | || [A.0] CONTRACT+ ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+// ||                                                                                                                     || [A.1] OPEN      ||
+// || +---[ A.1: Compile-Time Schema Pair & Omni File Count Pins | Z=0 PINS ]-------------------------------------------+ || [A.1] Z=0 BOX   ||
+const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 4);                                                          // | || [A.1] PIN_SCH4  ||
+const _: () = assert!(TRACK0_BEDROCK_OMNI_FILES.len() == 6);                                                         // | || [A.1] PIN_OMN6  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+// ||                                                                                                                     || [A.2] OPEN      ||
+// || +---[ A.2: Shared Harness Disk Root Self-Audit Probe | Z=0 AUDIT ]------------------------------------------------+ || [A.2] Z=0 BOX   ||
+/** Verifies `include/bedrock/`, `data/abi/`, and `bedrock/omni/` roots exist cleanly on disk. */                    // | || [A.2] DOC_SA    ||
+pub fn common_self_audit() -> Result<(), &'static str> {                                                             // | || [A.2] FN_SA     ||
+    if TRACK0_TEST_COMMON_ID != "omnicode.track0.tests.common" {                                                     // | || [A.2] SA_ID     ||
+        return Err("Track 0 common test ID drifted");                                                                // | || [A.2] SA_IDE    ||
+    }                                                                                                                // | || [A.2] SA_IDB    ||
+    if !track0_include_dir().join("bedrock/bedrock.h").is_file()                                                     // | || [A.2] SA_H1     ||
+        || !track0_include_dir().join("bedrock/tablet_reader.h").is_file()                                           // | || [A.2] SA_H2     ||
+    {                                                                                                                // | || [A.2] SA_HB     ||
+        return Err("include/bedrock/{bedrock,tablet_reader}.h missing");                                             // | || [A.2] SA_HE     ||
+    }                                                                                                                // | || [A.2] SA_HBE    ||
+    if !track0_root().join("data/abi/sentinels.tablet").is_file()                                                    // | || [A.2] SA_D1     ||
+        || !track0_root().join("data/abi/registers.tablet").is_file()                                                // | || [A.2] SA_D2     ||
+        || !track0_root().join("bedrock/omni/bedrock.omni").is_file()                                                // | || [A.2] SA_O1     ||
+    {                                                                                                                // | || [A.2] SA_DB     ||
+        return Err("Track 0 ABI data or bedrock/omni file missing");                                                 // | || [A.2] SA_DE     ||
+    }                                                                                                                // | || [A.2] SA_DBE    ||
+    Ok(())                                                                                                           // | || [A.2] SA_OK     ||
+}                                                                                                                    // | || [A.2] FN_SAE    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+// ||                                                                                                                     || [A.3] OPEN      ||
+// || +---[ A.3: Signal Triad & Harness Guard Summary | Z=0 TRIPWIRE ]--------------------------------------------------+ || [A.3] Z=0 BOX   ||
+// ||   : Catch   : Temp executables live only in temp_dir with PID+seq tags and unlink before return.                  : || [A.3] CATCH     ||
+// ||   : Throw   : Missing files or failed GCC/G++ -Werror builds panic cleanly with compiler stderr context.          : || [A.3] THROW     ||
+// ||   : Tripwire: 2 table pins + common_self_audit gate downstream Functional, Unit, Integrated & System crates.      : || [A.3] TRIPWIRE  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+// +======================================================================================================================+===================+
 
-use std::fs;
-use std::path::PathBuf;
-use std::process::{self, Command};
-use std::sync::atomic::{AtomicUsize, Ordering};
-
-use omnicode_track0::scan::validate_ascii;
-
-/// Monotonic sequence suffix preventing temporary C binary collisions.
-static PROBE_SEQ: AtomicUsize = AtomicUsize::new(1);
-
-/// Canonical module identifier for Track 0 shared test helpers.
-pub const TRACK0_TEST_COMMON_ID: &str = "omnicode.track0.tests.common";
-
-// =============================================================================
-// BLOCK 3: BODY BLOCK
-// ( Path Resolvers, Envelope Validator & Clean C/C++ Binary Runner )
-// =============================================================================
-
-/// Returns `<TRACK 0> : {Silicon, Boot & Hardware Probes}` root directory.
-pub fn track0_root() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-}
-
-/// Returns the Track 0 separated C/C++ header directory (`include/`).
-pub fn track0_include_dir() -> PathBuf {
-    track0_root().join("include")
-}
-
-/// Reads any relative file under `<TRACK 0>` into a byte vector cleanly.
-pub fn track0_file(rel: &str) -> Vec<u8> {
-    let path = track0_root().join(rel);
-    fs::read(&path).unwrap_or_else(|e| panic!("failed to read {}: {e}", path.display()))
-}
-
-/// Verifies pure ASCII, `[80, 100]` column ceilings, and monotonic `BLOCK 1..5` headers.
-pub fn verify_five_block_code_envelope(raw: &[u8], label: &str) {
-    let text = validate_ascii(raw).unwrap_or_else(|e| panic!("{label} non-ASCII: {e:?}"));
-    let mut next_block = 1u8;
-    for (idx, raw_line) in text.split('\n').enumerate() {
-        let line_no = idx + 1;
-        let line = raw_line.trim_end_matches('\r');
-        assert!(
-            line.len() <= 100,
-            "{label}:{line_no} exceeded 100 columns ({})",
-            line.len()
-        );
-        if line.contains("====") {
-            assert!(
-                line.len() <= 80,
-                "{label}:{line_no} banner exceeded 80 columns ({})",
-                line.len()
-            );
-        }
-        if let Some(rest) = line.strip_prefix("# BLOCK ")
-            && let Some(digit) = rest.as_bytes().first()
-            && digit.is_ascii_digit()
-        {
-            let b = digit - b'0';
-            assert_eq!(
-                b, next_block,
-                "{label}:{line_no} expected BLOCK {next_block}, found {b}"
-            );
-            next_block += 1;
-        }
-    }
-    assert_eq!(next_block, 6, "{label} missing one or more BLOCK 1..5 walls");
-}
-
-/// Resolves the compiled `track0_playtest` binary path if present.
-pub fn resolve_playtest_bin() -> Option<PathBuf> {
-    if let Some(p) = option_env!("CARGO_BIN_EXE_track0_playtest") {
-        let path = PathBuf::from(p);
-        if path.is_file() {
-            return Some(path);
-        }
-    }
-    let omnicode_root = track0_root().parent()?.to_path_buf();
-    for profile in ["debug", "release"] {
-        let cand = omnicode_root.join("target").join(profile).join("track0_playtest");
-        if cand.is_file() {
-            return Some(cand);
-        }
-    }
-    None
-}
-
-/// Compiles and executes a freestanding C/C++ test source relative to Track 0 root.
-///
-/// Passes `-Wall -Wextra -Wpedantic -Werror -I <track0_include_dir>`, executes
-/// with `run_args`, removes the temporary executable, and returns `(code, out, err)`.
-pub fn compile_and_run_c_source(
-    src_rel: &str,
-    compiler: &str,
-    std_flag: &str,
-    run_args: &[&str],
-) -> (i32, String, String) {
-    let seq = PROBE_SEQ.fetch_add(1, Ordering::Relaxed);
-    let safe_std = std_flag.replace('+', "p");
-    let exe = std::env::temp_dir().join(format!(
-        "track0_c_probe_{}_{}_{}",
-        safe_std,
-        process::id(),
-        seq
-    ));
-    let src = track0_root().join(src_rel);
-    let inc = track0_include_dir();
-
-    let comp = Command::new(compiler)
-        .arg(format!("-std={std_flag}"))
-        .arg("-Wall")
-        .arg("-Wextra")
-        .arg("-Wpedantic")
-        .arg("-Werror")
-        .arg("-I")
-        .arg(&inc)
-        .arg(&src)
-        .arg("-o")
-        .arg(&exe)
-        .output()
-        .unwrap_or_else(|e| panic!("failed spawning {compiler} -std={std_flag}: {e}"));
-    assert!(
-        comp.status.success(),
-        "{compiler} -std={std_flag} ({src_rel}) compile failed:\n{}",
-        String::from_utf8_lossy(&comp.stderr)
-    );
-
-    let run = Command::new(&exe)
-        .args(run_args)
-        .output()
-        .unwrap_or_else(|e| panic!("failed running {}: {e}", exe.display()));
-    let _ = fs::remove_file(&exe);
-
-    let code = run.status.code().unwrap_or(-1);
-    let stdout = String::from_utf8_lossy(&run.stdout).into_owned();
-    let stderr = String::from_utf8_lossy(&run.stderr).into_owned();
-    (code, stdout, stderr)
-}
-
-/// Compiles and executes `tests/unit/bedrock/c_dual_reader_parity.c` cleanly.
-pub fn compile_and_run_c_parity(
-    compiler: &str,
-    std_flag: &str,
-    run_args: &[&str],
-) -> (i32, String, String) {
-    compile_and_run_c_source(
-        "tests/unit/bedrock/c_dual_reader_parity.c",
-        compiler,
-        std_flag,
-        run_args,
-    )
-}
-
-/// Compiles and executes `tests/unit/bedrock/c_bedrock_orchestrator_test.c` cleanly.
-pub fn compile_and_run_c_orchestrator(compiler: &str, std_flag: &str) -> (i32, String, String) {
-    compile_and_run_c_source(
-        "tests/unit/bedrock/c_bedrock_orchestrator_test.c",
-        compiler,
-        std_flag,
-        &[],
-    )
-}
-
-// =============================================================================
-// BLOCK 4: AUDIT PROCEDURES BLOCK
-// ( Shared Harness Internal Self-Audit Probe )
-// =============================================================================
-
-/// Verifies `include/bedrock/` and `data/abi/` roots exist cleanly on disk.
-pub fn common_self_audit() -> Result<(), &'static str> {
-    if TRACK0_TEST_COMMON_ID != "omnicode.track0.tests.common" {
-        return Err("Track 0 common test ID drifted");
-    }
-    if !track0_include_dir().join("bedrock/tablet_reader.h").is_file() {
-        return Err("include/bedrock/tablet_reader.h missing");
-    }
-    if !track0_root().join("data/abi/sentinels.tablet").is_file() {
-        return Err("data/abi/sentinels.tablet missing");
-    }
-    Ok(())
-}
-
-// =============================================================================
-// BLOCK 5: CLOSING BLOCK
-// ( Epilogue Readiness Probe & Status Handshake )
-// =============================================================================
-
-/// Returns `true` when Track 0 shared test helpers pass preflight checks.
-pub fn is_common_ready() -> bool {
-    common_self_audit().is_ok()
-}
-
-/// Returns `"READY"` or `"UNAVAILABLE"` for Track 0 test common diagnostics.
-pub fn common_status() -> &'static str {
-    if is_common_ready() {
-        "READY"
-    } else {
-        "UNAVAILABLE"
-    }
-}
+// +======================================================================================================================+===================+
+// || BLOCK 5: CLOSING BLOCK | Shared Harness Readiness Probe, 4 T4 Positions & Proverbs 16:13 Seal                       || [Z:+1] CLOSING  ||
+// || AUDIT --> CLOSING | Chambers: C.0 Index | C.1 Readiness | C.2 T4 Switch | C.3 Seal | C.4 Echo                       || [Z:0] BLUEPRINT ||
+// +======================================================================================================================+===================+
+// ||                                                                                                                     || [C.0] OPEN      ||
+// || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------+ || [C.0] Z=0 BOX   ||
+// || | WHY Everyday: Confirms shared helpers initialized cleanly before any test binary runs downstream checks.        | || [C.0] HUMAN     ||
+// || | WHY Systems: Exposes is_common_ready(), common_status(), TRACK0_COMMON_MODULE_ID & T4 handoff.                  | || [C.0] ENGINE    ||
+// || | GATE: AUDIT --> CLOSING verified via 2 static pins and common_self_audit() in Block 4.                          | || [C.0] GATE      ||
+// || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
+// || | @closing_contract+ t4_positions=4|web_echo=true|no_leak=true                                                    | || [C.0] CONTRACT+ ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+// ||                                                                                                                     || [C.1] OPEN      ||
+// || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
+/** Returns `true` when Track 0 shared test helpers pass preflight checks. */                                        // | || [C.1] DOC_RDY   ||
+pub fn is_common_ready() -> bool { common_self_audit().is_ok() }                                                     // | || [C.1] FN_RDY    ||
+/** Returns `"READY"` or `"UNAVAILABLE"` for Track 0 test common diagnostics. */                                     // | || [C.1] DOC_STS   ||
+pub fn common_status() -> &'static str {                                                                             // | || [C.1] FN_STS1   ||
+    if is_common_ready() { "READY" } else { "UNAVAILABLE" }                                                          // | || [C.1] FN_STS2   ||
+}                                                                                                                    // | || [C.1] FN_STSE   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+// ||                                                                                                                     || [C.2] OPEN      ||
+// || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
+// || | +1:PROCEED  -> 2 table pins + common_self_audit green; 4 schemas, 6 omni & C/C++ probes ready across 4 tiers.   | || [C.2] +1 OK     ||
+// || |  0:AWAIT    -> Shared test module compiled statically; waiting on test binary harness invocation.               | || [C.2]  0 AWAIT  ||
+// || | -1:ROLLBACK -> Envelope fracture, missing schema/omni file, or -Werror compiler failure panics test fast.       | || [C.2] -1 BRAKE  ||
+// || | NULL:HALT   -> Corrupted TRACK0_TEST_COMMON_ID or missing bedrock headers halts test suite preflight.           | || [C.2] NULL HALT ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+// ||                                                                                                                     || [C.3] OPEN      ||
+// || +---[ C.3: Canonical Shared Test Harness Identity Seal | Z=0 SEAL ]-----------------------------------------------+ || [C.3] Z=0 BOX   ||
+/** Canonical module identity constant for the Track 0 shared test harness. */                                       // | || [C.3] DOC_ID    ||
+pub const TRACK0_COMMON_MODULE_ID: &str = "omnicode.track0.tests.common";                                            // | || [C.3] MOD_ID    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+// ||                                                                                                                     || [C.4] OPEN      ||
+// || +---[ C.4: WEB Decrypting Echo (Unsealed by Proverbs 16:13) | Z=-1 SANCTUARY ]------------------------------------+ || [C.4] Z=0 BOX   ||
+// ||   + - [ SCRIPTURE:WEB:ECHO | VALUE ONE WHO SPEAKS THE TRUTH ] ----------------------------------------------------+ || [Z:-1] WEB ECHO ||
+// ||   : @scripture_web_echo Proverbs 16:13 :: "Righteous lips are the delight of kings. They value one who            : || [Z:-1] ECHO_1   ||
+// ||   :   speaks the truth."                                                                                          : || [Z:-1] ECHO_2   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
+// +======================================================================================================================+===================+
