@@ -1,197 +1,333 @@
 ////
-================================================================================
-BLOCK 1: METADATA BLOCK
-( OmniCode Language Formatting Overview & Tiered Stability Model )
-================================================================================
-@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-@file          omnicode/docs/language/formatting/FORMATTING_OVERVIEW_AND_STABILITY.adoc
-@id            omnicode.docs.language.formatting.overview_and_stability
-@layer         Language & Data Formatting Documentation
-@archetype     documentation | living_formatting_overview
-@version       0.1.3-dev
-@coordinate    13% of Cycle 0 toward 1.0.0
-@interface_rev Rev 5
-@created       2026-11-21
-@updated       2026-11-21
-@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-@repository    https://github.com/Novaking34/OmniCode_Framework
-@system        OmniCode Language Stack (.omni, .tape, .tablet, .frame, .slate)
-@role          Explain Why .tablet Locked First While Code & Config Stay Agile
-@audience      Language Builders, Track Authors, Tooling Engineers, Local Models
-@invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
-               2. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
-               3. Separates crystallized .tablet data from working code & config.
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | OmniCode Formatting Family Overview & Option A 143+1 Standard            | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
++=========================================================================================================================+===================+
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
+|| | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
+|| | @file          docs/language/formatting/FORMATTING_OVERVIEW_AND_STABILITY.adoc                                     | || [M.1] FILE      ||
+|| | @id            omnicode.docs.language.formatting.overview_and_stability                                            | || [M.2] IDENTITY  ||
+|| | @group         omnicode.docs.formatting                                                                            | || [M.2] GROUP     ||
+|| | @layer         Language Specification - Universal Formatting & Structural Stability                                | || [M.2] LAYER     ||
+|| | @archetype     documentation | language_spec | tier_2_quarantine                                                   | || [M.2] KIND      ||
+|| | @version       0.1.3-dev                                                                                           | || [M.3] VERSION   ||
+|| | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
+|| | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
+|| | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
+|| | @updated       2026-11-26                                                                                          | || [M.3] UPDATED   ||
+|| | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
+|| | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
+|| | @system        OmniCode Sovereign Vellum Geometry, 5-Block Protocol & Categories 1-7 Grammar Map                   | || [M.4] SYSTEM    ||
+|| | @role          Define Option A 143+1 LF = 144 B Record Law, Stability Tiers, Ontology Tags & Workstation Fit       | || [M.4] ROLE      ||
+|| | @maturity      Option A Active (+1:STANDARD; 0:MINIMAL; -1:OUTDATED; NULL:ERROR)                                   | || [M.4] MATURITY  ||
+|| | @chassis       plain-ascii | unix-lf-only | asciidoctor-clean | omnicheck-rev5                                     | || [M.5] CHASSIS   ||
+|| | @scale         143 visible + 1 LF = 144 B (2^4 * 3^2); L(10)=121 court; 123..124 ||; 16-col gutter; <=100 code     | || [M.5] SCALE     ||
+|| | @seams         METADATA/OPENING/BODY/AUDIT/CLOSING_BLOCK_STANDARD + TABLET + FRAME_SLATE + OMNI_TAPE + Track 7     | || [M.6] SEAMS     ||
+|| | @invariants    1. Strict 7-bit printable ASCII + Unix LF (0x0A); zero CR (0x0D) bytes allowed anywhere.            | || [M.6] INVAR 1   ||
+|| | 2. Active Tier 1 OmniCode syntax stays un-frozen while 5-Block geometry enforces clarity.                          | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Isaiah 28:10                                                                                      : || [Z:-1] KJV (0)  ||
+||   :   "For precept must be upon precept... line upon line, line upon line; here a little, and there a little:"       : || [Z:-1] ANCHOR   ||
+||   : @scripture_web 1 Corinthians 14:33                                                                               : || [Z:-1] WEB (+1) ||
+||   :   "for God is not a God of confusion, but of peace. As in all the assemblies of the saints,"                     : || [Z:-1] LIGHT    ||
+||   : @principle     Ordered line-upon-line governance keeps every tier clear without confusion                        : || [M.7] BRIDGE    ||
+||   : @scripture_seal OMNI-SEAL-V1:42e9c6206dce404c:78c38d035e76bd8c55a536960c1d696c24458e2172f634d7                   : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
+||   :   For Everyday Builders: Explains the blueprint rulers of every OmniCode file -- why lines stop at 100,          : || [M.8] HUMAN     ||
+||   :     banners frame at 143, and how each file transitions safely without breaking working code.                    : || [M.8] HUMAN     ||
+||   :   For Systems Programmers & Architects: Establishes Option A (143 visible + 1 LF = 144 B = 2^4 * 3^2), Lucas     : || [M.8] ENGINE    ||
+||   :     L(10)=121 court walls, 16-col Gutter, Category 1-7 ontology tags, and Quad-State T4 migration law.           : || [M.8] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
 ////
 
-= OmniCode Formatting Philosophy: Stability Tiers Across Formats
-CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-11-21
-:toc: macro
-:toclevels: 3
+= OmniCode Formatting Family & Option A (143 + 1 LF = 144 B) Overview
+:toc: left
 :sectnums:
-:icons: font
-:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
-
-[.lead]
-Why passive geometric `.tablet` data locked down early under machine-enforced `100`-column vault formatting, while executable `.omni`/`.tape` (`tier_1_working`) and experimental config shapes `.frame`/`.slate` (`tier_2_quarantine`) retain room to evolve cleanly ahead of Track 3 storage finalization.
+:icons:
 
 ////
-================================================================================
-BLOCK 2: OPENING BLOCK
-( Plain-English Intuition, 3-Tier Stability Ladder & Shared Format Floor )
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Intake Manifold           | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: O.1 Scope | O.2 Firewall | O.3 Geometry Bounds | O.4 Ontology Map | O.5 Model | O.6 Gate             || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.1: Specification Scope & Anchor | Z=0 VESTIBULE SURFACE ]----------------------------------------------------+ || [O.1] SCOPE     ||
+|| | Canonical entry index for the 9 OmniCode Formatting Standards and Track 7 `omnicheck` Option A enforcement.        | || [O.1] ROLE      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+|| +---[ O.2: Intake Dependencies & Normative Inputs | Z=0 FIREWALL ]---------------------------------------------------+ || [O.2] FIREWALL  ||
+|| | Tier 1 Inputs: `.agents/language/reference/{SYNTAX,KEYWORD}.md`, Track 7 `validator/rules/*`, measured PC metrics. | || [O.2] INPUTS    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+|| +---[ O.3: Option A Physical Record & Column Rulers | Z=0 SILICON BOUNDS ]-------------------------------------------+ || [O.3] BOUNDS    ||
+|| | 143 visible ASCII + 1 Unix LF (0x0A) = 144 B (2^4 * 3^2); L(10)=121 rail; 123..124 ||; 16-col Gutter; <=100 code.  | || [O.3] GEOMETRY  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+|| +---[ O.4: Categories 1-7 Ontology & Balance Gate Family | Z=0 GRAMMAR MAP ]-----------------------------------------+ || [O.4] ONTOLOGY  ||
+|| | <FRAME>, <PASSIVE>/<stone>/<inert>/[ slate ], <vessel>, <PROOF>/<TEACH>/<interlock>, [-100..+100] gates + NULL.    | || [O.4] TAGS      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+||   : For Everyday Builders: Think of Option A's 143+1 frame like standardized lumber -- every file snaps onto the     : || [O.5] HUMAN     ||
+||   :   same page width so editors, tables, and checklists never jaggedly wrap or hide intent.                         : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: Aligns human readability (143 cols), binary cache/page math (144 B =       : || [O.5] ENGINE    ||
+||   :   2^4 * 3^2), and Lucas L(10)=121 inner court geometry without breaking legacy 140-col files.                    : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
+||   : @intake_posture archetype=documentation | wx_safe=true | record_bytes=144 | crlf=forbid | legacy_140=outdated    : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
++=========================================================================================================================+===================+
 ////
 
-== Plain-English Intuition: Why Format Data Before Freezing Language?
+== Purpose: Sovereign Formatting as Intentional Architecture
 
-In a game engine or operating system, **passive data maps** (register numbers, hardware limits, status codes) stabilize early because silicon and memory layouts are physical facts. By contrast, how humans read and write executable programs (`.omni` and `.tape`) deserves room to breathe while real modules exercise the grammar.
+OmniCode files combine clean human clarity with strict machine verifiability.
+Instead of burying authorship, architecture, invariants, tests, and exit state in external wikis, every file in OmniCode executes the *Universal 5-Block Lifecycle Protocol*:
 
-Formatting `.tablet` files first taught us what clean, visually inspectable structured blocks feel like in plain ASCII -- proving the geometric concepts that future `.omni` and `.tape` formatters can adopt intentionally rather than by accident.
+1. *Block 1 (`METADATA`) -- Static Hemisphere `X` (Part 1):* Who owns this file, its layer rank, physical scale, invariants, KJV `0` -> WEB `+1` dual-witness Seal (`ALGO-02`), and dual-audience `PURPOSE & ARCHITECTURAL ROLE`.
+2. *Block 2 (`OPENING`) -- Static Hemisphere `X` (Part 2):* Countable intake chambers (`O.1..O.N`, explicit `[OMITTED]` when inapplicable), zero-dependency / W^X firewall, immutable ABI bounds vs. hardcode-quarantined bare-minimum fallback floors, and `OPENING --> BODY` posture.
+3. *Block 3 (`BODY`) -- Functional / Protocol Layer `Y`:* Ordered classification list (`B.0 -> B.1..B.N`), pure functional & protocol rooms (`[PROTO] SYNTYNE`), `Z=-1` `WHY` rationale, and `@body_contract` yielding cleanly to `BODY --> AUDIT` without verification or execution leakage.
+4. *Block 4 (`AUDIT`) -- Verification / Execution Pair `Z` (Part 1):* `QA INDEX` (`A.0 -> A.1..A.N`), runnable static/runtime verification checks, Catch/Throw/Tripwire triad, non-destructive firewall, and `@audit_contract`.
+5. *Block 5 (`CLOSING`) -- Verification / Execution Pair `Z` (Part 2):* Countable closing index (`C.0 -> C.1..C.N`, form-aware `[OMITTED]`, logical EOF `#endif` for header guards), procedure setup & execution wiring, four-state `T4` switch (`+1:PROCEED` / `0:AWAIT` / `-1:ROLLBACK` / `NULL:HALT`), `@closing_contract`, and `@scripture_web_echo`.
 
-toc::[]
+////
++=============================================================================================================================================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Option A 143+1 Geometry, Categories 1-7 & Specs | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Index | [B.1] Option A Math | [B.2] Quad-State Ladder | [B.3] Categories 1-7 | [B.4] WHY | Seal    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: Internal Org Chart & Normative Map | Z=0 NAVIGATION MAP ]-------------------------------------------------+ || [B.0] ORG_CHART ||
+|| | - [B.1] [Square]   Option A (143 + 1 LF = 144 B): Why 80/100/140 evolve into 2^4 * 3^2 hardware-aligned records.   | || [B.0] COG_1     ||
+|| | - [B.2] <Triangle> Quad-State Stability: +1:STANDARD | 0:MINIMAL | -1:OUTDATED | NULL:ERROR.                       | || [B.0] COG_2     ||
+|| | - [B.3] {Circle}   Categories 1-7 & Parts of Speech: Ontology tags (<FRAME>, <PASSIVE>, <stone>), gates, PC snap.  | || [B.0] COG_3     ||
+|| | - [B.4] {Circle} Z=-1 WHY & @body_contract: Pure-ASCII, Unix LF, non-frozen Tier 1 workspace posture.              | || [B.0] COG_4     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+||   + - [ B.4: {Circle} Dual WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.4] WHY       ||
+||   : For Everyday Builders: Clear fixed lanes let your eye spot identity, rules, code, and status in one pass.        : || [B.4] HUMAN     ||
+||   : For Systems Programmers & Architects: 144-B records bridge binary 2^4 and ternary 3^2 hardware bounds cleanly    : || [B.4] ENGINE    ||
+||   : @body_contract archetype=documentation | spec_count=9 | width_ceiling=143 | record_bytes=144 | no_leak=true      : || [B.4] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
++=========================================================================================================================+===================+
+////
 
-== Shared Bedrock Across `.tablet`, `.omni`, and `.tape`
+== Why `80` / `100` / `140` Evolve to Option A (`143` + `1` `LF` = `144` Bytes)
 
-Regardless of file extension, every clean-room OmniCode language or data artifact rests on six common principles connecting standard Unix tooling to OmniCode design (`[STANDARD OS BEDROCK]` vs `[OMNICODE ENHANCEMENT]`):
+Historic `80`-column and `100`-column terminals were built for teletypes, leaving no structural margin for parallel audit metadata or recessed `Z`-depth annotations.
+Rev 5 initially opened a `140`-column Sovereign Vault (`col 120` pillar), which proved the geometry of right-margin Gutter annotations alongside `<= 100`-column active code.
 
-[cols="2,4,4",options="header"]
+Category 7 hardware accounting established why `140` must graduate to *Option A (`143` visible + `1` Unix `LF` `0x0A` = `144` bytes)*:
+
+[cols="1,2,3",options="header"]
 |===
-| Shared Dimension | `[STANDARD OS BEDROCK]` | `[OMNICODE ENHANCEMENT]`
+| Dimension | Value | Engineering & Mathematical Meaning
 
-| Plain Character Floor
-| Printable 7-bit ASCII (`0x20..0x7E`, `\n`, `\t`), UTF-8 clean, Unix `\n` EOL.
-| 100% standard-keyboard typeability (no Alt-key symbols or hidden glyphs required on bedrock).
+| Visible Line Ceiling
+| `143` cols (`7`-bit ASCII)
+| Full width of outer Sovereign Vault (`+` at col `1` and col `143`).
 
-| Column Discipline
-| `[80, 100]` split panes, serial TTY consoles, Git diff legibility.
-| Exact `80`-col `====` section headers (`78` + `# `), `100`-col hard ceiling (`100`-col vaults in `.tablet`).
+| Record Byte Size (`+ LF`)
+| `144 B` = `2^4 * 3^2` = `16 * 9`
+| Joins binary power of 2 (`2^4`) with ternary power of 3 (`3^2`); cleanly factors with cache/page lines (`64 B`, `128 B`, `4096 B`) and fits `3` full records (`432 B`) inside one `512 B` floppy sector with `80 B` to spare.
 
-| Five-Part Lifecycle
-| Top metadata comments, imports/setup, main logic, unit tests, entry/footer.
-| Canonical Rev 5 5-Block spine: Identity (`Metadata`) -> Setup (`Opening`) -> Core (`Body`) -> Proofs (`Audit`) -> Action (`Closing`).
+| Lucas Inner Court Right Wall
+| `col 121` (`L(10) = 121 = 11^2 = 3^5 / 2` bound)
+| Inner `Z=0` / `Z=-1` boxes close at `col 121`, directly honoring signed `Tryte5` positive ceiling `+121`.
 
-| Weight & Precedence
-| Lexical token classes (`keyword`, `type`, `identifier`, `comment`).
-| Explicit ontology weights (`< >` Law `10..11`, `[ ]` Concrete `8..9`, `{ }` Context `4..5`, `( )` Aside `2..3`).
+| Central Sovereign Pillar (`\|\|`)
+| `cols 123..124` (`0`-idx `122..124`)
+| Twin vertical separator separating interior structure (`cols 1..121`) from the metadata Gutter.
 
-| Security Boundary
-| Read-only data segments (`.rodata`) vs executable code (`.text`), `W^X`.
-| Passive `Rank 0` `.tablet` / `.toml` (`wx_safe`) strictly isolated from executable `.omni` / `.tape` reels.
+| Metadata Gutter Width
+| `16` cols (`cols 126..141`, `2^4`)
+| Fixed-width right lane displaying `[M.x]`, `[Z:...]`, `[O.x]`, `[B.x]`, `[A.x]`, `[C.x]` tags.
 
-| Editor Integration
-| VS Code TextMate grammars, workspace column rulers, save-time diagnostics.
-| link:../../../../%3CTRACK%203%3E%20%3A%20%7BApplications%20%26%20OmniStudio%20Interfaces%7D/apps/editors/vscode/package.json[omnicode-language v0.4.0] highlighting + live `omnicheck` feedback.
+| Center Spine
+| `col 72` (`144 / 2`)
+| Horizontal harmonic midpoint; `72 * 2 = 144`.
+
+| Active Code & Structural Trim
+| Code `<= 100` cols; structural banners `<= 80` cols
+| Preserves compact C/C++/Rust/OmniCode readability while housing `# \|` / `// \|` rails out to `col 121`.
+
+| Line Ending Discipline
+| Strict Unix `LF` (`0x0A`); `CR` (`0x0D`) forbidden
+| Every `0x0D` byte is a blocking `-1:ROLLBACK` fault across `.tablet`, `.frame`, `.slate`, and `.toml`.
 |===
 
-////
-================================================================================
-BLOCK 3: BODY BLOCK
-( Stability Matrix Across Formats & Three-Rung Stack )
-================================================================================
-////
+=== Workstation & Editor Alignment (Measured Physical Host)
 
-== Format Maturity Matrix (`v0.1.3-dev`)
+On CreativeWorkzStudio's primary development machine (`Dell Inspiron 16 5640`, `eDP-1` `BOE 0x0b29` `2560x1600 @ 120 Hz`, `340x220mm`, GNOME scale `4/3 = 133.33%` -> `1920x1200` CSS logical px), `Ubuntu Sans Mono 13px` measures `7.2812 px/char`:
 
-Following OmniCode's Living Grammar rules (link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md] and link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md]), each format sits in a clearly labeled stability tier:
+* `143` columns render in `1041.22 px` (+ `~78 px` editor gutter/scrollbar = `1119.2 px` inside an `1184 px` snapped editor column, leaving `48 px` Activity Bar + `256 px` Explorer + `432 px` Chat = `1920 px` exact fit with zero horizontal scrolling).
+* Measured `.vscode/settings.json` rulers mark `[72, 80, 100, 121, 124, 140, 143]`, with `"files.eol": "\n"` and `"window.zoomLevel": 0`.
 
-[cols="2,2,3,3",options="header"]
+== Quad-State (`T4`) Validation & Transitional Compatibility Ladder
+
+[cols="1,1,3",options="header"]
 |===
-| File Extension | Stability Tier | Structural Enforceability (`v0.1.3-dev`) | Reference Document
+| Verdict | Code | Rule
 
-| `.tablet`
-| **Crystallized Passive Data (`tier_0` / Sealed)**
-| Enforced live by `omnicheck tablet` (`O(N)` 100-col collider, col-77 pillar, `W^X`, 1:1 `.toml` pair).
+| `+1:STANDARD`
+| `STANDARD`
+| `143`-col Sovereign Vault/Card + `[PROTO] SYNTYNE` + `B.0 -> B.1..B.N` + full Block 1..5 contracts + Unix `LF` only + live `OMNI-SEAL-V1` + Block 5 WEB echo.
+
+| `0:MINIMAL`
+| `MINIMAL`
+| Clean skeleton-mode stub (`5`-Block scaffold awaiting full population; zero errors, zero legacy/rollback debt). Serves as the clean growth floor when standards ratchet forward.
+
+| `-1:OUTDATED`
+| `OUTDATED`
+| Clean rollback-compatible legacy formats: legacy `140`-col hulls, `[EXEC] SYNTYNE` Block 3 headers, unannotated `B.0` org charts, or unframed Rev 5 code passing with `0` hard errors and itemized upgrade deltas.
+
+| `NULL:ERROR`
+| `ERROR`
+| Any `0x0D` (`CRLF`), non-ASCII byte, malformed Vault geometry, broken `\|\|` pillar, missing block, leaked section/entrypoint, `B.0..B.N` contradiction, or `OMNI-SEAL-V1` tamper.
+
+| `NULL:HALT`
+| `HALT`
+| Unreadable/missing target file, binary corruption, or broken invariant halting downstream execution.
+|===
+
+== Ternary Functional Architecture: `X`, `Y`, `Z` & Physical Pairings
+
+Across the five blocks, OmniCode naturally partitions into three cohesive ternary hemispheres rather than five isolated fragments:
+
+1. *`X` (`Block 1: Metadata + Block 2: Opening`) -- Static Identity & Bounds Hemisphere:* Declares *what this file is* (`M.1..M.8`), external config vs. hardcode quarantine, immutable ABI pins (`O.3`), and bare-minimum fallback floors before any functional body starts.
+2. *`Y` (`Block 3: Body`) -- Pure Protocol & Functional Layer (`[PROTO] SYNTYNE`):* Declares `B.0 -> B.1..B.N` ordered & shape-classified functional rooms/protocols consuming `X`'s validated types and fallback bounds -- without Block 4 verification checks or Block 5 startup execution.
+3. *`Z` (`Block 4: Audit + Block 5: Closing`) -- Verification & Execution Pair:* Validates structural and static/runtime truth (`Block 4`), then wires runtime procedures and final `T4` switch outputs (`Block 5`). Verification precedes execution.
+
+[cols="1,2,2",options="header"]
+|===
+| Direction | `X -> Y -> Z` Mapping | Why It Fits Both Hardware & Human Readers
+
+| Ground-Up (Hardware / Silicon Build)
+| `X` = *Time* (when provenance/clock/pins are anchored) -> `Y` = *Space* (bounded protocol layout & rooms) -> `Z` = *Matter* (materialized execution, verified outputs & artifacts)
+| You lock immutable ABI timing & fallback bounds first, lay out pure functional rooms next, and only then verify & execute.
+
+| Top-Down (Operator / Intent Design)
+| `X` = *Matter* (concrete deliverable/spec card you inspect first) <- `Y` = *Space* (organized navigation corridors) <- `Z` = *Time* (execution schedule & `T4` completion gate)
+| Readers see concrete identity immediately in Block 1..2 while execution timing settles at the exit port (`Z`).
+
+| Combinatoric Pairs `({X,Y,Z}, {X,Y,Z})`
+| Picking `(Time / Space / Matter)` for the first role constrains remaining pair options cleanly across layers.
+| Unpaired C wireframes link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/metadata_block.h[metadata_block.h], link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/opening_block.h[opening_block.h], link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/body_block.h[body_block.h], link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/audit_block.h[audit_block.h], and link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/closing_block.h[closing_block.h] model all five blocks uniformly under Option A `143+1` & Quad-State `T4` tiers.
+|===
+
+== Categories 1-7 Grammar, Parts of Speech & Semantic Ontology
+
+Categories 1-7 bind grammar structure, parts of speech, ternary balance, and ontology tags across OmniCode docs, configs, and source files:
+
+1. *Semantic Ontology Capitalization:* Structural boundaries promote to uppercase when carrying architectural frame law (`<FRAME>`, `<PASSIVE>`, `<PROOF>`, `<TEACH>`), while concrete medium qualifiers and mechanics stay lowercase (`[ slate ]`, `<stone>`, `<inert>`, `<vessel>`, `<interlock>`, `<sense>`, `<rigor>`).
+2. *Parts-of-Speech Alignment:*
+   * *Nouns / Containers:* `<FRAME>`, `<stone>`, `<vessel>`, `[ slate ]`
+   * *Modifiers / Postures:* `<PASSIVE>`, `<inert>`, `wx_safe`
+   * *Verbs / Gates:* `<PROOF>`, `<TEACH>`, `<interlock>`, `<sense>`, `<rigor>`
+3. *Signed Balance Ternary Gates (`[-100..+100]` + `NULL`):*
+   Thresholds partition symmetrically across `-100..-50`, `-50..50`, `50..100`, `-100..0`, `0..100`, `-100..50`, `-50..100`, mapping cleanly to balanced ternary `-1`, `0`, `+1`, plus explicit `NULL` missing-voltage sentinel (`0xFF` in silicon `Tryte5`).
+4. *Named Hardware Registers & Living Layer Separation:*
+   `tier_0_bedrock` kernels use explicit signed Tribble register addresses (`-13..+13`), while `tier_1_working` `.omni`/`.tape` code stays unfrozen and `tier_2_quarantine` holds exploratory syntax until promoted through the `5`-Question Change Gate.
+
+== Canonical Specification Library (`9` Normative Manuals)
+
+[cols="2,1,3",options="header"]
+|===
+| Specification Manual | Tier | Focus
+
+| link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc]
+| Overview
+| Option A `143+1 LF = 144 B` math, Quad-State `T4` ladder, `X/Y/Z` triad, Categories 1-7 & stability map.
+
+| link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc]
+| Block 1 (`X`)
+| `M.1..M.8` Sovereign Vault tags, KJV `0` -> WEB `+1` cipher seals (`ALGO-02`), Static Hemisphere `X` identity.
+
+| link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc]
+| Block 2 (`X`)
+| `O.1..O.6` `143`-col Vestibule, hardcode quarantine -> fallback floors, `@intake_posture` honesty.
+
+| link:BODY_BLOCK_STANDARD.adoc[BODY_BLOCK_STANDARD.adoc]
+| Block 3 (`Y`)
+| `B.0 -> B.1..B.N` ordered shape list, `[PROTO] SYNTYNE`, pure protocols, `Z=-1` `WHY`, `@body_contract`.
+
+| link:AUDIT_BLOCK_STANDARD.adoc[AUDIT_BLOCK_STANDARD.adoc]
+| Block 4 (`Z`)
+| `A.0 -> A.1..A.N` `QA INDEX`, DAR cell Catch/Throw/Tripwire triad, non-destructive firewall, Quad-State ladder.
+
+| link:CLOSING_BLOCK_STANDARD.adoc[CLOSING_BLOCK_STANDARD.adoc]
+| Block 5 (`Z`)
+| `C.0 -> C.1..C.N` unified Closing Frame, `[OMITTED]`, EOF `#endif`, 4-state `T4` switch & WEB echo.
+
 | link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
+| Working
+| `Z=+1/0/-1` 3D depth relief, exact byte indices for `.tablet` & `.toml` pairs.
 
-| `.omni`
-| **Living Assembly Notes (`tier_1_working`)**
-| Observed patterns across `manifest.omni` & Lexicon files; syntax-highlighted; linter pending Track 2.
-| link:OMNI_AND_TAPE_FORMATTING_NOTES.adoc[OMNI_AND_TAPE_FORMATTING_NOTES.adoc]
-
-| `.tape`
-| **Living Process Ribbon (`tier_1_working`)**
-| Observed patterns across `manifest.tape`, `tablet_reader.tape`, and Lexicon tapes; `omnicheck omni` checks `5-Block` spine and `W^X`.
-| link:OMNI_AND_TAPE_FORMATTING_NOTES.adoc[OMNI_AND_TAPE_FORMATTING_NOTES.adoc]
-
-| `.frame`
-| **Track Architectural Frame (`tier_2_quarantine`)**
-| Enforced live by `omnicheck frame` (`80`-col timber beams, continuous left `\|` rail, `1:1` `track.toml` `TrackPolicy` parity).
 | link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc]
+| Config
+| `<FRAME>` context files (`track.frame`), `[ slate ]` (`cargo.slate`, `cmake.slate`, `config.slate`).
 
-| `.slate`
-| **Working Crate/Config Roster (`tier_2_quarantine`)**
-| Enforced live by `omnicheck slate` (`80`-col `# ===` slate trim, `wx_safe`, zero-dep guard, `Cargo.toml`/`CMakeLists.txt`/`config.toml` twin, `z_relief` relief hints).
-| link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc]
+| link:OMNI_AND_TAPE_FORMATTING_NOTES.adoc[OMNI_AND_TAPE_FORMATTING_NOTES.adoc]
+| Living
+| `.omni` & `.tape` 5-Block spine, register clarity, non-frozen `tier_1` language guidance.
 |===
 
-== The Assembly-to-Prose Stack and Passive Vaults
-
-Executable source and passive data collaborate without mixing responsibilities:
-
-[source,text]
-----
-  Natural Human Prompt         (Everyday intent over settled axioms)
-          ^
-          |  5Ws+H & ALL-CAPS keywords
-          v
-  .tape Process Ribbon         (C-level structural flow: HEAD -> BODY -> AUDIT -> REEL)
-          ^
-          |  deterministic lowering
-          v
-  .omni Symbolic Assembly      (Explicit 16 borders, 14 directionals, T4 logic)
-          |
-          +--- reads immutable Rank 0 constants --->  .tablet  <== 1:1 ==>  .toml
-               (Zero heap, wx_safe geometric vaults & machine tables)
-----
-
 ////
-================================================================================
-BLOCK 4: AUDIT PROCEDURES BLOCK
-( Verification Commands Across Formatting Specs )
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Verification & Tripwires     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index | [A.1] Doc & Validator Gate | [A.2] T4 Tripwires | [A.3] WHY & Contract | [Z:0] BENCH   || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & Self-Verification Bench | Z=0 BENCH ]----------------------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | [A.1] Run `asciidoctor --failure-level=WARN` + `omnicheck doc -v` + `omnicheck seal --verify` on all 9 manuals.    | || [A.0] STEP_1    ||
+|| | [A.2] T4 Tripwires: 143+1 LF = 144 B ceiling, 0x0D CR ban, exact col 123..124 ||, 0 broken links, 0 orphan lines.  | || [A.0] STEP_2    ||
+|| | [A.3] Non-destructive V&V firewall & honest `@audit_contract` verification before Block 5 closing gate.            | || [A.0] STEP_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+||   + - [ A.3: Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
+||   : For Everyday Builders: Confirms every formatting guide renders cleanly with valid links and accurate rulers.     : || [A.3] HUMAN     ||
+||   : For Verifiers & Systems Architects: Validates strict 143+1 LF geometry and cryptographic ledger integrity.       : || [A.3] ENGINE    ||
+||   : @audit_contract archetype=documentation | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
++=========================================================================================================================+===================+
 ////
 
-== Checking Passive Vaults and Documentation Today
-
-Even before `.omni` and `.tape` gain compiled Track 2 parsers, `.tablet` geometry and all formatting documentation are continuously checked from `/home/professorseanex/OmniCode/omnicode`:
+== Verification & Audit Commands
 
 [source,bash]
 ----
 cd /home/professorseanex/OmniCode/omnicode
-./target/release/omnicheck tablet \
-  "<TRACK 0> : {Silicon, Boot & Hardware Probes}"/data/*/*.tablet
-./target/release/omnicheck doc \
-  "docs/language/formatting/FORMATTING_OVERVIEW_AND_STABILITY.adoc" \
-  "docs/language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc" \
-  "docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc"
+asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/*.adoc
+./target/release/omnicheck doc -v docs/language/formatting/*.adoc
+./target/release/omnicheck seal --verify docs/language/formatting/*.adoc
 ----
 
-////
-================================================================================
-BLOCK 5: CLOSING BLOCK
-( Cross-References & Formatting Folder Seal )
-================================================================================
-////
+== Connected Reference Anchors
 
-== Companion Guides and Primary Files
-
-* *Canonical Metadata Vault Standard (`140`-col `Z`-Depth & KJV/WEB Seals):* link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc]
-* *Canonical Opening Block Standard (`O.1..O.6` Fractal Intake & Vestibule):* link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc]
-* *Canonical Body Block Standard (`B.0..B.K` Engine of Cogs & Contracts):* link:BODY_BLOCK_STANDARD.adoc[BODY_BLOCK_STANDARD.adoc]
-* *Canonical Audit Block Standard (`A.0..A.K` V&V Proof Bench & `4x4` Interlock):* link:AUDIT_BLOCK_STANDARD.adoc[AUDIT_BLOCK_STANDARD.adoc]
-* *Canonical Closing Block Standard (`C.0..C.4` Output Port & `T4` Positions):* link:CLOSING_BLOCK_STANDARD.adoc[CLOSING_BLOCK_STANDARD.adoc]
-* *Data Vault Geometry:* link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
-* *Config Shape Triad Notes (`.frame` & `.slate`):* link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc]
-* *Living Language Notes:* link:OMNI_AND_TAPE_FORMATTING_NOTES.adoc[OMNI_AND_TAPE_FORMATTING_NOTES.adoc]
 * *Syntax & Keyword Anchors:* link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md] | link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md]
-* *Toolchain & Validator Guides:* link:../../toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc[OMNICHECK_OPERATOR_GUIDE.adoc] | link:../../architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc] | link:../../../README.adoc[omnicode/README.adoc]
-
-*License:* Dual-licensed under *MIT OR Apache-2.0*.
+* *IDE & Toolchain Guides:* link:../../../../.vscode/settings.json[.vscode/settings.json] | link:../../toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc[OMNICHECK_OPERATOR_GUIDE.adoc] | link:../../architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc] | link:../../../README.adoc[omnicode/README.adoc]
+* *Track 3 Editor Grammar Spec:* link:../../../../%3CTRACK%203%3E%20%3A%20%7BApplications%20%26%20OmniStudio%20Interfaces%7D/apps/editors/vscode/package.json[omnicode-language v0.4.0]
 
 ////
-================================================================================
-END OF BLOCK 5: CLOSING SEAL
-Status: LANGUAGE_FORMATTING_OVERVIEW_ESTABLISHED (+1:PROCEED)
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
+|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo                 | || [C.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
+|| | - proceed  : +1:PROCEED   ( All 9 formatting specs at +1:STANDARD 143+1 LF = 144 B & zero broken links )           | || [C.1] POS_1     ||
+|| | - await    : 0:AWAIT      ( Manual or Track 0/7 peer holding 0:MINIMAL or -1:OUTDATED transition state )           | || [C.1] POS_2     ||
+|| | - rollback : -1:ROLLBACK  ( Any CR 0x0D byte, broken || pillar, broken link, or Scripture seal drift detected )    | || [C.1] POS_3     ||
+|| | - halt     : NULL:HALT    ( Unreadable source, corrupted ledger, or missing physical verification environment )    | || [C.1] POS_4     ||
+|| | - batons   : omnicheck::adoc | asciidoctor | Track 0..7 specs | Track 7 validator/rules                            | || [C.1] CONSUMERS ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+||   + - [ C.2: Dual-Audience Closing WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
+||   : For Everyday Builders: Confirms every formatting rulebook is aligned so you can read and build safely.           : || [C.2] HUMAN     ||
+||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
+||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
+||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true                 : || [C.3] VERDICT   ||
+||   : status=OMNICODE_FORMATTING_OVERVIEW_143_STANDARD                                                                 : || [C.3] STATUS    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
+||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
+||   : @scripture_web_echo 1 Corinthians 14:33 [C118.37]                                                                : || [C.4] ECHO_REF  ||
+||   :   "for God is not a God of confusion, but of peace. As in all the assemblies of the saints,"                     : || [C.4] ECHO_TXT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
++=========================================================================================================================+===================+
 ////

@@ -1,185 +1,217 @@
 ////
-================================================================================
-BLOCK 1: METADATA BLOCK
-( Working Formatting Spec: Passive Config Shapes `.frame` and `.slate` )
-================================================================================
-@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-@file          omnicode/docs/language/formatting/FRAME_AND_SLATE_CONFIG_NOTES.adoc
-@id            omnicode.docs.language.formatting.frame_and_slate_notes
-@layer         Language & Data Formatting - Passive Config Shapes (Quarantine)
-@archetype     documentation | working_config_formatting_notes
-@version       0.1.3-dev
-@coordinate    13% of Cycle 0 toward 1.0.0
-@interface_rev Rev 5
-@created       2026-11-21
-@updated       2026-11-21
-@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-@repository    https://github.com/Novaking34/OmniCode_Framework
-@system        OmniCode Language Stack (.tablet | .frame | .slate)
-@role          Define Ontology & Geometry of .frame and .slate Config Shapes
-@audience      Track Authors, Toolchain Engineers, Language Builders, Local Models
-@invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
-               2. Strictly passive (wx_safe, zero #! shebangs, zero execution).
-               3. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | Config Shape Triad Notes: <FRAME> & [ slate ] (143+1 LF = 144 B)         | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
++=========================================================================================================================+===================+
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
+|| | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
+|| | @file          docs/language/formatting/FRAME_AND_SLATE_CONFIG_NOTES.adoc                                          | || [M.1] FILE      ||
+|| | @id            omnicode.docs.language.formatting.frame_and_slate_notes                                             | || [M.2] IDENTITY  ||
+|| | @group         omnicode.docs.formatting                                                                            | || [M.2] GROUP     ||
+|| | @layer         Language Specification - Config Shape Triad (<FRAME> Contexts & [ slate ] Rosters)                  | || [M.2] LAYER     ||
+|| | @archetype     documentation | language_spec | tier_2_quarantine                                                   | || [M.2] KIND      ||
+|| | @version       0.1.3-dev                                                                                           | || [M.3] VERSION   ||
+|| | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
+|| | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
+|| | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
+|| | @updated       2026-11-24                                                                                          | || [M.3] UPDATED   ||
+|| | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
+|| | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
+|| | @system        OmniCode Config Shape Triad (<FRAME> .frame, [ slate ] .slate & Tool Manifest Twins)                | || [M.4] SYSTEM    ||
+|| | @role          Document <FRAME> Boundary Ontology, Passive <stone>/<inert> Slates & Option A 143+1 Framing         | || [M.4] ROLE      ||
+|| | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 140-col = 0:PASSED_OUTDATED)                       | || [M.4] MATURITY  ||
+|| | @chassis       plain-ascii | unix-lf-only | W^X wx_safe passivity | omnicheck-rev5                                 | || [M.5] CHASSIS   ||
+|| | @scale         143 visible + 1 LF = 144 B (2^4 * 3^2); active binding <=100 cols; structural beams <=80 cols       | || [M.5] SCALE     ||
+|| | @seams         auditors/{frame,slate}.rs | track.toml/track.frame | Cargo.toml/cargo.slate | cmake.slate           | || [M.6] SEAMS     ||
+|| | @invariants    1. Both `.frame` and `.slate` stay purely passive (`wx_safe`, zero `#!` shebangs, zero 0x0D).       | || [M.6] INVAR 1   ||
+|| | 2. `<FRAME>` defines uppercase architectural law; `[ slate ]` (`<stone>`/`<inert>`) lists cargo.                   | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Exodus 26:17                                                                                      : || [Z:-1] KJV (0)  ||
+||   :   "Two tenons shall there be in one board, set in order one against another: thus shalt thou make..." [C9.65]    : || [Z:-1] ANCHOR   ||
+||   : @scripture_web Exodus 25:9                                                                                       : || [Z:-1] WEB (+1) ||
+||   :   "According to all that I show you, the pattern of the tent, and the pattern of all of its furniture..."        : || [Z:-1] LIGHT    ||
+||   : @principle     Joined timber beams and passive slate tables match every build pattern                            : || [M.7] BRIDGE    ||
+||   : @scripture_seal OMNI-SEAL-V1:546fb0adba4f9cba:a84e7adfa4f8f3d2a5f9e53dbb1807f4305bdf03a7f0794d                   : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
+||   :   For Everyday Builders: Separates the house frame (`.frame` -- allowed rooms & directions) from the chalkboard  : || [M.8] HUMAN     ||
+||   :     materials list (`.slate` -- targets, compilers, and lint switches) so changes stay transparent.              : || [M.8] HUMAN     ||
+||   :   For Systems Programmers & Architects: Defines <FRAME> elevation vs [ slate ]/<stone>/<inert>,                  : || [M.8] ENGINE    ||
+||   :     Option A 143+1 LF = 144 B beam/slate framing, `[-100..+100]` policy gates, and 1:1 native manifest parity.   : || [M.8] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
 ////
 
-= `.frame` and `.slate` Configuration Shapes: Context & Roster Geometry
-CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-11-21
-:toc: macro
-:toclevels: 3
+= Config Shape Triad Notes: `<FRAME>` & `[ slate ]` (`143 + 1 LF = 144 B`)
+:toc: left
 :sectnums:
-:icons: font
-:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
-
-[.lead]
-Why passive configuration splits cleanly from immutable `.tablet` stone vaults into architectural **context frames (`.frame`)** for Track envelopes (`track.frame`) and **working chalkboard rosters (`.slate`)** for crate/workspace manifests (`cargo.slate`, `config.slate`) during `tier_2_quarantine` exploration toward Track 3 VFS finalization.
+:icons:
 
 ////
-================================================================================
-BLOCK 2: OPENING BLOCK
-( Etymology, Border Physics & Why Config Needs Two Working Shapes )
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Intake Manifold           | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: O.1 Role | O.2 Firewall | O.3 Widths | O.4 Ontology | O.5 Model | O.6 Gate                           || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.1: Architectural Shape & Config Scope | Z=0 VESTIBULE SURFACE ]----------------------------------------------+ || [O.1] IDENTITY  ||
+|| | Defines how `.frame` (`<FRAME>`) and `.slate` (`[ slate ]`) mirror native `track.toml`, `Cargo.toml`, `CMake`.     | || [O.1] ROLE      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+|| +---[ O.2: Passive W^X Supply-Chain Firewall | Z=0 FIREWALL ]--------------------------------------------------------+ || [O.2] FIREWALL  ||
+|| | Strictly declarative data (`wx_safe`); zero executable shell commands (`#!`) or external crate dependencies.       | || [O.2] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+|| +---[ O.3: Option A 143+1 Beam & Slate Bounds | Z=0 SILICON RULER ]--------------------------------------------------+ || [O.3] BOUNDS    ||
+|| | Outer hull 143 + LF = 144 B; room rail col 121; pillar \|\| cols 123..124; 16-col Gutter; code body <=100 cols.    | || [O.3] GEOMETRY  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+|| +---[ O.4: Ontology Elevation & Parts-of-Speech Coupling | Z=0 GRAMMAR ]---------------------------------------------+ || [O.4] ONTOLOGY  ||
+|| | `<FRAME>` (Architectural Noun) houses `<PASSIVE>`, `<stone>`, `<inert>` (`[ slate ]`) and `[-100..+100]` gates.    | || [O.4] TAGS      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+||   : For Everyday Builders: Framing timber (`.frame`) shows where rooms belong; chalkboards (`.slate`) show what      : || [O.5] HUMAN     ||
+||   :   parts go on the workbench without rewriting `Cargo.toml` or `CMakeLists.txt` prose twice by hand.              : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: Capitalizing `<FRAME>` separates structural law from `<stone>`/`<inert>`   : || [O.5] ENGINE    ||
+||   :   passive configuration properties inside `[ slate ]`, letting `frame.rs` & `slate.rs` audit parity cleanly.     : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
+||   : @intake_posture archetype=documentation | wx_safe=true | width_ceiling=143 | record_bytes=144 | parity=1_to_1    : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
++=========================================================================================================================+===================+
 ////
 
-== Plain-English Intuition: Stone Tablet, Timber Frame, Working Slate
+== Ontology: Why `<FRAME>` Is Capitalized While `[ slate ]` Holds `<PASSIVE>` / `<stone>` / `<inert>`
 
-In a real carpenter's workshop, three flat surfaces carry three distinct jobs:
+OmniCode formatting is *drawing with code*: the visual shape and capitalization of every token convey its grammatical and architectural rank before a parser runs.
 
-* **Stone Tablet (`.tablet`):** Carved reference law and silicon lookup tables (`registers`, `sentinels`, `structural_rulers`). Once checked, alignment across all four walls (`100` cols, col-`77` pillar) is the guarantee.
-* **Timber Frame (`.frame`):** From Old English *framian* (*to build structural joinery*). The load-bearing perimeter (`track.frame`) that defines a Track's bays (`[[layers]]` rank DAG), silicon limits, cross-Track seams, and verification gates. Crates live *inside* the Track's Frame.
-* **Chalk Slate (`.slate`):** From Old French *esclate* (*split writing stone / roster*). The clean, erasable board (`cargo.slate`, `cmake.slate`, `config.slate`) hung inside a Frame to track active build targets (`[lib]`, `[[test]]`, `[[bin]]`, `[ [[probe]] ]`), features, compiler lints, and aliases Leg by Leg without tearing down the timber frame. Both `.frame` and `.slate` also carry non-breaking `z_relief` depth markers (`Z = +1` structural beams/headers, `Z = 0` active contracts/rosters, `Z = -1` internal rails/notes).
+* *`<FRAME>` (Uppercase Architectural Law):* Defines *load-bearing boundaries* -- hardware floors, layer DAGs (`rank 1 -> rank 7`), W^X isolation, and `[-100..+100]` / `NULL` policy tripwires (`track.frame`). Because `<FRAME>` governs an entire Track or workspace, it occupies uppercase sovereign status rather than a lowercase `[frame]` modifier.
+* *`[ slate ]` (`<PASSIVE>`, `<stone>`, `<inert>`):* Represents *working material bills* (`cargo.slate`, `cmake.slate`, `.cargo/config.slate`). Rather than calling everything `<passive>`, `.slate` pairs use `<stone>` when describing locked ABI/static tables (`[ [dependencies] ]`, `[ [lints.rust] ]`) and `<inert>` when describing non-executing workspace overrides (`.cargo/config.slate`).
+* *Tooling Twin Separation:* Every `.frame` and `.slate` stays strictly passive (`wx_safe`). Native compilers consume `track.toml`, `Cargo.toml`, `CMakeLists.txt`, and `.cargo/config.toml`; OmniCode humans, docs, and `omnicheck` read `.frame` and `.slate` as architectural timber + slate boards with `1:1` structural parity.
 
-toc::[]
+////
++=============================================================================================================================================+
+|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Drawing With Code in .frame & .slate             | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Index | [B.1] .frame Beams | [B.2] .slate Chalkboards | [B.3] Parity | [B.4] WHY & Contract        || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: Internal Org Chart & Config Shape Cogs | Z=0 NAVIGATION MAP ]---------------------------------------------+ || [B.0] ORG_CHART ||
+|| | - [B.1] [Square]   <FRAME> `.frame` Beams: `+==[ sec ]===+===+`, `:=`, `=>`, `< INVARIANT >` across 143+1 cols.    | || [B.0] COG_1     ||
+|| | - [B.2] <Triangle> [ slate ] `.slate` Boards: `# \|\|` frames, `[ [sec] ]`, `. item =>`, `# \| \|\| gutter\|\|`.   | || [B.0] COG_2     ||
+|| | - [B.3] {Circle}   1:1 Twin Parity: track.toml, Cargo.toml, CMakeLists.txt & config.toml parity verification.      | || [B.0] COG_3     ||
+|| | - [B.4] Z=-1 WHY & @body_contract: Explains why drawing with beam/slate margins illuminates dependencies & DAGs.   | || [B.0] COG_4     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+||   + - [ B.4: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.4] WHY       ||
+||   : For Everyday Builders: Timber beams show limits; chalkboards show parts without hidden wiring.                   : || [B.4] HUMAN     ||
+||   : For Systems Programmers & Architects: Both `.frame` and `.slate` enforce col 121 court walls, col 123..124 \|\|, : || [B.4] ENGINE    ||
+||   : @body_contract archetype=documentation | width_ceiling=143 | record_bytes=144 | code_max=100 | no_leak=true      : || [B.4] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
++=========================================================================================================================+===================+
+////
 
-== Mapping Onto OmniCode Border Physics (`SYNTAX.md`)
+== Drawing With Code: `.frame` Beams & `.slate` Boards at `143 + 1 LF`
 
-[cols="2,2,3,3",options="header"]
+=== `<FRAME>` Geometry (`track.frame`)
+
+Inside Blocks 2-5 of a `143`-col `.frame` file:
+
+* *Section Beam (`143` cols):* `+==[ section ]` + `'='`-fill to col `122` + `+` (`col 123`, aligned with left `|` of `||`) + `19` `'='` + `+` (`col 143`).
+* *Active Binding Row (`143` cols):* `\|` (`col 1`) + `119` chars of binding text (`trimmed <= 100` cols, `:=` fixed scalar, `=>` array/vector) + `\|` (`col 121`) + ` \|\| ` (`cols 122..125`, pillar at `123..124`) + `{gutter:<16}` (`cols 126..141`) + `\|\|` (`cols 142..143`) + `LF` (`byte 144`).
+
+....
++==[ track ]==============================================================================================================+===================+
+|   id             := "omnicode.track7"                         < Passive Frame Identity >                              | || [O.1] ID        ||
+|   targets        => [ "x86_64-unknown-linux-gnu" ]                                                                    | || [O.1] TARGETS   ||
+....
+
+=== `[ slate ]` Geometry (`cargo.slate`, `cmake.slate`, `config.slate`)
+
+`.slate` uses `# `-prefixed Sovereign frames identical to Option A `.toml` headers so editors, parsers, and readers see passive slate chambers aligned column-for-column:
+
+* *Table Heading:* `[ [package] ]`, `[ [workspace] ]`, `[ [[test]] ]`, `[ [cmake.targets] ]`
+* *Member List Dot:* `. item_name => value` (visually distinguishes sequence members inside active build groups).
+* *Right Rail & Gutter (`143` cols):* `{active_code:<118}# \| \|\| {gut:<16}\|\|` (`active_code` trimmed `<= 100` cols, closing `# \|` ending at `col 121`, pillar `\|\|` at `cols 123..124`, `16`-col Gutter `126..141`, outer `\|\|` `142..143`).
+
+=== Triad Native Manifest Twins
+
+[cols="1,1,2",options="header"]
 |===
-| File Extension | Ontological Root | Border Resonance | Passive Role (`wx_safe`)
+| OmniCode Shape | Native Manifest Twin | Enforced 1:1 Parity Scope
 
-| `.tablet`
-| Stone / *tabula*
-| `< >` / `[ ]` (Rigid 4-wall vault)
-| Immutable Rank 0 ABI & validator rule tables (`data/`, `validator/rules/`)
+| `track.frame` (`<FRAME>`)
+| `track.toml`
+| Track ID, languages, Python policy, hardware floors, 7 layer ranks, targets (`omnicheck frame`).
 
-| `.frame`
-| Joinery / *framian*
-| `[ }` / `{ ]` (Structural beams around context)
-| Architectural Track topology & downward layer DAG (`track.frame <-> track.toml`)
+| `cargo.slate` (`[ slate ]`)
+| `Cargo.toml`
+| Package identity, MSRV, empty `[dependencies]`, binaries, 4 test suites, lints (`omnicheck slate`).
 
-| `.slate`
-| Roster / *esclate*
-| `{ )` / `( )` (Adjustable working lineup)
-| Crate/workspace targets, features, profiles & aliases (`cargo.slate <-> Cargo.toml`)
+| `cmake.slate` (`[ slate ]`)
+| `CMakeLists.txt`
+| C99..23 + C++20..23 dual witness targets, `-fno-exceptions`, header tests (`omnicheck slate`).
+
+| `.cargo/config.slate` (`[ slate ]`)
+| `.cargo/config.toml`
+| `[build]` jobs/warnings, target-triple linkers, passive offline-safe workspace overrides.
 |===
 
 ////
-================================================================================
-BLOCK 3: BODY BLOCK
-( Exact Screen Geometry, Structural Rules & Quarantine Path to Track 3 )
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Frame & Slate Verification   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index | [A.1] Parity Gates | [A.2] T4 Tripwires | [A.3] WHY & Contract        | [Z:0] BENCH    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & Config Shape Gates | Z=0 BENCH ]---------------------------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | [A.1] Run `omnicheck frame -v`, `omnicheck slate -v`, and `omnicheck seal --verify` on `.frame` / `.slate` files.  | || [A.0] STEP_1    ||
+|| | [A.2] T4 Tripwires: zero #! shebangs, zero external deps, exact 143+1 LF = 144 B & 1:1 twin parity match.          | || [A.0] STEP_2    ||
+|| | [A.3] Confirm `-100..+100` gate thresholds match `structural_rulers` & native manifest builds cleanly.             | || [A.0] STEP_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+||   + - [ A.3: Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
+||   : For Everyday Builders: Guarantees blueprints (`.frame`) and chalkboards (`.slate`) match what compilers run.     : || [A.3] HUMAN     ||
+||   : For Verifiers & Systems Architects: Validates 1:1 manifest parity, W^X passivity, and exact 143+1 geometry.      : || [A.3] ENGINE    ||
+||   : @audit_contract archetype=documentation | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
++=========================================================================================================================+===================+
 ////
 
-== `.frame` Visual Blueprint (`80`-Col Beams + Continuous Left Spine)
-
-A `.frame` file locks exact `80`-column top/bottom timber caps (`+===...===+`) and section beams (`+==[ section ]==+`) onto a continuous left structural post (`| `). Leaving the right side open up to the `<= 100`-col hard ceiling lets deep `[audit.commands]` and cross-Track `[seams]` paths breathe cleanly without re-padding every line on edit:
-
-[source,text]
-----
-+==============================================================================+
-| BLOCK 1: METADATA | track_0.frame | Track 0 Architectural Frame              |
-+==[ metadata ]================================================================+
-|   @id      := "omnicode.track0.contract"      ( passive: wx_safe | pair: track.toml )
-|   @version := "0.1.3-dev"                     | coordinate: 13% Cycle 0
-+==[ layers :: downward rank DAG ]=============================================+
-|   [0] data     <-- []                         ( path: "data" )
-|   [1] include  <-- [ "data" ]                 ( path: "include" )
-|   [1] bedrock  <-- [ "data" ]                 ( path: "bedrock" )
-|   [2] hal      <-- [ "data", "include", "bedrock" ]
-+==============================================================================+
-----
-
-*Required `.frame` Invariants (`omnicheck frame`):*
-
-1. Pure 7-bit ASCII, monotonic `BLOCK 1..5`, `<= 100`-col line ceiling, and `wx_markers` (`wx_safe` or `pure_data`) declared inside Block 1 before `BLOCK 2:`.
-2. First non-empty line and last non-empty line match the exact `80`-column `+===...===+` cap.
-3. Every `+==...==+` header/divider beam measures exact `80` columns, and every interior non-blank line begins with `|` (the continuous left load post).
-4. `omnicheck track` parses `<TRACK N>/track.frame` via `parse_track_policy_frame` and requires exact `TrackPolicy` parity with `track.toml` (`from_toml == from_frame`).
-
-== `.slate` Visual Blueprint (`80`-Col Trim + Open-Right Roster)
-
-A `.slate` file uses `# ===...` (`80`-col horizontal slate trim rails matching Block `1..5`) plus clean `[ [section] ]` groups, `key := val` bindings, and `. item => value` roster rows -- zero left-margin pipe noise, tiny diffs when adding tests or binaries, and strict zero-dep guardrails on `[ [dependencies] ]` and `[ [dev-dependencies] ]`:
-
-[source,text]
-----
-# ==============================================================================
-# BLOCK 3: BODY | cargo.slate Roster ( omnicode-track0 )
-# ==============================================================================
-[ [lib] ]
-  name := "omnicode_track0"                     | entry: bedrock/lib.rs
-
-[ [[test]] ]
-  . functional_tests  => "tests/functional/main.rs"
-  . unit_tests        => "tests/unit/main.rs"
-  . integrated_tests  => "tests/integrated/main.rs"
-  . system_tests      => "tests/system/main.rs"
-
-[ [[bin]] ]
-  . track0_playtest   => "verify/tripwires/playtest_abi.rs"   { std }
-----
-
-== Stability Quarantine Toward Track 3 VFS
-
-Both `.frame` and `.slate` sit deliberately in `tier_2_quarantine` (see link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc]). Exercising them alongside real `track.toml`, `Cargo.toml`, and `.cargo/config.toml` manifests lets their geometry mature empirically before Track 3 VFS storage mounts finalize how passive stone (`tablet`), architectural skeletons (`frame`), and DAR-rollbackable configuration rosters (`slate`) seal at `v1.0.0`.
-
-////
-================================================================================
-BLOCK 4: AUDIT PROCEDURES BLOCK
-( Live Validation Commands for `.frame` and `.slate` Pairs )
-================================================================================
-////
-
-== Verifying `.frame` and `.slate` Files Today
-
-Run from `/home/professorseanex/OmniCode/omnicode` using `omnicheck` or `omnitool`:
+== Verification Commands
 
 [source,bash]
 ----
 cd /home/professorseanex/OmniCode/omnicode
-./target/release/omnicheck frame -v \
-  "<TRACK 0> : {Silicon, Boot & Hardware Probes}/track.frame" \
-  "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/track.frame"
-
-./target/release/omnicheck slate -v \
-  ".cargo/config.slate" \
-  "<TRACK 0> : {Silicon, Boot & Hardware Probes}/cargo.slate" \
-  "<TRACK 0> : {Silicon, Boot & Hardware Probes}/cmake.slate" \
-  "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/cargo.slate"
+asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/FRAME_AND_SLATE_CONFIG_NOTES.adoc
+./target/release/omnicheck frame -v
+./target/release/omnicheck slate -v
+./target/release/omnicheck doc -v docs/language/formatting/FRAME_AND_SLATE_CONFIG_NOTES.adoc
 ----
 
-////
-================================================================================
-BLOCK 5: CLOSING BLOCK
-( Cross-References & Specification Seal )
-================================================================================
-////
+== Connected Reference Anchors
 
-== Companion Guides and Live Manifest Pairs
-
-* *Metadata Block Standard (`140`-col `Z`-Depth & `3`-Tier Audit):* link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc]
-* *Opening Block Standard (`O.1..O.6` Fractal Intake & Vestibule):* link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc]
-* *Formatting Stability Triad:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc] | link:OMNI_AND_TAPE_FORMATTING_NOTES.adoc[OMNI_AND_TAPE_FORMATTING_NOTES.adoc]
-* *Track 0 Live Manifest Pairs:* link:../../../%3CTRACK%200%3E%20:%20%7BSilicon,%20Boot%20&%20Hardware%20Probes%7D/track.frame[track.frame] | link:../../../%3CTRACK%200%3E%20:%20%7BSilicon,%20Boot%20&%20Hardware%20Probes%7D/cargo.slate[cargo.slate] | link:../../../%3CTRACK%200%3E%20:%20%7BSilicon,%20Boot%20&%20Hardware%20Probes%7D/cmake.slate[cmake.slate]
-* *Track 7 & Workspace Pairs:* link:../../../%3CTRACK%207%3E%20:%20%7BToolchain,%20Validation,%20Ops%20&%20Publishing%7D/track.frame[track.frame] | link:../../../%3CTRACK%207%3E%20:%20%7BToolchain,%20Validation,%20Ops%20&%20Publishing%7D/validator/omnicheck/cargo.slate[cargo.slate] | link:../../../.cargo/config.slate[config.slate]
-* *Operator & Auditor Docs:* link:../../toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc[OMNICHECK_OPERATOR_GUIDE.adoc] | link:../../toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc]
-
-*License:* Dual-licensed under *MIT OR Apache-2.0*.
+* *Overview & Companion Specs:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc] | link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc] | link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc]
+* *Track 0 Live Shapes:* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/track.frame[Track 0 track.frame] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/cargo.slate[Track 0 cargo.slate] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/cmake.slate[Track 0 cmake.slate]
+* *Track 7 Live Shapes & Auditors:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/track.frame[Track 7 track.frame] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/cargo.slate[Track 7 cargo.slate] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/frame.rs[auditors/frame.rs]
 
 ////
-================================================================================
-END OF BLOCK 5: CLOSING SEAL
-Status: FRAME_AND_SLATE_CONFIG_NOTES_ESTABLISHED (+1:PROCEED)
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
+|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo                 | || [C.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
+|| | - proceed  : +1:PROCEED   ( All .frame & .slate contracts verified passive with 143+1 LF = 144 B & 1:1 parity )    | || [C.1] POS_1     ||
+|| | - await    : 0:AWAIT      ( Legacy 140-col config files staged cleanly at 0:PASSED_OUTDATED pending reshape )      | || [C.1] POS_2     ||
+|| | - rollback : -1:ROLLBACK  ( Any shebang `#!`, dependency injection, 0x0D byte, or twin mismatch detected )         | || [C.1] POS_3     ||
+|| | - halt     : NULL:HALT    ( Unreadable frame/slate file halting workspace layer topology verification )            | || [C.1] POS_4     ||
+|| | - batons   : omnicheck::frame | omnicheck::slate | Track 0..7 manifests                                            | || [C.1] CONSUMERS ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+||   + - [ C.2: Dual-Audience Closing WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
+||   : For Everyday Builders: Confirms your blueprint and material lists match reliably before compiling code.          : || [C.2] HUMAN     ||
+||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
+||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
+||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true                 : || [C.3] VERDICT   ||
+||   : status=OMNICODE_FRAME_SLATE_143_STANDARD                                                                         : || [C.3] STATUS    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
+||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
+||   : @scripture_web_echo Exodus 25:9 [C9.17]                                                                          : || [C.4] ECHO_REF  ||
+||   :   "According to all that I show you, the pattern of the tent, and the pattern of all of its furniture..."        : || [C.4] ECHO_TXT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
++=========================================================================================================================+===================+
 ////

@@ -1,188 +1,204 @@
 ////
-================================================================================
-BLOCK 1: METADATA BLOCK
-( Working Formatting Notes for `.omni` Assembly & `.tape` Process Ribbons )
-================================================================================
-@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-@file          omnicode/docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc
-@id            omnicode.docs.language.formatting.omni_and_tape_notes
-@layer         Language & Data Formatting - Working Conventions (Tier 1 Agile)
-@archetype     documentation | working_formatting_notes
-@version       0.1.3-dev
-@coordinate    13% of Cycle 0 toward 1.0.0
-@interface_rev Rev 5
-@created       2026-11-21
-@updated       2026-11-21
-@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-@repository    https://github.com/Novaking34/OmniCode_Framework
-@system        OmniCode Language Stack (.omni Assembly & .tape Ribbons)
-@role          Capture Observed Formatting Conventions Without Premature Hard-Lock
-@audience      Language Designers, Lexicon Authors, Future Track 2/7 Builders
-@invariants    1. Universal 5-Block AsciiDoc Envelope (implicit prose sections).
-               2. Explicitly marks working conventions (`tier_1`) vs frozen rules.
-               3. 100% pure 7-bit printable ASCII; <=80-col ==== banners.
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | Living Language Formatting: .omni & .tape Notes (143+1 LF)               | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
++=========================================================================================================================+===================+
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
+|| | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
+|| | @file          docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc                                        | || [M.1] FILE      ||
+|| | @id            omnicode.docs.language.formatting.omni_and_tape_notes                                               | || [M.2] IDENTITY  ||
+|| | @group         omnicode.docs.formatting                                                                            | || [M.2] GROUP     ||
+|| | @layer         Language Specification - Living .omni & .tape Format Guidelines                                     | || [M.2] LAYER     ||
+|| | @archetype     documentation | language_spec | tier_2_quarantine                                                   | || [M.2] KIND      ||
+|| | @version       0.1.3-dev                                                                                           | || [M.3] VERSION   ||
+|| | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
+|| | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
+|| | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
+|| | @updated       2026-11-24                                                                                          | || [M.3] UPDATED   ||
+|| | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
+|| | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
+|| | @system        OmniCode Living Syntax (.omni) & Signed Ternary Tape (.tape) Formatting Envelope                    | || [M.4] SYSTEM    ||
+|| | @role          Protect Tier 1 Freedom While Enforcing 5-Block Spine, Named Registers & Option A Vaults             | || [M.4] ROLE      ||
+|| | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B Vaults; <=100-col active expressions)               | || [M.4] MATURITY  ||
+|| | @chassis       plain-ascii | unix-lf-only | non-frozen tier_1 syntax | omnicheck-rev5                              | || [M.5] CHASSIS   ||
+|| | @scale         143 visible + 1 LF = 144 B outer envelope; <=100-col active logic; 27 signed Tribble slots -13..+13 | || [M.5] SCALE     ||
+|| | @seams         Track 0 bedrock/omni/*.{omni,tape} | Track 7 auditors/{omni,tape}.rs | language_policies.toml       | || [M.6] SEAMS     ||
+|| | @invariants    1. Do NOT freeze `tier_1_working` keyword or expression syntax prematurely inside `.omni`/`.tape`.  | || [M.6] INVAR 1   ||
+|| | 2. `.tape` uses METADATA / HEAD / BODY / AUDIT / REEL spine; Option A Vault = 143+1 LF = 144 B.                    | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Exodus 39:30                                                                                      : || [Z:-1] KJV (0)  ||
+||   :   "and wrote upon it a writing, like to the engravings of a signet, HOLINESS TO THE LORD." [C11.21]              : || [Z:-1] ANCHOR   ||
+||   : @scripture_web Romans 15:4                                                                                       : || [Z:-1] WEB (+1) ||
+||   :   "For whatever things were written before were written for our learning, that through patience..."              : || [Z:-1] LIGHT    ||
+||   : @principle     Intentional source lines and balanced tapes record logic cleanly                                  : || [M.7] BRIDGE    ||
+||   : @scripture_seal OMNI-SEAL-V1:d6acf6678042ef4f:50cba1c3af1fdb313509f535a42a6ce631350d0b5fe9e4eb                   : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
+||   :   For Everyday Builders: Keeps `.omni` source code and `.tape` instruction logs legible like well-spaced prose   : || [M.8] HUMAN     ||
+||   :     without choking new language ideas with brittle formatter rules.                                             : || [M.8] HUMAN     ||
+||   :   For Systems Programmers & Architects: Balances Living Grammar evolution (Categories 1-7, named registers,      : || [M.8] ENGINE    ||
+||   :     [-100..+100] gates + NULL) with strict METADATA/HEAD/BODY/AUDIT/REEL framing inside 143+1 LF = 144 B walls.  : || [M.8] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
 ////
 
-= `.omni` and `.tape` Formatting Notes: Working Conventions at `v0.1.3-dev`
-CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-11-21
-:toc: macro
-:toclevels: 3
+= Living Language Formatting: `.omni` & `.tape` Notes (`143 + 1 LF = 144 B`)
+:toc: left
 :sectnums:
-:icons: font
-:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
-
-[.lead]
-Field notes capturing the formatting conventions already emerged across `manifest.omni`, `manifest.tape`, the Track 2 lexicon corpus, and `SYNTAX.md` / `KEYWORD.md` -- kept deliberately adaptable (`tier_1_working`) until Track 2 compiler bootstrapping puts live execution pressure on every token.
+:icons:
 
 ////
-================================================================================
-BLOCK 2: OPENING BLOCK
-( Why Executable Language Formatting Stays Agile at v0.1.3-dev )
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Living Syntax Intake      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: O.1 Identity | O.2 Firewall | O.3 Register Bounds | O.4 Extensions | O.5 Model | O.6 Gate            || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.1: Living Syntax Freedom vs Structural Enclosure | Z=0 VESTIBULE SURFACE ]-----------------------------------+ || [O.1] IDENTITY  ||
+|| | `.omni` (`//` comment rails) and `.tape` (`;;` reel rails) carry 5-Block frames while keeping Tier 1 logic alive.  | || [O.1] ROLE      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+|| +---[ O.2: Zero-Freeze Tier 1 Protection | Z=0 FIREWALL ]------------------------------------------------------------+ || [O.2] FIREWALL  ||
+|| | `omnicheck` checks ASCII, LF, 5-Block headers & rails WITHOUT rejecting experimental `tier_1_working` constructs.  | || [O.2] UNFROZEN  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+|| +---[ O.3: Named Registers, Balance Gates & Width Rulers | Z=0 SILICON BOUNDS ]--------------------------------------+ || [O.3] BOUNDS    ||
+|| | Vault envelope 143+1 LF = 144 B; active code <=100 cols; 27 signed Tribble registers (-13..+13); NULL = 0xFF.      | || [O.3] HARDWARE  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+|| +---[ O.4: Ontology & Living Parts of Speech | Z=0 GRAMMAR ]---------------------------------------------------------+ || [O.4] ONTOLOGY  ||
+|| | `<vessel>` containers, `<sense>`/`<rigor>` probes, `<PROOF>`/`<interlock>`, symmetric `[-100..+100]` gates.        | || [O.4] TAGS      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+||   : For Everyday Builders: Think of the frame as a clean stage around your script -- the curtains and labels stay    : || [O.5] HUMAN     ||
+||   :   tidy while actors inside `.omni` speak natural OmniCode (`named` registers, explicit flows `-->` / `:=`).      : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: Separating syntactic quarantine (`143`-col Block 1..5 wrappers) from live  : || [O.5] ENGINE    ||
+||   :   `.omni`/`.tape` AST evolution obeys `keep_tier1_unfrozen = true` in Track 7 `language_policies`.               : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
+||   : @intake_posture archetype=documentation | keep_tier1_unfrozen=true | record_bytes=144 | code_max=100             : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
++=========================================================================================================================+===================+
 ////
 
-== Plain-English Framing: Let the Language Walk Before Pouring Concrete
+== Separating Structural Stability from Living Tier 1 Freedom
 
-Unlike `.tablet` passive tables, `.omni` and `.tape` are live executable expressions where syntax weight, keyword promotion (`tier_2_quarantine` -> `ALL CAPS`), and hybrid border legibility are still actively evolving (`SYNTAX.md`). Locking an auto-formatter too early forces human builders to fight formatting rules instead of letting real algorithms settle natural indentation and spacing.
+Per `.agents/language/language_registry.json`, OmniCode strictly isolates:
 
-These notes preserve what already works cleanly across the existing corpus so contributors stay consistent without hardening unripe rules into compiler errors yet.
-
-toc::[]
+* *Structural Envelope (`tier_0` / Config Governance):* Option A `143`-col Vaults (`144` bytes including `LF`), `<= 100`-col active code, Unix `LF`, `7`-bit ASCII, zero shebangs (`#!`), and `5`-Block ordering.
+* *Living Language Core (`tier_1_working` & `tier_2_quarantine`):* Keywords, operator spellings, `<vessel>` / `<sense>` / `<rigor>` clauses, and named register syntax remain *non-frozen* until promoted via the 5-Question Change Gate.
 
 ////
-================================================================================
-BLOCK 3: BODY BLOCK
-( Observed `.omni` Assembly Conventions, `.tape` Ribbon Layout & Open Questions )
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | .omni & .tape Syntax, Registers & Gates          | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Index | [B.1] .omni Flow & Rails | [B.2] .tape Spine | [B.3] Named Registers | [B.4] WHY & Seal    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: Internal Org Chart & Living Format Cogs | Z=0 NAVIGATION MAP ]--------------------------------------------+ || [B.0] ORG_CHART ||
+|| | - [B.1] [Square]   `.omni` Flow Operators & Comment Rails: `// \| \|\|` enclosing `<= 100` col source lines.       | || [B.0] COG_1     ||
+|| | - [B.2] <Triangle> `.tape` Five-Block Instruction Spine: `METADATA / HEAD / BODY / AUDIT / REEL` (`;;`).           | || [B.0] COG_2     ||
+|| | - [B.3] {Circle}   Named Registers & Symmetric Balance Gates: `-13..+13` Tribble aliases, `[-100..+100]` + `NULL`. | || [B.0] COG_3     ||
+|| | - [B.4] Z=-1 WHY & @body_contract: Explains why readable envelopes let new language idioms evolve without rot.     | || [B.0] COG_4     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+||   + - [ B.4: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.4] WHY       ||
+||   : For Everyday Builders: Named registers and clear arrow flows read almost like English sentences on clean tape.   : || [B.4] HUMAN     ||
+||   : For Systems Programmers & Architects: Preserves C23/Rust parity (`208 B` RegBank) inside clean 143+1 boundaries. : || [B.4] ENGINE    ||
+||   : @body_contract archetype=documentation | width_ceiling=143 | keep_tier1_unfrozen=true | no_leak=true             : || [B.4] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
++=========================================================================================================================+===================+
 ////
 
-== Observed `.omni` Conventions (Symbolic Assembly Floor)
+== `.omni` Source Conventions & Named Registers
 
-Anchored by link:../../../../manifest.omni[manifest.omni] and link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md]:
+* *Flow Operators:* `-->`, `<--`, `:=`, `<=>`, `v--` express directional dataflow cleanly inside the `100`-col active lane.
+* *Named Registers:* Rather than cryptic numbers alone, `.omni` scripts bind human roles to signed Tribble hardware slots (`-13..+13` across `27` registers) inside `<FRAME>` / `<vessel>` scope headers, preserving `O(1)` lookup inside the `208 B` `RegBank`.
+* *Symmetric Balance Gates (`[-100..+100]` + `NULL`):* Conditional balance checks span `-100..-50`, `-50..50`, `50..100`, `-100..0`, `0..100`, `-100..50`, and `-50..100` to yield `-1`, `0`, `+1`, plus explicit `NULL` (`0xFF`) when signal voltage is absent.
 
-* **7-Bit Keyboard Floor:** Zero Alt-key glyphs on canonical bedrock (`+1`, `0`, `-1`, `NULL`, `=!`/`!=`, `=~`/`~=`, `=:`/`:=`, 16 borders, 14 directionals, `.` / `. .` / `. . .`). Visual prettifiers belong strictly at editor/display projection (`OmniStudio`).
-* **80-Col 5-Block Headers (`# ===...`):** Five explicit comment headers frame every file sequentially (`Metadata`, `Opening`, `Body`, `Audit`, `Closing`), paired with `78`-char `--` sub-section bars inside long blocks.
-* **Self-Grounded Origin Header:** Files anchored to the root covenant begin with unindented origin declaration (`=<God>= = <God> = <Jesus Christ>`) and indented aside directly below on a 4-space tab stop.
-* **Spatial Entity & Border Nesting:** Top-level invariant definitions align columns cleanly before `{ ... }` bodies (`4`-space indentation inside braces, aligned `=` / `:` / `::` operators, comma-separated clauses).
-* **First-Class `( ... )` Asides:** Plain-English rationale attaches cleanly on the line immediately beneath a symbolic expression indented one stop (`4` spaces), separating human comprehension from machine structure at a glance.
+== `.tape` Five-Block Assembly Spine
 
-[source,text]
-----
-# ==============================================================================
-# BLOCK 1: METADATA BLOCK
-# ==============================================================================
-< Manifest = [ Covenant Anchor ] : { OmniCode :: Living Kernel } > --> <manifest>
-    ( Plain-English aside: names the active block intent cleanly )
-{
-    [ File = "example.omni" ] : { Track 2 Lexicon @ "/" },
-    [ State = +1 ]            : { PROCEED }
-}
-----
+`.tape` mirrors `.omni` in balanced ternary tape layout using `;;` comment fences (`METADATA`, `HEAD`, `BODY`, `AUDIT`, `REEL`) and `80`-col structural banners or Option A `143`-col outer inspection envelopes:
 
-== Observed `.tape` Conventions (C-Level Keyword Process Ribbon)
-
-Anchored by link:../../../../manifest.tape[manifest.tape] and link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md]:
-
-* **Unified `5-Block` Process Spine:** `METADATA` (`WHO & WHERE`) -> `HEAD` (Block 2 Opening: `CAPTURE`, `ALLOCATE`, `PARTITION`, `BIND`, `IMPORT`, `REQUIRE`, `DEFINE`) -> `BODY` (`TAPE`s containing `ROLL 1..N`, non-executing declarations) -> `AUDIT` (`CATCH` / `THROW` / `TRIPWIRE`) -> `REEL` (Block 5 Closing: `PLAY` -> runtime `TRACK` / `SCENE`).
-* **Three Capitalization Registers (Strict Semantic Color):**
-  1. `ALL CAPS`: Reserved keywords resolving automatically as `<KEYWORD>` (`ORIGIN`, `ESTABLISH`, `REQUIRE`, `PROCEED`, `AWAIT`, `ROLLBACK`, `HALT`). Guarded in lower borders (`[Busy]`, `{Pending}`) when used as mutable states.
-  2. `Proper Case` inside borders: Named actors/entities (`[ AI Cortex ]`, `< Law One >`, `[ Covenant Storehouse ]`).
-  3. `lowercase`: Common nouns or `tier_2_quarantine` trial concepts awaiting promotion via the 5-Question Change Gate.
-* **Aligned `5Ws + 1H` Property Tables:** Clause blocks (`WHO`, `WHERE`, `WHAT`, `WHEN`, `HOW`, `WHY`) align operators (`=`, `{ ... }`, `-->`) vertically into scannable columns, chaining sequential declarations cleanly with trailing `::`.
-* **Space-Padded Borders:** Inside `.omni` and `.tape`, border brackets typically breathe with inner single spaces (`[ Covenant ]`, `< Law One >`, `{ Await }`) to avoid visual collision inside complex expressions, unlike condensed register addresses (`@[-8]`) inside fixed-width `.tablet` columns.
-
-[source,text]
-----
-HEAD [ Covenant Staging ] AS { Genesis Boot . . Roll 1 } {
-    ALLOCATE  [ Storehouse ] = [ 1024 Cells ] WITH { Protected Memory } ::
-    PARTITION [ Active ]     = [ 256 Cells ]  CARVE [ Storehouse ] AT [ 0 . . 255 ] ::
-    SEAL      [ +1 : PROCEED ]
-}
-----
-
-== Crosswalk Summary: `.tablet` vs `.omni` vs `.tape`
-
-[cols="2,3,3,3",options="header"]
+[cols="1,1,3",options="header"]
 |===
-| Trait | `.tablet` (Data Vault) | `.omni` (Symbolic Assembly) | `.tape` (Keyword Ribbon)
+| `.tape` Spine Section | Universal Counterpart | Role
 
-| Primary Purpose
-| Passive `Rank 0` data sheets & hardware specs
-| Explicit boundary, vector & logic substrate
-| Human-readable compiled process flow (`C` -> `.asm`)
+| `METADATA`
+| Block 1 (`METADATA`)
+| Identity, layer rank, hardware target, `KJV`/`WEB` seal & dual-audience purpose.
 
-| Box / Wall Style
-| Rigid `100`-col `+===+` vault & col-`77` pillar
-| Fluid indentation (`4`-space) inside `# ===` blocks
-| Fluid `4`-space blocks + `TAPE` / `ROLL` containers
+| `HEAD`
+| Block 2 (`OPENING`)
+| Register allocation aliases, constants, hardware bounds, and intake posture.
 
-| Passivity vs Action
-| Strictly passive (`wx_safe`, zero control flow)
-| Executable boundaries, directions & T4 transforms
-| Declarative setup (`HEAD`) -> non-exec `BODY` -> `REEL`
+| `BODY`
+| Block 3 (`BODY`)
+| Ternary instructions (`TRYTE5`), named-register transfers, and flow labels.
 
-| Stability Today
-| Sealed & verified by `omnicheck tablet`
-| Working conventions (`tier_1_working`)
-| Working conventions (`tier_1_working`)
+| `AUDIT`
+| Block 4 (`AUDIT`)
+| Self-test assertions, sentinel trap checks (`243..255`), and `[-100..+100]` gate witnesses.
+
+| `REEL`
+| Block 5 (`CLOSING`)
+| End-of-tape rewind anchor, `T4` switch outcome, and `@scripture_web_echo`.
 |===
 
-== Compound Shape Topology & 3-Plane Z-Depth Relief (`Square / Triangle / Circle + Z`)
-
-Drawing directly from `.agents/lineage/dives/dive_02_22depth_shapes_vellum_and_orchestrator_headers.md` (`BASICS/SHAPES` + `Sovereign Vellum`), `.omni` and `.tape` files compose three structural primitives across three visual relief planes so beginners and systems architects hold one shared mental map:
-
-1. **Square (`[ ... ]` | `Z = +1` Pop):** Fixed containers, contracts, bitmasks, and bounding invariants.
-2. **Triangle (`< ... >`, `-->`, `<=>` | `Z = 0` Surface):** Directed control flows, transitive DAG pulls, and truth proofs.
-3. **Circle (`( ... )`, `{ ... }`, `ROLL`, `REEL` | `Z = -1` Sink):** Iterative cycles, self-grounding origin statements, and quiet human `(aside)` rationale.
-
-== Open Formatting Questions Parked for Track 2 / Track 7
-
-As Track 2 rust-based `.omni`/`.tape` lexers and parsers take shape, three open formatting questions remain intentionally parked:
-
-1. **Geometric Framing Option for `.omni`:** How cleanly fixed-width vault sections or aligned gutter comments might complement assembly blocks once instruction opcodes crystallize.
-2. **Multiline Hybrid-Border Alignment:** Standard wrapping rules when asymmetrical borders (`{ ... ]`, `[ ... }`, `< ... )`) span `80..100` columns across long predicates.
-3. **Future `omnicheck omni` / `omnicheck tape` Auditors:** Exact checks (`5-Block` spine, unbalanced 16 borders, unregistered uppercase words, orphan `(aside)` pairs) to add cleanly inside `omnicheck/src/auditors/`.
-
 ////
-================================================================================
-BLOCK 4: AUDIT PROCEDURES BLOCK
-( Verification Against Living Reference Specs & Corpus )
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | .omni & .tape Validation     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index | [A.1] Validator Run | [A.2] T4 Tripwires | [A.3] WHY & Contract         | [Z:0] BENCH  || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & Non-Freezing Checks | Z=0 BENCH ]--------------------------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | [A.1] Run omnicheck on Track 0 bedrock/omni/*.{omni,tape} and asciidoctor --failure-level=WARN on guide.           | || [A.0] STEP_1    ||
+|| | [A.2] T4 Tripwires: zero `#!` shebangs, zero CRLF `0x0D`, active lines <=100 cols, METADATA/HEAD/BODY/AUDIT/REEL.  | || [A.0] STEP_2    ||
+|| | [A.3] Confirm Tier 1 syntax remains unfrozen while structural wrappers & links verify cleanly.                     | || [A.0] STEP_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+||   + - [ A.3: Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
+||   : For Everyday Builders: Checks line lengths and structure without locking you out of experimenting with syntax.   : || [A.3] HUMAN     ||
+||   : For Verifiers & Systems Architects: Audits Track 0 dogfood `.omni`/`.tape` files alongside doc link integrity.   : || [A.3] ENGINE    ||
+||   : @audit_contract archetype=documentation | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
++=========================================================================================================================+===================+
 ////
 
-== Checking Language Formatting Integrity Today
-
-Contributors editing `.omni` and `.tape` files today verify ASCII cleanliness, balanced brackets via VS Code (`omnicode-language v0.4.0`), and manual alignment against `SYNTAX.md` and `KEYWORD.md`, while `.adoc` formatting notes themselves pass `omnicheck doc`:
+== Verification Commands
 
 [source,bash]
 ----
 cd /home/professorseanex/OmniCode/omnicode
-./target/release/omnicheck doc \
-  "docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc"
+asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc
+./target/release/omnicheck doc -v docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc
+./target/release/omnicheck track -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}"
 ----
 
-////
-================================================================================
-BLOCK 5: CLOSING BLOCK
-( Cross-References & Working Notes Seal )
-================================================================================
-////
+== Connected Track 0 `.omni` & `.tape` Dogfood Files
 
-== Primary Sources and Related Docs
-
-* *Overview & Stability Tiers:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc]
-* *Sealed Vault Spec:* link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
-* *Track 0 Bedrock Reference Pairs & Bridge:* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/bedrock.omni[bedrock/bedrock.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/bedrock.tape[bedrock/bedrock.tape] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/scan.omni[bedrock/scan.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/scan.tape[bedrock/scan.tape] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.omni[bedrock/tablet_reader.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.tape[bedrock/tablet_reader.tape] | link:../../architecture/TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc[TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc]
-* *Living Language References:* link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md] | link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md]
-* *Root Manifest Corpus:* link:../../../../manifest.omni[manifest.omni] | link:../../../../manifest.tape[manifest.tape]
-
-*License:* Dual-licensed under *MIT OR Apache-2.0*.
+* *Track 0 Living `.omni` Sources:* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/bedrock.omni[bedrock/omni/bedrock.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/scan.omni[bedrock/omni/scan.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/tablet_reader.omni[bedrock/omni/tablet_reader.omni]
+* *Track 0 Signed Ternary `.tape` Twins:* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/bedrock.tape[bedrock/omni/bedrock.tape] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/scan.tape[bedrock/omni/scan.tape] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/tablet_reader.tape[bedrock/omni/tablet_reader.tape]
+* *Companion Specs & Policies:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md] | link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.toml[language_policies.toml]
 
 ////
-================================================================================
-END OF BLOCK 5: CLOSING SEAL
-Status: OMNI_AND_TAPE_FORMATTING_NOTES_ESTABLISHED (+1:PROCEED)
-================================================================================
++=============================================================================================================================================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
+|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo                 | || [C.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
+|| | - proceed  : +1:PROCEED   ( Living Tier 1 syntax protected; Option A envelope & all Track 0 doc links verified )   | || [C.1] POS_1     ||
+|| | - await    : 0:AWAIT      ( Experimental Tier 2 keywords held in quarantine awaiting 5-Question Change Gate )      | || [C.1] POS_2     ||
+|| | - rollback : -1:ROLLBACK  ( Any `#!` shebang, CR 0x0D byte, >100 code column, or broken `.tape` spine detected )   | || [C.1] POS_3     ||
+|| | - halt     : NULL:HALT    ( Unreadable source or sentinel 0xFF register boundary breach )                          | || [C.1] POS_4     ||
+|| | - batons   : omnicheck::{omni,tape} | Track 0 bedrock/omni/* | language_policies.toml                              | || [C.1] CONSUMERS ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+||   + - [ C.2: Dual-Audience Closing WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
+||   : For Everyday Builders: Keeps .omni & .tape logic clean while holding links and 5-Block structure intact.         : || [C.2] HUMAN     ||
+||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
+||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
+||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true                 : || [C.3] VERDICT   ||
+||   : status=OMNICODE_OMNI_TAPE_143_STANDARD                                                                           : || [C.3] STATUS    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
+||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
+||   : @scripture_web_echo Romans 15:4 [C116.119]                                                                       : || [C.4] ECHO_REF  ||
+||   :   "For whatever things were written before were written for our learning, that through patience..."              : || [C.4] ECHO_TXT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
++=========================================================================================================================+===================+
 ////

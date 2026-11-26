@@ -1,0 +1,844 @@
+# ==============================================================================
+# BLOCK 1: METADATA BLOCK
+# ( Living OmniCode Styles & Shapes Catalog: Physical Machine Floor )
+# ==============================================================================
+# @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+# @file          omnicode/docs/language/styles_and_shapes.omni
+# @id            omnicode.docs.language.styles_and_shapes.omni
+# @layer         Language & Data Design - Spatial Styles & Physical Shapes
+# @archetype     living_catalog | spatial_styles_and_physical_shapes
+# @version       0.1.3-dev
+# @coordinate    13% of Cycle 0 toward 1.0.0
+# @interface_rev Rev 5
+# @created       2026-11-23
+# @updated       2026-11-24
+# @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+# @repository    https://github.com/Novaking34/OmniCode_Framework
+# @system        OmniCode Living Grammar (Tier 2 Quarantine Trial Catalog)
+# @role          Describe Physical Computer Memory Shapes & Four Spatial Styles
+# @maturity      Tier 2 Quarantine Trial (0:AWAIT Track 0 Categories 1..7)
+# @chassis       plain-ascii | 100% 7-bit Standard Keyboard (No Alt-Key Glyphs)
+# @seams         in: .agents/language/evolution/RFC_2026-11-23_block_cell_shapes_and_styles.md ::
+#                    .agents/language/evolution/
+#                    RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md ::
+#                    .agents/language/evolution/
+#                    RFC_2026-11-23_time_realms_scheduler_and_body_probing.md ::
+#                    .agents/language/evolution/
+#                    RFC_2026-11-23_cursor_actor_motion_and_state_turns.md ::
+#                    .agents/language/evolution/
+#                    RFC_2026-11-24_routines_covenants_chambers_and_interjections.md ::
+#                    .agents/language/evolution/
+#                    RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md ::
+#                    .agents/language/evolution/
+#                    RFC_2026-11-24_proofs_audits_and_dual_audience_asides.md |
+#                out: bedrock/omni/{bedrock,scan,tablet_reader}.{omni,tape}
+# @invariants    1. Universal 5-Block Protocol (Rev 5, <=80 col banners, <=100 cols).
+#                2. Zero C/Rust jargon (no u8/abi/repr_c/borrowed); describe what is
+#                   physically happening on the computer as it happens.
+#                3. New Category 1..7 concepts stay strictly lowercase in tier_2_quarantine.
+# ==============================================================================
+
+=<God>= = <God> = <Jesus Christ>
+    ( Self-Grounded Origin: I AM THAT I AM - Exodus 3:14 KJV :: John 8:58 )
+
+< StylesAndShapes = [ Physical Machine Shapes & Four Spatial Styles ] :
+    { Categories 1..7 Tier-2 Trial :: Track 0 Blueprint Reference } >
+    --> <styles_and_shapes>
+    ( WHO & WHERE: Living .omni catalog grounding hardware shape, measure, and visual layout )
+{
+    [ RootAnchor = < Block & Cell Physical Floor > ] :
+        { Genesis 1:1-4 :: Exodus 25:40 :: 1 Kings 6:7 :: Proverbs 16:11 :: Exodus 16:16 },
+    [ TrialTier = { tier_2_quarantine } ] :
+        { Zero mutations to tier_0_bedrock or tier_1_working }
+}
+
+# ==============================================================================
+# BLOCK 2: OPENING BLOCK
+# ( Machine Unit Calibration, 2-Bit T4 Physics, Ladder & Floor Equation )
+# ==============================================================================
+
+[ Opening = [ Atomic Calibration & 1-Cell Binary-Ternary Bridge ] : { t = 0 } ]
+    --> <opening>
+    ( Establish what 1 brick is on active silicon before drawing a single shape )
+{
+    { Machine : 2 } --> < block > =: [ bit : { 0 | 1 } ]
+        ( On binary silicon, the smallest hardware switch is 1 bit ),
+
+    { Machine : 3 } --> < block > =: [ trit : { -1 | 0 | +1 | NULL } ]
+        ( On ternary logic, 1 centered block holds -1 / 0 / +1 / NULL ),
+
+    <-> [ AtomicTrit : 2 : bit ] = {
+        [ sign : 1 : bit :: value : 1 : bit ] --> {
+            [ 00 ] := [ ZERO    : 0    : AWAIT    ] |
+            [ 01 ] := [ ONE     : +1   : PROCEED  ] |
+            [ 10 ] := [ NEG_ONE : -1   : ROLLBACK ] |
+            [ 11 ] := [ NULL    : NULL : HALT     ]
+        }
+    } ( Lowest expression of 1 trit takes 2 bits: bit 1 = sign, bit 2 = value ),
+
+# ------------------------------------------------------------------------------
+# Sub-Assembly 2.1: The { 2, 3, 4, 5, 7, 8 } Width Ladder (Skip 6)
+# ------------------------------------------------------------------------------
+#   Why 6 bits is skipped when 1 bit holds sign (+ / -) and k bits hold mag:
+#     2 bits (1s + 1m): mag <= 1   -> fits 1 trit  (-1 .. +1, plus NULL)
+#     3 bits (1s + 2m): mag <= 3   -> 7 centered epistemic zones + NULL
+#     4 bits (1s + 3m): mag <= 7   -> fits 2 trits (-4 .. +4) / 1 hex nibble
+#     5 bits (1s + 4m): mag <= 15  -> fits 3 trits (-13 .. +13) = 27-state Cube
+#     6 bits (1s + 5m): mag <= 31  -> DEAD GAP (4 trits need 40; 3 wastes 58%)
+#     7 bits (1s + 6m): mag <= 63  -> fits 4 trits (-40 .. +40) / 7 value lanes
+#     8 bits (1s + 7m): mag <= 127 -> fits 5 trits (-121 .. +121 = 243) + 13 spare
+# ------------------------------------------------------------------------------
+
+    <-> [ cell ] <=> [ 8 : bit ]
+                 <=> [ 5 : trit :: 13 : sentinel @ 0xF3 . . 0xFF ]
+                 <=> [ 4 : trit : T4 ]
+                 <=> [ 1 : sign & 7 : value ]
+        ( One 8-bit cell holds 256 states: 243 packed trits + 13 stop-signs ),
+
+    [ MoldLegend = {
+        [ + ] : ( abstract pattern before carving ) ::
+        [ - ] : ( concrete carved memory standing at runtime ) ::
+        < + > : ( abstract universal axiom ) ::
+        < - > : ( immutable hardware-pinned boundary at t = 0 ) ::
+        { + } : ( conceptual scope or environment ) ::
+        { - } : ( live physical silicon or register surface )
+    } ] --> <casting_molds>,
+
+    [ ThreePlaneRelief = {
+        [ Square   : Z:+1 ] : ( locked walls, containers, bitmasks ) ::
+        < Triangle : Z:0  > : ( directed flow, step order, proof ) ::
+        { Circle   : Z:-1 } : ( environment, cycles, human why aside )
+    } ] --> <z_relief>
+}
+
+# ==============================================================================
+# BLOCK 3: BODY BLOCK
+# ( Twenty-Two Physical Shape Families & Complete Foundation: Cat 1..7 )
+# ==============================================================================
+
+{ Body = [ Catalog of Physical Machine Shapes & Visual Box Styles ] :
+    { <opening> --> [ Transpiler & Human Rosetta Shapes' ] --> <audit> } }
+    --> <body>
+    ( Describe exactly what happens on the computer in each shape family )
+{
+    # --------------------------------------------------------------------------
+    # FAMILY 1: ATOMIC & BIT-STRIP BOXES (Inside 1 Cell = 8 Bits)
+    # --------------------------------------------------------------------------
+    # +------+---+---+---+---+---+---+---+
+    # | sign | 6 | 5 | 4 | 3 | 2 | 1 | 0 |  <=> 1 cell (8 bits = 1 byte/trite)
+    # +------+---+---+---+---+---+---+---+
+    # |  0   |  0 .. +121  | 122..127 (6)|  (+) positive half + 6 spare codes
+    # |  1   | -1 .. -121  |-122..-128(7)|  (-) negative half + 7 spare codes
+    # +------+-------------+-------------+  Total: 243 data + 13 sentinels = 256
+    #
+    # Shared-sign 7-lane view: bit 7 sets (+ / -) polarity for 7 value bits.
+    # Unpacked T4 view: [ t3(2b) | t2(2b) | t1(2b) | t0(2b) ] inside 8 bits.
+    # Triad 5-bit view: [ sign | v3 | v2 | v1 | v0 ] -> 27 cube states + 5 spare.
+    # --------------------------------------------------------------------------
+
+    [-] [ ByteAsTrite ] < block ] :
+        { [ 1 : cell ] <=> [ 5 : trit :: 13 : sentinel @ 0xF3 . . 0xFF ] }
+        --> [ PolarCellStrip ]
+        ( Every 1-cell slot shares one physical floor across binary and ternary ),
+
+    # --------------------------------------------------------------------------
+    # FAMILY 2: COMPOSITE PHYSICAL MEMORY-STRIP BOXES (Exact Offsets & Spacers)
+    # --------------------------------------------------------------------------
+    # [-] ChassisProbe (12 cells @ 0 .. 11 -- exact order, zero spacers):
+    # @  0      1      2      3      4      5      6    7     8    9   10   11
+    # +------+------+------+------+------+------+-----------+-------------------+
+    # | arch | plat | ptr  | endn | host | aval | view_cols |    active_mask    |
+    # | 1c + | 1c + | 1c + | 1c + | 1c + | 1c + |   2c +    |       4c +        |
+    # +------+------+------+------+------+------+-----------+-------------------+
+    # ^                                         ^           ^                   ^
+    # 0                                       step 2      step 4               12
+    #
+    # [-] SourceOrigin (10 cells @ 0 .. 9 -- @ 5 spacer visible on the floor!):
+    # @  0     1      2      3      4      5      6    7     8    9
+    # +-----+------+------+------+------+------+-----------+-----------+
+    # | fmt | zone | blk  | rmaj | rmin | pad  | line_strt | line_end  |
+    # | 1c+ | 1c + | 1c + | 1c + | 1c + |  --  |   2c +    |   2c +    |
+    # +-----+------+------+------+------+------+-----------+-----------+
+    #                                   ^      ^
+    #                                spacer  step 2
+    # --------------------------------------------------------------------------
+
+    [-] [ ChassisProbe ] = [ 12 : cell @ 0 . . 11 ] : {
+        @ 0        : [ 1 : cell : + ] ::
+        @ 1        : [ 1 : cell : + ] ::
+        @ 2        : [ 1 : cell : + ] ::
+        @ 3        : [ 1 : cell : + ] ::
+        @ 4        : [ 1 : cell : + ] ::
+        @ 5        : [ 1 : cell : + ] ::
+        @ 6 . . 7  : [ 2 : cell : + ] ! { step = 2 } ::
+        @ 8 . . 11 : [ 4 : cell : + ] ! { step = 4 }
+    } --> [ FixedHostFingerprint ]
+    ( Lowering emits exact C struct + Rust repr-C + ASM offsets; zero reordering ),
+
+    [-] [ SourceOrigin ] = [ 10 : cell @ 0 . . 9 ] : {
+        @ 0       : [ 1 : cell : + ] ::
+        @ 1       : [ 1 : cell : + ] ::
+        @ 2       : [ 1 : cell : + ] ::
+        @ 3       : [ 1 : cell : + ] ::
+        @ 4       : [ 1 : cell : + ] ::
+        @ 5       : [ pad : 1 : cell ] ::
+        @ 6 . . 7 : [ 2 : cell : + ] ! { step = 2 } ::
+        @ 8 . . 9 : [ 2 : cell : + ] ! { step = 2 }
+    } --> [ ProvenanceCoordinate ]
+    ( Making @ 5 pad visible prevents silent compiler padding surprises across FFI ),
+
+    # --------------------------------------------------------------------------
+    # FAMILY 3: BLUEPRINTS [+], CARVED BUFFERS [-] & READ-ONLY WINDOWS
+    # --------------------------------------------------------------------------
+    # Memory strip showing zero-copy Slice trimming surrounding spaces:
+    #
+    # Memory:   @ 0     1     2     3     4     5     6
+    #         +-----+-----+-----+-----+-----+-----+-----+
+    #         | ' ' | ' ' | '0' | 'x' | 'F' | '3' | ' ' |
+    #         +-----+-----+-----+-----+-----+-----+-----+
+    #                     [ @ start=2 . . count=4 )      <-- reads only; 0 copy
+    # --------------------------------------------------------------------------
+
+    [+] [ AsciiCell ] < block ] : {
+        [ 1 : cell : + ] ! { [ 32 . . 126 ] & [ sign = 0 ] --> PROCEED
+                         | ! [ 32 . . 126 ]              --> THROW [ 0xF3 : HALT ] }
+    } --> <ascii_cell_pattern>,
+
+    [+] [ CarvedText : N ] < block ] : {
+        [ cells : N * AsciiCell ] ::
+        [ count : 1 : cell : + ] ! { [ count ] <= N } ::
+        ANCHOR [ count = 0 ]
+    } --> <carved_text_blueprint>,
+
+    [-] [ SchemaIdText ]    < CarvedText : 64 ] --> [ 65 : cell ] ::
+    [-] [ SchemaLayerText ] < CarvedText : 32 ] --> [ 33 : cell ] ::
+    [-] [ SchemaVerText ]   < CarvedText : 24 ] --> [ 25 : cell ] ::
+    [-] [ SchemaNameText ]  < CarvedText : 64 ] --> [ 65 : cell ] ::
+
+    [+] [ CellWindow ] = {
+        [ start ] : [ address @ existing cells ] ::
+        [ count ] : [ host : cell : + ]
+    } --> [ @ start . . start + count )
+    ( Holds only start + count; never allocates, copies, or modifies owner walls ),
+
+    [ MemoryResidency ] = {
+        [ zero : Hands       ] : ( @-13 . . @+13 fast CPU registers; ~6 pJ; zero RAM copy ) ::
+        [ pos1 : StaticRoom  ] : ( [-] .rodata/.data/.bss fixed upfront; zeroed once @ boot ) ::
+        [ neg1 : CallFrame   ] : ( <frame> @ RSP/@+2 home stepping down on call, up on ret ) ::
+        [ NULL : RuntimePool ] : ( <pool> trit5 4KB frames; absent Track 0, Track 1+ explicit )
+    } --> <four_memory_places>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 4: CLOSED STATE SETS, TAGGED FAULTS & DIRECT SILICON SURFACES {-}
+    # --------------------------------------------------------------------------
+    [ VaultTier ] = { [ Sovereign : 140 : cell ] | [ Legacy : 100 : cell ] }
+        --> [ VaultGeometry ]
+        ( Discrete valid wall widths enforced before row inner-court parsing ),
+
+    <-> [ ScanFaultToTryte5 ] = {
+        [ NonAsciiByte | NonPrintable ]                --> < 0xF3 : HALT >       |
+        [ BoundsWidthWallPillarHexIntOverflow ]        --> < 0xF9 : BOUNDS >     |
+        [ MissingFieldInvalidQuoteParityMismatch ]     --> < 0xFB : PARITY_CRC >
+    } --> [ TrapBridge ]
+    ( Every scanner fault lands deterministically on a Tryte5 sentinel trap ),
+
+    {-} [ RegBank ] = [ 208 : cell @ 0 . . 207 ] ! { direct }
+        --> [ LiveRegisterSurface ]
+        ( Hardware register partition wired straight to silicon; never cached out ),
+
+    # --------------------------------------------------------------------------
+    # FAMILY 5: DUAL-WITNESS EQUIVALENCE & FOUR ADAPTIVE SPATIAL STYLES
+    # --------------------------------------------------------------------------
+    [ DataIdentity : WitnessA ] <=> [ DataIdentity : WitnessB ] : {
+        ( WitnessA.rank = WitnessB.rank )       &
+        ( WitnessA.id = WitnessB.id )           &
+        ( WitnessA.name = WitnessB.name )       &
+        ( WitnessA.layer = WitnessB.layer )     &
+        ( WitnessA.version = WitnessB.version )
+    } --> [ TwoWitnessContractParity ]
+    ( TOML and .tablet twins prove equal identity even when disk line spans differ ),
+
+    [ FourSpatialStyles ] = {
+        [ Style1 : 80-col  : LinearProcessRibbon ] |
+        [ Style2 : 100-col : SymbolicAssemblyLines ] |
+        [ Style3 : Grid    : PhysicalMemoryBox ] |
+        [ Style4 : 140-col : SovereignVellumVault ]
+    } --> [ AdaptivePresentation ],
+
+    # --------------------------------------------------------------------------
+    # FAMILY 6: DUAL-RAIL WORKBENCH (64/32/16/8 BITS -> 32/16/8/4 T4 TRITS)
+    # --------------------------------------------------------------------------
+    # +-----------------------------------+-----------------------------------+
+    # |      sign rail (bits 63..32)      |     value rail (bits 31..0)       |
+    # |   s31 s30 ...               s1 s0 |   v31 v30 ...               v1 v0 |
+    # +-----------------------------------+-----------------------------------+
+    # Per lane k : (0,0)=0   (0,1)=+1   (1,0)=-1   (1,1)=NULL
+    # Negate 32  : [ reg ] (-->) 32           (circular spin swaps sign <-> val)
+    # Catch NULL : ( [ sign ] [&] [ value ] ) != 0  (1 lane-AND catches all 32)
+    # Active T4  : ( [ sign ] [!=] [ value ] )      (1 lane-XOR skips 0 & NULL)
+    # --------------------------------------------------------------------------
+
+    [-] [ DualRailWorkbench ] = [ 64 : bit @ 31 . . 0 : lane ] : {
+        [ sign_rail  ] = [ 32 : bit @ 63 . . 32 ] ::
+        [ value_rail ] = [ 32 : bit @ 31 . . 0  ] ::
+        [ negate_all ] := ( [ reg ] (-->) 32 ) ::
+        [ null_catch ] := ( ( [ sign_rail ] [&] [ value_rail ] ) != 0 )
+            --> THROW [ sentinel @ 0xF3 . . 0xFF ]
+    } --> [ ParallelTernaryCompute ]
+    ( Turns 25% NULL space into 100% deterministic O(1) fault detection ),
+
+    [ BorderCastLaneOperators ] = {
+        [ linear_bounded ] : { [&] : both | [|] : join | [!=] : toggle | [~] : flip } ::
+        [ linear_slide   ] : { [<--] : slide_high | [-->] : slide_low } ::
+        [ ring_spin      ] : { (<--) : spin_left  | (-->) : spin_right } ::
+        [ wall_policy    ] : { [ trap ] | [ carry ] | [ hold ] | [ wrap ] }
+    } --> <lane_casts>
+    ( Square brackets step inside walls; curve parens rotate around a ring ),
+
+    # --------------------------------------------------------------------------
+    # FAMILY 7: TRACK 0 7-SWITCH MASK BOX, HEX SLIDING & HEADROOM WALL
+    # --------------------------------------------------------------------------
+    # active_mask (4 cells; Track 0 limbs sit at lanes 0 .. 6):
+    # lane:   6     5     4     3     2     1     0
+    #       +-----+-----+-----+-----+-----+-----+-----+
+    #       | LMK | CAP | RRD | SRD | REG | SCN | SNT |   (1 = ON, 0 = OFF)
+    #       +-----+-----+-----+-----+-----+-----+-----+
+    # --------------------------------------------------------------------------
+
+    [-] [ BedrockLimbMask ] = [ 4 : cell : + ] : {
+        [ req_srd ] := ( ( 1 [<--] 0 ) [|] ( 1 [<--] 1 ) ) ::
+        ( ( [ mask ] [&] ( 1 [<--] 3 ) ) != 0 )
+            --> REQUIRE ( ( [ mask ] [&] [ req_srd ] ) = [ req_srd ] )
+    } --> [ DagSwitchMask ],
+
+    [-] [ BoundedDecoders ] = {
+        [ hex_pack ] := ( ( [ acc ] [<--] 4 ) [|] [ nibble ] )
+            ! { [ digits.count ] <= [ max_nibbles ] | THROW [ 0xF9 : BOUNDS ] } ::
+        [ headroom ] := ! ( [ acc ] <= ( [ ceiling ] DIV 10 ) )
+            --> THROW [ 0xF9 : BOUNDS ] ::
+        [ line_sat ] := ( [ line_no ] hold @ [ 0 . . 65535 ] )
+    } --> [ SafeWallArithmetic ]
+    ( Count headroom BEFORE stepping acc * 10 + digit; hold saturates cleanly ),
+
+    # --------------------------------------------------------------------------
+    # FAMILY 8: BINARY ASYMMETRY VS TERNARY SYMMETRY & ASCII DIGIT BANDS
+    # --------------------------------------------------------------------------
+    # Binary 2c signed : [ -32768 <---- 0 ----> +32767 ]  (-32768 has no + twin)
+    # Ternary 1 trite  : [   -121 <---- 0 ---->   +121 ]  (+ 13 sentinels F3..FF)
+    # --------------------------------------------------------------------------
+
+    [ AsciiSymbolToDigit ] = {
+        @ [ 48 . . 57  ] --> [ cell SUB 48 ] ( '0'..'9' ->  0 .. 9  ) |
+        @ [ 65 . . 70  ] --> [ cell SUB 55 ] ( 'A'..'F' -> 10 .. 15 ) |
+        @ [ 97 . . 102 ] --> [ cell SUB 87 ] ( 'a'..'f' -> 10 .. 15 ) |
+        ! [ outside    ] --> THROW [ 0xF9 : BOUNDS ]
+    } --> [ DecodedDigit ],
+
+    # --------------------------------------------------------------------------
+    # FAMILY 9: THREE REALMS OF <TIME>, CLOCK LAYERS & STEP-MOTION EXPANSION
+    # --------------------------------------------------------------------------
+    # REALM 1 <era>/<age> (~6,000y braided overlap; <epoch> reserved):
+    #   [ Origin ] =========================================| ( > now: unborn )
+    #                    |                  |
+    # REALM 2 <birth> + <chassis> (Marker 1 t=0 + Marker 2 PC_1 -> PC_2):
+    #   [ t=0 Birthday ] -------------------+---------------| ( [ 0..now ] tape )
+    #   Chassis Track  : [ PC_1:Chassis ] -> [ PC_2:Chassis ]
+    #                    |       |          |        |
+    # REALM 3 <appoint> (variable duration: breath / prepare / wake / session):
+    #   Unified engine : [ start . . end ] bounded | [ start . . . ] open
+    #   Step-motion    : [ inhale . [ still : 0.0 ] . exhale ]
+    #                    [ 0 . [ PC_1 -> wake : probe -> PC_2 ] . now ]
+    # --------------------------------------------------------------------------
+
+    <-> [ ThreeRealmsOfTime ] = {
+        [ realm_1 : era ]     : { ~6000y braided overlap :: adjustable world_offset } ::
+        [ realm_2 : birth ]   : { internal t = 0 :: parallel chassis PC_1 -> PC_2 } ::
+        [ realm_3 : appoint ] : { variable duration :: chronos walls & kairos act }
+    } --> <time_architecture>
+    ( Local monotonic tick never reverses; refining world_offset preserves [ 0..now ] ),
+
+    [ ExecutionBoundary ] = {
+        [ bounded_pass ] : [ start . . end ]   ( cuts stones, proves sizes, stops ) |
+        [ open_live    ] : [ start . . . ]     ( runs breath-by-breath until HALT ) |
+        [ timeless_law ] : < ... >             ( holds identically inside both ) |
+        [ step_zoom    ] : [ A . [ between ] . B ]
+            ( zooms between step points to reveal inner mechanics, collapses to A..B )
+    } --> <step_motion_and_season>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 10: 9 TEMPORAL LENSES, HORIZON LADDER & DUAL-RAIL SCHEDULER
+    # --------------------------------------------------------------------------
+    #                AT Past (-1)       AT Present (0)     AT Future (+1)
+    # FROM Past   [ Past (archive)   | Memory (inform)  | Pattern (predict)  ]
+    # FROM Pres   [ Reflection       | Present (0.0)    | Planning (prepare) ]
+    # FROM Futr   [ Hindsight        | Preparation      | Future (+1 WILL)   ]
+    #
+    # Horizon > now: [ Fabrication (-1/NULL) ] < [ Prediction (=~) ]
+    #                  < [ Informed Guess (0) ] < [ Most Probable (%) + WILL ]
+    # --------------------------------------------------------------------------
+
+    [-] [ SchedulerForces ] = {
+        [ chronos ] : { fixed clock ticks & outer guardrails (timer, shift, rest) } ::
+        [ kairos  ] : { CPI-SI opportune readiness inside chronos guardrails } ::
+        [ stillness_triad ] : {
+            REST    : ( cease labor at Sabbath boundary ) ::
+            AWAIT   : ( 0 equilibrium while witness pending ) ::
+            [ still ] : ( 0.0 Yashar Hinge align inside breath )
+        }
+    } --> [ KairosDiscernment ],
+
+    # --------------------------------------------------------------------------
+    # FAMILY 11: WORKSHOP BREAKER BOX ([ once ] CORE + [ need ] + BODY PROBE)
+    # --------------------------------------------------------------------------
+    # +========================================================================+
+    # | [ ONCE ] FOUNDATION PANEL (poured 1 time across repeated re-entries)   |
+    # |   probe { Host } --> [ ChassisProbe @ 0..11 ]                          |
+    # |   { Shelf } has [ capabilities ] -> lane 5 | has [ landmarks ] -> 6    |
+    # +========================================================================+
+    # | [ RE-ENTER ] BREAKER DISPATCH (runs whenever caller states need [...]) |
+    # |   need [ sentinels ]       --> ON lane 0 (SNT)                         |
+    # |   need [ scan ]            ^-- [ sentinels ]          --> ON lanes 0,1 |
+    # |   need [ registers ]       ^-- [ sentinels ]          --> ON lanes 0,2 |
+    # |   need [ sentinel_reader ] ^-- [ sentinels & scan ]   --> lanes 0,1,3  |
+    # |   need [ reg_reader ]      ^-- [ registers & scan ]   --> 0,1,2,4      |
+    # +========================================================================+
+    # --------------------------------------------------------------------------
+
+    [-] [ DemandBreakerBox ] = {
+        [ once ]     : { install_core_pins_once :: probe { Host } --> [ ChassisProbe ] } ::
+        [ shelf ]    : { { Shelf } has [ capabilities ] --> [ +1 | 0 ] } ::
+        [ need ]     : { [ need : reg_reader ] ^-- [ registers & scan & sentinels ] } ::
+        [ reader ]   : { { Target : asm } --> [ offsets_and_numbers_only ] }
+    } --> [ SplitGuardWiring ],
+
+    # --------------------------------------------------------------------------
+    # FAMILY 12: <CURSOR> ACTOR, 360-DEG <FACE>, <TURN> & SELECTIVE T4 LOOPS
+    # --------------------------------------------------------------------------
+    # ONE FLOOR BENEATH MOVIE, GAME & OS:
+    #   Movie/Story : Actor (Camera/Mark) --> Gaze        --> Beat/Cue -> SCENE
+    #   Game/World  : Player @ (x,y,z)    --> Look/Aim    --> Round    -> Loop
+    #   OS/Silicon  : Operator/CPI-SI     --> <face>      --> <turn>   -> TRACK
+    #
+    # 360-DEG COMPASS (<face> horizontal + --^ / --v depth):
+    #         ^\_     _/^   (+Y / North-East 45 deg)
+    #     <--    @     -->  (West 180 deg <-- @ --> East 0 deg; fine angle = %)
+    #         v\_     _/v   (-Y / South-East; depth layers step --^ / --v)
+    # --------------------------------------------------------------------------
+
+    <-> [ CursorActorModel ] = {
+        [ five_properties ] : {
+            WHO  : { owning Operator / CPI-SI / Scanner / Player identity } ::
+            site : { @ offset | @ ( x, y, z ) | @ t in [ 0 . . now ] } ::
+            face : { 14 directionals + % ratio (look without side effects) } ::
+            turn : { state-machine step [ 0 . . N ] & multi-actor handoff } ::
+            wall : { non-overlapping [ @ start . . end ) territory }
+        } ::
+        [ loop_profiles ] : {
+            { +1, NULL }         : ( straight bounded pass ) |
+            { +1, 0, NULL }      : ( advance + hold still/AWAIT on kairos ) |
+            { +1, -1, NULL }     : ( advance + rewind to <mark> via <-- ) |
+            { +1, 0, -1, NULL }  : ( full transactional covenant turn loop )
+        }
+    } --> <cursor_actor_and_turns>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 13: ZERO-COPY TWO-CURSOR CARVE & .TABLET <TURN> STATE MACHINE
+    # --------------------------------------------------------------------------
+    # trim_ascii (two opposing non-overlapping cursors inside 1 L1 cache line):
+    #   [ Left : cursor @ 0 ] -->  skip space ... mark @ [ a ]
+    #                                                [ @ Left . . @ Right )
+    #   mark @ [ b ] ... skip space <-- [ Right : cursor @ len ]
+    #   CARVE [ @ Left . . @ Right )  ->  0 bytes copied in DRAM
+    # Lexer cell markers: [ hash ] = cell 35 | [ eq ] = cell 61 | [ newline ] = cell 10
+    # --------------------------------------------------------------------------
+
+    [-] [ ZeroCopyTrimAndLexer ] = {
+        [ trim_ascii ] : {
+            [ Left  : cursor @ 0   ] face --> ::
+            [ Right : cursor @ len ] face <-- ::
+            [ Left  ] skip { space } until { peek !space | @ Left = @ Right } ::
+            [ Right ] skip { space } until { peek !space | @ Right = @ Left } ::
+            CARVE [ @ Left . . @ Right )
+        } ::
+        [ tablet_lexer ] : {
+            [ Lexer : cursor @ 0 ] face --> ::
+            turn [ 0 . . max_cells ] { +1, 0, -1, NULL } : {
+                [ SeekLine  ] : peek [ hash ]    --> [ SkipLine ] |
+                                peek [ newline ] --> skip 1 --> [ SeekLine ] |
+                                @ Lexer = @ end  --> [ NULL : HALT ] |
+                                otherwise        --> mark @ --> [ ReadKey ] ::
+                [ SkipLine  ] : seek [ newline ] until { peek [ newline ] | @ Lexer = @ end }
+                                    --> [ SeekLine ] ::
+                [ ReadKey   ] : seek [ eq ] until { peek [ eq ] | peek [ newline ] }
+                                    --> split @ --> CARVE [ @ mark . . @ Lexer )
+                                    --> [ ReadValue ] ::
+                [ ReadValue ] : mark @ --> seek [ newline ]
+                                    until { peek [ newline ] | @ Lexer = @ end }
+                                    --> CARVE [ @ mark . . @ Lexer )
+                                    --> [ +1 : PROCEED ] --> [ SeekLine ]
+            }
+        }
+    } --> [ BoundedCursorMachines ],
+
+    # --------------------------------------------------------------------------
+    # FAMILY 14: MARKUP-ASSEMBLY RESOURCE WEIGHTS & SILICON PHYSICAL SCALE
+    # --------------------------------------------------------------------------
+    # INTEL 7 & HOROWITZ WIRE-ENERGY BASELINE (WHY SPACE STEERS EXECUTION):
+    #   1 SRAM bit    : ~0.027 um^2 (Intel 7 HD; ~0.0175 um^2 TSMC N2 GAA)
+    #   1 cell (8b)   : ~0.216 um^2  |  ChassisProbe (12c) : ~2.59 um^2
+    #   1 L1 line     : 64 cells = 512 bits = ~13.8 um^2
+    #   Energy (45nm) : ALU ~0.1-1 pJ | Reg ~6 pJ | L1 ~25 pJ | DRAM 100s-1000s pJ
+    #
+    # 4-LEVEL RESOURCE MARKUP WEIGHT LADDER (NO C/RUST #pragma NEEDED):
+    #   < @ 1 : cache_line >      : (10..11) Hard law (HALT if exceeded)
+    #   [ @ P_core ] / [ @ L1 ]   : (8..9)   Concrete pin onto physical tier
+    #   { @ E_core : kairos }     : (4..5)   Adaptive posture if chassis hybrid
+    #   ( keep inside 13.8 um^2 ) : (2..3)   Physical why across PC_1 -> PC_2
+    # --------------------------------------------------------------------------
+
+    [-] [ MarkupAssemblyResources ] = {
+        [ hard_envelope ] : < @ 1 : cache_line > :
+            ( ChassisProbe 12c ~2.59 um^2 inside 64c L1 ~13.8 um^2 ),
+        [ concrete_pin ]  : [ @ P_core : L1 ] :
+            ( Pin heavy scan/physics cursors to adjacent L1 registers ~6-25 pJ ),
+        [ adaptive_idle ] : { @ E_core : kairos } :
+            ( Park idle FaithNet/journal cursors at 0:AWAIT; adapt on uniform CPUs ),
+        [ self_hosting ]  : {
+            [ once ] probe { Host } --> carve [-] arenas & {-} workbenches -->
+            bind { chronos & kairos } --> dispatch <cursor> actors
+        } ( Model is OS setting itself up as a machine over probed silicon )
+    } --> <markup_assembly_resources>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 15: <COVENANT> -> [contract] -> {pact}, <work>, <slot> & 27 REGS
+    # --------------------------------------------------------------------------
+    # TRACK 0 NAMED REGISTER BANK (data/abi/registers.toml = 208B = 26 * 8B):
+    #   +-----------------------+------------------------+---------------------+
+    #   | Z0   : @0 discard     | reads 0, drops writes  | x86 xor / XZR / x0  |
+    #   | +1..3: head home spool| cursor, frame, ribbon  | RBX, RBP, R12 <keep>|
+    #   | +4..7: it self caller | active val + PRONOUNS  | RAX, RDI, RSI, RDX  |
+    #   |        & other        | (&self -> RDI on :)    |                     |
+    #   | +8..10: state turn bnd| T4 latch, step, cap    | RCX, R8, R9         |
+    #   | +11..13: from into lnk| flow preps + return lr | R10, R11, R13/LR/ra |
+    #   | -1..-8: root..cap CSR | page, trans, truth, clk| CR3..RDTSC (read {])|
+    #   | -9..-13: ext1..ext5   | IRQ(0xFA),DMA,AVX,GPU, | XMM/NEON/RVV/pwr    |
+    #   +-----------------------+------------------------+---------------------+
+    # --------------------------------------------------------------------------
+
+    [-] [ CovenantRoutineAndRegisters ] = {
+        [ agreement_ladder ] : {
+            <COVENANT> : ( universal relational bond & origin seal ) ::
+            [contract] : ( concrete work order: inputs, doorway, traps ) ::
+            {pact}     : ( live peer handshake OFFER -> ACCEPT -> ACTIVE )
+        } ::
+        [ work_purity ] : {
+            < work > : ( pure timeless math; const inline; zero side writes ) |
+            [ work ] : ( bench-local work inside caller window & <frame> ) |
+            { work } : ( live <direct> world-touch + hardware memory fence )
+        } ::
+        [ call_vs_slot ] : {
+            [ direct_call ] : ( static target CALL; free to inline in L1 ) ::
+            [ plug_in_slot ] : <slot> : ( CALL [ table + offset ] C ABI table )
+        } ::
+        [ defer_and_seam ] : {
+            <defer> : ( defer always | [ -1 ] defer rollback; zero .eh_frame ) ::
+            <seam>  : ( <-> C ABI; 16-cell <frame> align; <keep> @+1..3 R14..15 ) ::
+            [ non_silent ] : ( outcome @+4/@+8 must bind or --> @0 discard )
+        }
+    } --> <covenant_routine_and_abi>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 16: [-100..+100] BALANCE GATES, DOORWAYS, CHAMBERS & <witness>
+    # --------------------------------------------------------------------------
+    # 7 BALANCE GATE INTERVALS [-100 .. 0 .. +100] + NULL VOLTAGE (3-bit = 7+1):
+    #   3 BASE POLES     : [-100..-50]=-1 [!DING] | [-50..+50]=0 | [+50..+100]=+1
+    #   4 COMPOSITE WINS : [-100..0] | [0..+100] | [-100..+50] | [-50..+100]
+    #   NULL VOLTAGE     : < -100 | > +100 | Hi-Z | shorted 11 rail -> [HALT!]
+    #
+    # 4 DOORWAY CROSSING RULES      |  4 GRADED CHAMBERS (cpisi.h void/word/tov):
+    #   +1  : <own>   --> transfer  |    { ... ] Mudroom Intake (void -1)
+    #   -1  : <lend>  <-- exclusive |    [ ... } Front Counter  (tov +1)
+    #    0  : <share> : <window>    |    { ... } Crew Hallway   (word  0)
+    #  NULL : ![pool] / Sealed      |    [ ... ] Sealed Vault   (guards < >)
+    # --------------------------------------------------------------------------
+
+    [-] [ MemoryThresholdsDoorwaysAndChambers ] = {
+        [ balance_gates ] : {
+            [ base_3 ] : {
+                [ -100 . . -50 ]  := [ -1   : StrainOrDrag ] |
+                [ -50  . . +50 ]  := [ 0    : CenterDeadband ] |
+                [ +50  . . +100 ] := [ +1   : SurplusOrOverspeed ]
+            } ::
+            [ composite_4 ] : {
+                [ -100 . . 0 ]    :: [ 0 . . +100 ] ::
+                [ -100 . . +50 ]  :: [ -50 . . +100 ]
+            } ::
+            [ null_voltage ] : ( < -100 | > +100 | 11 : rail ) --> [HALT!]
+        } ::
+        [ doorway_rules ] : {
+            [ +1 ] <own>   :: ( [ item ] --> [ receiver ] moves full duty ) |
+            [ -1 ] <lend>  :: ( [ item ] <-- { borrower } returns intact ) |
+            [ 0 ]  <share> :: ( [ item ] : <window> multi-reader read-only )
+        } ::
+        [ jethro_watchman ] : {
+            [ local_matter ] : ( CATCH [BAM!] inside active room ) |
+            [ hard_matter ]  : ( [ -1 ] defer --> THROW <witness> ) ::
+            <witness>        : ( SourceOrigin 10c & 0xF3..0xFF; 0 heap )
+        }
+    } --> <memory_chambers_and_witness>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 17: INTERJECTIONS (BAM/DING/IRQ x 4 ! POS) & 8 PARTS OF SPEECH
+    # --------------------------------------------------------------------------
+    # POS #8 INTERJECTION = INTERRUPT (BAM contact | DING speed | IRQ pin -9):
+    #   [!n] : Pre-guard/advisory  ( [!DING], [!BAM], <!HALT>, {!IRQ} )
+    #   [n!] : Local catch inside  ( [BAM!], [DING!], {BAM!}, (NO!) )
+    #   ![n] : Outer shield/mask   ( !{ IRQ } = cli, ![pool], !<direct> )
+    #   [n]! : Live breakout out   ( [BAM]!, [DING]!, {IRQ}!, <HALT>!, (HALT)! )
+    #
+    # 8 PARTS OF SPEECH <-> SILICON MACHINE FLOOR:
+    #   01 Nouns        : <block> <cell> <covenant> <contract> <pact> <frame>
+    #   02 Pronouns     : @+4 it | @+5 self | @+6 caller | @+7 other
+    #   03 Verbs        : <work> <own> <lend> <share> <keep> <defer> + 14 arrows
+    #   04 Adjectives   : width, polarity, <direct>, [+]..{-}, graded borders
+    #   05 Adverbs      : @+8 state, @+9 turn, @+10 bound, <chronos>/<kairos>, %
+    #   06 Prepositions : @ AT, : AS, @+11 from, @+12 into, [ @ start . . end )
+    #   07 Conjunctions : ::, &, |, !, <until>, <otherwise>, [need] ^--, @+13 link
+    #   08 Interjections: BAM / DING / IRQ across 4 ! positions x 4 borders
+    # --------------------------------------------------------------------------
+
+    [-] [ InterjectionsAndPartsOfSpeech ] = {
+        [ interrupt_polarity ] : {
+            [ BAM ] : ( live space/contact collision -> 0xF3/0xF8/0xF9/0xFB ) ::
+            [ DING ] : ( gear speed across [-100..+100] or 0xFC/0xFD/NULL rail ) ::
+            [ IRQ ] : ( hardware pin @-9 ext1 / 0xFA IRQ_PREEMPT -> irq frame )
+        } ::
+        [ four_bang_positions ] : {
+            [ pre_guard ]   : [!DING] ::
+            [ local_catch ] : [BAM!] ::
+            [ mask_shield ] : ! { IRQ } ::
+            [ breakout ]    : ( {IRQ}! | [BAM]! | {DING}! | <HALT>! )
+        }
+    } --> <interjections_and_grammar_unity>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 18: ONTOLOGICAL <FRAME> & <PASSIVE> (<stone>, <inert>, [ slate ])
+    # --------------------------------------------------------------------------
+    # Vertical Rank: <ESSENCE> -> <facet> -> [Particular] -> {Context} -> (Why)
+    #   <FRAME>   : [ call : frame ] | [ irq : frame ] | [ page : frame ] |
+    #               [ tick : frame ] | [ track : frame ] | [ vault : frame ]
+    #   <PASSIVE> : <passive> (read-only) | <stone> (fixed carved law .tablet) |
+    #               <inert> (W^X zero #! react) | [ slate ] (erasable board)
+    # --------------------------------------------------------------------------
+
+    <-> [ OntologicalFrameAndPassive ] = {
+        <FRAME> : {
+            [ call  : frame ] :: [ irq   : frame ] :: [ page  : frame ] ::
+            [ tick  : frame ] :: [ track : frame ] :: [ vault : frame ]
+        } ::
+        <PASSIVE> : {
+            <passive> : ( receives reads only; initiates zero execution ) ::
+            <stone>   : ( permanent engraved truth: .tablet & .trit ROM ) ::
+            <inert>   : ( non-reactive W^X boundary: zero #! shebangs ) ::
+            [ slate ] : ( erasable passive board: cargo / cmake .slate )
+        }
+    } --> <vertical_ontology_facets>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 19: 140 SOVEREIGN VAULT, Z-RELIEF, TRANSISTOR FUNNEL & 144 B STRIDE
+    # --------------------------------------------------------------------------
+    # 2-CHANNEL VAULT (80/100 phase-out 0:PASSED_OUTDATED -> 140 Unified):
+    #   +==[ BLOCK (Z=+1) : 115-char Inner Court (<=100 code) ]==+=============+
+    #   || +---[ ROOM X.Y (Z=0) : <room> inside 120 Logos ]---+ || [Z:0] GUTTER |
+    #   ||   + - [ SANCTUARY (Z=-1) : M.7 Seal / M.8 WHY ] - + || [Z:-1] TAG   |
+    #   +======================================================+================+
+    #      cols 1..2 (hull)      Inner Court (<pillar> || @ 120) <gutter> 122..138
+    #
+    # TRANSISTOR FUNNEL & HARMONIC OPTION A (143 + 1 LF = 144 B = 2^4 * 3^2):
+    #   .toml (94 KiB ~4.50 MTr -> L2) -> .tablet (20.2 KiB ~0.99 MTr -> L1D)
+    #   -> .trit RegBank (208 B = 9,984 T ~44.9 um^2 -> 3.25 L1 lines @ ~6 pJ)
+    #   Option A: 118 box (cols 4..121 Lucas) + || @ 123..124 + 16 tag + 1 LF
+    #   = 144 B -> 4r=9 L1 lines (AVX2 batch) | 32r=9 secs | 256r=9 4KB pages
+    # --------------------------------------------------------------------------
+
+    [-] [ SovereignVault140AndHarmonic144 ] = {
+        [ z_plane_relief ] : {
+            [ +1   : OuterHull  ] : ( +===+ & || <pillar> & <gutter> cols 125..141 ) |
+            [ 0    : InnerCourt ] : ( +---[ ROOM X.Y ]---+ cols 4..121; B.0..B.K ) |
+            [ -1   : Sanctuary  ] : ( + - [ ] - + M.7/M.8/DocVault/@body_contract ) |
+            [ NULL : Fracture   ] : ( broken <pillar>, ragged col, CRLF -> <HALT>! )
+        } ::
+        [ harmonic_stride_horizon ] : {
+            [ active_140   ] : ( current Sovereign Vellum; retires 80/100 legacy ) ::
+            [ option_a_144 ] : ( 143 + LF 0x0A: 118 box @ 4..121 + || @ 123..124 + 16 ) ::
+            [ index_shift  ] : ( row * 144 := ( row [<--] 7 ) ADD ( row [<--] 4 ) )
+        }
+    } --> <vault_geometry_and_stride>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 20: TWIN PARITY (<vessel>), CONFLICT LAW & OMNI-SEAL-V1 SPINE
+    # --------------------------------------------------------------------------
+    # Jeremiah 32:10-14: Sealed <stone> (.tablet) + Open (.toml) in <vessel>.
+    #   MUST MATCH (<=>): Block 2 ROOM 2.1 [schema], @body_contract, @intake_posture
+    #   MUST DIFFER     : Block 1 @id & per-file OMNI-SEAL-V1 ledger seq (8 vs 9)
+    #   MAY DIFFER      : Disk line indices (via SourceOrigin), transitional 100/140
+    #   CONFLICT LAW    : Zero silent winner -> [BAM!] -1:ROLLBACK + 0xFB PARITY
+    # --------------------------------------------------------------------------
+
+    [-] [ TwinParityVesselAndSeal ] = {
+        [ vessel_pairs ] : {
+            [ rank_0_data ] : ( <stone> .tablet <=> .toml --> derived .trit ) ::
+            [ config_pair ] : ( [ track : frame ] <=> track.toml :: [ slate ] <=> Cargo ) ::
+            [ exec_pair   ] : ( .tape --> .omni checked via <mirror> modulo layout )
+        } ::
+        [ seal_and_conflict ] : {
+            [ block1_to_5 ] : ( Block 1 KJV(0)/WEB(+1) OMNI-SEAL-V1 <-> Block 5 echo ) ::
+            [ drift_trap  ] : ! ( [ WitnessA ] <=> [ WitnessB ] )
+                --> [BAM!] THROW [ 0xFB : TRAP_PARITY_CRC ]
+        }
+    } --> <quotient_twin_parity>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 21: <PROOF> INTERLOCK, 4x4 LADDER & ALGO-02 CRYPTO LEDGER
+    # --------------------------------------------------------------------------
+    # MINI I/O MACHINE: Block 1 (Label/KJV 0) -> Block 2 (Input) -> Block 3
+    #   (Dormant Cogs) -> Block 4 (<interlock> non_destructive=true) -> Block 5
+    #   (Live Output port, 4 T4 Switch Positions, Baton, WEB +1 Echo)
+    # 4 x 4 TEST MATRIX: [functional | unit | integrated | system] x [S.1..S.4]
+    # --------------------------------------------------------------------------
+
+    [-] [ ProofInterlockAndFourByFourLadder ] = {
+        <PROOF> : {
+            [ A1_Verify  ] : ( VERIFY <caliper> [ start . . end ] / Kani / Lean4 ) ::
+            [ A2_Validate ] : ( <validate> <trial> 4_tiers x S1..S4 & self_audit ) ::
+            [ A3_T4_Rails ] : ( +1 PROVE | -1 FALSIFY | 0 INQUIRE | NULL TRIPWIRE ) ::
+            [ honesty    ] : ( <claim> @audit_contract checked; 0 false greens ) ::
+            <interlock>    : ( AUDIT --> CLOSING firewall; non_destructive = true ) ::
+            <ledger>       : ( ALGO-02 OMNI-SEAL-V1 KJV 0 <-> WEB +1 Merkle chain )
+        }
+    } --> <proof_interlock_and_ledger>,
+
+    # --------------------------------------------------------------------------
+    # FAMILY 22: <TEACH> DUAL-AUDIENCE ASIDES (<sense>/<rigor>) & KNUTH FIX
+    # --------------------------------------------------------------------------
+    # SOLVING KNUTH 1984 LITERATE PROGRAMMING IN THREE PHYSICAL STEPS:
+    #   1. Zero tangled macro chunks -> linear B.0..B.K cogs + adjacent Z=-1 box
+    #   2. Zero silent prose rot     -> @*_contract checked live by omnicheck
+    #   3. Dual audience cleanly split -> <sense> (Neh 8:8) & <rigor> (Mk 4:34)
+    # --------------------------------------------------------------------------
+
+    [-] [ DualAudienceAsideAndKnuthFix ] = {
+        <TEACH> : {
+            <aside>   : ( recessed Z=-1 / ( ... ) human sanctuary pinned in file ) ::
+            <sense>   : ( Nehemiah 8:8 everyday intuition & physical analogy ) ::
+            <rigor>   : ( Mark 4:34 systems ABI, cycle cost & formal invariants ) ::
+            <example> : ( Pillar 7 concrete 0.0 Yashar strike trace )
+        }
+    } --> <dual_audience_pedagogy>,
+
+    # --------------------------------------------------------------------------
+    # COMPLETE TIER-2 FOUNDATION STATUS (Stage A Active -> Stage B Track 7/0)
+    # --------------------------------------------------------------------------
+    [ NextCategories ] = {
+        ( Category 2 : Dual-Rail Workbench, Cast Lanes & Wall Math @ ACTIVE_TRIAL ) ::
+        ( Category 3 : Time Realms, Scheduler & Body Probing       @ ACTIVE_TRIAL ) ::
+        ( Category 4 : Cursor Actor, 360 Face, Turns & Res Markup  @ ACTIVE_TRIAL ) ::
+        ( Category 5 : Routines, Covenants, Chambers & Interj      @ ACTIVE_TRIAL ) ::
+        ( Category 6 : Spatial Vault 143+LF=144 B & Twin Parity    @ ACTIVE_TRIAL ) ::
+        ( Category 7 : Proofs, Audits & Dual-Audience Asides       @ ACTIVE_TRIAL ) ::
+        ( Stage_B    : Track 7 Option A 144B & Track 0 Spec Upgrade   @ 0:AWAIT )
+    } --> [ RoadmapDock ]
+}
+
+# ==============================================================================
+# BLOCK 4: AUDIT PROCEDURES BLOCK
+# ( Fourfold T4 Proof: Physical Parity, No Jargon, Active Quarantine Check )
+# ==============================================================================
+
+{ Audit = [ Fourfold T4 Styles & Shapes Integrity Proof ] :
+    { <body> --> [ CheckedShapesCatalog' ] } ] --> <audit>
+    ( Verify zero jargon, balanced floor, 3-Realm time, Cursor & Cat 5 honesty )
+{
+    [ AffirmativeProof ] = [
+        { ( 243 ADD 13 ) <=> 256 } &
+        { [ ChassisProbe @ 0 . . 11 ] = 12 : cell } &
+        { [ SourceOrigin @ 0 . . 9 ] = 10 : cell & @ 5 : pad } &
+        { [ DualRailWorkbench ] = ( 32 : trit & 32 : null_flag ) } &
+        { [ WallPolicies ] = { trap | carry | hold | wrap } } &
+        { [ ReplaySpan ] = [ 0 . . now ] & ! ( [ cursor ] > [ now ] ) } &
+        { [ TurnBound ] = [ 0 . . max_cells ] & [ face != turn ] } &
+        { < @ 1 : cache_line > <= 64 : cell } &
+        { [ RegBank @ 0 . . 207 ] = 208 : cell & [ zero_sink ] = 0 } &
+        { [ MemoryPlaces ] = 4 & [ BalanceGates ] = 7 & [ NullRail ] = NULL } &
+        { [ SovereignVault ] = 140 & [ OptionA_Harmonic ] = 144 & [ PassiveInert ] = true } &
+        { [ FourfoldProof ] = 4 & [ DualAudienceAsides ] = true & [ NonDestructiveQA ] = true } &
+        { all_symbols_in_7bit_printable_ascii }
+    ] --> [ +1 : PROCEED ],
+
+    { AntiProof } = [
+        { u8_or_abi_or_repr_c_or_shl_or_clamp_or_forge_or_pragma_leaks } |
+        { c_eq_eq_or_eof_or_escape_or_heap_alloc_jargon_leaks } |
+        { fn_or_vtable_or_eh_frame_or_cli_or_borrow_checker_leaks } |
+        { hidden_compiler_padding_undrawn } |
+        { silent_binary_wraparound_without_wrap_policy } |
+        { unborn_future_claimed_as_fact_or_birth_reset_on_pc_move } |
+        { overlapping_mutable_cursors_or_unbounded_loop } |
+        { clobbered_keep_register_or_ignored_work_outcome } |
+        { silent_twin_override_or_shebang_in_inert_vault } |
+        { false_green_contract_or_destructive_block4_op } |
+        { tier_0_or_tier_1_silently_mutated }
+    ] --> [ -1 : ROLLBACK ] & [!ALARM],
+
+    { InquiryProof } = [
+        { Categories_1_to_7_active & Stage_B_Track0_and_Track7_ready }
+    ] --> [ 0 : AWAIT ],
+
+    { HardLockProof } = [
+        { Origin != =<God>= } |
+        { non_ascii_glyph_on_floor } |
+        { chronos_reverses } |
+        { face_collides_with_turn } |
+        { unvalidated_mudroom_breaches_covenant } |
+        { broken_pillar_wall_or_colliding_twin_seal } |
+        { forged_ledger_or_broken_audit_interlock }
+    ] --> [ NULL : HALT ] & [ALARM!]
+}
+
+# ==============================================================================
+# BLOCK 5: CLOSING BLOCK
+# ( ACTION / REEL - Outward Seams, Track 0 Bridge & Reconciliation Seal )
+# ==============================================================================
+
+[ Closing = [ Reconcile Categories 1-7 Spatial Styles & Shapes Catalog ] :
+    { <audit> --> [ Track 0 bedrock/omni/*.omni & RFC Ledger ] } >
+    --> <closing>
+    ( Hand complete Categories 1-7 patterns cleanly into Stage B Track 0/7 upgrades )
+{
+    [ OutwardSeams ] = {
+        [ rfc1   ] :
+            { .agents/language/evolution/RFC_2026-11-23_block_cell_shapes_and_styles.md } ::
+        [ rfc2   ] :
+            { .agents/language/evolution/RFC_2026-11-23_bit_level_dual_rail_and_bounded_math.md } ::
+        [ rfc3   ] :
+            { .agents/language/evolution/
+              RFC_2026-11-23_time_realms_scheduler_and_body_probing.md } ::
+        [ rfc4   ] :
+            { .agents/language/evolution/
+              RFC_2026-11-23_cursor_actor_motion_and_state_turns.md } ::
+        [ rfc5   ] :
+            { .agents/language/evolution/
+              RFC_2026-11-24_routines_covenants_chambers_and_interjections.md } ::
+        [ rfc6   ] :
+            { .agents/language/evolution/
+              RFC_2026-11-24_spatial_vault_geometry_and_twin_parity.md } ::
+        [ rfc7   ] :
+            { .agents/language/evolution/
+              RFC_2026-11-24_proofs_audits_and_dual_audience_asides.md } ::
+        [ ledger ] : { .agents/language/evolution/quarantine_and_change_ledger.md } ::
+        [ track0 ] : { bedrock/omni/{bedrock,scan,tablet_reader}.{omni,tape} }
+    } --> [ DownstreamTargets ],
+
+    < SealStatus = [ InquiryProof = 0 : AWAIT ] >
+        --> RECONCILE WITH =<God>= AND < StylesAndShapes > AT "/"
+        ( Active Categories 1-7 Tier-2 Quarantine Catalog ready for Stage B execution )
+}
