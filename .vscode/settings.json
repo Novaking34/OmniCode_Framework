@@ -1,34 +1,40 @@
 {
     // =========================================================================
     // BLOCK 1: METADATA BLOCK
-    // ( Workspace Identity, Sovereign Vellum Visual Rulers & Multi-Track Parity )
+    // ( Workspace Identity, PC Display Snap Metrics & Option A 143+1 Rulers )
     // =========================================================================
     // @project       OmniCode Framework
     // @file          .vscode/settings.json
     // @id            root.ide.vscode_settings
-    // @layer         Root Developer Workstation Configuration (Track 3 / 5)
+    // @layer         Root Developer Workstation Configuration (Track 3 / 5 / 7)
     // @archetype     ide_config | operational
     // @version       0.1.3-dev
     // @coordinate    13% of Cycle 0 toward 1.0.0
     // @interface_rev Rev 5
     // @created       2026-10-07
-    // @updated       2026-11-22
-    // @author        CreativeWorkzStudio LLC / ProfessorSeanEX
+    // @updated       2026-11-24
+    // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
     // @repository    https://github.com/Novaking34/OmniCode_Framework
     // @system        OmniCode Big House (Core + FaithNet + Tenebris-and-Lux)
-    // @role          Enforces 70/80/100/120/140 Sovereign Vellum Rulers & Parity
+    // @role          Calibrate Display Snap Panels & Option A 143+1 LF = 144 B Rulers
     // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
-    //                2. Rulers: 70 = Yashar gravity center; 80 = compact framing;
-    //                   100 = compact code ceiling / .tablet wall;
-    //                   120 = Sovereign Vellum Inner/Outer Court pillar;
-    //                   140 = Full Canonical Sovereign Vellum Outer Wall.
-    //                3. Zero hardcoded user-home paths (${workspaceFolder}).
-    //                4. Strict link/fragment validation for Markdown & AsciiDoc.
+    //                2. Option A Geometry (143 visible + 1 Unix LF = 144 B = 2^4 * 3^2):
+    //                   72 = exact center (144/2, midpoint of 1..143);
+    //                   80 = legacy banner/beam reference; 100 = active code ceiling;
+    //                   121 = Lucas L(10)=11^2 Inner Room wall; 124 = `||` pillar edge;
+    //                   140 = transitional legacy hull; 143 = Option A Sovereign wall.
+    //                3. Host PC Display Calibration (Dell Inspiron 16 5640 `eDP-1`):
+    //                   Physical 2560x1600 @ 120.002 Hz (340x220mm), GNOME scale 4/3 (133.33%)
+    //                   -> 1920x1200 logical CSS px. `Ubuntu Sans Mono 13px` = 7.2812 px/char:
+    //                   143 cols = 1041.22 px + ~78 px gutter = 1119.2 px.
+    //                   Horizontal snap: 48 Activity + 256 Explorer + 1184 Editor + 432 Chat = 1920.
+    //                   Vertical snap: ~120 Chrome + 240 Bottom Terminal (12px) + ~840 Editor (42 lines).
+    //                4. Zero hardcoded user-home paths (${workspaceFolder}); strict LF (\n).
     // =========================================================================
 
     // =========================================================================
     // BLOCK 2: OPENING BLOCK
-    // ( File Associations, Text Encodings & Line-Ending Determinism )
+    // ( File Associations, Unix LF Determinism & Display Snap Sizing )
     // =========================================================================
     "files.associations": {
         "*.omni": "omnicode",
@@ -43,27 +49,40 @@
     },
     "files.encoding": "utf8",
     "files.eol": "\n",
+    "window.zoomLevel": 0,
     "workbench.layoutControl.enabled": true,
+    "workbench.sideBar.location": "left",
+    "workbench.panel.defaultLocation": "bottom",
+    "workbench.editor.wrapTabs": false,
 
     // =========================================================================
     // BLOCK 3: BODY BLOCK
-    // ( Sovereign Vellum 70/80/100/120/140 Rulers, Language Profiles & Previews )
+    // ( Calibrated Typography, Option A 72/80/100/121/124/140/143 Rulers )
     // =========================================================================
+    "editor.fontFamily": "'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace",
+    "editor.fontSize": 13,
+    "editor.lineHeight": 20,
+    "editor.fontLigatures": false,
     "editor.bracketPairColorization.enabled": true,
     "editor.guides.bracketPairs": true,
-    "editor.renderWhitespace": "selection",
-    // Canonical Sovereign Vellum Visual Grid:
-    //   70  -> Yashar center of gravity inside 140-col Vault
-    //   80  -> Compact 5-Block divider / rescue TTY bedrock
-    //   100 -> Compact source code ceiling & .tablet outer wall
-    //   120 -> Sovereign Vellum Inner Court / Outer Court `||` pillar
-    //   140 -> Full Canonical Sovereign Vellum Metadata Vault outer wall
+    "editor.stickyScroll.enabled": true,
+    "editor.renderWhitespace": "boundary",
+    // Canonical Option A Visual Rulers (143 visible + 1 Unix LF = 144 B):
+    //   72  -> Center of 143 (144 / 2) & balanced visual midpoint
+    //   80  -> Legacy 5-Block divider / beam reference
+    //   100 -> Active code lane ceiling inside framed cards
+    //   121 -> Lucas L(10) = 11^2 = 121 Inner Room right wall
+    //   124 -> Sovereign Pillar `||` right edge (cols 123..124)
+    //   140 -> Transitional legacy Vault hull reference
+    //   143 -> Option A Sovereign Outer Hull (+ 1 B LF = 144 B hard ceiling)
     "editor.rulers": [
-        { "column": 70, "color": "#569cd633" },
-        { "column": 80, "color": "#4ec9b066" },
-        { "column": 100, "color": "#dcdcaa66" },
-        { "column": 120, "color": "#c586c077" },
-        { "column": 140, "color": "#f4474788" }
+        { "column": 72, "color": "#3b4252" },
+        { "column": 80, "color": "#4c566a" },
+        { "column": 100, "color": "#d08770" },
+        { "column": 121, "color": "#88c0d0" },
+        { "column": 124, "color": "#ebcb8b" },
+        { "column": 140, "color": "#5e81ac" },
+        { "column": 143, "color": "#bf616a" }
     ],
     "editor.minimap.enabled": false,
     "editor.wordWrap": "off",
@@ -71,15 +90,19 @@
     "editor.insertSpaces": true,
     "editor.lineNumbers": "on",
     "editor.folding": true,
+    "terminal.integrated.fontFamily": "'Ubuntu Sans Mono', 'DejaVu Sans Mono', 'Liberation Mono', monospace",
+    "terminal.integrated.fontSize": 12,
 
     // --- Track-Specific & Submodule Language Profiles ---
     "[omnicode]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.wordWrap": "off",
         "editor.tabSize": 4,
@@ -94,12 +117,13 @@
     },
     "[omnicode-tablet]": {
         "editor.rulers": [
-            { "column": 3, "color": "#569cd644" },
-            { "column": 75, "color": "#569cd644" },
-            { "column": 77, "color": "#dcdcaa66" },
-            { "column": 100, "color": "#f4474788" },
-            { "column": 120, "color": "#c586c055" },
-            { "column": 140, "color": "#569cd644" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.wordWrap": "off",
         "editor.tabSize": 4,
@@ -109,11 +133,13 @@
     },
     "[omnicode-frame]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.wordWrap": "off",
         "editor.tabSize": 2,
@@ -121,11 +147,13 @@
     },
     "[omnicode-slate]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.wordWrap": "off",
         "editor.tabSize": 2,
@@ -133,11 +161,13 @@
     },
     "[cmake]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.wordWrap": "off",
         "editor.tabSize": 4,
@@ -145,11 +175,13 @@
     },
     "[rust]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.tabSize": 4,
         "editor.insertSpaces": true,
@@ -157,66 +189,78 @@
     },
     "[c]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.tabSize": 4,
         "editor.insertSpaces": true
     },
     "[cpp]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.tabSize": 4,
         "editor.insertSpaces": true
     },
     "[go]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.insertSpaces": false,
         "editor.tabSize": 4
     },
     "[shellscript]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.tabSize": 2,
         "editor.insertSpaces": true
     },
     "[python]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.tabSize": 4,
         "editor.insertSpaces": true
     },
     "[toml]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.tabSize": 4,
         "editor.insertSpaces": true
@@ -227,11 +271,13 @@
     },
     "[markdown]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.wordWrap": "on",
         "editor.tabSize": 2,
@@ -245,11 +291,13 @@
     },
     "[asciidoc]": {
         "editor.rulers": [
-            { "column": 70, "color": "#569cd633" },
-            { "column": 80, "color": "#4ec9b066" },
-            { "column": 100, "color": "#dcdcaa66" },
-            { "column": 120, "color": "#c586c077" },
-            { "column": 140, "color": "#f4474788" }
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
         ],
         "editor.wordWrap": "on",
         "editor.tabSize": 2,
