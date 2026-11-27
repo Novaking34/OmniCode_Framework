@@ -35,7 +35,7 @@
 ||   :   "You have set a boundary that they may not pass over; that they don't turn again to cover the earth."          : || [Z:-1] LIGHT    ||
 ||   :   Coordinates: [C8.94] (Exodus 19:12) | [C64.28] (Psalms 104:9) dual-witness tablet coordinates                  : || [Z:-1] ANCHOR   ||
 ||   : @principle     Twin stone policies protect living OmniCode while enforcing bounds                                : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V1:da86ef6cb84e65e2:d0b2767fa6cc1474f9a6ef44b85ff5e9ae4c00cd5c8e86f1                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:911236148713f8ea8f19ee4a:1a7f7b071f8d9841ad166f219df63081e8d7759cfea0dc66         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -62,7 +62,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 || +---[ O.3: SHARED BEDROCK SAFETY SCOPE WITHOUT SYNTAX LOCK-IN | Z=0 SCOPE ]------------------------------------------+ || [O.3] SCOPE     ||
 || | ROOM 2.2: SHARED BEDROCK SAFETY WITHOUT SYNTAX LOCK-IN                                                             | || [ROOM 2.2] HDR  ||
-|| | targets             : c | cpp | rust | omni | tape | frame | slate                                                 | || [O.3] TARGETS   ||
+|| | targets             : c | cpp | rust | omni | tape | frame | slate | adoc                                          | || [O.3] TARGETS   ||
 || | keep_tier1_unfrozen : true                                                                                         | || [O.3] TIER1_UNF ||
 || | Note: Per-Track `track.toml` manifests override layer directories and C standards cleanly without rebuilds.        | || [O.3] NOTE      ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -79,7 +79,7 @@
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 +=========================================================================================================================+===================+
 || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Authoritative Language Policy Matrix             | [Z:+1] BODY || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Org | [B.1] C/C++ | [B.2] Omni | [B.3] Rust | [B.4] Config | [B.5] Data | [B.6] WHY                || [Z:0] BLUEPRINT ||
+|| Level 2 Cogs: [B.0] Org | [B.1] C | [B.2] Omni | [B.3] Rust | [B.4] Cfg | [B.5] Data | [B.6] Adoc | [B.7] WHY          || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ B.0: INTERNAL ORG CHART & POLICY ROOMS | Z=0 NAVIGATION MAP ]--------------------------------------------------+ || [B.0] ORG_CHART ||
 || | - [B.1] [Square]   ROOM 3.1: C/C++ ISO standards, freestanding `bedrock` & forbidden allocators.                   | || [B.0] COG_1     ||
@@ -87,7 +87,8 @@
 || | - [B.3] <Triangle> ROOM 3.3: Rust doc prefixes & `max_external_deps=0` firewall.                                   | || [B.0] COG_3     ||
 || | - [B.4] {Circle}   ROOM 3.4: Passive `.frame`/`.slate` beams & binding operators.                                  | || [B.0] COG_4     ||
 || | - [B.5] {Circle}   ROOM 3.5: Rank 0 data-contract `[schema]` keys, ROOM B.N & TOML/tablet identity parity.         | || [B.0] COG_5     ||
-|| | - [B.6] Z=-1 WHY & @body_contract: Non-leaking polyglot policy stone table.                                        | || [B.0] COG_6     ||
+|| | - [B.6] <Triangle> ROOM 3.6: AsciiDoc open-border beams, zero side walls & 1024-col cap.                           | || [B.0] COG_6     ||
+|| | - [B.7] Z=-1 WHY & @body_contract: Non-leaking polyglot policy stone table.                                        | || [B.0] COG_7     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 || +---[ B.1: C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY | Z=0 COGS ]----------------------------------------+ || [B.1] C_POLICY  ||
 || | ROOM 3.1: C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY                                                    | || [ROOM 3.1] HDR  ||
@@ -123,11 +124,18 @@
 || | enforce_room_block_alignment : true                                                                                | || [B.5] ROOM_BLK  ||
 || | enforce_pair_identity_parity : true                                                                                | || [B.5] PAIR_ID   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.5] END       ||
-||   + - [ B.6: DUAL-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.6] WHY       ||
-||   : For Everyday Builders: Groups all language rules by kind so C, Rust, scripts, and configs stay tidy.             : || [B.6] HUMAN     ||
-||   : For Systems Programmers & Architects: Locks 1:1 rule keys for freestanding C, Rust 2024 & data contracts.        : || [B.6] ENGINE    ||
-||   : @body_contract archetype=data_contract | no_leak=true                                                            : || [B.6] CONTRACT  ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.6] FLOOR     ||
+|| +---[ B.6: ASCIIDOC OPEN-BORDER & LINE CEILING POLICY | Z=0 COGS ]---------------------------------------------------+ || [B.6] ADOC_POL  ||
+|| | ROOM 3.6: ASCIIDOC OPEN-BORDER & LINE CEILING POLICY                                                               | || [ROOM 3.6] HDR  ||
+|| | adoc_max_line_cols       : 1024                                                                                    | || [B.6] MAX_1024  ||
+|| | adoc_border_style        : open                                                                                    | || [B.6] OPEN_STY  ||
+|| | adoc_ceiling_cols        : 143                                                                                     | || [B.6] CEIL_143  ||
+|| | adoc_allow_closed_legacy : true                                                                                    | || [B.6] LEG_CLSD  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.6] END       ||
+||   + - [ B.7: DUAL-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.7] WHY       ||
+||   : For Everyday Builders: Groups all language rules by kind so C, Rust, scripts, and configs stay tidy.             : || [B.7] HUMAN     ||
+||   : For Systems Programmers & Architects: Locks 1:1 rule keys for freestanding C, Rust 2024, .adoc & data contracts. : || [B.7] ENGINE    ||
+||   : @body_contract archetype=data_contract | no_leak=true                                                            : || [B.7] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.7] FLOOR     ||
 +=========================================================================================================================+===================+
 || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Policy Parity & Tripwires    | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
 || Level 2 Rooms: [A.0] QA Index | [A.1] ROOM 4.1 Parity | [A.2] Verify & Tripwires | [A.3] WHY & Contract                || [Z:0] BLUEPRINT ||
@@ -164,7 +172,7 @@
 || Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & T4 | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo            || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo           | || [C.0] MAP       ||
+|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key          | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: TRACK 7 CONSUMER, QUAD-STATE T4 SWITCH & POLICY PARITY SEAL | Z=0 PORT ]----------------------------------+ || [C.1] PORT_BOX  ||
 || | ROOM 5.1: TRACK 7 CONSUMER & POLICY PARITY SEAL                                                                    | || [ROOM 5.1] HDR  ||
@@ -182,11 +190,12 @@
 ||   : For Systems Programmers & Consumers: Releases verified polyglot policy lock to omnicheck auditors at T4=+1.      : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true  : || [C.3] VERDICT   ||
+||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true : || [C.3] VERDICT   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Psalms 104:9                                                                                 : || [C.4] ECHO_REF  ||
-||   :   "You have set a boundary that they may not pass over; that they don't turn again to cover the earth."          : || [C.4] ECHO_TXT  ||
-||   :   WEB=+1 unseal coordinate: [C64.28] (Psalms 104:9)                                                              : || [C.4] ANCHOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Deuteronomy 1:7 (open:WEB) [C20.40[-0000]]                                                  : || [C.4] 3RD_KEY   ||
+||   :   "turn, and take your journey, and go to the hill country of the Amorites, and to all [the places] near there,  : || [C.4] 3RD_TXT   ||
+||   :    in the Arabah, in the hill country, and in the lowland, and in the South, and by the seashore, the land of the: || [C.4] 3RD_TXT+  ||
+||   :    Canaanites, and Lebanon, as far as the great river, the river Euphrates."                                     : || [C.4] 3RD_TXT+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=============================================================================================================================================+

@@ -77,7 +77,7 @@ fn test_unit_closing_sec1_always_pass_baton_and_four_positions() {
         "# AUDIT --> CLOSING | T4 Switch\n",
         "# WHY Everyday: Clear output. WHY Systems: Consumers + 4 positions.\n",
         "# @closing_contract archetype=manifest_handoff | baton_consumers=5\n",
-        "# @closing_contract+ t4_state=0:AWAIT | t4_positions=4 | web_echo=true | no_leak=true\n",
+        "# @closing_contract+ t4_state=0:AWAIT | t4_positions=4 | third_key=true | no_leak=true\n",
         "[closing.lifecycle]\n",
         "t4_state = \"0:AWAIT\"\n",
         "[closing.positions]\n",
@@ -89,13 +89,13 @@ fn test_unit_closing_sec1_always_pass_baton_and_four_positions() {
         "baton_consumers = [\n",
         "  \"track_1\",\n  \"track_3\",\n  \"track_4\",\n  \"track_5\",\n  \"track_6\",\n",
         "]\n",
-        "# @scripture_web_echo Proverbs 24:3 :: \"Through wisdom a house is built\"\n",
+        "# @scripture_third_key Proverbs 24:3 (open:WEB) [C69.235]\n",
     );
     let prof = extract_closing_profile_with_rules(sample, MetadataFileKind::Toml, &rules);
     assert_eq!(prof.observed_baton_consumers, Some(5));
     assert_eq!(prof.observed_t4_positions.len(), 4);
     assert_eq!(prof.observed_t4_state.as_deref(), Some("0:AWAIT"));
-    assert!(prof.has_web_echo);
+    assert!(prof.has_third_key);
     assert!(prof.contradictions.is_empty(), "{:?}", prof.contradictions);
 }
 
@@ -138,20 +138,35 @@ fn test_unit_closing_sec2_never_fail_rejects_lies_and_leaks() {
     assert_eq!(a2.tier, ClosingTier::Misaligned);
     assert!(a2.profile.has_block_leakage);
 
-    let no_echo = concat!(
+    let no_third = concat!(
         "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
-        "# @closing_contract web_echo=true\n",
+        "# @closing_contract third_key=true\n",
     );
     let mut r3 = CheckReport::default();
     let a3 = audit_closing_with_rules(
-        Path::new("noecho.toml"),
-        no_echo,
+        Path::new("nothird.toml"),
+        no_third,
         MetadataFileKind::Toml,
         &rules,
         &mut r3,
     );
     assert_eq!(a3.tier, ClosingTier::Misaligned);
     assert!(r3.error_count() >= 1);
+
+    let no_echo = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        "# @closing_contract web_echo=true\n",
+    );
+    let mut r4 = CheckReport::default();
+    let a4 = audit_closing_with_rules(
+        Path::new("noecho.toml"),
+        no_echo,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut r4,
+    );
+    assert_eq!(a4.tier, ClosingTier::Misaligned);
+    assert!(r4.error_count() >= 1);
 }
 
 // -----------------------------------------------------------------------------
@@ -194,6 +209,28 @@ fn test_unit_closing_sec3_invariants_legacy_rev5_outdated_clean() {
     assert_eq!(a.tier.as_token(), "-1:OUTDATED");
     assert_eq!(r.error_count(), 0);
     assert_eq!(r.closing_outdated, 1);
+
+    let legacy_echo = concat!(
+        "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        "# AUDIT --> CLOSING | T4 Switch\n",
+        "# WHY Everyday: Ok. WHY Systems: Ok.\n",
+        "# [C.1] Legacy\n",
+        "# @closing_contract web_echo=true | t4_positions=4\n",
+        "[closing.positions]\n",
+        "# +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT\n",
+        "# @scripture_web_echo Proverbs 24:3 :: \"Through wisdom...\"\n",
+    );
+    let mut rl = CheckReport::default();
+    let al = audit_closing_with_rules(
+        Path::new("legacy_echo.toml"),
+        legacy_echo,
+        MetadataFileKind::Toml,
+        &rules,
+        &mut rl,
+    );
+    assert_eq!(al.tier, ClosingTier::AlignedOutdated, "issues: {:?}", rl.issues);
+    assert_eq!(rl.error_count(), 0);
+    assert!(al.gaps.iter().any(|g| g.starts_with("legacy:")));
 }
 
 // -----------------------------------------------------------------------------

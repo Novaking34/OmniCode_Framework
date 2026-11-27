@@ -35,7 +35,7 @@
 ||   : @scripture_web 1 Corinthians 14:26                                                                               : || [Z:-1] WEB (+1) ||
 ||   :   "...each one of you has a psalm, has a teaching... Let all things be done to build each other up."             : || [Z:-1] LIGHT    ||
 ||   : @principle     Four gate pillars admit only checked intake bounds before execution                               : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V1:d31f63e4381e48bd:e9a5a1f6c47a0d65a3cf21bb5825c0ef87843e5c274e3c21                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:1e80c8511b8365eb19bb507f:2496b75160d730ba16c03f15a79a392ebd28d8b5076a2f6c         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -223,7 +223,7 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/OPENING_B
 || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo                 | || [C.0] MAP       ||
+|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key                | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
 || | - proceed  : +1:PROCEED   ( O.1..O.6 Vestibule at +1:STANDARD 143+1 LF = 144 B with zero orphan preamble lines )   | || [C.1] POS_1     ||
@@ -237,12 +237,13 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/OPENING_B
 ||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true                 : || [C.3] VERDICT   ||
+||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | third_key=true                : || [C.3] VERDICT   ||
 ||   : status=OMNICODE_OPENING_BLOCK_143_STANDARD                                                                       : || [C.3] STATUS    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo 1 Corinthians 14:26 [C118.30]                                                                : || [C.4] ECHO_REF  ||
-||   :   "...each one of you has a psalm, has a teaching... Let all things be done to build each other up."             : || [C.4] ECHO_TXT  ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Ecclesiastes 12:3 (open:WEB) [C72.34[-0-+0]]                                                : || [C.4] 3RD_KEY   ||
+||   :   "in the day when the keepers of the house shall tremble, and the strong men shall bow themselves, and the      : || [C.4] 3RD_TXT   ||
+||   :    grinders cease because they are few, and those who look out of the windows are darkened,"                     : || [C.4] 3RD_TXT+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=========================================================================================================================+===================+
 ////

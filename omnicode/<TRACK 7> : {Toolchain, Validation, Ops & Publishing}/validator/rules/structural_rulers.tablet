@@ -35,7 +35,7 @@
 ||   :   "Therefore thus says the Lord Yahweh, \"Behold, I lay in Zion for a foundation a stone, a tried stone...\""    : || [Z:-1] LIGHT    ||
 ||   :   Coordinates: [C56.191] (Job 38:6) | [C74.198] (Isaiah 28:16) dual-witness tablet coordinates                   : || [Z:-1] ANCHOR   ||
 ||   : @principle     Stone structural tablets fasten exact ruler constants to TOML                                     : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V1:b0a605b98cd18a8b:a536c6d94123731732ad59a8522611f3d4cbba0e5bc83b87                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:61a6626b2eb9eb711ec69b05:daddc44c99fdd691ad188cacd07eb7c080b070686feda16f         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -152,7 +152,7 @@
 || Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & T4 | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo            || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo           | || [C.0] MAP       ||
+|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key          | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: TRACK 7 CONSUMER, QUAD-STATE T4 SWITCH & TRIANGLE SEAL | Z=0 PORT ]---------------------------------------+ || [C.1] PORT_BOX  ||
 || | ROOM 5.1: TRACK 7 CONSUMER & TRIANGLE PARITY SEAL                                                                  | || [ROOM 5.1] HDR  ||
@@ -170,11 +170,11 @@
 ||   : For Systems Programmers & Consumers: Releases verified tablet parity lock to omnicheck::rules at T4=+1.          : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true  : || [C.3] VERDICT   ||
+||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true : || [C.3] VERDICT   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Isaiah 28:16                                                                                 : || [C.4] ECHO_REF  ||
-||   :   "Therefore thus says the Lord Yahweh, \"Behold, I lay in Zion for a foundation a stone, a tried stone...\""    : || [C.4] ECHO_TXT  ||
-||   :   WEB=+1 unseal coordinate: [C74.198] (Isaiah 28:16)                                                             : || [C.4] ANCHOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Joshua 19:29 (open:WEB) [C26.33[-0-+-]]                                                     : || [C.4] 3RD_KEY   ||
+||   :   "and the border turned to Ramah, and to the fortified city of Tyre; and the border turned to Hosah; and the    : || [C.4] 3RD_TXT   ||
+||   :    goings out of it were at the sea by the region of Achzib;"                                                    : || [C.4] 3RD_TXT+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=============================================================================================================================================+

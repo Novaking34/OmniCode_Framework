@@ -34,7 +34,7 @@
 ||   : @scripture_web := "Matthew 7:24"                                                                                 : || [Z:-1] WEB (+1) ||
 ||   :   "WEB=+1 coordinate [C96.12[--00-]] wise builder rock-foundation witness."                                      : || [Z:-1] LIGHT    ||
 ||   : @principle     := "Worked stone beams frame every toolchain rank over rock boundaries"                           : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V1:1409f64ef54be28e:03faff75944e75b89a18786a6d1ddfe50c8f177e742380aa                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:3a43ec721c91e48cb2f6bc7b:378e72df617dca731669fb2d5b94e2d1c1dc1cb625127e7b         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -225,11 +225,12 @@
 ||                                                                                                                        || [C.3] OPEN      ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
 ||   : @closing_contract archetype=track_frame_closing | baton_consumers=7                                              : || [C.3] VERDICT   ||
-||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                           : || [C.3] VERDICT+  ||
+||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                          : || [C.3] VERDICT+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
 ||                                                                                                                        || [C.4] OPEN      ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Matthew 7:24                                                                                 : || [C.4] ECHO_REF  ||
-||   :   WEB=+1 unseal coordinate: [C96.12[--00-]] (Matthew 7:24 wise builder on the rock)                              : || [C.4] ANCHOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Deuteronomy 26:19 (open:WEB) [C22.240[++++-]]                                               : || [C.4] 3RD_KEY   ||
+||   :   "and to make you high above all nations that he has made, in praise, and in name, and in honor; and that you   : || [C.4] 3RD_TXT   ||
+||   :    may be a holy people to Yahweh your God, as he has spoken."                                                   : || [C.4] 3RD_TXT+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=============================================================================================================================================+

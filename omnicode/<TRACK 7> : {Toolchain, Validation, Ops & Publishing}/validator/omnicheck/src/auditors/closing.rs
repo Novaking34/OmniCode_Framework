@@ -59,15 +59,16 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use crate::auditors::metadata::{
-    MetadataFileKind, contains_z_compact, inspect_framed_image_span, strip_metadata_line_decor,
+    MetadataFileKind, contains_z_compact, inspect_framed_image_span,
+    inspect_open_border_adoc_span, strip_metadata_line_decor,
 };
 use crate::auditors::opening::{
     has_c_call_token, has_rust_heap_alloc, strip_c_comments_on_line, strip_rust_comments_on_line,
 };
 use crate::core::{
-    CheckReport, ClosingTier, find_closing_frame_span, is_block_banner_line,
-    is_supported_vault_width, strip_unquoted_hash, vault_pillar_idx_for_width,
-    vault_room_right_idx_for_width,
+    CheckReport, ClosingTier, find_closing_frame_span, find_open_border_adoc_span,
+    is_block_banner_line, is_open_border_beam, is_supported_vault_width, strip_unquoted_hash,
+    vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 
@@ -124,8 +125,10 @@ pub struct ClosingContractProfile {
     pub observed_baton_consumers: Option<usize>,
     /// Observed `t4_state` string value when declared inside Block 5.
     pub observed_t4_state: Option<String>,
-    /// True when Block 5 carries `@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`.
+    /// True when Block 5 carries legacy `@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`.
     pub has_web_echo: bool,
+    /// True when Block 5 carries triadic V2 `@scripture_third_key` / `[SCRIPTURE:THIRD:KEY]`.
+    pub has_third_key: bool,
     /// True when active C Block 5 defines an `OMNI_` or `OMNICODE_` seal macro.
     pub observed_c_seal_macro: bool,
     /// True when active C Block 5 closes a header guard (`#endif`).
@@ -184,25 +187,61 @@ pub fn extract_closing_profile_with_rules(
     let b5_line = b5_idx + 1;
     let total_lines = lines.len();
 
-    if kind.supports_vault_140()
-        && let Some((start_ln, end_ln)) = find_closing_frame_span(
+    if kind.supports_vault_140() {
+        if let Some((start_ln, end_ln)) = find_closing_frame_span(
             text,
             b5_line,
             total_lines,
             rules.max_line_cols,
             rules.vault_cols,
-        )
-    {
-        prof.has_140_frame = true;
-        let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
-        prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
-        prof.frame_geometry_errors = inspect_framed_image_span(
-            span,
-            start_ln,
-            "BLOCK 5 (Closing Frame)",
-            matches!(kind, MetadataFileKind::Frame | MetadataFileKind::Tablet),
-            rules,
-        );
+        ) {
+            prof.has_140_frame = true;
+            let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
+            prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
+            prof.frame_geometry_errors = inspect_framed_image_span(
+                span,
+                start_ln,
+                "BLOCK 5 (Closing Frame)",
+                matches!(kind, MetadataFileKind::Frame | MetadataFileKind::Tablet),
+                rules,
+            );
+        } else if kind == MetadataFileKind::Adoc {
+            if let Some((start_ln, end_ln)) = find_open_border_adoc_span(
+                &lines,
+                b5_line,
+                total_lines.saturating_add(1),
+                rules.adoc_ceiling_cols,
+            ) {
+                prof.has_140_frame = true;
+                let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
+                prof.detected_vault_cols =
+                    span.first().copied().map_or(rules.adoc_ceiling_cols, str::len);
+                prof.frame_geometry_errors = inspect_open_border_adoc_span(
+                    span,
+                    start_ln,
+                    "BLOCK 5 (Closing Frame)",
+                    rules.adoc_ceiling_cols,
+                    rules.adoc_max_line_cols,
+                );
+            } else {
+                let lo = b5_line.saturating_sub(2);
+                let hi = (b5_line + 1).min(lines.len());
+                if let Some((idx, _)) = lines
+                    .iter()
+                    .enumerate()
+                    .take(hi)
+                    .skip(lo)
+                    .find(|(_, l)| is_open_border_beam(l, rules.adoc_ceiling_cols))
+                {
+                    prof.has_140_frame = true;
+                    prof.frame_geometry_errors.push((
+                        idx + 1,
+                        "Block 5 Open-Border Closing opens without closing `===...===` floor"
+                            .into(),
+                    ));
+                }
+            }
+        }
     }
 
     if lines[..b5_idx].iter().any(|l| {
@@ -272,6 +311,12 @@ fn scan_block5_slice(
             }
         }
 
+        if clean.starts_with("@scripture_third_key")
+            || clean.contains("[SCRIPTURE:THIRD:KEY]")
+            || clean.starts_with("scripture_third_key")
+        {
+            prof.has_third_key = true;
+        }
         if clean.starts_with("@scripture_web_echo")
             || clean.contains("[SCRIPTURE:WEB:ECHO]")
             || clean.starts_with("scripture_web_echo")
@@ -834,6 +879,12 @@ fn verify_closing_contract_consistency(kind: MetadataFileKind, prof: &mut Closin
                         .to_string(),
                 );
             }
+            "third_key" if v == "true" && !prof.has_third_key => {
+                prof.contradictions.push(
+                    "@closing_contract claims third_key=true without @scripture_third_key"
+                        .to_string(),
+                );
+            }
             "web_echo" if v == "true" && !prof.has_web_echo => {
                 prof.contradictions.push(
                     "@closing_contract claims web_echo=true without @scripture_web_echo"
@@ -1044,12 +1095,24 @@ pub fn audit_closing_with_rules(
     if rules.closing_require_contract && profile.declared_contract.is_empty() {
         gaps.push("closing-contract (missing @closing_contract declaration)".to_string());
     }
+    if !profile.has_third_key
+        && (profile.has_web_echo || profile.declared_contract.contains_key("web_echo"))
+    {
+        gaps.push(
+            "legacy:block5-web-echo (upgrade @scripture_web_echo + web_echo=true to \
+             @scripture_third_key + third_key=true)"
+                .to_string(),
+        );
+    }
 
     let is_transitional_140 = profile.has_140_frame
         && profile.detected_vault_cols != 0
         && profile.detected_vault_cols != rules.vault_cols;
+    let has_legacy_gap = gaps.iter().any(|g| g.starts_with("legacy:"));
     let is_legacy_rev5 = !profile.has_skeleton_marker
-        && (profile.has_legacy_active_code || (profile.has_140_frame && !gaps.is_empty()));
+        && (profile.has_legacy_active_code
+            || has_legacy_gap
+            || (profile.has_140_frame && !gaps.is_empty()));
 
     let tier = if hard_failed {
         ClosingTier::Misaligned
@@ -1170,7 +1233,7 @@ mod tests {
             row_hull(
                 &format!(
                     "| {:<113}|",
-                    "[C.1] Output Profiles | [C.2] 4 T4 Positions | [C.3] Handoff & WEB Echo"
+                    "[C.1] Output Profiles | [C.2] 4 T4 Positions | [C.3] Handoff & 3RD KEY"
                 ),
                 "Z=-1 | MAP",
             ),
@@ -1186,7 +1249,7 @@ mod tests {
                     "| {:<113}|",
                     concat!(
                         "@closing_contract+ t4_state=0:AWAIT | t4_positions=4 | ",
-                        "web_echo=true | no_leak=true"
+                        "third_key=true | no_leak=true"
                     )
                 ),
                 "Z=-1 | CONTRACT+",
@@ -1222,7 +1285,7 @@ mod tests {
             ),
             row_hull(&box_bot, "Z=0 | [/C.2]"),
             row_hull(
-                &format!("+---[ C.3: HANDOFF & WEB ECHO ] {}+", "-".repeat(81)),
+                &format!("+---[ C.3: HANDOFF & 3RD KEY ] {}+", "-".repeat(82)),
                 "Z=0 | C.3: SEAL",
             ),
             row_code("[closing.handoff]", "Z=0 | HANDOFF"),
@@ -1234,9 +1297,9 @@ mod tests {
             row_hull(
                 &format!(
                     "| {:<113}|",
-                    "@scripture_web_echo 1 Thessalonians 5:21 :: \"Test all things...\""
+                    "@scripture_third_key 1 Thessalonians 5:21 (open:WEB) [C121.209]"
                 ),
-                "Z=-1 | WEB ECHO",
+                "Z=-1 | 3RD KEY",
             ),
             row_hull(&box_bot, "Z=0 | [/C.3]"),
             cap,
@@ -1283,7 +1346,7 @@ mod tests {
             row_hull(
                 &format!(
                     "| {:<112}|",
-                    "[C.1] Seal | [C.2] T4 Switch | [C.3] Extern C | [C.4] WEB Echo"
+                    "[C.1] Seal | [C.2] T4 Switch | [C.3] Extern C | [C.4] 3RD KEY"
                 ),
                 "Z=-1 | MAP",
             ),
@@ -1300,7 +1363,7 @@ mod tests {
             row_hull(
                 &format!(
                     "| {:<112}|",
-                    "@closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true"
+                    "@closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true"
                 ),
                 "Z=-1 | CONTRACT+",
             ),
@@ -1335,15 +1398,15 @@ mod tests {
             row_code("#endif", "Z=0 | ENDIF"),
             row_hull(&box_bot, "Z=0 | [/C.3]"),
             row_hull(
-                &format!("+---[ C.4: SCRIPTURE ECHO ] {}+", "-".repeat(85)),
-                "Z=0 | C.4: ECHO",
+                &format!("+---[ C.4: SCRIPTURE 3RD KEY ] {}+", "-".repeat(82)),
+                "Z=0 | C.4: 3RD",
             ),
             row_hull(
                 &format!(
                     "| {:<112}|",
-                    "@scripture_web_echo Leviticus 19:35 -- \"Just weights...\""
+                    "@scripture_third_key Leviticus 19:35 (open:WEB) [C14.129]"
                 ),
-                "Z=-1 | WEB",
+                "Z=-1 | 3RD",
             ),
             row_code("#endif /* OMNI_TEST_H */", "Z=-1 | EOF"),
             row_hull(&box_bot, "Z=0 | [/C.4]"),
@@ -1380,7 +1443,7 @@ mod tests {
         assert_eq!(a.profile.observed_t4_positions.len(), 4);
         assert_eq!(a.profile.observed_baton_consumers, Some(2));
         assert!(a.profile.has_profile_dev && a.profile.has_profile_release);
-        assert!(a.profile.has_web_echo);
+        assert!(a.profile.has_third_key);
 
         let c_src = sample_standard_c_closing_header();
         let mut rc = CheckReport::default();
@@ -1581,7 +1644,7 @@ mod tests {
             1,
         );
         let ooo_c10 = ooo_c10.replacen(
-            "C.3: HANDOFF & WEB ECHO",
+            "C.3: HANDOFF & 3RD KEY",
             "C.4: LATE ROOM",
             1,
         );
@@ -1651,6 +1714,37 @@ mod tests {
         assert!(a.tier.is_passing());
         assert_eq!(r.error_count(), 0);
         assert_eq!(r.closing_outdated, 1);
+
+        let contract_new = format!(
+            "{:<113}|",
+            "@closing_contract+ t4_state=0:AWAIT | t4_positions=4 | third_key=true | no_leak=true"
+        );
+        let contract_old = format!(
+            "{:<113}|",
+            "@closing_contract+ t4_state=0:AWAIT | t4_positions=4 | web_echo=true | no_leak=true"
+        );
+        let key_new = format!(
+            "{:<113}|",
+            "@scripture_third_key 1 Thessalonians 5:21 (open:WEB) [C121.209]"
+        );
+        let key_old = format!(
+            "{:<113}|",
+            "@scripture_web_echo 1 Thessalonians 5:21 :: \"Test all things...\""
+        );
+        let legacy_echo = sample_standard_closing_toml()
+            .replace(&contract_new, &contract_old)
+            .replace(&key_new, &key_old);
+        let mut rl = CheckReport::default();
+        let al = audit_closing_with_rules(
+            Path::new("legacy_echo.toml"),
+            &legacy_echo,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut rl,
+        );
+        assert_eq!(al.tier, ClosingTier::AlignedOutdated, "issues: {:?}", rl.issues);
+        assert_eq!(rl.error_count(), 0);
+        assert!(al.gaps.iter().any(|g| g.starts_with("legacy:")));
     }
 
     // -------------------------------------------------------------------------

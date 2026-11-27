@@ -39,14 +39,14 @@
 // || |                3. Data/Fallback Seam: external inputs override O.4 fallback floors; <POLYGLOT/ABI INVARIANT>.   | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     ||                 ||
-// ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+// ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
 // ||   : @scripture_kjv <Book Chapter:Verse>                                                                           : || [KJV 0] ANCHOR  ||
 // ||   :   "<Exact Track 3 KJV witness verse text>" [<COORD>]                                                          : ||                 ||
 // ||   : @scripture_web <Book Chapter:Verse>                                                                           : || [WEB +1] LIGHT  ||
 // ||   :   "<Exact Track 3 WEB witness verse text>" [<COORD>]                                                          : ||                 ||
 // ||   :   Coordinates: [<KJV_COORD>] (<KJV_REF>) | [<WEB_COORD>] (<WEB_REF>) dual-witness anchor                      : ||                 ||
 // ||   : @principle     <Single-line governing principle bridging Scripture witness to engineering truth>              : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V1:<16-HEX-LEDGER-KEY>:<48-HEX-HMAC-DIGEST>                                         : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:<O|C>:<24-HEX-HMAC96>:<48-HEX-CAPSULE>                                           : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||

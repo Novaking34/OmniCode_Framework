@@ -35,7 +35,7 @@
 # ||   : @scripture_web Nehemiah 9:14                                                                                   : || [Z:-1] WEB (+1) ||
 # ||   :   WEB=+1 coordinate [C51.132[00++-]] right statutes witness anchor.                                            : || [Z:-1] LIGHT    ||
 # ||   : @principle     Plain double-bracket slates mirror Cargo crates and lint walls cleanly                          : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V1:e4703278dbdcc817:93aa26077079ad5a962540c133f22602edf2c5441fcf1f7e                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:6dddef8f41e5d044e3b5988d:82c3edc8fe378f636d79e5a2ba6d04e1f69a74415e05bef8       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -219,11 +219,12 @@
 # ||                                                                                                                      || [C.3] OPEN      ||
 # ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
 # ||   : @closing_contract archetype=cargo_slate_closing | profiles=dev+release | t4_state=+1:PROCEED                   : || [C.3] VERDICT   ||
-# ||   : @closing_contract+ t4_positions=4 | web_echo=true | no_leak=true                                               : || [C.3] VERDICT+  ||
+# ||   : @closing_contract+ t4_positions=4 | third_key=true | no_leak=true                                              : || [C.3] VERDICT+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
 # ||                                                                                                                      || [C.4] OPEN      ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Nehemiah 9:14                                                                              : || [C.4] ECHO_REF  ||
-# ||   :   WEB=+1 unseal coordinate: [C51.132[00++-]] (Nehemiah 9:14 right statutes witness)                            : || [C.4] ANCHOR    ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Genesis 25:17 (open:WEB) [C2.189[+0---]]                                                  : || [C.4] 3RD_KEY   ||
+# ||   :   "These are the years of the life of Ishmael: one hundred thirty-seven years. He gave up the spirit and died, : || [C.4] 3RD_TXT   ||
+# ||   :    and was gathered to his people."                                                                            : || [C.4] 3RD_TXT+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # +===========================================================================================================================================+

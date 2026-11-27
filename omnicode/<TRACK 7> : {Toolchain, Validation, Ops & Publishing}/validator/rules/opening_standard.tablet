@@ -35,7 +35,7 @@
 ||   :   "Two boards shall you make for the corners of the tent in the far part."                                       : || [Z:-1] LIGHT    ||
 ||   :   Coordinates: [C3.62] (Genesis 28:18) | [C9.71] (Exodus 26:23) dual-witness tablet coordinates                  : || [Z:-1] ANCHOR   ||
 ||   : @principle     Standing gate stones verify zero orphan lines and intake posture                                  : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V1:049bb1737753c83c:6c8d24b43854105bf7e6abc7d1f740627698f27b5b0377c4                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:3a2c0678c3c4bca8f5b7badd:f133a5c7c3fa529d713733a86d16c7d4991cf580cce8d5d6         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -144,7 +144,7 @@
 || Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & T4 | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo            || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo           | || [C.0] MAP       ||
+|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key          | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: TRACK 7 CONSUMER, QUAD-STATE T4 SWITCH & OPENING STANDARD SEAL | Z=0 PORT ]-------------------------------+ || [C.1] PORT_BOX  ||
 || | ROOM 5.1: TRACK 7 CONSUMER & OPENING STANDARD SEAL                                                                 | || [ROOM 5.1] HDR  ||
@@ -162,11 +162,10 @@
 ||   : For Systems Programmers & Consumers: Releases verified Block 2 conformance schema to omnicheck::opening.         : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true  : || [C.3] VERDICT   ||
+||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true : || [C.3] VERDICT   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Exodus 26:23                                                                                 : || [C.4] ECHO_REF  ||
-||   :   "Two boards shall you make for the corners of the tent in the far part."                                       : || [C.4] ECHO_TXT  ||
-||   :   WEB=+1 unseal coordinate: [C9.71] (Exodus 26:23)                                                               : || [C.4] ANCHOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Hebrews 2:18 (open:WEB) [C123.117[000--]]                                                   : || [C.4] 3RD_KEY   ||
+||   :   "For in that he himself has suffered being tempted, he is able to help those who are tempted."                 : || [C.4] 3RD_TXT   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=============================================================================================================================================+

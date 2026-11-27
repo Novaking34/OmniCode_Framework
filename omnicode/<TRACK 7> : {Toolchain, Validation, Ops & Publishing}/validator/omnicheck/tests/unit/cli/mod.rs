@@ -47,8 +47,8 @@
 use std::path::PathBuf;
 
 use omnicheck::cli::{
-    CLI_MODULE_ID, CheckCmd, OutputFormat, ToolchainCmd, cli_self_audit, cli_status, is_cli_ready,
-    parse_check_args, parse_toolchain_args,
+    CLI_MODULE_ID, CheckCmd, FmtMode, OutputFormat, ToolchainCmd, cli_self_audit, cli_status,
+    is_cli_ready, parse_check_args, parse_toolchain_args,
 };
 
 // =============================================================================
@@ -100,6 +100,27 @@ fn test_unit_cli_sec1_always_pass_flag_variants_and_chain_inheritance() {
         }
         other => panic!("unexpected chain cmd: {other:?}"),
     }
+
+    match parse_toolchain_args(&args(&[
+        "fmt",
+        "--diff",
+        "--tolerance=6",
+        "--templates=/tmp/t",
+        "chassis.rs",
+    ]))
+    .unwrap()
+    {
+        ToolchainCmd::Check(inner) => match inner.cmd {
+            CheckCmd::Fmt(fcmd) => {
+                assert_eq!(fcmd.mode, FmtMode::Diff);
+                assert_eq!(fcmd.tolerance, 6);
+                assert_eq!(fcmd.templates_dir, Some(PathBuf::from("/tmp/t")));
+                assert_eq!(fcmd.paths, vec![PathBuf::from("chassis.rs")]);
+            }
+            other => panic!("unexpected inner cmd: {other:?}"),
+        },
+        other => panic!("unexpected fmt chain cmd: {other:?}"),
+    }
 }
 
 #[test]
@@ -110,6 +131,11 @@ fn test_unit_cli_sec2_never_fail_rejects_missing_values_and_bad_clusters() {
     assert!(parse_check_args(&args(&["-rs", "/tmp/r", "status"])).is_err());
     assert!(parse_check_args(&args(&["track"])).is_err());
     assert!(parse_check_args(&args(&["track", "a", "b"])).is_err());
+    assert!(parse_check_args(&args(&["fmt", "--check", "--write", "a.rs"])).is_err());
+    assert!(parse_check_args(&args(&["fmt", "--tolerance", "0", "a.rs"])).is_err());
+    assert!(parse_check_args(&args(&["fmt", "--tolerance=25", "a.rs"])).is_err());
+    assert!(parse_check_args(&args(&["fmt", "--templates=", "a.rs"])).is_err());
+    assert!(parse_check_args(&args(&["fmt"])).is_err());
     assert!(parse_toolchain_args(&args(&["all", "unexpected"])).is_err());
 }
 

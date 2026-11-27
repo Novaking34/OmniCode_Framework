@@ -32,7 +32,7 @@
 # ||   :   "The measuring line shall go out further straight onward to the hill Gareb, and shall turn about to Goah."   : || [Z:-1] LIGHT    ||
 # ||   :   Coordinates: [C94.58] (Zechariah 2:1) | [C81.47] (Jeremiah 31:39) dual-witness ruler coordinates             : || [Z:-1] ANCHOR   ||
 # ||   : @principle     Measuring lines fix the 143+1 LF hull, center spine, and court width                            : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V1:e42eef294b5d0b75:07fba85b0d4e7df74902ee00c7a24bbc77fa8018f2f03b51                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:b08f6052a4d9528371976a81:360d6b22d73ca13cd58981c739bd2bb2072ba60fd9d5b744       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -155,7 +155,7 @@ require_tablet_pair = true                                                      
 # || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 # +=======================================================================================================================+===================+
 # || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]--------------------------------------------------------------------+ || [C.0] INDEX     ||
-# || | C.1 Closing Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo          | || [C.0] MAP       ||
+# || | C.1 Closing Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key         | || [C.0] MAP       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: Closing Seal, Quad-State T4 Switch & Consumers | Z=0 PORT ]---------------------------------------------+ || [C.1] PORT_BOX  ||
 [closing.seal]                                                                                                        # | || [C.1] SEAL_TB   ||
@@ -173,11 +173,12 @@ status = "TRACK7_STRUCTURAL_RULERS_SEALED"                                      
 # ||   : For Systems Programmers & Consumers: Releases authoritative structural rulers to omnicheck::rules at T4=+1.    : || [C.2] ENGINE    ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 # ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-# ||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true: || [C.3] VERDICT   ||
+# ||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true:|| [C.3] VERDICT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Jeremiah 31:39                                                                             : || [C.4] ECHO_REF  ||
-# ||   :   "The measuring line shall go out further straight onward to the hill Gareb, and shall turn about to Goah."   : || [C.4] ECHO_TXT  ||
-# ||   :   WEB=+1 unseal coordinate: [C81.47] (Jeremiah 31:39)                                                          : || [C.4] ANCHOR    ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Esther 1:19 (open:WEB) [C52.88[0--+0]]                                                    : || [C.4] 3RD_KEY   ||
+# ||   :   "If it please the king, let a royal commandment go from him, and let it be written among the laws of the     : || [C.4] 3RD_TXT   ||
+# ||   :    Persians and the Medes, so that it cannot be altered, that Vashti may never again come before King          : || [C.4] 3RD_TXT+  ||
+# ||   :    Ahasuerus; and let the king give her royal estate to another who is better than she."                       : || [C.4] 3RD_TXT+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # +=======================================================================================================================+===================+

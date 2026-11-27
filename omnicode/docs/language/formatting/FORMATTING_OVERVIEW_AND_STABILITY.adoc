@@ -33,7 +33,7 @@
 ||   : @scripture_web 1 Corinthians 14:33                                                                               : || [Z:-1] WEB (+1) ||
 ||   :   "for God is not a God of confusion, but of peace. As in all the assemblies of the saints,"                     : || [Z:-1] LIGHT    ||
 ||   : @principle     Ordered line-upon-line governance keeps every tier clear without confusion                        : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V1:42e9c6206dce404c:78c38d035e76bd8c55a536960c1d696c24458e2172f634d7                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:7233ba731682b00285dd791f:f0d0d81aaf47472ebd84ff2fd3ab824a1c30027ffba16d60         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -308,7 +308,7 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/*.adoc
 || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo                 | || [C.0] MAP       ||
+|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key                | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
 || | - proceed  : +1:PROCEED   ( All 9 formatting specs at +1:STANDARD 143+1 LF = 144 B & zero broken links )           | || [C.1] POS_1     ||
@@ -322,12 +322,14 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/*.adoc
 ||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true                 : || [C.3] VERDICT   ||
+||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | third_key=true                : || [C.3] VERDICT   ||
 ||   : status=OMNICODE_FORMATTING_OVERVIEW_143_STANDARD                                                                 : || [C.3] STATUS    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo 1 Corinthians 14:33 [C118.37]                                                                : || [C.4] ECHO_REF  ||
-||   :   "for God is not a God of confusion, but of peace. As in all the assemblies of the saints,"                     : || [C.4] ECHO_TXT  ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Joshua 15:8 (open:WEB) [C25.136[0+--0]]                                                     : || [C.4] 3RD_KEY   ||
+||   :   "and the border went up by the valley of the son of Hinnom to the side of the Jebusite southward (the same is  : || [C.4] 3RD_TXT   ||
+||   :    Jerusalem); and the border went up to the top of the mountain that lies before the valley of Hinnom westward, : || [C.4] 3RD_TXT+  ||
+||   :    which is at the uttermost part of the valley of Rephaim northward;"                                           : || [C.4] 3RD_TXT+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=========================================================================================================================+===================+
 ////

@@ -59,12 +59,13 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use crate::auditors::metadata::{
-    MetadataFileKind, contains_z_compact, strip_metadata_line_decor,
+    MetadataFileKind, contains_z_compact, inspect_framed_image_span,
+    inspect_open_border_adoc_span, strip_metadata_line_decor,
 };
 use crate::core::{
-    CheckReport, OpeningTier, find_opening_vestibule_span, is_block_banner_line,
-    is_supported_vault_width, strip_unquoted_hash, strip_vault_comment_prefix,
-    vault_pillar_idx_for_width, vault_room_right_idx_for_width,
+    CheckReport, OpeningTier, find_open_border_adoc_span, find_opening_vestibule_span,
+    is_block_banner_line, is_open_border_beam, is_supported_vault_width, strip_unquoted_hash,
+    strip_vault_comment_prefix, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 
@@ -203,13 +204,16 @@ pub fn extract_opening_profile_with_rules(
     }
 
     let preamble_end = if prof.has_140_vestibule && block2_idx > 0 {
-        let prev_trim = strip_vault_comment_prefix(lines[block2_idx - 1]);
+        let prev_line = lines[block2_idx - 1];
+        let prev_trim = strip_vault_comment_prefix(prev_line);
+        let prev_is_beam = kind == MetadataFileKind::Adoc
+            && is_open_border_beam(prev_line, rules.adoc_ceiling_cols);
         let shared_frame_joint = block2_idx >= 2
             && prev_trim.starts_with("+===")
             && strip_vault_comment_prefix(lines[block2_idx - 2]).starts_with("||");
         if shared_frame_joint {
             block2_idx
-        } else if prev_trim.starts_with("+===") {
+        } else if prev_trim.starts_with("+===") || prev_is_beam {
             block2_idx - 1
         } else {
             block2_idx
@@ -219,8 +223,11 @@ pub fn extract_opening_profile_with_rules(
     };
     prof.orphan_preamble_lines = count_orphan_preamble_lines(&lines[..preamble_end], kind, rules);
 
-    let scan_start = if prof.has_140_vestibule && block2_idx > 0
-        && strip_vault_comment_prefix(lines[block2_idx - 1]).starts_with("+===")
+    let scan_start = if prof.has_140_vestibule
+        && block2_idx > 0
+        && (strip_vault_comment_prefix(lines[block2_idx - 1]).starts_with("+===")
+            || (kind == MetadataFileKind::Adoc
+                && is_open_border_beam(lines[block2_idx - 1], rules.adoc_ceiling_cols)))
     {
         block2_idx - 1
     } else {
@@ -252,7 +259,7 @@ fn inspect_opening_vestibule_geometry(
         prof.has_140_vestibule = true;
         let span = &lines[start_ln - 1..end_ln];
         prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
-        let errs = crate::auditors::metadata::inspect_framed_image_span(
+        let errs = inspect_framed_image_span(
             span,
             start_ln,
             "Opening Image",
@@ -261,6 +268,44 @@ fn inspect_opening_vestibule_geometry(
         );
         prof.vestibule_geometry_errors.extend(errs);
         return;
+    }
+
+    if kind == MetadataFileKind::Adoc {
+        if let Some((start_ln, end_ln)) = find_open_border_adoc_span(
+            lines,
+            block2_line,
+            block3_line,
+            rules.adoc_ceiling_cols,
+        ) {
+            prof.has_140_vestibule = true;
+            let span = &lines[start_ln - 1..end_ln];
+            let first_len = span.first().copied().map_or(rules.adoc_ceiling_cols, str::len);
+            prof.detected_vault_cols = first_len;
+            prof.vestibule_geometry_errors.extend(inspect_open_border_adoc_span(
+                span,
+                start_ln,
+                "Opening Image",
+                rules.adoc_ceiling_cols,
+                rules.adoc_max_line_cols,
+            ));
+            return;
+        }
+        let lo = block2_line.saturating_sub(2);
+        let hi = (block2_line + 1).min(lines.len()).min(block3_line - 1);
+        if let Some((idx, _)) = lines
+            .iter()
+            .enumerate()
+            .take(hi)
+            .skip(lo)
+            .find(|(_, l)| is_open_border_beam(l, rules.adoc_ceiling_cols))
+        {
+            prof.has_140_vestibule = true;
+            prof.vestibule_geometry_errors.push((
+                idx + 1,
+                "Block 2 Open-Border Opening opens without closing `===...===` floor".into(),
+            ));
+            return;
+        }
     }
 
     let lo = block2_line.saturating_sub(2);
@@ -396,13 +441,14 @@ fn extract_omitted_chambers_on_line(
     raw_line: &str,
     clean: &str,
     kind: MetadataFileKind,
+    allow_open_adoc: bool,
 ) -> Vec<String> {
     let upper = clean.to_ascii_uppercase();
     if !upper.contains("[OMITTED]") {
         return Vec::new();
     }
     let trim = raw_line.trim_start();
-    if kind == MetadataFileKind::Adoc && !trim.starts_with("||") {
+    if kind == MetadataFileKind::Adoc && !trim.starts_with("||") && !allow_open_adoc {
         return Vec::new();
     }
     let mut out = Vec::new();
@@ -459,12 +505,14 @@ fn scan_block2_chambers_and_wiring(
     let mut in_adoc_fence = false;
     let mut in_c_block_comment = false;
     let mut rust_block_depth = 0usize;
+    let mut in_adoc_comment = false;
 
     for (rel_idx, raw_line) in block2_lines.iter().enumerate() {
         let line_no = scan_start_ln + rel_idx;
         if kind == MetadataFileKind::Adoc {
             let trim = raw_line.trim();
             if trim == "////" {
+                in_adoc_comment = !in_adoc_comment;
                 last_chamber = 0;
                 combined_range = None;
                 continue;
@@ -481,7 +529,8 @@ fn scan_block2_chambers_and_wiring(
             }
         }
         if !in_adoc_fence {
-            for tag in extract_omitted_chambers_on_line(raw_line, &clean, kind) {
+            let allow_open_adoc = prof.has_140_vestibule && in_adoc_comment;
+            for tag in extract_omitted_chambers_on_line(raw_line, &clean, kind, allow_open_adoc) {
                 if !prof.omitted_chambers.contains(&tag) {
                     prof.omitted_chambers.push(tag);
                 }

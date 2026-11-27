@@ -36,7 +36,7 @@
 ||   : @scripture_web 2 Timothy 2:19                                                                                    : || [Z:-1] WEB (+1) ||
 ||   :   "However God's firm foundation stands, having this seal, \"The Lord knows those who are his\"..."              : || [Z:-1] LIGHT    ||
 ||   : @principle     Clear Block 1 identity seals every file with unforgeable provenance                               : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V1:bdf1597d440fc9c4:29f4307c866b99d79eb5a2c63b0d92f5dc2a5bd744f0e4a5                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:baedb410f45b4f63c7994f57:86d37f833dc02e62ec33a383a687f86cfa215293124ec4d6         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -208,7 +208,7 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/METADATA_
 || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo                 | || [C.0] MAP       ||
+|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key                | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
 || | - proceed  : +1:PROCEED   ( All 8 Vault modules, 23 tags, 143+1 LF = 144 B, OMNI-SEAL-V1 & WEB echo verified )     | || [C.1] POS_1     ||
@@ -222,12 +222,12 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/METADATA_
 ||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true                 : || [C.3] VERDICT   ||
+||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | third_key=true                : || [C.3] VERDICT   ||
 ||   : status=OMNICODE_METADATA_BLOCK_143_STANDARD                                                                      : || [C.3] STATUS    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo 2 Timothy 2:19 [C122.200]                                                                    : || [C.4] ECHO_REF  ||
-||   :   "However God's firm foundation stands, having this seal, \"The Lord knows those who are his\"..."              : || [C.4] ECHO_TXT  ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Numbers 33:6 (open:WEB) [C19.150[0+0+-]]                                                    : || [C.4] 3RD_KEY   ||
+||   :   "They traveled from Succoth, and encamped in Etham, which is in the edge of the wilderness."                   : || [C.4] 3RD_TXT   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=========================================================================================================================+===================+
 ////

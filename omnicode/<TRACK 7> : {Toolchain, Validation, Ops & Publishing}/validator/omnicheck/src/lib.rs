@@ -75,6 +75,7 @@
 pub mod auditors;
 pub mod cli;
 pub mod core;
+pub mod fmt;
 pub mod rules;
 pub mod scripture;
 
@@ -114,13 +115,14 @@ use crate::rules::{load_ruleset_from_dir, rules_self_audit};
 // -----------------------------------------------------------------------------
 
 /// Exhaustive list of clean-room Rust source and manifest files inside `omnicheck`.
-pub const OMNICHECK_SELF_FILES: [&str; 23] = [
+pub const OMNICHECK_SELF_FILES: [&str; 24] = [
     "Cargo.toml",
     "src/lib.rs",
     "src/main.rs",
     "src/bin/omnitool.rs",
     "src/cli.rs",
     "src/core.rs",
+    "src/fmt.rs",
     "src/rules.rs",
     "src/scripture.rs",
     "src/auditors/mod.rs",
@@ -186,6 +188,7 @@ pub fn audit_library_invariants() -> Result<(), &'static str> {
         return Err("OMNICHECK_SELF_FILES invariant violated: empty manifest");
     }
     core_self_audit()?;
+    crate::fmt::fmt_self_audit()?;
     rules_self_audit()?;
     crate::scripture::scripture_self_audit()?;
     crate::cli::cli_self_audit()?;
@@ -315,7 +318,7 @@ mod tests {
         assert!(audit_library_invariants().is_ok());
         assert_eq!(CRATE_VERSION, "0.1.3");
         assert!(CRATE_STANDARD.contains("Rev 5"));
-        assert_eq!(OMNICHECK_SELF_FILES.len(), 23);
+        assert_eq!(OMNICHECK_SELF_FILES.len(), 24);
         assert_eq!(LIB_MODULE_ID, "omnicode.track7.validator.omnicheck.lib");
     }
 

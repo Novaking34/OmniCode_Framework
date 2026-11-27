@@ -300,8 +300,11 @@
             { "column": 143, "color": "#bf616a" }
         ],
         "editor.wordWrap": "on",
+        "editor.wordWrapColumn": 143,
+        "editor.maxTokenizationLineLength": 20000,
         "editor.tabSize": 2,
         "editor.insertSpaces": true,
+        "editor.formatOnSave": false,
         "editor.quickSuggestions": {
             "other": "on",
             "comments": "off",
@@ -369,9 +372,11 @@
     // BLOCK 5: CLOSING BLOCK
     // ( Workstation Invariants & Status Seal )
     // =========================================================================
-    // - Full Sovereign Vellum rulers: 70 (center), 80 (banner), 100 (tablet/
-    //   code), 120 (Inner/Outer Court pillar), 140 (Full Canonical Vault wall).
+    // - Sovereign Option A rulers: 72 (margin), 80 (banner), 100 (code),
+    //   121/124 (inner/pillar), 140 (legacy vault), 143 (Option A hull).
+    // - AsciiDoc open-border policy: 143-col ceiling/floor beams, zero side
+    //   walls, and prose wrapping at 143 cols (up to 1024-col hard ceiling).
     // - Portable ${workspaceFolder} submodule binding; zero machine lock-in.
-    // Status: VSCODE_SETTINGS_SOVEREIGN_VELLUM_140_SEALED (+1:PROCEED)
+    // Status: VSCODE_SETTINGS_OPTION_A_143_OPEN_ADOC_SEALED (+1:PROCEED)
     // =========================================================================
 }

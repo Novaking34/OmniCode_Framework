@@ -33,7 +33,7 @@
 ||   : @scripture_web Amos 7:7                                                                                          : || [Z:-1] WEB (+1) ||
 ||   :   "Thus he showed me and behold, the Lord stood beside a wall made by a plumb line, with a plumb line..."        : || [Z:-1] LIGHT    ||
 ||   : @principle     Self-auditing plumb lines verify invariants cleanly before downstream handoff                     : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V1:1d228724453413b7:decc591a4a3bd516cca69632c292c6281af408785dc76946                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:9df982dc33e9c3fbf71e268e:9b4204bda455bec520f8a16711317a73b3cd2953f4175144         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -200,7 +200,7 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/AUDIT_BLO
 || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo                 | || [C.0] MAP       ||
+|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key                | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
 || | - proceed  : +1:PROCEED   ( A.0..A.N bench, non-destructive firewall, 143+1 LF = 144 B & T4 tripwires verified )   | || [C.1] POS_1     ||
@@ -214,12 +214,13 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/AUDIT_BLO
 ||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true                 : || [C.3] VERDICT   ||
+||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | third_key=true                : || [C.3] VERDICT   ||
 ||   : status=OMNICODE_AUDIT_BLOCK_143_STANDARD                                                                         : || [C.3] STATUS    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Amos 7:7 [C92.115]                                                                           : || [C.4] ECHO_REF  ||
-||   :   "Thus he showed me and behold, the Lord stood beside a wall made by a plumb line, with a plumb line..."        : || [C.4] ECHO_TXT  ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key John 3:21 (open:WEB) [C107.148[0+000]]                                                      : || [C.4] 3RD_KEY   ||
+||   :   "But he who does the truth comes to the light, that his works may be revealed, that they have been done in     : || [C.4] 3RD_TXT   ||
+||   :    God.""                                                                                                        : || [C.4] 3RD_TXT+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=========================================================================================================================+===================+
 ////

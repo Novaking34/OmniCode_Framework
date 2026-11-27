@@ -79,23 +79,24 @@ extern "C" {                                                                    
 // || +---[ O.6: Domain Ontology, Quad-State T4 Enum & POD Structs | Z=0 ONTOLOGY ]-------------------------------------+ || [O.6] ONTOLOGY  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.6] NO_ASM    ||
 // || +--[ omnicode_template_status_t ]-----------------------------------------------------------------------------====+ || >> STATUS_ENUM  ||
-// ||   + - [ DOC: Explicit Quad-State T4 Status Contract ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||   : Everyday: Gives every probe a named four-way outcome instead of raw magic numbers.                            : ||                 ||
-// ||   : Systems : Explicit non-anonymous T4 alignment enum (+1 PROCEED, 0 AWAIT, -1 ROLLBACK, -2 HALT).               : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+/// @brief Quad-state T4 outcome status across template validation and triad gates (+1/0/-1/-2).                     // | || [O.6] DOC_ST1   ||
+/// @note Everyday: Gives every check four clear traffic-light signals instead of raw numbers.                       // | || [O.6] DOC_ST2   ||
+/// @note Systems: Explicit signed ABI constants matching Rust #[repr(i8)] TemplateStatus cleanly.                   // | || [O.6] DOC_ST3   ||
 enum omnicode_template_status {                                                                                      // | ||                 ||
-  OMNI_TMPL_PROCEED = 1,                                                                                           // ==| || [+1] PROCEED    ||
-  OMNI_TMPL_AWAIT = 0,                                                                                               // | || [0] AWAIT       ||
-  OMNI_TMPL_ROLLBACK = -1,                                                                                           // | || [-1] ROLLBACK   ||
-  OMNI_TMPL_HALT = -2                                                                                                // | || [NULL] HALT     ||
+  OMNI_TMPL_PROCEED = 1,   /**< Nominal +1:PROCEED verdict: state and bounds verified cleanly. */                    // | || [+1] PROCEED    ||
+  OMNI_TMPL_AWAIT = 0,     /**< Balanced 0:AWAIT verdict: fallback or degraded MIN mode active. */                   // | || [0] AWAIT       ||
+  OMNI_TMPL_ROLLBACK = -1, /**< Reject -1:ROLLBACK verdict: bad revision or corridor breach. */                      // | || [-1] ROLLBACK   ||
+  OMNI_TMPL_HALT = -2      /**< Fail-closed NULL:HALT verdict (-2): hard tripwire gate fired. */                     // | || [NULL] HALT     ||
 };                                                                                                                   // | ||                 ||
 // || +-------------------------------------------------------------------------------------------------------------====+ ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] DIVIDE    ||
 // || +--[ omnicode_template_cfg_t ]--------------------------------------------------------------------------------====+ || >> CONFIG_POD   ||
-/** @brief Stack-only POD configuration record for zero-heap initialization. */                                      // | ||                 ||
+/// @brief Stack-only 8-byte POD configuration record (zero padding holes across C/C++/Rust).                        // | || [O.6] DOC_CF1   ||
+/// @note Everyday: Stores module version and requested capacity cleanly on the stack with no heap.                  // | || [O.6] DOC_CF2   ||
+/// @note Systems: Matches Rust #[repr(C)] TemplateCfg (8B total, 4B align, offsets 0..7).                           // | || [O.6] DOC_CF3   ||
 typedef struct omnicode_template_cfg {                                                                               // | ||                 ||
-  uint32_t version_tag;                                                                                              // | || [POD] VERSION   ||
-  uint32_t flags;                                                                                                    // | || [POD] FLAGS     ||
+  uint32_t version_tag; /**< Interface revision tag matching OMNI_TEMPLATE_INTERFACE_REV (0..3). */                  // | || [POD] VERSION   ||
+  uint32_t flags;       /**< Requested or normalized capacity flags within O.4 corridor (4..7). */                   // | || [POD] FLAGS     ||
 } omnicode_template_cfg_t;                                                                                         // ==| || [POD] TYPEDEF   ||
 // || +-------------------------------------------------------------------------------------------------------------====+ ||                 ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | ||                 ||

@@ -120,19 +120,32 @@ pub fn audit_adoc_content_with_rules(
         }
 
         if in_comment {
-            let allow_vault = crate::core::is_sovereign_vault_line(line, rules.vault_cols);
-            if line.len() > rules.max_line_cols && !allow_vault {
+            let is_closed_vault = crate::core::is_sovereign_vault_line(line, rules.vault_cols);
+            let is_open_beam = crate::core::is_open_border_beam(line, rules.adoc_ceiling_cols);
+            if !is_closed_vault && !is_open_beam && line.len() > rules.adoc_max_line_cols {
                 report.push_error(
                     path,
                     Some(line_no),
                     format!(
                         "Comment block line {} > {} cols",
                         line.len(),
-                        rules.max_line_cols
+                        rules.adoc_max_line_cols
                     ),
                 );
             }
             continue;
+        }
+
+        if line.len() > rules.adoc_max_line_cols {
+            report.push_error(
+                path,
+                Some(line_no),
+                format!(
+                    "AsciiDoc line {} > {} cols",
+                    line.len(),
+                    rules.adoc_max_line_cols
+                ),
+            );
         }
 
         if !in_listing && trimmed.starts_with('=') {
@@ -438,13 +451,42 @@ mod tests {
 
     #[test]
     fn test_adoc_sec4_emergence_long_comment_inside_wall_rejected() {
+        let rules = RuleSet::builtin_rev5();
         let over = format!(
             "////\nBLOCK 1:\n{}\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
-            "x".repeat(101)
+            "x".repeat(rules.adoc_max_line_cols + 1)
         );
         let mut r = CheckReport::default();
         audit_adoc_content(Path::new("wall.adoc"), over.as_bytes(), false, &mut r);
         assert_eq!(r.verdict(), T4Verdict::Rollback);
+
+        let beam = "=".repeat(rules.adoc_ceiling_cols);
+        let bad_wall = format!(
+            "////\n{beam}\nBLOCK 1:\n|| illegal side wall ||\n{beam}\n////\n\
+             ////\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n"
+        );
+        let mut rw = CheckReport::default();
+        audit_adoc_content(Path::new("open_bad_wall.adoc"), bad_wall.as_bytes(), false, &mut rw);
+        assert_eq!(rw.verdict(), T4Verdict::Rollback);
+        assert!(rw.issues.iter().any(|i| i.message.contains("side walls")));
+
+        let prose_300 = format!(
+            "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n\
+             = Open Guide\n\n{}\n",
+            "word ".repeat(60)
+        );
+        let mut rok = CheckReport::default();
+        audit_adoc_content(Path::new("open_long.adoc"), prose_300.as_bytes(), false, &mut rok);
+        assert_eq!(rok.verdict(), T4Verdict::Proceed, "{:?}", rok.issues);
+        let long_in_beam = "word ".repeat(60);
+        let beam_errs = crate::auditors::metadata::inspect_open_border_adoc_span(
+            &[&beam, "@project OmniCode", &long_in_beam, &beam],
+            1,
+            "Open Beam",
+            rules.adoc_ceiling_cols,
+            rules.adoc_max_line_cols,
+        );
+        assert!(beam_errs.is_empty(), "{beam_errs:?}");
     }
 
     #[test]

@@ -1,0 +1,80 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | <TOML SCHEMA, POLICY & BOUNDS>   | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Pins | O.4 Envelope | O.5 Variants | O.6 Model | O.7 Posture Gate  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      ||                 ||
+# || +---[ O.1: Schema Identity & Passive Declaration | Z=0 THRESHOLD ]-------------------------------------------------+ || [O.1] SCHEMA    ||
+# ||   + - [ DOC: Machine-Readable Identity & Pair Anchor ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+# ||   : Everyday: Names this TOML data contract, links its companion .tablet sheet, and locks passive W^X mode.        : ||                 ||
+# ||   : Systems : Supplies all data_schema_keys (`id`, `name`, `version`, `interface_rev`, `passivity`, `tablet_pair`).: ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.trackN.layer.template"                                                                                 # | || [O.1] ID        ||
+name = "template_schema"                                                                                              # | || [O.1] NAME      ||
+layer = "template"                                                                                                    # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK      ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "active_template_reference"                                                                                  # | || [O.1] STATUS    ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] WX_SAFE   ||
+tablet_pair = "template.tablet"                                                                                       # | || [O.1] PAIR      ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# || +---[ O.2: W^X Passivity, Zero-Dep & Offline Firewall | Z=0 FIREWALL ]---------------------------------------------+ || [O.2] FIREWALL  ||
+# ||   + - [ DOC: Behavioral Policy Gates At Intake t = 0 ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+# ||   : Everyday: Locks out Python scripts, network calls, and unsafe writes before Block 3 data tables begin.         : ||                 ||
+# ||   : Systems : Explicit booleans cross-checked directly against `@intake_posture` by Track 7 opening auditor.       : ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+wx_safe = true                                                                                                        # | || [O.2] WX_SAFE   ||
+zero_deps = true                                                                                                      # | || [O.2] ZERO_DEPS ||
+python_allowed = false                                                                                                # | || [O.2] NO_PYTHON ||
+allow_global_egress_default = false                                                                                   # | || [O.2] NO_EGRESS ||
+zero_brick_read_only_probes = true                                                                                    # | || [O.2] READ_ONLY ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# || +---[ O.3: Immutable Option A Geometry & Revision Pins | Z=0 PINS ]------------------------------------------------+ || [REQ] O.3 PINS  ||
+# ||   + - [ DOC: Fixed Framing & Revision Constants ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+# ||   : Everyday: Locks exact Option A card width (143 cols + 1 LF = 144 B) and ABI revision number upfront.           : ||                 ||
+# ||   : Systems : Immutable O.3 scalars anchored to Structural Rulers (`vault_cols=143`, `lucas_inner_cols=121`).      : ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+[opening.pins]                                                                                                        # | || [O.3] PINS      ||
+interface_rev = 5                                                                                                     # | || [O.3] REV=5     ||
+vault_cols = 143                                                                                                      # | || [O.3] VAULT=143 ||
+vault_record_bytes = 144                                                                                              # | || [O.3] REC=144   ||
+content_cols = 121                                                                                                    # | || [O.3] LUCAS=121 ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# || +---[ O.4: Elastic Fallback Corridor (MIN / IDEAL / MAX) | Z=0 ENVELOPE ]------------------------------------------+ || [O.4] ENVELOPE  ||
+# ||   + - [ DOC: Quarantined Capacity Fallback Bounds ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+# ||   : Everyday: Declares minimum rescue floor (16), default normal (64), and workstation ceiling (256).              : ||                 ||
+# ||   : Systems : Graceful degradation corridor governing Block 3 `[[tiers]]` and `[[surfaces]]` fallback behavior.    : ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+[opening.envelope]                                                                                                    # | || [O.4] ENVELOPE  ||
+min_cap = 16                                                                                                          # | || [O.4] MIN=16    ||
+ideal_cap = 64                                                                                                        # | || [O.4] IDEAL=64  ||
+max_cap = 256                                                                                                         # | || [O.4] MAX=256   ||
+fallback_tier = "min"                                                                                                 # | || [O.4] FALLBACK  ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# || +---[ O.5: Manifest Variant Mapping Guidance (Track & Cargo Adaptations) | Z=0 VARIANTS ]--------------------------+ || [O.5] VARIANTS  ||
+# || | - Data Contracts (`data/*.toml`) : Keep `[schema]` + `[opening.policy]` as structured directly above.            | || [O.5] DATA_VAR  ||
+# || | - Track Policy (`track.toml`)    : Swap O.1 to `[track]` + `[toolchains]` (`python_allowed = false`); O.3/O.4    | || [O.5] TRACK_VAR ||
+# || |   hold `[architecture]`, `[elasticity]`, and `[filesystem]` bounds.                                              | ||                 ||
+# || | - Cargo Crate (`Cargo.toml`)     : Swap O.1 to `[package]` + `[workspace]`, empty `[dependencies]` in O.2,       | || [O.5] CARGO_VAR ||
+# || |   compilation envelope notes in O.3, and `[features]` (`default`/`std`/`bare_metal`) in O.4.                     | ||                 ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# ||   + - [ O.6: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Sets identity, no-Python safety rules, and min/max stops at the top of the sheet so     : || [O.6] HUMAN     ||
+# ||   :   no data table below can silently violate system boundaries.                                                  : ||                 ||
+# ||   : For Systems Programmers & Architects: Confines `[schema]`, policy firewalls, and elastic pins strictly to      : || [O.6] ENGINE    ||
+# ||   :   Static Hemisphere X (Block 2) prior to Block 3 `[PROTO]` data declarations.                                  : ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# ||   + - [ O.7: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.7] Z=-1 BOX  ||
+# ||   : @intake_posture wx_safe=true | zero_deps=true | python=false | egress=false | read_only=true                   : || [O.7] PROMISE   ||
+# ||   : Equilibrium Confirmed: All O.1..O.6 schema keys, W^X walls, and bounds locked upfront at t = 0.                : || [O.7] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+# +=======================================================================================================================+===================+

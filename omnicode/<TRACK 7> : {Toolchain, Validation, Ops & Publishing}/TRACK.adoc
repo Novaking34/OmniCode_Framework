@@ -33,7 +33,7 @@
 ||   : @scripture_web Titus 1:5                                                                                         : || [Z:-1] WEB (+1) ||
 ||   :   "I left you in Crete for this reason, that you would set in order the things that were lacking..." [C123.8]    : || [Z:-1] LIGHT    ||
 ||   : @principle     Clear track blueprints teach the work to be done before tools run                                 : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V1:8b89bdeff5160046:2d16ac018e582e4970e73b4c2974316a6ccca72d1643a9a6                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:27dfbb6bddbca0c622d1857e:9df83e34f6b5f147a5f35c2fb61248d68c3b640fe4e23333         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -192,7 +192,7 @@ cargo build --release --manifest-path "$M7"
 || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo                 | || [C.0] MAP       ||
+|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key                | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
 || | - proceed  : +1:PROCEED   ( Track 7 Option A docs/rules/manifests at +1:STANDARD & Rust suites verified clean )    | || [C.1] POS_1     ||
@@ -206,12 +206,13 @@ cargo build --release --manifest-path "$M7"
 ||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true                 : || [C.3] VERDICT   ||
+||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | third_key=true                : || [C.3] VERDICT   ||
 ||   : status=TRACK_7_MASTER_SPEC_143_STANDARD                                                                          : || [C.3] STATUS    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Titus 1:5 [C123.8]                                                                           : || [C.4] ECHO_REF  ||
-||   :   "I left you in Crete for this reason, that you would set in order the things that were lacking..."             : || [C.4] ECHO_TXT  ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key 1 John 4:10 (open:WEB) [C126.7[---+0]]                                                      : || [C.4] 3RD_KEY   ||
+||   :   "In this is love, not that we loved God, but that he loved us, and sent his Son as the atoning sacrifice for   : || [C.4] 3RD_TXT   ||
+||   :    our sins."                                                                                                    : || [C.4] 3RD_TXT+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=========================================================================================================================+===================+
 ////

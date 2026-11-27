@@ -32,7 +32,7 @@
 # ||   :   "The hangings for the one side of the gate shall be fifteen cubits; their pillars three, and their sockets 3": || [Z:-1] LIGHT    ||
 # ||   :   Coordinates: [C3.61] (Genesis 28:17) | [C9.99] (Exodus 27:14) dual-witness gate coordinates                  : || [Z:-1] ANCHOR   ||
 # ||   : @principle     Guarded vestibule pillars check O.1..O.6 intake bounds cleanly                                  : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V1:3cfdafdaf10aa182:21c18819c708dbef5b9c73982daa253f20f26eed8966a7de                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:2636514d5a05d9de47f12af6:fdd6f409363a70d3bf581e9c4b1ac9caf21a1cb3ff4c4d68       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -148,7 +148,7 @@ require_tablet_pair = true                                                      
 # || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 # +=======================================================================================================================+===================+
 # || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]--------------------------------------------------------------------+ || [C.0] INDEX     ||
-# || | C.1 Closing Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo          | || [C.0] MAP       ||
+# || | C.1 Closing Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key         | || [C.0] MAP       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: Closing Seal, Quad-State T4 Switch & Consumers | Z=0 PORT ]---------------------------------------------+ || [C.1] PORT_BOX  ||
 [closing.seal]                                                                                                        # | || [C.1] SEAL_TB   ||
@@ -166,11 +166,10 @@ status = "TRACK7_OPENING_STANDARD_SEALED"                                       
 # ||   : For Systems Programmers & Consumers: Releases authoritative Block 2 intake policy to omnicheck::opening.       : || [C.2] ENGINE    ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 # ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-# ||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true: || [C.3] VERDICT   ||
+# ||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true:|| [C.3] VERDICT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Exodus 27:14                                                                               : || [C.4] ECHO_REF  ||
-# ||   :   "The hangings for the one side of the gate shall be fifteen cubits; their pillars three, and their sockets 3": || [C.4] ECHO_TXT  ||
-# ||   :   WEB=+1 unseal coordinate: [C9.99] (Exodus 27:14)                                                             : || [C.4] ANCHOR    ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Ezekiel 8:9 (open:WEB) [C84.206[+00++]]                                                   : || [C.4] 3RD_KEY   ||
+# ||   :   "He said to me, Go in, and see the wicked abominations that they do here."                                   : || [C.4] 3RD_TXT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # +=======================================================================================================================+===================+

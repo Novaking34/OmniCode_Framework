@@ -32,7 +32,7 @@
 # ||   :   "Every word of God is flawless. He is a shield to those who take refuge in him."                             : || [Z:-1] LIGHT    ||
 # ||   :   Coordinates: [C0.106] (Genesis 5:1) | [C71.3] (Proverbs 30:5) dual-witness vault coordinates                 : || [Z:-1] ANCHOR   ||
 # ||   : @principle     Lineage plates verify pure metadata provenance on every file entry                              : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V1:06a7afe2336e8440:29ba344f29d3e9e261528a3e35bed549eecc1af1da66af8e                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:add419003df3634e2027baad:18f6306dac7693bb6b90d50239141033bf54d879d24bdc5b       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -65,7 +65,7 @@ tier_standard = "+1:STANDARD"                                                   
 tier_minimal = "0:MINIMAL"                                                                                            # | || [O.3] MINIMAL   ||
 tier_outdated = "-1:OUTDATED"                                                                                         # | || [O.3] OUTDATED  ||
 tier_failed = "NULL:ERROR"                                                                                            # | || [O.3] FAILED    ||
-seal_prefix = "OMNI-SEAL-V1"                                                                                          # | || [O.3] SEAL_PRE  ||
+seal_prefix = "OMNI-SEAL-V2"                                                                                          # | || [O.3] SEAL_PRE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Minimum Passing Baseline Gates | Z=0 PASS_MIN ]---------------------------------------------------------+ || [O.4] PASS_MIN  ||
 [metadata_pass_minimum]                                                                                               # | || [O.4] MIN_TB    ||
@@ -148,7 +148,7 @@ require_tablet_pair = true                                                      
 # || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 # +=======================================================================================================================+===================+
 # || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]--------------------------------------------------------------------+ || [C.0] INDEX     ||
-# || | C.1 Closing Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo          | || [C.0] MAP       ||
+# || | C.1 Closing Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key         | || [C.0] MAP       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: Closing Seal, Quad-State T4 Switch & Consumers | Z=0 PORT ]---------------------------------------------+ || [C.1] PORT_BOX  ||
 [closing.seal]                                                                                                        # | || [C.1] SEAL_TB   ||
@@ -166,11 +166,12 @@ status = "TRACK7_METADATA_STANDARD_SEALED"                                      
 # ||   : For Systems Programmers & Consumers: Releases authoritative Block 1 conformance schema to omnicheck::metadata. : || [C.2] ENGINE    ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 # ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-# ||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true: || [C.3] VERDICT   ||
+# ||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true:|| [C.3] VERDICT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Proverbs 30:5                                                                              : || [C.4] ECHO_REF  ||
-# ||   :   "Every word of God is flawless. He is a shield to those who take refuge in him."                             : || [C.4] ECHO_TXT  ||
-# ||   :   WEB=+1 unseal coordinate: [C71.3] (Proverbs 30:5)                                                            : || [C.4] ANCHOR    ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key 2 Kings 19:26 (open:WEB) [C41.125[000++]]                                                 : || [C.4] 3RD_KEY   ||
+# ||   :   "Therefore their inhabitants were of small power, they were dismayed and confounded; they were as the grass  : || [C.4] 3RD_TXT   ||
+# ||   :    of the field, and as the green herb, as the grass on the housetops, and as grain blasted before it is grown : || [C.4] 3RD_TXT+  ||
+# ||   :    up."                                                                                                        : || [C.4] 3RD_TXT+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # +=======================================================================================================================+===================+

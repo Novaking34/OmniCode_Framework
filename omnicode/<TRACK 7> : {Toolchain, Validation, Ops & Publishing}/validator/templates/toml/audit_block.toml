@@ -1,0 +1,64 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Schema V&V Gate       | [Z:+1] AUDIT      || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] QA Index | [A.1] Invariants | [A.2] Checks | [A.3] Tripwires | [A.4] WHY & @audit_contract      || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      ||                 ||
+# || +---[ A.0: QA INDEX & Verification Bench (A.0 -> A.1..A.4 | AUDIT --> CLOSING) | Z=0 BENCH ]-----------------------+ || [A.0] QA_INDEX  ||
+# || | - [A.1] [VERIFY]   [audit.invariants] : Static geometry, ASCII, bounds & zero-Python Verification calipers.      | || [A.0] ITEM_1    ||
+# || | - [A.2] [VALIDATE] [audit.checks]     : Non-destructive CLI Validation checks (`omnicheck`, `seal`, `fmt`).      | || [A.0] ITEM_2    ||
+# || | - [A.3] [TRIAD]    [audit.tripwires]  : Quad-state T4 threshold verdicts (+1 / 0 / -1 / NULL) & halt rules.      | || [A.0] ITEM_3    ||
+# || | - [A.4] [EMERGE]   WHY & Contract     : Dual-audience rationale & honest `@audit_contract` verification seal.    | || [A.0] ITEM_4    ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# || +---[ A.1: [VERIFY] Machine-Checked Structural & Bounds Invariants ([audit.invariants]) | Z=0 CALIBERS ]-----------+ || [A.1] VERIFY    ||
+# ||   + - [ DOC: Static Schema & Geometry Calipers ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+# ||   : Everyday: Pins exact width, ASCII text, min/max envelope bounds, and no-Python locks checked automatically.    : ||                 ||
+# ||   : Systems : Passive Verification constants bound cleanly to O.3/O.4 limits (`min_cap`/`max_cap`, `non_destr`).   : ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+[audit.invariants]                                                                                                    # | || [A.1] TABLE     ||
+require_5block = true                                                                                                 # | || [A.1] 5-BLOCK   ||
+ascii_only = true                                                                                                     # | || [A.1] ASCII     ||
+vault_cols = 143                                                                                                      # | || [A.1] VAULT=143 ||
+max_line_cols = 100                                                                                                   # | || [A.1] LINE<=100 ||
+expected_min_cap = 16                                                                                                 # | || [A.1] MIN=16    ||
+expected_max_cap = 256                                                                                                # | || [A.1] MAX=256   ||
+max_external_deps = 0                                                                                                 # | || [A.1] DEPS=0    ||
+python_allowed = false                                                                                                # | || [A.1] PYTHON=NO ||
+non_destructive_audit = true                                                                                          # | || [A.1] NO RM-RF  ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# || +---[ A.2: [VALIDATE] Non-Destructive Validation Command Matrix ([audit.checks]) | Z=0 MATRIX ]--------------------+ || [A.2] VALIDATE  ||
+# ||   + - [ DOC: Read-Only Validator & Formatter Invocations ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+# ||   : Everyday: Lists exact safe commands to verify formatting, contracts, and seals without modifying source files. : ||                 ||
+# ||   : Systems : Declarative non-destructive Validation commands; Cargo.toml pairs empty `[dev-dependencies]` above.  : ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+[audit.checks]                                                                                                        # | || [A.2] TABLE     ||
+omnicheck_toml = "omnicheck toml <FILE>.toml -v"                                                                      # | || [A.2] TOML_CHK  ||
+omnicheck_seal = "omnicheck seal --verify <FILE>.toml"                                                                # | || [A.2] SEAL_CHK  ||
+omnitool_fmt = "omnitool fmt -v --check <FILE>.toml"                                                                  # | || [A.2] FMT_CHK   ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# || +---[ A.3: [TRIAD] Quad-State T4 Tripwire Matrix (+1 / 0 / -1 / NULL) ([audit.tripwires]) | Z=0 TRIPWIRES ]--------+ || [A.3] TRIAD     ||
+# ||   + - [ DOC: Catch / Throw / Tripwire Gate Before Block 5 Output ] - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+# ||   : Catch (+1 / 0) : Clean schema + seal pass yields +1:PROCEED, or clean minimal skeleton yields 0:AWAIT.         : ||                 ||
+# ||   : Throw (-1)     : Schema drift, pair mismatch, or bounds error brakes pre-HALT via -1:ROLLBACK cleanly.         : ||                 ||
+# ||   : Tripwire (NULL): Forbidden external dependency, Python enable, or tampered seal halts closed at NULL:HALT.     : ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+[audit.tripwires]                                                                                                     # | || [A.3] TABLE     ||
+proceed_pos1 = "Schema, .tablet pair, Option A hull, and cryptographic seal pass"                                     # | || [A.3] +1_OK     ||
+await_0 = "Clean minimal schema staged awaiting companion .tablet or seal mint"                                       # | || [A.3]  0_AWAIT  ||
+rollback_neg1 = "Schema key missing, pair identity drift, or capacity bounds mismatch"                                # | || [A.3] -1_BRAKE  ||
+halt_null = "External dep added, python_allowed = true, or broken ALGO-02 seal"                                       # | || [A.3] NULL_HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# || +---[ A.4: [EMERGE] Dual-Audience WHY & @audit_contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ]---------------------+ || [A.4] EMERGE    ||
+# ||   + - [ WHY & CONTRACT HANDSHAKE ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+# ||   : For Everyday Builders: Confirms all width rules, safety locks, and test commands pass before Block 5 seals     : || [A.4] HUMAN     ||
+# ||   :   this contract as ready for downstream tracks.                                                                : ||                 ||
+# ||   : For Verifiers & Systems Architects: Verification binds static calipers (`expected_min_cap`/`expected_max_cap`) : || [A.4] ENGINE    ||
+# ||   :   while Validation schedules read-only `omnicheck` gates ahead of AUDIT --> CLOSING handoff.                   : ||                 ||
+# ||   : @audit_contract archetype=toml_data_qa | verify=calipers | validate=schema_checks                              : || [A.4] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | bounds_checked=true | non_destructive=true | no_leak=true                 : || [A.4] CONTRACT+ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# +=======================================================================================================================+===================+

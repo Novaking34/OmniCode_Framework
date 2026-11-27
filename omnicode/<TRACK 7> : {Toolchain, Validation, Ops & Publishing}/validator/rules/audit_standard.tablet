@@ -35,7 +35,7 @@
 ||   :   "The heart of the discerning gets knowledge. The ear of the wise seeks knowledge."                             : || [Z:-1] LIGHT    ||
 ||   :   Coordinates: [C22.215] (Deuteronomy 25:14) | [C69.149] (Proverbs 18:15) dual-witness tablet                    : || [Z:-1] ANCHOR   ||
 ||   : @principle     Prudent stone audit rules forbid mixed weights and silent errors                                  : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V1:a8062ae04bd995a8:4635be0a497381e14dc6c9403c20161633735be5a699af0c                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:1e28aaffcf9f4634572e6b8b:1cd6ca2fce1f5b8a3b52050f487fa67af7d875a0d2e107ce         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -150,7 +150,7 @@
 || Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & T4 | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo            || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo           | || [C.0] MAP       ||
+|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key          | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: TRACK 7 CONSUMER, QUAD-STATE T4 SWITCH & AUDIT STANDARD SEAL | Z=0 PORT ]---------------------------------+ || [C.1] PORT_BOX  ||
 || | ROOM 5.1: TRACK 7 CONSUMER & AUDIT STANDARD SEAL                                                                   | || [ROOM 5.1] HDR  ||
@@ -168,11 +168,10 @@
 ||   : For Systems Programmers & Consumers: Releases verified Block 4 conformance schema to omnicheck::audit.           : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true  : || [C.3] VERDICT   ||
+||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true : || [C.3] VERDICT   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Proverbs 18:15                                                                               : || [C.4] ECHO_REF  ||
-||   :   "The heart of the discerning gets knowledge. The ear of the wise seeks knowledge."                             : || [C.4] ECHO_TXT  ||
-||   :   WEB=+1 unseal coordinate: [C69.149] (Proverbs 18:15)                                                           : || [C.4] ANCHOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Luke 7:35 (open:WEB) [C103.209[+0+-+]]                                                      : || [C.4] 3RD_KEY   ||
+||   :   "Wisdom is justified by all her children.""                                                                    : || [C.4] 3RD_TXT   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=============================================================================================================================================+

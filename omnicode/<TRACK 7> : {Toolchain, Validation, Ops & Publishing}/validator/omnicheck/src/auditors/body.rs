@@ -59,16 +59,17 @@ use std::collections::BTreeMap;
 use std::path::Path;
 
 use crate::auditors::metadata::{
-    MetadataFileKind, contains_z_compact, inspect_framed_image_span, strip_metadata_line_decor,
+    MetadataFileKind, contains_z_compact, inspect_framed_image_span,
+    inspect_open_border_adoc_span, strip_metadata_line_decor,
 };
 use crate::auditors::opening::{
     has_c_call_token, has_rust_heap_alloc, has_rust_std_import, has_standalone_c_ident,
     has_standalone_rust_ident, strip_c_comments_on_line, strip_rust_comments_on_line,
 };
 use crate::core::{
-    BodyTier, CheckReport, find_body_frame_span, is_block_banner_line, is_supported_vault_width,
-    strip_unquoted_hash, strip_vault_comment_prefix, vault_pillar_idx_for_width,
-    vault_room_right_idx_for_width,
+    BodyTier, CheckReport, find_body_frame_span, find_open_border_adoc_span, is_block_banner_line,
+    is_open_border_beam, is_supported_vault_width, strip_unquoted_hash,
+    strip_vault_comment_prefix, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 
@@ -216,7 +217,9 @@ pub fn extract_body_profile_with_rules(
 
     let scan_start = if prof.has_140_frame
         && block3_idx > 0
-        && strip_vault_comment_prefix(lines[block3_idx - 1]).starts_with("+===")
+        && (strip_vault_comment_prefix(lines[block3_idx - 1]).starts_with("+===")
+            || (kind == MetadataFileKind::Adoc
+                && is_open_border_beam(lines[block3_idx - 1], rules.adoc_ceiling_cols)))
     {
         block3_idx - 1
     } else {
@@ -266,6 +269,44 @@ fn inspect_body_frame_geometry(
         );
         prof.frame_geometry_errors.extend(errs);
         return;
+    }
+
+    if kind == MetadataFileKind::Adoc {
+        if let Some((start_ln, end_ln)) = find_open_border_adoc_span(
+            lines,
+            block3_line,
+            block4_line,
+            rules.adoc_ceiling_cols,
+        ) {
+            prof.has_140_frame = true;
+            let span = &lines[start_ln - 1..end_ln];
+            let first_len = span.first().copied().map_or(rules.adoc_ceiling_cols, str::len);
+            prof.detected_vault_cols = first_len;
+            prof.frame_geometry_errors.extend(inspect_open_border_adoc_span(
+                span,
+                start_ln,
+                "Body Image",
+                rules.adoc_ceiling_cols,
+                rules.adoc_max_line_cols,
+            ));
+            return;
+        }
+        let lo = block3_line.saturating_sub(2);
+        let hi = (block3_line + 1).min(lines.len()).min(block4_line - 1);
+        if let Some((idx, _)) = lines
+            .iter()
+            .enumerate()
+            .take(hi)
+            .skip(lo)
+            .find(|(_, l)| is_open_border_beam(l, rules.adoc_ceiling_cols))
+        {
+            prof.has_140_frame = true;
+            prof.frame_geometry_errors.push((
+                idx + 1,
+                "Block 3 Open-Border Body opens without closing `===...===` floor".into(),
+            ));
+            return;
+        }
     }
 
     let lo = block3_line.saturating_sub(2);
@@ -718,6 +759,11 @@ fn inspect_c_block3_line(
             line_no,
             "Block 3 contains Block 5 `@scripture_web_echo` marker".into(),
         ));
+    } else if raw_line.contains("@scripture_third_key") {
+        prof.leakage_violations.push((
+            line_no,
+            "Block 3 contains Block 5 `@scripture_third_key` marker".into(),
+        ));
     }
     let code = strip_c_comments_on_line(raw_line, &mut st.in_c_block_comment);
     let active = code.trim();
@@ -768,6 +814,15 @@ fn inspect_rust_block3_line(
         prof.leakage_violations.push((
             line_no,
             "Block 3 contains Block 5 `@scripture_web_echo` marker".into(),
+        ));
+    } else if (trimmed_raw.starts_with("//")
+        || trimmed_raw.starts_with("/*")
+        || st.rust_block_depth > 0)
+        && raw_line.contains("@scripture_third_key")
+    {
+        prof.leakage_violations.push((
+            line_no,
+            "Block 3 contains Block 5 `@scripture_third_key` marker".into(),
         ));
     }
     let code = strip_rust_comments_on_line(raw_line, &mut st.rust_block_depth);
@@ -1945,6 +2000,7 @@ mod tests {
             ("c_tripwire.h", "operational", "OMNI_TRIPWIRE(1, x, \"leak\");"),
             ("c_main.h", "operational", "int main(void) { return 0; }"),
             ("c_echo.h", "operational", "// @scripture_web_echo John 1:1"),
+            ("c_third.h", "operational", "// @scripture_third_key John 1:1"),
             ("c_umbrella.h", "facade_umbrella", "static inline int x(void) { return 1; }"),
             ("c_prelude.h", "protocol_prelude", "static inline int y(void) { return 2; }"),
         ] {

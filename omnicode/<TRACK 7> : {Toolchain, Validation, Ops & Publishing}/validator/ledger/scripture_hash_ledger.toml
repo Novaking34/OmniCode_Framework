@@ -1,22 +1,22 @@
 # ==============================================================================
 # BLOCK 1: METADATA BLOCK
-# ( ALGO-02 Growing KJV/WEB Dual-Witness Hash & Code-Grouping Ledger )
+# ( ALGO-02 Growing Triadic KJV/WEB/3rd-Key Hash & Code-Grouping Ledger )
 # ==============================================================================
 # @project       OmniCode Framework / MillenniumOS
 # @id            omnicode.track7.validator.ledger.scripture_hashes
 # @interface_rev Rev 5
 # @passivity     wx_safe
-# @maturity      OMNI-SEAL-V1 (TESTING -- V2 stability-aware hash in alignment)
+# @maturity      OMNI-SEAL-V2 Triadic HMAC-96 (Legacy V1 degrades -1:OUTDATED)
 
 # ==============================================================================
 # BLOCK 2: OPENING BLOCK
 # ==============================================================================
 [ledger]
 algorithm = "ALGO-02"
-seal_maturity = "V1_TESTING"
-entry_count = 90
-group_count = 21
-chain_head = "ac76837b2e714f212b6c04121f44451a47d693ee8989651bb7cfe49949a9d516"
+seal_maturity = "V2_TRIADIC_HMAC96"
+entry_count = 98
+group_count = 22
+chain_head = "91f8a64727852e121ab840f7f2bf748b475bc02fd62fc1679a95b5b208888e12"
 
 # ==============================================================================
 # BLOCK 3: BODY BLOCK
@@ -29,11 +29,17 @@ group_tag = "track0.root.contract"
 kjv_ref = "Proverbs 22:28"
 web_ref = "Proverbs 24:3"
 kjv_coord = "C70.33[-0-+-]"
-web_coord = "C70.72[-++--]"
+web_coord = "C70.76[-++00]"
 principle = "Ancient layer boundaries establish living silicon architecture"
-pair_hash = "40b0d36c9496dd904bfdf8c8f7888463f594404e346a0241f0487172d0540810"
-chain_hash = "b7403df0ebb96661f02181db5c2e621de1f1b9b7ddd4480b7ceeac3d1a056b11"
-seal = "OMNI-SEAL-V1:c2ab516fdccd392f:0930e5a3035cb7996e685ef38ff398e99fab1727d8843b76"
+pair_hash = "584773dd945563fd6534e8a64d7df99079d0b0c7007c63de5d22df3e2e822eac"
+chain_hash = "3e64b15beffa3661a3b6d525ba5d7b224e44dc29b805dda1984f818ffc9fff36"
+seal = "OMNI-SEAL-V2:O:c3a3983058b4c47c98f8a155:1e7a90e4df255584a379bc9f6d33e1f8acb2cdc984234cfa"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Numbers 22:26"
+third_coord = "C18.27[-0---]"
+shape_digest = "41aaf40ea504847f"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 2
@@ -43,11 +49,17 @@ group_tag = "track0.root.contract"
 kjv_ref = "Ezekiel 40:3"
 web_ref = "Ephesians 2:21"
 kjv_coord = "C88.96[0-0+-]"
-web_coord = "C120.90[0-0--]"
+web_coord = "C120.99[0-+--]"
 principle = "Exact beam measurement joins every layer into one coherent frame"
-pair_hash = "b69093459306cf7a9d4e0ef807c9541146745023e0a6f6c880961051ffb9c235"
-chain_hash = "5b66df44d5bb643890cecb1310ceddcd7835e8354095eab031d4f1c805b69bcd"
-seal = "OMNI-SEAL-V1:3866fb402bdee410:56496ed5f38ebf2dca991cef15bf8ea3613381bbdedcd6a1"
+pair_hash = "93e4b664bb410255dd8657c1099e157c86baabe0f4b7015313b6e8ffb92a5b8b"
+chain_hash = "ae3b7048b66a0e225a46386c533b15052fb0111413596aee401bcfd4da8f1b7c"
+seal = "OMNI-SEAL-V2:O:aac33df816f77ff93178aa21:358b0c0e3e2b8b9cd5f607c6a595745e4870fe7097c31f76"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Ezekiel 16:56"
+third_coord = "C85.168[+--+-]"
+shape_digest = "4cd5695024aeb0f4"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 3
@@ -57,11 +69,17 @@ group_tag = "track0.root.build_rust"
 kjv_ref = "Proverbs 16:11"
 web_ref = "1 Thessalonians 5:21"
 kjv_coord = "C69.84[0--0-]"
-web_coord = "C121.239[+++0+]"
+web_coord = "C122.6[---+-]"
 principle = "Honest zero-dependency weights prove every crate target cleanly"
-pair_hash = "eda89a11fa484f9d263d6dbc71edb5dae3c69a4bc7191952eb5fbd1a1d69358f"
-chain_hash = "a7e3c67f7a2f24ed16d8e8df4c8d7acb7884766a28bc687ad27a29a17a925089"
-seal = "OMNI-SEAL-V1:20d799626efd2916:c8eb639a897a115c975811d0b215ef7131b72e6632c76dda"
+pair_hash = "e12d97f53c70c2029df2d8008f0e8296be7e2aa8f3b6c94ca6f013883e316643"
+chain_hash = "caa7ab508229c04ebeedf0d10cbd6aa3a54a6db0eaaed409ad0159f57ffd75ea"
+seal = "OMNI-SEAL-V2:O:33c86d02f464d4f2ccd42e44:cba1d5b0d57939a15e34f56a04dca14d6933fb703aedfbff"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "John 7:37"
+third_coord = "C108.129[00+0-]"
+shape_digest = "26afaf01acdf36aa"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 4
@@ -71,11 +89,17 @@ group_tag = "track0.root.build_rust"
 kjv_ref = "Habakkuk 2:2"
 web_ref = "1 Corinthians 14:40"
 kjv_coord = "C93.151[0+0+0]"
-web_coord = "C118.44[-00++]"
+web_coord = "C118.52[-0++0]"
 principle = "Plainly inscribed working rosters keep builds ordered and passive"
-pair_hash = "9b32378fc8d81be15c8081f9a4a1718f722cfbe3868b77117188b1fda31ae187"
-chain_hash = "d3a74fc463eda6320eee7017fd9a375e86f9a4dfdd3cd894aee92c2e9456ccd6"
-seal = "OMNI-SEAL-V1:a9087056d113e21d:90dc61bfbad15419d8b453ac19d64786475cf95a244f72c7"
+pair_hash = "496080d2e77df91f13c1f4c63bf458193829238245c9bce1ced647c73945e623"
+chain_hash = "0418afbb56b31624a174ecde5710b0d104ed231e5d3d7bcc531ff1bac93c409e"
+seal = "OMNI-SEAL-V2:O:9c1ecc99c891840b90e1504a:98cf5fd0860e7313e7dc72e84aaa15f92837f332c69ccb8c"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Psalms 119:77"
+third_coord = "C65.184[+-+00]"
+shape_digest = "765598c78f60d6aa"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 5
@@ -85,11 +109,17 @@ group_tag = "track0.root.build_cmake"
 kjv_ref = "Psalms 12:6"
 web_ref = "Proverbs 27:17"
 kjv_coord = "C57.221[++-0+]"
-web_coord = "C70.176[+-00+]"
+web_coord = "C70.180[+-+--]"
 principle = "Seven-fold compiler scrutiny refines polyglot bedrock headers"
-pair_hash = "d1ce24c496d4e57c9c2cc436ab5e71f4165d2e6eb81e30c61ddb2b45c18c6ed6"
-chain_hash = "ef30704322dab178b799587ba96eaa30bea71713eb9b2bc8e595d48ef1a42814"
-seal = "OMNI-SEAL-V1:9a95190753a01f96:9b9b82272c2cb2ea310dd76a2dac402f838dac2271b4c16f"
+pair_hash = "43eead3dc52295bf8b59ccb0b3f38e002ccdfb213c2cd1a462afbb3ea064d766"
+chain_hash = "9f3f52aa8232425638bf56bd2d53ec532bcb2a81947dfa9437ec33e95b69563c"
+seal = "OMNI-SEAL-V2:O:7f9a16995e265b9c52a9e9e9:1ebcffa14329135fc24cbad6bcfc9cb3a933cee84b8142a2"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Luke 7:45"
+third_coord = "C103.219[++-0-]"
+shape_digest = "e83c3db35470f748"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 6
@@ -99,11 +129,17 @@ group_tag = "track0.root.build_cmake"
 kjv_ref = "Deuteronomy 19:15"
 web_ref = "Ecclesiastes 4:12"
 kjv_coord = "C22.75[-++0-]"
-web_coord = "C71.140[0+-0+]"
+web_coord = "C71.144[0+0--]"
 principle = "Dual C and C++ witness standards establish unbreakable build parity"
-pair_hash = "37e111b9a2abdfca959e1f2f92dddf8bb071f8dad735840f3e3c39666bf2f40d"
-chain_hash = "f1dd0fb8c66b8b9b24b56c3b2704419a9a7fcb044ae6e0dee032f1532b76497e"
-seal = "OMNI-SEAL-V1:08b431bb77562d30:2f618e978fc8b794f97cef967ec59c52280a5d7d9f35684f"
+pair_hash = "42c58f82d5678a296b4d63ea1ebe8169c4ccb65ca4409f20207b887913b37504"
+chain_hash = "a00f35370461b265a71343a4068bded0eeb5bf718a0c6b48fd0c45b6aef07ff5"
+seal = "OMNI-SEAL-V2:O:655349bc89a0e58e4958dc9b:f367bc9962403c91135b0ee7eaa18d29c71d9d4030f8122a"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Proverbs 27:21"
+third_coord = "C70.184[+-+00]"
+shape_digest = "0ef5ff76adeac8c3"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 7
@@ -113,11 +149,17 @@ group_tag = "track0.root.spec"
 kjv_ref = "Proverbs 25:2"
 web_ref = "Psalms 119:105"
 kjv_coord = "C70.105[0-++-]"
-web_coord = "C65.208[+0+-0]"
+web_coord = "C65.212[+0+0+]"
 principle = "Deep hardware mysteries unfold clearly under honest documentation"
-pair_hash = "19b00d1d7ce988a37576925e897972b47abbe164aa1bbe47c93c0eebcd7fb72d"
-chain_hash = "8561518757701ed1f48be4024d9ee3ef9d000d7d12ce4861e47d0ff68179d92c"
-seal = "OMNI-SEAL-V1:464b1890bb698b4b:2080fcb2bc43d089daa825c96dab47bf8a28cecde641127d"
+pair_hash = "89d18da22226a704924333195ce08d5ad43e9fe5239d13c89aaee3ad08b1666f"
+chain_hash = "59bf3c102cd6f94e19fff4e45f9e67b0b86dcd6d3635d57b254bd0d0bc361ea7"
+seal = "OMNI-SEAL-V2:O:0621ce0395dba43c2cdc9fee:ba62a2f08dd04b40ee7d0ecc3db20dada349f8ab92cab39b"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "2 Samuel 23:35"
+third_coord = "C35.184[+-+00]"
+shape_digest = "376ffc8aa3295546"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 8
@@ -127,11 +169,17 @@ group_tag = "track0.data.abi"
 kjv_ref = "Proverbs 11:1"
 web_ref = "Proverbs 3:3"
 kjv_coord = "C68.165[+--0-]"
-web_coord = "C67.177[+-0+-]"
+web_coord = "C67.181[+-+-0]"
 principle = "Balanced signed tribble weights anchor honest silicon register slots"
-pair_hash = "d9557e5b300123e9501ed76340b7e95ccb90c9c7698fadc90b2442aeba8eefc5"
-chain_hash = "e00c78fc4bc75e6829522a35a452328c94d88dc92693e28700fb226b7d2014cb"
-seal = "OMNI-SEAL-V1:220d72fc9799c8e7:d762cbfb13bf566df4cc1bdd81976884e77300e9d411233d"
+pair_hash = "089533de4d81006a742cbd5fc92839379f48b65f6065ffdaf3f14317b7717f23"
+chain_hash = "1082ebff7b84db5f740df85de9b559e9240c856eadb296878a080be9d68aa530"
+seal = "OMNI-SEAL-V2:O:3b2d15140e691a034bc4e963:20611c40fced07e0655495bf648470dbfd42701a65904a08"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Exodus 38:3"
+third_coord = "C10.206[+00++]"
+shape_digest = "3ddfcff5036ef4cf"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 9
@@ -141,11 +189,17 @@ group_tag = "track0.data.abi"
 kjv_ref = "Exodus 31:18"
 web_ref = "Colossians 1:17"
 kjv_coord = "C10.8[---++]"
-web_coord = "C121.79[-+++0]"
+web_coord = "C121.88[0--+0]"
 principle = "Engraved stone register vaults hold every silicon slot together"
-pair_hash = "7fd13c826b42e740030ea25ae6c7710c7ab2ff658adc7ee575af7498ba778b70"
-chain_hash = "3c782b6d53e30e7083588fb62eda2ad7ef1748aadbdacc7488f4828c74d80121"
-seal = "OMNI-SEAL-V1:703522608aede666:ee0c3cbd297f07d66a5ac1b454b5f0eb10dc8ca0b3c3c98c"
+pair_hash = "db97964c45333ebd5fc7d02b1c5c73bfae8320f7bf8084432e4f45526d6217e6"
+chain_hash = "8b1c8593d9e33650b317e735e22fb88815ff5c4d778c75ee837b6b9f4986712c"
+seal = "OMNI-SEAL-V2:O:455e6e27fb8725662422d343:75ea272af901522224513f9b2e1ad8e17a7d0537a1404bad"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Lamentations 1:3"
+third_coord = "C83.148[0+000]"
+shape_digest = "d72f4dcfd407bd87"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 10
@@ -155,11 +209,17 @@ group_tag = "track0.data.abi"
 kjv_ref = "Ezekiel 33:7"
 web_ref = "Proverbs 4:26"
 kjv_coord = "C87.146[0+0-+]"
-web_coord = "C67.235[+++-0]"
+web_coord = "C67.239[+++0+]"
 principle = "Dedicated sentinel watchmen guard silicon faults without colliding"
-pair_hash = "69e9a0c25d16f2fb19a846c2efa95355e090fe2bf734beed86f6b0b73414c431"
-chain_hash = "7c284efe3a1fe42642e210a088b4edcda47c337d3727053c8747ed9e5f65ce86"
-seal = "OMNI-SEAL-V1:3216c44e7d0ee7a4:6e359efba205fa6553d829c4124aa8d6d848c75ac956d635"
+pair_hash = "62c8bf722bb8fb66c322655ed147783f1a8f7cc944b5a703721e9d679d42b22f"
+chain_hash = "8bac6d3f939a8638283dfb007167f72e3358c1ed53cfbdc230df2a13dda6b7d9"
+seal = "OMNI-SEAL-V2:O:6bbb8093f0f6083989ca587c:1316540bd1d1e8de6004cced523460aa2f83f0682fcd3642"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Judges 4:7"
+third_coord = "C27.46[-0+-0]"
+shape_digest = "757d5abc651782a0"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 11
@@ -169,11 +229,17 @@ group_tag = "track0.data.abi"
 kjv_ref = "Proverbs 8:29"
 web_ref = "Psalms 119:89"
 kjv_coord = "C68.107[0-+++]"
-web_coord = "C65.192[+0-0-]"
+web_coord = "C65.196[+0-+0]"
 principle = "Fixed sentinel boundaries keep data bytes and trap signals disjoint"
-pair_hash = "34da78ba8c2fd2b4d933d79209fe2efda4a9b327859a8dc5e7928379a4968f1a"
-chain_hash = "d252ce3a94e8f28d0e2449ccebdd594ab3f2b5ac03ff8eb0a22ebb3f69099f91"
-seal = "OMNI-SEAL-V1:6817b73b4b6f229a:5a18c085783cf5e2628603a1b379f46eb9883cdf5cc27ea6"
+pair_hash = "3a5cf667b071b9c086a89e57e9ddb26a1621773a664d045c1506cdf452581127"
+chain_hash = "3d939c258024de81d6aa2cc397a34f869fdebe244c04c7f504c00afb9072ed81"
+seal = "OMNI-SEAL-V2:O:946a658fc223e65e40723b0d:08955e37616b154a108aefca912b0af57f9ff8de133dff87"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Luke 14:26"
+third_coord = "C105.72[-++--]"
+shape_digest = "fdbe1ec35094a935"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 12
@@ -183,11 +249,17 @@ group_tag = "track0.data.profiles"
 kjv_ref = "Job 28:25"
 web_ref = "Isaiah 33:6"
 kjv_coord = "C55.164[+---+]"
-web_coord = "C75.60[-+-+-]"
+web_coord = "C75.64[-+0-0]"
 principle = "Measured min-to-max hardware envelopes keep systems stable across scale"
-pair_hash = "69a7aa7fe1ac95a2a3ea85e9d61474d260c1fac7648cccfb0bbb5e339013bec4"
-chain_hash = "640fc0bcad953ed64d989d24e9eb4ee42bd9084dabcdacec30aac974522c6d0b"
-seal = "OMNI-SEAL-V1:baefc9b76c08ecf3:a339e5e5d54f6aa39d2c77a74ae562db630c30a1ac56d9e4"
+pair_hash = "3b8bfc3eb1e5425f23ae93fde1907f876eb9dcc2617d94c26f8303c673bbc95d"
+chain_hash = "ab2922b15ab2b87d6951a4eb96cff9101d425178cfcc3213d532a7815e12a482"
+seal = "OMNI-SEAL-V2:O:0e47dc3d069e5bd6ef9e8c45:6c708167f5c99c82ab30ba8eac34837933c153f26e1a7bbe"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Acts 2:38"
+third_coord = "C111.22[--+00]"
+shape_digest = "d7a08c443ce4bbd5"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 13
@@ -197,11 +269,17 @@ group_tag = "track0.data.profiles"
 kjv_ref = "Proverbs 20:23"
 web_ref = "2 Timothy 2:15"
 kjv_coord = "C69.210[+0+0-]"
-web_coord = "C122.196[+0-+0]"
+web_coord = "C122.207[+0+--]"
 principle = "Consistent fallback surfaces scale cleanly without dishonest weight"
-pair_hash = "b23fef1a67e2614492918423430fa34a20ab4197c4f0c20dd7355e52580f213a"
-chain_hash = "257759a9f5a12f4fa64e926b62e1a781cb2d9b57915678f7fc165f8ddae97d93"
-seal = "OMNI-SEAL-V1:79c260be4271fb6d:dacd9ca61194e444e01a12e297fd42d4fe69d9c7c089018a"
+pair_hash = "cefc7122f4bb41059e5f3395a8cd6e6e860b96ffdefbb554562c67c790788f0f"
+chain_hash = "1ffa684deda4f314e38273a66d0a098121b05adc4a06a34b963f2667a42a2b43"
+seal = "OMNI-SEAL-V2:O:71ef9a1e6a2f9568d28f52d4:b403e0e71b2b5e195cd11612e0a11c9ceba60468854fa0f2"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Job 19:19"
+third_coord = "C54.197[+0-++]"
+shape_digest = "a3c1e0abc43b684c"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 14
@@ -211,25 +289,38 @@ group_tag = "track0.data.profiles"
 kjv_ref = "Proverbs 27:23"
 web_ref = "Luke 14:28"
 kjv_coord = "C70.182[+-+-+]"
-web_coord = "C105.66[-+00-]"
+web_coord = "C105.74[-++-+]"
 principle = "Measured physical host limits count hardware cost before running work"
-pair_hash = "e6cf6a9c693c8ddcf3d238b44c722517c414172485ee8c2fee0c4fdc1c7f5281"
-chain_hash = "c99ed493316aec5c318cec86da3f46beeceb1bd64a6b1897c54e6016c3b9c059"
-seal = "OMNI-SEAL-V1:ddad0ab1c79c259e:0164903ddaa6bb814fdb6e0e66c8bca5f19a0ab4b6c0d657"
+pair_hash = "d44af674acbc47a6e40a38193e43e056a59b1e459da132258db3b37038def42c"
+chain_hash = "c3a51b0d508a3a425eb450151bfd479b3210ba564a9af82aa51d195f97be79cc"
+seal = "OMNI-SEAL-V2:O:ae018208b7894dabce5c69d8:cdc3d97998edcd1eea02a5f201313b4f9605985ae3ea89a6"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Genesis 24:35"
+third_coord = "C2.140[0+-0+]"
+shape_digest = "6512731dd6d274c8"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 15
 file_id = "omnicode.track0.data.profiles.host_inspiron_16_5640.tablet"
-file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/host_inspiron_16_5640.tablet"
+file_path = """\
+  <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/host_inspiron_16_5640.tablet"""
 group_tag = "track0.data.profiles"
 kjv_ref = "Job 38:5"
 web_ref = "James 1:17"
 kjv_coord = "C56.190[+0--0]"
-web_coord = "C124.151[0+0+0]"
+web_coord = "C124.162[+----]"
 principle = "Exact silicon baselines protect desktop headroom without hidden drift"
-pair_hash = "26b33ed4a21030fd5a887224637b484dd06a1f33bf4a550d36f1746a7507ae7c"
-chain_hash = "3446f182fe4ce40e9f874da90274d99532f2229b6e8f0e30b4f6572420ede529"
-seal = "OMNI-SEAL-V1:38834ee7e5e62e8a:7f0c96d49a264601b704318f5807717142ae9a4a78d17c55"
+pair_hash = "f811e8098afd3363cd3e3d3271acd4a3f1b16e8e28bf835aba75b51cb5d2c0f8"
+chain_hash = "ac4517e1c4deb22bb5f59011d32a19773f3fa13dac9f2cef8cad0532fda08730"
+seal = "OMNI-SEAL-V2:O:e9fd1204117eb80a52f6415f:b404ebe0dfff84b005c9a6391e759f20e7bdb62dfad96012"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "1 Timothy 2:12"
+third_coord = "C122.92[0-0-+]"
+shape_digest = "370c1eb0d43b192d"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 16
@@ -241,9 +332,15 @@ web_ref = "Exodus 25:40"
 kjv_coord = "C120.128[00+-+]"
 web_coord = "C9.48[-0+0-]"
 principle = "Modular body limbs join strictly on demand after the host pattern"
-pair_hash = "e1e060952ec70218218bb762874948223d09238615175ff94e810f70662d6df2"
-chain_hash = "ca7c0225dc05097cf00b58895d4c22c3bd8513a2294ba7a089b5fdad9fcdbf1a"
-seal = "OMNI-SEAL-V1:24ce6bdb3bec79a0:1a1ff9b9229d6a25abdb20133a5e633061340704767212f2"
+pair_hash = "f7b402c6608411d4a8ba085d34782968bc8d6e5ce3f6b2f019bcf0b3d8e64cbd"
+chain_hash = "d9a32fcf51734f998feeb30e7d16a80589038eee62179a9a16ffdbdd16e8aa73"
+seal = "OMNI-SEAL-V2:O:416f53d272d3e53f032d261e:e378a297cae27c8d7fc6d870bad337f5fc07219690b8cdbf"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "James 4:16"
+third_coord = "C124.232[++0+0]"
+shape_digest = "8a61f31754f0ae26"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 17
@@ -255,9 +352,15 @@ web_ref = "Leviticus 19:35"
 kjv_coord = "C74.199[+00-0]"
 web_coord = "C13.157[0++00]"
 principle = "Measure every wall, byte span, and radix bound before interpretation"
-pair_hash = "1ed99ff0ef1d7f7c3c1e997b4c0b57a7b79799403edbc7716c22fef9fe06418f"
-chain_hash = "e6cfd6c1816c6546e04965d75fb5e0b9afa2dfa618bd8c835aad3a8468a862d7"
-seal = "OMNI-SEAL-V1:72a5e644628b36bf:ce73527815908d00101c324fe72340184bbec617db2283a1"
+pair_hash = "7a2b6e61bbe4f02dbb0c3b7d0db9f70adc8bae271c0a0317a63884d975ae493a"
+chain_hash = "22cc6d05d09806b6533d738ebfcd42337914365728588a49cf1e0983ef6d5d1f"
+seal = "OMNI-SEAL-V2:O:ac37bbe1dd1dbddf58646a6d:4a669d54def0dbfc3bf8609a6d9ba318bc934590534e7312"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "2 Kings 9:18"
+third_coord = "C40.55[-+--0]"
+shape_digest = "e19b2429f07182a0"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 18
@@ -267,11 +370,17 @@ group_tag = "track0.bedrock.headers"
 kjv_ref = "Proverbs 9:1"
 web_ref = "Nehemiah 8:8"
 kjv_coord = "C68.115[00-+0]"
-web_coord = "C51.108[00---]"
+web_coord = "C51.110[00--+]"
 principle = "One clear doorway exposes distinct readers cleanly without duplication"
-pair_hash = "3a1eaf9bac481698e1f6c95029c293d08643d68ad2d10f1339ab60a8751f3bd9"
-chain_hash = "6d7bf7377f3dc3a0ac8cd18782e832cb20623ae9e06926297b768a65e264a384"
-seal = "OMNI-SEAL-V1:52c2d7e34f046dc6:2473d841aeaa159942b4d60c5a64cba2fbb63b87444bec8d"
+pair_hash = "7497a3c3fa84307b1b27dfd094340c910b135174b26e7da6e07e03d6b65cd1ff"
+chain_hash = "1a811dee76e310fcf1e9718f231ae5e6bffd45d948496a45916fa3cbfa885108"
+seal = "OMNI-SEAL-V2:O:c85fdf782cf931814b6aea08:ac8656d7230bd57549e7866c3ff198ed422b9e3c52750515"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Joshua 15:40"
+third_coord = "C25.168[+--+-]"
+shape_digest = "9d31d291f1566f95"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 19
@@ -283,9 +392,15 @@ web_ref = "Exodus 16:18"
 kjv_coord = "C13.158[0++0+]"
 web_coord = "C8.21[--+0-]"
 principle = "Exact balanced register weights fit silicon cleanly with nothing over and no lack"
-pair_hash = "d0db89f168d1768330521ed335a9c5acd4ad7bea864c92289f0261578efeed52"
-chain_hash = "1dbb3712682a8f365946dd90e8a5bcc1628c49a03f56b57a3ad4a80d6e34f9b6"
-seal = "OMNI-SEAL-V1:6b7b20b60d693b60:694e37616b32bfc123016b9e6db36917864c48777d5cb53f"
+pair_hash = "163bf9932343ca0519cb58c9aed07b108a9ce2b968b037f8f4a61c7b65d4b64b"
+chain_hash = "6655ff4cd3af1b28cd85418426378f3c85aa07f5b87445fb279cb0e87d3366c4"
+seal = "OMNI-SEAL-V2:O:71ec780b7304892344e65db0:904fb71388f1932dfd08406e2fa31608fcd4765d4a870ca5"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Acts 15:30"
+third_coord = "C113.21[--+0-]"
+shape_digest = "5486bfec293c2fad"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 20
@@ -296,10 +411,17 @@ kjv_ref = "Exodus 32:15"
 web_ref = "Exodus 24:12"
 kjv_coord = "C10.23[--+0+]"
 web_coord = "C9.2[----+]"
-principle = "Two-sided TOML and tablet tables decode identically into one verified register contract"
-pair_hash = "73fb99a9bcb930d78dcad0b2e463ed88d65d9d3d62c09aba8622b2bec29289af"
-chain_hash = "37a9f2b1e85af64764572d9b3faa1e0cba2037418c37fd03bd7abe6778385a2e"
-seal = "OMNI-SEAL-V1:c17707d98f4b6f70:55d04c1c793242c8dcc943c2bcfcababfa96854c6cd89e44"
+principle = """\
+  Two-sided TOML and tablet tables decode identically into one verified register contract"""
+pair_hash = "c2815cf8db41abc86b997613479372a24b86024ca50509eef90dd612d33c1fd1"
+chain_hash = "ac1e0d5522422560a24d0fd71430019a9fa8451d705e352b5c28aa9d76eae691"
+seal = "OMNI-SEAL-V2:O:62824e06916a3da6dcfc3700:891d4f3bd992fc4d53ece4c1317d7ec18f46de066c01e8bc"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "1 Timothy 3:2"
+third_coord = "C122.97[0-0+0]"
+shape_digest = "6f6d7ead2378495a"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 21
@@ -309,11 +431,17 @@ group_tag = "track0.bedrock.headers"
 kjv_ref = "Job 38:11"
 web_ref = "Psalms 121:7"
 kjv_coord = "C56.196[+0-+0]"
-web_coord = "C66.50[-0+0+]"
+web_coord = "C66.54[-+---]"
 principle = "Hard sentinel bounds guard silicon faults without colliding with data"
-pair_hash = "cb41e246e2531a14f905c2064ba285eafbf493d5d8e9113c2e8d35a7e3b47575"
-chain_hash = "3436ea9f2f2c29f9e7671ac87c5aeb4bae7fd70ffca113b430dcd85b67bb4742"
-seal = "OMNI-SEAL-V1:1d8bc4282f337535:bf1ec7061df02bd68eafd62c9f7230be31ce0a3aa8346957"
+pair_hash = "2b623915faa53807383a2a0ebc9bb5da0c9adec66516857206a925fc22482e06"
+chain_hash = "e0d7493e8dc85de4d63cb851cb194c3eb81b806ad2efc0ead1ec34d2c18d9be8"
+seal = "OMNI-SEAL-V2:O:2218beed5156bdf518fb94a3:c4603b5372ae0a2eb4b8bfccd0b03c819dff986b482cbb91"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "John 11:38"
+third_coord = "C109.82[0---0]"
+shape_digest = "f028ed898b7e7fe4"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 22
@@ -323,11 +451,17 @@ group_tag = "track0.bedrock.headers"
 kjv_ref = "Isaiah 30:8"
 web_ref = "Proverbs 16:17"
 kjv_coord = "C75.0[-----]"
-web_coord = "C69.90[0-0--]"
+web_coord = "C69.94[0-000]"
 principle = "Dual TOML and tablet sentinel readers enforce one unyielding truth"
-pair_hash = "8f8bb25eae6b490aa59d8f2d8fc4883b6625385e7cd88e073df016aad8bb94bb"
-chain_hash = "d3b06a633a39124012ffb43893b5d4e4f81d41aa1e50e6ebee146780a52c79b3"
-seal = "OMNI-SEAL-V1:6975fca32664b7bb:6f25bed385e28a2aad59608ae61e7b90d4f57657c061d48b"
+pair_hash = "10346ba00606101e319a35dfa870406d605532dba8ca8d0c0ab9a7a7c85b3e76"
+chain_hash = "657035ee776cd7f6ddc58da4b2dd43382ac6ae22b618d2b9d321abfc9f74c261"
+seal = "OMNI-SEAL-V2:O:ed1b0bb7fdd7b93a29795d49:e0f3e91d2dae24599cd86a023c89f762155b304f1d66c7d8"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "2 Kings 22:3"
+third_coord = "C41.186[+-++-]"
+shape_digest = "35bfc20dc7ef9196"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 23
@@ -337,11 +471,18 @@ group_tag = "track0.bedrock.rust"
 kjv_ref = "Deuteronomy 25:15"
 web_ref = "Proverbs 2:6"
 kjv_coord = "C22.216[++---]"
-web_coord = "C67.158[0++0+]"
-principle = "Zero-heap fixed ASCII scanner validates every wall, span, and radix bound before decoding"
-pair_hash = "d4fd978e290f63cd71d834cf6d1afb84ed9f7998098fd4a2eeeab9502996ab8b"
-chain_hash = "ad130a5650fba048ffd8f37af9c0f856397e79071796d3286f12328d34be37ed"
-seal = "OMNI-SEAL-V1:41a77d8d78c36af0:48cd9134cded91e1c05130581305fe6a91606503582c1c93"
+web_coord = "C67.162[+----]"
+principle = """\
+  Zero-heap fixed ASCII scanner validates every wall, span, and radix bound before decoding"""
+pair_hash = "f903e613431033fd6730aa95fa5923615008eafc66074430190dfaae03c669ae"
+chain_hash = "6cc5d965b39234d96382833eadc3053e3208266a809d04a6cc632eca9d57aaf5"
+seal = "OMNI-SEAL-V2:O:a6a9f8f969ee9d259ebae1a3:869e891c87348cb02974f8d91f1c7e5cc6f90929878f2b57"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Numbers 4:45"
+third_coord = "C15.143[0+-++]"
+shape_digest = "a339e1302c89d5f3"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 24
@@ -351,11 +492,18 @@ group_tag = "track0.bedrock.rust"
 kjv_ref = "Isaiah 26:1"
 web_ref = "Psalms 119:160"
 kjv_coord = "C74.149[0+00+]"
-web_coord = "C66.20[--+-+]"
-principle = "Out-of-band Tryte5 control bytes separate cleanly from payload data and anchor 0xFF null"
-pair_hash = "2e99fb780bdb1314e80edfb529a6757b438a770c57773ea3b3026370999f0ba2"
-chain_hash = "1c80f6687fcc6e12dfa5ce5995e25d9ce4a06318a4ba4a3bb71b48f29e1a2015"
-seal = "OMNI-SEAL-V1:6c4a2acec87a5354:7639699a16070b0e7d190b8f46c22bf6567f9299b9adee2b"
+web_coord = "C66.24[--++-]"
+principle = """\
+  Out-of-band Tryte5 control bytes separate cleanly from payload data and anchor 0xFF null"""
+pair_hash = "f7572337bd4508a3d09c5bd147e48f543deaba23f3ecbf3a5e0454fc8a1aca43"
+chain_hash = "b07cb435d10cf77b004dd6630c7840e15b7cca3c3ef2c72d4070961ae36db12b"
+seal = "OMNI-SEAL-V2:O:4629be0fdc41ffdf931a6316:c2fe726145691c97806474cf53567e5aab3995d92cdb7357"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Exodus 4:27"
+third_coord = "C6.170[+--++]"
+shape_digest = "1db80ebe461d1ac4"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 25
@@ -365,11 +513,18 @@ group_tag = "track0.bedrock.rust"
 kjv_ref = "Psalms 19:7"
 web_ref = "Proverbs 16:20"
 kjv_coord = "C58.81[0----]"
-web_coord = "C69.93[0-00-]"
-principle = "Pure core dual TOML and tablet sentinel parsers converge identically without allocation"
-pair_hash = "d370fa05b826fa74514c6af689cd88d1cf65e0c256846ab17649225c277c15bc"
-chain_hash = "67a348291478a94ce3ff63fb62252671d4938d3e7aa020cac7b37db1c243362c"
-seal = "OMNI-SEAL-V1:6db5a06ab78cbcb4:3e59c4e622c08f087476fc34949a3e2bc93079803bc5f626"
+web_coord = "C69.97[0-0+0]"
+principle = """\
+  Pure core dual TOML and tablet sentinel parsers converge identically without allocation"""
+pair_hash = "6d3df4a3ed834e25bd7e0e3e03040367b54203dfb0f978c6804c618c4d495b7d"
+chain_hash = "3c82acb5bd9a1abd402e075306299b43aaad8eb5b725b7f689e6da917e0b6f1f"
+seal = "OMNI-SEAL-V2:O:f860526f38187ea24c6edbc2:42f00a59fb0b934b1e68f3d8bc2db85739b8ba4ef66da9e5"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Psalms 68:2"
+third_coord = "C61.83[0---+]"
+shape_digest = "db7dc73eb9219fd7"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 26
@@ -380,10 +535,17 @@ kjv_ref = "Exodus 30:34"
 web_ref = "Exodus 26:2"
 kjv_coord = "C9.229[++000]"
 web_coord = "C9.50[-0+0+]"
-principle = "Signed tribble register bank balances 27 hardware slots across 208B and 256B cache strides"
-pair_hash = "18a5f4b129e51b09769136caac45899264cc86c97190ece37af84dec4fb958ae"
-chain_hash = "b4c7bb8bfbd3071dec555109170fc98d6667575ab1ac56fbf55f19e3026bde7c"
-seal = "OMNI-SEAL-V1:0115b2ac042babcc:1106fafb5711be7f6f1fd23a83180899fcabbf3cabf8109f"
+principle = """\
+  Signed tribble register bank balances 27 hardware slots across 208B and 256B cache strides"""
+pair_hash = "455be269cce910864d15a2de146a1e5a809f54e7b90f5055e4f7890544de203a"
+chain_hash = "7c268d19068f48405d7e3a0896a2256a6ccb899d627daa484ecd630d2e82db7d"
+seal = "OMNI-SEAL-V2:O:4093ec7bc10592c7b7fd65db:acd683a1c5f802c2cbc52d96277859f83f43479c21bd1343"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Numbers 16:12"
+third_coord = "C17.75[-++0-]"
+shape_digest = "b204cef9e082289b"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 27
@@ -393,11 +555,18 @@ group_tag = "track0.bedrock.rust"
 kjv_ref = "Exodus 34:27"
 web_ref = "Deuteronomy 10:2"
 kjv_coord = "C10.93[0-00-]"
-web_coord = "C21.85[0--00]"
-principle = "Dual zero-heap TOML and tablet parsers decode 27 registers with exact source provenance"
-pair_hash = "62311663121c4adc1e51e4860dd9da0af2fbc81706e11721ed4bc1702a9654a0"
-chain_hash = "9e85ff47b597ff364dd3469489bcc502a61db338c8ce9f9bde749ba48e3d29cf"
-seal = "OMNI-SEAL-V1:cd8be47bca6645bb:2c05a4bb20c25022eed1c284e865f6fdfde08be9062d8387"
+web_coord = "C21.86[0--0+]"
+principle = """\
+  Dual zero-heap TOML and tablet parsers decode 27 registers with exact source provenance"""
+pair_hash = "1df622cdbcc4a8f811b70f1dd505c15eaaa3dba98dc5178019769285ab92e42a"
+chain_hash = "8b631e2161395947d0a7922e1c404644f78783e09091539de1ef3b279a3269e4"
+seal = "OMNI-SEAL-V2:O:e46392dec79ab5df9a570b11:129727d810aead19521d2a317231c801aea0e1c601b09d87"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Isaiah 43:4"
+third_coord = "C76.45[-0+--]"
+shape_digest = "db7dc73eb9219fd7"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 28
@@ -407,11 +576,17 @@ group_tag = "track0.bedrock.rust"
 kjv_ref = "1 Corinthians 3:10"
 web_ref = "1 Corinthians 3:11"
 kjv_coord = "C116.232[++0+0]"
-web_coord = "C116.233[++0++]"
+web_coord = "C116.241[++++0]"
 principle = "Unified no_std bedrock crate hub cascades self-audits and chassis coherence cleanly"
-pair_hash = "3f8b6a0945364a9199e25dca6cfaed9350cf2af4ca90049a4225cd0243054cf7"
-chain_hash = "62b196a39f00d2c5928f1938aa06675bd289235c105b1d06e97b05ca62819726"
-seal = "OMNI-SEAL-V1:95b56f648fb869d5:d907c596ed7886ce594def1f0a30726ae607bb7e3fee689e"
+pair_hash = "123f0a93d44f6e31cad28ed03a65f6db2f835bb3bf454dfb3df653410c0bc1d9"
+chain_hash = "85ef427e6944d4a4700a52f7e9f4c1164e504db04f7558c46bdcc0a7fb936c8d"
+seal = "OMNI-SEAL-V2:O:cbfcc0dd23eeffa5692bb26f:87cc2358d2c77c334ce2dbd495bf6cc8c56a67b5473b8e19"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Ezekiel 27:18"
+third_coord = "C87.3[---0-]"
+shape_digest = "0cb9779471b07e6a"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 29
@@ -421,11 +596,17 @@ group_tag = "omnicode.docs.formatting"
 kjv_ref = "Isaiah 28:10"
 web_ref = "1 Corinthians 14:33"
 kjv_coord = "C74.192[+0-0-]"
-web_coord = "C118.37[-00-0]"
+web_coord = "C118.45[-0+--]"
 principle = "Ordered line-upon-line governance keeps every tier clear without confusion"
-pair_hash = "0c63d09685f8484405a1b5dd6fdb9513beaa8b9543e45af6c4b608c54540222e"
-chain_hash = "e27fec94edb442278da6a79bbdcbe9539a5badd4dcd738bb8ec91138f1c45f16"
-seal = "OMNI-SEAL-V1:42e9c6206dce404c:78c38d035e76bd8c55a536960c1d696c24458e2172f634d7"
+pair_hash = "427f71c1b0d7752b42a8760900ccadf2307be7414db32a8d6e47ad481163a782"
+chain_hash = "e73c56d92c5a02826b39e2af6434b897c23f4377927db3165882d9544cb7aa79"
+seal = "OMNI-SEAL-V2:O:7233ba731682b00285dd791f:f0d0d81aaf47472ebd84ff2fd3ab824a1c30027ffba16d60"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Joshua 15:8"
+third_coord = "C25.136[0+--0]"
+shape_digest = "050825d8a1a551b6"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 30
@@ -435,11 +616,17 @@ group_tag = "omnicode.docs.formatting"
 kjv_ref = "Exodus 34:1"
 web_ref = "Revelation 21:15"
 kjv_coord = "C10.67[-+000]"
-web_coord = "C127.207[+0+--]"
+web_coord = "C127.220[++-00]"
 principle = "Chiseled stone geometry measures every vault, rail, and gate cleanly"
-pair_hash = "c7198449f1d9fd54a5aabcbb98d7e7783da766bee919d3fb7d121676efe22e9c"
-chain_hash = "6501b76bdebad24a2c5513e23f1da484b82a300dbb00de94d4b05f131f7ec3dc"
-seal = "OMNI-SEAL-V1:1e89c42aabc93ff6:9b3d87f19487693c4538b3884d1652240dfbf30c9613dbf6"
+pair_hash = "d92d32d0414b7c7881f5d2350ce1c7d2aec293a60236199adfb430a2945c03d4"
+chain_hash = "3a184cb9bd854321a93b6c1acf91d55ed79b4e7b1d5e6196ca3c845d6fb6e5a2"
+seal = "OMNI-SEAL-V2:O:ecdcfec9c368635187c9f840:6113cb43e44f39b0380762c18c6e8fb489143212ab5f8dca"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "John 10:32"
+third_coord = "C109.34[-0-+0]"
+shape_digest = "7f4f9a90c45a59fe"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 31
@@ -451,9 +638,15 @@ web_ref = "Exodus 25:9"
 kjv_coord = "C9.65[-+0-+]"
 web_coord = "C9.17[--0++]"
 principle = "Joined timber beams and passive slate tables match every build pattern"
-pair_hash = "a3e31a44fb3ede2feb84b3507acf278c04a31d2a9e5f3922eb199e7d243b84e5"
-chain_hash = "c0a84ddf27bf6b0de98d15e75075fa0ad436909f222a229890cbcdd73357a798"
-seal = "OMNI-SEAL-V1:546fb0adba4f9cba:a84e7adfa4f8f3d2a5f9e53dbb1807f4305bdf03a7f0794d"
+pair_hash = "25b6fed1034f594f46559e0ae74f7e32628bc338051fff99dfc26f57d6649c08"
+chain_hash = "161bd4d72555479b4aef1650af94676aa44a221c97e67764e30c4ec941fa7d54"
+seal = "OMNI-SEAL-V2:O:97337ff1ba9177706352207a:158e114796074f2eb8d780e1e314432330f402d1d12d8fb5"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Romans 8:10"
+third_coord = "C115.189[+0---]"
+shape_digest = "60fb046f4ad698fa"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 32
@@ -463,11 +656,17 @@ group_tag = "omnicode.docs.formatting"
 kjv_ref = "Exodus 39:30"
 web_ref = "Romans 15:4"
 kjv_coord = "C11.21[--+0-]"
-web_coord = "C116.119[000-+]"
+web_coord = "C116.127[00+-0]"
 principle = "Intentional source lines and balanced tapes record logic cleanly"
-pair_hash = "42ac5c96ad5d181eae9f52609a0883c9bf03c6dac63dca9cbbf6528983c2436f"
-chain_hash = "3aa4843e387b8d168fe9ccdbcc17ffb63c12939320c8ef44400947ad34238281"
-seal = "OMNI-SEAL-V1:d6acf6678042ef4f:50cba1c3af1fdb313509f535a42a6ce631350d0b5fe9e4eb"
+pair_hash = "0b99d27a594ee82e082bf29e48e58f21996c7886b6b8ea644296a5656580be77"
+chain_hash = "f3c162bbf58fd59e1ff411263b9b5ff3b4df95f528e9b851e8aaea496a9c4304"
+seal = "OMNI-SEAL-V2:O:75e08144c6c6cfc80ea5da7e:a2f4d4824c603036fcd3e094718a2dfc0c74c40616f6630a"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "1 Samuel 22:5"
+third_coord = "C32.17[--0++]"
+shape_digest = "7764ce87a608b204"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 33
@@ -477,11 +676,17 @@ group_tag = "omnicode.docs.formatting"
 kjv_ref = "Exodus 24:7"
 web_ref = "2 Timothy 2:19"
 kjv_coord = "C8.240[++++-]"
-web_coord = "C122.200[+00-+]"
+web_coord = "C122.211[+0+00]"
 principle = "Clear Block 1 identity seals every file with unforgeable provenance"
-pair_hash = "afac66d09b0ef549424b674120bbd0ab9bd37553ece67d16b219217984712c8e"
-chain_hash = "5543b474e8a3acdd355e5e43fdb4a13bb44011642a004814cb41c0de80ce401c"
-seal = "OMNI-SEAL-V1:bdf1597d440fc9c4:29f4307c866b99d79eb5a2c63b0d92f5dc2a5bd744f0e4a5"
+pair_hash = "6d90328c92655040c301c27b674a540548b9c677c0a9728ffa28743357121339"
+chain_hash = "6487953c3e0f2982c68f3c0555dd60c934e7ec1b461d3713ab567e43aef1b741"
+seal = "OMNI-SEAL-V2:O:baedb410f45b4f63c7994f57:86d37f833dc02e62ec33a383a687f86cfa215293124ec4d6"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Numbers 33:6"
+third_coord = "C19.150[0+0+-]"
+shape_digest = "a85dc2f3551fde18"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 34
@@ -491,11 +696,17 @@ group_tag = "omnicode.docs.formatting"
 kjv_ref = "Exodus 27:16"
 web_ref = "1 Corinthians 14:26"
 kjv_coord = "C9.101[0-+-+]"
-web_coord = "C118.30[-0-0-]"
+web_coord = "C118.38[-00-+]"
 principle = "Four gate pillars admit only checked intake bounds before execution"
-pair_hash = "d1fffb9a71b330e9e9192f0a988c8e8af3376bb3740443a0318e62d1651a234e"
-chain_hash = "3bd38f52bfe663c67230c814958b2246b293ffaeb414e14233278b98a234944c"
-seal = "OMNI-SEAL-V1:d31f63e4381e48bd:e9a5a1f6c47a0d65a3cf21bb5825c0ef87843e5c274e3c21"
+pair_hash = "37fdf95b8dfdf10a39012c73020d4baf518776fec9aca8fba8765a2ff7e601e7"
+chain_hash = "137e5860c8760fdde595018000516763d82eca454ea916c064c87d7e81cbaf57"
+seal = "OMNI-SEAL-V2:O:1e80c8511b8365eb19bb507f:2496b75160d730ba16c03f15a79a392ebd28d8b5076a2f6c"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Ecclesiastes 12:3"
+third_coord = "C72.34[-0-+0]"
+shape_digest = "0b334c072f53394d"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 35
@@ -505,11 +716,17 @@ group_tag = "omnicode.docs.formatting"
 kjv_ref = "1 Chronicles 28:21"
 web_ref = "Titus 3:1"
 kjv_coord = "C45.229[++000]"
-web_coord = "C123.35[-0-++]"
+web_coord = "C123.46[-0+-0]"
 principle = "Modular rooms organize skillful body work cleanly for every builder"
-pair_hash = "880e2a73df057abed6b7ea5d98262576ba8a7ae48c59b862e36c6cd7620f1e0c"
-chain_hash = "c4d2593ff40968ea64aadb4e1f236e9336b36bc7b4452c204b661c8bb11949ee"
-seal = "OMNI-SEAL-V1:3493a0559b9f1979:102d0c2cb7ac2b15d4d41771fb908cde0e92297ce724d380"
+pair_hash = "16c42be6ad1395a0c75b78efc6bb116513cbd8eb58ab4925fcb8d9d9b592ac7d"
+chain_hash = "9b3b759e5a63b6afc4ce233b056b4924027cf8731d075105d2f438bb5708add8"
+seal = "OMNI-SEAL-V2:O:98a5c7b7b2a4ca60c921b95c:58a19201da8b58c28039d1c62c736ed7dc5ae4a3724196db"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Psalms 44:10"
+third_coord = "C60.5[---0+]"
+shape_digest = "ccc9a8174bd2f0ee"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 36
@@ -519,11 +736,17 @@ group_tag = "omnicode.docs.formatting"
 kjv_ref = "2 Corinthians 13:5"
 web_ref = "Amos 7:7"
 kjv_coord = "C119.131[00+0+]"
-web_coord = "C92.115[00-+0]"
+web_coord = "C92.121[00000]"
 principle = "Self-auditing plumb lines verify invariants cleanly before downstream handoff"
-pair_hash = "288af9a6c812845b5e15872d5b2cb0786290e8857125388261339c7465ecb54d"
-chain_hash = "33e0de1995f6aab63e6a33589d44f44b95f538b621c4d3a1b6ed96d6602330b6"
-seal = "OMNI-SEAL-V1:1d228724453413b7:decc591a4a3bd516cca69632c292c6281af408785dc76946"
+pair_hash = "9002ea4791e82445169ca127e1991931162c389040e18274585dc6ddacc44e8d"
+chain_hash = "bddfd8d57bcce30c9ee896030939e4781eb3f1ca50815cde7d1e2d293e54587e"
+seal = "OMNI-SEAL-V2:O:9df982dc33e9c3fbf71e268e:9b4204bda455bec520f8a16711317a73b3cd2953f4175144"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "John 3:21"
+third_coord = "C107.148[0+000]"
+shape_digest = "07d550d826e4d1b5"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 37
@@ -533,11 +756,17 @@ group_tag = "omnicode.docs.formatting"
 kjv_ref = "Ecclesiastes 7:8"
 web_ref = "Deuteronomy 32:34"
 kjv_coord = "C71.184[+-+00]"
-web_coord = "C23.203[+000+]"
+web_coord = "C23.204[+00+-]"
 principle = "Honest four-state T4 gates seal finished work cleanly for consumers"
-pair_hash = "66f7a6ae79c1592c5f1afdf5b1a405d4c1d1fe36208b6216f5cd2672f1dc1a8c"
-chain_hash = "aa2dc35969be2e3527cb4086e6a55b3d4e41a7cf6dd787b020a5ed398d078211"
-seal = "OMNI-SEAL-V1:5d0406cec8107e87:83aeb838e218b75e2cfa39a27b747a030a5b5780085d1988"
+pair_hash = "1f37ca6dd7c5ae4fa495bb7388e62e00952127bb5ce596ce1d5bbb8f2ba20a71"
+chain_hash = "643056fc67ac744afc33436a8ea8d02a97606b657f57281f9be259f258267518"
+seal = "OMNI-SEAL-V2:O:acae4c10684143553c48ebd9:24b1936bc7b0eb896f426b31a92d3e81d8a003776cc34ae7"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Leviticus 11:33"
+third_coord = "C12.114[00-+-]"
+shape_digest = "a5b8997c7d281242"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 38
@@ -547,11 +776,17 @@ group_tag = "track7.root.spec"
 kjv_ref = "Exodus 18:20"
 web_ref = "Titus 1:5"
 kjv_coord = "C8.75[-++0-]"
-web_coord = "C123.8[---++]"
+web_coord = "C123.19[--+-0]"
 principle = "Clear track blueprints teach the work to be done before tools run"
-pair_hash = "fd3953c5060f83b259253414bb1e917deac01c7b324ea6cdfa76a5fbc7cd0e5a"
-chain_hash = "9f8c41f8ad5a3647a627169edb601f0f4c9d5602cc42aa83a6e029a897ce0b71"
-seal = "OMNI-SEAL-V1:8b89bdeff5160046:2d16ac018e582e4970e73b4c2974316a6ccca72d1643a9a6"
+pair_hash = "84764fec352a20d082a6eabb7384267f45da7aafe7ef9b857e272552ea1e0d1a"
+chain_hash = "6367bb598cd848fcb44f84e2cc4763628479389fce29ed17d72f6300eee0b12e"
+seal = "OMNI-SEAL-V2:O:27dfbb6bddbca0c622d1857e:9df83e34f6b5f147a5f35c2fb61248d68c3b640fe4e23333"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "1 John 4:10"
+third_coord = "C126.7[---+0]"
+shape_digest = "08d8a17a7d7b2400"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 39
@@ -561,11 +796,17 @@ group_tag = "track7.root.contract"
 kjv_ref = "Isaiah 28:16"
 web_ref = "Ephesians 2:20"
 kjv_coord = "C74.198[+00--]"
-web_coord = "C120.89[0--++]"
+web_coord = "C120.98[0-0++]"
 principle = "Tried cornerstones anchor Track 7 toolchains with zero dependency drift"
-pair_hash = "f13749ab0b9c78d42207567d874a28a1a40cc7bdf8c5d8459bdae67a83405f9c"
-chain_hash = "0cd890a3a2464f9286aacc7a4df5f4b0db18a0e09bf3de81d71b1221e0428b25"
-seal = "OMNI-SEAL-V1:58a75f580e92d837:dd4675f8f34fbb5c67f984a416a7ad682ffa0cf7a41850cb"
+pair_hash = "3ebdc755119677e5bea98f5fc22d05c2758dd4af011bc60bf84c61a711867f39"
+chain_hash = "518c481cba0c6d1abbf3dff11044a0d980a1f378f4156f5ab040eeaa8b0df038"
+seal = "OMNI-SEAL-V2:O:68df5cbf7f6241973fb661f0:19f93c5cc2b02b03ce9bb56041710ab3ddaa73302ba24f70"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Zechariah 10:4"
+third_coord = "C94.186[+-++-]"
+shape_digest = "c66cd94dd0f0f472"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 40
@@ -575,11 +816,17 @@ group_tag = "track7.root.contract"
 kjv_ref = "1 Kings 6:37"
 web_ref = "Matthew 7:24"
 kjv_coord = "C36.185[+-+0+]"
-web_coord = "C96.12[--00-]"
+web_coord = "C96.20[--+-+]"
 principle = "Worked stone beams frame every toolchain rank over rock boundaries"
-pair_hash = "6d439c69c969859dedb8ccf0c6301464d81cdf0ea6818a856bc34759c0ecb424"
-chain_hash = "e1439a4cff53146ca99da0ba24fae3f22fa118d215660d3f11ccd8740144e0f9"
-seal = "OMNI-SEAL-V1:1409f64ef54be28e:03faff75944e75b89a18786a6d1ddfe50c8f177e742380aa"
+pair_hash = "6fef449530471d2adb453d6c22915474fd722d1d6412e67518754b9a8a784bf5"
+chain_hash = "b117b9b87dbf90f49e71e0078a22ffc3180643ea30275a6c1dbfc8d98f7c2ac8"
+seal = "OMNI-SEAL-V2:O:3a43ec721c91e48cb2f6bc7b:378e72df617dca731669fb2d5b94e2d1c1dc1cb625127e7b"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Deuteronomy 26:19"
+third_coord = "C22.240[++++-]"
+shape_digest = "3bf48d28b515ba56"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 41
@@ -589,11 +836,17 @@ group_tag = "track7.omnicheck.cargo"
 kjv_ref = "1 Corinthians 3:13"
 web_ref = "2 Corinthians 13:5"
 kjv_coord = "C116.235[+++-0]"
-web_coord = "C119.131[00+0+]"
+web_coord = "C119.140[0+-0+]"
 principle = "Zero-dependency Cargo manifests test every build artifact cleanly"
-pair_hash = "fbd06635d09eee3009eb402e48349832bd3d4258d5418a44faa7d40c8dfdec68"
-chain_hash = "aadd409bd4ec4fecfc59639e4291bda7e256d8d92936a7ea4e5c0a4329cf3e30"
-seal = "OMNI-SEAL-V1:8ea56d1161f7ca15:f43d8f173cfca27f7772acbf105b6f7f0a5564b36d2f76a7"
+pair_hash = "f8136b2d1c7818b53548bea639183df31b690af669d525b4641849cfdab9a5bb"
+chain_hash = "6fdfe121af1f7e4caf1de3e27b10f728490747be809f2aeb1e0843d4ac298ff5"
+seal = "OMNI-SEAL-V2:O:6bc1069718b5ab230e69f9c3:df26845febf9492ec609dfd2f33d36ee68016c9913f80ee4"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Psalms 77:4"
+third_coord = "C62.35[-0-++]"
+shape_digest = "960a136881594d9b"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 42
@@ -603,11 +856,17 @@ group_tag = "track7.omnicheck.cargo"
 kjv_ref = "Deuteronomy 17:18"
 web_ref = "Nehemiah 9:14"
 kjv_coord = "C22.36[-00--]"
-web_coord = "C51.132[00++-]"
+web_coord = "C51.134[00+++]"
 principle = "Plain double-bracket slates mirror Cargo crates and lint walls cleanly"
-pair_hash = "76fe8c4e75bdc24576f771fda2d634727d2970055cfdeabca6df5ba11108abb1"
-chain_hash = "ef3aa6e062143521d498f133e124205cd8483f7976683604ec372c8b304cfda1"
-seal = "OMNI-SEAL-V1:e4703278dbdcc817:93aa26077079ad5a962540c133f22602edf2c5441fcf1f7e"
+pair_hash = "4f579659f78d996fe48f32c3dce4f0f6a9a71e5006d403bf7eb39fb80a231a3b"
+chain_hash = "488513ff5cdfe0f7325335cb0bc9be0b49ab3ff06ae9aebc3d536ec5251dc4a2"
+seal = "OMNI-SEAL-V2:O:6dddef8f41e5d044e3b5988d:82c3edc8fe378f636d79e5a2ba6d04e1f69a74415e05bef8"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Genesis 25:17"
+third_coord = "C2.189[+0---]"
+shape_digest = "dc6e97d40d9208c8"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 43
@@ -619,205 +878,309 @@ web_ref = "Numbers 4:10"
 kjv_coord = "C36.147[0+00-]"
 web_coord = "C15.108[00---]"
 principle = "Inert workspace cargo settings align build lanes without scripts"
-pair_hash = "3051287d2a1a189b72ce7831919dcc0f763d6e5a5887b6246a5e8087dace0fd1"
-chain_hash = "147f3b8a61a2a5f5ec675e584b2615a6a77f0c01f5751bf1615e80d4b8966cf9"
-seal = "OMNI-SEAL-V1:ecfad661c066bd9d:215520a5637f711e3ff10167b8bea459482d50e8f29fbc5b"
+pair_hash = "f180705ae0d74064d8293eabf447def5ff6b5cbd18988d4763d47dc2f73f1cf6"
+chain_hash = "84246f214c1732c0da9162ec733ee085f644cd8b8d0aeb0e3da29b29477f689a"
+seal = "OMNI-SEAL-V2:O:d299c651f1faf18b2418547a:b51182d8240ca4cb27cab3b454ce1135aa386103ecc540b9"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Psalms 133:3"
+third_coord = "C66.138[0+-0-]"
+shape_digest = "b15f9d83b57b2b5d"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 44
 file_id = "omnicode.track7.validator.rules.structural_rulers"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/structural_rulers.toml"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/structural_rulers.toml"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Zechariah 2:1"
 web_ref = "Jeremiah 31:39"
 kjv_coord = "C94.58[-+-00]"
-web_coord = "C81.47[-0+-+]"
+web_coord = "C81.51[-0++-]"
 principle = "Measuring lines fix the 143+1 LF hull, center spine, and court width"
-pair_hash = "08051b0531c1146e45ced52e18ca889db8f85be46d9563fe80676d8edaa76c4c"
-chain_hash = "bc446f1fa0535e7e92129de31188f15b8d7a9a46a4cd443d28189d59fa60b7e8"
-seal = "OMNI-SEAL-V1:e42eef294b5d0b75:07fba85b0d4e7df74902ee00c7a24bbc77fa8018f2f03b51"
+pair_hash = "23e02bbbc5616c6c93f56a813d2137fa1232a912dcfa30eecffd6a73165568ed"
+chain_hash = "3ddd06d861804482d7f06fb022ac49844a93dbafa2b1bc067610f0010b84e0b6"
+seal = "OMNI-SEAL-V2:O:b08f6052a4d9528371976a81:360d6b22d73ca13cd58981c739bd2bb2072ba60fd9d5b744"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Esther 1:19"
+third_coord = "C52.88[0--+0]"
+shape_digest = "538afcdda28becf6"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 45
 file_id = "omnicode.track7.validator.rules.structural_rulers.tablet"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/structural_rulers.tablet"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/structural_rulers.tablet"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Job 38:6"
 web_ref = "Isaiah 28:16"
 kjv_coord = "C56.191[+0--+]"
-web_coord = "C74.198[+00--]"
+web_coord = "C74.202[+0000]"
 principle = "Stone structural tablets fasten exact ruler constants to TOML"
-pair_hash = "8c85f3961788ec3f2dfb9e2ad1f86efd67510111990af25b59b8bf36315e212e"
-chain_hash = "f6d9daf9a32b7f8e14704b6103efb19af5184ad2e31f6ec1d6690d40f465201a"
-seal = "OMNI-SEAL-V1:b0a605b98cd18a8b:a536c6d94123731732ad59a8522611f3d4cbba0e5bc83b87"
+pair_hash = "5aaca9eb6bc9ba74faa0ded97862f5638e41557cee1fd724925acea92d05cc65"
+chain_hash = "f1593ee5ceefe1b2dcee0a8ca7d5a823312754bc5476d366c0ba6bf3ed4a3a4d"
+seal = "OMNI-SEAL-V2:O:61a6626b2eb9eb711ec69b05:daddc44c99fdd691ad188cacd07eb7c080b070686feda16f"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Joshua 19:29"
+third_coord = "C26.33[-0-+-]"
+shape_digest = "29d1d6f34b38a471"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 46
 file_id = "omnicode.track7.validator.rules.language_policies"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/language_policies.toml"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/language_policies.toml"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Psalms 19:11"
 web_ref = "Exodus 19:12"
 kjv_coord = "C58.85[0--00]"
 web_coord = "C8.94[0-000]"
 principle = "Explicit boundaries guard C, Rust, and tape without freezing Tier 1"
-pair_hash = "0af58678dde5e3b40f6469dadc87982697c37e95a1238bfd989847f74c0124e5"
-chain_hash = "86a34591b6eecbf4bcc826a9f27d94341220894e37727c88447be8eea860a5c7"
-seal = "OMNI-SEAL-V1:75826f5b56474010:6c88f387915299ba1bdd20ab1f62ffba84d271aa23037efe"
+pair_hash = "410bfa60a79cff80ac3f216aa5208ecb4bc2288237a37bbb8030c6fae101bdaa"
+chain_hash = "7bfca2eaf79b5ad0b9853ec647d4044b6c6d3be8b199a8b0d2bba614eb827679"
+seal = "OMNI-SEAL-V2:O:b79dbcf4c45ed3088da6c342:1f18bf90947b33babf5914b1376f45cf13520f7fd282e779"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Isaiah 64:8"
+third_coord = "C77.186[+-++-]"
+shape_digest = "538afcdda28becf6"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 47
 file_id = "omnicode.track7.validator.rules.language_policies.tablet"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/language_policies.tablet"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/language_policies.tablet"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Exodus 19:12"
 web_ref = "Psalms 104:9"
 kjv_coord = "C8.94[0-000]"
-web_coord = "C64.28[-0--0]"
+web_coord = "C64.32[-0-0+]"
 principle = "Twin stone policies protect living OmniCode while enforcing bounds"
-pair_hash = "4657942f2a8b6324ce913592476c9d2185af4483d89b424b472e12ccedc3f223"
-chain_hash = "2c480492f645529a2fe9997f401cf1b5a30292d1f447816d9a01c9747d0b722f"
-seal = "OMNI-SEAL-V1:da86ef6cb84e65e2:d0b2767fa6cc1474f9a6ef44b85ff5e9ae4c00cd5c8e86f1"
+pair_hash = "7d195573fa6203c3bba048aecce0f00fe5dbd45ac58d206f44396c55ee1e6e9c"
+chain_hash = "6ce3b59376fd8b664f117e55eb12f0c45065e5af2c011d626efca4beb48ffd4b"
+seal = "OMNI-SEAL-V2:O:911236148713f8ea8f19ee4a:1a7f7b071f8d9841ad166f219df63081e8d7759cfea0dc66"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Deuteronomy 1:7"
+third_coord = "C20.40[-0000]"
+shape_digest = "29d1d6f34b38a471"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 48
 file_id = "omnicode.track7.validator.rules.metadata_standard"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/metadata_standard.toml"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/metadata_standard.toml"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Genesis 5:1"
 web_ref = "Proverbs 30:5"
 kjv_coord = "C0.106[0-++0]"
-web_coord = "C71.3[---0-]"
+web_coord = "C71.7[---+0]"
 principle = "Lineage plates verify pure metadata provenance on every file entry"
-pair_hash = "e90c7afed325d193b721dfa333223697ab98ac92a0629a04be2cab6b2c3d02bb"
-chain_hash = "8d5776dd515fd0b07ab4dffbf82da6e64d4490c5c91b2a20ec6baf36712cbb5d"
-seal = "OMNI-SEAL-V1:06a7afe2336e8440:29ba344f29d3e9e261528a3e35bed549eecc1af1da66af8e"
+pair_hash = "73ec496410e341770e2267254f51cf97a615109a05ed7f176c434fd198d0f3a1"
+chain_hash = "5eadb52915a3b41968293872ccf926ce8a1f7c060861bdfa2a4f34b05670b252"
+seal = "OMNI-SEAL-V2:O:add419003df3634e2027baad:18f6306dac7693bb6b90d50239141033bf54d879d24bdc5b"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "2 Kings 19:26"
+third_coord = "C41.125[000++]"
+shape_digest = "538afcdda28becf6"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 49
 file_id = "omnicode.track7.validator.rules.metadata_standard.tablet"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/metadata_standard.tablet"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/metadata_standard.tablet"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Exodus 34:28"
 web_ref = "1 Peter 2:6"
 kjv_coord = "C10.94[0-000]"
-web_coord = "C125.30[-0-0-]"
+web_coord = "C125.41[-000+]"
 principle = "Chiseled Block 1 rules verify M.1..M.8 completeness without drift"
-pair_hash = "cfef7d21112569ad49b5ff96595d4204445cc7eddfc942f95805863046f9cfad"
-chain_hash = "6e12b4826ac3fa110ffea1813ddd96f94508a2d319ded797285a3b7375dfab8e"
-seal = "OMNI-SEAL-V1:d6cec08cc5f4b02f:f9ca729eb34049bd2e78e0d93f3064350dca4d2365a69097"
+pair_hash = "6d3477a35d48d8d15dff10d55f5518c3f268ea272abe3740e8b39a549ee7fb45"
+chain_hash = "b904f871c619a4fd0ccd9bb334dca4a86e3b349c7d9f02e720b116b5c86ea226"
+seal = "OMNI-SEAL-V2:O:063e5ce8c078b0bc60630b40:4e45e44f0e7f9828bc05b7db446ceaedb6c6b748e298a4cc"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Daniel 7:13"
+third_coord = "C90.81[0----]"
+shape_digest = "29d1d6f34b38a471"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 50
 file_id = "omnicode.track7.validator.rules.opening_standard"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/opening_standard.toml"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/opening_standard.toml"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Genesis 28:17"
 web_ref = "Exodus 27:14"
 kjv_coord = "C3.61[-+-+0]"
 web_coord = "C9.99[0-+--]"
 principle = "Guarded vestibule pillars check O.1..O.6 intake bounds cleanly"
-pair_hash = "c4ffc3f7db0b61589c873b4c176cb41ca545fa4ae79f3035de3afb86e2f19d3f"
-chain_hash = "293416c28be0025bf3b7f91ef9b08ce41fc8d5a694a3ed7531fe77ca761efadd"
-seal = "OMNI-SEAL-V1:3cfdafdaf10aa182:21c18819c708dbef5b9c73982daa253f20f26eed8966a7de"
+pair_hash = "03a2c8c919fab7fe194f3f05709505d28bad44266dc852ebc372546f54d3f817"
+chain_hash = "6ffef3cfd5974f231ad78ab77d21d022f94a69dde8bc31743ea0913279bc1d20"
+seal = "OMNI-SEAL-V2:O:2636514d5a05d9de47f12af6:fdd6f409363a70d3bf581e9c4b1ac9caf21a1cb3ff4c4d68"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Ezekiel 8:9"
+third_coord = "C84.206[+00++]"
+shape_digest = "538afcdda28becf6"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 51
 file_id = "omnicode.track7.validator.rules.opening_standard.tablet"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/opening_standard.tablet"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/opening_standard.tablet"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Genesis 28:18"
 web_ref = "Exodus 26:23"
 kjv_coord = "C3.62[-+-++]"
 web_coord = "C9.71[-+0++]"
 principle = "Standing gate stones verify zero orphan lines and intake posture"
-pair_hash = "ea3bc0857cc3929a6d30a97087453798560c8708f1540a6ec14d54c740565188"
-chain_hash = "4dc1dc955397287b37c4d525816029bd0bad6bdd6a26fb3f090780f9fa8268ef"
-seal = "OMNI-SEAL-V1:049bb1737753c83c:6c8d24b43854105bf7e6abc7d1f740627698f27b5b0377c4"
+pair_hash = "36d39b56d14de78436a2e5b39bd33ed7965ca495675de9b2f4ae9131422e67f0"
+chain_hash = "96ad4722ea7866ed9533edc2a434161042b6bca3d1e847a3a552d87e572b3876"
+seal = "OMNI-SEAL-V2:O:3a2c0678c3c4bca8f5b7badd:f133a5c7c3fa529d713733a86d16c7d4991cf580cce8d5d6"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Hebrews 2:18"
+third_coord = "C123.117[000--]"
+shape_digest = "29d1d6f34b38a471"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 52
 file_id = "omnicode.track7.validator.rules.body_standard"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/body_standard.toml"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/body_standard.toml"""
 group_tag = "track7.validator.rules"
 kjv_ref = "1 Chronicles 28:11"
 web_ref = "Genesis 2:2"
 kjv_coord = "C45.219[++-0-]"
 web_coord = "C0.32[-0-0+]"
 principle = "Porch patterns organize working rooms cleanly from B.0 through B.K"
-pair_hash = "dfde0f416557bbcad1c1a6f03ede4aecb0492850e96293106086e5ac0e79a17b"
-chain_hash = "8388fac6246fa80847c0d189f1eca50d221570e13b3026b75d853ff7968bb2d7"
-seal = "OMNI-SEAL-V1:9bc2282c38326a4e:eaa05cac026e2e9dacd2510f521f3c324afc34e1d7f94177"
+pair_hash = "ae00f0940a699ac58fc5e8dc4f21cbcd136e5570718caef3cf0f4cd4a0fb07cc"
+chain_hash = "9311f9f8333918cda519362c6c8f6fc335a8ab9efc028f7435d8fed0e2da2170"
+seal = "OMNI-SEAL-V2:O:9ed32793d0615bd1dafed535:c39af6cb3e496dc926878f8f75382ed6cd6c83b5ccd6d077"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Acts 12:13"
+third_coord = "C112.142[0+-+0]"
+shape_digest = "538afcdda28becf6"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 53
 file_id = "omnicode.track7.validator.rules.body_standard.tablet"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/body_standard.tablet"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/body_standard.tablet"""
 group_tag = "track7.validator.rules"
 kjv_ref = "1 Chronicles 28:12"
 web_ref = "2 Chronicles 29:35"
 kjv_coord = "C45.220[++-00]"
-web_coord = "C48.162[+----]"
+web_coord = "C48.164[+---+]"
 principle = "Chamber stone patterns verify count honesty and <=100 code limits"
-pair_hash = "fc06502d2a0aeee48d204f8c0068b36c5e73e6a879f16aa786d4085b1284a9c8"
-chain_hash = "34425d1a4e7da30c9db81245ad353c2c5dd7d3a12f225903b16b9fbb495fd6ef"
-seal = "OMNI-SEAL-V1:8eb304250842306f:ca59d42180aa87527dd3ed1997b35e2aa91a1fd993fd54d2"
+pair_hash = "066171273b8705b13528e0b8db8585e1bdab0560b5dbcbc56a8a057227ea895e"
+chain_hash = "d4bd5c78213867ee9f435b269cac14ad80d47c66b47899f2afc02b7e82c0acae"
+seal = "OMNI-SEAL-V2:O:95200c784ea0f32923a7ac15:2a02bb5927b7c6e47f13d50af2ae2a2ba98789f4eeeca3f7"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Psalms 94:13"
+third_coord = "C63.139[0+-00]"
+shape_digest = "29d1d6f34b38a471"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 54
 file_id = "omnicode.track7.validator.rules.audit_standard"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/audit_standard.toml"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/audit_standard.toml"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Amos 7:8"
 web_ref = "Deuteronomy 25:16"
 kjv_coord = "C92.116[00-++]"
-web_coord = "C22.217[++--0]"
+web_coord = "C22.218[++--+]"
 principle = "Unbending plumb lines verify non-destructive audit gates fairly"
-pair_hash = "ca166a08113f1696a75abefad7955c8e18ca15d662847e11a93129efc5b08f86"
-chain_hash = "f8097408c1db13977406609b271382951af054c6fe70895e2003d463cd933036"
-seal = "OMNI-SEAL-V1:a30955299f60c24c:c22c7222e4e1ef9e47be91e01de5d5f6cf700bbcc95025d8"
+pair_hash = "83e4454baaf600b338f94b4e38d7cd23ab3feee6b96c84a937b0bf7041dd31fc"
+chain_hash = "906269b7d2af85b0dbc431c1f4696c280d8a6cef60e4c89b2838210227811db4"
+seal = "OMNI-SEAL-V2:O:2cb90c714b8692e50004cd23:43d67391e9450bde8b1d8b14fea541bf8e827baffd5c3c8f"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Ezra 10:19"
+third_coord = "C50.123[000+-]"
+shape_digest = "34939f919164ec9e"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 55
 file_id = "omnicode.track7.validator.rules.audit_standard.tablet"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/audit_standard.tablet"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/audit_standard.tablet"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Deuteronomy 25:14"
 web_ref = "Proverbs 18:15"
 kjv_coord = "C22.215[+0+++]"
-web_coord = "C69.149[0+00+]"
+web_coord = "C69.153[0++--]"
 principle = "Prudent stone audit rules forbid mixed weights and silent errors"
-pair_hash = "e15f3d40e7ef89131f3d6a9956ebe841871ae123b5cb9e6be3bb71aaa592e68a"
-chain_hash = "a64b2d4f4ce3ecae6bb794086f52ab92e84a3d5934ab4a791b6ab60bc323511d"
-seal = "OMNI-SEAL-V1:a8062ae04bd995a8:4635be0a497381e14dc6c9403c20161633735be5a699af0c"
+pair_hash = "5c1c82b1708ad0983d6249036db2edd8adb35be17cfb3c5dccfdd43fb0c4ebe6"
+chain_hash = "c946179102d122c1832e251b91194e863f5b480526c1a9e235b457282920adcd"
+seal = "OMNI-SEAL-V2:O:1e28aaffcf9f4634572e6b8b:1cd6ca2fce1f5b8a3b52050f487fa67af7d875a0d2e107ce"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Luke 7:35"
+third_coord = "C103.209[+0+-+]"
+shape_digest = "eeb8081e76742345"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 56
 file_id = "omnicode.track7.validator.rules.closing_standard"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/closing_standard.toml"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/closing_standard.toml"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Ecclesiastes 12:13"
 web_ref = "Zechariah 4:7"
 kjv_coord = "C72.40[-0000]"
-web_coord = "C94.87[0--+-]"
+web_coord = "C94.95[0-00+]"
 principle = "Complete closing ports proclaim four T4 positions cleanly"
-pair_hash = "26b3b848a78035388b1fd74653ca7a0e0506c0da659473946a6bfa97a5870c5c"
-chain_hash = "46393784294bfdde4a9b8e9a14c80c064551ca5eed6e0ade819e131b0fdc16e2"
-seal = "OMNI-SEAL-V1:5d6f0245bb548864:f9414d9198c968d74832969a69e9b982a5db3432975431eb"
+pair_hash = "90845b34c8c5d00d49e8ce153addb627e7cb45de9ba22d23f55fc81216c4cace"
+chain_hash = "e82625c03bf7a4cd7f37012acea68ee96d9c8cf488a0f9dbe8ef56570d6f2df6"
+seal = "OMNI-SEAL-V2:O:ae3389e71546d7c8d6642e98:5094ca3138d34dfbcf1266063a53ef0aeab567283c6e4be7"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Exodus 19:8"
+third_coord = "C8.90[0-0--]"
+shape_digest = "538afcdda28becf6"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 57
 file_id = "omnicode.track7.validator.rules.closing_standard.tablet"
-file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/closing_standard.tablet"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/closing_standard.tablet"""
 group_tag = "track7.validator.rules"
 kjv_ref = "Psalms 118:22"
 web_ref = "Matthew 21:42"
 kjv_coord = "C65.96[0-0+-]"
-web_coord = "C98.54[-+---]"
+web_coord = "C98.62[-+-++]"
 principle = "Refused corner stones lock Block 5 handoffs and WEB echoes evenly"
-pair_hash = "92d798c8058b4aa5d395c593e67c3771a890a0f079acd0c0682a9627f03b9786"
-chain_hash = "ba46d56e53e62b51d349b4ff1b6b23d807f5df7a23be2c02a294c83faecadf62"
-seal = "OMNI-SEAL-V1:1d8091e6b79de9b0:b6e0a53a4ac838a5b9aaa0edab32f2322d2d9fbc93e279d8"
+pair_hash = "5449448282924ece388b8bd7901721053b8ba17b3563d6005a498f1e365a4fc8"
+chain_hash = "468aced495cd52a972b37b2ab08f6af8aa5a81e0c83cc96855ec563313f0569f"
+seal = "OMNI-SEAL-V2:O:a5b0defdfa2eaca878054c29:62f9ad0378f99a1172edd3d4ebdfd8d20e13110df96249d1"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Revelation 5:5"
+third_coord = "C126.179[+-0++]"
+shape_digest = "29d1d6f34b38a471"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 58
@@ -829,9 +1192,15 @@ web_ref = "Exodus 32:16"
 kjv_coord = "C88.98[0-0++]"
 web_coord = "C10.24[--++-]"
 principle = "Exact outer wall and reed measure guard passive stone scans"
-pair_hash = "c0639cc40b56ca6d140779efdaf92a6335a8c181ef2eb1932c4a4c56e2ff0966"
-chain_hash = "88cca04de3116d4d939169bb48065b988cef9f730e65c768fdd5dc3b832887b8"
-seal = "OMNI-SEAL-V1:fc47d2bf234ab2bf:52575e19125418ed4d7c97b4810db7e70cfd05d9d39b1856"
+pair_hash = "33bbefbd741037d01211d7479de8b9f8483716e41b7fdbff340a8f90076cc2a4"
+chain_hash = "4e9f77def88abe3ccc0c3ec89335d02b834d07b35874a74628a4854058806dc3"
+seal = "OMNI-SEAL-V2:O:cc0e1aaa3a6dd473ca8c1366:f61c5f86c824a2a43976b172623ccfb46a145fc6b5bbc896"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Jeremiah 37:20"
+third_coord = "C81.215[+0+++]"
+shape_digest = "f9fbc71a6ba3a546"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 59
@@ -843,9 +1212,15 @@ web_ref = "Exodus 34:4"
 kjv_coord = "C55.163[+---0]"
 web_coord = "C10.70[-+0+0]"
 principle = "Bounded zero-copy slice scans verify every byte before decode"
-pair_hash = "3c4bb056ffbc7a0187eccfd28ba252cf1161982d29cafbaa7909eff557a46bf0"
-chain_hash = "79b86da659e3bacdaf19f15bb27d95064a3c720f0a8f9e248eb400d30c15ff6d"
-seal = "OMNI-SEAL-V1:e053d08ec4993809:8b9b8e256fe91ca5d6cbc60219195718527fcb9ded7de511"
+pair_hash = "d377d76240dc861a8b46c6c6b840ddf5cc05b49748e9c649961cd0aaa4d6f13d"
+chain_hash = "461b061965f12d4df6beee9157e3490e1249e9c1f5968841a89cca7dd66947be"
+seal = "OMNI-SEAL-V2:O:dee6ef1e4bd6d481a4455dc0:085e3ccc139157167b7fc84b8b7ec16daccd5d7fe56a8097"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Obadiah 1:15"
+third_coord = "C92.175[+-000]"
+shape_digest = "f9fbc71a6ba3a546"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 60
@@ -855,11 +1230,17 @@ group_tag = "track0.bedrock.omni"
 kjv_ref = "Deuteronomy 4:13"
 web_ref = "Proverbs 22:20"
 kjv_coord = "C20.157[0++00]"
-web_coord = "C70.25[--++0]"
+web_coord = "C70.29[-0--+]"
 principle = "Carved stone vaults lower cleanly into fixed ABI memory cells"
-pair_hash = "3b119879b51ccc034e20461e349026168d6500983b0dc74f608717f166f67046"
-chain_hash = "401d3e6a1785d24573af763b7c67b2f553e49ec8092c65f9b27413e52627f24a"
-seal = "OMNI-SEAL-V1:e34a964ea1ac093d:94eab9f61d72a5364e27a1482a0cd77311fd095d769115e3"
+pair_hash = "b16bc763761916be5b7c427b27f5b252e628a828de20040c960f0e378b6af475"
+chain_hash = "01947cf5f343afde3ce5e52bb1d38013b9e5e92a410494554dc7bd9705f24223"
+seal = "OMNI-SEAL-V2:O:cf020b9666344b52d728f81f:a49228e20e2a6c4d9c1d8a7c8e1c620b4c0749336e57c7d3"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Leviticus 16:9"
+third_coord = "C13.51[-0++-]"
+shape_digest = "f9fbc71a6ba3a546"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 61
@@ -869,11 +1250,17 @@ group_tag = "track0.bedrock.omni"
 kjv_ref = "Proverbs 24:4"
 web_ref = "Proverbs 21:5"
 kjv_coord = "C70.73[-++-0]"
-web_coord = "C69.222[++-+-]"
+web_coord = "C69.226[++0-0]"
 principle = "Disciplined tape rolls extract verified stone chambers cleanly"
-pair_hash = "d3b5d4f5c3722ba09b47df3a08ac889427cc0e49db54fa54d16a719eb5f2e2ac"
-chain_hash = "5e1fdf78110023fd17669729c4bf05f76afbf593b49b3d57b70baca9605719fa"
-seal = "OMNI-SEAL-V1:82fb16b26b6fa582:0da81be593dbe5f587db7e20772004c51dbdba5dc807537f"
+pair_hash = "2d500bb6eaf9eb0b9e890925cebbdcd3a18046384ac60e9a4d67a4cc6d270d35"
+chain_hash = "16c0c5c5ef8131970de24495366abae25ae09a013c459d3fe1aa2b1721e95f53"
+seal = "OMNI-SEAL-V2:O:de09871935b5584c1b3a6df5:c22f08a04abc007072637eed92c8f4e777d464e52d06728b"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Proverbs 26:4"
+third_coord = "C70.139[0+-00]"
+shape_digest = "f9fbc71a6ba3a546"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 62
@@ -883,11 +1270,17 @@ group_tag = "track0.bedrock.omni"
 kjv_ref = "1 Kings 6:7"
 web_ref = "Colossians 2:5"
 kjv_coord = "C36.155[0++-+]"
-web_coord = "C121.96[0-0+-]"
+web_coord = "C121.105[0-++-]"
 principle = "Pre-fitted split-guard stones join cleanly without header bloat"
-pair_hash = "ddffc35bca88b5dbcd48847a1a05fb7a8ee24b1d56876bfdf0e825abd4def97f"
-chain_hash = "82670286f6f14fe64e01738db7d128539b3a591d15b0ad50dc2da7d1faa79c47"
-seal = "OMNI-SEAL-V1:8c95f504a3446d04:59874528cb833e8f9a89fc03676e268c297d6e85f3e5537a"
+pair_hash = "e4e832f781b8709defbb8e9d8d5113ac8a44cc508994f2f18f90edcbf465ad56"
+chain_hash = "97dc0dddb8cc6b608ca5ef8fa123f7194ffd6a4ce3e829ced9513435f1f73986"
+seal = "OMNI-SEAL-V2:O:1a54a849a7c003496517112a:11e12c6127cb291fe59a41fdeff27333ae03fe4966d1abff"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Exodus 9:7"
+third_coord = "C7.48[-0+0-]"
+shape_digest = "f9fbc71a6ba3a546"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 63
@@ -897,11 +1290,17 @@ group_tag = "track0.bedrock.omni"
 kjv_ref = "Nehemiah 4:6"
 web_ref = "Colossians 2:7"
 kjv_coord = "C50.215[+0+++]"
-web_coord = "C121.98[0-0++]"
+web_coord = "C121.107[0-+++]"
 principle = "Selective demand rolls join bedrock limbs in strict DAG order"
-pair_hash = "4071576d56e4e848a5d9039593d34b69ed0962cb8d5ceed9ba73940617b2e52b"
-chain_hash = "004f2581438fa101f99f8de9fca71e1e2128741660f9fe09db5fbb2b946a8179"
-seal = "OMNI-SEAL-V1:066f9efb0db475c4:6a82573d7abbf91b3b2fbb88eef4b7c34f9ffa5623ac5e34"
+pair_hash = "d41f5952140989fd9f0af3444b2837904155a1dd02c28e344e2680e055749a1c"
+chain_hash = "ad7296e997e746e326d53ff083022a42e05ebc1dcb89712428e0ab2c2944f556"
+seal = "OMNI-SEAL-V2:O:45184e5640cb282fefe6ca2d:93d0144aac91a2701b09307d8080dfb5b54fb84c3498366d"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Titus 2:14"
+third_coord = "C123.44[-00++]"
+shape_digest = "f9fbc71a6ba3a546"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 64
@@ -911,11 +1310,17 @@ group_tag = "workspace.cargo.config"
 kjv_ref = "Proverbs 24:27"
 web_ref = "Ezra 8:23"
 kjv_coord = "C70.96[0-0+-]"
-web_coord = "C50.74[-++-+]"
+web_coord = "C50.76[-++00]"
 principle = "Prepare shared colon-free workspace build lanes cleanly before building any crate"
-pair_hash = "2b54db101a21a7e5f5024b3be03c9b55ce7172199db15491f31502d52f38e772"
-chain_hash = "7017015211fb436c444e2e8e4953df821b059a0177393f3b4a1a2c1a68e37186"
-seal = "OMNI-SEAL-V1:fbf99c367edba75f:349e76bc49cd63d2927f89eee28d319de7bed34f7ebc3dbe"
+pair_hash = "b767c540b850acea463f6605d5ab65425e44125db6ea5583d17f7b896a520b3e"
+chain_hash = "2cc889b259b4c031d8b2ab0c1d16c62d4b73e69c6330bb2c7c5d2e461ad4ae46"
+seal = "OMNI-SEAL-V2:O:784f2f7638ee385d172ab0a4:05d56312b9dfad4eafb267a896dcf0014f29a941af1e1abe"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Genesis 17:15"
+third_coord = "C1.169[+--+0]"
+shape_digest = "fd81f6b9cea2f677"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 65
@@ -927,9 +1332,15 @@ web_ref = "Exodus 15:25"
 kjv_coord = "C5.53[-0+++]"
 web_coord = "C8.1[----0]"
 principle = "Live playtest witness verifies chassis DAG, 4 schemas, 8 traps, and 6 omni files"
-pair_hash = "c7ef5277b40090f81bd5fdedfda58997b9833f0d3ed2f88af66c3e95cb8cdcd4"
-chain_hash = "dcb4148a74b61e784ed5f2169b9b403defe6bd70196e3f76da4712111da5a65e"
-seal = "OMNI-SEAL-V1:1a1edf4af22fa06d:87e8327bf2223f4039ff524f71e7fb3702d92706966a81ba"
+pair_hash = "2ac640653de8ba73bcb4c46f32446a1785656149465626dce91d527cbce61943"
+chain_hash = "2d4cd3216baff84a8570329479b747c8939cdc14f76c9e03cd803a0c17187433"
+seal = "OMNI-SEAL-V2:O:8823616f03ba08cc738b4ff6:0f00c5439537507145ad5788ccc01df14b21bf6530c3ab16"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Lamentations 1:12"
+third_coord = "C83.157[0++00]"
+shape_digest = "c503e427407db40d"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 66
@@ -940,24 +1351,39 @@ kjv_ref = "Job 31:6"
 web_ref = "Exodus 36:9"
 kjv_coord = "C55.229[++000]"
 web_coord = "C10.145[0+0-0]"
-principle = "Unit register bench proves 208B RegBank, 256B AlignedRegBank, and 13/13 tribble symmetry"
-pair_hash = "e673f8b2d9442476fa14264eb4f777c651800e9e000f415923b477c49d8ab54c"
-chain_hash = "6681953dab8c87930363f5cece7d37cc03813a6331482d6319d37f0694bc37b4"
-seal = "OMNI-SEAL-V1:47d38118d722db7d:b612f7f8c1666897017cff25f6c4c4bb2ae576c67dcb6b3e"
+principle = """\
+  Unit register bench proves 208B RegBank, 256B AlignedRegBank, and 13/13 tribble symmetry"""
+pair_hash = "16c41f2134772accb9d14b0475836228d9a5223be59cf85703179ec78b5e25c0"
+chain_hash = "4d348d3432205d39bfd34c33682995ef0c6f8601d96a306490566e0e18dde559"
+seal = "OMNI-SEAL-V2:O:648baefb60dfd5a8cf13a669:4f55b434a5a225116cde5661a9cb1bdc89cff300beea60dd"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Leviticus 23:35"
+third_coord = "C14.35[-0-++]"
+shape_digest = "4ee2ad2c15e875ed"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 67
 file_id = "omnicode.track0.tests.unit.bedrock.registers.reader"
-file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/registers/reader_unit.rs"
+file_path = """\
+  <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/registers/reader_unit.rs"""
 group_tag = "track0.tests.unit"
 kjv_ref = "Genesis 42:15"
 web_ref = "Genesis 31:48"
 kjv_coord = "C5.52[-0++0]"
 web_coord = "C3.192[+0-0-]"
-principle = "Isolated reader tests verify Option A 143-col walls, pillar faults, and 27 line origins"
-pair_hash = "1d26f44cdd4ce7940ea695dcbfaba6e4e152c02226b7f4513295e01d1b83ef82"
-chain_hash = "f4d59925383d8118e37b11eb72c7841b2fb1adc17fe5c35c1b9958cf70f7c917"
-seal = "OMNI-SEAL-V1:1f1204e9d3aefd8e:3bf30bc0f3d5f87ac0feb6d36296caf1581e3f6ecffc7669"
+principle = """\
+  Isolated reader tests verify Option A 143-col walls, pillar faults, and 27 line origins"""
+pair_hash = "f14dc9be0f7ec5679ed48b8152b70b9ca8a06955f6188256791f6492aa22a088"
+chain_hash = "c125ca9bdcc0d4c7311f689d12bf074fbbe80cad272b05787e6d37b770fb5523"
+seal = "OMNI-SEAL-V2:O:f5593def8e036d838e42fb1a:aa9497ca3d2249d6e1a372e561152a1d20997a349474c56a"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Matthew 10:37"
+third_coord = "C96.134[00+++]"
+shape_digest = "a72779fa79f120e1"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 68
@@ -968,10 +1394,17 @@ kjv_ref = "Exodus 26:8"
 web_ref = "Exodus 36:15"
 kjv_coord = "C9.56[-+--+]"
 web_coord = "C10.151[0+0+0]"
-principle = "Functional register suite proves coarse RegBank, AlignedRegBank, and reader API contracts"
-pair_hash = "5b4cea15e1bba9185b155b81f0f20a9bd2c2702a4fef34a43ce30889735e9bcf"
-chain_hash = "5e89d3fea72d54ef8811e461d8ce527394be817866f9a975721ccaa68ec1c2c0"
-seal = "OMNI-SEAL-V1:fa71981f372c7d4a:3ebd89d0a61248a3ac5ace502d9abe1f9d54a3b3b3bf0167"
+principle = """\
+  Functional register suite proves coarse RegBank, AlignedRegBank, and reader API contracts"""
+pair_hash = "4263028c87440cbb6e05a5e220970f8167348d6ee5250f21b43aa09b275db83f"
+chain_hash = "fc765564b574d683a29253916e4adb52f2d6d4becee563139b09e3b2a2194a53"
+seal = "OMNI-SEAL-V2:O:7c0655a4ee687e2f949b3fd3:bcdc87c5129a24996cdaf67aefdc96b57562bb81a00ef76f"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Genesis 22:13"
+third_coord = "C2.74[-++-+]"
+shape_digest = "1d99710a1e192cc6"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 69
@@ -982,10 +1415,17 @@ kjv_ref = "Genesis 22:9"
 web_ref = "Exodus 18:21"
 kjv_coord = "C2.70[-+0+0]"
 web_coord = "C8.76[-++00]"
-principle = "Integrated register pipeline verifies disk triangle parity driving live 208B and 256B banks"
-pair_hash = "4dd0e518de1e24dca680b377549717efb1310d978623b8532e1cb3cf8937607d"
-chain_hash = "0cb2898c0cf50038ccbe646b097c93c7a36e50030b833d2fe3b2921f6718f5b6"
-seal = "OMNI-SEAL-V1:66b02c98030990cf:0c0819ce2c7ce258607f82aee66f9ad46d79088d69f0eaf1"
+principle = """\
+  Integrated register pipeline verifies disk triangle parity driving live 208B and 256B banks"""
+pair_hash = "8ccb66e24ce98131b6ff219d9ace9faba8780e35a7b159e79a31370a8c500b89"
+chain_hash = "780dd19cfda8cba404920386d1b1ccbe703b0cc60178d44500f11f4e96a61b53"
+seal = "OMNI-SEAL-V2:O:2595dea2abbf5d12b063fcd2:283db9f8b4815330541c38ccf60b162de9abd05f1c22f1e7"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Psalms 105:12"
+third_coord = "C64.70[-+0+0]"
+shape_digest = "d4f14842137c55fa"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 70
@@ -996,10 +1436,17 @@ kjv_ref = "Genesis 31:44"
 web_ref = "Numbers 12:7"
 kjv_coord = "C3.188[+-+++]"
 web_coord = "C16.178[+-0+0]"
-principle = "System register gate proves C23 and C++20 live register traces match Rust slot for slot"
-pair_hash = "659e6a84eb729a7d8d6bc610b7c1d9099978545ddfdf6ef6cb8a2d3a1e2d5f4f"
-chain_hash = "5fbdbdd9ea7ed1c63a83e558729f190b83c7ff8e806346f5fddaf277eb60ab5b"
-seal = "OMNI-SEAL-V1:aa0e5ee6c72223a5:c199608e2a6266f5bd5a35654721b9bcb64af0d51645c1a3"
+principle = """\
+  System register gate proves C23 and C++20 live register traces match Rust slot for slot"""
+pair_hash = "8265e68ddd21bb2cb5f6fa8357d0499d32c051678d79ae2db3f58ef23cd4c4e0"
+chain_hash = "a28593da0f0935c2b4ba9fef962a591a1cace8bcd321e724e01b8d2cddedeb45"
+seal = "OMNI-SEAL-V2:O:b5d9291c6b4e95c881fde115:c0cf9ccf46707b8a6eab9026cc34c2d8fd1a9d5f6f59719f"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Matthew 24:8"
+third_coord = "C98.159[0+++-]"
+shape_digest = "f8f900a4fa890591"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 71
@@ -1009,25 +1456,40 @@ group_tag = "track0.tests.system"
 kjv_ref = "2 Samuel 22:31"
 web_ref = "Deuteronomy 32:4"
 kjv_coord = "C35.128[00+-+]"
-web_coord = "C23.173[+-0-+]"
-principle = "System bedrock suite automates six C/C++ standards, seven headers, and live playtest gates"
-pair_hash = "d903b96c814c42cab20751437814d055d5a398d88e2cd2c6f34c19df930bb6d5"
-chain_hash = "3969f7fd2f45f4ba14f9d8fc219adf80655ca0b78fccda9fe27e2e3d452e5a12"
-seal = "OMNI-SEAL-V1:56cdf0bd3298e51c:12103a9cca284798349a1974432397e49cdf33008673eb16"
+web_coord = "C23.174[+-00-]"
+principle = """\
+  System bedrock suite automates six C/C++ standards, seven headers, and live playtest gates"""
+pair_hash = "1a577b87e15d0262c30e9158e68d27df83e58428ad96b689efd500f2f5b03a53"
+chain_hash = "3d47685fd5605dc390fd154f8125390e18e93c52859788f62106df76664dbead"
+seal = "OMNI-SEAL-V2:O:d0ff0cef17aa28ecca553f90:ff81b9d4ff78154985732824d4fb389120074fc5e6dd6b14"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Ecclesiastes 10:17"
+third_coord = "C72.18[--+--]"
+shape_digest = "d4f14842137c55fa"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 72
 file_id = "omnicode.track0.tests.unit.bedrock.c_parity"
-file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/c_dual_reader_parity.c"
+file_path = """\
+  <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/c_dual_reader_parity.c"""
 group_tag = "track0.tests.unit"
 kjv_ref = "Genesis 31:49"
 web_ref = "Genesis 24:27"
 kjv_coord = "C3.193[+0-00]"
 web_coord = "C2.132[00++-]"
-principle = "Polyglot C99..C23 and C++20..C++23 harness proves dual-reader parity, 64B alignment, and traps"
-pair_hash = "190a056ae45396322296f36673eb6c403acfdd9fed26b4a3d91bad5c8165c9d0"
-chain_hash = "16167c709f2121b8a3759542c9929c7211509b9e8161e9214f1f6e014f320168"
-seal = "OMNI-SEAL-V1:bbdc57a66d00ce01:3524a2223a3b60c2ab154ba783cccde3a8aba314bf837a6e"
+principle = """\
+  Polyglot C99..C23 and C++20..C++23 harness proves dual-reader parity, 64B alignment, and traps"""
+pair_hash = "ccee29d0bc99c491afeab58f048f3204c1db1127e6d7d5087dc37d7f9b0a5b15"
+chain_hash = "5833b5b4b1ab77dca94e7a9e01c6632d720d4d34973b0aeeea26691ddbe7fe93"
+seal = "OMNI-SEAL-V2:O:7a672d0eac7ad439a786bb63:4af1bae9dcd0615f514172e83cfd5e31c21d2eee303ce11f"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Proverbs 22:28"
+third_coord = "C70.37[-00-0]"
+shape_digest = "a5a9ecc594ea6bb0"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 73
@@ -1037,25 +1499,38 @@ group_tag = "track0.tests.unit"
 kjv_ref = "Psalms 127:1"
 web_ref = "Psalms 121:8"
 kjv_coord = "C66.84[0--0-]"
-web_coord = "C66.51[-0++-]"
+web_coord = "C66.55[-+--0]"
 principle = "Unit sentinel bench proves Tryte5 partition, four bands, O(1) dispatch, and 0xFF null"
-pair_hash = "0161426c5b9d6b96c9ff5b86242c9c5013e47217d59e22bf386becb847ebc938"
-chain_hash = "b0f3f059e28d2df4b85d25c5d5fb85f2d7b0682c2025261a577a5018502513d4"
-seal = "OMNI-SEAL-V1:3232d363c0630b79:c90a4955e3227b80d867a7687d0f5e90504f4a7788b94a38"
+pair_hash = "e47d39d663c7ff7693d075f0dc92d9447c5bdf207ef886ba08f8dadd85b4f58a"
+chain_hash = "c39c0fe8333b58a04271a260b8d4d241fdfb6022e299e762054b4c3d6f976570"
+seal = "OMNI-SEAL-V2:O:7fd94978eced5edde2fb8015:15b1ee64b99d47289db46699740956305e2dd67798cede0c"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Psalms 80:18"
+third_coord = "C62.154[0++-0]"
+shape_digest = "4ee2ad2c15e875ed"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 74
 file_id = "omnicode.track0.tests.unit.bedrock.sentinels.reader"
-file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/sentinels/reader_unit.rs"
+file_path = """\
+  <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/sentinels/reader_unit.rs"""
 group_tag = "track0.tests.unit"
 kjv_ref = "Isaiah 62:6"
 web_ref = "Proverbs 2:8"
 kjv_coord = "C77.149[0+00+]"
-web_coord = "C67.160[0+++0]"
+web_coord = "C67.164[+---+]"
 principle = "Unit sentinel reader proves dual TOML/tablet convergence, line origins, and wall traps"
-pair_hash = "e80e5206f732920daa1fc9afcc11d7f13b53c7ce8a9bba9d28df834c8f6480d2"
-chain_hash = "7257071aa6a2d2660eb6962c1235e61f6cb7dbce489bfa36d547a91855420313"
-seal = "OMNI-SEAL-V1:611fc59507f01f1b:411697ebbe9c8be2cf07abcf9b1aeb76fa5880df3b5d53df"
+pair_hash = "027b6f603bae90b455211de55f667f077658d15a9d06efe3ad96ac56b6e901a0"
+chain_hash = "81117e2d36ee8c45522d4418f7328eeefd13219ec2f070b5a12535129972e660"
+seal = "OMNI-SEAL-V2:O:5cc99ba8b073a80accaf4ffd:458210e84864e0d10c4f03dcefe4bf8581caafd187a2ce04"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Numbers 14:9"
+third_coord = "C16.229[++000]"
+shape_digest = "a72779fa79f120e1"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 75
@@ -1065,11 +1540,17 @@ group_tag = "track0.tests.functional"
 kjv_ref = "Habakkuk 2:1"
 web_ref = "Psalms 141:3"
 kjv_coord = "C93.150[0+0+-]"
-web_coord = "C66.241[++++0]"
+web_coord = "C67.2[----+]"
 principle = "Functional sentinel suite proves dispatch parity, recoverable masks, and fault traps"
-pair_hash = "79b81a7684116c6ffbf6e1f689d1356d29866b24404834403ed7ca53d5fc62aa"
-chain_hash = "e577f00ce9c063d592a0d28b98c835f9cd77e4cc409d0a2b92e4e57cb3762a7a"
-seal = "OMNI-SEAL-V1:773538d889ccd515:0f73d9e3ff07a4d8afc5aed6b05ce4ce2f906edaa787a5c0"
+pair_hash = "9253abb84a5a8905abb0d2819b34cfb9acef9320d3436c5bf5c95c3bd4d1707d"
+chain_hash = "56702955f5d80631b2c9ac8b476b3cfdd487ee78ed979a1d1e81017a1c4ad212"
+seal = "OMNI-SEAL-V2:O:4fa0c46983bfdabf8f84a4c5:0f2d2e598d391b88d46b415658e0de122ce35015e06f2f77"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Ezekiel 22:29"
+third_coord = "C86.112[00-00]"
+shape_digest = "fddf5d2000ba13bd"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 76
@@ -1079,11 +1560,17 @@ group_tag = "track0.tests.integrated"
 kjv_ref = "Ezekiel 3:17"
 web_ref = "Proverbs 4:23"
 kjv_coord = "C84.107[0-+++]"
-web_coord = "C67.232[++0+0]"
+web_coord = "C67.236[+++-+]"
 principle = "Integrated sentinel suite proves TOML, tablet, compiled, and C header parity on disk"
-pair_hash = "e6d34bd64bba6ea6e356840231d9c31e9138650900c9ee275b231edf877d8cc7"
-chain_hash = "f7b494db5f44505ff8ae4c4174907fa13ca54f99d7e95076eb16584860c32fdc"
-seal = "OMNI-SEAL-V1:f5a4d3be2c82cdfb:76da6e49de26570007ed6e4eac733855f579e7ebc362aeb2"
+pair_hash = "f94c8eb6e269be9ef92aa8282df8e6afd8455d14c9c35f9ed32819871a74469c"
+chain_hash = "316661c48c761b3afe2c7776b566884e0fee9815582314925ebd1ee96122aff6"
+seal = "OMNI-SEAL-V2:O:993eb9953f3e608f2277c751:b7db324a47f9f499910ebb64cb7f9cb432ce23dad401a024"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Numbers 28:7"
+third_coord = "C18.211[+0+00]"
+shape_digest = "d4f14842137c55fa"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 77
@@ -1093,11 +1580,17 @@ group_tag = "track0.tests.system"
 kjv_ref = "Nehemiah 4:9"
 web_ref = "2 Thessalonians 3:3"
 kjv_coord = "C50.218[++--+]"
-web_coord = "C122.35[-0-++]"
+web_coord = "C122.45[-0+--]"
 principle = "System sentinel suite proves C99..C23 and C++20..C++23 sentinel header compilation"
-pair_hash = "25699d3848d9d3a265d743095a57828be5eab29bce1ebc9319a7d79485357bad"
-chain_hash = "ff57ea475e95a300681e70f70ce3bc4a3bb1f34523458d91f443c00e030c330d"
-seal = "OMNI-SEAL-V1:c21ab88d2bc932d9:fcbfb81cf3fe3a9b3905687187b4c36b2526c07c633f8492"
+pair_hash = "134049d524d35f8c008461e9d9fb08fe9f7f391ca8fe688f6a7a90769dc5850a"
+chain_hash = "d577623f458d108f8fbd677a9241ce086cc6065ef25631bb3e022b2537cde11d"
+seal = "OMNI-SEAL-V2:O:bf61173f791236938f75d046:ddb4d2fdf4a3b7b6a1ccd1a7136832c8f00fa2ca3d9c62f1"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "2 Chronicles 7:10"
+third_coord = "C46.158[0++0+]"
+shape_digest = "f8f900a4fa890591"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 78
@@ -1107,11 +1600,18 @@ group_tag = "track0.tests.common"
 kjv_ref = "Proverbs 20:10"
 web_ref = "Proverbs 16:13"
 kjv_coord = "C69.197[+0-++]"
-web_coord = "C69.86[0--0+]"
-principle = "Shared test harness enforces uniform weights, 143-col envelopes, and clean C/C++ probes"
-pair_hash = "517c12b2b15bc11d7930bac27013b27906213d05e5cd6c30baff0ce01f78b708"
-chain_hash = "63eb5e8fb9263aa719500e10da828c079017b4e13d6d49c1a512c418d111a632"
-seal = "OMNI-SEAL-V1:940c7d06149f378c:803391c88af82fd64e45082d094d61079bace4fb5e426e4b"
+web_coord = "C69.90[0-0--]"
+principle = """\
+  Shared test harness enforces uniform weights, 143-col envelopes, and clean C/C++ probes"""
+pair_hash = "f39edfb9bbbbb5f2c9e14ba50d35a12a17b5f6b3373bfe8ba47dfacd72ef2089"
+chain_hash = "f620c1bae5f82b23100d420dc1837c6b4ac1a357082e2f8423342de21803edba"
+seal = "OMNI-SEAL-V2:O:83657271c24d56b21cb8863d:6e9d726cd227838db568e0f3d2276ae858b379ac8b524dcd"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Genesis 39:19"
+third_coord = "C4.196[+0-+0]"
+shape_digest = "8ffae32c89fed2ac"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 79
@@ -1121,11 +1621,17 @@ group_tag = "track0.tests.unit"
 kjv_ref = "Proverbs 21:2"
 web_ref = "Psalms 26:2"
 kjv_coord = "C69.219[++-0-]"
-web_coord = "C58.181[+-+-0]"
+web_coord = "C58.184[+-+00]"
 principle = "Unit harness entrypoint mounts 1:1 bedrock test rooms and proves crate ABI bounds"
-pair_hash = "7e3443e8ca811c2255466b8357743d040d5251db75da6924dd09d3cf8882d521"
-chain_hash = "13cbb608ac70539d9c339042b5614884e76b24b1539f064a8c6554d8633acee4"
-seal = "OMNI-SEAL-V1:6b3e79a68c602536:5c9e116c5a884775a1a93dafa1e5d0c4f34a64be6574c11e"
+pair_hash = "07aed8d4e42bec2cfc4d35a2dc868ba2cde71efcccf607b2eca52abd1c9db9bb"
+chain_hash = "7ecb85d7258a8d141b51a08a94c6945f26be83988994249c0fa8998d97b1561e"
+seal = "OMNI-SEAL-V2:O:6479666290d5afb88f307176:9fe356571c4454d33343ae1312bee845ef89413c053eeaae"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Leviticus 10:6"
+third_coord = "C12.67[-+000]"
+shape_digest = "abb8289c46a428e2"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 80
@@ -1135,11 +1641,18 @@ group_tag = "track0.tests.unit"
 kjv_ref = "Proverbs 3:19"
 web_ref = "Proverbs 24:5"
 kjv_coord = "C67.193[+0-00]"
-web_coord = "C70.74[-++-+]"
-principle = "Bedrock unit umbrella mounts four isolated benches and verifies six Option A omni pairs"
-pair_hash = "d6b698aa76a6860aaae329b8d359d9d1b3427e41ee12c8b07b72f95e0999d079"
-chain_hash = "8d9a3e8b47a77893cded42f9ca1db3e8f5b65b0a412dfd5f1fa22346874ea6fd"
-seal = "OMNI-SEAL-V1:bd3b40d7b49c5072:d98f259460a72617760c6e8d5f4f543238d080490bd507d7"
+web_coord = "C70.78[-+++-]"
+principle = """\
+  Bedrock unit umbrella mounts four isolated benches and verifies six Option A omni pairs"""
+pair_hash = "cff30a79ff437cb478489ad64252989997d1beb46c4fb23a904547b2ffdaa434"
+chain_hash = "9db07d7e3604dc28f65a016f35c932d6d3f974de687fea921bc488f2ad1b486f"
+seal = "OMNI-SEAL-V2:O:ddef5adefe8630d4b88ec032:9d75a03ef7d209823b72b8b1d107b11719c6193b58f6e2dc"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Judges 18:18"
+third_coord = "C28.208[+0+-0]"
+shape_digest = "abb8289c46a428e2"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 81
@@ -1149,11 +1662,17 @@ group_tag = "track0.tests.unit"
 kjv_ref = "Psalms 11:3"
 web_ref = "Luke 6:48"
 kjv_coord = "C57.211[+0+00]"
-web_coord = "C103.165[+--0-]"
+web_coord = "C103.173[+-0-+]"
 principle = "Hub unit bench proves 12B ChassisProbe, silicon cells, and all 128 limb DAG states"
-pair_hash = "6bf99245d7841d56fae7ee3655dcc344e91971e6885a31f8f34701c5a7f55d51"
-chain_hash = "db61e24c898b82c126ddb7916335f7dcb5f66dc8b3ea6772d3362316c48d2ea2"
-seal = "OMNI-SEAL-V1:5716ad414104ed86:3ab9c2610072a18e74f2e45db7b19701e12353dff407fd0f"
+pair_hash = "0de383a624485790ee21248b3eff4d68343f19b8fefe600324c1f70723276ac6"
+chain_hash = "27569ecbe08b1997d6ac4dbcd0453d9f6b50b3284d8a20fd84f1e63d4db91d8c"
+seal = "OMNI-SEAL-V2:O:4a361e920e14413145b89b2e:fcb45fd1508b0f2b2c127314cc8095472b7d7c9bac9602d9"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Job 20:18"
+third_coord = "C54.225[++0--]"
+shape_digest = "80c88436bdc2f534"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 82
@@ -1163,25 +1682,39 @@ group_tag = "track0.tests.unit"
 kjv_ref = "Proverbs 16:2"
 web_ref = "Psalms 139:23"
 kjv_coord = "C69.75[-++0-]"
-web_coord = "C66.224[++-++]"
-principle = "Scanner unit bench proves 143/140/100 colliders, bounded radices, and four schema pairs"
-pair_hash = "5d394423f3ca5d998eb57c0bc7e40335052d2e755d6f6ba838d31095cb6397c0"
-chain_hash = "51ef35373c27ba1e1afb09645c62621923ced8433327a933022b954807bc6022"
-seal = "OMNI-SEAL-V1:8a3d29e283f65f7c:703db44f02ea0b3fbc11555014f6f25a07b23cc0dcbcd86c"
+web_coord = "C66.228[++00-]"
+principle = """\
+  Scanner unit bench proves 143/140/100 colliders, bounded radices, and four schema pairs"""
+pair_hash = "6c7c573e2c06a66ecc218ded4fdd835f8d5a1a2d7527950a77125b492bc4969b"
+chain_hash = "2664f3e25ba1b4424ee900ac6784665ee7d5c0f7263ee642ce488dabc8a8ba0d"
+seal = "OMNI-SEAL-V2:O:5608cfeeb0de6838699b80dc:664844ceee663fdef54a0fb9d115c54657eddc049c9d5802"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Romans 13:14"
+third_coord = "C116.100[0-+-0]"
+shape_digest = "f08d6d3f552b909f"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 83
 file_id = "omnicode.track0.tests.unit.bedrock.c_orchestrator"
-file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/c_bedrock_orchestrator_test.c"
+file_path = """\
+  <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/c_bedrock_orchestrator_test.c"""
 group_tag = "track0.tests.unit"
 kjv_ref = "Psalms 17:3"
 web_ref = "Proverbs 4:27"
 kjv_coord = "C58.12[--00-]"
-web_coord = "C67.236[+++-+]"
+web_coord = "C67.240[++++-]"
 principle = "Polyglot C/C++ orchestrator proves demand-driven split-guards and zero header bloat"
-pair_hash = "0090e5fdbf0dd1a8ea07e5cfebf502ffb8bc34aa41a3332a648324a19fd82606"
-chain_hash = "f758d305cd2e928f0021b8c1f6c118b1531be7ed6a5835ce56ebd8114241ddac"
-seal = "OMNI-SEAL-V1:be11df5ea6b831d2:1ecbed03b8dfcd4f34fff0e3469e5e40ed55fa48fd8e0f1a"
+pair_hash = "d7beabf41b5e6a26f080e3936dd3ec5cd56826c4a01c99ff44546809bb26cd23"
+chain_hash = "7b7ab6efa9497fa68af1376d7aa52dec3298d366b5bcb97928b5b820ca3b20c2"
+seal = "OMNI-SEAL-V2:O:443efc0e09f0635bf7cacdbc:7d7c50fc6292f1fcf93b194cce5b31ac024a03f3456d10fb"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Psalms 44:1"
+third_coord = "C59.239[+++0+]"
+shape_digest = "2477fe31c41f758c"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 84
@@ -1191,11 +1724,17 @@ group_tag = "track0.tests.functional"
 kjv_ref = "Exodus 25:12"
 web_ref = "Galatians 6:4"
 kjv_coord = "C9.20[--+-+]"
-web_coord = "C120.32[-0-0+]"
+web_coord = "C120.41[-000+]"
 principle = "Functional test runner verifies coarse public bedrock surfaces across three domains"
-pair_hash = "e86de95208843d045bbb814c18849817e5564258f9c718f3c2a0f531da093b62"
-chain_hash = "02fa4b37637d141e00adde85140dc4839ac021169d0403b7eb9fdb5a2ab476e2"
-seal = "OMNI-SEAL-V1:8b31a72649785380:54e1b43184f775dfa825929fac1f8dba8fa6e7e7c3682eba"
+pair_hash = "98c7458f78efaf733bac3dcb9ec8692ce67e16b838fdb95b77f289faddfd40b1"
+chain_hash = "7e66f71f88964321eb9d97b7cf06b83cc5e0ae4e11a61f9a0368584f3b29025d"
+seal = "OMNI-SEAL-V2:O:40d114d4d281444ec1f29265:cbd4acc6096947361dc977b833752e7168f4aa5f210c2c30"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "1 Samuel 25:9"
+third_coord = "C32.95[0-00+]"
+shape_digest = "abb8289c46a428e2"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 85
@@ -1205,11 +1744,17 @@ group_tag = "track0.tests.functional"
 kjv_ref = "Psalms 18:30"
 web_ref = "Psalms 19:8"
 kjv_coord = "C58.54[-+---]"
-web_coord = "C58.82[0---0]"
+web_coord = "C58.85[0--00]"
 principle = "Functional bedrock suite proves public chassis probe, silicon resonance, and scan API"
-pair_hash = "4678a4195de82be9a06b4f51078188dcd5ff6704aee5d5c8dfe05e9053ea73ab"
-chain_hash = "15c1085989fb6f3be91d75d799755bbdbbf439eabd8404f0e3615de83081de44"
-seal = "OMNI-SEAL-V1:887d1b1503a14d33:dc509526b21f811ab9e051c72fdf080a089a3271efa66bbf"
+pair_hash = "696fc6d4f5bde10ec6ae4ae1607dc0d43d8c25ae7d99026458b62c11ee515f43"
+chain_hash = "22c686575b71a0affd3f679f3b239be9f0058394280be404876b92f74f46a9ba"
+seal = "OMNI-SEAL-V2:O:595b3f553f8481120be4e4da:1f203f3a4812a3b6f5593b1fdc30afd7de5e7154d83a1bf4"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "2 Chronicles 23:17"
+third_coord = "C48.11[--0-+]"
+shape_digest = "1371bc60f0dddd46"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 86
@@ -1219,11 +1764,17 @@ group_tag = "track0.tests.integrated"
 kjv_ref = "Nehemiah 3:1"
 web_ref = "Psalms 119:90"
 kjv_coord = "C50.178[+-0+0]"
-web_coord = "C65.193[+0-00]"
+web_coord = "C65.197[+0-++]"
 principle = "Integrated test runner joins data triangles, omni pairs, and cross-repo seams cleanly"
-pair_hash = "ea2f6dc41a6f4c1c2c824aca097c527c05dac3392046f9a3d607ec9190be7feb"
-chain_hash = "6000c3004b24ade0a6ad81f13a74febeefbdbd9990da12cdac133247961814a0"
-seal = "OMNI-SEAL-V1:2671587584e37399:af746ec72b1f8881e4e855c911dbfb43b61d1db07872cabf"
+pair_hash = "055f2cecfc985dfaa0d5e51679dd59620688580fe324152b3b2f4e1a6ce9a6de"
+chain_hash = "e2b849db6e85b807fbe10b1a7ee6236bb8e24e6bf3e7dbb22badff4d9e4aa1f6"
+seal = "OMNI-SEAL-V2:O:9d4f05737fa77c4483ebb25d:308e179d0e95fa5cb8a6deddbb0334bbed8f2e5fe04de026"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Deuteronomy 6:5"
+third_coord = "C20.232[++0+0]"
+shape_digest = "abb8289c46a428e2"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 87
@@ -1233,11 +1784,17 @@ group_tag = "track0.tests.integrated"
 kjv_ref = "Psalms 119:142"
 web_ref = "Psalms 119:151"
 kjv_coord = "C66.2[----+]"
-web_coord = "C66.11[--0-+]"
+web_coord = "C66.15[--0+-]"
 principle = "Integrated bedrock pipeline proves four data pairs, six omni files, and FaithNet 0xFF"
-pair_hash = "e255382a59e1da6c19d576dae13b184dfd15bf7c382c20096507a4eff77250fb"
-chain_hash = "4ae16125f79c0baaf98c52f13e5af2916ed06bcb26a7c2d123a7382029bd6283"
-seal = "OMNI-SEAL-V1:a27989165003cacb:fb1de883541693119c78fbd0601a41043300648e5e8704a0"
+pair_hash = "60d445fdb73422f15c8aac001a3a51f3fde56b4c4ad808780930948a29251f75"
+chain_hash = "abb6e9e69984cb941bb0a9f2699af9b1ea86100d7db4310a2212e638af0c14c3"
+seal = "OMNI-SEAL-V2:O:c34aec63ef0e9f3990f531d9:360025574ac03c39947cf34310a6ca69543a85c969c1f13b"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Ezekiel 41:9"
+third_coord = "C88.156[0++0-]"
+shape_digest = "abb8289c46a428e2"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 88
@@ -1247,11 +1804,17 @@ group_tag = "track0.tests.system"
 kjv_ref = "Proverbs 25:4"
 web_ref = "Proverbs 17:3"
 kjv_coord = "C70.107[0-+++]"
-web_coord = "C69.109[00--0]"
+web_coord = "C69.113[00-0+]"
 principle = "System test runner automates polyglot C/C++ matrices, headers, and playtest witness"
-pair_hash = "c762216f5ed655223856db67461e86b18434a8c611dc0ad8cf0676d9531bde76"
-chain_hash = "471caf6ba68ea3dce2f7744ca462df4029be83473721ad24e461db71ea16412c"
-seal = "OMNI-SEAL-V1:bdaffca10eb68942:6a01ec1afe26d03e1d98444fbca5eaa15f0af1cf74abd264"
+pair_hash = "9a36d99571555d3b24a23f51d12a5276dd86d211a2b2bb3ef9960481e4a5f748"
+chain_hash = "428920fffabe35c445b3334f1d1e2d3ce1ac461090b7d31a222ea8079d62c236"
+seal = "OMNI-SEAL-V2:O:e0ec83585905de5eeeea294f:80a1bfee3e9529b1bde9a0854e6218748a864becf56dd5e0"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "1 Samuel 20:1"
+third_coord = "C31.199[+00-0]"
+shape_digest = "abb8289c46a428e2"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 89
@@ -1261,11 +1824,17 @@ group_tag = "track0.bedrock.headers"
 kjv_ref = "Ezekiel 42:5"
 web_ref = "1 Chronicles 28:13"
 kjv_coord = "C88.173[+-0-+]"
-web_coord = "C45.221[++-0+]"
+web_coord = "C45.223[++-+0]"
 principle = "Every lower, middle, and upper header chamber aligns after one clear house pattern"
-pair_hash = "b1f8b58726fcd743dcc2d3081bd46cba1a8d45d15a2bf204b30a1fc7a7a4f53e"
-chain_hash = "d7cc56624d49e244214f399c611b26a3386cd6c2aeb83068dbe344ad3d3fbc64"
-seal = "OMNI-SEAL-V1:0ba1f98dccc7446a:400d35fe72ba1ffa61da09843435bfe1f9cfa9e3bce4f309"
+pair_hash = "17767537f4ad302f2017d966aad5d59f1c6f9e0b256d478342621f0638697245"
+chain_hash = "06b9d69d2c6ff5eceef2c0dc69f703692e57bcce5aff104900de5e4736b9d47a"
+seal = "OMNI-SEAL-V2:O:dc387271acda58e566303aa9:36c551afbcc96bb09af3245cfa00c0a3b683c8cf2203ee97"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Genesis 28:5"
+third_coord = "C3.49[-0+00]"
+shape_digest = "20f67de2d5b365d3"
+t4_mint = "+1:PROCEED"
 
 [[seals]]
 seq = 90
@@ -1276,15 +1845,197 @@ kjv_ref = "Exodus 12:49"
 web_ref = "Numbers 15:16"
 kjv_coord = "C7.164[+---+]"
 web_coord = "C17.38[-00-+]"
-principle = "One shared polyglot prelude governs C99 through C23, C++20 through C++23, and ASM equally"
-pair_hash = "d5be55c13a8da019672126137a6057721be6c95a90a98013cf862be3214ecfe5"
-chain_hash = "ac76837b2e714f212b6c04121f44451a47d693ee8989651bb7cfe49949a9d516"
-seal = "OMNI-SEAL-V1:43c5a7521ce29f50:3d1eb68d5998d4b3defefa77131717de26e982f9415202e1"
+principle = """\
+  One shared polyglot prelude governs C99 through C23, C++20 through C++23, and ASM equally"""
+pair_hash = "6b370199e500341209a9848d9fbee603e26e8994f9152feefdef0447847bf5a3"
+chain_hash = "8e6989b21a9dd508ce07266534b00ae26ffc58af78f3ddd3a8fecffbec3c29dd"
+seal = "OMNI-SEAL-V2:O:ebf3696b5819762be8032d45:3c856f87f6d217049b3bae04770a4a8480b2572ea84744be"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Jeremiah 37:13"
+third_coord = "C81.208[+0+-0]"
+shape_digest = "626fc7461914fee1"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 91
+file_id = "omnicode.track0.bedrock.chassis.h"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/chassis/chassis.h"
+group_tag = "track0.bedrock.headers"
+kjv_ref = "Exodus 26:15"
+web_ref = "Exodus 36:20"
+kjv_coord = "C9.63[-+0--]"
+web_coord = "C10.156[0++0-]"
+principle = """\
+  Standing silicon frame dimensions mirror commanded board geometry identically across C and \
+  Rust"""
+pair_hash = "d4c56e2a115f1bc44b78ae19acf664007dffe9db3f006b90fdc8180b7e578c68"
+chain_hash = "08e6e1434bee865f67a096f9110001ff0b64edee586c384edb4100a89a465345"
+seal = "OMNI-SEAL-V2:O:be0c51133d17542b1d2c28ba:10d94c52157c286b6acb332e323d3c2dd62243c0093763bc"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Ephesians 4:8"
+third_coord = "C120.129[00+0-]"
+shape_digest = "89b750bca0755639"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 92
+file_id = "omnicode.track0.bedrock.chassis"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/chassis.rs"
+group_tag = "track0.bedrock.rust"
+kjv_ref = "Genesis 6:15"
+web_ref = "Ezekiel 43:13"
+kjv_coord = "C0.152[0+0++]"
+web_coord = "C88.206[+00++]"
+principle = """\
+  Exact hull, cacheline, SIMD, and viewport bounds hold structural proportions across no_std \
+  Rust"""
+pair_hash = "2721a8d8c1be8174e20cebd98de4681ff91bacc71eab2cde495294d3ad42b464"
+chain_hash = "cf15d1a846d31eefe3ce8836dcaac11fb3de6d19e7ca21c2b93730ebecf00769"
+seal = "OMNI-SEAL-V2:O:69420239772b842947cacc0a:2d8ddf93d15a1068521560013b8ef44158e8b34497cc258f"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Luke 4:26"
+third_coord = "C103.68[-+00+]"
+shape_digest = "85d014faeef2ac47"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 93
+file_id = "omnicode.track0.tests.unit.bedrock.c_chassis"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/c_chassis_test.c"
+group_tag = "track0.tests.unit"
+kjv_ref = "Exodus 26:28"
+web_ref = "Exodus 36:33"
+kjv_coord = "C9.76[-++00]"
+web_coord = "C10.169[+--+0]"
+principle = """\
+  One middle bar joins every chassis panel end-to-end across C99, C11, C17, C23, C++20, and \
+  C++23 gates."""
+pair_hash = "be66655d948bb4d1db928fdcb00e05e021f7fcb840ec40d9f0194518caa941ef"
+chain_hash = "efe22eecb54df336df8a04a787e58746807e1cea39081ed3bd88b138c4b44714"
+seal = "OMNI-SEAL-V2:O:7eae06584f4c84c69e488b1b:ae47a53f93030007503b68e097dfa4603729b7d518be6b9c"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Job 25:1"
+third_coord = "C55.100[0-+-0]"
+shape_digest = "46a0d876092f1296"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 94
+file_id = "omnicode.track0.tests.unit.bedrock.chassis"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/chassis_unit.rs"
+group_tag = "track0.tests.unit"
+kjv_ref = "Exodus 36:28"
+web_ref = "1 Kings 7:9"
+kjv_coord = "C10.164[+---+]"
+web_coord = "C36.196[+0-+0]"
+principle = "Paired corner boards lock dual-rail bit/trit bounds cleanly at unit-cell scale."
+pair_hash = "28614efe9110d00cc9f5d17792228ccd9220c37f5aff05057f89359cf2ffec45"
+chain_hash = "16043278af13fe4a2eef714a751d4d02f4e00738fb9b0e2f4c53978be7224b6e"
+seal = "OMNI-SEAL-V2:O:35638dc928f1fb45d67655bc:5074e78cf36aeb6846c9e40c583f499d8a4e10b0ef284622"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Jeremiah 42:7"
+third_coord = "C82.60[-+-+-]"
+shape_digest = "98c76c08d9266b5f"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 95
+file_id = "omnicode.track0.tests.functional.chassis"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/functional/chassis.rs"
+group_tag = "track0.tests.functional"
+kjv_ref = "Exodus 38:20"
+web_ref = "Exodus 38:31"
+kjv_coord = "C10.223[++-+0]"
+web_coord = "C10.234[+++--]"
+principle = """\
+  Every hardware pin, page slab, and silicon lane around the functional court proves out of \
+  brass."""
+pair_hash = "bbee777f5efe356914f2094ba3b5dcbeaaf1089a72a459cee2394d336ff9de7e"
+chain_hash = "773a069221e8c9e02d30fd849edbc34267cc68828a4672ec0518fcfdad50f0ff"
+seal = "OMNI-SEAL-V2:O:c1bbc3533f8e8c6c6e85ce4b:48a1749a9edb361a31287c2637cc7243d2a9c3e44b26b78f"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Nehemiah 12:43"
+third_coord = "C52.34[-0-+0]"
+shape_digest = "98c76c08d9266b5f"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 96
+file_id = "omnicode.track0.tests.integrated.chassis"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/integrated/chassis.rs"
+group_tag = "track0.tests.integrated"
+kjv_ref = "Exodus 35:18"
+web_ref = "Isaiah 33:20"
+kjv_coord = "C10.119[000-+]"
+web_coord = "C75.78[-+++-]"
+principle = """\
+  Pins and cords unite Floor 0 prelude, Floor 1 chassis, and Floor 5 registers across FFI \
+  boundaries."""
+pair_hash = "f3c0c73fe9917442a4845ccb146ee6e7b84de7ad2ee3230f0c8810656d6d2ee0"
+chain_hash = "428982790cefcd6c800e6509becfb81d7122f6573c800dbaaf556fea85d7b2d6"
+seal = "OMNI-SEAL-V2:O:271239134edfc3dd83869148:55a98a667e17be8f9801b96266d146b9a0ba50a544785eac"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Zechariah 2:4"
+third_coord = "C94.68[-+00+]"
+shape_digest = "003abd72dcf3b105"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 97
+file_id = "omnicode.track0.tests.system.chassis"
+file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/system/chassis.rs"
+group_tag = "track0.tests.system"
+kjv_ref = "Exodus 25:27"
+web_ref = "Exodus 37:27"
+kjv_coord = "C9.35[-0-++]"
+web_coord = "C10.201[+000-]"
+principle = """\
+  End-to-end C/C++/Rust chassis governance rests on verified border rings from bare-metal to \
+  playtest."""
+pair_hash = "c7ae014a61914c0926f8b5570af90cd665b9897217c01735227f68a1d723f93a"
+chain_hash = "d2d580f9621bd9228ebc9c8a66d7a531f90124b1b83ab3924ddb785d30060702"
+seal = "OMNI-SEAL-V2:O:2e5d06f901f3e4aebec34459:4539c9e9669974d97596e7ddb754c02e195685713cadbe09"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "John 8:46"
+third_coord = "C108.191[+0--+]"
+shape_digest = "594a4d13afd02c4c"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 98
+file_id = "omnicode.track7.validator.templates.adoc.wireframe"
+file_path = """\
+  <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/templates/adoc/\
+  document_wireframe.adoc"""
+group_tag = "track7.validator.templates"
+kjv_ref = "Exodus 37:14"
+web_ref = "Deuteronomy 27:8"
+kjv_coord = "C10.188[+-+++]"
+web_coord = "C23.5[---0+]"
+principle = """\
+  Open-border documentation carries clear ceiling and floor beams without cramped side walls."""
+pair_hash = "63fbe50d193999f832d095eb960490d2ea845557519b10bc39fcdcc7a14b39a2"
+chain_hash = "91f8a64727852e121ab840f7f2bf748b475bc02fd62fc1679a95b5b208888e12"
+seal = "OMNI-SEAL-V2:O:5e8a139b2f3269bb34f7fc1b:37e5090d2f0f42fb97139c1856d705501b8d8092260c377a"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "1 Kings 15:9"
+third_coord = "C38.25[--++0]"
+shape_digest = "689eeaac999767b2"
+t4_mint = "+1:PROCEED"
 
 [groups.omnicode_docs_formatting]
 member_count = 9
 cube_span = "C8..C127"
-group_chain_hash = "687b1ea1c05c520f1ed6fc90c329080059734338c8d098409e553cbb85592f06"
+group_chain_hash = "c9e2026d604d7247c419a996e6b4ea22573e0ba2b67ee33212fa90f99decd7f6"
 books = [
   "1 Chronicles",
   "1 Corinthians",
@@ -1312,9 +2063,9 @@ files = [
 ]
 
 [groups.track0_bedrock_headers]
-member_count = 9
+member_count = 10
 cube_span = "C7..C120"
-group_chain_hash = "16cacfc22755af0450477353cb5fbf3485c69004ab93e5a92727b5aa32edbb31"
+group_chain_hash = "806b48b785fd3334a2a52e9f5e29c0de5a9c59815dab89b2eedd50aef1b18751"
 books = [
   "1 Chronicles",
   "Ephesians",
@@ -1338,12 +2089,13 @@ files = [
   "omnicode.track0.bedrock.sentinels.reader.h",
   "omnicode.track0.include.registry",
   "omnicode.track0.bedrock.prelude.h",
+  "omnicode.track0.bedrock.chassis.h",
 ]
 
 [groups.track0_bedrock_omni]
 member_count = 6
 cube_span = "C10..C121"
-group_chain_hash = "5469d10f8fbd6e108c5e40406de206f2074e332459affd7ea48c265d7dd7009b"
+group_chain_hash = "41b1eff7a76c5156facab2c71c91b9be49c74355235eaf6800534da7a7911097"
 books = [
   "1 Kings",
   "Colossians",
@@ -1364,13 +2116,15 @@ files = [
 ]
 
 [groups.track0_bedrock_rust]
-member_count = 6
-cube_span = "C9..C116"
-group_chain_hash = "390784116f534ea9b49144a188003622cb346e255d023dad06600cee70d3764d"
+member_count = 7
+cube_span = "C0..C116"
+group_chain_hash = "a1dd423672cb912e1379a4e8f925292d02be0fb42131dfdd06bc6d05a270c3ae"
 books = [
   "1 Corinthians",
   "Deuteronomy",
   "Exodus",
+  "Ezekiel",
+  "Genesis",
   "Isaiah",
   "Proverbs",
   "Psalms",
@@ -1382,12 +2136,13 @@ files = [
   "omnicode.track0.bedrock.registers",
   "omnicode.track0.bedrock.registers.reader",
   "omnicode.track0.bedrock",
+  "omnicode.track0.bedrock.chassis",
 ]
 
 [groups.track0_data_abi]
 member_count = 4
 cube_span = "C10..C121"
-group_chain_hash = "5f4d9d5a171090c5cc4dc6f8be641fd1fc21fd5d75cc79521e5d46d5a5f03ef8"
+group_chain_hash = "57bae1dfc02696bc4e0539ceb7ab592c145b36c1b2e5bfd89d0144ec0ced3eae"
 books = [
   "Colossians",
   "Exodus",
@@ -1405,7 +2160,7 @@ files = [
 [groups.track0_data_profiles]
 member_count = 4
 cube_span = "C55..C124"
-group_chain_hash = "c5fdf32b0c0eb35173f93c79a9c25c7375908bf374f4b0aba1d44d8b92af3b83"
+group_chain_hash = "582b8be5a5d3ff1488414c33cbfaa65e3a465346440fe07c608a73e6e4ebfe8b"
 books = [
   "2 Timothy",
   "Isaiah",
@@ -1424,7 +2179,7 @@ files = [
 [groups.track0_root_build_cmake]
 member_count = 2
 cube_span = "C22..C71"
-group_chain_hash = "70cc2c555c0cfb30009009a712db444e75e39abfc96b2af6fc0e45a8555354bb"
+group_chain_hash = "f513a8bb501d3c2f948afbf7e536de7be1561316dcbf6a42fd472a4ac5208386"
 books = [
   "Deuteronomy",
   "Ecclesiastes",
@@ -1438,8 +2193,8 @@ files = [
 
 [groups.track0_root_build_rust]
 member_count = 2
-cube_span = "C69..C121"
-group_chain_hash = "dbb65a486d5b718727b6267ffb50540169821659641b7c11ae5b0abe42ab2549"
+cube_span = "C69..C122"
+group_chain_hash = "ae4912f151c155608edabb572eabc083cc35e6731d1f9ed4b14f7f353f8eca88"
 books = [
   "1 Corinthians",
   "1 Thessalonians",
@@ -1454,7 +2209,7 @@ files = [
 [groups.track0_root_contract]
 member_count = 2
 cube_span = "C70..C120"
-group_chain_hash = "5b66df44d5bb643890cecb1310ceddcd7835e8354095eab031d4f1c805b69bcd"
+group_chain_hash = "e72d1baf24b64106cbace30fd991cbb553170d91fb4aa6f6b6e2b1b6cb10945d"
 books = [
   "Ephesians",
   "Ezekiel",
@@ -1468,7 +2223,7 @@ files = [
 [groups.track0_root_spec]
 member_count = 1
 cube_span = "C65..C70"
-group_chain_hash = "51a780c7c9a49ed89145ae2ba54b087961f8e865a28f4991a6cba95913a3389f"
+group_chain_hash = "0988f4b4edb4b18732df30995ee8ad3d30348ff5f257acdef5101a83a92e9213"
 books = [
   "Proverbs",
   "Psalms",
@@ -1480,7 +2235,7 @@ files = [
 [groups.track0_tests_common]
 member_count = 1
 cube_span = "C69..C69"
-group_chain_hash = "e7c135eb225ea6b9d86f574362820376351d1720d1b6e986550f031ed19909c0"
+group_chain_hash = "18677980b50fec38fc8cbb6a1f514f8d95f40ae0be367220887432f9cd86db2d"
 books = [
   "Proverbs",
 ]
@@ -1489,9 +2244,9 @@ files = [
 ]
 
 [groups.track0_tests_functional]
-member_count = 4
+member_count = 5
 cube_span = "C9..C120"
-group_chain_hash = "35492ff1e5fd90bdf8779d27791a8fa80f436f11edaf749e1a42816cbf38a98d"
+group_chain_hash = "9bd70107be8a254c88211afd81053caf51fdda533ce28b5a3fda2df77127e169"
 books = [
   "Exodus",
   "Galatians",
@@ -1503,16 +2258,18 @@ files = [
   "omnicode.track0.tests.functional.sentinels",
   "omnicode.track0.tests.functional",
   "omnicode.track0.tests.functional.bedrock",
+  "omnicode.track0.tests.functional.chassis",
 ]
 
 [groups.track0_tests_integrated]
-member_count = 4
+member_count = 5
 cube_span = "C2..C84"
-group_chain_hash = "f2743762a3edcb09bdf37f716f48201266d1d45cabad9fa6866be9c6557cc362"
+group_chain_hash = "9b6af16c12e53f32ae0ec180eb9bb832f804664d98921e6a4b8d0d3879996e13"
 books = [
   "Exodus",
   "Ezekiel",
   "Genesis",
+  "Isaiah",
   "Nehemiah",
   "Proverbs",
   "Psalms",
@@ -1522,16 +2279,18 @@ files = [
   "omnicode.track0.tests.integrated.sentinels",
   "omnicode.track0.tests.integrated",
   "omnicode.track0.tests.integrated.bedrock",
+  "omnicode.track0.tests.integrated.chassis",
 ]
 
 [groups.track0_tests_system]
-member_count = 4
+member_count = 5
 cube_span = "C3..C122"
-group_chain_hash = "59cc5b908146285fd9ff02664788cd9408416537887e7b0d310edf940a598658"
+group_chain_hash = "9c28af0c1921e64c19dc45742351f423b2500cbf2ec4c087310e605583ae19a9"
 books = [
   "2 Samuel",
   "2 Thessalonians",
   "Deuteronomy",
+  "Exodus",
   "Genesis",
   "Nehemiah",
   "Numbers",
@@ -1542,13 +2301,15 @@ files = [
   "omnicode.track0.tests.system.bedrock",
   "omnicode.track0.tests.system.sentinels",
   "omnicode.track0.tests.system",
+  "omnicode.track0.tests.system.chassis",
 ]
 
 [groups.track0_tests_unit]
-member_count = 10
+member_count = 12
 cube_span = "C2..C103"
-group_chain_hash = "6cab9daff932f12e067721b6730ac28ac165869769c718395c4913c1bb7e3e6e"
+group_chain_hash = "7c8f5593ad6a61475a4566bcf329eaa7217e5322583d2c5354c15006f28852a0"
 books = [
+  "1 Kings",
   "Exodus",
   "Genesis",
   "Isaiah",
@@ -1568,12 +2329,14 @@ files = [
   "omnicode.track0.tests.unit.bedrock.lib",
   "omnicode.track0.tests.unit.bedrock.scan",
   "omnicode.track0.tests.unit.bedrock.c_orchestrator",
+  "omnicode.track0.tests.unit.bedrock.c_chassis",
+  "omnicode.track0.tests.unit.bedrock.chassis",
 ]
 
 [groups.track0_verify_playtest]
 member_count = 1
 cube_span = "C5..C8"
-group_chain_hash = "3b258caa5f479870141b302ed4ca7ac6ad6e873de14a77b85137e44eafe21e96"
+group_chain_hash = "9077eaec1a256866386a9b13aa59b65c031022911bdb71d5f850d94cbbb431ac"
 books = [
   "Exodus",
   "Genesis",
@@ -1585,7 +2348,7 @@ files = [
 [groups.track7_omnicheck_cargo]
 member_count = 2
 cube_span = "C22..C119"
-group_chain_hash = "defa1a6ddd0cf0c689bfacd53ab41b309d27e850029752d58f18981985e1b0da"
+group_chain_hash = "87ec66b15c68aff721cf44139d87af948f25847350818c455f8afd1029fa1284"
 books = [
   "1 Corinthians",
   "2 Corinthians",
@@ -1600,7 +2363,7 @@ files = [
 [groups.track7_root_contract]
 member_count = 2
 cube_span = "C36..C120"
-group_chain_hash = "e85d2b51caece7cdea5d71dcacfb36ecd4f9f185a196f989bb20eb2958343deb"
+group_chain_hash = "e18853cbc81765f607e74ee61af9cc08b36cbc79ac20583a1771405e1dfdd8b1"
 books = [
   "1 Kings",
   "Ephesians",
@@ -1615,7 +2378,7 @@ files = [
 [groups.track7_root_spec]
 member_count = 1
 cube_span = "C8..C123"
-group_chain_hash = "56a2bdb67f234dfa340193910215bae85dc7850c197f7fc13da14be023a11b81"
+group_chain_hash = "44ec1936c89f00a95570a9e166d3168ce640514f8554fb0946baa01a2dd7d56b"
 books = [
   "Exodus",
   "Titus",
@@ -1627,7 +2390,7 @@ files = [
 [groups.track7_validator_rules]
 member_count = 14
 cube_span = "C0..C125"
-group_chain_hash = "d92a3095bb61e8d29f02a27cd6522ac34dda7bc068e6acdfb0e67928c6b8f091"
+group_chain_hash = "9656f9221adc9164e52690ec25bcb27b199c7b770678ccc9a0f693ab9705038b"
 books = [
   "1 Chronicles",
   "1 Peter",
@@ -1662,10 +2425,22 @@ files = [
   "omnicode.track7.validator.rules.closing_standard.tablet",
 ]
 
+[groups.track7_validator_templates]
+member_count = 1
+cube_span = "C10..C23"
+group_chain_hash = "3a5e7c8141bd93c69aacf593efc8c55f85129bd6bd311a480d343c51bb761853"
+books = [
+  "Deuteronomy",
+  "Exodus",
+]
+files = [
+  "omnicode.track7.validator.templates.adoc.wireframe",
+]
+
 [groups.workspace_cargo_config]
 member_count = 2
 cube_span = "C15..C70"
-group_chain_hash = "ca74438ba7cc298e293cc4570447711222fb5fcbbf73488dddac786c66475992"
+group_chain_hash = "7ab324c5eaa04a61898e2a009504e14f49276f8a64a9e1941321869cec0e889a"
 books = [
   "1 Kings",
   "Ezra",
@@ -1681,12 +2456,12 @@ files = [
 # BLOCK 4: AUDIT PROCEDURES BLOCK
 # ==============================================================================
 [audit.ledger]
-expected_entries = 90
-expected_groups = 21
+expected_entries = 98
+expected_groups = 22
 
 # ==============================================================================
 # BLOCK 5: CLOSING BLOCK
 # ==============================================================================
 [closing.seal]
 t4_state = "+1:PROCEED"
-status = "ALGO02_V1_TESTING_ACTIVE"
+status = "ALGO02_V2_TRIADIC_ACTIVE"

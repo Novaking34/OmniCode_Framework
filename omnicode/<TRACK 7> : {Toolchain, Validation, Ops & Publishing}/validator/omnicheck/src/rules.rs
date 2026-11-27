@@ -180,6 +180,14 @@ pub struct RuleSet {
     pub enforce_room_block_alignment: bool,
     /// Whether `omnicheck track` enforces `.toml` <-> `.tablet` schema identity parity.
     pub enforce_pair_identity_parity: bool,
+    /// Maximum extended column width permitted inside `.adoc` documents (`1024`).
+    pub adoc_max_line_cols: usize,
+    /// Preferred border style for modern `.adoc` documentation frames (`"open"`).
+    pub adoc_border_style: String,
+    /// Canonical width of open-border `.adoc` ceiling and floor `=` beams (`143`).
+    pub adoc_ceiling_cols: usize,
+    /// Permits existing closed-border legacy `.adoc` vaults alongside open-border docs.
+    pub adoc_allow_closed_legacy: bool,
     /// Canonical metadata conformance token emitted for `FAILED` (`NULL:ERROR`) violations.
     pub meta_tier_failed: String,
     /// Canonical metadata conformance token emitted for `OUTDATED` (`-1:OUTDATED`) legacy files.
@@ -188,8 +196,10 @@ pub struct RuleSet {
     pub meta_tier_minimal: String,
     /// Canonical metadata conformance token emitted for full `STANDARD` (`+1:STANDARD`) vaults.
     pub meta_tier_standard: String,
-    /// Required cipher prefix for Block 1 `@scripture_seal` (`OMNI-SEAL-V1`).
+    /// Required cipher prefix for Block 1 `@scripture_seal` (`OMNI-SEAL-V2`).
     pub meta_seal_prefix: String,
+    /// Legacy cipher prefix recognized for clean `-1:OUTDATED` degradation (`OMNI-SEAL-V1`).
+    pub meta_legacy_seal_prefix: String,
     /// Minimum baseline gate requiring `BLOCK 1:` and `BLOCK 5:` structure.
     pub meta_require_block1_5: bool,
     /// Minimum baseline gate rejecting corrupted identity fields.
@@ -412,11 +422,16 @@ impl RuleSet {
             require_data_audit_closing: true,
             enforce_room_block_alignment: true,
             enforce_pair_identity_parity: true,
+            adoc_max_line_cols: 1024,
+            adoc_border_style: "open".to_string(),
+            adoc_ceiling_cols: 143,
+            adoc_allow_closed_legacy: true,
             meta_tier_failed: "NULL:ERROR".to_string(),
             meta_tier_outdated: "-1:OUTDATED".to_string(),
             meta_tier_minimal: "0:MINIMAL".to_string(),
             meta_tier_standard: "+1:STANDARD".to_string(),
-            meta_seal_prefix: "OMNI-SEAL-V1".to_string(),
+            meta_seal_prefix: "OMNI-SEAL-V2".to_string(),
+            meta_legacy_seal_prefix: "OMNI-SEAL-V1".to_string(),
             meta_require_block1_5: true,
             meta_pass_min_identity: true,
             meta_allow_minimal_skeleton: true,
@@ -540,7 +555,7 @@ impl RuleSet {
                 "baton_consumers",
                 "t4_state",
                 "t4_positions",
-                "web_echo",
+                "third_key",
                 "no_leak",
             ]),
         }
@@ -1033,6 +1048,19 @@ pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
                 out.enforce_pair_identity_parity =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
+            ("adoc_policy", "adoc_max_line_cols") => {
+                out.adoc_max_line_cols = parse_usize_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("adoc_policy", "adoc_border_style") => {
+                out.adoc_border_style = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("adoc_policy", "adoc_ceiling_cols") => {
+                out.adoc_ceiling_cols = parse_usize_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("adoc_policy", "adoc_allow_closed_legacy") => {
+                out.adoc_allow_closed_legacy =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
             _ => {}
         }
     }
@@ -1308,6 +1336,12 @@ pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
             }
             "enforce_pair_identity_parity" => {
                 out.enforce_pair_identity_parity = parse_bool_field(&v, &k)?;
+            }
+            "adoc_max_line_cols" => out.adoc_max_line_cols = parse_usize_field(&v, &k)?,
+            "adoc_border_style" => out.adoc_border_style = v,
+            "adoc_ceiling_cols" => out.adoc_ceiling_cols = parse_usize_field(&v, &k)?,
+            "adoc_allow_closed_legacy" => {
+                out.adoc_allow_closed_legacy = parse_bool_field(&v, &k)?;
             }
             _ => {}
         }
@@ -2433,6 +2467,14 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
     };
     if fpol.track_id != "probe" || fpol.layers.len() != 1 {
         return Err("rules self-audit failed: .frame TrackPolicy fields drifted");
+    }
+
+    if base.adoc_max_line_cols != 1024
+        || base.adoc_border_style != "open"
+        || base.adoc_ceiling_cols != 143
+        || !base.adoc_allow_closed_legacy
+    {
+        return Err("rules self-audit failed: adoc_policy defaults drifted");
     }
 
     Ok(())

@@ -37,7 +37,7 @@
 # ||   : @scripture_web Ezra 8:23                                                                                       : || [Z:-1] WEB (+1) ||
 # ||   :   WEB=+1 coordinate [C50.74[-++-+]] humble seeking for a straight way before our God.                          : || [Z:-1] LIGHT    ||
 # ||   : @principle     Prepare shared colon-free workspace build lanes cleanly before building any crate               : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V1:fbf99c367edba75f:349e76bc49cd63d2927f89eee28d319de7bed34f7ebc3dbe                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:784f2f7638ee385d172ab0a4:05d56312b9dfad4eafb267a896dcf0014f29a941af1e1abe       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -154,11 +154,12 @@ color = "auto"                                                                  
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 # ||                                                                                                                      || [C.3] OPEN      ||
 # ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-# ||   : @closing_contract archetype=data_contract | t4_positions=4 | web_echo=true | no_leak=true                      : || [C.3] VERDICT   ||
+# ||   : @closing_contract archetype=data_contract | t4_positions=4 | third_key=true | no_leak=true                     : || [C.3] VERDICT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
 # ||                                                                                                                      || [C.4] OPEN      ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Ezra 8:23                                                                                  : || [C.4] ECHO_REF  ||
-# ||   :   WEB=+1 unseal coordinate: [C50.74[-++-+]] (Ezra 8:23 straight way & sober workspace readiness witness)       : || [C.4] ANCHOR    ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Genesis 17:15 (open:WEB) [C1.169[+--+0]]                                                  : || [C.4] 3RD_KEY   ||
+# ||   :   "God said to Abraham, "As for Sarai your wife, you shall not call her name Sarai, but her name will be       : || [C.4] 3RD_TXT   ||
+# ||   :    Sarah."                                                                                                     : || [C.4] 3RD_TXT+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # +===========================================================================================================================================+

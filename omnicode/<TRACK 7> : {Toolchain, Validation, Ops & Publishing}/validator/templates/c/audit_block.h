@@ -51,15 +51,27 @@ OMNI_STATIC_ASSERT(                                                             
 // ||   : Everyday: Tests both when the cell works cleanly and when bad inputs should fail safely without crashing.     : ||                 ||
 // ||   : Systems : Non-destructive stack-only self-audit (zero heap, zero global mutation, OMNI_NULL only).            : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-/** @brief Verify caller capacity lies inside O.4 [FALLBACK_MIN_CAP .. MAX_CAP] corridor. */                         // | ||                 ||
+/// @brief Verify caller capacity lies inside O.4 [FALLBACK_MIN_CAP .. MAX_CAP] corridor.                            // | || [A.2] DOC_BP1   ||
+/// @note Everyday: Rejects capacities below safe minimum or above ceiling before use.                               // | || [A.2] DOC_BP2   ||
+/// @note Systems: Pure inline range check over O.4 corridor without allocation.                                     // | || [A.2] DOC_BP3   ||
+/// @param[in] cap Candidate stack or buffer capacity count to evaluate.                                             // | || [A.2] DOC_BP4   ||
+/// @return OMNI_TMPL_PROCEED (+1) inside [MIN..MAX], else OMNI_TMPL_ROLLBACK (-1).                                  // | || [A.2] DOC_BP5   ||
+/// @retval OMNI_TMPL_PROCEED (+1): cap rests cleanly inside O.4 MIN..MAX bounds.                                    // | || [A.2] DOC_BP6   ||
+/// @retval OMNI_TMPL_ROLLBACK (-1): cap falls below MIN or exceeds MAX ceiling.                                     // | || [A.2] DOC_BP7   ||
 OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | ||                 ||
 omni_template_bounds_probe(uint32_t cap) OMNI_NOEXCEPT {                                                             // | || [A.2] BOUNDS    ||
+  /* Reject out-of-corridor sizes upfront so downstream slab indexing cannot overrun. */                             // | || [A.2] WHY_CORR  ||
   if ((cap < (uint32_t)OMNI_TEMPLATE_FALLBACK_MIN_CAP) || (cap > (uint32_t)OMNI_TEMPLATE_MAX_CAP)) {                 // | || [A.2] CORR_CHK  ||
     return OMNI_TMPL_ROLLBACK;                                                                                       // | ||                 ||
   }                                                                                                                  // | ||                 ||
   return OMNI_TMPL_PROCEED;                                                                                          // | ||                 ||
 }                                                                                                                    // | ||                 ||
-/** @brief Execute non-destructive pass/fail cell self-audit across nominal and fault vectors. */                    // | ||                 ||
+/// @brief Execute non-destructive pass/fail cell self-audit across nominal and fault vectors.                       // | || [A.2] DOC_SA1   ||
+/// @note Everyday: Tests both nominal fallback and intentionally invalid configs without crashing.                  // | || [A.2] DOC_SA2   ||
+/// @note Systems: Stack-only audit verifying nominal, OMNI_NULL, stale rev & MAX+1 faults.                          // | || [A.2] DOC_SA3   ||
+/// @return OMNI_TMPL_PROCEED (+1) when all nominal & fault vectors hold, else ROLLBACK (-1).                        // | || [A.2] DOC_SA4   ||
+/// @retval OMNI_TMPL_PROCEED (+1): Default normalization passes and faults reject cleanly.                          // | || [A.2] DOC_SA5   ||
+/// @retval OMNI_TMPL_ROLLBACK (-1): Nominal or fault-inversion invariant drifted.                                   // | || [A.2] DOC_SA6   ||
 OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | ||                 ||
 omni_template_self_audit(void) OMNI_NOEXCEPT {                                                                       // | || [A.2] SELF      ||
   const omnicode_template_cfg_t norm = omni_template_normalize_cfg(OMNI_NULL);                                       // | || [A.2] PASS_DEF  ||
@@ -69,6 +81,7 @@ omni_template_self_audit(void) OMNI_NOEXCEPT {                                  
   const omnicode_template_cfg_t over_cap = {                                                                         // | || [A.2] FAIL_CAP  ||
     (uint32_t)OMNI_TEMPLATE_INTERFACE_REV, (uint32_t)OMNI_TEMPLATE_MAX_CAP + OMNI_U_CONST(1)                         // | ||                 ||
   };                                                                                                                 // | ||                 ||
+  /* Verify both nominal pass and negative fault vectors behave predictably with zero globals. */                    // | || [A.2] WHY_VECT  ||
   const bool pass_ok = (omni_template_validate_cfg(&norm) == OMNI_TMPL_PROCEED)                                    // ==| || [A.2] ALWAYS_OK ||
       && (omni_template_bounds_probe(norm.flags) == OMNI_TMPL_PROCEED);                                              // | ||                 ||
   const bool fail_null = (omni_template_validate_cfg(OMNI_NULL) == OMNI_TMPL_ROLLBACK);                              // | || [A.2] NEVER_NUL ||
@@ -86,7 +99,15 @@ OMNI_TRIPWIRE(                                                                  
     tmpl_triad_corridor_wire,                                                                                        // | || [A.3] WIRE_3    ||
     "Tripwire: O.4 MIN <= IDEAL/BUFFER <= MAX envelope corridor must hold"                                           // | || [A.3] WIRE_4    ||
 );                                                                                                                 // ==| || [A.3] WIRE_5    ||
-/** @brief Run triad gate returning T4 verdict (+1 PROCEED, 0 AWAIT, -1 ROLLBACK, -2 HALT). */                       // | ||                 ||
+/// @brief Run triad gate returning T4 verdict (+1 PROCEED, 0 AWAIT, -1 ROLLBACK, -2 HALT).                          // | || [A.3] DOC_TG1   ||
+/// @note Everyday: Grades normal config (+1), safe fallback (0), bad config (-1), or halt (-2).                     // | || [A.3] DOC_TG2   ||
+/// @note Systems: Executes OMNI_TRIPWIRE_GATE -> OMNI_THROW_IF -> OMNI_CATCH_OR interlock cleanly.                  // | || [A.3] DOC_TG3   ||
+/// @param[in] cfg Optional borrowed configuration pointer evaluated through Catch/Throw/Tripwire.                   // | || [A.3] DOC_TG4   ||
+/// @return Enumerated quad-state omnicode_template_status verdict (+1/0/-1/-2).                                     // | || [A.3] DOC_TG5   ||
+/// @retval OMNI_TMPL_PROCEED (+1): Explicit verified input ready at full chassis speed.                             // | || [A.3] DOC_TG6   ||
+/// @retval OMNI_TMPL_AWAIT (0): Fallback defaults caught safely via OMNI_CATCH_OR.                                  // | || [A.3] DOC_TG7   ||
+/// @retval OMNI_TMPL_ROLLBACK (-1): Invalid revision or capacity caught by OMNI_THROW_IF.                           // | || [A.3] DOC_TG8   ||
+/// @retval OMNI_TMPL_HALT (-2): Baseline omni_template_self_audit failed on tripwire gate.                          // | || [A.3] DOC_TG9   ||
 OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | || [A.3] TRIAD_RET ||
 omni_template_triad_gate(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                         // | || [A.3] TRIAD_FN  ||
   const bool caller_explicit = (cfg != OMNI_NULL) && (cfg->version_tag != OMNI_U_CONST(0))                           // | || [A.3] EXPLICIT  ||
@@ -94,6 +115,7 @@ omni_template_triad_gate(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {    
   omnicode_template_cfg_t norm;                                                                                      // | || [A.3] NORM_DECL ||
   enum omnicode_template_status proto_st;                                                                            // | || [A.3] PROTO_ST  ||
   bool nominal_ok;                                                                                                   // | || [A.3] NOM_DECL  ||
+  /* Fail-closed tripwire: abort before inspecting caller input if self-audit health fails. */                       // | || [A.3] WHY_WIRE  ||
   OMNI_TRIPWIRE_GATE(omni_template_self_audit() == OMNI_TMPL_PROCEED, OMNI_TMPL_HALT);                               // | || [A.3] GATE_WIRE ||
   norm = omni_template_normalize_cfg(cfg);                                                                           // | || [A.3] NORM_CALL ||
   OMNI_THROW_IF(omni_template_validate_cfg(&norm) != OMNI_TMPL_PROCEED, OMNI_TMPL_ROLLBACK);                         // | || [A.3] THROW_REV ||
@@ -116,7 +138,12 @@ omni_template_triad_gate(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {    
 // ||   : Everyday: Checks exact edge boundaries and leaves room A.4..A.N open to add special domain checks later.      : ||                 ||
 // ||   : Systems : Stress-probes min-1/min/max corridor limits & wires cell telemetry toward 1:1 tests and DAR loops.  : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-/** @brief Execute non-destructive edge probe across min, min-1, max, triad gate & self-audit. */                    // | ||                 ||
+/// @brief Execute non-destructive edge probe across min, min-1, max, triad gate & self-audit.                       // | || [A.4] DOC_EG1   ||
+/// @note Everyday: Checks off-by-one corridor boundaries and triad fallback paths cleanly.                          // | || [A.4] DOC_EG2   ||
+/// @note Systems: Probes min-1/min/max/max+1 edges plus +1/0/-1 triad convergence.                                  // | || [A.4] DOC_EG3   ||
+/// @return OMNI_TMPL_PROCEED (+1) if edge & triad checks hold, else ROLLBACK (-1).                                  // | || [A.4] DOC_EG4   ||
+/// @retval OMNI_TMPL_PROCEED (+1): All corridor boundaries and triad branches behave cleanly.                       // | || [A.4] DOC_EG5   ||
+/// @retval OMNI_TMPL_ROLLBACK (-1): One or more boundary edge probes failed.                                        // | || [A.4] DOC_EG6   ||
 OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | ||                 ||
 omni_template_edge_probe(void) OMNI_NOEXCEPT {                                                                       // | || [A.4] EDGE      ||
   const omnicode_template_cfg_t min_cfg = {                                                                          // | || [A.4] MIN_CFG_1 ||

@@ -11,7 +11,7 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-22
-// @updated       2026-11-22
+// @updated       2026-11-26
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
@@ -57,14 +57,17 @@ use std::fs;
 use std::path::Path;
 
 use crate::core::{
-    CheckReport, MetadataTier, audit_common_hygiene_with_rules, is_block_banner_line,
-    is_supported_vault_width, strip_vault_comment_prefix, vault_pillar_idx_for_width,
-    vault_room_right_idx_for_width,
+    CheckReport, ColumnZone, MetadataTier, audit_common_hygiene_with_rules,
+    find_open_border_adoc_span, inspect_framed_code_line, is_block_banner_line,
+    is_open_border_beam, is_supported_vault_width, strip_vault_comment_prefix,
+    vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 use crate::scripture::{
-    ScriptureLedger, discover_default_ledger_path, discover_scripture_root, is_valid_seal_syntax,
-    load_witness_from_store, unseal_metadata_payload,
+    ScriptureLedger, SealVersion, compute_file_shape_digest, detect_seal_version,
+    discover_default_ledger_path, discover_scripture_root, is_valid_seal_v1_syntax,
+    is_valid_seal_v2_syntax, load_witness_from_store, load_witness_v1_compat,
+    unseal_metadata_payload_v1, unseal_metadata_payload_v2, validate_distinct_witness_refs,
 };
 
 /// Canonical module identifier registered inside `ACTIVE_AUDITORS`.
@@ -118,6 +121,21 @@ impl MetadataFileKind {
         let _ = self;
         true
     }
+
+    /// Canonical format tag mixed into `ALGO-02` `V2` `shape_digest`.
+    pub const fn shape_tag(self) -> &'static str {
+        match self {
+            Self::Adoc => "adoc",
+            Self::Toml => "toml",
+            Self::Tablet => "tablet",
+            Self::Frame => "frame",
+            Self::Slate => "slate",
+            Self::Cmake => "cmake",
+            Self::Rust => "rust",
+            Self::C => "c",
+            Self::OmniTape => "omnitape",
+        }
+    }
 }
 
 /// Extracted Block 1 & Block 5 Sovereign Metadata attributes for one file.
@@ -149,10 +167,15 @@ pub struct ExtractedMetadata {
     pub has_block5_banner: bool,
     /// True when Block 1 explicitly declares skeleton / minimal / wireframe mode.
     pub has_skeleton_marker: bool,
-    /// True if Block 5 holds a WEB Echo (`@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`).
+    /// True if Block 5 holds a legacy WEB Echo (`@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`).
     pub has_block5_web_echo: bool,
-    /// Extracted Block 5 WEB echo line content.
+    /// Extracted Block 5 legacy WEB echo line content.
     pub block5_echo_line: String,
+    /// True if Block 5 holds a triadic V2 3rd key
+    /// (`@scripture_third_key` / `[SCRIPTURE:THIRD:KEY]`).
+    pub has_block5_third_key: bool,
+    /// Extracted Block 5 `@scripture_third_key` line content.
+    pub block5_third_key_line: String,
     /// Exploratory domain `@tag` keys declared beyond the 23 canonical Vault tags.
     pub custom_tags: Vec<String>,
     /// Optional exploratory Block 1 chambers (`M.9`..`M.99`, `M.X`) beyond `M.1..M.8`.
@@ -204,12 +227,13 @@ pub fn extract_metadata_with_rules(
         .iter()
         .any(|l| is_block_banner_line(l, "BLOCK 1:"));
     if kind.supports_vault_140() {
-        inspect_block1_vault_geometry(block1_lines, rules, &mut meta);
+        inspect_block1_vault_geometry(block1_lines, kind, rules, &mut meta);
     }
 
     let mut has_purpose = false;
     let mut has_everyday = false;
     let mut has_systems = false;
+    let mut active_multiline_tag: Option<String> = None;
 
     for (idx, raw_line) in block1_lines.iter().enumerate() {
         let line_no = idx + 1;
@@ -251,7 +275,17 @@ pub fn extract_metadata_with_rules(
         }
 
         if let Some(after_at) = inner.strip_prefix('@') {
-            parse_at_tag_line(after_at, line_no, &mut meta);
+            let parsed_key = parse_at_tag_line(after_at, line_no, &mut meta);
+            active_multiline_tag = parsed_key.filter(|k| is_multiline_metadata_key(k));
+        } else if is_multiline_break_line(&inner) {
+            active_multiline_tag = None;
+        } else if let Some(ref key) = active_multiline_tag
+            && let Some(existing) = meta.tags.get_mut(key)
+        {
+            if !existing.is_empty() {
+                existing.push(' ');
+            }
+            existing.push_str(&inner);
         }
     }
 
@@ -278,7 +312,15 @@ pub fn extract_metadata_with_rules(
 
     for raw_line in &lines[block5_idx..] {
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
-        if clean.starts_with("@scripture_web_echo")
+        if clean.starts_with("@scripture_third_key")
+            || clean.contains("[SCRIPTURE:THIRD:KEY]")
+            || clean.starts_with("scripture_third_key")
+        {
+            meta.has_block5_third_key = true;
+            if meta.block5_third_key_line.is_empty() {
+                meta.block5_third_key_line = clean;
+            }
+        } else if clean.starts_with("@scripture_web_echo")
             || clean.contains("[SCRIPTURE:WEB:ECHO]")
             || clean.starts_with("scripture_web_echo")
         {
@@ -384,7 +426,53 @@ pub(crate) fn strip_metadata_line_decor(line: &str, vault_cols: usize) -> String
     s.to_string()
 }
 
-fn parse_at_tag_line(after_at: &str, line_no: usize, meta: &mut ExtractedMetadata) {
+fn is_multiline_metadata_key(key: &str) -> bool {
+    !matches!(
+        key,
+        "id" | "group"
+            | "file"
+            | "project"
+            | "layer"
+            | "archetype"
+            | "version"
+            | "coordinate"
+            | "interface_rev"
+            | "created"
+            | "updated"
+            | "repository"
+            | "date"
+            | "scripture_kjv"
+            | "scripture_web"
+            | "scripture_seal"
+            | "wx_safe"
+            | "format"
+            | "width_ladder"
+            | "envelope"
+    )
+}
+
+fn is_multiline_break_line(inner: &str) -> bool {
+    inner.is_empty()
+        || inner.starts_with('+')
+        || inner.starts_with("- -")
+        || inner.starts_with("---")
+        || inner.starts_with("===")
+        || inner.starts_with('"')
+        || inner.starts_with("Coordinates:")
+        || inner.starts_with("PURPOSE")
+        || inner.starts_with("For Everyday")
+        || inner.starts_with("For Systems")
+        || inner.starts_with("ROOM ")
+        || inner.starts_with("BLOCK ")
+        || inner.starts_with("FILE:")
+        || inner.starts_with("M.")
+}
+
+fn parse_at_tag_line(
+    after_at: &str,
+    line_no: usize,
+    meta: &mut ExtractedMetadata,
+) -> Option<String> {
     let mut split_at = after_at.len();
     for (idx, b) in after_at.bytes().enumerate() {
         if !(b.is_ascii_alphanumeric() || b == b'_') {
@@ -394,7 +482,7 @@ fn parse_at_tag_line(after_at: &str, line_no: usize, meta: &mut ExtractedMetadat
     }
     let key = after_at[..split_at].to_ascii_lowercase();
     if key.is_empty() {
-        return;
+        return None;
     }
     let mut val = after_at[split_at..].trim();
     for op in [":=", "=>"] {
@@ -413,12 +501,13 @@ fn parse_at_tag_line(after_at: &str, line_no: usize, meta: &mut ExtractedMetadat
         if key != "invariants" {
             meta.empty_tags.push((line_no, key));
         }
-        return;
+        return None;
     }
     if key == "group" {
         meta.group = Some(val.to_string());
     }
-    meta.tags.entry(key).or_insert_with(|| val.to_string());
+    meta.tags.entry(key.clone()).or_insert_with(|| val.to_string());
+    Some(key)
 }
 
 fn extract_tablet_fallback_tags(block1_lines: &[&str], meta: &mut ExtractedMetadata) {
@@ -441,6 +530,7 @@ fn extract_tablet_fallback_tags(block1_lines: &[&str], meta: &mut ExtractedMetad
 
 fn inspect_block1_vault_geometry(
     block1_lines: &[&str],
+    kind: MetadataFileKind,
     rules: &RuleSet,
     meta: &mut ExtractedMetadata,
 ) {
@@ -453,6 +543,38 @@ fn inspect_block1_vault_geometry(
     };
 
     let Some(open_idx) = block1_lines.iter().position(is_wide_cap) else {
+        if kind == MetadataFileKind::Adoc {
+            let b1_ln = block1_lines
+                .iter()
+                .position(|l| is_block_banner_line(l, "BLOCK 1:"))
+                .map_or(usize::MAX, |i| i + 1);
+            if let Some((start_ln, end_ln)) = find_open_border_adoc_span(
+                block1_lines,
+                b1_ln,
+                block1_lines.len() + 1,
+                rules.adoc_ceiling_cols,
+            ) {
+                meta.has_140_vault_hull = true;
+                meta.detected_vault_cols = block1_lines[start_ln - 1].len();
+                meta.vault_geometry_errors.extend(inspect_open_border_adoc_span(
+                    &block1_lines[start_ln - 1..end_ln],
+                    start_ln,
+                    "Vault",
+                    rules.adoc_ceiling_cols,
+                    rules.adoc_max_line_cols,
+                ));
+            } else if let Some((idx, _)) = block1_lines
+                .iter()
+                .enumerate()
+                .find(|(_, l)| is_open_border_beam(l, rules.adoc_ceiling_cols))
+            {
+                meta.has_140_vault_hull = true;
+                meta.vault_geometry_errors.push((
+                    idx + 1,
+                    "Block 1 Open-Border Vault opens without closing `===...===` floor".into(),
+                ));
+            }
+        }
         return;
     };
     meta.has_140_vault_hull = true;
@@ -552,6 +674,56 @@ pub(crate) fn inspect_sovereign_140_span(
     errs
 }
 
+/// Validates open-border `.adoc` documentation frame: horizontal `=` ceiling & floor
+/// beams ONLY, forbidding vertical `||` side walls and keeping lines `<= max_adoc_cols`.
+pub(crate) fn inspect_open_border_adoc_span(
+    span: &[&str],
+    start_ln: usize,
+    label: &str,
+    ceiling_cols: usize,
+    max_adoc_cols: usize,
+) -> Vec<(usize, String)> {
+    let mut errs = Vec::new();
+    if span.len() < 2 {
+        errs.push((
+            start_ln,
+            format!("{label} open-border frame missing closing floor beam"),
+        ));
+        return errs;
+    }
+    for (rel_idx, &raw_line) in span.iter().enumerate() {
+        let line_no = start_ln + rel_idx;
+        if rel_idx == 0 || rel_idx + 1 == span.len() {
+            if !is_open_border_beam(raw_line, ceiling_cols) {
+                errs.push((
+                    line_no,
+                    format!(
+                        "{label} open-border ceiling/floor beam must be {ceiling_cols} '=' chars"
+                    ),
+                ));
+            }
+            continue;
+        }
+        if raw_line.len() > max_adoc_cols {
+            errs.push((
+                line_no,
+                format!(
+                    "{label} open-border line {} cols exceeds {max_adoc_cols} cols",
+                    raw_line.len()
+                ),
+            ));
+        }
+        let trimmed = raw_line.trim();
+        if trimmed.starts_with("||") || trimmed.ends_with("||") {
+            errs.push((
+                line_no,
+                format!("{label} open-border frame forbids vertical '||' side walls"),
+            ));
+        }
+    }
+    errs
+}
+
 /// Validates any full Option A (`143`-col) or transitional (`140`-col) Sovereign
 /// Terminal-Image span (`Block 2..5`): hull geometry, `<= max_line_cols` active
 /// code lanes, and balanced closed `Z=0` / `Z=-1` inner boxes.
@@ -583,12 +755,26 @@ pub(crate) fn inspect_framed_image_span(
         let is_hull_row = body.starts_with("+==") || body.starts_with("||");
 
         if !is_hull_row {
-            let valid_framed = crate::core::is_sovereign_framed_code_line(
-                raw_line,
-                rules.max_line_cols,
-                span_cols,
-            );
-            if !valid_framed {
+            let mut framed_handled = false;
+            if let Some((zone, marker, active_len, max_code)) =
+                inspect_framed_code_line(raw_line, span_cols)
+            {
+                framed_handled = true;
+                match zone {
+                    ColumnZone::Golden
+                    | ColumnZone::RiskyValid
+                    | ColumnZone::RefactorOptimize => {}
+                    ColumnZone::GutterCut | ColumnZone::HullOverflow => errs.push((
+                        line_no,
+                        format!(
+                            "{label} Zone4:GutterCut: active code ({active_len} cols) cuts into \
+                             OmniCode hotlink gutter (max {max_code} before '{}')",
+                            marker.as_str()
+                        ),
+                    )),
+                }
+            }
+            if !framed_handled {
                 let kind_note = if is_frame {
                     format!(
                         "frame interior row (<= {} payload closed by col-{room_right_1b} `|`)",
@@ -774,85 +960,41 @@ pub fn audit_metadata_with_rules(
     }
 
     let mut seal_verified_crypto = false;
+    let mut legacy_gaps: Vec<String> = Vec::new();
     if let Some(seal_val) = seal_tag {
-        if !is_valid_seal_syntax(seal_val)
-            || !seal_val.starts_with(&format!("{}:", rules.meta_seal_prefix))
-        {
-            hard_errors.push((
-                None,
-                format!(
-                    "Malformed @scripture_seal '{seal_val}' (expected {}:<16hex>:<48hex>)",
-                    rules.meta_seal_prefix
-                ),
-            ));
-        } else {
-            let Some(kjv_ref) = kjv_tag else {
-                hard_errors.push((None, "@scripture_seal missing @scripture_kjv".into()));
-                return finalize_assessment(
-                    path,
-                    meta,
-                    hard_errors,
-                    gaps,
-                    false,
-                    rules,
-                    report,
-                );
-            };
-            let Some(web_ref) = web_tag else {
-                hard_errors.push((None, "@scripture_seal missing @scripture_web".into()));
-                return finalize_assessment(
-                    path,
-                    meta,
-                    hard_errors,
-                    gaps,
-                    false,
-                    rules,
-                    report,
-                );
-            };
-            let Some(file_id) = meta.tags.get("id").map(String::as_str) else {
-                hard_errors.push((None, "@scripture_seal missing @id".into()));
-                return finalize_assessment(
-                    path,
-                    meta,
-                    hard_errors,
-                    gaps,
-                    false,
-                    rules,
-                    report,
-                );
-            };
-            let Some(principle) = meta.tags.get("principle").map(String::as_str) else {
-                hard_errors.push((None, "@scripture_seal missing @principle".into()));
-                return finalize_assessment(
-                    path,
-                    meta,
-                    hard_errors,
-                    gaps,
-                    false,
-                    rules,
-                    report,
-                );
-            };
-
-            if meta.has_block5_web_echo && !echo_matches_reference(&meta.block5_echo_line, web_ref)
-            {
-                let echo = &meta.block5_echo_line;
+        match detect_seal_version(seal_val) {
+            None => {
                 hard_errors.push((
                     None,
                     format!(
-                        "Block 5 WEB echo '{echo}' does not match @scripture_web '{web_ref}'"
+                        "Malformed @scripture_seal '{seal_val}' \
+                         (expected {}:<O|C>:<24hex>:<48hex>)",
+                        rules.meta_seal_prefix
                     ),
                 ));
             }
-
-            if let Some(sc_root) = discover_scripture_root() {
-                let resolved_group = resolve_group_tag(&meta, file_id);
-                let Some(group_tag) = resolved_group else {
-                    hard_errors.push((
-                        None,
-                        "@scripture_seal missing @group tag or ledger group entry".into(),
-                    ));
+            Some(SealVersion::V2Triadic) if !is_valid_seal_v2_syntax(seal_val) => {
+                hard_errors.push((
+                    None,
+                    format!(
+                        "Malformed @scripture_seal '{seal_val}' \
+                         (expected {}:<O|C>:<24hex>:<48hex>)",
+                        rules.meta_seal_prefix
+                    ),
+                ));
+            }
+            Some(SealVersion::V1Legacy) if !is_valid_seal_v1_syntax(seal_val) => {
+                hard_errors.push((
+                    None,
+                    format!(
+                        "Malformed @scripture_seal '{seal_val}' (expected {}:<16hex>:<48hex>)",
+                        rules.meta_legacy_seal_prefix
+                    ),
+                ));
+            }
+            Some(seal_ver) => {
+                let Some(kjv_ref) = kjv_tag else {
+                    hard_errors.push((None, "@scripture_seal missing @scripture_kjv".into()));
                     return finalize_assessment(
                         path,
                         meta,
@@ -863,27 +1005,202 @@ pub fn audit_metadata_with_rules(
                         report,
                     );
                 };
-                match (
-                    load_witness_from_store(&sc_root, "KJV", kjv_ref),
-                    load_witness_from_store(&sc_root, "WEB", web_ref),
-                ) {
-                    (Ok(kjv_w), Ok(web_w)) => {
-                        match unseal_metadata_payload(
-                            seal_val,
-                            &kjv_w,
-                            &web_w,
-                            file_id,
-                            &group_tag,
-                            principle,
-                        ) {
-                            Ok(_) => seal_verified_crypto = true,
-                            Err(e) => hard_errors.push((None, e)),
+                let Some(web_ref) = web_tag else {
+                    hard_errors.push((None, "@scripture_seal missing @scripture_web".into()));
+                    return finalize_assessment(
+                        path,
+                        meta,
+                        hard_errors,
+                        gaps,
+                        false,
+                        rules,
+                        report,
+                    );
+                };
+                let Some(file_id) = meta.tags.get("id").map(String::as_str) else {
+                    hard_errors.push((None, "@scripture_seal missing @id".into()));
+                    return finalize_assessment(
+                        path,
+                        meta,
+                        hard_errors,
+                        gaps,
+                        false,
+                        rules,
+                        report,
+                    );
+                };
+                let Some(principle) = meta.tags.get("principle").map(String::as_str) else {
+                    hard_errors.push((None, "@scripture_seal missing @principle".into()));
+                    return finalize_assessment(
+                        path,
+                        meta,
+                        hard_errors,
+                        gaps,
+                        false,
+                        rules,
+                        report,
+                    );
+                };
+
+                if let Err(e) = validate_distinct_witness_refs(kjv_ref, web_ref) {
+                    hard_errors.push((None, e));
+                }
+
+                match seal_ver {
+                    SealVersion::V2Triadic => {
+                        if let Some(sc_root) = discover_scripture_root() {
+                            let resolved_group = resolve_group_tag(&meta, file_id);
+                            let Some(group_tag) = resolved_group else {
+                                hard_errors.push((
+                                    None,
+                                    "@scripture_seal missing @group tag or ledger group entry"
+                                        .into(),
+                                ));
+                                return finalize_assessment(
+                                    path,
+                                    meta,
+                                    hard_errors,
+                                    gaps,
+                                    false,
+                                    rules,
+                                    report,
+                                );
+                            };
+                            let shape_digest =
+                                compute_file_shape_digest(kind.shape_tag(), Some(text));
+                            match (
+                                load_witness_from_store(&sc_root, "KJV", kjv_ref),
+                                load_witness_from_store(&sc_root, "WEB", web_ref),
+                            ) {
+                                (Ok(kjv_w), Ok(web_w)) => {
+                                    match unseal_metadata_payload_v2(
+                                        seal_val,
+                                        &sc_root,
+                                        &kjv_w,
+                                        &web_w,
+                                        file_id,
+                                        &group_tag,
+                                        principle,
+                                        &shape_digest,
+                                    ) {
+                                        Ok((_plain, derived_third, _third_text)) => {
+                                            seal_verified_crypto = true;
+                                            if !meta.has_block5_third_key {
+                                                let r = &derived_third.reference;
+                                                hard_errors.push((
+                                                    None,
+                                                    format!(
+                                                        "OMNI-SEAL-V2 requires Block 5 \
+                                                         @scripture_third_key matching '{r}'"
+                                                    ),
+                                                ));
+                                            } else if !echo_matches_reference(
+                                                &meta.block5_third_key_line,
+                                                &derived_third.reference,
+                                            ) {
+                                                let line = &meta.block5_third_key_line;
+                                                let r = &derived_third.reference;
+                                                hard_errors.push((
+                                                    None,
+                                                    format!(
+                                                        "Block 5 @scripture_third_key '{line}' \
+                                                         does not match derived 3rd key '{r}'"
+                                                    ),
+                                                ));
+                                            } else {
+                                                let low = meta
+                                                    .block5_third_key_line
+                                                    .to_ascii_lowercase();
+                                                let mode_ok = match derived_third.mode {
+                                                    crate::scripture::SealMode::Open => {
+                                                        !low.contains("(close:")
+                                                    }
+                                                    crate::scripture::SealMode::Close => {
+                                                        !low.contains("(open:")
+                                                    }
+                                                };
+                                                if !mode_ok {
+                                                    let line = &meta.block5_third_key_line;
+                                                    let m = derived_third.mode.as_str();
+                                                    hard_errors.push((
+                                                        None,
+                                                        format!(
+                                                            "Block 5 @scripture_third_key \
+                                                             '{line}' mode mismatches V2 \
+                                                             {m} token"
+                                                        ),
+                                                    ));
+                                                }
+                                            }
+                                        }
+                                        Err(e) => hard_errors.push((None, e)),
+                                    }
+                                }
+                                (Err(e), _) | (_, Err(e)) => hard_errors.push((None, e)),
+                            }
+                        } else if meta.group.is_some() {
+                            seal_verified_crypto = false;
                         }
                     }
-                    (Err(e), _) | (_, Err(e)) => hard_errors.push((None, e)),
+                    SealVersion::V1Legacy => {
+                        legacy_gaps.push(format!(
+                            "legacy:{} (upgrade to {} + @scripture_third_key)",
+                            rules.meta_legacy_seal_prefix, rules.meta_seal_prefix
+                        ));
+                        if meta.has_block5_web_echo
+                            && !echo_matches_reference(&meta.block5_echo_line, web_ref)
+                        {
+                            let echo = &meta.block5_echo_line;
+                            hard_errors.push((
+                                None,
+                                format!(
+                                    "Block 5 WEB echo '{echo}' does not match \
+                                     @scripture_web '{web_ref}'"
+                                ),
+                            ));
+                        }
+                        if let Some(sc_root) = discover_scripture_root() {
+                            let resolved_group = resolve_group_tag(&meta, file_id);
+                            let Some(group_tag) = resolved_group else {
+                                hard_errors.push((
+                                    None,
+                                    "@scripture_seal missing @group tag or ledger group entry"
+                                        .into(),
+                                ));
+                                return finalize_assessment(
+                                    path,
+                                    meta,
+                                    hard_errors,
+                                    gaps,
+                                    false,
+                                    rules,
+                                    report,
+                                );
+                            };
+                            match (
+                                load_witness_v1_compat(&sc_root, "KJV", kjv_ref),
+                                load_witness_v1_compat(&sc_root, "WEB", web_ref),
+                            ) {
+                                (Ok(kjv_w), Ok(web_w)) => {
+                                    match unseal_metadata_payload_v1(
+                                        seal_val,
+                                        &kjv_w,
+                                        &web_w,
+                                        file_id,
+                                        &group_tag,
+                                        principle,
+                                    ) {
+                                        Ok(_) => seal_verified_crypto = true,
+                                        Err(e) => hard_errors.push((None, e)),
+                                    }
+                                }
+                                (Err(e), _) | (_, Err(e)) => hard_errors.push((None, e)),
+                            }
+                        } else if meta.group.is_some() {
+                            seal_verified_crypto = false;
+                        }
+                    }
                 }
-            } else if meta.group.is_some() {
-                seal_verified_crypto = false;
             }
         }
     }
@@ -917,11 +1234,25 @@ pub fn audit_metadata_with_rules(
         if !meta.has_purpose_dual_audience {
             gaps.push("purpose-dual-audience (Everyday + Systems/Architects)".into());
         }
-        if rules.meta_require_block5_web_echo && !meta.has_block5_web_echo {
-            gaps.push("block5-web-echo".into());
+        if !meta.has_block5_third_key {
+            if meta.has_block5_web_echo {
+                legacy_gaps.push(
+                    "legacy:block5-web-echo (replace @scripture_web_echo with @scripture_third_key)"
+                        .into(),
+                );
+            } else if rules.meta_require_block5_web_echo {
+                gaps.push("block5-third-key".into());
+            }
         }
-    } else if !meta.has_block5_web_echo {
-        gaps.push("block5-web-echo".into());
+    } else if !meta.has_block5_third_key {
+        if meta.has_block5_web_echo {
+            legacy_gaps.push(
+                "legacy:block5-web-echo (replace @scripture_web_echo with @scripture_third_key)"
+                    .into(),
+            );
+        } else {
+            gaps.push("block5-third-key".into());
+        }
     }
 
     if meta.has_140_vault_hull && !gaps.is_empty() {
@@ -934,6 +1265,8 @@ pub fn audit_metadata_with_rules(
             ),
         ));
     }
+
+    gaps.extend(legacy_gaps);
 
     if kind.supports_vault_140()
         && meta.has_140_vault_hull
@@ -973,6 +1306,7 @@ fn finalize_assessment(
     let is_transitional_140 = extracted.has_140_vault_hull
         && extracted.detected_vault_cols != 0
         && extracted.detected_vault_cols != rules.vault_cols;
+    let has_legacy_gap = gaps.iter().any(|g| g.starts_with("legacy:"));
     let is_legacy_rev5 = !extracted.has_skeleton_marker
         && (extracted.bare_date_line.is_some()
             || extracted.has_purpose_dual_audience
@@ -985,7 +1319,11 @@ fn finalize_assessment(
         MetadataTier::Misaligned
     } else if gaps.is_empty() {
         MetadataTier::Standard
-    } else if !rules.meta_allow_minimal_skeleton || is_transitional_140 || is_legacy_rev5 {
+    } else if !rules.meta_allow_minimal_skeleton
+        || is_transitional_140
+        || is_legacy_rev5
+        || has_legacy_gap
+    {
         MetadataTier::AlignedOutdated
     } else {
         MetadataTier::Minimal
@@ -1168,10 +1506,14 @@ pub fn metadata_self_audit() -> Result<(), &'static str> {
 mod tests {
     use super::*;
     use crate::core::T4Verdict;
-    use crate::scripture::{coord_from_ordinal, seal_metadata_payload, LoadedWitness};
+    use crate::scripture::{
+        LoadedWitness, SealMode, coord_from_ordinal, derive_third_key_offline,
+        derive_third_key_witness, load_third_key_text, seal_metadata_payload,
+        seal_metadata_payload_v2,
+    };
 
-    fn sample_140_standard_toml() -> String {
-        let (kjv, web) = if let Some(root) = discover_scripture_root() {
+    fn sample_witnesses() -> (LoadedWitness, LoadedWitness) {
+        if let Some(root) = discover_scripture_root() {
             (
                 load_witness_from_store(&root, "KJV", "Proverbs 22:28").unwrap(),
                 load_witness_from_store(&root, "WEB", "Proverbs 24:3").unwrap(),
@@ -1190,14 +1532,42 @@ mod tests {
                     coord: coord_from_ordinal(17080),
                 },
             )
-        };
-        let tok = seal_metadata_payload(
-            &kjv,
-            &web,
-            "omnicode.test.standard",
-            "test.group",
-            "Truthful geometry holds",
-        );
+        }
+    }
+
+    fn sample_third_for(
+        kjv: &LoadedWitness,
+        web: &LoadedWitness,
+        file_id: &str,
+        group_tag: &str,
+        principle: &str,
+    ) -> (crate::scripture::ThirdKeyWitness, String) {
+        if let Some(root) = discover_scripture_root() {
+            let tw = derive_third_key_witness(
+                &root,
+                kjv,
+                web,
+                file_id,
+                group_tag,
+                principle,
+                SealMode::Open,
+            )
+            .unwrap();
+            let tt = load_third_key_text(&root, &tw).unwrap();
+            (tw, tt)
+        } else {
+            derive_third_key_offline(kjv, web, file_id, group_tag, principle, SealMode::Open)
+                .unwrap()
+        }
+    }
+
+    fn sample_140_standard_toml() -> String {
+        let (kjv, web) = sample_witnesses();
+        let principle = "Truthful geometry holds";
+        let (third, third_text) =
+            sample_third_for(&kjv, &web, "omnicode.test.standard", "test.group", principle);
+        let placeholder = "OMNI-SEAL-V2:O:000000000000000000000000:\
+                           000000000000000000000000000000000000000000000000";
 
         let top = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
         let row = |left: &str, right: &str| {
@@ -1236,7 +1606,7 @@ mod tests {
             row(": @scripture_kjv Proverbs 22:28", "[Z:-1] ANCHOR"),
             row(": @scripture_web Proverbs 24:3", "[Z:-1] LIGHT"),
             row(": @principle     Truthful geometry holds", "[M.7] BRIDGE"),
-            row(&format!(": @scripture_seal {}", tok.token), "[M.7] CIPHER"),
+            row(&format!(": @scripture_seal {placeholder}"), "[M.7] CIPHER"),
             row("+ - [ M.8: PURPOSE & ARCHITECTURAL ROLE (Z=-1) ] - +", "[M.8] Z=-1"),
             row(": PURPOSE & ARCHITECTURAL ROLE:", "[M.8] INTENT"),
             row(": For Everyday Builders: Clear 140-col Vault.", "[M.8] HUMAN"),
@@ -1248,9 +1618,26 @@ mod tests {
             "# BLOCK 3: BODY".to_string(),
             "# BLOCK 4: AUDIT".to_string(),
             "# BLOCK 5: CLOSING".to_string(),
-            "# @scripture_web_echo Proverbs 24:3 :: Through wisdom a house is built.".to_string(),
+            format!(
+                "# @scripture_third_key {} (open:WEB) [{}]",
+                third.reference, third.coord.label
+            ),
+            format!("#   \"{third_text}\""),
         ]);
-        out.join("\n")
+        let draft = out.join("\n");
+        let shape = compute_file_shape_digest("toml", Some(&draft));
+        let tok = seal_metadata_payload_v2(
+            &kjv,
+            &web,
+            &third,
+            &third_text,
+            "omnicode.test.standard",
+            "test.group",
+            principle,
+            &shape,
+        )
+        .unwrap();
+        draft.replacen(placeholder, &tok.token, 1)
     }
 
     // -------------------------------------------------------------------------
@@ -1352,6 +1739,27 @@ mod tests {
         );
         assert_eq!(a2.tier, MetadataTier::Misaligned);
         assert_eq!(r2.verdict(), T4Verdict::Rollback);
+
+        let mut r_same = CheckReport::default();
+        let same_witness = sample_140_standard_toml()
+            .replace("Proverbs 24:3", "Proverbs 22:28");
+        let a_same = audit_metadata_with_rules(
+            Path::new("same_witness.toml"),
+            &same_witness,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_same,
+        );
+        assert_eq!(a_same.tier, MetadataTier::Misaligned);
+        assert_eq!(r_same.verdict(), T4Verdict::Rollback);
+        assert!(
+            r_same
+                .issues
+                .iter()
+                .any(|i| i.message.contains("TWO DISTINCT") && i.message.contains("19:15")),
+            "expected distinct-witness rejection, got {:?}",
+            r_same.issues
+        );
     }
 
     #[test]
@@ -1487,6 +1895,151 @@ mod tests {
         assert_eq!(r.metadata_outdated, 1);
         assert!(a.gaps.iter().any(|g| g.contains("vault-143")));
         assert!(a.gaps.iter().any(|g| g.contains("legacy:@date")));
+    }
+
+    #[test]
+    fn test_metadata_sec3_invariants_multiline_principle_unseals() {
+        let rules = RuleSet::builtin_rev5();
+        let (kjv, web) = sample_witnesses();
+        let multi = "Truthful geometry holds cleanly across lines one and two.";
+        let (third, third_text) =
+            sample_third_for(&kjv, &web, "omnicode.test.standard", "test.group", multi);
+        let placeholder = "OMNI-SEAL-V2:O:000000000000000000000000:\
+                           000000000000000000000000000000000000000000000000";
+
+        let src = sample_140_standard_toml();
+        let row = |left: &str, right: &str| format!("# || {left:<117}|| {right:<16}||");
+        let old_seal_line = src
+            .lines()
+            .find(|l| l.contains(": @scripture_seal "))
+            .unwrap()
+            .to_string();
+        let new_seal_placeholder = row(&format!(": @scripture_seal {placeholder}"), "[M.7] CIPHER");
+        let l1 = row(
+            ": @principle     Truthful geometry holds cleanly across lines",
+            "[M.7] BRIDGE",
+        );
+        let l2 = row(":                one and two.", "[M.7] BRIDGE2");
+        let old_p = row(": @principle     Truthful geometry holds", "[M.7] BRIDGE");
+        let old_third_line = src
+            .lines()
+            .find(|l| l.starts_with("# @scripture_third_key"))
+            .unwrap()
+            .to_string();
+        let new_third_line = format!(
+            "# @scripture_third_key {} (open:WEB) [{}]",
+            third.reference, third.coord.label
+        );
+        let draft = src
+            .replace(&old_p, &format!("{l1}\n{l2}"))
+            .replace(&old_seal_line, &new_seal_placeholder)
+            .replace(&old_third_line, &new_third_line);
+        let shape = compute_file_shape_digest("toml", Some(&draft));
+        let tok = seal_metadata_payload_v2(
+            &kjv,
+            &web,
+            &third,
+            &third_text,
+            "omnicode.test.standard",
+            "test.group",
+            multi,
+            &shape,
+        )
+        .unwrap();
+        let patched = draft.replacen(placeholder, &tok.token, 1);
+
+        let mut r = CheckReport::default();
+        let a = audit_metadata_with_rules(
+            Path::new("multi.toml"),
+            &patched,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r,
+        );
+        assert_eq!(a.tier, MetadataTier::Standard, "issues: {:?} gaps: {:?}", r.issues, a.gaps);
+        assert_eq!(r.verdict(), T4Verdict::Proceed);
+        assert_eq!(a.extracted.tags.get("principle").map(String::as_str), Some(multi));
+    }
+
+    #[test]
+    fn test_metadata_sec3_t4_legacy_v1_outdated_and_tampered_v1_rejected() {
+        let rules = RuleSet::builtin_rev5();
+        let (kjv_v1, web_v1) = if let Some(root) = discover_scripture_root() {
+            (
+                load_witness_v1_compat(&root, "KJV", "Proverbs 22:28").unwrap(),
+                load_witness_v1_compat(&root, "WEB", "Proverbs 24:3").unwrap(),
+            )
+        } else {
+            sample_witnesses()
+        };
+        let principle = "Truthful geometry holds";
+        let v1_tok = seal_metadata_payload(
+            &kjv_v1,
+            &web_v1,
+            "omnicode.test.standard",
+            "test.group",
+            principle,
+        );
+        let src = sample_140_standard_toml();
+        let row = |left: &str, right: &str| format!("# || {left:<117}|| {right:<16}||");
+        let old_seal_line = src
+            .lines()
+            .find(|l| l.contains(": @scripture_seal "))
+            .unwrap()
+            .to_string();
+        let v1_seal_line = row(&format!(": @scripture_seal {}", v1_tok.token), "[M.7] CIPHER");
+        let old_third_line = src
+            .lines()
+            .find(|l| l.starts_with("# @scripture_third_key"))
+            .unwrap()
+            .to_string();
+        let legacy_src = src.replace(&old_seal_line, &v1_seal_line).replace(
+            &old_third_line,
+            "# @scripture_web_echo Proverbs 24:3 :: \"Through wisdom...\"",
+        );
+
+        let mut r_v1 = CheckReport::default();
+        let a_v1 = audit_metadata_with_rules(
+            Path::new("legacy_v1.toml"),
+            &legacy_src,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_v1,
+        );
+        assert_eq!(
+            a_v1.tier,
+            MetadataTier::AlignedOutdated,
+            "issues: {:?} gaps: {:?}",
+            r_v1.issues,
+            a_v1.gaps
+        );
+        assert_eq!(r_v1.error_count(), 0);
+        assert_eq!(r_v1.verdict(), T4Verdict::Proceed);
+        if discover_scripture_root().is_some() {
+            assert!(a_v1.seal_verified_crypto);
+        }
+        assert!(a_v1.gaps.iter().any(|g| g.starts_with("legacy:OMNI-SEAL-V1")));
+
+        let mut bytes = v1_tok.token.as_bytes().to_vec();
+        let last = bytes.len() - 1;
+        bytes[last] = if bytes[last] == b'0' { b'1' } else { b'0' };
+        let bad_v1_tok = String::from_utf8(bytes).unwrap();
+        let bad_v1_line = row(&format!(": @scripture_seal {bad_v1_tok}"), "[M.7] CIPHER");
+        let tampered_src = legacy_src.replace(&v1_seal_line, &bad_v1_line);
+        let mut r_bad = CheckReport::default();
+        let a_bad = audit_metadata_with_rules(
+            Path::new("tampered_v1.toml"),
+            &tampered_src,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_bad,
+        );
+        assert_eq!(a_bad.tier, MetadataTier::Misaligned);
+        assert_eq!(r_bad.verdict(), T4Verdict::Rollback);
+        if discover_scripture_root().is_some() {
+            assert!(!a_bad.seal_verified_crypto);
+            assert!(r_bad.error_count() >= 1);
+        }
     }
 
     // -------------------------------------------------------------------------

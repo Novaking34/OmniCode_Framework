@@ -798,13 +798,35 @@ fn build_valid_140_sample_tablet() -> String {
         )
     };
     let principle = "Balanced weights anchor hardware tables cleanly.";
-    let tok = crate::scripture::seal_metadata_payload(
-        &kjv_w,
-        &web_w,
-        "omnicode.track0.data.abi.demo.tablet",
-        "track0.data.abi",
-        principle,
-    );
+    let file_id = "omnicode.track0.data.abi.demo.tablet";
+    let group_tag = "track0.data.abi";
+    let (third_w, third_text) =
+        if let Some(root) = crate::scripture::discover_scripture_root() {
+            let tw = crate::scripture::derive_third_key_witness(
+                &root,
+                &kjv_w,
+                &web_w,
+                file_id,
+                group_tag,
+                principle,
+                crate::scripture::SealMode::Open,
+            )
+            .unwrap();
+            let tt = crate::scripture::load_third_key_text(&root, &tw).unwrap();
+            (tw, tt)
+        } else {
+            crate::scripture::derive_third_key_offline(
+                &kjv_w,
+                &web_w,
+                file_id,
+                group_tag,
+                principle,
+                crate::scripture::SealMode::Open,
+            )
+            .unwrap()
+        };
+    let placeholder_seal =
+        "OMNI-SEAL-V2:O:000000000000000000000000:000000000000000000000000000000000000000000000000";
 
     out.push_str(&row(&sanc_open("ROOM 1.2: M.8: SEAL SANCTUARY (Z=-1)"), "[M.8]"));
     out.push_str(&row(&sanc_row("PURPOSE & ARCHITECTURAL ROLE:"), "[PURPOSE]"));
@@ -818,7 +840,7 @@ fn build_valid_140_sample_tablet() -> String {
     out.push_str(&row(&sanc_row(&format!("WEB: \"{}\"", web_w.text)), "[WEB]"));
     out.push_str(&row(&sanc_row(&format!("@principle \"{principle}\"")), "[PRINC]"));
     out.push_str(&row(
-        &sanc_row(&format!("@scripture_seal {}", tok.token)),
+        &sanc_row(&format!("@scripture_seal {placeholder_seal}")),
         "[SEAL]",
     ));
     out.push_str(&row(&sanc_row("@group track0.data.abi"), "[GROUP]"));
@@ -917,7 +939,7 @@ fn build_valid_140_sample_tablet() -> String {
     ));
     out.push_str(&row(&box_open("ROOM 5.1: C.1: HANDSHAKE & SEAL (Z=0)"), "[C.1]"));
     out.push_str(&row(
-        &box_row("@closing_contract positions=halt,await,proceed,rollback|web_echo=true"),
+        &box_row("@closing_contract positions=halt,await,proceed,rollback|third_key=true"),
         "[CONTRACT]",
     ));
     out.push_str(&row(
@@ -937,16 +959,36 @@ fn build_valid_140_sample_tablet() -> String {
         "[READY]",
     ));
     out.push_str(&row(&box_close, "[CLOSE 5.1]"));
-    out.push_str(&row(&sanc_open("ROOM 5.2: WEB ECHO SANCTUARY (Z=-1)"), "[Z=-1]"));
-    let echo = concat!(
-        "@scripture_web_echo Proverbs 24:3 :: ",
-        "\"Through wisdom a house is built; by understanding it is established;\"",
+    out.push_str(&row(&sanc_open("ROOM 5.2: 3RD KEY SANCTUARY (Z=-1)"), "[Z=-1]"));
+    let third_hdr = format!(
+        "@scripture_third_key {} (open:WEB) [{}]",
+        third_w.reference, third_w.coord.label
     );
-    out.push_str(&row(&sanc_row(echo), "[WEB]"));
+    out.push_str(&row(&sanc_row(&third_hdr), "[3RD KEY]"));
+    let quote_line = format!("\"{third_text}\"");
+    let quote_short = if quote_line.len() > 110 {
+        format!("{}...\"", &quote_line[..106])
+    } else {
+        quote_line
+    };
+    out.push_str(&row(&sanc_row(&quote_short), "[VERSE]"));
     out.push_str(&row(&sanc_close, "[CLOSE 5.2]"));
     out.push_str(&cap);
     out.push('\n');
-    out
+
+    let shape = crate::scripture::compute_file_shape_digest("tablet", Some(&out));
+    let tok = crate::scripture::seal_metadata_payload_v2(
+        &kjv_w,
+        &web_w,
+        &third_w,
+        &third_text,
+        file_id,
+        group_tag,
+        principle,
+        &shape,
+    )
+    .unwrap();
+    out.replacen(placeholder_seal, &tok.token, 1)
 }
 
 /// Executes O(1) pure in-memory verification of `.tablet` collider logic.

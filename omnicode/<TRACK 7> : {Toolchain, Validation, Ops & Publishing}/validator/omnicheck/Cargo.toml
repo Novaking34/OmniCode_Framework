@@ -32,7 +32,7 @@
 # ||   : @scripture_web 2 Corinthians 13:5                                                                              : || [Z:-1] WEB (+1) ||
 # ||   :   "Test your own selves, whether you are in the faith. Test your own selves..." [C119.131]                     : || [Z:-1] LIGHT    ||
 # ||   : @principle     Zero-dependency Cargo manifests test every build artifact cleanly                               : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V1:8ea56d1161f7ca15:f43d8f173cfca27f7772acbf105b6f7f0a5564b36d2f76a7                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:6bc1069718b5ab230e69f9c3:df26845febf9492ec609dfd2f33d36ee68016c9913f80ee4       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -213,10 +213,10 @@ status = "TRACK_7_TOOLCHAIN_CLI_AND_VALIDATOR_SEALED"                           
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 # ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
 # ||   : @closing_contract archetype=operational | profiles=dev+release | t4_positions=4 | t4_state=+1:PROCEED          : || [C.3] VERDICT   ||
-# ||   : @closing_contract+ web_echo=true | no_leak=true | status=TRACK_7_TOOLCHAIN_CLI_AND_VALIDATOR_SEALED            : || [C.3] SEAL_ST   ||
+# ||   : @closing_contract+ third_key=true | no_leak=true | status=TRACK_7_TOOLCHAIN_CLI_AND_VALIDATOR_SEALED           : || [C.3] SEAL_ST   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo 2 Corinthians 13:5 [C119.131]                                                              : || [C.4] ECHO_REF  ||
-# ||   :   "Test your own selves, whether you are in the faith. Test your own selves..."                                : || [C.4] ECHO_TXT  ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Psalms 77:4 (open:WEB) [C62.35[-0-++]]                                                    : || [C.4] 3RD_KEY   ||
+# ||   :   "You hold my eyelids open. I am so troubled that I can't speak."                                             : || [C.4] 3RD_TXT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # +=======================================================================================================================+===================+

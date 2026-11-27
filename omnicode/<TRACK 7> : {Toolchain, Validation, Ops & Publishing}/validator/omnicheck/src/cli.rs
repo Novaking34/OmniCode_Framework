@@ -11,7 +11,7 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-11-26
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Unified Chain (`omnitool`) & `omnicheck` Unit
@@ -68,6 +68,11 @@ use crate::auditors::slate::audit_slate_with_pair_with_rules;
 use crate::auditors::tablet::audit_tablet_with_pair_with_rules;
 use crate::auditors::toml::audit_toml_content_with_rules;
 use crate::auditors::track::audit_track_dir_with_options;
+pub use crate::fmt::FmtMode;
+use crate::fmt::{
+    DEFAULT_FMT_TOLERANCE, FmtTemplateSet, format_option_a_file_with_templates,
+    parse_tolerance_value,
+};
 use crate::rules::{RuleSet, RuleSource, discover_default_rules_dir, load_ruleset_from_dir};
 use crate::{
     CRATE_STANDARD, CheckReport, Severity, T4Verdict, execute_omnicheck_dump_card, run_self_audit,
@@ -227,6 +232,8 @@ pub enum CheckCmd {
         /// Root directory of the target Track.
         dir: PathBuf,
     },
+    /// Format or verify Option A (`143`-col) Sovereign Vault spacing safely.
+    Fmt(FmtCmd),
     /// Study Track 4 Scripture, mint ALGO-02 seals, or verify metadata contracts.
     Seal(SealCmd),
     /// Display `omnicheck` version and Rev 5 identity.
@@ -238,19 +245,44 @@ pub enum CheckCmd {
     },
 }
 
+/// Parsed options and file operands for `omnicheck fmt` / `omnitool fmt`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FmtCmd {
+    /// Formatting mode (`--check`, `--diff`, or `--write`).
+    pub mode: FmtMode,
+    /// Horizontal spacing repair tolerance around `143` columns (`1..=24`).
+    pub tolerance: usize,
+    /// Optional explicit templates directory overriding `validator/templates/`.
+    pub templates_dir: Option<PathBuf>,
+    /// Candidate file paths to inspect or repair.
+    pub paths: Vec<PathBuf>,
+}
+
 /// Parsed options and action mode for `omnicheck seal`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SealCmd {
     /// Search offline Track 3 (or legacy Track 4) Scripture (`--study <query>`).
     Study {
-        /// Case-insensitive citation or text substring to reflect upon.
+        /// Case-insensitive citation, keywords, or phrase to reflect upon.
         query: String,
         /// Maximum matching verse pairs to display (`1..=50`).
         limit: usize,
         /// Optional path to ledger TOML for `[CLAIMED]` flagging.
         ledger_path: Option<PathBuf>,
+        /// Exclude verses already claimed in the hash ledger.
+        unclaimed_only: bool,
+        /// Optional book filter (e.g., `"Exodus"` or `"Proverbs"`).
+        book_filter: Option<String>,
+        /// Optional testament filter (`"OT"` or `"NT"`).
+        testament_filter: Option<String>,
+        /// Optional `(anchor, cube_pos)` 243-cube cell filter (e.g., `2.11`).
+        cube_filter: Option<(usize, usize)>,
+        /// Optional content string or module ID for `parallel-ascii-key` resonance.
+        content_seed: Option<String>,
+        /// Optional ledger group affinity tag for book resonance.
+        group_affinity: Option<String>,
     },
-    /// Mint or update an `OMNI-SEAL-V1` token in the growing hash ledger.
+    /// Mint or update an `OMNI-SEAL-V2` token in the growing hash ledger.
     Mint {
         /// Canonical file identifier (`@id`).
         file_id: String,
@@ -264,6 +296,10 @@ pub enum SealCmd {
         web_ref: String,
         /// Governing principle (`@principle`).
         principle: String,
+        /// Triadic 3rd-key resolution posture (`--open` -> WEB, `--close` -> KJV).
+        seal_mode: crate::scripture::SealMode,
+        /// Allow pre-creation bootstrap minting without evaluating a live file on disk.
+        bootstrap: bool,
         /// Optional explicit path to ledger TOML.
         ledger_path: Option<PathBuf>,
     },
@@ -553,8 +589,11 @@ fn require_no_operands(cmd: &str, rest: &[&str]) -> Result<(), CliError> {
 /// assert_eq!(inv.cmd, CheckCmd::Rules { dir: None });
 /// ```
 pub fn parse_check_args(args: &[String]) -> Result<CheckInvocation, CliError> {
-    if let Some(seal_idx) = find_seal_subcommand_index(args) {
+    if let Some(seal_idx) = find_custom_subcommand_index(args, "seal") {
         return parse_seal_invocation(args, seal_idx);
+    }
+    if let Some(fmt_idx) = find_custom_subcommand_index(args, "fmt") {
+        return parse_fmt_invocation(args, fmt_idx);
     }
 
     let (opts, pos, help_req, ver_req) = collect_check_tokens(args)?;
@@ -659,7 +698,7 @@ pub fn parse_check_args(args: &[String]) -> Result<CheckInvocation, CliError> {
     Ok(CheckInvocation { opts, cmd })
 }
 
-fn find_seal_subcommand_index(args: &[String]) -> Option<usize> {
+fn find_custom_subcommand_index(args: &[String], name: &str) -> Option<usize> {
     let mut dummy = GlobalOpts::default();
     let mut help = false;
     let mut ver = false;
@@ -669,7 +708,7 @@ fn find_seal_subcommand_index(args: &[String]) -> Option<usize> {
             Ok(FlagStep::Consumed) => {}
             Ok(FlagStep::DoubleDash) | Err(_) => return None,
             Ok(FlagStep::NotAnOption) => {
-                return (args[i] == "seal").then_some(i);
+                return (args[i] == name).then_some(i);
             }
         }
     }
@@ -689,6 +728,11 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
 
     let mut study_q: Option<String> = None;
     let mut limit = 12usize;
+    let mut unclaimed_only = false;
+    let mut book_filter: Option<String> = None;
+    let mut testament_filter: Option<String> = None;
+    let mut cube_filter: Option<(usize, usize)> = None;
+    let mut content_seed: Option<String> = None;
     let mut do_mint = false;
     let mut do_verify = false;
     let mut file_id = String::new();
@@ -699,6 +743,9 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
     let mut principle = String::new();
     let mut ledger_path: Option<PathBuf> = None;
     let mut verify_paths: Vec<PathBuf> = Vec::new();
+    let mut seal_open = false;
+    let mut seal_close = false;
+    let mut bootstrap = false;
     let mut tail_help = false;
     let mut tail_ver = false;
 
@@ -721,8 +768,39 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
                     .parse()
                     .map_err(|_| CliError::new(format!("invalid --limit '{raw}'")))?;
             }
+            "--unclaimed" => {
+                unclaimed_only = true;
+                i += 1;
+            }
+            "--book" => book_filter = Some(next_val(&mut i, "--book")?),
+            "--testament" => {
+                let raw = next_val(&mut i, "--testament")?.to_ascii_uppercase();
+                if raw != "OT" && raw != "NT" {
+                    return Err(CliError::new(format!(
+                        "invalid --testament '{raw}' (expected OT or NT)"
+                    )));
+                }
+                testament_filter = Some(raw);
+            }
+            "--cube" => {
+                let raw = next_val(&mut i, "--cube")?;
+                cube_filter = Some(parse_cube_flag(&raw)?);
+            }
+            "--for-content" => content_seed = Some(next_val(&mut i, "--for-content")?),
             "--mint" => {
                 do_mint = true;
+                i += 1;
+            }
+            "--open" => {
+                seal_open = true;
+                i += 1;
+            }
+            "--close" => {
+                seal_close = true;
+                i += 1;
+            }
+            "--bootstrap" => {
+                bootstrap = true;
                 i += 1;
             }
             "--verify" => {
@@ -770,20 +848,37 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
         }
     }
 
-    let modes = usize::from(study_q.is_some()) + usize::from(do_mint) + usize::from(do_verify);
+    let do_study = study_q.is_some() || cube_filter.is_some() || content_seed.is_some();
+    let modes = usize::from(do_study) + usize::from(do_mint) + usize::from(do_verify);
     if modes != 1 {
         return Err(CliError::new(
-            "'seal' requires exactly one mode: --study <query>, --mint, or --verify <paths...>",
+            "'seal' requires --study <q> (or --cube/--for-content), --mint, or --verify <files>",
         ));
     }
 
-    let seal_cmd = if let Some(query) = study_q {
+    let seal_cmd = if do_study {
         SealCmd::Study {
-            query,
+            query: study_q.unwrap_or_default(),
             limit,
             ledger_path,
+            unclaimed_only,
+            book_filter,
+            testament_filter,
+            cube_filter,
+            content_seed,
+            group_affinity: (!group_tag.is_empty()).then_some(group_tag),
         }
     } else if do_mint {
+        if seal_open && seal_close {
+            return Err(CliError::new(
+                "'seal --mint' cannot specify both --open and --close together",
+            ));
+        }
+        let seal_mode = if seal_close {
+            crate::scripture::SealMode::Close
+        } else {
+            crate::scripture::SealMode::Open
+        };
         if file_id.is_empty()
             || file_path.is_empty()
             || group_tag.is_empty()
@@ -802,6 +897,8 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
             kjv_ref,
             web_ref,
             principle,
+            seal_mode,
+            bootstrap,
             ledger_path,
         }
     } else {
@@ -822,11 +919,170 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
     })
 }
 
+fn parse_cube_flag(raw: &str) -> Result<(usize, usize), CliError> {
+    let cleaned = raw
+        .trim()
+        .trim_start_matches(['C', 'c', 'A', 'a'])
+        .replace(':', ".");
+    let (a_s, p_s) = cleaned.split_once('.').ok_or_else(|| {
+        CliError::new(format!("invalid --cube '{raw}' (expected A.P like 2.11)"))
+    })?;
+    let anchor: usize = a_s
+        .trim()
+        .trim_start_matches(['A', 'a'])
+        .parse()
+        .map_err(|_| CliError::new(format!("invalid --cube anchor '{raw}'")))?;
+    let pos: usize = p_s
+        .trim()
+        .trim_start_matches(['P', 'p'])
+        .parse()
+        .map_err(|_| CliError::new(format!("invalid --cube position '{raw}'")))?;
+    if anchor >= 9 || pos >= 27 {
+        return Err(CliError::new(format!(
+            "--cube '{raw}' out of range (anchor 0..8, pos 0..26)"
+        )));
+    }
+    Ok((anchor, pos))
+}
+
+/// Parses `omnicheck fmt [--check|--diff|--write] [--tolerance N] [--templates DIR] <paths...>`.
+fn parse_fmt_invocation(args: &[String], fmt_idx: usize) -> Result<CheckInvocation, CliError> {
+    let (mut opts, _, help_head, ver_head) = collect_check_tokens(&args[..fmt_idx])?;
+    if help_head {
+        return Ok(CheckInvocation {
+            opts,
+            cmd: CheckCmd::Help {
+                topic: Some("fmt".to_string()),
+            },
+        });
+    }
+    if ver_head {
+        return Err(CliError::new("unexpected -V/--version with 'fmt'"));
+    }
+
+    let mut mode = FmtMode::Check;
+    let mut mode_count = 0usize;
+    let mut tolerance = DEFAULT_FMT_TOLERANCE;
+    let mut templates_dir: Option<PathBuf> = None;
+    let mut paths = Vec::new();
+    let mut tail_help = false;
+    let mut tail_ver = false;
+
+    let tail = &args[fmt_idx + 1..];
+    let mut i = 0usize;
+    while i < tail.len() {
+        let tok = tail[i].as_str();
+        match tok {
+            "--check" => {
+                mode = FmtMode::Check;
+                mode_count += 1;
+                i += 1;
+            }
+            "--diff" => {
+                mode = FmtMode::Diff;
+                mode_count += 1;
+                i += 1;
+            }
+            "--write" => {
+                mode = FmtMode::Write;
+                mode_count += 1;
+                i += 1;
+            }
+            "--tolerance" => {
+                let raw = tail
+                    .get(i + 1)
+                    .ok_or_else(|| CliError::new("--tolerance requires a value (1..=24)"))?;
+                tolerance = parse_tolerance_value(raw).map_err(CliError::new)?;
+                i += 2;
+            }
+            "--templates" => {
+                let raw = tail
+                    .get(i + 1)
+                    .ok_or_else(|| CliError::new("--templates requires a directory path"))?;
+                if raw.is_empty() {
+                    return Err(CliError::new("--templates requires a non-empty directory path"));
+                }
+                templates_dir = Some(PathBuf::from(raw));
+                i += 2;
+            }
+            _ => {
+                if let Some(val) = tok.strip_prefix("--tolerance=") {
+                    tolerance = parse_tolerance_value(val).map_err(CliError::new)?;
+                    i += 1;
+                    continue;
+                }
+                if let Some(val) = tok.strip_prefix("--templates=") {
+                    if val.is_empty() {
+                        return Err(CliError::new(
+                            "--templates= requires a non-empty directory path",
+                        ));
+                    }
+                    templates_dir = Some(PathBuf::from(val));
+                    i += 1;
+                    continue;
+                }
+                match try_consume_global_flag(
+                    tail,
+                    &mut i,
+                    &mut opts,
+                    &mut tail_help,
+                    &mut tail_ver,
+                )? {
+                    FlagStep::Consumed => {
+                        if tail_help {
+                            return Ok(CheckInvocation {
+                                opts,
+                                cmd: CheckCmd::Help {
+                                    topic: Some("fmt".to_string()),
+                                },
+                            });
+                        }
+                        if tail_ver {
+                            return Err(CliError::new("unexpected -V/--version with 'fmt'"));
+                        }
+                    }
+                    FlagStep::DoubleDash => {
+                        for p in &tail[i..] {
+                            paths.push(PathBuf::from(p));
+                        }
+                        break;
+                    }
+                    FlagStep::NotAnOption => {
+                        paths.push(PathBuf::from(tok));
+                        i += 1;
+                    }
+                }
+            }
+        }
+    }
+
+    if mode_count > 1 {
+        return Err(CliError::new(
+            "'fmt' flags --check, --diff, and --write are mutually exclusive",
+        ));
+    }
+    if paths.is_empty() {
+        return Err(CliError::new(
+            "'fmt' requires at least one file path (run 'omnicheck fmt --help')",
+        ));
+    }
+
+    Ok(CheckInvocation {
+        opts,
+        cmd: CheckCmd::Fmt(FmtCmd {
+            mode,
+            tolerance,
+            templates_dir,
+            paths,
+        }),
+    })
+}
+
 /// Parses unified Track 7 chain arguments for `omnitool` (excluding `argv[0]`).
 ///
 /// Accepts `omnicheck`/`check`/`--omnicheck`/`-c` (forwarding the tail directly into
-/// [`parse_check_args`] while inheriting leading global options), `all`/`--all`,
-/// `status`, `version`, and `help`.
+/// [`parse_check_args`] while inheriting leading global options), `fmt`,
+/// `all`/`--all`, `status`, `version`, and `help`.
 ///
 /// # Examples
 ///
@@ -849,6 +1105,11 @@ pub fn parse_toolchain_args(args: &[String]) -> Result<ToolchainCmd, CliError> {
         let tok = args[i].as_str();
         if tok == "--omnicheck" || tok == "-c" || tok == "omnicheck" || tok == "check" {
             let mut inv = parse_check_args(&args[i + 1..])?;
+            inv.opts.merge_from(&lead_opts);
+            return Ok(ToolchainCmd::Check(inv));
+        }
+        if tok == "fmt" {
+            let mut inv = parse_check_args(&args[i..])?;
             inv.opts.merge_from(&lead_opts);
             return Ok(ToolchainCmd::Check(inv));
         }
@@ -1009,8 +1270,16 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
             "rust" => "omnicheck rust <file.rs...>: Audit Rust 5-Block, [80, 100] & docstrings",
             "c" => "omnicheck c <file.h|c...>: Audit C/C++ 5-Block, guards & bedrock rules",
             "omni" => "omnicheck omni <file.omni|tape...>: Audit .omni/.tape W^X & 5-Block spine",
+            "fmt" => concat!(
+                "omnicheck fmt [--check|--diff|--write] [--tolerance N] ",
+                "[--templates DIR] <paths...>: Template-driven 143-col Option A fmt",
+            ),
             "track" => "omnicheck track <track_dir>: Audit whole Track via track.toml policy",
-            "seal" => "omnicheck seal (--study <q> | --mint ... | --verify <files...>)",
+            "seal" => concat!(
+                "omnicheck seal (--study <q> [--unclaimed] [--book B] [--testament OT|NT] ",
+                "[--cube A.P] [--for-content S] [--group G] | --mint [--open|--close] ",
+                "[--bootstrap] ... | --verify <files...>)",
+            ),
             "version" => "omnicheck version: Print version and Rev 5 platform identity",
             "help" => "omnicheck help [subcommand]: Display CLI usage help",
             other => {
@@ -1061,6 +1330,7 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
     let _ = writeln!(out, "  rust <file.rs...>     Audit Rust 5-Block & docstrings");
     let _ = writeln!(out, "  c <file.h|c...>       Audit C/C++ headers, sources & bedrock");
     let _ = writeln!(out, "  omni <file.omni|tape> Audit .omni/.tape W^X & 5-Block spine");
+    let _ = writeln!(out, "  fmt [mode] <paths...> Safely format/check 143-col Option A");
     let _ = writeln!(out, "  track <track_dir>     Audit Track via track.toml policy");
     let _ = writeln!(out, "  seal <mode> [opts]    Study Scripture, mint or verify ALGO-02 seals");
 }
@@ -1076,6 +1346,10 @@ pub fn write_toolchain_help(out: &mut impl Write) {
     let _ = writeln!(
         out,
         "  omnicheck | check | --omnicheck | -c [args...]  Delegate to validator suite"
+    );
+    let _ = writeln!(
+        out,
+        "  fmt [--check|--diff|--write] <paths...>         Format/check 143-col Option A"
     );
     let _ = writeln!(
         out,
@@ -1483,6 +1757,47 @@ pub fn run_check_invocation(
             audit_track_dir_with_options(dir, &rules, !inv.opts.no_tools, &mut report);
             label = "track";
         }
+        CheckCmd::Fmt(fcmd) => {
+            let loaded = match fcmd.templates_dir.as_deref() {
+                Some(dir) => FmtTemplateSet::load_from_dir(dir),
+                None => FmtTemplateSet::load_default(),
+            };
+            match loaded {
+                Ok(templates) => {
+                    report.push_trace(
+                        "fmt-templates",
+                        Path::new("templates"),
+                        format!(
+                            "rust={} c={} toml={} cmake={} target={} cols pillar={}",
+                            templates.rust.source.describe(),
+                            templates.c.source.describe(),
+                            templates.toml.source.describe(),
+                            templates.cmake.source.describe(),
+                            templates.rust.target_cols,
+                            templates.rust.pillar_idx,
+                        ),
+                    );
+                    for p in &fcmd.paths {
+                        format_option_a_file_with_templates(
+                            p,
+                            fcmd.mode,
+                            fcmd.tolerance,
+                            &templates,
+                            &mut report,
+                            out,
+                        );
+                    }
+                }
+                Err(e) => {
+                    let src = fcmd
+                        .templates_dir
+                        .as_deref()
+                        .unwrap_or_else(|| Path::new("templates"));
+                    report.push_error(src, None, e);
+                }
+            }
+            label = "fmt";
+        }
         CheckCmd::Seal(scmd) => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
             execute_seal_command(scmd, &rules, &inv.opts, &mut report, out);
@@ -1558,6 +1873,276 @@ pub fn run_toolchain_invocation(
     }
 }
 
+/// Resolves the live workspace path for `file_path` relative to CWD or `ledger_path`.
+fn resolve_mint_target_path(file_path: &str, ledger_path: &Path) -> Option<PathBuf> {
+    let raw = Path::new(file_path);
+    if raw.is_file() {
+        return Some(raw.to_path_buf());
+    }
+    let abs_lp = if ledger_path.is_absolute() {
+        ledger_path.to_path_buf()
+    } else if let Ok(cwd) = std::env::current_dir() {
+        cwd.join(ledger_path)
+    } else {
+        ledger_path.to_path_buf()
+    };
+    let cwd_opt = std::env::current_dir().ok();
+    let mut starts: Vec<PathBuf> = vec![abs_lp];
+    if let Some(cwd) = cwd_opt {
+        starts.push(cwd);
+    }
+    let stripped_repo = file_path.strip_prefix("omnicode/");
+    for start in &starts {
+        for anc in start.ancestors().take(7) {
+            let direct = anc.join(file_path);
+            if direct.is_file() {
+                return Some(direct);
+            }
+            let nested = anc.join("omnicode").join(file_path);
+            if nested.is_file() {
+                return Some(nested);
+            }
+            if let Some(rel) = stripped_repo {
+                let trimmed = anc.join(rel);
+                if trimmed.is_file() {
+                    return Some(trimmed);
+                }
+            }
+        }
+    }
+    None
+}
+
+/// Evaluates `target` against Rev 5 Block 1..5 contracts and Option A templates
+/// before `seal --mint` issues a hardened V2 seal, blocking misaligned code cleanly.
+#[allow(clippy::too_many_arguments)]
+fn evaluate_file_before_mint(
+    target: &Path,
+    kind: crate::auditors::metadata::MetadataFileKind,
+    raw: &[u8],
+    file_id: &str,
+    group_tag: &str,
+    kjv_ref: &str,
+    web_ref: &str,
+    principle: &str,
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) -> Result<String, ()> {
+    use crate::auditors::audit::audit_audit_with_rules;
+    use crate::auditors::body::audit_body_with_rules;
+    use crate::auditors::closing::audit_closing_with_rules;
+    use crate::auditors::metadata::{MetadataFileKind, extract_metadata_with_rules};
+    use crate::auditors::opening::audit_opening_with_rules;
+    use crate::core::{
+        OpeningTier, audit_common_hygiene_with_rules, is_open_border_beam, is_sovereign_vault_line,
+    };
+    use crate::fmt::{FmtTier, TemplatePosture, format_option_a_content_with_profile};
+    use crate::{AuditTier, BodyTier, ClosingTier};
+
+    let mut eval_rep = CheckReport::default();
+    let check_100_col = kind != MetadataFileKind::Adoc;
+    let Some(text) =
+        audit_common_hygiene_with_rules(target, raw, check_100_col, rules, &mut eval_rep)
+    else {
+        for iss in eval_rep.issues {
+            report.push_error(target, iss.line, iss.message);
+        }
+        return Err(());
+    };
+
+    let meta = extract_metadata_with_rules(&text, kind, rules);
+    for (line_no, msg) in &meta.vault_geometry_errors {
+        eval_rep.push_error(target, Some(*line_no), msg.clone());
+    }
+    for (line_no, tag) in &meta.empty_tags {
+        eval_rep.push_error(
+            target,
+            Some(*line_no),
+            format!("Empty metadata tag '@{tag}'"),
+        );
+    }
+    if !meta.has_block1_banner || !meta.has_block5_banner {
+        eval_rep.push_error(
+            target,
+            None,
+            "Mint evaluation requires BLOCK 1 and BLOCK 5 banners",
+        );
+    }
+    let norm_eq = |a: &str, b: &str| -> bool {
+        a.split_whitespace().collect::<Vec<_>>() == b.split_whitespace().collect::<Vec<_>>()
+    };
+    for (tag, expected) in [
+        ("id", file_id),
+        ("scripture_kjv", kjv_ref),
+        ("scripture_web", web_ref),
+        ("principle", principle),
+    ] {
+        if let Some(found) = meta.tags.get(tag)
+            && !found.starts_with('<')
+            && !norm_eq(found, expected)
+        {
+            eval_rep.push_error(
+                target,
+                None,
+                format!("Block 1 @{tag} '{found}' mismatches mint flag '{expected}'"),
+            );
+        }
+    }
+    if let Some(ref f_grp) = meta.group
+        && !f_grp.starts_with('<')
+        && !norm_eq(f_grp, group_tag)
+    {
+        eval_rep.push_error(
+            target,
+            None,
+            format!("Block 1 @group '{f_grp}' mismatches mint --group '{group_tag}'"),
+        );
+    }
+
+    let o = audit_opening_with_rules(target, &text, kind, rules, &mut eval_rep);
+    let b = audit_body_with_rules(target, &text, kind, rules, &mut eval_rep);
+    let q = audit_audit_with_rules(target, &text, kind, rules, &mut eval_rep);
+    let cl = audit_closing_with_rules(target, &text, kind, rules, &mut eval_rep);
+    if matches!(o.tier, OpeningTier::Misaligned)
+        || matches!(b.tier, BodyTier::Misaligned)
+        || matches!(q.tier, AuditTier::Misaligned)
+        || matches!(cl.tier, ClosingTier::Misaligned)
+    {
+        eval_rep.push_error(
+            target,
+            None,
+            "Block 2..5 evaluation reported NULL:ERROR / Misaligned state",
+        );
+    }
+
+    let mut template_summary = String::new();
+    match kind {
+        MetadataFileKind::Rust
+        | MetadataFileKind::C
+        | MetadataFileKind::Toml
+        | MetadataFileKind::Cmake
+        | MetadataFileKind::Slate
+        | MetadataFileKind::Frame => match FmtTemplateSet::load_default() {
+            Ok(tpls) => {
+                let profile = tpls.profile_for_path(target);
+                let res = format_option_a_content_with_profile(
+                    &text,
+                    DEFAULT_FMT_TOLERANCE,
+                    profile,
+                );
+                let lines: Vec<&str> = text.lines().collect();
+                if matches!(res.alignment.posture, TemplatePosture::UntemplatedRaw) {
+                    eval_rep.push_error(
+                        target,
+                        None,
+                        "Template alignment UntemplatedRaw: frame file before minting",
+                    );
+                }
+                if res.crlf_normalized > 0 {
+                    let crlf = res.crlf_normalized;
+                    eval_rep.push_error(
+                        target,
+                        None,
+                        format!("{crlf} CRLF line ending(s) must be LF before mint"),
+                    );
+                }
+                for d in &res.diffs {
+                    eval_rep.push_error(
+                        target,
+                        Some(d.line),
+                        format!(
+                            "Option A spacing drift ({} -> {} cols); run fmt --write first",
+                            d.before.len(),
+                            d.after.len()
+                        ),
+                    );
+                }
+                for diag in &res.diagnostics {
+                    let on_migratable_seal = diag.tier == FmtTier::Tier3Locked
+                        && lines.get(diag.line.saturating_sub(1)).is_some_and(|l| {
+                            l.is_ascii()
+                                && (l.contains("@scripture_seal")
+                                    || l.contains("@scripture_web_echo")
+                                    || l.contains("@scripture_third_key"))
+                        });
+                    if diag.tier == FmtTier::Tier2ReportOnly
+                        || (diag.tier == FmtTier::Tier3Locked && !on_migratable_seal)
+                    {
+                        eval_rep.push_error(
+                            target,
+                            Some(diag.line),
+                            format!("{}: {}", diag.tier, diag.message),
+                        );
+                    }
+                }
+                template_summary = format!(
+                    "posture={} align={}% geom={}%",
+                    res.alignment.posture.as_str(),
+                    res.alignment.alignment_pct,
+                    res.alignment.geometry_pct
+                );
+            }
+            Err(e) => eval_rep.push_error(target, None, format!("Template load error: {e}")),
+        },
+        MetadataFileKind::Adoc => {
+            let mut in_comment = false;
+            let mut in_listing = false;
+            for (idx, line) in text.lines().enumerate() {
+                let lno = idx + 1;
+                let tr = line.trim();
+                if tr == "////" && !in_listing {
+                    in_comment = !in_comment;
+                    continue;
+                }
+                if tr == "----" && !in_comment {
+                    in_listing = !in_listing;
+                    continue;
+                }
+                let ok_framed = is_sovereign_vault_line(line, rules.vault_cols)
+                    || is_open_border_beam(line, rules.adoc_ceiling_cols);
+                if !in_listing && !ok_framed && line.len() > rules.adoc_max_line_cols {
+                    eval_rep.push_error(
+                        target,
+                        Some(lno),
+                        format!(
+                            "AsciiDoc line {} > {} cols",
+                            line.len(),
+                            rules.adoc_max_line_cols
+                        ),
+                    );
+                }
+            }
+            if in_comment || in_listing {
+                eval_rep.push_error(target, None, "Unclosed AsciiDoc //// or ---- delimiter");
+            }
+            template_summary = format!(
+                "adoc open={} body={} audit={} closing={}",
+                o.tier.as_token(),
+                b.tier.as_token(),
+                q.tier.as_token(),
+                cl.tier.as_token()
+            );
+        }
+        MetadataFileKind::Tablet | MetadataFileKind::OmniTape => {
+            template_summary = format!(
+                "blocks open={} body={} audit={} closing={}",
+                o.tier.as_token(),
+                b.tier.as_token(),
+                q.tier.as_token(),
+                cl.tier.as_token()
+            );
+        }
+    }
+
+    if eval_rep.error_count() > 0 {
+        for iss in eval_rep.issues {
+            report.push_error(target, iss.line, iss.message);
+        }
+        return Err(());
+    }
+    Ok(template_summary)
+}
+
 /// Executes `omnicheck seal` study, mint, or cryptographic verify workflow.
 fn execute_seal_command(
     scmd: &SealCmd,
@@ -1569,8 +2154,10 @@ fn execute_seal_command(
     use crate::auditors::metadata::{MetadataFileKind, audit_metadata_with_rules};
     use crate::auditors::opening::audit_opening_with_rules;
     use crate::scripture::{
-        SEAL_MATURITY, ScriptureLedger, discover_default_ledger_path, discover_scripture_root,
-        load_witness_from_store, study_scripture,
+        SEAL_MATURITY, ScriptureLedger, SealVersion, StudyOptions, compute_file_shape_digest,
+        derive_third_key_witness, detect_seal_version, discover_default_ledger_path,
+        discover_scripture_root, load_third_key_text, load_witness_from_store,
+        study_scripture_with_options, validate_distinct_witness_refs,
     };
 
     let resolve_ledger_path = |explicit: Option<&PathBuf>| -> PathBuf {
@@ -1593,6 +2180,12 @@ fn execute_seal_command(
             query,
             limit,
             ledger_path,
+            unclaimed_only,
+            book_filter,
+            testament_filter,
+            cube_filter,
+            content_seed,
+            group_affinity,
         } => {
             report.items_checked += 1;
             let Some(sc_root) = discover_scripture_root() else {
@@ -1607,7 +2200,16 @@ fn execute_seal_command(
             let ledger = fs::read(&lp)
                 .ok()
                 .and_then(|b| ScriptureLedger::from_toml_bytes(&b).ok());
-            match study_scripture(&sc_root, query, *limit, ledger.as_ref()) {
+            let study_opts = StudyOptions {
+                limit: *limit,
+                unclaimed_only: *unclaimed_only,
+                book_filter: book_filter.clone(),
+                testament_filter: testament_filter.clone(),
+                cube_filter: *cube_filter,
+                content_seed: content_seed.clone(),
+                group_affinity: group_affinity.clone(),
+            };
+            match study_scripture_with_options(&sc_root, query, &study_opts, ledger.as_ref()) {
                 Ok(hits) => {
                     if opts.format == OutputFormat::Text && !opts.quiet {
                         let _ = writeln!(
@@ -1620,11 +2222,24 @@ fn execute_seal_command(
                             let tag = if h.already_claimed { "CLAIMED" } else { "OPEN" };
                             let _ = writeln!(
                                 out,
-                                "  [{}] {} | {} (ord={})",
-                                tag, h.reference, h.coord, h.ordinal
+                                "  [{}] {} | {} [A{}.P{}] (score={} ord={} {})",
+                                tag,
+                                h.reference,
+                                h.coord,
+                                h.anchor,
+                                h.cube_pos,
+                                h.score,
+                                h.ordinal,
+                                h.testament
                             );
                             let _ = writeln!(out, "    KJV: {}", h.kjv_text);
                             let _ = writeln!(out, "    WEB: {}", h.web_text);
+                            let _ = writeln!(
+                                out,
+                                "    KJV_TXT: {} | WEB_TXT: {}",
+                                h.kjv_txt_path.display(),
+                                h.web_txt_path.display()
+                            );
                         }
                     }
                     report.push_trace(
@@ -1643,9 +2258,15 @@ fn execute_seal_command(
             kjv_ref,
             web_ref,
             principle,
+            seal_mode,
+            bootstrap,
             ledger_path,
         } => {
             report.items_checked += 1;
+            if let Err(e) = validate_distinct_witness_refs(kjv_ref, web_ref) {
+                report.push_error(Path::new("scripture"), None, e);
+                return;
+            }
             let Some(sc_root) = discover_scripture_root() else {
                 report.push_error(
                     Path::new("scripture"),
@@ -1654,6 +2275,56 @@ fn execute_seal_command(
                 );
                 return;
             };
+            let lp = resolve_ledger_path(ledger_path.as_ref());
+            let kind = MetadataFileKind::from_path(Path::new(file_path));
+
+            let (shape_digest, t4_mint, eval_note) = if *bootstrap {
+                (
+                    compute_file_shape_digest(kind.shape_tag(), None),
+                    "0:AWAIT",
+                    "bootstrap (0:AWAIT pre-file)".to_string(),
+                )
+            } else {
+                let Some(target) = resolve_mint_target_path(file_path, &lp) else {
+                    report.push_error(
+                        Path::new(file_path),
+                        None,
+                        format!(
+                            "Target file '{file_path}' not found on disk (pass --bootstrap for \
+                             pre-creation mint)"
+                        ),
+                    );
+                    return;
+                };
+                let raw = match fs::read(&target) {
+                    Ok(b) => b,
+                    Err(e) => {
+                        report.push_error(&target, None, format!("Failed to read target: {e}"));
+                        return;
+                    }
+                };
+                let Ok(summary) = evaluate_file_before_mint(
+                    &target,
+                    kind,
+                    &raw,
+                    file_id,
+                    group_tag,
+                    kjv_ref,
+                    web_ref,
+                    principle,
+                    rules,
+                    report,
+                ) else {
+                    return;
+                };
+                let text = String::from_utf8_lossy(&raw);
+                (
+                    compute_file_shape_digest(kind.shape_tag(), Some(&text)),
+                    "+1:PROCEED",
+                    format!("ALIGNED (+1:PROCEED | {summary})"),
+                )
+            };
+
             let kjv = match load_witness_from_store(&sc_root, "KJV", kjv_ref) {
                 Ok(w) => w,
                 Err(e) => {
@@ -1668,8 +2339,29 @@ fn execute_seal_command(
                     return;
                 }
             };
+            let third = match derive_third_key_witness(
+                &sc_root,
+                &kjv,
+                &web,
+                file_id,
+                group_tag,
+                principle,
+                *seal_mode,
+            ) {
+                Ok(t) => t,
+                Err(e) => {
+                    report.push_error(Path::new("scripture"), None, e);
+                    return;
+                }
+            };
+            let third_text = match load_third_key_text(&sc_root, &third) {
+                Ok(t) => t,
+                Err(e) => {
+                    report.push_error(Path::new("scripture"), None, e);
+                    return;
+                }
+            };
 
-            let lp = resolve_ledger_path(ledger_path.as_ref());
             let mut ledger = if lp.is_file() {
                 match fs::read(&lp).and_then(|b| {
                     ScriptureLedger::from_toml_bytes(&b)
@@ -1685,13 +2377,17 @@ fn execute_seal_command(
                 ScriptureLedger::empty()
             };
 
-            let entry = match ledger.mint_or_update(
+            let entry = match ledger.mint_or_update_v2(
                 file_id,
                 file_path,
                 group_tag,
                 &kjv,
                 &web,
+                &third,
+                &third_text,
                 principle,
+                &shape_digest,
+                t4_mint,
             ) {
                 Ok(e) => e,
                 Err(e) => {
@@ -1714,10 +2410,15 @@ fn execute_seal_command(
             if opts.format == OutputFormat::Text && !opts.quiet {
                 let _ = writeln!(
                     out,
-                    "SEAL MINTED [seq={} group={} mode={}]",
-                    entry.seq, entry.group_tag, SEAL_MATURITY
+                    "SEAL MINTED [seq={} group={} mode={} triad={}:{}]",
+                    entry.seq,
+                    entry.group_tag,
+                    SEAL_MATURITY,
+                    seal_mode.as_str(),
+                    seal_mode.plane()
                 );
                 let _ = writeln!(out, "  file_id   : {}", entry.file_id);
+                let _ = writeln!(out, "  eval      : {eval_note}");
                 let _ = writeln!(
                     out,
                     "  kjv (0)   : {} | {} | \"{}\"",
@@ -1728,6 +2429,17 @@ fn execute_seal_command(
                     "  web (+1)  : {} | {} | \"{}\"",
                     entry.web_ref, entry.web_coord, web.text
                 );
+                let var_tag = match third.variant_sentinel {
+                    Some(v) => format!(" [VARIANT_SENTINEL 0x{v:02X}]"),
+                    None => String::new(),
+                };
+                let _ = writeln!(
+                    out,
+                    "  third ({}): {} | {}{}",
+                    third.plane, third.reference, third.coord.label, var_tag
+                );
+                let _ = writeln!(out, "  third_txt : \"{third_text}\"");
+                let _ = writeln!(out, "  shape_sha : {}", entry.shape_digest);
                 let _ = writeln!(out, "  seal      : {}", entry.seal);
                 let _ = writeln!(out, "  chain_head: {}", ledger.chain_head);
                 let _ = writeln!(out, "  ledger    : {}", lp.display());
@@ -1761,10 +2473,23 @@ fn execute_seal_command(
                                 .tags
                                 .get("id")
                                 .map_or("<none>", String::as_str);
-                            let in_ledger = ledger
+                            let seal_ver = a
+                                .extracted
+                                .tags
+                                .get("scripture_seal")
+                                .and_then(|s| detect_seal_version(s))
+                                .map_or("NONE", |v| match v {
+                                    SealVersion::V2Triadic => "V2",
+                                    SealVersion::V1Legacy => "V1-LEGACY",
+                                });
+                            let matched_entry = ledger
                                 .as_ref()
-                                .and_then(|l| l.entries.iter().find(|e| e.file_id == id_str))
-                                .is_some();
+                                .and_then(|l| l.entries.iter().find(|e| e.file_id == id_str));
+                            let in_ledger = matched_entry.is_some();
+                            let triad_suffix = matched_entry
+                                .filter(|e| !e.seal_mode.is_empty())
+                                .map(|e| format!(" | triad={} ({})", e.seal_mode, e.third_ref))
+                                .unwrap_or_default();
                             let posture_state = if !o.profile.contradictions.is_empty() {
                                 "CONTRADICTION"
                             } else if o.profile.declared_posture.is_empty() {
@@ -1796,8 +2521,8 @@ fn execute_seal_command(
                             let _ = writeln!(
                                 out,
                                 "[{}] {} | open={} | body={} | audit={} | closing={} | id={} \
-                                 | crypto={} | ledger={} | posture={} | contract={} | qa={} \
-                                 | sendoff={} | seal_mode={}",
+                                 | crypto={} | ver={} | ledger={} | posture={} | contract={} \
+                                 | qa={} | sendoff={} | seal_mode={}{}",
                                 a.tier.as_token(),
                                 p.display(),
                                 o.tier.as_token(),
@@ -1806,12 +2531,14 @@ fn execute_seal_command(
                                 cl.tier.as_token(),
                                 id_str,
                                 a.seal_verified_crypto,
+                                seal_ver,
                                 in_ledger,
                                 posture_state,
                                 contract_state,
                                 qa_state,
                                 sendoff_state,
-                                SEAL_MATURITY
+                                SEAL_MATURITY,
+                                triad_suffix
                             );
                             if !a.gaps.is_empty() {
                                 let _ = writeln!(out, "  meta_gaps: {}", a.gaps.join(", "));
@@ -1914,6 +2641,26 @@ pub fn cli_self_audit() -> Result<(), &'static str> {
     if !inv.opts.verbose || !inv.opts.strict || inv.cmd != CheckCmd::Status {
         return Err("CLI self-audit failed: short bundle state drifted");
     }
+    let fmt_args = vec![
+        "fmt".to_string(),
+        "--diff".to_string(),
+        "--tolerance=6".to_string(),
+        "--templates=/tmp/t".to_string(),
+        "sample.rs".to_string(),
+    ];
+    let Ok(fmt_inv) = parse_check_args(&fmt_args) else {
+        return Err("CLI self-audit failed: fmt invocation parse failed");
+    };
+    if fmt_inv.cmd
+        != CheckCmd::Fmt(FmtCmd {
+            mode: FmtMode::Diff,
+            tolerance: 6,
+            templates_dir: Some(PathBuf::from("/tmp/t")),
+            paths: vec![PathBuf::from("sample.rs")],
+        })
+    {
+        return Err("CLI self-audit failed: fmt command state drifted");
+    }
     Ok(())
 }
 
@@ -1947,6 +2694,23 @@ mod tests {
                 assert_eq!(inner.cmd, CheckCmd::Status);
             }
             other => panic!("unexpected toolchain cmd: {other:?}"),
+        }
+
+        match parse_toolchain_args(&vec_args(&["fmt", "--write", "--tolerance", "10", "a.h"]))
+            .unwrap()
+        {
+            ToolchainCmd::Check(inner) => {
+                assert_eq!(
+                    inner.cmd,
+                    CheckCmd::Fmt(FmtCmd {
+                        mode: FmtMode::Write,
+                        tolerance: 10,
+                        templates_dir: None,
+                        paths: vec![PathBuf::from("a.h")],
+                    })
+                );
+            }
+            other => panic!("unexpected fmt toolchain cmd: {other:?}"),
         }
 
         let mut out = Vec::new();
@@ -2002,6 +2766,50 @@ mod tests {
             }
         );
 
+        let mint_default = parse_check_args(&vec_args(&[
+            "seal", "--mint", "--id", "id.x", "--file", "x.rs", "--group", "grp.x",
+            "--kjv", "Proverbs 22:28", "--web", "Proverbs 24:3", "--principle", "law",
+        ]))
+        .unwrap();
+        match mint_default.cmd {
+            CheckCmd::Seal(SealCmd::Mint {
+                seal_mode,
+                bootstrap,
+                ..
+            }) => {
+                assert_eq!(seal_mode, crate::scripture::SealMode::Open);
+                assert!(!bootstrap);
+            }
+            other => panic!("unexpected seal mint cmd: {other:?}"),
+        }
+
+        let mint_close = parse_check_args(&vec_args(&[
+            "seal", "--mint", "--close", "--bootstrap", "--id", "id.x", "--file", "x.rs",
+            "--group", "grp.x", "--kjv", "Proverbs 22:28", "--web", "Proverbs 24:3",
+            "--principle", "law",
+        ]))
+        .unwrap();
+        match mint_close.cmd {
+            CheckCmd::Seal(SealCmd::Mint {
+                seal_mode,
+                bootstrap,
+                ..
+            }) => {
+                assert_eq!(seal_mode, crate::scripture::SealMode::Close);
+                assert!(bootstrap);
+            }
+            other => panic!("unexpected close mint cmd: {other:?}"),
+        }
+
+        assert!(
+            parse_check_args(&vec_args(&[
+                "seal", "--mint", "--open", "--close", "--id", "id.x", "--file", "x.rs",
+                "--group", "grp.x", "--kjv", "Proverbs 22:28", "--web", "Proverbs 24:3",
+                "--principle", "law",
+            ]))
+            .is_err()
+        );
+
         assert_eq!(
             verdict_to_exit_code(T4Verdict::Proceed, false, 1),
             ExitCode::from(0)
@@ -2014,6 +2822,89 @@ mod tests {
             verdict_to_exit_code(T4Verdict::Rollback, false, 0),
             ExitCode::from(1)
         );
+    }
+
+    #[test]
+    fn test_cli_sec3_seal_mint_evaluates_alignment_and_bootstrap() {
+        let Some(_sc) = crate::scripture::discover_scripture_root() else {
+            return;
+        };
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| d.as_nanos())
+            .unwrap_or(1);
+        let tmp = std::env::temp_dir().join(format!("omni_cli_mint_eval_{stamp}"));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+
+        let bad_rs = tmp.join("unframed.rs");
+        fs::write(&bad_rs, "// unframed raw file\nfn broken() {}\n").unwrap();
+        let ledger_p = tmp.join("ledger.toml");
+
+        let mut out_bad = Vec::new();
+        let mut err_bad = Vec::new();
+        let c_bad = run_standalone_cli(
+            &vec_args(&[
+                "seal",
+                "--mint",
+                "--open",
+                "--id",
+                "omnicode.test.bad",
+                "--file",
+                &bad_rs.display().to_string(),
+                "--group",
+                "test.grp",
+                "--kjv",
+                "Proverbs 22:28",
+                "--web",
+                "Proverbs 24:3",
+                "--principle",
+                "Law holds",
+                "--ledger",
+                &ledger_p.display().to_string(),
+            ]),
+            &mut out_bad,
+            &mut err_bad,
+        );
+        assert_eq!(c_bad, ExitCode::from(EXIT_ROLLBACK));
+        assert!(!ledger_p.exists(), "misaligned mint must not write ledger");
+
+        let mut out_boot = Vec::new();
+        let mut err_boot = Vec::new();
+        let c_boot = run_standalone_cli(
+            &vec_args(&[
+                "seal",
+                "--mint",
+                "--bootstrap",
+                "--open",
+                "--id",
+                "omnicode.test.boot",
+                "--file",
+                &tmp.join("future.toml").display().to_string(),
+                "--group",
+                "test.grp",
+                "--kjv",
+                "Proverbs 22:28",
+                "--web",
+                "Proverbs 24:3",
+                "--principle",
+                "Law holds",
+                "--ledger",
+                &ledger_p.display().to_string(),
+            ]),
+            &mut out_boot,
+            &mut err_boot,
+        );
+        assert_eq!(
+            c_boot,
+            ExitCode::from(EXIT_PROCEED),
+            "{}",
+            String::from_utf8_lossy(&out_boot)
+        );
+        let ldg_txt = fs::read_to_string(&ledger_p).unwrap();
+        assert!(ldg_txt.contains("t4_mint = \"0:AWAIT\""));
+        assert!(ldg_txt.contains("seal_version = \"V2\""));
+        let _ = fs::remove_dir_all(&tmp);
     }
 
     // -------------------------------------------------------------------------

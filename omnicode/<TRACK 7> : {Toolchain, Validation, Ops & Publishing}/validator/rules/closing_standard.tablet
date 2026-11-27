@@ -35,7 +35,7 @@
 ||   :   "Jesus said to them, \"Did you never read in the Scriptures, 'The stone which the builders rejected...'\""     : || [Z:-1] LIGHT    ||
 ||   :   Coordinates: [C65.96] (Psalms 118:22) | [C98.54] (Matthew 21:42) dual-witness tablet                           : || [Z:-1] ANCHOR   ||
 ||   : @principle     Refused corner stones lock Block 5 handoffs and WEB echoes evenly                                 : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V1:1d8091e6b79de9b0:b6e0a53a4ac838a5b9aaa0edab32f2322d2d9fbc93e279d8                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:a5b0defdfa2eaca878054c29:62f9ad0378f99a1172edd3d4ebdfd8d20e13110df96249d1         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -105,7 +105,7 @@
 || | ROOM 3.2: FLOW MARKERS & VERIFIED CONTRACT KEYS                                                                    | || [ROOM 3.2] HDR  ||
 || | closing_flow_markers  : AUDIT | CLOSING | T4                                                                       | || [B.2] FLOW_MK   ||
 || | closing_contract_keys : archetype | profiles | baton_consumers | t4_state                                          | || [B.2] CONT_KEYS ||
-|| | closing_contract_more : t4_positions | web_echo | no_leak                                                          | || [B.2] CONT_MORE ||
+|| | closing_contract_more : t4_positions | third_key | no_leak                                                         | || [B.2] CONT_MORE ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 ||   + - [ B.3: DUAL-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.3] WHY       ||
 ||   : For Everyday Builders: Requires clean exit states across every artifact so nothing stops mid-sentence.           : || [B.3] HUMAN     ||
@@ -146,7 +146,7 @@
 || Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & T4 | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo            || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo           | || [C.0] MAP       ||
+|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key          | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: TRACK 7 CONSUMER, QUAD-STATE T4 SWITCH & CLOSING STANDARD SEAL | Z=0 PORT ]-------------------------------+ || [C.1] PORT_BOX  ||
 || | ROOM 5.1: TRACK 7 CONSUMER & CLOSING STANDARD SEAL                                                                 | || [ROOM 5.1] HDR  ||
@@ -164,11 +164,11 @@
 ||   : For Systems Programmers & Consumers: Releases verified Block 5 conformance schema to omnicheck::closing.         : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true | no_leak=true  : || [C.3] VERDICT   ||
+||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true : || [C.3] VERDICT   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Matthew 21:42                                                                                : || [C.4] ECHO_REF  ||
-||   :   "Jesus said to them, \"Did you never read in the Scriptures, 'The stone which the builders rejected...'\""     : || [C.4] ECHO_TXT  ||
-||   :   WEB=+1 unseal coordinate: [C98.54] (Matthew 21:42)                                                             : || [C.4] ANCHOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Revelation 5:5 (open:WEB) [C126.179[+-0++]]                                                 : || [C.4] 3RD_KEY   ||
+||   :   "One of the elders said to me, "Don't weep. Behold, the Lion who is of the tribe of Judah, the Root of David,  : || [C.4] 3RD_TXT   ||
+||   :    has overcome; he who opens the book and its seven seals.""                                                    : || [C.4] 3RD_TXT+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=============================================================================================================================================+

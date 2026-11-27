@@ -1,0 +1,246 @@
+////
+===============================================================================================================================================
+BLOCK 1: METADATA VAULT | OPEN-BORDER ASCIIDOC WIREFRAME TEMPLATE (Option A 143-Col Ceiling/Floor) | [Z:+1] OUTER HULL | [Z:+1] SOVEREIGN
+
++===[ FILE:IDENTITY | TRACK 7 OPEN-BORDER ASCIIDOC WIREFRAME TEMPLATE ]===================================+ [Z:+1] IDENTITY
+
++---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]--------------------------+ [REQ] M.1..M.3
+@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+@file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/templates/adoc/document_wireframe.adoc
+@id            omnicode.track7.validator.templates.adoc.wireframe
+@group         track7.validator.templates
+@layer         Track 7 Automated Toolchain - Open-Border AsciiDoc Documentation Wireframe
+@archetype     operational | adoc_wireframe_template
+@version       0.1.3-dev
+@coordinate    16% of Cycle 0 toward 1.0.0
+@interface_rev Rev 5
+@created       2026-11-26
+@updated       2026-11-26
+@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+@repository    https://github.com/Novaking34/OmniCode_Framework
++---------------------------------------------------------------------------------------------------------+ [Z:0] FLOOR
+
++---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]--------------------------+ [REQ] M.4..M.6
+@system        OmniCode Track 7 Documentation Governance & Open-Border AsciiDoc Standard
+@role          Canonical 5-Block Open-Border AsciiDoc Wireframe (143-Col Ceilings/Floors, Zero Side Walls)
+@maturity      Option A Active (Open-Border Documentation Policy; 1024-Col Hard Ceiling)
+@chassis       zero-deps | pure-ascii-7bit | open_border=true | ceiling_cols=143 | max_line_cols=1024
+@scale         O(N) linear validator pass across comments, headings, prose, code listings, and local links
+@format        asciidoc_open_border_wireframe
+@width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> 16-bit..64-bit
+@envelope      NULL:HALT | RESCUE=80 | COMPACT=100 | CONTENT=121 | SOVEREIGN=143 | ADOC_MAX=1024
+@tags          track7 templates adoc wireframe open-border documentation
+@seams         in: rules/language_policies.{toml,tablet} | out: omnicheck doc + .vscode/settings.json
+@invariants    1. Universal 5-Block Protocol with Open-Border Documentation Geometry (143-col ceiling & floor `=` beams only).
+               2. ZERO `||` side walls inside open-border structural spans; prose lines permitted up to 1024 cols.
+               3. Balanced `////` comment blocks, balanced `----` listings, no scaffold headings, and valid local links.
++---------------------------------------------------------------------------------------------------------+ [Z:0] FLOOR
+
+  + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 -> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - + [REQ] M.7 SEAL
+  : @scripture_kjv Exodus 37:14
+  :   "Over against the border were the rings, the places for the staves to bear the table." [C10.188[+-+++]]
+  : @scripture_web Deuteronomy 27:8
+  :   "You shall write on the stones all the words of this law very plainly." [C23.4[---00]]
+  :   Coordinates: [C10.188[+-+++]] (Exodus 37:14) | [C23.4[---00]] (Deuteronomy 27:8) dual-witness anchor
+  : @principle     Open-border documentation carries clear ceiling and floor beams without cramped side walls.
+  : @scripture_seal OMNI-SEAL-V2:O:5e8a139b2f3269bb34f7fc1b:37e5090d2f0f42fb97139c1856d705501b8d8092260c377a
+  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
+
+  + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - + [REQ] M.8 BRIEF
+  : PURPOSE & ARCHITECTURAL ROLE:
+  :   For Everyday Builders: Demonstrates how OmniCode technical guides, design notes, and manuals breathe horizontally without side walls.
+  :     Top and bottom 143-column ceiling/floor beams still mark every architectural room clearly inside hidden `////` structural blocks.
+  :   For Systems Programmers & Architects: Pins the live open-border AsciiDoc layout governed by `[adoc_policy]` (`adoc_border_style = "open"`,
+  :     `adoc_ceiling_cols = 143`, `adoc_max_line_cols = 1024`) across `omnicheck` metadata/opening/body/audit/closing/adoc auditors.
+  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
+===============================================================================================================================================
+////
+
+////
+===============================================================================================================================================
+BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | OPEN-BORDER DOCUMENTATION INTAKE | [Z:+1] THRESHOLD
+Level 2 Chambers: O.1 Format Scope | O.2 Policy Bindings | O.3 Rulers & Ceilings | O.4 Listing & Table Safety | O.5 Model | O.6 Intake Posture
+[Z:0] BLUEPRINT
+
++---[ O.1: Open-Border Scope & Legacy Coexistence Rules | Z=0 THRESHOLD ]----------------------------------+ [O.1] SCOPE
+This template defines OmniCode's open-border AsciiDoc (`.adoc`) layout: horizontal ceiling and floor beams mark Block boundaries without enclosing left/right `||` walls.
++---------------------------------------------------------------------------------------------------------+
+
++---[ O.2: Authoritative Policy Dependencies | Z=0 FIREWALL ]---------------------------------------------+ [O.2] FIREWALL
+- Policy TOML   : validator/rules/language_policies.toml (`[adoc_policy]`)
+- Policy Tablet : validator/rules/language_policies.tablet (`ROOM 3.6`)
+- Editor Rules  : .vscode/settings.json (`[asciidoc]` wordWrapColumn=143, maxTokenizationLineLength=20000)
++---------------------------------------------------------------------------------------------------------+
+
++---[ O.3: Canonical Open-Border Width & Column Bounds | Z=0 PINS ]---------------------------------------+ [O.3] PINS
+- Ceiling / Floor Beam Width : 143 '=' characters (Option A Sovereign Hull Span)
+- Side Walls (`||`)          : FORBIDDEN inside open-border spans (`adoc_border_style = "open"`)
+- Max Prose / Comment Length : 1024 ASCII bytes per line (`adoc_max_line_cols = 1024`)
++---------------------------------------------------------------------------------------------------------+
+
++---[ O.4: Delimiter & Link Integrity Constraints | Z=0 SURFACE ]-----------------------------------------+ [O.4] SURFACE
+- Comment Fences : `////` strictly paired around Block 1..5 metadata/structural spans
+- Listing Fences : `[source,...]` paired with `----` without trailing unclosed blocks
+- Cross Links    : Every local `link:<path>[label]` outside code fences resolves on disk
++---------------------------------------------------------------------------------------------------------+
+
+  + - [ O.5: Dual-Audience Opening Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + [O.5] MODEL
+  : For Everyday Builders: Keeps documentation comfortable to write and reflow in any editor without chasing right-margin wall spaces on every edit.
+  : For Systems Programmers & Architects: Enforces `is_open_border_beam(l, 143)` + zero-`||` side walls + 1024-col hard bound ahead of Block 3 prose.
+  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
+
+  + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - + [O.6] GATE
+  : @intake_posture wx_safe=true|zero_deps=true|open_border=true|max_line_cols=1024|ceiling_cols=143
+  : Static Intake Hemisphere X settled across O.1..O.6; yielding context cleanly across OPENING --> BODY to rendered open-border AsciiDoc content.
+  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
+===============================================================================================================================================
+////
+
+////
+===============================================================================================================================================
+BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | OPEN-BORDER DOCUMENTATION WIREFRAME | [Z:+1] BODY
+Level 2 Cogs: [B.0] Org Map | [B.1] Prose Flow | [B.2] Wireframe Schematic | [B.3] Policy Table | [B.4] Body Contract & Dual WHY
+[Z:0] BLUEPRINT
+
++---[ B.0: Internal Order & Wireframe Sections | Z=0 NAVIGATION MAP ]-------------------------------------+ [B.0] ORG CHART
+- [B.1] [Square]   Open-Border Long-Prose Flow      : Natural paragraph lines freely spanning >143 cols up to 1024-col ceiling.
+- [B.2] <Triangle> ASCII Open-Border Wireframe      : Rendered architectural sketch showing 143-col ceiling/floor with open sides.
+- [B.3] {Circle}   Policy Comparison Table          : Code files (closed 143-col Sovereign box) vs Documentation (open 143/1024 layout).
+- [B.4] {Circle}   Body Rationale & @body_contract  : Dual WHY & `open_border=true` declaration yielding cleanly to Block 4 QA.
++---------------------------------------------------------------------------------------------------------+
+
++---[ B.1: [Square] Open-Border Long-Prose Section Spec | Z=0 GUARD ]-------------------------------------+ [B.1] PROSE
+Renders natural technical documentation sentences horizontally past 143 cols up to `adoc_max_line_cols = 1024` cleanly.
++---------------------------------------------------------------------------------------------------------+
+
++---[ B.2: <Triangle> Visual Wireframe Diagram Spec | Z=0 WIREFRAME ]-------------------------------------+ [B.2] DIAGRAM
+Renders a balanced `[source,text]` `----` diagram illustrating the 143-col ceiling beam, open horizontal flanks, and 143-col floor beam.
++---------------------------------------------------------------------------------------------------------+
+
++---[ B.3: {Circle} Policy Comparison Matrix Spec | Z=0 SURFACE ]-----------------------------------------+ [B.3] MATRIX
+Renders an AsciiDoc comparison table contrasting closed Option A code files with open-border `.adoc` documentation manuals.
++---------------------------------------------------------------------------------------------------------+
+
++---[ B.4: {Circle} Body Synthesis & Contract Anchor | Z=0 EMERGE ]---------------------------------------+ [B.4] EMERGE
+Unites rendered overview, schematic wireframe, and comparison table under one open-border `BODY --> AUDIT` boundary.
++---------------------------------------------------------------------------------------------------------+
+
+  + - [ Dual-Audience WHY & @body_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + [B.4] WHY
+  : For Everyday Builders: Documents the visible manual cleanly using natural sentences, clear diagrams, and comparison tables.
+  : For Systems Programmers & Architects: B.1..B.4 structural anchors inside hidden `////` precede live rendered AsciiDoc sections cleanly.
+  : @body_contract archetype=documentation|subsystems=4|open_border=true|no_leak=true
+  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
+===============================================================================================================================================
+////
+
+= OmniCode Open-Border AsciiDoc Wireframe
+:toc: macro
+:sectnums:
+
+== Overview of Open-Border Documentation
+
+Open-border documentation separates prose manuals from source-code vaults so writers can craft natural, readable technical explanations without constantly re-padding right-hand gutter walls across every paragraph edit, while hidden structural comment spans retain strict 143-column top ceiling beams and bottom floor beams for tooling clarity.
+
+== Visual Wireframe Schematic
+
+[source,text]
+----
+////
+================================================================================  <-- Ceiling Beam (143 '=' chars, ZERO '||' side walls)
+BLOCK N: STRUCTURAL HEADER | Open-Border Documentation Room | [Z:+1]
+[Z:0] BLUEPRINT / [Z:-1] SANCTUARY
+
+Free-flowing documentation content or metadata tags without vertical wall rails.
+Prose paragraphs and narrative lines may extend up to 1024 ASCII bytes cleanly.
+
+================================================================================  <-- Floor Beam (143 '=' chars, ZERO '||' side walls)
+////
+----
+
+== Code Framing vs. Documentation Framing
+
+[cols="2,2,2,3",options="header"]
+|===
+| Surface Category | Border Style | Width Envelope | Validator Enforcement
+
+| C / C++ / Rust / TOML / CMake
+| Closed Option A Hull (`||`)
+| 143-col frame (`<=80` Golden / `<=100` active code)
+| Strict side walls, pillar `@122`, and Tier 1..3 format repair
+
+| AsciiDoc Manuals (`.adoc`)
+| Open Border (`=` ceiling & floor only)
+| 143-col beams / `<=1024`-col prose & comments
+| Rejects `||` walls in open-border spans; validates fences & links
+
+| Legacy Closed `.adoc` Docs
+| Closed Transitional (compatibility)
+| Permitted when `adoc_allow_closed_legacy = true`
+| Preserved non-destructively until migrated to open borders
+|===
+
+////
+===============================================================================================================================================
+BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | OPEN-BORDER DOC QA | [Z:+1] AUDIT
+Level 2 Rooms: [A.0] QA Index | [A.1] Structural Verify | [A.2] Validator Run | [A.3] Signal Triad & T4 Gate | [Z:0] BLUEPRINT
+
++---[ A.0: QA INDEX & Open-Border Verification Plan | Z=0 BENCH ]-----------------------------------------+ [A.0] QA_INDEX
+- [A.1] [VERIFY]   Structural Beam Audit : Confirm 143-col `=` ceiling/floor beams and zero `||` side walls inside every `////` span.
+- [A.2] [VALIDATE] Live Validator Gate   : Run `omnicheck doc -v` & `omnicheck seal --verify` (`+1:PROCEED`, `errors=0`, `crypto=true`).
+- [A.3] [TRIAD]    Signal Triad & T4     : Enforce T4 Proceed / Await / Rollback / Halt thresholds without destructive edits.
++---------------------------------------------------------------------------------------------------------+
+
++---[ A.1: [VERIFY] Ceiling/Floor Beam & Zero-Side-Wall Invariants | Z=0 CALIBERS ]-----------------------+ [A.1] VERIFY
+Every hidden Block 1..5 `////` span starts and closes with exact 143-col `=` beams, omits `||` side walls, and keeps all lines <= 1024 cols.
++---------------------------------------------------------------------------------------------------------+
+
++---[ A.2: [VALIDATE] Live Toolchain Documentation & Seal Check | Z=0 RUNTIME PROBE ]---------------------+ [A.2] VALIDATE
+Validate with `omnicheck doc -v <file>` and `omnicheck seal --verify <file>`, expecting `5/5 +1:STANDARD` and `crypto=true`.
++---------------------------------------------------------------------------------------------------------+
+
++---[ A.3: [TRIAD] Catch / Throw / Tripwire T4 Interlock | AUDIT --> CLOSING ]----------------------------+ [A.3] TRIAD
+- Catch    (+1:PROCEED / 0:AWAIT) : Accept prose <= 1024 cols and note optional missing `asciidoctor` cleanly as `0:AWAIT`.
+- Throw    (-1:ROLLBACK)          : Reject `||` walls in open-border spans, unclosed fences, or broken local links cleanly.
+- Tripwire (NULL:HALT)            : Abort on non-ASCII bytes, scaffold headings, or broken Exodus 37:14 ALGO-02 cipher seal.
++---------------------------------------------------------------------------------------------------------+
+
+  + - [ Dual WHY, Triad & @audit_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + [Z:-1] WHY
+  : For Everyday Builders: Confirms every manual renders cleanly, links resolve, and prose never silently truncates at short margins.
+  : For Systems Programmers & Architects: Catch=1024-col limit | Throw=Rollback on `||` wall or broken fence | Tripwire=ALGO-02 ledger seal.
+  : @audit_contract archetype=adoc_qa|verify=omnicheck_doc|validate=open_border|t4_tripwires=true|non_destructive=true|no_leak=true
+  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
+===============================================================================================================================================
+////
+
+////
+===============================================================================================================================================
+BLOCK 5: CLOSING BLOCK | AUDIT --> CLOSING | T4 SWITCH & 3RD KEY | [Z:+1] CLOSING
+Level 2 Rooms: [C.0] Index | [C.1] Exec Summary | [C.2] T4 Switch | [C.3] Consumers | [C.4] WHY & 3rd Key | [Z:0] BLUEPRINT
+
++---[ C.0: CLOSING INDEX & Open-Border Sign-Off | Z=0 BENCH ]---------------------------------------------+ [C.0] INDEX
+- [C.1] [EXEC] Ready Wireframe     : Template manual provides drop-in open-border `.adoc` architecture for all Tracks.
+- [C.2] Quad-State T4 Switch       : +1:PROCEED / 0:AWAIT / -1:ROLLBACK / NULL:HALT outcomes mapped explicitly below.
+- [C.3] Consumers & Batons         : Used by `omnicheck doc`, Track documentation guides, and `.vscode/settings.json`.
+- [C.4] Dual WHY & 3rd Key         : Pairs readable manual sign-off with derived Block 5 `@scripture_third_key` witness.
++---------------------------------------------------------------------------------------------------------+
+
++---[ C.1: [EXEC] Template Readiness & Operational Handoff | Z=0 EXEC ]-----------------------------------+ [C.1] EXEC
+Ready open-border `.adoc` template wireframe; copy Block 1..5 hidden spans and author rendered AsciiDoc naturally between Block 3 and Block 4.
++---------------------------------------------------------------------------------------------------------+
+
++---[ C.2: Quad-State T4 Switch Positions | Z=0 T4 ]------------------------------------------------------+ [C.2] T4
+- +1:PROCEED  -> All 5 blocks use 143-col `=` beams, zero `||` walls, prose <= 1024 cols, and verified Exodus 37:14 ALGO-02 seal.
+-  0:AWAIT    -> Optional `asciidoctor` HTML compiler unavailable on host; structural and link checks still verified cleanly.
+- -1:ROLLBACK -> Illegal `||` side wall inside open-border span, unclosed `----`/`////` fence, broken link, or line > 1024 cols.
+- NULL:HALT   -> Corrupted UTF-8/non-ASCII byte, scaffold heading leak, or ALGO-02 ledger seal tamper halts validation.
++---------------------------------------------------------------------------------------------------------+
+
+  + - [ C.4: Dual-Audience Closing WHY & 3rd Key Witness | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + [C.4] WHY
+  : For Everyday Builders: Gives every documentation author an open, stress-free wireframe that keeps clean top and bottom landmarks.
+  : For Systems Programmers & Consumers: Validates 1:1 against `language_policies.toml` `[adoc_policy]` & `.vscode/settings.json`.
+  : @closing_contract archetype=adoc_closing|open_border=true|t4_positions=4|third_key=true|no_leak=true
+  : @scripture_third_key 1 Kings 15:9 (open:WEB) [C38.25[--++0]]
+  :   "In the twentieth year of Jeroboam king of Israel began Asa to reign over Judah."
+  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
+===============================================================================================================================================
+////

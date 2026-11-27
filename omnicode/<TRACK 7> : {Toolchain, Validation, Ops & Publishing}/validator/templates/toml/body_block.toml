@@ -1,0 +1,57 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Pure Data Tables Over Opening        | [Z:+1] BODY          || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Map | [B.1] Tiers | [B.2] Surfaces | [B.3] Dual WHY & Body Contract                          || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      ||                 ||
+# || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.3) | Z=0 NAVIGATION MAP ]---------------------------+ || [B.0] ORG CHART ||
+# || | - [B.1] [Square]   [[tiers]]       : 3 structural elasticity rungs (`min`, `ideal`, `max`) ordered bottom-up.    | || [B.0] ITEM_1    ||
+# || | - [B.2] <Triangle> [[surfaces]]    : 2 declarative surface contracts bound safely to the `min` fallback tier.    | || [B.0] ITEM_2    ||
+# || | - [B.3] {Circle}   Dual WHY & Contract: Y=Body data boundary + `@body_contract` yielding cleanly to Block 4.     | || [B.0] ITEM_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# || +---[ B.1: [Square] Vertical Elasticity Tiers ([[tiers]], Ranks 0..2) | Z=0 TIER TABLE ]---------------------------+ || [B.1] TIERS     ||
+# ||   + - [ DOC: Three-Rung Capacity Progression ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+# ||   : Everyday: Defines rescue minimum, standard everyday, and workstation maximum tiers in plain sorted order.      : ||                 ||
+# ||   : Systems : Declarative `[[tiers]]` array-of-tables (rank 0..2) consuming O.4 bounds with zero Block 4/5 leakage.: ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+[[tiers]]                                                                                                             # | || [B.1] TIER_0    ||
+name = "min"                                                                                                          # | || [B.1] T0_NAME   ||
+rank = 0                                                                                                              # | || [B.1] T0_RANK   ||
+floor_cap = 16                                                                                                        # | || [B.1] T0_CAP    ||
+                                                                                                                      # | || [B.1] GAP_01    ||
+[[tiers]]                                                                                                             # | || [B.1] TIER_1    ||
+name = "ideal"                                                                                                        # | || [B.1] T1_NAME   ||
+rank = 1                                                                                                              # | || [B.1] T1_RANK   ||
+floor_cap = 64                                                                                                        # | || [B.1] T1_CAP    ||
+                                                                                                                      # | || [B.1] GAP_12    ||
+[[tiers]]                                                                                                             # | || [B.1] TIER_2    ||
+name = "max"                                                                                                          # | || [B.1] T2_NAME   ||
+rank = 2                                                                                                              # | || [B.1] T2_RANK   ||
+floor_cap = 256                                                                                                       # | || [B.1] T2_CAP    ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# || +---[ B.2: <Triangle> Declarative Surface Contracts ([[surfaces]]) | Z=0 SURFACE TABLE ]---------------------------+ || [B.2] SURFACES  ||
+# ||   + - [ DOC: Safe-Degrade Surface Registry ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+# ||   : Everyday: Lists each capability slot and guarantees a safe `min` fallback when constrained.                    : ||                 ||
+# ||   : Systems : Pure TOML surface rows (`clock_entropy`, `storage`) with explicit read-only mode declarations.       : ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+[[surfaces]]                                                                                                          # | || [B.2] SURF_0    ||
+name = "clock_entropy"                                                                                                # | || [B.2] S0_NAME   ||
+fallback_tier = "min"                                                                                                 # | || [B.2] S0_FALL   ||
+mode = "read_only"                                                                                                    # | || [B.2] S0_MODE   ||
+                                                                                                                      # | || [B.2] GAP_S01   ||
+[[surfaces]]                                                                                                          # | || [B.2] SURF_1    ||
+name = "storage"                                                                                                      # | || [B.2] S1_NAME   ||
+fallback_tier = "min"                                                                                                 # | || [B.2] S1_FALL   ||
+mode = "read_only"                                                                                                    # | || [B.2] S1_MODE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
+# ||                                                                                                                      ||                 ||
+# ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.3] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Keeps core structured tables in Block 3 using Block 2 bounds, while keeping tests in    : || [B.3] HUMAN     ||
+# ||   :   Block 4 and readiness/handoff state cleanly separated in Block 5.                                            : ||                 ||
+# ||   : For Systems Programmers & Architects: Establishes `[PROTO] SYNTYNE` data tables inside Y-Space (`[[tiers]]`    : || [B.3] ENGINE    ||
+# ||   :   = 3, `[[surfaces]]` = 2); Track/Cargo manifests use `[[layers]]` or `[lib]`/`[[test]]`/`[[bin]]` here.       : ||                 ||
+# ||   : @body_contract archetype=data_contract | tiers=3 | surfaces=2 | no_leak=true                                   : || [B.3] CONTRACT  ||
+# ||   : Body data tables sealed inside 143+1 cols without upstream/downstream leakage; yielding to Block 4 QA bench.   : || [B.3] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+# +=======================================================================================================================+===================+

@@ -211,6 +211,17 @@ Desktop.ini
 !/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/
 !/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/
 
+# ------------------------------------------------------------------------------
+# 3.7 Private Non-Public-Domain Corpora & Incoming Staging Drops
+# ------------------------------------------------------------------------------
+# Keep local reference-only Bibles (NKJV, ESV, Ethiopian), incoming draft
+# manuscripts, and the live Track 7 ALGO-02 sealing engine (scripture.rs)
+# strictly untracked on disk so private corpora and live sealing mechanics
+# remain local outside public Git history.
+/_INCOMING/
+**/_INCOMING/
+omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/src/scripture.rs
+
 # ==============================================================================
 # BLOCK 4: AUDIT PROCEDURES BLOCK
 # ( Exclusion Verification & Secret Quarantine Tripwires )

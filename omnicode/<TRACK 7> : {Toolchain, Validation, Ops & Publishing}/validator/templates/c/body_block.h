@@ -16,9 +16,16 @@
 // ||   : Everyday: Confirms any data-driven config matches our header version before using it.                         : ||                 ||
 // ||   : Systems : Pure read-only predicate using OMNI_NULL and O.3 pins; zero magic numbers, zero heap, zero exec.    : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-/** @brief Validate caller configuration against Block 2 ABI revision and bounds. */                                 // | ||                 ||
+/// @brief Validate caller configuration against Block 2 ABI revision and bounds.                                    // | || [B.1] DOC_V1    ||
+/// @note Everyday: Rejects missing or outdated config pointers cleanly before any work proceeds.                    // | || [B.1] DOC_V2    ||
+/// @note Systems: Pure read-only predicate using OMNI_NULL and O.3 revision pin with zero I/O.                      // | || [B.1] DOC_V3    ||
+/// @param[in] cfg Caller-supplied configuration record pointer (must not be OMNI_NULL).                             // | || [B.1] DOC_V4    ||
+/// @return OMNI_TMPL_PROCEED (+1) on exact revision match, else OMNI_TMPL_ROLLBACK (-1).                            // | || [B.1] DOC_V5    ||
+/// @retval OMNI_TMPL_PROCEED (+1): Non-null record matches OMNI_TEMPLATE_INTERFACE_REV cleanly.                     // | || [B.1] DOC_V6    ||
+/// @retval OMNI_TMPL_ROLLBACK (-1): cfg is OMNI_NULL or carries an unsupported version_tag.                         // | || [B.1] DOC_V7    ||
 OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | ||                 ||
 omni_template_validate_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                       // | ||                 ||
+  /* Reject null or stale ABI tags upfront so uncalibrated overrides never propagate downstream. */                  // | || [B.1] WHY_NULL  ||
   if (cfg == OMNI_NULL) {                                                                                            // | || [B.1] NULL_CHK  ||
     return OMNI_TMPL_ROLLBACK;                                                                                       // | ||                 ||
   }                                                                                                                  // | ||                 ||
@@ -32,9 +39,14 @@ omni_template_validate_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {  
 // || +---[ B.2: <Triangle> Elastic Fallback Normalization Protocol | Z=0 FALLBACK FLOOR ]------------------------------+ || [B.2] NORMALIZE ||
 // ||   + - [ DOC: Data-Driven Override vs. Elastic MIN/IDEAL Rungs ] - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||   : Everyday: Fills missing settings using IDEAL capacity normally or degrades to safe MIN capacity on fallback.  : ||                 ||
-// ||   : Systems : Copies caller POD config or defaults to BUFFER_CAP (TIER>0) / FALLBACK_MIN_CAP (TIER<=0) safely.    : ||                 ||
+// ||   : Systems : Copies caller POD config or defaults to BUFFER_CAP (TIER>0) or FALLBACK_MIN_CAP (TIER<=0) safely.   : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-/** @brief Normalize data-driven template config using elastic MIN/IDEAL rungs cleanly. */                           // | ||                 ||
+/// @brief Normalize data-driven template config using elastic MIN/IDEAL rungs cleanly.                              // | || [B.2] DOC_N1    ||
+/// @note Everyday: Supplies safe capacity defaults automatically when config fields are empty (0).                  // | || [B.2] DOC_N2    ||
+/// @note Systems: Preserves caller non-zero tags/flags while degrading cleanly via ELASTIC_TIER.                    // | || [B.2] DOC_N3    ||
+/// @param[in] cfg Optional borrowed configuration pointer (may be OMNI_NULL for full default).                      // | || [B.2] DOC_N4    ||
+/// @return Stack-owned omnicode_template_cfg_t holding caller overrides or safe defaults.                           // | || [B.2] DOC_N5    ||
+/// @retval omnicode_template_cfg_t Populated POD carrying active revision and target cap.                           // | || [B.2] DOC_N6    ||
 OMNI_NODISCARD static inline omnicode_template_cfg_t                                                                 // | ||                 ||
 omni_template_normalize_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                      // | ||                 ||
   omnicode_template_cfg_t out;                                                                                       // | ||                 ||
@@ -43,6 +55,7 @@ omni_template_normalize_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT { 
 #else                                                                                                                // | || [B.2] TIER_LO   ||
   const uint32_t target_cap = (uint32_t)OMNI_TEMPLATE_FALLBACK_MIN_CAP;                                              // | || [B.2] MIN_FLOOR ||
 #endif                                                                                                               // | ||                 ||
+  /* Zero version_tag or flags selects Block 2 O.3/O.4 defaults instead of guessing. */                              // | || [B.2] WHY_FALL  ||
   out.version_tag = (cfg != OMNI_NULL && cfg->version_tag != OMNI_U_CONST(0))                                        // | ||                 ||
       ? cfg->version_tag : (uint32_t)OMNI_TEMPLATE_INTERFACE_REV;                                                  // ==| || [B.2] REV_DFLT  ||
   out.flags = (cfg != OMNI_NULL && cfg->flags != OMNI_U_CONST(0)) ? cfg->flags : target_cap;                         // | || [B.2] CAP_DFLT  ||
@@ -55,7 +68,14 @@ omni_template_normalize_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT { 
 // ||   : Everyday: Returns PROCEED (+1), AWAIT (0 fallback/degrade), or ROLLBACK (-1) without platform syscalls.       : ||                 ||
 // ||   : Systems : Pure Y-Space protocol composition over O.4 MIN..MAX envelope; runtime defers to Z=(4+5).            : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-/** @brief Compute pure T4 validation verdict from caller config and O.4 capacity corridor. */                       // | ||                 ||
+/// @brief Compute pure T4 validation verdict from caller config and O.4 capacity corridor.                          // | || [B.3] DOC_P1    ||
+/// @note Everyday: Reports PROCEED for explicit valid config, AWAIT on fallback, ROLLBACK on bad.                   // | || [B.3] DOC_P2    ||
+/// @note Systems: Composes validate_cfg + normalize_cfg over [FALLBACK_MIN_CAP .. MAX_CAP].                         // | || [B.3] DOC_P3    ||
+/// @param[in] cfg Optional borrowed configuration pointer to evaluate against O.3/O.4 bounds.                       // | || [B.3] DOC_P4    ||
+/// @return Enumerated quad-state omnicode_template_status verdict (+1, 0, or -1).                                   // | || [B.3] DOC_P5    ||
+/// @retval OMNI_TMPL_PROCEED (+1): Explicit revision/flags passed with ELASTIC_TIER > 0.                            // | || [B.3] DOC_P6    ||
+/// @retval OMNI_TMPL_AWAIT (0): Fallback defaults supplied or host running in degraded MIN tier.                    // | || [B.3] DOC_P7    ||
+/// @retval OMNI_TMPL_ROLLBACK (-1): Caller config violated O.3 revision or O.4 MIN..MAX bounds.                     // | || [B.3] DOC_P8    ||
 OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | ||                 ||
 omni_template_protocol_status(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                    // | ||                 ||
   const bool explicit_cfg = (cfg != OMNI_NULL) && (cfg->version_tag != OMNI_U_CONST(0))                              // | || [B.3] EXPLICIT  ||
@@ -64,6 +84,7 @@ omni_template_protocol_status(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT 
   if (omni_template_validate_cfg(&norm) != OMNI_TMPL_PROCEED) {                                                      // | ||                 ||
     return OMNI_TMPL_ROLLBACK;                                                                                       // | ||                 ||
   }                                                                                                                  // | ||                 ||
+  /* Reject out-of-corridor sizes cleanly before honoring explicit non-zero intent. */                               // | || [B.3] WHY_CORR  ||
   if ((norm.flags < (uint32_t)OMNI_TEMPLATE_FALLBACK_MIN_CAP)                                                        // | || [B.3] MIN_CHK   ||
       || (norm.flags > (uint32_t)OMNI_TEMPLATE_MAX_CAP)) {                                                           // | || [B.3] MAX_CHK   ||
     return OMNI_TMPL_ROLLBACK;                                                                                       // | ||                 ||

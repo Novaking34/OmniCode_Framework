@@ -58,15 +58,17 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use crate::auditors::metadata::{
-    MetadataFileKind, contains_z_compact, inspect_framed_image_span, strip_metadata_line_decor,
+    MetadataFileKind, contains_z_compact, inspect_framed_image_span,
+    inspect_open_border_adoc_span, strip_metadata_line_decor,
 };
 use crate::auditors::opening::{
     has_c_call_token, has_rust_heap_alloc, has_standalone_c_ident, strip_c_comments_on_line,
     strip_rust_comments_on_line,
 };
 use crate::core::{
-    AuditTier, CheckReport, find_audit_frame_span, is_block_banner_line, is_supported_vault_width,
-    strip_unquoted_hash, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
+    AuditTier, CheckReport, find_audit_frame_span, find_open_border_adoc_span,
+    is_block_banner_line, is_open_border_beam, is_supported_vault_width, strip_unquoted_hash,
+    vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
 use crate::rules::RuleSet;
 
@@ -210,25 +212,60 @@ pub fn extract_audit_profile_with_rules(
     let b4_line = b4_idx + 1;
     let b5_line = block5_idx + 1;
 
-    if kind.supports_vault_140()
-        && let Some((start_ln, end_ln)) = find_audit_frame_span(
+    if kind.supports_vault_140() {
+        if let Some((start_ln, end_ln)) = find_audit_frame_span(
             text,
             b4_line,
             b5_line,
             rules.max_line_cols,
             rules.vault_cols,
-        )
-    {
-        prof.has_140_frame = true;
-        let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
-        prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
-        prof.frame_geometry_errors = inspect_framed_image_span(
-            span,
-            start_ln,
-            "BLOCK 4 (Audit Frame)",
-            matches!(kind, MetadataFileKind::Frame | MetadataFileKind::Tablet),
-            rules,
-        );
+        ) {
+            prof.has_140_frame = true;
+            let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
+            prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
+            prof.frame_geometry_errors = inspect_framed_image_span(
+                span,
+                start_ln,
+                "BLOCK 4 (Audit Frame)",
+                matches!(kind, MetadataFileKind::Frame | MetadataFileKind::Tablet),
+                rules,
+            );
+        } else if kind == MetadataFileKind::Adoc {
+            if let Some((start_ln, end_ln)) = find_open_border_adoc_span(
+                &lines,
+                b4_line,
+                b5_line,
+                rules.adoc_ceiling_cols,
+            ) {
+                prof.has_140_frame = true;
+                let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
+                prof.detected_vault_cols =
+                    span.first().copied().map_or(rules.adoc_ceiling_cols, str::len);
+                prof.frame_geometry_errors = inspect_open_border_adoc_span(
+                    span,
+                    start_ln,
+                    "BLOCK 4 (Audit Frame)",
+                    rules.adoc_ceiling_cols,
+                    rules.adoc_max_line_cols,
+                );
+            } else {
+                let lo = b4_line.saturating_sub(2);
+                let hi = (b4_line + 1).min(lines.len()).min(b5_line.saturating_sub(1));
+                if let Some((idx, _)) = lines
+                    .iter()
+                    .enumerate()
+                    .take(hi)
+                    .skip(lo)
+                    .find(|(_, l)| is_open_border_beam(l, rules.adoc_ceiling_cols))
+                {
+                    prof.has_140_frame = true;
+                    prof.frame_geometry_errors.push((
+                        idx + 1,
+                        "Block 4 Open-Border Audit opens without closing `===...===` floor".into(),
+                    ));
+                }
+            }
+        }
     }
 
     if lines[..b4_idx].iter().any(|l| {
@@ -489,7 +526,7 @@ fn inspect_c_block4_line(
     c_triad: &mut CTriadFlags,
     prof: &mut AuditContractProfile,
 ) {
-    if raw_line.contains("@scripture_web_echo") {
+    if raw_line.contains("@scripture_web_echo") || raw_line.contains("@scripture_third_key") {
         prof.has_block_leakage = true;
     }
     let code = strip_c_comments_on_line(raw_line, in_c_block_comment);
@@ -566,7 +603,10 @@ fn inspect_rust_block4_line(
     let is_comment_line = trimmed_raw.starts_with("//")
         || trimmed_raw.starts_with("/*")
         || st.block_depth > 0;
-    if !in_test_scope && is_comment_line && raw_line.contains("@scripture_web_echo") {
+    if !in_test_scope
+        && is_comment_line
+        && (raw_line.contains("@scripture_web_echo") || raw_line.contains("@scripture_third_key"))
+    {
         prof.has_block_leakage = true;
     }
     let code = strip_rust_comments_on_line(raw_line, &mut st.block_depth);

@@ -32,7 +32,7 @@
 # ||   : @scripture_web Ephesians 2:20                                                                                  : || [Z:-1] WEB (+1) ||
 # ||   :   "...built on the foundation of the apostles and prophets, Christ Jesus himself being the chief cornerstone":   || [Z:-1] LIGHT    ||
 # ||   : @principle     Tried cornerstones anchor Track 7 toolchains with zero dependency drift                         : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V1:58a75f580e92d837:dd4675f8f34fbb5c67f984a416a7ad682ffa0cf7a41850cb                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:68df5cbf7f6241973fb661f0:19f93c5cc2b02b03ce9bb56041710ab3ddaa73302ba24f70       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -201,7 +201,7 @@ halt_null = "Operational Python introduced or W^X rule violated"                
 # || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 # +=======================================================================================================================+===================+
 # || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]--------------------------------------------------------------------+ || [C.0] INDEX     ||
-# || | C.1 Lifecycle, Handoff & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_web_echo    | || [C.0] MAP       ||
+# || | C.1 Lifecycle, Handoff & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key   | || [C.0] MAP       ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: Lifecycle, Handoff & Quad-State T4 Switch | Z=0 PORT ]--------------------------------------------------+ || [C.1] PORT_BOX  ||
 [closing.lifecycle]                                                                                                   # | || [C.1] LIFE_SEC  ||
@@ -227,11 +227,12 @@ reconciliation = "+1:PROCEED"                                                   
 # ||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.     : || [C.2] ENGINE    ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 # ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-# ||   : @closing_contract archetype=operational | t4_positions=4 | t4_state=+1:PROCEED | web_echo=true                 : || [C.3] VERDICT   ||
+# ||   : @closing_contract archetype=operational | t4_positions=4 | t4_state=+1:PROCEED | third_key=true                : || [C.3] VERDICT   ||
 # ||   : status=TRACK_7_CONTRACT_TOML_SEALED                                                                            : || [C.3] SEAL_ST   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Ephesians 2:20 [C120.89]                                                                   : || [C.4] ECHO_REF  ||
-# ||   :   "...built on the foundation of the apostles and prophets, Christ Jesus himself being the chief cornerstone":   || [C.4] ECHO_TXT  ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Zechariah 10:4 (open:WEB) [C94.186[+-++-]]                                                : || [C.4] 3RD_KEY   ||
+# ||   :   "From him will come forth the cornerstone, from him the nail, from him the battle bow, from him every ruler  : || [C.4] 3RD_TXT   ||
+# ||   :    together."                                                                                                  : || [C.4] 3RD_TXT+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # +=======================================================================================================================+===================+

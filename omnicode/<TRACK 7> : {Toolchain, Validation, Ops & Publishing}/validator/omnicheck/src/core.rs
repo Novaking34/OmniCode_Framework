@@ -97,6 +97,36 @@ pub const SOVEREIGN_PILLAR_COL: usize = 123;
 /// One-based right rail column of Inner Room inside Option A `143`-col frames (`Lucas L(10)=121`).
 pub const SOVEREIGN_ROOM_RIGHT_COL: usize = 121;
 
+/// Golden code column ceiling (`1..=80` cols) carrying `+1` zone weight.
+pub const CODE_GOLDEN_COLS: usize = 80;
+
+/// Risky-but-valid code column ceiling (`81..=100` cols) carrying neutral `0` weight.
+pub const CODE_RISKY_MAX_COLS: usize = 100;
+
+/// Zero-based gap start column (`121`, 1-based col `122`) before central `||` gutter.
+pub const GUTTER_START_COL: usize = 122;
+
+/// Extended line ceiling for unwrapped AsciiDoc (`.adoc`) prose and tables (`1024`).
+pub const ADOC_MAX_LINE_COLS: usize = 1024;
+
+/// Canonical open-border ceiling/floor width (`143` `=` beams) for `.adoc` files.
+pub const ADOC_CEILING_COLS: usize = 143;
+
+/// Asymmetric zone score weight for Golden (`1..=80`) active code lines (`+1`).
+pub const ZONE_WEIGHT_GOLDEN: i64 = 1;
+
+/// Asymmetric zone score weight for RiskyValid (`81..=100`) active code lines (`0`).
+pub const ZONE_WEIGHT_RISKY: i64 = 0;
+
+/// Asymmetric zone score weight for RefactorOptimize (`101..=max`) lines (`-4`).
+pub const ZONE_WEIGHT_REFACTOR: i64 = -4;
+
+/// Asymmetric zone score weight for GutterCut code-into-gutter lines (`-15`).
+pub const ZONE_WEIGHT_GUTTER_CUT: i64 = -15;
+
+/// Asymmetric zone score weight for framed lines overflowing `vault_cols` (`-25`).
+pub const ZONE_WEIGHT_OVERFLOW: i64 = -25;
+
 /// Sequential 5-Block envelope markers required across clean-room artifacts.
 pub const REQUIRED_BLOCKS: [&str; 5] = ["BLOCK 1:", "BLOCK 2:", "BLOCK 3:", "BLOCK 4:", "BLOCK 5:"];
 
@@ -500,6 +530,135 @@ pub struct DataPairIdentity {
     pub t4_state: String,
 }
 
+/// Option A active-code rail separator tokens pairing source with right-gutter hotlinks.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CodeRailMarker {
+    /// Rust/C double-pinned ABI rail (`"// ==| ||"`, len 9; max 114 code cols at 143).
+    SlashPin2,
+    /// Rust/C single-pinned rail (`"// =| ||"`, len 8; max 115 code cols at 143).
+    SlashPin1,
+    /// Rust/C standard framed rail (`"// | ||"`, len 7; max 116 code cols at 143).
+    SlashStd,
+    /// TOML/CMake/Slate double-pinned rail (`"# ==| ||"`, len 8; max 115 code cols at 143).
+    HashPin2,
+    /// TOML/CMake/Slate single-pinned rail (`"# =| ||"`, len 7; max 116 code cols at 143).
+    HashPin1,
+    /// TOML/CMake/Slate standard rail (`"# | ||"`, len 6; max 117 code cols at 143).
+    HashStd,
+    /// Raw `.frame` pipe rail (`"| ||"`, len 4; max 119 code cols at 143).
+    FramePipe,
+}
+
+impl CodeRailMarker {
+    /// Returns the literal framed rail marker token.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Self::SlashPin2 => "// ==| ||",
+            Self::SlashPin1 => "// =| ||",
+            Self::SlashStd => "// | ||",
+            Self::HashPin2 => "# ==| ||",
+            Self::HashPin1 => "# =| ||",
+            Self::HashStd => "# | ||",
+            Self::FramePipe => "| ||",
+        }
+    }
+
+    /// Maximum active-code columns permitted before colliding into `pillar_idx` hotlinks.
+    pub const fn max_code_cols_for_pillar(self, pillar_idx: usize) -> usize {
+        ((pillar_idx + 2).saturating_sub(self.as_str().len())).saturating_sub(1)
+    }
+}
+
+/// Column zone classification along an Option A `143`-column code card.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ColumnZone {
+    /// Zone 1 (`1..=80`): golden narrow code lane (`+1` weight).
+    Golden,
+    /// Zone 2 (`81..=100`): risky-but-valid code lane (`0` weight).
+    RiskyValid,
+    /// Zone 3 (`101..=max_code`): refactor/optimize advisory zone (`-4` weight).
+    RefactorOptimize,
+    /// Zone 4 (`> max_code`): cuts into OmniCode hotlink gutter (`-15` weight).
+    GutterCut,
+    /// Zone 5 (`> vault_cols`): overflows framed Option A width (`-25` weight).
+    HullOverflow,
+}
+
+/// Aggregated column-zone telemetry and asymmetric `[-100, +100]` hygiene score.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct ColumnZoneMetrics {
+    /// Active code lines resting inside `1..=80` golden zone.
+    pub golden: usize,
+    /// Active code lines resting inside `81..=100` risky-but-valid zone.
+    pub risky_valid: usize,
+    /// Active code lines inside `101..=max_code` needing refactor review.
+    pub refactor_optimize: usize,
+    /// Active code lines cutting into the OmniCode hotlink gutter.
+    pub gutter_cut: usize,
+    /// Framed lines overflowing canonical Option A width.
+    pub hull_overflow: usize,
+}
+
+impl ColumnZoneMetrics {
+    /// Total classified code lines contributing to the asymmetric score.
+    pub const fn total(&self) -> usize {
+        self.golden
+            + self.risky_valid
+            + self.refactor_optimize
+            + self.gutter_cut
+            + self.hull_overflow
+    }
+
+    /// Records one [`ColumnZone`] observation.
+    pub fn record(&mut self, zone: ColumnZone) {
+        match zone {
+            ColumnZone::Golden => self.golden += 1,
+            ColumnZone::RiskyValid => self.risky_valid += 1,
+            ColumnZone::RefactorOptimize => self.refactor_optimize += 1,
+            ColumnZone::GutterCut => self.gutter_cut += 1,
+            ColumnZone::HullOverflow => self.hull_overflow += 1,
+        }
+    }
+
+    /// Computes asymmetric integer gauge in `[-100, +100]` (`-1.00 .. +1.00` scaled x100).
+    pub const fn asymmetric_score_100(&self) -> i8 {
+        let total = self.total();
+        if total == 0 {
+            return 0;
+        }
+        let raw = (self.golden as i64) * ZONE_WEIGHT_GOLDEN
+            + (self.risky_valid as i64) * ZONE_WEIGHT_RISKY
+            + (self.refactor_optimize as i64) * ZONE_WEIGHT_REFACTOR
+            + (self.gutter_cut as i64) * ZONE_WEIGHT_GUTTER_CUT
+            + (self.hull_overflow as i64) * ZONE_WEIGHT_OVERFLOW;
+        let scaled = (raw * 100) / (total as i64);
+        if scaled > 100 {
+            100
+        } else if scaled < -100 {
+            -100
+        } else {
+            scaled as i8
+        }
+    }
+
+    /// Formats deterministic fixed-point asymmetric gauge without floating point.
+    pub fn format_gauge(&self) -> String {
+        let s = self.asymmetric_score_100();
+        let sign = if s < 0 { '-' } else { '+' };
+        let abs = i16::from(s).unsigned_abs();
+        let whole = abs / 100;
+        let frac = abs % 100;
+        format!(
+            "{s:+}({sign}{whole}.{frac:02}) [G:{} R:{} F:{} C:{} O:{}]",
+            self.golden,
+            self.risky_valid,
+            self.refactor_optimize,
+            self.gutter_cut,
+            self.hull_overflow,
+        )
+    }
+}
+
 // -----------------------------------------------------------------------------
 // Sub-Assembly 2.3: Pure Stateless Helper Predicates
 // -----------------------------------------------------------------------------
@@ -684,36 +843,96 @@ pub fn is_sovereign_vault_line(line: &str, vault_cols: usize) -> bool {
         || (body.starts_with('|') && body.ends_with('|'))
 }
 
+/// Splits framed line into active code payload, [`CodeRailMarker`], and right-gutter label.
+pub fn detect_framed_code_rail(line: &str) -> Option<(&str, CodeRailMarker, &str)> {
+    const MARKERS: [CodeRailMarker; 6] = [
+        CodeRailMarker::SlashPin2,
+        CodeRailMarker::SlashPin1,
+        CodeRailMarker::SlashStd,
+        CodeRailMarker::HashPin2,
+        CodeRailMarker::HashPin1,
+        CodeRailMarker::HashStd,
+    ];
+    for marker in MARKERS {
+        let tok = marker.as_str();
+        if let Some(pos) = line.rfind(tok) {
+            let tail = &line[pos + tok.len()..];
+            if let Some(gutter) = tail.strip_suffix("||")
+                && !gutter.contains("||")
+            {
+                return Some((&line[..pos], marker, gutter));
+            }
+        }
+    }
+    if line.starts_with('|') && !line.starts_with("||") {
+        let tok = CodeRailMarker::FramePipe.as_str();
+        if let Some(pos) = line.rfind(tok) {
+            let tail = &line[pos + tok.len()..];
+            if let Some(gutter) = tail.strip_suffix("||")
+                && !gutter.contains("||")
+            {
+                return Some((&line[..pos], CodeRailMarker::FramePipe, gutter));
+            }
+        }
+    }
+    None
+}
+
+/// Classifies an active code line length into one of the five Option A column zones.
+pub fn classify_framed_code_zone(
+    active_code_len: usize,
+    total_line_len: usize,
+    marker: CodeRailMarker,
+    vault_cols: usize,
+) -> ColumnZone {
+    if total_line_len > vault_cols {
+        return ColumnZone::HullOverflow;
+    }
+    let width = if is_supported_vault_width(total_line_len, vault_cols) {
+        total_line_len
+    } else {
+        vault_cols
+    };
+    let max_code = marker.max_code_cols_for_pillar(vault_pillar_idx_for_width(width));
+    if active_code_len > max_code {
+        ColumnZone::GutterCut
+    } else if active_code_len > CODE_RISKY_MAX_COLS {
+        ColumnZone::RefactorOptimize
+    } else if active_code_len > CODE_GOLDEN_COLS {
+        ColumnZone::RiskyValid
+    } else {
+        ColumnZone::Golden
+    }
+}
+
+/// Inspects an Option A framed active code line returning zone, marker, active length & max.
+pub fn inspect_framed_code_line(
+    line: &str,
+    vault_cols: usize,
+) -> Option<(ColumnZone, CodeRailMarker, usize, usize)> {
+    if !is_supported_vault_width(line.len(), vault_cols) || line.len() < 121 {
+        return None;
+    }
+    let p = vault_pillar_idx_for_width(line.len());
+    if line.as_bytes().get(p..p + 2) != Some(b"||") || !line.ends_with("||") {
+        return None;
+    }
+    let (left, marker, _) = detect_framed_code_rail(line)?;
+    let active_len = left.trim_end().len();
+    let max_code = marker.max_code_cols_for_pillar(p);
+    let zone = classify_framed_code_zone(active_len, line.len(), marker, vault_cols);
+    Some((zone, marker, active_len, max_code))
+}
+
 /// Returns `true` when `line` is an active Block 2..5 code/config line enclosed
 /// inside a full Option A (`143`-col) or transitional (`140`-col) Sovereign
 /// Terminal-Image Card (`<= max_cols` payload closed on the right by `# | ||`,
 /// `# ==| ||`, `// | ||`, `// ==| ||`, or `.frame` `| ||` plus Control Gutter).
 pub fn is_sovereign_framed_code_line(line: &str, max_cols: usize, vault_cols: usize) -> bool {
-    if !is_supported_vault_width(line.len(), vault_cols) || line.len() < 121 {
+    let Some((_, _, active_len, max_code)) = inspect_framed_code_line(line, vault_cols) else {
         return false;
-    }
-    let p = vault_pillar_idx_for_width(line.len());
-    if line.as_bytes().get(p..p + 2) != Some(b"||") || !line.ends_with("||") {
-        return false;
-    }
-    let inner = line[..p].trim_end();
-    if let Some(code) = inner
-        .strip_suffix("# ==|")
-        .or_else(|| inner.strip_suffix("# =|"))
-        .or_else(|| inner.strip_suffix("# |"))
-        .or_else(|| inner.strip_suffix("// ==|"))
-        .or_else(|| inner.strip_suffix("// =|"))
-        .or_else(|| inner.strip_suffix("// |"))
-    {
-        return code.trim_end().len() <= max_cols;
-    }
-    if line.starts_with('|')
-        && !line.starts_with("||")
-        && let Some(code) = inner.strip_suffix('|')
-    {
-        return code.trim_end().len() <= max_cols;
-    }
-    false
+    };
+    active_len <= max_cols.min(max_code)
 }
 
 /// Returns `true` if `text` opens or closes a wide (`> max_cols`) Sovereign Vault hull.
@@ -845,6 +1064,52 @@ pub fn find_audit_frame_span(
     find_sovereign_block_span(text, block4_line, block5_line, max_cols, vault_cols)
 }
 
+/// Returns `true` when `line` is a pure `=` open-border `.adoc` ceiling/floor beam.
+pub fn is_open_border_beam(line: &str, ceiling_cols: usize) -> bool {
+    !line.is_empty()
+        && line.bytes().all(|b| b == b'=')
+        && (line.len() == ceiling_cols || line.len() == LEGACY_VAULT_COLS)
+}
+
+/// Locates `[start, end]` 1-based line span of an open-border `.adoc` block framed by
+/// top ceiling and bottom floor `=` beams without vertical side walls.
+pub fn find_open_border_adoc_span(
+    lines: &[&str],
+    block_line: usize,
+    next_block_line: usize,
+    ceiling_cols: usize,
+) -> Option<(usize, usize)> {
+    if block_line == usize::MAX || block_line >= next_block_line {
+        return None;
+    }
+    let search_lo = block_line.saturating_sub(2);
+    let search_hi = (block_line + 1)
+        .min(lines.len())
+        .min(next_block_line.saturating_sub(1));
+    let mut open_idx = None;
+    for (idx, line) in lines.iter().enumerate().take(search_hi).skip(search_lo) {
+        if is_open_border_beam(line, ceiling_cols) {
+            let prev_is_beam = idx > 0 && is_open_border_beam(lines[idx - 1], ceiling_cols);
+            if !prev_is_beam {
+                open_idx = Some(idx);
+                break;
+            }
+        }
+    }
+    let open_idx = open_idx?;
+    let max_scan = lines.len().min(next_block_line.saturating_sub(1));
+    let mut close_idx = open_idx;
+    for (idx, line) in lines.iter().enumerate().take(max_scan).skip(open_idx + 1) {
+        if line.trim() == "////" {
+            break;
+        }
+        if is_open_border_beam(line, ceiling_cols) {
+            close_idx = idx;
+        }
+    }
+    (close_idx > open_idx).then_some((open_idx + 1, close_idx + 1))
+}
+
 /// Locates optional `1..`-based `[start, end]` span of a wide Closing Output Frame
 /// framing `BLOCK 5:` through its final closing hull at EOF.
 pub fn find_closing_frame_span(
@@ -972,6 +1237,11 @@ pub fn audit_common_hygiene_with_rules(
         rules.vault_cols,
     );
 
+    let is_adoc = path
+        .extension()
+        .and_then(|s| s.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case("adoc"));
+
     for (idx, line) in text.lines().enumerate() {
         let line_no = idx + 1;
         let in_opening = opening_vestibule_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
@@ -980,6 +1250,9 @@ pub fn audit_common_hygiene_with_rules(
         let in_closing = closing_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
         let in_framed_block = in_opening || in_body || in_audit || in_closing;
         let in_vault_zone = line_no < block2_line || in_framed_block || line_no >= block5_line;
+        if is_adoc && is_open_border_beam(line, rules.adoc_ceiling_cols) {
+            continue;
+        }
         if let Some(len) = banner_line_over_limit_with(line, rules.banner_cols) {
             report.push_error(
                 path,
@@ -989,18 +1262,41 @@ pub fn audit_common_hygiene_with_rules(
                     rules.banner_cols
                 ),
             );
-        } else if enforce_line_limit
-            && line.len() > rules.max_line_cols
-            && !(has_vault_hull
+        } else if enforce_line_limit && line.len() > rules.max_line_cols {
+            let vault_ok =
+                has_vault_hull && in_vault_zone && is_sovereign_vault_line(line, rules.vault_cols);
+            if vault_ok {
+                continue;
+            }
+            if has_vault_hull
                 && in_vault_zone
-                && (is_sovereign_vault_line(line, rules.vault_cols)
-                    || (in_framed_block
-                        && is_sovereign_framed_code_line(
-                            line,
-                            rules.max_line_cols,
-                            rules.vault_cols,
-                        ))))
-        {
+                && in_framed_block
+                && let Some((zone, marker, active_len, max_code)) =
+                    inspect_framed_code_line(line, rules.vault_cols)
+            {
+                match zone {
+                    ColumnZone::Golden | ColumnZone::RiskyValid => {}
+                    ColumnZone::RefactorOptimize => report.push_warn(
+                        path,
+                        Some(line_no),
+                        format!(
+                            "Zone3:Refactor: active code ({active_len} cols) in 101..={max_code} \
+                             before '{}' -- review/simplify",
+                            marker.as_str()
+                        ),
+                    ),
+                    ColumnZone::GutterCut | ColumnZone::HullOverflow => report.push_error(
+                        path,
+                        Some(line_no),
+                        format!(
+                            "Zone4:GutterCut: active code ({active_len} cols) cuts into \
+                             OmniCode hotlink gutter (max {max_code} before '{}')",
+                            marker.as_str()
+                        ),
+                    ),
+                }
+                continue;
+            }
             report.push_error(
                 path,
                 Some(line_no),
@@ -1075,6 +1371,21 @@ pub fn core_self_audit() -> Result<(), &'static str> {
 
     if url_decode_ascii("%3CT0%3E") != "<T0>" || url_decode_ascii("guard_%80") != "guard_%80" {
         return Err("core self-audit failed: ASCII URL decoder clamp drifted");
+    }
+
+    if CodeRailMarker::SlashPin2.max_code_cols_for_pillar(122) != 114
+        || CodeRailMarker::SlashStd.max_code_cols_for_pillar(122) != 116
+        || CodeRailMarker::HashStd.max_code_cols_for_pillar(122) != 117
+        || CodeRailMarker::FramePipe.max_code_cols_for_pillar(122) != 119
+    {
+        return Err("core self-audit failed: marker zone max_code calculation drifted");
+    }
+    let mut zm = ColumnZoneMetrics::default();
+    zm.record(ColumnZone::Golden);
+    zm.record(ColumnZone::Golden);
+    zm.record(ColumnZone::RefactorOptimize);
+    if zm.asymmetric_score_100() != -66 {
+        return Err("core self-audit failed: asymmetric zone score formula drifted");
     }
 
     let mut clean_report = CheckReport::default();
@@ -1232,6 +1543,62 @@ mod tests {
 
         let banner80 = format!("// {}", "=".repeat(77));
         assert_eq!(banner_line_over_limit(&banner80), None);
+    }
+
+    #[test]
+    fn test_core_sec3_invariants_column_zones_and_asymmetric_gauge() {
+        assert_eq!(CodeRailMarker::SlashPin2.max_code_cols_for_pillar(122), 114);
+        assert_eq!(CodeRailMarker::SlashPin1.max_code_cols_for_pillar(122), 115);
+        assert_eq!(CodeRailMarker::SlashStd.max_code_cols_for_pillar(122), 116);
+        assert_eq!(CodeRailMarker::HashPin2.max_code_cols_for_pillar(122), 115);
+        assert_eq!(CodeRailMarker::HashPin1.max_code_cols_for_pillar(122), 116);
+        assert_eq!(CodeRailMarker::HashStd.max_code_cols_for_pillar(122), 117);
+        assert_eq!(CodeRailMarker::FramePipe.max_code_cols_for_pillar(122), 119);
+
+        assert_eq!(
+            classify_framed_code_zone(80, 143, CodeRailMarker::SlashStd, 143),
+            ColumnZone::Golden
+        );
+        assert_eq!(
+            classify_framed_code_zone(100, 143, CodeRailMarker::SlashStd, 143),
+            ColumnZone::RiskyValid
+        );
+        assert_eq!(
+            classify_framed_code_zone(110, 143, CodeRailMarker::SlashStd, 143),
+            ColumnZone::RefactorOptimize
+        );
+        assert_eq!(
+            classify_framed_code_zone(117, 143, CodeRailMarker::SlashStd, 143),
+            ColumnZone::GutterCut
+        );
+        assert_eq!(
+            classify_framed_code_zone(80, 144, CodeRailMarker::SlashStd, 143),
+            ColumnZone::HullOverflow
+        );
+
+        let mut all_gold = ColumnZoneMetrics::default();
+        all_gold.record(ColumnZone::Golden);
+        assert_eq!(all_gold.asymmetric_score_100(), 100);
+        let mut all_risky = ColumnZoneMetrics::default();
+        all_risky.record(ColumnZone::RiskyValid);
+        assert_eq!(all_risky.asymmetric_score_100(), 0);
+
+        let mut mixed_ref = ColumnZoneMetrics::default();
+        for _ in 0..3 {
+            mixed_ref.record(ColumnZone::Golden);
+        }
+        mixed_ref.record(ColumnZone::RefactorOptimize);
+        assert_eq!(mixed_ref.asymmetric_score_100(), -25);
+
+        let mut cut = ColumnZoneMetrics::default();
+        for _ in 0..15 {
+            cut.record(ColumnZone::Golden);
+        }
+        cut.record(ColumnZone::GutterCut);
+        assert_eq!(cut.asymmetric_score_100(), 0);
+        cut.record(ColumnZone::RefactorOptimize);
+        assert_eq!(cut.asymmetric_score_100(), -23);
+        assert!(cut.format_gauge().starts_with("-23(-0.23)"));
     }
 
     // -------------------------------------------------------------------------
