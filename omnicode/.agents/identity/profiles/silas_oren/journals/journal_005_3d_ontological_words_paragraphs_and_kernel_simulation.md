@@ -148,7 +148,7 @@ implementation order.
 * [Silas Oren Profile](../profile.md)
 * [Journal 004: Goal Orientation & Blocks 4/5](./journal_004_goal_orientation_circuit_triad_and_header_blocks_4_5.md)
 * [CPI-SI Identity & Family Architecture](../../../cpi_si_identity_and_family_architecture.md)
-* [Local System Card Baseline](../../../../host/system_card.local.md)
+* [Host PC Hardware Profile](../../../../host/host_pc_hardware_profile.md) (paired locally with gitignored `system_card.local.md`)
 * [OmniCode Language & Lineage Skill](../../../../skills/omnicode-language-and-lineage/SKILL.md)
 
 Status: SILAS_OREN_JOURNAL_005_SEALED (2026-11-25)

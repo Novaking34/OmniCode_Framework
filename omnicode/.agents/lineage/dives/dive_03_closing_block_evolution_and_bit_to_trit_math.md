@@ -4,7 +4,8 @@ BLOCK 1: METADATA BLOCK
 ( Project Dive Note 03: Four-Era Closing Evolution & Bit-to-Trit Mathematics )
 ================================================================================
 @project       OmniCode Framework / Big House Ecosystem
-@file          .agents/lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md
+@file          .agents/lineage/dives/
+                 dive_03_closing_block_evolution_and_bit_to_trit_math.md
 @id            cog.agent.lineage.dive_03
 @layer         Portable Agent Substrate - Active Provenance Quarry (Dives)
 @archetype     lineage_excavation_note | closing_block | bit_to_trit_math
@@ -21,16 +22,20 @@ BLOCK 1: METADATA BLOCK
 @chassis       portable-markdown | Strict read-only drive boundary respected
 @seams         quarry_guide: ../lineage_quarry_guide.md |
                registry: ../lineage_harvest_registry.json |
-               prev_dive: ./dive_02_22depth_shapes_vellum_and_orchestrator_headers.md |
-               math_bridge: ../proofs_and_bridges/02_trit_math_cube_model_and_formal_proofs.md |
+               prev_dive:
+                 ./dive_02_22depth_shapes_vellum_and_orchestrator_headers.md |
+               math_bridge:
+                 ../proofs_and_bridges/
+                 02_trit_math_cube_model_and_formal_proofs.md |
                language_registry: ../../language/language_registry.json |
                index: ../../README.md
-@invariants    1. External media (/run/media/professorseanex/Project) remained strict
-                  READ_ONLY_STRICT with zero writes, zero chmods, zero mounts altered.
-               2. Mandatory 5 privacy exclusions were never entered, read, or cited.
+@invariants    1. External Project media remained strict READ_ONLY_STRICT with
+                  zero writes, zero chmods, and zero mounts altered.
+               2. Mandatory 5 privacy exclusions were never entered, read, or
+                  cited across any quarry log or summary.
                3. Pure 7-bit ASCII inside all fenced diagrams and tables.
                4. Introductory 3-bit directional bit-map is framed strictly as
-                  Living Grammar Working Tier, held open without premature lock-in.
+                  Living Grammar Working Tier without premature lock-in.
 ================================================================================
 -->
 
@@ -59,7 +64,7 @@ BLOCK 2: OPENING BLOCK
 <!--
 ================================================================================
 BLOCK 3: BODY BLOCK
-( Part A: 4-Era Closing Block | Part B: Bit-to-Trit Math | Part C: Core vs Vehicle )
+( Part A: 4-Era Closing | Part B: Bit-Trit Math | Part C: Core vs Vehicle )
 ================================================================================
 -->
 
@@ -176,6 +181,19 @@ BLOCK 5: CLOSING BLOCK
 2. **Downstream Baton Consumers:** `docs/language/formatting/CLOSING_BLOCK_STANDARD.adoc`, `<TRACK 7>/validator/templates/c/closing_block.h`, `<TRACK 0>/include/bedrock/prelude.h`, and `.agents/scratchpads/report_outs/`.
 3. **Scripture Witness Anchor:** Ecclesiastes 3:1 (KJV) / Ecclesiastes 3:1 (WEB) — *"To everything there is a season, and a time to every purpose under heaven."*
 
+### `RECORD` — Linked Quarry & BIOS Anchors
+
+* Active Provenance Registry: [`lineage_harvest_registry.json`](../lineage_harvest_registry.json)
+* Prior Survey Dive (`Dive-02`): [`dive_02_22depth_shapes_vellum_and_orchestrator_headers.md`](dive_02_22depth_shapes_vellum_and_orchestrator_headers.md)
+* Cube & Trit Math Bridge: [`02_trit_math_cube_model_and_formal_proofs.md`](../proofs_and_bridges/02_trit_math_cube_model_and_formal_proofs.md)
+* Language Registry & OmniCode Domain Skill: [`language_registry.json`](../../language/language_registry.json), [`omnicode-workflows`](../../skills/omnicode-workflows/SKILL.md)
+
+### `COMMIT` — Closing Seal
+
+* **Quarry Status:** Read-only excavation complete with zero writes and all 5 privacy boundaries intact.
+
 ```text
 STATUS : DIVE_03_CLOSING_AND_BIT_TRIT_MATH_HARVESTED (+1:PROCEED)
 ```
+
+<!-- END OF BLOCK 5: CLOSING SEAL -->
