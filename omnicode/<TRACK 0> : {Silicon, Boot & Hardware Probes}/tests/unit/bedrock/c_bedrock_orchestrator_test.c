@@ -34,7 +34,7 @@
 // ||   : @scripture_web Proverbs 4:27                                                                                  : || [Z:-1] WEB (+1) ||
 // ||   :   "Don't turn to the right hand nor to the left. Remove your foot from evil."                                 : || [Z:-1] LIGHT    ||
 // ||   : @principle     Polyglot C/C++ orchestrator proves demand-driven split-guards and zero header bloat            : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:be11df5ea6b831d2:1ecbed03b8dfcd4f34fff0e3469e5e40ed55fa48fd8e0f1a                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:443efc0e09f0635bf7cacdbc:7d7c50fc6292f1fcf93b194cce5b31ac024a03f3456d10fb      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -352,7 +352,7 @@ static int c_orchestrator_self_audit(void) {                                    
 // || | WHY Systems: Defines OMNI_C_ORCHESTRATOR_HARNESS_ID, invokes c_orchestrator_self_audit() & emits Stage 0..4.    | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 10 OMNI_STATIC_ASSERT pins & c_orchestrator_self_audit() in Block 4.       | || [C.0] GATE      ||
 // || | @closing_contract archetype=c_test_closing|seal_macro=true|t4_positions=4                                       | || [C.0] CONTRACT  ||
-// || | @closing_contract+ web_echo=true|zero_heap=true|no_leak=true                                                    | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ third_key=true|zero_heap=true|no_leak=true                                                   | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Orchestrator Harness Seal & Epilogue Entrypoint | Z=0 PLAY ]-------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -379,9 +379,10 @@ int main(void) {                                                                
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Proverbs 4:27) | Z=-1 SANCTUARY ]-------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | REMOVE YOUR FOOT FROM EVIL ] --------------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Proverbs 4:27 :: "Don't turn to the right hand nor to the left. Remove your foot          : || [Z:-1] ECHO_1   ||
-// ||   :   from evil."                                                                                                 : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | REMOVE YOUR FOOT FROM EVIL ] -------------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Psalms 44:1 (open:WEB) [C59.239[+++0+]]                                                  : || [Z:-1] 3RD KEY  ||
+// ||   :   "<<For the Chief Musician. By the sons of Korah. A contemplative psalm.>> We have heard with our ears, God; : || [Z:-1] VERSE    ||
+// ||   :    our fathers have told us, what work you did in their days, in the days of old."                            : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

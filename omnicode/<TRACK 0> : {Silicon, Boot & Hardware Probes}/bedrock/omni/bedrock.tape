@@ -39,7 +39,7 @@
 # ||   :   "rooted and built up in him, and established in the faith, even as you were taught, abounding in it in       : || [Z:-1] LIGHT    ||
 # ||   :    thanksgiving."                                                                                              : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Selective demand rolls join bedrock limbs in strict DAG order                                   : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V1:066f9efb0db475c4:6a82573d7abbf91b3b2fbb88eef4b7c34f9ffa5623ac5e34                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:45184e5640cb282fefe6ca2d:93d0144aac91a2701b09307d8080dfb5b54fb84c3498366d       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
@@ -153,11 +153,11 @@ REEL { emit(@+4) --> handoff(next_track := "Track_1_Tryte5", verify_pair := "./b
 # ||   + - [ C.2: DUAL WHY & C.3 CLOSING CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] C.2..C.3 ||
 # ||   : For Everyday Builders: Confirms all 9 DAG orchestration rolls succeeded before Track 1 starts building.        : || [C.2] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Releases verified Track 0 0x7F bedrock baton cleanly to Track 1 at T4=+1. : || [C.2] ENGINE    ||
-# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true  : || [C.3] CONTRACT  ||
+# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true : || [C.3] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Colossians 2:7                                                                             : || [Z:-1] WEB ECHO ||
-# ||   :   "rooted and built up in him, and established in the faith, even as you were taught, abounding in it in       : || [Z:-1] ANCHOR   ||
-# ||   :    thanksgiving."                                                                                              : || [Z:-1] ANCHOR+  ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Titus 2:14 (open:WEB) [C123.44[-00++]]                                                    : || [Z:-1] 3RD KEY  ||
+# ||   :   "who gave himself for us, that he might redeem us from all iniquity, and purify for himself a people for his : || [Z:-1] VERSE    ||
+# ||   :    own possession, zealous for good works."                                                                    : || [Z:-1] VERSE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +===========================================================================================================================================+

@@ -13,7 +13,7 @@
 # || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 # || | @interface_rev  Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 # || | @created        2026-11-21                                                                                       | || [M.3] CREATED   ||
-# || | @updated        2026-11-25                                                                                       | || [M.3] UPDATED   ||
+# || | @updated        2026-11-26                                                                                       | || [M.3] UPDATED   ||
 # || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 # || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -36,7 +36,7 @@
 # ||   :   "For which of you, desiring to build a tower, doesn't first sit down and count the cost, to see if he        : || [Z:-1] LIGHT    ||
 # ||   :    has enough to complete it?" [C105.66]                                                                       : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Measured physical host limits count hardware cost before running work                           : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V1:ddad0ab1c79c259e:0164903ddaa6bb814fdb6e0e66c8bca5f19a0ab4b6c0d657                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:ae018208b7894dabce5c69d8:cdc3d97998edcd1eea02a5f201313b4f9605985ae3ea89a6       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -124,7 +124,7 @@ inotify_max_user_watches = 524288                                               
 # +=======================================================================================================================+===================+
 
 # +===========================================================================================================================================+
-# || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Visual Machine & 5 Subsystems Baseline                       || [Z:+1] BODY     ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual Machine & 5 Subsystems Baseline                      || [Z:+1] BODY     ||
 # || Cogs: [B.0] Chassis Map | [B.1] CPU | [B.2] RAM/Swap | [B.3] GPUs+eDP-1 | [B.4] I/O/Net | [B.5] AI Clamp             || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # ||                                                                                                                      || [B.0] OPEN      ||
@@ -133,11 +133,11 @@ inotify_max_user_watches = 524288                                               
 # || |    +---> PCIe 00:02.0 [Raptor Lake iGPU] ---> eDP-1 (2560x1600@120Hz | 4/3=1920x1200 | 143 cols @ 13px)          | || [B.0] DISPLAY   ||
 # || |    +---> PCIe 01:00.0 [MX570 A 2048M]    ---> [311M HW] + [350M Floor] + [1387M AI Compute]                      | || [B.0] VRAM      ||
 # || |    +---> PCIe 02:00/03:00 [Micron 2550 1T DRAM-less] + [RTL8852CE STA+AP] + [cAVS 48k/9.6k]                      | || [B.0] PERIPHS   ||
-# || | - [B.1] Hybrid CPU Topology (`Intel Core 7 150U`, 2P+8E = 10 cores / 12 threads, 400..5400 MHz).                 | || [B.0] COG_1     ||
-# || | - [B.2] Memory & Priority Swap (`15160 MiB` RAM, `3072 MiB` reserve, `/dev/zram0` p=100, `/swap.img` p=-1).      | || [B.0] COG_2     ||
-# || | - [B.3] Hybrid Dual Graphics + `eDP-1` (`Intel` scanout + `NVIDIA MX570 A` `1387 MiB` compute ceiling).          | || [B.0] COG_3     ||
-# || | - [B.4] Storage, Audio & Wi-Fi (`Micron 2550 DRAM-less NVMe`, `cAVS` 48k/9.6k, `RTL8852CE` STA+AP radio).        | || [B.0] COG_4     ||
-# || | - [B.5] Local AI Threshing-Floor Envelope (`continue_min_ctx=4096`, `jobs<=8`, `0.5b..7b` model tiers).          | || [B.0] COG_5     ||
+# || | - [B.1] [Square] CPU Topology (`Intel Core 7 150U`, 2P+8E = 10 cores / 12 threads, 400..5400 MHz).               | || [B.0] COG_1     ||
+# || | - [B.2] [Square] RAM & Swap (`15160 MiB` RAM, `3072 MiB` reserve, `/dev/zram0` p=100, `/swap.img` p=-1).         | || [B.0] COG_2     ||
+# || | - [B.3] <Triangle> Dual GPUs + `eDP-1` (`Intel` scanout + `NVIDIA MX570 A` `1387 MiB` compute ceiling).          | || [B.0] COG_3     ||
+# || | - [B.4] <Triangle> I/O & Wi-Fi (`Micron 2550 DRAM-less NVMe`, `cAVS` 48k/9.6k, `RTL8852CE` STA+AP radio).        | || [B.0] COG_4     ||
+# || | - [B.5] {Circle} AI Calibration Envelope (`continue_min_ctx=4096`, `jobs<=8`, `0.5b..7b` model tiers).           | || [B.0] COG_5     ||
 # || | For Everyday Builders: Exact physical ledger keeping desktop UI responsive under builds or local inference.      | || [B.0] HUMAN WHY ||
 # || | For Systems Architects: Declares `subsystems=5` across B.1..B.5 yielding to Block 4 arithmetic calipers.         | || [B.0] SYS WHY   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] [/B.0]    ||
@@ -308,7 +308,7 @@ aside = "Caps parallel builds (8/12 threads) and model ctx inside 1387 MiB VRAM.
 # || BLOCK 4: AUDIT BLOCK | [V&V] T4 Gate | Hardware Arithmetic Invariants, Probe Parity & Verification Gate              || [Z:+1] AUDIT    ||
 # ||                                                                                                                      || [A.0] OPEN      ||
 # || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] ------------------------------------+ || Z=0 | A.0: MAP  ||
-# || | [A.1] [audit.invariants] | [A.2] [audit.checks] | [A.3] Quad-State T4 Tripwire Matrix                            | || Z=-1 | MAP      ||
+# || | [A.1] [VERIFY] [audit.invariants] | [A.2] [VALIDATE] [audit.checks] | [A.3] [TRIAD] [EMERGE] T4 Tripwires        | || Z=-1 | MAP      ||
 # ||   + - [ [A.0] DUAL-AUDIENCE WHY & @audit_contract HANDSHAKE | Z=-1 SANCTUARY ] ------------------------------------+ || Z=-1 | SANCTUARY||
 # ||   : WHY Everyday: Confirms CPU thread math, VRAM reserves, and build caps add up honestly before use.              : || Z=-1 | WHY      ||
 # ||   : WHY Systems: Pairs Verification (`2048 - 311 - 350 == 1387`, `4 + 8 == 12`) + Validation (host parity).        : || Z=-1 | WHY      ||
@@ -369,7 +369,7 @@ halt_null = "Shebang, broken seal, or non-ASCII byte locks host reference fixtur
 # ||   : WHY Systems: Pairs 1:1 with `host_inspiron_16_5640.tablet`, locking 4 consumers and 4 T4 positions.            : || Z=-1 | WHY      ||
 # ||   : GATE: AUDIT VERIFIED (+1:PROCEED) --> CLOSING OUTPUT PORT --> 4 Downstream Host-Aware Consumers.               : || Z=-1 | HANDOFF  ||
 # ||   : @closing_contract archetype=data_contract_closing | baton_consumers=4                                          : || Z=-1 | CONTRACT ||
-# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                         : || Z=-1 | CONTRACT+||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                        : || Z=-1 | CONTRACT+||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/C.0]    ||
 # ||                                                                                                                      || [C.1] OPEN      ||
@@ -399,9 +399,10 @@ halt_null = "NULL:HALT -> corrupt seal or Wi-Fi/egress safety breach locks profi
 coordinate = "v0.1.3-dev"                                                                                             # | || Z=0 | COORD     ||
 t4_state = "+1:PROCEED"                                                                                               # | || Z=0 | T4 STATE  ||
 status = "TRACK_0_DATA_HOST_PROFILE_TOML_SEALED"                                                                      # | || Z=0 | SEALED    ||
-# ||   + - [ SCRIPTURE:WEB:ECHO | UNSEALED BY LUKE 14:28 ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=-1 | WEB ECHO ||
-# ||   : @scripture_web_echo Luke 14:28 :: "For which of you, desiring to build a tower, doesn't first sit down         : || Z=-1 | CLOSING  ||
-# ||   :   and count the cost, to see if he has enough to complete it?"                                                 : || Z=-1 | B5 SEALED||
+# ||   + - [ SCRIPTURE:THIRD:KEY | UNSEALED BY LUKE 14:28 ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=-1 | WEB ECHO ||
+# ||   : @scripture_third_key Genesis 24:35 (open:WEB) [C2.140[0+-0+]]                                                  : || Z=-1 | CLOSING  ||
+# ||   :   "Yahweh has blessed my master greatly. He has become great. He has given him flocks and herds, silver and    : || Z=-1 | CLOSING  ||
+# ||   :    gold, male servants and female servants, and camels and donkeys."                                           : || Z=-1 | CLOSING  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.3]    ||
 # +=======================================================================================================================+===================+

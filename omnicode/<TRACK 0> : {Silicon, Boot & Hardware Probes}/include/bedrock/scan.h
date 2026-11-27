@@ -33,7 +33,7 @@
 // ||   : @scripture_web Leviticus 19:35                                                                                : || [Z:-1] WEB (+1) ||
 // ||   :   "You shall do no unrighteousness in judgment, in measures of length, of weight, or of quantity."            : || [Z:-1] LIGHT    ||
 // ||   : @principle     Measure every wall, byte span, and radix bound before interpretation                           : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:72a5e644628b36bf:ce73527815908d00101c324fe72340184bbec617db2283a1                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:ac37bbe1dd1dbddf58646a6d:4a669d54def0dbfc3bf8609a6d9ba318bc934590534e7312      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -1288,7 +1288,7 @@ OMNI_NODISCARD static inline bool omni_scan_self_audit(void) OMNI_NOEXCEPT {    
 // || | WHY Systems: Emits scanner ID macro, 4 T4 switch states, extern "C" + !__ASSEMBLER__ closures, and WEB echo.    | || [C.0] SYSTEMS   ||
 // || | [C.1] Identity Seal | [C.2] 4 T4 Switch Positions | [C.3] Baton & Extern-C Closure | [C.4] WEB Echo & Guard     | || [C.0] MAP       ||
 // || | @closing_contract archetype=c_header_scanner|seal_macro=true|guard_close=true|extern_c_close=true               | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Identity Output Seal & Stateless Scanner Bus | Z=0 OUTPUT PORT ]---------------------------------------+ || [C.1] Z=0 SEAL  ||
@@ -1315,7 +1315,10 @@ OMNI_NODISCARD static inline bool omni_scan_self_audit(void) OMNI_NOEXCEPT {    
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // ||   + - [ C.4: Scripture Anchor Echo (ALGO-02 WEB=+1 Light) | Z=-1 SANCTUARY ] -------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Leviticus 19:35 -- "You shall do no unrighteousness in judgment..."                       : || [Z:-1] LEVITICUS||
+// ||   : @scripture_third_key 2 Kings 9:18 (open:WEB) [C40.55[-+--0]]                                                  : || [Z:-1] 3RD KEY  ||
+// ||   :   "So there went one on horseback to meet him, and said, Thus says the king, Is it peace? Jehu said, What     : || [Z:-1] VERSE    ||
+// ||   :    have you to do with peace? turn you behind me. The watchman told, saying, The messenger came to them, but  : || [Z:-1] VERSE+   ||
+// ||   :    he isn't coming back."                                                                                     : || [Z:-1] VERSE+   ||
 #endif /* OMNICODE_TRACK0_BEDROCK_SCAN_H */                                                                          // | || [C.4] HDR_END   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+

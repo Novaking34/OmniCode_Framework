@@ -33,7 +33,7 @@
 // ||   : @scripture_web Nehemiah 8:8                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "They read in the book, in the law of God, distinctly; and they gave the sense..."                          : || [Z:-1] LIGHT    ||
 // ||   : @principle     One clear doorway exposes distinct readers cleanly without duplication                         : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:52c2d7e34f046dc6:2473d841aeaa159942b4d60c5a64cba2fbb63b87444bec8d                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:c85fdf782cf931814b6aea08:ac8656d7230bd57549e7866c3ff198ed422b9e3c52750515      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -170,7 +170,7 @@ OMNI_STATIC_ASSERT(                                                             
 // || | WHY Systems: Emits header identity seal, 4 T4 states, extern "C" + !__ASSEMBLER__ closures, and WEB echo.       | || [C.0] SYSTEMS   ||
 // || | [C.1] Identity Seal | [C.2] 4 T4 Switch Positions | [C.3] Baton & Scope Closures | [C.4] WEB Echo & Guard       | || [C.0] MAP       ||
 // || | @closing_contract archetype=c_header_facade|seal_macro=true|guard_close=true|extern_c_close=true                | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Output Seal & Stateless Facade Doorway | Z=0 OUTPUT PORT ]---------------------------------------------+ || [C.1] Z=0 SEAL  ||
@@ -197,7 +197,8 @@ OMNI_STATIC_ASSERT(                                                             
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // ||   + - [ C.4: Scripture Anchor Echo (ALGO-02 WEB=+1 Light) | Z=-1 SANCTUARY ] -------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Nehemiah 8:8 -- "They read in the book, in the law of God, distinctly..."                 : || [Z:-1] NEHEMIAH ||
+// ||   : @scripture_third_key Joshua 15:40 (open:WEB) [C25.168[+--+-]]                                                 : || [Z:-1] 3RD KEY  ||
+// ||   :   "and Cabbon, and Lahmam, and Chitlish,"                                                                     : || [Z:-1] VERSE    ||
 #endif /* OMNICODE_TRACK0_BEDROCK_TABLET_READER_H */                                                                 // | || [C.4] HDR_END   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+

@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-11-26                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -33,7 +33,7 @@
 // ||   : @scripture_web Exodus 25:40                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "See that you make them after their pattern, which has been shown to you on the mountain."                  : || [Z:-1] LIGHT    ||
 // ||   : @principle     Modular body limbs join strictly on demand after the host pattern                              : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:24ce6bdb3bec79a0:1a1ff9b9229d6a25abdb20133a5e633061340704767212f2                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:416f53d272d3e53f032d261e:e378a297cae27c8d7fc6d870bad337f5fc07219690b8cdbf      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -54,11 +54,6 @@
 // || | Core types and chassis macros guard once; Block 3 re-enters on every #include for demand routing.               | || [O.1] INTENT    ||
 #ifndef OMNICODE_TRACK0_BEDROCK_H                                                                                    // | || [O.1] GUARD     ||
 #define OMNICODE_TRACK0_BEDROCK_H                                                                                    // | || [O.1] DEFINE    ||
-#ifdef __ASSEMBLER__                                                                                                 // | || [O.1] ASM_MODE  ||
-#define OMNI_U_CONST(v) (v)                                                                                          // | || [O.1] ASM_LIT   ||
-#else                                                                                                                // | || [O.1] C_MODE    ||
-#define OMNI_U_CONST(v) (v##U)                                                                                       // | || [O.1] C_LIT     ||
-#endif                                                                                                               // | || [O.1] END_MODE  ||
 /** @brief Track 0 Bedrock header contract revision pinned to Rev 5. */                                              // | || [O.1] DOC_REV   ||
 #define OMNI_BEDROCK_INTERFACE_REV OMNI_U_CONST(5)                                                                   // | || [O.1] REV5_PIN  ||
 /** @brief Track 0 ABI semantic major version shared with Rust, Go, and Assembly. */                                 // | || [O.1] DOC_MAJ   ||
@@ -72,14 +67,11 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Intake Dependencies, Zero-Libc Firewall & Pass-2 Probes | Z=0 FIREWALL ]-------------------------------+ || [O.2] Z=0 BOX   ||
-// || | Tier 1: Strictly freestanding ISO C headers (<stddef.h>, <stdint.h>, C-only <stdbool.h>); Tier 2: NONE.         | || [O.2] FIREWALL  ||
-// || | Guarded cleanly against __ASSEMBLER__ so .S assembly sources never ingest C headers or extern "C".              | || [O.2] ASM_SAFE  ||
+// || | Tier 1: Strictly Floor 0 prelude.h + Floor 1 chassis.h (zero libc/heap); Tier 2: NONE.                          | || [O.2] FIREWALL  ||
+// || | Includes sit cleanly outside !__ASSEMBLER__ so .S ASM ingests ISA/OS/chassis pins cleanly.                      | || [O.2] ASM_SAFE  ||
+#include "bedrock/prelude.h"                                                                                         // | || [O.2] INC_PRE   ||
+#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.2] INC_CHS   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.2] C_GUARD   ||
-#include <stddef.h>                                                                                                  // | || [O.2] TIER1_DEF ||
-#include <stdint.h>                                                                                                  // | || [O.2] TIER1_INT ||
-#if !defined(__cplusplus)                                                                                            // | || [O.2] C_BOOL_IF ||
-#include <stdbool.h>                                                                                                 // | || [O.2] TIER1_BOOL||
-#endif                                                                                                               // | || [O.2] C_BOOL_EN ||
 #if defined(__has_include)                                                                                           // | || [O.2] PROBE_IF  ||
 #define OMNI_HAS_INCLUDE_SUPPORTED 1                                                                                 // | || [O.2] HAS_INC_1 ||
 #if __has_include("bedrock/capabilities/capabilities.h")                                                             // | || [O.2] CAP_CHECK ||
@@ -107,167 +99,6 @@ extern "C" {                                                                    
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Polyglot Ladder, Host Chassis Detection & Limb Bitmasks | Z=0 BOUNDS ]---------------------------------+ || [O.3] Z=0 BOX   ||
 // || | Integer ISA, platform, view-width & limb bitmask pins work verbatim in C, C++, Rust, Go CGO, and .S ASM.        | || [O.3] POLYGLOT  ||
-/** @brief Architecture identifier when host CPU ISA is unrecognized at compile time (0). */                         // | || [O.3] DOC_A0    ||
-#define OMNI_ARCH_UNKNOWN OMNI_U_CONST(0)                                                                            // | || [O.3] ARCH_UNK  ||
-/** @brief Architecture identifier for 64-bit x86_64 / amd64 Silicon targets (1). */                                 // | || [O.3] DOC_A1    ||
-#define OMNI_ARCH_X86_64  OMNI_U_CONST(1)                                                                            // | || [O.3] ARCH_X64  ||
-/** @brief Architecture identifier for 64-bit ARM AArch64 targets (2). */                                            // | || [O.3] DOC_A2    ||
-#define OMNI_ARCH_AARCH64 OMNI_U_CONST(2)                                                                            // | || [O.3] ARCH_A64  ||
-/** @brief Architecture identifier for 64-bit RISC-V RV64 targets (3). */                                            // | || [O.3] DOC_A3    ||
-#define OMNI_ARCH_RISCV64 OMNI_U_CONST(3)                                                                            // | || [O.3] ARCH_RV64 ||
-#if defined(__x86_64__) || defined(_M_X64) || defined(__amd64__)                                                     // | || [O.3] IF_X64    ||
-#define OMNI_ARCH_ID OMNI_ARCH_X86_64                                                                                // | || [O.3] IS_X64    ||
-#define OMNI_ARCH_NAME_RAW "x86_64"                                                                                  // | || [O.3] NM_X64    ||
-#elif defined(__aarch64__) || defined(_M_ARM64)                                                                      // | || [O.3] IF_A64    ||
-#define OMNI_ARCH_ID OMNI_ARCH_AARCH64                                                                               // | || [O.3] IS_A64    ||
-#define OMNI_ARCH_NAME_RAW "aarch64"                                                                                 // | || [O.3] NM_A64    ||
-#elif defined(__riscv) && (__riscv_xlen == 64)                                                                       // | || [O.3] IF_RV64   ||
-#define OMNI_ARCH_ID OMNI_ARCH_RISCV64                                                                               // | || [O.3] IS_RV64   ||
-#define OMNI_ARCH_NAME_RAW "riscv64"                                                                                 // | || [O.3] NM_RV64   ||
-#else                                                                                                                // | || [O.3] ELSE_ARCH ||
-#define OMNI_ARCH_ID OMNI_ARCH_UNKNOWN                                                                               // | || [O.3] IS_UNK    ||
-#define OMNI_ARCH_NAME_RAW "unknown"                                                                                 // | || [O.3] NM_UNK    ||
-#endif                                                                                                               // | || [O.3] END_ARCH  ||
-/** @brief Platform identifier for freestanding bare-metal kernel/BIOS execution (0). */                             // | || [O.3] DOC_P0    ||
-#define OMNI_PLAT_BARE_METAL OMNI_U_CONST(0)                                                                         // | || [O.3] PLAT_BARE ||
-/** @brief Platform identifier for hosted Linux workstation/server targets (1). */                                   // | || [O.3] DOC_P1    ||
-#define OMNI_PLAT_LINUX      OMNI_U_CONST(1)                                                                         // | || [O.3] PLAT_LIN  ||
-/** @brief Platform identifier for hosted Windows desktop targets (2). */                                            // | || [O.3] DOC_P2    ||
-#define OMNI_PLAT_WINDOWS    OMNI_U_CONST(2)                                                                         // | || [O.3] PLAT_WIN  ||
-/** @brief Platform identifier for hosted Apple Darwin/macOS targets (3). */                                         // | || [O.3] DOC_P3    ||
-#define OMNI_PLAT_MACOS      OMNI_U_CONST(3)                                                                         // | || [O.3] PLAT_MAC  ||
-/** @brief Platform identifier for freestanding UEFI firmware environment (4). */                                    // | || [O.3] DOC_P4    ||
-#define OMNI_PLAT_UEFI       OMNI_U_CONST(4)                                                                         // | || [O.3] PLAT_UEFI ||
-#if defined(OMNI_TARGET_UEFI) || defined(__EFI__)                                                                    // | || [O.3] IF_UEFI   ||
-#define OMNI_PLAT_ID OMNI_PLAT_UEFI                                                                                  // | || [O.3] IS_UEFI   ||
-#define OMNI_HOSTED OMNI_U_CONST(0)                                                                                  // | || [O.3] HOST_0A   ||
-#define OMNI_PLAT_NAME_RAW "uefi"                                                                                    // | || [O.3] NM_UEFI   ||
-#elif defined(__STDC_HOSTED__) && (__STDC_HOSTED__ == 0)                                                             // | || [O.3] IF_BARE   ||
-#define OMNI_PLAT_ID OMNI_PLAT_BARE_METAL                                                                            // | || [O.3] IS_BARE   ||
-#define OMNI_HOSTED OMNI_U_CONST(0)                                                                                  // | || [O.3] HOST_0B   ||
-#define OMNI_PLAT_NAME_RAW "bare_metal"                                                                              // | || [O.3] NM_BARE   ||
-#elif defined(_WIN32) || defined(_WIN64)                                                                             // | || [O.3] IF_WIN    ||
-#define OMNI_PLAT_ID OMNI_PLAT_WINDOWS                                                                               // | || [O.3] IS_WIN    ||
-#define OMNI_HOSTED OMNI_U_CONST(1)                                                                                  // | || [O.3] HOST_1A   ||
-#define OMNI_PLAT_NAME_RAW "windows"                                                                                 // | || [O.3] NM_WIN    ||
-#elif defined(__linux__)                                                                                             // | || [O.3] IF_LIN    ||
-#define OMNI_PLAT_ID OMNI_PLAT_LINUX                                                                                 // | || [O.3] IS_LIN    ||
-#define OMNI_HOSTED OMNI_U_CONST(1)                                                                                  // | || [O.3] HOST_1B   ||
-#define OMNI_PLAT_NAME_RAW "linux"                                                                                   // | || [O.3] NM_LIN    ||
-#elif defined(__APPLE__)                                                                                             // | || [O.3] IF_MAC    ||
-#define OMNI_PLAT_ID OMNI_PLAT_MACOS                                                                                 // | || [O.3] IS_MAC    ||
-#define OMNI_HOSTED OMNI_U_CONST(1)                                                                                  // | || [O.3] HOST_1C   ||
-#define OMNI_PLAT_NAME_RAW "darwin"                                                                                  // | || [O.3] NM_MAC    ||
-#else                                                                                                                // | || [O.3] ELSE_PLAT ||
-#define OMNI_PLAT_ID OMNI_PLAT_BARE_METAL                                                                            // | || [O.3] IS_BARE2  ||
-#define OMNI_HOSTED OMNI_U_CONST(0)                                                                                  // | || [O.3] HOST_0C   ||
-#define OMNI_PLAT_NAME_RAW "bare_metal"                                                                              // | || [O.3] NM_BARE2  ||
-#endif                                                                                                               // | || [O.3] END_PLAT  ||
-#if defined(__SIZEOF_POINTER__) && (__SIZEOF_POINTER__ == 4)                                                         // | || [O.3] IF_PTR32  ||
-/** @brief Native target pointer bit width (32 or 64) for register/stack alignment. */                               // | || [O.3] DOC_PTR   ||
-#define OMNI_PTR_BITS OMNI_U_CONST(32)                                                                               // | || [O.3] PTR_32    ||
-#else                                                                                                                // | || [O.3] ELSE_PTR  ||
-/** @brief Native target pointer bit width (32 or 64) for register/stack alignment. */                               // | || [O.3] DOC_PTR   ||
-#define OMNI_PTR_BITS OMNI_U_CONST(64)                                                                               // | || [O.3] PTR_64    ||
-#endif                                                                                                               // | || [O.3] END_PTR   ||
-#if defined(__BYTE_ORDER__) && defined(__ORDER_BIG_ENDIAN__)                                                         // | || [O.3] IF_ORDER  ||
-#if (__BYTE_ORDER__ == __ORDER_BIG_ENDIAN__)                                                                         // | || [O.3] IF_BE     ||
-/** @brief Non-zero (1) on little-endian byte order, 0 on big-endian hardware. */                                    // | || [O.3] DOC_END   ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(0)                                                                           // | || [O.3] ENDIAN_BE ||
-#else                                                                                                                // | || [O.3] ELSE_LE1  ||
-/** @brief Non-zero (1) on little-endian byte order, 0 on big-endian hardware. */                                    // | || [O.3] DOC_END   ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(1)                                                                           // | || [O.3] ENDIAN_LE1||
-#endif                                                                                                               // | || [O.3] END_ORDER ||
-#else                                                                                                                // | || [O.3] ELSE_LE   ||
-/** @brief Non-zero (1) on little-endian byte order, 0 on big-endian hardware. */                                    // | || [O.3] DOC_END   ||
-#define OMNI_ENDIAN_LITTLE OMNI_U_CONST(1)                                                                           // | || [O.3] ENDIAN_LE ||
-#endif                                                                                                               // | || [O.3] END_END   ||
-/** @brief Elasticity floor tier (min: -1 lens / headless low-spec baseline, 0). */                                  // | || [O.3] DOC_TMIN  ||
-#define OMNI_TIER_MIN   OMNI_U_CONST(0)                                                                              // | || [O.3] TIER_MIN  ||
-/** @brief Elasticity balanced workstation tier (ideal: 0 lens / standard flow, 1). */                               // | || [O.3] DOC_TIDE  ||
-#define OMNI_TIER_IDEAL OMNI_U_CONST(1)                                                                              // | || [O.3] TIER_IDE  ||
-/** @brief Elasticity full-chassis performance tier (max: +1 lens / ceiling, 2). */                                  // | || [O.3] DOC_TMAX  ||
-#define OMNI_TIER_MAX   OMNI_U_CONST(2)                                                                              // | || [O.3] TIER_MAX  ||
-/** @brief Invalid silicon-cell trap sentinel (NULL lens matching FaithNet 0xFF). */                                 // | || [O.3] DOC_TNUL  ||
-#define OMNI_TIER_NULL  OMNI_U_CONST(0xFF)                                                                           // | || [O.3] TIER_NULL ||
-/** @brief Rescue/serial TTY operator column width (80 cols) matching 5-Block trim. */                               // | || [O.3] DOC_V80   ||
-#define OMNI_VIEW_COLS_RESCUE    OMNI_U_CONST(80)                                                                    // | || [O.3] VIEW_80   ||
-/** @brief Compact code/terminal operator column width (100 cols). */                                                // | || [O.3] DOC_V100  ||
-#define OMNI_VIEW_COLS_COMPACT   OMNI_U_CONST(100)                                                                   // | || [O.3] VIEW_100  ||
-/** @brief Option A inner content room column budget (121 cols = 122 pillar - 1). */                                 // | || [O.3] DOC_V121  ||
-#define OMNI_VIEW_COLS_CONTENT   OMNI_U_CONST(121)                                                                   // | || [O.3] VIEW_121  ||
-/** @brief Full Option A Sovereign Vault column width (143 cols; +1 LF = 144 B record). */                           // | || [O.3] DOC_V143  ||
-#define OMNI_VIEW_COLS_SOVEREIGN OMNI_U_CONST(143)                                                                   // | || [O.3] VIEW_143  ||
-/** @brief Physical Option A Vault line byte span including 1 LF terminator (144 B). */                              // | || [O.3] DOC_VREC  ||
-#define OMNI_VAULT_RECORD_BYTES       OMNI_U_CONST(144)                                                              // | || [O.3] VAULT_B   ||
-/** @brief Standard hardware MMU virtual memory 4 KiB page size (4096 B). */                                         // | || [O.3] DOC_PG4K  ||
-#define OMNI_PAGE_SIZE_BYTES          OMNI_U_CONST(4096)                                                             // | || [O.3] PAGE_4K   ||
-/** @brief Standard x86_64/ARM64 2 MiB huge-page physical span (2097152 B). */                                       // | || [O.3] DOC_PG2M  ||
-#define OMNI_PAGE_HUGE_BYTES          OMNI_U_CONST(2097152)                                                          // | || [O.3] PAGE_2M   ||
-/** @brief Minimum supported silicon L1/L2 cache line width (-1 lens: 32 B). */                                      // | || [O.3] DOC_CLMN  ||
-#define OMNI_CACHELINE_BYTES_MIN      OMNI_U_CONST(32)                                                               // | || [O.3] CL_MIN    ||
-/** @brief Ideal universal workstation/server L1/L2 cache line width (0 lens: 64 B). */                              // | || [O.3] DOC_CLID  ||
-#define OMNI_CACHELINE_BYTES          OMNI_U_CONST(64)                                                               // | || [O.3] CL_64     ||
-/** @brief Maximum wide spatial cache line width (+1 lens / Apple M-series: 128 B). */                               // | || [O.3] DOC_CLMX  ||
-#define OMNI_CACHELINE_BYTES_MAX      OMNI_U_CONST(128)                                                              // | || [O.3] CL_MAX    ||
-/** @brief Minimum 64-bit scalar/MMX vector register width (8 B). */                                                 // | || [O.3] DOC_SMN   ||
-#define OMNI_SIMD_BYTES_MIN           OMNI_U_CONST(8)                                                                // | || [O.3] SIMD_8    ||
-/** @brief Baseline 128-bit SSE2/NEON/RVV-128 SIMD width (16 B). */                                                  // | || [O.3] DOC_SBS   ||
-#define OMNI_SIMD_BYTES_BASE          OMNI_U_CONST(16)                                                               // | || [O.3] SIMD_16   ||
-/** @brief Ideal 256-bit AVX2 workstation SIMD width matching i5-13420H (32 B). */                                   // | || [O.3] DOC_SID   ||
-#define OMNI_SIMD_BYTES_IDEAL         OMNI_U_CONST(32)                                                               // | || [O.3] SIMD_32   ||
-/** @brief Maximum 512-bit AVX-512 cache-line-wide SIMD ceiling (64 B). */                                           // | || [O.3] DOC_SMX   ||
-#define OMNI_SIMD_BYTES_MAX           OMNI_U_CONST(64)                                                               // | || [O.3] SIMD_64   ||
-/** @brief Universal 9-cache-line Vault resonance factor linking 32/64/128 B to 144 B. */                            // | || [O.3] DOC_SLCL  ||
-#define OMNI_VAULT_SLAB_CACHELINES    OMNI_U_CONST(9)                                                                // | || [O.3] SLAB_CL9  ||
-/** @brief Minimum Vault slab record count at 32 B cache line (2 * 144 = 288 B). */                                  // | || [O.3] DOC_SRMN  ||
-#define OMNI_VAULT_SLAB_RECORDS_MIN   OMNI_U_CONST(2)                                                                // | || [O.3] SLAB_R2   ||
-/** @brief Ideal Vault slab record count at 64 B cache line (4 * 144 = 576 B). */                                    // | || [O.3] DOC_SRID  ||
-#define OMNI_VAULT_SLAB_RECORDS_IDEAL OMNI_U_CONST(4)                                                                // | || [O.3] SLAB_R4   ||
-/** @brief Maximum Vault slab record count at 128 B cache line (8 * 144 = 1152 B). */                                // | || [O.3] DOC_SRMX  ||
-#define OMNI_VAULT_SLAB_RECORDS_MAX   OMNI_U_CONST(8)                                                                // | || [O.3] SLAB_R8   ||
-/** @brief Minimum aligned Vault slab byte span (9 * 32 = 288 B = 2 * 144 B). */                                     // | || [O.3] DOC_SBMN  ||
-#define OMNI_VAULT_SLAB_BYTES_MIN     OMNI_U_CONST(288)                                                              // | || [O.3] SLAB_288  ||
-/** @brief Ideal aligned Vault slab byte span (9 * 64 = 576 B = 4 * 144 B). */                                       // | || [O.3] DOC_SBID  ||
-#define OMNI_VAULT_SLAB_BYTES_IDEAL   OMNI_U_CONST(576)                                                              // | || [O.3] SLAB_576  ||
-/** @brief Maximum aligned Vault slab byte span (9 * 128 = 1152 B = 8 * 144 B). */                                   // | || [O.3] DOC_SBMX  ||
-#define OMNI_VAULT_SLAB_BYTES_MAX     OMNI_U_CONST(1152)                                                             // | || [O.3] SLAB_1152 ||
-/** @brief Ideal 64 B cache line count containing one 208 B RegBank (4 * 64 = 256 B). */                             // | || [O.3] DOC_RBCL  ||
-#define OMNI_REGBANK_CACHELINES_IDEAL OMNI_U_CONST(4)                                                                // | || [O.3] RB_CL4    ||
-/** @brief Cache-line-aligned RegBank stride in bytes at 64 B lines (256 B). */                                      // | || [O.3] DOC_RBST  ||
-#define OMNI_REGBANK_STRIDE_BYTES     OMNI_U_CONST(256)                                                              // | || [O.3] RB_256    ||
-/** @brief Physical 6-transistor CMOS SRAM cell count per bit (3072 T per 64 B line). */                             // | || [O.3] DOC_6T    ||
-#define OMNI_SRAM_6T_TRANSISTORS_PER_BIT OMNI_U_CONST(6)                                                             // | || [O.3] SRAM_6T   ||
-#if defined(__AVX512F__)                                                                                             // | || [O.3] IF_A512   ||
-#define OMNI_SIMD_BYTES_ACTIVE OMNI_SIMD_BYTES_MAX                                                                   // | || [O.3] SIMD_A64  ||
-#elif defined(__AVX2__)                                                                                              // | || [O.3] IF_AVX2   ||
-#define OMNI_SIMD_BYTES_ACTIVE OMNI_SIMD_BYTES_IDEAL                                                                 // | || [O.3] SIMD_A32  ||
-#elif defined(__SSE2__) || defined(__ARM_NEON) || defined(__aarch64__)                                               // | || [O.3] IF_SIMD16 ||
-#define OMNI_SIMD_BYTES_ACTIVE OMNI_SIMD_BYTES_BASE                                                                  // | || [O.3] SIMD_A16  ||
-#else                                                                                                                // | || [O.3] EL_SIMD   ||
-#define OMNI_SIMD_BYTES_ACTIVE OMNI_SIMD_BYTES_MIN                                                                   // | || [O.3] SIMD_A8   ||
-#endif                                                                                                               // | || [O.3] END_SIMD  ||
-#if defined(__AVX2__)                                                                                                // | || [O.3] HAS_AVX2I ||
-/** @brief Compile-time flag (1/0) indicating AVX2 256-bit SIMD instruction availability. */                         // | || [O.3] DOC_HAVX2 ||
-#define OMNI_ISA_HAS_AVX2 OMNI_U_CONST(1)                                                                            // | || [O.3] AVX2_1    ||
-#else                                                                                                                // | || [O.3] AVX2_EL   ||
-/** @brief Compile-time flag (1/0) indicating AVX2 256-bit SIMD instruction availability. */                         // | || [O.3] DOC_HAVX2 ||
-#define OMNI_ISA_HAS_AVX2 OMNI_U_CONST(0)                                                                            // | || [O.3] AVX2_0    ||
-#endif                                                                                                               // | || [O.3] AVX2_END  ||
-#if defined(__AES__) || defined(__ARM_FEATURE_CRYPTO)                                                                // | || [O.3] HAS_AESI  ||
-/** @brief Compile-time flag (1/0) indicating hardware AES acceleration availability. */                             // | || [O.3] DOC_HAES  ||
-#define OMNI_ISA_HAS_AES  OMNI_U_CONST(1)                                                                            // | || [O.3] AES_1     ||
-#else                                                                                                                // | || [O.3] AES_EL    ||
-/** @brief Compile-time flag (1/0) indicating hardware AES acceleration availability. */                             // | || [O.3] DOC_HAES  ||
-#define OMNI_ISA_HAS_AES  OMNI_U_CONST(0)                                                                            // | || [O.3] AES_0     ||
-#endif                                                                                                               // | || [O.3] AES_END   ||
-#if defined(__SHA__) || defined(__ARM_FEATURE_SHA2)                                                                  // | || [O.3] HAS_SHAI  ||
-/** @brief Compile-time flag (1/0) indicating hardware SHA-256 silicon instruction availability. */                  // | || [O.3] DOC_HSHA  ||
-#define OMNI_ISA_HAS_SHA  OMNI_U_CONST(1)                                                                            // | || [O.3] SHA_1     ||
-#else                                                                                                                // | || [O.3] SHA_EL    ||
-/** @brief Compile-time flag (1/0) indicating hardware SHA-256 silicon instruction availability. */                  // | || [O.3] DOC_HSHA  ||
-#define OMNI_ISA_HAS_SHA  OMNI_U_CONST(0)                                                                            // | || [O.3] SHA_0     ||
-#endif                                                                                                               // | || [O.3] SHA_END   ||
 /** @brief Limb bit 0: Tryte5 control & trap sentinels (0xF3..0xFF). */                                              // | || [O.3] DOC_B0    ||
 #define OMNI_BEDROCK_BIT_SENTINELS       (OMNI_U_CONST(1) << 0)                                                      // | || [O.3] BIT_0     ||
 /** @brief Limb bit 1: Zero-heap ASCII slice, radix decoders & vault collider. */                                    // | || [O.3] DOC_B1    ||
@@ -282,234 +113,11 @@ extern "C" {                                                                    
 #define OMNI_BEDROCK_BIT_CAPABILITIES    (OMNI_U_CONST(1) << 5)                                                      // | || [O.3] BIT_5     ||
 /** @brief Limb bit 6: Optional Leg 0 Pass 2 landmark registry probes. */                                            // | || [O.3] DOC_B6    ||
 #define OMNI_BEDROCK_BIT_LANDMARKS       (OMNI_U_CONST(1) << 6)                                                      // | || [O.3] BIT_6     ||
-#ifndef __ASSEMBLER__                                                                                                // | || [O.3] C_LADDER  ||
-/** @brief Human-readable architecture label resolved at compile time. */                                            // | || [O.3] DOC_ANAME ||
-#define OMNI_ARCH_NAME OMNI_ARCH_NAME_RAW                                                                            // | || [O.3] ARCH_NAME ||
-/** @brief Human-readable platform label resolved at compile time. */                                                // | || [O.3] DOC_PNAME ||
-#define OMNI_PLAT_NAME OMNI_PLAT_NAME_RAW                                                                            // | || [O.3] PLAT_NAME ||
-#if defined(__cplusplus)                                                                                             // | || [O.3] IF_CXX    ||
-#define OMNI_C_STD_TIER 0                                                                                            // | || [O.3] C_TIER_0  ||
-#if (__cplusplus >= 202302L)                                                                                         // | || [O.3] CXX23_IF  ||
-#define OMNI_CXX_STD_TIER 23                                                                                         // | || [O.3] CXX_23    ||
-#elif (__cplusplus >= 202002L)                                                                                       // | || [O.3] CXX20_IF  ||
-#define OMNI_CXX_STD_TIER 20                                                                                         // | || [O.3] CXX_20    ||
-#elif (__cplusplus >= 201703L)                                                                                       // | || [O.3] CXX17_IF  ||
-#define OMNI_CXX_STD_TIER 17                                                                                         // | || [O.3] CXX_17    ||
-#else                                                                                                                // | || [O.3] CXX11_EL  ||
-#define OMNI_CXX_STD_TIER 11                                                                                         // | || [O.3] CXX_11    ||
-#endif                                                                                                               // | || [O.3] CXX_END   ||
-#else                                                                                                                // | || [O.3] ELSE_C    ||
-#define OMNI_CXX_STD_TIER 0                                                                                          // | || [O.3] CXX_0     ||
-#if defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L)                                                       // | || [O.3] C23_IF    ||
-#define OMNI_C_STD_TIER 23                                                                                           // | || [O.3] C_23      ||
-#elif defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201710L)                                                     // | || [O.3] C17_IF    ||
-#define OMNI_C_STD_TIER 17                                                                                           // | || [O.3] C_17      ||
-#elif defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 201112L)                                                     // | || [O.3] C11_IF    ||
-#define OMNI_C_STD_TIER 11                                                                                           // | || [O.3] C_11      ||
-#else                                                                                                                // | || [O.3] C99_EL    ||
-#define OMNI_C_STD_TIER 9                                                                                            // | || [O.3] C_99      ||
-#endif                                                                                                               // | || [O.3] C_END     ||
-#endif                                                                                                               // | || [O.3] STD_END   ||
-#if (OMNI_CXX_STD_TIER >= 17) || (OMNI_C_STD_TIER >= 23)                                                             // | || [O.3] ATTR_17   ||
-/** @brief Require callers to inspect return values (C23/C++17 [[nodiscard]] ladder). */                             // | || [O.3] DOC_NOD   ||
-#define OMNI_NODISCARD [[nodiscard]]                                                                                 // | || [O.3] NOD_ON    ||
-/** @brief Silence intentional unused-symbol diagnostics (C23/C++17 [[maybe_unused]]). */                            // | || [O.3] DOC_MU    ||
-#define OMNI_MAYBE_UNUSED [[maybe_unused]]                                                                           // | || [O.3] MU_STD    ||
-/** @brief Annotate intentional switch case fallthrough cleanly under -Wpedantic. */                                 // | || [O.3] DOC_FT    ||
-#define OMNI_FALLTHROUGH [[fallthrough]]                                                                             // | || [O.3] FT_STD    ||
-#else                                                                                                                // | || [O.3] ATTR_OLD  ||
-#define OMNI_NODISCARD                                                                                               // | || [O.3] NOD_OFF   ||
-#if defined(__GNUC__) || defined(__clang__)                                                                          // | || [O.3] GNU_MU    ||
-#define OMNI_MAYBE_UNUSED __attribute__((unused))                                                                    // | || [O.3] MU_GNU    ||
-#else                                                                                                                // | || [O.3] NOMU      ||
-#define OMNI_MAYBE_UNUSED                                                                                            // | || [O.3] MU_OFF    ||
-#endif                                                                                                               // | || [O.3] MU_END    ||
-#if (defined(__GNUC__) && (__GNUC__ >= 7)) || defined(__clang__)                                                     // | || [O.3] GNU_FT    ||
-#define OMNI_FALLTHROUGH __attribute__((fallthrough))                                                                // | || [O.3] FT_GNU    ||
-#else                                                                                                                // | || [O.3] NOFT      ||
-#define OMNI_FALLTHROUGH ((void)0)                                                                                   // | || [O.3] FT_OFF    ||
-#endif                                                                                                               // | || [O.3] FT_END    ||
-#endif                                                                                                               // | || [O.3] ATTR_END  ||
-#if defined(__cplusplus) || (OMNI_C_STD_TIER >= 23)                                                                  // | || [O.3] ALN_STD   ||
-/** @brief Portable ISO alignment query across C99..C23 and C++20..C++23. */                                         // | || [O.3] DOC_ALN   ||
-#define OMNI_ALIGNOF(T) alignof(T)                                                                                   // | || [O.3] ALN_23    ||
-#elif (OMNI_C_STD_TIER >= 11)                                                                                        // | || [O.3] ALN_11_IF ||
-#define OMNI_ALIGNOF(T) _Alignof(T)                                                                                  // | || [O.3] ALN_11    ||
-#elif defined(__GNUC__) || defined(__clang__)                                                                        // | || [O.3] ALN_99_IF ||
-#define OMNI_ALIGNOF(T) __extension__ __alignof__(T)                                                                 // | || [O.3] ALN_99    ||
-#else                                                                                                                // | || [O.3] ALN_ELS   ||
-#define OMNI_ALIGNOF(T) sizeof(T)                                                                                    // | || [O.3] ALN_SZ    ||
-#endif                                                                                                               // | || [O.3] ALN_END   ||
-#if defined(__cplusplus) || (OMNI_C_STD_TIER >= 23)                                                                  // | || [O.3] ALAS_STD  ||
-/** @brief Portable explicit byte alignment specifier across C99..C23 and C++20..C++23. */                           // | || [O.3] DOC_ALAS  ||
-#define OMNI_ALIGNAS(n) alignas(n)                                                                                   // | || [O.3] ALAS_23   ||
-#elif (OMNI_C_STD_TIER >= 11)                                                                                        // | || [O.3] ALAS_11IF ||
-#define OMNI_ALIGNAS(n) _Alignas(n)                                                                                  // | || [O.3] ALAS_11   ||
-#elif defined(__GNUC__) || defined(__clang__)                                                                        // | || [O.3] ALAS_99IF ||
-#define OMNI_ALIGNAS(n) __attribute__((aligned(n)))                                                                  // | || [O.3] ALAS_99   ||
-#else                                                                                                                // | || [O.3] ALAS_ELS  ||
-#define OMNI_ALIGNAS(n)                                                                                              // | || [O.3] ALAS_FB   ||
-#endif                                                                                                               // | || [O.3] ALAS_END  ||
-/** @brief Align object or struct field cleanly onto a 64-byte workstation cache line. */                            // | || [O.3] DOC_CLALN ||
-#define OMNI_CACHELINE_ALIGNED OMNI_ALIGNAS(64)                                                                      // | || [O.3] CL_ALIGN  ||
-#if defined(__cplusplus)                                                                                             // | || [O.3] NOEX_IF   ||
-/** @brief Zero-throw specifier for polyglot FFI helpers in C++ (empty in C). */                                     // | || [O.3] DOC_NOEX  ||
-#define OMNI_NOEXCEPT noexcept                                                                                       // | || [O.3] NOEX_ON   ||
-/** @brief Pointer aliasing hint (`restrict` in C99+, empty in C++). */                                              // | || [O.3] DOC_REST  ||
-#define OMNI_RESTRICT                                                                                                // | || [O.3] REST_OFF  ||
-/** @brief Type-safe null pointer literal (`nullptr` in C++/C23, `(void*)0` below). */                               // | || [O.3] DOC_NULL  ||
-#define OMNI_NULL nullptr                                                                                            // | || [O.3] NULL_PTR  ||
-#else                                                                                                                // | || [O.3] NOEX_EL   ||
-#define OMNI_NOEXCEPT                                                                                                // | || [O.3] NOEX_OFF  ||
-#define OMNI_RESTRICT restrict                                                                                       // | || [O.3] REST_ON   ||
-#if (OMNI_C_STD_TIER >= 23)                                                                                          // | || [O.3] NULL_23IF ||
-#define OMNI_NULL nullptr                                                                                            // | || [O.3] NULL_23   ||
-#else                                                                                                                // | || [O.3] NULL_OLD  ||
-#define OMNI_NULL ((void *)0)                                                                                        // | || [O.3] NULL_C99  ||
-#endif                                                                                                               // | || [O.3] NULL_END  ||
-#endif                                                                                                               // | || [O.3] C_CPP_END ||
-/** @brief Explicit ABI calling convention extension hook for cross-OS FFI surfaces. */                              // | || [O.3] DOC_CALL  ||
-#define OMNI_ABI_CALL                                                                                                // | || [O.3] ABI_CALL  ||
-#ifndef OMNI_STATIC_ASSERT                                                                                           // | || [O.3] SA_GUARD  ||
-#if defined(__cplusplus)                                                                                             // | || [O.3] SA_CXX    ||
-#define OMNI_STATIC_ASSERT(cond, uid, msg) static_assert((cond), msg)                                                // | || [O.3] SA_CXX_OK ||
-#elif (OMNI_C_STD_TIER >= 23)                                                                                        // | || [O.3] SA_C23    ||
-#define OMNI_STATIC_ASSERT(cond, uid, msg) static_assert((cond), msg)                                                // | || [O.3] SA_C23_OK ||
-#elif (OMNI_C_STD_TIER >= 11)                                                                                        // | || [O.3] SA_C11    ||
-#define OMNI_STATIC_ASSERT(cond, uid, msg) _Static_assert((cond), msg)                                               // | || [O.3] SA_C11_OK ||
-#else                                                                                                                // | || [O.3] SA_C99    ||
-#define OMNI_STATIC_ASSERT(cond, uid, msg) typedef char omni_static_assert_##uid[(cond) ? 1 : -1]                    // | || [O.3] SA_C99_OK ||
-#endif                                                                                                               // | || [O.3] SA_END    ||
-#endif /* OMNI_STATIC_ASSERT */                                                                                      // | || [O.3] SA_DONE   ||
-#if defined(__GNUC__) || defined(__clang__)                                                                          // | || [O.3] HINT_IF   ||
-#define OMNI_LIKELY(x) __builtin_expect(!!(x), 1)                                                                    // | || [O.3] LIKELY    ||
-#define OMNI_UNLIKELY(x) __builtin_expect(!!(x), 0)                                                                  // | || [O.3] UNLIKELY  ||
-#define OMNI_UNUSED __attribute__((unused))                                                                          // | || [O.3] UNUSED    ||
-#else                                                                                                                // | || [O.3] HINT_ELS  ||
-#define OMNI_LIKELY(x) (x)                                                                                           // | || [O.3] LIKELY_FB ||
-#define OMNI_UNLIKELY(x) (x)                                                                                         // | || [O.3] UNLKY_FB  ||
-#define OMNI_UNUSED                                                                                                  // | || [O.3] UNUSED_FB ||
-#endif                                                                                                               // | || [O.3] HINT_END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Polyglot ABI Types, Self-Configuring Chassis Probe & Coherence | Z=0 SURFACE ]-------------------------+ || [O.4] Z=0 BOX   ||
-// || | Fixed 12-byte POD chassis struct (0 padding holes) shared across C, C++, Rust #[repr(C)], Go CGO, and ASM.      | || [O.4] ABI_POD   ||
-/// @brief Fixed 12-byte compile-time host chassis descriptor (0 padding bytes).                                     // | || [O.4] DOC_STR1  ||
-/// @note Everyday: Records host CPU/OS class and screen column bounds cleanly.                                      // | || [O.4] DOC_STR2  ||
-/// @note Systems: Matches C++, Rust #[repr(C)], Go CGO, and ASM byte offsets 0..11.                                 // | || [O.4] DOC_STR3  ||
-struct omnicode_chassis_probe {                                                                                      // | || [O.4] CHASSIS_S ||
-  uint8_t arch_id;       /**< Host CPU ISA ID (OMNI_ARCH_* constant; byte offset 0). */                              // | || [O.4] F_ARCH    ||
-  uint8_t plat_id;       /**< Host OS/firmware ID (OMNI_PLAT_* constant; byte offset 1). */                          // | || [O.4] F_PLAT    ||
-  uint8_t ptr_bits;      /**< Native pointer bit width (32 or 64; byte offset 2). */                                 // | || [O.4] F_PTR     ||
-  uint8_t endian_little; /**< Byte order flag (1=little-endian, 0=big-endian; byte offset 3). */                     // | || [O.4] F_END     ||
-  uint8_t c_std_tier;    /**< Active ISO C tier (23/17/11/9 or 0 in C++; byte offset 4). */                          // | || [O.4] F_CSTD    ||
-  uint8_t cxx_std_tier;  /**< Active ISO C++ tier (23/20/17/11 or 0 in C; byte offset 5). */                         // | || [O.4] F_CXXSTD  ||
-  uint8_t hosted_env;    /**< Host flag (1=hosted OS, 0=bare/UEFI; byte offset 6). */                                // | || [O.4] F_HOSTED  ||
-  uint8_t default_tier;  /**< Boot elasticity tier (OMNI_TIER_MIN at t=0; byte offset 7). */                         // | || [O.4] F_TIER    ||
-  uint16_t view_cols_min;/**< Safe narrowest operator view column ceiling (80; bytes 8..9). */                       // | || [O.4] F_VMIN    ||
-  uint16_t view_cols_max;/**< Wide Option A Sovereign Vault ceiling (143; bytes 10..11). */                          // | || [O.4] F_VMAX    ||
-};                                                                                                                   // | || [O.4] END_STR   ||
-typedef struct omnicode_chassis_probe omnicode_chassis_probe_t;                                                      // | || [O.4] TYPEDEF   ||
-                                                                                                                     // | || [O.4] GAP_1     ||
-/// @brief Captures deterministic host architecture, standard tier & viewport limits at t=0.                         // | || [O.4] DOC_FN1A  ||
-/// @note Everyday: Builds the initial chassis card cleanly without disk I/O or heap allocation.                     // | || [O.4] DOC_FN1B  ||
-/// @note Systems: Pure inline POD builder; safe across C99..C23, C++20..23 & freestanding.                          // | || [O.4] DOC_FN1C  ||
-/// @return Fixed 12-byte omnicode_chassis_probe_t populated from compile-time probes.                               // | || [O.4] DOC_FN1R  ||
-OMNI_NODISCARD static inline omnicode_chassis_probe_t                                                                // | || [O.4] FN1_DECL  ||
-omni_chassis_probe_compile_time(void) OMNI_NOEXCEPT {                                                                // | || [O.4] FN_PROBE  ||
-  omnicode_chassis_probe_t p;                                                                                        // | || [O.4] VAR_P     ||
-  p.arch_id = (uint8_t)OMNI_ARCH_ID;                                                                                 // | || [O.4] SET_ARCH  ||
-  p.plat_id = (uint8_t)OMNI_PLAT_ID;                                                                                 // | || [O.4] SET_PLAT  ||
-  p.ptr_bits = (uint8_t)OMNI_PTR_BITS;                                                                               // | || [O.4] SET_PTR   ||
-  p.endian_little = (uint8_t)OMNI_ENDIAN_LITTLE;                                                                     // | || [O.4] SET_END   ||
-  p.c_std_tier = (uint8_t)OMNI_C_STD_TIER;                                                                           // | || [O.4] SET_C     ||
-  p.cxx_std_tier = (uint8_t)OMNI_CXX_STD_TIER;                                                                       // | || [O.4] SET_CXX   ||
-  p.hosted_env = (uint8_t)OMNI_HOSTED;                                                                               // | || [O.4] SET_HOST  ||
-  p.default_tier = (uint8_t)OMNI_TIER_MIN;                                                                           // | || [O.4] SET_TIER  ||
-  p.view_cols_min = (uint16_t)OMNI_VIEW_COLS_RESCUE;                                                                 // | || [O.4] SET_VMIN  ||
-  p.view_cols_max = (uint16_t)OMNI_VIEW_COLS_SOVEREIGN;                                                              // | || [O.4] SET_VMAX  ||
-  return p;                                                                                                          // | || [O.4] RET_P     ||
-}                                                                                                                    // | || [O.4] END_FN1   ||
-                                                                                                                     // | || [O.4] GAP_2     ||
-/// @brief Selects canonical 143/121/100/80 operator viewport width for active terminal/screen.                      // | || [O.4] DOC_FN2A  ||
-/// @note Everyday: Keeps Option A frames intact on desktops and steps down cleanly by tier.                         // | || [O.4] DOC_FN2B  ||
-/// @param[in] term_cols Available display/terminal column count measured on the host.                               // | || [O.4] DOC_FN2P  ||
-/// @return Canonical column budget (143, 121, 100, or 80).                                                          // | || [O.4] DOC_FN2R  ||
-OMNI_NODISCARD static inline uint16_t                                                                                // | || [O.4] FN2_DECL  ||
-omni_chassis_select_view_cols(uint16_t term_cols) OMNI_NOEXCEPT {                                                    // | || [O.4] FN_VIEW   ||
-  if (term_cols >= (uint16_t)OMNI_VIEW_COLS_SOVEREIGN) {                                                             // | || [O.4] IF_143    ||
-    return (uint16_t)OMNI_VIEW_COLS_SOVEREIGN;                                                                       // | || [O.4] RET_143   ||
-  }                                                                                                                  // | || [O.4] END_143   ||
-  if (term_cols >= (uint16_t)OMNI_VIEW_COLS_CONTENT) {                                                               // | || [O.4] IF_121    ||
-    return (uint16_t)OMNI_VIEW_COLS_CONTENT;                                                                         // | || [O.4] RET_121   ||
-  }                                                                                                                  // | || [O.4] END_121   ||
-  if (term_cols >= (uint16_t)OMNI_VIEW_COLS_COMPACT) {                                                               // | || [O.4] IF_100    ||
-    return (uint16_t)OMNI_VIEW_COLS_COMPACT;                                                                         // | || [O.4] RET_100   ||
-  }                                                                                                                  // | || [O.4] END_100   ||
-  return (uint16_t)OMNI_VIEW_COLS_RESCUE;                                                                            // | || [O.4] RET_80    ||
-}                                                                                                                    // | || [O.4] END_FN2   ||
-                                                                                                                     // | || [O.4] GAP_2B    ||
-/// @brief Classifies hardware L1/L2 cache line width into min/ideal/max/NULL resonance tier.                        // | || [O.4] DOC_FN4A  ||
-/// @note Systems: Maps 32->MIN(-1), 64->IDEAL(0), 128->MAX(+1), any other width->TIER_NULL(0xFF).                   // | || [O.4] DOC_FN4B  ||
-OMNI_NODISCARD static inline uint8_t                                                                                 // | || [O.4] FN4_DECL  ||
-omni_silicon_classify_cacheline(uint16_t line_bytes) OMNI_NOEXCEPT {                                                 // | || [O.4] FN_CLCLS  ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MIN) {                                                            // | || [O.4] CL_IF32   ||
-    return (uint8_t)OMNI_TIER_MIN;                                                                                   // | || [O.4] CL_RMIN   ||
-  }                                                                                                                  // | || [O.4] CL_E32    ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES) {                                                                // | || [O.4] CL_IF64   ||
-    return (uint8_t)OMNI_TIER_IDEAL;                                                                                 // | || [O.4] CL_RIDE   ||
-  }                                                                                                                  // | || [O.4] CL_E64    ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MAX) {                                                            // | || [O.4] CL_IF128  ||
-    return (uint8_t)OMNI_TIER_MAX;                                                                                   // | || [O.4] CL_RMAX   ||
-  }                                                                                                                  // | || [O.4] CL_E128   ||
-  return (uint8_t)OMNI_TIER_NULL;                                                                                    // | || [O.4] CL_RNULL  ||
-}                                                                                                                    // | || [O.4] END_FN4   ||
-                                                                                                                     // | || [O.4] GAP_2C    ||
-/// @brief Classifies SIMD vector register width into min/ideal/max/NULL elasticity tier.                            // | || [O.4] DOC_FN5A  ||
-/// @note Systems: Maps 8|16->MIN(-1), 32->IDEAL(0), 64->MAX(+1), invalid width->TIER_NULL(0xFF).                    // | || [O.4] DOC_FN5B  ||
-OMNI_NODISCARD static inline uint8_t                                                                                 // | || [O.4] FN5_DECL  ||
-omni_silicon_classify_simd(uint16_t simd_bytes) OMNI_NOEXCEPT {                                                      // | || [O.4] FN_SMCLS  ||
-  if (simd_bytes == (uint16_t)OMNI_SIMD_BYTES_MIN ||                                                                 // | || [O.4] SM_IF8    ||
-      simd_bytes == (uint16_t)OMNI_SIMD_BYTES_BASE) {                                                                // | || [O.4] SM_IF16   ||
-    return (uint8_t)OMNI_TIER_MIN;                                                                                   // | || [O.4] SM_RMIN   ||
-  }                                                                                                                  // | || [O.4] SM_E16    ||
-  if (simd_bytes == (uint16_t)OMNI_SIMD_BYTES_IDEAL) {                                                               // | || [O.4] SM_IF32   ||
-    return (uint8_t)OMNI_TIER_IDEAL;                                                                                 // | || [O.4] SM_RIDE   ||
-  }                                                                                                                  // | || [O.4] SM_E32    ||
-  if (simd_bytes == (uint16_t)OMNI_SIMD_BYTES_MAX) {                                                                 // | || [O.4] SM_IF64   ||
-    return (uint8_t)OMNI_TIER_MAX;                                                                                   // | || [O.4] SM_RMAX   ||
-  }                                                                                                                  // | || [O.4] SM_E64    ||
-  return (uint8_t)OMNI_TIER_NULL;                                                                                    // | || [O.4] SM_RNULL  ||
-}                                                                                                                    // | || [O.4] END_FN5   ||
-                                                                                                                     // | || [O.4] GAP_2D    ||
-/// @brief Returns aligned 9-cache-line Option A Vault slab bytes (288/576/1152) or 0 on NULL cell.                  // | || [O.4] DOC_FN6A  ||
-OMNI_NODISCARD static inline uint16_t                                                                                // | || [O.4] FN6_DECL  ||
-omni_silicon_slab_bytes(uint16_t line_bytes) OMNI_NOEXCEPT {                                                         // | || [O.4] FN_SLAB   ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MIN) {                                                            // | || [O.4] SB_IF32   ||
-    return (uint16_t)OMNI_VAULT_SLAB_BYTES_MIN;                                                                      // | || [O.4] SB_288    ||
-  }                                                                                                                  // | || [O.4] SB_E32    ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES) {                                                                // | || [O.4] SB_IF64   ||
-    return (uint16_t)OMNI_VAULT_SLAB_BYTES_IDEAL;                                                                    // | || [O.4] SB_576    ||
-  }                                                                                                                  // | || [O.4] SB_E64    ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MAX) {                                                            // | || [O.4] SB_IF128  ||
-    return (uint16_t)OMNI_VAULT_SLAB_BYTES_MAX;                                                                      // | || [O.4] SB_1152   ||
-  }                                                                                                                  // | || [O.4] SB_E128   ||
-  return 0U;                                                                                                         // | || [O.4] SB_NULL   ||
-}                                                                                                                    // | || [O.4] END_FN6   ||
-                                                                                                                     // | || [O.4] GAP_2E    ||
-/// @brief Returns cache-aligned byte stride for 208B RegBank (224 at 32B, 256 at 64/128B, 0 NULL).                  // | || [O.4] DOC_FN7A  ||
-OMNI_NODISCARD static inline uint16_t                                                                                // | || [O.4] FN7_DECL  ||
-omni_silicon_regbank_stride(uint16_t line_bytes) OMNI_NOEXCEPT {                                                     // | || [O.4] FN_RBSTR  ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MIN) {                                                            // | || [O.4] RB_IF32   ||
-    return (uint16_t)224U;                                                                                           // | || [O.4] RB_224    ||
-  }                                                                                                                  // | || [O.4] RB_E32    ||
-  if (line_bytes == (uint16_t)OMNI_CACHELINE_BYTES ||                                                                // | || [O.4] RB_IF64   ||
-      line_bytes == (uint16_t)OMNI_CACHELINE_BYTES_MAX) {                                                            // | || [O.4] RB_IF128  ||
-    return (uint16_t)OMNI_REGBANK_STRIDE_BYTES;                                                                      // | || [O.4] RB_256B   ||
-  }                                                                                                                  // | || [O.4] RB_E128   ||
-  return 0U;                                                                                                         // | || [O.4] RB_NULL   ||
-}                                                                                                                    // | || [O.4] END_FN7   ||
-                                                                                                                     // | || [O.4] GAP_3     ||
+// || | ChassisProbe (chassis.h) & transitive limb coherence helper shared across C99..23, C++20..23 & Rust.            | || [O.4] ABI_POD   ||
+#ifndef __ASSEMBLER__                                                                                                // | || [O.4] C_COHER   ||
 /* Split-Guard note: stays once-guarded here so Block 3 re-entry never redefines inline symbols. */                  // | || [O.4] SPLIT_NT  ||
 /// @brief Verifies transitive Bedrock DAG invariants for any computed limb bitmask.                                 // | || [O.4] DOC_FN3A  ||
 /// @note Everyday: Prevents high-level readers from starting without lower scanners.                                // | || [O.4] DOC_FN3B  ||
@@ -560,7 +168,7 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Re-Entrant Dispatcher                                       || [Z:+1] BODY     ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Re-Entrant Dispatcher                                      || [Z:+1] BODY     ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [B.0] OPEN      ||
 // || +---[ B.0: Internal Org Chart | Z=0 HEAD ]------------------------------------------------------------------------+ || [B.0] Z=0 BOX   ||
@@ -901,11 +509,21 @@ OMNI_STATIC_ASSERT(                                                             
 /** @brief Passes sentinels dual-reader sub-audit cleanly when sentinels/reader.h is not loaded. */                  // | || [A.2] DOC_ASR0  ||
 #define OMNI_BEDROCK_AUDIT_SRDR() (1 != 0)                                                                           // | || [A.2] DEF_ASR0  ||
 #endif                                                                                                               // | || [A.2] EN_SRDR_P ||
+#ifdef OMNI_BEDROCK_AUDIT_CHASSIS                                                                                    // | || [A.2] UN_ACHAS  ||
+#undef OMNI_BEDROCK_AUDIT_CHASSIS                                                                                    // | || [A.2] UD_ACHAS  ||
+#endif                                                                                                               // | || [A.2] EI_ACHAS  ||
+/** @brief Runs Floor 0 prelude and Floor 1 chassis self-audits cleanly. */                                          // | || [A.2] DOC_ACHAS ||
+#define OMNI_BEDROCK_AUDIT_CHASSIS() (omni_prelude_self_audit() && omni_chassis_self_audit())                        // | || [A.2] DEF_ACHAS ||
+#ifdef OMNI_BEDROCK_AUDIT_BASE                                                                                       // | || [A.2] UN_ABASE  ||
+#undef OMNI_BEDROCK_AUDIT_BASE                                                                                       // | || [A.2] UD_ABASE  ||
+#endif                                                                                                               // | || [A.2] EI_ABASE  ||
+/** @brief Checks limb mask coherence plus Floor 0/1 base self-audits. */                                            // | || [A.2] DOC_ABASE ||
+#define OMNI_BEDROCK_AUDIT_BASE() (OMNI_BEDROCK_MASK_OK() && OMNI_BEDROCK_AUDIT_CHASSIS())                           // | || [A.2] DEF_ABASE ||
 #ifdef OMNI_BEDROCK_AUDIT_CORE                                                                                       // | || [A.2] UN_ACORE  ||
 #undef OMNI_BEDROCK_AUDIT_CORE                                                                                       // | || [A.2] UD_ACORE  ||
 #endif                                                                                                               // | || [A.2] EI_ACORE  ||
-/** @brief Checks bedrock mask coherency plus scanner leaf self-audit cleanly. */                                    // | || [A.2] DOC_ACORE ||
-#define OMNI_BEDROCK_AUDIT_CORE() (OMNI_BEDROCK_MASK_OK() && OMNI_BEDROCK_AUDIT_SCAN())                              // | || [A.2] DEF_ACORE ||
+/** @brief Checks Floor 0/1 base coherence plus scanner leaf self-audit cleanly. */                                  // | || [A.2] DOC_ACORE ||
+#define OMNI_BEDROCK_AUDIT_CORE() (OMNI_BEDROCK_AUDIT_BASE() && OMNI_BEDROCK_AUDIT_SCAN())                           // | || [A.2] DEF_ACORE ||
 #ifdef OMNI_BEDROCK_AUDIT_SENTS                                                                                      // | || [A.2] UN_ASNTS  ||
 #undef OMNI_BEDROCK_AUDIT_SENTS                                                                                      // | || [A.2] UD_ASNTS  ||
 #endif                                                                                                               // | || [A.2] EI_ASNTS  ||
@@ -946,7 +564,7 @@ OMNI_STATIC_ASSERT(                                                             
 // || | WHY Systems: Exposes re-entrant seal macro, all 4 T4 switch states, baton consumers, and Exodus WEB echo.       | || [C.0] SYSTEMS   ||
 // || | [C.1] Re-Entrant Seal Macro | [C.2] 4 T4 Switch Positions | [C.3] Baton Consumers | [C.4] WEB Scripture Echo    | || [C.0] MAP       ||
 // || | @closing_contract archetype=c_header_orchestrator|seal_macro=true|guard_close=true|t4_positions=4               | || [C.0] CONTRACT  ||
-// || | @closing_contract+ web_echo=true|zero_heap=true|no_leak=true                                                    | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ third_key=true|zero_heap=true|no_leak=true                                                   | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Re-Entrant Output Seal & Stateless Polyglot Bus | Z=0 OUTPUT PORT ]------------------------------------+ || [C.1] Z=0 SEAL  ||
@@ -972,6 +590,7 @@ OMNI_STATIC_ASSERT(                                                             
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // ||   + - [ C.4: Scripture Anchor Echo (ALGO-02 WEB=+1 Light) | Z=-1 SANCTUARY ] -------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Exodus 25:40 -- "See that you make them after their pattern..."                           : || [Z:-1] EXODUS   ||
+// ||   : @scripture_third_key James 4:16 (open:WEB) [C124.232[++0+0]]                                                  : || [Z:-1] 3RD KEY  ||
+// ||   :   "But now you glory in your boasting. All such boasting is evil."                                            : || [Z:-1] VERSE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+

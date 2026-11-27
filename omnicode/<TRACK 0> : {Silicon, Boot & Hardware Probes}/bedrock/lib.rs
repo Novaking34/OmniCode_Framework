@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-11-26                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Core)                                         | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 bare_metal no_std + std | C bedrock.h ABI parity                           | || [M.5] CHASSIS   ||
 // || | @scale         O(1) 12B ChassisProbe & 7-bit DAG check; O(N) pure-core leaf cascades                            | || [M.5] SCALE     ||
-// || | @seams         peers: include/bedrock/bedrock.h, bedrock/omni/bedrock.{omni,tape} | mods: scan,sentinels,reg    | || [M.6] SEAMS     ||
+// || | @seams         peers: include/bedrock/bedrock.h, bedrock/omni/bedrock.{omni,tape} | mods: chassis,scan,snt,reg  | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Compiles under #![cfg_attr(not(feature = "std"), no_std)] with zero deps/heap/unsafe.         | || [M.6] INVAR 2   ||
 // || |                3. Enforces 12B #[repr(C)] ChassisProbe, silicon bounds, 7-bit DAG & self-audits.                | || [M.6] INVAR 3   ||
@@ -34,7 +34,7 @@
 // ||   : @scripture_web 1 Corinthians 3:11                                                                             : || [Z:-1] WEB (+1) ||
 // ||   :   "For no one can lay any other foundation than that which has been laid, which is Jesus Christ."             : || [Z:-1] LIGHT    ||
 // ||   : @principle     Unified no_std bedrock crate hub cascades self-audits and chassis coherence cleanly            : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:95b56f648fb869d5:d907c596ed7886ce594def1f0a30726ae607bb7e3fee689e                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:cbfcc0dd23eeffa5692bb26f:87cc2358d2c77c334ce2dbd495bf6cc8c56a67b5473b8e19      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -72,6 +72,8 @@
 /*! assert!(bedrock_self_audit().is_ok()); */                                                                        // | || [O.1] CRATE_D19 ||
 /*! ``` */                                                                                                           // | || [O.1] CRATE_D20 ||
 #![cfg_attr(not(feature = "std"), no_std)]                                                                           // | || [O.1] NO_STD    ||
+/** Floor 1 host chassis constants, 12B [`ChassisProbe`], viewport steps & cell bounds. */                           // | || [O.1] DOC_CHS   ||
+pub mod chassis;                                                                                                     // | || [O.1] MOD_CHS   ||
 /** Zero-heap 7-bit ASCII scanner, radix decoders, 140/100 vault collider, and identity parser. */                   // | || [O.1] DOC_SCN   ||
 pub mod scan;                                                                                                        // | || [O.1] MOD_SCN   ||
 /** Out-of-band `Tryte5` sentinel control codes (`243..=255`) and dual-format table readers. */                      // | || [O.1] DOC_SNT   ||
@@ -81,6 +83,7 @@ pub mod registers;                                                              
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Canonical Crate Re-Exports & Internal Self-Audit Bridge | Z=0 FIREWALL ]-------------------------------+ || [O.2] Z=0 BOX   ||
+pub use crate::chassis::*;                                                                                           // | || [O.2] EXP_CHS   ||
 pub use crate::registers::{                                                                                          // | || [O.2] EXP_REG1  ||
     RegBank, RegError, RegisterPlane, RegisterSpec, RegisterTable, RegisterTrace,                                    // | || [O.2] EXP_REG2  ||
 };                                                                                                                   // | || [O.2] EXP_REG3  ||
@@ -98,7 +101,7 @@ use crate::sentinels::reader::sentinel_reader_self_audit;                       
 use crate::sentinels::sentinels_self_audit;                                                                          // | || [O.2] AUD_SNT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
-// || +---[ O.3: Polyglot Version, Arch/Platform/Tier Bounds & 7-Bit Limb Mask | Z=0 BOUNDS ]---------------------------+ || [O.3] Z=0 BOX   ||
+// || +---[ O.3: Polyglot Version, Rev 5 Lock & Track 0 ABI Coordinates | Z=0 BOUNDS ]----------------------------------+ || [O.3] Z=0 BOX   ||
 /** Crate semantic version compiled from Cargo metadata (`0.1.3`). */                                                // | || [O.3] DOC_VER   ||
 pub const TRACK0_CRATE_VERSION: &str = env!("CARGO_PKG_VERSION");                                                    // | || [O.3] CRATE_VER ||
 /** Track 0 lifecycle coordinate lock string (`13%` of Cycle 0 toward `1.0.0`). */                                   // | || [O.3] DOC_CRD   ||
@@ -109,96 +112,9 @@ pub const BEDROCK_INTERFACE_REV: u8 = 5;                                        
 pub const BEDROCK_ABI_MAJOR: u8 = 0;                                                                                 // | || [O.3] ABI_MAJ   ||
 /** Track 0 ABI semantic minor version (`OMNI_BEDROCK_ABI_MINOR`). */                                                // | || [O.3] DOC_MIN   ||
 pub const BEDROCK_ABI_MINOR: u8 = 1;                                                                                 // | || [O.3] ABI_MIN   ||
-/** Architecture identifier when host CPU ISA is unrecognized (`0`, `OMNI_ARCH_UNKNOWN`). */                         // | || [O.3] DOC_A0    ||
-pub const ARCH_UNKNOWN: u8 = 0;                                                                                      // | || [O.3] ARCH_0    ||
-/** Architecture identifier for 64-bit `x86_64` targets (`1`, `OMNI_ARCH_X86_64`). */                                // | || [O.3] DOC_A1    ||
-pub const ARCH_X86_64: u8 = 1;                                                                                       // | || [O.3] ARCH_1    ||
-/** Architecture identifier for 64-bit ARM AArch64 targets (`2`, `OMNI_ARCH_AARCH64`). */                            // | || [O.3] DOC_A2    ||
-pub const ARCH_AARCH64: u8 = 2;                                                                                      // | || [O.3] ARCH_2    ||
-/** Architecture identifier for 64-bit RISC-V RV64 targets (`3`, `OMNI_ARCH_RISCV64`). */                            // | || [O.3] DOC_A3    ||
-pub const ARCH_RISCV64: u8 = 3;                                                                                      // | || [O.3] ARCH_3    ||
-/** Platform identifier for freestanding bare-metal targets (`0`, `OMNI_PLAT_BARE_METAL`). */                        // | || [O.3] DOC_P0    ||
-pub const PLAT_BARE_METAL: u8 = 0;                                                                                   // | || [O.3] PLAT_0    ||
-/** Platform identifier for hosted Linux targets (`1`, `OMNI_PLAT_LINUX`). */                                        // | || [O.3] DOC_P1    ||
-pub const PLAT_LINUX: u8 = 1;                                                                                        // | || [O.3] PLAT_1    ||
-/** Platform identifier for hosted Windows targets (`2`, `OMNI_PLAT_WINDOWS`). */                                    // | || [O.3] DOC_P2    ||
-pub const PLAT_WINDOWS: u8 = 2;                                                                                      // | || [O.3] PLAT_2    ||
-/** Platform identifier for hosted Apple Darwin/macOS targets (`3`, `OMNI_PLAT_MACOS`). */                           // | || [O.3] DOC_P3    ||
-pub const PLAT_MACOS: u8 = 3;                                                                                        // | || [O.3] PLAT_3    ||
-/** Platform identifier for freestanding UEFI firmware targets (`4`, `OMNI_PLAT_UEFI`). */                           // | || [O.3] DOC_P4    ||
-pub const PLAT_UEFI: u8 = 4;                                                                                         // | || [O.3] PLAT_4    ||
-/** Elasticity floor tier (`0`, headless survival baseline `OMNI_TIER_MIN`). */                                      // | || [O.3] DOC_T0    ||
-pub const TIER_MIN: u8 = 0;                                                                                          // | || [O.3] TIER_0    ||
-/** Elasticity balanced workstation tier (`1`, `OMNI_TIER_IDEAL`). */                                                // | || [O.3] DOC_T1    ||
-pub const TIER_IDEAL: u8 = 1;                                                                                        // | || [O.3] TIER_1    ||
-/** Elasticity full-chassis headroom tier (`2`, `OMNI_TIER_MAX`). */                                                 // | || [O.3] DOC_T2    ||
-pub const TIER_MAX: u8 = 2;                                                                                          // | || [O.3] TIER_2    ||
-/** Invalid silicon-cell trap sentinel (`0xFF`, `OMNI_TIER_NULL`). */                                                // | || [O.3] DOC_TNUL  ||
-pub const TIER_NULL: u8 = 0xFF;                                                                                      // | || [O.3] TIER_NULL ||
-/** Rescue/serial TTY operator column floor (`80`, `OMNI_VIEW_COLS_RESCUE`). */                                      // | || [O.3] DOC_V80   ||
-pub const VIEW_COLS_RESCUE: u16 = 80;                                                                                // | || [O.3] V_80      ||
-/** Compact terminal operator column width (`100`, `OMNI_VIEW_COLS_COMPACT`). */                                     // | || [O.3] DOC_V100  ||
-pub const VIEW_COLS_COMPACT: u16 = 100;                                                                              // | || [O.3] V_100     ||
-/** Option A inner content room column budget (`121`, `OMNI_VIEW_COLS_CONTENT`). */                                  // | || [O.3] DOC_V121  ||
-pub const VIEW_COLS_CONTENT: u16 = 121;                                                                              // | || [O.3] V_121     ||
-/** Full Option A Sovereign Vault column width (`143`, `OMNI_VIEW_COLS_SOVEREIGN`). */                               // | || [O.3] DOC_V143  ||
-pub const VIEW_COLS_SOVEREIGN: u16 = 143;                                                                            // | || [O.3] V_143     ||
-/** Physical Option A Vault record span including 1 LF byte (`144`, `OMNI_VAULT_RECORD_BYTES`). */                   // | || [O.3] DOC_VREC  ||
-pub const VAULT_RECORD_BYTES: usize = 144;                                                                           // | || [O.3] VREC_144  ||
-/** Standard MMU virtual memory 4 KiB page size (`4096`, `OMNI_PAGE_SIZE_BYTES`). */                                 // | || [O.3] DOC_PG4K  ||
-pub const PAGE_SIZE_BYTES: usize = 4096;                                                                             // | || [O.3] PG_4096   ||
-/** Standard x86_64/ARM64 2 MiB huge-page byte span (`2097152`, `OMNI_PAGE_HUGE_BYTES`). */                          // | || [O.3] DOC_PG2M  ||
-pub const PAGE_HUGE_BYTES: usize = 2_097_152;                                                                        // | || [O.3] PG_2M     ||
-/** Minimum silicon L1/L2 cache line width (`32` B, `-1` lens, `OMNI_CACHELINE_BYTES_MIN`). */                       // | || [O.3] DOC_CLMN  ||
-pub const CACHELINE_BYTES_MIN: u16 = 32;                                                                             // | || [O.3] CL_32     ||
-/** Ideal workstation/server L1/L2 cache line width (`64` B, `0` lens, `OMNI_CACHELINE_BYTES`). */                   // | || [O.3] DOC_CLID  ||
-pub const CACHELINE_BYTES: u16 = 64;                                                                                 // | || [O.3] CL_64     ||
-/** Maximum wide spatial cache line width (`128` B, `+1` lens, `OMNI_CACHELINE_BYTES_MAX`). */                       // | || [O.3] DOC_CLMX  ||
-pub const CACHELINE_BYTES_MAX: u16 = 128;                                                                            // | || [O.3] CL_128    ||
-/** Minimum 64-bit scalar/vector register width (`8` B, `OMNI_SIMD_BYTES_MIN`). */                                   // | || [O.3] DOC_SMN   ||
-pub const SIMD_BYTES_MIN: u16 = 8;                                                                                   // | || [O.3] SIMD_8    ||
-/** Baseline 128-bit SSE2/NEON/RVV-128 SIMD width (`16` B, `OMNI_SIMD_BYTES_BASE`). */                               // | || [O.3] DOC_SBS   ||
-pub const SIMD_BYTES_BASE: u16 = 16;                                                                                 // | || [O.3] SIMD_16   ||
-/** Ideal 256-bit AVX2 workstation SIMD width (`32` B, `OMNI_SIMD_BYTES_IDEAL`). */                                  // | || [O.3] DOC_SID   ||
-pub const SIMD_BYTES_IDEAL: u16 = 32;                                                                                // | || [O.3] SIMD_32   ||
-/** Maximum 512-bit AVX-512 cache-line-wide SIMD ceiling (`64` B, `OMNI_SIMD_BYTES_MAX`). */                         // | || [O.3] DOC_SMX   ||
-pub const SIMD_BYTES_MAX: u16 = 64;                                                                                  // | || [O.3] SIMD_64   ||
-/** Universal 9-cache-line Vault resonance factor (`9`, `OMNI_VAULT_SLAB_CACHELINES`). */                            // | || [O.3] DOC_SL9   ||
-pub const VAULT_SLAB_CACHELINES: u16 = 9;                                                                            // | || [O.3] SLAB_9    ||
-/** Minimum aligned Vault slab record count at 32 B (`2`, `OMNI_VAULT_SLAB_RECORDS_MIN`). */                         // | || [O.3] DOC_SR2   ||
-pub const VAULT_SLAB_RECORDS_MIN: u16 = 2;                                                                           // | || [O.3] SLAB_R2   ||
-/** Ideal aligned Vault slab record count at 64 B (`4`, `OMNI_VAULT_SLAB_RECORDS_IDEAL`). */                         // | || [O.3] DOC_SR4   ||
-pub const VAULT_SLAB_RECORDS_IDEAL: u16 = 4;                                                                         // | || [O.3] SLAB_R4   ||
-/** Maximum aligned Vault slab record count at 128 B (`8`, `OMNI_VAULT_SLAB_RECORDS_MAX`). */                        // | || [O.3] DOC_SR8   ||
-pub const VAULT_SLAB_RECORDS_MAX: u16 = 8;                                                                           // | || [O.3] SLAB_R8   ||
-/** Minimum aligned Vault slab span (`288` B = `9 * 32`, `OMNI_VAULT_SLAB_BYTES_MIN`). */                            // | || [O.3] DOC_SB288 ||
-pub const VAULT_SLAB_BYTES_MIN: u16 = 288;                                                                           // | || [O.3] SLAB_288  ||
-/** Ideal aligned Vault slab span (`576` B = `9 * 64`, `OMNI_VAULT_SLAB_BYTES_IDEAL`). */                            // | || [O.3] DOC_SB576 ||
-pub const VAULT_SLAB_BYTES_IDEAL: u16 = 576;                                                                         // | || [O.3] SLAB_576  ||
-/** Maximum aligned Vault slab span (`1152` B = `9 * 128`, `OMNI_VAULT_SLAB_BYTES_MAX`). */                          // | || [O.3] DOC_SB1K  ||
-pub const VAULT_SLAB_BYTES_MAX: u16 = 1152;                                                                          // | || [O.3] SLAB_1152 ||
-/** Ideal 64B cache line count for one 208B RegBank (`4`, `OMNI_REGBANK_CACHELINES_IDEAL`). */                       // | || [O.3] DOC_RBCL  ||
-pub const REGBANK_CACHELINES_IDEAL: u16 = 4;                                                                         // | || [O.3] RB_CL4    ||
-/** Cache-line-aligned RegBank stride at 64 B lines (`256` B, `OMNI_REGBANK_STRIDE_BYTES`). */                       // | || [O.3] DOC_RBST  ||
-pub const REGBANK_STRIDE_BYTES: u16 = 256;                                                                           // | || [O.3] RB_256    ||
-/** Physical 6-transistor CMOS SRAM cell count per bit (`6`, `OMNI_SRAM_6T_TRANSISTORS_PER_BIT`). */                 // | || [O.3] DOC_6T    ||
-pub const SRAM_6T_TRANSISTORS_PER_BIT: u16 = 6;                                                                      // | || [O.3] SRAM_6T   ||
-/** Compile-time target SIMD register byte ceiling (`OMNI_SIMD_BYTES_ACTIVE`). */                                    // | || [O.3] DOC_SIMDA ||
-pub const SIMD_BYTES_ACTIVE: u16 = if cfg!(target_feature = "avx512f") {                                             // | || [O.3] SIMD_AC1  ||
-    SIMD_BYTES_MAX                                                                                                   // | || [O.3] SIMD_AC2  ||
-} else if cfg!(target_feature = "avx2") {                                                                            // | || [O.3] SIMD_AC3  ||
-    SIMD_BYTES_IDEAL                                                                                                 // | || [O.3] SIMD_AC4  ||
-} else if cfg!(any(target_feature = "sse2", target_feature = "neon")) {                                              // | || [O.3] SIMD_AC5  ||
-    SIMD_BYTES_BASE                                                                                                  // | || [O.3] SIMD_AC6  ||
-} else {                                                                                                             // | || [O.3] SIMD_AC7  ||
-    SIMD_BYTES_MIN                                                                                                   // | || [O.3] SIMD_AC8  ||
-};                                                                                                                   // | || [O.3] SIMD_AC9  ||
-/** Compile-time flag (`1`/`0`) indicating AVX2 256-bit SIMD target availability. */                                 // | || [O.3] DOC_IAVX2 ||
-pub const ISA_HAS_AVX2: u8 = if cfg!(target_feature = "avx2") { 1 } else { 0 };                                      // | || [O.3] ISA_AVX2  ||
-/** Compile-time flag (`1`/`0`) indicating hardware AES instruction availability. */                                 // | || [O.3] DOC_IAES  ||
-pub const ISA_HAS_AES: u8 = if cfg!(target_feature = "aes") { 1 } else { 0 };                                        // | || [O.3] ISA_AES   ||
-/** Compile-time flag (`1`/`0`) indicating hardware SHA-256 silicon instruction availability. */                     // | || [O.3] DOC_ISHA  ||
-pub const ISA_HAS_SHA: u8 = if cfg!(target_feature = "sha") { 1 } else { 0 };                                        // | || [O.3] ISA_SHA   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+// ||                                                                                                                     || [O.4] OPEN      ||
+// || +---[ O.4: Orthogonal 7-Bit Limb DAG Masks (ChassisProbe -> Floor 1 chassis.rs) | Z=0 SURFACE ]-------------------+ || [O.4] Z=0 BOX   ||
 /** Limb bit 0 (`1 << 0`): Tryte5 control and trap sentinels (`243..=255`). */                                       // | || [O.3] DOC_B0    ||
 pub const BEDROCK_BIT_SENTINELS: u32 = 1 << 0;                                                                       // | || [O.3] BIT_0     ||
 /** Limb bit 1 (`1 << 1`): Zero-heap ASCII slice, radix decoders & vault collider. */                                // | || [O.3] DOC_B1    ||
@@ -219,50 +135,6 @@ pub const BEDROCK_ACTIVE_MASK_RUST: u32 = BEDROCK_BIT_SENTINELS                 
     | BEDROCK_BIT_REGISTERS                                                                                          // | || [O.3] ACTM_3    ||
     | BEDROCK_BIT_SENTINEL_READER                                                                                    // | || [O.3] ACTM_4    ||
     | BEDROCK_BIT_REG_READER;                                                                                        // | || [O.3] ACTM_5    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
-// ||                                                                                                                     || [O.4] OPEN      ||
-// || +---[ O.4: Exact 12-Byte Host Chassis Descriptor (ChassisProbe / bedrock.h Parity) | Z=0 SURFACE ]----------------+ || [O.4] Z=0 BOX   ||
-/** Fixed 12-byte compile-time host chassis descriptor (`#[repr(C)]`, zero padding). */                              // | || [O.4] DOC_CP1   ||
-/** */                                                                                                               // | || [O.4] DOC_CP2   ||
-/** ### For Everyday Builders & Non-Programmers */                                                                   // | || [O.4] DOC_CP3   ||
-/** Records CPU family, OS/firmware mode, pointer size, and safe screen column bounds cleanly. */                    // | || [O.4] DOC_CP4   ||
-/** */                                                                                                               // | || [O.4] DOC_CP5   ||
-/** ### For Systems Programmers & Engine Architects */                                                               // | || [O.4] DOC_CP6   ||
-/** Bit-identical field order and 12-byte ABI layout matching `omnicode_chassis_probe_t` in */                       // | || [O.4] DOC_CP7   ||
-/** `include/bedrock/bedrock.h` across C99..C23, C++20..23, Rust, Go CGO, and Assembly. */                           // | || [O.4] DOC_CP8   ||
-/** */                                                                                                               // | || [O.4] DOC_CP9   ||
-/** # Examples */                                                                                                    // | || [O.4] DOC_CP10  ||
-/** */                                                                                                               // | || [O.4] DOC_CP11  ||
-/** ``` */                                                                                                           // | || [O.4] DOC_CP12  ||
-/** use omnicode_track0::{ChassisProbe, VIEW_COLS_RESCUE, VIEW_COLS_SOVEREIGN, probe_chassis}; */                    // | || [O.4] DOC_CP13  ||
-/** assert_eq!(core::mem::size_of::<ChassisProbe>(), 12); */                                                         // | || [O.4] DOC_CP14  ||
-/** let p = probe_chassis(); */                                                                                      // | || [O.4] DOC_CP15  ||
-/** assert_eq!((p.view_cols_min, p.view_cols_max), (VIEW_COLS_RESCUE, VIEW_COLS_SOVEREIGN)); */                      // | || [O.4] DOC_CP16  ||
-/** ``` */                                                                                                           // | || [O.4] DOC_CP17  ||
-#[repr(C)]                                                                                                           // | || [O.4] CP_REPR   ||
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [O.4] CP_DRV    ||
-pub struct ChassisProbe {                                                                                            // | || [O.4] CP_DEF    ||
-    /** Host CPU ISA identifier (`ARCH_*`; byte offset `0`). */                                                      // | || [O.4] CP_ARD    ||
-    pub arch_id: u8,                                                                                                 // | || [O.4] CP_AR     ||
-    /** Host OS or firmware identifier (`PLAT_*`; byte offset `1`). */                                               // | || [O.4] CP_PLD    ||
-    pub plat_id: u8,                                                                                                 // | || [O.4] CP_PL     ||
-    /** Native target pointer width (`32` or `64`; byte offset `2`). */                                              // | || [O.4] CP_PTD    ||
-    pub ptr_bits: u8,                                                                                                // | || [O.4] CP_PT     ||
-    /** Byte order flag (`1` for little-endian, `0` for big-endian; byte offset `3`). */                             // | || [O.4] CP_END    ||
-    pub endian_little: u8,                                                                                           // | || [O.4] CP_EN     ||
-    /** Active ISO C standard tier (`0` inside pure Rust build; byte offset `4`). */                                 // | || [O.4] CP_CSD    ||
-    pub c_std_tier: u8,                                                                                              // | || [O.4] CP_CS     ||
-    /** Active ISO C++ standard tier (`0` inside pure Rust build; byte offset `5`). */                               // | || [O.4] CP_CXD    ||
-    pub cxx_std_tier: u8,                                                                                            // | || [O.4] CP_CX     ||
-    /** Hosted OS flag (`1` for Linux/Win/macOS under `std`, `0` bare/UEFI; byte `6`). */                            // | || [O.4] CP_HSD    ||
-    pub hosted_env: u8,                                                                                              // | || [O.4] CP_HS     ||
-    /** Boot elasticity tier (`TIER_MIN` at `t=0`; byte offset `7`). */                                              // | || [O.4] CP_TRD    ||
-    pub default_tier: u8,                                                                                            // | || [O.4] CP_TR     ||
-    /** Safe narrowest operator view ceiling (`80`; byte offsets `8..=9`). */                                        // | || [O.4] CP_VND    ||
-    pub view_cols_min: u16,                                                                                          // | || [O.4] CP_VN     ||
-    /** Wide Option A Sovereign column ceiling (`143`; byte offsets `10..=11`). */                                   // | || [O.4] CP_VXD    ||
-    pub view_cols_max: u16,                                                                                          // | || [O.4] CP_VX     ||
-}                                                                                                                    // | || [O.4] CP_END_S  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [O.5] Z=-1 BOX  ||
@@ -273,225 +145,21 @@ pub struct ChassisProbe {                                                       
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [O.6] Z=-1 BOX  ||
-// ||   : @intake_posture no_std_crate=true|no_std=true|zero_heap=true|repr_c=true|zero_unsafe=true                     : || [O.6] PROMISE   ||
+// ||   : @intake_posture no_std_crate=true|no_std=true|zero_heap=true|zero_unsafe=true                                 : || [O.6] PROMISE   ||
 // ||   : Submodules mounted, 7-bit limb masks pinned, and 12B ChassisProbe aligned cleanly at t=0.                     : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Chassis Probe, Viewports & Limb Coherence                   || [Z:+1] BODY     ||
-// || Org Map: [B.0] Index | [B.1] Chassis Probe | [B.2] Viewport & Silicon | [B.3] Limb DAG Coherence                    || [Z:0] BLUEPRINT ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Transitive Limb DAG Coherence Routing                      || [Z:+1] BODY     ||
+// || Org Map: [B.0] Index | [B.1] Transitive 7-Bit Bedrock Limb DAG Coherence (`bedrock_mask_is_coherent`)               || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [B.0] OPEN      ||
 // || +---[ B.0: Internal Org Chart & Hub Cogs | Z=0 NAVIGATION MAP ]---------------------------------------------------+ || [B.0] Z=0 BOX   ||
-// || | - [B.1] [Square]   Host Chassis Probe & Labels (`probe_chassis`, `arch_name`, `plat_name`)                      | || [B.0] COG_1     ||
-// || | - [B.2] <Triangle> Elastic 143/121/100/80 Viewport & Silicon Cell Resonance (`select_view_cols` etc.)           | || [B.0] COG_2     ||
-// || | - [B.3] {Circle}   Table-Driven Transitive 7-Bit Bedrock Limb DAG Checker (`bedrock_mask_is_coherent`)          | || [B.0] COG_3     ||
+// || | - [B.1] {Circle}   Table-Driven Transitive 7-Bit Bedrock Limb DAG Checker (`bedrock_mask_is_coherent`)          | || [B.0] COG_1     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
-// || +---[ B.1: [Square] Compile-Time Host Chassis Probe & Label Helpers | Z=0 COGS ]----------------------------------+ || [B.1] Z=0 BOX   ||
-/** Resolves host CPU architecture, OS/bare-metal mode, ptr width & viewports at compile time. */                    // | || [B.1] DOC_PC1   ||
-/** */                                                                                                               // | || [B.1] DOC_PC2   ||
-/** ### For Everyday Builders & Non-Programmers */                                                                   // | || [B.1] DOC_PC3   ||
-/** Detects host CPU, OS/firmware mode & viewport bounds without calling any allocator or I/O. */                    // | || [B.1] DOC_PC4   ||
-/** */                                                                                                               // | || [B.1] DOC_PC5   ||
-/** ### For Systems Programmers & Engine Architects */                                                               // | || [B.1] DOC_PC6   ||
-/** Mirrors `omni_chassis_probe_compile_time()` in `bedrock.h`. Under `--no-default-features`, */                    // | || [B.1] DOC_PC7   ||
-/** `bare_metal`/`uefi` overrides host OS detection so `hosted_env` reliably drops to `0`. */                        // | || [B.1] DOC_PC8   ||
-/** */                                                                                                               // | || [B.1] DOC_PC9   ||
-/** # Examples */                                                                                                    // | || [B.1] DOC_PC10  ||
-/** ``` */                                                                                                           // | || [B.1] DOC_PC11  ||
-/** use omnicode_track0::{TIER_MIN, probe_chassis}; */                                                               // | || [B.1] DOC_PC12  ||
-/** let p = probe_chassis(); */                                                                                      // | || [B.1] DOC_PC13  ||
-/** assert!(p.ptr_bits == 32 || p.ptr_bits == 64); */                                                                // | || [B.1] DOC_PC14  ||
-/** assert_eq!(p.default_tier, TIER_MIN); */                                                                         // | || [B.1] DOC_PC15  ||
-/** ``` */                                                                                                           // | || [B.1] DOC_PC16  ||
-#[must_use]                                                                                                          // | || [B.1] PC_MU     ||
-pub const fn probe_chassis() -> ChassisProbe {                                                                       // | || [B.1] FN_PC     ||
-    let arch_id = if cfg!(target_arch = "x86_64") {                                                                  // | || [B.1] PC_AX64   ||
-        ARCH_X86_64                                                                                                  // | || [B.1] PC_AX64V  ||
-    } else if cfg!(target_arch = "aarch64") {                                                                        // | || [B.1] PC_AA64   ||
-        ARCH_AARCH64                                                                                                 // | || [B.1] PC_AA64V  ||
-    } else if cfg!(target_arch = "riscv64") {                                                                        // | || [B.1] PC_ARV    ||
-        ARCH_RISCV64                                                                                                 // | || [B.1] PC_ARVV   ||
-    } else {                                                                                                         // | || [B.1] PC_AELS   ||
-        ARCH_UNKNOWN                                                                                                 // | || [B.1] PC_AUNK   ||
-    };                                                                                                               // | || [B.1] PC_AEND   ||
-    // Force bare-metal/UEFI reporting when compiled without `std`, even on hosted dev toolchains.                   // | || [B.1] PC_WHY    ||
-    let (plat_id, hosted_env) = if cfg!(not(feature = "std")) {                                                      // | || [B.1] PC_NSTD   ||
-        if cfg!(target_os = "uefi") { (PLAT_UEFI, 0) } else { (PLAT_BARE_METAL, 0) }                                 // | || [B.1] PC_BM     ||
-    } else if cfg!(target_os = "uefi") {                                                                             // | || [B.1] PC_UEFI   ||
-        (PLAT_UEFI, 0)                                                                                               // | || [B.1] PC_UEFIV  ||
-    } else if cfg!(target_os = "linux") {                                                                            // | || [B.1] PC_LIN    ||
-        (PLAT_LINUX, 1)                                                                                              // | || [B.1] PC_LINV   ||
-    } else if cfg!(target_os = "windows") {                                                                          // | || [B.1] PC_WIN    ||
-        (PLAT_WINDOWS, 1)                                                                                            // | || [B.1] PC_WINV   ||
-    } else if cfg!(target_os = "macos") {                                                                            // | || [B.1] PC_MAC    ||
-        (PLAT_MACOS, 1)                                                                                              // | || [B.1] PC_MACV   ||
-    } else {                                                                                                         // | || [B.1] PC_PELS   ||
-        (PLAT_BARE_METAL, 0)                                                                                         // | || [B.1] PC_PBM    ||
-    };                                                                                                               // | || [B.1] PC_PEND   ||
-    ChassisProbe {                                                                                                   // | || [B.1] PC_STR    ||
-        arch_id,                                                                                                     // | || [B.1] PC_F0     ||
-        plat_id,                                                                                                     // | || [B.1] PC_F1     ||
-        ptr_bits: if cfg!(target_pointer_width = "32") { 32 } else { 64 },                                           // | || [B.1] PC_F2     ||
-        endian_little: if cfg!(target_endian = "little") { 1 } else { 0 },                                           // | || [B.1] PC_F3     ||
-        c_std_tier: 0,                                                                                               // | || [B.1] PC_F4     ||
-        cxx_std_tier: 0,                                                                                             // | || [B.1] PC_F5     ||
-        hosted_env,                                                                                                  // | || [B.1] PC_F6     ||
-        default_tier: TIER_MIN,                                                                                      // | || [B.1] PC_F7     ||
-        view_cols_min: VIEW_COLS_RESCUE,                                                                             // | || [B.1] PC_F8     ||
-        view_cols_max: VIEW_COLS_SOVEREIGN,                                                                          // | || [B.1] PC_F9     ||
-    }                                                                                                                // | || [B.1] PC_STRE   ||
-}                                                                                                                    // | || [B.1] FN_PCE    ||
-/** Maps an `ARCH_*` identifier to its canonical lowercase ISA label. */                                             // | || [B.1] DOC_AN1   ||
-/** */                                                                                                               // | || [B.1] DOC_AN2   ||
-/** # Examples */                                                                                                    // | || [B.1] DOC_AN3   ||
-/** ``` */                                                                                                           // | || [B.1] DOC_AN4   ||
-/** use omnicode_track0::{ARCH_X86_64, arch_name}; */                                                                // | || [B.1] DOC_AN5   ||
-/** assert_eq!(arch_name(ARCH_X86_64), "x86_64"); */                                                                 // | || [B.1] DOC_AN6   ||
-/** assert_eq!(arch_name(99), "unknown"); */                                                                         // | || [B.1] DOC_AN7   ||
-/** ``` */                                                                                                           // | || [B.1] DOC_AN8   ||
-#[inline]                                                                                                            // | || [B.1] AN_INL    ||
-#[must_use]                                                                                                          // | || [B.1] AN_MU     ||
-pub const fn arch_name(arch_id: u8) -> &'static str {                                                                // | || [B.1] FN_AN     ||
-    match arch_id {                                                                                                  // | || [B.1] AN_M      ||
-        ARCH_X86_64 => "x86_64",                                                                                     // | || [B.1] AN_1      ||
-        ARCH_AARCH64 => "aarch64",                                                                                   // | || [B.1] AN_2      ||
-        ARCH_RISCV64 => "riscv64",                                                                                   // | || [B.1] AN_3      ||
-        _ => "unknown",                                                                                              // | || [B.1] AN_O      ||
-    }                                                                                                                // | || [B.1] AN_ME     ||
-}                                                                                                                    // | || [B.1] FN_ANE    ||
-/** Maps a `PLAT_*` identifier to its canonical lowercase platform/firmware label. */                                // | || [B.1] DOC_PN1   ||
-/** */                                                                                                               // | || [B.1] DOC_PN2   ||
-/** # Examples */                                                                                                    // | || [B.1] DOC_PN3   ||
-/** ``` */                                                                                                           // | || [B.1] DOC_PN4   ||
-/** use omnicode_track0::{PLAT_LINUX, PLAT_UEFI, plat_name}; */                                                      // | || [B.1] DOC_PN5   ||
-/** assert_eq!(plat_name(PLAT_LINUX), "linux"); */                                                                   // | || [B.1] DOC_PN6   ||
-/** assert_eq!(plat_name(PLAT_UEFI), "uefi"); */                                                                     // | || [B.1] DOC_PN7   ||
-/** ``` */                                                                                                           // | || [B.1] DOC_PN8   ||
-#[inline]                                                                                                            // | || [B.1] PN_INL    ||
-#[must_use]                                                                                                          // | || [B.1] PN_MU     ||
-pub const fn plat_name(plat_id: u8) -> &'static str {                                                                // | || [B.1] FN_PN     ||
-    match plat_id {                                                                                                  // | || [B.1] PN_M      ||
-        PLAT_LINUX => "linux",                                                                                       // | || [B.1] PN_1      ||
-        PLAT_WINDOWS => "windows",                                                                                   // | || [B.1] PN_2      ||
-        PLAT_MACOS => "darwin",                                                                                      // | || [B.1] PN_3      ||
-        PLAT_UEFI => "uefi",                                                                                         // | || [B.1] PN_4      ||
-        _ => "bare_metal",                                                                                           // | || [B.1] PN_O      ||
-    }                                                                                                                // | || [B.1] PN_ME     ||
-}                                                                                                                    // | || [B.1] FN_PNE    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// ||                                                                                                                     || [B.2] OPEN      ||
-// || +---[ B.2: <Triangle> Elastic Viewport (143/121/100/80) & Silicon-Cell Tier Classifiers | Z=0 COGS ]--------------+ || [B.2] Z=0 BOX   ||
-/** Selects the widest safe operator viewport (`143`, `121`, `100`, or `80`) for `term_cols`. */                     // | || [B.2] DOC_SVC1  ||
-/** */                                                                                                               // | || [B.2] DOC_SVC2  ||
-/** ### For Everyday Builders & Non-Programmers */                                                                   // | || [B.2] DOC_SVC3  ||
-/** Keeps Option A frames crisp on desktops and steps down cleanly on rescue TTYs. */                                // | || [B.2] DOC_SVC4  ||
-/** */                                                                                                               // | || [B.2] DOC_SVC5  ||
-/** # Examples */                                                                                                    // | || [B.2] DOC_SVC6  ||
-/** ``` */                                                                                                           // | || [B.2] DOC_SVC7  ||
-/** use omnicode_track0::select_view_cols; */                                                                        // | || [B.2] DOC_SVC8  ||
-/** assert_eq!(select_view_cols(160), 143); */                                                                       // | || [B.2] DOC_SVC9  ||
-/** assert_eq!(select_view_cols(121), 121); */                                                                       // | || [B.2] DOC_SVC9B ||
-/** assert_eq!(select_view_cols(105), 100); */                                                                       // | || [B.2] DOC_SVC10 ||
-/** assert_eq!(select_view_cols(72), 80); */                                                                         // | || [B.2] DOC_SVC11 ||
-/** ``` */                                                                                                           // | || [B.2] DOC_SVC12 ||
-#[inline]                                                                                                            // | || [B.2] SVC_INL   ||
-#[must_use]                                                                                                          // | || [B.2] SVC_MU    ||
-pub const fn select_view_cols(term_cols: u16) -> u16 {                                                               // | || [B.2] FN_SVC    ||
-    if term_cols >= VIEW_COLS_SOVEREIGN {                                                                            // | || [B.2] SVC_143   ||
-        VIEW_COLS_SOVEREIGN                                                                                          // | || [B.2] SVC_R143  ||
-    } else if term_cols >= VIEW_COLS_CONTENT {                                                                       // | || [B.2] SVC_121   ||
-        VIEW_COLS_CONTENT                                                                                            // | || [B.2] SVC_R121  ||
-    } else if term_cols >= VIEW_COLS_COMPACT {                                                                       // | || [B.2] SVC_100   ||
-        VIEW_COLS_COMPACT                                                                                            // | || [B.2] SVC_R100  ||
-    } else {                                                                                                         // | || [B.2] SVC_ELS   ||
-        VIEW_COLS_RESCUE                                                                                             // | || [B.2] SVC_R80   ||
-    }                                                                                                                // | || [B.2] SVC_END   ||
-}                                                                                                                    // | || [B.2] FN_SVCE   ||
-/** Classifies CPU L1/L2 cache line bytes (`32`/`64`/`128`) into `-1`/`0`/`+1` or `TIER_NULL`. */                    // | || [B.2] DOC_CL1   ||
-/** */                                                                                                               // | || [B.2] DOC_CL2   ||
-/** # Examples */                                                                                                    // | || [B.2] DOC_CL3   ||
-/** ``` */                                                                                                           // | || [B.2] DOC_CL4   ||
-/** use omnicode_track0::{TIER_IDEAL, TIER_MAX, TIER_MIN, TIER_NULL, classify_cacheline}; */                         // | || [B.2] DOC_CL5   ||
-/** assert_eq!(classify_cacheline(32), TIER_MIN); */                                                                 // | || [B.2] DOC_CL6   ||
-/** assert_eq!(classify_cacheline(64), TIER_IDEAL); */                                                               // | || [B.2] DOC_CL7   ||
-/** assert_eq!(classify_cacheline(128), TIER_MAX); */                                                                // | || [B.2] DOC_CL8   ||
-/** assert_eq!(classify_cacheline(48), TIER_NULL); */                                                                // | || [B.2] DOC_CL9   ||
-/** ``` */                                                                                                           // | || [B.2] DOC_CL10  ||
-#[inline]                                                                                                            // | || [B.2] CL_INL    ||
-#[must_use]                                                                                                          // | || [B.2] CL_MU     ||
-pub const fn classify_cacheline(line_bytes: u16) -> u8 {                                                             // | || [B.2] FN_CL     ||
-    match line_bytes {                                                                                               // | || [B.2] CL_M      ||
-        CACHELINE_BYTES_MIN => TIER_MIN,                                                                             // | || [B.2] CL_RMIN   ||
-        CACHELINE_BYTES => TIER_IDEAL,                                                                               // | || [B.2] CL_RIDE   ||
-        CACHELINE_BYTES_MAX => TIER_MAX,                                                                             // | || [B.2] CL_RMAX   ||
-        _ => TIER_NULL,                                                                                              // | || [B.2] CL_RNULL  ||
-    }                                                                                                                // | || [B.2] CL_ME     ||
-}                                                                                                                    // | || [B.2] FN_CLE    ||
-/** Classifies SIMD vector width (`8`/`16`/`32`/`64` B) into elasticity tiers or `TIER_NULL`. */                     // | || [B.2] DOC_SM1   ||
-/** */                                                                                                               // | || [B.2] DOC_SM2   ||
-/** # Examples */                                                                                                    // | || [B.2] DOC_SM3   ||
-/** ``` */                                                                                                           // | || [B.2] DOC_SM4   ||
-/** use omnicode_track0::{TIER_IDEAL, TIER_MAX, TIER_MIN, TIER_NULL, classify_simd}; */                              // | || [B.2] DOC_SM5   ||
-/** assert_eq!(classify_simd(16), TIER_MIN); */                                                                      // | || [B.2] DOC_SM6   ||
-/** assert_eq!(classify_simd(32), TIER_IDEAL); */                                                                    // | || [B.2] DOC_SM7   ||
-/** assert_eq!(classify_simd(64), TIER_MAX); */                                                                      // | || [B.2] DOC_SM8   ||
-/** assert_eq!(classify_simd(24), TIER_NULL); */                                                                     // | || [B.2] DOC_SM9   ||
-/** ``` */                                                                                                           // | || [B.2] DOC_SM10  ||
-#[inline]                                                                                                            // | || [B.2] SM_INL    ||
-#[must_use]                                                                                                          // | || [B.2] SM_MU     ||
-pub const fn classify_simd(simd_bytes: u16) -> u8 {                                                                  // | || [B.2] FN_SM     ||
-    match simd_bytes {                                                                                               // | || [B.2] SM_M      ||
-        SIMD_BYTES_MIN | SIMD_BYTES_BASE => TIER_MIN,                                                                // | || [B.2] SM_RMIN   ||
-        SIMD_BYTES_IDEAL => TIER_IDEAL,                                                                              // | || [B.2] SM_RIDE   ||
-        SIMD_BYTES_MAX => TIER_MAX,                                                                                  // | || [B.2] SM_RMAX   ||
-        _ => TIER_NULL,                                                                                              // | || [B.2] SM_RNULL  ||
-    }                                                                                                                // | || [B.2] SM_ME     ||
-}                                                                                                                    // | || [B.2] FN_SME    ||
-/** Returns 9-cache-line Option A Vault slab bytes (`288`/`576`/`1152`) or `0` on invalid. */                        // | || [B.2] DOC_SB1   ||
-/** */                                                                                                               // | || [B.2] DOC_SB2   ||
-/** # Examples */                                                                                                    // | || [B.2] DOC_SB3   ||
-/** ``` */                                                                                                           // | || [B.2] DOC_SB4   ||
-/** use omnicode_track0::vault_slab_bytes; */                                                                        // | || [B.2] DOC_SB5   ||
-/** assert_eq!(vault_slab_bytes(32), 288); */                                                                        // | || [B.2] DOC_SB6   ||
-/** assert_eq!(vault_slab_bytes(64), 576); */                                                                        // | || [B.2] DOC_SB7   ||
-/** assert_eq!(vault_slab_bytes(128), 1152); */                                                                      // | || [B.2] DOC_SB8   ||
-/** assert_eq!(vault_slab_bytes(48), 0); */                                                                          // | || [B.2] DOC_SB9   ||
-/** ``` */                                                                                                           // | || [B.2] DOC_SB10  ||
-#[inline]                                                                                                            // | || [B.2] SB_INL    ||
-#[must_use]                                                                                                          // | || [B.2] SB_MU     ||
-pub const fn vault_slab_bytes(line_bytes: u16) -> u16 {                                                              // | || [B.2] FN_SB     ||
-    match line_bytes {                                                                                               // | || [B.2] SB_M      ||
-        CACHELINE_BYTES_MIN => VAULT_SLAB_BYTES_MIN,                                                                 // | || [B.2] SB_288    ||
-        CACHELINE_BYTES => VAULT_SLAB_BYTES_IDEAL,                                                                   // | || [B.2] SB_576    ||
-        CACHELINE_BYTES_MAX => VAULT_SLAB_BYTES_MAX,                                                                 // | || [B.2] SB_1152   ||
-        _ => 0,                                                                                                      // | || [B.2] SB_NULL   ||
-    }                                                                                                                // | || [B.2] SB_ME     ||
-}                                                                                                                    // | || [B.2] FN_SBE    ||
-/** Cache-aligned stride for `208`B `RegBank` (`224` at `32`B, `256` at `64`/`128`B). */                             // | || [B.2] DOC_RB1   ||
-/** */                                                                                                               // | || [B.2] DOC_RB2   ||
-/** # Examples */                                                                                                    // | || [B.2] DOC_RB3   ||
-/** ``` */                                                                                                           // | || [B.2] DOC_RB4   ||
-/** use omnicode_track0::regbank_stride_bytes; */                                                                    // | || [B.2] DOC_RB5   ||
-/** assert_eq!(regbank_stride_bytes(32), 224); */                                                                    // | || [B.2] DOC_RB6   ||
-/** assert_eq!(regbank_stride_bytes(64), 256); */                                                                    // | || [B.2] DOC_RB7   ||
-/** assert_eq!(regbank_stride_bytes(128), 256); */                                                                   // | || [B.2] DOC_RB8   ||
-/** assert_eq!(regbank_stride_bytes(96), 0); */                                                                      // | || [B.2] DOC_RB9   ||
-/** ``` */                                                                                                           // | || [B.2] DOC_RB10  ||
-#[inline]                                                                                                            // | || [B.2] RB_INL    ||
-#[must_use]                                                                                                          // | || [B.2] RB_MU     ||
-pub const fn regbank_stride_bytes(line_bytes: u16) -> u16 {                                                          // | || [B.2] FN_RB     ||
-    match line_bytes {                                                                                               // | || [B.2] RB_M      ||
-        CACHELINE_BYTES_MIN => 224,                                                                                  // | || [B.2] RB_224    ||
-        CACHELINE_BYTES | CACHELINE_BYTES_MAX => REGBANK_STRIDE_BYTES,                                               // | || [B.2] RB_256    ||
-        _ => 0,                                                                                                      // | || [B.2] RB_NULL   ||
-    }                                                                                                                // | || [B.2] RB_ME     ||
-}                                                                                                                    // | || [B.2] FN_RBE    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-// ||                                                                                                                     || [B.3] OPEN      ||
-// || +---[ B.3: {Circle} Transitive Bedrock Limb DAG Coherence Checker | Z=0 COGS ]------------------------------------+ || [B.3] Z=0 BOX   ||
+// || +---[ B.1: {Circle} Transitive Bedrock Limb DAG Coherence Checker | Z=0 COGS ]------------------------------------+ || [B.1] Z=0 BOX   ||
 /** Verifies transitive downward DAG prerequisites for any `BEDROCK_BIT_*` limb bitmask. */                          // | || [B.3] DOC_COH1  ||
 /** */                                                                                                               // | || [B.3] DOC_COH2  ||
 /** ### For Systems Programmers & Engine Architects */                                                               // | || [B.3] DOC_COH3  ||
@@ -536,7 +204,7 @@ pub const fn bedrock_mask_is_coherent(mask: u32) -> bool {                      
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [Z:-1] GATE     ||
 // ||   + - [ Contract & Block 4 Handoff (BODY --> AUDIT) | Z=-1 SANCTUARY ] -------------------------------------------+ || [Z:-1] CONTRACT ||
-// ||   : @body_contract archetype=operational|subsystems=3|no_std=true|zero_heap=true                                  : || [Z:-1] PROMISE  ||
+// ||   : @body_contract archetype=operational|subsystems=1|no_std=true|zero_heap=true                                  : || [Z:-1] PROMISE  ||
 // ||   : @body_contract+ zero_unsafe=true|no_leak=true                                                                 : || [Z:-1] PROMISE+ ||
 // ||   : BODY --> AUDIT hands chassis probe, silicon helpers, and DAG coherence cleanly to Block 4 pins.               : || [Z:-1] READY    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
@@ -549,11 +217,11 @@ pub const fn bedrock_mask_is_coherent(mask: u32) -> bool {                      
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
 // || | WHY Everyday: Confirms chassis probe sizes, silicon bounds, and every submodule self-check pass upfront.        | || [A.0] HUMAN     ||
-// || | WHY Systems: Verification locks 10 const asserts; Validation runs bedrock_self_audit() across all 5             | || [A.0] ENGINE    ||
+// || | WHY Systems: Verification locks 6 const asserts; Validation runs bedrock_self_audit() across all 6              | || [A.0] ENGINE    ||
 // || |   submodule probes plus 4 ontological test sections (+1/0/-1/NULL T4) before AUDIT --> CLOSING.                 | || [A.0] ENGINE2   ||
 // || | Signal Triad: Catch=cfg chassis | Throw=Result<(), &'static str> | Tripwire=0xF3/0xF9/0xFB + static pin.        | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
-// || | @audit_contract+ static_asserts=10|self_audit=true|unit_tests=4|four_sections=true                              | || [A.0] CONTRACT+ ||
+// || | @audit_contract+ static_asserts=6|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
 // || | @audit_contract+ t4_tripwires=true|zero_heap=true|no_leak=true                                                  | || [A.0] CONTRACT2 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
@@ -574,23 +242,6 @@ const _: () = assert!(core::mem::size_of::<ChassisProbe>() == 12);              
 const _: () = assert!(core::mem::size_of::<RegBank>() == 208);                                                       // | || [A.1] PIN_RB208 ||
 const _: () = assert!(bedrock_mask_is_coherent(BEDROCK_ACTIVE_MASK_RUST));                                           // | || [A.1] PIN_DAGOK ||
 const _: () = assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_REG_READER));                                            // | || [A.1] PIN_DAGNO ||
-const _: () = assert!(                                                                                               // | || [A.1] PIN_VW1   ||
-    VIEW_COLS_RESCUE == 80 && VIEW_COLS_COMPACT == 100                                                               // | || [A.1] PIN_VW2   ||
-        && VIEW_COLS_CONTENT == 121 && VIEW_COLS_SOVEREIGN == 143 && VAULT_RECORD_BYTES == 144                       // | || [A.1] PIN_VW2B  ||
-);                                                                                                                   // | || [A.1] PIN_VW3   ||
-const _: () = assert!(                                                                                               // | || [A.1] PIN_SL1   ||
-    (VAULT_SLAB_CACHELINES * CACHELINE_BYTES_MIN) == VAULT_SLAB_BYTES_MIN                                            // | || [A.1] PIN_SL2   ||
-        && (VAULT_SLAB_CACHELINES * CACHELINE_BYTES) == VAULT_SLAB_BYTES_IDEAL                                       // | || [A.1] PIN_SL3   ||
-        && (VAULT_SLAB_CACHELINES * CACHELINE_BYTES_MAX) == VAULT_SLAB_BYTES_MAX                                     // | || [A.1] PIN_SL4   ||
-);                                                                                                                   // | || [A.1] PIN_SL5   ||
-const _: () = assert!(                                                                                               // | || [A.1] PIN_RB1   ||
-    VAULT_SLAB_BYTES_IDEAL == (4 * VAULT_RECORD_BYTES as u16)                                                        // | || [A.1] PIN_RB2   ||
-        && (REGBANK_CACHELINES_IDEAL * CACHELINE_BYTES) == REGBANK_STRIDE_BYTES                                      // | || [A.1] PIN_RB3   ||
-);                                                                                                                   // | || [A.1] PIN_RB4   ||
-const _: () = assert!(                                                                                               // | || [A.1] PIN_PG1   ||
-    PAGE_SIZE_BYTES.is_multiple_of(CACHELINE_BYTES as usize)                                                         // | || [A.1] PIN_PG2   ||
-        && (SRAM_6T_TRANSISTORS_PER_BIT * 8 * CACHELINE_BYTES) == 3072                                               // | || [A.1] PIN_PG3   ||
-);                                                                                                                   // | || [A.1] PIN_PG4   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: Cascading Pure In-Memory Bedrock Preflight Gate | Z=0 AUDIT ]------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -604,20 +255,7 @@ const _: () = assert!(                                                          
 /** assert!(omnicode_track0::bedrock_self_audit().is_ok()); */                                                       // | || [A.2] DOC_SA8   ||
 /** ``` */                                                                                                           // | || [A.2] DOC_SA9   ||
 pub fn bedrock_self_audit() -> Result<(), &'static str> {                                                            // | || [A.2] FN_SA     ||
-    let chassis = probe_chassis();                                                                                   // | || [A.2] SA_CH     ||
-    if chassis.view_cols_min != VIEW_COLS_RESCUE                                                                     // | || [A.2] SA_VW1    ||
-        || chassis.view_cols_max != VIEW_COLS_SOVEREIGN                                                              // | || [A.2] SA_VW2    ||
-        || select_view_cols(143) != VIEW_COLS_SOVEREIGN                                                              // | || [A.2] SA_VW3    ||
-        || select_view_cols(121) != VIEW_COLS_CONTENT                                                                // | || [A.2] SA_VW3B   ||
-        || select_view_cols(100) != VIEW_COLS_COMPACT                                                                // | || [A.2] SA_VW4    ||
-        || select_view_cols(79) != VIEW_COLS_RESCUE                                                                  // | || [A.2] SA_VW5    ||
-        || classify_cacheline(64) != TIER_IDEAL                                                                      // | || [A.2] SA_CL64   ||
-        || classify_cacheline(48) != TIER_NULL                                                                       // | || [A.2] SA_CLBAD  ||
-        || vault_slab_bytes(64) != VAULT_SLAB_BYTES_IDEAL                                                            // | || [A.2] SA_SL64   ||
-        || regbank_stride_bytes(64) != REGBANK_STRIDE_BYTES                                                          // | || [A.2] SA_RB64   ||
-    {                                                                                                                // | || [A.2] SA_VW6    ||
-        return Err("bedrock self-audit failed: chassis viewport bounds drifted");                                    // | || [A.2] SA_VERR   ||
-    }                                                                                                                // | || [A.2] SA_VEND   ||
+    chassis_self_audit()?;                                                                                           // | || [A.2] SA_CHS    ||
     if !bedrock_mask_is_coherent(BEDROCK_ACTIVE_MASK_RUST)                                                           // | || [A.2] SA_DG1    ||
         || bedrock_mask_is_coherent(BEDROCK_BIT_SENTINEL_READER)                                                     // | || [A.2] SA_DG2    ||
     {                                                                                                                // | || [A.2] SA_DG3    ||
@@ -688,6 +326,7 @@ mod tests {                                                                     
         assert_eq!(regbank_stride_bytes(64), 256);                                                                   // | || [A.3] T3_RB64   ||
         assert_eq!(regbank_stride_bytes(128), 256);                                                                  // | || [A.3] T3_RB128  ||
         assert_eq!(regbank_stride_bytes(96), 0);                                                                     // | || [A.3] T3_RBNUL  ||
+        assert!(crate::chassis::is_chassis_ready());                                                                 // | || [A.3] T3_A5B    ||
         assert!(crate::scan::is_scan_ready());                                                                       // | || [A.3] T3_A6     ||
         assert!(crate::sentinels::is_sentinels_ready());                                                             // | || [A.3] T3_A7     ||
         assert!(crate::sentinels::reader::is_sentinel_reader_ready());                                               // | || [A.3] T3_A8     ||
@@ -716,7 +355,7 @@ mod tests {                                                                     
 // || | WHY Systems: Exposes pure is_bedrock_ready(), bedrock_status(), BEDROCK_MODULE_ID & T4 handoff.                 | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via bedrock_self_audit & 4 ontological sections.                               | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -743,7 +382,7 @@ pub fn bedrock_status() -> &'static str {                                       
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 10 static pins + bedrock_self_audit + 4 test sections green.                                     | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 6 static pins + bedrock_self_audit + 4 test sections green.                                      | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Hub initialized with active mask 0x1F; waiting on Pass 2/Track 1 callers.                        | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Incoherent DAG mask or leaf preflight error snaps cleanly back.                                  | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Broken 0x7F bitmask, ChassisProbe ABI drift, or W^X fault locks build.                           | || [C.2] NULL HALT ||
@@ -755,9 +394,10 @@ pub const BEDROCK_MODULE_ID: &str = "omnicode.track0.bedrock";                  
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by 1 Corinthians 3:11) | Z=-1 SANCTUARY ]--------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | NO ONE CAN LAY ANY OTHER FOUNDATION ] -----------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo 1 Corinthians 3:11 :: "For no one can lay any other foundation than that                  : || [Z:-1] ECHO_1   ||
-// ||   :   which has been laid, which is Jesus Christ."                                                                : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | NO ONE CAN LAY ANY OTHER FOUNDATION ] ----------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Ezekiel 27:18 (open:WEB) [C87.3[---0-]]                                                  : || [Z:-1] 3RD KEY  ||
+// ||   :   "Damascus was your merchant for the multitude of your handiworks, by reason of the multitude of all kinds   : || [Z:-1] VERSE    ||
+// ||   :    of riches, with the wine of Helbon, and white wool."                                                       : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

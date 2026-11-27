@@ -33,7 +33,7 @@
 // ||   : @scripture_web Psalms 139:23                                                                                  : || [Z:-1] WEB (+1) ||
 // ||   :   "Search me, God, and know my heart. Try me, and know my thoughts."                                          : || [Z:-1] LIGHT    ||
 // ||   : @principle     Scanner unit bench proves 143/140/100 colliders, bounded radices, and four schema pairs        : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:8a3d29e283f65f7c:703db44f02ea0b3fbc11555014f6f25a07b23cc0dcbcd86c                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:5608cfeeb0de6838699b80dc:664844ceee663fdef54a0fb9d115c54657eddc049c9d5802      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -365,7 +365,7 @@ fn test_unit_scan_sec4_emergence_readiness() {                                  
 // || | WHY Systems: Exposes is_scan_unit_ready(), scan_unit_status(), SCAN_UNIT_BENCH_MODULE_ID & T4 handoff.          | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 5 static pins, self-audit, and 4 unit test sections in Block 4.            | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -388,8 +388,9 @@ pub const SCAN_UNIT_BENCH_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock.
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Psalms 139:23) | Z=-1 SANCTUARY ]-------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | SEARCH ME, GOD, AND KNOW MY HEART ] -------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Psalms 139:23 :: "Search me, God, and know my heart. Try me, and know my thoughts."       : || [Z:-1] ECHO_1   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | SEARCH ME, GOD, AND KNOW MY HEART ] ------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Romans 13:14 (open:WEB) [C116.100[0-+-0]]                                                : || [Z:-1] 3RD KEY  ||
+// ||   :   "But put on the Lord Jesus Christ, and make no provision for the flesh, for its lusts."                     : || [Z:-1] VERSE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

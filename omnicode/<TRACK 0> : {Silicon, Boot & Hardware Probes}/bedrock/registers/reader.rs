@@ -35,7 +35,7 @@
 // ||   :   "I will write on the tables the words that were on the first tables which you broke,                        : || [Z:-1] LIGHT    ||
 // ||   :    and you shall put them in the ark."                                                                        : || [Z:-1] LIGHT2   ||
 // ||   : @principle     Dual zero-heap TOML and tablet parsers decode 27 registers with exact source provenance        : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:cd8be47bca6645bb:2c05a4bb20c25022eed1c284e865f6fdfde08be9062d8387                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:e46392dec79ab5df9a570b11:129727d810aead19521d2a317231c801aea0e1c601b09d87      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -603,7 +603,7 @@ mod tests {                                                                     
 // || | WHY Systems: Exposes is_register_reader_ready(), register_reader_status(), REGISTER_READER_MODULE_ID & T4.      | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 3 static pins, register_reader_self_audit(), and 4 test sections.          | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -630,9 +630,10 @@ pub const REGISTER_READER_MODULE_ID: &str = "omnicode.track0.bedrock.registers.r
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Deuteronomy 10:2) | Z=-1 SANCTUARY ]----------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | WRITE ON THE TABLES THE WORDS WHICH YOU BROKE ] -------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Deuteronomy 10:2 :: "I will write on the tables the words that were on the first          : || [Z:-1] ECHO_1   ||
-// ||   :   tables which you broke, and you shall put them in the ark."                                                 : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | WRITE ON THE TABLES THE WORDS WHICH YOU BROKE ] ------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Isaiah 43:4 (open:WEB) [C76.45[-0+--]]                                                   : || [Z:-1] 3RD KEY  ||
+// ||   :   "Since you have been precious and honored in my sight, and I have loved you; therefore I will give people   : || [Z:-1] VERSE    ||
+// ||   :    in your place, and nations instead of your life."                                                          : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

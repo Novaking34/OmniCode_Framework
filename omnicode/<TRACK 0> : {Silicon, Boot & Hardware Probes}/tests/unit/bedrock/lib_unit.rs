@@ -35,7 +35,7 @@
 // ||   :    flood arose, the stream broke against that house, and could not shake it, because it was founded on        : || [Z:-1] LIGHT2   ||
 // ||   :    the rock."                                                                                                 : || [Z:-1] LIGHT3   ||
 // ||   : @principle     Hub unit bench proves 12B ChassisProbe, silicon cells, and all 128 limb DAG states             : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:5716ad414104ed86:3ab9c2610072a18e74f2e45db7b19701e12353dff407fd0f                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:4a361e920e14413145b89b2e:fcb45fd1508b0f2b2c127314cc8095472b7d7c9bac9602d9      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -329,7 +329,7 @@ fn test_unit_lib_sec4_emergence_cascading_hub_readiness() {                     
 // || | WHY Systems: Exposes is_lib_unit_ready(), lib_unit_status(), LIB_UNIT_BENCH_MODULE_ID & T4 handoff.             | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 4 static pins, self-audit, and 4 pure tests (36/128 DAG).                  | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -352,10 +352,10 @@ pub const LIB_UNIT_BENCH_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock.l
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Luke 6:48) | Z=-1 SANCTUARY ]-----------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | LAID A FOUNDATION ON THE ROCK ] -----------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Luke 6:48 :: "He is like a man building a house, who dug and went deep, and laid a        : || [Z:-1] ECHO_1   ||
-// ||   :   foundation on the rock. When a flood arose, the stream broke against that house, and could not shake it,    : || [Z:-1] ECHO_2   ||
-// ||   :   because it was founded on the rock."                                                                        : || [Z:-1] ECHO_3   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | LAID A FOUNDATION ON THE ROCK ] ----------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Job 20:18 (open:WEB) [C54.225[++0--]]                                                    : || [Z:-1] 3RD KEY  ||
+// ||   :   "That for which he labored he shall restore, and shall not swallow it down. According to the substance that : || [Z:-1] VERSE    ||
+// ||   :    he has gotten, he shall not rejoice."                                                                      : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

@@ -14,7 +14,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-11-24                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-11-26                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -37,7 +37,7 @@
 ||   : @scripture_web Psalms 119:89                                                                                     : || [Z:-1] WEB (+1) ||
 ||   :   "Yahweh, your word is settled in heaven forever." [C65.192]                                                    : || [Z:-1] LIGHT    ||
 ||   : @principle     Fixed sentinel boundaries keep data bytes and trap signals disjoint                               : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V1:6817b73b4b6f229a:5a18c085783cf5e2628603a1b379f46eb9883cdf5cc27ea6                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:946a658fc223e65e40723b0d:08955e37616b154a108aefca912b0af57f9ff8de133dff87         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
@@ -74,7 +74,7 @@
 ||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Visual Tryte5 Space & 13 Sentinels           | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual Tryte5 Space & 13 Sentinels          | [Z:+1] BODY     || [Z:+1] BODY     ||
 || Level 2 Cogs: [B.0] Visual Memory Map | [B.1] T4 | [B.2] Escape | [B.3] 7 Traps | [B.4] NULL 0xFF | [B.5] Contract     || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ B.0: INTERNAL ORG CHART, VISUAL TRYTE5 MEMORY BAR, BALANCE GATE & WHY | Z=0 CHAMBER ]--------------------------+ || [B.0] ORG CHART ||
@@ -134,10 +134,15 @@
 || | ROOM 4.1: S.1..S.4 SENTINEL VERIFICATION & VALIDATION BENCH                                                        | || [A.0] HEADER    ||
 || | WHY Everyday: Confirms all 13 control bytes sit cleanly above `0..242` with zero overlap before boot.              | || [A.0] HUMAN WHY ||
 || | WHY Systems: Verification (143+1 LF collider + 243..255 bounds) + Validation (C99/Rust/FaithNet parity).           | || [A.0] SYS WHY   ||
-|| | [A.1] Always Pass (S.1)  : expected_bands=4 | expected_sentinels=13 | contiguous_range=[243,255]                   | || [S.1] VERIFY    ||
-|| | [A.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | faithnet_null_byte=255          | || [S.2] GUARD     ||
-|| | [A.2] Invariants  (S.3)  : zero_overlap_with_data_bytes=true | unique_c_macros=true | recoverability_locked=true   | || [S.3] CALIPER   ||
-|| | [A.3] Emergence   (S.4)  : c_dual_reader_parity=true | track0_playtest=true | T4 triad Catch/Throw/Tripwire=active | || [S.4] PARITY    ||
+|| | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : expected_bands=4 | expected_sentinels=13 | contiguous_range=[243,255]                   | || [S.1] VERIFY    ||
+|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | faithnet_null_byte=255          | || [S.2] GUARD     ||
+|| | [S.3] Invariants  (S.3)  : zero_overlap_with_data_bytes=true | unique_c_macros=true | recoverability_locked=true   | || [S.3] CALIPER   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
+|| | [S.4] Emergence   (S.4)  : c_dual_reader_parity=true | track0_playtest=true | T4 triad Catch/Throw/Tripwire=active | || [S.4] PARITY    ||
 || | Verify Cmd : omnicheck tablet sentinels.tablet | cargo run --bin track0_playtest | ctest --output-on-failure       | || [A.2] COMMANDS  ||
 || | proceed : +1:PROCEED -> 13 slots ok | await : 0:AWAIT -> standby | rollback : -1:ROLLBACK -> skew | halt : NULL    | || [A.2] TRIPWIRES ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -161,10 +166,11 @@
 ||   : C.2: For Everyday Builders: Shipping bay clearance confirming all 13 control signals are clean and unique.       : || [C.2] HUMAN WHY ||
 ||   : C.2: For Systems Programmers & Consumers: Delivers verified SentinelTable across 4 consumers and 4 T4 switches.  : || [C.2] SYS WHY   ||
 ||   : C.3: @closing_contract archetype=data_contract_closing | baton_consumers=4                                       : || [CONTRACT]      ||
-||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                           : || [CONTRACT+]     ||
+||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                          : || [CONTRACT+]     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Psalms 119:89                                                                                : || [Z:-1] WEB ECHO ||
-||   :   "Yahweh, your word is settled in heaven forever." [C65.192]                                                    : || [Z:-1] ANCHOR   ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Luke 14:26 (open:WEB) [C105.72[-++--]]                                                      : || [Z:-1] 3RD KEY  ||
+||   :   ""If anyone comes to me, and doesn't hate his own father, mother, wife, children, brothers, and sisters, yes,  : || [Z:-1] VERSE    ||
+||   :    and his own life also, he can't be my disciple."                                                              : || [Z:-1] VERSE+   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=============================================================================================================================================+

@@ -34,7 +34,7 @@
 // ||   : @scripture_web Numbers 12:7                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "My servant Moses is not so; he is faithful in all my house:"                                               : || [Z:-1] LIGHT    ||
 // ||   : @principle System register gate proves C23 and C++20 live register traces match Rust slot for slot            : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:aa0e5ee6c72223a5:c199608e2a6266f5bd5a35654721b9bcb64af0d51645c1a3                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:b5d9291c6b4e95c881fde115:c0cf9ccf46707b8a6eab9026cc34c2d8fd1a9d5f6f59719f      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -189,7 +189,7 @@ fn test_sys_registers_sec4_emergence_readiness() {                              
 // || | WHY Systems: Exposes is_sys_registers_ready(), sys_registers_status(), SYS_REGISTERS_MODULE_ID & T4.            | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self_audit, and 4 cross-language system tests in Block 4.   | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -211,8 +211,9 @@ pub const SYS_REGISTERS_MODULE_ID: &str = "omnicode.track0.tests.system.register
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Numbers 12:7) | Z=-1 SANCTUARY ]--------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | FAITHFUL IN ALL MY HOUSE ] ----------------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Numbers 12:7 :: "My servant Moses is not so; he is faithful in all my house:"             : || [Z:-1] ECHO_1   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | FAITHFUL IN ALL MY HOUSE ] ---------------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Matthew 24:8 (open:WEB) [C98.159[0+++-]]                                                 : || [Z:-1] 3RD KEY  ||
+// ||   :   "But all these things are the beginning of birth pains."                                                    : || [Z:-1] VERSE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

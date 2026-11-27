@@ -34,7 +34,7 @@
 // ||   : @scripture_web Psalms 19:8                                                                                    : || [Z:-1] WEB (+1) ||
 // ||   :   "Yahweh's precepts are right, rejoicing the heart. Yahweh's commandment is pure, enlightening the eyes."    : || [Z:-1] LIGHT    ||
 // ||   : @principle     Functional bedrock suite proves public chassis probe, silicon resonance, and scan API          : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:887d1b1503a14d33:dc509526b21f811ab9e051c72fdf080a089a3271efa66bbf                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:595b3f553f8481120be4e4da:1f203f3a4812a3b6f5593b1fdc30afd7de5e7154d83a1bf4      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -214,7 +214,7 @@ fn test_func_bedrock_sec4_emergence_readiness() {                               
 // || | WHY Systems: Exposes is_func_bedrock_ready(), func_bedrock_status(), FUNC_BEDROCK_BENCH_MODULE_ID & T4.         | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 3 static pins, self-audit, and 4 functional tests in Block 4.              | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -239,9 +239,10 @@ pub const FUNC_BEDROCK_BENCH_MODULE_ID: &str = "omnicode.track0.tests.functional
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Psalms 19:8) | Z=-1 SANCTUARY ]---------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | ENLIGHTENING THE EYES ] -------------------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Psalms 19:8 :: "Yahweh's precepts are right, rejoicing the heart. Yahweh's commandment    : || [Z:-1] ECHO_1   ||
-// ||   :   is pure, enlightening the eyes."                                                                            : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | ENLIGHTENING THE EYES ] ------------------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key 2 Chronicles 23:17 (open:WEB) [C48.11[--0-+]]                                            : || [Z:-1] 3RD KEY  ||
+// ||   :   "All the people went to the house of Baal, and broke it down, and broke his altars and his images in        : || [Z:-1] VERSE    ||
+// ||   :    pieces, and killed Mattan the priest of Baal before the altars."                                           : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

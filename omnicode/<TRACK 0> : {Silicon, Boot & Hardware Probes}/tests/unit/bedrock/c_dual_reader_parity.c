@@ -35,7 +35,7 @@
 // ||   :    and his truth toward my master. As for me, Yahweh has led me in the way to the house of my                 : || [Z:-1] LIGHT2   ||
 // ||   :    master's relatives.\""                                                                                     : || [Z:-1] LIGHT3   ||
 // ||   : @principle Polyglot C99..C23 and C++20..C++23 harness proves dual-reader parity, 64B alignment, and traps     : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:bbdc57a66d00ce01:3524a2223a3b60c2ab154ba783cccde3a8aba314bf837a6e                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:7a672d0eac7ad439a786bb63:4af1bae9dcd0615f514172e83cfd5e31c21d2eee303ce11f      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -457,7 +457,7 @@ static int c_parity_self_audit(void) {                                          
 // || | WHY Systems: Defines OMNI_C_PARITY_HARNESS_ID, invokes c_parity_self_audit() & emits 208B/256B C verdict.       | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 4 OMNI_STATIC_ASSERT pins & c_parity_self_audit() in Block 4.              | || [C.0] GATE      ||
 // || | @closing_contract archetype=c_test_closing|seal_macro=true|t4_positions=4                                       | || [C.0] CONTRACT  ||
-// || | @closing_contract+ web_echo=true|zero_heap=true|no_leak=true                                                    | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ third_key=true|zero_heap=true|no_leak=true                                                   | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Hosted Parity Harness Macro & Epilogue Entrypoint | Z=0 PLAY ]-----------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -494,10 +494,9 @@ int main(int argc, char **argv) {                                               
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Genesis 24:27) | Z=-1 SANCTUARY ]-------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | YAHWEH HAS LED ME IN THE WAY ] ------------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Genesis 24:27 :: "He said, \"Blessed be Yahweh, the God of my master Abraham,             : || [Z:-1] ECHO_1   ||
-// ||   :   who has not forsaken his loving kindness and his truth toward my master. As for me, Yahweh has led          : || [Z:-1] ECHO_2   ||
-// ||   :   me in the way to the house of my master's relatives.\""                                                     : || [Z:-1] ECHO_3   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | YAHWEH HAS LED ME IN THE WAY ] -----------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Proverbs 22:28 (open:WEB) [C70.37[-00-0]]                                                : || [Z:-1] 3RD KEY  ||
+// ||   :   "Don't move the ancient boundary stone, which your fathers have set up."                                    : || [Z:-1] VERSE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

@@ -13,7 +13,7 @@
 # || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 # || | @interface_rev  Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 # || | @created        2026-11-21                                                                                       | || [M.3] CREATED   ||
-# || | @updated        2026-11-25                                                                                       | || [M.3] UPDATED   ||
+# || | @updated        2026-11-26                                                                                       | || [M.3] UPDATED   ||
 # || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 # || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -36,7 +36,7 @@
 # ||   :   "There will be stability in your times, abundance of salvation, wisdom, and knowledge. The fear of           : || [Z:-1] LIGHT    ||
 # ||   :    Yahweh is your treasure." [C75.60]                                                                          : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Measured min-to-max hardware envelopes keep systems stable across scale                         : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V1:baefc9b76c08ecf3:a339e5e5d54f6aa39d2c77a74ae562db630c30a1ac56d9e4                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:0e47dc3d069e5bd6ef9e8c45:6c708167f5c99c82ab30ba8eac34837933c153f26e1a7bbe       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -232,16 +232,16 @@ aside = "Set when running hosted atop Linux/Windows/macOS before native metal." 
 # +=======================================================================================================================+===================+
 
 # +===========================================================================================================================================+
-# || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Visual `@[-8]` Cap Bits, 3 Tiers & 7 HAL Surfaces            || [Z:+1] BODY     ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual `@[-8]` Cap Bits, 3 Tiers & 7 HAL Surfaces           || [Z:+1] BODY     ||
 # || Cogs: [B.0] Visual Map & Degrade Waterfall | [B.1] 3 Vertical Tiers | [B.2] 7 HAL Surfaces | [B.3] Contract          || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # ||                                                                                                                      || [B.0] OPEN      ||
 # || +---[ B.0: VISUAL @[-8] CAP REGISTER, DEGRADE WATERFALL & ORG CHART | Z=0 DIAGRAM ]--------------------------------+ || [B.0] VISUAL    ||
 # || |  CSR @[-8] CAP BITS [15..0]: [15:HOST][14:AI][13:KVM][12:PWR][11:WIFI][10:UART][9:NVME][8:512B][7..0:IO/DSP/CLK] | || [B.0] CAP MAP   ||
 # || |  DEGRADE WATERFALL: MAX (65536M/240Hz/192k) ==thermal/vram==> IDEAL (3072M/60Hz/48k) ==rescue==> MIN (64M/1/9.6k)| || [B.0] WATERFALL ||
-# || | - [B.1] Vertical Tier Envelopes (`[[tiers]]`, 3 ranks 0..2): `min` (64M), `ideal` (3072M), `max` (65536M).       | || [B.0] COG_1     ||
-# || | - [B.2] Seven HAL Surface Contracts (`[[surfaces]]`, 7 ranks 0..6): clock..power_thermal with safe degrade.      | || [B.0] COG_2     ||
-# || | - [B.3] Z=-1 Body Contract Sanctuary: Declares `tiers=3|surfaces=7|no_leak=true` yielding to Block 4 QA.         | || [B.0] COG_3     ||
+# || | - [B.1] [Square] Tiers (`[[tiers]]`, 3 ranks 0..2): `min` (64M), `ideal` (3072M), `max` (65536M).                | || [B.0] COG_1     ||
+# || | - [B.2] <Triangle> 7 HAL Surfaces (`[[surfaces]]`, 7 ranks 0..6): clock..power_thermal with safe degrade.        | || [B.0] COG_2     ||
+# || | - [B.3] {Circle} Z=-1 Contract: Declares `tiers=3|surfaces=7|no_leak=true` yielding to Block 4 QA.               | || [B.0] COG_3     ||
 # || | For Everyday Builders: Lists exact minimum, everyday, and workstation gear levels so apps never crash.           | || [B.0] HUMAN WHY ||
 # || | For Systems Architects: Static `min <= ideal <= max` contracts eliminating heap allocations (`ALLOC_ZERO`).      | || [B.0] SYS WHY   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] [/B.0]    ||
@@ -382,7 +382,7 @@ aside = "Stops runaway compute from draining batteries or overheating laptops." 
 # || BLOCK 4: AUDIT BLOCK | [V&V] T4 Gate | Envelope Monotonicity, Cap Latch & Safe-Fallback Verification                 || [Z:+1] AUDIT    ||
 # ||                                                                                                                      || [A.0] OPEN      ||
 # || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] ------------------------------------+ || Z=0 | A.0: MAP  ||
-# || | [A.1] [audit.invariants] | [A.2] [audit.checks] | [A.3] Quad-State T4 Tripwire Matrix                            | || Z=-1 | MAP      ||
+# || | [A.1] [VERIFY] [audit.invariants] | [A.2] [VALIDATE] [audit.checks] | [A.3] [TRIAD] [EMERGE] T4 Tripwires        | || Z=-1 | MAP      ||
 # ||   + - [ [A.0] DUAL-AUDIENCE WHY & @audit_contract HANDSHAKE | Z=-1 SANCTUARY ] ------------------------------------+ || Z=-1 | SANCTUARY||
 # ||   : WHY Everyday: Checks `min <= ideal <= max` arithmetic and ensures every device has a working rescue gear.      : || Z=-1 | WHY      ||
 # ||   : WHY Systems: Pairs Verification (3 tiers, 7 surfaces, 16 cap bits) + Validation (Track 0/4/5 parity).          : || Z=-1 | WHY      ||
@@ -438,7 +438,7 @@ halt_null = "Shebang injection, broken seal, or non-ASCII byte locks envelope pr
 # ||   : WHY Systems: Pairs 1:1 with `elasticity_tiers.tablet`, locking 4 consumers and all 4 T4 positions.             : || Z=-1 | WHY      ||
 # ||   : GATE: AUDIT VERIFIED (+1:PROCEED) --> CLOSING OUTPUT PORT --> 4 Downstream Elasticity Consumers.               : || Z=-1 | HANDOFF  ||
 # ||   : @closing_contract archetype=data_contract_closing | baton_consumers=4                                          : || Z=-1 | CONTRACT ||
-# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                         : || Z=-1 | CONTRACT+||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                        : || Z=-1 | CONTRACT+||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/C.0]    ||
 # ||                                                                                                                      || [C.1] OPEN      ||
@@ -468,9 +468,10 @@ halt_null = "NULL:HALT -> corrupt seal or egress default breach locks Track 0 el
 coordinate = "v0.1.3-dev"                                                                                             # | || Z=0 | COORD     ||
 t4_state = "+1:PROCEED"                                                                                               # | || Z=0 | T4 STATE  ||
 status = "TRACK_0_DATA_ELASTICITY_TOML_SEALED"                                                                        # | || Z=0 | SEALED    ||
-# ||   + - [ SCRIPTURE:WEB:ECHO | UNSEALED BY ISAIAH 33:6 ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=-1 | WEB ECHO ||
-# ||   : @scripture_web_echo Isaiah 33:6 :: "There will be stability in your times, abundance of salvation,             : || Z=-1 | CLOSING  ||
-# ||   :   wisdom, and knowledge. The fear of Yahweh is your treasure."                                                 : || Z=-1 | B5 SEALED||
+# ||   + - [ SCRIPTURE:THIRD:KEY | UNSEALED BY ISAIAH 33:6 ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=-1 | WEB ECHO ||
+# ||   : @scripture_third_key Acts 2:38 (open:WEB) [C111.22[--+00]]                                                     : || Z=-1 | CLOSING  ||
+# ||   :   "Peter said to them, "Repent, and be baptized, every one of you, in the name of Jesus Christ for the         : || Z=-1 | CLOSING  ||
+# ||   :    forgiveness of sins, and you will receive the gift of the Holy Spirit."                                     : || Z=-1 | CLOSING  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=-1 | FLOOR    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.3]    ||
 # +=======================================================================================================================+===================+

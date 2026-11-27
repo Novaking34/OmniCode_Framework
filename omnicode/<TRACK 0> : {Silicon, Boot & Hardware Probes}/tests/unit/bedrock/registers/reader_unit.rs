@@ -34,7 +34,7 @@
 // ||   : @scripture_web Genesis 31:48                                                                                  : || [Z:-1] WEB (+1) ||
 // ||   :   "Laban said, \"This heap is witness between me and you this day.\" Therefore it was named Galeed"           : || [Z:-1] LIGHT    ||
 // ||   : @principle     Isolated reader tests verify Option A 143-col walls, pillar faults, and 27 line origins        : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:1f1204e9d3aefd8e:3bf30bc0f3d5f87ac0feb6d36296caf1581e3f6ecffc7669                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:f5593def8e036d838e42fb1a:aa9497ca3d2249d6e1a372e561152a1d20997a349474c56a      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -214,7 +214,7 @@ fn test_unit_reg_reader_epilogue_flag() {                                       
 // || | WHY Systems: Exposes is_unit_reg_reader_ready(), unit_reg_reader_status(), UNIT_REG_READER_MODULE_ID & T4.      | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 1 static pin, self_audit, and 5 reader unit tests in Block 4.              | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -236,9 +236,10 @@ pub const UNIT_REG_READER_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock.
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Genesis 31:48) | Z=-1 SANCTUARY ]-------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | THIS HEAP IS WITNESS BETWEEN ME AND YOU ] -------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Genesis 31:48 :: "Laban said, \"This heap is witness between me and you                   : || [Z:-1] ECHO_1   ||
-// ||   :   this day.\" Therefore it was named Galeed"                                                                  : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | THIS HEAP IS WITNESS BETWEEN ME AND YOU ] ------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Matthew 10:37 (open:WEB) [C96.134[00+++]]                                                : || [Z:-1] 3RD KEY  ||
+// ||   :   "He who loves father or mother more than me is not worthy of me; and he who loves son or daughter more than : || [Z:-1] VERSE    ||
+// ||   :    me isn't worthy of me."                                                                                    : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

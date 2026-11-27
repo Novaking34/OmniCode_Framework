@@ -14,7 +14,7 @@
 || | @coordinate    := "13% of Cycle 0 toward 1.0.0"                                                                    | || [M.3] COORD     ||
 || | @interface_rev := "Rev 5"                                                                                          | || [M.3] REV5 LOCK ||
 || | @created       := "2026-11-21"                                                                                     | || [M.3] CREATED   ||
-|| | @updated       := "2026-11-25"                                                                                     | || [M.3] UPDATED   ||
+|| | @updated       := "2026-11-26"                                                                                     | || [M.3] UPDATED   ||
 || | @author        := "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren"                                       | || [M.3] AUTHORS   ||
 || | @repository    := "https://github.com/Novaking34/OmniCode_Framework"                                               | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -34,7 +34,7 @@
 ||   : @scripture_web := "Ephesians 2:21"                                                                               : || [Z:-1] WEB (+1) ||
 ||   :   "in whom the whole building, fitted together, grows into a holy temple in the Lord;" [C120.90]                 : || [Z:-1] LIGHT    ||
 ||   : @principle     := "Exact beam measurement joins every layer into one coherent frame"                             : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V1:3866fb402bdee410:56496ed5f38ebf2dca991cef15bf8ea3613381bbdedcd6a1                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:aac33df816f77ff93178aa21:358b0c0e3e2b8b9cd5f607c6a595745e4870fe7097c31f76         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -152,7 +152,7 @@
 ||   : Equilibrium Confirmed: All O.1..O.5 silicon, toolchain, and <PASSIVE> <stone> stops locked for Block 3.          : || [O.6] READY     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | <FRAME> Layer DAG & Seams                   | [Z:+1] BODY      || [Z:+1] BODY     ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | <FRAME> Layer DAG & Seams                  | [Z:+1] BODY      || [Z:+1] BODY     ||
 || Level 2 Cogs: [B.0] Org Map | [B.1] Layers | [B.2] Surfaces | [B.3] Seams | [B.4] WHY | [B.5] Contract                 || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 ||                                                                                                                        || [B.0] OPEN      ||
@@ -211,8 +211,8 @@
 +=========================================================================================================================+===================+
 ||                                                                                                                        || [A.0] OPEN      ||
 || +---[ A.0: QA INDEX & VERIFICATION BENCH (AUDIT --> CLOSING) | Z=0 ATRIUM ]------------------------------------------+ || [A.0] MAP       ||
-|| | [A.1] audit.invariants (Verification Rules) | [A.2] audit.commands (4-Tier & C/C++ Suite Matrix)                   | || [A.0] STEP_1    ||
-|| | [A.3] audit.tripwires (+1 / 0 / -1 / NULL Verdict Thresholds Before Block 5 Closing Output)                        | || [A.0] STEP_2    ||
+|| | [A.1] audit.invariants ([VERIFY] Rules) | [A.2] [VALIDATE] audit.commands (4-Tier & C/C++ Suite Matrix)            | || [A.0] STEP_1    ||
+|| | [A.3] [TRIAD] [EMERGE] audit.tripwires (+1 / 0 / -1 / NULL Verdict Thresholds Before Block 5 Closing Output)       | || [A.0] STEP_2    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 ||                                                                                                                        || [A.1] OPEN      ||
 || +---[ A.1: STRUCTURAL VERIFICATION INVARIANTS (1:1 Paired With track.toml) | Z=0 VERIFY ]----------------------------+ || [A.1] VERIFY    ||
@@ -286,8 +286,8 @@
 |  baton_consumers   => [ "track_1", "track_3", "track_4", "track_5", "track_6" ]                                       | || [C.1] CONSUMERS ||
 |  active_artifacts  => [ "data/abi", "data/profiles", "include/bedrock",                                               | || [C.1] LIVE 1..3 ||
 |                         "bedrock/scan", "bedrock/registers", "bedrock/sentinels",                                     | || [C.1] LIVE 4..6 ||
-|                         "bedrock/tablet_reader",                                                                      | || [C.1] LIVE 7    ||
-|                         "verify/tripwires/playtest_abi.rs", "tests" ]                                                 | || [C.1] LIVE 8..9 ||
+|                         "bedrock/chassis", "bedrock/tablet_reader",                                                   | || [C.1] LIVE 7..8 ||
+|                         "verify/tripwires/playtest_abi.rs", "tests" ]                                                 | || [C.1] LIVE 9..10||
 |  planned_artifacts => [ "bedrock/capabilities", "bedrock/landmarks",                                                  | || [C.1] PLAN 1..2 ||
 |                         "hal/surfaces", "hal/probes", "boot" ]                                                        | || [C.1] PLAN 3..5 ||
 +==[ closing.seal ]=======================================================================================================+===================+
@@ -298,18 +298,17 @@
 ||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & BATON HANDOFF | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
 ||   : For Everyday Builders: Displays Track 0's live output switchboard, all four safety switch positions, and every   : || [C.2] HUMAN     ||
 ||   :   active or planned module inside one Option A `143+1` blueprint frame read directly by builders and tools.      : || [C.2] HUMAN     ||
-||   : For Systems Programmers & Consumers: Pairs 1:1 with `track.toml` (`parse_track_policy_frame`); exposes all 9     : || [C.2] ENGINE    ||
+||   : For Systems Programmers & Consumers: Pairs 1:1 with `track.toml` (`parse_track_policy_frame`); exposes all 10    : || [C.2] ENGINE    ||
 ||   :   active and 5 planned artifacts across 5 baton consumers under quad-state T4 gate control.                      : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||                                                                                                                        || [C.3] OPEN      ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
 ||   : @closing_contract archetype=track_frame_closing | baton_consumers=5                                              : || [C.3] VERDICT   ||
-||   : @closing_contract+ t4_state=0:AWAIT | t4_positions=4 | web_echo=true | no_leak=true                              : || [C.3] VERDICT+  ||
+||   : @closing_contract+ t4_state=0:AWAIT | t4_positions=4 | third_key=true | no_leak=true                             : || [C.3] VERDICT+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
 ||                                                                                                                        || [C.4] OPEN      ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Ephesians 2:21                                                                               : || [C.4] ECHO_REF  ||
-||   :   "in whom the whole building, fitted together, grows into a holy temple in the Lord;"                           : || [C.4] ECHO_TXT  ||
-||   :   WEB=+1 unseal coordinate: [C120.90] (Ephesians 2:21)                                                           : || [C.4] ANCHOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Ezekiel 16:56 (open:WEB) [C85.168[+--+-]]                                                   : || [C.4] 3RD_KEY   ||
+||   :   "For your sister Sodom was not mentioned by your mouth in the day of your pride,"                              : || [C.4] 3RD_TXT   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=============================================================================================================================================+

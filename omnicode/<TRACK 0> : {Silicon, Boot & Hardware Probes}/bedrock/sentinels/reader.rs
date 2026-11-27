@@ -34,7 +34,7 @@
 // ||   : @scripture_web Proverbs 16:20                                                                                 : || [Z:-1] WEB (+1) ||
 // ||   :   "He who heeds the Word finds prosperity. Whoever trusts in Yahweh is blessed."                              : || [Z:-1] LIGHT    ||
 // ||   : @principle Pure core dual TOML and tablet sentinel parsers converge identically without allocation            : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:6db5a06ab78cbcb4:3e59c4e622c08f087476fc34949a3e2bc93079803bc5f626                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:f860526f38187ea24c6edbc2:42f00a59fb0b934b1e68f3d8bc2db85739b8ba4ef66da9e5      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -583,7 +583,7 @@ mod tests {                                                                     
 // || | WHY Systems: Exposes is_sentinel_reader_ready(), sentinel_reader_status(), SENTINEL_READER_MODULE_ID & T4.      | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 3 static asserts, sentinel_reader_self_audit(), and 4 test sections.       | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -610,9 +610,10 @@ pub const SENTINEL_READER_MODULE_ID: &str = "omnicode.track0.bedrock.sentinels.r
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Proverbs 16:20) | Z=-1 SANCTUARY ]------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | HE WHO HEEDS THE WORD FINDS PROSPERITY ] --------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Proverbs 16:20 :: "He who heeds the Word finds prosperity. Whoever trusts in              : || [Z:-1] ECHO_1   ||
-// ||   :   Yahweh is blessed."                                                                                         : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | HE WHO HEEDS THE WORD FINDS PROSPERITY ] -------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Psalms 68:2 (open:WEB) [C61.83[0---+]]                                                   : || [Z:-1] 3RD KEY  ||
+// ||   :   "As smoke is driven away, so drive them away. As wax melts before the fire, so let the wicked perish at the : || [Z:-1] VERSE    ||
+// ||   :    presence of God."                                                                                          : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

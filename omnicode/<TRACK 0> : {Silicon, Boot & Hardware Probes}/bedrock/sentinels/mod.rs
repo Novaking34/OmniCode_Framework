@@ -34,7 +34,7 @@
 // ||   : @scripture_web Psalms 119:160                                                                                 : || [Z:-1] WEB (+1) ||
 // ||   :   "All of your words are truth. Every one of your righteous ordinances endures forever."                      : || [Z:-1] LIGHT    ||
 // ||   : @principle Out-of-band Tryte5 control bytes separate cleanly from payload data and anchor 0xFF null           : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:6c4a2acec87a5354:7639699a16070b0e7d190b8f46c22bf6567f9299b9adee2b                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:4629be0fdc41ffdf931a6316:c2fe726145691c97806474cf53567e5aab3995d92cdb7357      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -792,7 +792,7 @@ mod tests {                                                                     
 // || | WHY Systems: Exposes is_sentinels_ready(), sentinels_status(), SENTINELS_MODULE_ID & 4 T4 switch states.        | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 7 static asserts, sentinels_self_audit(), and 4 test sections.             | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -819,9 +819,10 @@ pub const SENTINELS_MODULE_ID: &str = "omnicode.track0.bedrock.sentinels";      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Psalms 119:160) | Z=-1 SANCTUARY ]------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | ALL OF YOUR WORDS ARE TRUTH ] -------------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Psalms 119:160 :: "All of your words are truth. Every one of your righteous               : || [Z:-1] ECHO_1   ||
-// ||   :   ordinances endures forever."                                                                                : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | ALL OF YOUR WORDS ARE TRUTH ] ------------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Exodus 4:27 (open:WEB) [C6.170[+--++]]                                                   : || [Z:-1] 3RD KEY  ||
+// ||   :   "Yahweh said to Aaron, "Go into the wilderness to meet Moses." He went, and met him on God's mountain, and  : || [Z:-1] VERSE    ||
+// ||   :    kissed him."                                                                                               : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

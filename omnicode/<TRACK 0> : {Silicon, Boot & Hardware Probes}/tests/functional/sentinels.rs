@@ -34,7 +34,7 @@
 // ||   : @scripture_web Psalms 141:3                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "Set a watch, Yahweh, before my mouth. Keep the door of my lips."                                           : || [Z:-1] LIGHT    ||
 // ||   : @principle Functional sentinel suite proves dispatch parity, recoverable masks, and fault traps               : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:773538d889ccd515:0f73d9e3ff07a4d8afc5aed6b05ce4ce2f906edaa787a5c0                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:4fa0c46983bfdabf8f84a4c5:0f2d2e598d391b88d46b415658e0de122ce35015e06f2f77      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -197,7 +197,7 @@ fn test_func_sentinels_sec4_emergence_readiness() {                             
 // || | WHY Systems: Exposes is_func_sentinels_ready(), func_sentinels_status(), FUNC_SENTINELS_MODULE_ID & T4.         | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self_audit, and 4 functional tests.                         | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -219,8 +219,10 @@ pub const FUNC_SENTINELS_MODULE_ID: &str = "omnicode.track0.tests.functional.sen
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Psalms 141:3) | Z=-1 SANCTUARY ]--------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | SET A WATCH BEFORE MY MOUTH ] -------------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Psalms 141:3 :: "Set a watch, Yahweh, before my mouth. Keep the door of my lips."         : || [Z:-1] ECHO_1   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | SET A WATCH BEFORE MY MOUTH ] ------------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Ezekiel 22:29 (open:WEB) [C86.112[00-00]]                                                : || [Z:-1] 3RD KEY  ||
+// ||   :   "The people of the land have used oppression, and exercised robbery; yes, they have vexed the poor and      : || [Z:-1] VERSE    ||
+// ||   :    needy, and have oppressed the foreigner wrongfully."                                                       : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

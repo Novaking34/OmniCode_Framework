@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-11-26                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -21,11 +21,11 @@
 // || | @role          Mount Four 1:1 Benches (`lib_unit`, `scan_unit`, `sentinels/`, `registers/`) & 6 Omni Pairs      | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; 100% Standalone 1:1 Unit Mesh Umbrella)                       | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only (100% movable unit mesh)                                          | || [M.5] CHASSIS   ||
-// || | @scale         O(6) Option A omni envelopes + O(7) separated header root checks + 4 child test benches          | || [M.5] SCALE     ||
+// || | @scale         O(6) Option A omni envelopes + O(9) separated header root checks + 4 child test benches          | || [M.5] SCALE     ||
 // || | @seams         tests_unit_of: bedrock/{lib.rs, scan.rs, sentinels/, registers/}                                 | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Zero cross-repo dependencies inside Tier-2 unit tests.                                        | || [M.6] INVAR 2   ||
-// || |                3. Proves all 6 Option A 143-col .omni/.tape files & all 7 include/bedrock/*.h separations.      | || [M.6] INVAR 3   ||
+// || |                3. Proves all 6 Option A 143-col .omni/.tape files & all 9 include/bedrock/*.h separations.      | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv Proverbs 3:19                                                                                  : || [Z:-1] KJV (0)  ||
@@ -33,24 +33,25 @@
 // ||   : @scripture_web Proverbs 24:5                                                                                  : || [Z:-1] WEB (+1) ||
 // ||   :   "A wise man has great power; and a knowledgeable man increases strength;"                                   : || [Z:-1] LIGHT    ||
 // ||   : @principle     Bedrock unit umbrella mounts four isolated benches and verifies six Option A omni pairs        : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:bd3b40d7b49c5072:d98f259460a72617760c6e8d5f4f543238d080490bd507d7                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:ddef5adefe8630d4b88ec032:9d75a03ef7d209823b72b8b1d107b11719c6193b58f6e2dc      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Connects every bedrock unit bench 1-for-1 while checking that blueprints and C       : || [Z:-1] HUMAN    ||
 // ||   :     headers live cleanly in their designated folders without stale clutter inside bedrock/.                   : || [Z:-1] HUMAN2   ||
 // ||   :   For Systems Programmers & Architects: Mounts lib_unit, scan_unit, registers/, and sentinels/ cleanly while  : || [Z:-1] ENGINE   ||
-// ||   :     validating all 6 Option A 143-col .omni/.tape envelopes and 7 separated include/bedrock/*.h paths.        : || [Z:-1] ENGINE2  ||
+// ||   :     validating all 6 Option A 143-col .omni/.tape envelopes and 9 separated include/bedrock/*.h paths.        : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
 // || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | 1:1 Submodule Mounts & Crate Hub                   || [Z:+1] OPENING  ||
-// || Chambers: O.1 Docs/Child Benches | O.2 Hub Imports | O.3 7 Headers List | O.4 Anchor | O.5 Model | O.6 Posture      || [Z:0] BLUEPRINT ||
+// || Chambers: O.1 Docs/Child Benches | O.2 Hub Imports | O.3 9 Headers List | O.4 Anchor | O.5 Model | O.6 Posture      || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [O.1] OPEN      ||
 // || +---[ O.1: Module Documentation & Nested 1:1 Bedrock Unit Child Benches | Z=0 MACHINE SURFACE ]-------------------+ || [O.1] Z=0 BOX   ||
 /*! Nested 1:1 Tier-2 unit verification mesh mirroring `bedrock/`. */                                                // | || [O.1] DOC_M1    ||
+mod chassis_unit;                                                                                                    // | || [O.1] MOD_CHS   ||
 mod lib_unit;                                                                                                        // | || [O.1] MOD_LIB   ||
 mod registers;                                                                                                       // | || [O.1] MOD_REG   ||
 mod scan_unit;                                                                                                       // | || [O.1] MOD_SCN   ||
@@ -65,8 +66,9 @@ use omnicode_track0::{                                                          
 };                                                                                                                   // | || [O.2] USE_HBE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
-// || +---[ O.3: Canonical Seven Separated Track 0 Header Relpaths | Z=0 BOUNDS ]---------------------------------------+ || [O.3] Z=0 BOX   ||
-const EXPECTED_BEDROCK_HEADERS: [&str; 7] = [                                                                        // | || [O.3] HDR_DEF   ||
+// || +---[ O.3: Canonical Nine Separated Track 0 Header Relpaths | Z=0 BOUNDS ]----------------------------------------+ || [O.3] Z=0 BOX   ||
+const EXPECTED_BEDROCK_HEADERS: [&str; 9] = [                                                                        // | || [O.3] HDR_DEF   ||
+    "prelude.h", "chassis/chassis.h",                                                                                // | || [O.3] HDR_0     ||
     "bedrock.h", "scan.h", "tablet_reader.h",                                                                        // | || [O.3] HDR_1     ||
     "sentinels/sentinels.h", "sentinels/reader.h",                                                                   // | || [O.3] HDR_2     ||
     "registers/registers.h", "registers/reader.h",                                                                   // | || [O.3] HDR_3     ||
@@ -79,12 +81,12 @@ const BEDROCK_UNIT_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock";      
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [Z:-1] M_O5     ||
 // ||   : For Everyday Builders: Mounts all four bedrock unit test benches cleanly inside one umbrella module.          : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Imports 7 separated header paths and crate hub probes for Block 4.      : || [Z:-1] ENGINE   ||
+// ||   : For Systems Programmers & Architects: Imports 9 separated header paths and crate hub probes for Block 4.      : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [Z:-1] M_O6     ||
 // ||   : @intake_posture hosted_std=true|zero_deps=true|zero_heap=true                                                 : || [Z:-1] PROMISE  ||
-// ||   : Four child unit benches and 7-header checklist staged cleanly; yielding to Block 3 pure helper.               : || [Z:-1] READY    ||
+// ||   : Four child unit benches and 9-header checklist staged cleanly; yielding to Block 3 pure helper.               : || [Z:-1] READY    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -98,7 +100,7 @@ const BEDROCK_UNIT_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock";      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
 // || +---[ B.1: [Square] Pure Child Bench & Header Inventory Helper | Z=0 COGS ]---------------------------------------+ || [B.1] Z=0 BOX   ||
-const UNIT_SUBBENCH_COUNT: usize = 4;                                                                                // | || [B.1] SUB_CNT   ||
+const UNIT_SUBBENCH_COUNT: usize = 5;                                                                                // | || [B.1] SUB_CNT   ||
 const fn expected_header_count() -> usize { EXPECTED_BEDROCK_HEADERS.len() }                                         // | || [B.1] FN_HCNT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||   + - [ WHY: Dual-Audience Operational Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
@@ -116,7 +118,7 @@ const fn expected_header_count() -> usize { EXPECTED_BEDROCK_HEADERS.len() }    
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
-// || | WHY Everyday: Checks all 6 bedrock machine sheets and all 7 headers live cleanly in their proper directories.   | || [A.0] HUMAN     ||
+// || | WHY Everyday: Checks all 6 bedrock machine sheets and all 9 headers live cleanly in their proper directories.   | || [A.0] HUMAN     ||
 // || | WHY Systems: Locks 2 static pins; runs bedrock_unit_self_audit() + 4 tests covering 143-col omni & header root. | || [A.0] ENGINE    ||
 // || | Signal Triad: Catch=5-block scan | Throw=panic on stale hdr/omni | Tripwire=len!=143/missing (+1/0/-1/NULL T4)  | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
@@ -125,8 +127,8 @@ const fn expected_header_count() -> usize { EXPECTED_BEDROCK_HEADERS.len() }    
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Subbench & Header Count Pins | Z=0 PINS ]-------------------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(UNIT_SUBBENCH_COUNT == 4);                                                                     // | || [A.1] PIN_SB4   ||
-const _: () = assert!(expected_header_count() == 7);                                                                 // | || [A.1] PIN_HD7   ||
+const _: () = assert!(UNIT_SUBBENCH_COUNT == 5);                                                                     // | || [A.1] PIN_SB5   ||
+const _: () = assert!(expected_header_count() == 9);                                                                 // | || [A.1] PIN_HD9   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: Unit Bedrock Umbrella Self-Audit Probe | Z=0 AUDIT ]---------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -163,7 +165,7 @@ fn test_bedrock_unit_sec2_never_fail_envelope_check_requires_five_blocks() {    
     assert!(rejected.is_err());                                                                                      // | || [A.3] T2_ERR    ||
     assert_ne!(TRACK0_CRATE_VERSION, "");                                                                            // | || [A.3] T2_NE     ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (7 Headers in include/bedrock/ & 6 Clean bedrock/omni/ Files)                               // | || [A.3] SEC3      ||
+// Section 3: Invariants (9 Headers in include/bedrock/ & 6 Clean bedrock/omni/ Files)                               // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_bedrock_unit_sec3_invariants_headers_moved_cleanly_out_of_bedrock() {                                        // | || [A.3] T3_FN     ||
     let bedrock_dir = common::track0_root().join("bedrock");                                                         // | || [A.3] T3_BDR    ||
@@ -197,11 +199,11 @@ fn test_bedrock_unit_sec4_emergence_readiness() {                               
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [C.0] OPEN      ||
 // || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------+ || [C.0] Z=0 BOX   ||
-// || | WHY Everyday: Confirms all four unit benches, 6 blueprint sheets, and 7 header paths passed cleanly.            | || [C.0] HUMAN     ||
+// || | WHY Everyday: Confirms all four unit benches, 6 blueprint sheets, and 9 header paths passed cleanly.            | || [C.0] HUMAN     ||
 // || | WHY Systems: Exposes is_bedrock_unit_ready(), bedrock_unit_status(), BEDROCK_UNIT_UMBRELLA_MODULE_ID & T4.      | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self-audit, and 4 unit tests in Block 4.                    | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -212,7 +214,7 @@ fn bedrock_unit_status() -> &'static str {                                      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 2 static pins + 4 umbrella tests green; 6 omni 143-col pairs & 7 separated headers verified.     | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 2 static pins + 4 umbrella tests green; 6 omni 143-col pairs & 9 separated headers verified.     | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Four isolated child unit benches mounted at equilibrium awaiting downstream test runs.           | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Stale file in bedrock/, non-143 omni line, or missing header panics umbrella test cleanly.       | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Subbench/header count pin drift or bedrock_self_audit failure halts Tier-2 umbrella preflight.   | || [C.2] NULL HALT ||
@@ -224,9 +226,10 @@ pub const BEDROCK_UNIT_UMBRELLA_MODULE_ID: &str = "omnicode.track0.tests.unit.be
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Proverbs 24:5) | Z=-1 SANCTUARY ]-------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | A WISE MAN HAS GREAT POWER ] --------------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Proverbs 24:5 :: "A wise man has great power; and a knowledgeable man increases           : || [Z:-1] ECHO_1   ||
-// ||   :   strength;"                                                                                                  : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | A WISE MAN HAS GREAT POWER ] -------------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Judges 18:18 (open:WEB) [C28.208[+0+-0]]                                                 : || [Z:-1] 3RD KEY  ||
+// ||   :   "When these went into Micah's house, and fetched the engraved image, the ephod, and the teraphim, and the   : || [Z:-1] VERSE    ||
+// ||   :    molten image, the priest said to them, What do you?"                                                       : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

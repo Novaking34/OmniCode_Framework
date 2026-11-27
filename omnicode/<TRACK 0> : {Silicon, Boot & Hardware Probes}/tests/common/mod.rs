@@ -33,7 +33,7 @@
 // ||   : @scripture_web Proverbs 16:13                                                                                 : || [Z:-1] WEB (+1) ||
 // ||   :   "Righteous lips are the delight of kings. They value one who speaks the truth."                             : || [Z:-1] LIGHT    ||
 // ||   : @principle     Shared test harness enforces uniform weights, 143-col envelopes, and clean C/C++ probes        : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:940c7d06149f378c:803391c88af82fd64e45082d094d61079bace4fb5e426e4b                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:83657271c24d56b21cb8863d:6e9d726cd227838db568e0f3d2276ae858b379ac8b524dcd      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -175,7 +175,9 @@ fn scan_five_block_envelope(raw: &[u8], label: &str, strict_omni_143: bool) -> u
     assert_eq!(next_block, 6, "{label} missing one or more BLOCK 1..5 walls");                                       // | || [B.2] SCN_ALL   ||
     if strict_omni_143 {                                                                                             // | || [B.2] SCN_OM1   ||
         assert!(non_empty > 0, "{label} cannot be empty");                                                           // | || [B.2] SCN_OM2   ||
-        assert!(text.contains("@scripture_seal OMNI-SEAL-V1:"), "{label} missing V1 seal");                          // | || [B.2] SCN_OM3   ||
+        let has_seal = text.contains("@scripture_seal OMNI-SEAL-V2:")                                                // | || [B.2] SCN_OM3   ||
+            || text.contains("@scripture_seal OMNI-SEAL-V1:");                                                       // | || [B.2] SCN_OM3+  ||
+        assert!(has_seal, "{label} missing Option A V2/V1 seal");                                                    // | || [B.2] SCN_OM3A  ||
     }                                                                                                                // | || [B.2] SCN_OME   ||
     non_empty                                                                                                        // | || [B.2] SCN_RET   ||
 }                                                                                                                    // | || [B.2] FN_SCNE   ||
@@ -264,6 +266,12 @@ pub fn compile_and_run_c_orchestrator(compiler: &str, std_flag: &str) -> (i32, S
         "tests/unit/bedrock/c_bedrock_orchestrator_test.c", compiler, std_flag, &[],                                 // | || [B.3] FN_CORC3  ||
     )                                                                                                                // | || [B.3] FN_CORC4  ||
 }                                                                                                                    // | || [B.3] FN_CORCE  ||
+/** Compiles and executes `tests/unit/bedrock/c_chassis_test.c` cleanly. */                                          // | || [B.3] DOC_CCHS  ||
+pub fn compile_and_run_c_chassis(compiler: &str, std_flag: &str) -> (i32, String, String) {                          // | || [B.3] FN_CCHS1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CCHS2  ||
+        "tests/unit/bedrock/c_chassis_test.c", compiler, std_flag, &[],                                              // | || [B.3] FN_CCHS3  ||
+    )                                                                                                                // | || [B.3] FN_CCHS4  ||
+}                                                                                                                    // | || [B.3] FN_CCHSE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ WHY: Dual-Audience Shared Harness Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Keeps test fixture reading, 143-col checking, and C/C++ compiler runs in one helper.   : || [Z:-1] HUMAN    ||
@@ -299,6 +307,8 @@ pub fn common_self_audit() -> Result<(), &'static str> {                        
         return Err("Track 0 common test ID drifted");                                                                // | || [A.2] SA_IDE    ||
     }                                                                                                                // | || [A.2] SA_IDB    ||
     if !track0_include_dir().join("bedrock/bedrock.h").is_file()                                                     // | || [A.2] SA_H1     ||
+        || !track0_include_dir().join("bedrock/prelude.h").is_file()                                                 // | || [A.2] SA_H1B    ||
+        || !track0_include_dir().join("bedrock/chassis/chassis.h").is_file()                                         // | || [A.2] SA_H1C    ||
         || !track0_include_dir().join("bedrock/tablet_reader.h").is_file()                                           // | || [A.2] SA_H2     ||
     {                                                                                                                // | || [A.2] SA_HB     ||
         return Err("include/bedrock/{bedrock,tablet_reader}.h missing");                                             // | || [A.2] SA_HE     ||
@@ -330,7 +340,7 @@ pub fn common_self_audit() -> Result<(), &'static str> {                        
 // || | WHY Systems: Exposes is_common_ready(), common_status(), TRACK0_COMMON_MODULE_ID & T4 handoff.                  | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins and common_self_audit() in Block 4.                          | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|no_leak=true                                                    | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|no_leak=true                                                   | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -355,9 +365,10 @@ pub const TRACK0_COMMON_MODULE_ID: &str = "omnicode.track0.tests.common";       
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Proverbs 16:13) | Z=-1 SANCTUARY ]------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | VALUE ONE WHO SPEAKS THE TRUTH ] ----------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Proverbs 16:13 :: "Righteous lips are the delight of kings. They value one who            : || [Z:-1] ECHO_1   ||
-// ||   :   speaks the truth."                                                                                          : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | VALUE ONE WHO SPEAKS THE TRUTH ] ---------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Genesis 39:19 (open:WEB) [C4.196[+0-+0]]                                                 : || [Z:-1] 3RD KEY  ||
+// ||   :   "It happened, when his master heard the words of his wife, which she spoke to him, saying, "This is what    : || [Z:-1] VERSE    ||
+// ||   :    your servant did to me," that his wrath was kindled."                                                      : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

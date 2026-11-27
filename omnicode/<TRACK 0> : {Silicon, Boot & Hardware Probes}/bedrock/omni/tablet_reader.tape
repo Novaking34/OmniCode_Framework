@@ -37,7 +37,7 @@
 # ||   : @scripture_web Proverbs 21:5                                                                                   : || [Z:-1] WEB (+1) ||
 # ||   :   "The plans of the diligent surely lead to profit; and everyone who is hasty surely rushes to poverty."       : || [Z:-1] LIGHT    ||
 # ||   : @principle     Disciplined tape rolls extract verified stone chambers cleanly                                  : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V1:82fb16b26b6fa582:0da81be593dbe5f587db7e20772004c51dbdba5dc807537f                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:de09871935b5584c1b3a6df5:c22f08a04abc007072637eed92c8f4e777d464e52d06728b       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
@@ -152,10 +152,10 @@ REEL { emit(@+4) --> handoff(next_tape := "./bedrock.tape", verify_pair := "./ta
 # ||   + - [ C.2: DUAL WHY & C.3 CLOSING CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] C.2..C.3 ||
 # ||   : For Everyday Builders: Hands verified ABI tables forward to bedrock.tape for deterministic kernel orchestration: || [C.2] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Releases verified 256B/208B POD cells cleanly to bedrock.tape at T4=+1.   : || [C.2] ENGINE    ||
-# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true  : || [C.3] CONTRACT  ||
+# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true : || [C.3] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Proverbs 21:5                                                                              : || [Z:-1] WEB ECHO ||
-# ||   :   "The plans of the diligent surely lead to profit; and everyone who is hasty surely rushes to poverty."       : || [Z:-1] ANCHOR   ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Proverbs 26:4 (open:WEB) [C70.139[0+-00]]                                                 : || [Z:-1] 3RD KEY  ||
+# ||   :   "Don't answer a fool according to his folly, lest you also be like him."                                     : || [Z:-1] VERSE    ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +===========================================================================================================================================+

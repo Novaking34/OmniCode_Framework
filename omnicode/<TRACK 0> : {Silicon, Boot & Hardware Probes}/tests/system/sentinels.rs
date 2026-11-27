@@ -34,7 +34,7 @@
 // ||   : @scripture_web 2 Thessalonians 3:3                                                                            : || [Z:-1] WEB (+1) ||
 // ||   :   "But the Lord is faithful, who will establish you, and guard you from the evil one."                        : || [Z:-1] LIGHT    ||
 // ||   : @principle System sentinel suite proves C99..C23 and C++20..C++23 sentinel header compilation                 : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:c21ab88d2bc932d9:fcbfb81cf3fe3a9b3905687187b4c36b2526c07c633f8492                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:bf61173f791236938f75d046:ddb4d2fdf4a3b7b6a1ccd1a7136832c8f00fa2ca3d9c62f1      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -197,7 +197,7 @@ fn test_sys_sentinels_sec4_emergence_readiness() {                              
 // || | WHY Systems: Exposes is_sys_sentinels_ready(), sys_sentinels_status(), SYS_SENTINELS_MODULE_ID & T4.            | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self_audit, and 4 cross-language system tests in Block 4.   | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -219,9 +219,10 @@ pub const SYS_SENTINELS_MODULE_ID: &str = "omnicode.track0.tests.system.sentinel
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by 2 Thessalonians 3:3) | Z=-1 SANCTUARY ]-------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | GUARD YOU FROM THE EVIL ONE ] -------------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo 2 Thessalonians 3:3 :: "But the Lord is faithful, who will establish you, and guard       : || [Z:-1] ECHO_1   ||
-// ||   :   you from the evil one."                                                                                     : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | GUARD YOU FROM THE EVIL ONE ] ------------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key 2 Chronicles 7:10 (open:WEB) [C46.158[0++0+]]                                            : || [Z:-1] 3RD KEY  ||
+// ||   :   "On the three and twentieth day of the seventh month he sent the people away to their tents, joyful and     : || [Z:-1] VERSE    ||
+// ||   :    glad of heart for the goodness that Yahweh had shown to David, and to Solomon, and to Israel his people."  : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

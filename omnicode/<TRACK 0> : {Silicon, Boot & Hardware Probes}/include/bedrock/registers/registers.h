@@ -33,7 +33,7 @@
 // ||   : @scripture_web Exodus 16:18                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "When they measured it with an omer, he who gathered much had nothing over..."                              : || [Z:-1] LIGHT    ||
 // ||   : @principle     Exact balanced register weights fit silicon cleanly with nothing over and no lack              : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:6b7b20b60d693b60:694e37616b32bfc123016b9e6db36917864c48777d5cb53f                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:71ec780b7304892344e65db0:904fb71388f1932dfd08406e2fa31608fcd4765d4a870ca5      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -744,7 +744,7 @@ OMNI_NODISCARD static inline bool omni_registers_self_audit(void) OMNI_NOEXCEPT 
 // || | WHY Systems: Emits header ID macro, 4 T4 switch states, extern "C" + !__ASSEMBLER__ closures, and WEB echo.     | || [C.0] SYSTEMS   ||
 // || | [C.1] Identity Seal | [C.2] 4 T4 Switch Positions | [C.3] Baton & Scope Closures | [C.4] WEB Echo & Guard       | || [C.0] MAP       ||
 // || | @closing_contract archetype=c_header_abi|seal_macro=true|guard_close=true|extern_c_close=true                   | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Identity Output Seal & Stateless RegBank ABI Bus | Z=0 OUTPUT PORT ]-----------------------------------+ || [C.1] Z=0 SEAL  ||
@@ -771,7 +771,9 @@ OMNI_NODISCARD static inline bool omni_registers_self_audit(void) OMNI_NOEXCEPT 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // ||   + - [ C.4: Scripture Anchor Echo (ALGO-02 WEB=+1 Light) | Z=-1 SANCTUARY ] -------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Exodus 16:18 -- "When they measured it with an omer, he who gathered much had..."         : || [Z:-1] EXODUS   ||
+// ||   : @scripture_third_key Acts 15:30 (open:WEB) [C113.21[--+0-]]                                                   : || [Z:-1] 3RD KEY  ||
+// ||   :   "So, when they were sent off, they came to Antioch. Having gathered the multitude together, they delivered  : || [Z:-1] VERSE    ||
+// ||   :    the letter."                                                                                               : || [Z:-1] VERSE+   ||
 #endif /* OMNICODE_TRACK0_BEDROCK_REGISTERS_H */                                                                     // | || [C.4] HDR_END   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+

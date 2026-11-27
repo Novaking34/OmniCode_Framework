@@ -34,7 +34,7 @@
 // ||   : @scripture_web Proverbs 2:6                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "For Yahweh gives wisdom. Out of his mouth comes knowledge and understanding."                              : || [Z:-1] LIGHT    ||
 // ||   : @principle     Zero-heap fixed ASCII scanner validates every wall, span, and radix bound before decoding      : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:41a77d8d78c36af0:48cd9134cded91e1c05130581305fe6a91606503582c1c93                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:a6a9f8f969ee9d259ebae1a3:869e891c87348cb02974f8d91f1c7e5cc6f90929878f2b57      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -1334,7 +1334,7 @@ mod tests {                                                                     
 // || | WHY Systems: Exposes pure is_scan_ready(), scan_status(), SCAN_MODULE_ID & T4 handoff.                          | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via scan_self_audit & 4 ontological sections.                                  | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -1373,9 +1373,10 @@ pub const SCAN_MODULE_ID: &str = "omnicode.track0.bedrock.scan";                
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Proverbs 2:6) | Z=-1 SANCTUARY ]--------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | FOR YAHWEH GIVES WISDOM & UNDERSTANDING ] -------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Proverbs 2:6 :: "For Yahweh gives wisdom. Out of his mouth comes                          : || [Z:-1] ECHO_1   ||
-// ||   :   knowledge and understanding."                                                                               : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | FOR YAHWEH GIVES WISDOM & UNDERSTANDING ] ------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Numbers 4:45 (open:WEB) [C15.143[0+-++]]                                                 : || [Z:-1] 3RD KEY  ||
+// ||   :   "These are those who were numbered of the families of the sons of Merari, whom Moses and Aaron numbered     : || [Z:-1] VERSE    ||
+// ||   :    according to the commandment of Yahweh by Moses."                                                          : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

@@ -38,7 +38,7 @@
 # ||   :   "He chiseled two tablets of stone like the first; and Moses rose up early in the morning, and went up to     : || [Z:-1] LIGHT    ||
 # ||   :    Mount Sinai, as Yahweh had commanded him, and took in his hand two stone tablets."                          : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Bounded zero-copy slice scans verify every byte before decode                                   : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V1:e053d08ec4993809:8b9b8e256fe91ca5d6cbc60219195718527fcb9ded7de511                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:dee6ef1e4bd6d481a4455dc0:085e3ccc139157167b7fc84b8b7ec16daccd5d7fe56a8097       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
@@ -152,11 +152,11 @@ REEL { emit(@+4) --> handoff(next_tape := "./tablet_reader.tape", verify_pair :=
 # ||   + - [ C.2: DUAL WHY & C.3 CLOSING CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] C.2..C.3 ||
 # ||   : For Everyday Builders: Confirms all 9 ruler rolls succeeded before handing the buffer to tablet_reader.tape.   : || [C.2] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Releases verified zero-heap CellWindow buffer to tablet_reader.tape.      : || [C.2] ENGINE    ||
-# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true  : || [C.3] CONTRACT  ||
+# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true : || [C.3] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Exodus 34:4                                                                                : || [Z:-1] WEB ECHO ||
-# ||   :   "He chiseled two tablets of stone like the first; and Moses rose up early in the morning, and went up to     : || [Z:-1] ANCHOR   ||
-# ||   :    Mount Sinai, as Yahweh had commanded him, and took in his hand two stone tablets."                          : || [Z:-1] ANCHOR+  ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Obadiah 1:15 (open:WEB) [C92.175[+-000]]                                                  : || [Z:-1] 3RD KEY  ||
+# ||   :   "For the day of Yahweh is near all the nations! As you have done, it will be done to you. Your deeds will    : || [Z:-1] VERSE    ||
+# ||   :    return upon your own head."                                                                                 : || [Z:-1] VERSE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +===========================================================================================================================================+

@@ -14,7 +14,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-11-25                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-11-26                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -37,7 +37,7 @@
 ||   :   "Every good gift and every perfect gift is from above, coming down from the Father of lights, with whom        : || [Z:-1] LIGHT    ||
 ||   :    can be no variation, nor turning shadow." [C124.151]                                                          : || [Z:-1] LIGHT+   ||
 ||   : @principle     Exact silicon baselines protect desktop headroom without hidden drift                             : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V1:38834ee7e5e62e8a:7f0c96d49a264601b704318f5807717142ae9a4a78d17c55                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:e9fd1204117eb80a52f6415f:b404ebe0dfff84b005c9a6391e759f20e7bdb62dfad96012         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
@@ -70,7 +70,7 @@
 ||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Visual Machine & 5 Subsystems Baseline       | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual Machine & 5 Subsystems Baseline      | [Z:+1] BODY     || [Z:+1] BODY     ||
 || Level 2 Cogs: [B.0] Chassis Map | [B.1] CPU | [B.2] RAM/Swap | [B.3] Dual GPUs+eDP1 | [B.4] I/O/Net | [B.5] AI Clamp   || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ B.0: INTERNAL ORG CHART, VISUAL SILICON CHASSIS BLOCK DIAGRAM & WHY | Z=0 CHAMBER ]----------------------------+ || [B.0] ORG CHART ||
@@ -140,11 +140,16 @@
 || | ROOM 4.1: S.1..S.4 HOST VERIFICATION & VALIDATION BENCH                                                            | || [A.0] HEADER    ||
 || | WHY Everyday: Confirms all hardware math adds up before builds or inference touch disk, RAM, screen, or GPU.       | || [A.0] HUMAN WHY ||
 || | WHY Systems: Verification (VRAM `2048-311-350==1387`, CPU `4+8==12`) + Validation (`hardware_calibration`).        | || [A.0] SYS WHY   ||
-|| | [A.1] Always Pass (S.1)  : vram_partition_check: 2048 - 311 - 350 == 1387 | cpu_threads: 4+8==12 | cores: 2+8==10  | || [S.1] VERIFY    ||
-|| | [A.1] Silicon Sums (S.1) : L1d: 2*48+8*32==352 | L1i: 2*32+8*64==576 | L2: 2*1280+2*2048==6656                     | || [S.1] CACHE SUM ||
-|| | [A.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | parallel_jobs: 8 <= 12          | || [S.2] GUARD     ||
-|| | [A.2] Invariants  (S.3)  : non_headless_ram_reserve_mib=3072 | zero_brick_network_guard=true | zero_ext_deps=true  | || [S.3] CALIPER   ||
-|| | [A.3] Emergence   (S.4)  : ssot_calibration_match=true | pair_toml=true | T4 triad Catch/Throw/Tripwire=active     | || [S.4] PARITY    ||
+|| | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : vram_partition_check: 2048 - 311 - 350 == 1387 | cpu_threads: 4+8==12 | cores: 2+8==10  | || [S.1] VERIFY    ||
+|| | [S.1] Silicon Sums (S.1) : L1d: 2*48+8*32==352 | L1i: 2*32+8*64==576 | L2: 2*1280+2*2048==6656                     | || [S.1] CACHE SUM ||
+|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | parallel_jobs: 8 <= 12          | || [S.2] GUARD     ||
+|| | [S.3] Invariants  (S.3)  : non_headless_ram_reserve_mib=3072 | zero_brick_network_guard=true | zero_ext_deps=true  | || [S.3] CALIPER   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
+|| | [S.4] Emergence   (S.4)  : ssot_calibration_match=true | pair_toml=true | T4 triad Catch/Throw/Tripwire=active     | || [S.4] PARITY    ||
 || | Verify Cmd : omnicheck tablet data/profiles/host_inspiron_16_5640.tablet | omnicheck track -v . (non-destructive)  | || [A.2] COMMANDS  ||
 || | proceed : +1:PROCEED -> 5/5 subsystems ok | await : 0:AWAIT -> standby | rollback : -1:ROLLBACK | halt : NULL      | || [A.2] TRIPWIRES ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -168,11 +173,10 @@
 ||   : C.2: For Everyday Builders: Shipping bay sign-off confirming laptop limits protect display, flash, and Wi-Fi.    : || [C.2] HUMAN WHY ||
 ||   : C.2: For Systems Programmers & Consumers: Delivers verified host reference fixture across 4 T4 switch states.    : || [C.2] SYS WHY   ||
 ||   : C.3: @closing_contract archetype=data_contract_closing | baton_consumers=4                                       : || [CONTRACT]      ||
-||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                           : || [CONTRACT+]     ||
+||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                          : || [CONTRACT+]     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo James 1:17                                                                                   : || [Z:-1] WEB ECHO ||
-||   :   "Every good gift and every perfect gift is from above, coming down from the Father of lights, with whom        : || [Z:-1] ECHO+    ||
-||   :    can be no variation, nor turning shadow." [C124.151]                                                          : || [Z:-1] ECHO++   ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key 1 Timothy 2:12 (open:WEB) [C122.92[0-0-+]]                                                  : || [Z:-1] 3RD KEY  ||
+||   :   "But I don't permit a woman to teach, nor to exercise authority over a man, but to be in quietness."           : || [Z:-1] VERSE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=============================================================================================================================================+

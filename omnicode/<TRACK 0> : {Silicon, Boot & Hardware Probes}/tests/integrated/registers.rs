@@ -35,7 +35,7 @@
 // ||   :   "Moreover you shall provide out of all the people able men, such as fear God: men of truth,                 : || [Z:-1] LIGHT    ||
 // ||   :    hating unjust gain; and place such over them, to be rulers of thousands, ... and rulers of tens."          : || [Z:-1] LIGHT2   ||
 // ||   : @principle     Integrated register pipeline verifies disk triangle parity driving live 208B and 256B banks    : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:66b02c98030990cf:0c0819ce2c7ce258607f82aee66f9ad46d79088d69f0eaf1                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:2595dea2abbf5d12b063fcd2:283db9f8b4815330541c38ccf60b162de9abd05f1c22f1e7      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -207,7 +207,7 @@ fn test_int_registers_sec4_emergence_readiness() {                              
 // || | WHY Systems: Exposes is_int_registers_ready(), int_registers_status(), INT_REGISTERS_MODULE_ID & T4.            | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 1 static pin, self_audit, and 4 integration tests.                         | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -229,9 +229,9 @@ pub const INT_REGISTERS_MODULE_ID: &str = "omnicode.track0.tests.integrated.regi
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Exodus 18:21) | Z=-1 SANCTUARY ]--------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | PROVIDE ABLE MEN, MEN OF TRUTH ] ----------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Exodus 18:21 :: "Moreover you shall provide out of all the people able men, such          : || [Z:-1] ECHO_1   ||
-// ||   :   as fear God: men of truth, hating unjust gain; and place such over them..."                                 : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | PROVIDE ABLE MEN, MEN OF TRUTH ] ---------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Psalms 105:12 (open:WEB) [C64.70[-+0+0]]                                                 : || [Z:-1] 3RD KEY  ||
+// ||   :   "when they were but a few men in number, yes, very few, and foreigners in it."                              : || [Z:-1] VERSE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

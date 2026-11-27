@@ -14,7 +14,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-11-25                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-11-26                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -37,7 +37,7 @@
 ||   :   "Give diligence to present yourself approved by God, a workman who doesn't need to be ashamed, properly        : || [Z:-1] LIGHT    ||
 ||   :    handling the Word of Truth." [C122.196]                                                                       : || [Z:-1] LIGHT+   ||
 ||   : @principle     Consistent fallback surfaces scale cleanly without dishonest weight                               : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V1:79c260be4271fb6d:dacd9ca61194e444e01a12e297fd42d4fe69d9c7c089018a                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:71ef9a1e6a2f9568d28f52d4:b403e0e71b2b5e195cd11612e0a11c9ceba60468854fa0f2         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
@@ -85,7 +85,7 @@
 ||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Visual `@[-8]` Cap Bits, 3 Tiers & 7 HAL     | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual `@[-8]` Cap Bits, 3 Tiers & 7 HAL    | [Z:+1] BODY     || [Z:+1] BODY     ||
 || Level 2 Cogs: [B.0] Visual Cap & Waterfall | [B.1] Vertical Tier Envelopes | [B.2] Seven HAL Surfaces | [B.3] Contract || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ B.0: INTERNAL ORG CHART, VISUAL `@[-8]` BITFIELD, ELASTICITY CASCADE & WHY | Z=0 CHAMBER ]---------------------+ || [B.0] ORG CHART ||
@@ -176,10 +176,15 @@
 || | ROOM 4.1: S.1..S.4 ELASTICITY VERIFICATION & VALIDATION BENCH                                                      | || [A.0] HEADER    ||
 || | WHY Everyday: Confirms every gear (`min`, `ideal`, `max`) steps smoothly and never stalls on `min`.                | || [A.0] HUMAN WHY ||
 || | WHY Systems: Verification (3 tiers, 7 surfaces, 16 cap bits) + Validation (Track 0/4/5 contract parity).           | || [A.0] SYS WHY   ||
-|| | [A.1] Always Pass (S.1)  : expected_tiers=3 | expected_surfaces=7 | expected_capability_bits=16                    | || [S.1] VERIFY    ||
-|| | [A.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap_surfaces=true         | || [S.2] GUARD     ||
-|| | [A.2] Invariants  (S.3)  : monotonic_envelopes=true | mandatory_min_fallback=true | global_egress_default=false    | || [S.3] CALIPER   ||
-|| | [A.3] Emergence   (S.4)  : track_toml_pair=true | pass2_capabilities_ready=true | T4 triad Catch/Throw/Tripwire=on | || [S.4] PARITY    ||
+|| | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : expected_tiers=3 | expected_surfaces=7 | expected_capability_bits=16                    | || [S.1] VERIFY    ||
+|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | zero_heap_surfaces=true         | || [S.2] GUARD     ||
+|| | [S.3] Invariants  (S.3)  : monotonic_envelopes=true | mandatory_min_fallback=true | global_egress_default=false    | || [S.3] CALIPER   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
+|| | [S.4] Emergence   (S.4)  : track_toml_pair=true | pass2_capabilities_ready=true | T4 triad Catch/Throw/Tripwire=on | || [S.4] PARITY    ||
 || | Verify Cmd : omnicheck tablet data/profiles/elasticity_tiers.tablet | omnicheck track -v . (non-destructive)       | || [A.2] COMMANDS  ||
 || | proceed : +1:PROCEED -> 3x7+16 ok | await : 0:AWAIT -> standby | rollback : -1:ROLLBACK -> skew | halt : NULL      | || [A.2] TRIPWIRES ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -203,11 +208,10 @@
 ||   : C.2: For Everyday Builders: Shipping bay sign-off confirming the min/ideal/max safety chart is ready.            : || [C.2] HUMAN WHY ||
 ||   : C.2: For Systems Programmers & Consumers: Delivers verified 3x7 elasticity envelopes across 4 T4 switches.       : || [C.2] SYS WHY   ||
 ||   : C.3: @closing_contract archetype=data_contract_closing | baton_consumers=4                                       : || [CONTRACT]      ||
-||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                           : || [CONTRACT+]     ||
+||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                          : || [CONTRACT+]     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo 2 Timothy 2:15                                                                               : || [Z:-1] WEB ECHO ||
-||   :   "Give diligence to present yourself approved by God, a workman who doesn't need to be ashamed, properly        : || [Z:-1] ECHO+    ||
-||   :    handling the Word of Truth." [C122.196]                                                                       : || [Z:-1] ECHO++   ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Job 19:19 (open:WEB) [C54.197[+0-++]]                                                       : || [Z:-1] 3RD KEY  ||
+||   :   "All my familiar friends abhor me. They whom I loved have turned against me."                                  : || [Z:-1] VERSE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=============================================================================================================================================+

@@ -32,7 +32,7 @@
 // ||   : @scripture_web Proverbs 16:17                                                                                 : || [Z:-1] WEB (+1) ||
 // ||   :   "The highway of the upright is to depart from evil. He who keeps his way preserves his soul." [C69.90]      : || [Z:-1] LIGHT    ||
 // ||   : @principle     Dual TOML and tablet sentinel readers enforce one unyielding truth                             : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:6975fca32664b7bb:6f25bed385e28a2aad59608ae61e7b90d4f57657c061d48b                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:ed1b0bb7fdd7b93a29795d49:e0f3e91d2dae24599cd86a023c89f762155b304f1d66c7d8      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -897,7 +897,9 @@ OMNI_NODISCARD static inline bool omni_sentinels_reader_self_audit(void) OMNI_NO
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // ||   + - [ C.4: Dual-Witness Closing Echo & Sovereign Sentinel Pop | Z=-1 SANCTUARY ] -------------------------------+ || [C.4] Z=-1 BOX  ||
-// ||   : @scripture_web_echo Proverbs 16:17 -- "The highway of the upright is to depart from evil. He who..."          : || [C.4] WEB_ECHO  ||
+// ||   : @scripture_third_key 2 Kings 22:3 (open:WEB) [C41.186[+-++-]]                                                 : || [C.4] 3RD_KEY   ||
+// ||   :   "It happened in the eighteenth year of king Josiah, that the king sent Shaphan, the son of Azaliah the son  : || [C.4] 3RD_TXT   ||
+// ||   :    of Meshullam, the scribe, to the house of Yahweh, saying,"                                                 : || [C.4] 3RD_TXT+  ||
 #endif /* OMNICODE_TRACK0_BEDROCK_SENTINELS_READER_H */                                                              // | || [C.4] SENTINEL  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
 // +======================================================================================================================+===================+

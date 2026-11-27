@@ -34,7 +34,7 @@
 // ||   : @scripture_web Galatians 6:4                                                                                  : || [Z:-1] WEB (+1) ||
 // ||   :   "But let each man test his own work, and then he will take pride in himself and not in his neighbor."       : || [Z:-1] LIGHT    ||
 // ||   : @principle     Functional test runner verifies coarse public bedrock surfaces across three domains            : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:8b31a72649785380:54e1b43184f775dfa825929fac1f8dba8fa6e7e7c3682eba                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:40d114d4d281444ec1f29265:cbd4acc6096947361dc977b833752e7168f4aa5f210c2c30      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -58,6 +58,7 @@ mod common;                                                                     
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Functional Domain Verification Submodules | Z=0 FIREWALL ]---------------------------------------------+ || [O.2] Z=0 BOX   ||
 mod bedrock;                                                                                                         // | || [O.2] MOD_BDR   ||
+mod chassis;                                                                                                         // | || [O.2] MOD_CHS   ||
 mod registers;                                                                                                       // | || [O.2] MOD_REG   ||
 mod sentinels;                                                                                                       // | || [O.2] MOD_SNT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
@@ -181,7 +182,7 @@ fn test_func_harness_sec4_emergence_readiness() {                               
 // || | WHY Systems: Exposes is_func_harness_ready(), func_harness_status(), FUNC_HARNESS_MODULE_ID & T4 switches.      | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self-audit, and 4 functional runner tests in Block 4.       | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -206,9 +207,10 @@ pub const FUNC_HARNESS_MODULE_ID: &str = "omnicode.track0.tests.functional";    
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Galatians 6:4) | Z=-1 SANCTUARY ]-------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | TEST HIS OWN WORK ] -----------------------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Galatians 6:4 :: "But let each man test his own work, and then he will take pride in      : || [Z:-1] ECHO_1   ||
-// ||   :   himself and not in his neighbor."                                                                           : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | TEST HIS OWN WORK ] ----------------------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key 1 Samuel 25:9 (open:WEB) [C32.95[0-00+]]                                                 : || [Z:-1] 3RD KEY  ||
+// ||   :   "When David's young men came, they spoke to Nabal according to all those words in the name of David, and    : || [Z:-1] VERSE    ||
+// ||   :    ceased."                                                                                                   : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

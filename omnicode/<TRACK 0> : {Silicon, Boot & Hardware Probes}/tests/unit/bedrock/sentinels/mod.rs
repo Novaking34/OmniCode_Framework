@@ -34,7 +34,7 @@
 // ||   : @scripture_web Psalms 121:8                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "Yahweh will keep your going out and your coming in, from this time forth, and forevermore."                : || [Z:-1] LIGHT    ||
 // ||   : @principle Unit sentinel bench proves Tryte5 partition, four bands, O(1) dispatch, and 0xFF null              : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:3232d363c0630b79:c90a4955e3227b80d867a7687d0f5e90504f4a7788b94a38                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:7fd94978eced5edde2fb8015:15b1ee64b99d47289db46699740956305e2dd67798cede0c      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -222,7 +222,7 @@ fn test_unit_sentinels_epilogue_flag() {                                        
 // || | WHY Systems: Exposes is_unit_sentinels_ready(), unit_sentinels_status(), UNIT_SENTINELS_MODULE_ID & T4.         | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self_audit, and 5 unit tests inside Block 4.                | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -244,9 +244,9 @@ pub const UNIT_SENTINELS_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock.s
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Psalms 121:8) | Z=-1 SANCTUARY ]--------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | FROM THIS TIME FORTH AND FOREVERMORE ] ----------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Psalms 121:8 :: "Yahweh will keep your going out and your coming in, from this            : || [Z:-1] ECHO_1   ||
-// ||   :   time forth, and forevermore."                                                                               : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | FROM THIS TIME FORTH AND FOREVERMORE ] ---------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Psalms 80:18 (open:WEB) [C62.154[0++-0]]                                                 : || [Z:-1] 3RD KEY  ||
+// ||   :   "So we will not turn away from you. Revive us, and we will call on your name."                              : || [Z:-1] VERSE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

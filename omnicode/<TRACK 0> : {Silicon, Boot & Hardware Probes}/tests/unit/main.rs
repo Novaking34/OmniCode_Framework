@@ -33,7 +33,7 @@
 // ||   : @scripture_web Psalms 26:2                                                                                    : || [Z:-1] WEB (+1) ||
 // ||   :   "Examine me, Yahweh, and prove me. Try my heart and my mind."                                               : || [Z:-1] LIGHT    ||
 // ||   : @principle     Unit harness entrypoint mounts 1:1 bedrock test rooms and proves crate ABI bounds              : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:6b3e79a68c602536:5c9e116c5a884775a1a93dafa1e5d0c4f34a64be6574c11e                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:6479666290d5afb88f307176:9fe356571c4454d33343ae1312bee845ef89413c053eeaae      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -184,7 +184,7 @@ fn test_harness_sec4_emergence_readiness() {                                    
 // || | WHY Systems: Exposes is_unit_harness_ready(), unit_harness_status(), UNIT_HARNESS_MODULE_ID & T4 handoff.       | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self-audit, and 4 runner tests in Block 4.                  | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -207,8 +207,11 @@ pub const UNIT_HARNESS_MODULE_ID: &str = "omnicode.track0.tests.unit";          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Psalms 26:2) | Z=-1 SANCTUARY ]---------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | EXAMINE ME, YAHWEH, AND PROVE ME ] --------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Psalms 26:2 :: "Examine me, Yahweh, and prove me. Try my heart and my mind."              : || [Z:-1] ECHO_1   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | EXAMINE ME, YAHWEH, AND PROVE ME ] -------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Leviticus 10:6 (open:WEB) [C12.67[-+000]]                                                : || [Z:-1] 3RD KEY  ||
+// ||   :   "Moses said to Aaron, and to Eleazar and to Ithamar, his sons, "Don't let the hair of your heads go loose,  : || [Z:-1] VERSE    ||
+// ||   :    neither tear your clothes; that you don't die, and that he not be angry with all the congregation: but let : || [Z:-1] VERSE+   ||
+// ||   :    your brothers, the whole house of Israel, bewail the burning which Yahweh has kindled."                    : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

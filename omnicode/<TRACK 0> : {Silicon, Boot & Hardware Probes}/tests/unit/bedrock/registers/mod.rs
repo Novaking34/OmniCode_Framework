@@ -34,7 +34,7 @@
 // ||   :   "The length of each curtain was twenty-eight cubits, and the breadth of each curtain four                   : || [Z:-1] LIGHT    ||
 // ||   :    cubits. All the curtains had one measure."                                                                 : || [Z:-1] LIGHT2   ||
 // ||   : @principle     Unit register bench proves 208B RegBank, 256B AlignedRegBank, and 13/13 tribble symmetry       : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:47d38118d722db7d:b612f7f8c1666897017cff25f6c4c4bb2ae576c67dcb6b3e                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:648baefb60dfd5a8cf13a669:4f55b434a5a225116cde5661a9cb1bdc89cff300beea60dd      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -249,7 +249,7 @@ fn test_unit_registers_epilogue_flag() {                                        
 // || | WHY Systems: Exposes is_unit_registers_ready(), unit_registers_status(), UNIT_REGISTERS_MODULE_ID & T4.         | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self_audit, and 5 unit tests in Block 4.                    | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -271,9 +271,9 @@ pub const UNIT_REGISTERS_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock.r
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Exodus 36:9) | Z=-1 SANCTUARY ]---------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | ALL THE CURTAINS HAD ONE MEASURE ] --------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Exodus 36:9 :: "The length of each curtain was twenty-eight cubits, and the               : || [Z:-1] ECHO_1   ||
-// ||   :   breadth of each curtain four cubits. All the curtains had one measure."                                     : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | ALL THE CURTAINS HAD ONE MEASURE ] -------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Leviticus 23:35 (open:WEB) [C14.35[-0-++]]                                               : || [Z:-1] 3RD KEY  ||
+// ||   :   "On the first day shall be a holy convocation: you shall do no regular work."                               : || [Z:-1] VERSE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

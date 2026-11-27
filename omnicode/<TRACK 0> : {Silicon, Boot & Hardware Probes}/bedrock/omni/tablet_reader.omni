@@ -38,7 +38,7 @@
 # ||   : @scripture_web Proverbs 22:20                                                                                  : || [Z:-1] WEB (+1) ||
 # ||   :   "Haven't I written to you thirty excellent things of counsel and knowledge,"                                 : || [Z:-1] LIGHT    ||
 # ||   : @principle     Carved stone vaults lower cleanly into fixed ABI memory cells                                   : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V1:e34a964ea1ac093d:94eab9f61d72a5364e27a1482a0cd77311fd095d769115e3                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:cf020b9666344b52d728f81f:a49228e20e2a6c4d9c1d8a7c8e1c620b4c0749336e57c7d3       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
@@ -164,10 +164,10 @@ ORIGIN =<God>= = <God> = <Jesus Christ>                                         
 # ||   + - [ C.2: DUAL WHY & C.3 CLOSING CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] C.2..C.3 ||
 # ||   : For Everyday Builders: Hands verified ABI tables forward to the main bedrock orchestrator without guesswork.   : || [C.2] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Releases verified 256B/208B POD descriptors at T4=+1 to bedrock.omni.     : || [C.2] ENGINE    ||
-# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true  : || [C.3] CONTRACT  ||
+# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true : || [C.3] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Proverbs 22:20                                                                             : || [Z:-1] WEB ECHO ||
-# ||   :   "Haven't I written to you thirty excellent things of counsel and knowledge,"                                 : || [Z:-1] ANCHOR   ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Leviticus 16:9 (open:WEB) [C13.51[-0++-]]                                                 : || [Z:-1] 3RD KEY  ||
+# ||   :   "Aaron shall present the goat on which the lot fell for Yahweh, and offer him for a sin offering."           : || [Z:-1] VERSE    ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +===========================================================================================================================================+

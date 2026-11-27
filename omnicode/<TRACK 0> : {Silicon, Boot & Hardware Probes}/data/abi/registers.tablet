@@ -14,7 +14,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-11-24                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-11-26                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -37,7 +37,7 @@
 ||   : @scripture_web Colossians 1:17                                                                                   : || [Z:-1] WEB (+1) ||
 ||   :   "He is before all things, and in him all things are held together." [C121.79]                                  : || [Z:-1] LIGHT    ||
 ||   : @principle     Engraved stone register vaults hold every silicon slot together                                   : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V1:703522608aede666:ee0c3cbd297f07d66a5ac1b454b5f0eb10dc8ca0b3c3c98c                   : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:455e6e27fb8725662422d343:75ea272af901522224513f9b2e1ad8e17a7d0537a1404bad         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
@@ -75,7 +75,7 @@
 ||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Visual 208B RegBank & 27 Signed Slots        | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual 208B RegBank & 27 Signed Slots       | [Z:+1] BODY     || [Z:+1] BODY     ||
 || Level 2 Cogs: [B.0] Visual Silicon Map | [B.1] Sink 0 | [B.2] Exec +1..+13 | [B.3] CSR -1..-8 | [B.4] Ext -9..-13      || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ B.0: INTERNAL ORG CHART, VISUAL SILICON REGBANK SCHEMATIC & WHY | Z=0 CHAMBER ]--------------------------------+ || [B.0] ORG CHART ||
@@ -149,10 +149,15 @@
 || | ROOM 4.1: S.1..S.4 ABI VERIFICATION & VALIDATION BENCH                                                             | || [A.0] HEADER    ||
 || | WHY Everyday: Double-checks every slot index and byte offset before releasing this map to higher layers.           | || [A.0] HUMAN WHY ||
 || | WHY Systems: Verification (143+1 LF collider + 208B math) + Validation (dual C99..23 & Rust parity suite).         | || [A.0] SYS WHY   ||
-|| | [A.1] Always Pass (S.1)  : expected_planes=4 | expected_registers=27 | expected_regbank_bytes=208                  | || [S.1] VERIFY    ||
-|| | [A.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | forbid_heap_strings=true        | || [S.2] GUARD     ||
-|| | [A.2] Invariants  (S.3)  : contiguous_offsets=true | tribble_symmetry=true | percent_prefix_forbidden=true         | || [S.3] CALIPER   ||
-|| | [A.3] Emergence   (S.4)  : c_dual_reader_parity=true | track0_playtest=true | T4 triad Catch/Throw/Tripwire=active | || [S.4] PARITY    ||
+|| | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : expected_planes=4 | expected_registers=27 | expected_regbank_bytes=208                  | || [S.1] VERIFY    ||
+|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | forbid_heap_strings=true        | || [S.2] GUARD     ||
+|| | [S.3] Invariants  (S.3)  : contiguous_offsets=true | tribble_symmetry=true | percent_prefix_forbidden=true         | || [S.3] CALIPER   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
+|| | [S.4] Emergence   (S.4)  : c_dual_reader_parity=true | track0_playtest=true | T4 triad Catch/Throw/Tripwire=active | || [S.4] PARITY    ||
 || | Verify Cmd : omnicheck tablet registers.tablet | cargo run --bin track0_playtest | ctest --output-on-failure       | || [A.2] COMMANDS  ||
 || | proceed : +1:PROCEED -> 27 slots ok | await : 0:AWAIT -> standby | rollback : -1:ROLLBACK -> skew | halt : NULL    | || [A.2] TRIPWIRES ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -176,10 +181,11 @@
 ||   : C.2: For Everyday Builders: Shipping bay sign-off confirming the 27-pocket register map is ready for service.    : || [C.2] HUMAN WHY ||
 ||   : C.2: For Systems Programmers & Consumers: Delivers checked RegisterTable to 4 consumers across 4 T4 switches.    : || [C.2] SYS WHY   ||
 ||   : C.3: @closing_contract archetype=data_contract_closing | baton_consumers=4                                       : || [CONTRACT]      ||
-||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                           : || [CONTRACT+]     ||
+||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                          : || [CONTRACT+]     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-||   : @scripture_web_echo Colossians 1:17                                                                              : || [Z:-1] WEB ECHO ||
-||   :   "He is before all things, and in him all things are held together." [C121.79]                                  : || [Z:-1] ANCHOR   ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Lamentations 1:3 (open:WEB) [C83.148[0+000]]                                                : || [Z:-1] 3RD KEY  ||
+||   :   "Judah is gone into captivity because of affliction, and because of great servitude; she dwells among the      : || [Z:-1] VERSE    ||
+||   :    nations, she finds no rest: all her persecutors overtook her within the straits."                             : || [Z:-1] VERSE+   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=============================================================================================================================================+

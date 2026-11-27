@@ -45,7 +45,7 @@
 // ||   :   "One law and one ordinance shall be for you, and for the stranger who lives as a foreigner with you."       : ||                 ||
 // ||   :   Coordinates: [C7.164] (Exodus 12:49) | [C17.38] (Numbers 15:16) dual-witness prelude law                    : ||                 ||
 // ||   : @principle     One shared polyglot prelude governs C99 through C23, C++20 through C++23, and ASM equally      : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V1:43c5a7521ce29f50:3d1eb68d5998d4b3defefa77131717de26e982f9415202e1                : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:ebf3696b5819762be8032d45:3c856f87f6d217049b3bae04770a4a8480b2572ea84744be      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
@@ -71,6 +71,11 @@
 #define OMNICODE_TRACK0_BEDROCK_PRELUDE_H                                                                            // | || [PIN] ONCE_GUARD||
 // ||                                                                                                                     ||                 ||
 // || +--[ OMNI_U_CONST ]-------------------------------------------------------------------------------------------====+ || >> OMNI_U_CONST ||
+/// @brief Emit integer literal safe in both ASM expressions and C/C++ unsigned constants.                           // | || [O.1] DOC_UC1   ||
+/// @note Everyday: Keeps hardware number tags readable across low-level assembly and C/C++ files.                   // | || [O.1] DOC_UC2   ||
+/// @note Systems: Expands to (v) under __ASSEMBLER__ and (v##U) in C/C++; pass raw tokens only.                     // | || [O.1] DOC_UC3   ||
+/// @param[in] v Unadorned decimal or hex literal token (never pass a trailing U/UL suffix).                         // | || [O.1] DOC_UC4   ||
+/// @return Parenthesized raw token (v) in ASM or unsigned integer constant (v##U) in C/C++.                         // | || [O.1] DOC_UC5   ||
 #ifndef OMNI_U_CONST                                                                                                 // | ||                 ||
 #ifdef __ASSEMBLER__                                                                                                 // | ||                 ||
 #define OMNI_U_CONST(v) (v)                                                                                          // | || [ASM] RAW_LIT   ||
@@ -258,6 +263,10 @@ extern "C" {                                                                    
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 // || +---[ B.1: [Square] Compiler Qualifier & Typed-Null Bridge | Z=0 PROTOCOL SURFACE ]-------------------------------+ || [B.1] QUAL_NULL ||
 // || +--[ OMNI_NOEXCEPT ]------------------------------------------------------------------------------------------====+ || >> OMNI_NOEXCEPT||
+/// @brief Expands to non-throwing exception specifier in C++ and empty in C.                                        // | || [B.1] DOC_NE1   ||
+/// @note Everyday: Promises C++ callers this helper never throws hidden exceptions downstream.                      // | || [B.1] DOC_NE2   ||
+/// @note Systems: Expands to `noexcept` when OMNI_LANG_CPP != 0 and nothing in C99..C23.                            // | || [B.1] DOC_NE3   ||
+/// @return Qualifier token `noexcept` in C++ or empty token stream in C.                                            // | || [B.1] DOC_NE4   ||
 #ifndef OMNI_NOEXCEPT                                                                                                // | ||                 ||
 #if OMNI_LANG_CPP                                                                                                    // | ||                 ||
 #define OMNI_NOEXCEPT noexcept                                                                                     // ==| || [C++] noexcept  ||
@@ -268,6 +277,10 @@ extern "C" {                                                                    
 // || +-------------------------------------------------------------------------------------------------------------====+ ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] DIVIDE    ||
 // || +--[ OMNI_NODISCARD ]-----------------------------------------------------------------------------------------====+ || >> NODISCARD    ||
+/// @brief Marks function results so compilers warn when callers ignore verdicts or status codes.                    // | || [B.1] DOC_ND1   ||
+/// @note Everyday: Stops callers from silently dropping safety checks or status codes.                              // | || [B.1] DOC_ND2   ||
+/// @note Systems: Emits [[nodiscard]] (C++20/23), GNU warn_unused_result, or empty fallback.                        // | || [B.1] DOC_ND3   ||
+/// @return Compiler-appropriate return-value check attribute token stream.                                          // | || [B.1] DOC_ND4   ||
 #ifndef OMNI_NODISCARD                                                                                               // | ||                 ||
 #if OMNI_LANG_CPP || OMNI_LANG_C23                                                                                   // | ||                 ||
 #define OMNI_NODISCARD [[nodiscard]]                                                                               // ==| || [C23/C++] ATTR  ||
@@ -280,6 +293,10 @@ extern "C" {                                                                    
 // || +-------------------------------------------------------------------------------------------------------------====+ ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] DIVIDE    ||
 // || +--[ OMNI_NULL ]----------------------------------------------------------------------------------------------====+ || >> OMNI_NULL    ||
+/// @brief Emits a type-safe null pointer literal across C99..C23 and C++20..23.                                     // | || [B.1] DOC_NL1   ||
+/// @note Everyday: Prevents accidental number-vs-pointer mixups when marking empty pointers.                        // | || [B.1] DOC_NL2   ||
+/// @note Systems: Expands to `nullptr` in C++20+/C23 and `((void *)0)` in C99..17 (never NULL).                     // | || [B.1] DOC_NL3   ||
+/// @return Null pointer constant safe for comparison and pointer assignment.                                        // | || [B.1] DOC_NL4   ||
 #ifndef OMNI_NULL                                                                                                    // | ||                 ||
 #if OMNI_LANG_CPP || OMNI_LANG_C23                                                                                   // | ||                 ||
 #define OMNI_NULL nullptr                                                                                          // ==| || [C23/C++] NULL  ||
@@ -292,6 +309,13 @@ extern "C" {                                                                    
 // ||                                                                                                                     ||                 ||
 // || +---[ B.2: <Triangle> Compile-Time Trap Ladder (C++20..23 / C11..23 / C99) | Z=0 TRAP PROTOCOL ]------------------+ || [B.2] TRAP_LADD ||
 // || +--[ OMNI_STATIC_ASSERT ]-------------------------------------------------------------------------------------====+ || >> STATIC_ASSERT||
+/// @brief Enforce a compile-time invariant cleanly across C++20..23, C23, C11..17, and C99.                         // | || [B.2] DOC_SA1   ||
+/// @note Everyday: Locks critical hardware sizes before any instruction runs on silicon.                            // | || [B.2] DOC_SA2   ||
+/// @note Systems: Lowers to static_assert (C++20/C23), _Static_assert (C11), or C99 array typedef.                  // | || [B.2] DOC_SA3   ||
+/// @param[in] cond Constant integral expression that must evaluate non-zero at compile time.                        // | || [B.2] DOC_SA4   ||
+/// @param[in] uid Unique identifier suffix disambiguating the C99 typedef array assertion symbol.                   // | || [B.2] DOC_SA5   ||
+/// @param[in] msg Literal diagnostic string displayed on C11+/C++ compilers when cond fails.                        // | || [B.2] DOC_SA6   ||
+/// @return Emits zero runtime instructions or RAM; triggers compilation failure if cond is zero.                    // | || [B.2] DOC_SA7   ||
 #ifndef OMNI_STATIC_ASSERT                                                                                           // | ||                 ||
 #if OMNI_LANG_CPP || OMNI_LANG_C23                                                                                   // | ||                 ||
 #define OMNI_STATIC_ASSERT(cond, uid, msg) static_assert((cond), msg)                                              // ==| || [C23/C++] SA    ||
@@ -306,33 +330,69 @@ extern "C" {                                                                    
 // ||                                                                                                                     ||                 ||
 // || +---[ B.3: {Circle} Freestanding Signal Triad Primitives (Catch / Throw / Tripwire) | Z=0 TRIAD PROTOCOL ]--------+ || [B.3] TRIAD_MAC ||
 // || +--[ OMNI_CATCH_OR ]------------------------------------------------------------------------------------------====+ || >> OMNI_CATCH_OR||
+/// @brief Adapt gracefully to an alternative safe fallback value when cond fails (Signal Catch).                    // | || [B.3] DOC_CT1   ||
+/// @note Everyday: Picks the normal value when ready, or drops cleanly onto a safe backup option.                   // | || [B.3] DOC_CT2   ||
+/// @note Systems: Pure ternary; evaluates only the chosen branch with zero heap or unwind cost.                     // | || [B.3] DOC_CT3   ||
+/// @param[in] cond Boolean-context predicate selecting nominal vs fallback branch.                                  // | || [B.3] DOC_CT4   ||
+/// @param[in] ok_val Nominal expression evaluated and returned when cond is non-zero.                               // | || [B.3] DOC_CT5   ||
+/// @param[in] fallback_val Safe degraded expression evaluated and returned when cond is zero.                       // | || [B.3] DOC_CT6   ||
+/// @return Evaluated result of ok_val (cond != 0) or fallback_val (cond == 0).                                      // | || [B.3] DOC_CT7   ||
 #ifndef OMNI_CATCH_OR                                                                                                // | ||                 ||
 #define OMNI_CATCH_OR(cond, ok_val, fallback_val) ((cond) ? (ok_val) : (fallback_val))                               // | || [TRIAD] CATCH   ||
 #endif /* OMNI_CATCH_OR */                                                                                           // | ||                 ||
 // || +-------------------------------------------------------------------------------------------------------------====+ ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] DIVIDE    ||
 // || +--[ OMNI_THROW_IF ]------------------------------------------------------------------------------------------====+ || >> OMNI_THROW_IF||
+/// @brief Return err_val immediately from the enclosing function if cond evaluates non-zero.                        // | || [B.3] DOC_TH1   ||
+/// @note Everyday: Rejects bad input early with a clean status code instead of running onward.                      // | || [B.3] DOC_TH2   ||
+/// @note Systems: Statement-safe do/while(0) guard; performs stackless early return cleanly.                        // | || [B.3] DOC_TH3   ||
+/// @param[in] cond Failure predicate triggering early function exit when non-zero.                                  // | || [B.3] DOC_TH4   ||
+/// @param[in] err_val Error or rollback value returned from the caller function when cond holds.                    // | || [B.3] DOC_TH5   ||
+/// @return Does not produce a value; exits the caller function when cond holds, else falls through.                 // | || [B.3] DOC_TH6   ||
 #ifndef OMNI_THROW_IF                                                                                                // | ||                 ||
 #define OMNI_THROW_IF(cond, err_val) do { if (cond) { return (err_val); } } while (0)                                // | || [TRIAD] THROW   ||
 #endif /* OMNI_THROW_IF */                                                                                           // | ||                 ||
 // || +-------------------------------------------------------------------------------------------------------------====+ ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] DIVIDE    ||
 // || +--[ OMNI_TRIPWIRE ]------------------------------------------------------------------------------------------====+ || >> OMNI_TRIPWIRE||
+/// @brief Register a compile-time structural tripwire blocking unsafe ABI states upfront.                           // | || [B.3] DOC_TW1   ||
+/// @note Everyday: Trips the workshop breaker during build if foundational rules break.                             // | || [B.3] DOC_TW2   ||
+/// @note Systems: Delegates to OMNI_STATIC_ASSERT for zero-cost compile-time invariant snapping.                    // | || [B.3] DOC_TW3   ||
+/// @param[in] cond Constant integral invariant that must remain non-zero across all targets.                        // | || [B.3] DOC_TW4   ||
+/// @param[in] uid Unique C identifier suffix for C99 fallback compatibility.                                        // | || [B.3] DOC_TW5   ||
+/// @param[in] msg Diagnostic string explaining the broken invariant when the tripwire fires.                        // | || [B.3] DOC_TW6   ||
+/// @return Zero runtime code; aborts compilation immediately if cond evaluates zero.                                // | || [B.3] DOC_TW7   ||
 #ifndef OMNI_TRIPWIRE                                                                                                // | ||                 ||
 #define OMNI_TRIPWIRE(cond, uid, msg) OMNI_STATIC_ASSERT((cond), uid, msg)                                           // | || [TRIAD] WIRE    ||
 #endif /* OMNI_TRIPWIRE */                                                                                           // | ||                 ||
 // || +-------------------------------------------------------------------------------------------------------------====+ ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] DIVIDE    ||
 // || +--[ OMNI_TRIPWIRE_GATE ]-------------------------------------------------------------------------------------====+ || >> WIRE_GATE    ||
+/// @brief Halt execution cleanly with halt_val if runtime invariant cond evaluates zero.                            // | || [B.3] DOC_WG1   ||
+/// @note Everyday: Locks the door into safe-halt mode if an impossible runtime self-check fails.                    // | || [B.3] DOC_WG2   ||
+/// @note Systems: Statement-safe do/while(0) fail-closed gate returning halt_val on !(cond).                        // | || [B.3] DOC_WG3   ||
+/// @param[in] cond Runtime invariant that must hold non-zero before continuing execution.                           // | || [B.3] DOC_WG4   ||
+/// @param[in] halt_val Fatal halt sentinel returned from enclosing function if cond fails.                          // | || [B.3] DOC_WG5   ||
+/// @return No expression value; returns halt_val when !(cond), otherwise continues normally.                        // | || [B.3] DOC_WG6   ||
 #ifndef OMNI_TRIPWIRE_GATE                                                                                           // | ||                 ||
 #define OMNI_TRIPWIRE_GATE(cond, halt_val) do { if (!(cond)) { return (halt_val); } } while (0)                      // | || [TRIAD] GATE    ||
 #endif /* OMNI_TRIPWIRE_GATE */                                                                                      // | ||                 ||
 // || +-------------------------------------------------------------------------------------------------------------====+ ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] DIVIDE    ||
 // || +--[ OMNI_BITS_TO_TRITS & OMNI_TRITS_TO_BITS ]----------------------------------------------------------------====+ || >> WIDTH_CONV   ||
+/// @brief Convert dual-rail binary bit width into balanced ternary trit lane count (bits / 2).                      // | || [B.3] DOC_B2T1  ||
+/// @note Everyday: Measures how many three-state wires fit in a binary word (2 bits per trit).                      // | || [B.3] DOC_B2T2  ||
+/// @note Systems: Divides by OMNI_U_CONST(2); callers must supply even widths (16, 32, or 64).                      // | || [B.3] DOC_B2T3  ||
+/// @param[in] bits Unsigned bit width along the 16..64 bit ladder.                                                  // | || [B.3] DOC_B2T4  ||
+/// @return Count of 2-bit dual-rail trit lanes represented by bits.                                                 // | || [B.3] DOC_B2T5  ||
 #ifndef OMNI_BITS_TO_TRITS                                                                                           // | ||                 ||
 #define OMNI_BITS_TO_TRITS(bits) ((bits) / OMNI_U_CONST(2))                                                          // | || [LADDER] B2T    ||
 #endif /* OMNI_BITS_TO_TRITS */                                                                                      // | ||                 ||
+/// @brief Convert dual-rail balanced ternary trit lane count back to binary bits (trits * 2).                       // | || [B.3] DOC_T2B1  ||
+/// @note Everyday: Translates a trit lane count back into hardware bit count (8..32t -> 16..64b).                   // | || [B.3] DOC_T2B2  ||
+/// @note Systems: Exact inverse of OMNI_BITS_TO_TRITS for clean dual-rail register sizing.                          // | || [B.3] DOC_T2B3  ||
+/// @param[in] trits Number of 2-bit dual-rail trit lanes (e.g. 8, 16, or 32).                                       // | || [B.3] DOC_T2B4  ||
+/// @return Binary bit span occupied by trits dual-rail lanes.                                                       // | || [B.3] DOC_T2B5  ||
 #ifndef OMNI_TRITS_TO_BITS                                                                                           // | ||                 ||
 #define OMNI_TRITS_TO_BITS(trits) ((trits) * OMNI_U_CONST(2))                                                        // | || [LADDER] T2B    ||
 #endif /* OMNI_TRITS_TO_BITS */                                                                                      // | ||                 ||
@@ -345,33 +405,80 @@ extern "C" {                                                                    
 // ||   : Systems : Testable bitwise foothold elevating 2-bit dual-rails with direction bit d; held open for growth.    : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // || +--[ OMNI_T3_MAKE / RAIL / DIR / FLIP_DIR ]-------------------------------------------------------------------====+ || >> T3_PRIMS     ||
+/// @brief Encode a 3-bit directional ternary packet [d | b1 b0] from direction d and 2-bit rail.                    // | || [B.4] DOC_T3M1  ||
+/// @note Everyday: Combines a travel arrow (--> or <--) with a 2-bit ternary state into 3 bits.                     // | || [B.4] DOC_T3M2  ||
+/// @note Systems: [Working Tier] Masks dir with 1U and rail with 3U; 000/100=0, 011/111=NULL.                       // | || [B.4] DOC_T3M3  ||
+/// @param[in] dir Flow direction bit (0=OMNI_DIR_FWD -->, 1=OMNI_DIR_REV <--).                                      // | || [B.4] DOC_T3M4  ||
+/// @param[in] rail 2-bit dual-rail code (OMNI_RAIL_ZERO/POS1/NEG1/NULL, 0..3).                                      // | || [B.4] DOC_T3M5  ||
+/// @return Unsigned 3-bit [d | b1 b0] value in 0..7.                                                                // | || [B.4] DOC_T3M6  ||
 #ifndef OMNI_T3_MAKE                                                                                                 // | ||                 ||
 #define OMNI_T3_MAKE(dir, rail) ((((unsigned)(dir) & 1U) << 2U) | ((unsigned)(rail) & 3U))                           // | || [WT] T3_MAKE    ||
 #endif /* OMNI_T3_MAKE */                                                                                            // | ||                 ||
+/// @brief Extract the lower 2-bit ternary rail code [b1 b0] from a 3-bit [d | b1 b0] packet.                        // | || [B.4] DOC_T3R1  ||
+/// @note Everyday: Reads the core ternary value regardless of flow direction.                                       // | || [B.4] DOC_T3R2  ||
+/// @note Systems: Masks t3 with 3U (OMNI_RAIL_MASK); upper bits ignored cleanly.                                    // | || [B.4] DOC_T3R3  ||
+/// @param[in] t3 3-bit [d | b1 b0] encoded value.                                                                   // | || [B.4] DOC_T3R4  ||
+/// @return 2-bit rail value in 0..3 matching OMNI_RAIL_*.                                                           // | || [B.4] DOC_T3R5  ||
 #ifndef OMNI_T3_RAIL                                                                                                 // | ||                 ||
 #define OMNI_T3_RAIL(t3) ((unsigned)(t3) & 3U)                                                                       // | || [WT] T3_RAIL    ||
 #endif /* OMNI_T3_RAIL */                                                                                            // | ||                 ||
+/// @brief Extract the direction flag d (bit 2) from a 3-bit [d | b1 b0] packet.                                     // | || [B.4] DOC_T3D1  ||
+/// @note Everyday: Checks whether the 3-bit ternary signal points forward (0) or reverse (1).                       // | || [B.4] DOC_T3D2  ||
+/// @note Systems: Shifts right by OMNI_DIR_SHIFT (2) and masks with 1U.                                             // | || [B.4] DOC_T3D3  ||
+/// @param[in] t3 3-bit [d | b1 b0] encoded value.                                                                   // | || [B.4] DOC_T3D4  ||
+/// @return Direction bit 0 (OMNI_DIR_FWD) or 1 (OMNI_DIR_REV).                                                      // | || [B.4] DOC_T3D5  ||
 #ifndef OMNI_T3_DIR                                                                                                  // | ||                 ||
 #define OMNI_T3_DIR(t3) (((unsigned)(t3) >> 2U) & 1U)                                                                // | || [WT] T3_DIR     ||
 #endif /* OMNI_T3_DIR */                                                                                             // | ||                 ||
+/// @brief Reverse the direction flag bit d while preserving the 2-bit ternary rail untouched.                       // | || [B.4] DOC_T3F1  ||
+/// @note Everyday: Turns a forward token into its reverse mirror without changing its core state.                   // | || [B.4] DOC_T3F2  ||
+/// @note Systems: XORs bit 2 (`^ 4U`) and clamps to 3 bits (`& 7U`); applying twice is an identity.                 // | || [B.4] DOC_T3F3  ||
+/// @param[in] t3 3-bit [d | b1 b0] encoded value.                                                                   // | || [B.4] DOC_T3F4  ||
+/// @return Direction-flipped 3-bit [d^1 | b1 b0] value in 0..7.                                                     // | || [B.4] DOC_T3F5  ||
 #ifndef OMNI_T3_FLIP_DIR                                                                                             // | ||                 ||
 #define OMNI_T3_FLIP_DIR(t3) (((unsigned)(t3) ^ 4U) & 7U)                                                            // | || [WT] T3_FLIP    ||
 #endif /* OMNI_T3_FLIP_DIR */                                                                                        // | ||                 ||
+/// @brief Return non-zero if a 3-bit [d | b1 b0] packet carries Flux/Zero (000 or 100).                             // | || [B.4] DOC_T3Z1  ||
+/// @note Everyday: Recognizes balanced rest/Flux state in either forward or reverse direction.                      // | || [B.4] DOC_T3Z2  ||
+/// @note Systems: Compares extracted OMNI_T3_RAIL(t3) == OMNI_RAIL_ZERO (0).                                        // | || [B.4] DOC_T3Z3  ||
+/// @param[in] t3 3-bit [d | b1 b0] encoded value.                                                                   // | || [B.4] DOC_T3Z4  ||
+/// @return Non-zero (1) when rail is OMNI_RAIL_ZERO, 0 otherwise.                                                   // | || [B.4] DOC_T3Z5  ||
 #ifndef OMNI_T3_IS_FLUX                                                                                              // | ||                 ||
 #define OMNI_T3_IS_FLUX(t3) (OMNI_T3_RAIL(t3) == OMNI_RAIL_ZERO)                                                     // | || [WT] T3_FLUX    ||
 #endif /* OMNI_T3_IS_FLUX */                                                                                         // | ||                 ||
+/// @brief Return non-zero if a 3-bit [d | b1 b0] packet carries NULL contradiction (011 or 111).                    // | || [B.4] DOC_T3N1  ||
+/// @note Everyday: Detects halt/contradiction in either flow direction without hiding faults.                       // | || [B.4] DOC_T3N2  ||
+/// @note Systems: Compares extracted OMNI_T3_RAIL(t3) == OMNI_RAIL_NULL (3).                                        // | || [B.4] DOC_T3N3  ||
+/// @param[in] t3 3-bit [d | b1 b0] encoded value.                                                                   // | || [B.4] DOC_T3N4  ||
+/// @return Non-zero (1) when rail is OMNI_RAIL_NULL, 0 otherwise.                                                   // | || [B.4] DOC_T3N5  ||
 #ifndef OMNI_T3_IS_NULL                                                                                              // | ||                 ||
 #define OMNI_T3_IS_NULL(t3) (OMNI_T3_RAIL(t3) == OMNI_RAIL_NULL)                                                     // | || [WT] T3_NULL    ||
 #endif /* OMNI_T3_IS_NULL */                                                                                         // | ||                 ||
 // || +-------------------------------------------------------------------------------------------------------------====+ ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] DIVIDE    ||
 // || +--[ OMNI_PACK_5_3 / UNPACK_5_3_LO5 / UNPACK_5_3_HI3 ]--------------------------------------------------------====+ || >> PACK_5_3     ||
+/// @brief Pack a 5-bit low payload and 3-bit high directional/control tag into one 8-bit byte.                      // | || [B.4] DOC_P53_1 ||
+/// @note Everyday: Combines 5 data bits and 3 direction/control bits into one byte (`8 = 5 + 3`).                   // | || [B.4] DOC_P53_2 ||
+/// @note Systems: Masks hi3 (& 7U) << 5 | lo5 (& 31U) to prevent out-of-range bit bleed.                            // | || [B.4] DOC_P53_3 ||
+/// @param[in] lo5 Low 5-bit datum (0..31).                                                                          // | || [B.4] DOC_P53_4 ||
+/// @param[in] hi3 High 3-bit [d | b1 b0] control/directional tag (0..7).                                            // | || [B.4] DOC_P53_5 ||
+/// @return Packed 8-bit unsigned value (0..255).                                                                    // | || [B.4] DOC_P53_6 ||
 #ifndef OMNI_PACK_5_3                                                                                                // | ||                 ||
 #define OMNI_PACK_5_3(lo5, hi3) ((((unsigned)(hi3) & 7U) << 5U) | ((unsigned)(lo5) & 31U))                           // | || [WT] PACK_5_3   ||
 #endif /* OMNI_PACK_5_3 */                                                                                           // | ||                 ||
+/// @brief Unpack the lower 5-bit datum from an 8-bit `5 + 3` byte.                                                  // | || [B.4] DOC_UL5_1 ||
+/// @note Everyday: Extracts the 5 data bits from the lower floor of a packed `5 + 3` byte.                          // | || [B.4] DOC_UL5_2 ||
+/// @note Systems: Applies mask `31U` (`0x1FU`) over unsigned cast of b.                                             // | || [B.4] DOC_UL5_3 ||
+/// @param[in] b Packed 8-bit byte produced by OMNI_PACK_5_3 or Tryte/byte stream.                                   // | || [B.4] DOC_UL5_4 ||
+/// @return Unsigned 5-bit value in 0..31.                                                                           // | || [B.4] DOC_UL5_5 ||
 #ifndef OMNI_UNPACK_5_3_LO5                                                                                          // | ||                 ||
 #define OMNI_UNPACK_5_3_LO5(b) ((unsigned)(b) & 31U)                                                                 // | || [WT] UNPK_LO5   ||
 #endif /* OMNI_UNPACK_5_3_LO5 */                                                                                     // | ||                 ||
+/// @brief Unpack the upper 3-bit directional/control tag from an 8-bit `5 + 3` byte.                                // | || [B.4] DOC_UH3_1 ||
+/// @note Everyday: Extracts the 3 direction/control bits from the top cap of a `5 + 3` byte.                        // | || [B.4] DOC_UH3_2 ||
+/// @note Systems: Shifts right by 5 and masks `& 7U` to isolate [d | b1 b0] cleanly.                                // | || [B.4] DOC_UH3_3 ||
+/// @param[in] b Packed 8-bit byte produced by OMNI_PACK_5_3 or Tryte/byte stream.                                   // | || [B.4] DOC_UH3_4 ||
+/// @return Unsigned 3-bit value in 0..7 matching OMNI_T3_*.                                                         // | || [B.4] DOC_UH3_5 ||
 #ifndef OMNI_UNPACK_5_3_HI3                                                                                          // | ||                 ||
 #define OMNI_UNPACK_5_3_HI3(b) (((unsigned)(b) >> 5U) & 7U)                                                          // | || [WT] UNPK_HI3   ||
 #endif /* OMNI_UNPACK_5_3_HI3 */                                                                                     // | ||                 ||
@@ -444,19 +551,37 @@ OMNI_STATIC_ASSERT(                                                             
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ A.2: [VALIDATE] Pure Non-Destructive Prelude Self-Audit | Z=0 RUNTIME PROBE ]-------------------------------+ || [A.2] AUDIT     ||
-/** @brief Verify pointer width fits Track 0 [PTR_MIN_BYTES .. PTR_MAX_BYTES] (2B..16B) corridor. */                 // | ||                 ||
+/// @brief Verify pointer bytes sit inside Track 0 [2B .. 16B] survival corridor.                                    // | || [A.2] DOC_BP1   ||
+/// @note Everyday: Checks pointer width fits safely from 16-bit MCUs to CHERI.                                      // | || [A.2] DOC_BP2   ||
+/// @note Systems: Branchless check in OMNI_PRELUDE_PTR_{MIN,MAX}_BYTES; zero heap or IO.                            // | || [A.2] DOC_BP3   ||
+/// @param[in] ptr_bytes Pointer size in bytes to check (typically sizeof(void *): 2..16).                           // | || [A.2] DOC_BP4   ||
+/// @return True when ptr_bytes sits inside [2 .. 16] inclusive, false otherwise.                                    // | || [A.2] DOC_BP5   ||
+/// @retval true Input pointer byte count falls within the safe Track 0 pointer corridor.                            // | || [A.2] DOC_BP6   ||
+/// @retval false Input width is 0, below 16-bit MIN floor (2B), or above 128-bit MAX ceiling (16B).                 // | || [A.2] DOC_BP7   ||
 OMNI_NODISCARD static inline bool omni_prelude_bounds_probe(size_t ptr_bytes) OMNI_NOEXCEPT {                        // | || [A.2] BOUNDS    ||
   return (ptr_bytes >= (size_t)OMNI_PRELUDE_PTR_MIN_BYTES)                                                           // | || [A.2] MIN_CHK   ||
       && (ptr_bytes <= (size_t)OMNI_PRELUDE_PTR_MAX_BYTES);                                                          // | || [A.2] MAX_CHK   ||
 }                                                                                                                    // | ||                 ||
-/** @brief Verify bit width is in {16,32,64} and round-trips through dual-rail trits cleanly. */                     // | ||                 ||
+/// @brief Verify bit width is in {16, 32, 64} and round-trips cleanly via dual-rail trits.                          // | || [A.2] DOC_WR1   ||
+/// @note Everyday: Confirms word size maps evenly to two-bit ternary pairs and back.                                // | || [A.2] DOC_WR2   ||
+/// @note Systems: Rejects non-ladder widths (e.g. 12, 24) and checks 2*(bits/2) == bits.                            // | || [A.2] DOC_WR3   ||
+/// @param[in] bits Unsigned machine word bit width to verify against the 16..64 ladder.                             // | || [A.2] DOC_WR4   ||
+/// @return True when bits is 16, 32, or 64 and survives dual-rail conversion intact, else false.                    // | || [A.2] DOC_WR5   ||
+/// @retval true Supported rung (16, 32, or 64 bits) with exact binary <=> dual-rail trit parity.                    // | || [A.2] DOC_WR6   ||
+/// @retval false Unsupported or non-even bit width outside the Floor 0 width ladder.                                // | || [A.2] DOC_WR7   ||
 OMNI_NODISCARD static inline bool omni_prelude_word_roundtrip_ok(unsigned int bits) OMNI_NOEXCEPT {                  // | || [A.2] ROUND_FN  ||
   return ((bits == 16U) || (bits == 32U) || (bits == 64U))                                                           // | || [A.2] RUNG_CHK  ||
       && (OMNI_TRITS_TO_BITS(OMNI_BITS_TO_TRITS(bits)) == bits);                                                     // | || [A.2] RT_PARITY ||
 }                                                                                                                    // | ||                 ||
-/** @brief Execute non-destructive self-audit verifying OMNI_NULL, Rev 5, bounds & host parity. */                   // | ||                 ||
+/// @brief Execute non-destructive Floor 0 self-audit checking OMNI_NULL, Rev 5 & host parity.                       // | || [A.2] DOC_SA1   ||
+/// @note Everyday: Confirms Floor 0 helpers match hardware before upper headers run.                                // | || [A.2] DOC_SA2   ||
+/// @note Systems: Stack-only check of OMNI_NULL, 0B rejection, Rev 5, and host trit lanes.                          // | || [A.2] DOC_SA3   ||
+/// @return True when every Floor 0 structural check passes, false on any invariant failure.                         // | || [A.2] DOC_SA4   ||
+/// @retval true Nominal host pointer, null sentinel, Rev 5 pin & word round-trip all pass cleanly.                  // | || [A.2] DOC_SA5   ||
+/// @retval false One or more prelude bounds, Rev pin, or dual-rail parity checks drifted.                           // | || [A.2] DOC_SA6   ||
 OMNI_NODISCARD static inline bool omni_prelude_self_audit(void) OMNI_NOEXCEPT {                                      // | || [A.2] SELF      ||
   const void *p = OMNI_NULL;                                                                                         // | || [A.2] NULL_PTR  ||
+  /* Measure actual host pointer width cleanly via stack variable instead of hardcoding 4 or 8. */                   // | || [A.2] WHY_SZ    ||
   const size_t probe_bytes = sizeof(p);                                                                              // | || [A.2] PTR_SIZE  ||
   return (p == OMNI_NULL)                                                                                            // | || [A.2] CHK_NULL  ||
       && !omni_prelude_bounds_probe((size_t)OMNI_U_CONST(0))                                                         // | || [A.2] CHK_ZERO  ||
@@ -475,8 +600,17 @@ OMNI_TRIPWIRE(                                                                  
     prelude_triad_floor_wire,                                                                                        // | || [A.3] WIRE_3    ||
     "Tripwire: Floor 0 2B..16B pointer envelope MIN <= IDEAL <= MAX must hold"                                       // | || [A.3] WIRE_4    ||
 );                                                                                                                 // ==| || [A.3] WIRE_5    ||
-/** @brief Execute Catch/Throw/Tripwire gate: +1 nominal, 0 adapt, -1 throw, -2 halt. */                             // | ||                 ||
+/// @brief Evaluate pointer width through the live Floor 0 Catch / Throw / Tripwire triad gate.                      // | || [A.3] DOC_TG1   ||
+/// @note Everyday: Rates pointer width as ideal (+1), fallback (0), invalid (-1), or halt.                          // | || [A.3] DOC_TG2   ||
+/// @note Systems: Runs OMNI_TRIPWIRE_GATE -> OMNI_THROW_IF -> OMNI_CATCH_OR in fail-closed order.                   // | || [A.3] DOC_TG3   ||
+/// @param[in] ptr_bytes Pointer width in bytes to classify against host and [2B .. 16B].                            // | || [A.3] DOC_TG4   ||
+/// @return Signed quad-state T4 integer verdict (+1, 0, -1, or -2).                                                 // | || [A.3] DOC_TG5   ||
+/// @retval 1 Nominal native host width (ptr_bytes == sizeof(void *)) ready to proceed.                              // | || [A.3] DOC_TG6   ||
+/// @retval 0 Valid cross-width fallback inside [2B .. 16B] caught cleanly via OMNI_CATCH_OR.                        // | || [A.3] DOC_TG7   ||
+/// @retval -1 Invalid width (< 2B or > 16B) thrown early via OMNI_THROW_IF rollback guard.                          // | || [A.3] DOC_TG8   ||
+/// @retval -2 Critical prelude self-audit failure tripped fail-closed OMNI_TRIPWIRE_GATE halt.                      // | || [A.3] DOC_TG9   ||
 OMNI_NODISCARD static inline int omni_prelude_triad_gate(size_t ptr_bytes) OMNI_NOEXCEPT {                           // | || [A.3] TRIAD_FN  ||
+  /* Fire tripwire first so corrupted prelude state cannot hide caller input errors. */                              // | || [A.3] WHY_GATE  ||
   OMNI_TRIPWIRE_GATE(omni_prelude_self_audit(), -2);                                                                 // | || [A.3] GATE_WIRE ||
   OMNI_THROW_IF(!omni_prelude_bounds_probe(ptr_bytes), -1);                                                          // | || [A.3] THROW_IF  ||
   return OMNI_CATCH_OR(ptr_bytes == sizeof(void *), 1, 0);                                                           // | || [A.3] CATCH_OR  ||
@@ -490,10 +624,16 @@ OMNI_NODISCARD static inline int omni_prelude_triad_gate(size_t ptr_bytes) OMNI_
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ A.4: [EMERGE] Polyglot Boundary Edge Probe, Dual WHY & @audit_contract | Z=0 EMERGENCE ]--------------------+ || [A.4] EMERGE    ||
-/** @brief Verify 16b..64b, 5+3 & [d|b1 b0] Working Tier probes, triad gate & self_audit. */                         // | ||                 ||
+/// @brief Check 16b..64b round-trip, 8=5+3 pack/unpack, 8 [d|b1 b0] codes & triad edges.                            // | || [A.4] DOC_EG1   ||
+/// @note Everyday: Stress-tests edge bounds (min-1 to max+1) to confirm safe handling.                              // | || [A.4] DOC_EG2   ||
+/// @note Systems: Exercises 2x4 directed trit flip, 5+3 pack/unpack, & triad +1/0/-1 paths.                         // | || [A.4] DOC_EG3   ||
+/// @return True when every boundary, Working-Tier bitwise, and self-audit probe passes, else false.                 // | || [A.4] DOC_EG4   ||
+/// @retval true All ladder, 5+3, [d|b1 b0], min-1..max+1, and self-audit checks passed.                             // | || [A.4] DOC_EG5   ||
+/// @retval false One or more boundary checks or Working-Tier bit/trit invariants falsified.                         // | || [A.4] DOC_EG6   ||
 OMNI_NODISCARD static inline bool omni_prelude_edge_probe(void) OMNI_NOEXCEPT {                                      // | || [A.4] EDGE      ||
   const size_t min_w = (size_t)OMNI_PRELUDE_PTR_MIN_BYTES;                                                           // | || [A.4] MIN_W     ||
   const size_t max_w = (size_t)OMNI_PRELUDE_PTR_MAX_BYTES;                                                           // | || [A.4] MAX_W     ||
+  /* Pick an in-corridor width != host sizeof(void *) so fallback catch (0) runs. */                                 // | || [A.4] WHY_ALTW  ||
   const size_t alt_w = (sizeof(void *) == min_w) ? (min_w * (size_t)2U) : min_w;                                     // | || [A.4] ALT_W     ||
   const unsigned packed = OMNI_PACK_5_3(29U, OMNI_T3_NULL_REV);                                                      // | || [A.4] PK53      ||
   unsigned d_idx;                                                                                                    // | || [A.4] T3_D      ||
@@ -505,6 +645,7 @@ OMNI_NODISCARD static inline bool omni_prelude_edge_probe(void) OMNI_NOEXCEPT { 
       && OMNI_T3_IS_FLUX(OMNI_T3_ZERO_FWD) && OMNI_T3_IS_FLUX(OMNI_T3_ZERO_REV)                                      // | || [A.4] FLUX_OK   ||
       && OMNI_T3_IS_NULL(OMNI_T3_NULL_FWD) && OMNI_T3_IS_NULL(OMNI_T3_NULL_REV)                                      // | || [A.4] NULL_OK   ||
       && !OMNI_T3_IS_NULL(OMNI_T3_POS1_REV);                                                                         // | || [A.4] POS1_CHK  ||
+  /* Sweep all 2x4 = 8 [d|b1 b0] codes and check double direction flip returns input. */                             // | || [A.4] WHY_LOOP  ||
   for (d_idx = 0U; d_idx <= 1U; ++d_idx) {                                                                           // | || [A.4] T3_LOOP_D ||
     for (r_idx = 0U; r_idx <= 3U; ++r_idx) {                                                                         // | || [A.4] T3_LOOP_R ||
       const unsigned t3 = OMNI_T3_MAKE(d_idx, r_idx);                                                                // | || [A.4] T3_VAL    ||
@@ -574,12 +715,14 @@ OMNI_NODISCARD static inline bool omni_prelude_edge_probe(void) OMNI_NOEXCEPT { 
 // ||   : For Everyday Builders: Confirms Floor 0 polyglot rules, 5+3 primitives & switch states seal cleanly for use.  : || [C.3] HUMAN     ||
 // ||   : For Systems Programmers & Consumers: Closes extern "C" + !__ASSEMBLER__, marks [EXEC] omitted & leaks zero.   : || [C.3] ENGINE    ||
 // ||   : @closing_contract archetype=c_header|seal_macro=true|guard_close=true|extern_c_close=true                     : || [C.3] CONTRACT  ||
-// ||   : @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                   : || [C.3] CONTRACT+ ||
+// ||   : @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                  : || [C.3] CONTRACT+ ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
-// ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] WEB_ECHO  ||
-// ||   : @scripture_web_echo Numbers 15:16 [C17.38]                                                                    : || [C.4] ECHO_REF  ||
-// ||   :   "One law and one ordinance shall be for you, and for the stranger who lives as a foreigner with you."       : || [C.4] ECHO_TXT  ||
+// ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - --+ || [C.4] 3RD_KEY   ||
+// ||   : @scripture_third_key Jeremiah 37:13 (open:WEB) [C81.208[+0+-0]]                                               : || [C.4] 3RD_KEY   ||
+// ||   :   "When he was in the gate of Benjamin, a captain of the guard was there, whose name was Irijah, the son of   : || [C.4] 3RD_TXT   ||
+// ||   :    Shelemiah, the son of Hananiah; and he laid hold on Jeremiah the prophet, saying, You are falling away to  : || [C.4] 3RD_TXT+  ||
+// ||   :    the Chaldeans."                                                                                            : || [C.4] 3RD_TXT+  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
 // +======================================================================================================================+===================+

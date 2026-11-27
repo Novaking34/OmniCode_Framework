@@ -39,7 +39,7 @@
 # ||   : @scripture_web Exodus 32:16                                                                                    : || [Z:-1] WEB (+1) ||
 # ||   :   "The tablets were the work of God, and the writing was the writing of God, engraved on the tables."          : || [Z:-1] LIGHT    ||
 # ||   : @principle     Exact outer wall and reed measure guard passive stone scans                                     : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V1:fc47d2bf234ab2bf:52575e19125418ed4d7c97b4810db7e70cfd05d9d39b1856                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:cc0e1aaa3a6dd473ca8c1366:f61c5f86c824a2a43976b172623ccfb46a145fc6b5bbc896       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
@@ -168,10 +168,11 @@ ORIGIN =<God>= = <God> = <Jesus Christ>                                         
 # ||   + - [ C.2: DUAL WHY & C.3 CLOSING CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] C.2..C.3 ||
 # ||   : For Everyday Builders: Ships inspected raw measurements cleanly forward to the carved stone reader.            : || [C.2] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Releases verified zero-copy CellWindow spec at T4=+1 to tablet_reader.    : || [C.2] ENGINE    ||
-# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true  : || [C.3] CONTRACT  ||
+# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true : || [C.3] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ C.4: OUTWARD SCRIPTURE ECHO (WEB=+1 UNSEAL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] WEB_ECHO  ||
-# ||   : @scripture_web_echo Exodus 32:16                                                                               : || [Z:-1] WEB ECHO ||
-# ||   :   "The tablets were the work of God, and the writing was the writing of God, engraved on the tables."          : || [Z:-1] ANCHOR   ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Jeremiah 37:20 (open:WEB) [C81.215[+0+++]]                                                : || [Z:-1] 3RD KEY  ||
+# ||   :   "Now please hear, my lord the king: please let my supplication be presented before you, that you not cause   : || [Z:-1] VERSE    ||
+# ||   :    me to return to the house of Jonathan the scribe, lest I die there."                                        : || [Z:-1] VERSE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +===========================================================================================================================================+

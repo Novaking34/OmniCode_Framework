@@ -13,7 +13,7 @@
 # || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 # || | @interface_rev  Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 # || | @created        2026-11-21                                                                                       | || [M.3] CREATED   ||
-# || | @updated        2026-11-25                                                                                       | || [M.3] UPDATED   ||
+# || | @updated        2026-11-26                                                                                       | || [M.3] UPDATED   ||
 # || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 # || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -36,7 +36,7 @@
 # ||   :   "Don't let kindness and truth forsake you. Bind them around your neck. Write them on the tablet of           : || [Z:-1] LIGHT    ||
 # ||   :    your heart." [C67.177]                                                                                      : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Balanced signed tribble weights anchor honest silicon register slots                            : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V1:220d72fc9799c8e7:d762cbfb13bf566df4cc1bdd81976884e77300e9d411233d                 : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:3b2d15140e691a034bc4e963:20611c40fced07e0655495bf648470dbfd42701a65904a08       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -158,7 +158,7 @@ role = "Reserved extension lanes for IRQ, DMA, SIMD, GPU/VRAM, and power."      
 # +=======================================================================================================================+===================+
 
 # +===========================================================================================================================================+
-# || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Visual 208B RegBank & 27 Signed Slots                        || [Z:+1] BODY     ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual 208B RegBank & 27 Signed Slots                       || [Z:+1] BODY     ||
 # || Cogs: [B.0] Visual Silicon Map | [B.1] Sink 0 | [B.2] Exec +1..+13 | [B.3] CSR -1..-8 | [B.4] Ext -9..-13            || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # ||                                                                                                                      || [B.0] OPEN      ||
@@ -576,7 +576,7 @@ aside = "Reports thermal or battery throttling early so schedulers ease load."  
 # || BLOCK 4: AUDIT BLOCK | [V&V] T4 Gate | Hardware ABI Parity & Dual-Reader Verification Gate                           || [Z:+1] AUDIT    ||
 # ||                                                                                                                      || [A.0] OPEN      ||
 # || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] ------------------------------------+ || Z=0 | A.0: MAP  ||
-# || | [A.1] [audit.invariants] | [A.2] [audit.checks] | [A.3] Quad-State T4 Tripwire Matrix                            | || Z=-1 | MAP      ||
+# || | [A.1] [VERIFY] [audit.invariants] | [A.2] [VALIDATE] [audit.checks] | [A.3] [TRIAD] [EMERGE] T4 Tripwires        | || Z=-1 | MAP      ||
 # ||   + - [ [A.0] DUAL-AUDIENCE WHY & @audit_contract HANDSHAKE | Z=-1 SANCTUARY ] ------------------------------------+ || Z=-1 | SANCTUARY||
 # ||   : WHY Everyday: Confirms every register slot adds up cleanly to 208 bytes without gaps before closing.           : || Z=-1 | WHY      ||
 # ||   : WHY Systems: Pairs Verification (static offset/symmetry calipers) + Validation (dual C99/Rust parity).         : || Z=-1 | WHY      ||
@@ -633,7 +633,7 @@ halt_null = "Shebang injection, broken seal, or non-ASCII byte locks in HALT"   
 # ||   : WHY Systems: Pairs 1:1 with `registers.tablet`, locking 4 downstream consumers and all 4 T4 positions.         : || Z=-1 | WHY      ||
 # ||   : GATE: AUDIT VERIFIED (+1:PROCEED) --> CLOSING OUTPUT PORT --> 4 Downstream ABI Consumers.                      : || Z=-1 | HANDOFF  ||
 # ||   : @closing_contract archetype=data_contract_closing | baton_consumers=4                                          : || Z=-1 | CONTRACT ||
-# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | web_echo=true | no_leak=true                         : || Z=-1 | CONTRACT+||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                        : || Z=-1 | CONTRACT+||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/C.0]    ||
 # ||                                                                                                                      || [C.1] OPEN      ||
@@ -663,9 +663,10 @@ halt_null = "NULL:HALT -> corrupt scripture seal or W^X breach locks Track 0 ABI
 coordinate = "v0.1.3-dev"                                                                                             # | || Z=0 | COORD     ||
 t4_state = "+1:PROCEED"                                                                                               # | || Z=0 | T4 STATE  ||
 status = "TRACK_0_DATA_REGISTERS_TOML_SEALED"                                                                         # | || Z=0 | SEALED    ||
-# ||   + - [ SCRIPTURE:WEB:ECHO | UNSEALED BY PROVERBS 3:3 ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=-1 | WEB ECHO ||
-# ||   : @scripture_web_echo Proverbs 3:3 :: "Don't let kindness and truth forsake you. Bind them around your           : || Z=-1 | CLOSING  ||
-# ||   :   neck. Write them on the tablet of your heart."                                                               : || Z=-1 | B5 SEALED||
+# ||   + - [ SCRIPTURE:THIRD:KEY | UNSEALED BY PROVERBS 3:3 ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=-1 | WEB ECHO ||
+# ||   : @scripture_third_key Exodus 38:3 (open:WEB) [C10.206[+00++]]                                                   : || Z=-1 | CLOSING  ||
+# ||   :   "He made all the vessels of the altar, the pots, the shovels, the basins, the forks, and the fire pans. He   : || Z=-1 | CLOSING  ||
+# ||   :    made all its vessels of brass."                                                                             : || Z=-1 | CLOSING  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=-1 | FLOOR    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.3]    ||
 # +=======================================================================================================================+===================+

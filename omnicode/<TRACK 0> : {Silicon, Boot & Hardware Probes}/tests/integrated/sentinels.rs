@@ -34,7 +34,7 @@
 // ||   : @scripture_web Proverbs 4:23                                                                                  : || [Z:-1] WEB (+1) ||
 // ||   :   "Keep your heart with all diligence, for out of it is the wellspring of life."                              : || [Z:-1] LIGHT    ||
 // ||   : @principle Integrated sentinel suite proves TOML, tablet, compiled, and C header parity on disk               : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:f5a4d3be2c82cdfb:76da6e49de26570007ed6e4eac733855f579e7ebc362aeb2                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:993eb9953f3e608f2277c751:b7db324a47f9f499910ebb64cb7f9cb432ce23dad401a024      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -210,7 +210,7 @@ fn test_int_sentinels_sec4_emergence_readiness() {                              
 // || | WHY Systems: Exposes is_int_sentinels_ready(), int_sentinels_status(), INT_SENTINELS_MODULE_ID & T4.            | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 1 static pin, self_audit, and 4 integration tests.                         | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -232,9 +232,10 @@ pub const INT_SENTINELS_MODULE_ID: &str = "omnicode.track0.tests.integrated.sent
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Proverbs 4:23) | Z=-1 SANCTUARY ]-------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | KEEP YOUR HEART WITH ALL DILIGENCE ] ------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Proverbs 4:23 :: "Keep your heart with all diligence, for out of it is the                : || [Z:-1] ECHO_1   ||
-// ||   :   wellspring of life."                                                                                        : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | KEEP YOUR HEART WITH ALL DILIGENCE ] -----------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Numbers 28:7 (open:WEB) [C18.211[+0+00]]                                                 : || [Z:-1] 3RD KEY  ||
+// ||   :   "The drink offering of it shall be the fourth part of a hin for the one lamb: in the holy place shall you   : || [Z:-1] VERSE    ||
+// ||   :    pour out a drink offering of strong drink to Yahweh."                                                      : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

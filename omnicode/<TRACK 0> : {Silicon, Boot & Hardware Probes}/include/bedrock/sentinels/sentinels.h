@@ -32,7 +32,7 @@
 // ||   : @scripture_web Psalms 121:7                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "Yahweh will keep you from all evil. He will keep your soul." [C66.50]                                      : || [Z:-1] LIGHT    ||
 // ||   : @principle     Hard sentinel bounds guard silicon faults without colliding with data                          : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:1d8bc4282f337535:bf1ec7061df02bd68eafd62c9f7230be31ce0a3aa8346957                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:2218beed5156bdf518fb94a3:c4603b5372ae0a2eb4b8bfccd0b03c819dff986b482cbb91      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -675,7 +675,9 @@ OMNI_NODISCARD static inline bool omni_sentinels_self_audit(void) OMNI_NOEXCEPT 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // ||   + - [ C.4: Dual-Witness Closing Echo & Sovereign Sentinel Pop | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [C.4] Z=-1 BOX  ||
-// ||   : @scripture_web_echo Psalms 121:7 -- "Yahweh will keep you from all evil. He will keep your soul."             : || [C.4] WEB_ECHO  ||
+// ||   : @scripture_third_key John 11:38 (open:WEB) [C109.82[0---0]]                                                   : || [C.4] 3RD_KEY   ||
+// ||   :   "Jesus therefore, again groaning in himself, came to the tomb. Now it was a cave, and a stone lay against   : || [C.4] 3RD_TXT   ||
+// ||   :    it."                                                                                                       : || [C.4] 3RD_TXT+  ||
 #endif /* OMNICODE_TRACK0_BEDROCK_SENTINELS_H */                                                                     // | || [C.4] SENTINEL  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
 // +======================================================================================================================+===================+

@@ -35,7 +35,7 @@
 // ||   :   "The length of each curtain was thirty cubits, and four cubits the breadth of each                          : || [Z:-1] LIGHT    ||
 // ||   :    curtain. The eleven curtains had one measure."                                                             : || [Z:-1] LIGHT2   ||
 // ||   : @principle     Functional register suite proves coarse RegBank, AlignedRegBank, and reader API contracts      : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:fa71981f372c7d4a:3ebd89d0a61248a3ac5ace502d9abe1f9d54a3b3b3bf0167                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:7c0655a4ee687e2f949b3fd3:bcdc87c5129a24996cdaf67aefdc96b57562bb81a00ef76f      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -200,7 +200,7 @@ fn test_func_registers_sec4_emergence_readiness() {                             
 // || | WHY Systems: Exposes is_func_registers_ready(), func_registers_status(), FUNC_REGISTERS_MODULE_ID & T4.         | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 1 static pin, self_audit, and 4 functional tests.                          | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -222,9 +222,10 @@ pub const FUNC_REGISTERS_MODULE_ID: &str = "omnicode.track0.tests.functional.reg
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Exodus 36:15) | Z=-1 SANCTUARY ]--------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | THE ELEVEN CURTAINS HAD ONE MEASURE ] -----------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Exodus 36:15 :: "The length of each curtain was thirty cubits, and four cubits            : || [Z:-1] ECHO_1   ||
-// ||   :   the breadth of each curtain. The eleven curtains had one measure."                                          : || [Z:-1] ECHO_2   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | THE ELEVEN CURTAINS HAD ONE MEASURE ] ----------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Genesis 22:13 (open:WEB) [C2.74[-++-+]]                                                  : || [Z:-1] 3RD KEY  ||
+// ||   :   "Abraham lifted up his eyes, and looked, and saw that behind him was a ram caught in the thicket by his     : || [Z:-1] VERSE    ||
+// ||   :    horns. Abraham went and took the ram, and offered him up for a burnt offering instead of his son."         : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

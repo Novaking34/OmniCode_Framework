@@ -34,7 +34,7 @@
 ||   : @scripture_web Psalms 119:105                                                                                 : || [Z:-1] WEB (+1) ||
 ||   :   "Your word is a lamp to my feet, and a light for my path." [C65.208]                                        : || [Z:-1] LIGHT    ||
 ||   : @principle     Deep hardware mysteries unfold clearly under honest documentation                              : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V1:464b1890bb698b4b:2080fcb2bc43d089daa825c96dab47bf8a28cecde641127d                : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:0621ce0395dba43c2cdc9fee:ba62a2f08dd04b40ee7d0ecc3db20dada349f8ab92cab39b      : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
@@ -432,7 +432,7 @@ END OF BLOCK 4: AUDIT PROCEDURES BLOCK (VERIFIED & VALIDATED | AUDIT --> CLOSING
 ||   + - [ [C.0] DUAL-AUDIENCE WHY & @closing_contract HANDSHAKE | Z=-1 SANCTUARY ] ---------------------------------+ || Z=-1 | SANCTUARY||
 ||   : WHY Everyday & Systems: Full dual-audience closing breakdown + Baton 1 links follow in AsciiDoc.              : || Z=-1 | WHY      ||
 ||   : @closing_contract archetype=documentation | t4_state=0:AWAIT                                                  : || Z=-1 | CONTRACT ||
-||   : @closing_contract+ t4_positions=4 | web_echo=true | no_leak=true                                              : || Z=-1 | CONTRACT+||
+||   : @closing_contract+ t4_positions=4 | third_key=true | no_leak=true                                             : || Z=-1 | CONTRACT+||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=-1 | FLOOR    ||
 +======================================================================================================================+===================+
 ////
@@ -491,8 +491,9 @@ Every Track 0 root manifest now exposes all four explicit `T4` switch positions 
 +======================================================================================================================+===================+
 || BLOCK 5 CLOSING VAULT: WEB DECRYPTING ECHO | UNSEALED BY PSALMS 119:105                        | [Z:+1] CLOSE HULL  || [Z:-1] WEB ECHO ||
 +======================================================================================================================+===================+
-||   + - [ SCRIPTURE:WEB:ECHO | YOUR WORD IS A LAMP TO MY FEET AND A LIGHT FOR MY PATH ] - - - - - - - - - - - - - - + || [Z:-1] ECHO     ||
-||   : @scripture_web_echo Psalms 119:105 :: "Your word is a lamp to my feet, and a light for my path."              : || [B5] CLOSING    ||
+||   + - [ SCRIPTURE:THIRD:KEY | YOUR WORD IS A LAMP TO MY FEET AND A LIGHT FOR MY PATH ] - - - - - - - - - - - - - -+ || [Z:-1] 3RD KEY  ||
+||   : @scripture_third_key 2 Samuel 23:35 (open:WEB) [C35.184[+-+00]]                                               : || [Z:-1] 3RD KEY  ||
+||   :   "Hezro the Carmelite, Paarai the Arbite,"                                                                   : || [Z:-1] VERSE    ||
 ||   : END OF BLOCK 5: CLOSING SEAL | Status: TRACK_0_MASTER_SPEC_ADOC_ESTABLISHED (+1:PROCEED)                      : || [B5] SEALED     ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 +======================================================================================================================+===================+

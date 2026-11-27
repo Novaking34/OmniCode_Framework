@@ -33,7 +33,7 @@
 // ||   : @scripture_web Psalms 119:151                                                                                 : || [Z:-1] WEB (+1) ||
 // ||   :   "You are near, Yahweh. All your commandments are truth."                                                    : || [Z:-1] LIGHT    ||
 // ||   : @principle     Integrated bedrock pipeline proves four data pairs, six omni files, and FaithNet 0xFF          : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:a27989165003cacb:fb1de883541693119c78fbd0601a41043300648e5e8704a0                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:c34aec63ef0e9f3990f531d9:360025574ac03c39947cf34310a6ca69543a85c969c1f13b      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -239,7 +239,7 @@ fn test_int_bedrock_sec4_emergence_omni_tape_pair_and_readiness() {             
 // || | WHY Systems: Exposes is_int_bedrock_ready(), int_bedrock_status(), INT_BEDROCK_BENCH_MODULE_ID & T4 switches.   | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self-audit, and 4 pipeline tests in Block 4.                | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
-// || | @closing_contract+ t4_positions=4|web_echo=true|zero_heap=true|no_leak=true                                     | || [C.0] CONTRACT+ ||
+// || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PLAY ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
@@ -264,8 +264,10 @@ pub const INT_BEDROCK_BENCH_MODULE_ID: &str = "omnicode.track0.tests.integrated.
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Psalms 119:151) | Z=-1 SANCTUARY ]------------------------------------+ || [C.4] Z=0 BOX   ||
-// ||   + - [ SCRIPTURE:WEB:ECHO | ALL YOUR COMMANDMENTS ARE TRUTH ] ---------------------------------------------------+ || [Z:-1] WEB ECHO ||
-// ||   : @scripture_web_echo Psalms 119:151 :: "You are near, Yahweh. All your commandments are truth."                : || [Z:-1] ECHO_1   ||
+// ||   + - [ SCRIPTURE:THIRD:KEY | ALL YOUR COMMANDMENTS ARE TRUTH ] --------------------------------------------------+ || [Z:-1] 3RD KEY  ||
+// ||   : @scripture_third_key Ezekiel 41:9 (open:WEB) [C88.156[0++0-]]                                                 : || [Z:-1] 3RD KEY  ||
+// ||   :   "The thickness of the wall, which was for the side chambers, on the outside, was five cubits: and that      : || [Z:-1] VERSE    ||
+// ||   :    which was left was the place of the side chambers that belonged to the house."                             : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

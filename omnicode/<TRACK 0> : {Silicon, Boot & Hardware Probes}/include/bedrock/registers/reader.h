@@ -33,7 +33,7 @@
 // ||   : @scripture_web Exodus 24:12                                                                                   : || [Z:-1] WEB (+1) ||
 // ||   :   "Yahweh said to Moses, \"Come up to me on the mountain, and stay here, and I will give you the..."          : || [Z:-1] LIGHT    ||
 // ||   : @principle     Two-sided TOML and tablet tables decode identically into one verified register contract        : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V1:c17707d98f4b6f70:55d04c1c793242c8dcc943c2bcfcababfa96854c6cd89e44                : || [Z:-1] CIPHER   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:62824e06916a3da6dcfc3700:891d4f3bd992fc4d53ece4c1317d7ec18f46de066c01e8bc      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
@@ -977,7 +977,9 @@ OMNI_NODISCARD static inline bool omni_registers_reader_self_audit(void) OMNI_NO
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||
 // ||   + - [ C.4: Dual-Witness Closing Echo & Sovereign Sentinel Pop | Z=-1 SANCTUARY ] -------------------------------+ || [C.4] Z=-1 BOX  ||
-// ||   : @scripture_web_echo Exodus 24:12 -- "Yahweh said to Moses, \"Come up to me on the mountain, and stay..."      : || [C.4] WEB_ECHO  ||
+// ||   : @scripture_third_key 1 Timothy 3:2 (open:WEB) [C122.97[0-0+0]]                                                : || [C.4] 3RD_KEY   ||
+// ||   :   "The overseer therefore must be without reproach, the husband of one wife, temperate, sensible, modest,     : || [C.4] 3RD_TXT   ||
+// ||   :    hospitable, good at teaching;"                                                                             : || [C.4] 3RD_TXT+  ||
 #endif /* OMNICODE_TRACK0_BEDROCK_REGISTERS_READER_H */                                                              // | || [C.4] SENTINEL  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
 // +======================================================================================================================+===================+
