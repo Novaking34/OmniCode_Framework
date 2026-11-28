@@ -70,7 +70,11 @@ use omnicode_track0::registers::{                                               
     AlignedRegBank, REGBANK_SRAM_6T_TRANSISTORS, RegBank, RegisterTable, negate_tribble,                             // | || [O.2] USE_RG2   ||
 };                                                                                                                   // | || [O.2] USE_RG3   ||
 use omnicode_track0::scan::{                                                                                         // | || [O.2] USE_SCN1  ||
-    SourceOrigin, parse_tablet_identity, parse_toml_identity, parse_u8_hex, validate_ascii,                          // | || [O.2] USE_SCN2  ||
+    SCAN_INTERFACE_REV, SCAN_MASK_ALL, SCAN_MODULE_ID, SCAN_PARSE_MODULE_ID,                                         // | || [O.2] USE_SCN2  ||
+    SCAN_SUBMODULE_COUNT, SCAN_TYPES_MODULE_ID, SCAN_VAULT_MODULE_ID, SourceOrigin,                                  // | || [O.2] USE_SCN2B ||
+    is_scan_parse_ready, is_scan_ready, is_scan_types_ready, is_scan_vault_ready,                                    // | || [O.2] USE_SCN2C ||
+    parse_tablet_identity, parse_toml_identity, parse_u8_hex, scan_all_leaves_ready,                                 // | || [O.2] USE_SCN2D ||
+    scan_mask_is_coherent, scan_self_audit, scan_status, validate_ascii,                                             // | || [O.2] USE_SCN2E ||
 };                                                                                                                   // | || [O.2] USE_SCN3  ||
 use omnicode_track0::sentinels::{                                                                                    // | || [O.2] USE_SN1   ||
     BAND_ESCAPE_COUNT, BAND_NULL_COUNT, BAND_T4_COUNT, BAND_TRAPS_COUNT,                                             // | || [O.2] USE_SN2   ||
@@ -191,6 +195,24 @@ fn check_sentinel_resonance(table: &SentinelTable) -> bool {                    
         })                                                                                                           // | || [O.4] SNR_CDE   ||
     })                                                                                                               // | || [O.4] SNR_LPE   ||
 }                                                                                                                    // | || [O.4] FN_SNRE   ||
+fn check_scan_resonance() -> bool {                                                                                  // | || [O.4] FN_SCR    ||
+    let coh = (0u8..=SCAN_MASK_ALL).filter(|&m| scan_mask_is_coherent(m)).count();                                   // | || [O.4] SCR_COH   ||
+    SCAN_INTERFACE_REV == 5                                                                                          // | || [O.4] SCR_REV   ||
+        && SCAN_SUBMODULE_COUNT == 3                                                                                 // | || [O.4] SCR_CNT   ||
+        && SCAN_MASK_ALL == 0x07                                                                                     // | || [O.4] SCR_MSK   ||
+        && coh == 4                                                                                                  // | || [O.4] SCR_4OF8  ||
+        && scan_all_leaves_ready()                                                                                   // | || [O.4] SCR_ALL   ||
+        && is_scan_types_ready()                                                                                     // | || [O.4] SCR_TYP   ||
+        && is_scan_parse_ready()                                                                                     // | || [O.4] SCR_PRS   ||
+        && is_scan_vault_ready()                                                                                     // | || [O.4] SCR_VLT   ||
+        && is_scan_ready()                                                                                           // | || [O.4] SCR_HUB   ||
+        && scan_status() == "READY"                                                                                  // | || [O.4] SCR_STS   ||
+        && scan_self_audit().is_ok()                                                                                 // | || [O.4] SCR_AUD   ||
+        && SCAN_TYPES_MODULE_ID == "omnicode.track0.bedrock.scan.types"                                              // | || [O.4] SCR_ID1   ||
+        && SCAN_PARSE_MODULE_ID == "omnicode.track0.bedrock.scan.parse"                                              // | || [O.4] SCR_ID2   ||
+        && SCAN_VAULT_MODULE_ID == "omnicode.track0.bedrock.scan.vault"                                              // | || [O.4] SCR_ID3   ||
+        && SCAN_MODULE_ID == "omnicode.track0.bedrock.scan"                                                          // | || [O.4] SCR_ID4   ||
+}                                                                                                                    // | || [O.4] FN_SCRE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [O.5] Z=-1 BOX  ||
@@ -371,6 +393,7 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
         && check_sentinel_resonance(&s_tab);                                                                         // | || [B.2] RUN_SOK2  ||
     let regs_ok = r_tab == r_comp && r_toml == r_comp && r_tab == r_toml;                                            // | || [B.2] RUN_ROK   ||
     let silicon_ok = check_silicon_resonance();                                                                      // | || [B.2] RUN_SIL   ||
+    let scan_ok = check_scan_resonance();                                                                            // | || [B.2] RUN_SCN   ||
     let dag_coh = check_seven_bit_dag().unwrap_or(0);                                                                // | || [B.2] RUN_DAG   ||
     let audit_ok = bedrock_self_audit().is_ok();                                                                     // | || [B.2] RUN_AUD   ||
     let ch_audit_ok = chassis_self_audit().is_ok();                                                                  // | || [B.2] RUN_CAUD  ||
@@ -405,6 +428,8 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
         vault_slab_bytes(64), regbank_stride_bytes(32), regbank_stride_bytes(64));                                   // | || [B.2] PR_S09    ||
     println!("  LimbDAG(0x00..0x7F): coherent={dag_coh}/128 | active=0x{:02X} | audit={}",                           // | || [B.2] PR_S0D1   ||
         BEDROCK_ACTIVE_MASK_RUST, if audit_ok { "OK" } else { "ERR" });                                              // | || [B.2] PR_S0D2   ||
+    println!("  ScanHub(0x00..0x07): leaves={SCAN_SUBMODULE_COUNT} | status={} | res={}",                            // | || [B.2] PR_S0SC1  ||
+        scan_status(), if scan_ok { "OK" } else { "ERR" });                                                          // | || [B.2] PR_S0SC2  ||
     println!("\n[1] SENTINELS TRIANGLE (243..255 | 13 SLOTS):");                                                     // | || [B.2] PR_S1     ||
     println!("  DEC | HEX  | SYMBOL             | T4          | TABLET               | TOML");                       // | || [B.2] PR_S1H    ||
     for i in 0..s_tab.entries.len() {                                                                                // | || [B.2] PR_S1L    ||
@@ -459,7 +484,7 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
     );                                                                                                               // | || [B.2] PR_CRD3   ||
     println!("\n{card}");                                                                                            // | || [B.2] PR_CRD4   ||
     if dag_coh == 36 && audit_ok && ch_audit_ok && sents_ok && regs_ok && schemas_ok                                 // | || [B.2] RUN_WIN1  ||
-        && silicon_ok && bank_ok && faults_caught == 10 && omni_ok                                                   // | || [B.2] RUN_WIN2  ||
+        && silicon_ok && scan_ok && bank_ok && faults_caught == 10 && omni_ok                                        // | || [B.2] RUN_WIN2  ||
     {                                                                                                                // | || [B.2] RUN_WIN3  ||
         println!("TRACK0_PLAYTEST checked=10 parity=exact VERDICT: +1:PROCEED");                                     // | || [B.2] PR_WIN    ||
         Ok(())                                                                                                       // | || [B.2] RUN_OK    ||
@@ -586,6 +611,7 @@ pub fn playtest_self_audit() -> Result<(), &'static str> {                      
         return Err("playtest self-audit: origin format drifted");                                                    // | || [A.2] SA_ORGC2  ||
     }                                                                                                                // | || [A.2] SA_ORGC3  ||
     if !check_silicon_resonance() { return Err("playtest self-audit: silicon bounds drifted"); }                     // | || [A.2] SA_SIL    ||
+    if !check_scan_resonance() { return Err("playtest self-audit: scan hub drifted"); }                              // | || [A.2] SA_SCN    ||
     if !check_sentinel_resonance(&SentinelTable::canonical()) {                                                      // | || [A.2] SA_SN1    ||
         return Err("playtest self-audit: sentinel dispatch drifted");                                                // | || [A.2] SA_SN2    ||
     }                                                                                                                // | || [A.2] SA_SN3    ||
@@ -613,6 +639,7 @@ mod tests {                                                                     
         assert_eq!(check_seven_bit_dag(), Some(36));                                                                 // | || [A.3] T1_A4B    ||
         assert_eq!(BEDROCK_MODULE_ID, "omnicode.track0.bedrock");                                                    // | || [A.3] T1_A4C    ||
         assert!(check_silicon_resonance());                                                                          // | || [A.3] T1_A4     ||
+        assert!(check_scan_resonance());                                                                             // | || [A.3] T1_A4S    ||
         assert!(check_sentinel_resonance(&SentinelTable::canonical()));                                              // | || [A.3] T1_A5     ||
     }                                                                                                                // | || [A.3] T1_END    ||
     // Section 2: Never Fail (Fault Inversion on Bad Cards & Non-143 Option A Envelopes)                             // | || [A.3] SEC2      ||

@@ -50,22 +50,27 @@
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [O.1] OPEN      ||
 // || +---[ O.1: Module Documentation & Common Harness Import | Z=0 MACHINE SURFACE ]-----------------------------------+ || [O.1] Z=0 BOX   ||
-/*! Dedicated Tier-2 unit suite mirroring `bedrock/scan.rs`. */                                                      // | || [O.1] DOC_M1    ||
+/*! Dedicated Tier-2 unit suite mirroring `bedrock/scan/{types,parse,vault,mod}.rs`. */                              // | || [O.1] DOC_M1    ||
 use crate::common;                                                                                                   // | || [O.1] USE_CMN   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Scanner Constants, PODs & Parser Surface Imports | Z=0 FIREWALL ]--------------------------------------+ || [O.2] Z=0 BOX   ||
 use omnicode_track0::scan::{                                                                                         // | || [O.2] USE_SC1   ||
-    DataIdentity, FixedStr, SCAN_MODULE_ID, SCHEMA_LAYER_CAP, SCHEMA_RANK_UNSET, SCHEMA_STR_CAP,                     // | || [O.2] USE_SC2   ||
-    SCHEMA_VER_CAP, ScanError, SourceFormat, SourceOrigin, SourceZone, TABLET_LEGACY_COLS,                           // | || [O.2] USE_SC3   ||
-    TABLET_LEGACY_PILLAR_IDX, TABLET_LEGACY_ROOM_LEFT_IDX, TABLET_LEGACY_ROOM_RIGHT_IDX,                             // | || [O.2] USE_SC4   ||
-    TABLET_PILLAR_IDX, TABLET_ROOM_LEFT_IDX, TABLET_ROOM_RIGHT_IDX, TABLET_TRANSITIONAL_COLS,                        // | || [O.2] USE_SC5   ||
+    DataIdentity, FixedStr, SCAN_BIT_PARSE, SCAN_BIT_TYPES, SCAN_BIT_VAULT, SCAN_INTERFACE_REV,                      // | || [O.2] USE_SC1B  ||
+    SCAN_MASK_ALL, SCAN_MASK_NONE, SCAN_MASK_PARSE, SCAN_MASK_TYPES, SCAN_MODULE_ID,                                 // | || [O.2] USE_SC1C  ||
+    SCAN_PARSE_MODULE_ID, SCAN_SUBMODULE_COUNT, SCAN_TYPES_MODULE_ID, SCAN_VAULT_MODULE_ID,                          // | || [O.2] USE_SC1D  ||
+    SCHEMA_LAYER_CAP, SCHEMA_RANK_UNSET, SCHEMA_STR_CAP, SCHEMA_VER_CAP, ScanError, SourceFormat,                    // | || [O.2] USE_SC2   ||
+    SourceOrigin, SourceZone, TABLET_LEGACY_COLS, TABLET_LEGACY_PILLAR_IDX,                                          // | || [O.2] USE_SC3   ||
+    TABLET_LEGACY_ROOM_LEFT_IDX, TABLET_LEGACY_ROOM_RIGHT_IDX, TABLET_PILLAR_IDX,                                    // | || [O.2] USE_SC4   ||
+    TABLET_ROOM_LEFT_IDX, TABLET_ROOM_RIGHT_IDX, TABLET_TRANSITIONAL_COLS,                                           // | || [O.2] USE_SC5   ||
     TABLET_TRANSITIONAL_PILLAR_IDX, TABLET_TRANSITIONAL_ROOM_RIGHT_IDX, TABLET_VAULT_COLS,                           // | || [O.2] USE_SC6A  ||
-    clamp_u16, extract_gutter_bracket, hex_nibble, is_scan_ready, leading_token, parse_block_marker,                 // | || [O.2] USE_SC6B  ||
-    parse_bool_ascii, parse_i8_dec, parse_i16_dec, parse_room_marker, parse_tablet_identity,                         // | || [O.2] USE_SC8   ||
-    parse_toml_identity, parse_toml_kv, parse_u8_dec, parse_u8_hex, parse_u8_range, parse_u16_dec,                   // | || [O.2] USE_SC9   ||
-    parse_u16_hex, parse_u32_dec, parse_u64_dec, parse_u64_hex, room_matches_block, scan_self_audit,                 // | || [O.2] USE_SC10  ||
-    scan_status, split_pipes, strip_cr, strip_toml_comment, trim_ascii, unquote_toml_str,                            // | || [O.2] USE_SC11  ||
+    clamp_u16, extract_gutter_bracket, hex_nibble, is_scan_parse_ready, is_scan_ready,                               // | || [O.2] USE_SC6B  ||
+    is_scan_types_ready, is_scan_vault_ready, leading_token, parse_block_marker, parse_bool_ascii,                   // | || [O.2] USE_SC7   ||
+    parse_i8_dec, parse_i16_dec, parse_room_marker, parse_tablet_identity, parse_toml_identity,                      // | || [O.2] USE_SC8   ||
+    parse_toml_kv, parse_u8_dec, parse_u8_hex, parse_u8_range, parse_u16_dec, parse_u16_hex,                         // | || [O.2] USE_SC9   ||
+    parse_u32_dec, parse_u64_dec, parse_u64_hex, room_matches_block, scan_all_leaves_ready,                          // | || [O.2] USE_SC10  ||
+    scan_mask_is_coherent, scan_parse_status, scan_self_audit, scan_status, scan_types_status,                       // | || [O.2] USE_SC10B ||
+    scan_vault_status, split_pipes, strip_cr, strip_toml_comment, trim_ascii, unquote_toml_str,                      // | || [O.2] USE_SC11  ||
     validate_ascii, validate_tablet_line, validate_tablet_room_row,                                                  // | || [O.2] USE_SC12  ||
 };                                                                                                                   // | || [O.2] USE_SCE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
@@ -143,8 +148,12 @@ const _: () = assert!(SCHEMA_STR_CAP == 64);                                    
 fn unit_scan_self_audit() -> Result<(), &'static str> {                                                              // | || [A.2] FN_SA     ||
     if SCAN_UNIT_MODULE_ID != "omnicode.track0.tests.unit.bedrock.scan"                                              // | || [A.2] SA_CHK1   ||
         || SCAN_MODULE_ID != "omnicode.track0.bedrock.scan"                                                          // | || [A.2] SA_CHK2   ||
+        || SCAN_INTERFACE_REV != 5                                                                                   // | || [A.2] SA_CHK3   ||
+        || SCAN_SUBMODULE_COUNT != 3                                                                                 // | || [A.2] SA_CHK4   ||
+        || !scan_mask_is_coherent(SCAN_MASK_ALL)                                                                     // | || [A.2] SA_CHK5   ||
+        || !scan_all_leaves_ready()                                                                                  // | || [A.2] SA_CHK6   ||
     {                                                                                                                // | || [A.2] SA_CB     ||
-        return Err("scan unit module ID drifted");                                                                   // | || [A.2] SA_ERR    ||
+        return Err("scan unit module ID or Floor 2B hub drifted");                                                   // | || [A.2] SA_ERR    ||
     }                                                                                                                // | || [A.2] SA_CE     ||
     scan_self_audit()                                                                                                // | || [A.2] SA_CALL   ||
 }                                                                                                                    // | || [A.2] FN_SAE    ||
@@ -346,6 +355,16 @@ fn test_unit_scan_sec3_invariants_cols_caps_traps_and_origins() {               
 #[test]                                                                                                              // | || [A.3] T4_ATT    ||
 fn test_unit_scan_sec4_emergence_readiness() {                                                                       // | || [A.3] T4_FN     ||
     assert!(unit_scan_self_audit().is_ok());                                                                         // | || [A.3] T4_SA     ||
+    assert_eq!((SCAN_BIT_TYPES | SCAN_BIT_PARSE | SCAN_BIT_VAULT), SCAN_MASK_ALL);                                   // | || [A.3] T4_MSK1   ||
+    assert!(scan_mask_is_coherent(SCAN_MASK_NONE) && scan_mask_is_coherent(SCAN_MASK_TYPES));                        // | || [A.3] T4_MSK2   ||
+    assert!(scan_mask_is_coherent(SCAN_MASK_PARSE) && scan_mask_is_coherent(SCAN_MASK_ALL));                         // | || [A.3] T4_MSK3   ||
+    assert_eq!((0u8..=SCAN_MASK_ALL).filter(|&m| scan_mask_is_coherent(m)).count(), 4);                              // | || [A.3] T4_4OF8   ||
+    assert!(is_scan_types_ready() && scan_types_status() == "READY");                                                // | || [A.3] T4_L0     ||
+    assert!(is_scan_parse_ready() && scan_parse_status() == "READY");                                                // | || [A.3] T4_L1     ||
+    assert!(is_scan_vault_ready() && scan_vault_status() == "READY");                                                // | || [A.3] T4_L2     ||
+    assert_eq!(SCAN_TYPES_MODULE_ID, "omnicode.track0.bedrock.scan.types");                                          // | || [A.3] T4_LID0   ||
+    assert_eq!(SCAN_PARSE_MODULE_ID, "omnicode.track0.bedrock.scan.parse");                                          // | || [A.3] T4_LID1   ||
+    assert_eq!(SCAN_VAULT_MODULE_ID, "omnicode.track0.bedrock.scan.vault");                                          // | || [A.3] T4_LID2   ||
     assert!(is_scan_ready());                                                                                        // | || [A.3] T4_SR     ||
     assert_eq!(scan_status(), "READY");                                                                              // | || [A.3] T4_SS     ||
     assert!(is_scan_unit_ready());                                                                                   // | || [A.3] T4_UR     ||

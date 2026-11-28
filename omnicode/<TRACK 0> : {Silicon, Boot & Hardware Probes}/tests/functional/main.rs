@@ -60,6 +60,7 @@ mod common;                                                                     
 mod bedrock;                                                                                                         // | || [O.2] MOD_BDR   ||
 mod chassis;                                                                                                         // | || [O.2] MOD_CHS   ||
 mod registers;                                                                                                       // | || [O.2] MOD_REG   ||
+mod scan;                                                                                                            // | || [O.2] MOD_SCN   ||
 mod sentinels;                                                                                                       // | || [O.2] MOD_SNT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
@@ -81,7 +82,7 @@ use omnicode_track0::{                                                          
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [Z:-1] M_O6     ||
 // ||   : @intake_posture hosted_std=true|zero_deps=true|zero_heap=true                                                 : || [Z:-1] PROMISE  ||
-// ||   : Common harness, 3 functional benches, and Tier-1 identity locked cleanly; entering Block 3 preflight.         : || [Z:-1] READY    ||
+// ||   : Common harness, 5 functional benches, and Tier-1 identity locked cleanly; entering Block 3 preflight.         : || [Z:-1] READY    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -178,7 +179,7 @@ fn test_func_harness_sec4_emergence_readiness() {                               
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [C.0] OPEN      ||
 // || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------+ || [C.0] Z=0 BOX   ||
-// || | WHY Everyday: Confirms all three domain functional benches wired cleanly and reported READY.                    | || [C.0] HUMAN     ||
+// || | WHY Everyday: Confirms all five domain functional benches wired cleanly and reported READY.                     | || [C.0] HUMAN     ||
 // || | WHY Systems: Exposes is_func_harness_ready(), func_harness_status(), FUNC_HARNESS_MODULE_ID & T4 switches.      | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self-audit, and 4 functional runner tests in Block 4.       | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||

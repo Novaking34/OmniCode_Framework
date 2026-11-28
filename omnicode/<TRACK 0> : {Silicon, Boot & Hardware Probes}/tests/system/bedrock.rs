@@ -59,10 +59,17 @@ use crate::common;                                                              
 use omnicode_track0::bedrock_self_audit;                                                                             // | || [O.2] USE_BSA   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
-// || +---[ O.3: Canonical Nine Track 0 C/C++ Headers | Z=0 BOUNDS ]----------------------------------------------------+ || [O.3] Z=0 BOX   ||
-const TRACK0_HEADERS: [&str; 9] = [                                                                                  // | || [O.3] HDR_ARR   ||
-    "prelude.h", "chassis/chassis.h",                                                                                // | || [O.3] HDR_0     ||
-    "bedrock.h", "scan.h", "tablet_reader.h",                                                                        // | || [O.3] HDR_1     ||
+// || +---[ O.3: Canonical 25 Track 0 C/C++ Headers | Z=0 BOUNDS ]------------------------------------------------------+ || [O.3] Z=0 BOX   ||
+const TRACK0_HEADERS: [&str; 25] = [                                                                                 // | || [O.3] HDR_ARR   ||
+    "prelude/dialect.h", "prelude/attrs.h", "prelude/triad.h",                                                       // | || [O.3] HDR_0A    ||
+    "prelude/width.h", "prelude/bytes.h", "prelude/trit_lift.h",                                                     // | || [O.3] HDR_0B    ||
+    "prelude.h",                                                                                                     // | || [O.3] HDR_0C    ||
+    "chassis/target.h", "chassis/view.h", "chassis/cells.h", "chassis/probe.h",                                      // | || [O.3] HDR_1A    ||
+    "chassis/chassis.h",                                                                                             // | || [O.3] HDR_1B    ||
+    "bedrock.h",                                                                                                     // | || [O.3] HDR_1     ||
+    "scan/types.h", "scan/parse.h", "scan/vault.h", "scan.h",                                                        // | || [O.3] HDR_2B    ||
+    "tablet_reader.h",                                                                                               // | || [O.3] HDR_1C    ||
+    "sentinels/codes.h", "sentinels/dispatch.h", "sentinels/table.h",                                                // | || [O.3] HDR_2A    ||
     "sentinels/sentinels.h", "sentinels/reader.h",                                                                   // | || [O.3] HDR_2     ||
     "registers/registers.h", "registers/reader.h",                                                                   // | || [O.3] HDR_3     ||
 ];                                                                                                                   // | || [O.3] HDR_END   ||
@@ -75,12 +82,12 @@ const CPP_STDS: [&str; 2] = ["c++20", "c++23"];                                 
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Runs every C/C++ compile check and the 10-gate playtest automatically in Rust tests.   : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Pins all 9 headers, 6 strict ISO tiers, and DAG/10-trap playtest.       : || [Z:-1] ENGINE   ||
+// ||   : For Systems Programmers & Architects: Pins all 25 headers, 6 strict ISO tiers, and DAG/10-trap playtest.      : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture hosted_std=true|zero_deps=true                                                                : || [O.6] PROMISE   ||
-// ||   : Nine headers, six C/C++ standards, and common compiler harness staged; yielding to Block 3 suite ID.          : || [O.6] READY     ||
+// ||   : 25 C headers, six C/C++ standards, and common compiler harness staged; yielding to Block 3 suite ID.          : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
@@ -106,21 +113,21 @@ const SYS_BEDROCK_ID: &str = "omnicode.track0.tests.system.bedrock";            
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 4: AUDIT PROCEDURES BLOCK | Self-Audit, 9-Header Pin & 4-Section System Tests                                 || [Z:+1] AUDIT    ||
+// || BLOCK 4: AUDIT PROCEDURES BLOCK | Self-Audit, 25-Header Pin & 4-Section System Tests                                || [Z:+1] AUDIT    ||
 // || Chambers: [A.0] QA Index | [A.1] 1 Static Pin | [A.2] Self-Audit | [A.3] 4-Section System Suite                     || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
 // || | WHY Everyday: Confirms C/C++ builds across 6 standards, header separation, and the 9-check playtest binary pass.| || [A.0] HUMAN     ||
-// || | WHY Systems: Verification locks 9 headers via static pin; Validation runs C/C++ matrix, bad root & playtest.    | || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=stderr capture | Throw=exit!=0/missing hdr | Tripwire=pin!=9/traps!=8 (+1/0/-1/NULL T4)     | || [A.0] TRIAD     ||
+// || | WHY Systems: Verification locks 25 headers via static pin; Validation runs C/C++ matrix, bad root & playtest.   | || [A.0] ENGINE    ||
+// || | Signal Triad: Catch=stderr capture | Throw=exit!=0/missing hdr | Tripwire=pin!=25/traps!=8 (+1/0/-1/NULL T4)    | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
 // || | @audit_contract+ static_asserts=1|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
 // || | @audit_contract+ t4_tripwires=true|no_leak=true                                                                 | || [A.0] CONTRACT2 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
-// || +---[ A.1: Compile-Time Nine-Header Table Pin | Z=0 PINS ]--------------------------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(TRACK0_HEADERS.len() == 9);                                                                    // | || [A.1] PIN_HDR9  ||
+// || +---[ A.1: Compile-Time 25-Header Table Pin | Z=0 PINS ]----------------------------------------------------------+ || [A.1] Z=0 BOX   ||
+const _: () = assert!(TRACK0_HEADERS.len() == 25);                                                                   // | || [A.1] PIN_HDR25 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: System Bedrock Self-Audit Probe | Z=0 AUDIT ]----------------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -174,7 +181,7 @@ fn test_sys_bedrock_sec2_never_fail_parity_binary_rejects_bad_root() {          
     let (code, _, _) = common::compile_and_run_c_parity("gcc", "c23", &bad);                                         // | || [A.3] T2_RUN    ||
     assert_ne!(code, 0);                                                                                             // | || [A.3] T2_A1     ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (All 9 Headers Separated Strictly Under `include/bedrock/`)                                 // | || [A.3] SEC3      ||
+// Section 3: Invariants (All 25 Headers Separated Strictly Under `include/bedrock/`)                                // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_sys_bedrock_sec3_invariants_headers_separated_into_include_bedrock() {                                       // | || [A.3] T3_FN     ||
     let inc = common::track0_include_dir().join("bedrock");                                                          // | || [A.3] T3_INC    ||
@@ -201,7 +208,7 @@ fn test_sys_bedrock_sec4_emergence_readiness() {                                
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [C.0] OPEN      ||
 // || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------+ || [C.0] Z=0 BOX   ||
-// || | WHY Everyday: Confirms all 6 C/C++ standards, 9 headers, and 9 playtest gates passed end-to-end.                | || [C.0] HUMAN     ||
+// || | WHY Everyday: Confirms all 6 C/C++ standards, 25 headers, and 9 playtest gates passed end-to-end.               | || [C.0] HUMAN     ||
 // || | WHY Systems: Exposes is_sys_bedrock_ready(), sys_bedrock_status(), SYS_BEDROCK_MODULE_ID & T4 switches.         | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 1 static pin, self_audit, and 4 Tier-4 system tests in Block 4.            | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||

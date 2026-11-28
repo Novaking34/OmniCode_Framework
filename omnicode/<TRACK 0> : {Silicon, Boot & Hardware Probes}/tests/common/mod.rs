@@ -266,12 +266,30 @@ pub fn compile_and_run_c_orchestrator(compiler: &str, std_flag: &str) -> (i32, S
         "tests/unit/bedrock/c_bedrock_orchestrator_test.c", compiler, std_flag, &[],                                 // | || [B.3] FN_CORC3  ||
     )                                                                                                                // | || [B.3] FN_CORC4  ||
 }                                                                                                                    // | || [B.3] FN_CORCE  ||
+/** Compiles and executes `tests/unit/bedrock/c_prelude_test.c` cleanly. */                                          // | || [B.3] DOC_CPRE  ||
+pub fn compile_and_run_c_prelude(compiler: &str, std_flag: &str) -> (i32, String, String) {                          // | || [B.3] FN_CPRE1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CPRE2  ||
+        "tests/unit/bedrock/c_prelude_test.c", compiler, std_flag, &[],                                              // | || [B.3] FN_CPRE3  ||
+    )                                                                                                                // | || [B.3] FN_CPRE4  ||
+}                                                                                                                    // | || [B.3] FN_CPREE  ||
 /** Compiles and executes `tests/unit/bedrock/c_chassis_test.c` cleanly. */                                          // | || [B.3] DOC_CCHS  ||
 pub fn compile_and_run_c_chassis(compiler: &str, std_flag: &str) -> (i32, String, String) {                          // | || [B.3] FN_CCHS1  ||
     compile_and_run_c_source(                                                                                        // | || [B.3] FN_CCHS2  ||
         "tests/unit/bedrock/c_chassis_test.c", compiler, std_flag, &[],                                              // | || [B.3] FN_CCHS3  ||
     )                                                                                                                // | || [B.3] FN_CCHS4  ||
 }                                                                                                                    // | || [B.3] FN_CCHSE  ||
+/** Compiles and executes `tests/unit/bedrock/c_sentinels_test.c` cleanly. */                                        // | || [B.3] DOC_CSNT  ||
+pub fn compile_and_run_c_sentinels(compiler: &str, std_flag: &str) -> (i32, String, String) {                        // | || [B.3] FN_CSNT1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CSNT2  ||
+        "tests/unit/bedrock/c_sentinels_test.c", compiler, std_flag, &[],                                            // | || [B.3] FN_CSNT3  ||
+    )                                                                                                                // | || [B.3] FN_CSNT4  ||
+}                                                                                                                    // | || [B.3] FN_CSNTE  ||
+/** Compiles and executes `tests/unit/bedrock/c_scan_test.c` cleanly. */                                             // | || [B.3] DOC_CSCN  ||
+pub fn compile_and_run_c_scan(compiler: &str, std_flag: &str) -> (i32, String, String) {                             // | || [B.3] FN_CSCN1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CSCN2  ||
+        "tests/unit/bedrock/c_scan_test.c", compiler, std_flag, &[],                                                 // | || [B.3] FN_CSCN3  ||
+    )                                                                                                                // | || [B.3] FN_CSCN4  ||
+}                                                                                                                    // | || [B.3] FN_CSCNE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ WHY: Dual-Audience Shared Harness Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Keeps test fixture reading, 143-col checking, and C/C++ compiler runs in one helper.   : || [Z:-1] HUMAN    ||
@@ -309,6 +327,7 @@ pub fn common_self_audit() -> Result<(), &'static str> {                        
     if !track0_include_dir().join("bedrock/bedrock.h").is_file()                                                     // | || [A.2] SA_H1     ||
         || !track0_include_dir().join("bedrock/prelude.h").is_file()                                                 // | || [A.2] SA_H1B    ||
         || !track0_include_dir().join("bedrock/chassis/chassis.h").is_file()                                         // | || [A.2] SA_H1C    ||
+        || !track0_include_dir().join("bedrock/sentinels/sentinels.h").is_file()                                     // | || [A.2] SA_H1D    ||
         || !track0_include_dir().join("bedrock/tablet_reader.h").is_file()                                           // | || [A.2] SA_H2     ||
     {                                                                                                                // | || [A.2] SA_HB     ||
         return Err("include/bedrock/{bedrock,tablet_reader}.h missing");                                             // | || [A.2] SA_HE     ||

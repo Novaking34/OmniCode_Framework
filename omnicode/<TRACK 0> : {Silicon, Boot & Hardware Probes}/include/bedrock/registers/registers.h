@@ -86,9 +86,9 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Intake Dependencies, Zero-Libc Firewall & Sentinels Anchor | Z=0 FIREWALL ]----------------------------+ || [O.2] Z=0 BOX   ||
-// || | Tier 1/2 External: NONE (0 stdio/stdlib/string/malloc); Tier 3: sentinels.h (C/C++ mode only).                  | || [O.2] FIREWALL  ||
+// || | Tier 1/2 External: NONE (0 stdio/stdlib/string/malloc); Tier 3: bedrock/prelude.h (C/C++ mode only).            | || [O.2] FIREWALL  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.2] C_GUARD   ||
-#include "bedrock/sentinels/sentinels.h"                                                                             // | || [O.2] TIER3_SNT ||
+#include "bedrock/prelude.h"                                                                                         // | || [O.2] TIER0_PRE ||
 #ifdef __cplusplus                                                                                                   // | || [O.2] CPP_OPEN  ||
 extern "C" {                                                                                                         // | || [O.2] EXTERN_C  ||
 #endif                                                                                                               // | || [O.2] CPP_END   ||

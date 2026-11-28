@@ -242,7 +242,7 @@ t4_halt_conditions = [                                                          
 # || | [C.1] [profile.dev] & [profile.release] | [C.2] [package.metadata.closing.positions] (+1/0/-1/NULL)              | || Z=-1 | MAP      ||
 # || | [C.3] [package.metadata.closing] (Baton Consumers) | [C.4] WEB Decrypting Echo (1 Thess 5:21)                    | || Z=-1 | MAP      ||
 # ||   + - [ [C.0] DUAL-AUDIENCE WHY & @closing_contract HANDSHAKE | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || Z=-1 | SANCTUARY||
-# ||   : WHY Everyday: Once Block 4 confirms zero third-party crates and 191 clean tests, Block 5 sets how              : || Z=-1 | WHY      ||
+# ||   : WHY Everyday: Once Block 4 confirms zero third-party crates and all test suites, Block 5 sets how              : || Z=-1 | WHY      ||
 # ||   :   Rust builds fast test code vs tight release images, lists stop conditions, and signs the crate seal.         : || Z=-1 | WHY      ||
 # ||   : WHY Systems: Hosts compiler codegen targets (`[profile.*]`), places the 4 T4 switch states inside              : || Z=-1 | WHY      ||
 # ||   :   `[package.metadata.closing.positions]` (zero Cargo unknown-key warnings), and tracks 5 consumers.            : || Z=-1 | WHY      ||
@@ -269,7 +269,7 @@ strip = "debuginfo"                                                             
 # || +---[ C.2: QUAD-STATE T4 OPERATIONAL SWITCH POSITIONS ([package.metadata.closing.positions]) ] --------------------+ || Z=0 | C.2 T4    ||
 # || | Governs Cargo artifact promotion, standby leg pause, pre-HALT rollback, and subsystem locks.                     | || Z=-1 | SWITCHES ||
 [package.metadata.closing.positions]                                                                                  # | || Z=+1 | POSITIONS||
-proceed_pos1 = "+1:PROCEED -> 175 Rust tests + clippy + doc + bare_metal green; release OK"                           # | || Z=+1 | +1 OK    ||
+proceed_pos1 = "+1:PROCEED -> all Rust std + bare_metal + clippy + doc green; release OK"                             # | || Z=+1 | +1 OK    ||
 await_0 = "0:AWAIT -> standby at v0.1.3-dev / leg_0_pass_1 awaiting Pass 2 modules"                                   # | || Z=0 |  0 AWAIT  ||
 rollback_neg1 = "-1:ROLLBACK -> test fail, warning, or profile drift stops build pre-HALT"                            # | || Z=-1 | -1 BRAKE ||
 halt_null = "NULL:HALT -> external crate added or seal tampered locks Cargo inspect"                                  # | || Z=-1 | NULL HALT||

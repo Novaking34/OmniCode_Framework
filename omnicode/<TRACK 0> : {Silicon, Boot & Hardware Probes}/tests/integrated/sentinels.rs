@@ -68,7 +68,7 @@ use omnicode_track0::sentinels::{                                               
 // || +---[ O.3: Disk Fixture & Header Relative Paths | Z=0 PATHS ]-----------------------------------------------------+ || [O.3] Z=0 BOX   ||
 const INT_SENT_TOML_REL: &str = "data/abi/sentinels.toml";                                                           // | || [O.3] TOML_PTH  ||
 const INT_SENT_TAB_REL: &str = "data/abi/sentinels.tablet";                                                          // | || [O.3] TAB_PTH   ||
-const INT_SENT_HDR_REL: &str = "include/bedrock/sentinels/sentinels.h";                                              // | || [O.3] HDR_PTH   ||
+const INT_SENT_HDR_REL: &str = "include/bedrock/sentinels/codes.h";                                                  // | || [O.3] HDR_PTH   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Integrated Canonical Sentinels Surface Helper | Z=0 SURFACE ]------------------------------------------+ || [O.4] Z=0 BOX   ||
@@ -77,7 +77,7 @@ const fn int_canonical_sentinels() -> SentinelTable { SentinelTable::canonical()
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Confirms TOML, 143-col .tablet, Rust & C headers agree on every single control byte.   : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Checks Option A 143-col rows, 13 traces, traps & sentinels.h macros.    : || [Z:-1] ENGINE   ||
+// ||   : For Systems Programmers & Architects: Checks Option A 143-col rows, 13 traces, traps & codes.h macros.        : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [O.6] Z=-1 BOX  ||

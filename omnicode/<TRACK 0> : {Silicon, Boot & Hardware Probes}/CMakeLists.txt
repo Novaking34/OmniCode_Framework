@@ -18,10 +18,10 @@
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-----------------------------------+ || [Z:0] M.4..M.6  ||
 # || | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                    | || [M.4] SYSTEM    ||
-# || | @role          Expose Interface Include Target & 19 ASM/C/C++ CTest Gates                                        | || [M.4] ROLE      ||
-# || | @maturity      Option A Active | Ninja Out-of-Source 19/19 ASM+C99..23+C++20..23                                 | || [M.4] MATURITY  ||
+# || | @role          Expose Interface Include Target & 37 ASM/C/C++ CTest Gates                                        | || [M.4] ROLE      ||
+# || | @maturity      Option A Active | Ninja Out-of-Source 37/37 ASM+C99..23+C++20..23                                 | || [M.4] MATURITY  ||
 # || | @chassis       zero-deps | CMake >=3.20 + Ninja out-of-source | strict -Werror | wx_safe                         | || [M.5] CHASSIS   ||
-# || | @scale         O(S) parameterized target factory across S=19 ASM/C/C++ polyglot targets                          | || [M.5] SCALE     ||
+# || | @scale         O(S) parameterized target factory across S=37 ASM/C/C++ polyglot targets                          | || [M.5] SCALE     ||
 # || | @seams         pairs: cmake.slate | headers: include/bedrock/ | cargo: Cargo.toml                                | || [M.6] SEAMS     ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).                | || [M.6] INVAR 1   ||
 # || |                2. Build ALWAYS out-of-source via Ninja (-G Ninja avoids ':' Make bug).                           | || [M.6] INVAR 2   ||
@@ -33,7 +33,7 @@
 # ||   : @scripture_web Proverbs 27:17                                                                                  : || [Z:-1] WEB (+1) ||
 # ||   :   "Iron sharpens iron; so a man sharpens his friend's countenance." [C70.176]                                  : || [Z:-1] LIGHT    ||
 # ||   : @principle     Seven-fold compiler scrutiny refines polyglot bedrock headers                                   : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:7f9a16995e265b9c52a9e9e9:1ebcffa14329135fc24cbad6bcfc9cb3a933cee84b8142a2       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:f071e16775ea1da3a1d2f03c:c04467d43a2fb8103d7126adcbc3dfffdb7178ae1392facd       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -105,22 +105,53 @@ target_include_directories(                                                     
 )                                                                                                                     # | || [O.4] INC_END   ||
 set(OMNI_BEDROCK_PUBLIC_HEADERS                                                                                       # | || [O.4] HDR_BEG   ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/bedrock.h"                                                           # | || [O.4] HDR_CORE  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/dialect.h"                                                   # | || [O.4] HDR_PDIAL ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/attrs.h"                                                     # | || [O.4] HDR_PATTR ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/triad.h"                                                     # | || [O.4] HDR_PTRID ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/width.h"                                                     # | || [O.4] HDR_PWDTH ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/bytes.h"                                                     # | || [O.4] HDR_PBYTE ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/trit_lift.h"                                                 # | || [O.4] HDR_PTLF  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude.h"                                                           # | || [O.4] HDR_PRE   ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/chassis/target.h"                                                    # | || [O.4] HDR_CTGT  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/chassis/view.h"                                                      # | || [O.4] HDR_CVIEW ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/chassis/cells.h"                                                     # | || [O.4] HDR_CCELL ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/chassis/probe.h"                                                     # | || [O.4] HDR_CPRB  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/chassis/chassis.h"                                                   # | || [O.4] HDR_CHS   ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/tablet_reader.h"                                                     # | || [O.4] HDR_TAB   ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/scan/types.h"                                                        # | || [O.4] HDR_STYP  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/scan/parse.h"                                                        # | || [O.4] HDR_SPRS  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/scan/vault.h"                                                        # | || [O.4] HDR_SVLT  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/scan.h"                                                              # | || [O.4] HDR_SCAN  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/registers/registers.h"                                               # | || [O.4] HDR_REG   ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/registers/reader.h"                                                  # | || [O.4] HDR_RRDR  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/sentinels/codes.h"                                                   # | || [O.4] HDR_SCOD  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/sentinels/dispatch.h"                                                # | || [O.4] HDR_SDSP  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/sentinels/table.h"                                                   # | || [O.4] HDR_STBL  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/sentinels/sentinels.h"                                               # | || [O.4] HDR_SENT  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/sentinels/reader.h"                                                  # | || [O.4] HDR_SRDR  ||
 )                                                                                                                     # | || [O.4] HDR_END   ||
 set(OMNI_BEDROCK_ASM_HEADERS                                                                                          # | || [O.4] ASM_BEG   ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/bedrock.h"                                                           # | || [O.4] ASM_CORE  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/dialect.h"                                                   # | || [O.4] ASM_PDIAL ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/attrs.h"                                                     # | || [O.4] ASM_PATTR ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/triad.h"                                                     # | || [O.4] ASM_PTRID ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/width.h"                                                     # | || [O.4] ASM_PWDTH ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/bytes.h"                                                     # | || [O.4] ASM_PBYTE ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude/trit_lift.h"                                                 # | || [O.4] ASM_PTLF  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/prelude.h"                                                           # | || [O.4] ASM_PRE   ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/chassis/target.h"                                                    # | || [O.4] ASM_CTGT  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/chassis/view.h"                                                      # | || [O.4] ASM_CVIEW ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/chassis/cells.h"                                                     # | || [O.4] ASM_CCELL ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/chassis/probe.h"                                                     # | || [O.4] ASM_CPRB  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/chassis/chassis.h"                                                   # | || [O.4] ASM_CHS   ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/scan/types.h"                                                        # | || [O.4] ASM_STYP  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/scan/vault.h"                                                        # | || [O.4] ASM_SVLT  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/scan.h"                                                              # | || [O.4] ASM_SCAN  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/registers/registers.h"                                               # | || [O.4] ASM_REG   ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/registers/reader.h"                                                  # | || [O.4] ASM_RRDR  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/sentinels/codes.h"                                                   # | || [O.4] ASM_SCOD  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/sentinels/dispatch.h"                                                # | || [O.4] ASM_SDSP  ||
+    "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/sentinels/table.h"                                                   # | || [O.4] ASM_STBL  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/sentinels/sentinels.h"                                               # | || [O.4] ASM_SENT  ||
     "${CMAKE_CURRENT_SOURCE_DIR}/include/bedrock/sentinels/reader.h"                                                  # | || [O.4] ASM_SRDR  ||
 )                                                                                                                     # | || [O.4] ASM_END   ||
@@ -197,10 +228,15 @@ function(omnicode_prepare_probe_source target_name source_rel lang_kind out_src_
             "  .long OMNI_CACHELINE_BYTES\n"                                                                          # | || [B.1] ASM_L13G  ||
             "  .long OMNI_VAULT_SLAB_BYTES_IDEAL\n"                                                                   # | || [B.1] ASM_L13H  ||
             "  .long OMNI_REGBANK_STRIDE_BYTES\n"                                                                     # | || [B.1] ASM_L13I  ||
+            "  .long OMNI_PRELUDE_MASK_ALL\n"                                                                         # | || [B.1] ASM_L13J  ||
+            "  .long OMNI_TRYTE_STATES\n"                                                                             # | || [B.1] ASM_L13K  ||
+            "  .long OMNI_CHASSIS_MASK_ALL\n"                                                                         # | || [B.1] ASM_L13L  ||
+            "  .long OMNI_SENTINELS_MASK_ALL\n"                                                                       # | || [B.1] ASM_L13M  ||
+            "  .long OMNI_TRYTE5_SENTINEL_COUNT\n"                                                                    # | || [B.1] ASM_L13N  ||
             ".section .note.GNU-stack,\"\",@progbits\n"                                                               # | || [B.1] ASM_L14   ||
         )                                                                                                             # | || [B.1] ASM_WEND  ||
         file(WRITE "${drv_src}"                                                                                       # | || [B.1] DRV_WBEG  ||
-            "extern const unsigned int omni_asm_bedrock_consts[13];\n"                                                # | || [B.1] DRV_L01   ||
+            "extern const unsigned int omni_asm_bedrock_consts[18];\n"                                                # | || [B.1] DRV_L01   ||
             "int main(void) {\n"                                                                                      # | || [B.1] DRV_L02   ||
             "  if (omni_asm_bedrock_consts[0] != 27U) { return 1; }\n"                                                # | || [B.1] DRV_L03   ||
             "  if (omni_asm_bedrock_consts[1] != 208U) { return 2; }\n"                                               # | || [B.1] DRV_L04   ||
@@ -215,6 +251,11 @@ function(omnicode_prepare_probe_source target_name source_rel lang_kind out_src_
             "  if (omni_asm_bedrock_consts[10] != 64U) { return 11; }\n"                                              # | || [B.1] DRV_L07G  ||
             "  if (omni_asm_bedrock_consts[11] != 576U) { return 12; }\n"                                             # | || [B.1] DRV_L07H  ||
             "  if (omni_asm_bedrock_consts[12] != 256U) { return 13; }\n"                                             # | || [B.1] DRV_L07I  ||
+            "  if (omni_asm_bedrock_consts[13] != 0x3FU) { return 14; }\n"                                            # | || [B.1] DRV_L07J  ||
+            "  if (omni_asm_bedrock_consts[14] != 243U) { return 15; }\n"                                             # | || [B.1] DRV_L07K  ||
+            "  if (omni_asm_bedrock_consts[15] != 0x0FU) { return 16; }\n"                                            # | || [B.1] DRV_L07L  ||
+            "  if (omni_asm_bedrock_consts[16] != 0x07U) { return 17; }\n"                                            # | || [B.1] DRV_L07M  ||
+            "  if (omni_asm_bedrock_consts[17] != 13U) { return 18; }\n"                                              # | || [B.1] DRV_L07N  ||
             "  return 0;\n"                                                                                           # | || [B.1] DRV_L08   ||
             "}\n"                                                                                                     # | || [B.1] DRV_L09   ||
         )                                                                                                             # | || [B.1] DRV_WEND  ||
@@ -287,28 +328,28 @@ endfunction()                                                                   
 # ||                                                                                                                      || [B.5] OPEN      ||
 # ||   + - [ B.5: Body-to-Audit Contract & Handoff (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
 # ||   : @body_contract archetype=operational|factory=omnicode_add_track0_probe|strict_link=true|no_leak=true           : || [B.5] CONTRACT  ||
-# ||   : 3-cog CMake pipeline (`prepare -> bind -> add`) + Doc Vaults ready for Block 4 19-target sweep.                : || [B.5] HANDOFF   ||
+# ||   : 3-cog CMake pipeline (`prepare -> bind -> add`) + Doc Vaults ready for Block 4 37-target sweep.                : || [B.5] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 4: AUDIT PROCEDURES BLOCK (Verification Calipers, 19-Probe V&V Matrix & T4 Interlock)                          || Z=+1 | [B4]     ||
+# || BLOCK 4: AUDIT PROCEDURES BLOCK (Verification Calipers, 37-Probe V&V Matrix & T4 Interlock)                          || Z=+1 | [B4]     ||
 # ||                                                                                                                      || [A.0] OPEN      ||
 # || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] ------------------------------------+ || Z=0 | A.0: MAP  ||
-# || | [A.1] [VERIFY] ASM + C99..C23 Matrix (13 Probes: 12 C + 1 ASM)     | [A.2] [VALIDATE] C++20/23 ABI (6 Probes)    | || Z=-1 | MAP      ||
-# || | [A.3] [TRIAD] [EMERGE] T4 Parity Lock (EQUAL 19 Guard | +1 / 0 / -1 / NULL) & AUDIT --> CLOSING Send-Off         | || Z=-1 | MAP      ||
+# || | [A.1] [VERIFY] ASM + C99..C23 Matrix (25 Probes: 24 C + 1 ASM)     | [A.2] [VALIDATE] C++20/23 ABI (12 Probes)   | || Z=-1 | MAP      ||
+# || | [A.3] [TRIAD] [EMERGE] T4 Parity Lock (EQUAL 37 Guard | +1 / 0 / -1 / NULL) & AUDIT --> CLOSING Send-Off         | || Z=-1 | MAP      ||
 # ||   + - [ [A.0] DUAL-AUDIENCE WHY & @audit_contract HANDSHAKE | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + || Z=-1 | SANCTUARY||
-# ||   : WHY Everyday: This bay acts as Track 0's factory QC tester -- running 19 compiler and runtime checks           : || Z=-1 | WHY      ||
+# ||   : WHY Everyday: This bay acts as Track 0's factory QC tester -- running 37 compiler and runtime checks           : || Z=-1 | WHY      ||
 # ||   :   across .S ASM, C99..C23, and C++20/23 before allowing Block 5 (`CLOSING`) to stage or ship output.           : || Z=-1 | WHY      ||
 # ||   : WHY Systems: Verification probes validate .S ASM/C ABI hygiene; Validation checks C++20/23 FFI                 : || Z=-1 | WHY      ||
-# ||   :   consumption; T4 parity asserts 19 registered targets strictly (non-destructive: zero rm -rf/REMOVE).         : || Z=-1 | WHY      ||
+# ||   :   consumption; T4 parity asserts 37 registered targets strictly (non-destructive: zero rm -rf/REMOVE).         : || Z=-1 | WHY      ||
 # ||   : GATE: AUDIT VERIFIED & VALIDATED (+1:PROCEED) --> CLOSING BLOCK (Live Output & Final Staging Seal).            : || Z=-1 | HANDOFF  ||
-# ||   : @audit_contract archetype=cmake_vv_bench | verify=calipers | validate=19_ctest_matrix                          : || Z=-1 | CONTRACT ||
-# ||   : @audit_contract+ t4_tripwires=true | ctest_targets=19 | non_destructive=true | no_leak=true                    : || Z=-1 | CONTRACT ||
+# ||   : @audit_contract archetype=cmake_vv_bench | verify=calipers | validate=37_ctest_matrix                          : || Z=-1 | CONTRACT ||
+# ||   : @audit_contract+ t4_tripwires=true | ctest_targets=37 | non_destructive=true | no_leak=true                    : || Z=-1 | CONTRACT ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.0]    ||
 # ||                                                                                                                      || [A.1] OPEN      ||
-# || +---[ A.1: STATIC VERIFICATION ASM/C-ABI MATRIX (C99..C23 x 3 + 1 .S ASM Probe = 13 Probes) ] ---------------------+ || Z=0 | A.1 VERIFY||
+# || +---[ A.1: STATIC VERIFICATION ASM/C-ABI MATRIX (C99..C23 x 6 + 1 .S ASM Probe = 25 Probes) ] ---------------------+ || Z=0 | A.1 VERIFY||
 # || | Verification suite compiles & runs 4 C standards + 1 .S ASM probe under strict -Werror walls via Block 3.        | || Z=-1 | Z=-1: V&V||
 if(BUILD_TESTING)                                                                                                     # | || Z=+1 | CTEST    ||
     set(OMNI_TRACK0_REGISTERED_PROBES 0)                                                                              # | || Z=0 | COUNTER=0 ||
@@ -334,6 +375,16 @@ if(BUILD_TESTING)                                                               
             LABELS "verification;orchestrator;c_abi;c${c_std}"                                                        # | || Z=0 | V-ORCH    ||
         )                                                                                                             # | || Z=0 | END PROPS ||
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
+        omnicode_add_track0_probe(                                                                                    # | || Z=0 | PRE C     ||
+            "omnicode_prelude_c${c_std}"                                                                              # | || Z=0 | TARGET    ||
+            "tests/unit/bedrock/c_prelude_test.c"                                                                     # | || Z=0 | PRE SRC   ||
+            "C"                                                                                                       # | || Z=0 | LANG      ||
+            "${c_std}"                                                                                                # | || Z=0 | STD       ||
+        )                                                                                                             # | || Z=0 | END CALL  ||
+        set_tests_properties("omnicode_prelude_c${c_std}" PROPERTIES                                                  # | || Z=0 | LABELS    ||
+            LABELS "verification;prelude;c_abi;c${c_std}"                                                             # | || Z=0 | V-PRELUDE ||
+        )                                                                                                             # | || Z=0 | END PROPS ||
+        math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | CHASSIS C ||
             "omnicode_chassis_c${c_std}"                                                                              # | || Z=0 | TARGET    ||
             "tests/unit/bedrock/c_chassis_test.c"                                                                     # | || Z=0 | CHS SRC   ||
@@ -342,6 +393,26 @@ if(BUILD_TESTING)                                                               
         )                                                                                                             # | || Z=0 | END CALL  ||
         set_tests_properties("omnicode_chassis_c${c_std}" PROPERTIES                                                  # | || Z=0 | LABELS    ||
             LABELS "verification;chassis;c_abi;c${c_std}"                                                             # | || Z=0 | V-CHASSIS ||
+        )                                                                                                             # | || Z=0 | END PROPS ||
+        math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
+        omnicode_add_track0_probe(                                                                                    # | || Z=0 | SENT C    ||
+            "omnicode_sentinels_c${c_std}"                                                                            # | || Z=0 | TARGET    ||
+            "tests/unit/bedrock/c_sentinels_test.c"                                                                   # | || Z=0 | SNT SRC   ||
+            "C"                                                                                                       # | || Z=0 | LANG      ||
+            "${c_std}"                                                                                                # | || Z=0 | STD       ||
+        )                                                                                                             # | || Z=0 | END CALL  ||
+        set_tests_properties("omnicode_sentinels_c${c_std}" PROPERTIES                                                # | || Z=0 | LABELS    ||
+            LABELS "verification;sentinels;c_abi;c${c_std}"                                                           # | || Z=0 | V-SENT    ||
+        )                                                                                                             # | || Z=0 | END PROPS ||
+        math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
+        omnicode_add_track0_probe(                                                                                    # | || Z=0 | SCAN C    ||
+            "omnicode_scan_c${c_std}"                                                                                 # | || Z=0 | TARGET    ||
+            "tests/unit/bedrock/c_scan_test.c"                                                                        # | || Z=0 | SCN SRC   ||
+            "C"                                                                                                       # | || Z=0 | LANG      ||
+            "${c_std}"                                                                                                # | || Z=0 | STD       ||
+        )                                                                                                             # | || Z=0 | END CALL  ||
+        set_tests_properties("omnicode_scan_c${c_std}" PROPERTIES                                                     # | || Z=0 | LABELS    ||
+            LABELS "verification;scan;c_abi;c${c_std}"                                                                # | || Z=0 | V-SCAN    ||
         )                                                                                                             # | || Z=0 | END PROPS ||
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
     endforeach()                                                                                                      # | || Z=-1 | END C    ||
@@ -357,7 +428,7 @@ if(BUILD_TESTING)                                                               
     math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                                   # | || Z=0 | COUNT+1   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.1]    ||
 # ||                                                                                                                      || [A.2] OPEN      ||
-# || +---[ A.2: LIVE VALIDATION C++-ABI MATRIX (C++20/C++23 Extern "C" Header Linkage = 6 Probes) ] --------------------+ || Z=0 | A.2 VALID ||
+# || +---[ A.2: LIVE VALIDATION C++-ABI MATRIX (C++20/C++23 Extern "C" Header Linkage = 12 Probes) ] -------------------+ || Z=0 | A.2 VALID ||
 # || | Validation suite proves C headers link cleanly under real C++20/23 compilers without warnings.                   | || Z=-1 | Z=-1: V&V||
     foreach(cxx_std IN ITEMS 20 23)                                                                                   # | || Z=+1 | CXX20..23||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | PARITY CXX||
@@ -381,6 +452,16 @@ if(BUILD_TESTING)                                                               
             LABELS "validation;orchestrator;cxx_abi;cxx${cxx_std}"                                                    # | || Z=0 | L-ORCH    ||
         )                                                                                                             # | || Z=0 | END PROPS ||
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
+        omnicode_add_track0_probe(                                                                                    # | || Z=0 | PRE CXX   ||
+            "omnicode_prelude_cxx${cxx_std}"                                                                          # | || Z=0 | TARGET    ||
+            "tests/unit/bedrock/c_prelude_test.c"                                                                     # | || Z=0 | PRE SRC   ||
+            "CXX"                                                                                                     # | || Z=0 | LANG      ||
+            "${cxx_std}"                                                                                              # | || Z=0 | STD       ||
+        )                                                                                                             # | || Z=0 | END CALL  ||
+        set_tests_properties("omnicode_prelude_cxx${cxx_std}" PROPERTIES                                              # | || Z=0 | LABELS    ||
+            LABELS "validation;prelude;cxx_abi;cxx${cxx_std}"                                                         # | || Z=0 | L-PRELUDE ||
+        )                                                                                                             # | || Z=0 | END PROPS ||
+        math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | CHS CXX   ||
             "omnicode_chassis_cxx${cxx_std}"                                                                          # | || Z=0 | TARGET    ||
             "tests/unit/bedrock/c_chassis_test.c"                                                                     # | || Z=0 | CHS SRC   ||
@@ -391,19 +472,39 @@ if(BUILD_TESTING)                                                               
             LABELS "validation;chassis;cxx_abi;cxx${cxx_std}"                                                         # | || Z=0 | L-CHASSIS ||
         )                                                                                                             # | || Z=0 | END PROPS ||
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
+        omnicode_add_track0_probe(                                                                                    # | || Z=0 | SENT CXX  ||
+            "omnicode_sentinels_cxx${cxx_std}"                                                                        # | || Z=0 | TARGET    ||
+            "tests/unit/bedrock/c_sentinels_test.c"                                                                   # | || Z=0 | SNT SRC   ||
+            "CXX"                                                                                                     # | || Z=0 | LANG      ||
+            "${cxx_std}"                                                                                              # | || Z=0 | STD       ||
+        )                                                                                                             # | || Z=0 | END CALL  ||
+        set_tests_properties("omnicode_sentinels_cxx${cxx_std}" PROPERTIES                                            # | || [O] LABELS      ||
+            LABELS "validation;sentinels;cxx_abi;cxx${cxx_std}"                                                       # | || [O] L-SENT      ||
+        )                                                                                                             # | || [O] END PROPS   ||
+        math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || [O] COUNT+1     ||
+        omnicode_add_track0_probe(                                                                                    # | || [O] SCAN CXX    ||
+            "omnicode_scan_cxx${cxx_std}"                                                                             # | || [O] TARGET      ||
+            "tests/unit/bedrock/c_scan_test.c"                                                                        # | || [O] SCN SRC     ||
+            "CXX"                                                                                                     # | || [O] LANG        ||
+            "${cxx_std}"                                                                                              # | || [O] STD         ||
+        )                                                                                                             # | || [O] END CALL    ||
+        set_tests_properties("omnicode_scan_cxx${cxx_std}" PROPERTIES                                                 # | || [O] LABELS      ||
+            LABELS "validation;scan;cxx_abi;cxx${cxx_std}"                                                            # | || [O] L-SCAN      ||
+        )                                                                                                             # | || [O] END PROPS   ||
+        math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || [O] COUNT+1     ||
     endforeach()                                                                                                      # | || Z=-1 | END CXX  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.2]    ||
 # ||                                                                                                                      || [A.3] OPEN      ||
 # || +---[ A.3: T4 PROBE COUNT PARITY INTERLOCK (+1/0/-1/NULL) & AUDIT --> CLOSING GATE ] ------------------------------+ || Z=0 | A.3 T4    ||
 # ||   + - [ T4 QA VERDICT INTERLOCK BEFORE BLOCK 5 OUTPUT HANDOFF | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || Z=-1 | SANCTUARY||
-# ||   : +1 PROCEED  : OMNI_TRACK0_REGISTERED_PROBES == 19 AND ctest 19/19 pass -> Block 5 (`CLOSING`) output.          : || Z=-1 | +1 OK    ||
+# ||   : +1 PROCEED  : OMNI_TRACK0_REGISTERED_PROBES == 37 AND ctest 37/37 pass -> Block 5 (`CLOSING`) output.          : || Z=-1 | +1 OK    ||
 # ||   :  0 AWAIT    : BUILD_TESTING=OFF skips live probe registration cleanly until explicitly re-enabled.             : || Z=-1 |  0 AWAIT ||
-# ||   : -1 ROLLBACK : Any probe count != 19 or compiler/ctest failure triggers configure/test halt.                    : || Z=-1 | -1 HALT  ||
+# ||   : -1 ROLLBACK : Any probe count != 37 or compiler/ctest failure triggers configure/test halt.                    : || Z=-1 | -1 HALT  ||
 # ||   : NULL RESET  : Out-of-source ../target/cmake_track0 keeps source tree untouched (no rm -rf).                    : || Z=-1 | NULL SAFE||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/T4]     ||
-    if(NOT OMNI_TRACK0_REGISTERED_PROBES EQUAL 19)                                                                    # | || Z=+1 | EQUAL 19 ||
+    if(NOT OMNI_TRACK0_REGISTERED_PROBES EQUAL 37)                                                                    # | || Z=+1 | EQUAL 37 ||
         message(FATAL_ERROR                                                                                           # | || Z=-1 | -1: HALT ||
-            "Expected 19 Track 0 probes, got ${OMNI_TRACK0_REGISTERED_PROBES}"                                        # | || Z=-1 | ERROR MSG||
+            "Expected 37 Track 0 probes, got ${OMNI_TRACK0_REGISTERED_PROBES}"                                        # | || Z=-1 | ERROR MSG||
         )                                                                                                             # | || Z=-1 | END MSG  ||
     endif()                                                                                                           # | || Z=0 | END GUARD ||
 endif()                                                                                                               # | || Z=-1 | END CTEST||
@@ -417,9 +518,9 @@ endif()                                                                         
 # || | [C.1] Live Configure Output Port (message STATUS) | [C.2] 4 T4 Switch Position Vars                              | || Z=-1 | MAP      ||
 # || | [C.3] Companion cmake.slate & Out-of-Source Staging | [C.4] WEB Echo (Proverbs 27:17)                            | || Z=-1 | MAP      ||
 # ||   + - [ [C.0] DUAL-AUDIENCE WHY & @closing_contract HANDSHAKE | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || Z=-1 | SANCTUARY||
-# ||   : WHY Everyday: Prints Track 0's live out-of-source status once Block 4 clears all 19 ASM/C/C++ probes           : || Z=-1 | WHY      ||
+# ||   : WHY Everyday: Prints Track 0's live out-of-source status once Block 4 clears all 37 ASM/C/C++ probes           : || [Z:-1] WHY      ||
 # ||   :   without ever deleting source files or scattering artifacts outside ../target/cmake_track0.                   : || Z=-1 | WHY      ||
-# ||   : WHY Systems: Executes configure-time Closing output strictly after Block 4 `EQUAL 19` parity,                  : || Z=-1 | WHY      ||
+# ||   : WHY Systems: Executes configure-time Closing output strictly after Block 4 `EQUAL 37` parity,                  : || Z=-1 | WHY      ||
 # ||   :   publishes 4 T4 position variables, pairs 1:1 with `cmake.slate`, and keeps zero file(REMOVE).                : || Z=-1 | WHY      ||
 # ||   : GATE: AUDIT VERIFIED (+1:PROCEED) --> CLOSING OUTPUT PORT --> Out-of-Source Staging Seal.                      : || Z=-1 | HANDOFF  ||
 # ||   : @closing_contract archetype=cmake_closing | t4_state=0:AWAIT                                                   : || Z=-1 | CONTRACT ||
@@ -427,7 +528,7 @@ endif()                                                                         
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/C.0]    ||
 # ||                                                                                                                      || [C.1] OPEN      ||
-# || +---[ C.1: LIVE CONFIGURE CLOSING OUTPUT PORT (Gated After Block 4 EQUAL 19) ] ------------------------------------+ || Z=0 | C.1 PLAY  ||
+# || +---[ C.1: LIVE CONFIGURE CLOSING OUTPUT PORT (Gated After Block 4 EQUAL 37) ] ------------------------------------+ || Z=0 | C.1 PLAY  ||
 # || | Sets Track 0 Closing coordinates and prints clean configure telemetry to the builder.                            | || Z=-1 | OUTPUT   ||
 set(OMNI_TRACK0_CLOSING_STATE "0:AWAIT")                                                                              # | || Z=0 | STATE     ||
 set(OMNI_TRACK0_STAGING_ROOT "../target/cmake_track0")                                                                # | || Z=0 | STAGING   ||
@@ -441,13 +542,13 @@ message(STATUS                                                                  
 # || +---[ C.2: QUAD-STATE T4 OPERATIONAL SWITCH POSITIONS (OMNI_TRACK0_POS_*) ] ---------------------------------------+ || Z=0 | C.2 T4    ||
 # || | Explicit Proceed (+1), Await (0), pre-HALT Rollback (-1), and locked Halt (NULL) rules.                          | || Z=-1 | SWITCHES ||
 set(OMNI_TRACK0_POS_PROCEED                                                                                           # | || Z=+1 | +1 OK    ||
-    "+1:PROCEED -> 19/19 ASM+C99..C23 & C++20/23 probes green; emit ../target/cmake_track0"                           # | || Z=+1 | +1 RULE  ||
+    "+1:PROCEED -> 37/37 ASM+C99..C23 & C++20/23 probes green; emit ../target/cmake_track0"                           # | || Z=+1 | +1 RULE  ||
 )                                                                                                                     # | || Z=+1 | END +1   ||
 set(OMNI_TRACK0_POS_AWAIT                                                                                             # | || Z=0 |  0 AWAIT  ||
     "0:AWAIT -> BUILD_TESTING=OFF or Pass 1 standby without stale tree mutation"                                      # | || Z=0 |  0 RULE   ||
 )                                                                                                                     # | || Z=0 | END 0     ||
 set(OMNI_TRACK0_POS_ROLLBACK                                                                                          # | || Z=-1 | -1 BRAKE ||
-    "-1:ROLLBACK -> pre/in/post-flight probe count != 19 or -Werror fail brakes pre-HALT"                             # | || Z=-1 | -1 RULE  ||
+    "-1:ROLLBACK -> pre/in/post-flight probe count != 37 or -Werror fail brakes pre-HALT"                             # | || Z=-1 | -1 RULE  ||
 )                                                                                                                     # | || Z=-1 | END -1   ||
 set(OMNI_TRACK0_POS_HALT                                                                                              # | || Z=-1 | NULL HALT||
     "NULL:HALT -> file(REMOVE) attempt or corrupted toolchain locks CMake inspect"                                    # | || Z=-1 | NULL RULE||

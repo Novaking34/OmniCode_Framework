@@ -61,7 +61,13 @@ use omnicode_track0::sentinels::{SENTINEL_COUNT, SentinelTable, sentinels_self_a
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Canonical Sentinels C/C++ Headers & Fixture Path | Z=0 BOUNDS ]----------------------------------------+ || [O.3] Z=0 BOX   ||
-const SYS_SENT_HEADERS: [&str; 2] = ["sentinels/sentinels.h", "sentinels/reader.h"];                                 // | || [O.3] HDR_ARR   ||
+const SYS_SENT_HEADERS: [&str; 5] = [                                                                                // | || [O.3] HDR_ARR   ||
+    "sentinels/codes.h",                                                                                             // | || [O.3] HDR_COD   ||
+    "sentinels/dispatch.h",                                                                                          // | || [O.3] HDR_DSP   ||
+    "sentinels/table.h",                                                                                             // | || [O.3] HDR_TBL   ||
+    "sentinels/sentinels.h",                                                                                         // | || [O.3] HDR_HUB   ||
+    "sentinels/reader.h",                                                                                            // | || [O.3] HDR_RDR   ||
+];                                                                                                                   // | || [O.3] HDR_END   ||
 const SYS_SENT_TAB_REL: &str = "data/abi/sentinels.tablet";                                                          // | || [O.3] TAB_REL   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
@@ -108,7 +114,7 @@ const SYS_SENTINELS_ID: &str = "omnicode.track0.tests.system.sentinels";        
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
 // || | WHY Everyday: Guarantees compiled C99, C23, and C++23 programs print identical sentinel signals & lines as Rust.| || [A.0] HUMAN     ||
-// || | WHY Systems: Verification pins 13 slots & 2 headers; Validation runs polyglot stdout trace & header hygiene.    | || [A.0] ENGINE    ||
+// || | WHY Systems: Verification pins 13 slots & 5 headers; Validation runs polyglot stdout trace & header hygiene.    | || [A.0] ENGINE    ||
 // || | Signal Triad: Catch=stderr trap | Throw=exit!=0/trace miss | Tripwire=header/slot pin (+1/0/-1/NULL T4)         | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
 // || | @audit_contract+ static_asserts=2|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
@@ -117,7 +123,7 @@ const SYS_SENTINELS_ID: &str = "omnicode.track0.tests.system.sentinels";        
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Sentinel Slot & Header Table Pins | Z=0 PINS ]--------------------------------------------+ || [A.1] Z=0 BOX   ||
 const _: () = assert!(SENTINEL_COUNT == 13);                                                                         // | || [A.1] PIN_S13   ||
-const _: () = assert!(SYS_SENT_HEADERS.len() == 2);                                                                  // | || [A.1] PIN_HD2   ||
+const _: () = assert!(SYS_SENT_HEADERS.len() == 5);                                                                  // | || [A.1] PIN_HD5   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: System Sentinels Self-Audit Probe | Z=0 AUDIT ]--------------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -148,6 +154,11 @@ fn test_sys_sentinels_sec1_always_pass_c23_trace_matches_rust_table() {         
             "missing C23 sentinel trace for {sym} at {ltag}"                                                         // | || [A.3] T1_AS3    ||
         );                                                                                                           // | || [A.3] T1_ASE    ||
     }                                                                                                                // | || [A.3] T1_LPE    ||
+    for (cc, std_flag) in SYS_SENT_STDS {                                                                            // | || [A.3] T1_SLP    ||
+        let (sc, sout, serr) = common::compile_and_run_c_sentinels(cc, std_flag);                                    // | || [A.3] T1_SRUN   ||
+        assert_eq!(sc, 0, "{cc} -std={std_flag} c_sentinels failed: {serr}");                                        // | || [A.3] T1_S0     ||
+        assert!(sout.contains("TRACK0_C_SENTINELS_OK rev=5 mask=0x07 count=13 null=0xFF"));                          // | || [A.3] T1_SOUT   ||
+    }                                                                                                                // | || [A.3] T1_SLPE   ||
 }                                                                                                                    // | || [A.3] T1_END    ||
 // Section 2: Never Fail (C99/C23/C++23 Sentinel Count Report & Bad Root Rejection)                                  // | || [A.3] SEC2      ||
 #[test]                                                                                                              // | || [A.3] T2_ATT    ||

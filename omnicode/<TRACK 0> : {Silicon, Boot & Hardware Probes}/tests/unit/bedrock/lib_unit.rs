@@ -174,7 +174,8 @@ fn test_unit_lib_sec1_always_pass_reexports_chassis_and_silicon_cells() {       
     let p = probe_chassis();                                                                                         // | || [A.3] T1_CP     ||
     assert_eq!(p.ptr_bits, usize::BITS as u8);                                                                       // | || [A.3] T1_PTR    ||
     assert_eq!(p.endian_little, u8::from(cfg!(target_endian = "little")));                                           // | || [A.3] T1_END    ||
-    assert_eq!((p.c_std_tier, p.cxx_std_tier, p.hosted_env, p.default_tier), (0, 0, 1, TIER_MIN));                   // | || [A.3] T1_TIERS  ||
+    let h = u8::from(cfg!(feature = "std") && !cfg!(target_os = "uefi"));                                            // | || [A.3] T1_HST    ||
+    assert_eq!((p.c_std_tier, p.cxx_std_tier, p.hosted_env, p.default_tier), (0, 0, h, TIER_MIN));                   // | || [A.3] T1_TIERS  ||
     assert_eq!((p.view_cols_min, p.view_cols_max), (80, 143));                                                       // | || [A.3] T1_VW     ||
     assert!(!arch_name(p.arch_id).is_empty() && !plat_name(p.plat_id).is_empty());                                   // | || [A.3] T1_NM     ||
     assert_eq!(arch_name(ARCH_X86_64), "x86_64");                                                                    // | || [A.3] T1_AX64   ||
