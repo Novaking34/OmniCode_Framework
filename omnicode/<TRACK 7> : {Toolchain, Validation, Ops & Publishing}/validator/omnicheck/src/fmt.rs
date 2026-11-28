@@ -265,6 +265,9 @@ impl TemplateFamily {
         } else if ext.eq_ignore_ascii_case("toml")
             || ext.eq_ignore_ascii_case("slate")
             || ext.eq_ignore_ascii_case("frame")
+            || ext.eq_ignore_ascii_case("tablet")
+            || ext.eq_ignore_ascii_case("omni")
+            || ext.eq_ignore_ascii_case("tape")
         {
             Self::Toml
         } else {
@@ -912,13 +915,21 @@ fn is_clean_option_a_line(line: &str, profile: &FmtTemplateProfile) -> bool {
 }
 
 /// Normalizes outer gutter payload into an exact `width`-byte ` <label> ` slice.
-fn normalize_gutter(raw: &str, width: usize) -> Result<String, &'static str> {
+fn normalize_gutter(raw: &str, width: usize) -> Result<String, String> {
     if raw.len() == width {
         return Ok(raw.to_string());
     }
     let core = raw.trim();
-    if core.len() > width || width < 2 {
-        return Err("outer gutter label exceeds template gutter budget");
+    if width < 2 {
+        return Err("template gutter budget below minimum width".to_string());
+    }
+    if core.len() > width {
+        let over = core.len() - width;
+        return Err(format!(
+            "outer gutter label is {}/{} cols (+{over} over)",
+            core.len(),
+            width
+        ));
     }
     if core.len() == width {
         return Ok(core.to_string());
@@ -931,7 +942,7 @@ fn normalize_gutter(raw: &str, width: usize) -> Result<String, &'static str> {
 fn try_repair_hull_cap(
     line: &str,
     profile: &FmtTemplateProfile,
-) -> Result<Option<String>, (&'static str, FmtTier)> {
+) -> Result<Option<String>, (String, FmtTier)> {
     let (prefix, rest) = split_comment_prefix(line);
     let is_cap = rest.starts_with("+===") || rest.starts_with("+==[");
     if !(is_cap && rest.ends_with('+') && rest.len() >= 26) {
@@ -955,11 +966,11 @@ fn try_repair_hull_cap(
         let pillar_eq_len = profile.pillar_idx - prefix.len() - 1;
         if left_eq.bytes().all(|b| b == b'=')
             && right_eq.bytes().all(|b| b == b'=')
-            && plus_pos.abs_diff(pillar_eq_len) <= MAX_FMT_TOLERANCE
+            && (!right_eq.is_empty() || plus_pos.abs_diff(pillar_eq_len) <= MAX_FMT_TOLERANCE)
         {
             if pillar_eq_len <= label_end {
                 return Err((
-                    "hull cap label collides with gutter pillar",
+                    "hull cap label collides with gutter pillar".to_string(),
                     FmtTier::Tier2ReportOnly,
                 ));
             }
@@ -973,7 +984,7 @@ fn try_repair_hull_cap(
         }
     }
     Err((
-        "unrecognized hull cap structure inside Tier 1",
+        "unrecognized hull cap structure inside Tier 1".to_string(),
         FmtTier::Tier2ReportOnly,
     ))
 }
@@ -988,7 +999,7 @@ fn split_active_code_marker(line: &str) -> Option<(&str, &str, &str)> {
 fn check_or_repair_active_line(
     line: &str,
     profile: &FmtTemplateProfile,
-) -> Result<Option<String>, (&'static str, FmtTier)> {
+) -> Result<Option<String>, (String, FmtTier)> {
     let Some((left, marker, gutter_raw)) = detect_framed_code_rail(line) else {
         return Ok(None);
     };
@@ -996,29 +1007,36 @@ fn check_or_repair_active_line(
     let code_trimmed = left.trim_end();
     if code_trimmed.ends_with('\\') {
         return Err((
-            "C backslash continuation inside framed lane is forbidden",
+            "C backslash continuation inside framed lane is forbidden".to_string(),
             FmtTier::Tier2ReportOnly,
         ));
     }
+    let code_len = code_trimmed.len();
     let max_code = marker.max_code_cols_for_pillar(profile.pillar_idx);
-    if code_trimmed.len() > max_code {
+    if code_len > max_code {
+        let over = code_len - max_code;
         return Err((
-            "Zone4:GutterCut: active code cuts into OmniCode hotlink gutter -- \
-             stop and rethink line structure",
+            format!(
+                "Zone4:GutterCut: active code is {code_len}/{max_code} cols (+{over} over) \
+                 -- cuts into OmniCode hotlink gutter; stop and rethink line structure"
+            ),
             FmtTier::Tier2ReportOnly,
         ));
     }
-    if code_trimmed.len() > MAX_LINE_COLS {
+    if code_len > MAX_LINE_COLS {
+        let over = code_len - MAX_LINE_COLS;
         return Err((
-            "Zone3:Refactor: active code lies in 101..max refactor/optimize zone -- \
-             simplify before auto-format",
+            format!(
+                "Zone3:Refactor: active code is {code_len}/{MAX_LINE_COLS} cols (+{over} over) \
+                 -- lies in 101..max refactor/optimize zone; simplify before auto-format"
+            ),
             FmtTier::Tier2ReportOnly,
         ));
     }
     let target_left_len = profile.pillar_idx + 2 - marker_str.len();
     let gutter = normalize_gutter(gutter_raw, profile.gutter_width)
         .map_err(|e| (e, FmtTier::Tier2ReportOnly))?;
-    let pad = target_left_len - code_trimmed.len();
+    let pad = target_left_len - code_len;
     Ok(Some(format!(
         "{code_trimmed}{}{marker_str}{gutter}||",
         " ".repeat(pad)
@@ -1113,7 +1131,7 @@ fn repair_bordered_content_mid(
     mid: &str,
     border: char,
     target_mid: usize,
-) -> Result<Option<String>, (&'static str, FmtTier)> {
+) -> Result<Option<String>, (String, FmtTier)> {
     let work = mid.strip_suffix(' ').unwrap_or(mid).trim_end();
     let Some(before_border) = work.strip_suffix(border) else {
         return Ok(None);
@@ -1124,8 +1142,13 @@ fn repair_bordered_content_mid(
     }
     let content_budget = target_mid - 2;
     if trimmed_left.len() > content_budget {
+        let over = trimmed_left.len() - content_budget;
         return Err((
-            "inner box content collides with inner right border rail",
+            format!(
+                "inner box content is {}/{content_budget} cols (+{over} over) \
+                 -- collides with inner right border rail",
+                trimmed_left.len()
+            ),
             FmtTier::Tier2ReportOnly,
         ));
     }
@@ -1138,6 +1161,9 @@ fn repair_banner_mid(mid: &str, target_mid: usize) -> Option<String> {
     let is_banner_text = mid.starts_with(" BLOCK ")
         || mid.starts_with(" Level 2 ")
         || mid.starts_with(" Chambers:")
+        || mid.starts_with(" Chambers ")
+        || mid.starts_with(" Cogs:")
+        || mid.starts_with(" Route ")
         || mid.starts_with(" Org Map:")
         || mid.starts_with(" AUDIT -->");
     if !is_banner_text {
@@ -1187,7 +1213,7 @@ fn repair_banner_mid(mid: &str, target_mid: usize) -> Option<String> {
 fn try_repair_hull_interior(
     line: &str,
     profile: &FmtTemplateProfile,
-) -> Result<Option<String>, (&'static str, FmtTier)> {
+) -> Result<Option<String>, (String, FmtTier)> {
     let (prefix, rest) = split_comment_prefix(line);
     let Some(after_left) = rest.strip_prefix("||") else {
         return Ok(None);
@@ -1217,7 +1243,7 @@ fn try_repair_hull_interior(
             Some(s) => s,
             None => {
                 return Err((
-                    "unrecognized sanctuary box line in Tier 1",
+                    "unrecognized sanctuary box line in Tier 1".to_string(),
                     FmtTier::Tier2ReportOnly,
                 ));
             }
@@ -1227,7 +1253,7 @@ fn try_repair_hull_interior(
             Some(s) => s,
             None => {
                 return Err((
-                    "unrecognized inner box content row in Tier 1",
+                    "unrecognized inner box content row in Tier 1".to_string(),
                     FmtTier::Tier2ReportOnly,
                 ));
             }
@@ -1236,7 +1262,7 @@ fn try_repair_hull_interior(
         s
     } else {
         return Err((
-            "unrecognized drifted hull interior row",
+            "unrecognized drifted hull interior row".to_string(),
             FmtTier::Tier2ReportOnly,
         ));
     };
@@ -1555,7 +1581,7 @@ pub fn format_option_a_content_with_profile(
                 res.diagnostics.push(FmtDiagnostic {
                     line: line_no,
                     tier,
-                    message: msg.to_string(),
+                    message: msg,
                 });
             } else if !had_cr {
                 aligned_lines += 1;
@@ -1564,35 +1590,41 @@ pub fn format_option_a_content_with_profile(
             continue;
         }
 
-        if line.len().abs_diff(profile.target_cols) > tolerance {
-            res.diagnostics.push(FmtDiagnostic {
-                line: line_no,
-                tier: FmtTier::Tier2ReportOnly,
-                message: format!(
-                    "line length {} drifts beyond tolerance (+/-{tolerance} around {})",
-                    line.len(),
-                    profile.target_cols
-                ),
-            });
-            out_lines.push(line.to_string());
-            continue;
-        }
-
-        let repaired = match try_repair_hull_cap(line, profile) {
-            Ok(Some(fixed)) => Ok(fixed),
-            Ok(None) => match check_or_repair_active_line(line, profile) {
+        let within_tol = line.len().abs_diff(profile.target_cols) <= tolerance;
+        let repaired = if detect_framed_code_rail(line).is_some() {
+            match check_or_repair_active_line(line, profile) {
                 Ok(Some(fixed)) => Ok(fixed),
-                Ok(None) => match try_repair_hull_interior(line, profile) {
+                Ok(None) => Err((
+                    "unrecognized framed code rail".to_string(),
+                    FmtTier::Tier2ReportOnly,
+                )),
+                Err(e) => Err(e),
+            }
+        } else {
+            match try_repair_hull_cap(line, profile) {
+                Ok(Some(fixed)) => Ok(fixed),
+                Err((msg, tier)) if within_tol || msg.contains("collides") => Err((msg, tier)),
+                Err(_) | Ok(None) => match try_repair_hull_interior(line, profile) {
                     Ok(Some(fixed)) => Ok(fixed),
-                    Ok(None) => Err((
-                        "drifted Option A line does not match safe Tier 1 geometry",
+                    Err((msg, tier))
+                        if within_tol || msg != "unrecognized drifted hull interior row" =>
+                    {
+                        Err((msg, tier))
+                    }
+                    _ if !within_tol => Err((
+                        format!(
+                            "line length {} drifts beyond tolerance (+/-{tolerance} around {})",
+                            line.len(),
+                            profile.target_cols
+                        ),
                         FmtTier::Tier2ReportOnly,
                     )),
-                    Err(e) => Err(e),
+                    Ok(None) | Err(_) => Err((
+                        "drifted Option A line does not match safe Tier 1 geometry".to_string(),
+                        FmtTier::Tier2ReportOnly,
+                    )),
                 },
-                Err(e) => Err(e),
-            },
-            Err(e) => Err(e),
+            }
         };
 
         match repaired {
@@ -1611,7 +1643,7 @@ pub fn format_option_a_content_with_profile(
                 res.diagnostics.push(FmtDiagnostic {
                     line: line_no,
                     tier,
-                    message: msg.to_string(),
+                    message: msg,
                 });
                 out_lines.push(line.to_string());
             }
@@ -2171,18 +2203,50 @@ mod tests {
         assert!(
             res.diagnostics
                 .iter()
-                .any(|d| d.line == 2 && d.message.contains("Zone3:Refactor")),
+                .any(|d| d.line == 2
+                    && d.message.contains("Zone3:Refactor")
+                    && d.message.contains("/100 cols")),
             "diags: {:?}",
             res.diagnostics
         );
         assert!(
             res.diagnostics
                 .iter()
-                .any(|d| d.line == 3 && d.message.contains("Zone4:GutterCut")),
+                .any(|d| d.line == 3
+                    && d.message.contains("Zone4:GutterCut")
+                    && d.message.contains("cols (+")),
             "diags: {:?}",
             res.diagnostics
         );
         assert!(res.alignment.zone_metrics.asymmetric_score_100() < 0);
+    }
+
+    #[test]
+    fn test_fmt_sec2_smart_wide_gap_rail_box_and_tablet_auto_align() {
+        let set = FmtTemplateSet::load_embedded().unwrap();
+        assert_eq!(TemplateFamily::for_path(Path::new("x.tablet")), TemplateFamily::Toml);
+        assert_eq!(TemplateFamily::for_path(Path::new("x.omni")), TemplateFamily::Toml);
+        assert_eq!(TemplateFamily::for_path(Path::new("x.tape")), TemplateFamily::Toml);
+
+        let cap_rs = EMBEDDED_RUST_BLOCKS[0].lines().next().unwrap();
+        let tight_code = "pub const X: u8 = 1; // | || [O.3] WIDE_SNAP ||";
+        let tight_box = "// || | @file  short.rs | || [M.1] FILE ||";
+        let buf = format!("{cap_rs}\n{tight_code}\n{tight_box}\n{cap_rs}\n");
+        let rep = format_option_a_content_with_profile(&buf, DEFAULT_FMT_TOLERANCE, &set.rust);
+        assert!(rep.diagnostics.is_empty(), "diags: {:?}", rep.diagnostics);
+        assert!(rep.changed && rep.lines_fixed == 2);
+        for line in rep.formatted.lines() {
+            assert_eq!(line.len(), SOVEREIGN_VAULT_COLS);
+        }
+
+        let tab_cap = format!("+{}+", "=".repeat(141));
+        let tab_box = "|| | id : short | || [O.1] ID ||";
+        let tab_buf = format!("{tab_cap}\n{tab_box}\n{tab_cap}\n");
+        let tab_rep =
+            format_option_a_content_with_profile(&tab_buf, DEFAULT_FMT_TOLERANCE, &set.toml);
+        assert!(tab_rep.diagnostics.is_empty(), "diags: {:?}", tab_rep.diagnostics);
+        assert_eq!(tab_rep.lines_fixed, 1);
+        assert_eq!(tab_rep.formatted.lines().nth(1).unwrap().len(), SOVEREIGN_VAULT_COLS);
     }
 
     // -------------------------------------------------------------------------
