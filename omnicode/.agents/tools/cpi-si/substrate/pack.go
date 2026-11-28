@@ -508,6 +508,7 @@ func collectBucketSources(prefix, absAgents, absRepo string) []packSourceItem {
 			"language/language_registry.json",
 			"lineage/lineage_quarry_guide.md",
 			"lineage/chronicles/*.md",
+			"lineage/dives/dive_*.md",
 		)
 	case "04_plans_and_offshoots":
 		addGlobs(
