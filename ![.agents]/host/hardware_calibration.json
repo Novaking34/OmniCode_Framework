@@ -253,7 +253,11 @@
             "cloudflared": "2026.9.3",
             "node": "v22.23.3",
             "npm": "12.2.1",
-            "gh": "2.46.0"
+            "gh": "2.46.0",
+            "android_cli": "1.1.16919734 (/home/professorseanex/.local/bin/android)",
+            "android_sdk_path": "/home/professorseanex/Android/Sdk (338M: platform-tools 37.0.3, build-tools 37.0.0, android-37.0)",
+            "adb": "1.0.41 (37.0.3-16887417)",
+            "gcloud": null
           },
           "local_ollama_models": [
             "qwen2.5-coder:0.5b",
@@ -268,8 +272,10 @@
           "ecosystem_plugins": {
             "gemini_api_installed": true,
             "android_cli_plugin_installed": true,
-            "android_cli_binary_on_path": false,
-            "google_workspace_oauth_connected": false
+            "android_cli_binary_on_path": true,
+            "kvm_rw_accessible": true,
+            "google_workspace_oauth_connected": true,
+            "gcloud_installed": false
           }
         },
         "calibrated_tiers": {
