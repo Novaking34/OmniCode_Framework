@@ -264,15 +264,24 @@ fn test_int_auditors_sec2_never_fail_catches_unpaired_omni_and_missing_toml() {
 fn test_int_auditors_sec3_invariants_no_tools_skips_compiler_probes() {
     let g = TempDirGuard::new("mini_track_notools");
     seed_mini_track(&g);
+    g.write("src/trit_stub.rs", b"");
+    g.write("include/trit_stub.h", b"");
     let mut r = CheckReport::default();
     let rules = RuleSet::builtin_rev5();
     audit_track_dir_with_options(g.path(), &rules, false, &mut r);
-    assert_eq!(r.verdict(), T4Verdict::Proceed);
+    assert_eq!(r.verdict(), T4Verdict::Proceed, "{:?}", r.issues);
     assert!(!r.traces.iter().any(|t| t.contains("[c-abi]")));
+    assert!(r.traces.iter().any(|t| t.contains("[track-stub]") && t.contains("trit_stub.rs")));
+    assert!(r.traces.iter().any(|t| t.contains("[track-stub]") && t.contains("trit_stub.h")));
     assert!(r.traces.iter().any(|t| t.contains("[audit-summary]")));
     assert!(r.audit_standard + r.audit_minimal + r.audit_outdated + r.audit_misaligned > 0);
     assert!(r.traces.iter().any(|t| t.contains("[closing-summary]")));
     assert!(r.closing_standard + r.closing_minimal + r.closing_outdated + r.closing_misaligned > 0);
+
+    let mut direct_rs = CheckReport::default();
+    let stub_p = std::path::Path::new("src/trit_stub.rs");
+    omnicheck::auditors::rust_src::audit_rust_content(stub_p, b"", &mut direct_rs);
+    assert_eq!(direct_rs.verdict(), T4Verdict::Rollback);
 }
 
 #[test]

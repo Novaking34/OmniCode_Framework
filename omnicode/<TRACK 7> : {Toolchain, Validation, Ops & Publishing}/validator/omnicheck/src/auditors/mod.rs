@@ -59,6 +59,7 @@ pub mod body;
 pub mod c_src;
 pub mod closing;
 pub mod frame;
+pub mod go_src;
 pub mod metadata;
 pub mod omni_tape;
 pub mod opening;
@@ -78,7 +79,7 @@ pub mod track;
 // -----------------------------------------------------------------------------
 
 /// Ordered list of active format auditor submodule identifiers.
-pub const ACTIVE_AUDITORS: [&str; 14] = [
+pub const ACTIVE_AUDITORS: [&str; 15] = [
     adoc::ADOC_AUDITOR_ID,
     toml::TOML_AUDITOR_ID,
     tablet::TABLET_AUDITOR_ID,
@@ -86,6 +87,7 @@ pub const ACTIVE_AUDITORS: [&str; 14] = [
     slate::SLATE_AUDITOR_ID,
     rust_src::RUST_AUDITOR_ID,
     c_src::C_AUDITOR_ID,
+    go_src::GO_AUDITOR_ID,
     omni_tape::OMNI_TAPE_AUDITOR_ID,
     track::TRACK_AUDITOR_ID,
     metadata::METADATA_AUDITOR_ID,
@@ -111,8 +113,8 @@ pub const ACTIVE_AUDITORS: [&str; 14] = [
 /// Returns the first encountered invariant violation across [`ACTIVE_AUDITORS`]
 /// or any child format auditor's `Sub-Assembly 4.1` probe.
 pub fn auditors_self_audit() -> Result<(), &'static str> {
-    if ACTIVE_AUDITORS.len() != 14 {
-        return Err("auditors suite self-audit failed: expected 14 active auditors");
+    if ACTIVE_AUDITORS.len() != 15 {
+        return Err("auditors suite self-audit failed: expected 15 active auditors");
     }
     for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {
         if id_a.is_empty() {
@@ -132,6 +134,7 @@ pub fn auditors_self_audit() -> Result<(), &'static str> {
     slate::slate_self_audit()?;
     rust_src::rust_self_audit()?;
     c_src::c_src_self_audit()?;
+    go_src::go_self_audit()?;
     omni_tape::omni_tape_self_audit()?;
     track::track_self_audit()?;
     metadata::metadata_self_audit()?;
@@ -163,8 +166,9 @@ mod tests {
         assert_eq!(ACTIVE_AUDITORS[3], frame::FRAME_AUDITOR_ID);
         assert_eq!(ACTIVE_AUDITORS[4], slate::SLATE_AUDITOR_ID);
         assert_eq!(ACTIVE_AUDITORS[6], c_src::C_AUDITOR_ID);
-        assert_eq!(ACTIVE_AUDITORS[7], omni_tape::OMNI_TAPE_AUDITOR_ID);
-        assert_eq!(ACTIVE_AUDITORS[8], track::TRACK_AUDITOR_ID);
+        assert_eq!(ACTIVE_AUDITORS[7], go_src::GO_AUDITOR_ID);
+        assert_eq!(ACTIVE_AUDITORS[8], omni_tape::OMNI_TAPE_AUDITOR_ID);
+        assert_eq!(ACTIVE_AUDITORS[9], track::TRACK_AUDITOR_ID);
     }
 
     // -------------------------------------------------------------------------
@@ -180,6 +184,7 @@ mod tests {
         assert!(slate::is_slate_auditor_ready());
         assert!(rust_src::is_rust_auditor_ready());
         assert!(c_src::is_c_auditor_ready());
+        assert!(go_src::is_go_auditor_ready());
         assert!(omni_tape::is_omni_tape_auditor_ready());
         assert!(track::is_track_auditor_ready());
         assert!(metadata::is_metadata_auditor_ready());
@@ -195,7 +200,7 @@ mod tests {
 
     #[test]
     fn test_auditors_sec3_invariants_unique_ids_and_count() {
-        assert_eq!(ACTIVE_AUDITORS.len(), 14);
+        assert_eq!(ACTIVE_AUDITORS.len(), 15);
         for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {
             assert!(!id_a.is_empty());
             for id_b in ACTIVE_AUDITORS.iter().skip(i + 1) {

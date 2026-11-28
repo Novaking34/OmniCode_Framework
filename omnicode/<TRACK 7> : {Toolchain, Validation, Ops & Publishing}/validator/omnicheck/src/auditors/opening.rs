@@ -134,6 +134,8 @@ pub struct IntakeBehavioralProfile {
     pub observed_rust_repr_c: bool,
     /// True when active Block 2 Rust code contains standalone `unsafe` tokens.
     pub observed_rust_unsafe: bool,
+    /// True when active Block 2 Go code imports `"C"` (CGO).
+    pub observed_go_cgo: bool,
     /// True when `BLOCK 2:` banner exists in the buffer.
     pub has_block2_banner: bool,
     /// True when legacy Rev 5 `Sub-Assembly 2.` section headers appear in Block 2.
@@ -504,6 +506,8 @@ fn scan_block2_chambers_and_wiring(
     let mut combined_range: Option<(usize, usize)> = None;
     let mut in_adoc_fence = false;
     let mut in_c_block_comment = false;
+    let mut in_go_block_comment = false;
+    let mut in_go_import_block = false;
     let mut rust_block_depth = 0usize;
     let mut in_adoc_comment = false;
 
@@ -639,6 +643,11 @@ fn scan_block2_chambers_and_wiring(
         } else if kind == MetadataFileKind::Rust {
             let active_rs = strip_rust_comments_on_line(raw_line, &mut rust_block_depth);
             inspect_rust_wiring_line(&active_rs, prof);
+        } else if kind == MetadataFileKind::Go {
+            let active_go = strip_c_comments_on_line(raw_line, &mut in_go_block_comment);
+            let (saw_cgo, saw_ext) = scan_go_import_line(&active_go, &mut in_go_import_block);
+            prof.observed_go_cgo |= saw_cgo;
+            prof.observed_has_external_deps |= saw_ext;
         } else if matches!(
             kind,
             MetadataFileKind::Toml
@@ -1040,6 +1049,65 @@ fn inspect_rust_wiring_line(active: &str, prof: &mut IntakeBehavioralProfile) {
     }
 }
 
+/// Inspects a comment-stripped Go line for `import` statements, returning
+/// `(saw_cgo, saw_external_module)` without false-positiving on stdlib or
+/// internal workspace package imports.
+pub(crate) fn scan_go_import_line(active: &str, in_import_block: &mut bool) -> (bool, bool) {
+    let trimmed = active.trim();
+    if trimmed.is_empty() {
+        return (false, false);
+    }
+    let starts_import = trimmed == "import"
+        || trimmed.starts_with("import ")
+        || trimmed.starts_with("import(")
+        || trimmed.starts_with("import\t");
+    if starts_import && trimmed.contains('(') && !trimmed.contains(')') {
+        *in_import_block = true;
+    } else if !starts_import && !*in_import_block {
+        return (false, false);
+    }
+
+    let mut saw_cgo = false;
+    let mut saw_ext = false;
+    let bytes = trimmed.as_bytes();
+    let mut i = 0usize;
+    while i < bytes.len() {
+        if bytes[i] == b'"' {
+            i += 1;
+            let start = i;
+            while i < bytes.len() {
+                if bytes[i] == b'"' && bytes[i - 1] != b'\\' {
+                    break;
+                }
+                i += 1;
+            }
+            if i < bytes.len() {
+                let path = &trimmed[start..i];
+                if path == "C" {
+                    saw_cgo = true;
+                } else {
+                    let first_seg = path.split('/').next().unwrap_or("");
+                    if !first_seg.is_empty()
+                        && first_seg != "."
+                        && first_seg != ".."
+                        && first_seg.contains('.')
+                    {
+                        saw_ext = true;
+                    }
+                }
+                i += 1;
+            }
+        } else {
+            i += 1;
+        }
+    }
+
+    if *in_import_block && trimmed.contains(')') {
+        *in_import_block = false;
+    }
+    (saw_cgo, saw_ext)
+}
+
 fn contains_chamber_token(clean: &str, chamber: &str) -> bool {
     let colon = format!("{chamber}:");
     let bracket = format!("[{chamber}]");
@@ -1158,6 +1226,11 @@ fn verify_posture_consistency(prof: &mut IntakeBehavioralProfile) {
     if decl.get("asm_safe").map(String::as_str) == Some("true") && !prof.observed_has_asm_guard {
         prof.contradictions.push(
             "@intake_posture claims asm_safe=true without __ASSEMBLER__ guard".into(),
+        );
+    }
+    if decl.get("cgo").map(String::as_str) == Some("false") && prof.observed_go_cgo {
+        prof.contradictions.push(
+            "@intake_posture claims cgo=false while import \"C\" (CGO) was detected".into(),
         );
     }
     for core in ["O.1", "O.3"] {

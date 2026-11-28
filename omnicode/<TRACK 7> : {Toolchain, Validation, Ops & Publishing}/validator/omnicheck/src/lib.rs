@@ -115,7 +115,7 @@ use crate::rules::{load_ruleset_from_dir, rules_self_audit};
 // -----------------------------------------------------------------------------
 
 /// Exhaustive list of clean-room Rust source and manifest files inside `omnicheck`.
-pub const OMNICHECK_SELF_FILES: [&str; 24] = [
+pub const OMNICHECK_SELF_FILES: [&str; 25] = [
     "Cargo.toml",
     "src/lib.rs",
     "src/main.rs",
@@ -138,6 +138,7 @@ pub const OMNICHECK_SELF_FILES: [&str; 24] = [
     "src/auditors/slate.rs",
     "src/auditors/rust_src.rs",
     "src/auditors/c_src.rs",
+    "src/auditors/go_src.rs",
     "src/auditors/omni_tape.rs",
     "src/auditors/track.rs",
 ];
@@ -318,7 +319,7 @@ mod tests {
         assert!(audit_library_invariants().is_ok());
         assert_eq!(CRATE_VERSION, "0.1.3");
         assert!(CRATE_STANDARD.contains("Rev 5"));
-        assert_eq!(OMNICHECK_SELF_FILES.len(), 24);
+        assert_eq!(OMNICHECK_SELF_FILES.len(), 25);
         assert_eq!(LIB_MODULE_ID, "omnicode.track7.validator.omnicheck.lib");
     }
 

@@ -118,6 +118,15 @@ const EMBEDDED_CMAKE_BLOCKS: [&str; 5] = [
     include_str!("../../templates/cmake/closing_block.cmake"),
 ];
 
+/// Embedded compile-time Go 5-Block Option A templates (offline fallback).
+const EMBEDDED_GO_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/go/metadata_block.go"),
+    include_str!("../../templates/go/opening_block.go"),
+    include_str!("../../templates/go/body_block.go"),
+    include_str!("../../templates/go/audit_block.go"),
+    include_str!("../../templates/go/closing_block.go"),
+];
+
 /// Canonical relative Rust template filenames expected under `validator/templates/`.
 const RUST_TEMPLATE_FILES: [&str; 5] = [
     "rust/metadata_block.rs",
@@ -152,6 +161,15 @@ const CMAKE_TEMPLATE_FILES: [&str; 5] = [
     "cmake/body_block.cmake",
     "cmake/audit_block.cmake",
     "cmake/closing_block.cmake",
+];
+
+/// Canonical relative Go template filenames expected under `validator/templates/`.
+const GO_TEMPLATE_FILES: [&str; 5] = [
+    "go/metadata_block.go",
+    "go/opening_block.go",
+    "go/body_block.go",
+    "go/audit_block.go",
+    "go/closing_block.go",
 ];
 
 // -----------------------------------------------------------------------------
@@ -203,6 +221,8 @@ pub enum TemplateFamily {
     Toml,
     /// CMake Option A (`#` frame, `CTest` parity, `OMNI_TEMPLATE_T4_*` & `C.1`).
     Cmake,
+    /// Go Option A (`//` frame, stdlib-only, zero CGO, `Preflight*` & `C.1 [EXEC]`).
+    Go,
 }
 
 impl TemplateFamily {
@@ -213,6 +233,7 @@ impl TemplateFamily {
             Self::C => "c",
             Self::Toml => "toml",
             Self::Cmake => "cmake",
+            Self::Go => "go",
         }
     }
 
@@ -222,9 +243,14 @@ impl TemplateFamily {
         if name.eq_ignore_ascii_case("CMakeLists.txt") || name.eq_ignore_ascii_case("cmake.slate") {
             return Self::Cmake;
         }
+        if name.eq_ignore_ascii_case("go.mod") {
+            return Self::Go;
+        }
         let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
         if ext.eq_ignore_ascii_case("rs") {
             Self::Rust
+        } else if ext.eq_ignore_ascii_case("go") {
+            Self::Go
         } else if ext.eq_ignore_ascii_case("h")
             || ext.eq_ignore_ascii_case("hpp")
             || ext.eq_ignore_ascii_case("c")
@@ -328,7 +354,7 @@ pub struct FmtTemplateProfile {
     pub expects_exec_port: bool,
 }
 
-/// Complete loaded template suite covering Rust, C/C++, TOML, and CMake.
+/// Complete loaded template suite covering Rust, C/C++, TOML, CMake, and Go.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FmtTemplateSet {
     /// Target profile derived from `templates/rust/{metadata..closing}_block.rs`.
@@ -339,6 +365,8 @@ pub struct FmtTemplateSet {
     pub toml: FmtTemplateProfile,
     /// Target profile derived from `templates/cmake/{metadata..closing}_block.cmake`.
     pub cmake: FmtTemplateProfile,
+    /// Target profile derived from `templates/go/{metadata..closing}_block.go`.
+    pub go: FmtTemplateProfile,
 }
 
 /// Quantitative comparison showing how on- or off-template a scanned file sits.
@@ -471,13 +499,14 @@ pub struct FmtFileResult {
 // Sub-Assembly 3.1: Live Template Discovery, Validation & Target Extraction
 // -----------------------------------------------------------------------------
 
-/// Returns true if all 20 canonical Rust, C, TOML & CMake templates exist under `dir`.
+/// Returns true if all 25 canonical Rust, C, TOML, CMake & Go templates exist under `dir`.
 fn has_all_template_files(dir: &Path) -> bool {
     RUST_TEMPLATE_FILES
         .iter()
         .chain(C_TEMPLATE_FILES.iter())
         .chain(TOML_TEMPLATE_FILES.iter())
         .chain(CMAKE_TEMPLATE_FILES.iter())
+        .chain(GO_TEMPLATE_FILES.iter())
         .all(|rel| dir.join(rel).is_file())
 }
 
@@ -760,10 +789,11 @@ impl FmtTemplateSet {
             c: load(TemplateFamily::C, EMBEDDED_C_BLOCKS)?,
             toml: load(TemplateFamily::Toml, EMBEDDED_TOML_BLOCKS)?,
             cmake: load(TemplateFamily::Cmake, EMBEDDED_CMAKE_BLOCKS)?,
+            go: load(TemplateFamily::Go, EMBEDDED_GO_BLOCKS)?,
         })
     }
 
-    /// Loads live Rust, C, TOML & CMake templates from explicit directory `dir`.
+    /// Loads live Rust, C, TOML, CMake & Go templates from explicit directory `dir`.
     ///
     /// # Errors
     /// Returns a diagnostic if any expected template file is unreadable or malformed.
@@ -773,6 +803,7 @@ impl FmtTemplateSet {
             c: load_disk_profile(dir, TemplateFamily::C, C_TEMPLATE_FILES)?,
             toml: load_disk_profile(dir, TemplateFamily::Toml, TOML_TEMPLATE_FILES)?,
             cmake: load_disk_profile(dir, TemplateFamily::Cmake, CMAKE_TEMPLATE_FILES)?,
+            go: load_disk_profile(dir, TemplateFamily::Go, GO_TEMPLATE_FILES)?,
         })
     }
 
@@ -796,6 +827,7 @@ impl FmtTemplateSet {
             TemplateFamily::C => &self.c,
             TemplateFamily::Toml => &self.toml,
             TemplateFamily::Cmake => &self.cmake,
+            TemplateFamily::Go => &self.go,
         }
     }
 }
@@ -1828,6 +1860,7 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
         (&embedded.c, true),
         (&embedded.toml, false),
         (&embedded.cmake, true),
+        (&embedded.go, true),
     ] {
         if prof.target_cols != SOVEREIGN_VAULT_COLS
             || prof.pillar_idx != 122
@@ -1852,6 +1885,7 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
             || !disk.c.same_target_shape(&embedded.c)
             || !disk.toml.same_target_shape(&embedded.toml)
             || !disk.cmake.same_target_shape(&embedded.cmake)
+            || !disk.go.same_target_shape(&embedded.go)
         {
             return Err("fmt self-audit failed: disk templates diverged from embedded templates");
         }
@@ -1862,6 +1896,7 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
         (&embedded.c, EMBEDDED_C_BLOCKS),
         (&embedded.toml, EMBEDDED_TOML_BLOCKS),
         (&embedded.cmake, EMBEDDED_CMAKE_BLOCKS),
+        (&embedded.go, EMBEDDED_GO_BLOCKS),
     ] {
         let gold = concat_template_blocks(blocks);
         let res = format_option_a_content_with_profile(&gold, DEFAULT_FMT_TOLERANCE, prof);
@@ -2002,6 +2037,7 @@ mod tests {
             (EMBEDDED_C_BLOCKS, &set.c),
             (EMBEDDED_TOML_BLOCKS, &set.toml),
             (EMBEDDED_CMAKE_BLOCKS, &set.cmake),
+            (EMBEDDED_GO_BLOCKS, &set.go),
         ] {
             for block in blocks {
                 let r = format_option_a_content_with_profile(block, DEFAULT_FMT_TOLERANCE, prof);
@@ -2161,8 +2197,11 @@ mod tests {
         assert!(set.c.same_target_shape(&emb.c));
         assert!(set.toml.same_target_shape(&emb.toml));
         assert!(set.cmake.same_target_shape(&emb.cmake));
+        assert!(set.go.same_target_shape(&emb.go));
 
         assert_eq!(TemplateFamily::for_path(Path::new("x.rs")), TemplateFamily::Rust);
+        assert_eq!(TemplateFamily::for_path(Path::new("main.go")), TemplateFamily::Go);
+        assert_eq!(TemplateFamily::for_path(Path::new("go.mod")), TemplateFamily::Go);
         assert_eq!(TemplateFamily::for_path(Path::new("x.h")), TemplateFamily::C);
         assert_eq!(
             TemplateFamily::for_path(Path::new("registry.toml")),

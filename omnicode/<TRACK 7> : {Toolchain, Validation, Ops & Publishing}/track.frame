@@ -14,7 +14,7 @@
 || | @coordinate    := "13% of Cycle 0 toward 1.0.0"                                                                    | || [M.3] COORD     ||
 || | @interface_rev := "Rev 5"                                                                                          | || [M.3] REV5 LOCK ||
 || | @created       := "2026-11-21"                                                                                     | || [M.3] CREATED   ||
-|| | @updated       := "2026-11-24"                                                                                     | || [M.3] UPDATED   ||
+|| | @updated       := "2026-11-27"                                                                                     | || [M.3] UPDATED   ||
 || | @author        := "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren"                                       | || [M.3] AUTHORS   ||
 || | @repository    := "https://github.com/Novaking34/OmniCode_Framework"                                               | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -61,7 +61,7 @@
 |   architecture_doc := "../docs/toolchain/development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc"                     | || [O.1] ARCH_DOC  ||
 |   operator_guide   := "../docs/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc"                                         | || [O.1] OP_GUIDE  ||
 |   cargo_manifest   := "validator/omnicheck/Cargo.toml"                                                                | || [O.1] CARGO     ||
-|   languages        := [ "rust" ]                                                                                      | || [O.1] LANGS     ||
+|   languages        := [ "rust", "go" ]                                                                                | || [O.1] LANGS     ||
 |   python_allowed   := false                   < INVARIANT: zero Python in Track 7 >                                   | || [O.1] NO_PYTHON ||
 +==[ toolchains ]=========================================================================================================+===================+
 |   rust_edition         := "2024"                                                                                      | || [O.1] EDITION   ||
@@ -92,7 +92,7 @@
 |   standalone_validator := "omnicheck"                                                                                 | || [O.4] VALIDATOR ||
 |   unified_chain        := "omnitool"                                                                                  | || [O.4] CHAIN     ||
 |   auditors             => [ "adoc", "toml", "tablet", "frame", "slate",                                               | || [O.4] AUDIT_A   ||
-|                             "rust_src", "c_src", "omni_tape", "track" ]                                               | || [O.4] AUDIT_B   ||
+|                             "rust_src", "c_src", "go_src", "omni_tape", "track" ]                                     | || [O.4] AUDIT_B   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 ||                                                                                                                        || [O.5] OPEN      ||
 ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
@@ -210,7 +210,7 @@
 +==[ closing.handoff ]====================================================================================================+===================+
 |  baton_consumers   => [ "track_0", "track_1", "track_2", "track_3",                                                   | || [C.1] CONS_A    ||
 |                         "track_4", "track_5", "track_6" ]                                                             | || [C.1] CONS_B    ||
-|  binaries          => [ "omnicheck", "omnitool" ]                                                                     | || [C.1] BINARIES  ||
+|  binaries          => [ "omnicheck", "omnitool", "omni" ]                                                             | || [C.1] BINARIES  ||
 |  primary_artifacts => [ "validator/rules/*", "validator/omnicheck", "validator/omnicheck/tests" ]                     | || [C.1] ARTIFACTS ||
 +==[ closing.seal ]=======================================================================================================+===================+
 |  status         := "TRACK_7_CONTRACT_FRAME_SEALED"                                                                    | || [C.1] SEALED    ||

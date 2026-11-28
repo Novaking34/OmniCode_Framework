@@ -63,6 +63,7 @@ use std::process::Command;
 use crate::auditors::adoc::audit_adoc_content_with_rules;
 use crate::auditors::c_src::audit_c_content_with_rules;
 use crate::auditors::frame::audit_frame_with_pair_with_rules;
+use crate::auditors::go_src::{audit_go_content_with_rules, audit_go_mod_content_with_rules};
 use crate::auditors::omni_tape::audit_omni_tape_content_with_rules;
 use crate::auditors::rust_src::audit_rust_content_with_rules;
 use crate::auditors::slate::audit_slate_with_pair_with_rules;
@@ -93,6 +94,14 @@ pub const CXX_POLYGLOT_STDS: [&str; 2] = ["c++20", "c++23"];
 // Sub-Assembly 3.1: Deterministic File Discovery & Data Pairing Set Diff
 // -----------------------------------------------------------------------------
 
+/// Returns `true` when `dir` is a VCS, build-cache, or alias directory skipped during sweeps.
+fn is_skipped_scan_dir(dir: &Path) -> bool {
+    matches!(
+        dir.file_name().and_then(|n| n.to_str()),
+        Some(".git" | "target" | ".aliases")
+    )
+}
+
 /// Recursively collects files ending with `ext` (without leading `.`) sorted lexically.
 ///
 /// Missing or unreadable directories return cleanly without panicking so optional
@@ -105,8 +114,28 @@ pub fn collect_files_by_ext(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) {
     paths.sort();
     for p in paths {
         if p.is_dir() {
-            collect_files_by_ext(&p, ext, out);
+            if !is_skipped_scan_dir(&p) {
+                collect_files_by_ext(&p, ext, out);
+            }
         } else if p.extension().and_then(|e| e.to_str()) == Some(ext) {
+            out.push(p);
+        }
+    }
+}
+
+/// Recursively collects files whose exact basename matches `target_name`.
+pub fn collect_files_by_name(dir: &Path, target_name: &str, out: &mut Vec<PathBuf>) {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
+    paths.sort();
+    for p in paths {
+        if p.is_dir() {
+            if !is_skipped_scan_dir(&p) {
+                collect_files_by_name(&p, target_name, out);
+            }
+        } else if p.file_name().and_then(|n| n.to_str()) == Some(target_name) {
             out.push(p);
         }
     }
@@ -313,21 +342,39 @@ fn sweep_track_layers_with(
 
     let mut rs_files = Vec::new();
     let mut c_files = Vec::new();
+    let mut go_files = Vec::new();
+    let mut go_mod_files = Vec::new();
     let mut omni_files = Vec::new();
     let mut tape_files = Vec::new();
 
     for dir in &scan_roots {
         collect_files_by_ext(dir, "rs", &mut rs_files);
         collect_files_by_ext(dir, "c", &mut c_files);
+        collect_files_by_ext(dir, "go", &mut go_files);
+        collect_files_by_name(dir, "go.mod", &mut go_mod_files);
         collect_files_by_ext(dir, "omni", &mut omni_files);
         collect_files_by_ext(dir, "tape", &mut tape_files);
     }
+    let root_gomod = track_dir.join("go.mod");
+    if root_gomod.is_file() {
+        go_mod_files.push(root_gomod);
+    }
     dedup_sorted(&mut rs_files);
     dedup_sorted(&mut c_files);
+    dedup_sorted(&mut go_files);
+    dedup_sorted(&mut go_mod_files);
     dedup_sorted(&mut omni_files);
     dedup_sorted(&mut tape_files);
 
     for p in rs_files {
+        if fs::metadata(&p).is_ok_and(|m| m.len() == 0) {
+            report.push_trace(
+                "track-stub",
+                &p,
+                "0:AWAIT staged 0-byte placeholder source skipped",
+            );
+            continue;
+        }
         read_track_item_with_rules(
             &p,
             rules,
@@ -343,6 +390,24 @@ fn sweep_track_layers_with(
             collected_docs,
             report,
             audit_c_content_with_rules,
+        );
+    }
+    for p in go_files {
+        read_track_item_with_rules(
+            &p,
+            rules,
+            collected_docs,
+            report,
+            audit_go_content_with_rules,
+        );
+    }
+    for p in go_mod_files {
+        read_track_item_with_rules(
+            &p,
+            rules,
+            collected_docs,
+            report,
+            audit_go_mod_content_with_rules,
         );
     }
 
@@ -424,6 +489,14 @@ fn sweep_track_layers_with(
         );
     } else {
         for h in headers {
+            if fs::metadata(&h).is_ok_and(|m| m.len() == 0) {
+                report.push_trace(
+                    "track-stub",
+                    &h,
+                    "0:AWAIT staged 0-byte placeholder header skipped",
+                );
+                continue;
+            }
             read_track_item_with_rules(
                 &h,
                 rules,

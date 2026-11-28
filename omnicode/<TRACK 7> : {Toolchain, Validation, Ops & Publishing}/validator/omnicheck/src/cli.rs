@@ -62,6 +62,7 @@ use std::process::ExitCode;
 use crate::auditors::adoc::audit_adoc_content_with_rules;
 use crate::auditors::c_src::audit_c_content_with_rules;
 use crate::auditors::frame::audit_frame_with_pair_with_rules;
+use crate::auditors::go_src::audit_go_content_with_rules;
 use crate::auditors::omni_tape::audit_omni_tape_content_with_rules;
 use crate::auditors::rust_src::audit_rust_content_with_rules;
 use crate::auditors::slate::audit_slate_with_pair_with_rules;
@@ -219,6 +220,11 @@ pub enum CheckCmd {
     },
     /// Audit one or more C/C++ header or source files.
     C {
+        /// File paths to audit.
+        paths: Vec<PathBuf>,
+    },
+    /// Audit one or more Go source files or `go.mod` manifests.
+    Go {
         /// File paths to audit.
         paths: Vec<PathBuf>,
     },
@@ -664,6 +670,9 @@ pub fn parse_check_args(args: &[String]) -> Result<CheckInvocation, CliError> {
         },
         "c" => CheckCmd::C {
             paths: require_paths("c", rest)?,
+        },
+        "go" => CheckCmd::Go {
+            paths: require_paths("go", rest)?,
         },
         "omni" => CheckCmd::Omni {
             paths: require_paths("omni", rest)?,
@@ -1269,6 +1278,7 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
             "slate" => "omnicheck slate <file.slate...>: Audit .slate roster & zero-deps",
             "rust" => "omnicheck rust <file.rs...>: Audit Rust 5-Block, [80, 100] & docstrings",
             "c" => "omnicheck c <file.h|c...>: Audit C/C++ 5-Block, guards & bedrock rules",
+            "go" => "omnicheck go <file.go|go.mod...>: Audit Go 5-Block, 0-dep & pure-Go",
             "omni" => "omnicheck omni <file.omni|tape...>: Audit .omni/.tape W^X & 5-Block spine",
             "fmt" => concat!(
                 "omnicheck fmt [--check|--diff|--write] [--tolerance N] ",
@@ -1329,6 +1339,7 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
     let _ = writeln!(out, "  slate <file.slate...> Audit .slate rosters & zero-deps");
     let _ = writeln!(out, "  rust <file.rs...>     Audit Rust 5-Block & docstrings");
     let _ = writeln!(out, "  c <file.h|c...>       Audit C/C++ headers, sources & bedrock");
+    let _ = writeln!(out, "  go <file.go|go.mod>   Audit Go 5-Block, zero-deps & pure Go");
     let _ = writeln!(out, "  omni <file.omni|tape> Audit .omni/.tape W^X & 5-Block spine");
     let _ = writeln!(out, "  fmt [mode] <paths...> Safely format/check 143-col Option A");
     let _ = writeln!(out, "  track <track_dir>     Audit Track via track.toml policy");
@@ -1742,6 +1753,11 @@ pub fn run_check_invocation(
             audit_file_list(paths, &rules, &mut report, audit_c_content_with_rules);
             label = "c";
         }
+        CheckCmd::Go { paths } => {
+            let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
+            audit_file_list(paths, &rules, &mut report, audit_go_content_with_rules);
+            label = "go";
+        }
         CheckCmd::Omni { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
             audit_file_list(
@@ -1768,9 +1784,10 @@ pub fn run_check_invocation(
                         "fmt-templates",
                         Path::new("templates"),
                         format!(
-                            "rust={} c={} toml={} cmake={} target={} cols pillar={}",
+                            "rust={} c={} go={} toml={} cmake={} target={} cols pillar={}",
                             templates.rust.source.describe(),
                             templates.c.source.describe(),
+                            templates.go.source.describe(),
                             templates.toml.source.describe(),
                             templates.cmake.source.describe(),
                             templates.rust.target_cols,
@@ -2019,6 +2036,7 @@ fn evaluate_file_before_mint(
     match kind {
         MetadataFileKind::Rust
         | MetadataFileKind::C
+        | MetadataFileKind::Go
         | MetadataFileKind::Toml
         | MetadataFileKind::Cmake
         | MetadataFileKind::Slate

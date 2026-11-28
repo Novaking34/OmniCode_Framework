@@ -12,7 +12,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-24                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-11-27                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -61,7 +61,7 @@ tablet_pair = "language_policies.tablet"                                        
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: Cross-Language Coverage Scope | Z=0 SCOPE ]-------------------------------------------------------------+ || [O.3] SCOPE     ||
 [scope]                                                                                                               # | || [O.3] SCOPE_TB  ||
-targets = ["c", "cpp", "rust", "omni", "tape", "frame", "slate", "adoc"]                                              # | || [O.3] TARGETS   ||
+targets = ["c", "cpp", "rust", "go", "omni", "tape", "frame", "slate", "adoc"]                                        # | || [O.3] TARGETS   ||
 keep_tier1_unfrozen = true                                                                                            # | || [O.3] TIER1_UNF ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Twin Rule Pair Target | Z=0 PAIRING ]-------------------------------------------------------------------+ || [O.4] PAIRING   ||
@@ -78,7 +78,7 @@ keep_tier1_unfrozen = true                                                      
 # +=======================================================================================================================+===================+
 # +===========================================================================================================================================+
 # || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Per-Language Validator Policies                | [Z:+1] BODY || [Z:+1] BODY     ||
-# || Level 2 Cogs: [B.0] Org | [B.1] C | [B.2] Omni | [B.3] Rust | [B.4] Cfg | [B.5] Data | [B.6] Adoc | [B.7] WHY        || [Z:0] BLUEPRINT ||
+# || Level 2 Cogs: [B.0] Org | [B.1] C | [B.2] Omni | [B.3] Rust | [B.4] Cfg | [B.5] Data | [B.6] Adoc | [B.7] Go | [B.8] || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Org Chart & Policy Cogs | Z=0 NAVIGATION MAP ]-------------------------------------------------+ || [B.0] ORG_CHART ||
 # || | - [B.1] [Square]   C/C++ (`[c_policy]`): ISO C99..C23 / C++20..23 polyglot & freestanding ALLOC_ZERO_HEAP.       | || [B.0] COG_1     ||
@@ -87,7 +87,8 @@ keep_tier1_unfrozen = true                                                      
 # || | - [B.4] {Circle}   Config (`[config_policy]`): `.frame` / `.slate` passive alignment & binding operators.        | || [B.0] COG_4     ||
 # || | - [B.5] {Circle}   Data Contracts (`[data_contract_policy]`): Rank 0 schema keys, Block 4/5 & ROOM B.N parity.   | || [B.0] COG_5     ||
 # || | - [B.6] <Triangle> AsciiDoc (`[adoc_policy]`): Open-border beams, no side walls & 1024-col doc ceiling.          | || [B.0] COG_6     ||
-# || | - [B.7] Z=-1 WHY & @body_contract: Cross-language policy purity with zero leakage.                               | || [B.0] COG_7     ||
+# || | - [B.7] <Triangle> Go (`[go_policy]`): Go >=1.26 min version, GoDoc prefixes, 0 external deps & CGO forbidden.   | || [B.0] COG_7     ||
+# || | - [B.8] Z=-1 WHY & @body_contract: Cross-language policy purity with zero leakage.                               | || [B.0] COG_8     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: C / C++ Freestanding & Polyglot Matrix Policy | Z=0 COGS ]----------------------------------------------+ || [B.1] C_POLICY  ||
 [c_policy]                                                                                                            # | || [B.1] C_TB      ||
@@ -130,11 +131,18 @@ adoc_border_style = "open"                                                      
 adoc_ceiling_cols = 143                                                                                               # | || [B.6] CEIL_143  ||
 adoc_allow_closed_legacy = true                                                                                       # | || [B.6] LEG_CLSD  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.6] END       ||
-# ||   + - [ B.7: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [B.7] WHY       ||
-# ||   : For Everyday Builders: Keeps each language checked by clear plain rules without mixing concerns across tracks. : || [B.7] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Pins exact freestanding C/C++, Rust, .tape, .adoc & data gates cleanly.  : || [B.7] ENGINE    ||
-# ||   : @body_contract archetype=data_contract | no_leak=true                                                          : || [B.7] CONTRACT  ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.7] FLOOR     ||
+# || +---[ B.7: Go 1.26 Zero-Dep & Zero-CGO Toolchain Policy | Z=0 COGS ]-----------------------------------------------+ || [B.7] GO_POL    ||
+[go_policy]                                                                                                           # | || [B.7] GO_TB     ||
+go_min_version = "1.26"                                                                                               # | || [B.7] GO_MIN    ||
+go_doc_prefixes = ["//"]                                                                                              # | || [B.7] GO_DOC    ||
+go_max_external_deps = 0                                                                                              # | || [B.7] GO_DEPS   ||
+go_forbid_cgo = true                                                                                                  # | || [B.7] GO_NOCGO  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.7] END       ||
+# ||   + - [ B.8: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [B.8] WHY       ||
+# ||   : For Everyday Builders: Keeps each language checked by clear plain rules without mixing concerns across tracks. : || [B.8] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Pins exact freestanding C/C++, Rust, Go, .tape, .adoc & data gates.      : || [B.8] ENGINE    ||
+# ||   : @body_contract archetype=data_contract | no_leak=true                                                          : || [B.8] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.8] FLOOR     ||
 # +=======================================================================================================================+===================+
 # +===========================================================================================================================================+
 # || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Policy Parity & Tripwires  | [Z:+1] AUDIT || [Z:+1] AUDIT    ||

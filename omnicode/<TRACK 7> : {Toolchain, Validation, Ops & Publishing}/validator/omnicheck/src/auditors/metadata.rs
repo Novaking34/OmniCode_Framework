@@ -90,6 +90,8 @@ pub enum MetadataFileKind {
     Cmake,
     /// Rust source or test module (`.rs`).
     Rust,
+    /// Go source or test module (`.go`).
+    Go,
     /// C or C++ header or source (`.c`, `.h`, `.cpp`, `.hpp`).
     C,
     /// Native OmniCode object or ribbon source (`.omni`, `.tape`).
@@ -103,6 +105,9 @@ impl MetadataFileKind {
         if name == "CMakeLists.txt" || name.ends_with(".cmake") {
             return Self::Cmake;
         }
+        if name == "go.mod" {
+            return Self::Go;
+        }
         match path.extension().and_then(|s| s.to_str()).unwrap_or("") {
             "adoc" => Self::Adoc,
             "toml" => Self::Toml,
@@ -110,6 +115,7 @@ impl MetadataFileKind {
             "frame" => Self::Frame,
             "slate" => Self::Slate,
             "rs" => Self::Rust,
+            "go" => Self::Go,
             "c" | "h" | "cpp" | "hpp" => Self::C,
             "omni" | "tape" => Self::OmniTape,
             _ => Self::Toml,
@@ -132,6 +138,7 @@ impl MetadataFileKind {
             Self::Slate => "slate",
             Self::Cmake => "cmake",
             Self::Rust => "rust",
+            Self::Go => "go",
             Self::C => "c",
             Self::OmniTape => "omnitape",
         }

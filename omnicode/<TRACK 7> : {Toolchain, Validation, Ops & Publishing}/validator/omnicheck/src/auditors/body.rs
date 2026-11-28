@@ -64,7 +64,8 @@ use crate::auditors::metadata::{
 };
 use crate::auditors::opening::{
     has_c_call_token, has_rust_heap_alloc, has_rust_std_import, has_standalone_c_ident,
-    has_standalone_rust_ident, strip_c_comments_on_line, strip_rust_comments_on_line,
+    has_standalone_rust_ident, scan_go_import_line, strip_c_comments_on_line,
+    strip_rust_comments_on_line,
 };
 use crate::core::{
     BodyTier, CheckReport, find_body_frame_span, find_open_border_adoc_span, is_block_banner_line,
@@ -148,6 +149,10 @@ pub struct BodyContractProfile {
     pub observed_rust_std_import: bool,
     /// True when active Block 3 Rust code uses standalone `unsafe`.
     pub observed_rust_unsafe: bool,
+    /// True when active Block 3 Go code imports `"C"` (CGO).
+    pub observed_go_cgo: bool,
+    /// True when active Block 3 Go code imports an external dotted module path.
+    pub observed_go_external_import: bool,
     /// Jurisdiction leakage findings (Block 2/4/5 sections placed inside Block 3).
     pub leakage_violations: Vec<(usize, String)>,
     /// Hard geometry or monotonic ordering errors on a declared `140`-col Body Image.
@@ -353,6 +358,8 @@ struct BodyScanState {
     in_c_block_comment: bool,
     in_c_macro_def: bool,
     rust_block_depth: usize,
+    in_go_block_comment: bool,
+    in_go_import_block: bool,
 }
 
 impl BodyScanState {
@@ -644,6 +651,10 @@ fn inspect_block3_active_line(
         inspect_rust_block3_line(raw_line, line_no, st, prof);
         return;
     }
+    if kind == MetadataFileKind::Go {
+        inspect_go_block3_line(raw_line, line_no, st, prof);
+        return;
+    }
 
     let raw_trim = raw_line.trim();
     if kind == MetadataFileKind::Rust && raw_trim == "#[cfg(test)]" {
@@ -870,6 +881,51 @@ fn inspect_rust_block3_line(
         || active.contains(" pub const fn ")
     {
         prof.observed_rust_pub_fns += 1;
+    }
+}
+
+fn inspect_go_block3_line(
+    raw_line: &str,
+    line_no: usize,
+    st: &mut BodyScanState,
+    prof: &mut BodyContractProfile,
+) {
+    let trimmed_raw = raw_line.trim_start();
+    let in_comment = trimmed_raw.starts_with("//")
+        || trimmed_raw.starts_with("/*")
+        || st.in_go_block_comment;
+    if in_comment && raw_line.contains("@scripture_web_echo") {
+        prof.leakage_violations.push((
+            line_no,
+            "Block 3 contains Block 5 `@scripture_web_echo` marker".into(),
+        ));
+    } else if in_comment && raw_line.contains("@scripture_third_key") {
+        prof.leakage_violations.push((
+            line_no,
+            "Block 3 contains Block 5 `@scripture_third_key` marker".into(),
+        ));
+    }
+    let code = strip_c_comments_on_line(raw_line, &mut st.in_go_block_comment);
+    let active = code.trim();
+    if active.is_empty() {
+        return;
+    }
+    prof.has_legacy_active_code = true;
+    let (saw_cgo, saw_ext) = scan_go_import_line(active, &mut st.in_go_import_block);
+    prof.observed_go_cgo |= saw_cgo;
+    prof.observed_go_external_import |= saw_ext;
+    if active.starts_with("func Test") || active.contains(" func Test") {
+        prof.leakage_violations.push((
+            line_no,
+            "Block 3 contains Go `Test*` unit test leaked from Block 4 or tests/".into(),
+        ));
+    }
+    if active.starts_with("func main(") || active.contains(" func main(") {
+        prof.leakage_violations.push((
+            line_no,
+            "Execution entrypoint `func main` belongs in Block 5 (CLOSING), not Block 3 (BODY)"
+                .into(),
+        ));
     }
 }
 
@@ -1310,6 +1366,21 @@ fn verify_body_contract_consistency(
             prof.contradictions.push(format!(
                 "@body_contract declares {tag} while Block 3 defines pub fns"
             ));
+        }
+    }
+
+    if kind == MetadataFileKind::Go {
+        if decl.get("cgo").map(String::as_str) == Some("false") && prof.observed_go_cgo {
+            prof.contradictions.push(
+                "@body_contract claims cgo=false while Block 3 imports CGO \"C\"".into(),
+            );
+        }
+        if decl.get("zero_deps").map(String::as_str) == Some("true")
+            && prof.observed_go_external_import
+        {
+            prof.contradictions.push(
+                "@body_contract claims zero_deps=true while external Go import appeared".into(),
+            );
         }
     }
 }

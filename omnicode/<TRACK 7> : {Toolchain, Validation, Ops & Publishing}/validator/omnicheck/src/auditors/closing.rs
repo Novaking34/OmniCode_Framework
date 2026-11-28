@@ -141,6 +141,10 @@ pub struct ClosingContractProfile {
     pub observed_rust_readiness_probe: bool,
     /// True when active Rust Block 5 declares a `pub const *_MODULE_ID` / `*_ID`.
     pub observed_rust_module_id: bool,
+    /// True when active Go Block 5 exposes `Is*Ready()` and `*Status*()`.
+    pub observed_go_readiness_probe: bool,
+    /// True when active Go Block 5 declares a `const *ModuleID` / `*_ID`.
+    pub observed_go_module_id: bool,
     /// Hard geometry faults observed inside a declared Closing Frame.
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between `@closing_contract` and live Block 5 code.
@@ -273,6 +277,14 @@ struct RustBlock5State {
     saw_rust_leak: bool,
 }
 
+#[derive(Default)]
+struct GoBlock5State {
+    in_block_comment: bool,
+    saw_ready_fn: bool,
+    saw_status_fn: bool,
+    saw_go_leak: bool,
+}
+
 /// Scans Block 5 lines for countable `C.0 -> C.1..C.N` rooms, `Z`-markers,
 /// flow/audience cues, all 4 `T4` switch positions, profiles, `baton_consumers`,
 /// logical EOF guard closure, and Block 1..4 leak guards.
@@ -292,6 +304,7 @@ fn scan_block5_slice(
     let mut in_c0_box = false;
     let mut c_state = CBlock5State::default();
     let mut rust_state = RustBlock5State::default();
+    let mut go_state = GoBlock5State::default();
 
     let mut in_baton_array = false;
     let mut baton_buf = String::new();
@@ -362,6 +375,8 @@ fn scan_block5_slice(
             inspect_c_block5_line(raw_line, rules, &mut c_state, prof);
         } else if kind == MetadataFileKind::Rust {
             inspect_rust_block5_line(raw_line, &mut rust_state, prof);
+        } else if kind == MetadataFileKind::Go {
+            inspect_go_block5_line(raw_line, &mut go_state, prof);
         }
 
         let Some(active) = extract_active_closing_line(raw_line, kind) else {
@@ -396,8 +411,16 @@ fn scan_block5_slice(
             .all(|m| flow_seen.contains(m));
     prof.observed_c_extern_c_close = c_state.saw_cpp_guard && c_state.saw_close_brace;
     prof.observed_rust_readiness_probe = rust_state.saw_ready_fn && rust_state.saw_status_fn;
+    prof.observed_go_readiness_probe = go_state.saw_ready_fn && go_state.saw_status_fn;
     if kind == MetadataFileKind::Rust
         && rust_state.saw_rust_leak
+        && (prof.has_140_frame
+            || prof.declared_contract.get("no_leak").map(String::as_str) == Some("true"))
+    {
+        prof.has_block_leakage = true;
+    }
+    if kind == MetadataFileKind::Go
+        && go_state.saw_go_leak
         && (prof.has_140_frame
             || prof.declared_contract.get("no_leak").map(String::as_str) == Some("true"))
     {
@@ -493,6 +516,37 @@ fn inspect_rust_block5_line(
     if active.contains("pub const ") && (active.contains("_MODULE_ID:") || active.contains("_ID:"))
     {
         prof.observed_rust_module_id = true;
+    }
+}
+
+/// Inspects a Go Block 5 line for leaked test functions and captures readiness probes
+/// (`Is*Ready`, `*Status*`) and `const *ModuleID` declarations.
+fn inspect_go_block5_line(
+    raw_line: &str,
+    st: &mut GoBlock5State,
+    prof: &mut ClosingContractProfile,
+) {
+    let code = strip_c_comments_on_line(raw_line, &mut st.in_block_comment);
+    let active = code.trim();
+    if active.is_empty() {
+        return;
+    }
+    prof.has_content = true;
+    if active.starts_with("func Test") || active.starts_with("func Benchmark") {
+        st.saw_go_leak = true;
+    }
+    if (active.starts_with("func Is") || active.starts_with("func is"))
+        && active.contains("Ready(")
+    {
+        st.saw_ready_fn = true;
+    }
+    if active.starts_with("func ") && active.contains("Status") && active.contains('(') {
+        st.saw_status_fn = true;
+    }
+    if active.starts_with("const ")
+        && (active.contains("ModuleID") || active.contains("_ID"))
+    {
+        prof.observed_go_module_id = true;
     }
 }
 
@@ -694,7 +748,10 @@ fn extract_active_closing_line(raw_line: &str, kind: MetadataFileKind) -> Option
         }
         return None;
     }
-    if matches!(kind, MetadataFileKind::Rust | MetadataFileKind::C) {
+    if matches!(
+        kind,
+        MetadataFileKind::Rust | MetadataFileKind::C | MetadataFileKind::Go
+    ) {
         let code = raw_line
             .split_once("// | ||")
             .map_or(raw_line, |(left, _)| left)
@@ -989,21 +1046,22 @@ fn verify_closing_contract_consistency(kind: MetadataFileKind, prof: &mut Closin
             }
             "readiness_probe"
                 if v == "true"
-                    && kind == MetadataFileKind::Rust
-                    && !prof.observed_rust_readiness_probe =>
+                    && ((kind == MetadataFileKind::Rust && !prof.observed_rust_readiness_probe)
+                        || (kind == MetadataFileKind::Go && !prof.observed_go_readiness_probe)) =>
             {
                 prof.contradictions.push(
-                    "@closing_contract claims readiness_probe=true without is_*_ready/*_status"
+                    "@closing_contract claims readiness_probe=true without Ready/Status probes"
                         .to_string(),
                 );
             }
             "module_id"
                 if v == "true"
-                    && kind == MetadataFileKind::Rust
-                    && !prof.observed_rust_module_id =>
+                    && ((kind == MetadataFileKind::Rust && !prof.observed_rust_module_id)
+                        || (kind == MetadataFileKind::Go && !prof.observed_go_module_id)) =>
             {
                 prof.contradictions.push(
-                    "@closing_contract claims module_id=true without pub const *_ID".to_string(),
+                    "@closing_contract claims module_id=true without ModuleID / *_ID const"
+                        .to_string(),
                 );
             }
             _ => {}

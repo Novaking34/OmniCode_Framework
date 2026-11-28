@@ -155,6 +155,10 @@ pub struct AuditContractProfile {
     pub observed_rust_unit_tests: usize,
     /// True when Block 4 declares Sections 1..4 (Always Pass..Emergence).
     pub observed_rust_four_sections: bool,
+    /// True when active Go Block 4 defines a `Preflight*` or `*SelfAudit(` probe.
+    pub observed_go_self_audit: bool,
+    /// Count of `func Test*` / `func Benchmark*` items inside Go Block 4.
+    pub observed_go_unit_tests: usize,
     /// Hard geometry or monotonic/class errors observed inside Block 4.
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between declared `@audit_contract` and live Block 4 QA.
@@ -305,6 +309,7 @@ fn scan_block4_slice(
     let mut in_c_block_comment = false;
     let mut c_triad = CTriadFlags::default();
     let mut rust_st = RustBlock4State::default();
+    let mut in_go_block_comment = false;
     let mut sec1_always_pass = false;
     let mut sec2_never_fail = false;
     let mut sec3_invariants = false;
@@ -417,6 +422,13 @@ fn scan_block4_slice(
             );
         } else if kind == MetadataFileKind::Rust {
             inspect_rust_block4_line(raw_line, &mut rust_st, &mut has_bounds_line, prof);
+        } else if kind == MetadataFileKind::Go {
+            inspect_go_block4_line(
+                raw_line,
+                &mut in_go_block_comment,
+                &mut has_bounds_line,
+                prof,
+            );
         }
 
         let Some(active) = extract_active_code_line(raw_line, kind) else {
@@ -426,7 +438,11 @@ fn scan_block4_slice(
             continue;
         }
         prof.has_content = true;
-        if !prof.has_140_frame && !active.starts_with("assert") && !active.starts_with("fn ") {
+        if !prof.has_140_frame
+            && !active.starts_with("assert")
+            && !active.starts_with("fn ")
+            && !active.starts_with("func ")
+        {
             prof.has_legacy_active_code = true;
         }
 
@@ -434,11 +450,17 @@ fn scan_block4_slice(
         if line_has_bounds_signal(&active_low) {
             has_bounds_line = true;
         }
-        let is_destructive = if matches!(kind, MetadataFileKind::Rust | MetadataFileKind::C) {
+        let is_destructive = if matches!(
+            kind,
+            MetadataFileKind::Rust | MetadataFileKind::C | MetadataFileKind::Go
+        ) {
             let scoped_tmp = active_low.contains("&tmp")
                 || active_low.contains("&dir")
-                || active_low.contains("self.path");
+                || active_low.contains("self.path")
+                || active_low.contains("alias")
+                || active_low.contains("temp");
             (active_low.contains("remove_dir_all(") && !scoped_tmp)
+                || (active_low.contains("os.removeall(") && !scoped_tmp)
                 || active_low.contains("system(")
         } else {
             active_low.contains("rm -rf") || active_low.contains("file(remove")
@@ -659,6 +681,45 @@ fn inspect_rust_block4_line(
     }
     if active.contains("#[test]") {
         prof.observed_rust_unit_tests += 1;
+    }
+}
+
+/// Inspects a Go Block 4 line for Block 5 leakage (`func main`, echo), bounds checks,
+/// `Preflight*`/`SelfAudit(` probes, and `func Test*` functions.
+fn inspect_go_block4_line(
+    raw_line: &str,
+    in_go_block_comment: &mut bool,
+    has_bounds_line: &mut bool,
+    prof: &mut AuditContractProfile,
+) {
+    let trimmed_raw = raw_line.trim_start();
+    let is_comment = trimmed_raw.starts_with("//")
+        || trimmed_raw.starts_with("/*")
+        || *in_go_block_comment;
+    if is_comment
+        && (raw_line.contains("@scripture_web_echo") || raw_line.contains("@scripture_third_key"))
+    {
+        prof.has_block_leakage = true;
+    }
+    let code = strip_c_comments_on_line(raw_line, in_go_block_comment);
+    let active = code.trim();
+    if active.is_empty() {
+        return;
+    }
+    prof.has_content = true;
+    if line_has_bounds_signal(&active.to_ascii_lowercase()) {
+        *has_bounds_line = true;
+    }
+    if active.starts_with("func main(") || active.contains(" func main(") {
+        prof.has_block_leakage = true;
+    }
+    if active.starts_with("func ")
+        && (active.contains("Preflight") || active.contains("SelfAudit("))
+    {
+        prof.observed_go_self_audit = true;
+    }
+    if active.starts_with("func Test") || active.starts_with("func Benchmark") {
+        prof.observed_go_unit_tests += 1;
     }
 }
 
@@ -918,7 +979,10 @@ fn extract_active_code_line(raw_line: &str, kind: MetadataFileKind) -> Option<&s
         }
         return None;
     }
-    if matches!(kind, MetadataFileKind::Rust | MetadataFileKind::C) {
+    if matches!(
+        kind,
+        MetadataFileKind::Rust | MetadataFileKind::C | MetadataFileKind::Go
+    ) {
         let code = raw_line
             .split_once("// | ||")
             .map_or(raw_line, |(left, _)| left)
@@ -1157,21 +1221,28 @@ fn verify_audit_contract_consistency(
             "self_audit"
                 if v == "true"
                     && ((kind == MetadataFileKind::C && !prof.observed_c_self_audit)
-                        || (kind == MetadataFileKind::Rust && !prof.observed_rust_self_audit)) =>
+                        || (kind == MetadataFileKind::Rust && !prof.observed_rust_self_audit)
+                        || (kind == MetadataFileKind::Go && !prof.observed_go_self_audit)) =>
             {
                 prof.contradictions.push(
-                    "@audit_contract claims self_audit=true without _self_audit/PREFLIGHT_OK"
+                    "@audit_contract claims self_audit=true without _self_audit/Preflight"
                         .to_string(),
                 );
             }
             "unit_tests" => match v.parse::<usize>() {
                 Ok(expected)
-                    if kind == MetadataFileKind::Rust
-                        && prof.observed_rust_unit_tests != expected =>
+                    if (kind == MetadataFileKind::Rust
+                        && prof.observed_rust_unit_tests != expected)
+                        || (kind == MetadataFileKind::Go
+                            && prof.observed_go_unit_tests != expected) =>
                 {
-                    prof.contradictions.push(format!(
-                        "@audit_contract claims unit_tests={expected}, found {}",
+                    let found = if kind == MetadataFileKind::Go {
+                        prof.observed_go_unit_tests
+                    } else {
                         prof.observed_rust_unit_tests
+                    };
+                    prof.contradictions.push(format!(
+                        "@audit_contract claims unit_tests={expected}, found {found}"
                     ));
                 }
                 Ok(_) => {}
@@ -1181,7 +1252,10 @@ fn verify_audit_contract_consistency(
             },
             "four_sections"
                 if v == "true"
-                    && matches!(kind, MetadataFileKind::Rust | MetadataFileKind::C)
+                    && matches!(
+                        kind,
+                        MetadataFileKind::Rust | MetadataFileKind::C | MetadataFileKind::Go
+                    )
                     && !prof.observed_rust_four_sections =>
             {
                 prof.contradictions.push(
@@ -1202,15 +1276,21 @@ fn verify_audit_contract_consistency(
                 );
             }
             "dar_cell" if v == "true" => {
-                let c_or_rs_sensor = !matches!(kind, MetadataFileKind::C | MetadataFileKind::Rust)
-                    || prof.observed_c_self_audit
-                    || prof.observed_rust_self_audit
-                    || prof.observed_rust_unit_tests > 0;
+                let code_sensor = match kind {
+                    MetadataFileKind::C => prof.observed_c_self_audit,
+                    MetadataFileKind::Rust => {
+                        prof.observed_rust_self_audit || prof.observed_rust_unit_tests > 0
+                    }
+                    MetadataFileKind::Go => {
+                        prof.observed_go_self_audit || prof.observed_go_unit_tests > 0
+                    }
+                    _ => true,
+                };
                 if prof.has_destructive_ops
                     || prof.has_block_leakage
                     || !(prof.has_t4_tripwires || prof.observed_signal_triad)
                     || !prof.observed_bounds_checked
-                    || !c_or_rs_sensor
+                    || !code_sensor
                 {
                     prof.contradictions.push(
                         "@audit_contract claims dar_cell=true without full non-destructive \

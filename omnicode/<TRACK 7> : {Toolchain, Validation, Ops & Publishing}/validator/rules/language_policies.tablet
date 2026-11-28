@@ -13,7 +13,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-24                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-27                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || | @wx_safe       true                                                                                                | || [M.1] WX_SAFE   ||
@@ -62,7 +62,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 || +---[ O.3: SHARED BEDROCK SAFETY SCOPE WITHOUT SYNTAX LOCK-IN | Z=0 SCOPE ]------------------------------------------+ || [O.3] SCOPE     ||
 || | ROOM 2.2: SHARED BEDROCK SAFETY WITHOUT SYNTAX LOCK-IN                                                             | || [ROOM 2.2] HDR  ||
-|| | targets             : c | cpp | rust | omni | tape | frame | slate | adoc                                          | || [O.3] TARGETS   ||
+|| | targets             : c | cpp | rust | go | omni | tape | frame | slate | adoc                                     | || [O.3] TARGETS   ||
 || | keep_tier1_unfrozen : true                                                                                         | || [O.3] TIER1_UNF ||
 || | Note: Per-Track `track.toml` manifests override layer directories and C standards cleanly without rebuilds.        | || [O.3] NOTE      ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -79,7 +79,7 @@
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 +=========================================================================================================================+===================+
 || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Authoritative Language Policy Matrix             | [Z:+1] BODY || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Org | [B.1] C | [B.2] Omni | [B.3] Rust | [B.4] Cfg | [B.5] Data | [B.6] Adoc | [B.7] WHY          || [Z:0] BLUEPRINT ||
+|| Level 2 Cogs: [B.0] Org | [B.1] C | [B.2] Omni | [B.3] Rust | [B.4] Cfg | [B.5] Data | [B.6] Adoc | [B.7] Go | [B.8]   || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ B.0: INTERNAL ORG CHART & POLICY ROOMS | Z=0 NAVIGATION MAP ]--------------------------------------------------+ || [B.0] ORG_CHART ||
 || | - [B.1] [Square]   ROOM 3.1: C/C++ ISO standards, freestanding `bedrock` & forbidden allocators.                   | || [B.0] COG_1     ||
@@ -88,7 +88,8 @@
 || | - [B.4] {Circle}   ROOM 3.4: Passive `.frame`/`.slate` beams & binding operators.                                  | || [B.0] COG_4     ||
 || | - [B.5] {Circle}   ROOM 3.5: Rank 0 data-contract `[schema]` keys, ROOM B.N & TOML/tablet identity parity.         | || [B.0] COG_5     ||
 || | - [B.6] <Triangle> ROOM 3.6: AsciiDoc open-border beams, zero side walls & 1024-col cap.                           | || [B.0] COG_6     ||
-|| | - [B.7] Z=-1 WHY & @body_contract: Non-leaking polyglot policy stone table.                                        | || [B.0] COG_7     ||
+|| | - [B.7] <Triangle> ROOM 3.7: Go >=1.26 min version, GoDoc prefixes, 0 external deps & CGO forbidden.               | || [B.0] COG_7     ||
+|| | - [B.8] Z=-1 WHY & @body_contract: Non-leaking polyglot policy stone table.                                        | || [B.0] COG_8     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 || +---[ B.1: C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY | Z=0 COGS ]----------------------------------------+ || [B.1] C_POLICY  ||
 || | ROOM 3.1: C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY                                                    | || [ROOM 3.1] HDR  ||
@@ -131,11 +132,18 @@
 || | adoc_ceiling_cols        : 143                                                                                     | || [B.6] CEIL_143  ||
 || | adoc_allow_closed_legacy : true                                                                                    | || [B.6] LEG_CLSD  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.6] END       ||
-||   + - [ B.7: DUAL-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.7] WHY       ||
-||   : For Everyday Builders: Groups all language rules by kind so C, Rust, scripts, and configs stay tidy.             : || [B.7] HUMAN     ||
-||   : For Systems Programmers & Architects: Locks 1:1 rule keys for freestanding C, Rust 2024, .adoc & data contracts. : || [B.7] ENGINE    ||
-||   : @body_contract archetype=data_contract | no_leak=true                                                            : || [B.7] CONTRACT  ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.7] FLOOR     ||
+|| +---[ B.7: GO 1.26 ZERO-DEP & ZERO-CGO TOOLCHAIN POLICY | Z=0 COGS ]-------------------------------------------------+ || [B.7] GO_POL    ||
+|| | ROOM 3.7: GO 1.26 ZERO-DEP & ZERO-CGO TOOLCHAIN POLICY                                                             | || [ROOM 3.7] HDR  ||
+|| | go_min_version       : 1.26                                                                                        | || [B.7] GO_MIN    ||
+|| | go_doc_prefixes      : //                                                                                          | || [B.7] GO_DOC    ||
+|| | go_max_external_deps : 0                                                                                           | || [B.7] GO_DEPS   ||
+|| | go_forbid_cgo        : true                                                                                        | || [B.7] GO_NOCGO  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.7] END       ||
+||   + - [ B.8: DUAL-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.8] WHY       ||
+||   : For Everyday Builders: Groups all language rules by kind so C, Rust, Go, scripts, and configs stay tidy.         : || [B.8] HUMAN     ||
+||   : For Systems Programmers & Architects: Locks 1:1 rule keys for freestanding C, Rust 2024, Go 1.26 & data.         : || [B.8] ENGINE    ||
+||   : @body_contract archetype=data_contract | no_leak=true                                                            : || [B.8] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.8] FLOOR     ||
 +=========================================================================================================================+===================+
 || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Policy Parity & Tripwires    | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
 || Level 2 Rooms: [A.0] QA Index | [A.1] ROOM 4.1 Parity | [A.2] Verify & Tripwires | [A.3] WHY & Contract                || [Z:0] BLUEPRINT ||

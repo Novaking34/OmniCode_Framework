@@ -166,6 +166,14 @@ pub struct RuleSet {
     pub rust_doc_prefixes: Vec<String>,
     /// Maximum external Cargo dependencies allowed (`0` keeps crates zero-dep).
     pub max_external_deps: usize,
+    /// Minimum Go toolchain version required across Track modules (`"1.26"`).
+    pub go_min_version: String,
+    /// Comment prefixes satisfying Go package/symbol GoDoc checks.
+    pub go_doc_prefixes: Vec<String>,
+    /// Maximum external Go module dependencies allowed (`0` keeps Go stdlib-only).
+    pub go_max_external_deps: usize,
+    /// When `true`, `import "C"` (CGO) is forbidden in zero-dep Go tools.
+    pub go_forbid_cgo: bool,
     /// Canonical beam column width expected on `.frame` horizontal dividers.
     pub frame_beam_cols: usize,
     /// Canonical `# ====` trim column ceiling expected inside `.slate` rosters.
@@ -408,6 +416,10 @@ impl RuleSet {
             forbid_shebang: true,
             rust_doc_prefixes: svec(&["//!", "///"]),
             max_external_deps: 0,
+            go_min_version: "1.26".to_string(),
+            go_doc_prefixes: svec(&["//"]),
+            go_max_external_deps: 0,
+            go_forbid_cgo: true,
             frame_beam_cols: 80,
             slate_trim_cols: 80,
             config_binding_ops: svec(&[":=", "=>"]),
@@ -1024,6 +1036,18 @@ pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
             ("rust_policy", "max_external_deps") => {
                 out.max_external_deps = parse_usize_field(expect_scalar(&entry.val, key)?, key)?;
             }
+            ("go_policy", "go_min_version") => {
+                out.go_min_version = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("go_policy", "go_doc_prefixes") => {
+                out.go_doc_prefixes = expect_list(&entry.val, key)?;
+            }
+            ("go_policy", "go_max_external_deps") => {
+                out.go_max_external_deps = parse_usize_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("go_policy", "go_forbid_cgo") => {
+                out.go_forbid_cgo = parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
             ("config_policy", "frame_beam_cols") => {
                 out.frame_beam_cols = parse_usize_field(expect_scalar(&entry.val, key)?, key)?;
             }
@@ -1324,6 +1348,10 @@ pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
             "forbid_shebang" => out.forbid_shebang = parse_bool_field(&v, &k)?,
             "doc_prefixes" => out.rust_doc_prefixes = split_pipe_list(&v),
             "max_external_deps" => out.max_external_deps = parse_usize_field(&v, &k)?,
+            "go_min_version" => out.go_min_version = v,
+            "go_doc_prefixes" => out.go_doc_prefixes = split_pipe_list(&v),
+            "go_max_external_deps" => out.go_max_external_deps = parse_usize_field(&v, &k)?,
+            "go_forbid_cgo" => out.go_forbid_cgo = parse_bool_field(&v, &k)?,
             "frame_beam_cols" => out.frame_beam_cols = parse_usize_field(&v, &k)?,
             "slate_trim_cols" => out.slate_trim_cols = parse_usize_field(&v, &k)?,
             "config_binding_ops" => out.config_binding_ops = split_pipe_list(&v),
@@ -2475,6 +2503,24 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         || !base.adoc_allow_closed_legacy
     {
         return Err("rules self-audit failed: adoc_policy defaults drifted");
+    }
+
+    let go_toml = concat!(
+        "[go_policy]\ngo_min_version = \"1.26\"\ngo_doc_prefixes = [\"//\"]\n",
+        "go_max_external_deps = 0\ngo_forbid_cgo = true\n"
+    );
+    let mut go_out = RuleSet::builtin_rev5();
+    go_out.go_min_version.clear();
+    go_out.go_doc_prefixes.clear();
+    go_out.go_max_external_deps = 9;
+    go_out.go_forbid_cgo = false;
+    if parse_language_policies_toml(go_toml.as_bytes(), &mut go_out).is_err()
+        || go_out.go_min_version != "1.26"
+        || go_out.go_doc_prefixes != vec!["//"]
+        || go_out.go_max_external_deps != 0
+        || !go_out.go_forbid_cgo
+    {
+        return Err("rules self-audit failed: go_policy parse drifted");
     }
 
     Ok(())
