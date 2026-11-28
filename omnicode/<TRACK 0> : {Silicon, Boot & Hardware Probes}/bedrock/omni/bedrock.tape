@@ -22,14 +22,14 @@
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & CONTRACT | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
 # || | ROOM 1.2: BEDROCK ORCHESTRATION TAPE ROLE, CHASSIS & BOUNDARIES                                                  | || [ROOM 1.2] INVAR||
 # || | @system         OmniCode Track 0 Bedrock Tape (`bedrock/omni/bedrock.tape`)                                      | || [M.4] SYSTEM    ||
-# || | @role           Executes 3-TAPE Acyclic Demand Join (OMNI_BEDROCK_ACTIVE_MASK 0..6 + ChassisProbe 12c Strip)     | || [M.4] ROLE      ||
+# || | @role           Executes 3-TAPE Acyclic Demand Join (OMNI_BEDROCK_ACTIVE_MASK 0..7 + ChassisProbe 12c Strip)     | || [M.4] ROLE      ||
 # || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Paired with bedrock.omni)                   | || [M.4] MATURITY  ||
 # || | @chassis        operational | zero_heap | deterministic_roll | 143+1 LF = 144 B Demand DAG Breaker Tape          | || [M.5] CHASSIS   ||
-# || | @scale          3 TAPE paragraphs, 9 ROLL sentences joining 7 mask bits + 12c strip with zero cycles             | || [M.5] SCALE     ||
+# || | @scale          3 TAPE paragraphs, 9 ROLL sentences joining 8 mask bits + 12c strip with zero cycles             | || [M.5] SCALE     ||
 # || | @seams          in: ./scan.tape, ./tablet_reader.tape | out: Track 1 Tryte5 & Kernel Boot                        | || [M.6] SEAMS     ||
 # || | @body_contract  archetype=operational; no_leak=true                                                              | || [M.6] CONTRACT  ||
 # || | @invariants     1. Stripped tokens keep strict monotonic order: METADATA < HEAD < BODY < AUDIT < REEL.           | || [M.6] INVAR 1   ||
-# || |                 2. Demand rolls latch bits 0..6 [ ONCE ] and return cleanly on [ RE-ENTER ] with zero bloat.     | || [M.6] INVAR 2   ||
+# || |                 2. Demand rolls latch bits 0..7 [ ONCE ] and return cleanly on [ RE-ENTER ] with zero bloat.     | || [M.6] INVAR 2   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 <-> WEB=+1) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
 # ||   : @scripture_kjv Nehemiah 4:6                                                                                    : || [Z:-1] KJV (0)  ||
@@ -43,8 +43,8 @@
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
-# ||   :   For Everyday Builders: Step-by-step recipe flipping the seven foundation switches cleanly in exact order.    : || [Z:-1] HUMAN    ||
-# ||   :   For Systems Programmers & Architects: Executes 9 bounded ROLLs latching bits 0..6 and emitting 12c telemetry.: || [Z:-1] ENGINE   ||
+# ||   :   For Everyday Builders: Step-by-step recipe flipping the eight foundation switches cleanly in exact order.    : || [Z:-1] HUMAN    ||
+# ||   :   For Systems Programmers & Architects: Executes 9 bounded ROLLs latching bits 0..7 and emitting 12c telemetry.: || [Z:-1] ENGINE   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
 # +===========================================================================================================================================+
@@ -76,14 +76,14 @@ HEAD [ <FRAME> <inert> ] {                                                      
 # || Level 2 Chambers: [B.0] Breaker Box | [B.1] TAPE 1 Guard | [B.2] TAPE 2 Strip/Z | [B.3] TAPE 3 Parity                || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: VISUAL SPLIT-GUARD CIRCUIT ([ ONCE ] + [ RE-ENTER ]) & 12C TELEMETRY | Z=0 CHAMBER ]--------------------+ || [B.0] SCHEMATIC ||
-# || |  [ scan.tape ] ==> [ tablet_reader.tape ] ==> [ ONCE: b0..b6 == 0? -> LATCH ] ==> [ RE-ENTER: bit==1? -> PASS ]  | || [VIS] PIPELINE  ||
+# || |  [ scan.tape ] ==> [ tablet_reader.tape ] ==> [ ONCE: b0..b7 == 0? -> LATCH ] ==> [ RE-ENTER: bit==1? -> PASS ]  | || [VIS] PIPELINE  ||
 # || |  ChassisProbe 12c: [ T 0 : B D R K : O A + 1 ] | Z: Square [Z:+1] | Triangle <Z:0> | Circle (Z:-1)               | || [VIS] STRIP_Z   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 BODY {                                                                                                                # | || [BODY] ENTER    ||
-# || +---[ B.1: TAPE 1 Split-Guard [ ONCE ] + [ RE-ENTER ] (OMNI_BEDROCK_ACTIVE_MASK 0..6) | Z=0 CHAMBER ]--------------+ || [B.1] PARAGRAPH ||
+# || +---[ B.1: TAPE 1 Split-Guard [ ONCE ] + [ RE-ENTER ] (OMNI_BEDROCK_ACTIVE_MASK 0..7) | Z=0 CHAMBER ]--------------+ || [B.1] PARAGRAPH ||
   TAPE 1 "B.1 Split-Guard Breaker Box" {                                                                              # | || [TAPE 1] ENTER  ||
     ROLL 1.1: <inert> [frame] read_mask(@+1) := atomic_load(OMNI_BEDROCK_ACTIVE_MASK)                                 # | || [R1.1] READ_MSK ||
-    ROLL 1.2: <stone> [frame] latch_once(@+2) := if((@+1 & 0x7F) == 0) -> init_dag -> set(0x7F)                       # | || [R1.2] ONCE     ||
+    ROLL 1.2: <stone> [frame] latch_once(@+2) := if((@+1 & 0xFF) == 0) -> init_dag -> set(0xFF)                       # | || [R1.2] ONCE     ||
     ROLL 1.3: <inert> [frame] fast_reenter(@+2) := if((@+1 & limb_bit) != 0) -> ret_clean(0:AWAIT)                    # | || [R1.3] REENTER  ||
   }                                                                                                                   # | || [TAPE 1] EXIT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] FLOOR     ||
@@ -91,7 +91,7 @@ BODY {                                                                          
   TAPE 2 "B.2 ChassisProbe 12c & Z-Relief" {                                                                          # | || [TAPE 2] ENTER  ||
     ROLL 2.1: <inert> [frame] emit_probe(@+3) := pack_12c("T0:BDRK:OA+1", bytes := 12)                                # | || [R2.1] PROBE12C ||
     ROLL 2.2: <stone> [frame] fold_z(@+3)     := bind(Square_Z1, Triangle_Z0, Circle_Zm1)                             # | || [R2.2] Z_SHAPES ||
-    ROLL 2.3: <inert> [frame] check_dag(@+2) := verify_bits(0..6, 0x7F) | miss => @-1 := 0xFC                         # | || [R2.3] DAG_0X7F ||
+    ROLL 2.3: <inert> [frame] check_dag(@+2) := verify_bits(0..7, 0xFF) | miss => @-1 := 0xFC                         # | || [R2.3] DAG_0XFF ||
   }                                                                                                                   # | || [TAPE 2] EXIT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] FLOOR     ||
 # || +---[ B.3: TAPE 3 Rust/C Probe Parity & [-100..+100] Verdict | Z=0 CHAMBER ]---------------------------------------+ || [B.3] PARAGRAPH ||
@@ -104,7 +104,7 @@ BODY {                                                                          
 }                                                                                                                     # | || [BODY] EXIT     ||
 # ||   + - [ B.4: DUAL WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - -+ || [B.4] WHY       ||
 # ||   : For Everyday Builders: Runs the 3-step DAG orchestrator so switches flip once without tangle or repeat work.   : || [B.4] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Executes 9 bounded ROLLs latching 0x7F mask, 12c strip, and Z-relief.    : || [B.4] ENGINE    ||
+# ||   : For Systems Programmers & Architects: Executes 9 bounded ROLLs latching 0xFF mask, 12c strip, and Z-relief.    : || [B.4] ENGINE    ||
 # ||   : @body_contract archetype=operational | no_leak=true                                                            : || [B.4] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -113,21 +113,21 @@ BODY {                                                                          
 # || Level 2 Rooms: [A.0] V&V Index | [A.1] Verification | [A.2] Validation & Tripwires | [A.3] WHY & Contract            || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ A.0: VERIFICATION & VALIDATION INDEX (BODY --> AUDIT) | Z=0 BENCH ]------------------------------------------+ || [A.0] VV_INDEX  ||
-# || | Verification (Mask & Order): Prove METADATA<HEAD<BODY<AUDIT<REEL, mask 0x7F, strip_len == 12, zero heap.         | || [A.0] VERIFY    ||
+# || | Verification (Mask & Order): Prove METADATA<HEAD<BODY<AUDIT<REEL, mask 0xFF, strip_len == 12, zero heap.         | || [A.0] VERIFY    ||
 # || | Validation (Track 0 Matrix): Confirm bedrock.tape ROLLs match Rust & C probes across track0_playtest & ctest.    | || [A.0] VALIDATE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: DETERMINISM & DAG BOUNDS | Z=0 VERIFICATION LANE ]------------------------------------------------------+ || [A.1] ASSERT    ||
 AUDIT {                                                                                                               # | || [AUDIT] ENTER   ||
   ASSERT monotonic_sections := ( METADATA < HEAD < BODY < AUDIT < REEL ) --> +1:PROCEED                               # | || [A.1] MONOTONIC ||
-  ASSERT mask_and_probe   := ( active_bits == 0x7F & strip_len == 12 & shapes == 3 ) --> +1:PROCEED                   # | || [A.1] MASK_12C  ||
+  ASSERT mask_and_probe   := ( active_bits == 0xFF & strip_len == 12 & shapes == 3 ) --> +1:PROCEED                   # | || [A.1] MASK_12C  ||
   ASSERT parity_c_rust      := ( rust_bedrock_probe() == c_bedrock_probe() ) --> +1:PROCEED                           # | || [A.3] DUAL_READ ||
 }                                                                                                                     # | || [AUDIT] EXIT    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] FLOOR     ||
 # || +---[ A.2: VALIDATION BENCHMARKS & QUAD-STATE T4 TRIPWIRES | Z=0 VALIDATION LANE ]---------------------------------+ || [A.2] VALIDATE  ||
 # || | Verify Command : omnicheck omni bedrock.tape | cargo test -- --test-threads=1 | ctest --output-on-failure        | || [A.2] COMMANDS  ||
-# || | +1:PROCEED     : All 3 TAPE paragraphs latch bits 0..6 [ ONCE ], verify 12c strip, and match Rust/C probes 1:1.  | || [A.2] TRIP_POS1 ||
+# || | +1:PROCEED     : All 3 TAPE paragraphs latch bits 0..7 [ ONCE ], verify 12c strip, and match Rust/C probes 1:1.  | || [A.2] TRIP_POS1 ||
 # || | 0:AWAIT        : Valid 140/100 rolls staged cleanly without breaking Track 0 orchestration handoff.              | || [A.2] TRIP_0    ||
-# || | -1:ROLLBACK    : Section inversion, cycle, or mask drift != 0x7F triggers @-4 rollback verdict cleanly.          | || [A.2] TRIP_NEG1 ||
+# || | -1:ROLLBACK    : Section inversion, cycle, or mask drift != 0xFF triggers @-4 rollback verdict cleanly.          | || [A.2] TRIP_NEG1 ||
 # || | NULL:HALT      : 0xFF null sentinel or corrupt seal halts Track 0 kernel handoff immediately at @-1.             | || [A.2] TRIP_NULL ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] FLOOR     ||
 # ||   + - [ A.3: DUAL-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [A.3] WHY       ||
@@ -152,7 +152,7 @@ REEL { emit(@+4) --> handoff(next_track := "Track_1_Tryte5", verify_pair := "./b
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||   + - [ C.2: DUAL WHY & C.3 CLOSING CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] C.2..C.3 ||
 # ||   : For Everyday Builders: Confirms all 9 DAG orchestration rolls succeeded before Track 1 starts building.        : || [C.2] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Releases verified Track 0 0x7F bedrock baton cleanly to Track 1 at T4=+1. : || [C.2] ENGINE    ||
+# ||   : For Systems Programmers & Consumers: Releases verified Track 0 0xFF bedrock baton cleanly to Track 1 at T4=+1. : || [C.2] ENGINE    ||
 # ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true : || [C.3] CONTRACT  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||

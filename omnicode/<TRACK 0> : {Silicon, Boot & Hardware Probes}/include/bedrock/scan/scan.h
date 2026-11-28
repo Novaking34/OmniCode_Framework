@@ -6,7 +6,7 @@
 // ||                                                                                                                     ||                 ||
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [REQ] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | ||                 ||
-// || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/scan.h                             | ||                 ||
+// || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/scan/scan.h                        | ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.2 ID    ||
 // || | @id            omnicode.track0.bedrock.scan.h                                                                   | ||                 ||
 // || | @group         track0.bedrock.headers                                                                           | ||                 ||
@@ -32,7 +32,7 @@
 // || | @width_ladder  143-col Option A / 140-col transitional / 100-col legacy vault widths                            | || [EXT] LADDER    ||
 // || | @envelope      0x00 NONE | 0x01 TYPES | 0x03 +PARSE | 0x07 +VAULT (OMNI_SCAN_SEALED)                            | || [EXT] ENVELOPE  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: scan/{types,parse,vault}.h | out: bedrock.h, tablet_reader.h, {sentinels,registers}/reader.h | ||                 ||
+// || | @seams         in: scan/{types,parse,vault}.h | out: bedrock.h, readers/readers.h, readers/{sent,reg,tab}.h     | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).               | ||                 ||
 // || |                2. Zero outer header guard or extern "C" wrapper so re-inclusion advances 0x00..0x07 cleanly.    | ||                 ||
 // || |                3. Bare #include mounts all 3 leaves (0x07) & defines OMNICODE_TRACK0_BEDROCK_SCAN_H cleanly.    | ||                 ||
@@ -344,7 +344,7 @@ OMNI_STATIC_ASSERT(                                                             
 #ifdef OMNI_SCAN_AUDIT_ACTIVE                                                                                        // | || [A.2] CLR_AA    ||
 #undef OMNI_SCAN_AUDIT_ACTIVE                                                                                        // | || [A.2] UN_AA     ||
 #endif                                                                                                               // | || [A.2] END_UAA   ||
-/** @brief Composite live coherence + active leaf self-audit probe for `bedrock/scan.h`. */                          // | || [A.2] DOC_AA    ||
+/** @brief Composite live coherence + active leaf self-audit probe for `bedrock/scan/scan.h`. */                     // | || [A.2] DOC_AA    ||
 #define OMNI_SCAN_AUDIT_ACTIVE() (OMNI_SCAN_MASK_OK() && OMNI_SCAN_AUDIT_LEAVES())                                   // | || [A.2] ACT_OK    ||
 #ifdef OMNICODE_TRACK0_BEDROCK_SCAN_VAULT_H                                                                          // | || [A.2] IF_FULL   ||
 #ifndef OMNICODE_TRACK0_BEDROCK_SCAN_SELF_AUDIT_DONE                                                                 // | || [A.2] GRD_SA    ||
@@ -445,7 +445,7 @@ OMNI_NODISCARD static inline int omni_scan_triad_gate(enum omnicode_scan_status 
 // || | - await    : 0:AWAIT      ( Coherent staged sub-mask {0x00, 0x01, 0x03} active ahead of next OMNI_SCAN_NEED_* ) | || [C.1] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Skip-order bitmask, null pointer, or vault/radix bounds trap rejected cleanly )     | || [C.1] POS_3     ||
 // || | - halt     : NULL:HALT    ( W^X shebang #!, failed static pin, or self-audit drift locks scanner pipeline )     | || [C.1] POS_4     ||
-// || | - batons   : bedrock/bedrock.h | bedrock/tablet_reader.h | sentinels/reader.h | registers/reader.h | scan/      | || [C.1] CONSUMERS ||
+// || | - batons   : bedrock/bedrock.h | readers/readers.h | readers/{sentinels,registers,tablet}.h | scan/             | || [C.1] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.2: [OMIT] Re-Entrant Sub-Orchestrator Keeps EOF Unwrapped | Z=0 CLOSURE ]---------------------------------+ || [C.2] REENTRANT ||

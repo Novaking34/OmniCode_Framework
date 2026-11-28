@@ -55,7 +55,7 @@
 // || +---[ O.2: Disk Fixture Harness, Sentinels & Scanner Imports | Z=0 FIREWALL ]-------------------------------------+ || [O.2] Z=0 BOX   ||
 use crate::common;                                                                                                   // | || [O.2] USE_CMN   ||
 use omnicode_track0::scan::{ScanError, SourceFormat, SourceZone, TABLET_VAULT_COLS};                                 // | || [O.2] USE_SCN   ||
-use omnicode_track0::sentinels::reader::{                                                                            // | || [O.2] USE_SR1   ||
+use omnicode_track0::readers::sentinels::{                                                                           // | || [O.2] USE_SR1   ||
     parse_sentinels_tablet, parse_sentinels_tablet_with_trace, parse_sentinels_toml,                                 // | || [O.2] USE_SR2   ||
     parse_sentinels_toml_with_trace, sentinel_reader_self_audit,                                                     // | || [O.2] USE_SR3   ||
 };                                                                                                                   // | || [O.2] USE_SR4   ||

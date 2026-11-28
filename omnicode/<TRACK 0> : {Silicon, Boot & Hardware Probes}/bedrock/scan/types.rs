@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; no_std pure core Floor 2B Leaf 0)                             | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 #![no_std] pure core | zero_unsafe | ALLOC_ZERO_HEAP                       | || [M.5] CHASSIS   ||
 // || | @scale         O(1) stack-only repr(C) PODs mirroring bedrock/scan/types.h without parse.rs cycle               | || [M.5] SCALE     ||
-// || | @seams         in: sentinels/codes.rs | out: scan/{parse,vault,mod}.rs, sentinel/reg readers, types.h           | || [M.6] SEAMS     ||
+// || | @seams         in: sentinels/codes.rs | out: scan/{parse,vault,mod}.rs, readers/, scan/types.h                  | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Zero dependency on scan/parse.rs (inlines ASCII trim inside FixedStr::from_checked_str).      | || [M.6] INVAR 2   ||
 // || |                3. Every trap variant maps cleanly onto Tryte5 0xF3/0xF9/0xFB sentinels in O(1) const time.      | || [M.6] INVAR 3   ||

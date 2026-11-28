@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; no_std pure core Floor 2B Leaf 2)                             | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 #![no_std] pure core | zero_unsafe | ALLOC_ZERO_HEAP                       | || [M.5] CHASSIS   ||
 // || | @scale         O(N) zero-heap vault wall collider, room alignment & TOML/tablet schema twins                    | || [M.5] SCALE     ||
-// || | @seams         in: scan/{types,parse}.rs | out: scan/mod.rs, sentinels/reader.rs, reg/reader.rs, scan/vault.h   | || [M.6] SEAMS     ||
+// || | @seams         in: scan/{types,parse}.rs | out: scan/mod.rs, readers/{sentinels,registers}.rs, scan/vault.h     | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 143/140/100 outer walls, central pillar, ROOM X.Y in BLOCK X, and #! W^X halt.       | || [M.6] INVAR 2   ||
 // || |                3. Extracts TOML & .tablet [schema] identically so dual-format parity checks never diverge.      | || [M.6] INVAR 3   ||
@@ -266,6 +266,64 @@ pub fn parse_room_marker(inner: &str) -> Option<(u8, u8)> {                     
 pub const fn room_matches_block(active_block: u8, room_major: u8) -> bool {                                          // | || [B.1] FN_RMB    ||
     active_block >= 1 && active_block <= SCAN_VAULT_MAX_BLOCK && room_major == active_block                          // | || [B.1] RMB_B     ||
 }                                                                                                                    // | || [B.1] RMB_END   ||
+/** Zero-heap streaming cursor tracking `BLOCK 1..=5`, `BLOCK 1` `wx_safe`, and `ROOM X.Y`. */                       // | || [B.1] DOC_CUR1  ||
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]                                                                         // | || [B.1] CUR_DRV   ||
+pub struct TabletVaultCursor {                                                                                       // | || [B.1] CUR_ST    ||
+    /** Next expected monotonic block index (`1..=5`, `>5` after `BLOCK 5`). */                                      // | || [B.1] CUR_EB_D  ||
+    pub expected_block: u8,                                                                                          // | || [B.1] CUR_EB    ||
+    /** Active vault block index (`0..=5`). */                                                                       // | || [B.1] CUR_AB_D  ||
+    pub active_block: u8,                                                                                            // | || [B.1] CUR_AB    ||
+    /** Active `(room_major, room_minor)` inside the current block. */                                               // | || [B.1] CUR_AR_D  ||
+    pub active_room: (u8, u8),                                                                                       // | || [B.1] CUR_AR    ||
+    /** True once `BLOCK 1` confirms passive `wx_safe` / `pure_data` markers. */                                     // | || [B.1] CUR_WX_D  ||
+    pub wx_safe: bool,                                                                                               // | || [B.1] CUR_WX    ||
+}                                                                                                                    // | || [B.1] CUR_END   ||
+impl Default for TabletVaultCursor {                                                                                 // | || [B.1] CUR_DF    ||
+    fn default() -> Self { Self::new() }                                                                             // | || [B.1] CUR_DFN   ||
+}                                                                                                                    // | || [B.1] CUR_DFE   ||
+impl TabletVaultCursor {                                                                                             // | || [B.1] IMPL_CUR  ||
+    /** Creates a cursor positioned at `BLOCK 1` awaiting `wx_safe`. */                                              // | || [B.1] CUR_ND    ||
+    #[must_use]                                                                                                      // | || [B.1] CUR_NMU   ||
+    pub const fn new() -> Self {                                                                                     // | || [B.1] CUR_NEW   ||
+        Self { expected_block: 1, active_block: 0, active_room: (0, 0), wx_safe: false }                             // | || [B.1] CUR_NB    ||
+    }                                                                                                                // | || [B.1] CUR_NE    ||
+    /** Validates one line and emits `Ok(Some(row))` solely for non-marker data rows. */                             // | || [B.1] CUR_SD    ||
+    /** */                                                                                                           // | || [B.1] CUR_SD2   ||
+    /** # Errors */                                                                                                  // | || [B.1] CUR_SE    ||
+    /** Returns [`ScanError`] on wall/pillar fracture, `#!`, or out-of-order `BLOCK`. */                             // | || [B.1] CUR_SD3   ||
+    pub fn step<'a>(                                                                                                 // | || [B.1] CUR_STP   ||
+        &mut self, raw_line: &'a str, line_no: usize,                                                                // | || [B.1] CUR_SP    ||
+    ) -> Result<Option<TabletRow<'a>>, ScanError> {                                                                  // | || [B.1] CUR_SR    ||
+        let Some(row) = validate_tablet_line(strip_cr(raw_line), line_no)? else {                                    // | || [B.1] CUR_VL1   ||
+            return Ok(None);                                                                                         // | || [B.1] CUR_VL2   ||
+        };                                                                                                           // | || [B.1] CUR_VL3   ||
+        if let Some(b) = parse_block_marker(row.inner) {                                                             // | || [B.1] CUR_BM    ||
+            if b != self.expected_block {                                                                            // | || [B.1] CUR_BC1   ||
+                return Err(ScanError::MissingBlock(self.expected_block));                                            // | || [B.1] CUR_BC2   ||
+            }                                                                                                        // | || [B.1] CUR_BC3   ||
+            self.active_block = b; self.expected_block += 1; self.active_room = (0, 0);                              // | || [B.1] CUR_BS    ||
+            return Ok(None);                                                                                         // | || [B.1] CUR_BR    ||
+        }                                                                                                            // | || [B.1] CUR_BE    ||
+        let has_wx = row.gutter.contains("wx_safe") || row.gutter.contains("pure_data")                              // | || [B.1] CUR_WX1   ||
+            || row.inner.contains("wx_safe");                                                                        // | || [B.1] CUR_WX2   ||
+        if self.active_block == 1 && has_wx { self.wx_safe = true; }                                                 // | || [B.1] CUR_WX3   ||
+        if let Some(room) = parse_room_marker(row.inner) {                                                           // | || [B.1] CUR_RM    ||
+            self.active_room = room; return Ok(None);                                                                // | || [B.1] CUR_RMS   ||
+        }                                                                                                            // | || [B.1] CUR_RME   ||
+        Ok(Some(row))                                                                                                // | || [B.1] CUR_OK    ||
+    }                                                                                                                // | || [B.1] CUR_STPE  ||
+    /** Verifies all 5 blocks closed monotonically and `BLOCK 1` `wx_safe` holds cleanly. */                         // | || [B.1] CUR_FD    ||
+    /** */                                                                                                           // | || [B.1] CUR_FD2   ||
+    /** # Errors */                                                                                                  // | || [B.1] CUR_FE    ||
+    /** Returns `MissingBlock` or `ExecutableViolation(1)` on incomplete/non-passive tablets. */                     // | || [B.1] CUR_FD3   ||
+    pub const fn finish(&self) -> Result<(), ScanError> {                                                            // | || [B.1] CUR_FIN   ||
+        if self.expected_block <= SCAN_VAULT_MAX_BLOCK {                                                             // | || [B.1] CUR_FCHK1 ||
+            return Err(ScanError::MissingBlock(self.expected_block));                                                // | || [B.1] CUR_FER1  ||
+        }                                                                                                            // | || [B.1] CUR_FEND1 ||
+        if !self.wx_safe { return Err(ScanError::ExecutableViolation(1)); }                                          // | || [B.1] CUR_FWX   ||
+        Ok(())                                                                                                       // | || [B.1] CUR_FOK   ||
+    }                                                                                                                // | || [B.1] CUR_FINE  ||
+}                                                                                                                    // | || [B.1] END_CUR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||                                                                                                                     || [B.2] OPEN      ||
 // || +---[ B.2: {Circle} Cross-Format TOML & Sovereign Tablet Schema Identity Engine | Z=0 COGS ]----------------------+ || [B.2] Z=0 BOX   ||
@@ -439,6 +497,10 @@ pub fn scan_vault_self_audit() -> Result<(), &'static str> {                    
     if kv != Some(("label", "\"a#b\"")) || unquote_toml_str("\"a#b\"") != Some("a#b") {                              // | || [A.2] SA_KVC    ||
         return Err("scan vault self-audit failed: TOML quote-aware stripper drifted");                               // | || [A.2] SA_KVE    ||
     }                                                                                                                // | || [A.2] SA_E3     ||
+    let cur = TabletVaultCursor::new();                                                                              // | || [A.2] SA_CUR    ||
+    if cur.expected_block != 1 || cur.finish() != Err(ScanError::MissingBlock(1)) {                                  // | || [A.2] SA_CCK    ||
+        return Err("scan vault self-audit failed: TabletVaultCursor initial state drifted");                         // | || [A.2] SA_CERR   ||
+    }                                                                                                                // | || [A.2] SA_CE     ||
     Ok(())                                                                                                           // | || [A.2] SA_OK     ||
 }                                                                                                                    // | || [A.2] FN_SAE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
@@ -461,6 +523,18 @@ mod tests {                                                                     
         assert_eq!(extract_gutter_bracket(row.gutter), Some("C1"));                                                  // | || [A.3] T1_V3     ||
         assert_eq!(parse_block_marker(" BLOCK 3: BODY "), Some(3));                                                  // | || [A.3] T1_V4     ||
         assert_eq!(parse_room_marker("| ROOM 3.2: EXEC"), Some((3, 2)));                                             // | || [A.3] T1_V5     ||
+        let mut cur = TabletVaultCursor::new();                                                                      // | || [A.3] T1_CR     ||
+        for b in 1u8..=5u8 {                                                                                         // | || [A.3] T1_CLP    ||
+            buf.fill(b' '); buf[0] = b'|'; buf[76] = b'|'; buf[99] = b'|';                                           // | || [A.3] T1_CFL    ||
+            let tag = [b'B', b'L', b'O', b'C', b'K', b' ', b'0' + b, b':'];                                          // | || [A.3] T1_CTG    ||
+            buf[2..10].copy_from_slice(&tag); buf[78..85].copy_from_slice(b"wx_safe");                               // | || [A.3] T1_CBM    ||
+            assert_eq!(cur.step(core::str::from_utf8(&buf).unwrap(), usize::from(b)), Ok(None));                     // | || [A.3] T1_CST    ||
+            if b == 1 {                                                                                              // | || [A.3] T1_CB1    ||
+                buf[2] = b'd';                                                                                       // | || [A.3] T1_CDT    ||
+                assert!(cur.step(core::str::from_utf8(&buf).unwrap(), 10).unwrap().is_some());                       // | || [A.3] T1_CDS    ||
+            }                                                                                                        // | || [A.3] T1_CEB    ||
+        }                                                                                                            // | || [A.3] T1_CEL    ||
+        assert_eq!(cur.finish(), Ok(()));                                                                            // | || [A.3] T1_CFN    ||
     }                                                                                                                // | || [A.3] T1_END    ||
     // Section 2: Never Fail (Shebang W^X, Pillar Fracture & Incomplete Schema)                                      // | || [A.3] SEC2      ||
     #[test]                                                                                                          // | || [A.3] T2_ATT    ||

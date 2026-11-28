@@ -55,7 +55,7 @@
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Disk Fixture Harness, Registers & Silicon Imports | Z=0 FIREWALL ]-------------------------------------+ || [O.2] Z=0 BOX   ||
 use crate::common;                                                                                                   // | || [O.2] USE_CMN   ||
-use omnicode_track0::registers::reader::{                                                                            // | || [O.2] USE_RR1   ||
+use omnicode_track0::readers::registers::{                                                                           // | || [O.2] USE_RR1   ||
     parse_registers_tablet, parse_registers_tablet_with_trace, parse_registers_toml,                                 // | || [O.2] USE_RR2   ||
     parse_registers_toml_with_trace, register_reader_self_audit,                                                     // | || [O.2] USE_RR3   ||
 };                                                                                                                   // | || [O.2] USE_RR4   ||

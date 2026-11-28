@@ -68,7 +68,7 @@ use omnicode_track0::scan::{                                                    
 const INT_SCAN_TYPES_HDR: &str = "include/bedrock/scan/types.h";                                                     // | || [O.3] HDR_TYP   ||
 const INT_SCAN_PARSE_HDR: &str = "include/bedrock/scan/parse.h";                                                     // | || [O.3] HDR_PRS   ||
 const INT_SCAN_VAULT_HDR: &str = "include/bedrock/scan/vault.h";                                                     // | || [O.3] HDR_VLT   ||
-const INT_SCAN_HUB_HDR: &str = "include/bedrock/scan.h";                                                             // | || [O.3] HDR_HUB   ||
+const INT_SCAN_HUB_HDR: &str = "include/bedrock/scan/scan.h";                                                        // | || [O.3] HDR_HUB   ||
 const INT_SCAN_TAPE_REL: &str = "bedrock/omni/scan.tape";                                                            // | || [O.3] OMN_TAP   ||
 const INT_SCAN_OMNI_REL: &str = "bedrock/omni/scan.omni";                                                            // | || [O.3] OMN_OMN   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -119,7 +119,7 @@ const INT_SCAN_ID: &str = "omnicode.track0.tests.integrated.scan";              
 // || |   + - [ Dual-Audience WHY, QA Map & Audit Contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - +   | || [A.0] Z=-1 BOX  ||
 // || |   : [A.1] [VERIFY] Vault/Block Pins | [A.2] [VALIDATE] int_scan_self_audit | [A.3] 4 DAR Pipeline Tests     :   | || [A.0] Z=-1 MAP  ||
 // || |   : WHY Everyday: Proves TOML, 143-col .tablet, .omni & C scan headers agree across disk pipelines.         :   | || [A.0] Z=-1 WHY  ||
-// || |   : WHY Systems: Verification locks 143/5 pins; Validation tests 4 schemas, mutation traps & scan/*.h.      :   | || [A.0] Z=-1 ENG  ||
+// || | WHY Systems: Verification locks 143/5 pins; Validation tests 7 schemas, mutation traps & scan/*.h.              | || [A.0] Z=-1 ENG  ||
 // || |   : Signal Triad: Catch=DataIdentity | Throw=Wall/Pillar/WX | Tripwire=header/col drift (+1/0/-1/NULL T4)   :   | || [A.0] Z=-1 TRID ||
 // || |   : @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                          :   | || [A.0] CONTRACT  ||
 // || |   : @audit_contract+ static_asserts=2|self_audit=true|unit_tests=4|four_sections=true                       :   | || [A.0] CONTRACT+ ||
@@ -143,9 +143,9 @@ fn int_scan_self_audit() -> Result<(), &'static str> {                          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // ||                                                                                                                     || [A.3] OPEN      ||
 // || +---[ A.3: Four-Section Ontological Integrated Scan Tests | Z=0 SUITE ]-------------------------------------------+ || [A.3] Z=0 BOX   ||
-// Section 1: Always Pass (4-Schema Identity Parity & Scan Omni Envelopes)                                           // | || [A.3] SEC1      ||
+// Section 1: Always Pass (7-Schema Identity Parity & Scan Omni Envelopes)                                           // | || [A.3] SEC1      ||
 #[test]                                                                                                              // | || [A.3] T1_ATT    ||
-fn test_int_scan_sec1_always_pass_four_schemas_and_omni() {                                                          // | || [A.3] T1_FN     ||
+fn test_int_scan_sec1_always_pass_seven_schemas_and_omni() {                                                         // | || [A.3] T1_FN     ||
     for (toml_rel, tab_rel) in common::TRACK0_DATA_SCHEMA_PAIRS {                                                    // | || [A.3] T1_LP     ||
         let toml_raw = common::track0_file(toml_rel);                                                                // | || [A.3] T1_TMR    ||
         let tab_raw = common::track0_file(tab_rel);                                                                  // | || [A.3] T1_TBR    ||
@@ -223,7 +223,7 @@ fn int_scan_status() -> &'static str {                                          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 2 static pins + 4 pipeline tests green; 4 schemas, scan.omni/.tape & 4 C headers verified.       | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 2 static pins + 4 pipeline tests green; 7 schemas, scan.omni/.tape & 4 C headers verified.       | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Integration bench idle awaiting Tier-4 C99..C++23 system scan parity verification.               | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Tampered wall width, pillar shift, W^X shebang, or missing C symbol stops promotion cleanly.     | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Option A 143-col contract pin failure or self-audit error locks integration gate.                | || [C.2] NULL HALT ||

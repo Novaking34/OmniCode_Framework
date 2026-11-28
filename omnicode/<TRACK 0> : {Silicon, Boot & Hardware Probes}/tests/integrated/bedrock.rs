@@ -65,9 +65,9 @@ use omnicode_track0::{                                                          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Dual-Reader & Schema Identity Decoder Imports | Z=0 BOUNDS ]-------------------------------------------+ || [O.3] Z=0 BOX   ||
-use omnicode_track0::registers::reader::{parse_registers_tablet, parse_registers_toml};                              // | || [O.3] USE_RRD   ||
+use omnicode_track0::readers::registers::{parse_registers_tablet, parse_registers_toml};                             // | || [O.3] USE_RRD   ||
 use omnicode_track0::scan::{ScanError, parse_tablet_identity, parse_toml_identity};                                  // | || [O.3] USE_SCN   ||
-use omnicode_track0::sentinels::reader::{parse_sentinels_tablet, parse_sentinels_toml};                              // | || [O.3] USE_SRD   ||
+use omnicode_track0::readers::sentinels::{parse_sentinels_tablet, parse_sentinels_toml};                             // | || [O.3] USE_SRD   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Integrated Bedrock Suite Anchor | Z=0 SURFACE ]--------------------------------------------------------+ || [O.4] Z=0 BOX   ||
@@ -95,7 +95,7 @@ const INT_BEDROCK_ID: &str = "omnicode.track0.tests.integrated.bedrock";        
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
 // || +---[ B.1: [Square] Pure Pipeline Count Helper | Z=0 COGS ]-------------------------------------------------------+ || [B.1] Z=0 BOX   ||
-const EXPECTED_SCHEMA_PAIRS: usize = 4;                                                                              // | || [B.1] CNT_SCH4  ||
+const EXPECTED_SCHEMA_PAIRS: usize = 7;                                                                              // | || [B.1] CNT_SCH7  ||
 const EXPECTED_OMNI_SPECS: usize = 6;                                                                                // | || [B.1] CNT_OMN6  ||
 const fn pipeline_counts_ok() -> bool {                                                                              // | || [B.1] FN_CNT    ||
     EXPECTED_SCHEMA_PAIRS == common::TRACK0_DATA_SCHEMA_PAIRS.len()                                                  // | || [B.1] CNT_B1    ||
@@ -184,7 +184,7 @@ fn test_int_bedrock_sec2_never_fail_trap_escalation_pipeline() {                
     let non_ascii = parse_toml_identity(&[0xFFu8]).unwrap_err();                                                     // | || [A.3] T2_ERR3   ||
     assert_eq!(non_ascii.trap_sentinel(), SentinelCode::TrapParityCrc as u8);                                        // | || [A.3] T2_TRP3   ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (FaithNet 0xFF TritNullSentinel Cross-Repo Parity & 0x1F Bedrock Closure)                   // | || [A.3] SEC3      ||
+// Section 3: Invariants (FaithNet 0xFF TritNullSentinel Cross-Repo Parity & 0x3F Bedrock Closure)                   // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_int_bedrock_sec3_invariants_faithnet_trit_null_sentinel_parity() {                                           // | || [A.3] T3_FN     ||
     let big_house = common::track0_root()                                                                            // | || [A.3] T3_BH1    ||
@@ -201,7 +201,7 @@ fn test_int_bedrock_sec3_invariants_faithnet_trit_null_sentinel_parity() {      
     assert_eq!(s_table.entries[12].byte_dec, FAITHNET_NULL_BYTE);                                                    // | || [A.3] T3_FF     ||
     assert_eq!(s_table.entries[12].symbol.as_str(), "TRIT_NULL_SENTINEL");                                           // | || [A.3] T3_SYM    ||
     assert_eq!(SentinelCode::TritNullSentinel.t4_state(), T4State::Halt);                                            // | || [A.3] T3_T4H    ||
-    assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x1F);                                                                      // | || [A.3] T3_M1F    ||
+    assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x3F);                                                                      // | || [A.3] T3_M3F    ||
     assert!(bedrock_mask_is_coherent(BEDROCK_ACTIVE_MASK_RUST));                                                     // | || [A.3] T3_MCOH   ||
 }                                                                                                                    // | || [A.3] T3_END    ||
 // Section 4: Emergence (All 6 Option A Omni/Tape Envelopes & Integrated Readiness Convergence)                      // | || [A.3] SEC4      ||
@@ -252,7 +252,7 @@ fn int_bedrock_status() -> &'static str {                                       
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 2 static pins + 4 pipeline tests green; 4 schemas, 6 omni specs & FaithNet 0xFF verified.        | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 2 static pins + 4 pipeline tests green; 7 schemas, 6 omni specs & FaithNet 0xFF verified.        | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Integrated bedrock suite idle at equilibrium ready for Tier-4 polyglot system validation.        | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Schema drift, 64B alignment skew, or FaithNet 0xFF divergence fails Section 1..4 cleanly.        | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Static count/0xFF pin drift or bedrock_self_audit failure halts integration compilation.         | || [C.2] NULL HALT ||

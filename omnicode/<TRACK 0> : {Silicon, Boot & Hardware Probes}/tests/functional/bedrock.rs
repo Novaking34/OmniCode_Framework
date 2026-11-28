@@ -60,7 +60,8 @@ use omnicode_track0::registers::AlignedRegBank;                                 
 use omnicode_track0::{                                                                                               // | || [O.2] USE_HB1   ||
     BEDROCK_ACTIVE_MASK_RUST, BEDROCK_BIT_CAPABILITIES, BEDROCK_BIT_LANDMARKS,                                       // | || [O.2] USE_HB2   ||
     BEDROCK_BIT_REG_READER, BEDROCK_BIT_REGISTERS, BEDROCK_BIT_SCAN, BEDROCK_BIT_SENTINEL_READER,                    // | || [O.2] USE_HB3   ||
-    BEDROCK_BIT_SENTINELS, BEDROCK_MODULE_ID, ChassisProbe, RegBank, ScanError, SentinelCode,                        // | || [O.2] USE_HB4   ||
+    BEDROCK_BIT_SENTINELS, BEDROCK_BIT_TRIT, BEDROCK_MODULE_ID, ChassisProbe, RegBank, ScanError,                    // | || [O.2] USE_HB4A  ||
+    SentinelCode,                                                                                                    // | || [O.2] USE_HB4   ||
     TIER_IDEAL, TIER_MAX, TIER_MIN, TIER_NULL, VAULT_RECORD_BYTES, VIEW_COLS_COMPACT,                                // | || [O.2] USE_HB5   ||
     VIEW_COLS_CONTENT, VIEW_COLS_RESCUE, VIEW_COLS_SOVEREIGN, arch_name, bedrock_mask_is_coherent,                   // | || [O.2] USE_HB6   ||
     bedrock_self_audit, bedrock_status, classify_cacheline, classify_simd, plat_name, probe_chassis,                 // | || [O.2] USE_HB7   ||
@@ -120,7 +121,7 @@ const fn expected_silicon_tier_ok() -> bool {                                   
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
 // || | WHY Everyday: Confirms ASCII/hex parsing, host probe card, silicon tiers, and error traps work publicly.        | || [A.0] HUMAN     ||
 // || | WHY Systems: Locks 3 static pins; executes func_bedrock_self_audit() and 4 coarse public API tests.             | || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=0x1F mask | Throw=Halt on shebang | Tripwire=TIER_NULL/mask!=0x1F (+1/0/-1/NULL T4)         | || [A.0] TRIAD     ||
+// || | Signal Triad: Catch=0x3F mask | Throw=Halt on shebang | Tripwire=TIER_NULL/mask!=0x3F (+1/0/-1/NULL T4)         | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
 // || | @audit_contract+ static_asserts=3|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
 // || | @audit_contract+ t4_tripwires=true|zero_heap=true|no_leak=true                                                  | || [A.0] CONTRACT2 ||
@@ -168,14 +169,15 @@ fn test_func_bedrock_sec2_never_fail_trap_sentinel_mapping() {                  
     assert_eq!(classify_cacheline(48), TIER_NULL);                                                                   // | || [A.3] T2_CLN    ||
     assert_eq!(classify_simd(24), TIER_NULL);                                                                        // | || [A.3] T2_SMN    ||
     assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_SCAN));                                                            // | || [A.3] T2_DSCN   ||
+    assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_TRIT));                                                            // | || [A.3] T2_DTRT   ||
     assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_REGISTERS));                                                       // | || [A.3] T2_DREG   ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (143-Col Vault, Silicon Bounds, Slab/RegBank Stride & 0x1F Closure)                         // | || [A.3] SEC3      ||
+// Section 3: Invariants (143-Col Vault, Silicon Bounds, Slab/RegBank Stride & 0x3F Closure)                         // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_func_bedrock_sec3_invariants_vault_cols_and_status() {                                                       // | || [A.3] T3_FN     ||
     assert_eq!(TABLET_VAULT_COLS, 143);                                                                              // | || [A.3] T3_V143   ||
     assert_eq!(bedrock_status(), "READY");                                                                           // | || [A.3] T3_BSTS   ||
-    assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x1F);                                                                      // | || [A.3] T3_M1F    ||
+    assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x3F);                                                                      // | || [A.3] T3_M3F    ||
     assert!(bedrock_mask_is_coherent(BEDROCK_ACTIVE_MASK_RUST));                                                     // | || [A.3] T3_MCOH   ||
     assert_eq!(classify_cacheline(32), TIER_MIN);                                                                    // | || [A.3] T3_CL32   ||
     assert_eq!(classify_cacheline(64), TIER_IDEAL);                                                                  // | || [A.3] T3_CL64   ||
@@ -186,11 +188,11 @@ fn test_func_bedrock_sec3_invariants_vault_cols_and_status() {                  
     );                                                                                                               // | || [A.3] T3_SLAB4  ||
     assert_eq!((regbank_stride_bytes(32), regbank_stride_bytes(64)), (224, 256));                                    // | || [A.3] T3_STRD   ||
     assert_eq!(size_of::<RegBank>(), 208);                                                                           // | || [A.3] T3_RB208  ||
-    let seven =                                                                                                      // | || [A.3] T3_7A     ||
-        BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN | BEDROCK_BIT_REGISTERS                                             // | || [A.3] T3_7B1    ||
-            | BEDROCK_BIT_SENTINEL_READER | BEDROCK_BIT_REG_READER                                                   // | || [A.3] T3_7B2    ||
-            | BEDROCK_BIT_CAPABILITIES | BEDROCK_BIT_LANDMARKS;                                                      // | || [A.3] T3_7C     ||
-    assert_eq!(seven, 0x7F);                                                                                         // | || [A.3] T3_7D     ||
+    let eight =                                                                                                      // | || [A.3] T3_8A     ||
+        BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN | BEDROCK_BIT_TRIT | BEDROCK_BIT_REGISTERS                          // | || [A.3] T3_8B1    ||
+            | BEDROCK_BIT_SENTINEL_READER | BEDROCK_BIT_REG_READER                                                   // | || [A.3] T3_8B2    ||
+            | BEDROCK_BIT_CAPABILITIES | BEDROCK_BIT_LANDMARKS;                                                      // | || [A.3] T3_8C     ||
+    assert_eq!(eight, 0xFF);                                                                                         // | || [A.3] T3_8D     ||
 }                                                                                                                    // | || [A.3] T3_END    ||
 // Section 4: Emergence (Self-Audit & Functional Bedrock Readiness Convergence)                                      // | || [A.3] SEC4      ||
 #[test]                                                                                                              // | || [A.3] T4_ATT    ||

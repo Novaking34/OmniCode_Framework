@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; no_std pure core Floor 2B Leaf 1)                             | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 #![no_std] pure core | zero_unsafe | ALLOC_ZERO_HEAP                       | || [M.5] CHASSIS   ||
 // || | @scale         O(N) non-allocating ASCII scans & checked decimal/hex/bool/range decoders                        | || [M.5] SCALE     ||
-// || | @seams         in: scan/types.rs | out: scan/{vault,mod}.rs, sentinel/reg readers, scan/parse.h                 | || [M.6] SEAMS     ||
+// || | @seams         in: scan/types.rs | out: scan/{vault,mod}.rs, readers/{sent,reg}.rs, scan/parse.h                | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Strictly 7-bit ASCII (0x20..=0x7E plus CR/LF/TAB); binary bytes fail fast with line number.   | || [M.6] INVAR 2   ||
 // || |                3. Checked arithmetic & explicit hex nibble caps reject wrap-around and oversized 0x00FF tokens. | || [M.6] INVAR 3   ||
@@ -161,6 +161,21 @@ pub fn leading_token(s: &str) -> &str {                                         
         None => t,                                                                                                   // | || [B.1] LT_N      ||
     }                                                                                                                // | || [B.1] LT_M      ||
 }                                                                                                                    // | || [B.1] LT_END    ||
+/** Splits `s` into exactly two ASCII-whitespace tokens, rejecting missing or extra tokens. */                       // | || [B.1] DOC_ST1   ||
+/** */                                                                                                               // | || [B.1] DOC_ST2   ||
+/** # Examples */                                                                                                    // | || [B.1] DOC_ST3   ||
+/** ``` */                                                                                                           // | || [B.1] DOC_ST4   ||
+/** assert_eq!(omnicode_track0::scan::split_two_tokens("X+4 value"), Some(("X+4", "value"))); */                     // | || [B.1] DOC_ST5   ||
+/** assert_eq!(omnicode_track0::scan::split_two_tokens("X+4"), None); */                                             // | || [B.1] DOC_ST6   ||
+/** ``` */                                                                                                           // | || [B.1] DOC_ST7   ||
+#[must_use]                                                                                                          // | || [B.1] ST_MU     ||
+pub fn split_two_tokens(s: &str) -> Option<(&str, &str)> {                                                           // | || [B.1] FN_ST     ||
+    let mut parts = trim_ascii(s).split_ascii_whitespace();                                                          // | || [B.1] ST_P      ||
+    let first = parts.next()?;                                                                                       // | || [B.1] ST_F      ||
+    let second = parts.next()?;                                                                                      // | || [B.1] ST_S      ||
+    if parts.next().is_some() { return None; }                                                                       // | || [B.1] ST_EX     ||
+    Some((first, second))                                                                                            // | || [B.1] ST_OK     ||
+}                                                                                                                    // | || [B.1] ST_END    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||                                                                                                                     || [B.2] OPEN      ||
 // || +---[ B.2: {Circle} Overflow-Checked Decimal, Hex, Bool & Range Decoders | Z=0 COGS ]-----------------------------+ || [B.2] Z=0 BOX   ||
@@ -314,6 +329,15 @@ pub fn parse_u8_range(s: &str, line: usize) -> Result<(u8, u8), ScanError> {    
     let (left, right) = t.split_once("..").ok_or(ScanError::InvalidField(line))?;                                    // | || [B.2] RNG_SP    ||
     Ok((parse_u8_dec(left, line)?, parse_u8_dec(right, line)?))                                                      // | || [B.2] RNG_RET   ||
 }                                                                                                                    // | || [B.2] RNG_END   ||
+/** Parses an inclusive signed `i8` range formatted as `A..B` (for example `-13..+13`). */                           // | || [B.2] DOC_I8RA  ||
+/** */                                                                                                               // | || [B.2] DOC_I8RB  ||
+/** # Errors */                                                                                                      // | || [B.2] DOC_I8RE  ||
+/** Returns [`ScanError::InvalidField`] without `..`, or `InvalidNumber` on bad bounds. */                           // | || [B.2] DOC_I8RC  ||
+pub fn parse_i8_range(s: &str, line: usize) -> Result<(i8, i8), ScanError> {                                         // | || [B.2] FN_I8R    ||
+    let t = trim_ascii(s);                                                                                           // | || [B.2] I8R_T     ||
+    let (left, right) = t.split_once("..").ok_or(ScanError::InvalidField(line))?;                                    // | || [B.2] I8R_SP    ||
+    Ok((parse_i8_dec(left, line)?, parse_i8_dec(right, line)?))                                                      // | || [B.2] I8R_RET   ||
+}                                                                                                                    // | || [B.2] I8R_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // ||   + - [ WHY: Dual-Audience Operational Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Turns plain ASCII spans into checked integers and flags with exact error line numbers. : || [Z:-1] HUMAN    ||
@@ -365,6 +389,9 @@ pub fn scan_parse_self_audit() -> Result<(), &'static str> {                    
     if parse_u8_hex("0x00FF", 2) != Err(ScanError::InvalidHex(2))                                                    // | || [A.2] SA_HX     ||
         || parse_bool_ascii("false", 1) != Ok(false)                                                                 // | || [A.2] SA_BL     ||
         || parse_u8_range("243..255", 1) != Ok((243, 255))                                                           // | || [A.2] SA_RNG    ||
+        || parse_i8_range("-13..+13", 1) != Ok((-13, 13))                                                            // | || [A.2] SA_IRG    ||
+        || split_two_tokens("X+4 exec_gp") != Some(("X+4", "exec_gp"))                                               // | || [A.2] SA_S2O    ||
+        || split_two_tokens("X+4 exec_gp extra").is_some()                                                           // | || [A.2] SA_S2B    ||
     {                                                                                                                // | || [A.2] SA_CHK    ||
         return Err("scan parse self-audit failed: hex nibble cap, bool, or range drifted");                          // | || [A.2] SA_CHKE   ||
     }                                                                                                                // | || [A.2] SA_E4     ||
@@ -388,6 +415,8 @@ mod tests {                                                                     
         assert_eq!(parse_u16_hex("0xABCD", 1), Ok(0xABCD));                                                          // | || [A.3] T1_A6     ||
         assert_eq!(parse_bool_ascii(" true ", 1), Ok(true));                                                         // | || [A.3] T1_A7     ||
         assert_eq!(parse_u8_range("0..242", 1), Ok((0, 242)));                                                       // | || [A.3] T1_A8     ||
+        assert_eq!(parse_i8_range("-13..+13", 1), Ok((-13, 13)));                                                    // | || [A.3] T1_A9     ||
+        assert_eq!(split_two_tokens("  X+4  \t value "), Some(("X+4", "value")));                                    // | || [A.3] T1_A10    ||
     }                                                                                                                // | || [A.3] T1_END    ||
     // Section 2: Never Fail (Non-ASCII, Sign Gap, Overflow & Oversized Hex)                                         // | || [A.3] SEC2      ||
     #[test]                                                                                                          // | || [A.3] T2_ATT    ||

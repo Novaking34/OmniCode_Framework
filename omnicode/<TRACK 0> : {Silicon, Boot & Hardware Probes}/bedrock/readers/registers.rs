@@ -1,18 +1,18 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Dual-Format Zero-Heap Registers Reader (.toml/.tablet)        | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | Track 0 Floor 4 Dual Zero-Heap Registers Reader (.toml/.tablet)       | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
 // +======================================================================================================================+===================+
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
-// || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/registers/reader.rs                        | || [M.1] FILE      ||
+// || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/readers/registers.rs                       | || [M.1] FILE      ||
 // || | @id            omnicode.track0.bedrock.registers.reader                                                         | || [M.2] IDENTITY  ||
 // || | @group         track0.bedrock.rust                                                                              | || [M.2] GROUP     ||
-// || | @layer         Track 0 Layer 1 - Silicon ABI Bedrock (Dual Registers Reader)                                    | || [M.2] LAYER     ||
+// || | @layer         Track 0 Layer 1 - Floor 4 Silicon ABI Bedrock (Dual Registers Reader)                            | || [M.2] LAYER     ||
 // || | @archetype     bedrock | zero_heap_dual_reader                                                                  | || [M.2] KIND      ||
 // || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-11-28                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -20,11 +20,11 @@
 // || | @system        OmniCode Track 0 Silicon ABI (`RegBank` / `RegisterTable`)                                       | || [M.4] SYSTEM    ||
 // || | @role          Parse Both registers.toml & registers.tablet Into Verified RegisterTable                         | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Dual Registers Reader)                        | || [M.4] MATURITY  ||
-// || | @chassis       zero-deps | Rust 2024 no_std pure core | C include/bedrock/registers/reader.h parity             | || [M.5] CHASSIS   ||
+// || | @chassis       zero-deps | Rust 2024 no_std pure core | C include/bedrock/readers/registers.h parity            | || [M.5] CHASSIS   ||
 // || | @scale         O(N) single-pass byte scan with zero heap allocations; O(1) RegisterTrace spans                  | || [M.5] SCALE     ||
-// || | @seams         in: data/abi/registers.{toml,tablet} | peers: registers/reader.h | out: RegisterTable            | || [M.6] SEAMS     ||
+// || | @seams         in: data/abi/registers.{toml,tablet} | peers: readers/registers.h | out: readers/mod.rs          | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
-// || |                2. Enforces 143@123 Option A, 140@120 transitional & 100@77 legacy walls + W^X passivity.        | || [M.6] INVAR 2   ||
+// || |                2. Enforces 143@123 Option A, 140@120 transitional & 100@77 legacy walls via TabletVaultCursor.  | || [M.6] INVAR 2   ||
 // || |                3. Verifies all 4 polarity planes, 27 tribble slots, and 1:1 RegisterTable symmetry.             | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
@@ -41,8 +41,8 @@
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Reads both the key-value register list (.toml) and the Option A 143-col geometric    : || [Z:-1] HUMAN    ||
 // ||   :     vault (.tablet) into one checked 208B contract so neither side can ever drift silently.                   : || [Z:-1] HUMAN2   ||
-// ||   :   For Systems Programmers & Architects: Pure core finite-state parsers reporting exact 1-based line spans     : || [M.8] ENGINE    ||
-// ||   :     and routing every wall, pillar, W^X, or parity breach via ScanError (0xF3 / 0xF9 / 0xFB).                 : || [M.8] ENGINE2   ||
+// ||   :   For Systems Programmers & Architects: Pure core finite-state parsers using scan::TabletVaultCursor and      : || [M.8] ENGINE    ||
+// ||   :     scan::{leading_token,parse_i8_range,split_two_tokens} reporting exact 1-based line spans cleanly.         : || [M.8] ENGINE2   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -52,12 +52,12 @@
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [O.1] OPEN      ||
 // || +---[ O.1: Module Documentation & Pure Core Imports | Z=0 MACHINE SURFACE ]---------------------------------------+ || [O.1] Z=0 BOX   ||
-/*! Dual-format `.toml` and `.tablet` zero-heap parsers for [`RegisterTable`]. */                                    // | || [O.1] DOC_M1    ||
+/*! Dual-format `.toml` and `.tablet` zero-heap parsers for [`crate::registers::RegisterTable`]. */                  // | || [O.1] DOC_M1    ||
 /*! */                                                                                                               // | || [O.1] DOC_M2    ||
 /*! # Examples */                                                                                                    // | || [O.1] DOC_M3    ||
 /*! */                                                                                                               // | || [O.1] DOC_M4    ||
 /*! ``` */                                                                                                           // | || [O.1] DOC_M5    ||
-/*! use omnicode_track0::registers::reader::register_reader_self_audit; */                                           // | || [O.1] DOC_M6    ||
+/*! use omnicode_track0::readers::registers::register_reader_self_audit; */                                          // | || [O.1] DOC_M6    ||
 /*! assert!(register_reader_self_audit().is_ok()); */                                                                // | || [O.1] DOC_M7    ||
 /*! ``` */                                                                                                           // | || [O.1] DOC_M8    ||
 use crate::registers::{                                                                                              // | || [O.1] USE_REG1  ||
@@ -65,10 +65,10 @@ use crate::registers::{                                                         
     RegisterTrace, canonical_slot, parse_tribble,                                                                    // | || [O.1] USE_REG3  ||
 };                                                                                                                   // | || [O.1] USE_REG4  ||
 use crate::scan::{                                                                                                   // | || [O.1] USE_SCN1  ||
-    FixedStr, ScanError, SourceFormat, SourceOrigin, SourceZone, clamp_u16, extract_gutter_bracket,                  // | || [O.1] USE_SCN2  ||
-    parse_block_marker, parse_i16_dec, parse_i8_dec, parse_room_marker, parse_toml_kv,                               // | || [O.1] USE_SCN3  ||
-    parse_u16_dec, parse_u8_dec, split_pipes, strip_cr, strip_toml_comment, trim_ascii,                              // | || [O.1] USE_SCN4  ||
-    unquote_toml_str, validate_ascii, validate_tablet_line,                                                          // | || [O.1] USE_SCN5  ||
+    FixedStr, ScanError, SourceFormat, SourceOrigin, SourceZone, TabletVaultCursor, clamp_u16,                       // | || [O.1] USE_SCN2  ||
+    extract_gutter_bracket, leading_token, parse_i16_dec, parse_i8_dec, parse_i8_range,                              // | || [O.1] USE_SCN3  ||
+    parse_toml_kv, parse_u16_dec, parse_u8_dec, split_pipes, split_two_tokens, strip_cr,                             // | || [O.1] USE_SCN4  ||
+    strip_toml_comment, trim_ascii, unquote_toml_str, validate_ascii,                                                // | || [O.1] USE_SCN5  ||
 };                                                                                                                   // | || [O.1] USE_SCN6  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
@@ -175,7 +175,7 @@ impl PendingRegister {                                                          
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Dual .toml and .tablet Register Parsers                     || [Z:+1] BODY     ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Dual .toml and .tablet Register Parsers                    || [Z:+1] BODY     ||
 // || Org Map: [B.0] Index | [B.1] TOML Registers Reader | [B.2] Geometric .tablet Registers Vault Reader                 || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [B.0] OPEN      ||
@@ -329,20 +329,11 @@ pub fn parse_registers_toml(raw: &[u8]) -> Result<RegisterTable, ScanError> {   
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||                                                                                                                     || [B.2] OPEN      ||
 // || +---[ B.2: <Triangle> Geometric Option A `.tablet` Registers Vault Reader | Z=0 COGS ]----------------------------+ || [B.2] Z=0 BOX   ||
-fn leading_ascii_token(s: &str) -> &str {                                                                            // | || [B.2] FN_LAT    ||
-    let t = trim_ascii(s);                                                                                           // | || [B.2] LAT_T     ||
-    match t.find([' ', '(']) { Some(idx) => trim_ascii(&t[..idx]), None => t }                                       // | || [B.2] LAT_MT    ||
-}                                                                                                                    // | || [B.2] FN_LATE   ||
-fn parse_i8_range(s: &str, line_no: usize) -> Result<(i8, i8), ScanError> {                                          // | || [B.2] FN_P8R    ||
-    let t = trim_ascii(s);                                                                                           // | || [B.2] P8R_T     ||
-    let (left, right) = t.split_once("..").ok_or(ScanError::InvalidField(line_no))?;                                 // | || [B.2] P8R_SP    ||
-    Ok((parse_i8_dec(left, line_no)?, parse_i8_dec(right, line_no)?))                                                // | || [B.2] P8R_OK    ||
-}                                                                                                                    // | || [B.2] FN_P8RE   ||
 fn parse_reg_room22_pair(                                                                                            // | || [B.2] FN_R22    ||
     pair: &str, gutter: &str, line_no: usize, table: &mut RegisterTable,                                             // | || [B.2] R22_P     ||
 ) -> Result<(), ScanError> {                                                                                         // | || [B.2] R22_R     ||
     if let Some((_, gval)) = gutter.split_once("size:") {                                                            // | || [B.2] R22_GUT   ||
-        table.regbank_size_bytes = parse_u16_dec(leading_ascii_token(gval), line_no)?;                               // | || [B.2] R22_GSZ   ||
+        table.regbank_size_bytes = parse_u16_dec(leading_token(gval), line_no)?;                                     // | || [B.2] R22_GSZ   ||
     }                                                                                                                // | || [B.2] R22_GE    ||
     let Some((k, v)) = pair.split_once(':') else { return Ok(()); };                                                 // | || [B.2] R22_KV    ||
     let (key, val) = (trim_ascii(k), trim_ascii(v));                                                                 // | || [B.2] R22_KVT   ||
@@ -352,8 +343,8 @@ fn parse_reg_room22_pair(                                                       
             table.address_min = lo;                                                                                  // | || [B.2] R22_RA2   ||
             table.address_max = hi;                                                                                  // | || [B.2] R22_RA3   ||
         }                                                                                                            // | || [B.2] R22_RAE   ||
-        "total_slots" => table.slots_total = parse_u8_dec(leading_ascii_token(val), line_no)?,                       // | || [B.2] R22_TS    ||
-        "stored_slots" => table.stored_slots = parse_u8_dec(leading_ascii_token(val), line_no)?,                     // | || [B.2] R22_SS    ||
+        "total_slots" => table.slots_total = parse_u8_dec(leading_token(val), line_no)?,                             // | || [B.2] R22_TS    ||
+        "stored_slots" => table.stored_slots = parse_u8_dec(leading_token(val), line_no)?,                           // | || [B.2] R22_SS    ||
         "word_width" => {                                                                                            // | || [B.2] R22_WW    ||
             if let Some(open) = val.find('(')                                                                        // | || [B.2] R22_WW1   ||
                 && let Some(b_pos) = val[open + 1..].find('B')                                                       // | || [B.2] R22_WW2   ||
@@ -367,10 +358,7 @@ fn parse_reg_room22_pair(                                                       
 }                                                                                                                    // | || [B.2] FN_R22E   ||
 fn split_code_and_group(tag: &str, line_no: usize)                                                                   // | || [B.2] FN_SCGA   ||
 -> Result<(FixedStr<8>, FixedStr<16>), ScanError> {                                                                  // | || [B.2] FN_SCGB   ||
-    let mut parts = trim_ascii(tag).split_ascii_whitespace();                                                        // | || [B.2] SCG_P     ||
-    let code = parts.next().ok_or(ScanError::InvalidField(line_no))?;                                                // | || [B.2] SCG_C     ||
-    let group = parts.next().ok_or(ScanError::InvalidField(line_no))?;                                               // | || [B.2] SCG_G     ||
-    if parts.next().is_some() { return Err(ScanError::InvalidField(line_no)); }                                      // | || [B.2] SCG_EX    ||
+    let (code, group) = split_two_tokens(tag).ok_or(ScanError::InvalidField(line_no))?;                              // | || [B.2] SCG_SPLT  ||
     Ok((FixedStr::from_checked_str(code, line_no)?, FixedStr::from_checked_str(group, line_no)?))                    // | || [B.2] SCG_OK    ||
 }                                                                                                                    // | || [B.2] FN_SCGE   ||
 /** Parses geometric `data/abi/registers.tablet` into `(RegisterTable, RegisterTrace)` cleanly. */                   // | || [B.2] TB_DOC1   ||
@@ -385,38 +373,25 @@ pub fn parse_registers_tablet_with_trace(                                       
     let text = validate_ascii(raw)?;                                                                                 // | || [B.2] TBT_ASC   ||
     let mut table = RegisterTable::empty_zeroed();                                                                   // | || [B.2] TBT_TB    ||
     let mut trace = RegisterTrace::empty(SourceFormat::Tablet);                                                      // | || [B.2] TBT_TR    ||
-    let (mut expected_block, mut active_block, mut active_room) = (1u8, 0u8, (0u8, 0u8));                            // | || [B.2] TBT_ST    ||
-    let mut wx_safe = false;                                                                                         // | || [B.2] TBT_WX    ||
+    let mut vcur = TabletVaultCursor::new();                                                                         // | || [B.2] TBT_VCUR  ||
     let mut planes_seen = [false; PLANE_COUNT];                                                                      // | || [B.2] TBT_PS    ||
     let mut regs_seen = [false; REGISTER_SLOTS_TOTAL];                                                               // | || [B.2] TBT_RS    ||
     for (idx, raw_line) in text.lines().enumerate() {                                                                // | || [B.2] TBT_LP    ||
         let line_no = idx + 1;                                                                                       // | || [B.2] TBT_LN    ||
         trace.lines_scanned = clamp_u16(line_no);                                                                    // | || [B.2] TBT_LS    ||
-        let Some(row) = validate_tablet_line(strip_cr(raw_line), line_no)? else { continue; };                       // | || [B.2] TBT_VL    ||
-        if let Some(b) = parse_block_marker(row.inner) {                                                             // | || [B.2] TBT_BM    ||
-            if b != expected_block { return Err(ScanError::MissingBlock(expected_block)); }                          // | || [B.2] TBT_BMC   ||
-            active_block = b;                                                                                        // | || [B.2] TBT_BMA   ||
-            expected_block += 1;                                                                                     // | || [B.2] TBT_BME   ||
-            active_room = (0, 0);                                                                                    // | || [B.2] TBT_BMR   ||
-            continue;                                                                                                // | || [B.2] TBT_BMT   ||
-        }                                                                                                            // | || [B.2] TBT_BMND  ||
-        let is_wx = row.gutter.contains("wx_safe") || row.gutter.contains("pure_data")                               // | || [B.2] TBT_WX1   ||
-            || row.inner.contains("wx_safe");                                                                        // | || [B.2] TBT_WX2   ||
-        if active_block == 1 && is_wx { wx_safe = true; }                                                            // | || [B.2] TBT_WXS   ||
-        if let Some(room) = parse_room_marker(row.inner) { active_room = room; continue; }                           // | || [B.2] TBT_RM    ||
-        if active_block == 2 && active_room == (2, 2) {                                                              // | || [B.2] TBT_R22   ||
+        let Some(row) = vcur.step(raw_line, line_no)? else { continue; };                                            // | || [B.2] TBT_VL    ||
+        if vcur.active_block == 2 && vcur.active_room == (2, 2) {                                                    // | || [B.2] TBT_R22   ||
             parse_tablet_r22(row.inner, row.gutter, line_no, &mut table, &mut trace)?;                               // | || [B.2] TBT_R22C  ||
-        } else if active_block == 2 && active_room == (2, 3) {                                                       // | || [B.2] TBT_R23   ||
+        } else if vcur.active_block == 2 && vcur.active_room == (2, 3) {                                             // | || [B.2] TBT_R23   ||
             parse_tablet_r23(row.inner, line_no, &mut table, &mut trace, &mut planes_seen)?;                         // | || [B.2] TBT_R23C  ||
-        } else if active_block == 3 && active_room.0 == 3 {                                                          // | || [B.2] TBT_R3X   ||
+        } else if vcur.active_block == 3 && vcur.active_room.0 == 3 {                                                // | || [B.2] TBT_R3X   ||
             parse_tablet_r3(                                                                                         // | || [B.2] TBT_R3C1  ||
-                row.inner, row.gutter, active_room.1, line_no,                                                       // | || [B.2] TBT_R3C2A ||
+                row.inner, row.gutter, vcur.active_room.1, line_no,                                                  // | || [B.2] TBT_R3C2A ||
                 &mut table, &mut trace, &mut regs_seen,                                                              // | || [B.2] TBT_R3C2B ||
             )?;                                                                                                      // | || [B.2] TBT_R3C3  ||
         }                                                                                                            // | || [B.2] TBT_ENDI  ||
     }                                                                                                                // | || [B.2] TBT_LPE   ||
-    if expected_block <= 5 { return Err(ScanError::MissingBlock(expected_block)); }                                  // | || [B.2] TBT_MBLK  ||
-    if !wx_safe { return Err(ScanError::ExecutableViolation(1)); }                                                   // | || [B.2] TBT_NWX   ||
+    vcur.finish()?;                                                                                                  // | || [B.2] TBT_VFIN  ||
     verify_counts(&planes_seen, &regs_seen)?;                                                                        // | || [B.2] TBT_VC    ||
     table.validate_invariants()?;                                                                                    // | || [B.2] TBT_VI    ||
     Ok((table, trace))                                                                                               // | || [B.2] TBT_OK    ||
@@ -493,7 +468,7 @@ pub fn parse_registers_tablet(raw: &[u8]) -> Result<RegisterTable, ScanError> { 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // ||   + - [ WHY: Dual-Audience Operational Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Reads both registers.toml and 143-col registers.tablet cleanly with line citations.    : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Zero-heap accumulators flush nonzero SourceOrigin line spans on exit.   : || [Z:-1] ENGINE   ||
+// ||   : For Systems Programmers & Architects: Zero-heap TabletVaultCursor & accumulators flush nonzero spans on exit. : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ BODY CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
 // ||   : @body_contract archetype=operational|subsystems=2|no_std=true|zero_heap=true|zero_unsafe=true|no_leak=true    : || [Z:-1] PROMISE  ||
@@ -506,12 +481,15 @@ pub fn parse_registers_tablet(raw: &[u8]) -> Result<RegisterTable, ScanError> { 
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
-// || | WHY Everyday: Proves empty files, broken borders, and sneaky #! scripts are caught before data loads.           | || [A.0] HUMAN     ||
-// || | WHY Systems: Verification locks 3 const asserts; Validation runs register_reader_self_audit() + 4-section tests.| || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=Option/Continue | Throw=ScanError | Tripwire=W^X/Wall/const pins (+1/0/-1/NULL T4)          | || [A.0] TRIAD     ||
-// || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
-// || | @audit_contract+ static_asserts=3|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
-// || | @audit_contract+ t4_tripwires=true|zero_heap=true|no_leak=true                                                  | || [A.0] CONTRACT2 ||
+// || |   + - [ Dual-Audience WHY, QA Map & Audit Contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - +   | || [A.0] Z=-1 BOX  ||
+// || |   : [A.1] [VERIFY] Static Pins | [A.2] [VALIDATE] Self-Audit | [A.3] 4 DAR Unit Tests                       :   | || [A.0] Z=-1 MAP  ||
+// || |   : WHY Everyday: Proves empty files, broken borders, and sneaky #! scripts are caught before data loads.   :   | || [A.0] HUMAN     ||
+// || |   : WHY Systems: Verification locks 3 const asserts; Validation runs self_audit + 4 test sections.         :    | || [A.0] ENGINE    ||
+// || |   : Signal Triad: Catch=Option/Continue | Throw=ScanError | Tripwire=W^X/Wall/const pins (+1/0/-1/NULL T4)  :   | || [A.0] TRIAD     ||
+// || |   : @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                          :   | || [A.0] CONTRACT  ||
+// || |   : @audit_contract+ static_asserts=3|self_audit=true|unit_tests=4|four_sections=true                       :   | || [A.0] CONTRACT+ ||
+// || |   : @audit_contract+ t4_tripwires=true|zero_heap=true|no_leak=true                                          :   | || [A.0] CONTRACT2 ||
+// || |   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +   | || [A.0] Z=-1 END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Trace & Slot Count Pins | Z=0 PINS ]------------------------------------------------------+ || [A.1] Z=0 BOX   ||

@@ -217,7 +217,7 @@ fn chassis_int_sec3_invariants() -> Result<(), &'static str> {                  
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.4: {Circle} Section 4 Emergence & Contract - Multi-Floor Audit Sync | Z=0 EMERGE ]------------------------+ || [B.4] EMERGENCE ||
-/// Verifies Floor 1 chassis, Floor 2 scan, and Floor 6 bedrock converge on READY + 0x1F DAG.                        // | || [B.4] DOC_S4A   ||
+/// Verifies Floor 1 chassis, Floor 2 scan, and Floor 6 bedrock converge on READY + 0x3F DAG.                        // | || [B.4] DOC_S4A   ||
 /// Everyday: Confirms all lower layers report healthy alignment together without friction.                          // | || [B.4] DOC_S4B   ||
 /// Systems: Composes chassis_self_audit, scan_self_audit, bedrock_self_audit & mask coherence.                      // | || [B.4] DOC_S4C   ||
 fn chassis_int_sec4_emergence() -> Result<(), &'static str> {                                                        // | || [B.4] FN_S4     ||

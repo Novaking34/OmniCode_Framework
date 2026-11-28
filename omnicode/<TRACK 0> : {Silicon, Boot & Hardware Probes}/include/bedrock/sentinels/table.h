@@ -28,10 +28,10 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
 // || | @chassis       zero-deps | ASM + C99..C23 + C++20..23 + Rust SentinelTable POD Parity                           | ||                 ||
 // || | @scale         O(13) zero-heap canonical fill & O(13^2) uniqueness/contiguity/0xFF invariant proof              | ||                 ||
-// || | @seams         in: prelude/bytes.h, sentinels/{codes,dispatch}.h | out: sentinels.h, sentinels/reader.h         | ||                 ||
+// || | @seams         in: prelude/bytes.h, sentinels/{codes,dispatch}.h | out: sentinels.h, readers/sentinels.h        | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | ||                 ||
 // || |                2. Uses Floor 0 omni_copy_cstr_fixed cleanly (zero duplicated copy loops or libc string headers).| ||                 ||
-// || |                3. Preserves exact C-ABI layouts matching Rust SentinelSpec / SentinelTable & dual reader.h.     | ||                 ||
+// || |                3. Preserves C-ABI layouts matching Rust SentinelSpec / SentinelTable & readers/sentinels.h.     | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
@@ -135,7 +135,7 @@ typedef struct omnicode_sentinel_table omnicode_sentinel_table_t;               
 // || | - [B.1] [Square]   Table Builders : `omni_set_sentinel_entry`, `_table_zero`, `_table_canonical` cleanly.       | || [B.0] ITEM_1    ||
 // || | - [B.2] <Triangle> Span Equality  : `omni_sent_bytes_eq`, `omni_sent_matches_lit` without libc <string.h>.      | || [B.0] ITEM_2    ||
 // || | - [B.3] {Circle}   Table Verifier : `omni_sentinel_table_is_valid` locking bands, uniqueness & 0xFF anchor.     | || [B.0] ITEM_3    ||
-// || | - [B.4] {Circle}   WHY & Contract : Zero-heap Y-Space constructors before self_audit & reader.h consumption.    | || [B.0] ITEM_4    ||
+// || | - [B.4] {Circle}   WHY & Contract : Zero-heap Y-Space constructors before self_audit & readers/sentinels.h.     | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
@@ -235,7 +235,7 @@ static inline void omni_sentinel_table_canonical(omnicode_sentinel_table_t *out)
 // || +---[ B.2: <Triangle> Bounded Span Equality Helpers (Zero <string.h>) | Z=0 SPANS ]-------------------------------+ || [B.2] SPANS     ||
 /// @brief Compares two bounded POD byte spans up to len without calling <string.h>.                                 // | || [B.2] DOC_BEQ   ||
 /// @note Everyday: Compares fixed-length names safely even when pointers are null.                                  // | || [B.2] DOC_BEQ2  ||
-/// @note Systems: Freestanding equality helper consumed by sentinels/table.h & sentinels/reader.h.                  // | || [B.2] DOC_BEQ3  ||
+/// @note Systems: Freestanding equality helper consumed by sentinels/table.h & readers/sentinels.h.                 // | || [B.2] DOC_BEQ3  ||
 /// @param[in] a First buffer.                                                                                       // | || [B.2] DOC_BEQ4  ||
 /// @param[in] alen Length of first buffer.                                                                          // | || [B.2] DOC_BEQ5  ||
 /// @param[in] b Second buffer.                                                                                      // | || [B.2] DOC_BEQ6  ||
@@ -351,12 +351,61 @@ OMNI_NODISCARD static inline bool omni_sentinel_table_is_valid(                 
   }                                                                                                                  // | || [B.3] VAL_NEND  ||
   return true;                                                                                                       // | || [B.3] VAL_OK    ||
 }                                                                                                                    // | || [B.3] END_VAL   ||
+/// @brief Compares two omnicode_sentinel_spec_t slots over fields and active byte spans cleanly.                    // | || [B.3] DOC_SEQ   ||
+/// @return True iff pointers are non-NULL and every field + byte span matches.                                      // | || [B.3] DOC_SEQ2  ||
+OMNI_NODISCARD static inline bool omni_sentinel_spec_equal(                                                          // | || [B.3] FN_SEQ    ||
+    const omnicode_sentinel_spec_t *x, const omnicode_sentinel_spec_t *y) OMNI_NOEXCEPT {                            // | || [B.3] SEQ_P     ||
+  if (x == OMNI_NULL || y == OMNI_NULL) {                                                                            // | || [B.3] SEQ_NULL  ||
+    return false;                                                                                                    // | || [B.3] SEQ_RET0  ||
+  }                                                                                                                  // | || [B.3] SEQ_ENDN  ||
+  if (x->byte_dec != y->byte_dec || x->band != y->band ||                                                            // | || [B.3] SEQ_SC1   ||
+      x->t4_state != y->t4_state || x->recoverable != y->recoverable) {                                              // | || [B.3] SEQ_SC2   ||
+    return false;                                                                                                    // | || [B.3] SEQ_SCRET ||
+  }                                                                                                                  // | || [B.3] SEQ_ESC   ||
+  if (x->symbol_len > OMNI_SENTINEL_SYMBOL_CAP || y->symbol_len > OMNI_SENTINEL_SYMBOL_CAP ||                        // | || [B.3] SEQ_CAP1  ||
+      x->c_macro_len > OMNI_SENTINEL_MACRO_CAP || y->c_macro_len > OMNI_SENTINEL_MACRO_CAP) {                        // | || [B.3] SEQ_CAP2  ||
+    return false;                                                                                                    // | || [B.3] SEQ_CPRET ||
+  }                                                                                                                  // | || [B.3] SEQ_ECAP  ||
+  return omni_sent_bytes_eq(x->symbol, x->symbol_len, y->symbol, y->symbol_len) &&                                   // | || [B.3] SEQ_SYM   ||
+         omni_sent_bytes_eq(x->c_macro, x->c_macro_len, y->c_macro, y->c_macro_len);                                 // | || [B.3] SEQ_MAC   ||
+}                                                                                                                    // | || [B.3] END_SEQ   ||
+/// @brief Compares two full 13-slot SentinelTables field-by-field with OMNI_NULL protection.                        // | || [B.3] DOC_TEQ   ||
+/// @return True iff scalar bounds, 4 band descriptors, and all 13 sentinel specs match cleanly.                     // | || [B.3] DOC_TEQ2  ||
+OMNI_NODISCARD static inline bool omni_sentinel_tables_equal(                                                        // | || [B.3] FN_TEQ    ||
+    const omnicode_sentinel_table_t *a, const omnicode_sentinel_table_t *b) OMNI_NOEXCEPT {                          // | || [B.3] TEQ_P     ||
+  size_t i = 0U;                                                                                                     // | || [B.3] TEQ_I     ||
+  if (a == OMNI_NULL || b == OMNI_NULL) {                                                                            // | || [B.3] TEQ_NULL  ||
+    return false;                                                                                                    // | || [B.3] TEQ_RET0  ||
+  }                                                                                                                  // | || [B.3] TEQ_ENDN  ||
+  if (a->trits_per_tryte != b->trits_per_tryte || a->radix_states != b->radix_states ||                              // | || [B.3] TEQ_H1    ||
+      a->data_byte_min != b->data_byte_min || a->data_byte_max != b->data_byte_max ||                                // | || [B.3] TEQ_H2    ||
+      a->sentinel_byte_min != b->sentinel_byte_min ||                                                                // | || [B.3] TEQ_H3    ||
+      a->sentinel_byte_max != b->sentinel_byte_max ||                                                                // | || [B.3] TEQ_H4    ||
+      a->binary_bridge_trits != b->binary_bridge_trits ||                                                            // | || [B.3] TEQ_H5    ||
+      a->binary_bridge_states != b->binary_bridge_states) {                                                          // | || [B.3] TEQ_H6    ||
+    return false;                                                                                                    // | || [B.3] TEQ_HRET  ||
+  }                                                                                                                  // | || [B.3] TEQ_EHD   ||
+  for (i = 0U; i < OMNI_TRYTE5_BAND_COUNT; ++i) {                                                                    // | || [B.3] TEQ_BLP   ||
+    if (a->bands[i].band != b->bands[i].band ||                                                                      // | || [B.3] TEQ_B1    ||
+        a->bands[i].byte_min != b->bands[i].byte_min ||                                                              // | || [B.3] TEQ_B2    ||
+        a->bands[i].byte_max != b->bands[i].byte_max ||                                                              // | || [B.3] TEQ_B3    ||
+        a->bands[i].slot_count != b->bands[i].slot_count) {                                                          // | || [B.3] TEQ_B4    ||
+      return false;                                                                                                  // | || [B.3] TEQ_BRET  ||
+    }                                                                                                                // | || [B.3] TEQ_EB    ||
+  }                                                                                                                  // | || [B.3] TEQ_EBLP  ||
+  for (i = 0U; i < OMNI_TRYTE5_SENTINEL_COUNT; ++i) {                                                                // | || [B.3] TEQ_ELP   ||
+    if (!omni_sentinel_spec_equal(&a->entries[i], &b->entries[i])) {                                                 // | || [B.3] TEQ_ECMP  ||
+      return false;                                                                                                  // | || [B.3] TEQ_ERET  ||
+    }                                                                                                                // | || [B.3] TEQ_EE    ||
+  }                                                                                                                  // | || [B.3] TEQ_EELP  ||
+  return true;                                                                                                       // | || [B.3] TEQ_OK    ||
+}                                                                                                                    // | || [B.3] END_TEQ   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_END     ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] B.4 WHY  ||
 // ||   : For Everyday Builders: Keeps table builders, span compares, and validity checks clean without libc bloat.     : || [B.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Reuses Floor 0 bytes.h + Leaf 1 ROM seeds cleanly ahead of reader.h.    : || [B.4] ENGINE    ||
+// ||   : For Systems Programmers & Architects: Reuses Floor 0 bytes.h + Leaf 1 ROM seeds ahead of readers/sentinels.h. : || [B.4] ENGINE    ||
 // ||   : @body_contract archetype=operational|subsystems=4|zero_heap=true|omni_null=true|no_leak=true                  : || [B.4] CONTRACT  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // +======================================================================================================================+===================+
@@ -370,7 +419,7 @@ OMNI_NODISCARD static inline bool omni_sentinel_table_is_valid(                 
 // || | - [A.1] [VERIFY]   Static Caps & Sizes   : 2 OMNI_STATIC_ASSERT pins lock SYMBOL_CAP=24, MACRO_CAP=32 & PODs.   | || [A.0] ITEM_1    ||
 // || | - [A.2] [VALIDATE] Non-Destructive Audit : `omni_sentinels_self_audit` proves canonical table, traps & NULLs.   | || [A.0] ITEM_2    ||
 // || | - [A.3] [TRIAD]    Catch/Throw/Tripwire  : Live OMNI_TRIPWIRE & table triad gate (+1/0/-1/NULL).                | || [A.0] ITEM_3    ||
-// || | - [A.4] [EMERGE]   Contract Handshake    : Clean Floor 2A DAR closure prior to reader.h & Closing.              | || [A.0] ITEM_4    ||
+// || | - [A.4] [EMERGE]   Contract Handshake    : Clean Floor 2A DAR closure prior to readers/sentinels.h & Closing.   | || [A.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
@@ -430,6 +479,10 @@ OMNI_NODISCARD static inline bool omni_sentinels_self_audit(void) OMNI_NOEXCEPT 
   if (omni_sentinel_table_is_valid(&bad)) {                                                                          // | || [A.2] AUD_M2CHK ||
     return false;                                                                                                    // | || [A.2] AUD_M2RET ||
   }                                                                                                                  // | || [A.2] AUD_M2END ||
+  if (!omni_sentinel_tables_equal(&tbl, &tbl) || omni_sentinel_tables_equal(&tbl, &bad) ||                           // | || [A.2] AUD_EQ    ||
+      omni_sentinel_tables_equal(&tbl, OMNI_NULL)) {                                                                 // | || [A.2] AUD_EQN   ||
+    return false;                                                                                                    // | || [A.2] AUD_EQR   ||
+  }                                                                                                                  // | || [A.2] AUD_EQE   ||
   return true;                                                                                                       // | || [A.2] AUD_OK    ||
 }                                                                                                                    // | || [A.2] END_AUDIT ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
@@ -487,7 +540,7 @@ OMNI_NODISCARD static inline int omni_sentinels_table_triad_gate(               
 // || | - await    : 0:AWAIT      ( Null table pointer cleanly held before parser fills slots from disk blueprints )    | || [C.1] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Band gap, duplicate c_macro/symbol, or recoverable 0xFF tamper rejected cleanly )   | || [C.1] POS_3     ||
 // || | - halt     : NULL:HALT    ( Compiled table invariant drift or FaithNet 0xFF anchor skew trips abort closed )    | || [C.1] POS_4     ||
-// || | - batons   : bedrock/sentinels/sentinels.h | sentinels/reader.h | bedrock.h                                     | || [C.1] CONSUMERS ||
+// || | - batons   : bedrock/sentinels/sentinels.h | readers/sentinels.h | bedrock.h                                    | || [C.1] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.2: Polyglot Extern-C & Assembler Firewall Closure | Z=0 CLOSURE ]-----------------------------------------+ || [C.2] CPP_ASM   ||

@@ -32,7 +32,7 @@
 // || | @width_ladder  8-bit / 16-bit / 32-bit / 64-bit unsigned & i8 / i16 signed + 1..16 hex nibble bounds            | || [EXT] LADDER    ||
 // || | @envelope      u8<=255 | u16<=65535 | u32<=4294967295 | i8 in [-128..127] | i16 in [-32768..32767] | 7-bit ASCII| || [EXT] ENVELOPE  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: bedrock/prelude.h, bedrock/scan/types.h | out: bedrock/scan/vault.h, bedrock/scan.h          | ||                 ||
+// || | @seams         in: bedrock/prelude.h, bedrock/scan/types.h | out: bedrock/scan/vault.h, bedrock/scan/scan.h     | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).               | ||                 ||
 // || |                2. Zero <string.h>, <stdlib.h>, or <stdio.h>; null pointers fail closed via OMNI_NULL checks.    | ||                 ||
 // || |                3. Signed i16 accumulator avoids signed UB; hex nibble cap rejects oversized 0x00FF for uint8_t. | ||                 ||
@@ -53,7 +53,7 @@
 // ||   :   For Everyday Builders: Splits lines, trims spaces, and turns plain ASCII text into checked numbers without  : || [M.8] HUMAN     ||
 // ||   :     needing OS string libraries or dynamic memory allocation.                                                 : ||                 ||
 // ||   :   For Systems Programmers & Architects: Atomic Floor 2B Leaf 1 owning 11 omni_slice_* primitives and 14       : || [M.8] ENGINE    ||
-// ||   :     ASCII/line/radix/bool/copy decoders shared cleanly by scan/vault.h, sentinels/reader.h & registers/reader.: ||                 ||
+// ||   :     ASCII/line/radix/bool/copy decoders shared cleanly by scan/vault.h & readers/{sentinels,registers}.h.     : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // +======================================================================================================================+===================+
 
@@ -260,6 +260,39 @@ OMNI_NODISCARD static inline omni_slice_t omni_leading_token(omni_slice_t s) OMN
   }                                                                                                                  // | || [B.1] TOK_ELOOP ||
   return s;                                                                                                          // | || [B.1] RET_TOK   ||
 }                                                                                                                    // | || [B.1] END_TOK   ||
+/** @brief Split `s` into two whitespace-separated tokens; reject 1 or 3+ tokens. */                                 // | || [B.1] DOC_SP2   ||
+OMNI_NODISCARD static inline bool omni_split_two_tokens(                                                             // | || [B.1] FN_SP2A   ||
+    omni_slice_t s, omni_slice_t *first, omni_slice_t *second) OMNI_NOEXCEPT {                                       // | || [B.1] FN_SP2B   ||
+  size_t i = 0U;                                                                                                     // | || [B.1] SP2_I     ||
+  size_t j = 0U;                                                                                                     // | || [B.1] SP2_J     ||
+  if (first == OMNI_NULL || second == OMNI_NULL) {                                                                   // | || [B.1] SP2_NULL  ||
+    return false;                                                                                                    // | || [B.1] SP2_F1    ||
+  }                                                                                                                  // | || [B.1] SP2_E1    ||
+  s = omni_slice_trim(s);                                                                                            // | || [B.1] SP2_TRIM  ||
+  if (s.len == 0U || s.ptr == OMNI_NULL) {                                                                           // | || [B.1] SP2_EMP   ||
+    return false;                                                                                                    // | || [B.1] SP2_F2    ||
+  }                                                                                                                  // | || [B.1] SP2_E2    ||
+  while (i < s.len && !omni_is_space(s.ptr[i])) {                                                                    // | || [B.1] SP2_LP1   ||
+    i += 1U;                                                                                                         // | || [B.1] SP2_INC1  ||
+  }                                                                                                                  // | || [B.1] SP2_ELP1  ||
+  if (i == 0U || i >= s.len) {                                                                                       // | || [B.1] SP2_CHK1  ||
+    return false;                                                                                                    // | || [B.1] SP2_F3    ||
+  }                                                                                                                  // | || [B.1] SP2_E3    ||
+  first->ptr = s.ptr;                                                                                                // | || [B.1] SP2_FPTR  ||
+  first->len = i;                                                                                                    // | || [B.1] SP2_FLEN  ||
+  second->ptr = s.ptr + i;                                                                                           // | || [B.1] SP2_SPTR  ||
+  second->len = s.len - i;                                                                                           // | || [B.1] SP2_SLEN  ||
+  *second = omni_slice_trim(*second);                                                                                // | || [B.1] SP2_STRM  ||
+  if (second->len == 0U) {                                                                                           // | || [B.1] SP2_CHK2  ||
+    return false;                                                                                                    // | || [B.1] SP2_F4    ||
+  }                                                                                                                  // | || [B.1] SP2_E4    ||
+  for (j = 0U; j < second->len; ++j) {                                                                               // | || [B.1] SP2_LP2   ||
+    if (omni_is_space(second->ptr[j])) {                                                                             // | || [B.1] SP2_3RD   ||
+      return false;                                                                                                  // | || [B.1] SP2_F5    ||
+    }                                                                                                                // | || [B.1] SP2_E5    ||
+  }                                                                                                                  // | || [B.1] SP2_ELP2  ||
+  return true;                                                                                                       // | || [B.1] RET_SP2   ||
+}                                                                                                                    // | || [B.1] END_SP2   ||
 /** @brief Constant-length `n`-byte buffer equality check without `<string.h>` dependency. */                        // | || [B.1] DOC_FXEQ  ||
 OMNI_NODISCARD static inline bool omni_fixed_bytes_equal(                                                            // | || [B.1] FN_FXEQA  ||
     const char *a, const char *b, size_t n) OMNI_NOEXCEPT {                                                          // | || [B.1] FN_FXEQB  ||
@@ -451,6 +484,17 @@ omni_parse_i8_slice(omni_slice_t s, int8_t *out_val) OMNI_NOEXCEPT {            
   *out_val = (int8_t)v;                                                                                              // | || [B.2] I8_OUT    ||
   return true;                                                                                                       // | || [B.2] RET_I8OK  ||
 }                                                                                                                    // | || [B.2] END_I8    ||
+/** @brief Parse signed `i8` range `"lo..hi"` (`-128..127`) cleanly using `omni_split_once_dots`. */                 // | || [B.2] DOC_I8R   ||
+OMNI_NODISCARD static inline bool omni_parse_i8_range(                                                               // | || [B.2] FN_I8R    ||
+    omni_slice_t s, int8_t *out_min, int8_t *out_max) OMNI_NOEXCEPT {                                                // | || [B.2] I8R_P     ||
+  omni_slice_t lo;                                                                                                   // | || [B.2] I8R_LO    ||
+  omni_slice_t hi;                                                                                                   // | || [B.2] I8R_HI    ||
+  if (out_min == OMNI_NULL || out_max == OMNI_NULL ||                                                                // | || [B.2] I8R_CHK1  ||
+      !omni_split_once_dots(omni_slice_trim(s), &lo, &hi)) {                                                         // | || [B.2] I8R_CHK2  ||
+    return false;                                                                                                    // | || [B.2] I8R_F     ||
+  }                                                                                                                  // | || [B.2] I8R_E     ||
+  return omni_parse_i8_slice(lo, out_min) && omni_parse_i8_slice(hi, out_max);                                       // | || [B.2] RET_I8R   ||
+}                                                                                                                    // | || [B.2] END_I8R   ||
 /** @brief Parse 0x/0X-prefixed 64-bit hex slice without wraparound (1..16 nibbles). */                              // | || [B.2] DOC_HX64  ||
 OMNI_NODISCARD static inline bool                                                                                    // | || [B.2] RET_HX64  ||
 omni_parse_hex_u64_slice(omni_slice_t s, uint64_t *out_val) OMNI_NOEXCEPT {                                          // | || [B.2] FN_HX64   ||
@@ -616,6 +660,25 @@ OMNI_NODISCARD static inline bool omni_scan_parse_self_audit(void) OMNI_NOEXCEPT
       omni_validate_ascii_span(OMNI_NULL, 0U)) {                                                                     // | || [A.2] CHK_ANUL  ||
     return false;                                                                                                    // | || [A.2] RET_F4    ||
   }                                                                                                                  // | || [A.2] END_F4    ||
+  {                                                                                                                  // | || [A.2] EXT_S     ||
+    omni_slice_t s2ok;                                                                                               // | || [A.2] S2_OK     ||
+    omni_slice_t s2bd;                                                                                               // | || [A.2] S2_BD     ||
+    omni_slice_t srng;                                                                                               // | || [A.2] S_RNG     ||
+    omni_slice_t t1;                                                                                                 // | || [A.2] T1        ||
+    omni_slice_t t2;                                                                                                 // | || [A.2] T2        ||
+    int8_t rmin = 0;                                                                                                 // | || [A.2] RMIN      ||
+    int8_t rmax = 0;                                                                                                 // | || [A.2] RMAX      ||
+    s2ok.ptr = "X+4 exec_gp"; s2ok.len = 11U;                                                                        // | || [A.2] S2_P1     ||
+    s2bd.ptr = "X+4 exec extra"; s2bd.len = 14U;                                                                     // | || [A.2] S2_P2     ||
+    srng.ptr = "-13..+13"; srng.len = 8U;                                                                            // | || [A.2] SR_P1     ||
+    if (!omni_split_two_tokens(s2ok, &t1, &t2) || !omni_slice_eq(t1, "X+4") ||                                       // | || [A.2] CHK_S2A   ||
+        !omni_slice_eq(t2, "exec_gp") || omni_split_two_tokens(s2bd, &t1, &t2) ||                                    // | || [A.2] CHK_S2B   ||
+        omni_split_two_tokens(s2ok, OMNI_NULL, &t2) ||                                                               // | || [A.2] CHK_S2N   ||
+        !omni_parse_i8_range(srng, &rmin, &rmax) || rmin != -13 || rmax != 13 ||                                     // | || [A.2] CHK_RGA   ||
+        omni_parse_i8_range(s2ok, &rmin, &rmax) || omni_parse_i8_range(srng, OMNI_NULL, &rmax)) {                    // | || [A.2] CHK_RGB   ||
+      return false;                                                                                                  // | || [A.2] RET_F5    ||
+    }                                                                                                                // | || [A.2] EXT_CK    ||
+  }                                                                                                                  // | || [A.2] EXT_E     ||
   return true;                                                                                                       // | || [A.2] SA_OK     ||
 }                                                                                                                    // | || [A.2] END_SA    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
@@ -675,7 +738,7 @@ omni_scan_parse_triad_gate(const char *buf, size_t len) OMNI_NOEXCEPT {         
 // || | - await    : 0:AWAIT      ( Empty valid ASCII span paused cleanly prior to vault.h line parsing )               | || [C.2] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Non-ASCII byte, radix overflow, hex width error, or null slice pointer caught )     | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Failed static ASCII envelope pin or omni_scan_parse_self_audit locks decoder bus )  | || [C.2] POS_4     ||
-// || | - batons   : bedrock/scan/vault.h | bedrock/scan.h | sentinels/reader.h | registers/reader.h | scan/parse.rs    | || [C.2] CONSUMERS ||
+// || | - batons   : scan/vault.h | bedrock/scan/scan.h | readers/sentinels.h | readers/registers.h | scan/parse.rs     | || [C.2] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.3: Polyglot Extern-C Closure | Z=0 CLOSURE ]--------------------------------------------------------------+ || [C.3] CPP_ASM   ||

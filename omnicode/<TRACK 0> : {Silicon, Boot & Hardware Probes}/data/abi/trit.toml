@@ -1,0 +1,345 @@
+# +===========================================================================================================================================+
+# || BLOCK 1: METADATA VAULT | <PASSIVE> <inert> Track 0 Bit-Trit & 8-Bit Packing ABI [Option A]      | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
+# +=======================================================================================================================+===================+
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-----------------------------------+ || [Z:0] M.1..M.3  ||
+# || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+# || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/trit.toml                                 | || [M.1] FILE      ||
+# || | @id             omnicode.track0.data.abi.trit                                                                    | || [M.2] IDENTITY  ||
+# || | @group          track0.data.abi                                                                                  | || [M.2] GROUP     ||
+# || | @layer          Track 0 Layer 0 - Balanced Ternary Silicon Bit-Trit & Packing ABI                                | || [M.2] LAYER     ||
+# || | @archetype      data | balanced_ternary_silicon_codec                                                            | || [M.2] KIND      ||
+# || | @ontology       <PASSIVE> <inert> [ toml_twin ] | Option A 143+1 LF = 144 B | Bit-Trit Silicon Twin              | || [M.2] ONTOLOGY  ||
+# || | @version        0.1.3-dev                                                                                        | || [M.3] VERSION   ||
+# || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+# || | @interface_rev  Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+# || | @created        2026-11-27                                                                                       | || [M.3] CREATED   ||
+# || | @updated        2026-11-27                                                                                       | || [M.3] UPDATED   ||
+# || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+# || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
+# || | @status         active_leg_0_pass_1                                                                              | || [M.3] STATUS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-----------------------------------+ || [Z:0] M.4..M.6  ||
+# || | @system         OmniCode Track 0 Balanced Ternary & Bit-Trit Packing ABI (`OMNI_RAIL_*` / `Tryte5` / `DualRail`) | || [M.4] SYSTEM    ||
+# || | @role           Truth Source for Bit-Trit Tower (1..8), 8-Bit Packs, Dual-Rail Truth Tables & Wall Policies      | || [M.4] ROLE      ||
+# || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Pass-1 Active Twin)                      | || [M.4] MATURITY  ||
+# || | @chassis        clean-room | pure_data_wx_safe | zero_heap | zero_exec                                           | || [M.5] CHASSIS   ||
+# || | @scale          4 dual-rail codes, 8 [d|b1 b0] packets, 8 byte packs, 27 powers of 3 (3^0..3^26), 4 wall guards  | || [M.5] SCALE     ||
+# || | @seams          pairs: ./trit.tablet | out: include/bedrock/trit/, bedrock/trit/, Track 1 VM                     | || [M.6] SEAMS     ||
+# || | @wx_safe        true                                                                                             | || [M.6] wx_safe   ||
+# || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, <=100-col TOML code).      | || [M.6] INVAR 1   ||
+# || |                 2. Dual-rail bit encoding matches `prelude/trit_lift.h` (`00=0`, `01=+1`, `10=-1`, `11=NULL`).   | || [M.6] INVAR 2   ||
+# || |                 3. Rung 6 skipped cleanly (3^3=27 fits 5b; 3^4=81 > 64); 100% W^X pure 7-bit ASCII.              | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+# ||   : @scripture_kjv Ezekiel 45:10                                                                                   : || [Z:-1] KJV (0)  ||
+# ||   :   "Ye shall have just balances, and a just ephah, and a just bath." [C89.13]                                   : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web Hebrews 12:12                                                                                   : || [Z:-1] WEB (+1) ||
+# ||   :   "Therefore, lift up the hands that hang down and the feeble knees," [C124.92]                                : || [Z:-1] LIGHT    ||
+# ||   : @principle     Just balanced ternary weights uphold weak rails cleanly without false scale drift               : || [Z:-1] BRIDGE   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:0de8b62ef495bcff460fc968:826327321aaa15c9594609de3bc476ec264ad666e0473ff0       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
+# ||   :   For Everyday Builders: Explains how 2 binary wires hold one balanced trit (-1/0/+1 or NULL) and pack in 8b.  : || [Z:-1] HUMAN    ||
+# ||   :   For Systems Programmers & Architects: Pins Bit-Trit Tower (1..8 skip 6), 8 byte packs, 3^0..3^26 & T4 gates. : || [Z:-1] ENGINE   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +===========================================================================================================================================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Schema, Policy, Dual-Rail & Bit-Trit Bounds         || [Z:+1] OPENING  ||
+# || Chambers: O.1 Schema | O.2 Policy | O.3 Silicon Bounds | O.4 Bit-Trit Tower | O.5 Why | O.6 Intake                   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [O.1] OPEN      ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ] --------------------------------------------+ || [Z:0] O.1 ID    ||
+# || | Pairs 1:1 with `trit.tablet` ROOM 2.1 `[schema]` under Track 0 Layer 0.                                          | || [Z:-1] PAIR     ||
+[schema]                                                                                                              # | || Z=+1 | TABLE    ||
+id = "omnicode.track0.data.abi.trit"                                                                                  # | || Z=0 | ID        ||
+name = "balanced_ternary_silicon_codec"                                                                               # | || Z=0 | NAME      ||
+layer = "data/abi"                                                                                                    # | || Z=0 | LAYER     ||
+rank = 0                                                                                                              # | || Z=0 | RANK=0    ||
+version = "0.1.3-dev"                                                                                                 # | || Z=0 | VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || Z=0 | COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || Z=0 | REV5      ||
+status = "active_leg_0_pass_1"                                                                                        # | || Z=0 | STATUS    ||
+tablet_pair = "trit.tablet"                                                                                           # | || Z=0 | PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || Z=0 | PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.1]    ||
+# ||                                                                                                                      || [O.2] OPEN      ||
+# || +---[ O.2: OPENING PASSIVITY & STANDING BOUNDARIES ([opening.policy]) | Z=0 CHAMBER ] -----------------------------+ || [Z:0] O.2 GUARD ||
+# || | Locks Python prohibition, zero egress, and W^X pure data passive status across Track 0.                          | || [Z:-1] POLICY   ||
+[opening.policy]                                                                                                      # | || Z=+1 | POLICY   ||
+python_allowed = false                                                                                                # | || Z=0 | NO PYTHON ||
+allow_global_egress = false                                                                                           # | || Z=0 | EGRESS=NO ||
+zero_brick_probes = true                                                                                              # | || Z=0 | READ-ONLY ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.2]    ||
+# ||                                                                                                                      || [O.3] OPEN      ||
+# || +---[ O.3: SILICON BIT-TRIT BOUNDS & WORD GEOMETRY ([trit_bounds]) | Z=0 CHAMBER ] --------------------------------+ || [Z:0] O.3 BOUNDS||
+# || | Pins canonical ternary radix, tryte/tribble bounds, and DualRail wide word widths (8/16/32/64 trits).            | || [Z:-1] GEOMETRY ||
+[trit_bounds]                                                                                                         # | || Z=+1 | BOUNDS   ||
+radix = 3                                                                                                             # | || Z=0 | RADIX 3   ||
+t4_states = 4                                                                                                         # | || Z=0 | T4=4      ||
+valid_trit_states = 3                                                                                                 # | || Z=0 | DATA=3    ||
+dual_rail_bits = 2                                                                                                    # | || Z=0 | 2-BIT ATOM||
+t3_packet_bits = 3                                                                                                    # | || Z=0 | 3-BIT PKT ||
+byte_bits = 8                                                                                                         # | || Z=0 | 8-BIT BYTE||
+byte_states = 256                                                                                                     # | || Z=0 | 256 STATES||
+tribble_trits = 3                                                                                                     # | || Z=0 | 3 TRITS   ||
+tribble_states = 27                                                                                                   # | || Z=0 | 27 STATES ||
+tribble_min = -13                                                                                                     # | || Z=0 | MIN -13   ||
+tribble_max = 13                                                                                                      # | || Z=0 | MAX +13   ||
+tryte_trits = 5                                                                                                       # | || Z=0 | 5 TRITS   ||
+tryte_states = 243                                                                                                    # | || Z=0 | 243 DATA  ||
+tryte_spare_states = 13                                                                                               # | || Z=0 | 13 SPARE  ||
+tryte_min = -121                                                                                                      # | || Z=0 | MIN -121  ||
+tryte_max = 121                                                                                                       # | || Z=0 | MAX +121  ||
+word27_trits = 27                                                                                                     # | || Z=0 | 27-TRIT W ||
+dual_rail_widths_trits = [8, 16, 32, 64]                                                                              # | || Z=0 | DR WIDTHS ||
+dual_rail_storage_bytes = [2, 4, 8, 16]                                                                               # | || Z=0 | DR BYTES  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.3]    ||
+# ||                                                                                                                      || [O.4] OPEN      ||
+# || +---[ O.4: BIT-TRIT TOWER (RUNGS 1..8, SKIPPING 6) ([bit_trit_tower]) | Z=0 CHAMBER ] -----------------------------+ || [Z:0] O.4 TOWER ||
+# || | Maps binary bits to balanced trits across rungs 1-2-3-4-5-7-8 with explicit architectural skip of rung 6.        | || [Z:-1] TOWER    ||
+[bit_trit_tower]                                                                                                      # | || Z=+1 | TOWER    ||
+active_rungs = [1, 2, 3, 4, 5, 7, 8]                                                                                  # | || Z=0 | 2-3-4-578 ||
+skipped_rungs = [6]                                                                                                   # | || Z=0 | SKIP 6    ||
+rung_1_role = "binary_atom_unpolarized_0_or_1"                                                                        # | || Z=0 | 1B ATOM   ||
+rung_2_role = "dual_rail_trit_00_01_10_11"                                                                            # | || Z=0 | 2B TRIT   ||
+rung_3_role = "t3_directional_packet_d_b1_b0"                                                                         # | || Z=0 | 3B PKT    ||
+rung_4_role = "nibble_t4_gate_or_2_trit_quad"                                                                         # | || Z=0 | 4B T4     ||
+rung_5_role = "32_states_holds_27_tribble_or_5_3_lo"                                                                  # | || Z=0 | 5B TRIB3  ||
+rung_6_skip_reason = "3^3=27 fits 5b; 3^4=81 needs 7b so 6b unlocks zero trit"                                        # | || Z=0 | 6B SKIP   ||
+rung_7_role = "printable_wx_ascii_128_and_7_plus_1_payload"                                                           # | || Z=0 | 7B ASCII  ||
+rung_8_role = "silicon_byte_256_holds_243_tryte_plus_13_ctrl"                                                         # | || Z=0 | 8B TRYTE5 ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.4]    ||
+# ||                                                                                                                      || [O.5] OPEN      ||
+# || +---[ O.5: DUAL-AUDIENCE MENTAL MODEL & BEDROCK ENHANCEMENT | Z=0 CHAMBER ] ---------------------------------------+ || [Z:0] O.5 WHY   ||
+# || | For Everyday Builders: Shows how two standard 0/1 wires express -1, 0, +1, and hardware alarm (11 = NULL).       | || [Z:0] HUMAN     ||
+# || | For Systems Programmers & Architects: Aligns 8-bit packing and `prelude/trit_lift.h` before `bedrock/trit/`.     | || [Z:0] SYSTEMS   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.5]    ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture wx_safe=true | zero_deps=true | zero_heap=true | python=false | endian=little | width=143      : || [O.6] PROMISE   ||
+# ||   : Bit-Trit Tower bounds verified; entering Body tables for encodings, 8-bit packs, powers, gates, and walls.     : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +===========================================================================================================================================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Dual-Rail Atoms, 8-Bit Packs, 3^0..3^26 & Gates             || [Z:+1] BODY     ||
+# || Cogs: [B.0] Org | [B.1] Dual-Rail & T3 | [B.2] 8-Bit Packs | [B.3] 3^0..3^26 | [B.4] T4 Arithmetic | [B.5] Walls     || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [B.0] OPEN      ||
+# || +---[ B.0: DUAL-RAIL DIAGRAM & BODY ORG CHART | Z=0 CHAMBER ] -----------------------------------------------------+ || [B.0] DIAGRAM   ||
+# || |  BIT-TO-TRIT LADDER:  [1b bin] -> [2b dual-rail] -> [3b T3] -> [4b T4] -> [5b Trib3] --(skip 6b)--> [7b] -> [8b] | || [B.0] LADDER    ||
+# || |  2-BIT WIRE ATOM:     b0=+1_rail | b1=-1_rail  ==>  00=0(FLUX), 01=+1(POS), 10=-1(NEG), 11=NULL(BOTH/FAULT)      | || [B.0] WIRES     ||
+# || | - [B.1] [Square] Encodings (dual-rail 2b atom & [d|b1 b0] T3 packets).                                           | || [B.0] COG_1     ||
+# || | - [B.2] [Square] 8-Bit Packing Map (8, 7+1, 5+3, 4+4, 4+2+2, 3+3+2, 4x2, 8x1).                                   | || [B.0] COG_2     ||
+# || | - [B.3] <Triangle> Word27 & Powers 3^0..3^26 ladder table.                                                       | || [B.0] COG_3     ||
+# || | - [B.4] <Triangle> T4 Arithmetic, half/full-adder & `!`-connective truth tables.                                 | || [B.0] COG_4     ||
+# || | - [B.5] {Circle} Four Wall Policies (`trap`, `hold`, `wrap`, `carry`).                                           | || [B.0] COG_5     ||
+# || |  For Everyday Builders: Organizes 2-bit wires, 8-bit packs & powers of 3 into 5 verified sections cleanly.       | || [B.0] HUMAN     ||
+# || |  For Systems Programmers: Pins dual-rail encodings, 8 packs, 3^0..3^26, T4 tables & 4 walls for Floor 2C.        | || [B.0] SYSTEMS   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] [/B.0]    ||
+# ||                                                                                                                      || [B.1] OPEN      ||
+# || +---[ B.1: DUAL-RAIL 2-BIT ATOM & [d|b1 b0] 3-BIT PACKETS ([dual_rail_2bit], [t3_packets]) | Z=0 CHAMBER ] --------+ || [B.1] ATOMS     ||
+[dual_rail_2bit]                                                                                                      # | || Z=+1 | DUAL RAIL||
+code_00 = "ZERO"                                                                                                      # | || Z=0 | 00=0 FLUX ||
+val_00 = 0                                                                                                            # | || Z=0 | VAL 0     ||
+code_01 = "POS1"                                                                                                      # | || Z=0 | 01=+1 POS ||
+val_01 = 1                                                                                                            # | || Z=0 | VAL +1    ||
+code_10 = "NEG1"                                                                                                      # | || Z=0 | 10=-1 NEG ||
+val_10 = -1                                                                                                           # | || Z=0 | VAL -1    ||
+code_11 = "NULL"                                                                                                      # | || Z=0 | 11=NULL   ||
+is_trap_11 = true                                                                                                     # | || Z=0 | FAULT=3   ||
+negate_swap_bits = "((r & 1) << 1) | ((r >> 1) & 1)"                                                                  # | || Z=0 | NEGATE OP ||
+value_formula = "(r & 1) - ((r >> 1) & 1) when r != 3"                                                                # | || Z=0 | VALUE FN  ||
+                                                                                                                      # | || Z=0 | T3 NEXT   ||
+[t3_packets]                                                                                                          # | || Z=+1 | T3 PACKET||
+dir_fwd_bit = 0                                                                                                       # | || Z=0 | D=0 FWD   ||
+dir_rev_bit = 1                                                                                                       # | || Z=0 | D=1 REV   ||
+pkt_000 = "ZERO_FWD"                                                                                                  # | || Z=0 | 000       ||
+pkt_001 = "POS1_FWD"                                                                                                  # | || Z=0 | 001       ||
+pkt_010 = "NEG1_FWD"                                                                                                  # | || Z=0 | 010       ||
+pkt_011 = "NULL_FWD"                                                                                                  # | || Z=0 | 011       ||
+pkt_100 = "ZERO_REV"                                                                                                  # | || Z=0 | 100       ||
+pkt_101 = "POS1_REV"                                                                                                  # | || Z=0 | 101       ||
+pkt_110 = "NEG1_REV"                                                                                                  # | || Z=0 | 110       ||
+pkt_111 = "NULL_REV"                                                                                                  # | || Z=0 | 111       ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] [/B.1]    ||
+# ||                                                                                                                      || [B.2] OPEN      ||
+# || +---[ B.2: EIGHT 8-BIT PACKING LAYOUTS ([pack_8bit.*]) | Z=0 CHAMBER ] --------------------------------------------+ || [B.2] PACK MAP  ||
+[pack_8bit]                                                                                                           # | || Z=+1 | PACKS    ||
+layouts = ["8", "7+1", "5+3", "4+4", "4+2+2", "3+3+2", "4x2", "8x1"]                                                  # | || Z=0 | 8 LAYOUTS ||
+layout_8 = "Tryte5 dense byte: 0..242 biased value (-121..+121); 243..255 spare control/NULL tags"                    # | || Z=0 | PACK 8    ||
+layout_7_1 = "7-bit W^X ASCII payload (bits 0..6) + 1-bit parity/lock flag (bit 7)"                                   # | || Z=0 | PACK 7+1  ||
+layout_5_3 = "5-bit Tribble3/headroom lo5 (bits 0..4, 0..31) + 3-bit [d|b1 b0] hi3 (bits 5..7)"                       # | || Z=0 | PACK 5+3  ||
+layout_4_4 = "Dual 4-bit T4 nibble or packed hex lane: lo_nib (0..3) + hi_nib (4..7)"                                 # | || Z=0 | PACK 4+4  ||
+layout_4_2_2 = "4-bit control/op tag (bits 4..7) + trit_1 (bits 2..3) + trit_0 (bits 0..1)"                           # | || Z=0 | PACK 4+2+2||
+layout_3_3_2 = "Dense mixed packets: t3_hi (bits 5..7) + t3_lo (bits 2..4) + 2b dual-rail (0..1)"                     # | || Z=0 | PACK 3+3+2||
+layout_4x2 = "Quad dual-rail lane (4 trits in 1 byte = 81 states): tr0..tr3 at shifts 0,2,4,6"                        # | || Z=0 | PACK 4x2  ||
+layout_8x1 = "8 single-bit switches / Track 0 limb bitmask (0x01..0x80) and boolean flag lane"                        # | || Z=0 | PACK 8x1  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] [/B.2]    ||
+# ||                                                                                                                      || [B.3] OPEN      ||
+# || +---[ B.3: WORD27 & DUAL-RAIL WORKBENCH FORMS + POWERS 3^0..3^26 ([word_forms], [powers_of_3]) | Z=0 CHAMBER ] ----+ || [B.3] POWERS    ||
+[word_forms]                                                                                                          # | || Z=+1 | FORMS    ||
+tribble3_bits = 5                                                                                                     # | || Z=0 | TRIB3=5B  ||
+tryte5_bits = 8                                                                                                       # | || Z=0 | TRYTE5=8B ||
+dual_rail_8_desc = "8 trits: two u8 lanes (pos, neg) in 16-bit struct (-3280..+3280)"                                 # | || Z=0 | DR8 2B    ||
+dual_rail_16_desc = "16 trits: two u16 lanes inside 32-bit struct (max 21,523,360)"                                   # | || Z=0 | DR16 4B   ||
+dual_rail_32_desc = "32 trits: two u32 lanes inside 64-bit struct (~9.26e14 range)"                                   # | || Z=0 | DR32 8B   ||
+dual_rail_64_desc = "64 trits: two u64 lanes inside 128-bit struct (~1.71e30 range)"                                  # | || Z=0 | DR64 16B  ||
+word27_trits = 27                                                                                                     # | || Z=0 | W27=27T   ||
+word27_max_signed = 3812798742493                                                                                     # | || Z=0 | MAX 3.81T ||
+                                                                                                                      # | || Z=0 | POW NEXT  ||
+[powers_of_3]                                                                                                         # | || Z=+1 | POWERS   ||
+p0_to_p8 = [1, 3, 9, 27, 81, 243, 729, 2187, 6561]                                                                    # | || Z=0 | 3^0..3^8  ||
+p9_to_p17 = [19683, 59049, 177147, 531441, 1594323, 4782969, 14348907, 43046721, 129140163]                           # | || Z=0 | 3^9..3^17 ||
+p18_to_p26 = [                                                                                                        # | || Z=0 | 3^18..3^26||
+    387420489,                                                                                                        # | || Z=0 | 3^18      ||
+    1162261467,                                                                                                       # | || Z=0 | 3^19      ||
+    3486784401,                                                                                                       # | || Z=0 | 3^20      ||
+    10460353203,                                                                                                      # | || Z=0 | 3^21      ||
+    31381059609,                                                                                                      # | || Z=0 | 3^22      ||
+    94143178827,                                                                                                      # | || Z=0 | 3^23      ||
+    282429536481,                                                                                                     # | || Z=0 | 3^24      ||
+    847288609443,                                                                                                     # | || Z=0 | 3^25      ||
+    2541865828329,                                                                                                    # | || Z=0 | 3^26      ||
+]                                                                                                                     # | || Z=0 | END POW   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] [/B.3]    ||
+# ||                                                                                                                      || [B.4] OPEN      ||
+# || +---[ B.4: T4 ARITHMETIC, HALF/FULL-ADDER & LOGICAL CONNECTIVES ([t4_tables]) | Z=0 CHAMBER ] ---------------------+ || [B.4] T4 GATES  ||
+# || | Order of 4 states: [-1 (N), 0 (Z), +1 (P), NULL (X)]. NULL propagates strictly across all T4 ops.                | || [B.4] ORDER     ||
+[t4_tables]                                                                                                           # | || Z=+1 | GATES    ||
+states_order = ["NEG1", "ZERO", "POS1", "NULL"]                                                                       # | || Z=0 | -1,0,+1,X ||
+negate_row = ["POS1", "ZERO", "NEG1", "NULL"]                                                                         # | || Z=0 | NEGATE    ||
+not_alias = "NEGATE"                                                                                                  # | || Z=0 | ! = NEG   ||
+# Balanced half-adder sum for valid (a,b) in {-1,0,+1}; any NULL input yields sum=NULL, carry=NULL.                   # | || [B.4] HALF ADD  ||
+half_add_sum_neg = ["POS1", "NEG1", "ZERO"]                                                                           # | || Z=0 | (-1)+a    ||
+half_add_sum_zer = ["NEG1", "ZERO", "POS1"]                                                                           # | || Z=0 | (0)+a     ||
+half_add_sum_pos = ["ZERO", "POS1", "NEG1"]                                                                           # | || Z=0 | (+1)+a    ||
+half_add_cry_neg = ["NEG1", "ZERO", "ZERO"]                                                                           # | || Z=0 | CRY (-1)  ||
+half_add_cry_zer = ["ZERO", "ZERO", "ZERO"]                                                                           # | || Z=0 | CRY (0)   ||
+half_add_cry_pos = ["ZERO", "ZERO", "POS1"]                                                                           # | || Z=0 | CRY (+1)  ||
+mul_neg = ["POS1", "ZERO", "NEG1", "NULL"]                                                                            # | || Z=0 | (-1)*b    ||
+mul_zer = ["ZERO", "ZERO", "ZERO", "NULL"]                                                                            # | || Z=0 | (0)*b     ||
+mul_pos = ["NEG1", "ZERO", "POS1", "NULL"]                                                                            # | || Z=0 | (+1)*b    ||
+# T4 connectives: WITH (&), OR (|), EITHER (|! XOR), NEITHER (!| NOR), WITHOUT (&!), NOT_BOTH (!&)                    # | || [B.4] LOGIC     ||
+with_rule = "Strict T4 min: any NULL operand yields NULL; otherwise MIN(a, b)"                                        # | || Z=0 | WITH &    ||
+or_rule = "Strict T4 max: any NULL operand yields NULL; otherwise MAX(a, b)"                                          # | || Z=0 | OR |      ||
+without_syntax = "A &! B (ANDN): strict T4 A & (!B) with fail-closed NULL trap"                                       # | || Z=0 | WITHOUT &!||
+not_both_syntax = "A !& B (NAND): strict T4 !(A & B) with fail-closed NULL trap"                                      # | || Z=0 | NOTBOTH !&||
+either_syntax = "A |! B (XOR): strict T4 balanced opposition; any NULL yields NULL"                                   # | || Z=0 | EITHER |! ||
+neither_syntax = "A !| B (NOR): strict T4 !(A | B) with fail-closed NULL trap"                                        # | || Z=0 | NEITHER !|||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] [/B.4]    ||
+# ||                                                                                                                      || [B.5] OPEN      ||
+# || +---[ B.5: FOUR ARITHMETIC OVERFLOW WALL POLICIES ([wall_policies]) | Z=0 CHAMBER ] -------------------------------+ || [B.5] WALLS     ||
+[wall_policies]                                                                                                       # | || Z=+1 | WALLS    ||
+policies = ["trap", "hold", "wrap", "carry"]                                                                          # | || Z=0 | 4 WALLS   ||
+trap = "Overflow returns NULL poison across result lane and signals T4 halt/fault"                                    # | || Z=0 | TRAP=NULL ||
+hold = "Overflow clamps saturated at plane minimum (-max) or maximum (+max)"                                          # | || Z=0 | HOLD=CLAMP||
+wrap = "Overflow wraps modulo 3^k cleanly across balanced radix window"                                               # | || Z=0 | WRAP=MOD  ||
+carry = "Overflow emits overflowed carry trit out while retaining low k trits"                                        # | || Z=0 | CARRY=OUT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.5] [/B.5]    ||
+# ||   + - [ Body Contract Sanctuary | BODY --> AUDIT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
+# ||   : @body_contract archetype=data_contract|subsystems=5|no_leak=true                                               : || [CONTRACT]      ||
+# ||   : Dual-rail atom, 8-bit packing map, 3^0..3^26 table, T4 gates & 4 wall guards locked for Block 4 Audit Gate.    : || [Z:-1] HANDOFF  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +===========================================================================================================================================+
+# || BLOCK 4: AUDIT BLOCK | [V&V] T4 Gate | Bit-Trit Packing Arithmetic, Powers & Gate Verification Gate                  || [Z:+1] AUDIT    ||
+# ||                                                                                                                      || [A.0] OPEN      ||
+# || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] ------------------------------------+ || Z=0 | A.0: MAP  ||
+# || | [A.1] [VERIFY] [audit.invariants] | [A.2] [VALIDATE] [audit.checks] | [A.3] [TRIAD] [EMERGE] T4 Tripwires        | || Z=-1 | MAP      ||
+# ||   + - [ [A.0] DUAL-AUDIENCE WHY & @audit_contract HANDSHAKE | Z=-1 SANCTUARY ] ------------------------------------+ || Z=-1 | SANCTUARY||
+# ||   : WHY Everyday: Double-checks every ternary power, pack width, and truth table before C/Rust code trusts it.     : || Z=-1 | WHY      ||
+# ||   : WHY Systems: Verifies 5+3=8, 243+13=256, 3^26 sum 3812798742493, and 4 wall modes against trit.tablet 1:1.     : || Z=-1 | WHY      ||
+# ||   : GATE: AUDIT VERIFIED & VALIDATED (+1:PROCEED) --> CLOSING BLOCK (Handoff, T4 Switches & Seal).                 : || Z=-1 | HANDOFF  ||
+# ||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                               : || Z=-1 | CONTRACT ||
+# ||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                       : || Z=-1 | CONTRACT+||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.0]    ||
+# ||                                                                                                                      || [A.1] OPEN      ||
+# || +---[ A.1: MACHINE-CHECKED BIT-TRIT ARITHMETIC INVARIANTS ([audit.invariants]) | Z=0 CHAMBER ] --------------------+ || Z=0 | A.1 VERIFY||
+[audit.invariants]                                                                                                    # | || Z=+1 | TABLE    ||
+tryte_capacity_check = "243 + 13 == 256"                                                                              # | || Z=0 | 243+13    ||
+pack_5_3_sum_check = "5 + 3 == 8"                                                                                     # | || Z=0 | 5+3=8     ||
+pack_4_2_2_sum_check = "4 + 2 + 2 == 8"                                                                               # | || Z=0 | 4+2+2=8   ||
+pack_3_3_2_sum_check = "3 + 3 + 2 == 8"                                                                               # | || Z=0 | 3+3+2=8   ||
+pack_4x2_sum_check = "4 * 2 == 8"                                                                                     # | || Z=0 | 4x2=8     ||
+tribble_signed_span = "13 - (-13) + 1 == 27"                                                                          # | || Z=0 | SPAN 27   ||
+tryte_signed_span = "121 - (-121) + 1 == 243"                                                                         # | || Z=0 | SPAN 243  ||
+word27_max_check = "(7625597484987 - 1) / 2 == 3812798742493"                                                         # | || Z=0 | MAX 27T   ||
+rung_count_check = "7 + 1 == 8 (rung 6 skipped)"                                                                      # | || Z=0 | 7+1=8     ||
+require_zero_external_deps = true                                                                                     # | || Z=0 | ZERO DEPS ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+# ||                                                                                                                      || [A.2] OPEN      ||
+# || +---[ A.2: VERIFICATION & VALIDATION MATRIX ([audit.checks]) | Z=0 CHAMBER ] --------------------------------------+ || Z=0 | A.2 CHECK ||
+[audit.checks]                                                                                                        # | || Z=+1 | VALIDATE ||
+omnicheck_toml = "omnicheck toml data/abi/trit.toml"                                                                  # | || Z=0 | TOML CHK  ||
+omnicheck_tablet = "omnicheck tablet data/abi/trit.tablet"                                                            # | || Z=0 | TAB CHK   ||
+omnicheck_track = "omnicheck track -v ."                                                                              # | || Z=0 | TRACK CHK ||
+active_parity_targets = [                                                                                             # | || Z=0 | ACTIVE    ||
+    "data/abi/trit.tablet",                                                                                           # | || Z=0 | PAIR TAB  ||
+    "include/bedrock/prelude/trit_lift.h",                                                                            # | || Z=0 | TRIT LIFT ||
+]                                                                                                                     # | || Z=0 | END LIST  ||
+planned_parity_targets = [                                                                                            # | || Z=0 | PLANNED   ||
+    "include/bedrock/trit/trit.h",                                                                                    # | || Z=0 | C TRIT    ||
+    "bedrock/trit/mod.rs",                                                                                            # | || Z=0 | RS TRIT   ||
+]                                                                                                                     # | || Z=0 | END LIST  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
+# ||                                                                                                                      || [A.3] OPEN      ||
+# || +---[ A.3: QUAD-STATE T4 TRIPWIRE MATRIX ([audit.tripwires]) | Z=0 CHAMBER ] --------------------------------------+ || Z=0 | A.3 T4    ||
+[audit.tripwires]                                                                                                     # | || Z=+1 | TRIPWIRES||
+proceed_pos1 = "8 packs, 27 powers, T4 gates & 00/01/10/11 codes match trit.tablet 1:1"                               # | || Z=+1 | +1 OK    ||
+await_0 = "Passive Rank 0 truth source standing by for Floor 2C bedrock/trit/ module consumption"                     # | || Z=0 |  0 AWAIT  ||
+rollback_neg1 = "Bit width sum != 8 or OMNI_RAIL_* code conflict rolls back prior to Floor 2C build"                  # | || Z=-1 | -1 BRAKE ||
+halt_null = "11 rail contradiction trap, shebang, or broken scripture seal halts consumer"                            # | || Z=-1 | NULL HALT||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+# +=======================================================================================================================+===================+
+
+# +===========================================================================================================================================+
+# || BLOCK 5: CLOSING BLOCK | Baton Delivery, 4 T4 Switch Positions & Ezekiel 45:10 Seal                                  || [Z:+1] CLOSING  ||
+# ||                                                                                                                      || [C.0] OPEN      ||
+# || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] -------------------------------+ || Z=0 | C.0: MAP  ||
+# || | [C.1] [closing.handoff] | [C.2] [closing.positions] (+1 / 0 / -1 / NULL) | [C.3] [closing.seal] & WEB Echo       | || Z=-1 | MAP      ||
+# ||   + - [ [C.0] DUAL-AUDIENCE WHY & @closing_contract HANDSHAKE | Z=-1 SANCTUARY ] ----------------------------------+ || Z=-1 | SANCTUARY||
+# ||   : WHY Everyday: Delivers verified Bit-Trit rules from stone & TOML into the upcoming ternary silicon floor.      : || Z=-1 | WHY      ||
+# ||   : WHY Systems: Pairs 1:1 with `trit.tablet`, locking consumers across Track 0 Floor 2C, Track 1 & Track 7.       : || Z=-1 | WHY      ||
+# ||   : GATE: AUDIT VERIFIED (+1:PROCEED) --> CLOSING OUTPUT PORT --> 4 Downstream Consumers.                          : || Z=-1 | HANDOFF  ||
+# ||   : @closing_contract archetype=data_contract_closing | baton_consumers=4                                          : || Z=-1 | CONTRACT ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                        : || Z=-1 | CONTRACT+||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/C.0]    ||
+# ||                                                                                                                      || [C.1] OPEN      ||
+# || +---[ C.1: TABLET PAIRING & BATON HANDOFF ([closing.handoff]) | Z=0 CHAMBER ] -------------------------------------+ || Z=0 | C.1 BATON ||
+[closing.handoff]                                                                                                     # | || Z=+1 | HANDOFF  ||
+source_of_truth_pair = "data/abi/trit.tablet"                                                                         # | || Z=0 | PAIR REF  ||
+contract_role = "Canonical Rank 0 Bit-Trit Tower, 8-bit packing & T4 truth-table ABI"                                 # | || Z=0 | ROLE      ||
+doc_ref = "../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc"                                      # | || Z=0 | DOC REF   ||
+downstream_consumers = [                                                                                              # | || Z=0 | CONSUMERS ||
+    "track_0:include/bedrock/trit",                                                                                   # | || Z=0 | C TRIT 0  ||
+    "track_0:bedrock/trit",                                                                                           # | || Z=0 | RS TRIT 0 ||
+    "track_1:core/vm",                                                                                                # | || Z=0 | TRACK 1   ||
+    "track_7:validator/omnicheck",                                                                                    # | || Z=0 | TRACK 7   ||
+]                                                                                                                     # | || Z=0 | END LIST  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.1]    ||
+# ||                                                                                                                      || [C.2] OPEN      ||
+# || +---[ C.2: QUAD-STATE T4 OPERATIONAL SWITCH POSITIONS ([closing.positions]) | Z=0 CHAMBER ] -----------------------+ || Z=0 | C.2 T4    ||
+[closing.positions]                                                                                                   # | || Z=+1 | SWITCHES ||
+proceed_pos1 = "+1:PROCEED -> Bit-Trit 2..8, 8 packs & 27 powers verified 1:1 vs trit.tablet"                         # | || Z=+1 | +1 OK    ||
+await_0 = "0:AWAIT -> standby pending Floor 2C bedrock/trit/ parity harness"                                          # | || Z=0 |  0 AWAIT  ||
+rollback_neg1 = "-1:ROLLBACK -> OMNI_RAIL_* or 8-bit pack width mismatch aborts safely"                               # | || Z=-1 | -1 BRAKE ||
+halt_null = "NULL:HALT -> 11 fault signal or broken seal locks Bit-Trit ABI"                                          # | || Z=-1 | NULL HALT||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.2]    ||
+# ||                                                                                                                      || [C.3] OPEN      ||
+# || +---[ C.3: RECONCILIATION SEAL & WEB ECHO ([closing.seal]) | Z=0 CHAMBER ] ----------------------------------------+ || [C.3] SEAL      ||
+[closing.seal]                                                                                                        # | || Z=+1 | SEAL     ||
+coordinate = "v0.1.3-dev"                                                                                             # | || Z=0 | COORD     ||
+t4_state = "+1:PROCEED"                                                                                               # | || Z=0 | T4 STATE  ||
+status = "TRACK_0_DATA_TRIT_TOML_SEALED"                                                                              # | || Z=0 | SEALED    ||
+# ||   + - [ SCRIPTURE:THIRD:KEY | UNSEALED PENDING MINT ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=-1 | WEB ECHO ||
+# ||   : @scripture_third_key Genesis 41:39 (open:WEB) [C5.19[--+-0]]                                                   : || Z=-1 | CLOSING  ||
+# ||   :   "Pharaoh said to Joseph, "Because God has shown you all of this, there is none so discreet and wise          : || Z=-1 | CLOSING  ||
+# ||   :    as you."                                                                                                    : || Z=-1 | CLOSING  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.3]    ||
+# +=======================================================================================================================+===================+

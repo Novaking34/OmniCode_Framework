@@ -28,7 +28,7 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
 // || | @chassis       zero-deps | ASM + C99..C23 + C++20..23 + Rust SentinelTable + FaithNet 0xFF                      | ||                 ||
 // || | @scale         O(1) re-entrant 3-bit Floor 2A DAG stage routing (4 coherent states out of 8)                    | ||                 ||
-// || | @seams         in: sentinels/{codes,dispatch,table}.h | out: bedrock.h, scan.h, sentinels/reader.h              | ||                 ||
+// || | @seams         in: sentinels/{codes,dispatch,table}.h | out: bedrock.h, scan.h, readers/sentinels.h             | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | ||                 ||
 // || |                2. Depends strictly on Floor 0 prelude.h + 3 sentinel leaves; zero libc/malloc/std headers.      | ||                 ||
 // || |                3. Bare #include mounts all 3 leaves (0x07); OMNI_SENTINELS_NEED_* supports staged progression.  | ||                 ||
@@ -404,7 +404,7 @@ OMNI_NODISCARD static inline int omni_sentinels_orch_triad_gate(unsigned int mas
 // || | - await    : 0:AWAIT      ( Partial staged bitmask active 0x00..0x03; awaiting table.h mount )                  | || [C.1] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Incoherent mask bit or leaf self-audit drift reported cleanly )                     | || [C.1] POS_3     ||
 // || | - halt     : NULL:HALT    ( Broken 256-slot Tryte5 split, 0xFF drift, or __ASSEMBLER__ C token leak )           | || [C.1] POS_4     ||
-// || | - batons   : bedrock.h | scan.h | sentinels/reader.h | sentinels/{codes,dispatch,table}.h | bedrock/sentinels/  | || [C.1] CONSUMERS ||
+// || | - batons   : bedrock.h | scan.h | readers/sentinels.h | sentinels/{codes,dispatch,table}.h | sentinels/         | || [C.1] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.2: Re-Entrant Sub-Orchestrator Guard Note | Z=0 CLOSURE ]-------------------------------------------------+ || [C.2] RE_ENTRY  ||

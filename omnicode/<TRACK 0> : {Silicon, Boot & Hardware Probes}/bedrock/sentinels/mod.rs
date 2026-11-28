@@ -18,11 +18,11 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Tryte5 Control Plane (`243..255` / `0xF3..0xFF` / FaithNet `0xFF` Void Anchor)          | || [M.4] SYSTEM    ||
-// || | @role          1:1 Rust no_std Sub-Orchestrator of sentinels.h (codes, dispatch, table & dual reader)           | || [M.4] ROLE      ||
+// || | @role          1:1 Rust no_std Sub-Orchestrator of sentinels.h (codes, dispatch & 13-slot table)                | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Floor 2A Orchestrator)                        | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 bare_metal no_std + std | C sentinels/sentinels.h ABI parity               | || [M.5] CHASSIS   ||
 // || | @scale         O(1) submodule mounting, 4-of-8 mask coherence & 100% public API re-exports                      | || [M.5] SCALE     ||
-// || | @seams         mods: codes, dispatch, table, reader | peers: include/bedrock/sentinels/ | out: lib.rs           | || [M.6] SEAMS     ||
+// || | @seams         mods: codes, dispatch, table | peers: include/bedrock/sentinels/ | out: lib.rs, readers/         | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Strictly pure core:: only (#![no_std], zero std imports, zero heap, zero unsafe).             | || [M.6] INVAR 2   ||
 // || |                3. Re-exports 100% of codes/dispatch/table pub API cleanly without breaking downstream tests.    | || [M.6] INVAR 3   ||
@@ -40,8 +40,8 @@
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Unifies Tryte5 stop codes, sub-band routing, 13-slot tables & file readers under one : || [Z:-1] HUMAN    ||
 // ||   :     familiar sentinels doorway while preserving 100% compatibility for every caller and test suite.           : || [Z:-1] HUMAN2   ||
-// ||   :   For Systems Programmers & Architects: Slim 1:1 Floor 2A sub-orchestrator mounting codes, dispatch, table &  : || [Z:-1] ENGINE   ||
-// ||   :     reader submodules with 4-of-8 coherence law matching sentinels.h without reverse scan/hub bloat.          : || [M.8] ENGINE2   ||
+// ||   :   For Systems Programmers & Architects: Slim 1:1 Floor 2A sub-orchestrator mounting codes, dispatch & table   : || [Z:-1] ENGINE   ||
+// ||   :     leaf submodules with 4-of-8 coherence law matching sentinels.h cleanly without reverse hub bloat.         : || [M.8] ENGINE2   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -51,7 +51,7 @@
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [O.1] OPEN      ||
 // || +---[ O.1: Module Documentation & Submodule Mounts | Z=0 MACHINE SURFACE ]----------------------------------------+ || [O.1] Z=0 BOX   ||
-/*! Floor 2A `Tryte5` orchestrator mounting `codes`, `dispatch`, `table` & `reader`. */                              // | || [O.1] MOD_D1    ||
+/*! Floor 2A `Tryte5` orchestrator mounting `codes`, `dispatch` & `table`. */                                        // | || [O.1] MOD_D1    ||
 /*! */                                                                                                               // | || [O.1] MOD_D2    ||
 /*! ### For Everyday Builders & Non-Programmers */                                                                   // | || [O.1] MOD_D3    ||
 /*! Groups stop codes, four signal bands, and the 13-slot ledger together cleanly. */                                // | || [O.1] MOD_D4    ||
@@ -76,8 +76,6 @@ pub mod codes;                                                                  
 pub mod dispatch;                                                                                                    // | || [O.1] MOD_DSP   ||
 /** Floor 2A Leaf 2 13-slot `SentinelTable`, `SentinelSpec`, `SentinelTrace` & prover. */                            // | || [O.1] DOC_TBL   ||
 pub mod table;                                                                                                       // | || [O.1] MOD_TBL   ||
-/** Dual zero-heap `.toml` and `.tablet` sentinel table parser submodule. */                                         // | || [O.1] DOC_RDR   ||
-pub mod reader;                                                                                                      // | || [O.1] MOD_RDR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Zero-Std Firewall & Clean Flat Re-Exports | Z=0 FIREWALL ]---------------------------------------------+ || [O.2] Z=0 BOX   ||
@@ -119,12 +117,12 @@ pub const SENTINELS_STAGE_MASK_ALL: u8 = 0x07;                                  
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture no_std=true|zero_deps=true|zero_heap=true|repr_c=false|zero_unsafe=true                       : || [O.6] PROMISE   ||
-// ||   : All 3 Floor 2A Rust leaves & reader mounted and re-exported cleanly; entering Block 3 cohesion gate.          : || [O.6] READY     ||
+// ||   : All 3 Floor 2A Rust leaves mounted and re-exported cleanly; entering Block 3 cohesion gate.                   : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Submodule Readiness & Cohesion Hub       | [Z:+1] BODY      || [Z:+1] BODY     ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Submodule Readiness & Cohesion Hub      | [Z:+1] BODY      || [Z:+1] BODY     ||
 // || Org Map: [B.0] Index | [B.1] Mask Coherence Rule | [B.2] Orchestrator Health | [B.3] WHY & Contract                 || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [B.0] OPEN      ||
@@ -171,7 +169,7 @@ pub fn sentinels_submodules_ready() -> bool {                                   
 // ||   + - [ WHY: Dual-Audience Floor 2A Sub-Orchestrator Rationale | Z=-1 RECESSED SANCTUARY ] -----------------------+ || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Exposes all three sentinel submodules under one clean hub with zero breaking diffs.    : || [Z:-1] HUMAN    ||
 // ||   : For Systems Programmers & Architects: Pure facade_umbrella mirror of sentinels.h; keeps crate root exports    : || [Z:-1] ENGINE   ||
-// ||   :   & tests 100% compatible across codes, dispatch, 13-slot table & dual readers.                               : || [Z:-1] ENGINE2  ||
+// ||   :   & tests 100% compatible across codes, dispatch & 13-slot table leaves (Floor 4 houses readers).             : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [Z:-1] GATE     ||
 // ||   + - [ Contract & Block 4 Handoff (BODY --> AUDIT) | Z=-1 SANCTUARY ] -------------------------------------------+ || [Z:-1] CONTRACT ||
@@ -286,7 +284,7 @@ mod tests {                                                                     
 // || +---[ C.0: CLOSING INDEX (C.0 -> C.1..C.4), GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------+ || [C.0] Z=0 BOX   ||
 // || | WHY Everyday: Confirms all three Floor 2A submodules load cleanly in sequence before upper software reads data. | || [C.0] HUMAN     ||
 // || | WHY Systems: Exposes is_sentinels_hub_ready(), sentinels_hub_status(), SENTINELS_MODULE_ID & T4 switches.       | || [C.0] ENGINE    ||
-// || | - [C.1] [EXEC] Delegated Hub      : Routes live execution to `table::sentinels_self_audit` & O(1) dispatch.     | || [C.0] ITEM_1    ||
+// || | - [C.1] [PROTO] Delegated Hub     : Routes live execution to `table::sentinels_self_audit` & O(1) dispatch.     | || [C.0] ITEM_1    ||
 // || | - [C.2] Readiness Handshake       : `is_sentinels_hub_ready()`, `sentinels_hub_status()` & `is_sentinels_ready`.| || [C.0] ITEM_2    ||
 // || | - [C.3] Quad-State T4 Switch      : Explicit +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT verdicts.           | || [C.0] ITEM_3    ||
 // || | - [C.4] Canonical Module Seal     : `SENTINELS_MODULE_ID` & Triadic 3rd Key Witness.                            | || [C.0] ITEM_4    ||
@@ -295,7 +293,7 @@ mod tests {                                                                     
 // || | @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                    | || [C.0] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
-// || +---[ C.1: [EXEC] Delegated Sub-Orchestrator Entrypoint Note | Z=0 EXEC ]-----------------------------------------+ || [C.1] Z=0 BOX   ||
+// || +---[ C.1: [PROTO] Delegated Sub-Orchestrator Entrypoint Note | Z=0 PROTO ]---------------------------------------+ || [C.1] Z=0 BOX   ||
 // Routes execution to codes, dispatch & table APIs via O.2 re-exports without duplicating logic.                    // | || [C.1] EXEC_NOTE ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
@@ -325,7 +323,7 @@ pub fn sentinels_hub_status() -> &'static str {                                 
 // ||                                                                                                                     || [C.3] OPEN      ||
 // || +---[ C.3: Quad-State T4 Execution Switch | Z=0 SWITCH ]----------------------------------------------------------+ || [C.3] Z=0 BOX   ||
 // || | - proceed  : +1:PROCEED   ( All 3 Floor 2A leaves ready and 4/8 linear stage coherence verified )               | || [C.3] POS_1     ||
-// || | - await    : 0:AWAIT      ( EscapeDomain 0xF7 or partial staged boot paused prior to reader parse )             | || [C.3] POS_2     ||
+// || | - await    : 0:AWAIT      ( EscapeDomain 0xF7 or partial staged boot paused prior to Floor 4 readers )          | || [C.3] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Incoherent stage mask or submodule failure returns Err )                            | || [C.3] POS_3     ||
 // || | - halt     : NULL:HALT    ( Static submodule count, mask pin, or 0xFF Halt check failed )                       | || [C.3] POS_4     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||

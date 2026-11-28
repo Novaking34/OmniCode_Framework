@@ -1,18 +1,18 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Dual-Format Zero-Heap Sentinels Reader (.toml/.tablet)        | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | Track 0 Floor 4 Dual Zero-Heap Sentinels Reader (.toml/.tablet)       | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
 // +======================================================================================================================+===================+
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
-// || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/sentinels/reader.rs                        | || [M.1] FILE      ||
+// || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/readers/sentinels.rs                       | || [M.1] FILE      ||
 // || | @id            omnicode.track0.bedrock.sentinels.reader                                                         | || [M.2] IDENTITY  ||
 // || | @group         track0.bedrock.rust                                                                              | || [M.2] GROUP     ||
-// || | @layer         Track 0 Layer 1 - Silicon ABI Bedrock (Dual Sentinels Reader)                                    | || [M.2] LAYER     ||
+// || | @layer         Track 0 Layer 1 - Floor 4 Silicon ABI Bedrock (Dual Sentinels Reader)                            | || [M.2] LAYER     ||
 // || | @archetype     bedrock | zero_heap_dual_reader                                                                  | || [M.2] KIND      ||
 // || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-11-28                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -20,11 +20,11 @@
 // || | @system        OmniCode Track 0 Tryte5 Control Plane (`SentinelTable`)                                          | || [M.4] SYSTEM    ||
 // || | @role          Parse Both sentinels.toml & sentinels.tablet Into Verified SentinelTable                         | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Dual Sentinels Reader)                        | || [M.4] MATURITY  ||
-// || | @chassis       zero-deps | Rust 2024 no_std pure core | C include/bedrock/sentinels/reader.h parity             | || [M.5] CHASSIS   ||
+// || | @chassis       zero-deps | Rust 2024 no_std pure core | C include/bedrock/readers/sentinels.h parity            | || [M.5] CHASSIS   ||
 // || | @scale         O(N) single-pass byte scan with zero heap allocations; O(1) SentinelTrace spans                  | || [M.5] SCALE     ||
-// || | @seams         in: data/abi/sentinels.{toml,tablet} | peers: sentinels/reader.h | out: SentinelTable            | || [M.6] SEAMS     ||
+// || | @seams         in: data/abi/sentinels.{toml,tablet} | peers: readers/sentinels.h | out: readers/mod.rs          | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
-// || |                2. Enforces 143@123 Option A, 140@120 transitional & 100@77 legacy walls + W^X passivity.        | || [M.6] INVAR 2   ||
+// || |                2. Enforces 143@123 Option A, 140@120 transitional & 100@77 legacy walls via TabletVaultCursor.  | || [M.6] INVAR 2   ||
 // || |                3. Verifies 4 sub-bands, 13 sentinel bytes (byte_dec == byte_hex), & exact SourceOrigin lines.   | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
@@ -40,8 +40,8 @@
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Reads both the key-value sentinel list (.toml) and Option A 143-col geometric vault  : || [Z:-1] HUMAN    ||
 // ||   :     (.tablet) into one checked 13-slot table so neither witness can silently drift or drop a fault light.     : || [Z:-1] HUMAN2   ||
-// ||   :   For Systems Programmers & Architects: Pure core finite-state parsers reporting exact 1-based SourceOrigin   : || [Z:-1] ENGINE   ||
-// ||   :     spans and mapping every W^X, wall, pillar, field, or parity error onto 0xF3 / 0xF9 / 0xFB ScanError.      : || [Z:-1] ENGINE2  ||
+// ||   :   For Systems Programmers & Architects: Pure core finite-state parsers using scan::TabletVaultCursor and      : || [Z:-1] ENGINE   ||
+// ||   :     mapping every W^X, wall, pillar, field, or parity error onto 0xF3 / 0xF9 / 0xFB ScanError.                : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -51,21 +51,20 @@
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [O.1] OPEN      ||
 // || +---[ O.1: Module Documentation & Pure Core Imports | Z=0 MACHINE SURFACE ]---------------------------------------+ || [O.1] Z=0 BOX   ||
-/*! Dual-format `.toml` and `.tablet` zero-heap parsers for [`SentinelTable`]. */                                    // | || [O.1] DOC_M1    ||
+/*! Dual-format `.toml` and `.tablet` zero-heap parsers for [`crate::sentinels::SentinelTable`]. */                  // | || [O.1] DOC_M1    ||
 /*! */                                                                                                               // | || [O.1] DOC_M2    ||
 /*! # Examples */                                                                                                    // | || [O.1] DOC_M3    ||
 /*! */                                                                                                               // | || [O.1] DOC_M4    ||
 /*! ``` */                                                                                                           // | || [O.1] DOC_M5    ||
-/*! use omnicode_track0::sentinels::reader::sentinel_reader_self_audit; */                                           // | || [O.1] DOC_M6    ||
+/*! use omnicode_track0::readers::sentinels::sentinel_reader_self_audit; */                                          // | || [O.1] DOC_M6    ||
 /*! assert!(sentinel_reader_self_audit().is_ok()); */                                                                // | || [O.1] DOC_M7    ||
 /*! ``` */                                                                                                           // | || [O.1] DOC_M8    ||
 use crate::scan::{                                                                                                   // | || [O.1] USE_SCN1  ||
     FixedStr, ScanError, SourceFormat, SourceOrigin, SourceZone, TABLET_VAULT_COLS, TabletRow,                       // | || [O.1] USE_SCN2  ||
-    clamp_u16, extract_gutter_bracket, parse_block_marker, parse_bool_ascii, parse_room_marker,                      // | || [O.1] USE_SCN3  ||
-    parse_toml_kv, parse_u16_dec, parse_u8_dec, parse_u8_hex, parse_u8_range, split_pipes,                           // | || [O.1] USE_SCN4  ||
-    strip_cr, strip_toml_comment, trim_ascii, unquote_toml_str, validate_ascii,                                      // | || [O.1] USE_SCN5  ||
-    validate_tablet_line,                                                                                            // | || [O.1] USE_SCN6  ||
-};                                                                                                                   // | || [O.1] USE_SCN7  ||
+    TabletVaultCursor, clamp_u16, extract_gutter_bracket, parse_bool_ascii, parse_toml_kv,                           // | || [O.1] USE_SCN3  ||
+    parse_u16_dec, parse_u8_dec, parse_u8_hex, parse_u8_range, split_pipes, strip_cr,                                // | || [O.1] USE_SCN4  ||
+    strip_toml_comment, trim_ascii, unquote_toml_str, validate_ascii,                                                // | || [O.1] USE_SCN5  ||
+};                                                                                                                   // | || [O.1] USE_SCN6  ||
 use crate::sentinels::{                                                                                              // | || [O.1] USE_SNT1  ||
     BAND_COUNT, BandSpec, SENTINEL_BYTE_MIN, SENTINEL_COUNT, SENTINEL_MACRO_CAP,                                     // | || [O.1] USE_SNT2  ||
     SENTINEL_SYMBOL_CAP, SentinelBand, SentinelSpec, SentinelTable, SentinelTrace, T4State,                          // | || [O.1] USE_SNT3  ||
@@ -170,7 +169,7 @@ impl PendingSentinel {                                                          
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Dual .toml and 143-Col .tablet Readers                      || [Z:+1] BODY     ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Dual .toml and 143-Col .tablet Readers                     || [Z:+1] BODY     ||
 // || Org Map: [B.0] Index | [B.1] Traditional `.toml` Sentinels Reader | [B.2] Geometric `.tablet` Sentinels Vault Reader|| [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [B.0] OPEN      ||
@@ -179,7 +178,7 @@ impl PendingSentinel {                                                          
 // || | - [B.2] <Triangle> `.tablet` Reader (`parse_sentinels_tablet_with_trace`, `parse_sentinels_tablet`)             | || [B.0] COG_2     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
-// || +---[ B.1: {Square} Traditional `.toml` Sentinels Reader | Z=0 COGS ]---------------------------------------------+ || [B.1] Z=0 BOX   ||
+// || +---[ B.1: [Square] Traditional `.toml` Sentinels Reader | Z=0 COGS ]---------------------------------------------+ || [B.1] Z=0 BOX   ||
 fn apply_sentinels_toml_kv(                                                                                          // | || [B.1] FN_KV     ||
     section: TomlSection, (k, v): (&str, &str), ln: usize,                                                           // | || [B.1] KV_P1     ||
     table: &mut SentinelTable, trace: &mut SentinelTrace, pend: &mut (PendingBand, PendingSentinel),                 // | || [B.1] KV_P2     ||
@@ -402,41 +401,35 @@ pub fn parse_sentinels_tablet_with_trace(                                       
     let text = validate_ascii(raw)?;                                                                                 // | || [B.2] TBT_TXT   ||
     let mut table = SentinelTable::empty_zeroed();                                                                   // | || [B.2] TBT_INI1  ||
     let mut trace = SentinelTrace::empty(SourceFormat::Tablet);                                                      // | || [B.2] TBT_INI2  ||
-    let (mut expected_block, mut active_block, mut active_room) = (1u8, 0u8, (0u8, 0u8));                            // | || [B.2] TBT_ST1   ||
-    let (mut wx_safe, mut bands_seen, mut sents_seen) =                                                              // | || [B.2] TBT_ST2A  ||
-        (false, [false; BAND_COUNT], [false; SENTINEL_COUNT]);                                                       // | || [B.2] TBT_ST2B  ||
+    let mut vcur = TabletVaultCursor::new();                                                                         // | || [B.2] TBT_VCUR  ||
+    let (mut bands_seen, mut sents_seen) = ([false; BAND_COUNT], [false; SENTINEL_COUNT]);                           // | || [B.2] TBT_SEEN  ||
     for (idx, raw_line) in text.lines().enumerate() {                                                                // | || [B.2] TBT_LP    ||
         let ln = idx + 1;                                                                                            // | || [B.2] TBT_LN    ||
         trace.lines_scanned = clamp_u16(ln);                                                                         // | || [B.2] TBT_SC    ||
-        let Some(row) = validate_tablet_line(strip_cr(raw_line), ln)? else { continue; };                            // | || [B.2] TBT_VAL   ||
-        if let Some(b) = parse_block_marker(row.inner) {                                                             // | || [B.2] TBT_BLK   ||
-            if b != expected_block { return Err(ScanError::MissingBlock(expected_block)); }                          // | || [B.2] TBT_BCHK  ||
-            active_block = b; expected_block += 1; active_room = (0, 0); continue;                                   // | || [B.2] TBT_BSET  ||
-        }                                                                                                            // | || [B.2] TBT_BLKE  ||
-        let has_wx = row.gutter.contains("wx_safe")                                                                  // | || [B.2] TBT_WX1   ||
-            || row.gutter.contains("pure_data") || row.inner.contains("wx_safe");                                    // | || [B.2] TBT_WX2   ||
-        if active_block == 1 && has_wx { wx_safe = true; }                                                           // | || [B.2] TBT_WX3   ||
-        if let Some(room) = parse_room_marker(row.inner) { active_room = room; continue; }                           // | || [B.2] TBT_RM    ||
-        if active_block == 2 && active_room == (2, 2) {                                                              // | || [B.2] TBT_R22   ||
+        let Some(row) = vcur.step(raw_line, ln)? else { continue; };                                                 // | || [B.2] TBT_STEP  ||
+        if vcur.active_block == 2 && vcur.active_room == (2, 2) {                                                    // | || [B.2] TBT_R22   ||
             if let Some([left, right]) = split_pipes::<2>(row.inner) {                                               // | || [B.2] TBT_R22P  ||
-                parse_room22_pair(left, ln, &mut table)?; parse_room22_pair(right, ln, &mut table)?;                 // | || [B.2] TBT_R22A  ||
+                parse_room22_pair(left, ln, &mut table)?;                                                            // | || [B.2] TBT_R22A  ||
+                parse_room22_pair(right, ln, &mut table)?;                                                           // | || [B.2] TBT_R22B  ||
                 if trace.header_origin.line_start == 0 {                                                             // | || [B.2] TBT_HO0   ||
-                    trace.header_origin =                                                                            // | || [B.2] TBT_HO1   ||
-                        SourceOrigin::tablet_row(SourceZone::TabletInner, active_block, 2, 2, ln);                   // | || [B.2] TBT_HO2   ||
+                    trace.header_origin = SourceOrigin::tablet_row(                                                  // | || [B.2] TBT_HO1   ||
+                        SourceZone::TabletInner, vcur.active_block, 2, 2, ln,                                        // | || [B.2] TBT_HO2   ||
+                    );                                                                                               // | || [B.2] TBT_HO3   ||
                 } else { trace.header_origin.record_line(ln); }                                                      // | || [B.2] TBT_HOE   ||
             }                                                                                                        // | || [B.2] TBT_R22PE ||
-        } else if active_block == 2 && active_room == (2, 3) {                                                       // | || [B.2] TBT_R23   ||
+        } else if vcur.active_block == 2 && vcur.active_room == (2, 3) {                                             // | || [B.2] TBT_R23   ||
             parse_tablet_band_row(                                                                                   // | || [B.2] TBT_R23A  ||
-                row.inner, active_block, active_room, ln, &mut table, &mut trace, &mut bands_seen,                   // | || [B.2] TBT_R23B  ||
-            )?;                                                                                                      // | || [B.2] TBT_R23C  ||
-        } else if active_block == 3 && active_room.0 == 3 {                                                          // | || [B.2] TBT_R3X   ||
+                row.inner, vcur.active_block, vcur.active_room, ln,                                                  // | || [B.2] TBT_R23B  ||
+                &mut table, &mut trace, &mut bands_seen,                                                             // | || [B.2] TBT_R23C  ||
+            )?;                                                                                                      // | || [B.2] TBT_R23D  ||
+        } else if vcur.active_block == 3 && vcur.active_room.0 == 3 {                                                // | || [B.2] TBT_R3X   ||
             parse_tablet_sentinel_row(                                                                               // | || [B.2] TBT_R3A   ||
-                &row, active_block, active_room, &mut table, &mut trace, &mut sents_seen,                            // | || [B.2] TBT_R3B   ||
-            )?;                                                                                                      // | || [B.2] TBT_R3C   ||
+                &row, vcur.active_block, vcur.active_room, &mut table, &mut trace,                                   // | || [B.2] TBT_R3B   ||
+                &mut sents_seen,                                                                                     // | || [B.2] TBT_R3C   ||
+            )?;                                                                                                      // | || [B.2] TBT_R3D   ||
         }                                                                                                            // | || [B.2] TBT_R3E   ||
     }                                                                                                                // | || [B.2] TBT_LPE   ||
-    if expected_block <= 5 { return Err(ScanError::MissingBlock(expected_block)); }                                  // | || [B.2] TBT_MBLK  ||
-    if !wx_safe { return Err(ScanError::ExecutableViolation(1)); }                                                   // | || [B.2] TBT_WXERR ||
+    vcur.finish()?;                                                                                                  // | || [B.2] TBT_VFIN  ||
     let found_bands = bands_seen.iter().filter(|&&b| b).count();                                                     // | || [B.2] TBT_FBC   ||
     if found_bands != BAND_COUNT {                                                                                   // | || [B.2] TBT_FBE1  ||
         return Err(ScanError::CountMismatch { expected: BAND_COUNT, found: found_bands });                           // | || [B.2] TBT_FBE2  ||
@@ -460,7 +453,7 @@ pub fn parse_sentinels_tablet(raw: &[u8]) -> Result<SentinelTable, ScanError> { 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // ||   + - [ WHY: Dual-Audience Operational Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Reads both sentinels.toml and 143-col sentinels.tablet cleanly with line citations.    : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Zero-heap accumulators flush nonzero SourceOrigin line spans on exit.   : || [Z:-1] ENGINE   ||
+// ||   : For Systems Programmers & Architects: Zero-heap TabletVaultCursor & accumulators flush nonzero spans on exit. : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ BODY CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
 // ||   : @body_contract archetype=operational|subsystems=2|no_std=true|zero_heap=true|zero_unsafe=true|no_leak=true    : || [Z:-1] PROMISE  ||
@@ -473,12 +466,15 @@ pub fn parse_sentinels_tablet(raw: &[u8]) -> Result<SentinelTable, ScanError> { 
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
-// || | WHY Everyday: Proves empty files, broken borders, and sneaky #! scripts are caught before data loads.           | || [A.0] HUMAN     ||
-// || | WHY Systems: Verification locks 3 const asserts; Validation runs sentinel_reader_self_audit() + 4 test sections.| || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=comment trim | Throw=ScanError | Tripwire=W^X/Wall/const pins (+1/0/-1/NULL T4)             | || [A.0] TRIAD     ||
-// || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
-// || | @audit_contract+ static_asserts=3|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
-// || | @audit_contract+ t4_tripwires=true|zero_heap=true|no_leak=true                                                  | || [A.0] CONTRACT2 ||
+// || |   + - [ Dual-Audience WHY, QA Map & Audit Contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - +   | || [A.0] Z=-1 BOX  ||
+// || |   : [A.1] [VERIFY] Static Pins | [A.2] [VALIDATE] Self-Audit | [A.3] 4 DAR Unit Tests                       :   | || [A.0] Z=-1 MAP  ||
+// || |   : WHY Everyday: Proves empty files, broken borders, and sneaky #! scripts are caught before data loads.   :   | || [A.0] HUMAN     ||
+// || |   : WHY Systems: Verification locks 3 const asserts; Validation runs self_audit + 4 test sections.         :    | || [A.0] ENGINE    ||
+// || |   : Signal Triad: Catch=comment trim | Throw=ScanError | Tripwire=W^X/Wall/const pins (+1/0/-1/NULL T4)     :   | || [A.0] TRIAD     ||
+// || |   : @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                          :   | || [A.0] CONTRACT  ||
+// || |   : @audit_contract+ static_asserts=3|self_audit=true|unit_tests=4|four_sections=true                       :   | || [A.0] CONTRACT+ ||
+// || |   : @audit_contract+ t4_tripwires=true|zero_heap=true|no_leak=true                                          :   | || [A.0] CONTRACT2 ||
+// || |   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +   | || [A.0] Z=-1 END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Option A Width, Band & Slot Pins | Z=0 PINS ]---------------------------------------------+ || [A.1] Z=0 BOX   ||

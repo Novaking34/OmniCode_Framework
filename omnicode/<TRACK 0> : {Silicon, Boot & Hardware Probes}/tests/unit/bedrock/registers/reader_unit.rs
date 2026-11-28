@@ -54,7 +54,7 @@
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Test Harness & Registers Reader Imports | Z=0 FIREWALL ]-----------------------------------------------+ || [O.2] Z=0 BOX   ||
 use crate::common;                                                                                                   // | || [O.2] USE_CMN   ||
-use omnicode_track0::registers::reader::{                                                                            // | || [O.2] USE_RR1   ||
+use omnicode_track0::readers::registers::{                                                                           // | || [O.2] USE_RR1   ||
     REGISTER_READER_MODULE_ID, is_register_reader_ready, parse_registers_tablet,                                     // | || [O.2] USE_RR2   ||
     parse_registers_tablet_with_trace, parse_registers_toml, parse_registers_toml_with_trace,                        // | || [O.2] USE_RR3   ||
     register_reader_self_audit, register_reader_status,                                                              // | || [O.2] USE_RR4   ||

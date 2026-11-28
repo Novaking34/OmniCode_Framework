@@ -204,12 +204,12 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 | `1`
 | `include/`
 | `data`
-| Public movable C99..C23 / C++20..23 polyglot headers (`include/bedrock/bedrock.h` split-guard orchestrator, `scan.h`, `sentinels/`, `registers/`, `tablet_reader.h`) included cleanly via `-I include` and `#include "bedrock/..."`.
+| Public movable C99..C23 / C++20..23 polyglot headers (`include/bedrock/bedrock.h` split-guard orchestrator, `scan/`, `trit/`, `sentinels/`, `registers/`, `readers/`) included cleanly via `-I include` and `#include "bedrock/..."`.
 
 | `1`
 | `bedrock/`
 | `data`
-| `no_std` / `ALLOC_ZERO_HEAP` Rust modules (`scan`, `registers`, `sentinels`), dual `.toml`/`.tablet` readers, and mirrored `bedrock/omni/{bedrock,scan,tablet_reader}.{omni,tape}` witnesses.
+| `no_std` / `ALLOC_ZERO_HEAP` Rust modules (`chassis`, `scan`, `trit`, `sentinels`, `registers`, `readers`), and mirrored `bedrock/omni/{bedrock,scan,tablet_reader}.{omni,tape}` witnesses.
 
 | `2`
 | `hal/`

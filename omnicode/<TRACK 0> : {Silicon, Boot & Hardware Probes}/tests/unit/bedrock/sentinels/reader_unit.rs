@@ -58,7 +58,7 @@ use omnicode_track0::scan::{                                                    
     ScanError, SourceFormat, SourceZone, TABLET_VAULT_COLS, strip_toml_comment, trim_ascii,                          // | || [O.2] USE_SC2   ||
 };                                                                                                                   // | || [O.2] USE_SC3   ||
 use omnicode_track0::sentinels::{SENTINEL_COUNT, SentinelCode};                                                      // | || [O.2] USE_SC4   ||
-use omnicode_track0::sentinels::reader::{                                                                            // | || [O.2] USE_SR1   ||
+use omnicode_track0::readers::sentinels::{                                                                           // | || [O.2] USE_SR1   ||
     SENTINEL_READER_MODULE_ID, is_sentinel_reader_ready, parse_sentinels_tablet,                                     // | || [O.2] USE_SR2   ||
     parse_sentinels_tablet_with_trace, parse_sentinels_toml, parse_sentinels_toml_with_trace,                        // | || [O.2] USE_SR3   ||
     sentinel_reader_self_audit, sentinel_reader_status,                                                              // | || [O.2] USE_SR4   ||

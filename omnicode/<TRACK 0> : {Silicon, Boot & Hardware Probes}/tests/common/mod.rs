@@ -67,9 +67,12 @@ use omnicode_track0::scan::validate_ascii;                                      
 /** Monotonic sequence suffix preventing temporary C binary collisions. */                                           // | || [O.3] DOC_SEQ   ||
 static PROBE_SEQ: AtomicUsize = AtomicUsize::new(1);                                                                 // | || [O.3] STAT_SEQ  ||
 /** All four Track 0 `.toml` and `.tablet` schema pairs (`data/abi/` and `data/profiles/`). */                       // | || [O.3] DOC_PAIRS ||
-pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 4] = [                                                            // | || [O.3] PAIRS_1   ||
+pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 7] = [                                                            // | || [O.3] PAIRS_1   ||
     ("data/abi/sentinels.toml", "data/abi/sentinels.tablet"),                                                        // | || [O.3] PAIRS_2   ||
     ("data/abi/registers.toml", "data/abi/registers.tablet"),                                                        // | || [O.3] PAIRS_3   ||
+    ("data/abi/trit.toml", "data/abi/trit.tablet"),                                                                  // | || [O.3] PAIRS_3B  ||
+    ("data/abi/chassis.toml", "data/abi/chassis.tablet"),                                                            // | || [O.3] PAIRS_3C  ||
+    ("data/abi/asm_codes.toml", "data/abi/asm_codes.tablet"),                                                        // | || [O.3] PAIRS_3D  ||
     ("data/profiles/elasticity_tiers.toml", "data/profiles/elasticity_tiers.tablet"),                                // | || [O.3] PAIRS_4   ||
     (                                                                                                                // | || [O.3] PAIRS_5A  ||
         "data/profiles/host_inspiron_16_5640.toml",                                                                  // | || [O.3] PAIRS_5B  ||
@@ -284,6 +287,12 @@ pub fn compile_and_run_c_sentinels(compiler: &str, std_flag: &str) -> (i32, Stri
         "tests/unit/bedrock/c_sentinels_test.c", compiler, std_flag, &[],                                            // | || [B.3] FN_CSNT3  ||
     )                                                                                                                // | || [B.3] FN_CSNT4  ||
 }                                                                                                                    // | || [B.3] FN_CSNTE  ||
+/** Compiles and executes `tests/unit/bedrock/c_trit_test.c` cleanly. */                                             // | || [B.3] DOC_CTRT  ||
+pub fn compile_and_run_c_trit(compiler: &str, std_flag: &str) -> (i32, String, String) {                             // | || [B.3] FN_CTRT1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CTRT2  ||
+        "tests/unit/bedrock/c_trit_test.c", compiler, std_flag, &[],                                                 // | || [B.3] FN_CTRT3  ||
+    )                                                                                                                // | || [B.3] FN_CTRT4  ||
+}                                                                                                                    // | || [B.3] FN_CTRTE  ||
 /** Compiles and executes `tests/unit/bedrock/c_scan_test.c` cleanly. */                                             // | || [B.3] DOC_CSCN  ||
 pub fn compile_and_run_c_scan(compiler: &str, std_flag: &str) -> (i32, String, String) {                             // | || [B.3] FN_CSCN1  ||
     compile_and_run_c_source(                                                                                        // | || [B.3] FN_CSCN2  ||
@@ -314,7 +323,7 @@ pub fn compile_and_run_c_scan(compiler: &str, std_flag: &str) -> (i32, String, S
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Schema Pair & Omni File Count Pins | Z=0 PINS ]-------------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 4);                                                          // | || [A.1] PIN_SCH4  ||
+const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 7);                                                          // | || [A.1] PIN_SCH7  ||
 const _: () = assert!(TRACK0_BEDROCK_OMNI_FILES.len() == 6);                                                         // | || [A.1] PIN_OMN6  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
@@ -328,7 +337,8 @@ pub fn common_self_audit() -> Result<(), &'static str> {                        
         || !track0_include_dir().join("bedrock/prelude.h").is_file()                                                 // | || [A.2] SA_H1B    ||
         || !track0_include_dir().join("bedrock/chassis/chassis.h").is_file()                                         // | || [A.2] SA_H1C    ||
         || !track0_include_dir().join("bedrock/sentinels/sentinels.h").is_file()                                     // | || [A.2] SA_H1D    ||
-        || !track0_include_dir().join("bedrock/tablet_reader.h").is_file()                                           // | || [A.2] SA_H2     ||
+        || !track0_include_dir().join("bedrock/readers/readers.h").is_file()                                         // | || [A.2] SA_H2     ||
+        || !track0_include_dir().join("bedrock/readers/tablet.h").is_file()                                          // | || [A.2] SA_H2B    ||
     {                                                                                                                // | || [A.2] SA_HB     ||
         return Err("include/bedrock/{bedrock,tablet_reader}.h missing");                                             // | || [A.2] SA_HE     ||
     }                                                                                                                // | || [A.2] SA_HBE    ||
@@ -372,7 +382,7 @@ pub fn common_status() -> &'static str {                                        
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 2 table pins + common_self_audit green; 4 schemas, 6 omni & C/C++ probes ready across 4 tiers.   | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 2 table pins + common_self_audit green; 7 schemas, 6 omni & C/C++ probes ready across 4 tiers.   | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Shared test module compiled statically; waiting on test binary harness invocation.               | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Envelope fracture, missing schema/omni file, or -Werror compiler failure panics test fast.       | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Corrupted TRACK0_TEST_COMMON_ID or missing bedrock headers halts test suite preflight.           | || [C.2] NULL HALT ||

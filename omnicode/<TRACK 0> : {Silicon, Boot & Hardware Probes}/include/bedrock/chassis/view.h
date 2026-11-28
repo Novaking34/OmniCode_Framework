@@ -406,7 +406,7 @@ OMNI_NODISCARD static inline int omni_chassis_view_triad_gate(uint16_t term_cols
 // || | - await    : 0:AWAIT      ( Rescue 80x24 serial or 80x25 VGA fallback safely holding Option A legible )         | || [C.1] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Viewport <80 cols flagged as VIEW_TIER_NULL 0xFF instead of wrapping silently )     | || [C.1] POS_3     ||
 // || | - halt     : NULL:HALT    ( Corrupt Option A 143+1=144 geometry or sub-80x24 default boot tripwire )            | || [C.1] POS_4     ||
-// || | - batons   : bedrock/chassis/probe.h | bedrock/chassis/chassis.h | tablet_reader.h | future terminal targets    | || [C.1] CONSUMERS ||
+// || | - batons   : bedrock/chassis/probe.h | bedrock/chassis/chassis.h | readers/readers.h | terminal targets         | || [C.1] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.2: Polyglot Extern-C & Assembler Firewall Closure | Z=0 CLOSURE ]-----------------------------------------+ || [C.2] CPP_ASM   ||

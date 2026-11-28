@@ -63,15 +63,18 @@ use std::process::ExitCode;                                                     
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: No-Std Track 0 Crate Imports | Z=0 FIREWALL ]----------------------------------------------------------+ || [O.2] Z=0 BOX   ||
-use omnicode_track0::registers::reader::{                                                                            // | || [O.2] USE_RR1   ||
+use omnicode_track0::readers::registers::{                                                                           // | || [O.2] USE_RR1   ||
     parse_registers_tablet_with_trace, parse_registers_toml_with_trace,                                              // | || [O.2] USE_RR2   ||
 };                                                                                                                   // | || [O.2] USE_RR3   ||
 use omnicode_track0::registers::{                                                                                    // | || [O.2] USE_RG1   ||
     AlignedRegBank, REGBANK_SRAM_6T_TRANSISTORS, RegBank, RegisterTable, negate_tribble,                             // | || [O.2] USE_RG2   ||
 };                                                                                                                   // | || [O.2] USE_RG3   ||
+use omnicode_track0::readers::tablet::{                                                                              // | || [O.2] USE_TR1   ||
+    detect_document_format, parse_any_document, parse_any_document_with_visitor,                                     // | || [O.2] USE_TR2   ||
+};                                                                                                                   // | || [O.2] USE_TR3   ||
 use omnicode_track0::scan::{                                                                                         // | || [O.2] USE_SCN1  ||
     SCAN_INTERFACE_REV, SCAN_MASK_ALL, SCAN_MODULE_ID, SCAN_PARSE_MODULE_ID,                                         // | || [O.2] USE_SCN2  ||
-    SCAN_SUBMODULE_COUNT, SCAN_TYPES_MODULE_ID, SCAN_VAULT_MODULE_ID, SourceOrigin,                                  // | || [O.2] USE_SCN2B ||
+    SCAN_SUBMODULE_COUNT, SCAN_TYPES_MODULE_ID, SCAN_VAULT_MODULE_ID, SourceFormat, SourceOrigin,                    // | || [O.2] USE_SCN2B ||
     is_scan_parse_ready, is_scan_ready, is_scan_types_ready, is_scan_vault_ready,                                    // | || [O.2] USE_SCN2C ||
     parse_tablet_identity, parse_toml_identity, parse_u8_hex, scan_all_leaves_ready,                                 // | || [O.2] USE_SCN2D ||
     scan_mask_is_coherent, scan_self_audit, scan_status, validate_ascii,                                             // | || [O.2] USE_SCN2E ||
@@ -81,16 +84,24 @@ use omnicode_track0::sentinels::{                                               
     SENTINEL_COUNT, SentinelCode, SentinelTable, T4State, is_recoverable_sentinel,                                   // | || [O.2] USE_SN3   ||
     is_sentinel_byte, is_tryte5_data, sentinel_band_for_byte, sentinel_t4_state,                                     // | || [O.2] USE_SN4   ||
 };                                                                                                                   // | || [O.2] USE_SN5   ||
-use omnicode_track0::sentinels::reader::{                                                                            // | || [O.2] USE_SR1   ||
+use omnicode_track0::readers::sentinels::{                                                                           // | || [O.2] USE_SR1   ||
     parse_sentinels_tablet_with_trace, parse_sentinels_toml_with_trace,                                              // | || [O.2] USE_SR2   ||
 };                                                                                                                   // | || [O.2] USE_SR3   ||
+use omnicode_track0::trit::arith::{TRIT_ARITH_MODULE_ID, is_trit_arith_ready};                                       // | || [O.2] USE_TA    ||
+use omnicode_track0::trit::codec::{TRIT_CODEC_MODULE_ID, is_trit_codec_ready};                                       // | || [O.2] USE_TC    ||
+use omnicode_track0::trit::types::{TRIT_TYPES_MODULE_ID, is_trit_types_ready};                                       // | || [O.2] USE_TT    ||
+use omnicode_track0::trit::{                                                                                         // | || [O.2] USE_TR1   ||
+    TRIT_INTERFACE_REV, TRIT_MASK_ALL, TRIT_MODULE_ID, TRIT_SUBMODULE_COUNT, is_trit_ready,                          // | || [O.2] USE_TR2   ||
+    trit_mask_is_coherent, trit_self_audit, trit_status, trit_submodules_ready,                                      // | || [O.2] USE_TR3   ||
+};                                                                                                                   // | || [O.2] USE_TRE   ||
 use omnicode_track0::chassis::{                                                                                      // | || [O.2] USE_CH1   ||
     CHASSIS_INTERFACE_REV, CHASSIS_MODULE_ID, ChassisProbe, chassis_self_audit, chassis_status,                      // | || [O.2] USE_CH2   ||
     execute_chassis_probe, is_chassis_ready,                                                                         // | || [O.2] USE_CH3   ||
 };                                                                                                                   // | || [O.2] USE_CHE   ||
 use omnicode_track0::{                                                                                               // | || [O.2] USE_HB1   ||
     BEDROCK_ACTIVE_MASK_RUST, BEDROCK_BIT_REG_READER, BEDROCK_BIT_REGISTERS, BEDROCK_BIT_SCAN,                       // | || [O.2] USE_HB1B  ||
-    BEDROCK_BIT_SENTINEL_READER, BEDROCK_BIT_SENTINELS, BEDROCK_MODULE_ID, TIER_IDEAL, TIER_MAX,                     // | || [O.2] USE_HB2   ||
+    BEDROCK_BIT_SENTINEL_READER, BEDROCK_BIT_SENTINELS, BEDROCK_BIT_TRIT, BEDROCK_MODULE_ID,                         // | || [O.2] USE_HB2A  ||
+    TIER_IDEAL, TIER_MAX,                                                                                            // | || [O.2] USE_HB2   ||
     TIER_MIN, TIER_NULL, VIEW_COLS_COMPACT, VIEW_COLS_CONTENT, VIEW_COLS_RESCUE,                                     // | || [O.2] USE_HB3   ||
     VIEW_COLS_SOVEREIGN, arch_name, bedrock_mask_is_coherent, bedrock_self_audit,                                    // | || [O.2] USE_HB4   ||
     classify_cacheline, classify_simd, plat_name, probe_chassis, regbank_stride_bytes,                               // | || [O.2] USE_HB5   ||
@@ -99,9 +110,12 @@ use omnicode_track0::{                                                          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Stack-Backed Text Formatter & Four-Schema / Six-Omni Tables | Z=0 BOUNDS ]-----------------------------+ || [O.3] Z=0 BOX   ||
-const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 4] = [                                                                   // | || [O.3] TBL_SCH1  ||
+const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 7] = [                                                                   // | || [O.3] TBL_SCH1  ||
     ("data/abi/sentinels.toml", "data/abi/sentinels.tablet"),                                                        // | || [O.3] TBL_SCH2  ||
     ("data/abi/registers.toml", "data/abi/registers.tablet"),                                                        // | || [O.3] TBL_SCH3  ||
+    ("data/abi/trit.toml", "data/abi/trit.tablet"),                                                                  // | || [O.3] TBL_SCH3B ||
+    ("data/abi/chassis.toml", "data/abi/chassis.tablet"),                                                            // | || [O.3] TBL_SCH3C ||
+    ("data/abi/asm_codes.toml", "data/abi/asm_codes.tablet"),                                                        // | || [O.3] TBL_SCH3D ||
     ("data/profiles/elasticity_tiers.toml", "data/profiles/elasticity_tiers.tablet"),                                // | || [O.3] TBL_SCH4  ||
     (                                                                                                                // | || [O.3] TBL_SCH5A ||
         "data/profiles/host_inspiron_16_5640.toml",                                                                  // | || [O.3] TBL_SCH5B ||
@@ -213,6 +227,24 @@ fn check_scan_resonance() -> bool {                                             
         && SCAN_VAULT_MODULE_ID == "omnicode.track0.bedrock.scan.vault"                                              // | || [O.4] SCR_ID3   ||
         && SCAN_MODULE_ID == "omnicode.track0.bedrock.scan"                                                          // | || [O.4] SCR_ID4   ||
 }                                                                                                                    // | || [O.4] FN_SCRE   ||
+fn check_trit_resonance() -> bool {                                                                                  // | || [O.4] FN_TRR    ||
+    let coh = (0u8..=TRIT_MASK_ALL).filter(|&m| trit_mask_is_coherent(m)).count();                                   // | || [O.4] TRR_COH   ||
+    TRIT_INTERFACE_REV == 5                                                                                          // | || [O.4] TRR_REV   ||
+        && TRIT_SUBMODULE_COUNT == 3                                                                                 // | || [O.4] TRR_CNT   ||
+        && TRIT_MASK_ALL == 0x07                                                                                     // | || [O.4] TRR_MSK   ||
+        && coh == 4                                                                                                  // | || [O.4] TRR_4OF8  ||
+        && trit_submodules_ready()                                                                                   // | || [O.4] TRR_ALL   ||
+        && is_trit_types_ready()                                                                                     // | || [O.4] TRR_TYP   ||
+        && is_trit_codec_ready()                                                                                     // | || [O.4] TRR_CDC   ||
+        && is_trit_arith_ready()                                                                                     // | || [O.4] TRR_ART   ||
+        && is_trit_ready()                                                                                           // | || [O.4] TRR_HUB   ||
+        && trit_status() == "READY"                                                                                  // | || [O.4] TRR_STS   ||
+        && trit_self_audit().is_ok()                                                                                 // | || [O.4] TRR_AUD   ||
+        && TRIT_TYPES_MODULE_ID == "omnicode.track0.bedrock.trit.types"                                              // | || [O.4] TRR_ID1   ||
+        && TRIT_CODEC_MODULE_ID == "omnicode.track0.bedrock.trit.codec"                                              // | || [O.4] TRR_ID2   ||
+        && TRIT_ARITH_MODULE_ID == "omnicode.track0.bedrock.trit.arith"                                              // | || [O.4] TRR_ID3   ||
+        && TRIT_MODULE_ID == "omnicode.track0.bedrock.trit"                                                          // | || [O.4] TRR_ID4   ||
+}                                                                                                                    // | || [O.4] FN_TRRE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [O.5] Z=-1 BOX  ||
@@ -297,7 +329,7 @@ pub fn format_playtest_card(                                                    
         "FAULT (-1:ROLLBACK)"                                                                                        // | || [B.1] CRD_VNO   ||
     };                                                                                                               // | || [B.1] CRD_VE    ||
     let mut sum = StackBuf::<64>::new();                                                                             // | || [B.1] CRD_SB    ||
-    let _ = write!(sum, "13s | 27r | 4id | {faults_caught}/10 traps | 6 omni");                                      // | || [B.1] CRD_SW    ||
+    let _ = write!(sum, "13s | 27r | 7id | {faults_caught}/10 traps | 6 omni");                                      // | || [B.1] CRD_SW    ||
     let summary = core::str::from_utf8(&sum.buf[..sum.len]).unwrap_or("");                                           // | || [B.1] CRD_SS    ||
     let rule = "+------------------------------------------------------------+";                                     // | || [B.1] CRD_RL    ||
     let mut out = StackBuf::<640>::new();                                                                            // | || [B.1] CRD_OB    ||
@@ -316,24 +348,29 @@ pub fn format_playtest_card(                                                    
 // || +---[ B.2: <Triangle> Live DAG, 4 Schemas, 6 Omni Specs & 10-Trap Execution | Z=0 COGS ]--------------------------+ || [B.2] Z=0 BOX   ||
 const fn expected_dag_coherent(mask: u32) -> bool {                                                                  // | || [B.2] FN_EDG    ||
     if (mask & BEDROCK_BIT_SCAN) != 0 && (mask & BEDROCK_BIT_SENTINELS) == 0 { return false; }                       // | || [B.2] EDG_1     ||
-    if (mask & BEDROCK_BIT_REGISTERS) != 0 && (mask & BEDROCK_BIT_SENTINELS) == 0 { return false; }                  // | || [B.2] EDG_2     ||
+    if (mask & BEDROCK_BIT_TRIT) != 0 && (mask & BEDROCK_BIT_SENTINELS) == 0 { return false; }                       // | || [B.2] EDG_1T    ||
+    if (mask & BEDROCK_BIT_REGISTERS) != 0 {                                                                         // | || [B.2] EDG_2A    ||
+        let need = BEDROCK_BIT_SENTINELS | BEDROCK_BIT_TRIT;                                                         // | || [B.2] EDG_2B    ||
+        if (mask & need) != need { return false; }                                                                   // | || [B.2] EDG_2C    ||
+    }                                                                                                                // | || [B.2] EDG_2     ||
     if (mask & BEDROCK_BIT_SENTINEL_READER) != 0                                                                     // | || [B.2] EDG_3A    ||
         && (mask & (BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN))                                                       // | || [B.2] EDG_3B    ||
             != (BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN)                                                            // | || [B.2] EDG_3C    ||
     { return false; }                                                                                                // | || [B.2] EDG_3D    ||
-    if (mask & BEDROCK_BIT_REG_READER) != 0                                                                          // | || [B.2] EDG_4A    ||
-        && (mask & (BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN | BEDROCK_BIT_REGISTERS))                               // | || [B.2] EDG_4B    ||
-            != (BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN | BEDROCK_BIT_REGISTERS)                                    // | || [B.2] EDG_4C    ||
-    { return false; }                                                                                                // | || [B.2] EDG_4D    ||
+    if (mask & BEDROCK_BIT_REG_READER) != 0 {                                                                        // | || [B.2] EDG_4A    ||
+        let need = BEDROCK_BIT_SENTINELS                                                                             // | || [B.2] EDG_4B    ||
+            | BEDROCK_BIT_SCAN | BEDROCK_BIT_TRIT | BEDROCK_BIT_REGISTERS;                                           // | || [B.2] EDG_4C    ||
+        if (mask & need) != need { return false; }                                                                   // | || [B.2] EDG_4D1   ||
+    }                                                                                                                // | || [B.2] EDG_4D    ||
     true                                                                                                             // | || [B.2] EDG_OK    ||
 }                                                                                                                    // | || [B.2] FN_EDGE   ||
-fn check_seven_bit_dag() -> Option<usize> {                                                                          // | || [B.2] FN_DAG    ||
-    if BEDROCK_ACTIVE_MASK_RUST != 0x1F || !bedrock_mask_is_coherent(BEDROCK_ACTIVE_MASK_RUST) {                     // | || [B.2] DAG_1F    ||
+fn check_eight_bit_dag() -> Option<usize> {                                                                          // | || [B.2] FN_DAG    ||
+    if BEDROCK_ACTIVE_MASK_RUST != 0x3F || !bedrock_mask_is_coherent(BEDROCK_ACTIVE_MASK_RUST) {                     // | || [B.2] DAG_3F    ||
         return None;                                                                                                 // | || [B.2] DAG_1FN   ||
     }                                                                                                                // | || [B.2] DAG_1FE   ||
     let mut coherent = 0usize;                                                                                       // | || [B.2] DAG_COH   ||
     let mut mask = 0u32;                                                                                             // | || [B.2] DAG_M     ||
-    while mask <= 0x7F {                                                                                             // | || [B.2] DAG_LP    ||
+    while mask <= 0xFF {                                                                                             // | || [B.2] DAG_LP    ||
         let got = bedrock_mask_is_coherent(mask);                                                                    // | || [B.2] DAG_GOT   ||
         if got != expected_dag_coherent(mask) { return None; }                                                       // | || [B.2] DAG_EQ    ||
         if got { coherent += 1; }                                                                                    // | || [B.2] DAG_INC   ||
@@ -341,7 +378,7 @@ fn check_seven_bit_dag() -> Option<usize> {                                     
     }                                                                                                                // | || [B.2] DAG_LPE   ||
     Some(coherent)                                                                                                   // | || [B.2] DAG_RET   ||
 }                                                                                                                    // | || [B.2] FN_DAGE   ||
-fn verify_four_schemas(base: &Path) -> Result<bool, String> {                                                        // | || [B.2] FN_SCH    ||
+fn verify_seven_schemas(base: &Path) -> Result<bool, String> {                                                       // | || [B.2] FN_SCH    ||
     let mut ok = true;                                                                                               // | || [B.2] SCH_OK    ||
     for (toml_rel, tablet_rel) in PLAYTEST_SCHEMA_PAIRS {                                                            // | || [B.2] SCH_LP    ||
         let raw_toml = read_rel(base, toml_rel)?;                                                                    // | || [B.2] SCH_TM    ||
@@ -356,6 +393,60 @@ fn verify_four_schemas(base: &Path) -> Result<bool, String> {                   
     }                                                                                                                // | || [B.2] SCH_LPE   ||
     Ok(ok)                                                                                                           // | || [B.2] SCH_RET   ||
 }                                                                                                                    // | || [B.2] FN_SCHE   ||
+fn verify_generic_fallback(base: &Path) -> Result<bool, String> {                                                    // | || [B.2] FN_GFB    ||
+    let mut ok = true;                                                                                               // | || [B.2] GFB_OK    ||
+    for &(toml_rel, tablet_rel) in &PLAYTEST_SCHEMA_PAIRS[2..] {                                                     // | || [B.2] GFB_LP    ||
+        let raw_toml = read_rel(base, toml_rel)?;                                                                    // | || [B.2] GFB_TM    ||
+        let raw_tab = read_rel(base, tablet_rel)?;                                                                   // | || [B.2] GFB_TB    ||
+        if toml_rel.ends_with("trit.toml") || toml_rel.ends_with("asm_codes.toml") {                                 // | || [B.2] GFB_SPC   ||
+            let declined = parse_sentinels_toml_with_trace(&raw_toml).is_err()                                       // | || [B.2] GFB_D1    ||
+                && parse_registers_toml_with_trace(&raw_toml).is_err()                                               // | || [B.2] GFB_D2    ||
+                && parse_sentinels_tablet_with_trace(&raw_tab).is_err()                                              // | || [B.2] GFB_D3    ||
+                && parse_registers_tablet_with_trace(&raw_tab).is_err();                                             // | || [B.2] GFB_D4    ||
+            ok &= declined;                                                                                          // | || [B.2] GFB_D5    ||
+        }                                                                                                            // | || [B.2] GFB_ESPC  ||
+        let fmt_ok = detect_document_format(&raw_toml) == SourceFormat::Toml                                         // | || [B.2] GFB_DF1   ||
+            && detect_document_format(&raw_tab) == SourceFormat::Tablet;                                             // | || [B.2] GFB_DF2   ||
+        let tm_doc = parse_any_document(&raw_toml).map_err(|_| "fallback toml failed".to_owned())?;                  // | || [B.2] GFB_PTM   ||
+        let tb_doc = parse_any_document(&raw_tab).map_err(|_| "fallback tablet failed".to_owned())?;                 // | || [B.2] GFB_PTB   ||
+        let id_ok = match (&tm_doc.identity, &tb_doc.identity) {                                                     // | || [B.2] GFB_ID1   ||
+            (Some(a), Some(b)) => a.same_contract(b),                                                                // | || [B.2] GFB_ID2   ||
+            _ => false,                                                                                              // | || [B.2] GFB_ID3   ||
+        };                                                                                                           // | || [B.2] GFB_EID   ||
+        let key_ok = match (                                                                                         // | || [B.2] GFB_KY1   ||
+            tm_doc.find_key(Some("schema"), "id"),                                                                   // | || [B.2] GFB_KY2   ||
+            tb_doc.find_key(Some("ROOM 2.1"), "id"),                                                                 // | || [B.2] GFB_KY3   ||
+        ) {                                                                                                          // | || [B.2] GFB_KY4   ||
+            (Some(k1), Some(k2)) => k1.value.as_str() == k2.value.as_str(),                                          // | || [B.2] GFB_KY5   ||
+            _ => false,                                                                                              // | || [B.2] GFB_KY6   ||
+        };                                                                                                           // | || [B.2] GFB_EKY   ||
+        let extra_ok = if toml_rel.ends_with("asm_codes.toml") {                                                     // | || [B.2] GFB_EX1   ||
+            tm_doc                                                                                                   // | || [B.2] GFB_EX2   ||
+                .find_key(Some("opening.policy"), "consumed_by_prelude")                                             // | || [B.2] GFB_EX3   ||
+                .is_some_and(|r| r.value.as_str() == "false")                                                        // | || [B.2] GFB_EX4   ||
+        } else if toml_rel.ends_with("trit.toml") {                                                                  // | || [B.2] GFB_EX5   ||
+            let mut streamed = 0u32;                                                                                 // | || [B.2] GFB_EX6   ||
+            let st_doc = parse_any_document_with_visitor(&raw_toml, |_| {                                            // | || [B.2] GFB_EX7   ||
+                streamed += 1;                                                                                       // | || [B.2] GFB_EX8   ||
+                true                                                                                                 // | || [B.2] GFB_EX9   ||
+            })                                                                                                       // | || [B.2] GFB_EX10  ||
+            .map_err(|_| "fallback stream failed".to_owned())?;                                                      // | || [B.2] GFB_EX11  ||
+            streamed == st_doc.total_records_seen && streamed > 32                                                   // | || [B.2] GFB_EX12  ||
+        } else {                                                                                                     // | || [B.2] GFB_EX13  ||
+            true                                                                                                     // | || [B.2] GFB_EX14  ||
+        };                                                                                                           // | || [B.2] GFB_EEX   ||
+        let pair_ok = fmt_ok && id_ok && key_ok && extra_ok;                                                         // | || [B.2] GFB_POK   ||
+        ok &= pair_ok;                                                                                               // | || [B.2] GFB_AND   ||
+        println!(                                                                                                    // | || [B.2] GFB_PR1   ||
+            "  [{}] fallback seen=({}, {}) rec=({}, {}) | {} <-> {}",                                                // | || [B.2] GFB_PR2   ||
+            if pair_ok { "OK" } else { "DIFF" },                                                                     // | || [B.2] GFB_PR3   ||
+            tm_doc.total_records_seen, tb_doc.total_records_seen,                                                    // | || [B.2] GFB_PR4   ||
+            tm_doc.record_count, tb_doc.record_count,                                                                // | || [B.2] GFB_PR5   ||
+            toml_rel, tablet_rel                                                                                     // | || [B.2] GFB_PR6   ||
+        );                                                                                                           // | || [B.2] GFB_PRE   ||
+    }                                                                                                                // | || [B.2] GFB_ELP   ||
+    Ok(ok)                                                                                                           // | || [B.2] GFB_RET   ||
+}                                                                                                                    // | || [B.2] FN_GFBE   ||
 fn verify_all_omni_envelopes(base: &Path) -> Result<bool, String> {                                                  // | || [B.2] FN_OMN    ||
     let mut reader_pair_ok = true;                                                                                   // | || [B.2] OMN_RD    ||
     for rel in PLAYTEST_OMNI_FILES {                                                                                 // | || [B.2] OMN_LP    ||
@@ -394,7 +485,7 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
     let regs_ok = r_tab == r_comp && r_toml == r_comp && r_tab == r_toml;                                            // | || [B.2] RUN_ROK   ||
     let silicon_ok = check_silicon_resonance();                                                                      // | || [B.2] RUN_SIL   ||
     let scan_ok = check_scan_resonance();                                                                            // | || [B.2] RUN_SCN   ||
-    let dag_coh = check_seven_bit_dag().unwrap_or(0);                                                                // | || [B.2] RUN_DAG   ||
+    let dag_coh = check_eight_bit_dag().unwrap_or(0);                                                                // | || [B.2] RUN_DAG   ||
     let audit_ok = bedrock_self_audit().is_ok();                                                                     // | || [B.2] RUN_AUD   ||
     let ch_audit_ok = chassis_self_audit().is_ok();                                                                  // | || [B.2] RUN_CAUD  ||
     let ch = probe_chassis();                                                                                        // | || [B.2] RUN_CH    ||
@@ -408,7 +499,7 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
         r_tab_raw.len(), r_tab_tr.lines_scanned, fmt_origin(&r_tab_tr.header_origin));                               // | || [B.2] PR_RT2    ||
     println!("  registers.toml   : {} B ({} lines) | [layout] @ {}",                                                 // | || [B.2] PR_RM1    ||
         r_toml_raw.len(), r_toml_tr.lines_scanned, fmt_origin(&r_toml_tr.header_origin));                            // | || [B.2] PR_RM2    ||
-    println!("\n[0] HOST CHASSIS, SILICON-CELL RESONANCE & 7-BIT LIMB DAG:");                                        // | || [B.2] PR_S0     ||
+    println!("\n[0] HOST CHASSIS, SILICON-CELL RESONANCE & 8-BIT LIMB DAG:");                                        // | || [B.2] PR_S0     ||
     println!("  Arch={} | Plat={} | Ptr={}b | View=[{}, {}, {}, {}]",                                                // | || [B.2] PR_S01    ||
         arch_name(ch.arch_id), plat_name(ch.plat_id), ch.ptr_bits,                                                   // | || [B.2] PR_S02    ||
         ch.view_cols_min, select_view_cols(105), select_view_cols(121), ch.view_cols_max);                           // | || [B.2] PR_S03    ||
@@ -426,7 +517,7 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
         classify_simd(8), classify_simd(16), classify_simd(32),                                                      // | || [B.2] PR_S08A   ||
         classify_simd(64), classify_simd(24),                                                                        // | || [B.2] PR_S08B   ||
         vault_slab_bytes(64), regbank_stride_bytes(32), regbank_stride_bytes(64));                                   // | || [B.2] PR_S09    ||
-    println!("  LimbDAG(0x00..0x7F): coherent={dag_coh}/128 | active=0x{:02X} | audit={}",                           // | || [B.2] PR_S0D1   ||
+    println!("  LimbDAG(0x00..0xFF): coherent={dag_coh}/256 | active=0x{:02X} | audit={}",                           // | || [B.2] PR_S0D1   ||
         BEDROCK_ACTIVE_MASK_RUST, if audit_ok { "OK" } else { "ERR" });                                              // | || [B.2] PR_S0D2   ||
     println!("  ScanHub(0x00..0x07): leaves={SCAN_SUBMODULE_COUNT} | status={} | res={}",                            // | || [B.2] PR_S0SC1  ||
         scan_status(), if scan_ok { "OK" } else { "ERR" });                                                          // | || [B.2] PR_S0SC2  ||
@@ -452,8 +543,10 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
             fmt_origin(&r_tab_tr.entry_origins[i]), fmt_origin(&r_toml_tr.entry_origins[i]),                         // | || [B.2] PR_S2B    ||
             if eq { "OK" } else { "DIFF" });                                                                         // | || [B.2] PR_S2C    ||
     }                                                                                                                // | || [B.2] PR_S2LE   ||
-    println!("\n[3] FOUR-SCHEMA DATA IDENTITY PARITY (.toml <-> .tablet):");                                         // | || [B.2] PR_S3     ||
-    let schemas_ok = verify_four_schemas(base)?;                                                                     // | || [B.2] RUN_SCH   ||
+    println!("\n[3] SEVEN-SCHEMA DATA IDENTITY PARITY (.toml <-> .tablet):");                                        // | || [B.2] PR_S3     ||
+    let schemas_ok = verify_seven_schemas(base)?;                                                                    // | || [B.2] RUN_SCH   ||
+    println!("\n[3B] GENERIC FALLBACK READER (readers::tablet) PARITY:");                                            // | || [B.2] PR_S3B0   ||
+    let fallback_ok = verify_generic_fallback(base)?;                                                                // | || [B.2] RUN_GFB   ||
     println!("\n[4] LIVE REGBANK (208B / 256B ALIGNED) & 10 FAULT-INVERSION PROBES:");                               // | || [B.2] PR_S4     ||
     let (mut bank, mut aligned) = (RegBank::zeroed(), AlignedRegBank::zeroed());                                     // | || [B.2] RUN_BK    ||
     let aligned_mod64 = (core::ptr::from_ref(&aligned) as usize) % 64;                                               // | || [B.2] RUN_M64   ||
@@ -483,8 +576,8 @@ fn run_live_playtest(base: &Path) -> Result<(), String> {                       
         sents_ok, regs_ok, schemas_ok, silicon_ok, faults_caught, omni_ok,                                           // | || [B.2] PR_CRD2   ||
     );                                                                                                               // | || [B.2] PR_CRD3   ||
     println!("\n{card}");                                                                                            // | || [B.2] PR_CRD4   ||
-    if dag_coh == 36 && audit_ok && ch_audit_ok && sents_ok && regs_ok && schemas_ok                                 // | || [B.2] RUN_WIN1  ||
-        && silicon_ok && scan_ok && bank_ok && faults_caught == 10 && omni_ok                                        // | || [B.2] RUN_WIN2  ||
+    if dag_coh == 48 && audit_ok && ch_audit_ok && sents_ok && regs_ok && schemas_ok                                 // | || [B.2] RUN_WIN1  ||
+        && fallback_ok && silicon_ok && scan_ok && bank_ok && faults_caught == 10 && omni_ok                         // | || [B.2] RUN_WIN2  ||
     {                                                                                                                // | || [B.2] RUN_WIN3  ||
         println!("TRACK0_PLAYTEST checked=10 parity=exact VERDICT: +1:PROCEED");                                     // | || [B.2] PR_WIN    ||
         Ok(())                                                                                                       // | || [B.2] RUN_OK    ||
@@ -604,7 +697,7 @@ pub fn playtest_self_audit() -> Result<(), &'static str> {                      
     let card = format_playtest_card(true, true, true, true, 10, true);                                               // | || [A.2] SA_C1     ||
     if !card.lines().all(|l| l.len() == 62) { return Err("playtest self-audit: card width != 62"); }                 // | || [A.2] SA_C1W    ||
     if !card.contains("READY (+1:PROCEED)") { return Err("playtest self-audit: READY missing"); }                    // | || [A.2] SA_C1R    ||
-    if check_seven_bit_dag() != Some(36) { return Err("playtest self-audit: DAG != 36"); }                           // | || [A.2] SA_DAG    ||
+    if check_eight_bit_dag() != Some(48) { return Err("playtest self-audit: DAG != 48"); }                           // | || [A.2] SA_DAG    ||
     let zone = omnicode_track0::scan::SourceZone::TabletInnerAndGutter;                                              // | || [A.2] SA_ZN     ||
     let orig = SourceOrigin::tablet_row(zone, 3, 3, 1, 69);                                                          // | || [A.2] SA_ORG    ||
     if fmt_origin(&orig) != "B3/R3.1:L69 [inner+gutter]" {                                                           // | || [A.2] SA_ORGC1  ||
@@ -612,6 +705,7 @@ pub fn playtest_self_audit() -> Result<(), &'static str> {                      
     }                                                                                                                // | || [A.2] SA_ORGC3  ||
     if !check_silicon_resonance() { return Err("playtest self-audit: silicon bounds drifted"); }                     // | || [A.2] SA_SIL    ||
     if !check_scan_resonance() { return Err("playtest self-audit: scan hub drifted"); }                              // | || [A.2] SA_SCN    ||
+    if !check_trit_resonance() { return Err("playtest self-audit: trit hub drifted"); }                              // | || [A.2] SA_TRT    ||
     if !check_sentinel_resonance(&SentinelTable::canonical()) {                                                      // | || [A.2] SA_SN1    ||
         return Err("playtest self-audit: sentinel dispatch drifted");                                                // | || [A.2] SA_SN2    ||
     }                                                                                                                // | || [A.2] SA_SN3    ||
@@ -636,10 +730,11 @@ mod tests {                                                                     
         assert_eq!(fmt_origin(&toml_orig), "L120..L129 [section]");                                                  // | || [A.3] T1_A1     ||
         assert_eq!(RegError::OutOfBounds(-14), RegError::OutOfBounds(-14));                                          // | || [A.3] T1_A2     ||
         assert_eq!(ScanError::ParityMismatch.trap_sentinel(), 0xFB);                                                 // | || [A.3] T1_A3     ||
-        assert_eq!(check_seven_bit_dag(), Some(36));                                                                 // | || [A.3] T1_A4B    ||
+        assert_eq!(check_eight_bit_dag(), Some(48));                                                                 // | || [A.3] T1_A4B    ||
         assert_eq!(BEDROCK_MODULE_ID, "omnicode.track0.bedrock");                                                    // | || [A.3] T1_A4C    ||
         assert!(check_silicon_resonance());                                                                          // | || [A.3] T1_A4     ||
         assert!(check_scan_resonance());                                                                             // | || [A.3] T1_A4S    ||
+        assert!(check_trit_resonance());                                                                             // | || [A.3] T1_A4T    ||
         assert!(check_sentinel_resonance(&SentinelTable::canonical()));                                              // | || [A.3] T1_A5     ||
     }                                                                                                                // | || [A.3] T1_END    ||
     // Section 2: Never Fail (Fault Inversion on Bad Cards & Non-143 Option A Envelopes)                             // | || [A.3] SEC2      ||
@@ -656,7 +751,7 @@ mod tests {                                                                     
         let card = format_playtest_card(true, true, true, true, 10, true);                                           // | || [A.3] T3_C      ||
         assert!(card.is_ascii());                                                                                    // | || [A.3] T3_A1     ||
         assert!(card.contains("READY (+1:PROCEED)"));                                                                // | || [A.3] T3_A2     ||
-        assert!(card.contains("13s | 27r | 4id | 10/10 traps | 6 omni"));                                            // | || [A.3] T3_A3     ||
+        assert!(card.contains("13s | 27r | 7id | 10/10 traps | 6 omni"));                                            // | || [A.3] T3_A3     ||
         assert!(card.lines().all(|l| l.len() == 62));                                                                // | || [A.3] T3_A4     ||
     }                                                                                                                // | || [A.3] T3_END    ||
     // Section 4: Emergence (Self-Audit & Epilogue Readiness)                                                        // | || [A.3] SEC4      ||
@@ -714,7 +809,7 @@ fn main() -> ExitCode {                                                         
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 128-DAG + 4 schemas + silicon + 10/10 traps + 6 omni + card green (`checked=10 ... +1:PROCEED`). | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 256-DAG + 7 schemas + silicon + 10/10 traps + 6 omni + card green (`checked=10 ... +1:PROCEED`). | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Playtest preflight ready at t=0 waiting on operator Track 0 root argument.                       | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Triangle diff, missed trap, or silicon classifier skew returns ExitCode(1) cleanly.              | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Preflight card/origin self-audit failure locks binary before disk read.                          | || [C.2] NULL HALT ||

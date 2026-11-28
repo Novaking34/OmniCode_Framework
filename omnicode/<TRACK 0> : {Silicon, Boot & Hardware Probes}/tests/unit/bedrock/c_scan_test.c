@@ -33,7 +33,7 @@
 // || | @envelope      NULL:HALT=0xF3 | TRAP_BOUNDS=0xF9 | TRAP_PARITY=0xFB | 0x00..0x07 leaves                         | || [EXT] ENVELOPE  ||
 // || | @tags          track0 bedrock scan staged standalone c99 c11 c17 c23 cxx20 cxx23                                | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: bedrock/prelude.h, bedrock/scan.h | out: CMake CTest + tests/common/mod.rs                   | ||                 ||
+// || | @seams         in: bedrock/prelude.h, bedrock/scan/scan.h | out: CMake CTest + tests/common/mod.rs              | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; 80 banner).    | ||                 ||
 // || |                2. Standalone Floor 2B Boundary: NEVER includes bedrock.h or any reader header.                  | ||                 ||
 // || |                3. Stages 0x00 -> 0x01 -> 0x03 -> 0x07 monotonically before running B.1..B.4 audits.             | ||                 ||
@@ -71,18 +71,18 @@
 // ||                                                                                                                     ||                 ||
 // || +---[ O.2: Staged Monotonic Scanner Inclusion Sequence (0x00 -> 0x01 -> 0x03 -> 0x07) | Z=0 FIREWALL ]------------+ || [O.2] STAGES    ||
 #define OMNI_SCAN_NEED_NONE 1                                                                                        // | || [O.2] NEED_NONE ||
-#include "bedrock/scan.h"                                                                                            // | || [O.2] PASS_00   ||
+#include "bedrock/scan/scan.h"                                                                                       // | || [O.2] PASS_00   ||
 enum { OMNI_CSCN_S0_MASK = (unsigned)OMNI_SCAN_ACTIVE_MASK };                                                        // | || [O.2] CAPT_00   ||
 enum { OMNI_CSCN_S0_SEALED = (unsigned)OMNI_SCAN_SEALED };                                                           // | || [O.2] SEAL_00   ||
 #define OMNI_SCAN_NEED_TYPES 1                                                                                       // | || [O.2] NEED_TYP  ||
-#include "bedrock/scan.h"                                                                                            // | || [O.2] PASS_01   ||
+#include "bedrock/scan/scan.h"                                                                                       // | || [O.2] PASS_01   ||
 enum { OMNI_CSCN_S1_MASK = (unsigned)OMNI_SCAN_ACTIVE_MASK };                                                        // | || [O.2] CAPT_01   ||
 enum { OMNI_CSCN_S1_SEALED = (unsigned)OMNI_SCAN_SEALED };                                                           // | || [O.2] SEAL_01   ||
 #define OMNI_SCAN_NEED_PARSE 1                                                                                       // | || [O.2] NEED_PRS  ||
-#include "bedrock/scan.h"                                                                                            // | || [O.2] PASS_03   ||
+#include "bedrock/scan/scan.h"                                                                                       // | || [O.2] PASS_03   ||
 enum { OMNI_CSCN_S2_MASK = (unsigned)OMNI_SCAN_ACTIVE_MASK };                                                        // | || [O.2] CAPT_03   ||
 enum { OMNI_CSCN_S2_SEALED = (unsigned)OMNI_SCAN_SEALED };                                                           // | || [O.2] SEAL_03   ||
-#include "bedrock/scan.h"                                                                                            // | || [O.2] PASS_07   ||
+#include "bedrock/scan/scan.h"                                                                                       // | || [O.2] PASS_07   ||
 enum { OMNI_CSCN_S3_MASK = (unsigned)OMNI_SCAN_ACTIVE_MASK };                                                        // | || [O.2] CAPT_07   ||
 enum { OMNI_CSCN_S3_SEALED = (unsigned)OMNI_SCAN_SEALED };                                                           // | || [O.2] SEAL_07   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
@@ -424,7 +424,7 @@ int main(void) {                                                                
 // || +---[ C.2: Driver Identity Seal, Quad-State T4 Switch & Consumers | Z=0 PORT ]------------------------------------+ || [C.2] PORT      ||
 #define OMNI_C_SCAN_DRIVER_ID "omnicode.track0.tests.unit.bedrock.c_scan"                                            // | || [C.2] SEAL_ID   ||
 // || | - proceed  : +1:PROCEED   ( Staged 0x00..0x07 leaves, B.1..B.4 DAR suites & C/C++ matrix pass with zero errors )| || [C.2] POS_1     ||
-// || | - await    : 0:AWAIT      ( Partial stage {0x00, 0x01, 0x03} active ahead of final bare scan.h mount )          | || [C.2] POS_2     ||
+// || | - await    : 0:AWAIT      ( Partial stage {0x00, 0x01, 0x03} active ahead of final bare scan/scan.h mount )     | || [C.2] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Any radix trap, collider mismatch, or incoherent bitmask halts test safely )        | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Static ABI pin, tripwire, or W^X self-audit drift locks CTest exit non-zero )       | || [C.2] POS_4     ||
 // || | - batons   : CMakeLists.txt (6 CTest probes) | tests/common/mod.rs | tests/system/scan.rs                       | || [C.2] CONSUMERS ||

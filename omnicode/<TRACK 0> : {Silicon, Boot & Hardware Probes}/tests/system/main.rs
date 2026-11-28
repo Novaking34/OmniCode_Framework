@@ -25,7 +25,7 @@
 // || | @seams         in: system/{bedrock,sentinels,registers} | out: cargo test --test system_tests                   | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 4-Section Micro Protocol across compiler/binary automation seams.                    | || [M.6] INVAR 2   ||
-// || |                3. Pins Tier-4 identity, 9 separated headers, and 0x1F active mask closure before suite exit.    | || [M.6] INVAR 3   ||
+// || |                3. Pins Tier-4 identity, 9 separated headers, and 0x3F active mask closure before suite exit.    | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv Proverbs 25:4                                                                                  : || [Z:-1] KJV (0)  ||
@@ -61,6 +61,7 @@ mod chassis;                                                                    
 mod registers;                                                                                                       // | || [O.2] MOD_REG   ||
 mod scan;                                                                                                            // | || [O.2] MOD_SCN   ||
 mod sentinels;                                                                                                       // | || [O.2] MOD_SNT   ||
+mod trit;                                                                                                            // | || [O.2] MOD_TRT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Tier-4 System Runner Identity Constants | Z=0 BOUNDS ]-------------------------------------------------+ || [O.3] Z=0 BOX   ||
@@ -70,24 +71,26 @@ const SYS_TIER: u8 = 4;                                                         
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Header Inventory & Active Mask Exports | Z=0 SURFACE ]-------------------------------------------------+ || [O.4] Z=0 BOX   ||
 use omnicode_track0::{BEDROCK_ACTIVE_MASK_RUST, bedrock_mask_is_coherent};                                           // | || [O.4] USE_HB    ||
-const EXPECTED_BEDROCK_HEADERS: [&str; 25] = [                                                                       // | || [O.4] HDR_ARR   ||
+const EXPECTED_BEDROCK_HEADERS: [&str; 33] = [                                                                       // | || [O.4] HDR_ARR   ||
     "prelude/dialect.h", "prelude/attrs.h", "prelude/triad.h",                                                       // | || [O.4] HDR_0A    ||
     "prelude/width.h", "prelude/bytes.h", "prelude/trit_lift.h",                                                     // | || [O.4] HDR_0B    ||
     "prelude.h",                                                                                                     // | || [O.4] HDR_0C    ||
     "chassis/target.h", "chassis/view.h", "chassis/cells.h", "chassis/probe.h",                                      // | || [O.4] HDR_1A    ||
     "chassis/chassis.h",                                                                                             // | || [O.4] HDR_1B    ||
     "bedrock.h",                                                                                                     // | || [O.4] HDR_1     ||
-    "scan/types.h", "scan/parse.h", "scan/vault.h", "scan.h",                                                        // | || [O.4] HDR_2B    ||
-    "tablet_reader.h",                                                                                               // | || [O.4] HDR_1C    ||
+    "scan/types.h", "scan/parse.h", "scan/vault.h", "scan/scan.h",                                                   // | || [O.4] HDR_2B    ||
+    "trit/types.h", "trit/codec.h", "trit/arith.h", "trit/trit.h",                                                   // | || [O.4] HDR_2C    ||
     "sentinels/codes.h", "sentinels/dispatch.h", "sentinels/table.h",                                                // | || [O.4] HDR_2A    ||
-    "sentinels/sentinels.h", "sentinels/reader.h",                                                                   // | || [O.4] HDR_2     ||
-    "registers/registers.h", "registers/reader.h",                                                                   // | || [O.4] HDR_3     ||
+    "sentinels/sentinels.h",                                                                                         // | || [O.4] HDR_2     ||
+    "registers/types.h", "registers/bank.h", "registers/table.h",                                                    // | || [O.4] HDR_3L    ||
+    "registers/registers.h",                                                                                         // | || [O.4] HDR_3     ||
+    "readers/sentinels.h", "readers/registers.h", "readers/tablet.h", "readers/readers.h",                           // | || [O.4] HDR_4     ||
 ];                                                                                                                   // | || [O.4] HDR_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [Z:-1] M_O5     ||
 // ||   : For Everyday Builders: Connects the C/C++ compiler matrix and playtester suites under one Tier-4 runner.      : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Pins Tier-4 identity, 25 header expectations & 0x1F closure preflight.  : || [Z:-1] ENGINE   ||
+// ||   : For Systems Programmers & Architects: Pins Tier-4 identity, 33 header expectations & 0x3F closure preflight.  : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [Z:-1] M_O6     ||
@@ -125,17 +128,17 @@ const fn sys_tier_bounds_ok() -> bool {                                         
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
-// || | WHY Everyday: Confirms Tier-4 identity, 25 header relpaths, and system readiness pass cleanly before exit.      | || [A.0] HUMAN     ||
+// || | WHY Everyday: Confirms Tier-4 identity, 33 header relpaths, and system readiness pass cleanly before exit.      | || [A.0] HUMAN     ||
 // || | WHY Systems: Locks 2 static pins; executes sys_harness_self_audit() and 4 ontological runner test sections.     | || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=0x1F mask | Throw=Result/Err on skew | Tripwire=tier!=4/hdr!=25 (+1/0/-1/NULL T4)           | || [A.0] TRIAD     ||
+// || | Signal Triad: Catch=0x3F mask | Throw=Result/Err on skew | Tripwire=tier!=4/hdr!=33 (+1/0/-1/NULL T4)           | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
 // || | @audit_contract+ static_asserts=2|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
 // || | @audit_contract+ t4_tripwires=true|no_leak=true                                                                 | || [A.0] CONTRACT2 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
-// || +---[ A.1: Compile-Time Tier-4 Identity & 25-Header List Inventory Pins | Z=0 PINS ]------------------------------+ || [A.1] Z=0 BOX   ||
+// || +---[ A.1: Compile-Time Tier-4 Identity & 33-Header List Inventory Pins | Z=0 PINS ]------------------------------+ || [A.1] Z=0 BOX   ||
 const _: () = assert!(SYS_TIER == 4);                                                                                // | || [A.1] PIN_T4    ||
-const _: () = assert!(EXPECTED_BEDROCK_HEADERS.len() == 25);                                                         // | || [A.1] PIN_HD25  ||
+const _: () = assert!(EXPECTED_BEDROCK_HEADERS.len() == 33);                                                         // | || [A.1] PIN_HD29  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
 // || +---[ A.2: System Runner Self-Audit Probe | Z=0 AUDIT ]-----------------------------------------------------------+ || [A.2] Z=0 BOX   ||
@@ -156,7 +159,8 @@ fn sys_harness_self_audit() -> Result<(), &'static str> {                       
 fn test_sys_harness_sec1_always_pass_tier_and_include_dir() {                                                        // | || [A.3] T1_FN     ||
     assert_eq!(SYS_TIER, 4);                                                                                         // | || [A.3] T1_TIER   ||
     let inc = common::track0_include_dir().join("bedrock");                                                          // | || [A.3] T1_INC    ||
-    assert!(inc.join("tablet_reader.h").is_file());                                                                  // | || [A.3] T1_TRH    ||
+    assert!(inc.join("readers/readers.h").is_file());                                                                // | || [A.3] T1_TRH    ||
+    assert!(inc.join("readers/tablet.h").is_file());                                                                 // | || [A.3] T1_TBH    ||
     assert!(inc.join("bedrock.h").is_file());                                                                        // | || [A.3] T1_BRH    ||
 }                                                                                                                    // | || [A.3] T1_END    ||
 // Section 2: Never Fail (System Tier Distinction Boundaries)                                                        // | || [A.3] SEC2      ||
@@ -166,12 +170,12 @@ fn test_sys_harness_sec2_never_fail_tier_bounds() {                             
     assert_ne!(SYS_TIER, 2);                                                                                         // | || [A.3] T2_NE2    ||
     assert_ne!(SYS_TIER, 3);                                                                                         // | || [A.3] T2_NE3    ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (Runner Identity, 25-Header List & 0x1F Active Mask Closure)                                // | || [A.3] SEC3      ||
+// Section 3: Invariants (Runner Identity, 33-Header List & 0x3F Active Mask Closure)                                // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_sys_harness_sec3_invariants_id() {                                                                           // | || [A.3] T3_FN     ||
     assert_eq!(SYS_HARNESS_ID, "omnicode.track0.tests.system");                                                      // | || [A.3] T3_ID     ||
-    assert_eq!(EXPECTED_BEDROCK_HEADERS.len(), 25);                                                                  // | || [A.3] T3_HD25   ||
-    assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x1F);                                                                      // | || [A.3] T3_M1F    ||
+    assert_eq!(EXPECTED_BEDROCK_HEADERS.len(), 33);                                                                  // | || [A.3] T3_HD29   ||
+    assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x3F);                                                                      // | || [A.3] T3_M3F    ||
     assert!(sys_tier_bounds_ok());                                                                                   // | || [A.3] T3_BND    ||
 }                                                                                                                    // | || [A.3] T3_END    ||
 // Section 4: Emergence (Self-Audit & System Runner Readiness Convergence)                                           // | || [A.3] SEC4      ||
@@ -191,7 +195,7 @@ fn test_sys_harness_sec4_emergence_readiness() {                                
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [C.0] OPEN      ||
 // || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------+ || [C.0] Z=0 BOX   ||
-// || | WHY Everyday: Confirms C/C++ compiler automation, 25 headers, and playtester suites reported READY.             | || [C.0] HUMAN     ||
+// || | WHY Everyday: Confirms C/C++ compiler automation, 33 headers, and playtester suites reported READY.             | || [C.0] HUMAN     ||
 // || | WHY Systems: Exposes is_sys_harness_ready(), sys_harness_status(), SYS_HARNESS_MODULE_ID & T4 switch table.     | || [C.0] ENGINE    ||
 // || | GATE: AUDIT --> CLOSING verified via 2 static pins, self-audit, and 4 system runner tests in Block 4.           | || [C.0] GATE      ||
 // || | @closing_contract archetype=rust_closing|readiness_probe=true|module_id=true                                    | || [C.0] CONTRACT  ||
@@ -208,7 +212,7 @@ fn sys_harness_status() -> &'static str {                                       
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 2 static pins + 4 runner tests green; Tier-4 identity, 9 headers & 0x1F mask verified.           | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 2 static pins + 4 runner tests green; Tier-4 identity, 9 headers & 0x3F mask verified.           | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Tier-4 system runner idle at equilibrium awaiting polyglot compiler matrix jobs.                 | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Missing header root, incoherent limb mask, or drifted ID triggers self-audit Err cleanly.        | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Static Tier-4 identity or 9-header pin drift halts test binary compilation immediately.          | || [C.2] NULL HALT ||

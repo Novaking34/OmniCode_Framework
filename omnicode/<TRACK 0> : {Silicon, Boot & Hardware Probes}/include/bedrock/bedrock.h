@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; Silicon-Cell Split-Guard ABI)                                 | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | C99..C23 + C++20..23 + Rust #[repr(C)] + Go CGO + GAS/NASM Freestanding              | || [M.5] CHASSIS   ||
 // || | @scale         O(1) compile-time limb bitmask dispatch + exact 12-byte host chassis probe                       | || [M.5] SCALE     ||
-// || | @seams         peers: bedrock/omni/bedrock.{omni,tape}, lib.rs | routes: {sentinels,scan,registers}             | || [M.6] SEAMS     ||
+// || | @seams         peers: bedrock/omni/bedrock.{omni,tape}, lib.rs | routes: {sentinels,scan,trit,registers}        | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).               | || [M.6] INVAR 1   ||
 // || |                2. Zero <stdio.h>, <stdlib.h>, or <string.h>; ALLOC_ZERO_HEAP; 7-bit printable ASCII.            | || [M.6] INVAR 2   ||
 // || |                3. Split-Guard Law: core types & chassis probe once-guarded; OMNI_BEDROCK_NEED_* re-entrant.     | || [M.6] INVAR 3   ||
@@ -103,16 +103,24 @@ extern "C" {                                                                    
 #define OMNI_BEDROCK_BIT_SENTINELS       (OMNI_U_CONST(1) << 0)                                                      // | || [O.3] BIT_0     ||
 /** @brief Limb bit 1: Zero-heap ASCII slice, radix decoders & vault collider. */                                    // | || [O.3] DOC_B1    ||
 #define OMNI_BEDROCK_BIT_SCAN            (OMNI_U_CONST(1) << 1)                                                      // | || [O.3] BIT_1     ||
-/** @brief Limb bit 2: 27 signed tribble registers & 208-byte RegBank ABI. */                                        // | || [O.3] DOC_B2    ||
-#define OMNI_BEDROCK_BIT_REGISTERS       (OMNI_U_CONST(1) << 2)                                                      // | || [O.3] BIT_2     ||
-/** @brief Limb bit 3: Dual TOML + Sovereign Tablet sentinel table reader. */                                        // | || [O.3] DOC_B3    ||
-#define OMNI_BEDROCK_BIT_SENTINEL_READER (OMNI_U_CONST(1) << 3)                                                      // | || [O.3] BIT_3     ||
-/** @brief Limb bit 4: Dual TOML + Sovereign Tablet register table reader. */                                        // | || [O.3] DOC_B4    ||
-#define OMNI_BEDROCK_BIT_REG_READER      (OMNI_U_CONST(1) << 4)                                                      // | || [O.3] BIT_4     ||
-/** @brief Limb bit 5: Optional Leg 0 Pass 2 hardware body capability probes. */                                     // | || [O.3] DOC_B5    ||
-#define OMNI_BEDROCK_BIT_CAPABILITIES    (OMNI_U_CONST(1) << 5)                                                      // | || [O.3] BIT_5     ||
-/** @brief Limb bit 6: Optional Leg 0 Pass 2 landmark registry probes. */                                            // | || [O.3] DOC_B6    ||
-#define OMNI_BEDROCK_BIT_LANDMARKS       (OMNI_U_CONST(1) << 6)                                                      // | || [O.3] BIT_6     ||
+/** @brief Limb bit 2: Balanced ternary silicon cells, pack codecs & arithmetic. */                                  // | || [O.3] DOC_B2T   ||
+#define OMNI_BEDROCK_BIT_TRIT            (OMNI_U_CONST(1) << 2)                                                      // | || [O.3] BIT_2     ||
+/** @brief Limb bit 3: 27 signed tribble registers & 208-byte RegBank ABI. */                                        // | || [O.3] DOC_B3R   ||
+#define OMNI_BEDROCK_BIT_REGISTERS       (OMNI_U_CONST(1) << 3)                                                      // | || [O.3] BIT_3     ||
+/** @brief Limb bit 4: Dual TOML + Sovereign Tablet sentinel table reader. */                                        // | || [O.3] DOC_B4S   ||
+#define OMNI_BEDROCK_BIT_SENTINEL_READER (OMNI_U_CONST(1) << 4)                                                      // | || [O.3] BIT_4     ||
+/** @brief Limb bit 5: Dual TOML + Sovereign Tablet register table reader. */                                        // | || [O.3] DOC_B5R   ||
+#define OMNI_BEDROCK_BIT_REG_READER      (OMNI_U_CONST(1) << 5)                                                      // | || [O.3] BIT_5     ||
+/** @brief Limb bit 6: Optional Leg 0 Pass 2 hardware body capability probes. */                                     // | || [O.3] DOC_B6    ||
+#define OMNI_BEDROCK_BIT_CAPABILITIES    (OMNI_U_CONST(1) << 6)                                                      // | || [O.3] BIT_6     ||
+/** @brief Limb bit 7: Optional Leg 0 Pass 2 landmark registry probes. */                                            // | || [O.3] DOC_B7    ||
+#define OMNI_BEDROCK_BIT_LANDMARKS       (OMNI_U_CONST(1) << 7)                                                      // | || [O.3] BIT_7     ||
+/** @brief Option B bundle mask covering both Pass-1 dual-format readers (0x30). */                                  // | || [O.3] DOC_MRD   ||
+#define OMNI_BEDROCK_MASK_READERS        OMNI_U_CONST(0x30)                                                          // | || [O.3] MSK_READ  ||
+/** @brief Complete Pass-1 6-limb closure bitmask (0x3F). */                                                         // | || [O.3] DOC_MP1   ||
+#define OMNI_BEDROCK_MASK_PASS1          OMNI_U_CONST(0x3F)                                                          // | || [O.3] MSK_PASS1 ||
+/** @brief Full 8-bit Track 0 limb bitmask envelope (0xFF). */                                                       // | || [O.3] DOC_MALL  ||
+#define OMNI_BEDROCK_MASK_ALL            OMNI_U_CONST(0xFF)                                                          // | || [O.3] MSK_ALL   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Polyglot ABI Types, Self-Configuring Chassis Probe & Coherence | Z=0 SURFACE ]-------------------------+ || [O.4] Z=0 BOX   ||
@@ -128,8 +136,14 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
   if ((mask & OMNI_BEDROCK_BIT_SCAN) != 0U && (mask & OMNI_BEDROCK_BIT_SENTINELS) == 0U) {                           // | || [O.4] CHK_SCAN  ||
     return false;                                                                                                    // | || [O.4] FAIL_1    ||
   }                                                                                                                  // | || [O.4] END_SCAN  ||
-  if ((mask & OMNI_BEDROCK_BIT_REGISTERS) != 0U && (mask & OMNI_BEDROCK_BIT_SENTINELS) == 0U) {                      // | || [O.4] CHK_REG   ||
-    return false;                                                                                                    // | || [O.4] FAIL_2    ||
+  if ((mask & OMNI_BEDROCK_BIT_TRIT) != 0U && (mask & OMNI_BEDROCK_BIT_SENTINELS) == 0U) {                           // | || [O.4] CHK_TRIT  ||
+    return false;                                                                                                    // | || [O.4] FAIL_1T   ||
+  }                                                                                                                  // | || [O.4] END_TRIT  ||
+  if ((mask & OMNI_BEDROCK_BIT_REGISTERS) != 0U) {                                                                   // | || [O.4] IF_REG    ||
+    const unsigned need = OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_TRIT;                                        // | || [O.4] NEED_RG   ||
+    if ((mask & need) != need) {                                                                                     // | || [O.4] CHK_REG   ||
+      return false;                                                                                                  // | || [O.4] FAIL_2    ||
+    }                                                                                                                // | || [O.4] END_CK2   ||
   }                                                                                                                  // | || [O.4] END_REG   ||
   if ((mask & OMNI_BEDROCK_BIT_SENTINEL_READER) != 0U) {                                                             // | || [O.4] IF_SRDR   ||
     const unsigned need = OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_SCAN;                                        // | || [O.4] NEED_S    ||
@@ -138,8 +152,8 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
     }                                                                                                                // | || [O.4] END_CHK3  ||
   }                                                                                                                  // | || [O.4] END_SRDR  ||
   if ((mask & OMNI_BEDROCK_BIT_REG_READER) != 0U) {                                                                  // | || [O.4] IF_RRDR   ||
-    const unsigned need =                                                                                            // | || [O.4] NEED_R1   ||
-        OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_SCAN | OMNI_BEDROCK_BIT_REGISTERS;                             // | || [O.4] NEED_R2   ||
+    const unsigned need = OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_SCAN |                                       // | || [O.4] NEED_R1   ||
+        OMNI_BEDROCK_BIT_TRIT | OMNI_BEDROCK_BIT_REGISTERS;                                                          // | || [O.4] NEED_R2   ||
     if ((mask & need) != need) {                                                                                     // | || [O.4] CHK_RRDR  ||
       return false;                                                                                                  // | || [O.4] FAIL_4    ||
     }                                                                                                                // | || [O.4] END_CHK4  ||
@@ -182,6 +196,9 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
 #ifndef OMNI_BEDROCK_NEED_READERS                                                                                    // | || [B.1] NEED_RDRS ||
 #define OMNI_BEDROCK_NEED_READERS 1                                                                                  // | || [B.1] SET_RDRS  ||
 #endif                                                                                                               // | || [B.1] END_RDRS  ||
+#ifndef OMNI_BEDROCK_NEED_TRIT                                                                                       // | || [B.1] NEED_TRT  ||
+#define OMNI_BEDROCK_NEED_TRIT 1                                                                                     // | || [B.1] SET_TRT   ||
+#endif                                                                                                               // | || [B.1] END_TRT   ||
 #ifndef OMNI_BEDROCK_NEED_CAPABILITIES                                                                               // | || [B.1] NEED_CAP  ||
 #define OMNI_BEDROCK_NEED_CAPABILITIES 1                                                                             // | || [B.1] SET_CAP   ||
 #endif                                                                                                               // | || [B.1] END_CAP   ||
@@ -196,11 +213,14 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
 #ifndef OMNI_BEDROCK_NEED_REG_READER                                                                                 // | || [B.1] NEED_RR   ||
 #define OMNI_BEDROCK_NEED_REG_READER 1                                                                               // | || [B.1] SET_RR    ||
 #endif                                                                                                               // | || [B.1] END_RR    ||
+#ifndef OMNI_BEDROCK_NEED_TABLET_READER                                                                              // | || [B.1] NEED_TR   ||
+#define OMNI_BEDROCK_NEED_TABLET_READER 1                                                                            // | || [B.1] SET_TR    ||
+#endif                                                                                                               // | || [B.1] END_TR    ||
 #endif                                                                                                               // | || [B.1] RDRS_END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||                                                                                                                     || [B.2] OPEN      ||
 // || +---[ B.2: <Triangle> Transitive Downward DAG Closure | Z=0 COGS ]------------------------------------------------+ || [B.2] Z=0 BOX   ||
-// || | Propagate downward requirements across Bedrock DAG layers cleanly (readers -> registers/scan -> sentinels).     | || [B.2] DAG_RULE  ||
+// || | Propagate downward requirements across Bedrock DAG layers (readers -> registers/scan -> trit -> sentinels).     | || [B.2] DAG_RULE  ||
 #if defined(OMNI_BEDROCK_NEED_SENTINEL_READER) && (OMNI_BEDROCK_NEED_SENTINEL_READER)                                // | || [B.2] SR_IF     ||
 #ifndef OMNI_BEDROCK_NEED_SENTINELS                                                                                  // | || [B.2] SR_SENT   ||
 #define OMNI_BEDROCK_NEED_SENTINELS 1                                                                                // | || [B.2] SET_S1    ||
@@ -217,11 +237,24 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
 #define OMNI_BEDROCK_NEED_SCAN 1                                                                                     // | || [B.2] SET_SC2   ||
 #endif                                                                                                               // | || [B.2] END_SC2   ||
 #endif                                                                                                               // | || [B.2] RR_END    ||
+#if defined(OMNI_BEDROCK_NEED_TABLET_READER) && (OMNI_BEDROCK_NEED_TABLET_READER)                                    // | || [B.2] TR_IF     ||
+#ifndef OMNI_BEDROCK_NEED_SCAN                                                                                       // | || [B.2] TR_SCAN   ||
+#define OMNI_BEDROCK_NEED_SCAN 1                                                                                     // | || [B.2] SET_SC3   ||
+#endif                                                                                                               // | || [B.2] END_SC3   ||
+#endif                                                                                                               // | || [B.2] TR_END    ||
 #if defined(OMNI_BEDROCK_NEED_REGISTERS) && (OMNI_BEDROCK_NEED_REGISTERS)                                            // | || [B.2] REG_IF    ||
+#ifndef OMNI_BEDROCK_NEED_TRIT                                                                                       // | || [B.2] REG_TRIT  ||
+#define OMNI_BEDROCK_NEED_TRIT 1                                                                                     // | || [B.2] SET_T1    ||
+#endif                                                                                                               // | || [B.2] END_T1    ||
 #ifndef OMNI_BEDROCK_NEED_SENTINELS                                                                                  // | || [B.2] REG_SENT  ||
 #define OMNI_BEDROCK_NEED_SENTINELS 1                                                                                // | || [B.2] SET_S2    ||
 #endif                                                                                                               // | || [B.2] END_S2    ||
 #endif                                                                                                               // | || [B.2] REG_END   ||
+#if defined(OMNI_BEDROCK_NEED_TRIT) && (OMNI_BEDROCK_NEED_TRIT)                                                      // | || [B.2] TRIT_IF   ||
+#ifndef OMNI_BEDROCK_NEED_SENTINELS                                                                                  // | || [B.2] TRT_SENT  ||
+#define OMNI_BEDROCK_NEED_SENTINELS 1                                                                                // | || [B.2] SET_ST    ||
+#endif                                                                                                               // | || [B.2] END_ST    ||
+#endif                                                                                                               // | || [B.2] TRIT_END  ||
 #if defined(OMNI_BEDROCK_NEED_SCAN) && (OMNI_BEDROCK_NEED_SCAN)                                                      // | || [B.2] SCAN_IF   ||
 #ifndef OMNI_BEDROCK_NEED_SENTINELS                                                                                  // | || [B.2] SC_SENT   ||
 #define OMNI_BEDROCK_NEED_SENTINELS 1                                                                                // | || [B.2] SET_S3    ||
@@ -230,23 +263,32 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // ||                                                                                                                     || [B.3] OPEN      ||
 // || +---[ B.3: {Circle} Bottom-Up Leaf Header Routing | Z=0 COGS ]----------------------------------------------------+ || [B.3] Z=0 BOX   ||
-// || | Include leaves bottom-up; sentinels.h, scan.h & registers.h route into .S ASM while readers stay guarded.       | || [B.3] ROUTE_ASM ||
+// || | Include leaves bottom-up; sentinels.h, scan.h, trit.h & registers.h feed .S ASM while readers stay guarded.     | || [B.3] ROUTE_ASM ||
 #if defined(OMNI_BEDROCK_NEED_SENTINELS) && (OMNI_BEDROCK_NEED_SENTINELS)                                            // | || [B.3] NEED_S    ||
 #include "bedrock/sentinels/sentinels.h"                                                                             // | || [B.3] INC_SENT  ||
 #endif                                                                                                               // | || [B.3] END_S     ||
 #if defined(OMNI_BEDROCK_NEED_SCAN) && (OMNI_BEDROCK_NEED_SCAN)                                                      // | || [B.3] NEED_SC   ||
-#include "bedrock/scan.h"                                                                                            // | || [B.3] INC_SCAN  ||
+#include "bedrock/scan/scan.h"                                                                                       // | || [B.3] INC_SCAN  ||
 #endif                                                                                                               // | || [B.3] END_SC    ||
+#if defined(OMNI_BEDROCK_NEED_TRIT) && (OMNI_BEDROCK_NEED_TRIT)                                                      // | || [B.3] NEED_TR   ||
+#ifndef OMNI_TRIT_NEED_ALL                                                                                           // | || [B.3] TRT_ALL_I ||
+#define OMNI_TRIT_NEED_ALL 1                                                                                         // | || [B.3] TRT_ALL_D ||
+#endif                                                                                                               // | || [B.3] TRT_ALL_E ||
+#include "bedrock/trit/trit.h"                                                                                       // | || [B.3] INC_TRIT  ||
+#endif                                                                                                               // | || [B.3] END_TR    ||
 #if defined(OMNI_BEDROCK_NEED_REGISTERS) && (OMNI_BEDROCK_NEED_REGISTERS)                                            // | || [B.3] NEED_REG  ||
 #include "bedrock/registers/registers.h"                                                                             // | || [B.3] INC_REG   ||
 #endif                                                                                                               // | || [B.3] END_REG   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [B.3] NOASM_2   ||
 #if defined(OMNI_BEDROCK_NEED_SENTINEL_READER) && (OMNI_BEDROCK_NEED_SENTINEL_READER)                                // | || [B.3] NEED_SR   ||
-#include "bedrock/sentinels/reader.h"                                                                                // | || [B.3] INC_SR    ||
+#include "bedrock/readers/sentinels.h"                                                                               // | || [B.3] INC_SR    ||
 #endif                                                                                                               // | || [B.3] END_SR    ||
 #if defined(OMNI_BEDROCK_NEED_REG_READER) && (OMNI_BEDROCK_NEED_REG_READER)                                          // | || [B.3] NEED_RR   ||
-#include "bedrock/registers/reader.h"                                                                                // | || [B.3] INC_RR    ||
+#include "bedrock/readers/registers.h"                                                                               // | || [B.3] INC_RR    ||
 #endif                                                                                                               // | || [B.3] END_RR    ||
+#if defined(OMNI_BEDROCK_NEED_TABLET_READER) && (OMNI_BEDROCK_NEED_TABLET_READER)                                    // | || [B.3] NEED_TR   ||
+#include "bedrock/readers/tablet.h"                                                                                  // | || [B.3] INC_TR    ||
+#endif                                                                                                               // | || [B.3] END_TR    ||
 #if defined(OMNI_BEDROCK_NEED_CAPABILITIES) && (OMNI_BEDROCK_NEED_CAPABILITIES)                                      // | || [B.3] NEED_CAP  ||
 #if OMNI_BEDROCK_AVAIL_CAPABILITIES                                                                                  // | || [B.3] AVAIL_CP  ||
 #include "bedrock/capabilities/capabilities.h"                                                                       // | || [B.3] INC_CAP   ||
@@ -285,17 +327,19 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Verification - Compile-Time Bitmask, Silicon Cell & Probe ABI Pins | Z=0 VERIFY ]----------------------+ || [A.1] Z=0 VER   ||
-// || | Once-guarded compile-time proofs lock 0x7F bits, Rev 5, 12B probe, 143+1 Vault, 9-line slabs & 64B SRAM.        | || [A.1] NOTE      ||
+// || | Once-guarded compile-time proofs lock 0xFF bits, Rev 5, 12B probe, 143+1 Vault, 9-line slabs & 64B SRAM.        | || [A.1] NOTE      ||
 #ifndef OMNICODE_TRACK0_BEDROCK_AUDIT_ONCE                                                                           // | || [A.1] ONCE_IFN  ||
 #define OMNICODE_TRACK0_BEDROCK_AUDIT_ONCE OMNI_U_CONST(1)                                                           // | || [A.1] ONCE_DEF  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [A.1] C_GUARD   ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] ASSERT_1A ||
-    (OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_SCAN |                                                            // | || [A.1] ASSERT_1B ||
-     OMNI_BEDROCK_BIT_REGISTERS | OMNI_BEDROCK_BIT_SENTINEL_READER |                                                 // | || [A.1] ASSERT_1C ||
-     OMNI_BEDROCK_BIT_REG_READER | OMNI_BEDROCK_BIT_CAPABILITIES |                                                   // | || [A.1] ASSERT_1D ||
-     OMNI_BEDROCK_BIT_LANDMARKS) == 0x7FU,                                                                           // | || [A.1] ASSERT_1E ||
-    bedrock_bitmask_contiguous_7_bits,                                                                               // | || [A.1] ASSERT_1F ||
-    "Bedrock active limb bitmask must form 7 distinct orthogonal bits (0x7F)"                                        // | || [A.1] ASSERT_1G ||
+    ((OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_SCAN | OMNI_BEDROCK_BIT_TRIT |                                   // | || [A.1] ASSERT_1B ||
+      OMNI_BEDROCK_BIT_REGISTERS | OMNI_BEDROCK_BIT_SENTINEL_READER |                                                // | || [A.1] ASSERT_1C ||
+      OMNI_BEDROCK_BIT_REG_READER | OMNI_BEDROCK_BIT_CAPABILITIES |                                                  // | || [A.1] ASSERT_1D ||
+      OMNI_BEDROCK_BIT_LANDMARKS) == 0xFFU) &&                                                                       // | || [A.1] ASSERT_1E ||
+        (OMNI_BEDROCK_MASK_READERS ==                                                                                // | || [A.1] ASSERT_1EA||
+         (OMNI_BEDROCK_BIT_SENTINEL_READER | OMNI_BEDROCK_BIT_REG_READER)),                                          // | || [A.1] ASSERT_1EB||
+    bedrock_bitmask_contiguous_8_bits,                                                                               // | || [A.1] ASSERT_1F ||
+    "Bedrock active limb bitmask must form 8 distinct orthogonal bits (0xFF)"                                        // | || [A.1] ASSERT_1G ||
 );                                                                                                                   // | || [A.1] ASSERT_1H ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] ASSERT_2A ||
     OMNI_BEDROCK_INTERFACE_REV == 5U,                                                                                // | || [A.1] ASSERT_2B ||
@@ -364,6 +408,19 @@ OMNI_STATIC_ASSERT(                                                             
 #define OMNI_BEDROCK_HAS_SCAN OMNI_U_CONST(0)                                                                        // | || [A.2] HAS_SCAN0 ||
 #define OMNI_BEDROCK_ACT_SCAN OMNI_U_CONST(0)                                                                        // | || [A.2] ACT_SCAN0 ||
 #endif                                                                                                               // | || [A.2] EN_SCAN   ||
+#ifdef OMNI_BEDROCK_HAS_TRIT                                                                                         // | || [A.2] UN_TRIT   ||
+#undef OMNI_BEDROCK_HAS_TRIT                                                                                         // | || [A.2] UD_TRIT   ||
+#endif                                                                                                               // | || [A.2] EI_TRIT   ||
+#ifdef OMNI_BEDROCK_ACT_TRIT                                                                                         // | || [A.2] UNA_TRIT  ||
+#undef OMNI_BEDROCK_ACT_TRIT                                                                                         // | || [A.2] UDA_TRIT  ||
+#endif                                                                                                               // | || [A.2] EIA_TRIT  ||
+#ifdef OMNICODE_TRACK0_BEDROCK_TRIT_H                                                                                // | || [A.2] IF_TRIT   ||
+#define OMNI_BEDROCK_HAS_TRIT OMNI_U_CONST(1)                                                                        // | || [A.2] HAS_TRIT1 ||
+#define OMNI_BEDROCK_ACT_TRIT OMNI_BEDROCK_BIT_TRIT                                                                  // | || [A.2] ACT_TRIT1 ||
+#else                                                                                                                // | || [A.2] EL_TRIT   ||
+#define OMNI_BEDROCK_HAS_TRIT OMNI_U_CONST(0)                                                                        // | || [A.2] HAS_TRIT0 ||
+#define OMNI_BEDROCK_ACT_TRIT OMNI_U_CONST(0)                                                                        // | || [A.2] ACT_TRIT0 ||
+#endif                                                                                                               // | || [A.2] EN_TRIT   ||
 #ifdef OMNI_BEDROCK_HAS_REGISTERS                                                                                    // | || [A.2] UN_REG    ||
 #undef OMNI_BEDROCK_HAS_REGISTERS                                                                                    // | || [A.2] UD_REG    ||
 #endif                                                                                                               // | || [A.2] EI_REG    ||
@@ -441,19 +498,29 @@ OMNI_STATIC_ASSERT(                                                             
 #ifdef OMNI_BEDROCK_MASK_L3                                                                                          // | || [A.2] UN_ML3    ||
 #undef OMNI_BEDROCK_MASK_L3                                                                                          // | || [A.2] UD_ML3    ||
 #endif                                                                                                               // | || [A.2] EI_ML3    ||
+#ifdef OMNI_BEDROCK_MASK_LO                                                                                          // | || [A.2] UN_MLO    ||
+#undef OMNI_BEDROCK_MASK_LO                                                                                          // | || [A.2] UD_MLO    ||
+#endif                                                                                                               // | || [A.2] EI_MLO    ||
+#ifdef OMNI_BEDROCK_MASK_HI                                                                                          // | || [A.2] UN_MHI    ||
+#undef OMNI_BEDROCK_MASK_HI                                                                                          // | || [A.2] UD_MHI    ||
+#endif                                                                                                               // | || [A.2] EI_MHI    ||
 #ifdef OMNI_BEDROCK_ACTIVE_MASK                                                                                      // | || [A.2] UN_AMSK   ||
 #undef OMNI_BEDROCK_ACTIVE_MASK                                                                                      // | || [A.2] UD_AMSK   ||
 #endif                                                                                                               // | || [A.2] EI_AMSK   ||
 /** @brief Active limb submask 0 combining SENTINELS and SCAN bits without continuations. */                         // | || [A.2] DOC_ML0   ||
 #define OMNI_BEDROCK_MASK_L0 (OMNI_BEDROCK_ACT_SENTINELS | OMNI_BEDROCK_ACT_SCAN)                                    // | || [A.2] DEF_ML0   ||
-/** @brief Active limb submask 1 combining REGISTERS and SENTINEL_READER bits cleanly. */                            // | || [A.2] DOC_ML1   ||
-#define OMNI_BEDROCK_MASK_L1 (OMNI_BEDROCK_ACT_REGISTERS | OMNI_BEDROCK_ACT_SENTINEL_READER)                         // | || [A.2] DEF_ML1   ||
-/** @brief Active limb submask 2 combining REG_READER and CAPABILITIES bits cleanly. */                              // | || [A.2] DOC_ML2   ||
-#define OMNI_BEDROCK_MASK_L2 (OMNI_BEDROCK_ACT_REG_READER | OMNI_BEDROCK_ACT_CAPABILITIES)                           // | || [A.2] DEF_ML2   ||
-/** @brief Active limb submask 3 folding submasks 0, 1, and 2 across limbs. */                                       // | || [A.2] DOC_ML3   ||
-#define OMNI_BEDROCK_MASK_L3 (OMNI_BEDROCK_MASK_L0 | OMNI_BEDROCK_MASK_L1 | OMNI_BEDROCK_MASK_L2)                    // | || [A.2] DEF_ML3   ||
+/** @brief Active limb submask 1 combining TRIT and REGISTERS bits cleanly. */                                       // | || [A.2] DOC_ML1   ||
+#define OMNI_BEDROCK_MASK_L1 (OMNI_BEDROCK_ACT_TRIT | OMNI_BEDROCK_ACT_REGISTERS)                                    // | || [A.2] DEF_ML1   ||
+/** @brief Active limb submask 2 combining SENTINEL_READER and REG_READER bits cleanly. */                           // | || [A.2] DOC_ML2   ||
+#define OMNI_BEDROCK_MASK_L2 (OMNI_BEDROCK_ACT_SENTINEL_READER | OMNI_BEDROCK_ACT_REG_READER)                        // | || [A.2] DEF_ML2   ||
+/** @brief Active limb submask 3 combining CAPABILITIES and LANDMARKS bits cleanly. */                               // | || [A.2] DOC_ML3   ||
+#define OMNI_BEDROCK_MASK_L3 (OMNI_BEDROCK_ACT_CAPABILITIES | OMNI_BEDROCK_ACT_LANDMARKS)                            // | || [A.2] DEF_ML3   ||
+/** @brief Lower 4-bit Floor 2..3 limb submask (SENTINELS | SCAN | TRIT | REGISTERS). */                             // | || [A.2] DOC_MLO   ||
+#define OMNI_BEDROCK_MASK_LO (OMNI_BEDROCK_MASK_L0 | OMNI_BEDROCK_MASK_L1)                                           // | || [A.2] DEF_MLO   ||
+/** @brief Upper 4-bit Floor 4..5 limb submask (READERS | CAPABILITIES | LANDMARKS). */                              // | || [A.2] DOC_MHI   ||
+#define OMNI_BEDROCK_MASK_HI (OMNI_BEDROCK_MASK_L2 | OMNI_BEDROCK_MASK_L3)                                           // | || [A.2] DEF_MHI   ||
 /** @brief Re-entrant bitmask of active Track 0 bedrock limbs (GAS/C/C++/Rust/Go safe). */                           // | || [A.2] DOC_AMSK  ||
-#define OMNI_BEDROCK_ACTIVE_MASK (OMNI_BEDROCK_MASK_L3 | OMNI_BEDROCK_ACT_LANDMARKS)                                 // | || [A.2] DEF_AMSK  ||
+#define OMNI_BEDROCK_ACTIVE_MASK (OMNI_BEDROCK_MASK_LO | OMNI_BEDROCK_MASK_HI)                                       // | || [A.2] DEF_AMSK  ||
 #ifdef OMNI_BEDROCK_MASK_OK                                                                                          // | || [A.2] UN_MOK    ||
 #undef OMNI_BEDROCK_MASK_OK                                                                                          // | || [A.2] UD_MOK    ||
 #endif                                                                                                               // | || [A.2] EI_MOK    ||
@@ -463,12 +530,22 @@ OMNI_STATIC_ASSERT(                                                             
 #undef OMNI_BEDROCK_AUDIT_SCAN                                                                                       // | || [A.2] UD_ASCN   ||
 #endif                                                                                                               // | || [A.2] EI_ASCN   ||
 #ifdef OMNICODE_TRACK0_BEDROCK_SCAN_H                                                                                // | || [A.2] IF_SCAN_P ||
-/** @brief Runs scanner leaf self-audit when bedrock/scan.h is loaded. */                                            // | || [A.2] DOC_ASCN1 ||
+/** @brief Runs scanner leaf self-audit when bedrock/scan/scan.h is loaded. */                                       // | || [A.2] DOC_ASCN1 ||
 #define OMNI_BEDROCK_AUDIT_SCAN() omni_scan_self_audit()                                                             // | || [A.2] DEF_ASCN1 ||
 #else                                                                                                                // | || [A.2] EL_SCAN_P ||
-/** @brief Passes scanner sub-audit cleanly when bedrock/scan.h is not loaded. */                                    // | || [A.2] DOC_ASCN0 ||
+/** @brief Passes scanner sub-audit cleanly when bedrock/scan/scan.h is not loaded. */                               // | || [A.2] DOC_ASCN0 ||
 #define OMNI_BEDROCK_AUDIT_SCAN() (1 != 0)                                                                           // | || [A.2] DEF_ASCN0 ||
 #endif                                                                                                               // | || [A.2] EN_SCAN_P ||
+#ifdef OMNI_BEDROCK_AUDIT_TRIT                                                                                       // | || [A.2] UN_ATRT   ||
+#undef OMNI_BEDROCK_AUDIT_TRIT                                                                                       // | || [A.2] UD_ATRT   ||
+#endif                                                                                                               // | || [A.2] EI_ATRT   ||
+#ifdef OMNICODE_TRACK0_BEDROCK_TRIT_H                                                                                // | || [A.2] IF_TRIT_P ||
+/** @brief Runs Floor 2C trit self-audit when bedrock/trit/trit.h is loaded. */                                      // | || [A.2] DOC_ATRT1 ||
+#define OMNI_BEDROCK_AUDIT_TRIT() omni_trit_self_audit()                                                             // | || [A.2] DEF_ATRT1 ||
+#else                                                                                                                // | || [A.2] EL_TRIT_P ||
+/** @brief Passes trit sub-audit cleanly when bedrock/trit/trit.h is not loaded. */                                  // | || [A.2] DOC_ATRT0 ||
+#define OMNI_BEDROCK_AUDIT_TRIT() (1 != 0)                                                                           // | || [A.2] DEF_ATRT0 ||
+#endif                                                                                                               // | || [A.2] EN_TRIT_P ||
 #ifdef OMNI_BEDROCK_AUDIT_REG                                                                                        // | || [A.2] UN_AREG   ||
 #undef OMNI_BEDROCK_AUDIT_REG                                                                                        // | || [A.2] UD_AREG   ||
 #endif                                                                                                               // | || [A.2] EI_AREG   ||
@@ -483,10 +560,10 @@ OMNI_STATIC_ASSERT(                                                             
 #undef OMNI_BEDROCK_AUDIT_RRDR                                                                                       // | || [A.2] UD_ARRDR  ||
 #endif                                                                                                               // | || [A.2] EI_ARRDR  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_REGISTERS_READER_H                                                                    // | || [A.2] IF_RRDR_P ||
-/** @brief Runs register dual-reader self-audit when bedrock/registers/reader.h is loaded. */                        // | || [A.2] DOC_ARR1  ||
+/** @brief Runs register dual-reader self-audit when bedrock/readers/registers.h is loaded. */                       // | || [A.2] DOC_ARR1  ||
 #define OMNI_BEDROCK_AUDIT_RRDR() omni_registers_reader_self_audit()                                                 // | || [A.2] DEF_ARR1  ||
 #else                                                                                                                // | || [A.2] EL_RRDR_P ||
-/** @brief Passes register dual-reader sub-audit when bedrock/registers/reader.h is not loaded. */                   // | || [A.2] DOC_ARR0  ||
+/** @brief Passes register dual-reader sub-audit when bedrock/readers/registers.h is idle. */                        // | || [A.2] DOC_ARR0  ||
 #define OMNI_BEDROCK_AUDIT_RRDR() (1 != 0)                                                                           // | || [A.2] DEF_ARR0  ||
 #endif                                                                                                               // | || [A.2] EN_RRDR_P ||
 #ifdef OMNI_BEDROCK_AUDIT_SENT                                                                                       // | || [A.2] UN_ASNT   ||
@@ -503,12 +580,22 @@ OMNI_STATIC_ASSERT(                                                             
 #undef OMNI_BEDROCK_AUDIT_SRDR                                                                                       // | || [A.2] UD_ASRDR  ||
 #endif                                                                                                               // | || [A.2] EI_ASRDR  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_SENTINELS_READER_H                                                                    // | || [A.2] IF_SRDR_P ||
-/** @brief Runs sentinels dual-reader self-audit when bedrock/sentinels/reader.h is loaded. */                       // | || [A.2] DOC_ASR1  ||
+/** @brief Runs sentinels dual-reader self-audit when bedrock/readers/sentinels.h is loaded. */                      // | || [A.2] DOC_ASR1  ||
 #define OMNI_BEDROCK_AUDIT_SRDR() omni_sentinels_reader_self_audit()                                                 // | || [A.2] DEF_ASR1  ||
 #else                                                                                                                // | || [A.2] EL_SRDR_P ||
-/** @brief Passes sentinels dual-reader sub-audit cleanly when sentinels/reader.h is not loaded. */                  // | || [A.2] DOC_ASR0  ||
+/** @brief Passes sentinels dual-reader sub-audit when bedrock/readers/sentinels.h is idle. */                       // | || [A.2] DOC_ASR0  ||
 #define OMNI_BEDROCK_AUDIT_SRDR() (1 != 0)                                                                           // | || [A.2] DEF_ASR0  ||
 #endif                                                                                                               // | || [A.2] EN_SRDR_P ||
+#ifdef OMNI_BEDROCK_AUDIT_TABLET                                                                                     // | || [A.2] UN_ATAB   ||
+#undef OMNI_BEDROCK_AUDIT_TABLET                                                                                     // | || [A.2] UD_ATAB   ||
+#endif                                                                                                               // | || [A.2] EI_ATAB   ||
+#ifdef OMNICODE_TRACK0_BEDROCK_READERS_TABLET_H                                                                      // | || [A.2] IF_TAB_P  ||
+/** @brief Runs fallback reader self-audit when bedrock/readers/tablet.h is loaded. */                               // | || [A.2] DOC_ATAB1 ||
+#define OMNI_BEDROCK_AUDIT_TABLET() omni_tablet_reader_self_audit()                                                  // | || [A.2] DEF_ATAB1 ||
+#else                                                                                                                // | || [A.2] EL_TAB_P  ||
+/** @brief Passes fallback sub-audit cleanly when bedrock/readers/tablet.h is idle. */                               // | || [A.2] DOC_ATAB0 ||
+#define OMNI_BEDROCK_AUDIT_TABLET() (1 != 0)                                                                         // | || [A.2] DEF_ATAB0 ||
+#endif                                                                                                               // | || [A.2] EN_TAB_P  ||
 #ifdef OMNI_BEDROCK_AUDIT_CHASSIS                                                                                    // | || [A.2] UN_ACHAS  ||
 #undef OMNI_BEDROCK_AUDIT_CHASSIS                                                                                    // | || [A.2] UD_ACHAS  ||
 #endif                                                                                                               // | || [A.2] EI_ACHAS  ||
@@ -519,11 +606,16 @@ OMNI_STATIC_ASSERT(                                                             
 #endif                                                                                                               // | || [A.2] EI_ABASE  ||
 /** @brief Checks limb mask coherence plus Floor 0/1 base self-audits. */                                            // | || [A.2] DOC_ABASE ||
 #define OMNI_BEDROCK_AUDIT_BASE() (OMNI_BEDROCK_MASK_OK() && OMNI_BEDROCK_AUDIT_CHASSIS())                           // | || [A.2] DEF_ABASE ||
+#ifdef OMNI_BEDROCK_AUDIT_F2                                                                                         // | || [A.2] UN_AF2    ||
+#undef OMNI_BEDROCK_AUDIT_F2                                                                                         // | || [A.2] UD_AF2    ||
+#endif                                                                                                               // | || [A.2] EI_AF2    ||
+/** @brief Checks loaded scanner and Floor 2C trit self-audits cleanly. */                                           // | || [A.2] DOC_AF2   ||
+#define OMNI_BEDROCK_AUDIT_F2() (OMNI_BEDROCK_AUDIT_SCAN() && OMNI_BEDROCK_AUDIT_TRIT())                             // | || [A.2] DEF_AF2   ||
 #ifdef OMNI_BEDROCK_AUDIT_CORE                                                                                       // | || [A.2] UN_ACORE  ||
 #undef OMNI_BEDROCK_AUDIT_CORE                                                                                       // | || [A.2] UD_ACORE  ||
 #endif                                                                                                               // | || [A.2] EI_ACORE  ||
-/** @brief Checks Floor 0/1 base coherence plus scanner leaf self-audit cleanly. */                                  // | || [A.2] DOC_ACORE ||
-#define OMNI_BEDROCK_AUDIT_CORE() (OMNI_BEDROCK_AUDIT_BASE() && OMNI_BEDROCK_AUDIT_SCAN())                           // | || [A.2] DEF_ACORE ||
+/** @brief Checks Floor 0/1 base coherence plus scan and trit leaf self-audits cleanly. */                           // | || [A.2] DOC_ACORE ||
+#define OMNI_BEDROCK_AUDIT_CORE() (OMNI_BEDROCK_AUDIT_BASE() && OMNI_BEDROCK_AUDIT_F2())                             // | || [A.2] DEF_ACORE ||
 #ifdef OMNI_BEDROCK_AUDIT_SENTS                                                                                      // | || [A.2] UN_ASNTS  ||
 #undef OMNI_BEDROCK_AUDIT_SENTS                                                                                      // | || [A.2] UD_ASNTS  ||
 #endif                                                                                                               // | || [A.2] EI_ASNTS  ||
@@ -534,15 +626,20 @@ OMNI_STATIC_ASSERT(                                                             
 #endif                                                                                                               // | || [A.2] EI_AREGS  ||
 /** @brief Checks loaded register table and dual-reader self-audits cleanly. */                                      // | || [A.2] DOC_AREGS ||
 #define OMNI_BEDROCK_AUDIT_REGS() (OMNI_BEDROCK_AUDIT_REG() && OMNI_BEDROCK_AUDIT_RRDR())                            // | || [A.2] DEF_AREGS ||
+#ifdef OMNI_BEDROCK_AUDIT_RDRS                                                                                       // | || [A.2] UN_ARDRS  ||
+#undef OMNI_BEDROCK_AUDIT_RDRS                                                                                       // | || [A.2] UD_ARDRS  ||
+#endif                                                                                                               // | || [A.2] EI_ARDRS  ||
+/** @brief Checks loaded sentinels & registers subsystems ahead of fallback tablet audit. */                         // | || [A.2] DOC_ARDRS ||
+#define OMNI_BEDROCK_AUDIT_RDRS() (OMNI_BEDROCK_AUDIT_SENTS() && OMNI_BEDROCK_AUDIT_REGS())                          // | || [A.2] DEF_ARDRS ||
 #ifdef OMNI_BEDROCK_AUDIT_LEAVES                                                                                     // | || [A.2] UN_ALVS   ||
 #undef OMNI_BEDROCK_AUDIT_LEAVES                                                                                     // | || [A.2] UD_ALVS   ||
 #endif                                                                                                               // | || [A.2] EI_ALVS   ||
-/** @brief Checks both loaded sentinels and registers subsystem self-audits cleanly. */                              // | || [A.2] DOC_ALVS  ||
-#define OMNI_BEDROCK_AUDIT_LEAVES() (OMNI_BEDROCK_AUDIT_SENTS() && OMNI_BEDROCK_AUDIT_REGS())                        // | || [A.2] DEF_ALVS  ||
+/** @brief Checks loaded sentinels, registers & fallback tablet reader self-audits cleanly. */                       // | || [A.2] DOC_ALVS  ||
+#define OMNI_BEDROCK_AUDIT_LEAVES() (OMNI_BEDROCK_AUDIT_RDRS() && OMNI_BEDROCK_AUDIT_TABLET())                       // | || [A.2] DEF_ALVS  ||
 #ifdef OMNI_BEDROCK_PREFLIGHT_OK                                                                                     // | || [A.2] UN_PREF   ||
 #undef OMNI_BEDROCK_PREFLIGHT_OK                                                                                     // | || [A.2] UD_PREF   ||
 #endif                                                                                                               // | || [A.2] EI_PREF   ||
-/** @brief Executes full preflight audit (mask coherency + all 5 loaded leaf self-audits). */                        // | || [A.2] DOC_PR1   ||
+/** @brief Executes full preflight audit (mask coherency + all 6 loaded leaf self-audits). */                        // | || [A.2] DOC_PR1   ||
 #define OMNI_BEDROCK_PREFLIGHT_OK() (OMNI_BEDROCK_AUDIT_CORE() && OMNI_BEDROCK_AUDIT_LEAVES())                       // | || [A.2] DEF_PR1   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // ||                                                                                                                     || [A.3] OPEN      ||
@@ -580,12 +677,12 @@ OMNI_STATIC_ASSERT(                                                             
 // ||   : +1:PROCEED  -> All 7 static ABI/silicon pins pass & PREFLIGHT_OK() holds; limbs active downstream.            : || [Z:-1] T4 +1    ||
 // ||   :  0:AWAIT    -> Partial demand mask loaded cleanly (Catch); caller awaits further OMNI_BEDROCK_NEED_* pass.    : || [Z:-1] T4 0     ||
 // ||   : -1:ROLLBACK -> Incoherent active mask or failed scan_self_audit (Throw/Tripwire); revert limb request.        : || [Z:-1] T4 -1    ||
-// ||   : NULL:HALT   -> Broken 0x7F bitmask, Rev drift, 12B/144B/576B/64B skew or NULL cell; hard build lock.          : || [Z:-1] T4 NULL  ||
+// ||   : NULL:HALT   -> Broken 0xFF bitmask, Rev drift, 12B/144B/576B/64B skew or NULL cell; hard build lock.          : || [Z:-1] T4 NULL  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // ||                                                                                                                     || [C.3] OPEN      ||
 // || +---[ C.3: Downstream Baton Consumers (Delegates to Body Map) ]---------------------------------------------------+ || [C.3] Z=0 BATON ||
-// || | Consumed by: tablet_reader.h, scan.h, sentinels/*, registers/*, 6-std CMake tests, Rust #[repr(C)],             | || [C.3] CONS_1    ||
+// || | Consumed by: readers/*, scan/*, sentinels/*, registers/*, 6-std CMake tests, Rust #[repr(C)],                   | || [C.3] CONS_1    ||
 // || | Go CGO bindings, .S ASM probes, Tracks 1..6, FaithNet FNP/1, and Cornerstone Track 6 chassis brings-up.         | || [C.3] CONS_2    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||

@@ -231,6 +231,62 @@ OMNI_NODISCARD static inline uint8_t omni_sentinel_band_for_byte(uint8_t byte_va
   const omnicode_sentinel_seed_t *s = omni_sentinel_seed_at(byte_val);                                               // | || [B.2] BND_LK    ||
   return (s != OMNI_NULL) ? s->band : (uint8_t)OMNI_BAND_NULL_ANCHOR;                                                // | || [B.2] BND_RET   ||
 }                                                                                                                    // | || [B.2] END_BFN   ||
+// Shared scan-free ASCII trim + literal lookup table avoiding any upward scan/ coupling.                            // | || [B.2] CMT_LKUP  ||
+static inline bool omni_dispatch_lookup_bytes_(                                                                      // | || [B.2] FN_LKUP1  ||
+    const char *ptr, size_t len, const char *const *keys, const uint8_t *vals,                                       // | || [B.2] FN_LKUP2  ||
+    size_t count, uint8_t *out) OMNI_NOEXCEPT {                                                                      // | || [B.2] FN_LKUP3  ||
+  size_t start = 0U;                                                                                                 // | || [B.2] LK_ST     ||
+  size_t end = len;                                                                                                  // | || [B.2] LK_EN     ||
+  size_t k = 0U;                                                                                                     // | || [B.2] LK_K      ||
+  if (ptr == OMNI_NULL || keys == OMNI_NULL || vals == OMNI_NULL || out == OMNI_NULL) {                              // | || [B.2] LK_NULL   ||
+    return false;                                                                                                    // | || [B.2] LK_RETN   ||
+  }                                                                                                                  // | || [B.2] LK_ENDN   ||
+  while (start < end &&                                                                                              // | || [B.2] LK_TL1    ||
+         (ptr[start] == ' ' || ptr[start] == '\t' || ptr[start] == '\r')) {                                          // | || [B.2] LK_TL2    ||
+    start += 1U;                                                                                                     // | || [B.2] LK_TINC   ||
+  }                                                                                                                  // | || [B.2] LK_ETRL   ||
+  while (end > start &&                                                                                              // | || [B.2] LK_TR1    ||
+         (ptr[end - 1U] == ' ' || ptr[end - 1U] == '\t' || ptr[end - 1U] == '\r')) {                                 // | || [B.2] LK_TR2    ||
+    end -= 1U;                                                                                                       // | || [B.2] LK_TDEC   ||
+  }                                                                                                                  // | || [B.2] LK_ETRR   ||
+  for (k = 0U; k < count; ++k) {                                                                                     // | || [B.2] LK_KLP    ||
+    const char *lit = keys[k];                                                                                       // | || [B.2] LK_LIT    ||
+    size_t i = 0U;                                                                                                   // | || [B.2] LK_I      ||
+    bool match = true;                                                                                               // | || [B.2] LK_MT     ||
+    while (lit[i] != '\0') {                                                                                         // | || [B.2] LK_CLP    ||
+      if (start + i >= end || ptr[start + i] != lit[i]) {                                                            // | || [B.2] LK_CDIF   ||
+        match = false;                                                                                               // | || [B.2] LK_CMIS   ||
+        break;                                                                                                       // | || [B.2] LK_CBRK   ||
+      }                                                                                                              // | || [B.2] LK_ECDF   ||
+      i += 1U;                                                                                                       // | || [B.2] LK_CI     ||
+    }                                                                                                                // | || [B.2] LK_ECLP   ||
+    if (match && (start + i) == end) {                                                                               // | || [B.2] LK_HIT    ||
+      *out = vals[k];                                                                                                // | || [B.2] LK_OUT    ||
+      return true;                                                                                                   // | || [B.2] LK_OK     ||
+    }                                                                                                                // | || [B.2] LK_EHIT   ||
+  }                                                                                                                  // | || [B.2] LK_EKLP   ||
+  return false;                                                                                                      // | || [B.2] LK_NONE   ||
+}                                                                                                                    // | || [B.2] END_LKUP  ||
+/// @brief Parses T4 verdict token byte span ("NULL:HALT".."+1:PROCEED") cleanly with zero scan dep.                 // | || [B.2] DOC_T4B1  ||
+/// @return True iff trimmed span matched a canonical T4 state token and `*out` is valid.                            // | || [B.2] DOC_T4B2  ||
+OMNI_NODISCARD static inline bool omni_parse_t4_token_bytes(                                                         // | || [B.2] FN_T4B    ||
+    const char *ptr, size_t len, uint8_t *out) OMNI_NOEXCEPT {                                                       // | || [B.2] T4B_P     ||
+  const char *const keys[4] = {"NULL:HALT", "-1:ROLLBACK", "0:AWAIT", "+1:PROCEED"};                                 // | || [B.2] T4B_KEYS  ||
+  const uint8_t vals[4] = {                                                                                          // | || [B.2] T4B_VALA  ||
+      (uint8_t)OMNI_T4_HALT, (uint8_t)OMNI_T4_ROLLBACK,                                                              // | || [B.2] T4B_VALB  ||
+      (uint8_t)OMNI_T4_AWAIT, (uint8_t)OMNI_T4_PROCEED};                                                             // | || [B.2] T4B_VALC  ||
+  return omni_dispatch_lookup_bytes_(ptr, len, keys, vals, 4U, out);                                                 // | || [B.2] T4B_CALL  ||
+}                                                                                                                    // | || [B.2] END_T4B   ||
+/// @brief Parses sentinel sub-band ID bytes ("t4_verdicts".."null_anchor") cleanly.                                 // | || [B.2] DOC_BID1  ||
+/// @return True iff trimmed span matched a canonical sentinel sub-band ID cleanly.                                  // | || [B.2] DOC_BID2  ||
+OMNI_NODISCARD static inline bool omni_parse_band_id_bytes(                                                          // | || [B.2] FN_BIDB   ||
+    const char *ptr, size_t len, uint8_t *out) OMNI_NOEXCEPT {                                                       // | || [B.2] BIDB_P    ||
+  const char *const keys[4] = {"t4_verdicts", "domain_escape", "hardware_traps", "null_anchor"};                     // | || [B.2] BIDB_K    ||
+  const uint8_t vals[4] = {                                                                                          // | || [B.2] BIDB_VA   ||
+      (uint8_t)OMNI_BAND_T4_VERDICTS, (uint8_t)OMNI_BAND_DOMAIN_ESCAPE,                                              // | || [B.2] BIDB_VB   ||
+      (uint8_t)OMNI_BAND_HARDWARE_TRAPS, (uint8_t)OMNI_BAND_NULL_ANCHOR};                                            // | || [B.2] BIDB_VC   ||
+  return omni_dispatch_lookup_bytes_(ptr, len, keys, vals, 4U, out);                                                 // | || [B.2] BIDB_CALL ||
+}                                                                                                                    // | || [B.2] END_BIDB  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_END     ||
 // ||                                                                                                                     ||                 ||
@@ -294,6 +350,22 @@ OMNI_NODISCARD static inline bool omni_sentinels_dispatch_self_audit(void) OMNI_
       return false;                                                                                                  // | || [A.2] SA_RL     ||
     }                                                                                                                // | || [A.2] SA_EC     ||
   }                                                                                                                  // | || [A.2] SA_ELP    ||
+  {                                                                                                                  // | || [A.2] SA_BYT1   ||
+    uint8_t dec_t4 = 0U;                                                                                             // | || [A.2] SA_DT4    ||
+    uint8_t dec_bd = 0U;                                                                                             // | || [A.2] SA_DBD    ||
+    if (!omni_parse_t4_token_bytes(" +1:PROCEED ", 12U, &dec_t4) ||                                                  // | || [A.2] SA_T4OK1  ||
+        dec_t4 != (uint8_t)OMNI_T4_PROCEED ||                                                                        // | || [A.2] SA_T4OK2  ||
+        omni_parse_t4_token_bytes("bad", 3U, &dec_t4) ||                                                             // | || [A.2] SA_T4FL1  ||
+        omni_parse_t4_token_bytes("+1:PROCEED", 10U, OMNI_NULL)) {                                                   // | || [A.2] SA_T4FL2  ||
+      return false;                                                                                                  // | || [A.2] SA_T4ER   ||
+    }                                                                                                                // | || [A.2] SA_T4EN   ||
+    if (!omni_parse_band_id_bytes("null_anchor", 11U, &dec_bd) ||                                                    // | || [A.2] SA_BDOK1  ||
+        dec_bd != (uint8_t)OMNI_BAND_NULL_ANCHOR ||                                                                  // | || [A.2] SA_BDOK2  ||
+        omni_parse_band_id_bytes("bad", 3U, &dec_bd) ||                                                              // | || [A.2] SA_BDFL1  ||
+        omni_parse_band_id_bytes("null_anchor", 11U, OMNI_NULL)) {                                                   // | || [A.2] SA_BDFL2  ||
+      return false;                                                                                                  // | || [A.2] SA_BDER   ||
+    }                                                                                                                // | || [A.2] SA_BDEN   ||
+  }                                                                                                                  // | || [A.2] SA_BYT2   ||
   return true;                                                                                                       // | || [A.2] SELF_DONE ||
 }                                                                                                                    // | || [A.2] END_SELF  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
@@ -350,7 +422,7 @@ omni_sentinels_dispatch_triad_gate(uint8_t byte_val) OMNI_NOEXCEPT {            
 // || | - await    : 0:AWAIT      ( Recoverable/awaiting sentinel signal paused safely for caller handling )            | || [C.1] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Payload byte returned OMNI_NULL by seed LUT without out-of-bounds read )            | || [C.1] POS_3     ||
 // || | - halt     : NULL:HALT    ( Unrecoverable HALT/Watchdog/0xFF or mismatched T4 discriminant abort )              | || [C.1] POS_4     ||
-// || | - batons   : bedrock/sentinels/table.h | bedrock/sentinels/sentinels.h | sentinels/reader.h                     | || [C.1] CONSUMERS ||
+// || | - batons   : bedrock/sentinels/table.h | bedrock/sentinels/sentinels.h | readers/sentinels.h                    | || [C.1] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.2: Polyglot Extern-C & Assembler Firewall Closure | Z=0 CLOSURE ]-----------------------------------------+ || [C.2] CPP_ASM   ||

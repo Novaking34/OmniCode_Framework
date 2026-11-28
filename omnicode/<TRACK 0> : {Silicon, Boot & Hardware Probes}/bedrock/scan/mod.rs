@@ -22,9 +22,9 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP 3-Leaf Hub)                                   | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 #![no_std] pure core | zero_unsafe | ALLOC_ZERO_HEAP                       | || [M.5] CHASSIS   ||
 // || | @scale         O(1) 3-bit leaf mask coherence (4 valid subsets of 8) & unified self-audit                       | || [M.5] SCALE     ||
-// || | @seams         in: scan/{types,parse,vault}.rs | out: lib.rs, sentinel/reg readers, include/bedrock/scan.h      | || [M.6] SEAMS     ||
+// || | @seams         in: scan/{types,parse,vault}.rs | out: lib.rs, readers/, include/bedrock/scan/scan.h             | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
-// || |                2. Zero unsafe, zero alloc; 1:1 mirror of C include/bedrock/scan.h 0x00..0x07 stage rules.       | || [M.6] INVAR 2   ||
+// || |                2. Zero unsafe, zero alloc; 1:1 mirror of C include/bedrock/scan/scan.h 0x00..0x07 stage rules.  | || [M.6] INVAR 2   ||
 // || |                3. Re-exports all Floor 2B leaf types and parsers unchanged cleanly to crate::scan callers.      | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
@@ -54,7 +54,7 @@
 /*! Shared zero-heap `no_std` Floor 2B scanner orchestrating `types`, `parse`, and `vault`. */                       // | || [O.1] DOC_1     ||
 /*! */                                                                                                               // | || [O.1] DOC_SP    ||
 /*! ### For Systems Programmers & Engine Architects */                                                               // | || [O.1] DOC_SYS   ||
-/*! Pure `core` Rust mirror of `include/bedrock/scan.h`, re-exporting all Floor 2B items cleanly. */                 // | || [O.1] DOC_2     ||
+/*! Pure `core` Rust mirror of `include/bedrock/scan/scan.h`, re-exporting all Floor 2B items. */                    // | || [O.1] DOC_2     ||
 pub mod parse;                                                                                                       // | || [O.1] MOD_PRS   ||
 pub mod types;                                                                                                       // | || [O.1] MOD_TYP   ||
 pub mod vault;                                                                                                       // | || [O.1] MOD_VLT   ||

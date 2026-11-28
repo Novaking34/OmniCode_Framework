@@ -18,14 +18,14 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Modular Orchestrator (`bedrock.h`)                                              | || [M.4] SYSTEM    ||
-// || | @role          Prove Staged Stage 0..4 Split-Guard Imports, Silicon Cells & 128-State DAG Truth Table           | || [M.4] ROLE      ||
+// || | @role          Prove Staged Stage 0..4 Split-Guard Imports, Silicon Cells & 256-State DAG Truth Table           | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; Zero Heap Static Stack Buffers; OMNI_NULL Strict)             | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | C99/C11/C17/C23 + C++20/C++23 Stack-Only                                             | || [M.5] CHASSIS   ||
-// || | @scale         O(5) re-entrant #include stages + O(128) C DAG truth table + 10 OMNI_STATIC_ASSERT pins          | || [M.5] SCALE     ||
-// || | @seams         includes: include/bedrock/bedrock.h -> transitively registers/sentinels/scan                     | || [M.6] SEAMS     ||
+// || | @scale         O(5) re-entrant #include stages + O(256) C DAG truth table + 10 OMNI_STATIC_ASSERT pins          | || [M.5] SCALE     ||
+// || | @seams         includes: include/bedrock/bedrock.h -> transitively registers/trit/sentinels/scan                | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
-// || |                2. Proves bare bedrock.h keeps active_mask == 0x00 and selective NEED_REG_READER keeps 0x17.     | || [M.6] INVAR 2   ||
-// || |                3. Enforces Stage 4 full closure (0x1F), OMNI_NULL, 64B alignment & 36/128 C DAG coherence.      | || [M.6] INVAR 3   ||
+// || |                2. Proves bare bedrock.h keeps active_mask == 0x00 and selective NEED_REG_READER keeps 0x2F.     | || [M.6] INVAR 2   ||
+// || |                3. Enforces Stage 4 full closure (0x3F), OMNI_NULL, 64B alignment & 48/256 C DAG coherence.      | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv Psalms 17:3                                                                                    : || [Z:-1] KJV (0)  ||
@@ -39,8 +39,8 @@
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Verifies that bedrock.h powers on only the requested tools cleanly across C & C++.   : || [Z:-1] HUMAN    ||
-// ||   :   For Systems Programmers & Architects: Pins re-entrant Stages 0..4 (0x00..0x1F) without pulling duplicate    : || [Z:-1] ENGINE   ||
-// ||   :     headers, while stressing silicon cell classifiers, 64B alignment, and all 128 C DAG mask combinations.    : || [Z:-1] ENGINE2  ||
+// ||   :   For Systems Programmers & Architects: Pins re-entrant Stages 0..4 (0x00..0x3F) without pulling duplicate    : || [Z:-1] ENGINE   ||
+// ||   :     headers, while stressing silicon cell classifiers, 64B alignment, and all 256 C DAG mask combinations.    : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -63,7 +63,7 @@ enum { OMNI_MASK_STAGE1 = OMNI_BEDROCK_ACTIVE_MASK };                           
 enum { OMNI_MASK_STAGE2 = OMNI_BEDROCK_ACTIVE_MASK };                                                                // | || [O.2] MSK_S2    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
-// || +---[ O.3: Stage 3 (REG_READER=0x17) & Stage 4 (+SENTINEL_READER=0x1F) Closure | Z=0 BOUNDS ]---------------------+ || [O.3] Z=0 BOX   ||
+// || +---[ O.3: Stage 3 (REG_READER=0x2F) & Stage 4 (+SENTINEL_READER=0x3F) Closure | Z=0 BOUNDS ]---------------------+ || [O.3] Z=0 BOX   ||
 #define OMNI_BEDROCK_NEED_REG_READER 1                                                                               // | || [O.3] NEED_S3   ||
 #include "bedrock/bedrock.h"                                                                                         // | || [O.3] INC_S3    ||
 enum { OMNI_MASK_STAGE3 = OMNI_BEDROCK_ACTIVE_MASK };                                                                // | || [O.3] MSK_S3    ||
@@ -88,13 +88,13 @@ enum { OMNI_MASK_STAGE4 = OMNI_BEDROCK_ACTIVE_MASK };                           
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Chassis, Silicon, Radix, RegBank & 128-DAG Probes           || [Z:+1] BODY     ||
-// || Org Map: [B.0] Index | [B.1] Chassis, Silicon, Radix & RegBank Checks | [B.2] 128-State C DAG Truth Table Oracle    || [Z:0] BLUEPRINT ||
+// || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Chassis, Silicon, Radix, RegBank & 256-DAG Probes           || [Z:+1] BODY     ||
+// || Org Map: [B.0] Index | [B.1] Chassis, Silicon, Radix & RegBank Checks | [B.2] 256-State C DAG Truth Table Oracle    || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [B.0] OPEN      ||
 // || +---[ B.0: Internal Org Chart & Orchestrator Runtime Cogs | Z=0 NAVIGATION MAP ]----------------------------------+ || [B.0] Z=0 BOX   ||
 // || | - [B.1] [Square]   ChassisProbe, Silicon Classifiers, 64B Alignment, Decoders & RegBank Probes                  | || [B.0] COG_1     ||
-// || | - [B.2] <Triangle> Independent C 128-State Downward DAG Truth Table Verification                                | || [B.0] COG_2     ||
+// || | - [B.2] <Triangle> Independent C 256-State Downward DAG Truth Table Verification                                | || [B.0] COG_2     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
 // || +---[ B.1: [Square] Host Chassis, Silicon Cells, 64-Bit Radix & RegBank Probes | Z=0 COGS ]-----------------------+ || [B.1] Z=0 BOX   ||
@@ -227,17 +227,21 @@ static bool expected_c_dag_coherent(unsigned mask) {                            
         (mask & OMNI_BEDROCK_BIT_SENTINELS) == 0U) {                                                                 // | || [B.2] ED_SCAN2  ||
         return false;                                                                                                // | || [B.2] ED_SCAN3  ||
     }                                                                                                                // | || [B.2] ED_SCAN4  ||
-    if ((mask & OMNI_BEDROCK_BIT_REGISTERS) != 0U &&                                                                 // | || [B.2] ED_REG1   ||
-        (mask & OMNI_BEDROCK_BIT_SENTINELS) == 0U) {                                                                 // | || [B.2] ED_REG2   ||
-        return false;                                                                                                // | || [B.2] ED_REG3   ||
+    if ((mask & OMNI_BEDROCK_BIT_TRIT) != 0U &&                                                                      // | || [B.2] ED_TRIT1  ||
+        (mask & OMNI_BEDROCK_BIT_SENTINELS) == 0U) {                                                                 // | || [B.2] ED_TRIT2  ||
+        return false;                                                                                                // | || [B.2] ED_TRIT3  ||
+    }                                                                                                                // | || [B.2] ED_TRIT4  ||
+    if ((mask & OMNI_BEDROCK_BIT_REGISTERS) != 0U) {                                                                 // | || [B.2] ED_REG1   ||
+        const unsigned need = OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_TRIT;                                    // | || [B.2] ED_REG2   ||
+        if ((mask & need) != need) { return false; }                                                                 // | || [B.2] ED_REG3   ||
     }                                                                                                                // | || [B.2] ED_REG4   ||
     if ((mask & OMNI_BEDROCK_BIT_SENTINEL_READER) != 0U) {                                                           // | || [B.2] ED_SR1    ||
         const unsigned need = OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_SCAN;                                    // | || [B.2] ED_SR2    ||
         if ((mask & need) != need) { return false; }                                                                 // | || [B.2] ED_SR3    ||
     }                                                                                                                // | || [B.2] ED_SR4    ||
     if ((mask & OMNI_BEDROCK_BIT_REG_READER) != 0U) {                                                                // | || [B.2] ED_RR1    ||
-        const unsigned need =                                                                                        // | || [B.2] ED_RR2A   ||
-            OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_SCAN | OMNI_BEDROCK_BIT_REGISTERS;                         // | || [B.2] ED_RR2B   ||
+        const unsigned need = OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_SCAN |                                   // | || [B.2] ED_RR2A   ||
+            OMNI_BEDROCK_BIT_TRIT | OMNI_BEDROCK_BIT_REGISTERS;                                                      // | || [B.2] ED_RR2B   ||
         if ((mask & need) != need) { return false; }                                                                 // | || [B.2] ED_RR3    ||
     }                                                                                                                // | || [B.2] ED_RR4    ||
     return true;                                                                                                     // | || [B.2] ED_OK     ||
@@ -245,7 +249,7 @@ static bool expected_c_dag_coherent(unsigned mask) {                            
 static int check_c_dag_truth_table(void) {                                                                           // | || [B.2] FN_CDAG   ||
     unsigned mask = 0U;                                                                                              // | || [B.2] CD_MSK    ||
     unsigned coherent = 0U;                                                                                          // | || [B.2] CD_COH    ||
-    for (mask = 0U; mask <= 0x7FU; ++mask) {                                                                         // | || [B.2] CD_LP     ||
+    for (mask = 0U; mask <= 0xFFU; ++mask) {                                                                         // | || [B.2] CD_LP     ||
         bool got = omni_bedrock_mask_is_coherent(mask);                                                              // | || [B.2] CD_GOT    ||
         if (got != expected_c_dag_coherent(mask)) {                                                                  // | || [B.2] CD_EQ     ||
             fprintf(stderr, "[ERR ] C DAG coherence mismatch at 0x%02X\n", mask);                                    // | || [B.2] CD_ERR    ||
@@ -253,8 +257,8 @@ static int check_c_dag_truth_table(void) {                                      
         }                                                                                                            // | || [B.2] CD_EQE    ||
         if (got) { coherent += 1U; }                                                                                 // | || [B.2] CD_INC    ||
     }                                                                                                                // | || [B.2] CD_LPE    ||
-    if (coherent != 36U) {                                                                                           // | || [B.2] CD_CHK    ||
-        fprintf(stderr, "[ERR ] Expected 36 coherent C DAG states, got %u\n", coherent);                             // | || [B.2] CD_ERR2   ||
+    if (coherent != 48U) {                                                                                           // | || [B.2] CD_CHK    ||
+        fprintf(stderr, "[ERR ] Expected 48 coherent C DAG states, got %u\n", coherent);                             // | || [B.2] CD_ERR2   ||
         return 1;                                                                                                    // | || [B.2] CD_RET2   ||
     }                                                                                                                // | || [B.2] CD_CHKE   ||
     return 0;                                                                                                        // | || [B.2] CD_OK     ||
@@ -296,14 +300,12 @@ OMNI_STATIC_ASSERT(                                                             
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_S3A   ||
     OMNI_MASK_STAGE3 ==                                                                                              // | || [A.1] PIN_S3B   ||
         (OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_SCAN |                                                        // | || [A.1] PIN_S3C   ||
-         OMNI_BEDROCK_BIT_REGISTERS | OMNI_BEDROCK_BIT_REG_READER),                                                  // | || [A.1] PIN_S3D   ||
+         OMNI_BEDROCK_BIT_TRIT | OMNI_BEDROCK_BIT_REGISTERS | OMNI_BEDROCK_BIT_REG_READER),                          // | || [A.1] PIN_S3D   ||
     orch_stage3_selective_reg_reader,                                                                                // | || [A.1] PIN_S3E1  ||
-    "NEED_REG_READER must keep mask at 0x17 without SENTINEL_READER");                                               // | || [A.1] PIN_S3E2  ||
+    "NEED_REG_READER must keep mask at 0x2F without SENTINEL_READER");                                               // | || [A.1] PIN_S3E2  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_S4A   ||
-    OMNI_MASK_STAGE4 ==                                                                                              // | || [A.1] PIN_S4B   ||
-        (OMNI_BEDROCK_BIT_SENTINELS | OMNI_BEDROCK_BIT_SCAN | OMNI_BEDROCK_BIT_REGISTERS |                           // | || [A.1] PIN_S4C   ||
-         OMNI_BEDROCK_BIT_SENTINEL_READER | OMNI_BEDROCK_BIT_REG_READER),                                            // | || [A.1] PIN_S4D   ||
-    orch_stage4_full_pass1_closure, "Adding SENTINEL_READER must complete 0x1F Pass 1 closure");                     // | || [A.1] PIN_S4E   ||
+    OMNI_MASK_STAGE4 == OMNI_BEDROCK_MASK_PASS1,                                                                     // | || [A.1] PIN_S4B   ||
+    orch_stage4_full_pass1_closure, "Adding SENTINEL_READER must complete 0x3F Pass 1 closure");                     // | || [A.1] PIN_S4E   ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_RB208A||
     sizeof(omnicode_regbank_t) == 208U, orch_regbank_abi_size, "RegBank must stay 208 bytes");                       // | || [A.1] PIN_RB208B||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_CP12A ||
@@ -326,7 +328,7 @@ OMNI_STATIC_ASSERT(                                                             
 // || +---[ A.2: Pure In-Memory Orchestrator Self-Audit Probe | Z=0 AUDIT ]---------------------------------------------+ || [A.2] Z=0 BOX   ||
 static int c_orchestrator_self_audit(void) {                                                                         // | || [A.2] FN_SA     ||
     if (!OMNI_BEDROCK_MASK_OK() || !OMNI_BEDROCK_PREFLIGHT_OK()) { return 1; }                                       // | || [A.2] SA_PF     ||
-    if (!omni_scan_self_audit() || !omni_sentinels_self_audit() ||                                                   // | || [A.2] SA_SUB1   ||
+    if (!omni_scan_self_audit() || !omni_trit_self_audit() || !omni_sentinels_self_audit() ||                        // | || [A.2] SA_SUB1   ||
         !omni_sentinels_reader_self_audit() || !omni_registers_self_audit()) {                                       // | || [A.2] SA_SUB2   ||
         return 1;                                                                                                    // | || [A.2] SA_SUBR   ||
     }                                                                                                                // | || [A.2] SA_SUBE   ||
@@ -364,7 +366,7 @@ int main(void) {                                                                
     }                                                                                                                // | || [C.1] MN_CHKE   ||
     printf(                                                                                                          // | || [C.1] MN_PR1    ||
         "TRACK0_C_ORCHESTRATOR_OK (+1:PROCEED | "                                                                    // | || [C.1] MN_PR2A   ||
-        "s0=0x%02X s1=0x%02X s2=0x%02X s3=0x%02X s4=0x%02X | dag=36/128)\n",                                         // | || [C.1] MN_PR2B   ||
+        "s0=0x%02X s1=0x%02X s2=0x%02X s3=0x%02X s4=0x%02X | dag=48/256)\n",                                         // | || [C.1] MN_PR2B   ||
         (unsigned)OMNI_MASK_STAGE0, (unsigned)OMNI_MASK_STAGE1, (unsigned)OMNI_MASK_STAGE2,                          // | || [C.1] MN_PR3    ||
         (unsigned)OMNI_MASK_STAGE3, (unsigned)OMNI_MASK_STAGE4);                                                     // | || [C.1] MN_PR4    ||
     return 0;                                                                                                        // | || [C.1] MN_OK     ||
@@ -372,7 +374,7 @@ int main(void) {                                                                
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 10 static pins, self-audit, Stage 0..4 masks (0x00..0x1F) & 36/128 DAG green under C99..C++23.   | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 10 static pins, self-audit, Stage 0..4 masks (0x00..0x3F) & 48/256 DAG green under C99..C++23.   | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> C/C++ orchestrator compiled cleanly with selective imports awaiting runtime call.                | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Misaligned buffer, incoherent DAG state, or failed OOB trap returns 1 to Rust & CTest cleanly.   | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Stage mask bloat or OMNI_STATIC_ASSERT mismatch locks polyglot compilation at build time.        | || [C.2] NULL HALT ||

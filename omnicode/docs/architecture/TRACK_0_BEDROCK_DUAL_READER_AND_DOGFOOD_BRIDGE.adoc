@@ -117,7 +117,7 @@ BLOCK 3: BODY BLOCK
 |===
 | File / Artifact | Target Languages & Standards | Architectural Responsibility
 
-| `include/bedrock/scan.h` & `bedrock/scan.rs`
+| `include/bedrock/scan/scan.h` & `bedrock/scan/mod.rs`
 | `no_std` Rust + `C99..C23` / `C++20..C++23`
 | `FixedStr<N>`, `SourceFormat`/`SourceZone`/`SourceOrigin` provenance (`omnicode_source_origin_t`), `ScanError` (`0xF3`/`0xF9`/`0xFB`), `100`-col collider, slice & TOML helpers.
 
@@ -131,7 +131,7 @@ BLOCK 3: BODY BLOCK
 
 | `include/bedrock/tablet_reader.h`
 | Freestanding Polyglot C/C++
-| Thin zero-libc (`0` stdio/stdlib/malloc) umbrella facade re-exporting `bedrock/scan.h`, `bedrock/sentinels/reader.h`, and `bedrock/registers/reader.h` with compile-time `208B` RegBank checks.
+| Thin zero-libc (`0` stdio/stdlib/malloc) umbrella facade re-exporting `bedrock/scan/scan.h`, `bedrock/sentinels/reader.h`, and `bedrock/registers/reader.h` with compile-time `208B` RegBank checks.
 
 | `bedrock/tablet_reader.tape` & `bedrock/tablet_reader.omni`
 | `tier_1_working` Ribbon & `tier_0` Assembly

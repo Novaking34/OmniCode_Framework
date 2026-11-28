@@ -18,14 +18,14 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Crate Hub (`bedrock/lib.rs`)                                                    | || [M.4] SYSTEM    ||
-// || | @role          Verify Crate Re-Exports, ChassisProbe, Silicon Cells & 128-State DAG                             | || [M.4] ROLE      ||
+// || | @role          Verify Crate Re-Exports, ChassisProbe, Silicon Cells & 256-State DAG                             | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Pure Hub Unit Bench)                          | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only Tier-2 unit bench                                                 | || [M.5] CHASSIS   ||
-// || | @scale         O(128) exhaustive limb DAG truth table + O(1) ChassisProbe, silicon-cell & ABI pins              | || [M.5] SCALE     ||
+// || | @scale         O(256) exhaustive limb DAG truth table + O(1) ChassisProbe, silicon-cell & ABI pins              | || [M.5] SCALE     ||
 // || | @seams         tests_unit_of: bedrock/lib.rs                                                                    | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Strictly pure in-memory hub checks with zero disk I/O and zero heap allocation.               | || [M.6] INVAR 2   ||
-// || |                3. Enforces 12B ChassisProbe field offsets, 9-cacheline slab resonance & 36/128 DAG states.      | || [M.6] INVAR 3   ||
+// || |                3. Enforces 12B ChassisProbe field offsets, 9-cacheline slab resonance & 48/256 DAG states.      | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv Psalms 11:3                                                                                    : || [Z:-1] KJV (0)  ||
@@ -34,14 +34,14 @@
 // ||   :   "He is like a man building a house, who dug and went deep, and laid a foundation on the rock. When a        : || [Z:-1] LIGHT    ||
 // ||   :    flood arose, the stream broke against that house, and could not shake it, because it was founded on        : || [Z:-1] LIGHT2   ||
 // ||   :    the rock."                                                                                                 : || [Z:-1] LIGHT3   ||
-// ||   : @principle     Hub unit bench proves 12B ChassisProbe, silicon cells, and all 128 limb DAG states             : || [Z:-1] BRIDGE   ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:4a361e920e14413145b89b2e:fcb45fd1508b0f2b2c127314cc8095472b7d7c9bac9602d9      : || [Z:-1] CIPHER   ||
+// ||   : @principle     Hub unit bench proves 12B ChassisProbe, silicon cells, and all 256 limb DAG states             : || [Z:-1] BRIDGE   ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:fcb84955ff135e44e82a7903:dfab1d1c6d8bb06e5f515ca157210555789e5c40f29b0846      : || [Z:-1] CIPHER   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Stress-tests Track 0's breaker box so screen sizing, hardware cells, and module      : || [Z:-1] HUMAN    ||
 // ||   :     ordering stay trustworthy before any higher OS layer wakes up.                                            : || [Z:-1] HUMAN2   ||
-// ||   :   For Systems Programmers & Architects: Exhaustively proves 2^7 = 128 limb DAG states (36 coherent),          : || [Z:-1] ENGINE   ||
+// ||   :   For Systems Programmers & Architects: Exhaustively proves 2^8 = 256 limb DAG states (48 coherent),          : || [Z:-1] ENGINE   ||
 // ||   :     ChassisProbe byte offsets (0..11), 9-cacheline Vault slabs, and 6T SRAM transistor math in zero heap.     : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
@@ -62,7 +62,8 @@ use omnicode_track0::{                                                          
     ARCH_AARCH64, ARCH_RISCV64, ARCH_UNKNOWN, ARCH_X86_64, BEDROCK_ABI_MAJOR, BEDROCK_ABI_MINOR,                     // | || [O.2] USE_HB2   ||
     BEDROCK_ACTIVE_MASK_RUST, BEDROCK_BIT_CAPABILITIES, BEDROCK_BIT_LANDMARKS,                                       // | || [O.2] USE_HB3   ||
     BEDROCK_BIT_REG_READER, BEDROCK_BIT_REGISTERS, BEDROCK_BIT_SCAN, BEDROCK_BIT_SENTINEL_READER,                    // | || [O.2] USE_HB4   ||
-    BEDROCK_BIT_SENTINELS, BEDROCK_INTERFACE_REV, BEDROCK_MODULE_ID, CACHELINE_BYTES,                                // | || [O.2] USE_HB5   ||
+    BEDROCK_BIT_SENTINELS, BEDROCK_BIT_TRIT, BEDROCK_INTERFACE_REV, BEDROCK_MODULE_ID,                               // | || [O.2] USE_HB5A  ||
+    CACHELINE_BYTES,                                                                                                 // | || [O.2] USE_HB5   ||
     CACHELINE_BYTES_MAX, CACHELINE_BYTES_MIN, ChassisProbe, DataIdentity, FixedStr, ISA_HAS_AES,                     // | || [O.2] USE_HB6   ||
     ISA_HAS_AVX2, ISA_HAS_SHA, PAGE_HUGE_BYTES, PAGE_SIZE_BYTES, PLAT_BARE_METAL, PLAT_LINUX,                        // | || [O.2] USE_HB7   ||
     PLAT_MACOS, PLAT_UEFI, PLAT_WINDOWS, REGBANK_CACHELINES_IDEAL, REGBANK_STRIDE_BYTES, RegBank,                    // | || [O.2] USE_HB8   ||
@@ -79,8 +80,8 @@ use omnicode_track0::{                                                          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Pure State-Space Bounds & Expected Coherent Count | Z=0 BOUNDS ]---------------------------------------+ || [O.3] Z=0 BOX   ||
-const DAG_MASK_MAX: u32 = 0x7F;                                                                                      // | || [O.3] DAG_MAX   ||
-const EXPECTED_COHERENT_STATES: usize = 36;                                                                          // | || [O.3] DAG_COH   ||
+const DAG_MASK_MAX: u32 = 0xFF;                                                                                      // | || [O.3] DAG_MAX   ||
+const EXPECTED_COHERENT_STATES: usize = 48;                                                                          // | || [O.3] DAG_COH   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Hub Unit Bench Identity Constant | Z=0 SURFACE ]-------------------------------------------------------+ || [O.4] Z=0 BOX   ||
@@ -94,12 +95,12 @@ const LIB_UNIT_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock.lib";      
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture hosted_std=true|zero_deps=true|zero_heap=true                                                 : || [Z:-1] PROMISE  ||
-// ||   : Hub imports and 128-state truth-table bounds locked cleanly with zero heap allocation; entering Block 3.      : || [Z:-1] READY    ||
+// ||   : Hub imports and 256-state truth-table bounds locked cleanly with zero heap allocation; entering Block 3.      : || [Z:-1] READY    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Independent 7-Bit DAG Oracle                                || [Z:+1] BODY     ||
+// || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Independent 8-Bit DAG Oracle                                || [Z:+1] BODY     ||
 // || Org Map: [B.0] Index | [B.1] Reference Downward DAG Oracle (`expected_dag_coherent`)                                || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [B.0] OPEN      ||
@@ -108,24 +109,29 @@ const LIB_UNIT_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock.lib";      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
 // || +---[ B.1: [Square] Independent Downward Limb DAG Oracle | Z=0 COGS ]---------------------------------------------+ || [B.1] Z=0 BOX   ||
-/** Independent oracle computing expected downward DAG coherence for any 7-bit limb mask. */                         // | || [B.1] DOC_ORC   ||
+/** Independent oracle computing expected downward DAG coherence for any 8-bit limb mask. */                         // | || [B.1] DOC_ORC   ||
 const fn expected_dag_coherent(mask: u32) -> bool {                                                                  // | || [B.1] FN_ORC    ||
     if (mask & BEDROCK_BIT_SCAN) != 0 && (mask & BEDROCK_BIT_SENTINELS) == 0 { return false; }                       // | || [B.1] ORC_SCAN  ||
-    if (mask & BEDROCK_BIT_REGISTERS) != 0 && (mask & BEDROCK_BIT_SENTINELS) == 0 { return false; }                  // | || [B.1] ORC_REG   ||
+    if (mask & BEDROCK_BIT_TRIT) != 0 && (mask & BEDROCK_BIT_SENTINELS) == 0 { return false; }                       // | || [B.1] ORC_TRIT  ||
+    if (mask & BEDROCK_BIT_REGISTERS) != 0 {                                                                         // | || [B.1] ORC_REG1  ||
+        let need = BEDROCK_BIT_SENTINELS | BEDROCK_BIT_TRIT;                                                         // | || [B.1] ORC_REG2A ||
+        if (mask & need) != need { return false; }                                                                   // | || [B.1] ORC_REG2  ||
+    }                                                                                                                // | || [B.1] ORC_REG3  ||
     if (mask & BEDROCK_BIT_SENTINEL_READER) != 0                                                                     // | || [B.1] ORC_SR1   ||
         && (mask & (BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN))                                                       // | || [B.1] ORC_SR2   ||
             != (BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN)                                                            // | || [B.1] ORC_SR3   ||
     { return false; }                                                                                                // | || [B.1] ORC_SR4   ||
-    if (mask & BEDROCK_BIT_REG_READER) != 0                                                                          // | || [B.1] ORC_RR1   ||
-        && (mask & (BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN | BEDROCK_BIT_REGISTERS))                               // | || [B.1] ORC_RR2   ||
-            != (BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN | BEDROCK_BIT_REGISTERS)                                    // | || [B.1] ORC_RR3   ||
-    { return false; }                                                                                                // | || [B.1] ORC_RR4   ||
+    if (mask & BEDROCK_BIT_REG_READER) != 0 {                                                                        // | || [B.1] ORC_RR1   ||
+        let need = BEDROCK_BIT_SENTINELS                                                                             // | || [B.1] ORC_RR2A  ||
+            | BEDROCK_BIT_SCAN | BEDROCK_BIT_TRIT | BEDROCK_BIT_REGISTERS;                                           // | || [B.1] ORC_RR2B  ||
+        if (mask & need) != need { return false; }                                                                   // | || [B.1] ORC_RR3   ||
+    }                                                                                                                // | || [B.1] ORC_RR4   ||
     true                                                                                                             // | || [B.1] ORC_OK    ||
 }                                                                                                                    // | || [B.1] FN_ORCE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||   + - [ WHY: Dual-Audience Operational Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Keeps an independent rule checker here so bugs in hub wiring get caught right away.    : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Zero heap allocations anywhere; Block 4 tests drive all 128 states.     : || [Z:-1] ENGINE   ||
+// ||   : For Systems Programmers & Architects: Zero heap allocations anywhere; Block 4 tests drive all 256 states.     : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ BODY CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] CONTRACT ||
 // ||   : @body_contract archetype=operational|subsystems=1|zero_heap=true|no_leak=true                                 : || [Z:-1] PROMISE  ||
@@ -139,8 +145,8 @@ const fn expected_dag_coherent(mask: u32) -> bool {                             
 // ||                                                                                                                     || [A.0] OPEN      ||
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
 // || | WHY Everyday: Confirms host chassis card sizes, screen rules, and hardware dependency checks work cleanly.      | || [A.0] HUMAN     ||
-// || | WHY Systems: Locks 4 compile-time asserts; executes unit_lib_self_audit() + 4 tests (36/128 DAG states).        | || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=cfg probe | Throw=ScanError->trap | Tripwire=mask!=0x1F/pin!=12B/dag!=36 (+1/0/-1/NULL T4)  | || [A.0] TRIAD     ||
+// || | WHY Systems: Locks 4 compile-time asserts; executes unit_lib_self_audit() + 4 tests (48/256 DAG states).        | || [A.0] ENGINE    ||
+// || | Signal Triad: Catch=cfg probe | Throw=ScanError->trap | Tripwire=mask!=0x3F/pin!=12B/dag!=48 (+1/0/-1/NULL T4)  | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
 // || | @audit_contract+ static_asserts=4|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
 // || | @audit_contract+ t4_tripwires=true|zero_heap=true|no_leak=true                                                  | || [A.0] CONTRACT2 ||
@@ -149,7 +155,7 @@ const fn expected_dag_coherent(mask: u32) -> bool {                             
 // || +---[ A.1: Compile-Time Hub Struct, Mask & Record Layout Pins | Z=0 PINS ]----------------------------------------+ || [A.1] Z=0 BOX   ||
 const _: () = assert!(size_of::<ChassisProbe>() == 12);                                                              // | || [A.1] PIN_CP12  ||
 const _: () = assert!(size_of::<RegBank>() == 208);                                                                  // | || [A.1] PIN_RB208 ||
-const _: () = assert!(BEDROCK_ACTIVE_MASK_RUST == 0x1F);                                                             // | || [A.1] PIN_MSK   ||
+const _: () = assert!(BEDROCK_ACTIVE_MASK_RUST == 0x3F);                                                             // | || [A.1] PIN_MSK   ||
 const _: () = assert!(VAULT_RECORD_BYTES == 144);                                                                    // | || [A.1] PIN_REC   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
@@ -212,9 +218,9 @@ fn test_unit_lib_sec1_always_pass_reexports_chassis_and_silicon_cells() {       
     assert!(SentinelTable::canonical().validate_invariants().is_ok());                                               // | || [A.3] T1_ST     ||
     assert!(RegisterTable::canonical().validate_invariants().is_ok());                                               // | || [A.3] T1_RT     ||
 }                                                                                                                    // | || [A.3] T1_END    ||
-// Section 2: Never Fail (128-State DAG Exhaustion, Invalid Silicon Cells & All 11 Trap Mappings)                    // | || [A.3] SEC2      ||
+// Section 2: Never Fail (256-State DAG Exhaustion, Invalid Silicon Cells & All 11 Trap Mappings)                    // | || [A.3] SEC2      ||
 #[test]                                                                                                              // | || [A.3] T2_ATT    ||
-fn test_unit_lib_sec2_never_fail_exhaustive_128_state_dag_and_trap_bridge() {                                        // | || [A.3] T2_FN     ||
+fn test_unit_lib_sec2_never_fail_exhaustive_256_state_dag_and_trap_bridge() {                                        // | || [A.3] T2_FN     ||
     let mut coherent_count = 0usize;                                                                                 // | || [A.3] T2_CNT    ||
     for mask in 0u32..=DAG_MASK_MAX {                                                                                // | || [A.3] T2_LP     ||
         let got = bedrock_mask_is_coherent(mask);                                                                    // | || [A.3] T2_GOT    ||
@@ -223,7 +229,9 @@ fn test_unit_lib_sec2_never_fail_exhaustive_128_state_dag_and_trap_bridge() {   
     }                                                                                                                // | || [A.3] T2_LPE    ||
     assert_eq!(coherent_count, EXPECTED_COHERENT_STATES);                                                            // | || [A.3] T2_36     ||
     assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_SCAN));                                                            // | || [A.3] T2_I1     ||
+    assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_TRIT));                                                            // | || [A.3] T2_I1T    ||
     assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_REGISTERS));                                                       // | || [A.3] T2_I2     ||
+    assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_SENTINELS | BEDROCK_BIT_REGISTERS));                               // | || [A.3] T2_I2T    ||
     assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_SENTINEL_READER));                                                 // | || [A.3] T2_I3     ||
     assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_REG_READER));                                                      // | || [A.3] T2_I4     ||
     assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_SENTINELS | BEDROCK_BIT_REG_READER));                              // | || [A.3] T2_I5     ||
@@ -255,7 +263,7 @@ fn test_unit_lib_sec2_never_fail_exhaustive_128_state_dag_and_trap_bridge() {   
         assert!(byte >= 243);                                                                                        // | || [A.3] T2_T2     ||
     }                                                                                                                // | || [A.3] T2_TRPE   ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (ChassisProbe Offsets, 7-Bit Orthogonality & 9-Cacheline Slab Math)                         // | || [A.3] SEC3      ||
+// Section 3: Invariants (ChassisProbe Offsets, 8-Bit Orthogonality & 9-Cacheline Slab Math)                         // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_unit_lib_sec3_invariants_chassis_offsets_and_limb_orthogonality() {                                          // | || [A.3] T3_FN     ||
     assert_eq!((size_of::<ChassisProbe>(), align_of::<ChassisProbe>()), (12, 2));                                    // | || [A.3] T3_CP     ||
@@ -272,7 +280,7 @@ fn test_unit_lib_sec3_invariants_chassis_offsets_and_limb_orthogonality() {     
     assert_eq!(size_of::<RegBank>(), 208);                                                                           // | || [A.3] T3_RB     ||
     assert_eq!((size_of::<AlignedRegBank>(), align_of::<AlignedRegBank>()), (256, 64));                              // | || [A.3] T3_ABK    ||
     let bits = [                                                                                                     // | || [A.3] T3_BITS   ||
-        BEDROCK_BIT_SENTINELS, BEDROCK_BIT_SCAN, BEDROCK_BIT_REGISTERS,                                              // | || [A.3] T3_B1     ||
+        BEDROCK_BIT_SENTINELS, BEDROCK_BIT_SCAN, BEDROCK_BIT_TRIT, BEDROCK_BIT_REGISTERS,                            // | || [A.3] T3_B1     ||
         BEDROCK_BIT_SENTINEL_READER, BEDROCK_BIT_REG_READER, BEDROCK_BIT_CAPABILITIES,                               // | || [A.3] T3_B2     ||
         BEDROCK_BIT_LANDMARKS,                                                                                       // | || [A.3] T3_B3     ||
     ];                                                                                                               // | || [A.3] T3_BE     ||
@@ -282,8 +290,8 @@ fn test_unit_lib_sec3_invariants_chassis_offsets_and_limb_orthogonality() {     
         for &other in &bits[i + 1..] { assert_eq!(b & other, 0); }                                                   // | || [A.3] T3_D      ||
         combined |= b;                                                                                               // | || [A.3] T3_OR     ||
     }                                                                                                                // | || [A.3] T3_LPE    ||
-    assert_eq!(combined, DAG_MASK_MAX);                                                                              // | || [A.3] T3_7F     ||
-    assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x1F);                                                                      // | || [A.3] T3_1F     ||
+    assert_eq!(combined, DAG_MASK_MAX);                                                                              // | || [A.3] T3_FF     ||
+    assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x3F);                                                                      // | || [A.3] T3_3F     ||
     assert!(bedrock_mask_is_coherent(BEDROCK_ACTIVE_MASK_RUST));                                                     // | || [A.3] T3_COH    ||
     const {                                                                                                          // | || [A.3] T3_CNS    ||
         assert!(VIEW_COLS_RESCUE < VIEW_COLS_COMPACT && VIEW_COLS_COMPACT < VIEW_COLS_CONTENT);                      // | || [A.3] T3_C1     ||
@@ -310,9 +318,11 @@ fn test_unit_lib_sec4_emergence_cascading_hub_readiness() {                     
     assert_eq!(BEDROCK_MODULE_ID, "omnicode.track0.bedrock");                                                        // | || [A.3] T4_ID     ||
     assert!(omnicode_track0::scan::is_scan_ready());                                                                 // | || [A.3] T4_M1     ||
     assert!(omnicode_track0::sentinels::is_sentinels_ready());                                                       // | || [A.3] T4_M2     ||
-    assert!(omnicode_track0::sentinels::reader::is_sentinel_reader_ready());                                         // | || [A.3] T4_M3     ||
+    assert!(omnicode_track0::readers::sentinels::is_sentinel_reader_ready());                                        // | || [A.3] T4_M3     ||
     assert!(omnicode_track0::registers::is_registers_ready());                                                       // | || [A.3] T4_M4     ||
-    assert!(omnicode_track0::registers::reader::is_register_reader_ready());                                         // | || [A.3] T4_M5     ||
+    assert!(omnicode_track0::readers::registers::is_register_reader_ready());                                        // | || [A.3] T4_M5     ||
+    assert!(omnicode_track0::readers::tablet::is_tablet_reader_ready());                                             // | || [A.3] T4_M6     ||
+    assert!(omnicode_track0::readers::is_readers_ready());                                                           // | || [A.3] T4_M7     ||
     assert!(is_lib_unit_ready());                                                                                    // | || [A.3] T4_UR     ||
     assert_eq!(lib_unit_status(), "READY");                                                                          // | || [A.3] T4_US     ||
     assert_eq!(LIB_UNIT_BENCH_MODULE_ID, "omnicode.track0.tests.unit.bedrock.lib");                                  // | || [A.3] T4_UID    ||
@@ -341,7 +351,7 @@ fn lib_unit_status() -> &'static str {                                          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 4 static pins + 4 tests green; ChassisProbe 12B, silicon cells & 128-state DAG verified.         | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 4 static pins + 4 tests green; ChassisProbe 12B, silicon cells & 256-state DAG verified.         | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Hub unit bench idle at equilibrium with zero heap waiting on Tier-3 integration.                 | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Incoherent DAG state, trap mismatch, or silicon stride skew fails Section 2/3 immediately.       | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> ChassisProbe/RegBank size pin drift or bedrock_self_audit failure halts hub build.               | || [C.2] NULL HALT ||
@@ -354,9 +364,9 @@ pub const LIB_UNIT_BENCH_MODULE_ID: &str = "omnicode.track0.tests.unit.bedrock.l
 // ||                                                                                                                     || [C.4] OPEN      ||
 // || +---[ C.4: WEB Decrypting Echo (Unsealed by Luke 6:48) | Z=-1 SANCTUARY ]-----------------------------------------+ || [C.4] Z=0 BOX   ||
 // ||   + - [ SCRIPTURE:THIRD:KEY | LAID A FOUNDATION ON THE ROCK ] ----------------------------------------------------+ || [Z:-1] 3RD KEY  ||
-// ||   : @scripture_third_key Job 20:18 (open:WEB) [C54.225[++0--]]                                                    : || [Z:-1] 3RD KEY  ||
-// ||   :   "That for which he labored he shall restore, and shall not swallow it down. According to the substance that : || [Z:-1] VERSE    ||
-// ||   :    he has gotten, he shall not rejoice."                                                                      : || [Z:-1] VERSE+   ||
+// ||   : @scripture_third_key Psalms 5:1 (open:WEB) [C57.126[00+--]]                                                   : || [Z:-1] 3RD KEY  ||
+// ||   :   "<<For the Chief Musician, with the flutes. A Psalm by David.>> Give ear to my words, Yahweh. Consider my   : || [Z:-1] VERSE    ||
+// ||   :    meditation."                                                                                               : || [Z:-1] VERSE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
 // +======================================================================================================================+===================+

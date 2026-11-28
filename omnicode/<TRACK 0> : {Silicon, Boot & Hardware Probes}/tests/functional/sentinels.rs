@@ -1,5 +1,5 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Tier-1 Functional Suite: `sentinels` + `sentinels::reader`    | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | Track 0 Tier-1 Functional Suite: `sentinels` + `readers::sentinels` | [Z:+1] OUTER HULL   || [Z:+1] SOVEREIGN||
 // +======================================================================================================================+===================+
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
@@ -49,11 +49,11 @@
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [O.1] OPEN      ||
 // || +---[ O.1: Module Documentation | Z=0 MACHINE SURFACE ]-----------------------------------------------------------+ || [O.1] Z=0 BOX   ||
-/*! Tier-1 functional tests for Track 0 `sentinels` and `sentinels::reader`. */                                      // | || [O.1] DOC_M1    ||
+/*! Tier-1 functional tests for Track 0 `sentinels` and `readers::sentinels`. */                                     // | || [O.1] DOC_M1    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Sentinels Public API Surface Imports | Z=0 FIREWALL ]--------------------------------------------------+ || [O.2] Z=0 BOX   ||
-use omnicode_track0::sentinels::reader::{                                                                            // | || [O.2] USE_SR1   ||
+use omnicode_track0::readers::sentinels::{                                                                           // | || [O.2] USE_SR1   ||
     is_sentinel_reader_ready, parse_sentinels_tablet, parse_sentinels_toml,                                          // | || [O.2] USE_SR2   ||
     sentinel_reader_self_audit,                                                                                      // | || [O.2] USE_SR3   ||
 };                                                                                                                   // | || [O.2] USE_SR4   ||

@@ -63,6 +63,7 @@ mod chassis;                                                                    
 mod registers;                                                                                                       // | || [O.2] MOD_REG   ||
 mod scan;                                                                                                            // | || [O.2] MOD_SCN   ||
 mod sentinels;                                                                                                       // | || [O.2] MOD_SNT   ||
+mod trit;                                                                                                            // | || [O.2] MOD_TRT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Tier-3 Integrated Runner Identity Constants | Z=0 BOUNDS ]---------------------------------------------+ || [O.3] Z=0 BOX   ||
@@ -120,7 +121,7 @@ const fn int_tier_bounds_ok() -> bool {                                         
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
 // || | WHY Everyday: Confirms Tier-3 seams, struct footprints, and disk folder wiring work cleanly before exit.        | || [A.0] HUMAN     ||
 // || | WHY Systems: Locks 2 static pins; executes int_harness_self_audit() and 4 ontological runner test sections.     | || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=0x1F mask | Throw=Result/Err on skew | Tripwire=tier!=3/size!=12|208|256 (+1/0/-1/NULL T4)  | || [A.0] TRIAD     ||
+// || | Signal Triad: Catch=0x3F mask | Throw=Result/Err on skew | Tripwire=tier!=3/size!=12|208|256 (+1/0/-1/NULL T4)  | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
 // || | @audit_contract+ static_asserts=2|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
 // || | @audit_contract+ t4_tripwires=true|no_leak=true                                                                 | || [A.0] CONTRACT2 ||
@@ -149,7 +150,7 @@ fn int_harness_self_audit() -> Result<(), &'static str> {                       
 fn test_int_harness_sec1_always_pass_tier() {                                                                        // | || [A.3] T1_FN     ||
     assert_eq!(INT_TIER, 3);                                                                                         // | || [A.3] T1_TIER   ||
     assert_eq!(INT_HARNESS_ID, "omnicode.track0.tests.integrated");                                                  // | || [A.3] T1_ID     ||
-    assert_eq!(common::TRACK0_DATA_SCHEMA_PAIRS.len(), 4);                                                           // | || [A.3] T1_SCH4   ||
+    assert_eq!(common::TRACK0_DATA_SCHEMA_PAIRS.len(), 7);                                                           // | || [A.3] T1_SCH7   ||
     assert_eq!(common::TRACK0_BEDROCK_OMNI_FILES.len(), 6);                                                          // | || [A.3] T1_OMN6   ||
 }                                                                                                                    // | || [A.3] T1_END    ||
 // Section 2: Never Fail (Integrated Tier Distinction Boundaries)                                                    // | || [A.3] SEC2      ||

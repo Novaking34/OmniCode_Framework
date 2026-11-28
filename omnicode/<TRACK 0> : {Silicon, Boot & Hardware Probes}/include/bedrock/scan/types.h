@@ -32,7 +32,7 @@
 // || | @width_ladder  143-col Option A [3..120] / 140-col [3..117] / 100-col [2..74]                                   | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT=0xF3 | TRAP_BOUNDS=0xF9 | TRAP_PARITY=0xFB | 24..64B schema caps                       | || [EXT] ENVELOPE  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: bedrock/prelude.h, bedrock/sentinels/sentinels.h | out: scan/{parse,vault}.h, scan.h         | ||                 ||
+// || | @seams         in: bedrock/prelude.h, bedrock/sentinels/sentinels.h | out: scan/{parse,vault}.h, scan/scan.h    | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).               | ||                 ||
 // || |                2. Zero libc includes; ASM probes receive pure column and schema capacity constants cleanly.     | ||                 ||
 // || |                3. POD enums & struct tags align 1:1 with Rust bedrock/scan/types.rs without padding surprise.   | ||                 ||
@@ -393,7 +393,7 @@ omni_scan_types_triad_gate(enum omnicode_scan_status st) OMNI_NOEXCEPT {        
 // || | - await    : 0:AWAIT      ( Origin zeroed cleanly prior to parse.h / vault.h slice scanning )                   | || [C.2] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Bounds or parity trap returned cleanly across parser boundaries )                   | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( W^X shebang trap or failed POD layout/geometry assertion stops pipeline )           | || [C.2] POS_4     ||
-// || | - batons   : bedrock/scan/parse.h | bedrock/scan/vault.h | bedrock/scan.h | bedrock/scan/types.rs               | || [C.2] CONSUMERS ||
+// || | - batons   : bedrock/scan/parse.h | bedrock/scan/vault.h | bedrock/scan/scan.h | bedrock/scan/types.rs          | || [C.2] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.3: Polyglot Extern-C & Assembler Firewall Closure | Z=0 CLOSURE ]-----------------------------------------+ || [C.3] CPP_ASM   ||

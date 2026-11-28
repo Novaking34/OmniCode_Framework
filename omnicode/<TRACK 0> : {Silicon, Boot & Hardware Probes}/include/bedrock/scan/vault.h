@@ -32,7 +32,7 @@
 // || | @width_ladder  143-col Option A / 140-col transitional / 100-col legacy collider tiers                          | || [EXT] LADDER    ||
 // || | @envelope      WX_HALT (shebang #!) | WALL/PILLAR BOUNDS (0xF9) | SCHEMA PARITY (0xFB)                          | || [EXT] ENVELOPE  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: bedrock/prelude.h, scan/types.h, scan/parse.h | out: bedrock/scan.h, readers, scan/vault.rs  | ||                 ||
+// || | @seams         in: prelude.h, scan/types.h, scan/parse.h | out: bedrock/scan/scan.h, readers, scan/vault.rs     | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).               | ||                 ||
 // || |                2. Guards C/C++ scan/parse.h include with !__ASSEMBLER__ so .S probes mount vault.h cleanly.     | ||                 ||
 // || |                3. Enforces ROOM X.Y in BLOCK X, pipe counts, and cross-format TOML <-> .tablet schema parity.   | ||                 ||
@@ -369,6 +369,84 @@ OMNI_NODISCARD static inline bool                                               
 omni_room_matches_block(uint8_t block, uint8_t room_major) OMNI_NOEXCEPT {                                           // | || [B.1] FN_RMM    ||
   return block >= 1U && block <= (uint8_t)OMNI_SCAN_VAULT_MAX_BLOCK && room_major == block;                          // | || [B.1] RMM_CMP   ||
 }                                                                                                                    // | || [B.1] END_RMM   ||
+/** @brief Streaming zero-heap cursor tracking BLOCK 1..5 order, BLOCK 1 W^X seal, & ROOM X.Y. */                    // | || [B.1] DOC_CUR   ||
+struct omnicode_tablet_vault_cursor {                                                                                // | || [B.1] ST_CUR    ||
+  uint8_t next_block; /**< Next expected monotonic BLOCK index (1..5; >5 once sealed). */                            // | || [B.1] CUR_NB    ||
+  uint8_t cur_block;  /**< Active BLOCK index (0..5). */                                                             // | || [B.1] CUR_CB    ||
+  uint8_t rmaj;       /**< Active ROOM major index. */                                                               // | || [B.1] CUR_RMJ   ||
+  uint8_t rmin;       /**< Active ROOM minor index. */                                                               // | || [B.1] CUR_RMN   ||
+  bool wx_safe;       /**< True once BLOCK 1 confirms passive `wx_safe` / `pure_data`. */                            // | || [B.1] CUR_WX    ||
+};                                                                                                                   // | || [B.1] ST_CURE   ||
+typedef struct omnicode_tablet_vault_cursor omnicode_tablet_vault_cursor_t;                                          // | || [B.1] TD_CUR    ||
+/** @brief Zero-initializes a streaming .tablet cursor to BLOCK 1 awaiting W^X lock. */                              // | || [B.1] DOC_CINI  ||
+static inline void omni_tablet_vault_cursor_init(                                                                    // | || [B.1] FN_CINI   ||
+    omnicode_tablet_vault_cursor_t *cur) OMNI_NOEXCEPT {                                                             // | || [B.1] CINI_P1   ||
+  if (cur == OMNI_NULL) {                                                                                            // | || [B.1] CINI_NULL ||
+    return;                                                                                                          // | || [B.1] CINI_RET  ||
+  }                                                                                                                  // | || [B.1] CINI_ENDN ||
+  cur->next_block = 1U;                                                                                              // | || [B.1] CINI_NB   ||
+  cur->cur_block = 0U;                                                                                               // | || [B.1] CINI_CB   ||
+  cur->rmaj = 0U;                                                                                                    // | || [B.1] CINI_RMJ  ||
+  cur->rmin = 0U;                                                                                                    // | || [B.1] CINI_RMN  ||
+  cur->wx_safe = false;                                                                                              // | || [B.1] CINI_WX   ||
+}                                                                                                                    // | || [B.1] END_CINI  ||
+/** @brief Advances cursor by one .tablet line; emits only validated data rows cleanly. */                           // | || [B.1] DOC_CSTP  ||
+OMNI_NODISCARD static inline enum omnicode_scan_status omni_tablet_vault_cursor_step(                                // | || [B.1] FN_CSTP1  ||
+    omnicode_tablet_vault_cursor_t *cur, omni_slice_t line, size_t line_no,                                          // | || [B.1] FN_CSTP2  ||
+    omni_slice_t *inner_out, omni_slice_t *gutter_out, bool *is_data_row_out) OMNI_NOEXCEPT {                        // | || [B.1] FN_CSTP3  ||
+  omni_slice_t inner;                                                                                                // | || [B.1] CSTP_INN  ||
+  omni_slice_t gutter;                                                                                               // | || [B.1] CSTP_GUT  ||
+  bool is_body = false;                                                                                              // | || [B.1] CSTP_BDY  ||
+  enum omnicode_scan_status st;                                                                                      // | || [B.1] CSTP_ST   ||
+  uint8_t bno = 0U;                                                                                                  // | || [B.1] CSTP_BNO  ||
+  uint8_t tmaj = 0U;                                                                                                 // | || [B.1] CSTP_TMJ  ||
+  uint8_t tmin = 0U;                                                                                                 // | || [B.1] CSTP_TMN  ||
+  if (cur == OMNI_NULL || inner_out == OMNI_NULL || gutter_out == OMNI_NULL ||                                       // | || [B.1] CSTP_NUL1 ||
+      is_data_row_out == OMNI_NULL) {                                                                                // | || [B.1] CSTP_NUL2 ||
+    return OMNI_SCAN_ERR_PARITY;                                                                                     // | || [B.1] CSTP_RETN ||
+  }                                                                                                                  // | || [B.1] CSTP_ENDN ||
+  *is_data_row_out = false;                                                                                          // | || [B.1] CSTP_INIT ||
+  inner_out->ptr = OMNI_NULL;                                                                                        // | || [B.1] CSTP_INP  ||
+  inner_out->len = 0U;                                                                                               // | || [B.1] CSTP_INL  ||
+  gutter_out->ptr = OMNI_NULL;                                                                                       // | || [B.1] CSTP_GTP  ||
+  gutter_out->len = 0U;                                                                                              // | || [B.1] CSTP_GTL  ||
+  st = omni_validate_tablet_row(line, line_no, &inner, &gutter, &is_body);                                           // | || [B.1] CSTP_VROW ||
+  if (st != OMNI_SCAN_OK || !is_body) {                                                                              // | || [B.1] CSTP_SCHK ||
+    return st;                                                                                                       // | || [B.1] CSTP_SRET ||
+  }                                                                                                                  // | || [B.1] CSTP_SEND ||
+  if (omni_parse_block_marker(inner, &bno)) {                                                                        // | || [B.1] CSTP_BLK  ||
+    if (bno != cur->next_block) {                                                                                    // | || [B.1] CSTP_BCHK ||
+      return OMNI_SCAN_ERR_WX_HALT;                                                                                  // | || [B.1] CSTP_BRET ||
+    }                                                                                                                // | || [B.1] CSTP_BEND ||
+    cur->cur_block = bno;                                                                                            // | || [B.1] CSTP_CB   ||
+    cur->next_block += 1U;                                                                                           // | || [B.1] CSTP_NB   ||
+    cur->rmaj = 0U;                                                                                                  // | || [B.1] CSTP_RM0  ||
+    cur->rmin = 0U;                                                                                                  // | || [B.1] CSTP_RN0  ||
+    return OMNI_SCAN_OK;                                                                                             // | || [B.1] CSTP_BOK  ||
+  }                                                                                                                  // | || [B.1] CSTP_EBK  ||
+  if (cur->cur_block == 1U &&                                                                                        // | || [B.1] CSTP_WX1  ||
+      (omni_slice_contains(gutter, "wx_safe") || omni_slice_contains(gutter, "pure_data") ||                         // | || [B.1] CSTP_WX2  ||
+       omni_slice_contains(inner, "wx_safe"))) {                                                                     // | || [B.1] CSTP_WX3  ||
+    cur->wx_safe = true;                                                                                             // | || [B.1] CSTP_WXS  ||
+  }                                                                                                                  // | || [B.1] CSTP_EWX  ||
+  if (omni_parse_room_marker(inner, &tmaj, &tmin)) {                                                                 // | || [B.1] CSTP_RM   ||
+    cur->rmaj = tmaj;                                                                                                // | || [B.1] CSTP_RMS  ||
+    cur->rmin = tmin;                                                                                                // | || [B.1] CSTP_RNS  ||
+    return OMNI_SCAN_OK;                                                                                             // | || [B.1] CSTP_ROK  ||
+  }                                                                                                                  // | || [B.1] CSTP_ERM  ||
+  *inner_out = inner;                                                                                                // | || [B.1] CSTP_OUTI ||
+  *gutter_out = gutter;                                                                                              // | || [B.1] CSTP_OUTG ||
+  *is_data_row_out = true;                                                                                           // | || [B.1] CSTP_OUTB ||
+  return OMNI_SCAN_OK;                                                                                               // | || [B.1] CSTP_OK   ||
+}                                                                                                                    // | || [B.1] END_CSTP  ||
+/** @brief Verifies all 5 blocks closed cleanly and BLOCK 1 W^X passivity holds. */                                  // | || [B.1] DOC_CFIN  ||
+OMNI_NODISCARD static inline enum omnicode_scan_status omni_tablet_vault_cursor_finish(                              // | || [B.1] FN_CFIN   ||
+    const omnicode_tablet_vault_cursor_t *cur) OMNI_NOEXCEPT {                                                       // | || [B.1] CFIN_P1   ||
+  if (cur == OMNI_NULL || cur->next_block <= (uint8_t)OMNI_SCAN_VAULT_MAX_BLOCK || !cur->wx_safe) {                  // | || [B.1] CFIN_CHK  ||
+    return OMNI_SCAN_ERR_WX_HALT;                                                                                    // | || [B.1] CFIN_ERR  ||
+  }                                                                                                                  // | || [B.1] CFIN_END  ||
+  return OMNI_SCAN_OK;                                                                                               // | || [B.1] CFIN_OK   ||
+}                                                                                                                    // | || [B.1] END_CFIN  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.2: <Triangle> Freestanding Data Identity Extractor & Dual Comparator (5 Helpers) | Z=0 IDENTITY ]---------+ || [B.2] IDENTITY  ||
@@ -667,6 +745,44 @@ OMNI_NODISCARD static inline bool omni_scan_vault_self_audit(void) OMNI_NOEXCEPT
       tid.rank != 0U || !omni_data_identities_equal(&tid, &tid)) {                                                   // | || [A.2] CHK_ID2   ||
     return false;                                                                                                    // | || [A.2] RET_F4    ||
   }                                                                                                                  // | || [A.2] END_F4    ||
+  {                                                                                                                  // | || [A.2] CUR_SC1   ||
+    omnicode_tablet_vault_cursor_t cur;                                                                              // | || [A.2] CUR_VAR   ||
+    omni_slice_t srb;                                                                                                // | || [A.2] CUR_SLC   ||
+    const char *bmk = "BLOCK 1:";                                                                                    // | || [A.2] CUR_BMK   ||
+    const char *wxs = "wx_safe";                                                                                     // | || [A.2] CUR_WXS   ||
+    size_t bi = 0U;                                                                                                  // | || [A.2] CUR_BI    ||
+    omni_tablet_vault_cursor_init(&cur);                                                                             // | || [A.2] CUR_INI   ||
+    if (cur.next_block != 1U ||                                                                                      // | || [A.2] CUR_C1A   ||
+        omni_tablet_vault_cursor_finish(&cur) != OMNI_SCAN_ERR_WX_HALT ||                                            // | || [A.2] CUR_C1B   ||
+        omni_tablet_vault_cursor_finish(OMNI_NULL) != OMNI_SCAN_ERR_WX_HALT) {                                       // | || [A.2] CUR_C1C   ||
+      return false;                                                                                                  // | || [A.2] CUR_R1    ||
+    }                                                                                                                // | || [A.2] CUR_E1    ||
+    for (i = 0U; i < OMNI_TABLET_VAULT_COLS; ++i) { cap[i] = ' '; }                                                  // | || [A.2] CUR_SPC   ||
+    cap[0] = '|'; cap[1] = '|';                                                                                      // | || [A.2] CUR_WL    ||
+    cap[OMNI_TABLET_PILLAR_IDX] = '|'; cap[OMNI_TABLET_PILLAR_IDX + 1U] = '|';                                       // | || [A.2] CUR_PL    ||
+    cap[OMNI_TABLET_VAULT_COLS - 2U] = '|'; cap[OMNI_TABLET_VAULT_COLS - 1U] = '|';                                  // | || [A.2] CUR_WR    ||
+    for (i = 0U; i < 8U; ++i) { cap[3U + i] = bmk[i]; }                                                              // | || [A.2] CUR_CPB   ||
+    for (i = 0U; i < 7U; ++i) { cap[OMNI_TABLET_PILLAR_IDX + 3U + i] = wxs[i]; }                                     // | || [A.2] CUR_CPW   ||
+    srb.ptr = cap;                                                                                                   // | || [A.2] CUR_SPT   ||
+    srb.len = sizeof(cap);                                                                                           // | || [A.2] CUR_SLN   ||
+    for (bi = 1U; bi <= 5U; ++bi) {                                                                                  // | || [A.2] CUR_LP    ||
+      bool is_data = false;                                                                                          // | || [A.2] CUR_ID    ||
+      cap[9] = (char)('0' + bi);                                                                                     // | || [A.2] CUR_DIG   ||
+      if (omni_tablet_vault_cursor_step(&cur, srb, bi, &inn, &gut, &is_data) != OMNI_SCAN_OK ||                      // | || [A.2] CUR_ST1   ||
+          is_data) {                                                                                                 // | || [A.2] CUR_ST1B  ||
+        return false;                                                                                                // | || [A.2] CUR_SR1   ||
+      }                                                                                                              // | || [A.2] CUR_SE1   ||
+      if (bi == 1U) {                                                                                                // | || [A.2] CUR_B1    ||
+        cap[3] = 'd';                                                                                                // | || [A.2] CUR_DT1   ||
+        if (omni_tablet_vault_cursor_step(&cur, srb, 99U, &inn, &gut, &is_data) != OMNI_SCAN_OK ||                   // | || [A.2] CUR_DT2   ||
+            !is_data || !cur.wx_safe) {                                                                              // | || [A.2] CUR_DT3   ||
+          return false;                                                                                              // | || [A.2] CUR_DTR   ||
+        }                                                                                                            // | || [A.2] CUR_DTE   ||
+        cap[3] = 'B';                                                                                                // | || [A.2] CUR_DT4   ||
+      }                                                                                                              // | || [A.2] CUR_EB1   ||
+    }                                                                                                                // | || [A.2] CUR_ELP   ||
+    if (omni_tablet_vault_cursor_finish(&cur) != OMNI_SCAN_OK) { return false; }                                     // | || [A.2] CUR_FIN   ||
+  }                                                                                                                  // | || [A.2] CUR_SCE   ||
   return true;                                                                                                       // | || [A.2] SA_OK     ||
 }                                                                                                                    // | || [A.2] END_SA    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
@@ -732,7 +848,7 @@ omni_scan_vault_triad_gate(omni_slice_t line) OMNI_NOEXCEPT {                   
 // || | - await    : 0:AWAIT      ( Solid border row cleanly verified prior to body/room scanning )                     | || [C.2] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Wall/pillar fracture, room mismatch, or missing schema key rejected cleanly )       | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( W^X shebang #! on line 1 or vault self-audit drift locks reader execution )         | || [C.2] POS_4     ||
-// || | - batons   : bedrock/scan.h | bedrock/tablet_reader.h | sentinels/reader.h | registers/reader.h | scan/vault.rs | || [C.2] CONSUMERS ||
+// || | - batons   : bedrock/scan/scan.h | readers/readers.h | readers/{sentinels,registers,tablet}.h | vault.rs        | || [C.2] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.3: Polyglot Extern-C & Assembler Firewall Closure | Z=0 CLOSURE ]-----------------------------------------+ || [C.3] CPP_ASM   ||

@@ -66,7 +66,7 @@ const SYS_SCAN_HEADERS: [&str; 4] = [                                           
     "scan/types.h",                                                                                                  // | || [O.3] HDR_TYP   ||
     "scan/parse.h",                                                                                                  // | || [O.3] HDR_PRS   ||
     "scan/vault.h",                                                                                                  // | || [O.3] HDR_VLT   ||
-    "scan.h",                                                                                                        // | || [O.3] HDR_HUB   ||
+    "scan/scan.h",                                                                                                   // | || [O.3] HDR_HUB   ||
 ];                                                                                                                   // | || [O.3] HDR_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||

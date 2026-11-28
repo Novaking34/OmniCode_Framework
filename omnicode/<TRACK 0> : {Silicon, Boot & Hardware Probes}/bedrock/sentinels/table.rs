@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Floor 2A Leaf 2)                              | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 bare_metal no_std + std | C sentinels/table.h ABI parity                   | || [M.5] CHASSIS   ||
 // || | @scale         O(1) entry_for_byte lookup (`b - 243`); O(13^2) contiguity, uniqueness & 0xFF Halt prover        | || [M.5] SCALE     ||
-// || | @seams         in: codes.rs, dispatch.rs, crate::scan | peers: sentinels/table.h | out: reader.rs & mod.rs      | || [M.6] SEAMS     ||
+// || | @seams         in: codes.rs, dispatch.rs, crate::scan | peers: sentinels/table.h | out: readers::sentinels & mod| || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Strictly pure core:: only (#![no_std], zero std, zero alloc, zero unsafe).                    | || [M.6] INVAR 2   ||
 // || |                3. #[repr(C)] POD parity with C omnicode_sentinel_table_t; byte 255 locks OMNI_SENTINEL_NULL.    | || [M.6] INVAR 3   ||
@@ -58,7 +58,7 @@
 /*! Holds the fixed 13-slot ledger book of `Tryte5` signals and verifies nothing drifted. */                         // | || [O.1] MOD_D4    ||
 /*! */                                                                                                               // | || [O.1] MOD_D5    ||
 /*! ### For Systems Programmers & Engine Architects */                                                               // | || [O.1] MOD_D6    ||
-/*! Zero-heap `#[repr(C)]` POD twin of `sentinels/table.h` consumed by `sentinels::reader`. */                       // | || [O.1] MOD_D7    ||
+/*! Zero-heap `#[repr(C)]` POD twin of `sentinels/table.h` consumed by `readers::sentinels`. */                      // | || [O.1] MOD_D7    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Leaf 0..1 & Scan POD Intake Firewall | Z=0 FIREWALL ]--------------------------------------------------+ || [O.2] Z=0 BOX   ||
@@ -368,7 +368,7 @@ impl SentinelTable {                                                            
 // ||                                                                                                                     || [Z:-1] OPEN     ||
 // ||   + - [ WHY: Dual-Audience Leaf 2 SentinelTable Rationale | Z=-1 RECESSED SANCTUARY ] ----------------------------+ || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Keeps canonical builder and table tamper verifier side by side in zero heap.           : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Reuses codes.rs + dispatch.rs cleanly before sentinels::reader mounts.  : || [Z:-1] ENGINE   ||
+// ||   : For Systems Programmers & Architects: Reuses codes.rs + dispatch.rs cleanly before readers::sentinels mounts. : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [Z:-1] GATE     ||
 // ||   + - [ Contract & Block 4 Handoff (BODY --> AUDIT) | Z=-1 SANCTUARY ] -------------------------------------------+ || [Z:-1] CONTRACT ||

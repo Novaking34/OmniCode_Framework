@@ -54,7 +54,7 @@
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Test Harness & Registers Crate Imports | Z=0 FIREWALL ]------------------------------------------------+ || [O.2] Z=0 BOX   ||
 use crate::common;                                                                                                   // | || [O.2] USE_CMN   ||
-use omnicode_track0::registers::reader::parse_registers_tablet_with_trace;                                           // | || [O.2] USE_RDR   ||
+use omnicode_track0::readers::registers::parse_registers_tablet_with_trace;                                          // | || [O.2] USE_RDR   ||
 use omnicode_track0::registers::{                                                                                    // | || [O.2] USE_RG1   ||
     AlignedRegBank, REGBANK_STRIDE_IDEAL_BYTES, REGISTER_SLOTS_TOTAL, RegBank, RegisterTable,                        // | || [O.2] USE_RG2   ||
     registers_self_audit,                                                                                            // | || [O.2] USE_RG3   ||

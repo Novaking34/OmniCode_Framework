@@ -128,7 +128,7 @@ const SYS_SUITE_TAG: &str = "omnicode.track0.tests.system.chassis";             
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.1: [Square] Section 1 Always Pass - System Matrix & Self-Audit Gate | Z=0 GUARD ]-------------------------+ || [B.1] ALWAYS_PS ||
-/// Verifies compiler matrix counts, Rev 5 ABI, active 0x1F mask, and self-audits.                                   // | || [B.1] DOC_S1A   ||
+/// Verifies compiler matrix counts, Rev 5 ABI, active 0x3F mask, and self-audits.                                   // | || [B.1] DOC_S1A   ||
 /// Everyday: Confirms both C and C++ toolchains are listed cleanly and core health checks pass.                     // | || [B.1] DOC_S1B   ||
 /// Systems: Checks C_STDS=4, CXX_STDS=2, CHASSIS_INTERFACE_REV=5, and DAG coherence.                                // | || [B.1] DOC_S1C   ||
 fn chassis_sys_sec1_always_pass() -> Result<(), &'static str> {                                                      // | || [B.1] FN_S1     ||
@@ -138,7 +138,7 @@ fn chassis_sys_sec1_always_pass() -> Result<(), &'static str> {                 
     if CHASSIS_INTERFACE_REV != SYS_EXPECTED_REV                                                                     // | || [B.1] S1_REV    ||
         || !bedrock_mask_is_coherent(BEDROCK_ACTIVE_MASK_RUST)                                                       // | || [B.1] S1_MASK   ||
     {                                                                                                                // | || [B.1] S1_REV2   ||
-        return Err("chassis revision or 0x1F DAG coherence failed");                                                 // | || [B.1] S1_EREV   ||
+        return Err("chassis revision or 0x3F DAG coherence failed");                                                 // | || [B.1] S1_EREV   ||
     }                                                                                                                // | || [B.1] S1_REVE   ||
     chassis_self_audit()?;                                                                                           // | || [B.1] S1_CSA    ||
     bedrock_self_audit()                                                                                             // | || [B.1] S1_BSA    ||

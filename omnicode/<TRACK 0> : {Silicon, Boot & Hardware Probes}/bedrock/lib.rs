@@ -21,11 +21,11 @@
 // || | @role          Unified no_std Hub, 12B ChassisProbe, Silicon Cells & Cascading Audits                           | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Core)                                         | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 bare_metal no_std + std | C bedrock.h ABI parity                           | || [M.5] CHASSIS   ||
-// || | @scale         O(1) 12B ChassisProbe & 7-bit DAG check; O(N) pure-core leaf cascades                            | || [M.5] SCALE     ||
-// || | @seams         peers: include/bedrock/bedrock.h, bedrock/omni/bedrock.{omni,tape} | mods: chassis,scan,snt,reg  | || [M.6] SEAMS     ||
+// || | @scale         O(1) 12B ChassisProbe & 8-bit DAG check; O(N) pure-core leaf cascades                            | || [M.5] SCALE     ||
+// || | @seams         peers: include/bedrock/bedrock.h, bedrock/omni/bedrock.{omni,tape} | mods: chassis,scan,trt,snt,r| || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Compiles under #![cfg_attr(not(feature = "std"), no_std)] with zero deps/heap/unsafe.         | || [M.6] INVAR 2   ||
-// || |                3. Enforces 12B #[repr(C)] ChassisProbe, silicon bounds, 7-bit DAG & self-audits.                | || [M.6] INVAR 3   ||
+// || |                3. Enforces 12B #[repr(C)] ChassisProbe, silicon bounds, 8-bit DAG & self-audits.                | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv 1 Corinthians 3:10                                                                             : || [Z:-1] KJV (0)  ||
@@ -76,10 +76,14 @@
 pub mod chassis;                                                                                                     // | || [O.1] MOD_CHS   ||
 /** Zero-heap 7-bit ASCII scanner, radix decoders, 140/100 vault collider, and identity parser. */                   // | || [O.1] DOC_SCN   ||
 pub mod scan;                                                                                                        // | || [O.1] MOD_SCN   ||
-/** Out-of-band `Tryte5` sentinel control codes (`243..=255`) and dual-format table readers. */                      // | || [O.1] DOC_SNT   ||
+/** Out-of-band `Tryte5` sentinel control codes (`243..=255`) and tables. */                                         // | || [O.1] DOC_SNT   ||
 pub mod sentinels;                                                                                                   // | || [O.1] MOD_SNT   ||
-/** Signed tribble registers (`-13..0..+13`), `208`-byte [`RegBank`], and dual-format readers. */                    // | || [O.1] DOC_REG   ||
+/** Signed tribble registers (`-13..0..+13`), `208`-byte [`RegBank`], and dual-format readers. */                    // | || [O.1] MOD_REG_D ||
 pub mod registers;                                                                                                   // | || [O.1] MOD_REG   ||
+/** Floor 2C balanced ternary silicon ABI (`T4Trit`, 8 byte packs, `3^0..3^26` & 4 walls). */                        // | || [O.1] DOC_TRT   ||
+pub mod trit;                                                                                                        // | || [O.1] MOD_TRT   ||
+/** Floor 4 dual-format + generic fallback readers (`sentinels`, `registers`, `tablet`). */                          // | || [O.1] DOC_RDR   ||
+pub mod readers;                                                                                                     // | || [O.1] MOD_RDR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Canonical Crate Re-Exports & Internal Self-Audit Bridge | Z=0 FIREWALL ]-------------------------------+ || [O.2] Z=0 BOX   ||
@@ -93,12 +97,16 @@ pub use crate::scan::{                                                          
 pub use crate::sentinels::{                                                                                          // | || [O.2] EXP_SNT1  ||
     SentinelBand, SentinelCode, SentinelSpec, SentinelTable, SentinelTrace, T4State,                                 // | || [O.2] EXP_SNT2  ||
 };                                                                                                                   // | || [O.2] EXP_SNT3  ||
+pub use crate::trit::{                                                                                               // | || [O.2] EXP_TRT1  ||
+    DualRail8, DualRail16, DualRail32, DualRail64, PackMode, T4Trit, TritError, WallPolicy,                          // | || [O.2] EXP_TRT2  ||
+    trit_mask_is_coherent,                                                                                           // | || [O.2] EXP_TRT3  ||
+};                                                                                                                   // | || [O.2] EXP_TRT4  ||
 // Keep leaf audit symbols private to the hub so downstream crates call `bedrock_self_audit()`.                      // | || [O.2] AUD_WHY   ||
-use crate::registers::reader::register_reader_self_audit;                                                            // | || [O.2] AUD_RRDR  ||
+use crate::readers::readers_self_audit;                                                                              // | || [O.2] AUD_RDR   ||
 use crate::registers::registers_self_audit;                                                                          // | || [O.2] AUD_REG   ||
 use crate::scan::scan_self_audit;                                                                                    // | || [O.2] AUD_SCN   ||
-use crate::sentinels::reader::sentinel_reader_self_audit;                                                            // | || [O.2] AUD_SRDR  ||
 use crate::sentinels::sentinels_self_audit;                                                                          // | || [O.2] AUD_SNT   ||
+use crate::trit::trit_self_audit;                                                                                    // | || [O.2] AUD_TRT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Polyglot Version, Rev 5 Lock & Track 0 ABI Coordinates | Z=0 BOUNDS ]----------------------------------+ || [O.3] Z=0 BOX   ||
@@ -114,24 +122,31 @@ pub const BEDROCK_ABI_MAJOR: u8 = 0;                                            
 pub const BEDROCK_ABI_MINOR: u8 = 1;                                                                                 // | || [O.3] ABI_MIN   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
-// || +---[ O.4: Orthogonal 7-Bit Limb DAG Masks (ChassisProbe -> Floor 1 chassis.rs) | Z=0 SURFACE ]-------------------+ || [O.4] Z=0 BOX   ||
+// || +---[ O.4: Orthogonal 8-Bit Limb DAG Masks (ChassisProbe -> Floor 1 chassis.rs) | Z=0 SURFACE ]-------------------+ || [O.4] Z=0 BOX   ||
 /** Limb bit 0 (`1 << 0`): Tryte5 control and trap sentinels (`243..=255`). */                                       // | || [O.3] DOC_B0    ||
 pub const BEDROCK_BIT_SENTINELS: u32 = 1 << 0;                                                                       // | || [O.3] BIT_0     ||
 /** Limb bit 1 (`1 << 1`): Zero-heap ASCII slice, radix decoders & vault collider. */                                // | || [O.3] DOC_B1    ||
 pub const BEDROCK_BIT_SCAN: u32 = 1 << 1;                                                                            // | || [O.3] BIT_1     ||
-/** Limb bit 2 (`1 << 2`): 27 signed tribble registers and `208`-byte `RegBank`. */                                  // | || [O.3] DOC_B2    ||
-pub const BEDROCK_BIT_REGISTERS: u32 = 1 << 2;                                                                       // | || [O.3] BIT_2     ||
-/** Limb bit 3 (`1 << 3`): Dual TOML and Sovereign Tablet sentinel reader. */                                        // | || [O.3] DOC_B3    ||
-pub const BEDROCK_BIT_SENTINEL_READER: u32 = 1 << 3;                                                                 // | || [O.3] BIT_3     ||
-/** Limb bit 4 (`1 << 4`): Dual TOML and Sovereign Tablet register reader. */                                        // | || [O.3] DOC_B4    ||
-pub const BEDROCK_BIT_REG_READER: u32 = 1 << 4;                                                                      // | || [O.3] BIT_4     ||
-/** Limb bit 5 (`1 << 5`): Reserved Leg 0 Pass 2 hardware capability probes. */                                      // | || [O.3] DOC_B5    ||
-pub const BEDROCK_BIT_CAPABILITIES: u32 = 1 << 5;                                                                    // | || [O.3] BIT_5     ||
-/** Limb bit 6 (`1 << 6`): Reserved Leg 0 Pass 2 landmark registry probes. */                                        // | || [O.3] DOC_B6    ||
-pub const BEDROCK_BIT_LANDMARKS: u32 = 1 << 6;                                                                       // | || [O.3] BIT_6     ||
-/** Complete Leg 0 Pass 1 limb mask mounted by this Rust crate (`0x1F`). */                                          // | || [O.3] DOC_ACTM  ||
+/** Limb bit 2 (`1 << 2`): Floor 2C balanced ternary silicon ABI, codecs & arith. */                                 // | || [O.3] DOC_B2T   ||
+pub const BEDROCK_BIT_TRIT: u32 = 1 << 2;                                                                            // | || [O.3] BIT_2     ||
+/** Limb bit 3 (`1 << 3`): 27 signed tribble registers and `208`-byte `RegBank`. */                                  // | || [O.3] DOC_B3R   ||
+pub const BEDROCK_BIT_REGISTERS: u32 = 1 << 3;                                                                       // | || [O.3] BIT_3     ||
+/** Limb bit 4 (`1 << 4`): Dual TOML and Sovereign Tablet sentinel reader. */                                        // | || [O.3] DOC_B4S   ||
+pub const BEDROCK_BIT_SENTINEL_READER: u32 = 1 << 4;                                                                 // | || [O.3] BIT_4     ||
+/** Limb bit 5 (`1 << 5`): Dual TOML and Sovereign Tablet register reader. */                                        // | || [O.3] DOC_B5R   ||
+pub const BEDROCK_BIT_REG_READER: u32 = 1 << 5;                                                                      // | || [O.3] BIT_5     ||
+/** Limb bit 6 (`1 << 6`): Reserved Leg 0 Pass 2 hardware capability probes. */                                      // | || [O.3] DOC_B6    ||
+pub const BEDROCK_BIT_CAPABILITIES: u32 = 1 << 6;                                                                    // | || [O.3] BIT_6     ||
+/** Limb bit 7 (`1 << 7`): Reserved Leg 0 Pass 2 landmark registry probes. */                                        // | || [O.3] DOC_B7    ||
+pub const BEDROCK_BIT_LANDMARKS: u32 = 1 << 7;                                                                       // | || [O.3] BIT_7     ||
+/** Option B bundle mask combining both Pass-1 dual-format reader limbs (`0x30`). */                                 // | || [O.3] DOC_RDRS  ||
+pub const BEDROCK_MASK_READERS: u32 = BEDROCK_BIT_SENTINEL_READER | BEDROCK_BIT_REG_READER;                          // | || [O.3] MSK_RDRS  ||
+/** Full 8-bit Track 0 limb bitmask capacity (`0xFF`). */                                                            // | || [O.3] DOC_MALL  ||
+pub const BEDROCK_MASK_ALL: u32 = 0xFF;                                                                              // | || [O.3] MSK_ALL   ||
+/** Complete Leg 0 Pass 1 6-limb closure mask mounted by this Rust crate (`0x3F`). */                                // | || [O.3] DOC_ACTM  ||
 pub const BEDROCK_ACTIVE_MASK_RUST: u32 = BEDROCK_BIT_SENTINELS                                                      // | || [O.3] ACTM_1    ||
     | BEDROCK_BIT_SCAN                                                                                               // | || [O.3] ACTM_2    ||
+    | BEDROCK_BIT_TRIT                                                                                               // | || [O.3] ACTM_2T   ||
     | BEDROCK_BIT_REGISTERS                                                                                          // | || [O.3] ACTM_3    ||
     | BEDROCK_BIT_SENTINEL_READER                                                                                    // | || [O.3] ACTM_4    ||
     | BEDROCK_BIT_REG_READER;                                                                                        // | || [O.3] ACTM_5    ||
@@ -140,31 +155,31 @@ pub const BEDROCK_ACTIVE_MASK_RUST: u32 = BEDROCK_BIT_SENTINELS                 
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Groups the scanner, control signals, and register pockets behind one hub,              : || [O.5] HUMAN     ||
 // ||   :   like a breaker box that checks screen width and power specs before flipping on downstream tools.            : || [O.5] HUMAN2    ||
-// ||   : For Systems Programmers & Architects: Locks #![no_std] gating, 7-bit limb masks, and the exact                : || [O.5] ENGINE    ||
+// ||   : For Systems Programmers & Architects: Locks #![no_std] gating, 8-bit limb masks, and the exact                : || [O.5] ENGINE    ||
 // ||   :   12-byte #[repr(C)] ChassisProbe matching bedrock.h cleanly before Block 3 helpers run.                      : || [O.5] ENGINE2   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture no_std_crate=true|no_std=true|zero_heap=true|zero_unsafe=true                                 : || [O.6] PROMISE   ||
-// ||   : Submodules mounted, 7-bit limb masks pinned, and 12B ChassisProbe aligned cleanly at t=0.                     : || [O.6] READY     ||
+// ||   : Submodules mounted, 8-bit limb masks pinned, and 12B ChassisProbe aligned cleanly at t=0.                     : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
 // || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Transitive Limb DAG Coherence Routing                      || [Z:+1] BODY     ||
-// || Org Map: [B.0] Index | [B.1] Transitive 7-Bit Bedrock Limb DAG Coherence (`bedrock_mask_is_coherent`)               || [Z:0] BLUEPRINT ||
+// || Org Map: [B.0] Index | [B.1] Transitive 8-Bit Bedrock Limb DAG Coherence (`bedrock_mask_is_coherent`)               || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [B.0] OPEN      ||
 // || +---[ B.0: Internal Org Chart & Hub Cogs | Z=0 NAVIGATION MAP ]---------------------------------------------------+ || [B.0] Z=0 BOX   ||
-// || | - [B.1] {Circle}   Table-Driven Transitive 7-Bit Bedrock Limb DAG Checker (`bedrock_mask_is_coherent`)          | || [B.0] COG_1     ||
+// || | - [B.1] {Circle}   Table-Driven Transitive 8-Bit Bedrock Limb DAG Checker (`bedrock_mask_is_coherent`)          | || [B.0] COG_1     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
 // || +---[ B.1: {Circle} Transitive Bedrock Limb DAG Coherence Checker | Z=0 COGS ]------------------------------------+ || [B.1] Z=0 BOX   ||
 /** Verifies transitive downward DAG prerequisites for any `BEDROCK_BIT_*` limb bitmask. */                          // | || [B.3] DOC_COH1  ||
 /** */                                                                                                               // | || [B.3] DOC_COH2  ||
 /** ### For Systems Programmers & Engine Architects */                                                               // | || [B.3] DOC_COH3  ||
-/** Mirrors `omni_bedrock_mask_is_coherent()` in `bedrock.h`: readers require both their */                          // | || [B.3] DOC_COH4  ||
-/** leaf ABI table and `scan`, while `scan` and `registers` require `sentinels`. */                                  // | || [B.3] DOC_COH5  ||
+/** Mirrors `omni_bedrock_mask_is_coherent()` in `bedrock.h`: readers require `scan`, */                             // | || [B.3] DOC_COH4  ||
+/** `sentinels`, and base tables; `registers` requires `sentinels | trit`. */                                        // | || [B.3] DOC_COH5  ||
 /** */                                                                                                               // | || [B.3] DOC_COH6  ||
 /** # Examples */                                                                                                    // | || [B.3] DOC_COH7  ||
 /** */                                                                                                               // | || [B.3] DOC_COH8  ||
@@ -177,13 +192,14 @@ pub const BEDROCK_ACTIVE_MASK_RUST: u32 = BEDROCK_BIT_SENTINELS                 
 #[must_use]                                                                                                          // | || [B.3] COH_MU    ||
 pub const fn bedrock_mask_is_coherent(mask: u32) -> bool {                                                           // | || [B.3] FN_COH    ||
     // Encode downward DAG prerequisites uniformly as `(limb, required_ancestors)` pairs.                            // | || [B.3] COH_WHY   ||
-    let rules: [(u32, u32); 4] = [                                                                                   // | || [B.3] COH_TBL   ||
+    let rules: [(u32, u32); 5] = [                                                                                   // | || [B.3] COH_TBL   ||
         (BEDROCK_BIT_SCAN, BEDROCK_BIT_SENTINELS),                                                                   // | || [B.3] COH_R0    ||
-        (BEDROCK_BIT_REGISTERS, BEDROCK_BIT_SENTINELS),                                                              // | || [B.3] COH_R1    ||
+        (BEDROCK_BIT_TRIT, BEDROCK_BIT_SENTINELS),                                                                   // | || [B.3] COH_R0T   ||
+        (BEDROCK_BIT_REGISTERS, BEDROCK_BIT_SENTINELS | BEDROCK_BIT_TRIT),                                           // | || [B.3] COH_R1    ||
         (BEDROCK_BIT_SENTINEL_READER, BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN),                                     // | || [B.3] COH_R2    ||
         (                                                                                                            // | || [B.3] COH_R3A   ||
             BEDROCK_BIT_REG_READER,                                                                                  // | || [B.3] COH_R3B   ||
-            BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN | BEDROCK_BIT_REGISTERS,                                        // | || [B.3] COH_R3C   ||
+            BEDROCK_BIT_SENTINELS | BEDROCK_BIT_SCAN | BEDROCK_BIT_TRIT | BEDROCK_BIT_REGISTERS,                     // | || [B.3] COH_R3C   ||
         ),                                                                                                           // | || [B.3] COH_R3D   ||
     ];                                                                                                               // | || [B.3] COH_TBLE  ||
     let mut i = 0usize;                                                                                              // | || [B.3] COH_IDX   ||
@@ -226,16 +242,17 @@ pub const fn bedrock_mask_is_coherent(mask: u32) -> bool {                      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Bitmask, Silicon Cell & Viewport ABI Pins | Z=0 PINS ]------------------------------------+ || [A.1] Z=0 BOX   ||
-// Pin 7-bit mask, Rev 5, 12B ChassisProbe, 208B RegBank & DAG rules at compile time.                                // | || [A.1] PIN_WHY   ||
+// Pin 8-bit mask, Rev 5, 12B ChassisProbe, 208B RegBank & DAG rules at compile time.                                // | || [A.1] PIN_WHY   ||
 const _: () = assert!(                                                                                               // | || [A.1] PIN_MSK1  ||
     (BEDROCK_BIT_SENTINELS                                                                                           // | || [A.1] PIN_MSK2  ||
         | BEDROCK_BIT_SCAN                                                                                           // | || [A.1] PIN_MSK3  ||
+        | BEDROCK_BIT_TRIT                                                                                           // | || [A.1] PIN_MSK3T ||
         | BEDROCK_BIT_REGISTERS                                                                                      // | || [A.1] PIN_MSK4  ||
         | BEDROCK_BIT_SENTINEL_READER                                                                                // | || [A.1] PIN_MSK5  ||
         | BEDROCK_BIT_REG_READER                                                                                     // | || [A.1] PIN_MSK6  ||
         | BEDROCK_BIT_CAPABILITIES                                                                                   // | || [A.1] PIN_MSK7  ||
         | BEDROCK_BIT_LANDMARKS)                                                                                     // | || [A.1] PIN_MSK8  ||
-        == 0x7F                                                                                                      // | || [A.1] PIN_MSK9  ||
+        == BEDROCK_MASK_ALL                                                                                          // | || [A.1] PIN_MSK9  ||
 );                                                                                                                   // | || [A.1] PIN_MSK10 ||
 const _: () = assert!(BEDROCK_INTERFACE_REV == 5);                                                                   // | || [A.1] PIN_REV5  ||
 const _: () = assert!(core::mem::size_of::<ChassisProbe>() == 12);                                                   // | || [A.1] PIN_CP12  ||
@@ -262,10 +279,10 @@ pub fn bedrock_self_audit() -> Result<(), &'static str> {                       
         return Err("bedrock self-audit failed: limb DAG coherence check drifted");                                   // | || [A.2] SA_DERR   ||
     }                                                                                                                // | || [A.2] SA_DEND   ||
     scan_self_audit()?;                                                                                              // | || [A.2] SA_SCN    ||
+    trit_self_audit()?;                                                                                              // | || [A.2] SA_TRT    ||
     sentinels_self_audit()?;                                                                                         // | || [A.2] SA_SNT    ||
-    sentinel_reader_self_audit()?;                                                                                   // | || [A.2] SA_SRDR   ||
     registers_self_audit()?;                                                                                         // | || [A.2] SA_REG    ||
-    register_reader_self_audit()?;                                                                                   // | || [A.2] SA_RRDR   ||
+    readers_self_audit()?;                                                                                           // | || [A.2] SA_RDR    ||
     Ok(())                                                                                                           // | || [A.2] SA_OK     ||
 }                                                                                                                    // | || [A.2] FN_SAE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
@@ -296,7 +313,9 @@ mod tests {                                                                     
         assert_eq!(ScanError::WallFracture(1).trap_sentinel(), SentinelCode::TrapBounds as u8);                      // | || [A.3] T2_A2     ||
         assert_eq!(ScanError::ParityMismatch.trap_sentinel(), SentinelCode::TrapParityCrc as u8);                    // | || [A.3] T2_A3     ||
         assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_SCAN));                                                        // | || [A.3] T2_A4     ||
+        assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_TRIT));                                                        // | || [A.3] T2_A4T    ||
         assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_REGISTERS));                                                   // | || [A.3] T2_A5     ||
+        assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_SENTINELS | BEDROCK_BIT_REGISTERS));                           // | || [A.3] T2_A5T    ||
         assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_SENTINEL_READER));                                             // | || [A.3] T2_A6     ||
         assert!(!bedrock_mask_is_coherent(BEDROCK_BIT_REG_READER));                                                  // | || [A.3] T2_A7     ||
     }                                                                                                                // | || [A.3] T2_END    ||
@@ -328,10 +347,13 @@ mod tests {                                                                     
         assert_eq!(regbank_stride_bytes(96), 0);                                                                     // | || [A.3] T3_RBNUL  ||
         assert!(crate::chassis::is_chassis_ready());                                                                 // | || [A.3] T3_A5B    ||
         assert!(crate::scan::is_scan_ready());                                                                       // | || [A.3] T3_A6     ||
+        assert!(crate::trit::is_trit_ready());                                                                       // | || [A.3] T3_A6T    ||
         assert!(crate::sentinels::is_sentinels_ready());                                                             // | || [A.3] T3_A7     ||
-        assert!(crate::sentinels::reader::is_sentinel_reader_ready());                                               // | || [A.3] T3_A8     ||
         assert!(crate::registers::is_registers_ready());                                                             // | || [A.3] T3_A9     ||
-        assert!(crate::registers::reader::is_register_reader_ready());                                               // | || [A.3] T3_A10    ||
+        assert!(crate::readers::is_readers_ready());                                                                 // | || [A.3] T3_A11    ||
+        assert!(crate::readers::sentinels::is_sentinel_reader_ready());                                              // | || [A.3] T3_A8     ||
+        assert!(crate::readers::registers::is_register_reader_ready());                                              // | || [A.3] T3_A10    ||
+        assert!(crate::readers::tablet::is_tablet_reader_ready());                                                   // | || [A.3] T3_A12    ||
     }                                                                                                                // | || [A.3] T3_END    ||
     // Section 4: Emergence (Cascading Self-Audit & Epilogue Readiness)                                              // | || [A.3] SEC4      ||
     #[test]                                                                                                          // | || [A.3] T4_ATT    ||
@@ -383,9 +405,9 @@ pub fn bedrock_status() -> &'static str {                                       
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
 // || | +1:PROCEED  -> 6 static pins + bedrock_self_audit + 4 test sections green.                                      | || [C.2] +1 OK     ||
-// || |  0:AWAIT    -> Hub initialized with active mask 0x1F; waiting on Pass 2/Track 1 callers.                        | || [C.2]  0 AWAIT  ||
+// || |  0:AWAIT    -> Hub initialized with active mask 0x3F; waiting on Pass 2/Track 1 callers.                        | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Incoherent DAG mask or leaf preflight error snaps cleanly back.                                  | || [C.2] -1 BRAKE  ||
-// || | NULL:HALT   -> Broken 0x7F bitmask, ChassisProbe ABI drift, or W^X fault locks build.                           | || [C.2] NULL HALT ||
+// || | NULL:HALT   -> Broken 0xFF bitmask, ChassisProbe ABI drift, or W^X fault locks build.                           | || [C.2] NULL HALT ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // ||                                                                                                                     || [C.3] OPEN      ||
 // || +---[ C.3: Canonical Track 0 Bedrock Crate Identity Seal | Z=0 SEAL ]---------------------------------------------+ || [C.3] Z=0 BOX   ||

@@ -1,5 +1,5 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Tier-1 Functional Suite: `registers` + `registers::reader`    | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | Track 0 Tier-1 Functional Suite: `registers` + `readers::registers` | [Z:+1] OUTER HULL   || [Z:+1] SOVEREIGN||
 // +======================================================================================================================+===================+
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
@@ -50,11 +50,11 @@
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [O.1] OPEN      ||
 // || +---[ O.1: Module Documentation | Z=0 MACHINE SURFACE ]-----------------------------------------------------------+ || [O.1] Z=0 BOX   ||
-/*! Tier-1 functional tests for Track 0 `registers` and `registers::reader`. */                                      // | || [O.1] DOC_M1    ||
+/*! Tier-1 functional tests for Track 0 `registers` and `readers::registers`. */                                     // | || [O.1] DOC_M1    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Registers Public API Surface Imports | Z=0 FIREWALL ]--------------------------------------------------+ || [O.2] Z=0 BOX   ||
-use omnicode_track0::registers::reader::{                                                                            // | || [O.2] USE_RR1   ||
+use omnicode_track0::readers::registers::{                                                                           // | || [O.2] USE_RR1   ||
     is_register_reader_ready, parse_registers_tablet, parse_registers_toml,                                          // | || [O.2] USE_RR2   ||
     register_reader_self_audit,                                                                                      // | || [O.2] USE_RR3   ||
 };                                                                                                                   // | || [O.2] USE_RR4   ||

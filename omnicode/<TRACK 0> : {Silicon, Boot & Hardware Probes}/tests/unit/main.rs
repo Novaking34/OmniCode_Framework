@@ -39,7 +39,7 @@
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
 // ||   :   For Everyday Builders: Organizes Track 0 unit benches 1-for-1 alongside bedrock/ with zero external noise.  : || [Z:-1] HUMAN    ||
 // ||   :   For Systems Programmers & Architects: Standalone Tier-2 binary entrypoint mounting common and bedrock/      : || [Z:-1] ENGINE   ||
-// ||   :     while verifying 0x1F limb coherence, blank-input rejection across 4 readers, and 12B/208B/256B structs.   : || [Z:-1] ENGINE2  ||
+// ||   :     while verifying 0x3F limb coherence, blank-input rejection across 4 readers, and 12B/208B/256B structs.   : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -111,7 +111,7 @@ const fn unit_tier_bounds_ok() -> bool {                                        
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
 // || | WHY Everyday: Verifies Tier-2 test wiring, blank-input rejection, and struct sizes before cargo test exits.     | || [A.0] HUMAN     ||
 // || | WHY Systems: Locks 2 static pins; executes unit_harness_self_audit() and 4 ontological runner test sections.    | || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=0x1F mask | Throw=Result/Err(b"") | Tripwire=tier!=2/size!=12|208|256 (+1/0/-1/NULL T4)     | || [A.0] TRIAD     ||
+// || | Signal Triad: Catch=0x3F mask | Throw=Result/Err(b"") | Tripwire=tier!=2/size!=12|208|256 (+1/0/-1/NULL T4)     | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
 // || | @audit_contract+ static_asserts=2|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
 // || | @audit_contract+ t4_tripwires=true|no_leak=true                                                                 | || [A.0] CONTRACT2 ||
@@ -135,21 +135,22 @@ fn unit_harness_self_audit() -> Result<(), &'static str> {                      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // ||                                                                                                                     || [A.3] OPEN      ||
 // || +---[ A.3: Four-Section Ontological Unit Harness Tests | Z=0 SUITE ]----------------------------------------------+ || [A.3] Z=0 BOX   ||
-// Section 1: Always Pass (Tier-2 Identity & 0x1F Active Limb Coherence)                                             // | || [A.3] SEC1      ||
+// Section 1: Always Pass (Tier-2 Identity & 0x3F Active Limb Coherence)                                             // | || [A.3] SEC1      ||
 #[test]                                                                                                              // | || [A.3] T1_ATT    ||
 fn test_harness_sec1_always_pass_identity() {                                                                        // | || [A.3] T1_FN     ||
     assert_eq!(UNIT_HARNESS_ID, "omnicode.track0.tests.unit");                                                       // | || [A.3] T1_ID     ||
     assert_eq!(UNIT_TIER, 2);                                                                                        // | || [A.3] T1_TR     ||
-    assert_eq!(omnicode_track0::BEDROCK_ACTIVE_MASK_RUST, 0x1F);                                                     // | || [A.3] T1_MK     ||
+    assert_eq!(omnicode_track0::BEDROCK_ACTIVE_MASK_RUST, 0x3F);                                                     // | || [A.3] T1_MK     ||
     assert!(unit_tier_bounds_ok());                                                                                  // | || [A.3] T1_BO     ||
 }                                                                                                                    // | || [A.3] T1_END    ||
 // Section 2: Never Fail (Blank Input Rejection Across All Four Dual Readers)                                        // | || [A.3] SEC2      ||
 #[test]                                                                                                              // | || [A.3] T2_ATT    ||
 fn test_harness_sec2_never_fail_rejects_blank_inputs() {                                                             // | || [A.3] T2_FN     ||
-    assert!(omnicode_track0::sentinels::reader::parse_sentinels_tablet(b"").is_err());                               // | || [A.3] T2_ST     ||
-    assert!(omnicode_track0::sentinels::reader::parse_sentinels_toml(b"").is_err());                                 // | || [A.3] T2_SM     ||
-    assert!(omnicode_track0::registers::reader::parse_registers_tablet(b"").is_err());                               // | || [A.3] T2_RT     ||
-    assert!(omnicode_track0::registers::reader::parse_registers_toml(b"").is_err());                                 // | || [A.3] T2_RM     ||
+    assert!(omnicode_track0::readers::sentinels::parse_sentinels_tablet(b"").is_err());                              // | || [A.3] T2_ST     ||
+    assert!(omnicode_track0::readers::sentinels::parse_sentinels_toml(b"").is_err());                                // | || [A.3] T2_SM     ||
+    assert!(omnicode_track0::readers::registers::parse_registers_tablet(b"").is_err());                              // | || [A.3] T2_RT     ||
+    assert!(omnicode_track0::readers::registers::parse_registers_toml(b"").is_err());                                // | || [A.3] T2_RM     ||
+    assert!(omnicode_track0::readers::tablet::parse_any_document(b"").is_err());                                     // | || [A.3] T2_TB     ||
 }                                                                                                                    // | || [A.3] T2_END    ||
 // Section 3: Invariants (Crate Version & 12B/208B/256B Core Struct ABI Bounds)                                      // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||

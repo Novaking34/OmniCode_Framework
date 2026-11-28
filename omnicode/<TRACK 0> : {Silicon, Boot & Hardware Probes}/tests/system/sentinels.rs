@@ -54,7 +54,7 @@
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Test Harness & Sentinels Crate Imports | Z=0 FIREWALL ]------------------------------------------------+ || [O.2] Z=0 BOX   ||
 use crate::common;                                                                                                   // | || [O.2] USE_CMN   ||
-use omnicode_track0::sentinels::reader::{                                                                            // | || [O.2] USE_RDR1  ||
+use omnicode_track0::readers::sentinels::{                                                                           // | || [O.2] USE_RDR1  ||
     parse_sentinels_tablet_with_trace, sentinel_reader_self_audit,                                                   // | || [O.2] USE_RDR2  ||
 };                                                                                                                   // | || [O.2] USE_RDR3  ||
 use omnicode_track0::sentinels::{SENTINEL_COUNT, SentinelTable, sentinels_self_audit};                               // | || [O.2] USE_SNT   ||
@@ -66,7 +66,7 @@ const SYS_SENT_HEADERS: [&str; 5] = [                                           
     "sentinels/dispatch.h",                                                                                          // | || [O.3] HDR_DSP   ||
     "sentinels/table.h",                                                                                             // | || [O.3] HDR_TBL   ||
     "sentinels/sentinels.h",                                                                                         // | || [O.3] HDR_HUB   ||
-    "sentinels/reader.h",                                                                                            // | || [O.3] HDR_RDR   ||
+    "readers/sentinels.h",                                                                                           // | || [O.3] HDR_RDR   ||
 ];                                                                                                                   // | || [O.3] HDR_END   ||
 const SYS_SENT_TAB_REL: &str = "data/abi/sentinels.tablet";                                                          // | || [O.3] TAB_REL   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||

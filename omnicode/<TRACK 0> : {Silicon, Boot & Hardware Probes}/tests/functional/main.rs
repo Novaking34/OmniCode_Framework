@@ -25,7 +25,7 @@
 // || | @seams         in: functional/{bedrock,sentinels,registers} | out: cargo test --test functional_tests           | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 4-Section Micro Protocol across coarse public domain checks.                         | || [M.6] INVAR 2   ||
-// || |                3. Verifies Tier-1 identity, 0x1F active mask coherence & 12B ChassisProbe public ABI.           | || [M.6] INVAR 3   ||
+// || |                3. Verifies Tier-1 identity, 0x3F active mask coherence & 12B ChassisProbe public ABI.           | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv Exodus 25:12                                                                                   : || [Z:-1] KJV (0)  ||
@@ -62,6 +62,7 @@ mod chassis;                                                                    
 mod registers;                                                                                                       // | || [O.2] MOD_REG   ||
 mod scan;                                                                                                            // | || [O.2] MOD_SCN   ||
 mod sentinels;                                                                                                       // | || [O.2] MOD_SNT   ||
+mod trit;                                                                                                            // | || [O.2] MOD_TRT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Tier-1 Functional Runner Identity Constants | Z=0 BOUNDS ]---------------------------------------------+ || [O.3] Z=0 BOX   ||
@@ -117,7 +118,7 @@ const fn func_tier_bounds_ok() -> bool {                                        
 // || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]------------------------------------+ || [A.0] Z=0 BOX   ||
 // || | WHY Everyday: Confirms Tier-1 suite wiring, version, and public sizes pass before cargo test exits.             | || [A.0] HUMAN     ||
 // || | WHY Systems: Locks 2 static pins; runs func_harness_self_audit() and 4 ontological runner test sections.        | || [A.0] ENGINE    ||
-// || | Signal Triad: Catch=0x1F mask | Throw=Result/Err on skew | Tripwire=tier!=1/size!=12 (+1/0/-1/NULL T4)          | || [A.0] TRIAD     ||
+// || | Signal Triad: Catch=0x3F mask | Throw=Result/Err on skew | Tripwire=tier!=1/size!=12 (+1/0/-1/NULL T4)          | || [A.0] TRIAD     ||
 // || | @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                                  | || [A.0] CONTRACT  ||
 // || | @audit_contract+ static_asserts=2|self_audit=true|unit_tests=4|four_sections=true                               | || [A.0] CONTRACT+ ||
 // || | @audit_contract+ t4_tripwires=true|no_leak=true                                                                 | || [A.0] CONTRACT2 ||
@@ -155,11 +156,11 @@ fn test_func_harness_sec2_never_fail_tier_bounds() {                            
     assert_ne!(FUNC_TIER, 3);                                                                                        // | || [A.3] T2_NE3    ||
     assert_ne!(FUNC_TIER, 4);                                                                                        // | || [A.3] T2_NE4    ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (Crate Version, Active 0x1F Mask & 12B ChassisProbe Public ABI)                             // | || [A.3] SEC3      ||
+// Section 3: Invariants (Crate Version, Active 0x3F Mask & 12B ChassisProbe Public ABI)                             // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
 fn test_func_harness_sec3_invariants_crate_version() {                                                               // | || [A.3] T3_FN     ||
     assert_eq!(omnicode_track0::TRACK0_CRATE_VERSION, "0.1.3");                                                      // | || [A.3] T3_VER    ||
-    assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x1F);                                                                      // | || [A.3] T3_MSK    ||
+    assert_eq!(BEDROCK_ACTIVE_MASK_RUST, 0x3F);                                                                      // | || [A.3] T3_MSK    ||
     assert_eq!(core::mem::size_of::<ChassisProbe>(), 12);                                                            // | || [A.3] T3_CP12   ||
 }                                                                                                                    // | || [A.3] T3_END    ||
 // Section 4: Emergence (Self-Audit & Functional Runner Readiness Convergence)                                       // | || [A.3] SEC4      ||
@@ -196,7 +197,7 @@ fn func_harness_status() -> &'static str {                                      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 2 static pins + 4 runner tests green; Tier-1 functional surfaces and 0x1F mask verified.         | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 2 static pins + 4 runner tests green; Tier-1 functional surfaces and 0x3F mask verified.         | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Tier-1 functional runner idle at equilibrium awaiting test invocation.                           | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Version skew, incoherent limb mask, or missing disk roots triggers self-audit Err cleanly.       | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Static Tier-1 identity pin drift halts test binary compilation immediately.                      | || [C.2] NULL HALT ||
