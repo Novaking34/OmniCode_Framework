@@ -131,6 +131,8 @@ pub struct ClosingContractProfile {
     pub has_cargo_term_table: bool,
     /// True when Double-Rail reverse walk evidence (`double_rail`/`reverse_walk`/`<--`) appears.
     pub has_double_rail_reverse_walk: bool,
+    /// True when Triple-Rail reverse walk evidence (`triple_rail`/`<--Body`) appears.
+    pub has_triple_rail_reverse_walk: bool,
     /// True when Block 5 explicitly binds to Block 4 Proof Sheet (`proof_sheet` / `[PROOF]`).
     pub has_proof_sheet_binding: bool,
     /// Observed `t4_verdict` from Block 4 Proof Sheet (`lines[..b5_idx]`) when present.
@@ -192,6 +194,15 @@ pub struct ClosingAssessment {
 /// Extracts Block 5 Closing rooms (`C.0 -> C.1..C.N`), `143`-col frame geometry,
 /// `T4` switch positions, profiles, and [`ClosingContractProfile`] honesty signals.
 pub fn extract_closing_profile_with_rules(
+    text: &str,
+    kind: MetadataFileKind,
+    rules: &RuleSet,
+) -> ClosingContractProfile {
+    extract_closing_profile_inner(None, text, kind, rules)
+}
+
+fn extract_closing_profile_inner(
+    path: Option<&Path>,
     text: &str,
     kind: MetadataFileKind,
     rules: &RuleSet,
@@ -291,9 +302,12 @@ pub fn extract_closing_profile_with_rules(
         }
     }
 
+    let cmake_module = (kind == MetadataFileKind::Cmake)
+        .then(|| path.map(crate::auditors::opening::is_cmake_module_path))
+        .flatten();
     let block_slice = &lines[b5_idx..];
     scan_block5_slice(block_slice, b5_line, kind, rules, &mut prof);
-    verify_closing_contract_consistency(kind, &mut prof);
+    verify_closing_contract_consistency(kind, cmake_module, &mut prof);
     prof
 }
 
@@ -414,6 +428,13 @@ fn scan_block5_slice(
                 || clean.contains("<--")
             {
                 prof.has_double_rail_reverse_walk = true;
+            }
+            if clean_low.contains("triple_rail")
+                || clean_low.contains("triple-rail")
+                || clean_low.contains("<--body")
+                || clean_low.contains("<-- body")
+            {
+                prof.has_triple_rail_reverse_walk = true;
             }
             if clean_low.contains("proof_sheet_ref")
                 || clean_low.contains("audit.proof_sheet")
@@ -867,10 +888,11 @@ fn has_closing_block_leak(active_low: &str, kind: MetadataFileKind) -> bool {
     }
     if kind == MetadataFileKind::Cmake {
         return trimmed.starts_with("project(")
+            || trimmed.starts_with("include_guard(")
             || trimmed.starts_with("add_library(")
             || trimmed.starts_with("function(")
             || trimmed.starts_with("add_test(")
-            || trimmed.starts_with("omnicode_add_track0_probe(");
+            || (trimmed.starts_with("omnicode_add_") && trimmed.contains("_probe("));
     }
     false
 }
@@ -1010,7 +1032,11 @@ fn count_bracket_items(buf: &str) -> usize {
 // -----------------------------------------------------------------------------
 
 /// Verifies every declared `@closing_contract` promise against live Block 5 state.
-fn verify_closing_contract_consistency(kind: MetadataFileKind, prof: &mut ClosingContractProfile) {
+fn verify_closing_contract_consistency(
+    kind: MetadataFileKind,
+    cmake_module: Option<bool>,
+    prof: &mut ClosingContractProfile,
+) {
     if prof.declared_contract.is_empty() {
         return;
     }
@@ -1029,6 +1055,24 @@ fn verify_closing_contract_consistency(kind: MetadataFileKind, prof: &mut Closin
                     prof.contradictions.push(format!(
                         "@closing_contract claims role={v} while closing table declares \
                          role=\"{obs}\""
+                    ));
+                }
+            }
+            "class" if kind == MetadataFileKind::Cmake => {
+                if v != "cmake_orchestrator" && v != "cmake_module" {
+                    prof.contradictions.push(format!(
+                        "@closing_contract declares unknown CMake class '{v}' \
+                         (allowed: [\"cmake_orchestrator\", \"cmake_module\"])"
+                    ));
+                } else if cmake_module == Some(true) && v != "cmake_module" {
+                    prof.contradictions.push(format!(
+                        "@closing_contract declares class={v} on CMake module (*.cmake); \
+                         expected class=cmake_module"
+                    ));
+                } else if cmake_module == Some(false) && v != "cmake_orchestrator" {
+                    prof.contradictions.push(format!(
+                        "@closing_contract declares class={v} on CMakeLists.txt; \
+                         expected class=cmake_orchestrator"
                     ));
                 }
             }
@@ -1094,6 +1138,13 @@ fn verify_closing_contract_consistency(kind: MetadataFileKind, prof: &mut Closin
                 prof.contradictions.push(
                     "@closing_contract claims double_rail=true without Double-Rail reverse-walk \
                      diagnostics"
+                        .to_string(),
+                );
+            }
+            "triple_rail" if v == "true" && !prof.has_triple_rail_reverse_walk => {
+                prof.contradictions.push(
+                    "@closing_contract claims triple_rail=true without Triple-Rail reverse-walk \
+                     diagnostics (<--Body / triple_rail)"
                         .to_string(),
                 );
             }
@@ -1299,7 +1350,7 @@ pub fn audit_closing_with_rules(
     rules: &RuleSet,
     report: &mut CheckReport,
 ) -> ClosingAssessment {
-    let profile = extract_closing_profile_with_rules(text, kind, rules);
+    let profile = extract_closing_profile_inner(Some(path), text, kind, rules);
     let mut hard_failed = false;
     let mut gaps = Vec::new();
 
@@ -2082,6 +2133,91 @@ mod tests {
         );
         assert!(a_ok.profile.contradictions.is_empty(), "{:?}", r_ok.issues);
         assert_eq!(r_ok.error_count(), 0);
+    }
+
+    #[test]
+    fn test_closing_sec2_cmake_class_and_block5_leak_guard() {
+        let rules = RuleSet::builtin_rev5();
+        let mod_wrong_cls = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+            "# @closing_contract class=cmake_orchestrator | no_leak=true\n",
+        );
+        let mut r1 = CheckReport::default();
+        let a1 = audit_closing_with_rules(
+            Path::new("cmake/toolchain.cmake"),
+            mod_wrong_cls,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r1,
+        );
+        assert_eq!(a1.tier, ClosingTier::Misaligned);
+        assert!(
+            r1.issues.iter().any(|i| i.message.contains("expected class=cmake_module")),
+            "{:?}",
+            r1.issues
+        );
+
+        let leak = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+            "# @closing_contract class=cmake_module | no_leak=true\n",
+            "include_guard(GLOBAL)\n",
+        );
+        let mut r2 = CheckReport::default();
+        let a2 = audit_closing_with_rules(
+            Path::new("cmake/toolchain.cmake"),
+            leak,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r2,
+        );
+        assert_eq!(a2.tier, ClosingTier::Misaligned);
+        assert!(r2.error_count() > 0, "{:?}", r2.issues);
+    }
+
+    #[test]
+    fn test_closing_sec2_triple_rail_contract_honesty() {
+        let rules = RuleSet::builtin_rev5();
+        let src_ok = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n",
+            "# A.5 PROOF SHEET\n",
+            "# BLOCK 5: CLOSING BLOCK\n",
+            "# Closing<--Audit(-1:THROW)<--Body(0:CATCH): halt cleanly\n",
+            "# @closing_contract class=cmake_module | triple_rail=true | no_leak=true\n",
+        );
+        let mut r_ok = CheckReport::default();
+        let a_ok = audit_closing_with_rules(
+            Path::new("cmake/toolchain.cmake"),
+            src_ok,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r_ok,
+        );
+        assert!(
+            !a_ok.profile.contradictions.iter().any(|c| c.contains("triple_rail")),
+            "{:?}",
+            a_ok.profile.contradictions
+        );
+
+        let src_lie = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n",
+            "# A.5 PROOF SHEET\n",
+            "# BLOCK 5: CLOSING BLOCK\n",
+            "# Double-Rail diagnostics only (no third rail)\n",
+            "# @closing_contract class=cmake_module | triple_rail=true | no_leak=true\n",
+        );
+        let mut r_lie = CheckReport::default();
+        let a_lie = audit_closing_with_rules(
+            Path::new("cmake/toolchain.cmake"),
+            src_lie,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r_lie,
+        );
+        assert!(
+            a_lie.profile.contradictions.iter().any(|c| c.contains("triple_rail")),
+            "{:?}",
+            a_lie.profile.contradictions
+        );
     }
 
     // -------------------------------------------------------------------------

@@ -56,11 +56,11 @@ primary_doc = "TRACK.adoc"                                                      
 role = "cargo_manifest"                                                                                               # | || [C.3.1] ROLE    ||
 lifecycle = "profile_export"                                                                                          # | || [C.3.1] LIFE    ||
 orchestrator = "track_7:cargo+omni"                                                                                   # | || [C.3.1] ORCHEST ||
-proof_sheet_ref = "[package.metadata.audit.proof_sheet]"                                                              # | || [C.3.1] PS_REF  ||
-body_ref = "B.1..B.K"                                                                                                 # | || [C.3.1] BD_REF  ||
+proof_sheet_ref = "Block 4 A.5 [package.metadata.audit.proof_sheet] (VALID+SOUND)"                                    # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.4 ([lib], [[test]], [[bin]], [lints.*])"                                                   # | || [C.3.1] BODY    ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
-t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4_ST   ||
-reconciliation = "+1:PROCEED"                                                                                         # | || [C.3.1] RECON   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
 baton_consumers = ["track_0", "track_7"]                                                                              # | || [C.3.1] BATONS  ||
 status = "CARGO_TEMPLATE_TOML_SEALED"                                                                                 # | || [C.3.1] STATUS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
@@ -78,7 +78,7 @@ status = "CARGO_TEMPLATE_TOML_SEALED"                                           
 # ||   : - witness_await    (0:AWAIT)     : Build profiles sit calmly at rest awaiting next workspace leg or feature.   : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags foreign crate, warning, or Proof drift before release.   : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Broken seal, W^X tamper, or Double HALT halts Cargo build until restored.   : || [C.5] WIT_NULL  ||
-# ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] THIRD_REF ||
-# ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] THIRD_TXT ||
+# ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] 3RD_KEY   ||
+# ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] 3RD_TXT   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
 # +=======================================================================================================================+===================+

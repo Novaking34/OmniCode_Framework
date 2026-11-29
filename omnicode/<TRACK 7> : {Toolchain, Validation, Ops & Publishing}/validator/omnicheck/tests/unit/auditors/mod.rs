@@ -92,7 +92,7 @@ const UNIT_AUDITORS_ID: &str = "omnicode.track7.validator.omnicheck.tests.unit.a
 // =============================================================================
 
 fn unit_auditors_self_audit() -> Result<(), &'static str> {
-    if ACTIVE_AUDITORS.len() != 15 || UNIT_AUDITORS_ID.is_empty() {
+    if ACTIVE_AUDITORS.len() != 16 || UNIT_AUDITORS_ID.is_empty() {
         return Err("unit auditors umbrella drifted");
     }
     auditors_self_audit()
@@ -100,7 +100,8 @@ fn unit_auditors_self_audit() -> Result<(), &'static str> {
 
 #[test]
 fn test_unit_auditors_sec1_always_pass_registry_entries() {
-    assert_eq!(ACTIVE_AUDITORS.len(), 15);
+    assert_eq!(ACTIVE_AUDITORS.len(), 16);
+    assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::cmake::CMAKE_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::go_src::GO_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::adoc::ADOC_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::frame::FRAME_AUDITOR_ID));
@@ -123,7 +124,7 @@ fn test_unit_auditors_sec2_never_fail_rejects_unknown_name() {
 #[test]
 fn test_unit_auditors_sec3_invariants_module_id_and_count() {
     assert_eq!(AUDITORS_MODULE_ID, "omnicode.track7.validator.omnicheck.auditors");
-    assert_eq!(ACTIVE_AUDITORS.len(), 15);
+    assert_eq!(ACTIVE_AUDITORS.len(), 16);
 }
 
 #[test]

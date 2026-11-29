@@ -39,11 +39,12 @@ reject_clippy_warning = "returns -1:ROLLBACK under cargo clippy --all-targets --
 # || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
 # || | DOC: WHAT - Captures live relational equilibrium among `Cargo.toml` package metadata, targets, and validator.    | || [A.3] DOC_WHAT  ||
 # || | DOC: WHY  - Static target counts rot; falling below `+1:CLEAR` flags Cargo load, Axiom, or Target drift.         | || [A.3] DOC_WHY   ||
-# || | DOC: HOW  - `[package.metadata.audit.assertions]` runs `cargo clippy`, `cargo test` & `omnicheck toml -v`.       | || [A.3] DOC_HOW   ||
+# || | DOC: HOW  - `[package.metadata.audit.assertions]` runs `cargo clippy/test/docs` & `omnicheck toml -v`.           | || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Cargo Relational Checks ([package.metadata.audit.assertions]) ]-------------------------------- | || [A.3.1] LIVE    ||
 [package.metadata.audit.assertions]                                                                                   # | || [A.3.1] AS_TB   ||
 clippy_cmd = "cargo clippy --all-targets -- -D warnings"                                                              # | || [A.3.1] CLIP_CM ||
 test_cmd = "cargo test"                                                                                               # | || [A.3.1] TEST_CM ||
+docs_cmd = "cargo docs"                                                                                               # | || [A.3.1] DOC_CMD ||
 toml_audit_cmd = "./target/release/omnicheck toml -v <Cargo.toml>"                                                    # | || [A.3.1] TOML_CM ||
 relational_invariant = "[package] identity == Block 2 deps == Block 3 [lib]/[bin]/[lints]"                            # | || [A.3.1] REL_INV ||
 below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||

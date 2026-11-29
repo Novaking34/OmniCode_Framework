@@ -129,6 +129,15 @@ const EMBEDDED_CMAKE_BLOCKS: [&str; 5] = [
     include_str!("../../templates/cmake/closing_block.cmake"),
 ];
 
+/// Embedded compile-time CMake module (`*.cmake`) 5-Block Option A templates.
+const EMBEDDED_CMAKE_MODULE_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/cmake/metadata_block.cmake"),
+    include_str!("../../templates/cmake/opening_block_module.cmake"),
+    include_str!("../../templates/cmake/body_block_module.cmake"),
+    include_str!("../../templates/cmake/audit_block_module.cmake"),
+    include_str!("../../templates/cmake/closing_block_module.cmake"),
+];
+
 /// Embedded compile-time Go 5-Block Option A templates (offline fallback).
 const EMBEDDED_GO_BLOCKS: [&str; 5] = [
     include_str!("../../templates/go/metadata_block.go"),
@@ -181,6 +190,15 @@ const CMAKE_TEMPLATE_FILES: [&str; 5] = [
     "cmake/body_block.cmake",
     "cmake/audit_block.cmake",
     "cmake/closing_block.cmake",
+];
+
+/// Canonical relative CMake module (`*.cmake`) template filenames under `validator/templates/`.
+const CMAKE_MODULE_TEMPLATE_FILES: [&str; 5] = [
+    "cmake/metadata_block.cmake",
+    "cmake/opening_block_module.cmake",
+    "cmake/body_block_module.cmake",
+    "cmake/audit_block_module.cmake",
+    "cmake/closing_block_module.cmake",
 ];
 
 /// Canonical relative Go template filenames expected under `validator/templates/`.
@@ -241,8 +259,10 @@ pub enum TemplateFamily {
     Toml,
     /// Cargo-strict TOML (`Cargo.toml`, `.cargo/config.toml`; no custom `[opening.*]` tables).
     TomlCargo,
-    /// CMake Option A (`#` frame, `CTest` parity, `OMNI_TEMPLATE_T4_*` & `C.1`).
+    /// CMake orchestrator Option A (`CMakeLists.txt`, `cmake.slate` & orchestrator templates).
     Cmake,
+    /// CMake reusable module Option A (`*.cmake` modules with `include_guard(GLOBAL)`).
+    CmakeModule,
     /// Go Option A (`//` frame, stdlib-only, zero CGO, `Preflight*` & `C.1 [EXEC]`).
     Go,
 }
@@ -256,6 +276,7 @@ impl TemplateFamily {
             Self::Toml => "toml",
             Self::TomlCargo => "toml_cargo",
             Self::Cmake => "cmake",
+            Self::CmakeModule => "cmake_module",
             Self::Go => "go",
         }
     }
@@ -287,7 +308,11 @@ impl TemplateFamily {
         {
             Self::C
         } else if ext.eq_ignore_ascii_case("cmake") {
-            Self::Cmake
+            if crate::auditors::opening::is_cmake_module_path(path) {
+                Self::CmakeModule
+            } else {
+                Self::Cmake
+            }
         } else if ext.eq_ignore_ascii_case("toml")
             || ext.eq_ignore_ascii_case("slate")
             || ext.eq_ignore_ascii_case("frame")
@@ -402,6 +427,8 @@ pub struct FmtTemplateSet {
     pub toml_cargo: FmtTemplateProfile,
     /// Target profile derived from `templates/cmake/{metadata..closing}_block.cmake`.
     pub cmake: FmtTemplateProfile,
+    /// Target profile derived from `templates/cmake/*_block_module.cmake` + shared Block 1.
+    pub cmake_module: FmtTemplateProfile,
     /// Target profile derived from `templates/go/{metadata..closing}_block.go`.
     pub go: FmtTemplateProfile,
 }
@@ -555,7 +582,7 @@ pub struct FmtFileResult {
 // Sub-Assembly 3.1: Live Template Discovery, Validation & Target Extraction
 // -----------------------------------------------------------------------------
 
-/// Returns true if all 25 canonical Rust, C, TOML, CMake & Go templates exist under `dir`.
+/// Returns true if all 34 canonical Rust, C, TOML, CMake & Go template files exist under `dir`.
 fn has_all_template_files(dir: &Path) -> bool {
     RUST_TEMPLATE_FILES
         .iter()
@@ -563,6 +590,7 @@ fn has_all_template_files(dir: &Path) -> bool {
         .chain(TOML_TEMPLATE_FILES.iter())
         .chain(TOML_CARGO_TEMPLATE_FILES.iter())
         .chain(CMAKE_TEMPLATE_FILES.iter())
+        .chain(CMAKE_MODULE_TEMPLATE_FILES.iter())
         .chain(GO_TEMPLATE_FILES.iter())
         .all(|rel| dir.join(rel).is_file())
 }
@@ -937,6 +965,7 @@ impl FmtTemplateSet {
             toml: load(TemplateFamily::Toml, EMBEDDED_TOML_BLOCKS)?,
             toml_cargo: load(TemplateFamily::TomlCargo, EMBEDDED_TOML_CARGO_BLOCKS)?,
             cmake: load(TemplateFamily::Cmake, EMBEDDED_CMAKE_BLOCKS)?,
+            cmake_module: load(TemplateFamily::CmakeModule, EMBEDDED_CMAKE_MODULE_BLOCKS)?,
             go: load(TemplateFamily::Go, EMBEDDED_GO_BLOCKS)?,
         })
     }
@@ -956,6 +985,11 @@ impl FmtTemplateSet {
                 TOML_CARGO_TEMPLATE_FILES,
             )?,
             cmake: load_disk_profile(dir, TemplateFamily::Cmake, CMAKE_TEMPLATE_FILES)?,
+            cmake_module: load_disk_profile(
+                dir,
+                TemplateFamily::CmakeModule,
+                CMAKE_MODULE_TEMPLATE_FILES,
+            )?,
             go: load_disk_profile(dir, TemplateFamily::Go, GO_TEMPLATE_FILES)?,
         })
     }
@@ -981,6 +1015,7 @@ impl FmtTemplateSet {
             TemplateFamily::Toml => &self.toml,
             TemplateFamily::TomlCargo => &self.toml_cargo,
             TemplateFamily::Cmake => &self.cmake,
+            TemplateFamily::CmakeModule => &self.cmake_module,
             TemplateFamily::Go => &self.go,
         }
     }
@@ -2286,11 +2321,18 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
         (&embedded.toml, false),
         (&embedded.toml_cargo, false),
         (&embedded.cmake, true),
+        (&embedded.cmake_module, true),
         (&embedded.go, true),
     ] {
-        let is_toml = matches!(prof.family, TemplateFamily::Toml | TemplateFamily::TomlCargo);
-        let expect_contracts = if is_toml { 7 } else { 6 };
-        let toml_tags_ok = !is_toml || prof.bedrock_tags.len() == 24;
+        let is_upgraded_7 = matches!(
+            prof.family,
+            TemplateFamily::Toml
+                | TemplateFamily::TomlCargo
+                | TemplateFamily::Cmake
+                | TemplateFamily::CmakeModule
+        );
+        let expect_contracts = if is_upgraded_7 { 7 } else { 6 };
+        let tags_24_ok = !is_upgraded_7 || prof.bedrock_tags.len() == 24;
         if prof.target_cols != SOVEREIGN_VAULT_COLS
             || prof.pillar_idx != 122
             || prof.room_right_idx != 120
@@ -2298,7 +2340,7 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
             || prof.right_cap_len != 21
             || prof.block_markers.len() != 5
             || prof.bedrock_chambers.is_empty()
-            || !toml_tags_ok
+            || !tags_24_ok
             || prof.bedrock_flow_markers.is_empty()
             || prof.contract_markers.len() != expect_contracts
             || prof.z_relief_markers.len() != 3
@@ -2318,6 +2360,7 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
             || !disk.toml.same_target_shape(&embedded.toml)
             || !disk.toml_cargo.same_target_shape(&embedded.toml_cargo)
             || !disk.cmake.same_target_shape(&embedded.cmake)
+            || !disk.cmake_module.same_target_shape(&embedded.cmake_module)
             || !disk.go.same_target_shape(&embedded.go)
         {
             return Err("fmt self-audit failed: disk templates diverged from embedded templates");
@@ -2330,6 +2373,7 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
         (&embedded.toml, EMBEDDED_TOML_BLOCKS),
         (&embedded.toml_cargo, EMBEDDED_TOML_CARGO_BLOCKS),
         (&embedded.cmake, EMBEDDED_CMAKE_BLOCKS),
+        (&embedded.cmake_module, EMBEDDED_CMAKE_MODULE_BLOCKS),
         (&embedded.go, EMBEDDED_GO_BLOCKS),
     ] {
         let gold = concat_template_blocks(blocks);
@@ -2380,6 +2424,26 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
         || fixed_cm.alignment.posture != TemplatePosture::NearTemplate
     {
         return Err("fmt self-audit failed: Tier 1 template repair did not restore CMake gold");
+    }
+
+    let cmake_mod_gold = concat_template_blocks(EMBEDDED_CMAKE_MODULE_BLOCKS);
+    let drifted_cm_mod = cmake_mod_gold
+        .replacen("===", "=", 1)
+        .replacen("---+", "-+", 1)
+        .replacen(" # | || [O.1] INC_GUARD", "# | || [O.1] INC_GUARD", 1);
+    let fixed_cm_mod = format_option_a_content_with_profile(
+        &drifted_cm_mod,
+        DEFAULT_FMT_TOLERANCE,
+        &embedded.cmake_module,
+    );
+    if fixed_cm_mod.formatted != cmake_mod_gold
+        || fixed_cm_mod.lines_fixed < 3
+        || !fixed_cm_mod.diagnostics.is_empty()
+        || fixed_cm_mod.alignment.posture != TemplatePosture::NearTemplate
+    {
+        return Err(
+            "fmt self-audit failed: Tier 1 template repair did not restore CMake module gold",
+        );
     }
 
     let seal_drifted = rust_gold.replacen("@scripture_seal OMNI-SEAL-V2:", "@scripture_seal O:", 1);
@@ -2472,6 +2536,7 @@ mod tests {
             (EMBEDDED_TOML_BLOCKS, &set.toml),
             (EMBEDDED_TOML_CARGO_BLOCKS, &set.toml_cargo),
             (EMBEDDED_CMAKE_BLOCKS, &set.cmake),
+            (EMBEDDED_CMAKE_MODULE_BLOCKS, &set.cmake_module),
             (EMBEDDED_GO_BLOCKS, &set.go),
         ] {
             for block in blocks {
@@ -2506,7 +2571,8 @@ mod tests {
                     || line.contains("[O.1] CRATE_NAME")
                     || line.contains("[B.1] T0_NAME")
                     || line.contains("[B.1] FN_BIND")
-                    || line.contains("[C.2] POS_1");
+                    || line.contains("[C.2] POS_1")
+                    || line.contains("[C.2.1] POS_1");
                 if is_target && !is_tier3_immutable_line(line) {
                     let p = perturb_line_once(line);
                     if p != line {
@@ -2666,6 +2732,7 @@ mod tests {
         assert!(set.toml.same_target_shape(&emb.toml));
         assert!(set.toml_cargo.same_target_shape(&emb.toml_cargo));
         assert!(set.cmake.same_target_shape(&emb.cmake));
+        assert!(set.cmake_module.same_target_shape(&emb.cmake_module));
         assert!(set.go.same_target_shape(&emb.go));
 
         assert_eq!(TemplateFamily::for_path(Path::new("x.rs")), TemplateFamily::Rust);
@@ -2748,9 +2815,30 @@ mod tests {
             TemplateFamily::Cmake
         );
         assert_eq!(
-            TemplateFamily::for_path(Path::new("rules.cmake")),
+            TemplateFamily::for_path(Path::new("opening_block.cmake")),
             TemplateFamily::Cmake
         );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("opening_block_module.cmake")),
+            TemplateFamily::CmakeModule
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("closing_block_module.cmake")),
+            TemplateFamily::CmakeModule
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("rules.cmake")),
+            TemplateFamily::CmakeModule
+        );
+        assert!(emb.cmake.bedrock_chambers.iter().any(|c| c == "O.0"));
+        assert!(emb.cmake_module.bedrock_chambers.iter().any(|c| c == "O.0"));
+        for blk in EMBEDDED_CMAKE_BLOCKS
+            .iter()
+            .chain(EMBEDDED_CMAKE_MODULE_BLOCKS.iter())
+        {
+            assert!(!blk.lines().any(|l| l.ends_with("||                 ||")));
+            assert!(blk.ends_with('\n'), "CMake template must end with LF");
+        }
 
         let frame_gold = format!("+==[ track ]{}+{}+", "=".repeat(110), "=".repeat(19));
         assert_eq!(frame_gold.len(), SOVEREIGN_VAULT_COLS);

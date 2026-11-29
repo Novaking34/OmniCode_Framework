@@ -1809,12 +1809,14 @@ pub fn run_check_invocation(
                         "fmt-templates",
                         Path::new("templates"),
                         format!(
-                            "rust={} c={} go={} toml={} cmake={} target={} cols pillar={}",
+                            "rust={} c={} go={} toml={} cmake={} cmake_mod={} target={} cols \
+                             pillar={}",
                             templates.rust.source.describe(),
                             templates.c.source.describe(),
                             templates.go.source.describe(),
                             templates.toml.source.describe(),
                             templates.cmake.source.describe(),
+                            templates.cmake_module.source.describe(),
                             templates.rust.target_cols,
                             templates.rust.pillar_idx,
                         ),

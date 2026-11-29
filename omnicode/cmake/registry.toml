@@ -1,0 +1,476 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | WORKSPACE CMAKE HOUSE REGISTRY | 5 FLOORS| [Z:+1] METADATA|| [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] OPEN      ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect 5-Floor DAG summary.     | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [M.1] OPEN      ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          cmake/registry.toml                                                                               | || [M.1] FILE      ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.cmake.registry                                                                           | || [M.2] ID        ||
+# || | @group         workspace.cmake.house_registry                                                                    | || [M.2] GROUP     ||
+# || | @layer         Workspace Infrastructure - Flat-Physical / 5-Floor Logical CMake Ladder Registry                  | || [M.2] LAYER     ||
+# || | @archetype     data_contract | toml_house                                                                        | || [M.2] KIND      ||
+# || | @ontology      PASSIVE data_contract [ toml_house ] | 5 Strict Monotonic Floors | Option A 143+1 LF = 144 B      | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
+# || | @system        OmniCode Shared CMake Build House (Flat Physical / Logical Floors 0..4)                           | || [M.4] SYSTEM    ||
+# || | @role          Pin Strict Monotonic Floors 0..4, Batons & Parity Bounds for Shared & Track CMake Orchestrators   | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; 5-Floor Ladder Over Flat CMake House Sealed)                   | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       zero-deps | CMake >=3.20 + Ninja out-of-source | strict -Werror | Triple-Rail T4 | wx_safe        | || [M.5] PROFILE   ||
+# || | @scale         O(F+M) 5 Monotonic Logical Floors (rank 0..4), 4 Class B `.cmake` Modules & 1 Class A Orchestrator| || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | @format        toml_data_contract | cmake_house_registry                                                         | || [EXT] FORMAT    ||
+# || | @generator     Ninja out-of-source (`target/cmake_trackN`) via `target/.aliases/`                                | || [EXT] GENERATOR ||
+# || | @envelope      NULL:HALT | MIN=C99+ASM | IDEAL=C99..C23+C++20..23 | MAX=5Floor_Ladder+Track_Matrix               | || [EXT] ENVELOPE  ||
+# || | @tags          domain:build class:toml_house schema:cmake_floor_dag rank_strict:true parity:track0_43            | || [EXT] CUSTOM    ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         in: include/registry.toml | out: cmake/*.cmake | orch: <TRACK 0>/CMakeLists.txt | check: cmake.rs | || [M.6] WIRING    ||
+# || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active lane).              | || [M.6] INVAR 1   ||
+# || |                2. Strict downward DAG (`rank(dep) < rank(mod)`) over flat files; modules lock `include_guard`.   | || [M.6] INVAR 2   ||
+# || |                3. Colon-free `file(REAL_PATH)` resolution + 1:1 disk-to-registry parity verified by `cmake.rs`.  | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [M.7] OPEN      ||
+# ||   : @scripture_kjv 1 Kings 7:10                                                                                    : || [Z:-1] KJV (0)  ||
+# ||   :   "And the foundation was of costly stones, even great stones, stones of ten cubits, and stones of eight       : || [Z:-1] ANCHOR   ||
+# ||   :    cubits." [C36.196]                                                                                          : || [Z:-1] ANCHOR+  ||
+# ||   : @scripture_web 1 Kings 7:11                                                                                    : || [Z:-1] WEB (+1) ||
+# ||   :   "Above were costly stones, even hewn stone, according to measure, and cedar wood." [C36.198]                 : || [Z:-1] LIGHT    ||
+# ||   : @principle     Every Floor 0..2 CMake module rests on costly, measured foundations before orchestrators build  : || [M.7] BRIDGE    ||
+# ||   :   above                                                                                                        : || [M.7] BRIDGE+   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:19b69614cdb38d5b86f2d239:1c983522839a714c3f854a1154730dbd9865457d6a89ae73       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.8] OPEN      ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Maps every CMake file cleanly onto Logical Floors 0..4 without extra subdirs so       : || [M.8] HUMAN     ||
+# ||   :     Tracks reuse shared compiler flags and factories cleanly without circular dependencies.                    : || [M.8] HUMAN+    ||
+# ||   :   For Systems Programmers & Architects: Enforces strict `rank(dep) < rank(mod)` across Floors 0..4 (`toolchain`: || [M.8] ENGINE    ||
+# ||   :     `0`, `probe_factory`: `1`, `headers`: `2`, `probe_matrix`: `3`, `CMakeLists.txt`: `4`), explicit batons,   : || [M.8] ENGINE+   ||
+# ||   :     and 1:1 disk-to-registry parity verified deterministically by Track 7 `omnicheck` Auditor #16 (`cmake.rs`).: || [M.8] ENGINE2   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [M.9] OPEN      ||
+# ||   : @metadata_contract archetype=toml_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : Identity, 5-Floor DAG schema, W^X passivity & ALGO-02 V2 witness locked; yielding Static X to Block 2.         : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | CMake House Policy & Schema      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy Firewall | O.3 House Root | O.4 Alias Seam | O.5..O.6 Gate   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & CMake House Threshold Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : Workspace-wide CMake Floor 0..4 schema, W^X passive policy & colon-free symlink seam.  | || [O.0] CLASS     ||
+# || | - [O.1]    [REQ] Schema Constants   : Pins Option A width=143, active<=100 & registry schema rev=5.              | || [O.0] ITEM_1    ||
+# || | - [O.2]    Policy Firewall          : Locks wx_safe=true, zero_deps=true, zero Python, and Ninja out-of-source.  | || [O.0] ITEM_2    ||
+# || | - [O.3]    CMake House Anchor       : Declares `[house]` Floor 0..4 bounds (5 floors, 4 modules, 1 orchestrator).| || [O.0] ITEM_3    ||
+# || | - [O.4]    Colon-Safe Alias Seam    : Pins `[opening.alias_policy]` out-of-source Ninja symlink rules.           | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual-Audience Model & Gate: `Data == Code == Docs` projection + `@intake_posture` (`toml_opening`).   | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: Required CMake House Schema Constants ([schema]) | Z=0 THRESHOLD ]--------------------------------------+ || [REQ] O.1 SCHEM ||
+# || | DOC: WHAT - Pins canonical identity, Rev 5 compatibility & 143+1 Option A structural bounds.                     | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures Track 7 `omnicheck` (`cmake.rs`) and `CMakeLists.txt` read identical house schema rules.     | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Declares `[schema]` constants at top of Opening before firewall or floor definitions.                | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.cmake.registry"                                                                                        # | || [O.1] ID        ||
+name = "omnicode.cmake.house_registry"                                                                                # | || [O.1] NAME      ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+vault_cols = 143                                                                                                      # | || [O.1] VAULT_W   ||
+max_active_cols = 100                                                                                                 # | || [O.1] ACTIVE_W  ||
+tablet_pair = "none_cmake_house_blueprint"                                                                            # | || [O.1] PAIR      ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: Workspace Build Firewall & W^X Policy ([opening.policy]) | Z=0 FIREWALL ]-------------------------------+ || [O.2] POLICY    ||
+# || | DOC: WHAT - Locks `wx_safe`, zero-Python, zero-Fetch, strict `-Werror`, and out-of-source Ninja rules.           | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps CMake modules clean across host toolchains and colon-path symlink boundaries.                  | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Exposes immutable booleans inspected across Floor 0..4 Airlocks before configure completes.          | || [O.2] DOC_HOW   ||
+[opening.policy]                                                                                                      # | || [O.2] TABLE     ||
+wx_safe = true                                                                                                        # | || [O.2] WX_SAFE   ||
+zero_deps = true                                                                                                      # | || [O.2] ZERO_DEPS ||
+strict_warnings = true                                                                                                # | || [O.2] STRICT    ||
+python_allowed = false                                                                                                # | || [O.2] NO_PYTHON ||
+fetch_content_allowed = false                                                                                         # | || [O.2] NO_FETCH  ||
+out_of_source_ninja = true                                                                                            # | || [O.2] NINJA     ||
+colon_safe_realpath = true                                                                                            # | || [O.2] REALPATH  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: Workspace CMake House Topology Anchor ([house]) | Z=0 HOUSE_ROOT ]--------------------------------------+ || [O.3] HOUSE     ||
+# || | DOC: WHAT - Pins CMake house root (`cmake`), `flat_with_track_folders` layout, and 5-floor quota counts.         | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps physical disk layout simple while enforcing strict 5-floor monotonic logical architecture.     | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Binds `[house]` counters matching `[[floors]]` (`0..4`) and `[[modules]]` (`5`) entries cleanly.     | || [O.3] DOC_HOW   ||
+[house]                                                                                                               # | || [O.3] TABLE     ||
+name = "omnicode_cmake_house"                                                                                         # | || [O.3] NAME      ||
+root_dir = "cmake"                                                                                                    # | || [O.3] ROOT_DIR  ||
+physical_layout = "flat_with_track_folders"                                                                           # | || [O.3] LAYOUT    ||
+floor_count = 5                                                                                                       # | || [O.3] FLOORS    ||
+module_count = 4                                                                                                      # | || [O.3] MODULES   ||
+orchestrator_count = 1                                                                                                # | || [O.3] ORCH      ||
+registry_entries = 5                                                                                                  # | || [O.3] ENTRIES   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: Out-of-Source Symlink Alias Policy ([opening.alias_policy]) | Z=0 ALIAS_SEAM ]--------------------------+ || [O.4] ALIAS     ||
+# || | DOC: WHAT - Pins colon-safe `target/.aliases/` resolution rules across all Floor 0..4 modules.                   | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps `${CMAKE_CURRENT_SOURCE_DIR}` colon-free while `file(REAL_PATH)` resolves repo `cmake/`.       | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Evaluated alongside `[house]` bounds before Block 3 registers shared/track `.cmake` modules.         | || [O.4] DOC_HOW   ||
+[opening.alias_policy]                                                                                                # | || [O.4] TABLE     ||
+symlink_aliases_required = true                                                                                       # | || [O.4] ALIASES   ||
+realpath_module_lookup = true                                                                                         # | || [O.4] REAL_LU   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Sets clear ground rules (zero Python, out-of-source Ninja, 5 orderly CMake floors)      : || [O.5] HUMAN     ||
+# ||   :   ahead of listing every file in Block 3.                                                                      : || [O.5] HUMAN+    ||
+# ||   : For Systems Programmers & Architects: Pins Floor 0..4 schema bounds and colon-safe symlink seams in V-Space    : || [O.5] ENGINE    ||
+# ||   :   so `omnicheck` (`cmake.rs`) can prove 1:1 disk parity & acyclic downward ranks deterministically.            : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture floors=5 | class_b_mods=4 | orch=1 | flat_disk=true | rank_strict=true | wx_safe=true          : || [O.6] POSTURE   ||
+# ||   : Zero-orphan intake verified; yielding baton from Block 2 Opening cleanly into Block 3 Body.                    : || [O.6] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | CMake 5-Floor Ladder & Module Records       | [Z:+1] BODY   || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] House Map | [B.1] [[floors]] (0..4) | [B.2] [[modules]] (5 Records) | [B.3] WHY & Contract       || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Org Chart & 5-Floor CMake Ladder (B.1..B.2 -> B.3) | Z=0 NAVIGATION ]--------------------------+ || [B.0] ORG CHART ||
+# || | - [class]  toml_body : Strict monotonic Floor 0..4 CMake dependency graph (`rank(dep) < rank(consumer)`).        | || [B.0] CLASS     ||
+# || | - [B.1] [Square]   Floor Topology (`[[floors]]`)  : Logical Floors `0..4` (`rank 0..4`) (`B.1.1`).               | || [B.0] ITEM_1    ||
+# || | - [B.2] <Triangle> Module Inventory (`[[modules]]`): Batons, exports & Triple-Rail configs for 5 files (`B.2.1`).| || [B.0] ITEM_2    ||
+# || | - [B.3] {Circle}   Dual WHY & Body Contract       : Y=Body contract & Block 4 handoff (BODY --> AUDIT).          | || [B.0] ITEM_3    ||
+# || |    Floor 4 (rank=4): <TRACK 0>/CMakeLists.txt           (deps=[0,1,2,3] | project() + CTest + 4-baton reduce)    | || [B.0] MAP_F4    ||
+# || |    Floor 3 (rank=3): cmake/track_0/probe_matrix.cmake   (deps=[0,1,2]   | .S stager + 43 probes + 0:AWAIT)       | || [B.0] MAP_F3    ||
+# || |    Floor 2 (rank=2): cmake/track_0/headers.cmake        (deps=[0]       | 7-Floor Include House 33/33 + Pass-2)  | || [B.0] MAP_F2    ||
+# || |    Floor 1 (rank=1): cmake/probe_factory.cmake          (deps=[0]       | track-agnostic C/CXX/ASM factory)      | || [B.0] MAP_F1    ||
+# || |    Floor 0 (rank=0): cmake/toolchain.cmake              (deps=[]        | T4 axioms + t4_reduce + strict binder) | || [B.0] MAP_F0    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Workspace 5-Floor CMake Ladder (`[[floors]]`) | Z=0 FLOORS ]-----------------------------------+ || [B.1] FLOORS    ||
+# || | DOC: WHAT - Declares Logical Floors `0..4` (`rank = 0..4`), `depends_on_floors`, and owned `modules`.            | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps disk tree flat while forbidding sideways `rank 0->0` / `rank 1->1` dependencies permanently.   | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Defines 5 `[[floors]]` tables consumed by Track 7 `auditors/cmake.rs::audit_cmake_registry_parity`.  | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Strict Monotonic Floor Declarations (Ranks 0..4) ]-------------------------------------------------- | || [B.1.1] DAG     ||
+[[floors]]                                                                                                            # | || [B.1.1] F0_TBL  ||
+name = "floor_0_toolchain"                                                                                            # | || [B.1.1] F0_NAME ||
+rank = 0                                                                                                              # | || [B.1.1] F0_RANK ||
+class = "cmake_module"                                                                                                # | || [B.1.1] F0_CLS  ||
+depends_on_floors = []                                                                                                # | || [B.1.1] F0_DEPS ||
+modules = ["cmake/toolchain.cmake"]                                                                                   # | || [B.1.1] F0_MODS ||
+role = "Workspace Floor 0: CheckLinkerFlag, mold/sccache guards, T4 axioms & guarded std binder"                      # | || [B.1.1] F0_ROLE ||
+[[floors]]                                                                                                            # | || [B.1.1] F1_TBL  ||
+name = "floor_1_probe_factory"                                                                                        # | || [B.1.1] F1_NAME ||
+rank = 1                                                                                                              # | || [B.1.1] F1_RANK ||
+class = "cmake_module"                                                                                                # | || [B.1.1] F1_CLS  ||
+depends_on_floors = [0]                                                                                               # | || [B.1.1] F1_DEPS ||
+modules = ["cmake/probe_factory.cmake"]                                                                               # | || [B.1.1] F1_MODS ||
+role = "Workspace Floor 1: Track-agnostic C/CXX/ASM staging & probe builders over link_lib"                           # | || [B.1.1] F1_ROLE ||
+[[floors]]                                                                                                            # | || [B.1.1] F2_TBL  ||
+name = "floor_2_track0_headers"                                                                                       # | || [B.1.1] F2_NAME ||
+rank = 2                                                                                                              # | || [B.1.1] F2_RANK ||
+class = "cmake_module"                                                                                                # | || [B.1.1] F2_CLS  ||
+depends_on_floors = [0]                                                                                               # | || [B.1.1] F2_DEPS ||
+modules = ["cmake/track_0/headers.cmake"]                                                                             # | || [B.1.1] F2_MODS ||
+role = "Track 0 Floor 2: Include House 33/33 manifest, Pass-2 fence & INTERFACE library"                              # | || [B.1.1] F2_ROLE ||
+[[floors]]                                                                                                            # | || [B.1.1] F3_TBL  ||
+name = "floor_3_track0_probe_matrix"                                                                                  # | || [B.1.1] F3_NAME ||
+rank = 3                                                                                                              # | || [B.1.1] F3_RANK ||
+class = "cmake_module"                                                                                                # | || [B.1.1] F3_CLS  ||
+depends_on_floors = [0, 1, 2]                                                                                         # | || [B.1.1] F3_DEPS ||
+modules = ["cmake/track_0/probe_matrix.cmake"]                                                                        # | || [B.1.1] F3_MODS ||
+role = "Track 0 Floor 3: .S bedrock stager, bottom-up 43-probe matrix & TESTING=OFF 0:AWAIT"                          # | || [B.1.1] F3_ROLE ||
+[[floors]]                                                                                                            # | || [B.1.1] F4_TBL  ||
+name = "floor_4_track0_orchestrator"                                                                                  # | || [B.1.1] F4_NAME ||
+rank = 4                                                                                                              # | || [B.1.1] F4_RANK ||
+class = "cmake_orchestrator"                                                                                          # | || [B.1.1] F4_CLS  ||
+depends_on_floors = [0, 1, 2, 3]                                                                                      # | || [B.1.1] F4_DEPS ||
+modules = ["<TRACK 0> : {Silicon, Boot & Hardware Probes}/CMakeLists.txt"]                                            # | || [B.1.1] F4_MODS ||
+role = "Track 0 Floor 4: Thin root CMakeLists owning project(), CTest & 4-baton reduction"                            # | || [B.1.1] F4_ROLE ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Registered CMake Modules & Orchestrators (`[[modules]]`) | Z=0 MODULES ]---------------------+ || [B.2] MODULES   ||
+# || | DOC: WHAT - Inventories every `.cmake` cog and root `CMakeLists.txt` with rank, batons, exports & T4 rail count. | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Binds baton handoffs and exported APIs into machine-checked TOML so zero hidden couplings re-emerge. | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Lists 5 `[[modules]]` entries (`B.2.1`) checked 1:1 against `[[floors]]` and live workspace files.   | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Complete Module & Orchestrator Inventory ]---------------------------------------------------------- | || [B.2.1] INV     ||
+[[modules]]                                                                                                           # | || [B.2.1] M0_TBL  ||
+path = "cmake/toolchain.cmake"                                                                                        # | || [B.2.1] M0_PATH ||
+floor = "floor_0_toolchain"                                                                                           # | || [B.2.1] M0_FLR  ||
+rank = 0                                                                                                              # | || [B.2.1] M0_RANK ||
+class = "cmake_module"                                                                                                # | || [B.2.1] M0_CLS  ||
+depends_on = []                                                                                                       # | || [B.2.1] M0_DEPS ||
+baton_in = []                                                                                                         # | || [B.2.1] M0_BIN  ||
+baton_out = ["OMNI_CMAKE_TOOLCHAIN_READY", "OMNI_CMAKE_TOOLCHAIN_CLOSING_STATE"]                                      # | || [B.2.1] M0_BOUT ||
+exports = [                                                                                                           # | || [B.2.1] M0_EXP  ||
+    "OMNI_BASE_STRICT_FLAGS",                                                                                         # | || [B.2.1] M0_EX0  ||
+    "OMNI_T4_*",                                                                                                      # | || [B.2.1] M0_EX1  ||
+    "omnicode_t4_reduce",                                                                                             # | || [B.2.1] M0_EX2  ||
+    "omnicode_bind_polyglot_std",                                                                                     # | || [B.2.1] M0_EX3  ||
+]                                                                                                                     # | || [B.2.1] M0_EXE  ||
+t4_rails = 3                                                                                                          # | || [B.2.1] M0_RAIL ||
+role = "CheckLinkerFlag, ENABLED_LANGUAGES guards, T4 axioms/reducer & guarded std binder"                            # | || [B.2.1] M0_ROLE ||
+[[modules]]                                                                                                           # | || [B.2.1] M1_TBL  ||
+path = "cmake/probe_factory.cmake"                                                                                    # | || [B.2.1] M1_PATH ||
+floor = "floor_1_probe_factory"                                                                                       # | || [B.2.1] M1_FLR  ||
+rank = 1                                                                                                              # | || [B.2.1] M1_RANK ||
+class = "cmake_module"                                                                                                # | || [B.2.1] M1_CLS  ||
+depends_on = ["cmake/toolchain.cmake"]                                                                                # | || [B.2.1] M1_DEPS ||
+baton_in = ["OMNI_CMAKE_TOOLCHAIN_READY"]                                                                             # | || [B.2.1] M1_BIN  ||
+baton_out = ["OMNI_CMAKE_PROBE_FACTORY_READY", "OMNI_CMAKE_PROBE_FACTORY_CLOSING_STATE"]                              # | || [B.2.1] M1_BOUT ||
+exports = ["omnicode_prepare_probe_source", "omnicode_add_probe", "omnicode_add_asm_probe"]                           # | || [B.2.1] M1_EXP  ||
+t4_rails = 3                                                                                                          # | || [B.2.1] M1_RAIL ||
+role = "Track-agnostic C/CXX/ASM source prep & executable builders parameterized over link_lib"                       # | || [B.2.1] M1_ROLE ||
+[[modules]]                                                                                                           # | || [B.2.1] M2_TBL  ||
+path = "cmake/track_0/headers.cmake"                                                                                  # | || [B.2.1] M2_PATH ||
+floor = "floor_2_track0_headers"                                                                                      # | || [B.2.1] M2_FLR  ||
+rank = 2                                                                                                              # | || [B.2.1] M2_RANK ||
+class = "cmake_module"                                                                                                # | || [B.2.1] M2_CLS  ||
+depends_on = ["cmake/toolchain.cmake"]                                                                                # | || [B.2.1] M2_DEPS ||
+baton_in = ["OMNI_CMAKE_TOOLCHAIN_READY"]                                                                             # | || [B.2.1] M2_BIN  ||
+baton_out = ["OMNI_TRACK0_HEADERS_READY", "OMNI_TRACK0_HEADERS_CLOSING_STATE"]                                        # | || [B.2.1] M2_BOUT ||
+exports = [                                                                                                           # | || [B.2.1] M2_EXP  ||
+    "omnicode_track0_bedrock",                                                                                        # | || [B.2.1] M2_EX0  ||
+    "OMNI_BEDROCK_PUBLIC_HEADERS",                                                                                    # | || [B.2.1] M2_EX1  ||
+    "omnicode_t0_verify_header_floor",                                                                                # | || [B.2.1] M2_EX2  ||
+]                                                                                                                     # | || [B.2.1] M2_EXE  ||
+t4_rails = 3                                                                                                          # | || [B.2.1] M2_RAIL ||
+role = "7-Floor Include House 33/33 manifest, Pass-2 fence & omnicode_track0_bedrock INTERFACE"                       # | || [B.2.1] M2_ROLE ||
+[[modules]]                                                                                                           # | || [B.2.1] M3_TBL  ||
+path = "cmake/track_0/probe_matrix.cmake"                                                                             # | || [B.2.1] M3_PATH ||
+floor = "floor_3_track0_probe_matrix"                                                                                 # | || [B.2.1] M3_FLR  ||
+rank = 3                                                                                                              # | || [B.2.1] M3_RANK ||
+class = "cmake_module"                                                                                                # | || [B.2.1] M3_CLS  ||
+depends_on = [                                                                                                        # | || [B.2.1] M3_DEPS ||
+    "cmake/toolchain.cmake",                                                                                          # | || [B.2.1] M3_DEP0 ||
+    "cmake/probe_factory.cmake",                                                                                      # | || [B.2.1] M3_DEP1 ||
+    "cmake/track_0/headers.cmake",                                                                                    # | || [B.2.1] M3_DEP2 ||
+]                                                                                                                     # | || [B.2.1] M3_DEPE ||
+baton_in = [                                                                                                          # | || [B.2.1] M3_BIN  ||
+    "OMNI_CMAKE_TOOLCHAIN_READY",                                                                                     # | || [B.2.1] M3_BI0  ||
+    "OMNI_CMAKE_PROBE_FACTORY_READY",                                                                                 # | || [B.2.1] M3_BI1  ||
+    "OMNI_TRACK0_HEADERS_READY",                                                                                      # | || [B.2.1] M3_BI2  ||
+]                                                                                                                     # | || [B.2.1] M3_BIE  ||
+baton_out = ["OMNI_TRACK0_PROBE_MATRIX_READY", "OMNI_TRACK0_PROBE_MATRIX_CLOSING_STATE"]                              # | || [B.2.1] M3_BOUT ||
+exports = [                                                                                                           # | || [B.2.1] M3_EXP  ||
+    "omnicode_stage_track0_asm_probe",                                                                                # | || [B.2.1] M3_EX0  ||
+    "omnicode_add_track0_probe",                                                                                      # | || [B.2.1] M3_EX1  ||
+    "OMNI_TRACK0_PROBE_TOTAL",                                                                                        # | || [B.2.1] M3_EX2  ||
+]                                                                                                                     # | || [B.2.1] M3_EXE  ||
+t4_rails = 3                                                                                                          # | || [B.2.1] M3_RAIL ||
+role = "Track 0 .S 20-const stager, bottom-up 43-probe matrix & TESTING=OFF 0:AWAIT lock"                             # | || [B.2.1] M3_ROLE ||
+[[modules]]                                                                                                           # | || [B.2.1] M4_TBL  ||
+path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/CMakeLists.txt"                                                 # | || [B.2.1] M4_PATH ||
+floor = "floor_4_track0_orchestrator"                                                                                 # | || [B.2.1] M4_FLR  ||
+rank = 4                                                                                                              # | || [B.2.1] M4_RANK ||
+class = "cmake_orchestrator"                                                                                          # | || [B.2.1] M4_CLS  ||
+depends_on = [                                                                                                        # | || [B.2.1] M4_DEPS ||
+    "cmake/toolchain.cmake",                                                                                          # | || [B.2.1] M4_DEP0 ||
+    "cmake/probe_factory.cmake",                                                                                      # | || [B.2.1] M4_DEP1 ||
+    "cmake/track_0/headers.cmake",                                                                                    # | || [B.2.1] M4_DEP2 ||
+    "cmake/track_0/probe_matrix.cmake",                                                                               # | || [B.2.1] M4_DEP3 ||
+]                                                                                                                     # | || [B.2.1] M4_DEPE ||
+baton_in = [                                                                                                          # | || [B.2.1] M4_BIN  ||
+    "OMNI_CMAKE_TOOLCHAIN_READY",                                                                                     # | || [B.2.1] M4_BI0  ||
+    "OMNI_CMAKE_PROBE_FACTORY_READY",                                                                                 # | || [B.2.1] M4_BI1  ||
+    "OMNI_TRACK0_HEADERS_READY",                                                                                      # | || [B.2.1] M4_BI2  ||
+    "OMNI_TRACK0_PROBE_MATRIX_READY",                                                                                 # | || [B.2.1] M4_BI3  ||
+]                                                                                                                     # | || [B.2.1] M4_BIE  ||
+baton_out = ["OMNI_TRACK0_CLOSING_STATE", "OMNI_TRACK0_STATUS"]                                                       # | || [B.2.1] M4_BOUT ||
+exports = ["omnicode_track0_bedrock", "CTest_43_Bedrock_Probes"]                                                      # | || [B.2.1] M4_EXP  ||
+t4_rails = 3                                                                                                          # | || [B.2.1] M4_RAIL ||
+role = "Track 0 Floor 4 thin orchestrator owning project(), CTest & realpath module delegation"                       # | || [B.2.1] M4_ROLE ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.3] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Keeps physical folders simple while giving every CMake file one clear floor (0 to 4)    : || [B.3] HUMAN     ||
+# ||   :   and explicit baton inputs/outputs so nothing depends sideways or circularly.                                 : || [B.3] HUMAN+    ||
+# ||   : For Systems Programmers & Architects: Encodes strict `rank(dep) < rank(consumer)`, Triple-Rail T4 metadata,    : || [B.3] ENGINE    ||
+# ||   :   and 1:1 disk coverage verified automatically by Track 7 `auditors/cmake.rs`.                                 : || [B.3] ENGINE+   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | floors=5 | modules=4 | orchestrators=1 | t4_rails=3 : || [B.3] CONTRACT  ||
+# ||   : @body_contract+ strict_monotonic_dag=true | flat_physical=true | no_leak=true                                  : || [B.3] CONTRACT+ ||
+# ||   : 5-Floor CMake House inventory sealed in Y-Space; yielding baton to Block 4 Audit verification.                 : || [B.3] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | CMake House QA Bench       | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge | A.5 Proof Sheet | A.6 WHY            || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: QA INDEX & CMake House Audit Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) ]-----------+ || [A.0] QA_INDEX  ||
+# || | - [A.1] [VERIFY]     : Locks `[audit.invariants]` (`floor_count=5`, `module_count=4`, `orchestrator_count=1`).   | || [A.0] ITEM_1    ||
+# || | - [A.2] [VALIDATE]   : Rejects module `project()`, rank inversion, missing guard & `EQUAL 43` probe drift.       | || [A.0] ITEM_2    ||
+# || | - [A.3] [ASSERT]     : Binds `omnicheck fmt`, `seal`, `omni gate t0/t7` & live 5-target parity checks.           | || [A.0] ITEM_3    ||
+# || | - [A.4] [EMERGE]     : Defines forward-only Floor `0..4` signal table & DAR recovery coordinates.                | || [A.0] ITEM_4    ||
+# || | - [A.5] [PROOF]      : Emits `[audit.proof_sheet]` (`VALID + SOUND -> +1:PROCEED`) ahead of Block 5 Closing.     | || [A.0] ITEM_5    ||
+# || | - [A.6] [WHY]        : Everyday + Verifier audit contract locking 5-Floor parity before Closing release.         | || [A.0] ITEM_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass ([audit.invariants]) | Z=0 ALWAYS_PASS ]-------------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Pins exact workspace counts for Floors (5), Class B modules (4), Class A root (1), headers & probes. | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Stops silent module deletion, horizontal coupling, or Track header/probe drift at schema load time.  | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Publishes `[audit.invariants]` checked against `[house]`, `[[floors]]`, and live workspace paths.    | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: House Floor, Module, Orchestrator & Track 0 Count Invariants ]-------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1] TABLE     ||
+floor_count = 5                                                                                                       # | || [A.1] FLOORS    ||
+module_count = 4                                                                                                      # | || [A.1] MODULES   ||
+orchestrator_count = 1                                                                                                # | || [A.1] ORCH      ||
+registry_entries = 5                                                                                                  # | || [A.1] ENTRIES   ||
+track0_public_headers = 33                                                                                            # | || [A.1] T0_PUB    ||
+track0_asm_headers = 33                                                                                               # | || [A.1] T0_ASM    ||
+track0_probe_total = 43                                                                                               # | || [A.1] T0_PROBE  ||
+option_a_vault_cols = 143                                                                                             # | || [A.1] VAULT_W   ||
+max_line_cols = 100                                                                                                   # | || [A.1] MAX_COLS  ||
+acyclic_floor_dag = true                                                                                              # | || [A.1] DAG       ||
+strict_rank_order = true                                                                                              # | || [A.1] RANK_MONO ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail ([audit.never_fail]) | Z=0 NEVER_FAIL ]-------------------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Documents mandatory rejection laws enforced by `cmake.rs` and live CMake Airlock sections.           | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures module `project()` leaks, sideways rank inversion, or bogus T4 inputs always trip cleanly.   | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - Enumerates explicit `NULL:HALT` and `-1:ROLLBACK` tripwires in `[audit.never_fail]`.                 | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Negative Rejections (Module Project, Guard, Rank Skew & Probe Drift) ]------------------------------ | || [A.2.1] REJECT  ||
+[audit.never_fail]                                                                                                    # | || [A.2] TABLE     ||
+reject_module_project = "NULL:HALT when any *.cmake module declares project(...) outside root"                        # | || [A.2] REJ_PRJ   ||
+reject_missing_guard = "returns NULL:HALT when any *.cmake module omits include_guard(GLOBAL)"                        # | || [A.2] REJ_GRD   ||
+reject_rank_inversion = "NULL:HALT when any module depends_on target with rank >= consumer rank"                      # | || [A.2] REJ_RANK  ||
+reject_colon_ninja_leak = "-1:ROLLBACK when CMAKE_CURRENT_SOURCE_DIR escapes symlink into rules"                      # | || [A.2] REJ_CLN   ||
+reject_probe_skew = "triggers NULL:HALT when registered Track 0 CTest targets diverge from EQUAL 43"                  # | || [A.2] REJ_PRB   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions ([audit.assertions]) | Z=0 ASSERTIONS ]----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Pins executable `omnicheck`, `omni gate` & live 5-target parity checks verifying this registry.      | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Guarantees documentation in `registry.toml` never drifts out of sync with disk files or CTest loops. | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Lists canonical CLI commands and all 5 live parity paths under `[audit.assertions]`.                 | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Executable Parity Gate Commands & Live 5-Target Path Binding ]-------------------------------------- | || [A.3.1] PARITY  ||
+[audit.assertions]                                                                                                    # | || [A.3] TABLE     ||
+omnicheck_fmt = "omnicheck fmt --check cmake/registry.toml cmake/*.cmake cmake/track_0/*.cmake"                       # | || [A.3] FMT       ||
+omnicheck_seal = "omnicheck seal --verify cmake/registry.toml cmake/*.cmake cmake/track_0/*.cmake"                    # | || [A.3] SEAL      ||
+omni_gate_t0 = "omni gate t0 --reconfigure"                                                                           # | || [A.3] GATE_T0   ||
+omni_gate_t7 = "omni gate t7"                                                                                         # | || [A.3] GATE_T7   ||
+relational_invariant = "cmake/registry.toml (5 floors, 4 mods, 1 orch) == cmake/** & 43 probes"                       # | || [A.3] REL_INV   ||
+below_clear_action = "flag Floor / Rank / Probe Count drift cleanly (< +1:CLEAR)"                                     # | || [A.3] BELOW     ||
+parity_targets = [                                                                                                    # | || [A.3] TARGETS   ||
+    "cmake/toolchain.cmake",                                                                                          # | || [A.3] TGT_0     ||
+    "cmake/probe_factory.cmake",                                                                                      # | || [A.3] TGT_1     ||
+    "cmake/track_0/headers.cmake",                                                                                    # | || [A.3] TGT_2     ||
+    "cmake/track_0/probe_matrix.cmake",                                                                               # | || [A.3] TGT_3     ||
+    "<TRACK 0> : {Silicon, Boot & Hardware Probes}/CMakeLists.txt",                                                   # | || [A.3] TGT_4     ||
+]                                                                                                                     # | || [A.3] END_TGTS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR | Z=0 EMERGENCE ]------------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Maps Floor 0..4 configure signals and deterministic `[audit.dar]` recovery routes.                   | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures upstream callers (`omni gate t0`, `cmake.rs`) resolve faults in O(1) without guesswork.      | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Defines `[audit.emergence]`, `[audit.signals]`, and `[audit.dar]` key tables cleanly.                | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition, T4 Signal Quad & DAR Recovery Table ]------------------------------------- | || [A.4.1] SIG_DAR ||
+[audit.emergence]                                                                                                     # | || [A.4] E_TABLE   ||
+rung_layer = "Workspace CMake House -> Track Ninja configure, CTest & Track 7 omnicheck 1 up"                         # | || [A.4] RUNG      ||
+dag_direction = "forward_only_floor0_to_floor4_strict_monotonic_rank"                                                 # | || [A.4] DAG_DIR   ||
+halting_gate = "NULL:TRIPWIRE if rank_dep >= rank_mod, module leaks project(), or CTest != 43"                        # | || [A.4] HALT_GT   ||
+[audit.signals]                                                                                                       # | || [A.4] S_TABLE   ||
+clear_pos1 = "+1:CLEAR -> all 5 floors, 4 *.cmake, 1 orch, 33/33 hdrs & 43/43 CTest green"                            # | || [A.4] SIG_P1    ||
+catch_0 = "0:CATCH -> BUILD_TESTING=OFF holds factory/matrix/orch calmly in 0:AWAIT (probes=0)"                       # | || [A.4] SIG_0     ||
+throw_neg1 = "-1:THROW -> missing header, baton drift, or rank skew routed via [audit.dar]"                           # | || [A.4] SIG_N1    ||
+tripwire_null = "NULL:TRIPWIRE -> module project() leak, missing guard, or invalid domain halts"                      # | || [A.4] SIG_NL    ||
+[audit.dar]                                                                                                           # | || [A.4] D_TABLE   ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 5 floors + 4+1"                          # | || [A.4] DAR_1     ||
+check_validate = "sec=A.2 | target=cmake/**/*.cmake | res=R10 | restore=strict rank< + guard"                         # | || [A.4] DAR_2     ||
+check_assertions = "sec=A.3 | target=track0_43_ctest | res=R15 | restore=run omni gate t0"                            # | || [A.4] DAR_3     ||
+check_emergence = "sec=A.4 | target=cmake/registry.toml | res=R5 | restore=sync DAG | halt=NULL"                      # | || [A.4] DAR_4     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Section 5 - Proof Sheet Synthesis ([audit.proof_sheet]) | Z=0 PROOF_SHEET ]---------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Guarantees Sound `+1:PROCEED` standing only when Floor 0..4 house modules and CTest align 100%.      | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] TABLE     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] S1        ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] S2        ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] S3        ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] S4        ||
+validity = "VALID"                                                                                                    # | || [A.5] VALIDITY  ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUNDNESS ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESC       ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Proves every CMake module sits on the right floor (0..4) and Track 0 compiles cleanly.  : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Binds 5-floor monotonic CMake house invariants against live disk modules.  : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTR_2   ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=cmake_house | AUDIT --> CLOSING) | Z=0 T4 PORT ]---------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Workspace CMake House registry closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).    | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` Floor 0..4 house topology & 4 CMake/Track/Validator consumers.    | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` & `[closing.rails]` Double/Triple-Rail safe-stop policy.        | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` bound cleanly to `[audit.proof_sheet]` without cache mutations.      | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : `@closing_contract` commit gate locking `pass_on` / `rest` / `refused`.               | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Registry Final State & Downward Seam Handoff ([closing.handoff]) | Z=0 PLAY ]--------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Publishes Floor 0..4 CMake House readiness handoff across shared, Track 0 & Track 7 consumers.       | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Makes every consumer's contract surface explicit without parsing all 5 files individually.           | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Exports `[closing.handoff]` with live Floor 4 orchestrator path and consumer list.                   | || [C.1] DOC_HOW   ||
+[closing.handoff]                                                                                                     # | || [C.1] TABLE     ||
+role = "cmake_house"                                                                                                  # | || [C.1] ROLE      ||
+lifecycle = "floor_0_4_active"                                                                                        # | || [C.1] LIFECYCLE ||
+orchestrator = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/CMakeLists.txt"                                         # | || [C.1] ORCH      ||
+contract_role = "Workspace 5-Floor CMake ladder over flat files uniting modules & orchestrators"                      # | || [C.1] CROLE     ||
+downstream_consumers = [                                                                                              # | || [C.1] CONSUMERS ||
+    "cmake/toolchain.cmake",                                                                                          # | || [C.1] CON_0     ||
+    "cmake/probe_factory.cmake",                                                                                      # | || [C.1] CON_1     ||
+    "track_0:headers_and_probe_matrix",                                                                               # | || [C.1] CON_2     ||
+    "track_7:validator/omnicheck",                                                                                    # | || [C.1] CON_3     ||
+]                                                                                                                     # | || [C.1] END_CON   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Rail Diagnostics ([closing.positions] / [closing.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Defines all 4 T4 outcomes and reverse-walk rails across the 5-Floor CMake House.                     | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Aligns static registry policy with executable CMake Triple-Rail (`Closing<--Audit<--Body`) handling. | || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Publishes `[closing.positions]` & `[closing.rails]` cleanly ahead of Proof Card seal.                | || [C.2] DOC_HOW   ||
+[closing.positions]                                                                                                   # | || [C.2] POS_TBL   ||
+proceed_pos1 = "+1:PROCEED -> Floors 0..4 (4 modules, 1 orch) & 43/43 Track 0 CTest green"                            # | || [C.2] POS_1     ||
+await_0 = "0:AWAIT -> Track 1..6 orchestrators await onboarding; BUILD_TESTING=OFF rests calmly"                      # | || [C.2] POS_2     ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches rank, header count or baton skew cleanly"                   # | || [C.2] POS_3     ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks CMake House"                            # | || [C.2] POS_4     ||
+[closing.rails]                                                                                                       # | || [C.2] RAIL_TBL  ||
+rail_mode = "double_rail_toml_governing_triple_rail_cmake"                                                            # | || [C.2] R_MODE    ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 CMake House proof bench)"                             # | || [C.2] R_FWD     ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2] R_REV     ||
+single_halt_recovery = "Single HALT isolates module/orchestrator skew; steps to 0:AWAIT cleanly"                      # | || [C.2] R_SINGLE  ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks CMake House release for Operator"                         # | || [C.2] R_DOUBLE  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card Seal & Status Synchronization ([closing.seal]) | Z=0 RECORD ]-----------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds `[audit.proof_sheet]` and Block 3 5-Floor inventory into `[closing.seal]`.                     | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps Closing Proof Card 1:1 synced with Floor 0..4 topological definitions.                         | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Emits `[closing.seal]` fields matched verbatim to Proof Card & Block 4 A.5 verdict.                  | || [C.3] DOC_HOW   ||
+[closing.seal]                                                                                                        # | || [C.3] TABLE     ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3] PS_REF    ||
+body_ref = "Block 3 B.1..B.2 (Floors 0..4 | 4 modules + 1 orch | 43 probes)"                                          # | || [C.3] BD_REF    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3] COORD     ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3] STATE     ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3] RECON     ||
+status = "CMAKE_HOUSE_FLOOR0_4_SEALED"                                                                                # | || [C.3] STATUS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Passes registry seal ONLY when `floor_count=5`, `rank_strict=true`, & disk parity hold `+1:CLEAR`. : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | floors=5 | role=cmake_house | t4_state=+1:PROCEED | commit_mode=pass_on : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_positions=4 | double_rail=true | proof_bound=true | witness_states=4 | third_key=true    : || [C.4] CONTRACT+ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms every CMake module sits on its strict floor (0..4) before configure runs.      : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Holds `+1:PROCEED` across 4 consumers, Floors 0..4 & Track 0 CTest parity.: || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Floors 0..4 CMake ladder, Track 0 orchestrator & 43 CTest probes green.     : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Future Track 1..6 leaf additions await onboarding cleanly without churn.    : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags floor rank inversion or missing include_guard quickly.   : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Leaked project() inside a module or corrupted seal locks the CMake House.   : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key 2 Timothy 4:8 (open:WEB) [C123.0[-----]]                                                  : || [C.5] 3RD_KEY   ||
+# ||   :   "From now on, there is stored up for me the crown of righteousness, which the Lord, the righteous judge, will: || [C.5] 3RD_TXT   ||
+# ||   :    give to me on that day; and not to me only, but also to all those who have loved his appearing."            : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

@@ -148,7 +148,7 @@ autoexamples = false                                                            
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Shared Core Library Target ([lib]) | Z=0 LIBRARY ]---------------------------------------------+ || [B.1] LIB_BOX   ||
 # || | DOC: WHAT - Declares the zero-dependency `omnicheck` Rust library entry point at `src/lib.rs`.                   | || [B.1] DOC_WHAT  ||
-# || | DOC: WHY  - All rule parsers, 15 active auditors & ALGO-02 ledger primitives live in one shared library crate.   | || [B.1] DOC_WHY   ||
+# || | DOC: WHY  - All rule parsers, 16 active auditors & ALGO-02 ledger primitives live in one shared library crate.   | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Audited as `lib=1` under `class=cargo_body` and paired 1:1 with sibling CLI binaries.                | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Library Target Manifest Entry ([lib]) ]------------------------------------------------------------- | || [B.1.1] LIB     ||
 [lib]                                                                                                                 # | || [B.1.1] LIB_SEC ||

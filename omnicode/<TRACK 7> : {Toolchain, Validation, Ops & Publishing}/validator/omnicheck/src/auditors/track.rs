@@ -620,7 +620,7 @@ pub fn audit_track_dir_with_options(
     if cmake_path.is_file() {
         match fs::read(&cmake_path) {
             Ok(bytes) => {
-                crate::auditors::metadata::audit_cmake_content_with_rules(
+                crate::auditors::cmake::audit_cmake_content_with_rules(
                     &cmake_path,
                     &bytes,
                     &eff_rules,
@@ -633,6 +633,43 @@ pub fn audit_track_dir_with_options(
                 None,
                 format!("Failed to read Track CMakeLists.txt: {e}"),
             ),
+        }
+        audit_cmake_modules_in_dir(
+            &track_dir.join("cmake"),
+            &eff_rules,
+            &mut root_docs,
+            report,
+        );
+        if let Some(ws_root) = track_dir.parent() {
+            let shared_cmake = ws_root.join("cmake");
+            let reg_toml = shared_cmake.join("registry.toml");
+            if reg_toml.is_file() {
+                match fs::read(&reg_toml) {
+                    Ok(bytes) => {
+                        audit_toml_content_with_rules(&reg_toml, &bytes, &eff_rules, report);
+                        root_docs.push((reg_toml, bytes));
+                    }
+                    Err(e) => report.push_error(
+                        &reg_toml,
+                        None,
+                        format!("Failed to read shared cmake/registry.toml: {e}"),
+                    ),
+                }
+            }
+            audit_cmake_modules_in_dir(&shared_cmake, &eff_rules, &mut root_docs, report);
+            if !policy.track_id.is_empty() {
+                audit_cmake_modules_in_dir(
+                    &shared_cmake.join(&policy.track_id),
+                    &eff_rules,
+                    &mut root_docs,
+                    report,
+                );
+            }
+            crate::auditors::cmake::audit_cmake_registry_parity(
+                &shared_cmake,
+                &policy.track_id,
+                report,
+            );
         }
     }
     for (slate_name, kind_label) in [("cargo.slate", "Cargo"), ("cmake.slate", "CMake")] {
@@ -806,6 +843,40 @@ pub fn audit_track_dir_with_options(
             report.closing_misaligned
         ),
     );
+}
+
+/// Audits all direct `*.cmake` module files inside `dir` in deterministic path order.
+fn audit_cmake_modules_in_dir(
+    dir: &Path,
+    rules: &RuleSet,
+    docs: &mut Vec<(PathBuf, Vec<u8>)>,
+    report: &mut CheckReport,
+) {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    let mut paths: Vec<PathBuf> = entries
+        .filter_map(Result::ok)
+        .map(|ent| ent.path())
+        .filter(|p| {
+            p.is_file()
+                && p.extension()
+                    .and_then(|s| s.to_str())
+                    .is_some_and(|e| e.eq_ignore_ascii_case("cmake"))
+        })
+        .collect();
+    paths.sort();
+    for p in paths {
+        match fs::read(&p) {
+            Ok(bytes) => {
+                crate::auditors::cmake::audit_cmake_content_with_rules(
+                    &p, &bytes, rules, report,
+                );
+                docs.push((p, bytes));
+            }
+            Err(e) => report.push_error(&p, None, format!("Failed to read CMake module: {e}")),
+        }
+    }
 }
 
 /// Verifies every Track root file claiming `(KJV, WEB)` Scripture witnesses uses a unique pair.
@@ -1042,6 +1113,42 @@ mod tests {
         assert_eq!(miss_t, vec!["a", "z"]);
         assert_eq!(C_POLYGLOT_STDS, ["c99", "c11", "c17", "c23"]);
         assert_eq!(CXX_POLYGLOT_STDS, ["c++20", "c++23"]);
+    }
+
+    #[test]
+    fn test_track_sec3_cmake_modules_in_dir_sweep() {
+        let tmp_dir = std::env::temp_dir().join(format!(
+            "omnicheck_cmake_sweep_test_{}",
+            std::process::id()
+        ));
+        let track_sub = tmp_dir.join("track_0");
+        let _ = fs::remove_dir_all(&tmp_dir);
+        fs::create_dir_all(&track_sub).expect("create temp cmake dir");
+        fs::write(
+            tmp_dir.join("toolchain.cmake"),
+            "# BLOCK 1:\n# BLOCK 2:\ninclude_guard(GLOBAL)\n\
+             # BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        )
+        .expect("write clean module");
+        fs::write(
+            track_sub.join("bad_mod.cmake"),
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n\
+             project(Disallowed)\n",
+        )
+        .expect("write bad module");
+        fs::write(tmp_dir.join("ignored.txt"), "not cmake").expect("write txt");
+
+        let rules = RuleSet::builtin_rev5();
+        let mut docs = Vec::new();
+        let mut report = CheckReport::default();
+        audit_cmake_modules_in_dir(&tmp_dir, &rules, &mut docs, &mut report);
+        assert_eq!(docs.len(), 1);
+        assert_eq!(report.error_count(), 0, "{:?}", report.issues);
+
+        audit_cmake_modules_in_dir(&track_sub, &rules, &mut docs, &mut report);
+        assert_eq!(docs.len(), 2);
+        assert!(report.error_count() >= 2, "{:?}", report.issues);
+        let _ = fs::remove_dir_all(&tmp_dir);
     }
 
     // -------------------------------------------------------------------------

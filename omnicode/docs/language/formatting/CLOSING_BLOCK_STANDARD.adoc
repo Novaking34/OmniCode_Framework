@@ -13,7 +13,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-22                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-29                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -160,6 +160,13 @@ Hidden static initializers and cyclic module `init()` hooks destroy boot predict
 * **Stateful Subsystems (`init_teardown`):** Isolate dormant `init()` / `New*()` / `Stop()` / `Close()` teardown strictly inside Block 5, never self-invoking at import/load time.
 * **Orchestrators (`orchestrator`):** Act as the sole bottom-up ignition switch (`Rank 0 -> 1 -> 2`), running Block 4 pre-flight before simulation/networking starts and guaranteeing deterministic teardown on every exit path.
 * **Class A (`toml_closing`) vs. Class B (`cargo_closing`):** Class A TOMLs use `[closing.{handoff,positions,rails,seal}]` (`closing_block.toml`). Class B Cargo manifests (`Cargo.toml`) place Cargo-native `[profile.{dev,release,bench}]` in `C.1 [PLAY]` and nest closing tables under `[package.metadata.closing*]` (`closing_block_cargo.toml`), while `.cargo/config.toml` keeps Cargo-native `[term]` plus strictly comment-framed `[RESERVED]` / `[POSITIONS]` / `[RAILS]` / `[PROOF CARD]` boxes so `cargo` never rejects unknown keys.
+
+=== Executable CMake Block 5: Live 4-Way Router & Triple-Rail Reverse Walk Law
+
+For executable CMake orchestrators (`closing_block.cmake`) and modules (`closing_block_module.cmake`), hardcoding `set(..._CLOSING_STATE "+1:PROCEED")` is forbidden and rejected statically by `auditors/cmake.rs::audit_cmake_t4_decisions`. Block 5 acts as the sole commit/halt boundary fed by Block 4 `A.5`:
+
+1. *Live `if/elseif` 4-Way Verdict Router (`C.1.1`):* Must branch explicitly over `+1:PROCEED` (`commit_mode = "pass_on"`, `READY = TRUE`), `0:AWAIT` (`commit_mode = "rest"`, `READY = TRUE` so `BUILD_TESTING=OFF` configures calmly with `probes=0`), `-1:ROLLBACK` (`commit_mode = "refused"`, `READY = FALSE`), and `else() -> NULL:HALT` (`commit_mode = "refused"`, `READY = FALSE`).
+2. *Bounded Triple-Rail Reverse Walk & Canonical Tags (`C.1.1`, `C.2.1`, `C.3.1`):* On `-1:ROLLBACK` or `NULL:HALT`, `message(FATAL_ERROR ...)` must format the bounded reverse walk `Closing<--Audit(dar_sec:dar_target)<--Body(body_t4)` plus restoration hint; `C.2.1` safe-stop exit pins start cleanly at `[C.2.1] POS_1` (not `[C.2] POS_1`); and `C.3.1` Proof Card `status=` stays synchronized 1:1 with `C.1.1` `*_STATUS`.
 
 === Canonical `14`-Key `@closing_contract` & Four-Era / Triadic Witness Notes
 

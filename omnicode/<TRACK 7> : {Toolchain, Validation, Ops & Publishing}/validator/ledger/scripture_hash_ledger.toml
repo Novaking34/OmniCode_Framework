@@ -89,9 +89,9 @@
 [ledger]                                                                                                              # | || [O.1] LEDGER_TB ||
 algorithm = "ALGO-02"                                                                                                 # | || [O.1] ALGO      ||
 seal_maturity = "V2_TRIADIC_HMAC96"                                                                                   # | || [O.1] MATURITY  ||
-entry_count = 167                                                                                                     # | || [O.1] ENTRIES   ||
-group_count = 25                                                                                                      # | || [O.1] GROUPS    ||
-chain_head = "9a111e8d30cb52df08587d4e1acf3ee1b2beeebadec13d1d049b9862ae37e636"                                       # | || [O.1] CHAIN_HEAD||
+entry_count = 172                                                                                                     # | || [O.1] ENTRIES   ||
+group_count = 30                                                                                                      # | || [O.1] GROUPS    ||
+chain_head = "e90a3d5197273a80744d50341ebf9799e666ac73aba6c4897384171a3afcb5ef"                                       # | || [O.1] CHAIN_HEAD||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 # || +---[ O.2: Append-Only, Zero-Dep & Offline Verification Firewall | Z=0 FIREWALL ]----------------------------------+ || [O.2] FIREWALL  ||
 # || | DOC: WHAT - Enforces passive read-only inspection, zero external deps, zero Python & zero network egress.        | || [O.2] DOC_WHAT  ||
@@ -201,10 +201,78 @@ third_coord = "C1.169[+--+0]"
 shape_digest = "d3c4bf67c4f57c1a"
 t4_mint = "+1:PROCEED"
 
-# ---[ B.1.2: DOMAIN 01 - LANGUAGE & FORMATTING DOCS ]---
-# --- GROUP: omnicode.docs.formatting (9 files, seq 4..12) ---
+# --- GROUP: workspace.cmake.floor0_probe_factory (1 file, seq 4..4) ---
 [[seals]]
 seq = 4
+file_id = "omnicode.cmake.probe_factory"
+file_path = "cmake/probe_factory.cmake"
+group_tag = "workspace.cmake.floor0_probe_factory"
+kjv_ref = "Exodus 28:6"
+web_ref = "Exodus 26:31"
+kjv_coord = "C9.112[00-00]"
+web_coord = "C9.79[-+++0]"
+principle = """\
+  Single-cog C, CXX, and ASM probe staging shapes heterogeneous standards with skillful \
+  precision"""
+pair_hash = "4d28cf0474d1d5257fe7ee2ceccb2c2a0410aa3f77f6f90aef7ffa6c9052962a"
+chain_hash = "d66963a0873694d15b1acb7941f0f4c6a86e20b56d89991c51097267261c10fb"
+seal = "OMNI-SEAL-V2:O:15122d4243fd3ad5d698f726:2bf1a7e28213b5f66fefd19082eb844ddef0e7a4634b9501"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Job 15:9"
+third_coord = "C54.93[0-00-]"
+shape_digest = "244de881b135e846"
+t4_mint = "+1:PROCEED"
+
+# --- GROUP: workspace.cmake.floor0_toolchain (1 file, seq 5..5) ---
+[[seals]]
+seq = 5
+file_id = "omnicode.cmake.toolchain"
+file_path = "cmake/toolchain.cmake"
+group_tag = "workspace.cmake.floor0_toolchain"
+kjv_ref = "Proverbs 17:27"
+web_ref = "Proverbs 14:27"
+kjv_coord = "C69.133[00++0]"
+web_coord = "C69.36[-00--]"
+principle = """\
+  Strict zero-warning compiler flags spare noise while turning every build away from UB snares"""
+pair_hash = "59e6a9cec7b63038969b17bf82040aafb605baf9ee6121ff5075259668071448"
+chain_hash = "67fa83bff4eb816632dbae5283c0a0f470041a97ae7878833f833d6a27f0893f"
+seal = "OMNI-SEAL-V2:O:16a9003d8d85eca4ff13a778:8c19088be5e71d429e4fb6ea3cad55863ee6ba26038b8412"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "1 Chronicles 2:36"
+third_coord = "C42.138[0+-0-]"
+shape_digest = "d57e5644dfbfa862"
+t4_mint = "+1:PROCEED"
+
+# --- GROUP: workspace.cmake.house_registry (1 file, seq 6..6) ---
+[[seals]]
+seq = 6
+file_id = "omnicode.cmake.registry"
+file_path = "cmake/registry.toml"
+group_tag = "workspace.cmake.house_registry"
+kjv_ref = "1 Kings 7:10"
+web_ref = "1 Kings 7:11"
+kjv_coord = "C36.196[+0-+0]"
+web_coord = "C36.198[+00--]"
+principle = """\
+  Every Floor 0..2 CMake module rests on costly, measured foundations before orchestrators \
+  build above"""
+pair_hash = "bec892f4bd5c5b31aa091c2c2dfecffd4802b6b40e3b909c3d399de9ada30d92"
+chain_hash = "70cd1cb6fe38c40be133d9ccd172171eabe5e2b9bdc56761ea80216dfa04ab77"
+seal = "OMNI-SEAL-V2:O:19b69614cdb38d5b86f2d239:1c983522839a714c3f854a1154730dbd9865457d6a89ae73"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "2 Timothy 4:8"
+third_coord = "C123.0[-----]"
+shape_digest = "97cc4854c865ae31"
+t4_mint = "+1:PROCEED"
+
+# ---[ B.1.2: DOMAIN 01 - LANGUAGE & FORMATTING DOCS ]---
+# --- GROUP: omnicode.docs.formatting (9 files, seq 7..15) ---
+[[seals]]
+seq = 7
 file_id = "omnicode.docs.language.formatting.audit_block_standard"
 file_path = "docs/language/formatting/AUDIT_BLOCK_STANDARD.adoc"
 group_tag = "omnicode.docs.formatting"
@@ -215,7 +283,7 @@ web_coord = "C92.121[00000]"
 principle = """\
   Self-auditing plumb lines separate Valid/Sound truth from drift or confusion before handoff"""
 pair_hash = "6216fa8bb2902fb2eee5d29bac59f7137817553b0d6b054a6c533a79e82dbd6a"
-chain_hash = "f0486f56ad539b59168b197172961753cd37f294b00ea226e9b5d15ce00f65da"
+chain_hash = "f19bef21c27a58924bf602486068413f5d75b89b4e71174819d05d63841ef18b"
 seal = "OMNI-SEAL-V2:O:d6cea81d7b19d54e015e10ac:7b565f9a4b9c47eed595b2ee41290025f1998c03d96dcabc"
 seal_version = "V2"
 seal_mode = "open"
@@ -225,7 +293,7 @@ shape_digest = "2e0c54bb010c89bc"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 5
+seq = 8
 file_id = "omnicode.docs.language.formatting.body_block_standard"
 file_path = "docs/language/formatting/BODY_BLOCK_STANDARD.adoc"
 group_tag = "omnicode.docs.formatting"
@@ -235,17 +303,17 @@ kjv_coord = "C45.229[++000]"
 web_coord = "C123.46[-0+-0]"
 principle = "Modular rooms organize skillful body work cleanly for every builder"
 pair_hash = "16c42be6ad1395a0c75b78efc6bb116513cbd8eb58ab4925fcb8d9d9b592ac7d"
-chain_hash = "27c8d61e7cedc5d9cc80522bfe8b33ab9d5d479a688e45c541ee5b4b66292979"
-seal = "OMNI-SEAL-V2:O:4964fa6bc67959a1d53a348b:78516d2801c3d0d29e7c09039af8f7fd4411e9ea26c1fb96"
+chain_hash = "28ad65f87a675dc99ff42f970a2b2f1ec570c9733a24d9e0c02b62407fbe4156"
+seal = "OMNI-SEAL-V2:O:b37f3fd5dd03534077c84a5c:0dccb3de9cbe16dc6705591c3940d1d15d689b67c0380edd"
 seal_version = "V2"
 seal_mode = "open"
 third_ref = "Psalms 44:10"
 third_coord = "C60.5[---0+]"
-shape_digest = "b464fa132fd81883"
+shape_digest = "9e282729d3805339"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 6
+seq = 9
 file_id = "omnicode.docs.language.formatting.closing_block_standard"
 file_path = "docs/language/formatting/CLOSING_BLOCK_STANDARD.adoc"
 group_tag = "omnicode.docs.formatting"
@@ -255,7 +323,7 @@ kjv_coord = "C71.184[+-+00]"
 web_coord = "C23.204[+00+-]"
 principle = "Honest four-state T4 gates seal finished work cleanly for consumers"
 pair_hash = "1f37ca6dd7c5ae4fa495bb7388e62e00952127bb5ce596ce1d5bbb8f2ba20a71"
-chain_hash = "995be1e28afafc6cdaed9899c00569167f2ac2845703d3bb58908792550393f0"
+chain_hash = "e0527bb51386fe9e4c9aff358dbd091f8c65d99f7467009cb31c81cd9533ac60"
 seal = "OMNI-SEAL-V2:O:c963277819b45617025485f0:8a7134d49dd205541c63976ee1d6f09d6359412df9d677d8"
 seal_version = "V2"
 seal_mode = "open"
@@ -265,7 +333,7 @@ shape_digest = "a9007ce9e68b7656"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 7
+seq = 10
 file_id = "omnicode.docs.language.formatting.overview_and_stability"
 file_path = "docs/language/formatting/FORMATTING_OVERVIEW_AND_STABILITY.adoc"
 group_tag = "omnicode.docs.formatting"
@@ -275,7 +343,7 @@ kjv_coord = "C74.192[+0-0-]"
 web_coord = "C118.45[-0+--]"
 principle = "Ordered line-upon-line governance keeps every tier clear without confusion"
 pair_hash = "427f71c1b0d7752b42a8760900ccadf2307be7414db32a8d6e47ad481163a782"
-chain_hash = "8bab98ba339ccefe652576c94823fc227476ca408cdaa0686b31017c00654ac9"
+chain_hash = "38b786db0cc133c8dc2151b1b01c558bd9367d00e431509aed379ea75a9fdd17"
 seal = "OMNI-SEAL-V2:O:7233ba731682b00285dd791f:f0d0d81aaf47472ebd84ff2fd3ab824a1c30027ffba16d60"
 seal_version = "V2"
 seal_mode = "open"
@@ -285,7 +353,7 @@ shape_digest = "050825d8a1a551b6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 8
+seq = 11
 file_id = "omnicode.docs.language.formatting.frame_and_slate_notes"
 file_path = "docs/language/formatting/FRAME_AND_SLATE_CONFIG_NOTES.adoc"
 group_tag = "omnicode.docs.formatting"
@@ -295,7 +363,7 @@ kjv_coord = "C9.65[-+0-+]"
 web_coord = "C9.17[--0++]"
 principle = "Joined timber beams and passive slate tables match every build pattern"
 pair_hash = "25b6fed1034f594f46559e0ae74f7e32628bc338051fff99dfc26f57d6649c08"
-chain_hash = "10a58679ada42a41d893e0bcf7643dfda06597aabba84242c56fe28df5abe648"
+chain_hash = "1ef5f15821d5b762e54b658432b5423b4288dbe1303655d0657ac627abb433a2"
 seal = "OMNI-SEAL-V2:O:97337ff1ba9177706352207a:158e114796074f2eb8d780e1e314432330f402d1d12d8fb5"
 seal_version = "V2"
 seal_mode = "open"
@@ -305,7 +373,7 @@ shape_digest = "60fb046f4ad698fa"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 9
+seq = 12
 file_id = "omnicode.docs.language.formatting.metadata_block_standard"
 file_path = "docs/language/formatting/METADATA_BLOCK_STANDARD.adoc"
 group_tag = "omnicode.docs.formatting"
@@ -315,7 +383,7 @@ kjv_coord = "C8.240[++++-]"
 web_coord = "C122.211[+0+00]"
 principle = "Clear Block 1 identity seals every file with unforgeable provenance"
 pair_hash = "6d90328c92655040c301c27b674a540548b9c677c0a9728ffa28743357121339"
-chain_hash = "14466035e98148bf681d3b7ba17ce17a5b1fdf6ced9648c0a89d8c0494c2d2bb"
+chain_hash = "9148ffaffeeebdfcf6b876b3f14e070158b8a1069ee6f170c020b0fe8392eff9"
 seal = "OMNI-SEAL-V2:O:baedb410f45b4f63c7994f57:86d37f833dc02e62ec33a383a687f86cfa215293124ec4d6"
 seal_version = "V2"
 seal_mode = "open"
@@ -325,7 +393,7 @@ shape_digest = "a85dc2f3551fde18"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 10
+seq = 13
 file_id = "omnicode.docs.language.formatting.omni_and_tape_notes"
 file_path = "docs/language/formatting/OMNI_AND_TAPE_FORMATTING_NOTES.adoc"
 group_tag = "omnicode.docs.formatting"
@@ -335,7 +403,7 @@ kjv_coord = "C11.21[--+0-]"
 web_coord = "C116.127[00+-0]"
 principle = "Intentional source lines and balanced tapes record logic cleanly"
 pair_hash = "0b99d27a594ee82e082bf29e48e58f21996c7886b6b8ea644296a5656580be77"
-chain_hash = "7f751ff2267882ed9cd8566b7b7c0f39c3b40ba75e5ed15ae54bc2a797a5bf2a"
+chain_hash = "65e7410ce74341d8ebdcfdfbfae258f29af67cd62939af00fa89f8b72ca9fc24"
 seal = "OMNI-SEAL-V2:O:75e08144c6c6cfc80ea5da7e:a2f4d4824c603036fcd3e094718a2dfc0c74c40616f6630a"
 seal_version = "V2"
 seal_mode = "open"
@@ -345,7 +413,7 @@ shape_digest = "7764ce87a608b204"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 11
+seq = 14
 file_id = "omnicode.docs.language.formatting.opening_block_standard"
 file_path = "docs/language/formatting/OPENING_BLOCK_STANDARD.adoc"
 group_tag = "omnicode.docs.formatting"
@@ -355,7 +423,7 @@ kjv_coord = "C9.101[0-+-+]"
 web_coord = "C118.38[-00-+]"
 principle = "Four gate pillars admit only checked intake bounds before execution"
 pair_hash = "37fdf95b8dfdf10a39012c73020d4baf518776fec9aca8fba8765a2ff7e601e7"
-chain_hash = "6ee0de0ef1ee24556f7e3b0f2ecd0b7041d373870f790c903411742a4a22b4ee"
+chain_hash = "858cc5b0b3f6d143586451e17e8763aac95cb22912c7109dbce7ef048564d7f6"
 seal = "OMNI-SEAL-V2:O:34b092a527abc995ce2c10c7:1eb06aa8ea0a22664ccae88ca081c7e03570a2b4918f22d9"
 seal_version = "V2"
 seal_mode = "open"
@@ -365,7 +433,7 @@ shape_digest = "0529168d770ff37a"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 12
+seq = 15
 file_id = "omnicode.docs.language.formatting.tablet_geometry"
 file_path = "docs/language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc"
 group_tag = "omnicode.docs.formatting"
@@ -375,7 +443,7 @@ kjv_coord = "C10.67[-+000]"
 web_coord = "C127.220[++-00]"
 principle = "Chiseled stone geometry measures every vault, rail, and gate cleanly"
 pair_hash = "d92d32d0414b7c7881f5d2350ce1c7d2aec293a60236199adfb430a2945c03d4"
-chain_hash = "fdd22d1589d20afdff3532ce795512a576899679075e70f1a349eb5076f83116"
+chain_hash = "15fae3d1f671fb2636ef17621de927d5b11b85cb69b1c642f37033717767a95e"
 seal = "OMNI-SEAL-V2:O:ecdcfec9c368635187c9f840:6113cb43e44f39b0380762c18c6e8fb489143212ab5f8dca"
 seal_version = "V2"
 seal_mode = "open"
@@ -385,9 +453,9 @@ shape_digest = "7f4f9a90c45a59fe"
 t4_mint = "+1:PROCEED"
 
 # ---[ B.1.3: DOMAIN 10 - TRACK 0 SILICON BEDROCK ]---
-# --- GROUP: track0.root.spec (1 file, seq 13..13) ---
+# --- GROUP: track0.root.spec (1 file, seq 16..16) ---
 [[seals]]
-seq = 13
+seq = 16
 file_id = "omnicode.track0.spec"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/TRACK.adoc"
 group_tag = "track0.root.spec"
@@ -397,7 +465,7 @@ kjv_coord = "C70.105[0-++-]"
 web_coord = "C65.212[+0+0+]"
 principle = "Deep hardware mysteries unfold clearly under honest documentation"
 pair_hash = "89d18da22226a704924333195ce08d5ad43e9fe5239d13c89aaee3ad08b1666f"
-chain_hash = "646200e607a53e2817099507d3c10535fb641eddba9497d15fd7205c480fcf87"
+chain_hash = "d48945f19664257855472aa6827c09a6465906c1d26b39772894db4ba95b60a5"
 seal = "OMNI-SEAL-V2:O:0621ce0395dba43c2cdc9fee:ba62a2f08dd04b40ee7d0ecc3db20dada349f8ab92cab39b"
 seal_version = "V2"
 seal_mode = "open"
@@ -406,9 +474,9 @@ third_coord = "C35.184[+-+00]"
 shape_digest = "376ffc8aa3295546"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.root.contract (2 files, seq 14..15) ---
+# --- GROUP: track0.root.contract (2 files, seq 17..18) ---
 [[seals]]
-seq = 14
+seq = 17
 file_id = "omnicode.track0.contract.frame"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/track.frame"
 group_tag = "track0.root.contract"
@@ -418,7 +486,7 @@ kjv_coord = "C88.96[0-0+-]"
 web_coord = "C120.99[0-+--]"
 principle = "Exact beam measurement joins every layer into one coherent frame"
 pair_hash = "93e4b664bb410255dd8657c1099e157c86baabe0f4b7015313b6e8ffb92a5b8b"
-chain_hash = "f8f90d8945b2c58447ddfcd1f3ff803a5513218e6e45a5567393f35944083c4f"
+chain_hash = "63a3e3f895a8a591b5da85815c721fea5064fb99083a1609ea6cf6aa4607e93f"
 seal = "OMNI-SEAL-V2:O:aac33df816f77ff93178aa21:358b0c0e3e2b8b9cd5f607c6a595745e4870fe7097c31f76"
 seal_version = "V2"
 seal_mode = "open"
@@ -428,7 +496,7 @@ shape_digest = "4cd5695024aeb0f4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 15
+seq = 18
 file_id = "omnicode.track0.contract"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/track.toml"
 group_tag = "track0.root.contract"
@@ -438,7 +506,7 @@ kjv_coord = "C70.33[-0-+-]"
 web_coord = "C70.76[-++00]"
 principle = "Ancient layer boundaries establish living silicon architecture"
 pair_hash = "584773dd945563fd6534e8a64d7df99079d0b0c7007c63de5d22df3e2e822eac"
-chain_hash = "cd7c11b85543d9cc0868cdd7d8c0b625c9339455be84e548c0a395f4abf9d9e5"
+chain_hash = "5b928efc7ba84573cc49e607b7bf744484f4892880ce3ee555000414f2c89352"
 seal = "OMNI-SEAL-V2:O:8c7293dd0fee7e709692b7e8:128c88131aae3857414a4ade35e418c9034cf54550302fa1"
 seal_version = "V2"
 seal_mode = "open"
@@ -447,9 +515,9 @@ third_coord = "C18.27[-0---]"
 shape_digest = "e2504a51b2a0b46b"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.root.build_cmake (2 files, seq 16..17) ---
+# --- GROUP: track0.root.build_cmake (2 files, seq 19..20) ---
 [[seals]]
-seq = 16
+seq = 19
 file_id = "omnicode.track0.cmake"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/\
@@ -461,17 +529,17 @@ kjv_coord = "C57.221[++-0+]"
 web_coord = "C70.180[+-+--]"
 principle = "Seven-fold compiler scrutiny refines polyglot bedrock headers"
 pair_hash = "43eead3dc52295bf8b59ccb0b3f38e002ccdfb213c2cd1a462afbb3ea064d766"
-chain_hash = "722fcaeca837a8c7b6ac457bcfd0956e4de9782ffb4ceb99a4b40689ea93707f"
-seal = "OMNI-SEAL-V2:O:fa94c03149ab6fa28ecc09b4:fdd37ad7b97b81b9375abf1a706914e8d4f322728828984e"
+chain_hash = "302e4fccb9dec89ee3f9a5b63386461cadefca1c3eb6e723c5189f8e9bc57f5c"
+seal = "OMNI-SEAL-V2:O:e8dbf4086ec3e5b2e9d2f7f7:b4a01f764399bd19397e5a007f2e53f1da518aa36f53588a"
 seal_version = "V2"
 seal_mode = "open"
 third_ref = "Luke 7:45"
 third_coord = "C103.219[++-0-]"
-shape_digest = "f40df5a239a40f00"
+shape_digest = "9a34317c2ab72efd"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 17
+seq = 20
 file_id = "omnicode.track0.cmake.slate"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/\
@@ -483,7 +551,7 @@ kjv_coord = "C22.75[-++0-]"
 web_coord = "C71.144[0+0--]"
 principle = "Dual C and C++ witness standards establish unbreakable build parity"
 pair_hash = "42c58f82d5678a296b4d63ea1ebe8169c4ccb65ca4409f20207b887913b37504"
-chain_hash = "cc2d06676ef5c15c5618e37abdbe7ba465b966d38c69212a707d687a0b6823f1"
+chain_hash = "c3ac1458ff42d41d70324aec9d8864467f2f3706e558ca71e8fa65a743245b6d"
 seal = "OMNI-SEAL-V2:O:0a4d3eccbcff876e38edeedb:acf4e99fc720b1da7634cb2d7b5bfda5a2418528cf641982"
 seal_version = "V2"
 seal_mode = "open"
@@ -492,9 +560,9 @@ third_coord = "C70.184[+-+00]"
 shape_digest = "cab830965b1a76e7"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.root.build_rust (2 files, seq 18..19) ---
+# --- GROUP: track0.root.build_rust (2 files, seq 21..22) ---
 [[seals]]
-seq = 18
+seq = 21
 file_id = "omnicode.track0.cargo"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml"
 group_tag = "track0.root.build_rust"
@@ -504,7 +572,7 @@ kjv_coord = "C69.84[0--0-]"
 web_coord = "C122.6[---+-]"
 principle = "Honest zero-dependency weights prove every crate target cleanly"
 pair_hash = "e12d97f53c70c2029df2d8008f0e8296be7e2aa8f3b6c94ca6f013883e316643"
-chain_hash = "be6532945ce367a21edf7c8d14de66fe3e3ae941092db9a64b9ec3506857635a"
+chain_hash = "b3a3c84465290d1532916ab907c907ea07e16d5cd678543fd7c54d71daf63418"
 seal = "OMNI-SEAL-V2:O:505cb3715b06d37dadf445fa:4a499eb51b6aa914a74eac957ceb62a754078e65ef910f85"
 seal_version = "V2"
 seal_mode = "open"
@@ -514,7 +582,7 @@ shape_digest = "2dc27d2799330584"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 19
+seq = 22
 file_id = "omnicode.track0.cargo.slate"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/cargo.slate"
 group_tag = "track0.root.build_rust"
@@ -524,7 +592,7 @@ kjv_coord = "C93.151[0+0+0]"
 web_coord = "C118.52[-0++0]"
 principle = "Plainly inscribed working rosters keep builds ordered and passive"
 pair_hash = "496080d2e77df91f13c1f4c63bf458193829238245c9bce1ced647c73945e623"
-chain_hash = "93896e6231ac685ba6ea045226d093fd9c91d091f65714013beef0529045be00"
+chain_hash = "5a3a1ccf6d2929adaee9d9b3a6cbaee6739949aefb1f762a591ed9f982aa7a43"
 seal = "OMNI-SEAL-V2:O:9c1ecc99c891840b90e1504a:98cf5fd0860e7313e7dc72e84aaa15f92837f332c69ccb8c"
 seal_version = "V2"
 seal_mode = "open"
@@ -533,9 +601,9 @@ third_coord = "C65.184[+-+00]"
 shape_digest = "765598c78f60d6aa"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.data.abi (10 files, seq 20..29) ---
+# --- GROUP: track0.data.abi (10 files, seq 23..32) ---
 [[seals]]
-seq = 20
+seq = 23
 file_id = "omnicode.track0.data.abi.asm_codes.tablet"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/asm_codes/asm_codes.tablet"
 group_tag = "track0.data.abi"
@@ -546,7 +614,7 @@ web_coord = "C118.39[-000-]"
 principle = """\
   By two or three balanced symbols in turn, OmniCode interprets hardware ISA opcodes clearly"""
 pair_hash = "6a35991573adda9e613267afaee1763fd2a014dcd4a6ad1d05324211d4b6fe8d"
-chain_hash = "353492afdc4987135fa449f6bd63dac42bbdfa32dcf5945fd8997f6fc97b3d4c"
+chain_hash = "82b6f6c7179202be60532d1e179410d566a44436c94b5d36b64d983bafb27591"
 seal = "OMNI-SEAL-V2:O:596fa30f0c44e9273f2c56d9:5c3c4d3472b0016a2fc6154314694bc6041d4463ceb6df78"
 seal_version = "V2"
 seal_mode = "open"
@@ -556,7 +624,7 @@ shape_digest = "2298e0b9b0dbfc5a"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 21
+seq = 24
 file_id = "omnicode.track0.data.abi.asm_codes"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/asm_codes/asm_codes.toml"
 group_tag = "track0.data.abi"
@@ -566,7 +634,7 @@ kjv_coord = "C67.85[0--00]"
 web_coord = "C118.21[--+0-]"
 principle = "Clear intelligible keywords translate swiftly down to silicon machine commands"
 pair_hash = "01c331371ad3e0f1bdf7d00b0054246548d38963455bb1c2e2abedc4d7d3c178"
-chain_hash = "5c44889889169a0c58873eeb35e3d78268a7aa9b9ee5d8bac779e47b513d8cf5"
+chain_hash = "d604f254ce41fecd9fe3dcab2bdab3481655aedd197700739f081f11bde85932"
 seal = "OMNI-SEAL-V2:O:dd8755d58f74c770894b2952:07584aba3985435995b22a920d27ed9dfd1349b0ba8fbd51"
 seal_version = "V2"
 seal_mode = "open"
@@ -576,7 +644,7 @@ shape_digest = "c06b7ec6dbd7a38c"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 22
+seq = 25
 file_id = "omnicode.track0.data.abi.chassis.tablet"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/chassis/chassis.tablet"
 group_tag = "track0.data.abi"
@@ -586,7 +654,7 @@ kjv_coord = "C46.184[+-+00]"
 web_coord = "C98.143[0+-++]"
 principle = "True chassis foundations witness every CPU, console & memory bound in open light"
 pair_hash = "548a5969bf211b3c854a79491086420f00091b03614903629b5e52402d47a0aa"
-chain_hash = "ea4a6d3294d9fde1f1f46b7c189ae88f781b4302a3bdd099532c5750d0840802"
+chain_hash = "3c2590f275c3634e9ec68c50c7cd15bb1db5b70af9b3ed595a803ca14bc1fda8"
 seal = "OMNI-SEAL-V2:O:8c3a9a0984802b43c24a4bfb:70a1dfd395bde220f30f5fea8ef4a254eef436e96a21d448"
 seal_version = "V2"
 seal_mode = "open"
@@ -596,7 +664,7 @@ shape_digest = "370c1eb0d43b192d"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 23
+seq = 26
 file_id = "omnicode.track0.data.abi.chassis"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/chassis/chassis.toml"
 group_tag = "track0.data.abi"
@@ -606,7 +674,7 @@ kjv_coord = "C36.148[0+000]"
 web_coord = "C118.220[++-00]"
 principle = "Measured timber and squared silicon stones anchor the chassis house before work starts"
 pair_hash = "d99d441d99578b0bee1f1d5869e437396743b91227ac6e4d04008438ad9f8649"
-chain_hash = "198e8f0a15c21f233dc8cbd6999c4fe26e8e30252303654663c240773b5bf921"
+chain_hash = "ea275a69e4c99e58e21403e81a860361bc5faa8903b374c41339bde34b805d5e"
 seal = "OMNI-SEAL-V2:O:da153c52c8caf982721d1a9e:03b9b2e509ecc2d7b3b3d0201c055a332563e9d545743a4d"
 seal_version = "V2"
 seal_mode = "open"
@@ -616,7 +684,7 @@ shape_digest = "bfe06b6ecc4d7dbd"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 24
+seq = 27
 file_id = "omnicode.track0.data.abi.registers.tablet"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/registers/registers.tablet"
 group_tag = "track0.data.abi"
@@ -626,7 +694,7 @@ kjv_coord = "C10.8[---++]"
 web_coord = "C121.88[0--+0]"
 principle = "Engraved stone register vaults hold every silicon slot together"
 pair_hash = "db97964c45333ebd5fc7d02b1c5c73bfae8320f7bf8084432e4f45526d6217e6"
-chain_hash = "da23d0d1295b693ac1dc2ad220a6ee4fe751ce5120b21ce1cb5f711444aca8ec"
+chain_hash = "3bca60ec20f8ac24c2a48fc084be83f54655e17c1c239624aec6276fa79f04b9"
 seal = "OMNI-SEAL-V2:O:455e6e27fb8725662422d343:75ea272af901522224513f9b2e1ad8e17a7d0537a1404bad"
 seal_version = "V2"
 seal_mode = "open"
@@ -636,7 +704,7 @@ shape_digest = "d72f4dcfd407bd87"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 25
+seq = 28
 file_id = "omnicode.track0.data.abi.registers"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/registers/registers.toml"
 group_tag = "track0.data.abi"
@@ -646,7 +714,7 @@ kjv_coord = "C68.165[+--0-]"
 web_coord = "C67.181[+-+-0]"
 principle = "Balanced signed tribble weights anchor honest silicon register slots"
 pair_hash = "089533de4d81006a742cbd5fc92839379f48b65f6065ffdaf3f14317b7717f23"
-chain_hash = "9867bc2d02b90976733c0c995fe6808360edb84990ba32115a5ac35386c8d48b"
+chain_hash = "3f2d849491fdeea31ebc9e6b9ca7119e1d903a39dd9d3c7fd73df322b4e39b7a"
 seal = "OMNI-SEAL-V2:O:c795bec861ae89169ed97c0e:eff040441a958f76adaa413dee7079fc6c45f39b6cc05d46"
 seal_version = "V2"
 seal_mode = "open"
@@ -656,7 +724,7 @@ shape_digest = "17c2d7b2747496fd"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 26
+seq = 29
 file_id = "omnicode.track0.data.abi.sentinels.tablet"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/sentinels/sentinels.tablet"
 group_tag = "track0.data.abi"
@@ -666,7 +734,7 @@ kjv_coord = "C68.107[0-+++]"
 web_coord = "C65.196[+0-+0]"
 principle = "Fixed sentinel boundaries keep data bytes and trap signals disjoint"
 pair_hash = "3a5cf667b071b9c086a89e57e9ddb26a1621773a664d045c1506cdf452581127"
-chain_hash = "1dccc261f6951cb5c04ab5d497004e04bde3b7f6e1e9949800e9a3536963d991"
+chain_hash = "d322320e69e4cd6218d35a5bd5a0b9fdc72b0f770f6fb873a7395e9bb4dcc714"
 seal = "OMNI-SEAL-V2:O:946a658fc223e65e40723b0d:08955e37616b154a108aefca912b0af57f9ff8de133dff87"
 seal_version = "V2"
 seal_mode = "open"
@@ -676,7 +744,7 @@ shape_digest = "fdbe1ec35094a935"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 27
+seq = 30
 file_id = "omnicode.track0.data.abi.sentinels"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/sentinels/sentinels.toml"
 group_tag = "track0.data.abi"
@@ -686,7 +754,7 @@ kjv_coord = "C87.146[0+0-+]"
 web_coord = "C67.239[+++0+]"
 principle = "Dedicated sentinel watchmen guard silicon faults without colliding"
 pair_hash = "62c8bf722bb8fb66c322655ed147783f1a8f7cc944b5a703721e9d679d42b22f"
-chain_hash = "2b107f31db5927bb9dd2003c2af9ecd7d6ba13e8ef051db93d8736ed987de958"
+chain_hash = "0b8992f5de4903316bb38a8b8c80a3fa186edccdc0fad0c0ce4a2417f0473230"
 seal = "OMNI-SEAL-V2:O:6cb5d43b968549d907479a82:5b4786bbf21b68187be8b500690d872d8d5919fa05f3c778"
 seal_version = "V2"
 seal_mode = "open"
@@ -696,7 +764,7 @@ shape_digest = "1d4d4daa724b2508"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 28
+seq = 31
 file_id = "omnicode.track0.data.abi.trit.tablet"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/trit/trit.tablet"
 group_tag = "track0.data.abi"
@@ -706,7 +774,7 @@ kjv_coord = "C93.60[-+-+-]"
 web_coord = "C118.211[+0+00]"
 principle = "Honest balanced weights reject deceitful carry overflow across every silicon byte"
 pair_hash = "a029cecfd4050896b13d3c133f4059e0c5bf987216a87053314e563e0fc87696"
-chain_hash = "790ba9bed9ab70703c663473e79fbd5da67d87902ffb0f197af032c485521669"
+chain_hash = "578f79db7e6b63f504157eed39cc340fcc711c553857451c517c9504e4b656f3"
 seal = "OMNI-SEAL-V2:O:bc461eb50ed11c547dcfa15e:f1e7e6e1ac5f6c934a8f4035c424f7d1f250cb6e90293b3d"
 seal_version = "V2"
 seal_mode = "open"
@@ -716,7 +784,7 @@ shape_digest = "370c1eb0d43b192d"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 29
+seq = 32
 file_id = "omnicode.track0.data.abi.trit"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/trit/trit.toml"
 group_tag = "track0.data.abi"
@@ -726,7 +794,7 @@ kjv_coord = "C89.13[--000]"
 web_coord = "C124.103[0-+00]"
 principle = "Just balanced ternary weights uphold weak rails cleanly without false scale drift"
 pair_hash = "fe98f74f9dd6a1e2a2e0c98cf20c66f84ffa46d0f1d7f949845bbc16763c28c8"
-chain_hash = "a8a5509236bb967462fb42fcba1e1ea89675889b502f58c22bd357b5040a1da4"
+chain_hash = "2cac2e8ba102936cf69acb8877512b710ac631abf439d6eb27ed613b1d217a85"
 seal = "OMNI-SEAL-V2:O:8e8ffb4e3daa8cedd99e0156:391db3abb03bf52a4afc82af3f83d3f8eb9fce02a7e1496a"
 seal_version = "V2"
 seal_mode = "open"
@@ -735,9 +803,9 @@ third_coord = "C5.19[--+-0]"
 shape_digest = "13220932e5ead480"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.data.profiles (4 files, seq 30..33) ---
+# --- GROUP: track0.data.profiles (4 files, seq 33..36) ---
 [[seals]]
-seq = 30
+seq = 33
 file_id = "omnicode.track0.data.profiles.elasticity_tiers.tablet"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/elasticity_tiers/\
@@ -749,7 +817,7 @@ kjv_coord = "C69.210[+0+0-]"
 web_coord = "C122.207[+0+--]"
 principle = "Consistent fallback surfaces scale cleanly without dishonest weight"
 pair_hash = "cefc7122f4bb41059e5f3395a8cd6e6e860b96ffdefbb554562c67c790788f0f"
-chain_hash = "d3ba93b9e70da13be57a5119b690c99dadda09073b0ef73d03a60d054226775f"
+chain_hash = "331be4222a7dd00f9de407cad84f4d802020cb6dd4c3c605d8adf19395a12c81"
 seal = "OMNI-SEAL-V2:O:71ef9a1e6a2f9568d28f52d4:b403e0e71b2b5e195cd11612e0a11c9ceba60468854fa0f2"
 seal_version = "V2"
 seal_mode = "open"
@@ -759,7 +827,7 @@ shape_digest = "a3c1e0abc43b684c"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 31
+seq = 34
 file_id = "omnicode.track0.data.profiles.elasticity_tiers"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/elasticity_tiers/\
@@ -771,7 +839,7 @@ kjv_coord = "C55.164[+---+]"
 web_coord = "C75.64[-+0-0]"
 principle = "Measured min-to-max hardware envelopes keep systems stable across scale"
 pair_hash = "3b8bfc3eb1e5425f23ae93fde1907f876eb9dcc2617d94c26f8303c673bbc95d"
-chain_hash = "49b4316bb15b8941ec7e13de3237c63004422fc93fdcb6e93fd7685da33b39a2"
+chain_hash = "f2405735405efc3c16f7c0d9996e14ee2fe36cf4d842ab681da2f09d553e22c9"
 seal = "OMNI-SEAL-V2:O:e25a101fd127438206537544:e86a53322a947e7460d17ff9b761dd01d73b269542f3bace"
 seal_version = "V2"
 seal_mode = "open"
@@ -781,7 +849,7 @@ shape_digest = "860529c545561782"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 32
+seq = 35
 file_id = "omnicode.track0.data.profiles.host_inspiron_16_5640.tablet"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/host_inspiron_16_5640/\
@@ -793,7 +861,7 @@ kjv_coord = "C56.190[+0--0]"
 web_coord = "C124.162[+----]"
 principle = "Exact silicon baselines protect desktop headroom without hidden drift"
 pair_hash = "f811e8098afd3363cd3e3d3271acd4a3f1b16e8e28bf835aba75b51cb5d2c0f8"
-chain_hash = "697ea5dd7ba8f547394e8ff5a3d1c141674c0dab878f6f1081b6a511949e25cf"
+chain_hash = "c3c4ed77e9d1e846c36ddbff20c8f1ff5a3b0494b8b79cc2ef2bb2938a4fb41a"
 seal = "OMNI-SEAL-V2:O:e9fd1204117eb80a52f6415f:b404ebe0dfff84b005c9a6391e759f20e7bdb62dfad96012"
 seal_version = "V2"
 seal_mode = "open"
@@ -803,7 +871,7 @@ shape_digest = "370c1eb0d43b192d"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 33
+seq = 36
 file_id = "omnicode.track0.data.profiles.host_inspiron_16_5640"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/profiles/host_inspiron_16_5640/\
@@ -815,7 +883,7 @@ kjv_coord = "C70.182[+-+-+]"
 web_coord = "C105.74[-++-+]"
 principle = "Measured physical host limits count hardware cost before running work"
 pair_hash = "d44af674acbc47a6e40a38193e43e056a59b1e459da132258db3b37038def42c"
-chain_hash = "2bb49ed1a5bfc4763f7eedf334e8b0c88186697cf113f70464b41343a2013a43"
+chain_hash = "ed90cbcbb6e5a812aa884148d9f4b3e351d8f727ac560f0ef6e994ea627bf9ac"
 seal = "OMNI-SEAL-V2:O:c5472380c40176041718edb0:bc16586b0cebe8652876ecde2fabfa012850e8122f698ce2"
 seal_version = "V2"
 seal_mode = "open"
@@ -824,9 +892,9 @@ third_coord = "C2.140[0+-0+]"
 shape_digest = "33172b0ad8c28226"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.bedrock.headers (34 files, seq 34..67) ---
+# --- GROUP: track0.bedrock.headers (34 files, seq 37..70) ---
 [[seals]]
-seq = 34
+seq = 37
 file_id = "omnicode.track0.bedrock.prelude.h"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/\
@@ -839,7 +907,7 @@ web_coord = "C17.38[-00-+]"
 principle = """\
   One shared polyglot prelude governs C99 through C23, C++11 through C++23, and ASM equally"""
 pair_hash = "04d5a6f0dbc1a30a5cee89e167ce8c615dac2b741dc1ed44ef7e313b634679a5"
-chain_hash = "94b76a88b2e1658e40fb76ba9c4fa79b20cdbaff5b333ebbf3c73e442b2d3db9"
+chain_hash = "768e1bf2bc5a5badfd035a8aa26820d3fd49f8331db4100022ad8d13e0f15195"
 seal = "OMNI-SEAL-V2:O:8f143d1c947691e1b421e425:71c7c8e1612f6df09ff2ab121d828c64f3b47f272cf7dce1"
 seal_version = "V2"
 seal_mode = "open"
@@ -849,7 +917,7 @@ shape_digest = "8bc8e694bac97c08"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 35
+seq = 38
 file_id = "omnicode.track0.bedrock.prelude.attrs.h"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/\
@@ -861,7 +929,7 @@ kjv_coord = "C88.103[0-+00]"
 web_coord = "C94.66[-+00-]"
 principle = "Every compiler target conforms to one consistent alignment, safety, and branch measure"
 pair_hash = "31cd45661dd710e6b7f4b592f9a4f2890f96cb16736392a2422f362c8fdb109b"
-chain_hash = "f4f1ed7b99a115e39849d56c4d0badb88578fd67fd3a897417e5148454499302"
+chain_hash = "e7855af5402977bf424bb557d52dd037df30cd81192828d222f5205eb55970ab"
 seal = "OMNI-SEAL-V2:O:44a4e9d3658c0584d0895ce3:a92f4bfef6972fca57dab76ea31f22da7143f8f8bdcce19c"
 seal_version = "V2"
 seal_mode = "open"
@@ -871,7 +939,7 @@ shape_digest = "6bbd7c7e75e4588f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 36
+seq = 39
 file_id = "omnicode.track0.bedrock.prelude.bytes.h"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/\
@@ -884,7 +952,7 @@ web_coord = "C65.120[0000-]"
 principle = """\
   Pure byte helpers copy, scrub, and compare every fixed span without leaking unzeroed tail data"""
 pair_hash = "a45ea427c67ed6b87b0178146ef3ead27f029c18a8a8f9eef9e539057b6945fd"
-chain_hash = "2cf303b8011e8ebd70f14d13c0111127f3c707c33001e2b004a451f6af89ec0d"
+chain_hash = "97c20909c5260c009c06ab34a84426a9dc1b37453711faede60f19ea85e1d564"
 seal = "OMNI-SEAL-V2:O:56194e871b702eed214124f7:605124934c8db2eb1c877a7562ce24f5f549305b09d18bd5"
 seal_version = "V2"
 seal_mode = "open"
@@ -894,7 +962,7 @@ shape_digest = "9a1eaa9f8080c0b3"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 37
+seq = 40
 file_id = "omnicode.track0.bedrock.prelude.dialect.h"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/\
@@ -908,7 +976,7 @@ principle = """\
   Every C and C++ standard, assembly probe, and freestanding type rests on one unmoved \
   foundation"""
 pair_hash = "d0f7383030e13433c9446de26f3c7052d3aa1a66cd3e50a96eef235d02dc82a5"
-chain_hash = "dd20b2d6070635674ae863f244bf7b5aa517e0da66bb5964ad5f4e5b8561e5ae"
+chain_hash = "af0d4863068c6b323c330b14213447406348997effdaa37e60b7e1a5b9c93f1c"
 seal = "OMNI-SEAL-V2:O:f495a227ff2224cd982a377f:cb2fc18d294c3cb3933038bf06c820fe24c53d9d5a3db5eb"
 seal_version = "V2"
 seal_mode = "open"
@@ -918,7 +986,7 @@ shape_digest = "1f014cf80c681ea6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 38
+seq = 41
 file_id = "omnicode.track0.bedrock.prelude.triad.h"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/\
@@ -931,7 +999,7 @@ web_coord = "C72.41[-000+]"
 principle = """\
   Catch adapts softly, Throw refuses invalid bounds, and Tripwire locks corrupt invariants shut"""
 pair_hash = "1e422742ddaa209f7dcbe98a7397f846b9c1b04a36cd3892c0e4b1df083e435c"
-chain_hash = "dc549fa0e3da8bdea9eca72fb71aba1818b171606c35ce80c4745a0e233a1d3f"
+chain_hash = "3698651ad5f59e6c751828e6999d5001504d91e47782055f03c1227e8acb7eb6"
 seal = "OMNI-SEAL-V2:O:4b0992c6a6497607c6f39505:cad2b34376a05c32a4749c9eccc767ae04f480dee77e0dae"
 seal_version = "V2"
 seal_mode = "open"
@@ -941,7 +1009,7 @@ shape_digest = "a1470e842f1db9fe"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 39
+seq = 42
 file_id = "omnicode.track0.bedrock.prelude.trit_lift.h"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/\
@@ -954,7 +1022,7 @@ web_coord = "C15.213[+0++-]"
 principle = """\
   Ternary rails carry both polarity and flow direction identically forward, reverse, or lifted"""
 pair_hash = "c224363b4ccc6e8ef606842644c6ba648e7f404c84828230e35cd73d83a0884e"
-chain_hash = "012ddf48f367dc5f07882ad2060808ef69a6a70d122d9cc69aebd41168415711"
+chain_hash = "89905ef386662e80ce62a72c51ae43e477e8a2142a70f2152072a05a0371eb0c"
 seal = "OMNI-SEAL-V2:O:eb47e7007e470e4b3034fbcb:fda2cb13ce10e08394a0fd9b6e0d8887ba5801a89541f710"
 seal_version = "V2"
 seal_mode = "open"
@@ -964,7 +1032,7 @@ shape_digest = "d949005622135d75"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 40
+seq = 43
 file_id = "omnicode.track0.bedrock.prelude.width.h"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/\
@@ -977,7 +1045,7 @@ web_coord = "C3.56[-+--+]"
 principle = """\
   Word bits and ternary trit lanes weigh cleanly in exact 2:1 measure across hardware ladders"""
 pair_hash = "5ab430b31700a5ca55e9ecdeeeb78e8b72ff5a66e6b176a346d52c5e7d8c9880"
-chain_hash = "6e99511eda2445a65d0254a91284e36d25ab6d66781ed6ace1308bfc41dd90e4"
+chain_hash = "2433fd2fe511ef895efb12916a35b9d7b0642e01b0bcf59b1a4c28fe4503d135"
 seal = "OMNI-SEAL-V2:O:a34cf07a16f5722d43c2f2cb:d8f85c2dfeab1297ba1f607ee87122765a54cc07c9bb790d"
 seal_version = "V2"
 seal_mode = "open"
@@ -987,7 +1055,7 @@ shape_digest = "98c78151650576e2"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 41
+seq = 44
 file_id = "omnicode.track0.bedrock.orchestrator.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/bedrock.h"
 group_tag = "track0.bedrock.headers"
@@ -997,7 +1065,7 @@ kjv_coord = "C120.128[00+-+]"
 web_coord = "C9.48[-0+0-]"
 principle = "Modular body limbs join strictly on demand after the host pattern"
 pair_hash = "f7b402c6608411d4a8ba085d34782968bc8d6e5ce3f6b2f019bcf0b3d8e64cbd"
-chain_hash = "1ae5da8efb45aa2f801d8c1219adbda01f3b3dfe92f8ac32a258114977a162ba"
+chain_hash = "c831970cb117342a0dcc186737ecb7bd7b0a2114e3fbd4346308b5a9b7a801e9"
 seal = "OMNI-SEAL-V2:O:416f53d272d3e53f032d261e:e378a297cae27c8d7fc6d870bad337f5fc07219690b8cdbf"
 seal_version = "V2"
 seal_mode = "open"
@@ -1007,7 +1075,7 @@ shape_digest = "8a61f31754f0ae26"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 42
+seq = 45
 file_id = "omnicode.track0.bedrock.chassis.cells.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/chassis/cells.h"
 group_tag = "track0.bedrock.headers"
@@ -1017,7 +1085,7 @@ kjv_coord = "C121.110[00--+]"
 web_coord = "C36.155[0++-+]"
 principle = "Silicon cells, slabs, and register strides knit together along exact cacheline joints"
 pair_hash = "f242dbf1cc9a1edf61676740d533c71ba640f9a85b8633847ca462b5a7fd5ea7"
-chain_hash = "8bc957185f8255a9ec4c39f4150b6e25e4320ed746499e95ac565f0a00b5df49"
+chain_hash = "4c557e58eea552e00ced7ea8df8a36c7d891c88f837ef6a8012f85a54a641564"
 seal = "OMNI-SEAL-V2:O:387a8c12e86fd264f2c3b99b:fc81eafe75f07171ced3e8f68032770c86227c54f054cccf"
 seal_version = "V2"
 seal_mode = "open"
@@ -1027,7 +1095,7 @@ shape_digest = "8810a093748c1080"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 43
+seq = 46
 file_id = "omnicode.track0.bedrock.chassis.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/chassis/chassis.h"
 group_tag = "track0.bedrock.headers"
@@ -1038,7 +1106,7 @@ web_coord = "C10.156[0++0-]"
 principle = """\
   Standing silicon frame dimensions mirror commanded board geometry identically across C & Rust"""
 pair_hash = "193cf33249fc9c749d91246dbacea779f2fef3b36ea6fe9d07039ef3b36eaf20"
-chain_hash = "27958a5996b441c1c26426c162b74ac4b8f8705f6691f8f5360bb6879d75d182"
+chain_hash = "59563dee9b815337056fda351094efbed920b3952c1f002f1d9fd1df1475b5dc"
 seal = "OMNI-SEAL-V2:O:aa77e049322f355a7d9acc79:e1c7eb8e4a07b338eaf449024ccc0d9e8e34fc4af38205c3"
 seal_version = "V2"
 seal_mode = "open"
@@ -1048,7 +1116,7 @@ shape_digest = "b246944f1a2ce224"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 44
+seq = 47
 file_id = "omnicode.track0.bedrock.chassis.probe.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/chassis/probe.h"
 group_tag = "track0.bedrock.headers"
@@ -1059,7 +1127,7 @@ web_coord = "C8.7[---+0]"
 principle = """\
   Live 12B chassis probing passes four-way self-audit fire before yielding output to callers"""
 pair_hash = "bfc8980d1ea23476ff33dc975231113df499944c64f75d2b0cc785c302b32fcd"
-chain_hash = "57f8c8bbde2ee83b220c5dfa009c6fd7bbfd120adbee4c7897146c066e9f511c"
+chain_hash = "08492fd7855f796518fb0e23471d4577ca2ee210568a1783ec7499c2bb6b1b49"
 seal = "OMNI-SEAL-V2:O:54b9f2427163c762e08b42b9:4a50727838ee063b84c5987bf76fc507544916d71bc4d1a9"
 seal_version = "V2"
 seal_mode = "open"
@@ -1069,7 +1137,7 @@ shape_digest = "2ba912f0b070d34b"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 45
+seq = 48
 file_id = "omnicode.track0.bedrock.chassis.target.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/chassis/target.h"
 group_tag = "track0.bedrock.headers"
@@ -1080,7 +1148,7 @@ web_coord = "C17.203[+000+]"
 principle = """\
   Host CPU ISA, OS environment, and memory bounds are pinned cleanly before execution begins"""
 pair_hash = "93e139bd423d2009d8e4a81cd0b3faef668f88af8da89bea9b00a53acb685e20"
-chain_hash = "c83d2e521d08c52a1ee65edf68ab3dec55730524b26516410fbfe86ca27ab3be"
+chain_hash = "ddac5e339cb45597c095ed6a14988d3fa84e81f1d8e9ccc09571066c8ecea7c9"
 seal = "OMNI-SEAL-V2:O:ab61c2703072b393d04337ec:02b8a2afd1e646db3df22d2b4917b87973fde599a9fd6f24"
 seal_version = "V2"
 seal_mode = "open"
@@ -1090,7 +1158,7 @@ shape_digest = "d1a7e3e354514128"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 46
+seq = 49
 file_id = "omnicode.track0.bedrock.chassis.view.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/chassis/view.h"
 group_tag = "track0.bedrock.headers"
@@ -1101,7 +1169,7 @@ web_coord = "C88.114[00-+-]"
 principle = """\
   Operator viewports step cleanly across serial, VGA, compact, and sovereign display widths"""
 pair_hash = "8928b175351b697f5ad873cfd2eecf40d2288dd6d52352c6b4a9c57e44c1f23c"
-chain_hash = "3fb31669a318c21f4bf01021bc58b7df4339acf84e7101be388d9985f8b727f5"
+chain_hash = "e06bc830d3a626750b3b6250b6714b24065817da78536b9db11b089be316d55a"
 seal = "OMNI-SEAL-V2:O:709ba4f774c1619589b4f0a8:295119be78345e9b54e54cfc95a80d05ddfb477fe68e9019"
 seal_version = "V2"
 seal_mode = "open"
@@ -1111,7 +1179,7 @@ shape_digest = "79cd7678e14fca95"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 47
+seq = 50
 file_id = "omnicode.track0.bedrock.readers.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/readers/readers.h"
 group_tag = "track0.bedrock.headers"
@@ -1121,7 +1189,7 @@ kjv_coord = "C75.93[0-00-]"
 web_coord = "C103.78[-+++-]"
 principle = "Route sentinel, register, and fallback tablet readers across Floor 4 limbs cleanly"
 pair_hash = "fd7a0e30ed2815e616521398cc4b46bac29fc6b446ca08e6de78cf8c3c6bae47"
-chain_hash = "892e42db0f3dbe10c1177ec4e7ac9dd4693e6d0afb261da7ba10a29f447d74ad"
+chain_hash = "801b375b3962a573148184a1b4fdb820481dceaed07cbffdb025da9e52b7accf"
 seal = "OMNI-SEAL-V2:O:0f890353fe9c340cefcf40b5:0626bfcd5ddae8327dfa6fb271aa274d5d53dd0260626829"
 seal_version = "V2"
 seal_mode = "open"
@@ -1131,7 +1199,7 @@ shape_digest = "4aa769a18585c2e9"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 48
+seq = 51
 file_id = "omnicode.track0.bedrock.registers.reader.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/readers/registers.h"
 group_tag = "track0.bedrock.headers"
@@ -1142,7 +1210,7 @@ web_coord = "C9.2[----+]"
 principle = """\
   Two-sided TOML and tablet tables decode identically into one verified register contract"""
 pair_hash = "c2815cf8db41abc86b997613479372a24b86024ca50509eef90dd612d33c1fd1"
-chain_hash = "4717ad203c34e7971dc89fbd3e5b13260c38e5815f45b27b52880c9ddfa504a0"
+chain_hash = "0e2be5a65f2e347038affea80e7eeae96182628b386691988b0ae9382b13c01a"
 seal = "OMNI-SEAL-V2:O:cfadf30d4c7098bbce66bb8c:a188970d4b50c361a230296aa398f1f14774805658b1ef88"
 seal_version = "V2"
 seal_mode = "open"
@@ -1152,7 +1220,7 @@ shape_digest = "90c1cd6396bec631"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 49
+seq = 52
 file_id = "omnicode.track0.bedrock.sentinels.reader.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/readers/sentinels.h"
 group_tag = "track0.bedrock.headers"
@@ -1162,7 +1230,7 @@ kjv_coord = "C75.0[-----]"
 web_coord = "C69.94[0-000]"
 principle = "Dual TOML and tablet sentinel readers enforce one unyielding truth"
 pair_hash = "10346ba00606101e319a35dfa870406d605532dba8ca8d0c0ab9a7a7c85b3e76"
-chain_hash = "5ec9f75a7f65a232e6423c44631ccbe5f36b389b59412acf506d4a7e166c8993"
+chain_hash = "e945670cfb016fe931aca3a9e9c93c5616d0bcc4d4edf49dff85b8a6cdec6b79"
 seal = "OMNI-SEAL-V2:O:bd0ea37bd76fc4d7e9fb5ce1:d5c19a726b936f6e7982e186cb4205701107e317fbc4ad04"
 seal_version = "V2"
 seal_mode = "open"
@@ -1172,7 +1240,7 @@ shape_digest = "d94621f1eb9e0f8e"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 50
+seq = 53
 file_id = "omnicode.track0.bedrock.tablet_reader.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/readers/tablet.h"
 group_tag = "track0.bedrock.headers"
@@ -1182,7 +1250,7 @@ kjv_coord = "C68.115[00-+0]"
 web_coord = "C51.110[00--+]"
 principle = "Measured pillars read any TOML or carved tablet distinctly when specialists step aside"
 pair_hash = "b175f02de93a666933dab746c249acda4335cfcfdc025cf5d23a67dbbd28d1f5"
-chain_hash = "e5bf5e8411f767554a4acaee6c9d94a25f37ff05b32a3bf862b02be5c0096411"
+chain_hash = "cd4101c9b83ee3cc068cdc8cbb318e67d07487a656c933e346adf2a611179370"
 seal = "OMNI-SEAL-V2:O:8813cc08f8d3120002b82b98:76bb55c2e22004cc7ae21213af06113b0057f1dc4769b46b"
 seal_version = "V2"
 seal_mode = "open"
@@ -1192,7 +1260,7 @@ shape_digest = "e7624447f1566d55"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 51
+seq = 54
 file_id = "omnicode.track0.bedrock.registers.bank.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/registers/bank.h"
 group_tag = "track0.bedrock.headers"
@@ -1203,7 +1271,7 @@ web_coord = "C107.156[0++0-]"
 principle = """\
   Pack 26 backed register slots into exact 208B silicon storage while keeping Z0 clean zero"""
 pair_hash = "f3770cfcd7f590ffd3274780e9cc4e83baec486dc0c4f0877eabfdb05063a328"
-chain_hash = "d3f8cab40135f69cf8398d2b89549190104796caab09358ab827d2d0094ca422"
+chain_hash = "7f41b2047178edd08ee684ee54f8011b11779e113f408328d7ceaed286d51d06"
 seal = "OMNI-SEAL-V2:O:d4a2274a6d6e6fa23fa6dcfc:459d8a355c750f589f44c501d0be5c4fe3a348cc043dba4c"
 seal_version = "V2"
 seal_mode = "open"
@@ -1213,7 +1281,7 @@ shape_digest = "7d1a73a1510b14bc"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 52
+seq = 55
 file_id = "omnicode.track0.bedrock.registers.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/registers/registers.h"
 group_tag = "track0.bedrock.headers"
@@ -1223,7 +1291,7 @@ kjv_coord = "C13.158[0++0+]"
 web_coord = "C8.21[--+0-]"
 principle = "Exact balanced register weights fit silicon cleanly with nothing over and no lack"
 pair_hash = "163bf9932343ca0519cb58c9aed07b108a9ce2b968b037f8f4a61c7b65d4b64b"
-chain_hash = "326051998f23ce77355d6fb3001220823794cc929850a5cd37013cd738733fe9"
+chain_hash = "4e5bc4880e15d6db145ba39663e8360cbc30444ef1860cbe08c5f6aebf0f5d03"
 seal = "OMNI-SEAL-V2:O:50d129ed727a9d3058ca0001:55b4c3d0ee790c762a4a258589e7651faf4dc8991f1b41c0"
 seal_version = "V2"
 seal_mode = "open"
@@ -1233,7 +1301,7 @@ shape_digest = "4aa769a18585c2e9"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 53
+seq = 56
 file_id = "omnicode.track0.bedrock.registers.table.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/registers/table.h"
 group_tag = "track0.bedrock.headers"
@@ -1244,7 +1312,7 @@ web_coord = "C107.169[+--+0]"
 principle = """\
   Seed, verify, and compare all 27 register descriptors byte-for-byte with zero scan coupling"""
 pair_hash = "d65c440506e9123f3dc8e5ee96dbdbb38a033a1d28f35da477236f8d2d22002d"
-chain_hash = "513fe96b65cf856f38197550aae4fc9a4d67b6c6458bff92a81fb718fcd63635"
+chain_hash = "c3f9be9bcf647cba53bd3aa0d34b159c79a781cbed609bf9f4561c75ba34dbaf"
 seal = "OMNI-SEAL-V2:O:240f6382cd9409ccac07e3d4:e03fe0a473393984ec2c83447ce3d91deef32496fa90131c"
 seal_version = "V2"
 seal_mode = "open"
@@ -1254,7 +1322,7 @@ shape_digest = "287ec8a90b65804e"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 54
+seq = 57
 file_id = "omnicode.track0.bedrock.registers.types.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/registers/types.h"
 group_tag = "track0.bedrock.headers"
@@ -1264,7 +1332,7 @@ kjv_coord = "C69.88[0--+0]"
 web_coord = "C107.148[0+000]"
 principle = "Lock balanced 27-slot register bounds and plane enums ahead of RegBank storage"
 pair_hash = "d809d6cb94567822bbe9972412dffb65b4c5200491b1a271a003946c0c25f8c7"
-chain_hash = "66dc4ba3c6c4c609e79d9746e70b3d0113d472c0e750c89d72b16352084e74ee"
+chain_hash = "d18694d204a577cde9bc9d60972bb753b1942e210cff84a4b70da9ffbe61454c"
 seal = "OMNI-SEAL-V2:O:d0ef2970f11069d33a3238bf:0195ba5337f0b31be80ae485f13b5bfb9b6074492a984236"
 seal_version = "V2"
 seal_mode = "open"
@@ -1274,7 +1342,7 @@ shape_digest = "d64037583834f0be"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 55
+seq = 58
 file_id = "omnicode.track0.bedrock.scan.parse.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/scan/parse.h"
 group_tag = "track0.bedrock.headers"
@@ -1285,7 +1353,7 @@ web_coord = "C98.144[0+0--]"
 principle = """\
   Validate 7-bit ASCII spans and overflow limits strictly before decoding any token value"""
 pair_hash = "db8e194310282c6ec8ca06c9f76c925320eb0cc8d40d64c06c4f1ae8fb56488a"
-chain_hash = "c9bec9592da2677d747049929ace603455d8abc6a9b5b405e09f906f76ddd631"
+chain_hash = "4874125d795caab9235ac6fcfa9f7a5615790b246324af64ad0916467a87c7ef"
 seal = "OMNI-SEAL-V2:O:db6fd9bd2c5f9cb6b7eba0f0:e1a87ab086b95332986355e1e01d9a95f8c5178aa69988f6"
 seal_version = "V2"
 seal_mode = "open"
@@ -1295,7 +1363,7 @@ shape_digest = "2c165da08114fc81"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 56
+seq = 59
 file_id = "omnicode.track0.bedrock.scan.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/scan/scan.h"
 group_tag = "track0.bedrock.headers"
@@ -1305,7 +1373,7 @@ kjv_coord = "C74.199[+00-0]"
 web_coord = "C13.157[0++00]"
 principle = "Measure every wall, byte span, and radix bound before interpretation"
 pair_hash = "7a2b6e61bbe4f02dbb0c3b7d0db9f70adc8bae271c0a0317a63884d975ae493a"
-chain_hash = "db472e24b9d381200fc11a36de0257ac9bbebd0c8e55cc71ddbae7c1c4364bd8"
+chain_hash = "ec46bf271eb0e45c3820e6767e1aba69f5510f82e0dd4f9dcb974164e26868f3"
 seal = "OMNI-SEAL-V2:O:3b1ae8f8e86323497d704318:58fa6f3a248c27547d6a32a8ed282c52b6807b0b57108ef9"
 seal_version = "V2"
 seal_mode = "open"
@@ -1315,7 +1383,7 @@ shape_digest = "bc1c495e3beead6d"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 57
+seq = 60
 file_id = "omnicode.track0.bedrock.scan.types.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/scan/types.h"
 group_tag = "track0.bedrock.headers"
@@ -1326,7 +1394,7 @@ web_coord = "C95.241[++++0]"
 principle = """\
   Measure every wall column, byte slice, and schema buffer bound before parsing any token"""
 pair_hash = "5c64484cabc79d8bd64222255269d6a4d149039f75c5359451a953d590de443c"
-chain_hash = "a919b070fbbf3229fc144430d87cf2a9b546ea8a40889684c4eb0c08bc5390cf"
+chain_hash = "bb07fefcf8921c6fd4fb1433c9ab54249dea787161d06dfe73eb12d95f5224c7"
 seal = "OMNI-SEAL-V2:O:f12fb9bd9b682ea441519ed4:476b222b18128aebcd2eeb328033360096b4a82b75f0dfe4"
 seal_version = "V2"
 seal_mode = "open"
@@ -1336,7 +1404,7 @@ shape_digest = "37ce3e01af702604"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 58
+seq = 61
 file_id = "omnicode.track0.bedrock.scan.vault.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/scan/vault.h"
 group_tag = "track0.bedrock.headers"
@@ -1347,7 +1415,7 @@ web_coord = "C69.218[++--+]"
 principle = """\
   Vault borders and room coordinates must lock cleanly before reading a single inner data field"""
 pair_hash = "d08a0c8036c39d3d9584d77c99c2c68254b5cb0fd1f52d9f9e99137da157630f"
-chain_hash = "69b29f50d238e2eaea052199d6fda6174d2df9b37bd77fd01ca48ab30d9298dd"
+chain_hash = "52b8810815eeef190c625f43be11d58ecae5ecc5b8d131790812b430cacef2b0"
 seal = "OMNI-SEAL-V2:O:85444f3110abf4fd7f4dd47f:67bc953bc767114ad8951fde1142fc933f4c4902a697e72d"
 seal_version = "V2"
 seal_mode = "open"
@@ -1357,7 +1425,7 @@ shape_digest = "7b06089841a130df"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 59
+seq = 62
 file_id = "omnicode.track0.bedrock.sentinels.codes.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/sentinels/codes.h"
 group_tag = "track0.bedrock.headers"
@@ -1368,7 +1436,7 @@ web_coord = "C40.116[00-++]"
 principle = """\
   Tryte5 sentinel bytes stay guarded above the payload gate so control codes never blur as data"""
 pair_hash = "43ba1453e08731cfae8c1e7214b7702f9bed80b6b82a2ec39ed1edf5798a18a8"
-chain_hash = "962c4808d89f5c78534090a08ac0d136885bc412a437e018b1902878633f9091"
+chain_hash = "dd7fc94669bbaacdda770c1e229ffc6b42650e4cb2912f6773d91ac04cac4176"
 seal = "OMNI-SEAL-V2:O:d9e47f4d09107668ce1cef3f:39b3f99fca38319490d2c6ffc8300cd18606fdf925632eb5"
 seal_version = "V2"
 seal_mode = "open"
@@ -1378,7 +1446,7 @@ shape_digest = "28d5e754895af62b"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 60
+seq = 63
 file_id = "omnicode.track0.bedrock.sentinels.dispatch.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/sentinels/dispatch.h"
 group_tag = "track0.bedrock.headers"
@@ -1389,7 +1457,7 @@ web_coord = "C40.117[000--]"
 principle = """\
   Each out-of-band sentinel routes in O(1) to its exact sub-band, recoverability & T4 state"""
 pair_hash = "cd134ca9b59bf113e97622571d896e6efbab86f9648300f0ef19c99d6813a988"
-chain_hash = "55ffb879a437375e35b2503a7cfa53daebca7f9f4977bdc6b8e7be823524a9a1"
+chain_hash = "49b8ae6f4e4e21eb3e7d46b3fc1c71c854dbbab6100f0653423ef44dfbe1dd40"
 seal = "OMNI-SEAL-V2:O:25ceb81e57cb6ba72fc59bd1:e286c39c9618441238ac7c84984b0aa1a94c245ee1449263"
 seal_version = "V2"
 seal_mode = "open"
@@ -1399,7 +1467,7 @@ shape_digest = "00cc7593fe9615ca"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 61
+seq = 64
 file_id = "omnicode.track0.bedrock.sentinels.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/sentinels/sentinels.h"
 group_tag = "track0.bedrock.headers"
@@ -1409,7 +1477,7 @@ kjv_coord = "C56.196[+0-+0]"
 web_coord = "C66.54[-+---]"
 principle = "Hard sentinel bounds guard silicon faults without colliding with data"
 pair_hash = "2b623915faa53807383a2a0ebc9bb5da0c9adec66516857206a925fc22482e06"
-chain_hash = "fdac16b6ba2eec474761f076d55dc545badd03570074bdd318f67d28f01a91ce"
+chain_hash = "419d65bdd355b92710f922d183c2e6e4ee34d8720879923a1ac97a501e96adda"
 seal = "OMNI-SEAL-V2:O:ac85bb5299d7db743e3eddda:af95b4153d421439659607b19e68597efdfe3ef5ffce39d1"
 seal_version = "V2"
 seal_mode = "open"
@@ -1419,7 +1487,7 @@ shape_digest = "b246944f1a2ce224"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 62
+seq = 65
 file_id = "omnicode.track0.bedrock.sentinels.table.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/sentinels/table.h"
 group_tag = "track0.bedrock.headers"
@@ -1430,7 +1498,7 @@ web_coord = "C64.195[+0-+-]"
 principle = """\
   All 13 Tryte5 sentinel rows stand in fixed contiguous table order with unique macros & 0xFF"""
 pair_hash = "03f9eabe179fe662701e8e0094890550bed523fc07d96f3c3826b7f7dba0a467"
-chain_hash = "9ccbea156504a896915215385c0f192dcfd89fe150f3a9d178c5d05fa34adb68"
+chain_hash = "574f6bd75158ebc87992922a523d90002bd9710f0ee63fe781061b45c12df5ac"
 seal = "OMNI-SEAL-V2:O:eed6aab335db289fb5665e66:6a9fb5d9ea34ebc9f848df0d9acf34a616b4c4e1194de2c1"
 seal_version = "V2"
 seal_mode = "open"
@@ -1440,7 +1508,7 @@ shape_digest = "c1705a3746b78e71"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 63
+seq = 66
 file_id = "omnicode.track0.bedrock.trit.arith.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/trit/arith.h"
 group_tag = "track0.bedrock.headers"
@@ -1451,7 +1519,7 @@ web_coord = "C125.195[+0-+-]"
 principle = """\
   Enforce strict fail-closed T4 logic and explicit overflow wall policies on every ternary gate"""
 pair_hash = "a8b768028c2084c07b720d7483acce2250f7dde5c2e831d547133fcfc06aebaf"
-chain_hash = "c389c4d3582272dc87bc0d79bda349c9d167a0f868492180aca2857b0b7f89e8"
+chain_hash = "b7ded023a3b5f97a00a28c753c4e4feaf33ca05544256430f3f5531ab32b41eb"
 seal = "OMNI-SEAL-V2:O:3e07aaa91dee7c8a55ce68d2:a22e9b76a48ee48897c51aec281036d55274584e0515c4da"
 seal_version = "V2"
 seal_mode = "open"
@@ -1461,7 +1529,7 @@ shape_digest = "617e943c12df3ec4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 64
+seq = 67
 file_id = "omnicode.track0.bedrock.trit.codec.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/trit/codec.h"
 group_tag = "track0.bedrock.headers"
@@ -1472,7 +1540,7 @@ web_coord = "C116.226[++0-0]"
 principle = """\
   Biject binary packings, Tryte5 payloads, and dual-rail words losslessly without trap leaks"""
 pair_hash = "e0281f9382d067c91487be6797efe6110f85f1bd5a4224190ba4515b00e666ac"
-chain_hash = "1ca580b8a6a7badca58257e868e7aa9eb4be9db60fbbc3e473ab9dcc5383ee40"
+chain_hash = "1e59107bcbf58289f44be540477f260329ec5f0042d3f079e393f5066b30e000"
 seal = "OMNI-SEAL-V2:O:6c25997f2f7fd0385137eedf:02b759f19a27088fd2cff647fca4141d48ddb29db737c565"
 seal_version = "V2"
 seal_mode = "open"
@@ -1482,7 +1550,7 @@ shape_digest = "cc8115012520816d"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 65
+seq = 68
 file_id = "omnicode.track0.bedrock.trit.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/trit/trit.h"
 group_tag = "track0.bedrock.headers"
@@ -1492,7 +1560,7 @@ kjv_coord = "C42.34[-0-+0]"
 web_coord = "C116.143[0+-++]"
 principle = "Route Floor 2C silicon trit leaves monotonically across 0x00..0x07 coherent stages"
 pair_hash = "df446abcc1e96a7bfbfe911b5de4d159a205ff05927fa21385add58459f22e2c"
-chain_hash = "454e0cc147ceb58421ae6e6de8425064e596a0eaafb86dfe7d954a073c818793"
+chain_hash = "98878214c4ad153caae0a1a667f55736202d62afbaf48f0f1c6e42e73e641161"
 seal = "OMNI-SEAL-V2:O:c491ec7f27610333df7c5b55:30165dfc48e482f88cd11ff19c6f139eebe0e9becb7077cb"
 seal_version = "V2"
 seal_mode = "open"
@@ -1502,7 +1570,7 @@ shape_digest = "4aa769a18585c2e9"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 66
+seq = 69
 file_id = "omnicode.track0.bedrock.trit.types.h"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/trit/types.h"
 group_tag = "track0.bedrock.headers"
@@ -1513,7 +1581,7 @@ web_coord = "C107.68[-+00+]"
 principle = """\
   Lock dual-rail atom codes, Bit-Trit Tower bounds, and POD sizes before any ternary codec"""
 pair_hash = "dd260511d8a6163582c213a1e97c7ebc1f46b7616b22c2cf4e798dbfedebcb76"
-chain_hash = "f8f150ae8582dc2571427ac871a99fdf8c3a81eb2c863896155ac34926c8a713"
+chain_hash = "b6e9d7d9afc72870628214280fba188209a25687a25b0a67b7f4750a88d0125f"
 seal = "OMNI-SEAL-V2:O:bfaab086e9ae4bcc0b016046:64941b6eb99857ee87f8064c91800c4caf9d745eb6cc34db"
 seal_version = "V2"
 seal_mode = "open"
@@ -1523,7 +1591,7 @@ shape_digest = "57f5db5f72328bcb"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 67
+seq = 70
 file_id = "omnicode.track0.include.registry"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/registry.toml"
 group_tag = "track0.bedrock.headers"
@@ -1533,7 +1601,7 @@ kjv_coord = "C88.173[+-0-+]"
 web_coord = "C45.223[++-+0]"
 principle = "Every lower, middle, and upper header chamber aligns after one clear house pattern"
 pair_hash = "17767537f4ad302f2017d966aad5d59f1c6f9e0b256d478342621f0638697245"
-chain_hash = "4e51c60be4906f9e244e59223b58adc03f410745fcd242cbb87a3e09fdb49617"
+chain_hash = "8bef03d7c868c9e04c6fd1060b74fd57e21b4c56b09e653c0ac948455d3540b8"
 seal = "OMNI-SEAL-V2:O:803f8ead37171ecf35ba8f63:3cd8da7989c92e7c24e62533d51162dd690a276afead5d53"
 seal_version = "V2"
 seal_mode = "open"
@@ -1542,9 +1610,9 @@ third_coord = "C3.49[-0+00]"
 shape_digest = "47f509e9a7759cc0"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.bedrock.rust (26 files, seq 68..93) ---
+# --- GROUP: track0.bedrock.rust (26 files, seq 71..96) ---
 [[seals]]
-seq = 68
+seq = 71
 file_id = "omnicode.track0.bedrock.chassis.cells"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/chassis/cells.rs"
 group_tag = "track0.bedrock.rust"
@@ -1555,7 +1623,7 @@ web_coord = "C120.146[0+0-+]"
 principle = """\
   Cache lines, vector registers, memory pages, and slabs fit together as exact hardware members"""
 pair_hash = "c81628cf9f1437e0425e7bb5563ef0fcf92b0a808bbb81c303e44fd39dd4c575"
-chain_hash = "183a36409f507839680f8dde3dc69047aa41b5cacd2a1388b573eaf444941264"
+chain_hash = "e6dd048b5730082bc33fa838fb238107941243813e66370ec503c117fb049aa4"
 seal = "OMNI-SEAL-V2:O:a3a7f66ea80cad545bbeea7c:aaf0c6dd246ac2ee6f73eae6f6636f567ba1d0e03146a881"
 seal_version = "V2"
 seal_mode = "open"
@@ -1565,7 +1633,7 @@ shape_digest = "9cce88c3b6dd09ac"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 69
+seq = 72
 file_id = "omnicode.track0.bedrock.chassis"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/chassis/mod.rs"
 group_tag = "track0.bedrock.rust"
@@ -1576,7 +1644,7 @@ web_coord = "C88.206[+00++]"
 principle = """\
   Floor 1 target, view, cells, and probe submodules unite into one coherent chassis facade"""
 pair_hash = "b0c216c941be49290fcf1c06d52d4b798f2e3fb572b99d697fcc7f2b048aef39"
-chain_hash = "924337de1d76f8f1f647d25156b75d9d86b5690e9c23c97b8d1bea154e0ceef9"
+chain_hash = "eb9d7f54266b6f0ddb0b2cafdf00bd3c1bed32f53733c03dc440d981c82367fa"
 seal = "OMNI-SEAL-V2:O:3b00068f2bc2c9fe8b018e05:27aa4060b8afa477078922a296705b1bebaaffdeeae5f996"
 seal_version = "V2"
 seal_mode = "open"
@@ -1586,7 +1654,7 @@ shape_digest = "253070243785ef75"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 70
+seq = 73
 file_id = "omnicode.track0.bedrock.chassis.probe"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/chassis/probe.rs"
 group_tag = "track0.bedrock.rust"
@@ -1597,7 +1665,7 @@ web_coord = "C125.42[-00+-]"
 principle = """\
   The 12B ChassisProbe cornerstone composes target, view, and cell bounds only after self-audit"""
 pair_hash = "10ebae40026eff3638c85e76d6fd2fa0570a4bda6e77d247f5afd8ec52c4a2d9"
-chain_hash = "0e2e75cc63cd14251d9d604d71d8641a8e3657ded09f1f5594fba18bd9b2279b"
+chain_hash = "1ecc836db980e14025b3076443fb1d47ac9c4e211c49d763adbbe3c72af9ecdc"
 seal = "OMNI-SEAL-V2:O:7615abebf830ea00648b42f8:96950450652dd3ce3cbccd39b822bdcf9335a8015d1604fd"
 seal_version = "V2"
 seal_mode = "open"
@@ -1607,7 +1675,7 @@ shape_digest = "e89b20b847f87874"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 71
+seq = 74
 file_id = "omnicode.track0.bedrock.chassis.target"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/chassis/target.rs"
 group_tag = "track0.bedrock.rust"
@@ -1618,7 +1686,7 @@ web_coord = "C17.197[+0-++]"
 principle = """\
   Host target ISA, platform mode, and pointer width stay straight along the king's ABI highway"""
 pair_hash = "413c722d4daf7d5dcf4f3beaa9e25cc04c0d77b9013946a2bb53251addab200b"
-chain_hash = "255fe7fff8fc081dcba339d55f5ad2c812f8479297f730cd6edeb298dd302604"
+chain_hash = "eeb30b02105c908131b997324d562ec829fb001de0790f6b9c802b1ff6310332"
 seal = "OMNI-SEAL-V2:O:18dca6001a2a12e4d1cf9442:6878336a40a8f94513db41a1ddc50327757f4ec4425bb398"
 seal_version = "V2"
 seal_mode = "open"
@@ -1628,7 +1696,7 @@ shape_digest = "303c72871de80177"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 72
+seq = 75
 file_id = "omnicode.track0.bedrock.chassis.view"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/chassis/view.rs"
 group_tag = "track0.bedrock.rust"
@@ -1639,7 +1707,7 @@ web_coord = "C88.119[000-+]"
 principle = """\
   Every operator column, row height, and display surface follows exact measured proportions"""
 pair_hash = "7b0365b10ffbac2b4aeac3cfdc55394883b48f201aa2d1db72a42948903b3e5e"
-chain_hash = "a7e02bdc963567b54bb6e102efca7e01833e8f1d8d97bead3539f9ad288fed0a"
+chain_hash = "c0c15068541c80e639f7c1b003c25fcfd2432dc30976ddd99d8cbf0966c0f7cb"
 seal = "OMNI-SEAL-V2:O:7ad9e2c50c9ef37d7e99b096:14c0ce72b2a3acc8af4284a5d5437bc5a311d419a58ee8da"
 seal_version = "V2"
 seal_mode = "open"
@@ -1649,7 +1717,7 @@ shape_digest = "303c72871de80177"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 73
+seq = 76
 file_id = "omnicode.track0.bedrock"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/lib.rs"
 group_tag = "track0.bedrock.rust"
@@ -1659,7 +1727,7 @@ kjv_coord = "C116.232[++0+0]"
 web_coord = "C116.241[++++0]"
 principle = "Unified no_std bedrock crate hub cascades self-audits and chassis coherence cleanly"
 pair_hash = "123f0a93d44f6e31cad28ed03a65f6db2f835bb3bf454dfb3df653410c0bc1d9"
-chain_hash = "0401b6d3f344ec10c760bb2a8e93a61c025a85abf1558445631ccb494d142a49"
+chain_hash = "461cfcaa3789fb8661cb85045d2afcd6277efa5d5efe082d309ed8cbda5ff92a"
 seal = "OMNI-SEAL-V2:O:cbfcc0dd23eeffa5692bb26f:87cc2358d2c77c334ce2dbd495bf6cc8c56a67b5473b8e19"
 seal_version = "V2"
 seal_mode = "open"
@@ -1669,7 +1737,7 @@ shape_digest = "0cb9779471b07e6a"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 74
+seq = 77
 file_id = "omnicode.track0.bedrock.readers"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/readers/mod.rs"
 group_tag = "track0.bedrock.rust"
@@ -1679,7 +1747,7 @@ kjv_coord = "C92.121[00000]"
 web_coord = "C103.86[0--0+]"
 principle = "Coordinate dual sentinel and register readers cleanly on Floor 4 without heap"
 pair_hash = "cd736a31c7331cc42a6c3e0f39805e90bdeeb79e53f736577a6b67756b9e7295"
-chain_hash = "bd12233bf2b9a382bddda89dfeca6a35d6ac682fd3b43875dc9f76f236d57520"
+chain_hash = "35b88374ef217bdf68920834791c9edb67b235e518787a8b4add88b5b9570ec4"
 seal = "OMNI-SEAL-V2:O:65b2206334ae309a2a8d5175:b1138eef8f0449aa3fe44c5fffe403133897edb587b6482a"
 seal_version = "V2"
 seal_mode = "open"
@@ -1689,7 +1757,7 @@ shape_digest = "8f5472d07530c2ef"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 75
+seq = 78
 file_id = "omnicode.track0.bedrock.registers.reader"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/readers/registers.rs"
 group_tag = "track0.bedrock.rust"
@@ -1700,7 +1768,7 @@ web_coord = "C21.86[0--0+]"
 principle = """\
   Dual zero-heap TOML and tablet parsers decode 27 registers with exact source provenance"""
 pair_hash = "1df622cdbcc4a8f811b70f1dd505c15eaaa3dba98dc5178019769285ab92e42a"
-chain_hash = "7942b073a4f7c1e0338a1a97bf614763ed8de7b961568bb5ccfc0e54f194969f"
+chain_hash = "b6dd1d0adff5e6c8b60d8707d39cca0031f4f9690c0a18a5c15d86f390210b51"
 seal = "OMNI-SEAL-V2:O:e46392dec79ab5df9a570b11:129727d810aead19521d2a317231c801aea0e1c601b09d87"
 seal_version = "V2"
 seal_mode = "open"
@@ -1710,7 +1778,7 @@ shape_digest = "db7dc73eb9219fd7"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 76
+seq = 79
 file_id = "omnicode.track0.bedrock.sentinels.reader"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/readers/sentinels.rs"
 group_tag = "track0.bedrock.rust"
@@ -1721,7 +1789,7 @@ web_coord = "C69.97[0-0+0]"
 principle = """\
   Pure core dual TOML and tablet sentinel parsers converge identically without allocation"""
 pair_hash = "6d3df4a3ed834e25bd7e0e3e03040367b54203dfb0f978c6804c618c4d495b7d"
-chain_hash = "0c226189db68fc159c1077eb43c9739b0801a6b597a2c1d6afff9c0ad9aac265"
+chain_hash = "5d5424cbb2e7ce457b2e41b8de67e450a0b84dafffcbb49088bcaf481985548c"
 seal = "OMNI-SEAL-V2:O:f860526f38187ea24c6edbc2:42f00a59fb0b934b1e68f3d8bc2db85739b8ba4ef66da9e5"
 seal_version = "V2"
 seal_mode = "open"
@@ -1731,7 +1799,7 @@ shape_digest = "db7dc73eb9219fd7"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 77
+seq = 80
 file_id = "omnicode.track0.bedrock.readers.tablet"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/readers/tablet.rs"
 group_tag = "track0.bedrock.rust"
@@ -1741,7 +1809,7 @@ kjv_coord = "C50.33[-0-+-]"
 web_coord = "C24.28[-0--0]"
 principle = "Prepared attention reads lawful statutes or fallback records without losing sense"
 pair_hash = "aa08e252a7071bd1cca140a3d7457b88eb0c8c277371d1570f76a958bde2ff3a"
-chain_hash = "3dc8132b034ba014fba8dea13468eb2454df5de44d074f4690fb6b84ffb39fe3"
+chain_hash = "0b167599c8a130df6a68a2ad84c83b3f908e1e62ad5986c65fd67c3fc20e03c2"
 seal = "OMNI-SEAL-V2:O:d9995996dd749b5c72403505:03e0da92238da3803d2681b9559733afc78f31b4cc73bbf5"
 seal_version = "V2"
 seal_mode = "open"
@@ -1751,7 +1819,7 @@ shape_digest = "a165e4ea6d46c7b9"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 78
+seq = 81
 file_id = "omnicode.track0.bedrock.registers.bank"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/registers/bank.rs"
 group_tag = "track0.bedrock.rust"
@@ -1762,7 +1830,7 @@ web_coord = "C125.208[+0+-0]"
 principle = """\
   Lock 208B RegBank and 256B AlignedRegBank strides with Z0 sink drop in zero unsafe Rust"""
 pair_hash = "36e91905d90ab19cfd76e1015b8aa2f302464364a673fbba1c0764b824191287"
-chain_hash = "809ca7b04fdff873bbd78f957f87d920e7d0df0a8f4716c52702af024d53853f"
+chain_hash = "80a8fcba5ee5376b5418d7c003607aa935f08762d40d62ec3cadea2760595472"
 seal = "OMNI-SEAL-V2:O:d0b2aad700bec76528d78b50:62e9eb7acf7149285c772dc6f2549bc00e21ab61fb0081aa"
 seal_version = "V2"
 seal_mode = "open"
@@ -1772,7 +1840,7 @@ shape_digest = "a7cf0063da8fb6af"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 79
+seq = 82
 file_id = "omnicode.track0.bedrock.registers"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/registers/mod.rs"
 group_tag = "track0.bedrock.rust"
@@ -1783,7 +1851,7 @@ web_coord = "C9.50[-0+0+]"
 principle = """\
   Signed tribble register bank balances 27 hardware slots across 208B and 256B cache strides"""
 pair_hash = "455be269cce910864d15a2de146a1e5a809f54e7b90f5055e4f7890544de203a"
-chain_hash = "f25fe798f6797ab10be624cd33f726a0d801a151912f0a5dcc07a1edf3b333f8"
+chain_hash = "af0f7dcdf24b7c44acddf9c4f0d3a04cbc2570c712289fc85afd5cf9fd25c5e9"
 seal = "OMNI-SEAL-V2:O:1b1e2e031a9850225f69ec58:69495e3f4345a20babe6f357e9717d80667d629244b4fc69"
 seal_version = "V2"
 seal_mode = "open"
@@ -1793,7 +1861,7 @@ shape_digest = "8f5472d07530c2ef"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 80
+seq = 83
 file_id = "omnicode.track0.bedrock.registers.table"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/registers/table.rs"
 group_tag = "track0.bedrock.rust"
@@ -1804,7 +1872,7 @@ web_coord = "C103.64[-+0-0]"
 principle = """\
   Lock 27-slot RegisterTable, multi-ISA labels, Trace provenance & 13/13 symmetry in no_std Rust"""
 pair_hash = "057d12145da8dd7bc6257e6830d4f44d377898dac5b94f9197fbd75b1650e1b4"
-chain_hash = "fd6a07da47dd7948807fcb41b07bf46b655a7ff5f58511783e637ead6a984c8c"
+chain_hash = "f0f705f00d3875b30ba7700bae5a70f05401b4ff5cefbde728e9e9d43b316e75"
 seal = "OMNI-SEAL-V2:O:80eb75022fd6c0be5532e431:7e9052b2c468606e8805fe086b91a2d91d7490a4c3be9be1"
 seal_version = "V2"
 seal_mode = "open"
@@ -1814,7 +1882,7 @@ shape_digest = "5142e71e4a6e0456"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 81
+seq = 84
 file_id = "omnicode.track0.bedrock.registers.types"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/registers/types.rs"
 group_tag = "track0.bedrock.rust"
@@ -1825,7 +1893,7 @@ web_coord = "C125.197[+0-++]"
 principle = """\
   Mirror signed tribble register bounds, cache strides & plane enums 1:1 in safe no_std Rust"""
 pair_hash = "ab0a8432abcd066b542523bdba6380f3234f531a4d51e3979537567d76644a00"
-chain_hash = "fd8f44b0539d5dbd809ab0972b624f2357dab2e9d00b73803adea82787c64643"
+chain_hash = "2cdd2f470a2647627768a86f10e4eb768cb11c9d21964e599643bd44ed92ca29"
 seal = "OMNI-SEAL-V2:O:8a32db2acd8f040eb74c015d:64f1732596338d56bb187057654620ac54290921b595ddd0"
 seal_version = "V2"
 seal_mode = "open"
@@ -1835,7 +1903,7 @@ shape_digest = "5142e71e4a6e0456"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 82
+seq = 85
 file_id = "omnicode.track0.bedrock.scan"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/scan/mod.rs"
 group_tag = "track0.bedrock.rust"
@@ -1846,7 +1914,7 @@ web_coord = "C67.162[+----]"
 principle = """\
   Zero-heap fixed ASCII scanner validates every wall, span, and radix bound before decoding"""
 pair_hash = "f903e613431033fd6730aa95fa5923615008eafc66074430190dfaae03c669ae"
-chain_hash = "68dd219fcc0f08a4c84f76c1175ece8f499a7825aa26aa322dae614c74deaf8c"
+chain_hash = "8bee0c70ee2ecf5b24d2f958024c9c5ea60fc48865de20a225c0321302ee577d"
 seal = "OMNI-SEAL-V2:O:108f66862c7ba775bf067485:fd8504267fc53ae1c99e0c28e66cfe774defebf098828cd0"
 seal_version = "V2"
 seal_mode = "open"
@@ -1856,7 +1924,7 @@ shape_digest = "8f5472d07530c2ef"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 83
+seq = 86
 file_id = "omnicode.track0.bedrock.scan.parse"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/scan/parse.rs"
 group_tag = "track0.bedrock.rust"
@@ -1866,7 +1934,7 @@ kjv_coord = "C73.148[0+000]"
 web_coord = "C68.173[+-0-+]"
 principle = "Validate 7-bit ASCII bytes, signed bounds, and nibble widths before decoding any token"
 pair_hash = "212c96614f2d20fa3173827a6b2bbcc171737f426b13d042f962098c9951a224"
-chain_hash = "8ebe637a98e7fd280b14f053183e3ba10b2d0da41bc526b34e0926993f4fa655"
+chain_hash = "ba3e1048bf7eeaaaf4b21962dd148fd0278b22e02ee23a6d6059bd88a6e79379"
 seal = "OMNI-SEAL-V2:O:09a2f30eb0ac0b2e42a6a667:dbae6734e30ae1decfb4e041de0f25324327301abeb2d7c7"
 seal_version = "V2"
 seal_mode = "open"
@@ -1876,7 +1944,7 @@ shape_digest = "8f5472d07530c2ef"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 84
+seq = 87
 file_id = "omnicode.track0.bedrock.scan.types"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/scan/types.rs"
 group_tag = "track0.bedrock.rust"
@@ -1887,7 +1955,7 @@ web_coord = "C67.126[00+--]"
 principle = """\
   True balance weights lock geometry bounds, buffer capacities, and provenance before parsing"""
 pair_hash = "0a7caf68870d335d063aacaa114f6dbb9cfa0b20a8e0dbfb054cdf9df26320c1"
-chain_hash = "18243fe3931e957617790b74c1b82e9febc3c3327a59178c546db303cbb6a56e"
+chain_hash = "1f57d755657112fe169ba114cae5f78e466370b956df11c3472bf273c2d60017"
 seal = "OMNI-SEAL-V2:O:f9304012fcb906d6210ab326:265a49aac01a8bc438caa5b4ae1284beb81af73fec324b0d"
 seal_version = "V2"
 seal_mode = "open"
@@ -1897,7 +1965,7 @@ shape_digest = "1911d46c8389205b"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 85
+seq = 88
 file_id = "omnicode.track0.bedrock.scan.vault"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/scan/vault.rs"
 group_tag = "track0.bedrock.rust"
@@ -1908,7 +1976,7 @@ web_coord = "C50.176[+-00+]"
 principle = """\
   Inspect every outer vault wall, central pillar, and room gate before parsing a schema row"""
 pair_hash = "57bffaeb5e59bd93dc3180b5dd090fc9400f0bd781e747d078e90923d458a0cf"
-chain_hash = "defe8b7e41edabc679410b54b6a69f9aa0271aeb080d3dc9861848f34b2075cb"
+chain_hash = "655286b9bf44066b089f5f79a81c031de6fd6b61dd9dad2148ea3e8061b2cc00"
 seal = "OMNI-SEAL-V2:O:44bf62cc4e8e1a968cdd60d3:bf593ff6ded1422dd9c1a86c0e5f4aadba9d276aa848f96a"
 seal_version = "V2"
 seal_mode = "open"
@@ -1918,7 +1986,7 @@ shape_digest = "8f5472d07530c2ef"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 86
+seq = 89
 file_id = "omnicode.track0.bedrock.sentinels.codes"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/sentinels/codes.rs"
 group_tag = "track0.bedrock.rust"
@@ -1929,7 +1997,7 @@ web_coord = "C112.143[0+-++]"
 principle = """\
   Tryte5 byte codes 0xF3..0xFF mirror C sentinel codes 1:1 with zero upstream parser deps"""
 pair_hash = "c355ba7779d10ff1bee774dc2a3158c87278fa70f423db6860c089f7e3dd5a35"
-chain_hash = "31ddc58f5e8d290a6c0bbf7eda3183d29db02c45174f8613e0d5458e32446f61"
+chain_hash = "5ed3ecd0f1a6f811dc2f462b21494505e64dbf42e9dc5210bcb493b9ead10f7d"
 seal = "OMNI-SEAL-V2:O:aad65e6a61e490643ddb4361:33221460d1d73f220af550ab4d0720de8243b6145718906a"
 seal_version = "V2"
 seal_mode = "open"
@@ -1939,7 +2007,7 @@ shape_digest = "d7d6db2e5994d8a0"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 87
+seq = 90
 file_id = "omnicode.track0.bedrock.sentinels.dispatch"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/sentinels/dispatch.rs"
 group_tag = "track0.bedrock.rust"
@@ -1950,7 +2018,7 @@ web_coord = "C4.203[+000+]"
 principle = """\
   Out-of-band sentinel bands route O(1) to exact T4 verdict & retry parity with zero scan deps"""
 pair_hash = "1c3e28322b17e8c305080025de27a4e06195a2f3c575ad157afcf617139d48c0"
-chain_hash = "4bbe16b2703a54a7436c4cb39904bac2c41b641ec915a483dbbb9100a1c1f619"
+chain_hash = "762980b245e1ddc9c2fc10641e9da691b4956a90e5f7b2bd693b6e54f96f209c"
 seal = "OMNI-SEAL-V2:O:1a5307467ddd44e3aa9b2c9d:45b9ca70aaa61fbd5f8d94d227dcc6fb3af21177079672f7"
 seal_version = "V2"
 seal_mode = "open"
@@ -1960,7 +2028,7 @@ shape_digest = "d7d6db2e5994d8a0"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 88
+seq = 91
 file_id = "omnicode.track0.bedrock.sentinels"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/sentinels/mod.rs"
 group_tag = "track0.bedrock.rust"
@@ -1971,7 +2039,7 @@ web_coord = "C66.24[--++-]"
 principle = """\
   Out-of-band Tryte5 control bytes separate cleanly from payload data and anchor 0xFF null"""
 pair_hash = "f7572337bd4508a3d09c5bd147e48f543deaba23f3ecbf3a5e0454fc8a1aca43"
-chain_hash = "adaf0984e4db747164095887eed6c85a8355ea0ea9f07264005f4f9dd3087104"
+chain_hash = "7f106591b4c5378c5381d8e8f16a9aaa6ad3c8a60db75133df5016e215c070f4"
 seal = "OMNI-SEAL-V2:O:abcb9d72def43890b9a538a4:07abd4863d32b382489a5fe71f74d32d56375a86827d3536"
 seal_version = "V2"
 seal_mode = "open"
@@ -1981,7 +2049,7 @@ shape_digest = "253070243785ef75"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 89
+seq = 92
 file_id = "omnicode.track0.bedrock.sentinels.table"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/sentinels/table.rs"
 group_tag = "track0.bedrock.rust"
@@ -1992,7 +2060,7 @@ web_coord = "C22.185[+-+0+]"
 principle = """\
   Complete 13-slot SentinelTable invariants prove unique bands, slots & 0xFF Halt in zero heap"""
 pair_hash = "a5debfce5454a78f176fd412a452089a332a40dff1f4b06d8513d033381b4898"
-chain_hash = "a530e401e37cabacbae66b0e8060a38dbf5ee3bc5ca2f8cf801afa43d01b33fa"
+chain_hash = "d45367e73833bdf9dfbdadcf19fa2f157ce573ef95b9c75891ebcdac29266e54"
 seal = "OMNI-SEAL-V2:O:a4488f9985f7a328ea99e989:ca99f6f5c239ed852cb12532eeb3997f8b79d63afb0c6056"
 seal_version = "V2"
 seal_mode = "open"
@@ -2002,7 +2070,7 @@ shape_digest = "d7d6db2e5994d8a0"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 90
+seq = 93
 file_id = "omnicode.track0.bedrock.trit.arith"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/trit/arith.rs"
 group_tag = "track0.bedrock.rust"
@@ -2013,7 +2081,7 @@ web_coord = "C120.68[-+00+]"
 principle = """\
   Evaluate strict balanced ternary arithmetic, T4 logic, and wall guards identically in C & Rust"""
 pair_hash = "a6fc8e64d30577a29fc5ee6b9a4515a6f4a6b43530333f8fd23c1ef59a383690"
-chain_hash = "de8f1bff54b47d1973f6476e84c6f701c62f958c7f10957a387365405c5b2169"
+chain_hash = "8d2e3871b0a0c1a38cc1c06e984d06ad9f46e70c8da646209215cd9195b7c9e4"
 seal = "OMNI-SEAL-V2:O:59ee17f825c55da037bb08c8:97f2fcc826104e70c4986e27d8c31952eb6d8166dae74d20"
 seal_version = "V2"
 seal_mode = "open"
@@ -2023,7 +2091,7 @@ shape_digest = "1ebb3dfe2a42dc68"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 91
+seq = 94
 file_id = "omnicode.track0.bedrock.trit.codec"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/trit/codec.rs"
 group_tag = "track0.bedrock.rust"
@@ -2034,7 +2102,7 @@ web_coord = "C116.151[0+0+0]"
 principle = """\
   Encode and decode all eight 8-bit layouts and balanced words strictly in checked pure core"""
 pair_hash = "813d2e3622210768061b96cbbc8d3e7e07c6d85dff0d25e1f582126730fa6cc3"
-chain_hash = "b09b6576a010ddf7df905f9dfdfd3bf4da6951ac18b67c2b835393c968a29433"
+chain_hash = "7f2015a361e764b3f6f62dc8eaf538fafb71a8401e8f6fcd7b96a628beb9e902"
 seal = "OMNI-SEAL-V2:O:0cc3255bbb5ed9c2bea1cd4b:20ea9487e1fcd5465ef89de68f1fa2a6688126edab80c679"
 seal_version = "V2"
 seal_mode = "open"
@@ -2044,7 +2112,7 @@ shape_digest = "e970548ab1979af9"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 92
+seq = 95
 file_id = "omnicode.track0.bedrock.trit"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/trit/mod.rs"
 group_tag = "track0.bedrock.rust"
@@ -2054,7 +2122,7 @@ kjv_coord = "C50.83[0---+]"
 web_coord = "C116.242[+++++]"
 principle = "Unify Floor 2C types, codec, and arith leaves cleanly with 4-of-8 DAG coherence"
 pair_hash = "61d284b17d764564452434b0170481c70a99eaed1bcf35376d6181faa18af6b3"
-chain_hash = "3d0cf7058340326744007d3381cfe93c224a2f9af92f159fedc7fb15c92d2f1b"
+chain_hash = "b3cb1b9604cb93c53825bafddf93c91102f079cdaa004862e4cdfacba5d5a516"
 seal = "OMNI-SEAL-V2:O:65c6088576cedc870085e54e:82b4ebd1ee7c91c4643ef5464ff3dc4fb85109b724cb90cf"
 seal_version = "V2"
 seal_mode = "open"
@@ -2064,7 +2132,7 @@ shape_digest = "8f5472d07530c2ef"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 93
+seq = 96
 file_id = "omnicode.track0.bedrock.trit.types"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/trit/types.rs"
 group_tag = "track0.bedrock.rust"
@@ -2074,7 +2142,7 @@ kjv_coord = "C34.121[00000]"
 web_coord = "C122.169[+--+0]"
 principle = "Mirror dual-rail POD representations and Bit-Trit Tower bounds 1:1 in safe no_std Rust"
 pair_hash = "ffe4c799d35397aec0053ced10a898434a94e2b51f63d031ae749600d68ddd6f"
-chain_hash = "edf1c2e402094b54e87e53c20fbbcb348ae553ed74d92ab2f3adcfa24e44e7fb"
+chain_hash = "e7bae3b012469b10b21e442e9fd0eea0e39e69a7a9b43ac09fd9283beab3dbd6"
 seal = "OMNI-SEAL-V2:O:7913b5967a353bd7ac84d5b9:c7d576700088f70e3956ff21d562c7a351b7c503c2d94f4b"
 seal_version = "V2"
 seal_mode = "open"
@@ -2083,9 +2151,9 @@ third_coord = "C102.101[0-+-+]"
 shape_digest = "1a624d929cd3fa23"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.bedrock.omni (6 files, seq 94..99) ---
+# --- GROUP: track0.bedrock.omni (6 files, seq 97..102) ---
 [[seals]]
-seq = 94
+seq = 97
 file_id = "omnicode.track0.bedrock.orchestrator.omni"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/omni/bedrock/bedrock.omni"
 group_tag = "track0.bedrock.omni"
@@ -2095,7 +2163,7 @@ kjv_coord = "C36.155[0++-+]"
 web_coord = "C121.105[0-++-]"
 principle = "Pre-fitted split-guard stones join cleanly without header bloat"
 pair_hash = "e4e832f781b8709defbb8e9d8d5113ac8a44cc508994f2f18f90edcbf465ad56"
-chain_hash = "62661745f0d8b62580c606bbb40607fad556720247fbf2f200102176282095f9"
+chain_hash = "6e83aad76c2add889169ca0e5360ee16e5c0ce312014d2d7d7972a2281fd8501"
 seal = "OMNI-SEAL-V2:O:1a54a849a7c003496517112a:11e12c6127cb291fe59a41fdeff27333ae03fe4966d1abff"
 seal_version = "V2"
 seal_mode = "open"
@@ -2105,7 +2173,7 @@ shape_digest = "f9fbc71a6ba3a546"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 95
+seq = 98
 file_id = "omnicode.track0.bedrock.orchestrator.tape"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/omni/bedrock/bedrock.tape"
 group_tag = "track0.bedrock.omni"
@@ -2115,7 +2183,7 @@ kjv_coord = "C50.215[+0+++]"
 web_coord = "C121.107[0-+++]"
 principle = "Selective demand rolls join bedrock limbs in strict DAG order"
 pair_hash = "d41f5952140989fd9f0af3444b2837904155a1dd02c28e344e2680e055749a1c"
-chain_hash = "3ff601391287ea6e1ee16ec655e472a1783411f1ba618ee509818028474a4940"
+chain_hash = "f6eb4872101835122132b22b05aca14da170603e0e59ce857f883c8ece0f8ce3"
 seal = "OMNI-SEAL-V2:O:45184e5640cb282fefe6ca2d:93d0144aac91a2701b09307d8080dfb5b54fb84c3498366d"
 seal_version = "V2"
 seal_mode = "open"
@@ -2125,7 +2193,7 @@ shape_digest = "f9fbc71a6ba3a546"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 96
+seq = 99
 file_id = "omnicode.track0.bedrock.scan.omni"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/omni/scan/scan.omni"
 group_tag = "track0.bedrock.omni"
@@ -2135,7 +2203,7 @@ kjv_coord = "C88.98[0-0++]"
 web_coord = "C10.24[--++-]"
 principle = "Exact outer wall and reed measure guard passive stone scans"
 pair_hash = "33bbefbd741037d01211d7479de8b9f8483716e41b7fdbff340a8f90076cc2a4"
-chain_hash = "382948ac41cd43983e1b986ffb3017abb5a2c472bf89fa52b725117d8f6c8751"
+chain_hash = "3035219c26099f02f052f685991f78e085a270fc63bfc2129eb7af6c596e61e7"
 seal = "OMNI-SEAL-V2:O:cc0e1aaa3a6dd473ca8c1366:f61c5f86c824a2a43976b172623ccfb46a145fc6b5bbc896"
 seal_version = "V2"
 seal_mode = "open"
@@ -2145,7 +2213,7 @@ shape_digest = "f9fbc71a6ba3a546"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 97
+seq = 100
 file_id = "omnicode.track0.bedrock.scan.tape"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/omni/scan/scan.tape"
 group_tag = "track0.bedrock.omni"
@@ -2155,7 +2223,7 @@ kjv_coord = "C55.163[+---0]"
 web_coord = "C10.70[-+0+0]"
 principle = "Bounded zero-copy slice scans verify every byte before decode"
 pair_hash = "d377d76240dc861a8b46c6c6b840ddf5cc05b49748e9c649961cd0aaa4d6f13d"
-chain_hash = "6d24daa228663343a53e85f143bb3c32fb2ae6a68a8fe30f08b3a03970ed9ad4"
+chain_hash = "55450f0c0b6d266d921af97e2acbef788cea2d50278731fa53130c84a047d52c"
 seal = "OMNI-SEAL-V2:O:dee6ef1e4bd6d481a4455dc0:085e3ccc139157167b7fc84b8b7ec16daccd5d7fe56a8097"
 seal_version = "V2"
 seal_mode = "open"
@@ -2165,7 +2233,7 @@ shape_digest = "f9fbc71a6ba3a546"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 98
+seq = 101
 file_id = "omnicode.track0.bedrock.tablet_reader.omni"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/omni/tablet_reader/tablet_reader.omni"""
@@ -2176,7 +2244,7 @@ kjv_coord = "C20.157[0++00]"
 web_coord = "C70.29[-0--+]"
 principle = "Carved stone vaults lower cleanly into fixed ABI memory cells"
 pair_hash = "b16bc763761916be5b7c427b27f5b252e628a828de20040c960f0e378b6af475"
-chain_hash = "8c633d0e2f3d772fab7412d00bac0e8b8bb4e3f37caa8d3953b31b3e60998a09"
+chain_hash = "0c478e1fa7120d3d6e6db8a3b092d3734eab08ce6bec83c277fe1230f9745284"
 seal = "OMNI-SEAL-V2:O:cf020b9666344b52d728f81f:a49228e20e2a6c4d9c1d8a7c8e1c620b4c0749336e57c7d3"
 seal_version = "V2"
 seal_mode = "open"
@@ -2186,7 +2254,7 @@ shape_digest = "f9fbc71a6ba3a546"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 99
+seq = 102
 file_id = "omnicode.track0.bedrock.tablet_reader.tape"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/omni/tablet_reader/tablet_reader.tape"""
@@ -2197,7 +2265,7 @@ kjv_coord = "C70.73[-++-0]"
 web_coord = "C69.226[++0-0]"
 principle = "Disciplined tape rolls extract verified stone chambers cleanly"
 pair_hash = "2d500bb6eaf9eb0b9e890925cebbdcd3a18046384ac60e9a4d67a4cc6d270d35"
-chain_hash = "82049e5abef21e36f0bb89b261d3d0bb8ea26cd7b369f71f56612635d47c1006"
+chain_hash = "393a4e1f9fd02d064f7d09e803750a006df88d9fb853451ecd037dcb949ceb53"
 seal = "OMNI-SEAL-V2:O:de09871935b5584c1b3a6df5:c22f08a04abc007072637eed92c8f4e777d464e52d06728b"
 seal_version = "V2"
 seal_mode = "open"
@@ -2206,9 +2274,9 @@ third_coord = "C70.139[0+-00]"
 shape_digest = "f9fbc71a6ba3a546"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.tests.common (1 file, seq 100..100) ---
+# --- GROUP: track0.tests.common (1 file, seq 103..103) ---
 [[seals]]
-seq = 100
+seq = 103
 file_id = "omnicode.track0.tests.common"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/common/mod.rs"
 group_tag = "track0.tests.common"
@@ -2219,7 +2287,7 @@ web_coord = "C69.90[0-0--]"
 principle = """\
   Shared test harness enforces uniform weights, 143-col envelopes, and clean C/C++ probes"""
 pair_hash = "f39edfb9bbbbb5f2c9e14ba50d35a12a17b5f6b3373bfe8ba47dfacd72ef2089"
-chain_hash = "a8f0806161f54ef25e2703e72ec077f2cb2176b2dad1d882e422f87fe57b1083"
+chain_hash = "71ad408775d961b73c33ec34efd5c216051822fe54acaac4e23223a59cc3accb"
 seal = "OMNI-SEAL-V2:O:83657271c24d56b21cb8863d:6e9d726cd227838db568e0f3d2276ae858b379ac8b524dcd"
 seal_version = "V2"
 seal_mode = "open"
@@ -2228,9 +2296,9 @@ third_coord = "C4.196[+0-+0]"
 shape_digest = "8ffae32c89fed2ac"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.tests.unit (17 files, seq 101..117) ---
+# --- GROUP: track0.tests.unit (17 files, seq 104..120) ---
 [[seals]]
-seq = 101
+seq = 104
 file_id = "omnicode.track0.tests.unit.bedrock.c_chassis"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/chassis/c_chassis_test.c"""
@@ -2242,7 +2310,7 @@ web_coord = "C10.169[+--+0]"
 principle = """\
   Staged Floor 1 leaves lock together end-to-end across C99, C11, C17, C23, and C++20..23 gates"""
 pair_hash = "f432e0887c5cc332f6bd0abd1c69f8991ca0dea6df6264243e2cb98679fd02f4"
-chain_hash = "dec52a52aa4da11e49d9b9667dee5f379d1a4ea65fa5ba671c640947238516bc"
+chain_hash = "f12de6956f360939c1a244cccfb4a47ac4fcfb1c87e29adeb9c047e1647f246e"
 seal = "OMNI-SEAL-V2:O:3311a430899f620801e3974a:73f171ab14fdd667391ab848fd0459b0e0d57310252216aa"
 seal_version = "V2"
 seal_mode = "open"
@@ -2252,7 +2320,7 @@ shape_digest = "f45d326c608b73a8"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 102
+seq = 105
 file_id = "omnicode.track0.tests.unit.bedrock.chassis"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/chassis/chassis_unit.rs"""
@@ -2263,7 +2331,7 @@ kjv_coord = "C10.164[+---+]"
 web_coord = "C36.196[+0-+0]"
 principle = "Paired corner boards lock dual-rail bit/trit bounds cleanly at unit-cell scale."
 pair_hash = "28614efe9110d00cc9f5d17792228ccd9220c37f5aff05057f89359cf2ffec45"
-chain_hash = "ec4716570ea6a39433e473be3ef81eb5e099c28f6019e8d7486b57a676d21e09"
+chain_hash = "6d3d5f25645042d9adbbc746d98a8677d0505734ba2cfc4a32fc5472159b3773"
 seal = "OMNI-SEAL-V2:O:35638dc928f1fb45d67655bc:5074e78cf36aeb6846c9e40c583f499d8a4e10b0ef284622"
 seal_version = "V2"
 seal_mode = "open"
@@ -2273,7 +2341,7 @@ shape_digest = "98c76c08d9266b5f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 103
+seq = 106
 file_id = "omnicode.track0.tests.unit.bedrock"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/mod.rs"
 group_tag = "track0.tests.unit"
@@ -2284,7 +2352,7 @@ web_coord = "C70.78[-+++-]"
 principle = """\
   Bedrock unit umbrella mounts four isolated benches and verifies six Option A omni pairs"""
 pair_hash = "cff30a79ff437cb478489ad64252989997d1beb46c4fb23a904547b2ffdaa434"
-chain_hash = "88f95b78337591e705f68cd4e05b915279c42e2d5d098ae7c2be56f5ee1caad0"
+chain_hash = "4a09ff645ae767cac84afc699ac1e9f196905afe39dc52b4a6e267bb7863dd73"
 seal = "OMNI-SEAL-V2:O:ddef5adefe8630d4b88ec032:9d75a03ef7d209823b72b8b1d107b11719c6193b58f6e2dc"
 seal_version = "V2"
 seal_mode = "open"
@@ -2294,7 +2362,7 @@ shape_digest = "abb8289c46a428e2"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 104
+seq = 107
 file_id = "omnicode.track0.tests.unit.bedrock.c_orchestrator"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/orchestrator/\
@@ -2306,7 +2374,7 @@ kjv_coord = "C58.12[--00-]"
 web_coord = "C67.240[++++-]"
 principle = "Polyglot C/C++ orchestrator proves demand-driven split-guards and zero header bloat"
 pair_hash = "d7beabf41b5e6a26f080e3936dd3ec5cd56826c4a01c99ff44546809bb26cd23"
-chain_hash = "027749fb9ad3e52d4a9f09e0647cca6cbc9c17f158ac538388377c7b3ba0654c"
+chain_hash = "6694a7e0da0968ddce1deb530f185a07c3491cfecfe3b06376cf00fd4bc159d7"
 seal = "OMNI-SEAL-V2:O:443efc0e09f0635bf7cacdbc:7d7c50fc6292f1fcf93b194cce5b31ac024a03f3456d10fb"
 seal_version = "V2"
 seal_mode = "open"
@@ -2316,7 +2384,7 @@ shape_digest = "2477fe31c41f758c"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 105
+seq = 108
 file_id = "omnicode.track0.tests.unit.bedrock.lib"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/orchestrator/lib_unit.rs"""
@@ -2327,7 +2395,7 @@ kjv_coord = "C57.211[+0+00]"
 web_coord = "C103.173[+-0-+]"
 principle = "Hub unit bench proves 12B ChassisProbe, silicon cells, and all 256 limb DAG states"
 pair_hash = "f57a2b120c5a83443ead1aa849732fe00542db28e272119f8f6e4254f9085d9e"
-chain_hash = "c1baa8c3211e80134551264442a7e59a000dd1f5728379019f1d651adaec3375"
+chain_hash = "841847852c62e9d4095c7e7f49b968dc7c5cb4b61a753025cf63d54208b4fcad"
 seal = "OMNI-SEAL-V2:O:fcb84955ff135e44e82a7903:dfab1d1c6d8bb06e5f515ca157210555789e5c40f29b0846"
 seal_version = "V2"
 seal_mode = "open"
@@ -2337,7 +2405,7 @@ shape_digest = "80c88436bdc2f534"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 106
+seq = 109
 file_id = "omnicode.track0.tests.unit.bedrock.c_prelude_test.c"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/prelude/c_prelude_test.c"""
@@ -2349,7 +2417,7 @@ web_coord = "C7.59[-+-0+]"
 principle = """\
   Even the lowest bedrock foundation can be searched, measured stage by stage, and proven sound"""
 pair_hash = "a01cf5210c8d53e5905c372e2d25e7f35989fe19fa2b93edaa72a3de02d22257"
-chain_hash = "f0d52aba3adb8fff430f5814d911dd53ce55d0ae36a76fd81c344c838ca29de7"
+chain_hash = "1645d8ecf6be16e7220ef9dc7507b63a762f1a40af23df02e007a5c1ddf4cd5a"
 seal = "OMNI-SEAL-V2:O:0bcc9674e2f0b9c2e4ceb178:e6a46dc108cdc9ddae428d4e7cb68ab13f13354f27787894"
 seal_version = "V2"
 seal_mode = "open"
@@ -2359,7 +2427,7 @@ shape_digest = "c205212f7d13bd8d"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 107
+seq = 110
 file_id = "omnicode.track0.tests.unit.bedrock.c_parity"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/readers/\
@@ -2372,7 +2440,7 @@ web_coord = "C2.132[00++-]"
 principle = """\
   Polyglot C99..C23 and C++20..C++23 harness proves dual-reader parity, 64B alignment, and traps"""
 pair_hash = "ccee29d0bc99c491afeab58f048f3204c1db1127e6d7d5087dc37d7f9b0a5b15"
-chain_hash = "c39d3d55cf07bc44b95c28e2ead029a1d54494bb6ed76ec208d06621beef7a5c"
+chain_hash = "08ea679ef00b7765765d09b66b9e7f772aa06c47de152c03f1d8fa9db9a5d449"
 seal = "OMNI-SEAL-V2:O:7a672d0eac7ad439a786bb63:4af1bae9dcd0615f514172e83cfd5e31c21d2eee303ce11f"
 seal_version = "V2"
 seal_mode = "open"
@@ -2382,7 +2450,7 @@ shape_digest = "a5a9ecc594ea6bb0"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 108
+seq = 111
 file_id = "omnicode.track0.tests.unit.bedrock.registers"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/registers/mod.rs"
 group_tag = "track0.tests.unit"
@@ -2393,7 +2461,7 @@ web_coord = "C10.145[0+0-0]"
 principle = """\
   Unit register bench proves 208B RegBank, 256B AlignedRegBank, and 13/13 tribble symmetry"""
 pair_hash = "16c41f2134772accb9d14b0475836228d9a5223be59cf85703179ec78b5e25c0"
-chain_hash = "ce5abb3bfc44c41b1048b1273145d9cb4c9ca5a3ac541db36d7728a1633c9c9c"
+chain_hash = "42462f1c40c23ca76ced6eff39820c1ad1781c18e5722eacfa5b2e0d4227347e"
 seal = "OMNI-SEAL-V2:O:648baefb60dfd5a8cf13a669:4f55b434a5a225116cde5661a9cb1bdc89cff300beea60dd"
 seal_version = "V2"
 seal_mode = "open"
@@ -2403,7 +2471,7 @@ shape_digest = "4ee2ad2c15e875ed"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 109
+seq = 112
 file_id = "omnicode.track0.tests.unit.bedrock.registers.reader"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/registers/reader_unit.rs"""
@@ -2415,7 +2483,7 @@ web_coord = "C3.192[+0-0-]"
 principle = """\
   Isolated reader tests verify Option A 143-col walls, pillar faults, and 27 line origins"""
 pair_hash = "f14dc9be0f7ec5679ed48b8152b70b9ca8a06955f6188256791f6492aa22a088"
-chain_hash = "718f146fd837103cdaf25ad52f49428a87a7054221fe6325a843f97ce617ae10"
+chain_hash = "1cffc0672948c7e4ec09820c86ba9075297d3151b3c7cde4e65cfb41703d6f07"
 seal = "OMNI-SEAL-V2:O:f5593def8e036d838e42fb1a:aa9497ca3d2249d6e1a372e561152a1d20997a349474c56a"
 seal_version = "V2"
 seal_mode = "open"
@@ -2425,7 +2493,7 @@ shape_digest = "a72779fa79f120e1"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 110
+seq = 113
 file_id = "omnicode.track0.tests.unit.bedrock.c_scan"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/scan/c_scan_test.c"
 group_tag = "track0.tests.unit"
@@ -2436,7 +2504,7 @@ web_coord = "C112.26[--+++]"
 principle = """\
   Staged Floor 2B leaves sift every wall, span, and radix cleanly across six C and C++ gates"""
 pair_hash = "e86e520e77e5517c378be75422a97ee9db15f0ca9f95dd405a1521ddc41ff3c2"
-chain_hash = "3aeb6468f1bd940baf78d4183dcbbb91f6d8e43a75ac86dd78375e8ab3d7c979"
+chain_hash = "614d4e6b20f7d89501fbe5febfea7a1e1a0dfb20d31ddc2e397bbb8570093aed"
 seal = "OMNI-SEAL-V2:O:1b26d0b102b87751a064b274:5cc9adf34f328887a37467429ee826c1aa35f663189e21f3"
 seal_version = "V2"
 seal_mode = "open"
@@ -2446,7 +2514,7 @@ shape_digest = "dc6db454df73f2ce"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 111
+seq = 114
 file_id = "omnicode.track0.tests.unit.bedrock.scan"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/scan/scan_unit.rs"
 group_tag = "track0.tests.unit"
@@ -2457,7 +2525,7 @@ web_coord = "C66.228[++00-]"
 principle = """\
   Scanner unit bench proves 143/140/100 colliders, bounded radices, and four schema pairs"""
 pair_hash = "6c7c573e2c06a66ecc218ded4fdd835f8d5a1a2d7527950a77125b492bc4969b"
-chain_hash = "a6efd6713c1631f7f54c0774d6481d65e6e04b52259075988e058e01bee688d5"
+chain_hash = "d16b068585875c860be2d05d57a35649ec061e20030765840f2c90e8b2ac731f"
 seal = "OMNI-SEAL-V2:O:5608cfeeb0de6838699b80dc:664844ceee663fdef54a0fb9d115c54657eddc049c9d5802"
 seal_version = "V2"
 seal_mode = "open"
@@ -2467,7 +2535,7 @@ shape_digest = "f08d6d3f552b909f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 112
+seq = 115
 file_id = "omnicode.track0.tests.unit.bedrock.c_sentinels"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/sentinels/c_sentinels_test.c"""
@@ -2479,7 +2547,7 @@ web_coord = "C56.211[+0+00]"
 principle = """\
   Staged Floor 2A leaves advance cleanly from 0x00 to 0x07 and lock parity across 6 C/C++ gates"""
 pair_hash = "e8e07ec4f67e02896ec445d079a54dadbef5da0b61ecd5f1bba8be358a7110b5"
-chain_hash = "c10d3120843bbaa98eeb7237d1aed08e5405a6e99816fb7a6dd43134409844a6"
+chain_hash = "a685f723d3d5336121e5d09971e97c1d990ab2756e7ce587669fe11f71f29667"
 seal = "OMNI-SEAL-V2:O:2a31b3ccce5db71761960aec:826069e93fd168c209318d2b8785d1397b117f90fb9dc318"
 seal_version = "V2"
 seal_mode = "open"
@@ -2489,7 +2557,7 @@ shape_digest = "04175354d33f30a8"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 113
+seq = 116
 file_id = "omnicode.track0.tests.unit.bedrock.sentinels"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/sentinels/mod.rs"
 group_tag = "track0.tests.unit"
@@ -2499,7 +2567,7 @@ kjv_coord = "C66.84[0--0-]"
 web_coord = "C66.55[-+--0]"
 principle = "Unit sentinel bench proves Tryte5 partition, four bands, O(1) dispatch, and 0xFF null"
 pair_hash = "e47d39d663c7ff7693d075f0dc92d9447c5bdf207ef886ba08f8dadd85b4f58a"
-chain_hash = "4f791738104c24d0e33fed3e73e2c5cea89efd5284648c403879030c8250220e"
+chain_hash = "b4bee39744f9fb000e9bf41d173ef60b128b544b8cd661600f1256b489fa9315"
 seal = "OMNI-SEAL-V2:O:7fd94978eced5edde2fb8015:15b1ee64b99d47289db46699740956305e2dd67798cede0c"
 seal_version = "V2"
 seal_mode = "open"
@@ -2509,7 +2577,7 @@ shape_digest = "4ee2ad2c15e875ed"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 114
+seq = 117
 file_id = "omnicode.track0.tests.unit.bedrock.sentinels.reader"
 file_path = """\
   <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/sentinels/reader_unit.rs"""
@@ -2520,7 +2588,7 @@ kjv_coord = "C77.149[0+00+]"
 web_coord = "C67.164[+---+]"
 principle = "Unit sentinel reader proves dual TOML/tablet convergence, line origins, and wall traps"
 pair_hash = "027b6f603bae90b455211de55f667f077658d15a9d06efe3ad96ac56b6e901a0"
-chain_hash = "ad6da969c23d000d103c7ed235800c6634e1137aaf0abed3fdc48b7c6478b316"
+chain_hash = "2ae17b13e4416f6409c32472bf4d7e1ceeeb6f77937e0ab9d0e5310743d7ba53"
 seal = "OMNI-SEAL-V2:O:5cc99ba8b073a80accaf4ffd:458210e84864e0d10c4f03dcefe4bf8581caafd187a2ce04"
 seal_version = "V2"
 seal_mode = "open"
@@ -2530,7 +2598,7 @@ shape_digest = "a72779fa79f120e1"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 115
+seq = 118
 file_id = "omnicode.track0.tests.unit.bedrock.c_trit"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/trit/c_trit_test.c"
 group_tag = "track0.tests.unit"
@@ -2541,7 +2609,7 @@ web_coord = "C107.161[0++++]"
 principle = """\
   Prove staged 0x00..0x07 Floor 2C trit parity across all six freestanding C and C++ standards"""
 pair_hash = "9f456b4e26c53fdc5a11fc94ee28888795ec175d5a6f6f5cdb7efeee8a58ea7e"
-chain_hash = "7a04b79551918f9e0bc641927e2f6a26eebec7f6ca853baa094e1100fa950c96"
+chain_hash = "a5f3754184cc2da514d1ce4444b210bebb3c7dc843605a966602fffe8ef35f66"
 seal = "OMNI-SEAL-V2:O:8106ffca65e276c3e0cb57e0:d97a0add25d526e8c8c7f10b0e3d316b61a7137fed0b5a94"
 seal_version = "V2"
 seal_mode = "open"
@@ -2551,7 +2619,7 @@ shape_digest = "38886110c8a2b9ab"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 116
+seq = 119
 file_id = "omnicode.track0.tests.unit.bedrock.trit"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/trit/trit_unit.rs"
 group_tag = "track0.tests.unit"
@@ -2562,7 +2630,7 @@ web_coord = "C116.218[++--+]"
 principle = """\
   Isolate Floor 2C dual-rail atoms, 8 packs, T4 gates & 4 wall policies in pure unit tests"""
 pair_hash = "a00a3498930b5278c75593edc4e8eb0999fe49df74e517ca31336295c1c98f5e"
-chain_hash = "6cb1b6430e8c88cb52cbc3b93e05649eaf946f7137eb805bd3a0a960c5f92fb4"
+chain_hash = "0f6ba4061cd5681bb9ce1507313f5d5987af2bf59e34709fa51404e83f2afb70"
 seal = "OMNI-SEAL-V2:O:d6b4f6e94b4f62fea5a067e9:5ea398a84bbbd1ca913a01957b8f12bc8b126923e1a49099"
 seal_version = "V2"
 seal_mode = "open"
@@ -2572,7 +2640,7 @@ shape_digest = "fddf5d2000ba13bd"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 117
+seq = 120
 file_id = "omnicode.track0.tests.unit"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/main.rs"
 group_tag = "track0.tests.unit"
@@ -2582,7 +2650,7 @@ kjv_coord = "C69.219[++-0-]"
 web_coord = "C58.184[+-+00]"
 principle = "Unit harness entrypoint mounts 1:1 bedrock test rooms and proves crate ABI bounds"
 pair_hash = "07aed8d4e42bec2cfc4d35a2dc868ba2cde71efcccf607b2eca52abd1c9db9bb"
-chain_hash = "3d9702bf92794a4b4cdcca949e73580dbda98e192fbf47e78de932fbbf3f0602"
+chain_hash = "6c8200c3de4e2a63502c5b93ec5165df96f5402147ffc8a2b15e732d6d097b8a"
 seal = "OMNI-SEAL-V2:O:6479666290d5afb88f307176:9fe356571c4454d33343ae1312bee845ef89413c053eeaae"
 seal_version = "V2"
 seal_mode = "open"
@@ -2591,9 +2659,9 @@ third_coord = "C12.67[-+000]"
 shape_digest = "abb8289c46a428e2"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.tests.functional (7 files, seq 118..124) ---
+# --- GROUP: track0.tests.functional (7 files, seq 121..127) ---
 [[seals]]
-seq = 118
+seq = 121
 file_id = "omnicode.track0.tests.functional.bedrock"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/functional/bedrock/bedrock.rs"
 group_tag = "track0.tests.functional"
@@ -2603,7 +2671,7 @@ kjv_coord = "C58.54[-+---]"
 web_coord = "C58.85[0--00]"
 principle = "Functional bedrock suite proves public chassis probe, silicon resonance, and scan API"
 pair_hash = "696fc6d4f5bde10ec6ae4ae1607dc0d43d8c25ae7d99026458b62c11ee515f43"
-chain_hash = "8f3de65238111272f22cd59ae955597d8c6ae21118701c527bf212f39b2fbfb6"
+chain_hash = "1113710ed6947537cc1da35b43d31d3ee47d0c0c82891fd55db233d173589b29"
 seal = "OMNI-SEAL-V2:O:595b3f553f8481120be4e4da:1f203f3a4812a3b6f5593b1fdc30afd7de5e7154d83a1bf4"
 seal_version = "V2"
 seal_mode = "open"
@@ -2613,7 +2681,7 @@ shape_digest = "1371bc60f0dddd46"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 119
+seq = 122
 file_id = "omnicode.track0.tests.functional.chassis"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/functional/bedrock/chassis.rs"
 group_tag = "track0.tests.functional"
@@ -2625,7 +2693,7 @@ principle = """\
   Every hardware pin, page slab, and silicon lane around the functional court proves out of \
   brass."""
 pair_hash = "bbee777f5efe356914f2094ba3b5dcbeaaf1089a72a459cee2394d336ff9de7e"
-chain_hash = "b6af2418bf260fe63342608bc3acf5264eea158af30e61a5b5b378ecb1d12725"
+chain_hash = "40c7425ef3a5d924d941d19c14f38f765d3923f65a23023d6b321b283b12710a"
 seal = "OMNI-SEAL-V2:O:c1bbc3533f8e8c6c6e85ce4b:48a1749a9edb361a31287c2637cc7243d2a9c3e44b26b78f"
 seal_version = "V2"
 seal_mode = "open"
@@ -2635,7 +2703,7 @@ shape_digest = "98c76c08d9266b5f"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 120
+seq = 123
 file_id = "omnicode.track0.tests.functional.registers"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/functional/bedrock/registers.rs"
 group_tag = "track0.tests.functional"
@@ -2646,7 +2714,7 @@ web_coord = "C10.151[0+0+0]"
 principle = """\
   Functional register suite proves coarse RegBank, AlignedRegBank, and reader API contracts"""
 pair_hash = "4263028c87440cbb6e05a5e220970f8167348d6ee5250f21b43aa09b275db83f"
-chain_hash = "0fa18ffe53878bd7a8df3bd157df008ac2cfbd96d8a756af6e6497c64ae81d4e"
+chain_hash = "88a576828c98dee6318c8d3e443df1c10e09e68ba28b6edc7e13c42b5852e60b"
 seal = "OMNI-SEAL-V2:O:7c0655a4ee687e2f949b3fd3:bcdc87c5129a24996cdaf67aefdc96b57562bb81a00ef76f"
 seal_version = "V2"
 seal_mode = "open"
@@ -2656,7 +2724,7 @@ shape_digest = "1d99710a1e192cc6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 121
+seq = 124
 file_id = "omnicode.track0.tests.functional.scan"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/functional/bedrock/scan.rs"
 group_tag = "track0.tests.functional"
@@ -2667,7 +2735,7 @@ web_coord = "C97.67[-+000]"
 principle = """\
   Functional scan suite verifies Floor 2B leaf surfaces, 0x00..0x07 coherence, and trap mappings"""
 pair_hash = "872605d3174f0648682e68d6bb8b8e3ae0d5e33cb1155bfbf66f1498d2d42773"
-chain_hash = "825dd3bece2431fc4177f83bcc23f73b6c8e1c22ff0386dc4d13755044549d1f"
+chain_hash = "f70880a65d123fa0419a70b320b458608170dd11651141ab1c583fac860e60b4"
 seal = "OMNI-SEAL-V2:O:7cc073dae6b3bfdbfecdee58:299b5847d5eb51a17b1b0bcadab508008fff2eabbf73eabb"
 seal_version = "V2"
 seal_mode = "open"
@@ -2677,7 +2745,7 @@ shape_digest = "fddf5d2000ba13bd"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 122
+seq = 125
 file_id = "omnicode.track0.tests.functional.sentinels"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/functional/bedrock/sentinels.rs"
 group_tag = "track0.tests.functional"
@@ -2687,7 +2755,7 @@ kjv_coord = "C93.150[0+0+-]"
 web_coord = "C67.2[----+]"
 principle = "Functional sentinel suite proves dispatch parity, recoverable masks, and fault traps"
 pair_hash = "9253abb84a5a8905abb0d2819b34cfb9acef9320d3436c5bf5c95c3bd4d1707d"
-chain_hash = "b9e383073ebc3db34724102ade20e417940a1669e9e6cb69a81dd29529bca73e"
+chain_hash = "fd7f5ba3b3a9b05e5958623fc1233f8097c05b5a68bee347998d7a0895a061d8"
 seal = "OMNI-SEAL-V2:O:4fa0c46983bfdabf8f84a4c5:0f2d2e598d391b88d46b415658e0de122ce35015e06f2f77"
 seal_version = "V2"
 seal_mode = "open"
@@ -2697,7 +2765,7 @@ shape_digest = "fddf5d2000ba13bd"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 123
+seq = 126
 file_id = "omnicode.track0.tests.functional.trit"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/functional/bedrock/trit.rs"
 group_tag = "track0.tests.functional"
@@ -2707,7 +2775,7 @@ kjv_coord = "C49.202[+0000]"
 web_coord = "C120.107[0-+++]"
 principle = "Verify coarse public Floor 2C trit ABI surfaces, codecs & wall modes from crate root"
 pair_hash = "4c03269e02b2b5cf47071e8da6d4b959bdc5d030fc2a879a59f5c90afabe0711"
-chain_hash = "2904bbaeda2a06b287c42251dc9595d93aa5631ef6db910184aad84aaf31f341"
+chain_hash = "5867e7fd1d5b0e2c39ab6c3e191408ac2712a9acc6ed3d4395c821eddb95bc44"
 seal = "OMNI-SEAL-V2:O:80208f02a66df10ae5dd9fa6:171ab56de9c25525aa76cd7027b8cf7ad33e02231919a7cf"
 seal_version = "V2"
 seal_mode = "open"
@@ -2717,7 +2785,7 @@ shape_digest = "1d99710a1e192cc6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 124
+seq = 127
 file_id = "omnicode.track0.tests.functional"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/functional/main.rs"
 group_tag = "track0.tests.functional"
@@ -2727,7 +2795,7 @@ kjv_coord = "C9.20[--+-+]"
 web_coord = "C120.41[-000+]"
 principle = "Functional test runner verifies coarse public bedrock surfaces across three domains"
 pair_hash = "98c7458f78efaf733bac3dcb9ec8692ce67e16b838fdb95b77f289faddfd40b1"
-chain_hash = "6394da628716f4c283e735fd488a1e223819d03b569d36d3e5cd8451b613aa1d"
+chain_hash = "2f03469acb0c532e4f65935b4f199440fce16ad492e265e9ae303d90a07899c1"
 seal = "OMNI-SEAL-V2:O:40d114d4d281444ec1f29265:cbd4acc6096947361dc977b833752e7168f4aa5f210c2c30"
 seal_version = "V2"
 seal_mode = "open"
@@ -2736,9 +2804,9 @@ third_coord = "C32.95[0-00+]"
 shape_digest = "abb8289c46a428e2"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.tests.integrated (7 files, seq 125..131) ---
+# --- GROUP: track0.tests.integrated (7 files, seq 128..134) ---
 [[seals]]
-seq = 125
+seq = 128
 file_id = "omnicode.track0.tests.integrated.bedrock"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/integrated/bedrock/bedrock.rs"
 group_tag = "track0.tests.integrated"
@@ -2748,7 +2816,7 @@ kjv_coord = "C66.2[----+]"
 web_coord = "C66.15[--0+-]"
 principle = "Integrated bedrock pipeline proves four data pairs, six omni files, and FaithNet 0xFF"
 pair_hash = "60d445fdb73422f15c8aac001a3a51f3fde56b4c4ad808780930948a29251f75"
-chain_hash = "dacbaddd80379cbac94fa42acad12f1b10cf49863ab21da5af1675fcd551efbb"
+chain_hash = "bd117fd1ebe0d4c5ea6b04444d18903080e699458f948b7f8e4a2d63f7180f36"
 seal = "OMNI-SEAL-V2:O:c34aec63ef0e9f3990f531d9:360025574ac03c39947cf34310a6ca69543a85c969c1f13b"
 seal_version = "V2"
 seal_mode = "open"
@@ -2758,7 +2826,7 @@ shape_digest = "abb8289c46a428e2"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 126
+seq = 129
 file_id = "omnicode.track0.tests.integrated.chassis"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/integrated/bedrock/chassis.rs"
 group_tag = "track0.tests.integrated"
@@ -2770,7 +2838,7 @@ principle = """\
   Pins and cords unite Floor 0 prelude, Floor 1 chassis, and Floor 5 registers across FFI \
   boundaries."""
 pair_hash = "f3c0c73fe9917442a4845ccb146ee6e7b84de7ad2ee3230f0c8810656d6d2ee0"
-chain_hash = "64f295772e260cece7a92b5d1d73f92e6dd0a9cfbcaa1911ded98f2631b95966"
+chain_hash = "b2b0e49ea1ed9577fbae3e10eaa1d5522e94bb7b20a1e7823daa12b0e74d9b95"
 seal = "OMNI-SEAL-V2:O:271239134edfc3dd83869148:55a98a667e17be8f9801b96266d146b9a0ba50a544785eac"
 seal_version = "V2"
 seal_mode = "open"
@@ -2780,7 +2848,7 @@ shape_digest = "003abd72dcf3b105"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 127
+seq = 130
 file_id = "omnicode.track0.tests.integrated.registers"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/integrated/bedrock/registers.rs"
 group_tag = "track0.tests.integrated"
@@ -2791,7 +2859,7 @@ web_coord = "C8.76[-++00]"
 principle = """\
   Integrated register pipeline verifies disk triangle parity driving live 208B and 256B banks"""
 pair_hash = "8ccb66e24ce98131b6ff219d9ace9faba8780e35a7b159e79a31370a8c500b89"
-chain_hash = "6e67467a9ea02bf25088e16aa4b2e54d160f06e4d52d634d292261a5cc90c947"
+chain_hash = "0e3aececea6640a979404966e779d17716c759c8c8cc141c36d7c33e7fe585ff"
 seal = "OMNI-SEAL-V2:O:2595dea2abbf5d12b063fcd2:283db9f8b4815330541c38ccf60b162de9abd05f1c22f1e7"
 seal_version = "V2"
 seal_mode = "open"
@@ -2801,7 +2869,7 @@ shape_digest = "d4f14842137c55fa"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 128
+seq = 131
 file_id = "omnicode.track0.tests.integrated.scan"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/integrated/bedrock/scan.rs"
 group_tag = "track0.tests.integrated"
@@ -2812,7 +2880,7 @@ web_coord = "C100.105[0-++-]"
 principle = """\
   Integrated scan suite verifies TOML, tablet, omni envelopes, and scan C headers on disk"""
 pair_hash = "2698ecab957dda12deb965f46b6f05da42b58c0f3571c2278f49ce0c1f53fc8c"
-chain_hash = "ac4106dd0c2ea27dad92016d15d4767049f56294bba7d9d4f2904d84a46043cb"
+chain_hash = "de459caa5e7368d8189711a38dd4955c82a95331de4e2ba497f3a57f1ee76c2c"
 seal = "OMNI-SEAL-V2:O:f1c86d640b5624b621733fe6:d0799cfe39ee1a164f644d40e2bb567c1000bcbeee4836b5"
 seal_version = "V2"
 seal_mode = "open"
@@ -2822,7 +2890,7 @@ shape_digest = "f8f900a4fa890591"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 129
+seq = 132
 file_id = "omnicode.track0.tests.integrated.sentinels"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/integrated/bedrock/sentinels.rs"
 group_tag = "track0.tests.integrated"
@@ -2832,7 +2900,7 @@ kjv_coord = "C84.107[0-+++]"
 web_coord = "C67.236[+++-+]"
 principle = "Integrated sentinel suite proves TOML, tablet, compiled, and C header parity on disk"
 pair_hash = "f94c8eb6e269be9ef92aa8282df8e6afd8455d14c9c35f9ed32819871a74469c"
-chain_hash = "ef455bae6d39c5daff572bdf51477bf4e394688720aedcf8779cc282aec3c133"
+chain_hash = "7e61f5aeeebf4b20b63ed3c22935a6c9d4974d817e54ae320f2f458a02227e13"
 seal = "OMNI-SEAL-V2:O:993eb9953f3e608f2277c751:b7db324a47f9f499910ebb64cb7f9cb432ce23dad401a024"
 seal_version = "V2"
 seal_mode = "open"
@@ -2842,7 +2910,7 @@ shape_digest = "d4f14842137c55fa"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 130
+seq = 133
 file_id = "omnicode.track0.tests.integrated.trit"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/integrated/bedrock/trit.rs"
 group_tag = "track0.tests.integrated"
@@ -2852,7 +2920,7 @@ kjv_coord = "C45.43[-00+0]"
 web_coord = "C118.37[-00-0]"
 principle = "Couple Floor 2C trit codecs and T4 gates coherently with trit.toml schema & registers"
 pair_hash = "169d1d95108d7ed8ad9ae6b10ec3b7fb5818877e393b9e5cc9836cf26fba64cc"
-chain_hash = "4169a876f59e4c562abda14bf73e913a00fac591765ee19576930a114e25cdc6"
+chain_hash = "eba5b15326154e53c06b87050cf5eeb0626f8f31945b87456f502114f30eccee"
 seal = "OMNI-SEAL-V2:O:a25205bd33445afc20d52a0c:2bcbae1776b6f76a328c7758a0a5fb5d0fcb6ebac536c1f5"
 seal_version = "V2"
 seal_mode = "open"
@@ -2862,7 +2930,7 @@ shape_digest = "1d99710a1e192cc6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 131
+seq = 134
 file_id = "omnicode.track0.tests.integrated"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/integrated/main.rs"
 group_tag = "track0.tests.integrated"
@@ -2872,7 +2940,7 @@ kjv_coord = "C50.178[+-0+0]"
 web_coord = "C65.197[+0-++]"
 principle = "Integrated test runner joins data triangles, omni pairs, and cross-repo seams cleanly"
 pair_hash = "055f2cecfc985dfaa0d5e51679dd59620688580fe324152b3b2f4e1a6ce9a6de"
-chain_hash = "ec2906ed39623f0247739d725c085f7d91567932f483378778ecd5b4175b2f56"
+chain_hash = "057aba7ba2bf410917bdccb5e86a64ceaf061c475abd690c0267b04ac8021b1c"
 seal = "OMNI-SEAL-V2:O:9d4f05737fa77c4483ebb25d:308e179d0e95fa5cb8a6deddbb0334bbed8f2e5fe04de026"
 seal_version = "V2"
 seal_mode = "open"
@@ -2881,9 +2949,9 @@ third_coord = "C20.232[++0+0]"
 shape_digest = "abb8289c46a428e2"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.tests.system (7 files, seq 132..138) ---
+# --- GROUP: track0.tests.system (7 files, seq 135..141) ---
 [[seals]]
-seq = 132
+seq = 135
 file_id = "omnicode.track0.tests.system.bedrock"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/system/bedrock/bedrock.rs"
 group_tag = "track0.tests.system"
@@ -2894,7 +2962,7 @@ web_coord = "C23.174[+-00-]"
 principle = """\
   System bedrock suite automates six C/C++ standards, seven headers, and live playtest gates"""
 pair_hash = "1a577b87e15d0262c30e9158e68d27df83e58428ad96b689efd500f2f5b03a53"
-chain_hash = "fca30771a32431e09c043561cf250fda32afe12cce39989181ec830fbd7d7293"
+chain_hash = "dabf3001942de69e6f9b52e084e553c6aaf0b019c3086512d069100345d4e8d7"
 seal = "OMNI-SEAL-V2:O:d0ff0cef17aa28ecca553f90:ff81b9d4ff78154985732824d4fb389120074fc5e6dd6b14"
 seal_version = "V2"
 seal_mode = "open"
@@ -2904,7 +2972,7 @@ shape_digest = "d4f14842137c55fa"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 133
+seq = 136
 file_id = "omnicode.track0.tests.system.chassis"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/system/bedrock/chassis.rs"
 group_tag = "track0.tests.system"
@@ -2916,7 +2984,7 @@ principle = """\
   End-to-end C/C++/Rust chassis governance rests on verified border rings from bare-metal to \
   playtest."""
 pair_hash = "c7ae014a61914c0926f8b5570af90cd665b9897217c01735227f68a1d723f93a"
-chain_hash = "905cacf175cbe7ba3225c8ce5e84ed85c4710530dd957430f0d6e0e0fb122255"
+chain_hash = "7cec3ac3adb1c5064b8384544fc4de8327bf80e047c0fa86c67a6a8baad88362"
 seal = "OMNI-SEAL-V2:O:2e5d06f901f3e4aebec34459:4539c9e9669974d97596e7ddb754c02e195685713cadbe09"
 seal_version = "V2"
 seal_mode = "open"
@@ -2926,7 +2994,7 @@ shape_digest = "594a4d13afd02c4c"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 134
+seq = 137
 file_id = "omnicode.track0.tests.system.registers"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/system/bedrock/registers.rs"
 group_tag = "track0.tests.system"
@@ -2937,7 +3005,7 @@ web_coord = "C16.178[+-0+0]"
 principle = """\
   System register gate proves C23 and C++20 live register traces match Rust slot for slot"""
 pair_hash = "8265e68ddd21bb2cb5f6fa8357d0499d32c051678d79ae2db3f58ef23cd4c4e0"
-chain_hash = "be09826ad5aec1ce96f95b896f0dc289d8e7a0f14c43f94d3568634698364e3e"
+chain_hash = "1bbddb8e044932f9a284c589f4a073c840c006153d4ea3ce5c1d43b3d615b441"
 seal = "OMNI-SEAL-V2:O:b5d9291c6b4e95c881fde115:c0cf9ccf46707b8a6eab9026cc34c2d8fd1a9d5f6f59719f"
 seal_version = "V2"
 seal_mode = "open"
@@ -2947,7 +3015,7 @@ shape_digest = "f8f900a4fa890591"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 135
+seq = 138
 file_id = "omnicode.track0.tests.system.scan"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/system/bedrock/scan.rs"
 group_tag = "track0.tests.system"
@@ -2957,7 +3025,7 @@ kjv_coord = "C126.180[+-+--]"
 web_coord = "C126.206[+00++]"
 principle = "System scan suite compiles C99..C23 and C++20..C++23 Floor 2B scan probes against Rust"
 pair_hash = "0f4d62bb0035fb3adc956157ea1829cc242bf8c8b0c2562e87080b1678350a95"
-chain_hash = "00a526be9775137c2ed7ed92f1e74ae435bbadf2d678bdc5bb9c8e452c90b044"
+chain_hash = "323e82db97f84d90eb1445f068550600119af684010db02f52069e6a79505af3"
 seal = "OMNI-SEAL-V2:O:6858568f3e5ee5fc705b08d7:f958d3376d738c792f408fa305f9eae4c09df5264c9bbb99"
 seal_version = "V2"
 seal_mode = "open"
@@ -2967,7 +3035,7 @@ shape_digest = "f8f900a4fa890591"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 136
+seq = 139
 file_id = "omnicode.track0.tests.system.sentinels"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/system/bedrock/sentinels.rs"
 group_tag = "track0.tests.system"
@@ -2977,7 +3045,7 @@ kjv_coord = "C50.218[++--+]"
 web_coord = "C122.45[-0+--]"
 principle = "System sentinel suite proves C99..C23 and C++20..C++23 sentinel header compilation"
 pair_hash = "134049d524d35f8c008461e9d9fb08fe9f7f391ca8fe688f6a7a90769dc5850a"
-chain_hash = "1c0489d3e28f89e880b4d080eecc3c86e4018b67b5e754b40391c697a2f45753"
+chain_hash = "e0b0cb2dc15f766ecdf75cdcdb2685fcb967f34cde64d6328bb93bd2f2a05fe2"
 seal = "OMNI-SEAL-V2:O:bf61173f791236938f75d046:ddb4d2fdf4a3b7b6a1ccd1a7136832c8f00fa2ca3d9c62f1"
 seal_version = "V2"
 seal_mode = "open"
@@ -2987,7 +3055,7 @@ shape_digest = "f8f900a4fa890591"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 137
+seq = 140
 file_id = "omnicode.track0.tests.system.trit"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/system/bedrock/trit.rs"
 group_tag = "track0.tests.system"
@@ -2997,7 +3065,7 @@ kjv_coord = "C75.211[+0+00]"
 web_coord = "C125.52[-0++0]"
 principle = "Automate six-standard C/C++ staged trit tests and C/Rust silicon parity end-to-end"
 pair_hash = "6c82f7b1156d84cdef9988e4005b3185f2e46300181f29eac238ba24c2fc8f05"
-chain_hash = "e2b9282c4e94ec8c2e1e6e0f2a46d158a0504895fd7c50f5f10ea4a2bbb50e03"
+chain_hash = "3759bafa64ab61bd23380a9842f11ff3022e23f41ea26b16fc35742ea2e5c733"
 seal = "OMNI-SEAL-V2:O:0f6ce45da41d52c3c596bd56:efbfc26a00e377d03e390cd2a908b68b8618c1c3f782c53a"
 seal_version = "V2"
 seal_mode = "open"
@@ -3007,7 +3075,7 @@ shape_digest = "1d99710a1e192cc6"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 138
+seq = 141
 file_id = "omnicode.track0.tests.system"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/system/main.rs"
 group_tag = "track0.tests.system"
@@ -3017,7 +3085,7 @@ kjv_coord = "C70.107[0-+++]"
 web_coord = "C69.113[00-0+]"
 principle = "System test runner automates polyglot C/C++ matrices, headers, and playtest witness"
 pair_hash = "9a36d99571555d3b24a23f51d12a5276dd86d211a2b2bb3ef9960481e4a5f748"
-chain_hash = "8a0165936e8a0d3def4cc1666cf1e6471e0c972b8c5b6a8105b2cdbd5077d271"
+chain_hash = "7b6fb005510e9248860940188b4b47c36d3d6967183784cd13c42608eccc3fdf"
 seal = "OMNI-SEAL-V2:O:e0ec83585905de5eeeea294f:80a1bfee3e9529b1bde9a0854e6218748a864becf56dd5e0"
 seal_version = "V2"
 seal_mode = "open"
@@ -3026,9 +3094,9 @@ third_coord = "C31.199[+00-0]"
 shape_digest = "abb8289c46a428e2"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track0.verify.playtest (1 file, seq 139..139) ---
+# --- GROUP: track0.verify.playtest (1 file, seq 142..142) ---
 [[seals]]
-seq = 139
+seq = 142
 file_id = "omnicode.track0.verify.playtest_abi"
 file_path = "<TRACK 0> : {Silicon, Boot & Hardware Probes}/verify/tripwires/playtest_abi.rs"
 group_tag = "track0.verify.playtest"
@@ -3038,7 +3106,7 @@ kjv_coord = "C5.53[-0+++]"
 web_coord = "C8.1[----0]"
 principle = "Live playtest witness verifies chassis DAG, 4 schemas, 8 traps, and 6 omni files"
 pair_hash = "2ac640653de8ba73bcb4c46f32446a1785656149465626dce91d527cbce61943"
-chain_hash = "714b69edf65f4dae88f1287c8553722e0693b6e61c9ecdc4927b4a64d62e613a"
+chain_hash = "0a2e5d28af92db557ca24093ec902b70c9e847d1b25d4bf7682959e1201ab06d"
 seal = "OMNI-SEAL-V2:O:8823616f03ba08cc738b4ff6:0f00c5439537507145ad5788ccc01df14b21bf6530c3ab16"
 seal_version = "V2"
 seal_mode = "open"
@@ -3047,10 +3115,55 @@ third_coord = "C83.157[0++00]"
 shape_digest = "c503e427407db40d"
 t4_mint = "+1:PROCEED"
 
-# ---[ B.1.4: DOMAIN 17 - TRACK 7 VALIDATOR & TOOLCHAIN ]---
-# --- GROUP: track7.root.spec (1 file, seq 140..140) ---
+# --- GROUP: track0.cmake.floor1_headers (1 file, seq 143..143) ---
 [[seals]]
-seq = 140
+seq = 143
+file_id = "omnicode.cmake.track0.headers"
+file_path = "cmake/track_0/headers.cmake"
+group_tag = "track0.cmake.floor1_headers"
+kjv_ref = "Psalms 12:7"
+web_ref = "Psalms 5:12"
+kjv_coord = "C57.222[++-+-]"
+web_coord = "C57.137[0+--+]"
+principle = """\
+  Explicit header preservation and guarded inclusion shield every public and ASM ABI surface"""
+pair_hash = "137abf80d5346fb502ea795f81d247f99314d390febf6bdf1bd6268345eb8b8d"
+chain_hash = "118172924e8f4dda516ab5029bda5c0a79a1f155c5f822d61733f0b0c1488a70"
+seal = "OMNI-SEAL-V2:O:3b8d9a304701c27152c54ca2:aba1376f40216923828e6a9bc16fc43245ec1426619b15cb"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "2 Kings 18:8"
+third_coord = "C41.70[-+0+0]"
+shape_digest = "432463274d7cbabb"
+t4_mint = "+1:PROCEED"
+
+# --- GROUP: track0.cmake.floor1_probe_matrix (1 file, seq 144..144) ---
+[[seals]]
+seq = 144
+file_id = "omnicode.cmake.track0.probe_matrix"
+file_path = "cmake/track_0/probe_matrix.cmake"
+group_tag = "track0.cmake.floor1_probe_matrix"
+kjv_ref = "Judges 2:22"
+web_ref = "Deuteronomy 8:16"
+kjv_coord = "C27.6[---+-]"
+web_coord = "C21.51[-0++-]"
+principle = """\
+  Nested C, ASM, and CXX verification loops prove every bedrock invariant keeps the declared \
+  ABI way"""
+pair_hash = "8eef83649d36f7a40a1014d38f1607fcaa6b8b3269ec8c7bf2cf962155243f74"
+chain_hash = "8075f3567cf3f301f2b2343297ca1ca03d2dce7ee54ba970458d1464f12ccb51"
+seal = "OMNI-SEAL-V2:O:b3648c1f8b871dfa95188b56:68dffda90d80ed7df1d10258013823a3354de58793532c6e"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "1 Corinthians 6:13"
+third_coord = "C117.57[-+-0-]"
+shape_digest = "62a39c75db4fac78"
+t4_mint = "+1:PROCEED"
+
+# ---[ B.1.4: DOMAIN 17 - TRACK 7 VALIDATOR & TOOLCHAIN ]---
+# --- GROUP: track7.root.spec (1 file, seq 145..145) ---
+[[seals]]
+seq = 145
 file_id = "omnicode.track7.spec"
 file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/TRACK.adoc"
 group_tag = "track7.root.spec"
@@ -3060,7 +3173,7 @@ kjv_coord = "C8.75[-++0-]"
 web_coord = "C123.19[--+-0]"
 principle = "Clear track blueprints teach the work to be done before tools run"
 pair_hash = "84764fec352a20d082a6eabb7384267f45da7aafe7ef9b857e272552ea1e0d1a"
-chain_hash = "bd4162229fb3ea26cd41f45406744e3a5aaa4e050e9236f159d53702319438bd"
+chain_hash = "ba3b2e567d6a258de9297393717223af1ebe42c53782c8565ed2d8480b5d04a6"
 seal = "OMNI-SEAL-V2:O:62e5810cc3c0627b229cbd1a:e1030bdc88ec5adff56cd7ef27524a9a1db1d1d6b0e784ad"
 seal_version = "V2"
 seal_mode = "open"
@@ -3069,9 +3182,9 @@ third_coord = "C126.7[---+0]"
 shape_digest = "03deb7952f4b6bdd"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track7.root.contract (2 files, seq 141..142) ---
+# --- GROUP: track7.root.contract (2 files, seq 146..147) ---
 [[seals]]
-seq = 141
+seq = 146
 file_id = "omnicode.track7.contract.frame"
 file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/track.frame"
 group_tag = "track7.root.contract"
@@ -3081,7 +3194,7 @@ kjv_coord = "C36.185[+-+0+]"
 web_coord = "C96.20[--+-+]"
 principle = "Worked stone beams frame every toolchain rank over rock boundaries"
 pair_hash = "6fef449530471d2adb453d6c22915474fd722d1d6412e67518754b9a8a784bf5"
-chain_hash = "fab1b2d4a6b75a032c1344653029757699f7cc2eb50480318469c0ba19cc2ed0"
+chain_hash = "7b0564f424c80e91d8db536ed5921bee0592fa91a49f666be0ab02bf8fe0f3ba"
 seal = "OMNI-SEAL-V2:O:3a43ec721c91e48cb2f6bc7b:378e72df617dca731669fb2d5b94e2d1c1dc1cb625127e7b"
 seal_version = "V2"
 seal_mode = "open"
@@ -3091,7 +3204,7 @@ shape_digest = "3bf48d28b515ba56"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 142
+seq = 147
 file_id = "omnicode.track7.contract"
 file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/track.toml"
 group_tag = "track7.root.contract"
@@ -3101,7 +3214,7 @@ kjv_coord = "C74.198[+00--]"
 web_coord = "C120.98[0-0++]"
 principle = "Tried cornerstones anchor Track 7 toolchains with zero dependency drift"
 pair_hash = "3ebdc755119677e5bea98f5fc22d05c2758dd4af011bc60bf84c61a711867f39"
-chain_hash = "b939952df6bfb6b9317d062da0df75e553c9504326cf70f93ebd8db2d45d3a0b"
+chain_hash = "0d3a9e7a3d06cce12d0753a7502dfa1ca1888ec3786890fc7b6c069b33779955"
 seal = "OMNI-SEAL-V2:O:e1bf923139262e7d1ed9eaf1:32be97d939dd824fd32de334371ee683546343559e336520"
 seal_version = "V2"
 seal_mode = "open"
@@ -3110,9 +3223,9 @@ third_coord = "C94.186[+-++-]"
 shape_digest = "f005bc3acc8e8ff1"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track7.validator.rules (14 files, seq 143..156) ---
+# --- GROUP: track7.validator.rules (14 files, seq 148..161) ---
 [[seals]]
-seq = 143
+seq = 148
 file_id = "omnicode.track7.validator.rules.body_standard.tablet"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/body_standard/\
@@ -3124,7 +3237,7 @@ kjv_coord = "C45.220[++-00]"
 web_coord = "C48.164[+---+]"
 principle = "Chamber stone patterns verify count honesty and <=100 code limits"
 pair_hash = "066171273b8705b13528e0b8db8585e1bdab0560b5dbcbc56a8a057227ea895e"
-chain_hash = "b248396dc0da4579a2189ffd627475ff5db3c83393c3ed44cbf5d2e0f9f7a133"
+chain_hash = "09905310c262391d54b41a5abf1e60ce1fc8f3524b70aa2f83246ece9a585a51"
 seal = "OMNI-SEAL-V2:O:95200c784ea0f32923a7ac15:2a02bb5927b7c6e47f13d50af2ae2a2ba98789f4eeeca3f7"
 seal_version = "V2"
 seal_mode = "open"
@@ -3134,7 +3247,7 @@ shape_digest = "29d1d6f34b38a471"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 144
+seq = 149
 file_id = "omnicode.track7.validator.rules.body_standard"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/body_standard/\
@@ -3146,7 +3259,7 @@ kjv_coord = "C45.219[++-0-]"
 web_coord = "C0.32[-0-0+]"
 principle = "Porch patterns organize working rooms cleanly from B.0 through B.K"
 pair_hash = "ae00f0940a699ac58fc5e8dc4f21cbcd136e5570718caef3cf0f4cd4a0fb07cc"
-chain_hash = "ab6868e04b7f948ab3ec31715c21c1d375fb71eb37692c9a1407aaeda7f6b592"
+chain_hash = "cab947e93843595ccf06d4b07396d0546368c715c740ef92757273b5bbd5327f"
 seal = "OMNI-SEAL-V2:O:f182d1be10e71aec8cebd790:b7b64a3c4e5d4922197392ce67cf9b3cd2f2ccd1bd4149a2"
 seal_version = "V2"
 seal_mode = "open"
@@ -3156,7 +3269,7 @@ shape_digest = "746f6046becce13d"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 145
+seq = 150
 file_id = "omnicode.track7.validator.rules.closing_standard.tablet"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/closing_standard/\
@@ -3168,7 +3281,7 @@ kjv_coord = "C65.96[0-0+-]"
 web_coord = "C98.62[-+-++]"
 principle = "Refused corner stones lock Block 5 handoffs and WEB echoes evenly"
 pair_hash = "5449448282924ece388b8bd7901721053b8ba17b3563d6005a498f1e365a4fc8"
-chain_hash = "d127cd1eacb7cb57fbc018542e6add96d3751eb5da7765699717f36c9eea6824"
+chain_hash = "e4bfd3df94a692d87c27737d982479795c36fbdd71b67ecd3fc84572acbc8a2b"
 seal = "OMNI-SEAL-V2:O:58abbfd6fc5e4a873a8e4b4f:adf56d1839180f6d4b312b449dddf1fe7e4936b48c028310"
 seal_version = "V2"
 seal_mode = "open"
@@ -3178,7 +3291,7 @@ shape_digest = "c1c4d885da576cb4"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 146
+seq = 151
 file_id = "omnicode.track7.validator.rules.closing_standard"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/closing_standard/\
@@ -3190,7 +3303,7 @@ kjv_coord = "C72.40[-0000]"
 web_coord = "C94.95[0-00+]"
 principle = "Complete closing ports proclaim four T4 positions cleanly"
 pair_hash = "90845b34c8c5d00d49e8ce153addb627e7cb45de9ba22d23f55fc81216c4cace"
-chain_hash = "845dc6be6a76d0b9cb474419c4fbf9f9ece85e8dcf8d14e94729b7d513cd4b62"
+chain_hash = "ec459f6aab297bd78d4c25d81d6b4cd65009de8ca180efe8afad47e463486e64"
 seal = "OMNI-SEAL-V2:O:e21e3b81ce503b4ebf41771b:6d3b15ead88671197edfb526f4a43c1d38e21b5f69b371eb"
 seal_version = "V2"
 seal_mode = "open"
@@ -3200,7 +3313,7 @@ shape_digest = "33da3d998d852b88"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 147
+seq = 152
 file_id = "omnicode.track7.validator.rules.language_policies.tablet"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/language_policies/\
@@ -3212,7 +3325,7 @@ kjv_coord = "C8.94[0-000]"
 web_coord = "C64.32[-0-0+]"
 principle = "Twin stone policies protect living OmniCode while enforcing bounds"
 pair_hash = "7d195573fa6203c3bba048aecce0f00fe5dbd45ac58d206f44396c55ee1e6e9c"
-chain_hash = "c036ca450abd6ff320f124389fcdd172d90caecf7bcbf5e580fc3842a8527192"
+chain_hash = "f65f5ee9addc5ab230b415c085f7d957ebc0d1ad0c2cbbc4ba283262c7648bd2"
 seal = "OMNI-SEAL-V2:O:911236148713f8ea8f19ee4a:1a7f7b071f8d9841ad166f219df63081e8d7759cfea0dc66"
 seal_version = "V2"
 seal_mode = "open"
@@ -3222,7 +3335,7 @@ shape_digest = "29d1d6f34b38a471"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 148
+seq = 153
 file_id = "omnicode.track7.validator.rules.language_policies"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/language_policies/\
@@ -3234,7 +3347,7 @@ kjv_coord = "C58.85[0--00]"
 web_coord = "C8.94[0-000]"
 principle = "Explicit boundaries guard C, Rust, and tape without freezing Tier 1"
 pair_hash = "410bfa60a79cff80ac3f216aa5208ecb4bc2288237a37bbb8030c6fae101bdaa"
-chain_hash = "ba0b0c13ace03a953e288a6d82438e278abcfa8eb9e8c1429478d6c9d8ce3ff7"
+chain_hash = "7e276c1f43d1fd41baa0381f83071af09fecb90300852993caa49d9412c44864"
 seal = "OMNI-SEAL-V2:O:14450fbfba243d12588232bf:a44f35399882f7d935bba1342df7a4b31f55dc6cb1484680"
 seal_version = "V2"
 seal_mode = "open"
@@ -3244,7 +3357,7 @@ shape_digest = "634cf7934f6f175a"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 149
+seq = 154
 file_id = "omnicode.track7.validator.rules.metadata_standard.tablet"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/metadata_standard/\
@@ -3256,7 +3369,7 @@ kjv_coord = "C10.94[0-000]"
 web_coord = "C125.41[-000+]"
 principle = "Chiseled Block 1 rules verify M.1..M.8 completeness without drift"
 pair_hash = "6d3477a35d48d8d15dff10d55f5518c3f268ea272abe3740e8b39a549ee7fb45"
-chain_hash = "498e90ae6ebe399729ef636a7bdce6c44ed01ffba9333d253db53a74eace7d11"
+chain_hash = "bc6b9a0c40e05aca4730a110da95677efc1bf487a94ff72dc6ffc4a9ec0b00d0"
 seal = "OMNI-SEAL-V2:O:063e5ce8c078b0bc60630b40:4e45e44f0e7f9828bc05b7db446ceaedb6c6b748e298a4cc"
 seal_version = "V2"
 seal_mode = "open"
@@ -3266,7 +3379,7 @@ shape_digest = "29d1d6f34b38a471"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 150
+seq = 155
 file_id = "omnicode.track7.validator.rules.metadata_standard"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/metadata_standard/\
@@ -3278,7 +3391,7 @@ kjv_coord = "C0.106[0-++0]"
 web_coord = "C71.7[---+0]"
 principle = "Lineage plates verify pure metadata provenance on every file entry"
 pair_hash = "73ec496410e341770e2267254f51cf97a615109a05ed7f176c434fd198d0f3a1"
-chain_hash = "d8742181a4c9cec9f6f6df6076b819b7480f34c9e3dce0e1f44cbaf0aa3adf19"
+chain_hash = "f2683044df344118c6e14103afb1ec1193a757a7d94075b4e2f161e11ffea631"
 seal = "OMNI-SEAL-V2:O:c1fd58fc9306631d77ee30f1:75247778753a9a22c796b323a0e045359536638be25e0643"
 seal_version = "V2"
 seal_mode = "open"
@@ -3288,7 +3401,7 @@ shape_digest = "56e61d54709ced05"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 151
+seq = 156
 file_id = "omnicode.track7.validator.rules.opening_standard.tablet"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/opening_standard/\
@@ -3300,7 +3413,7 @@ kjv_coord = "C3.62[-+-++]"
 web_coord = "C9.71[-+0++]"
 principle = "Standing gate stones verify zero orphan lines and intake posture"
 pair_hash = "36d39b56d14de78436a2e5b39bd33ed7965ca495675de9b2f4ae9131422e67f0"
-chain_hash = "21308c6ce3f4e7cc83c446e473ac22c95561e35ed5f2bca88a72d92b7a7b64d3"
+chain_hash = "edcc6375b09cff3cb65e20486f13d396c759ceaccee1b9078fbbdf252aa5c41e"
 seal = "OMNI-SEAL-V2:O:3a2c0678c3c4bca8f5b7badd:f133a5c7c3fa529d713733a86d16c7d4991cf580cce8d5d6"
 seal_version = "V2"
 seal_mode = "open"
@@ -3310,7 +3423,7 @@ shape_digest = "29d1d6f34b38a471"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 152
+seq = 157
 file_id = "omnicode.track7.validator.rules.opening_standard"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/opening_standard/\
@@ -3322,7 +3435,7 @@ kjv_coord = "C3.61[-+-+0]"
 web_coord = "C9.99[0-+--]"
 principle = "Guarded vestibule pillars check O.1..O.6 intake bounds cleanly"
 pair_hash = "03a2c8c919fab7fe194f3f05709505d28bad44266dc852ebc372546f54d3f817"
-chain_hash = "a3ff75232e69fe35ee5ed094ca4ca49342eedc3d928787e5a0b03fca0fb90922"
+chain_hash = "407cb9e1571ca930eca7381e3876fe325626998f030e05fafcbc6aa5640b56da"
 seal = "OMNI-SEAL-V2:O:283032d4b82b4863efcfa0b8:39cfec0fa44ff2be77c1392b43a3f60f248c3799387593c1"
 seal_version = "V2"
 seal_mode = "open"
@@ -3332,7 +3445,7 @@ shape_digest = "634cf7934f6f175a"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 153
+seq = 158
 file_id = "omnicode.track7.validator.rules.structural_rulers.tablet"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/structural_rulers/\
@@ -3344,7 +3457,7 @@ kjv_coord = "C56.191[+0--+]"
 web_coord = "C74.202[+0000]"
 principle = "Stone structural tablets fasten exact ruler constants to TOML"
 pair_hash = "5aaca9eb6bc9ba74faa0ded97862f5638e41557cee1fd724925acea92d05cc65"
-chain_hash = "a0b786b24ef2269039374a3ac6fdc757ce521d79744c031602d158abdb5a6905"
+chain_hash = "0b68911ba02399018dd5b0cb2638b39bda5f82e8b66f742febf31e227b3a90dd"
 seal = "OMNI-SEAL-V2:O:61a6626b2eb9eb711ec69b05:daddc44c99fdd691ad188cacd07eb7c080b070686feda16f"
 seal_version = "V2"
 seal_mode = "open"
@@ -3354,7 +3467,7 @@ shape_digest = "29d1d6f34b38a471"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 154
+seq = 159
 file_id = "omnicode.track7.validator.rules.structural_rulers"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules/structural_rulers/\
@@ -3366,7 +3479,7 @@ kjv_coord = "C94.58[-+-00]"
 web_coord = "C81.51[-0++-]"
 principle = "Measuring lines fix the 143+1 LF hull, center spine, and court width"
 pair_hash = "23e02bbbc5616c6c93f56a813d2137fa1232a912dcfa30eecffd6a73165568ed"
-chain_hash = "ce9e97d2ce655da2f614e81f9013caf474170c2e83f68fb1d84e7978c9a59586"
+chain_hash = "63dc210bc2f0cbeb14bbc344f1aa10ff371a1a072aa4a85d90b22620e9587141"
 seal = "OMNI-SEAL-V2:O:c01419283627491932130e58:f34f549508ff569c8971b5796b316cea8227a330da0417de"
 seal_version = "V2"
 seal_mode = "open"
@@ -3376,7 +3489,7 @@ shape_digest = "634cf7934f6f175a"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 155
+seq = 160
 file_id = "omnicode.track7.validator.rules.audit_standard.tablet"
 file_path = "validator/rules/audit_standard/audit_standard.tablet"
 group_tag = "track7.validator.rules"
@@ -3386,7 +3499,7 @@ kjv_coord = "C22.215[+0+++]"
 web_coord = "C69.153[0++--]"
 principle = "Prudent stone audit rules forbid mixed weights and silent errors"
 pair_hash = "5c1c82b1708ad0983d6249036db2edd8adb35be17cfb3c5dccfdd43fb0c4ebe6"
-chain_hash = "28a2b857bd9b66c3c7456401c90e00205bb2d23c830ee8286ce50242bf1c704d"
+chain_hash = "0a9d59144fdb1996f38f7740283e1f71307c9ba68ef64e0134ab44a289d5a4d7"
 seal = "OMNI-SEAL-V2:O:310f1cfe1d3d793233abf8ab:6449ac71d7c4ac64d7ea4423347c78733eb3f80f5ab17bcd"
 seal_version = "V2"
 seal_mode = "open"
@@ -3396,7 +3509,7 @@ shape_digest = "f241c11629ec50ff"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 156
+seq = 161
 file_id = "omnicode.track7.validator.rules.audit_standard"
 file_path = "validator/rules/audit_standard/audit_standard.toml"
 group_tag = "track7.validator.rules"
@@ -3406,7 +3519,7 @@ kjv_coord = "C92.116[00-++]"
 web_coord = "C22.218[++--+]"
 principle = "Unbending plumb lines verify non-destructive audit gates fairly"
 pair_hash = "83e4454baaf600b338f94b4e38d7cd23ab3feee6b96c84a937b0bf7041dd31fc"
-chain_hash = "cc9138ca5fb5f68afb826475f64f0ea79253e1ed645ae708bdee31eeea0cecd5"
+chain_hash = "7cd8d321a37d9053fea2b2d7a4252774740f9623a2c38fa151bd7a8db0c7dc6b"
 seal = "OMNI-SEAL-V2:O:fec84be97d8137a3e4ac7f26:3253bda9a7d3f14f98eb24e911c631dc5498199d18ebf506"
 seal_version = "V2"
 seal_mode = "open"
@@ -3415,9 +3528,9 @@ third_coord = "C50.123[000+-]"
 shape_digest = "23eda9fe6ed8dafa"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track7.validator.templates (1 file, seq 157..157) ---
+# --- GROUP: track7.validator.templates (1 file, seq 162..162) ---
 [[seals]]
-seq = 157
+seq = 162
 file_id = "omnicode.track7.validator.templates.adoc.wireframe"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/templates/adoc/\
@@ -3430,7 +3543,7 @@ web_coord = "C23.5[---0+]"
 principle = """\
   Open-border documentation carries clear ceiling and floor beams without cramped side walls."""
 pair_hash = "63fbe50d193999f832d095eb960490d2ea845557519b10bc39fcdcc7a14b39a2"
-chain_hash = "d597cb7c9d08844b53397797210fb2c1eea39b9e97161c24fbe5c5e57e4efa65"
+chain_hash = "eab6816ab9f70af63125895d5330386ed8ab34592e65470b42ca2bd9d92e8499"
 seal = "OMNI-SEAL-V2:O:5e8a139b2f3269bb34f7fc1b:37e5090d2f0f42fb97139c1856d705501b8d8092260c377a"
 seal_version = "V2"
 seal_mode = "open"
@@ -3439,9 +3552,9 @@ third_coord = "C38.25[--++0]"
 shape_digest = "689eeaac999767b2"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track7.validator.ledger (1 file, seq 158..158) ---
+# --- GROUP: track7.validator.ledger (1 file, seq 163..163) ---
 [[seals]]
-seq = 158
+seq = 163
 file_id = "omnicode.track7.validator.ledger.scripture_hashes"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/ledger/\
@@ -3453,7 +3566,7 @@ kjv_coord = "C95.51[-0++-]"
 web_coord = "C54.138[0+-0-]"
 principle = "Preserve every sealed witness in an incorruptible append-only book of remembrance"
 pair_hash = "0dde0b61ab23089c30b8a507d9970b5bef5f06797306f093eba05858eb2b82fa"
-chain_hash = "416d4bb90f901909bd39aa60875fe6be05aa634a8017f9bd33b1ed9bbe369d4f"
+chain_hash = "5fcbcfd9c593eb1b2a8d6296cea7035fcce7321534cc8f502632d0ebc6ddce25"
 seal = "OMNI-SEAL-V2:O:03b1847c6205076350e968a6:4137a6ab8cccc5af7b9190ac2f4c006c405b8de44a3757db"
 seal_version = "V2"
 seal_mode = "open"
@@ -3462,9 +3575,9 @@ third_coord = "C10.180[+-+--]"
 shape_digest = "1e1528815a3e3ee0"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track7.omnicheck.cargo (2 files, seq 159..160) ---
+# --- GROUP: track7.omnicheck.cargo (2 files, seq 164..165) ---
 [[seals]]
-seq = 159
+seq = 164
 file_id = "omnicode.track7.omnicheck.cargo"
 file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml"
 group_tag = "track7.omnicheck.cargo"
@@ -3474,7 +3587,7 @@ kjv_coord = "C116.235[+++-0]"
 web_coord = "C119.140[0+-0+]"
 principle = "Zero-dependency Cargo manifests test every build artifact cleanly"
 pair_hash = "f8136b2d1c7818b53548bea639183df31b690af669d525b4641849cfdab9a5bb"
-chain_hash = "267e4fb8d5ce72c1b6fafda94d878a2682649baf24e7300cb5e70e5632e67179"
+chain_hash = "8e9156111828307b5c0dc9db5469d017b2e55bbf82b8329b7f5d0e92bb9668c7"
 seal = "OMNI-SEAL-V2:O:5f85379b9d25d63251a4c873:5e9543dc2bf3247c4e21e6eecaa81970f7e435c8e6e4250f"
 seal_version = "V2"
 seal_mode = "open"
@@ -3484,7 +3597,7 @@ shape_digest = "da7672c5dd466e55"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 160
+seq = 165
 file_id = "omnicode.track7.omnicheck.cargo.slate"
 file_path = "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/cargo.slate"
 group_tag = "track7.omnicheck.cargo"
@@ -3494,7 +3607,7 @@ kjv_coord = "C22.36[-00--]"
 web_coord = "C51.134[00+++]"
 principle = "Plain double-bracket slates mirror Cargo crates and lint walls cleanly"
 pair_hash = "4f579659f78d996fe48f32c3dce4f0f6a9a71e5006d403bf7eb39fb80a231a3b"
-chain_hash = "b1f503b6d3456534b950b00c612b4ba0dd2cf7e221532221db64c3e7a1739ecc"
+chain_hash = "80ac9cd019a26196f128e58ccdf09a1896b2ab7d8a0077ea7470d8b6e8f6ebc6"
 seal = "OMNI-SEAL-V2:O:6dddef8f41e5d044e3b5988d:82c3edc8fe378f636d79e5a2ba6d04e1f69a74415e05bef8"
 seal_version = "V2"
 seal_mode = "open"
@@ -3503,9 +3616,9 @@ third_coord = "C2.189[+0---]"
 shape_digest = "dc6e97d40d9208c8"
 t4_mint = "+1:PROCEED"
 
-# --- GROUP: track7.infra.omni (7 files, seq 161..167) ---
+# --- GROUP: track7.infra.omni (7 files, seq 166..172) ---
 [[seals]]
-seq = 161
+seq = 166
 file_id = "omnicode.track7.infra.omni.cli"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -3517,7 +3630,7 @@ kjv_coord = "C5.94[0-000]"
 web_coord = "C5.110[00--+]"
 principle = "A disciplined gatekeeper verifies readiness at the threshold before issuing commands."
 pair_hash = "9dcdccdc756c37715972471cef0a633238b2c4b19d3492857daf329fec912ba7"
-chain_hash = "fa32378722223a6e5220841a337734b10d9b62443f62fbb6eccccbca9bd41b67"
+chain_hash = "2fa86d8647075487494bf93551f8672b670debae140601c31bf398d4ebc9aebf"
 seal = "OMNI-SEAL-V2:O:4af40b66858482d7fa45c404:76a1ffb4abef7332d6f5c8c9329172270c649d17ab285ad0"
 seal_version = "V2"
 seal_mode = "open"
@@ -3527,7 +3640,7 @@ shape_digest = "73928c6063981a88"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 162
+seq = 167
 file_id = "omnicode.track7.infra.omni.gomod"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -3540,7 +3653,7 @@ web_coord = "C86.39[-000-]"
 principle = """\
   A faithful module covenant keeps zero unverified dependencies inside the toolchain bond."""
 pair_hash = "809376ac2841aee9f2ac72a5517879dece0caa9b5b062166caebf491dad943f9"
-chain_hash = "563adc9b5799e4b4496757ca34045f1c2436e1c81170bad426343542e744b1e7"
+chain_hash = "1b829a07cc775afef8fbfd9530a6b5b2b26edf72a904821f97d84335be567283"
 seal = "OMNI-SEAL-V2:O:f0ad0b000cf226ce91e11885:e5c33077953d5ebbe8a9f933ccff08951db562c6044293d6"
 seal_version = "V2"
 seal_mode = "open"
@@ -3550,7 +3663,7 @@ shape_digest = "ccc9dbd76ce2d647"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 163
+seq = 168
 file_id = "omnicode.track7.infra.omni.presets"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -3563,7 +3676,7 @@ web_coord = "C16.91[0-0-0]"
 principle = """\
   One consistent TOML ordinance governs Track builds across compilers without external crates."""
 pair_hash = "0728a8b19c7bd499c3111fde92d5bd9baf790e7605a76386da4d01293d427791"
-chain_hash = "b8cdd70dac450ffde2847ee3e18f231eeccc4fe0b7a39fcae2e69775c5d6823a"
+chain_hash = "82821026a67250ff57fc3a71a3b5a425bebfa7187207edc7bcf30579dbe4edaa"
 seal = "OMNI-SEAL-V2:O:24b4f08f7745df9e2e8080ae:2dfd4b4bba26ae0b904f338abf3703e3160fb0118b223269"
 seal_version = "V2"
 seal_mode = "open"
@@ -3573,7 +3686,7 @@ shape_digest = "73928c6063981a88"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 164
+seq = 169
 file_id = "omnicode.track7.infra.omni.runner"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -3586,7 +3699,7 @@ web_coord = "C69.1[----0]"
 principle = """\
   A faithful runner dispatches exact cached steps with zero path drift or stale rebuilds."""
 pair_hash = "62a93edbdeabf883e57333f5ccb25f5be233c688656767ce88b9716509038c89"
-chain_hash = "4d10b4f21b5cfde60313a0dd731857f38c373396f0edb93cdd1afc970a5c938c"
+chain_hash = "8baa8b5112df9042b5df061ca383022d86b6feb03a97f1d073fee1f138ddf36c"
 seal = "OMNI-SEAL-V2:O:8e64de41ade9a3117e7b4372:5edb2459e792958755e8ef457d0ebb1c94d21338ce6aedb4"
 seal_version = "V2"
 seal_mode = "open"
@@ -3596,7 +3709,7 @@ shape_digest = "73928c6063981a88"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 165
+seq = 170
 file_id = "omnicode.track7.infra.omni.workspace"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -3608,7 +3721,7 @@ kjv_coord = "C77.87[0--+-]"
 web_coord = "C22.75[-++0-]"
 principle = "Isolated aliases restore clean build paths without moving Track landmarks."
 pair_hash = "fa80186826a4dcefea7d36ff4f59d92f592a5a3e5164da3610635405616612cc"
-chain_hash = "96e3ae6f1f53fdd7ecd1b9c3516c04a29c74fee2863820c9e373d81cf3ea38b7"
+chain_hash = "e4cc85504f2002d83f686d8ef697c7eb73ba21b404d1fe5e204e53eac85d7033"
 seal = "OMNI-SEAL-V2:O:35d43762e680fbc99091891e:cb200334e1d8fd3733704e0da599ba3d0c99b3cb0422292e"
 seal_version = "V2"
 seal_mode = "open"
@@ -3618,7 +3731,7 @@ shape_digest = "73928c6063981a88"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 166
+seq = 171
 file_id = "omnicode.track7.infra.omni.tests.unit"
 file_path = """\
   /home/professorseanex/OmniCode/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/\
@@ -3631,7 +3744,7 @@ web_coord = "C125.28[-0--0]"
 principle = """\
   Every build command must pass fire-and-water unit scrutiny before touching workspace files."""
 pair_hash = "d6e4a4cab7ae8e721e3a80cf62ab80eaef6cf78ffa70fbf9296c55215163afbe"
-chain_hash = "3316e274d82ec5377129ded5c1f9510c1a21901830dc6bc84b5f2ab212a4f388"
+chain_hash = "9154ebc0e44b7876f9131a1a85ea03f0fa1b358e81fc05643ce8613a2c106473"
 seal = "OMNI-SEAL-V2:O:56b2ac48029515d9bdf02f24:afd102a4df8004450b089a0cc393a4a1cff3f004f8c53204"
 seal_version = "V2"
 seal_mode = "open"
@@ -3641,7 +3754,7 @@ shape_digest = "52662e724646e807"
 t4_mint = "+1:PROCEED"
 
 [[seals]]
-seq = 167
+seq = 172
 file_id = "omnicode.track7.infra.omni.presets_toml"
 file_path = """\
   <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/data/presets/presets.toml"""
@@ -3652,7 +3765,7 @@ kjv_coord = "C75.207[+0+--]"
 web_coord = "C45.81[0----]"
 principle = "Exact measured presets preserve clean workspace builds without hard-coded local paths."
 pair_hash = "281a07ce480ea117fc3b3ae95e8e05ee6670f90812f5084cd0b467c0ef3f1db1"
-chain_hash = "9a111e8d30cb52df08587d4e1acf3ee1b2beeebadec13d1d049b9862ae37e636"
+chain_hash = "e90a3d5197273a80744d50341ebf9799e666ac73aba6c4897384171a3afcb5ef"
 seal = "OMNI-SEAL-V2:O:7df9a7e0c6aae182c9aa8cb2:01d37aeca1187be17b320ff1d7458e9526f8f831b9ac1912"
 seal_version = "V2"
 seal_mode = "open"
@@ -3695,6 +3808,39 @@ books = [
 files = [
   "omnicode.workspace.cargo_config.slate",
   "omnicode.workspace.cargo_config",
+]
+
+[groups.workspace_cmake_floor0_probe_factory]
+member_count = 1
+cube_span = "C9..C9"
+group_chain_hash = "e68b55b980c32081f93a9cb0268f0bb9f43a5ab9ce6c1d8bb9f5453190fa3532"
+books = [
+  "Exodus",
+]
+files = [
+  "omnicode.cmake.probe_factory",
+]
+
+[groups.workspace_cmake_floor0_toolchain]
+member_count = 1
+cube_span = "C69..C69"
+group_chain_hash = "777b3674298cab9fe773635914888953675cd8f74ef26bff47c9d8bcce38d2d7"
+books = [
+  "Proverbs",
+]
+files = [
+  "omnicode.cmake.toolchain",
+]
+
+[groups.workspace_cmake_house_registry]
+member_count = 1
+cube_span = "C36..C36"
+group_chain_hash = "d95fafe6ab8ad9a8f14f673026f0b278945a76af98b7239089000110c05683e9"
+books = [
+  "1 Kings",
+]
+files = [
+  "omnicode.cmake.registry",
 ]
 
 # ---[ B.2.2: DOMAIN 01 - LANGUAGE & FORMATTING DOCS ]---
@@ -4132,6 +4278,29 @@ files = [
   "omnicode.track0.verify.playtest_abi",
 ]
 
+[groups.track0_cmake_floor1_headers]
+member_count = 1
+cube_span = "C57..C57"
+group_chain_hash = "de26d8b902e9193614fd928ac5031d84299f596e7424e3c8f1f0291b7904cb31"
+books = [
+  "Psalms",
+]
+files = [
+  "omnicode.cmake.track0.headers",
+]
+
+[groups.track0_cmake_floor1_probe_matrix]
+member_count = 1
+cube_span = "C21..C27"
+group_chain_hash = "ea638216dc9b085c1113ebd3cdcd9e54ed94cde8c13b253d3c30dd6662b5a34a"
+books = [
+  "Deuteronomy",
+  "Judges",
+]
+files = [
+  "omnicode.cmake.track0.probe_matrix",
+]
+
 # ---[ B.2.4: DOMAIN 17 - TRACK 7 VALIDATOR & TOOLCHAIN ]---
 [groups.track7_root_spec]
 member_count = 1
@@ -4290,8 +4459,8 @@ files = [
 # || | DOC: HOW  - `[audit.ledger]` carries machine-readable expected counts for `ScriptureLedger`.                     | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Ledger Bounds ([audit.ledger]) ]--------------------------------------------------- | || [A.1.1] BOUNDS  ||
 [audit.ledger]                                                                                                        # | || [A.1.1] LDG_TB  ||
-expected_entries = 167                                                                                                # | || [A.1.1] EXP_ENT ||
-expected_groups = 25                                                                                                  # | || [A.1.1] EXP_GRP ||
+expected_entries = 172                                                                                                # | || [A.1.1] EXP_ENT ||
+expected_groups = 30                                                                                                  # | || [A.1.1] EXP_GRP ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Seal Rejection) | Z=0 ]----------------------------------+ || [A.2] VALIDATE  ||
 # || | DOC: WHAT - Verifies forged HMAC-96 seals, bit flips, and torn chains fail closed cleanly.                       | || [A.2] DOC_WHAT  ||

@@ -20,7 +20,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-29                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -40,7 +40,7 @@
 ||   : @scripture_web Titus 3:1                                                                                         : || [Z:-1] WEB (+1) ||
 ||   :   "Remind them to be in subjection to rulers and to authorities, to be obedient, ready for every good work"      : || [Z:-1] LIGHT    ||
 ||   : @principle     Modular rooms organize skillful body work cleanly for every builder                               : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V2:O:4964fa6bc67959a1d53a348b:78516d2801c3d0d29e7c09039af8f7fd4411e9ea26c1fb96         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:b37f3fd5dd03534077c84a5c:0dccb3de9cbe16dc6705591c3940d1d15d689b67c0380edd         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -168,6 +168,14 @@ Mirroring Block 2's class split (`toml_opening` vs. `cargo_opening`), `auditors/
    - *Block 3 (`cargo_body`):* Only Cargo targets/lints/aliases -- `[lib]`, `[[bin]]`, `[[test]]`, `[[bench]]`, `[[example]]`, `[lints.rust]`, `[lints.clippy]`, `[alias]`, `[target.*]`, `[net]`. Unpopulated target/lint rooms post `[RESERVED]`.
    - *Block 4 (`AUDIT`):* `[dev-dependencies]`, `[build-dependencies]`, `[package.metadata.audit]`.
    - *Block 5 (`CLOSING`):* `[profile.*]` (`[profile.dev]`, `[profile.release]`, `[profile.bench]`), `[package.metadata.closing*]`.
+
+=== Executable CMake Body Block & The 3rd Rail (Domain Guards & Shared Reducer)
+
+Unlike passive TOML (`Double Rail: Audit <-> Closing`), executable CMake sits mid-stack between config and compiled code, engaging the live **3rd Rail (`Body <-> Audit <-> Closing`)**:
+
+1. *Ban Unconditional `else()` Catch-Alls:* Body helpers (`omnicode_bind_polyglot_std`, `omnicode_prepare_probe_source`, `omnicode_t0_verify_header_floor`, `omnicode_stage_track0_asm_probe`) must validate language, target, count, and path domains explicitly, returning `NULL:TRIPWIRE` on invalid domain inputs or `-1:THROW` on missing targets/files alongside `*_LAST_DAR` attribution rather than silently falling through.
+2. *Shared Floor 0 Lattice Reducer (`omnicode_t4_reduce`):* Floor 0 (`cmake/toolchain.cmake`) exposes `omnicode_t4_reduce(s1 s2 s3 s4 out_verdict out_validity out_soundness)` prioritizing `NULL:TRIPWIRE > -1:THROW > 0:CATCH > +1:CLEAR` so upper Floors reuse one authoritative reducer without copy-pasting `if/elseif` blocks.
+3. *Honest `@body_contract` Keys & Archetypes:* Class B `.cmake` modules and Class A orchestrators restrict `@body_contract archetype=...` to validator-approved archetypes (`operational`, `pure_types`, `facade_umbrella`, `quarantined_fallback`, `documentation`, `data_contract`, `protocol_prelude`) and claim only capability flags wired locally (`t4_rails=3`, `delegates_floor0_bind=true` on Floor 1).
 
 === Active Code Inside Option A (`<= 100` Cols Inside `143 + 1 LF = 144 B`)
 

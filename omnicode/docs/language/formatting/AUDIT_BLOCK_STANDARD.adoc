@@ -20,7 +20,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-22                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-29                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -249,6 +249,14 @@ All Option A framed TOMLs eliminate blank outer gutters (`||                 ||`
 2. *Class B -- Cargo-Strict TOML (`class=cargo_audit`, link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/audit_block_cargo.toml[audit_block_cargo.toml]):* Houses `[dev-dependencies]` + `[package.metadata.audit]` (`A.1`) and `[package.metadata.audit.{never_fail,assertions,emergence,signals,dar,proof_sheet}]` (`A.2..A.5`) on `Cargo.toml`, and `[RESERVED]` comment-only `A.1..A.5` rooms on `.cargo/config.toml` so `cargo check` emits zero warnings.
 
 The canonical `21`-key `@audit_contract` vocabulary synced 1:1 across `audit_standard.{toml,tablet}`, `AUDIT_BLOCK_STANDARD.adoc`, and `auditors/audit.rs` is: `class`, `archetype`, `verify`, `validate`, `t4_tripwires`, `dev_deps_empty`, `ctest_targets`, `non_destructive`, `no_leak`, `bounds_checked`, `dar_cell`, `dar_table`, `four_sections`, `live_assertions`, `proof_sheet`, `static_asserts`, `self_audit`, `unit_tests`, `signal_triad`, `zero_heap`, `omni_null`.
+
+=== Executable CMake Block 4: The Non-Aborting Airlock Law (`A.1..A.4 -> A.5`)
+
+In executable CMake (`audit_block.cmake`, `audit_block_module.cmake`), calling `message(FATAL_ERROR ...)` directly inside `A.1..A.4` starves Block 5 Closing and hides root-cause telemetry. Executable CMake Audit enforces the **Airlock Law**:
+
+1. *Collect `_sec1.._sec4` + First Fault DAR Without Aborting:* Initialize `_sec1.._sec4` to `+1:CLEAR`; record `-1:THROW`, `NULL:TRIPWIRE`, or `0:CATCH` plus `(dar_sec, dar_target, dar_restore, fault_msg)` into variables without calling `FATAL_ERROR`. Short-circuit `A.2` cleanly behind `if(_sec1 STREQUAL "+1:CLEAR" OR _sec1 STREQUAL "0:CATCH")` so broken intake never cascades noise.
+2. *Live `A.2` Adversarial Body Probing Without Polluting CTest:* Negative probes in `A.2` directly invoke domain-guarded Body helpers (`omnicode_bind_polyglot_std`, `omnicode_prepare_probe_source`, `omnicode_t0_verify_header_floor`, `omnicode_stage_track0_asm_probe`) with malformed inputs to verify `NULL:TRIPWIRE` / `-1:THROW` rejection at configure time -- never invoking `add_test()` or `omnicode_add_*_probe(` inside synthetic failure probes (`auditors/audit.rs` counts Block 4 `add_test`/`omnicode_add_*_probe` lines strictly).
+3. *Live `A.5` Synthesis & `BUILD_TESTING=OFF -> 0:AWAIT`:* Synthesize `_sec1.._sec4` through Floor 0 `omnicode_t4_reduce(...)` (never tautological hardcoded literals) so `BUILD_TESTING=OFF` emits `0:CATCH` -> `VALID / UNSOUND / 0:AWAIT` (`probes=0`) cleanly into Block 5.
 
 ////
 +=============================================================================================================================================+

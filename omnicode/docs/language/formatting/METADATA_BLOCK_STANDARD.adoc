@@ -13,7 +13,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-29                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -163,6 +163,13 @@ Block 1 intentionally welcomes domain-specific metadata beyond the 24 canonical 
 * *Non-Penalized Custom `@tags`:* Inside `M.2`/`M.5` or adjacent surface boxes, authors may declare first-class `@ontology`, `@wx_safe`, `@format`, `@width_ladder`, `@envelope`, `@tags`, `@cap_policy`, or domain markers. `auditors/metadata.rs` records custom `@tags` cleanly without penalty, while still flagging empty (`@foo` with blank value) declarations.
 * *Open Exploratory Modules (`M.10..M.K`, `M.X`):* Files may append experimental metadata drawers (`M.10`, `M.11`, `M.X`) for new subsystem telemetry without disturbing the Block-Unit core (`M.0..M.9`). Existing legacy vaults carrying exploratory `M.9` or lacking `M.0`/`M.9`/`@metadata_contract` stay supported via Quad-State `-1:OUTDATED` (`errors=0`).
 * *Multi-Format Profiles & TOML Option 1 Block 1 Posture:* Instead of restricting files to three fixed variants, `@format` and the format family span full Option A `143+1 LF = 144 B` Vault headers, polyglot freestanding C/ASM preludes, rule `.toml`/`.tablet`/`.frame`/`.slate` headers, documentation plaques, `0:MINIMAL` skeleton capsules, and bare identity headers while preserving uniform Block 1 -> Block 5 seal continuity. Under *TOML Option 1*, TOML files keep Block 1 strictly in `#` comments (keeping `Cargo.toml` and bare TOML parsers compatible), promote first-class `@ontology`, `@wx_safe`, and directional `@seams` (`pairs:` / `out:` / `audited_by:`), and enforce variant-aware *Static Hemisphere `X` Parity* between Block 1 comments and Block 2 tables: `[schema]` matches `@id`, `@version`, `@coordinate`, and `@interface_rev` 1:1; `[track]` matches `@version`, `@coordinate`, and `@interface_rev` 1:1 (preserving short `[track].id` slugs); and `[package]` matches the base `X.Y.Z` SemVer prefix of `@version`.
+
+=== Two CMake Metadata Classes (`cmake_orchestrator` vs. `cmake_module`) & Floor Rank Pins
+
+Executable CMake files keep Option A `143+1 LF = 144 B` Block 1 headers in `#` comments with active lines capped at `<= 100` cols and partition into two strict classes enforced by `auditors/cmake.rs` and `omnicode/cmake/registry.toml`:
+
+1. *Class A -- Track Orchestrator (`CMakeLists.txt`, `@archetype build_manifest | cmake_orchestrator`):* Sits at the top floor rank of its CMake house (`rank = 4` on Track 0), owns `project(...)`, `include(CTest)`, and workspace discovery, pins `@format cmake_orchestrator`, and must seal Block 1 with `@metadata_contract ... | no_leak=true`.
+2. *Class B -- Shared or Track-Scoped Module (`*.cmake`, `@archetype operational | cmake_module`):* Lives strictly on lower monotonic floors (`rank = 0..3`) inside physically flat `omnicode/cmake/` (`rank(dep) < rank(consumer)` verified 1:1 against `registry.toml` `[[floors]]` and `[[modules]]`), pins `floor:<k> rank:<k>` in `@tags` and `@metadata_contract`, and forbids `project(...)` inside module scope.
 
 === End-to-End `ALGO-02` Seal Loop (Block 1 <-> Block 5)
 

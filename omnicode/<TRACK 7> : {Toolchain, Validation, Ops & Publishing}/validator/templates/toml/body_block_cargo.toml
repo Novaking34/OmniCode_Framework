@@ -44,7 +44,7 @@ path = "src/main.rs"                                                            
 # || +---[ B.4: <Triangle> Strict Compiler & Clippy Lints ([lints.*]) | Z=0 LINT COG ]----------------------------------+ || [B.4] LINTS_COG ||
 # || | DOC: WHAT - Locks compiler warning and Clippy denial walls partitioned cleanly into `[lints.rust]` & Clippy.     | || [B.4] DOC_WHAT  ||
 # || | DOC: WHY  - Separating rustc vs clippy rules in `B.4.1..B.4.2` clarifies which compiler pass enforces each wall. | || [B.4] DOC_WHY   ||
-# || | DOC: HOW  - Verified by `auditors/body.rs` (`strict_lints=true`); root workspace or `.cargo` adjusts cleanly.    | || [B.4] DOC_HOW   ||
+# || | DOC: HOW  - Zero-unsafe: `unsafe_code="forbid"` (FFI: `deny unsafe_op`); config tracks `portable_aliases=N`.     | || [B.4] DOC_HOW   ||
 # || | ---[ B.4.1: Rust Compiler Lint Wall ([lints.rust]) ]------------------------------------------------------------ | || [B.4.1] RUST_L  ||
 [lints.rust]                                                                                                          # | || [B.4.1] SECTION ||
 unsafe_op_in_unsafe_fn = "deny"                                                                                       # | || [B.4.1] UNSAFE  ||
@@ -59,5 +59,6 @@ all = "warn"                                                                    
 # ||   :   with `B.x.y` subsections inside `143+1` walls and zero custom tables or `[profile.*]` Block 5 leakage.       : || [B.5] ENGINE+   ||
 # ||   : @body_contract class=cargo_body | archetype=operational | lib=1 | tests=2 | bins=1 | strict_lints=true         : || [B.5] CONTRACT  ||
 # ||   : @body_contract+ no_leak=true                                                                                   : || [B.5] CONTRACT+ ||
+# ||   : Cargo body targets, lint walls & subsections sealed cleanly inside 143+1 cols; yielding baton to Block 4.      : || [B.5] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
 # +=======================================================================================================================+===================+

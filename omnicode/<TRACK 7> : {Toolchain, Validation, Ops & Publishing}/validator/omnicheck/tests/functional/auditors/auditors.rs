@@ -123,7 +123,7 @@ fn sample_valid_frame() -> String {
 // =============================================================================
 
 fn func_auditors_self_audit() -> Result<(), &'static str> {
-    if FUNC_AUDITORS_ID.is_empty() || ACTIVE_AUDITORS.len() != 15 {
+    if FUNC_AUDITORS_ID.is_empty() || ACTIVE_AUDITORS.len() != 16 {
         return Err("functional auditors constants drifted");
     }
     auditors_self_audit()
@@ -185,7 +185,8 @@ fn test_func_auditors_sec2_never_fail_rejects_broken_formats() {
 
 #[test]
 fn test_func_auditors_sec3_invariants_fifteen_registered() {
-    assert_eq!(ACTIVE_AUDITORS.len(), 15);
+    assert_eq!(ACTIVE_AUDITORS.len(), 16);
+    assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::cmake::CMAKE_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::go_src::GO_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::tablet::TABLET_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::frame::FRAME_AUDITOR_ID));

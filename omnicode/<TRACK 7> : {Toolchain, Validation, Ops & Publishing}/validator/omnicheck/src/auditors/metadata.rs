@@ -57,7 +57,7 @@ use std::fs;
 use std::path::Path;
 
 use crate::core::{
-    CheckReport, ColumnZone, MetadataTier, audit_common_hygiene_with_rules,
+    CheckReport, ColumnZone, MetadataTier,
     find_open_border_adoc_span, inspect_framed_code_line, is_block_banner_line,
     is_open_border_beam, is_supported_vault_width, strip_vault_comment_prefix,
     vault_pillar_idx_for_width, vault_room_right_idx_for_width,
@@ -1460,76 +1460,10 @@ fn resolve_group_tag(meta: &ExtractedMetadata, file_id: &str) -> Option<String> 
 }
 
 // -----------------------------------------------------------------------------
-// Sub-Assembly 3.3: Track Root CMakeLists.txt Structural & Metadata Auditor
+// Sub-Assembly 3.3: Track Root CMakeLists.txt Auditor Re-Export
 // -----------------------------------------------------------------------------
 
-/// Audits `CMakeLists.txt` build manifests for Rev 5 5-Block hygiene, Ninja/zero-dep
-/// safety, W^X passivity, companion `cmake.slate` pairing, and Metadata Tier.
-pub fn audit_cmake_content_with_rules(
-    path: &Path,
-    raw: &[u8],
-    rules: &RuleSet,
-    report: &mut CheckReport,
-) {
-    report.items_checked += 1;
-    let Some(text) = audit_common_hygiene_with_rules(path, raw, true, rules, report) else {
-        return;
-    };
-
-    if rules.forbid_shebang && text.starts_with("#!") {
-        report.push_error(
-            path,
-            Some(1),
-            "CMakeLists.txt must remain W^X passive (`#!` shebang forbidden)",
-        );
-    }
-    if !text.contains("cmake_minimum_required") || !text.contains("project(") {
-        report.push_error(
-            path,
-            None,
-            "CMakeLists.txt missing `cmake_minimum_required(...)` or `project(...)`",
-        );
-    }
-
-    audit_metadata_with_rules(path, &text, MetadataFileKind::Cmake, rules, report);
-    crate::auditors::opening::audit_opening_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Cmake,
-        rules,
-        report,
-    );
-    crate::auditors::body::audit_body_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Cmake,
-        rules,
-        report,
-    );
-    crate::auditors::audit::audit_audit_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Cmake,
-        rules,
-        report,
-    );
-    crate::auditors::closing::audit_closing_with_rules(
-        path,
-        &text,
-        MetadataFileKind::Cmake,
-        rules,
-        report,
-    );
-
-    report.push_trace(
-        "cmake",
-        path,
-        format!(
-            "{} lines; 5-Block + Sovereign meta, open, body, audit & closing",
-            text.lines().count()
-        ),
-    );
-}
+pub use crate::auditors::cmake::audit_cmake_content_with_rules;
 
 // =============================================================================
 // BLOCK 4: AUDIT PROCEDURES BLOCK
@@ -2300,6 +2234,58 @@ mod tests {
         assert!(a.gaps.iter().any(|g| g == "legacy:m0-index"));
         assert!(a.gaps.iter().any(|g| g == "legacy:flow-arrow"));
         assert!(a.gaps.iter().any(|g| g == "legacy:m9-contract"));
+    }
+
+    #[test]
+    fn test_metadata_sec2_cmake_module_requires_guard_and_forbids_project() {
+        let rules = RuleSet::builtin_rev5();
+        let bad_mod = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+            "project(ForbiddenModule)\n",
+        );
+        let mut r_bad = CheckReport::default();
+        audit_cmake_content_with_rules(
+            Path::new("cmake/probe_factory.cmake"),
+            bad_mod.as_bytes(),
+            &rules,
+            &mut r_bad,
+        );
+        assert!(
+            r_bad.issues.iter().any(|i| i.message.contains("include_guard(GLOBAL)")),
+            "{:?}",
+            r_bad.issues
+        );
+        assert!(
+            r_bad.issues.iter().any(|i| i.message.contains("must not declare `project(...)`")),
+            "{:?}",
+            r_bad.issues
+        );
+
+        let ok_mod = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\ninclude_guard(GLOBAL)\n",
+            "# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        );
+        let mut r_ok = CheckReport::default();
+        audit_cmake_content_with_rules(
+            Path::new("cmake/probe_factory.cmake"),
+            ok_mod.as_bytes(),
+            &rules,
+            &mut r_ok,
+        );
+        assert_eq!(r_ok.error_count(), 0, "{:?}", r_ok.issues);
+
+        let mut r_root = CheckReport::default();
+        audit_cmake_content_with_rules(
+            Path::new("CMakeLists.txt"),
+            b"# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+            &rules,
+            &mut r_root,
+        );
+        assert!(
+            r_root.issues.iter().any(|i| i.message.contains("cmake_minimum_required")),
+            "{:?}",
+            r_root.issues
+        );
     }
 
     // -------------------------------------------------------------------------

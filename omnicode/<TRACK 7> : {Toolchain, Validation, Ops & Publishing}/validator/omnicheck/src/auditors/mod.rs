@@ -58,6 +58,7 @@ pub mod audit;
 pub mod body;
 pub mod c_src;
 pub mod closing;
+pub mod cmake;
 pub mod frame;
 pub mod go_src;
 pub mod metadata;
@@ -79,7 +80,7 @@ pub mod track;
 // -----------------------------------------------------------------------------
 
 /// Ordered list of active format auditor submodule identifiers.
-pub const ACTIVE_AUDITORS: [&str; 15] = [
+pub const ACTIVE_AUDITORS: [&str; 16] = [
     adoc::ADOC_AUDITOR_ID,
     toml::TOML_AUDITOR_ID,
     tablet::TABLET_AUDITOR_ID,
@@ -95,6 +96,7 @@ pub const ACTIVE_AUDITORS: [&str; 15] = [
     body::BODY_AUDITOR_ID,
     audit::AUDIT_AUDITOR_ID,
     closing::CLOSING_AUDITOR_ID,
+    cmake::CMAKE_AUDITOR_ID,
 ];
 
 // =============================================================================
@@ -107,14 +109,14 @@ pub const ACTIVE_AUDITORS: [&str; 15] = [
 // -----------------------------------------------------------------------------
 
 /// Verifies registry uniqueness and cascades in-memory self-audits across all
-/// fourteen auditor modules (`adoc` through `audit` and `closing`).
+/// sixteen auditor modules (`adoc` through `closing` and `cmake`).
 ///
 /// # Errors
 /// Returns the first encountered invariant violation across [`ACTIVE_AUDITORS`]
 /// or any child format auditor's `Sub-Assembly 4.1` probe.
 pub fn auditors_self_audit() -> Result<(), &'static str> {
-    if ACTIVE_AUDITORS.len() != 15 {
-        return Err("auditors suite self-audit failed: expected 15 active auditors");
+    if ACTIVE_AUDITORS.len() != 16 {
+        return Err("auditors suite self-audit failed: expected 16 active auditors");
     }
     for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {
         if id_a.is_empty() {
@@ -142,6 +144,7 @@ pub fn auditors_self_audit() -> Result<(), &'static str> {
     body::body_self_audit()?;
     audit::audit_self_audit()?;
     closing::closing_self_audit()?;
+    cmake::cmake_self_audit()?;
 
     Ok(())
 }
@@ -192,6 +195,7 @@ mod tests {
         assert!(body::is_body_auditor_ready());
         assert!(audit::is_audit_auditor_ready());
         assert!(closing::is_closing_auditor_ready());
+        assert!(cmake::is_cmake_auditor_ready());
     }
 
     // -------------------------------------------------------------------------
@@ -200,7 +204,7 @@ mod tests {
 
     #[test]
     fn test_auditors_sec3_invariants_unique_ids_and_count() {
-        assert_eq!(ACTIVE_AUDITORS.len(), 15);
+        assert_eq!(ACTIVE_AUDITORS.len(), 16);
         for (i, id_a) in ACTIVE_AUDITORS.iter().enumerate() {
             assert!(!id_a.is_empty());
             for id_b in ACTIVE_AUDITORS.iter().skip(i + 1) {

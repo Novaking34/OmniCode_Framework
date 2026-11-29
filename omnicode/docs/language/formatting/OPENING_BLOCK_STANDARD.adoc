@@ -13,7 +13,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-29                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -191,6 +191,11 @@ TOML files divide into two structural Opening Block classes so OmniCode framing 
 
 1. *Class A -- General / OmniCode-Owned TOML (`class=toml_opening`, link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/opening_block.toml[opening_block.toml]):* Covers data contracts (`data/*.toml`), rules (`rules/*/*.toml`), `track.toml`, `include/registry.toml`, `presets.toml`, and `scripture_hash_ledger.toml`. Owns its root tables (`[schema]`/`[track]`/`[ledger]`, `[opening.policy]`, `[opening.pins]` or domain pins, `[opening.envelope]` or domain switches). Domain-specific root chambers (such as `presets.toml` `[workspace]`) sit cleanly as dotted `[EXT]` chambers (`O.4.1`) before the `Z=-1` Sanctuary.
 2. *Class B -- Cargo-Strict TOML (`class=cargo_opening`, link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/opening_block_cargo.toml[opening_block_cargo.toml]):* Covers `Cargo.toml` and `.cargo/config.toml`. Cargo strictly rejects unknown root tables, so custom `[opening.*]` root tables are *FORBIDDEN* in Class B (`NULL:ERROR`). Fold `[package]`/`[workspace]` or `[build]` inside `O.1`, `[dependencies]` (or framed portability firewall) inside `O.2`, immutable Edition/MSRV/ABI/path pins in framed `#` comments inside `O.3`, and `[features]` (or framed consumer roster / `[RESERVED]`) inside `O.4`.
+
+=== Two CMake Opening Block Host Classes (`cmake_orchestrator` vs. `cmake_module`) & T4 Axioms
+
+1. *Class A -- CMake Orchestrator (`CMakeLists.txt`, `opening_block.cmake`):* `O.1` declares `cmake_minimum_required(...)`, `project(...)`, and the single `include(CTest)`; `O.2` locks offline zero-Python/zero-Fetch invariants; `O.3` resolves workspace `omnicode/cmake/` safely across symlinks via `file(REAL_PATH "${CMAKE_CURRENT_LIST_DIR}" ...)`; `O.4` pins out-of-source Ninja staging and sibling `.slate` parity.
+2. *Class B -- CMake Module (`*.cmake`, `opening_block_module.cmake`):* `O.1` opens with `include_guard(GLOBAL)` and strictly downward `include(...)` (`rank(dep) < rank(consumer)`, never duplicating `project()` or `include(CTest)`). `O.2` guards optional accelerators (`sccache`, `check_linker_flag(... "-fuse-ld=mold")`) behind live `ENABLED_LANGUAGES` checks. Floor 0 `O.3` defines the canonical `OMNI_T4_*` lattice tokens (`OMNI_T4_CLEAR`, `OMNI_T4_CATCH`, `OMNI_T4_THROW`, `OMNI_T4_TRIPWIRE`, `OMNI_T4_PROCEED`, `OMNI_T4_AWAIT`, `OMNI_T4_ROLLBACK`, `OMNI_T4_HALT`) and workspace-neutral `OMNI_BASE_STRICT_FLAGS` (`OMNI_BEDROCK_STRICT_FLAGS` kept as compatibility alias). `O.4` captures upstream readiness batons and separates *elastic optional degradation* (`sccache`/`mold` absent -> `MIN`, core build stays `+1:CLEAR`) cleanly from *unproven `0:CATCH`* (`BUILD_TESTING=OFF -> 0:AWAIT`).
 
 === Zero-Orphan Folding Rule
 

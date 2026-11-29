@@ -264,6 +264,9 @@ fn extract_body_profile_inner(
 
     let cargo_strict =
         kind == MetadataFileKind::Toml && path.is_some_and(is_cargo_strict_toml_path);
+    let cmake_module = (kind == MetadataFileKind::Cmake)
+        .then(|| path.map(crate::auditors::opening::is_cmake_module_path))
+        .flatten();
     let block3_lines = &lines[scan_start..block4_idx];
     scan_block3_cogs_and_wiring(
         block3_lines,
@@ -273,7 +276,14 @@ fn extract_body_profile_inner(
         rules,
         &mut prof,
     );
-    verify_body_contract_consistency(&lines[..block3_idx], kind, cargo_strict, rules, &mut prof);
+    verify_body_contract_consistency(
+        &lines[..block3_idx],
+        kind,
+        cargo_strict,
+        cmake_module,
+        rules,
+        &mut prof,
+    );
 
     prof
 }
@@ -668,7 +678,12 @@ fn scan_block3_cogs_and_wiring(
                 let b0_nums = extract_b_numbers(&clean, true);
                 let shape = extract_shape_tag(&clean);
                 for n in b0_nums {
-                    if !prof.org_chart_rooms.iter().any(|(existing, _)| *existing == n) {
+                    if let Some(entry) = prof.org_chart_rooms.iter_mut().find(|(num, _)| *num == n)
+                    {
+                        if entry.1.is_none() && shape.is_some() {
+                            entry.1 = shape.clone();
+                        }
+                    } else {
                         prof.org_chart_rooms.push((n, shape.clone()));
                     }
                 }
@@ -1239,7 +1254,11 @@ fn inspect_cmake_block3_line(active: &str, line_no: usize, prof: &mut BodyContra
             prof.observed_factories.push(clean.to_string());
         }
     }
-    if active.contains("OMNI_BEDROCK_STRICT_FLAGS") || active.contains("target_compile_options") {
+    if active.contains("OMNI_BEDROCK_STRICT_FLAGS")
+        || active.contains("OMNI_BASE_STRICT_FLAGS")
+        || active.contains("OMNI_STRICT_WARNING_FLAGS")
+        || active.contains("target_compile_options")
+    {
         prof.observed_strict_link = true;
     }
 }
@@ -1487,6 +1506,7 @@ fn verify_body_contract_consistency(
     pre_block3_lines: &[&str],
     kind: MetadataFileKind,
     cargo_strict: bool,
+    cmake_module: Option<bool>,
     rules: &RuleSet,
     prof: &mut BodyContractProfile,
 ) {
@@ -1497,7 +1517,24 @@ fn verify_body_contract_consistency(
         );
     }
     if let Some(cls) = decl.get("class") {
-        if !rules.body_toml_classes.iter().any(|c| c == cls) {
+        if kind == MetadataFileKind::Cmake {
+            if cls != "cmake_orchestrator" && cls != "cmake_module" {
+                prof.contradictions.push(format!(
+                    "@body_contract declares unknown CMake class '{cls}' \
+                     (allowed: [\"cmake_orchestrator\", \"cmake_module\"])"
+                ));
+            } else if cmake_module == Some(true) && cls != "cmake_module" {
+                prof.contradictions.push(format!(
+                    "@body_contract declares class={cls} on CMake module (*.cmake); expected \
+                     class=cmake_module"
+                ));
+            } else if cmake_module == Some(false) && cls != "cmake_orchestrator" {
+                prof.contradictions.push(format!(
+                    "@body_contract declares class={cls} on CMakeLists.txt; expected \
+                     class=cmake_orchestrator"
+                ));
+            }
+        } else if !rules.body_toml_classes.iter().any(|c| c == cls) {
             prof.contradictions.push(format!(
                 "@body_contract declares unknown class '{cls}' (allowed: {:?})",
                 rules.body_toml_classes
@@ -1627,9 +1664,12 @@ fn verify_body_contract_consistency(
     }
 
     if decl.get("strict_link").map(String::as_str) == Some("true") {
-        let pre_has_strict = pre_block3_lines
-            .iter()
-            .any(|l| l.contains("OMNI_BEDROCK_STRICT_FLAGS") || l.contains("strict_flags"));
+        let pre_has_strict = pre_block3_lines.iter().any(|l| {
+            l.contains("OMNI_BEDROCK_STRICT_FLAGS")
+                || l.contains("OMNI_BASE_STRICT_FLAGS")
+                || l.contains("OMNI_STRICT_WARNING_FLAGS")
+                || l.contains("strict_flags")
+        });
         if !prof.observed_strict_link && !pre_has_strict {
             prof.contradictions.push(
                 "@body_contract claims strict_link=true without OMNI_BEDROCK_STRICT_FLAGS wiring"
@@ -2907,6 +2947,75 @@ mod tests {
             r_bad.issues.iter().any(|i| i.message.contains("portable_aliases")),
             "{:?}",
             r_bad.issues
+        );
+    }
+
+    #[test]
+    fn test_body_sec2_cmake_class_orchestrator_vs_module() {
+        let rules = RuleSet::builtin_rev5();
+        let orch_body = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n",
+            "# @body_contract class=cmake_orchestrator | zero_deps=true | no_leak=true\n",
+            "include(probe_factory)\n",
+            "# BLOCK 4:\n",
+        );
+        let mut r_ok = CheckReport::default();
+        audit_body_with_rules(
+            Path::new("CMakeLists.txt"),
+            orch_body,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r_ok,
+        );
+        assert_eq!(r_ok.error_count(), 0, "{:?}", r_ok.issues);
+
+        let mut r_bad = CheckReport::default();
+        let a_bad = audit_body_with_rules(
+            Path::new("cmake/probe_factory.cmake"),
+            orch_body,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r_bad,
+        );
+        assert_eq!(a_bad.tier, BodyTier::Misaligned);
+        assert!(
+            r_bad.issues.iter().any(|i| i.message.contains("expected class=cmake_module")),
+            "{:?}",
+            r_bad.issues
+        );
+    }
+
+    #[test]
+    fn test_body_sec2_b0_flow_before_legend_backfills_shapes() {
+        let rules = RuleSet::builtin_rev5();
+        let src = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n",
+            "# | B.0: [B.1] -> [B.2]\n",
+            "# | - [B.1] [Square] Foundation : First room\n",
+            "# | - [B.2] <Triangle> Leaf : Second room\n",
+            "# +---[ B.1: [Square] Foundation ]---+\n",
+            "# | DOC: WHAT - Floor 0.\n",
+            "# | DOC: WHY - Why.\n",
+            "# | DOC: HOW - How.\n",
+            "# +---[ B.2: <Triangle> Leaf ]---+\n",
+            "# | DOC: WHAT - Floor 1.\n",
+            "# | DOC: WHY - Why.\n",
+            "# | DOC: HOW - How.\n",
+            "# @body_contract class=cmake_module | zero_deps=true | no_leak=true\n",
+            "# BLOCK 4:\n",
+        );
+        let mut r = CheckReport::default();
+        let a = audit_body_with_rules(
+            Path::new("cmake/toolchain.cmake"),
+            src,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r,
+        );
+        assert!(
+            !a.gaps.iter().any(|g| g.contains("org-chart-shapes")),
+            "expected legend shapes to backfill flow-line None entries: {:?}",
+            a.gaps
         );
     }
 

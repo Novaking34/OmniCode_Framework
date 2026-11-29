@@ -98,6 +98,25 @@ pub fn is_cargo_strict_toml_path(path: &Path) -> bool {
             == Some(".cargo")
 }
 
+/// Returns `true` when `path` targets a reusable CMake module (`*.cmake`)
+/// rather than a root `CMakeLists.txt` orchestrator, `cmake.slate`, or orchestrator template.
+pub fn is_cmake_module_path(path: &Path) -> bool {
+    let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+    if name.eq_ignore_ascii_case("CMakeLists.txt")
+        || name.eq_ignore_ascii_case("cmake.slate")
+        || name.eq_ignore_ascii_case("metadata_block.cmake")
+        || name.eq_ignore_ascii_case("opening_block.cmake")
+        || name.eq_ignore_ascii_case("body_block.cmake")
+        || name.eq_ignore_ascii_case("audit_block.cmake")
+        || name.eq_ignore_ascii_case("closing_block.cmake")
+    {
+        return false;
+    }
+    path.extension()
+        .and_then(|s| s.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case("cmake"))
+}
+
 /// Deterministic behavioral intake vector extracted from Block 2 wiring and
 /// declared `@intake_posture` contracts, ready for future `ALGO-02` v2 binding.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -681,6 +700,8 @@ fn scan_block2_chambers_and_wiring(
         }
 
         if raw_line.contains("OMNI_BEDROCK_STRICT_FLAGS")
+            || raw_line.contains("OMNI_BASE_STRICT_FLAGS")
+            || raw_line.contains("OMNI_STRICT_WARNING_FLAGS")
             || raw_line.contains("strict_flags")
             || raw_line.contains("-Werror")
             || raw_line.contains("/WX")
@@ -1390,6 +1411,30 @@ pub fn audit_opening_with_rules(
                 ));
             }
         }
+    } else if kind == MetadataFileKind::Cmake {
+        let cmake_module = is_cmake_module_path(path);
+        if let Some(cls) = profile.declared_posture.get("class").map(String::as_str) {
+            if cls != "cmake_orchestrator" && cls != "cmake_module" {
+                hard_errors.push((
+                    None,
+                    format!("Unknown @intake_posture CMake Opening class '{cls}'"),
+                ));
+            } else if cmake_module && cls == "cmake_orchestrator" {
+                hard_errors.push((
+                    None,
+                    "@intake_posture class=cmake_orchestrator used on CMake module (*.cmake) \
+                     (expected class=cmake_module)"
+                        .into(),
+                ));
+            } else if !cmake_module && cls == "cmake_module" {
+                hard_errors.push((
+                    None,
+                    "@intake_posture class=cmake_module used on CMakeLists.txt orchestrator \
+                     (expected class=cmake_orchestrator)"
+                        .into(),
+                ));
+            }
+        }
     }
 
     if kind.supports_vault_140() {
@@ -2059,6 +2104,56 @@ mod tests {
         assert_eq!(a.profile.orphan_preamble_lines, 2);
         assert!(a.gaps.iter().any(|g| g.contains("orphan-preamble")));
         assert!(a.gaps.iter().any(|g| g.contains("vestibule-143")));
+    }
+
+    #[test]
+    fn test_opening_sec2_cmake_class_orchestrator_vs_module() {
+        let rules = RuleSet::builtin_rev5();
+        assert!(is_cmake_module_path(Path::new("cmake/toolchain.cmake")));
+        assert!(is_cmake_module_path(Path::new("opening_block_module.cmake")));
+        assert!(!is_cmake_module_path(Path::new("CMakeLists.txt")));
+        assert!(!is_cmake_module_path(Path::new("cmake.slate")));
+        assert!(!is_cmake_module_path(Path::new("opening_block.cmake")));
+
+        let mod_claim_orch = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n",
+            "# @intake_posture class=cmake_orchestrator | wx_safe=true | zero_deps=true\n",
+            "# BLOCK 3:\n",
+        );
+        let mut r1 = CheckReport::default();
+        let a1 = audit_opening_with_rules(
+            Path::new("cmake/toolchain.cmake"),
+            mod_claim_orch,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r1,
+        );
+        assert_eq!(a1.tier, OpeningTier::Misaligned);
+        assert!(
+            r1.issues.iter().any(|i| i.message.contains("expected class=cmake_module")),
+            "{:?}",
+            r1.issues
+        );
+
+        let root_claim_mod = mod_claim_orch.replacen(
+            "class=cmake_orchestrator",
+            "class=cmake_module",
+            1,
+        );
+        let mut r2 = CheckReport::default();
+        let a2 = audit_opening_with_rules(
+            Path::new("CMakeLists.txt"),
+            &root_claim_mod,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r2,
+        );
+        assert_eq!(a2.tier, OpeningTier::Misaligned);
+        assert!(
+            r2.issues.iter().any(|i| i.message.contains("expected class=cmake_orchestrator")),
+            "{:?}",
+            r2.issues
+        );
     }
 
     // -------------------------------------------------------------------------

@@ -129,6 +129,8 @@ pub struct AuditContractProfile {
     pub observed_ctest_targets: Option<usize>,
     /// Expected CTest total from `if(NOT ... EQUAL N)` parity guard when present.
     pub cmake_expected_total: Option<usize>,
+    /// True when Block 4 delegates probe registration via `include(*probe*|*matrix*)`.
+    pub cmake_delegates_probe_include: bool,
     /// True when `T4` tripwire grammar (`+1`, `0`, `-1`, `NULL` / `t4_halt_conditions`) appears.
     pub has_t4_tripwires: bool,
     /// True when both Verification (`verify`) and Validation (`validate`) signals appear.
@@ -310,9 +312,19 @@ fn extract_audit_profile_inner(
 
     let cargo_strict =
         kind == MetadataFileKind::Toml && path.is_some_and(is_cargo_strict_toml_path);
+    let cmake_module = (kind == MetadataFileKind::Cmake)
+        .then(|| path.map(crate::auditors::opening::is_cmake_module_path))
+        .flatten();
     let block_slice = &lines[b4_idx..block5_idx.min(lines.len())];
     scan_block4_slice(block_slice, b4_line, kind, cargo_strict, rules, &mut prof);
-    verify_audit_contract_consistency(block_slice, kind, cargo_strict, rules, &mut prof);
+    verify_audit_contract_consistency(
+        block_slice,
+        kind,
+        cargo_strict,
+        cmake_module,
+        rules,
+        &mut prof,
+    );
     prof
 }
 
@@ -441,7 +453,7 @@ fn scan_block4_slice(
     let mut t4_tokens: BTreeSet<&'static str> = BTreeSet::new();
 
     let mut in_dev_deps = false;
-    let mut cmake_foreach_arity: usize = 1;
+    let mut cmake_foreach_stack: Vec<usize> = Vec::new();
     let mut cmake_add_tests: usize = 0;
     let mut last_room: usize = 0;
     let mut in_a0_box = false;
@@ -760,7 +772,7 @@ fn scan_block4_slice(
             &active_low,
             kind,
             &mut in_dev_deps,
-            &mut cmake_foreach_arity,
+            &mut cmake_foreach_stack,
             &mut cmake_add_tests,
             prof,
         );
@@ -1371,7 +1383,7 @@ fn scan_dev_deps_and_ctest(
     active_low: &str,
     kind: MetadataFileKind,
     in_dev_deps: &mut bool,
-    cmake_foreach_arity: &mut usize,
+    cmake_foreach_stack: &mut Vec<usize>,
     cmake_add_tests: &mut usize,
     prof: &mut AuditContractProfile,
 ) {
@@ -1401,27 +1413,42 @@ fn scan_dev_deps_and_ctest(
             prof.observed_ctest_targets = Some(n);
         }
     } else if kind == MetadataFileKind::Cmake {
-        if trimmed.starts_with("foreach(")
-            && let Some(idx) = trimmed.find(" items ")
-        {
-            let rest = trimmed[idx + " items ".len()..]
-                .trim_end_matches(')')
-                .trim();
-            *cmake_foreach_arity = rest.split_whitespace().count().max(1);
+        if trimmed.starts_with("foreach(") {
+            let arity = if let Some(idx) = trimmed.find(" items ") {
+                let rest = trimmed[idx + " items ".len()..]
+                    .trim_end_matches(')')
+                    .trim();
+                rest.split_whitespace().count().max(1)
+            } else {
+                1
+            };
+            cmake_foreach_stack.push(arity);
         } else if trimmed.starts_with("endforeach(") {
-            *cmake_foreach_arity = 1;
+            cmake_foreach_stack.pop();
         } else if trimmed.starts_with("add_test(")
-            || trimmed.starts_with("omnicode_add_track0_probe(")
+            || (trimmed.starts_with("omnicode_add_") && trimmed.contains("_probe("))
         {
-            *cmake_add_tests += *cmake_foreach_arity;
+            let product: usize = cmake_foreach_stack.iter().copied().product::<usize>().max(1);
+            *cmake_add_tests += product;
+        } else if trimmed.starts_with("include(")
+            && (trimmed.contains("probe") || trimmed.contains("matrix"))
+        {
+            prof.cmake_delegates_probe_include = true;
         } else if trimmed.starts_with("if(not ")
             && let Some(idx) = trimmed.find(" equal ")
         {
-            let rhs = trimmed[idx + " equal ".len()..]
-                .trim_end_matches(')')
-                .trim();
-            if let Ok(n) = rhs.parse::<usize>() {
-                prof.cmake_expected_total = Some(n);
+            let lhs = trimmed["if(not ".len()..idx].trim();
+            if lhs == "n"
+                || lhs.contains("probe")
+                || lhs.contains("test")
+                || lhs.contains("total")
+            {
+                let rhs = trimmed[idx + " equal ".len()..]
+                    .trim_end_matches(')')
+                    .trim();
+                if let Ok(n) = rhs.parse::<usize>() {
+                    prof.cmake_expected_total = Some(n);
+                }
             }
         }
     }
@@ -1437,6 +1464,7 @@ fn verify_audit_contract_consistency(
     block_slice: &[&str],
     kind: MetadataFileKind,
     cargo_strict: bool,
+    cmake_module: Option<bool>,
     rules: &RuleSet,
     prof: &mut AuditContractProfile,
 ) {
@@ -1462,7 +1490,24 @@ fn verify_audit_contract_consistency(
         }
         match k.as_str() {
             "class" => {
-                if !rules.audit_toml_classes.iter().any(|c| c == v) {
+                if kind == MetadataFileKind::Cmake {
+                    if v != "cmake_orchestrator" && v != "cmake_module" {
+                        prof.contradictions.push(format!(
+                            "@audit_contract declares unknown CMake class '{v}' \
+                             (allowed: [\"cmake_orchestrator\", \"cmake_module\"])"
+                        ));
+                    } else if cmake_module == Some(true) && v != "cmake_module" {
+                        prof.contradictions.push(format!(
+                            "@audit_contract declares class={v} on CMake module (*.cmake); \
+                             expected class=cmake_module"
+                        ));
+                    } else if cmake_module == Some(false) && v != "cmake_orchestrator" {
+                        prof.contradictions.push(format!(
+                            "@audit_contract declares class={v} on CMakeLists.txt; \
+                             expected class=cmake_orchestrator"
+                        ));
+                    }
+                } else if !rules.audit_toml_classes.iter().any(|c| c == v) {
                     prof.contradictions.push(format!(
                         "@audit_contract declares unknown class '{v}' (allowed: {:?})",
                         rules.audit_toml_classes
@@ -1517,7 +1562,11 @@ fn verify_audit_contract_consistency(
                             "@audit_contract claims ctest_targets={expected}, found {observed}"
                         ));
                     }
-                    None if matches!(kind, MetadataFileKind::Cmake | MetadataFileKind::Slate) => {
+                    None if matches!(kind, MetadataFileKind::Cmake | MetadataFileKind::Slate)
+                        && !(kind == MetadataFileKind::Cmake
+                            && prof.cmake_delegates_probe_include
+                            && cmake_module == Some(false)) =>
+                    {
                         prof.contradictions.push(format!(
                             "@audit_contract claims ctest_targets={expected}, found 0 CTest targets"
                         ));
@@ -2754,6 +2803,63 @@ mod tests {
             r_cfg.issues
         );
         assert_eq!(r_cfg.error_count(), 0);
+    }
+
+    #[test]
+    fn test_audit_sec3_cmake_nested_foreach_in_lists_and_delegation() {
+        let rules = RuleSet::builtin_rev5();
+        let matrix_mod = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n",
+            "# Verification + Validation (+1 / 0 / -1 / NULL tripwires)\n",
+            "# @audit_contract class=cmake_module | archetype=cmake_vv\n",
+            "# @audit_contract+ ctest_targets=43 | verify=true | validate=true | no_leak=true\n",
+            "foreach(_hdr IN LISTS OMNI_BEDROCK_PUBLIC_HEADERS)\nendforeach()\n",
+            "if(NOT _hdr_count EQUAL 33)\nendif()\n",
+            "foreach(c_std IN ITEMS 99 11 17 23)\n",
+            "  foreach(suite IN ITEMS a b c d e f g)\n",
+            "    omnicode_add_track0_probe(p \"s\" \"C\" \"${c_std}\")\n",
+            "  endforeach()\n",
+            "endforeach()\n",
+            "omnicode_add_track0_probe(omnicode_asm \"h\" \"ASM\" \"99\")\n",
+            "foreach(cxx_std IN ITEMS 20 23)\n",
+            "  foreach(suite IN ITEMS a b c d e f g)\n",
+            "    omnicode_add_track0_probe(px \"s\" \"CXX\" \"${cxx_std}\")\n",
+            "  endforeach()\n",
+            "endforeach()\n",
+            "if(NOT _probe_total EQUAL 43)\nendif()\n",
+            "# BLOCK 5:\n",
+        );
+        let mut r_mod = CheckReport::default();
+        let a_mod = audit_audit_with_rules(
+            Path::new("cmake/track_0/probe_matrix.cmake"),
+            matrix_mod,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r_mod,
+        );
+        assert_eq!(a_mod.profile.observed_ctest_targets, Some(43));
+        assert_eq!(a_mod.profile.cmake_expected_total, Some(43));
+        assert_eq!(r_mod.error_count(), 0, "{:?}", r_mod.issues);
+
+        let delegated_root = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n",
+            "# Verification + Validation\n",
+            "# @audit_contract class=cmake_orchestrator | archetype=cmake_vv\n",
+            "# @audit_contract+ ctest_targets=43 | verify=true | validate=true | no_leak=true\n",
+            "include(track_0/probe_matrix)\n",
+            "if(NOT OMNI_TRACK0_PROBE_TOTAL EQUAL 43)\nendif()\n",
+            "# BLOCK 5:\n",
+        );
+        let mut r_root = CheckReport::default();
+        let a_root = audit_audit_with_rules(
+            Path::new("CMakeLists.txt"),
+            delegated_root,
+            MetadataFileKind::Cmake,
+            &rules,
+            &mut r_root,
+        );
+        assert!(a_root.profile.cmake_delegates_probe_include);
+        assert_eq!(r_root.error_count(), 0, "{:?}", r_root.issues);
     }
 
     // -------------------------------------------------------------------------

@@ -207,6 +207,7 @@ Desktop.ini
 /omnicode/*
 !/omnicode/.agents/
 !/omnicode/.cargo/
+!/omnicode/cmake/
 !/omnicode/docs/
 !/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/
 !/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/

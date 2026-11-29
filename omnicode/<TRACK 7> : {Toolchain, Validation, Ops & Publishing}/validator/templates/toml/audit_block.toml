@@ -36,11 +36,12 @@ reject_wx_or_seal_tamper = "triggers NULL:HALT on CRLF, executable shebang, or c
 # || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
 # || | DOC: WHAT - Asserts live relational harmony among Block 1..3 metadata, axioms, theorem & companion files.        | || [A.3] DOC_WHAT  ||
 # || | DOC: WHY  - Hardcoded snapshots rot; any live catch falling below `+1:CLEAR` flags Data/Axiom/Theorem drift.     | || [A.3] DOC_WHY   ||
-# || | DOC: HOW  - Runs `omnicheck toml -v` & `omnicheck fmt --check` live with zero disk mutation.                     | || [A.3] DOC_HOW   ||
+# || | DOC: HOW  - Runs `omnicheck toml -v`, `fmt --check` & `seal --verify` live with zero disk mutation.              | || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
 [audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
 verify_cmd = "./target/release/omnicheck toml -v <target.toml>"                                                       # | || [A.3.1] TOMLCMD ||
 fmt_check_cmd = "./target/release/omnicheck fmt --check <target.toml>"                                                # | || [A.3.1] FMT_CMD ||
+seal_cmd = "./target/release/omnicheck seal --verify <target.toml>"                                                   # | || [A.3.1] SEALCMD ||
 relational_invariant = "Block 1 @tags == Block 2 axioms == Block 3 schema & seams"                                    # | || [A.3.1] REL_INV ||
 below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
