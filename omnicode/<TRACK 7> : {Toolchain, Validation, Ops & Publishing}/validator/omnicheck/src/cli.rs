@@ -309,6 +309,13 @@ pub enum SealCmd {
         /// Optional explicit path to ledger TOML.
         ledger_path: Option<PathBuf>,
     },
+    /// Re-mint existing ledger entries and update `@scripture_seal` in-place.
+    Remint {
+        /// File paths to validate, re-mint, and re-seal in-place.
+        paths: Vec<PathBuf>,
+        /// Optional explicit path to ledger TOML.
+        ledger_path: Option<PathBuf>,
+    },
     /// Verify format metadata tiers and live cryptographic seals on `paths`.
     Verify {
         /// File paths to inspect and verify.
@@ -743,6 +750,7 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
     let mut cube_filter: Option<(usize, usize)> = None;
     let mut content_seed: Option<String> = None;
     let mut do_mint = false;
+    let mut do_remint = false;
     let mut do_verify = false;
     let mut file_id = String::new();
     let mut file_path = String::new();
@@ -812,6 +820,10 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
                 bootstrap = true;
                 i += 1;
             }
+            "--remint" => {
+                do_remint = true;
+                i += 1;
+            }
             "--verify" => {
                 do_verify = true;
                 i += 1;
@@ -858,10 +870,13 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
     }
 
     let do_study = study_q.is_some() || cube_filter.is_some() || content_seed.is_some();
-    let modes = usize::from(do_study) + usize::from(do_mint) + usize::from(do_verify);
+    let modes = usize::from(do_study)
+        + usize::from(do_mint)
+        + usize::from(do_remint)
+        + usize::from(do_verify);
     if modes != 1 {
         return Err(CliError::new(
-            "'seal' requires --study <q> (or --cube/--for-content), --mint, or --verify <files>",
+            "'seal' requires --study <q>, --mint, --remint <files>, or --verify <files>",
         ));
     }
 
@@ -908,6 +923,16 @@ fn parse_seal_invocation(args: &[String], seal_idx: usize) -> Result<CheckInvoca
             principle,
             seal_mode,
             bootstrap,
+            ledger_path,
+        }
+    } else if do_remint {
+        if verify_paths.is_empty() {
+            return Err(CliError::new(
+                "'seal --remint' requires at least one file path",
+            ));
+        }
+        SealCmd::Remint {
+            paths: verify_paths,
             ledger_path,
         }
     } else {
@@ -1288,7 +1313,7 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
             "seal" => concat!(
                 "omnicheck seal (--study <q> [--unclaimed] [--book B] [--testament OT|NT] ",
                 "[--cube A.P] [--for-content S] [--group G] | --mint [--open|--close] ",
-                "[--bootstrap] ... | --verify <files...>)",
+                "[--bootstrap] ... | --remint <files...> | --verify <files...>)",
             ),
             "version" => "omnicheck version: Print version and Rev 5 platform identity",
             "help" => "omnicheck help [subcommand]: Display CLI usage help",
@@ -1953,7 +1978,7 @@ fn evaluate_file_before_mint(
     use crate::core::{
         OpeningTier, audit_common_hygiene_with_rules, is_open_border_beam, is_sovereign_vault_line,
     };
-    use crate::fmt::{FmtTier, TemplatePosture, format_option_a_content_with_profile};
+    use crate::fmt::{FmtTier, TemplatePosture, format_option_a_content_for_path};
     use crate::{AuditTier, BodyTier, ClosingTier};
 
     let mut eval_rep = CheckReport::default();
@@ -2043,7 +2068,8 @@ fn evaluate_file_before_mint(
         | MetadataFileKind::Frame => match FmtTemplateSet::load_default() {
             Ok(tpls) => {
                 let profile = tpls.profile_for_path(target);
-                let res = format_option_a_content_with_profile(
+                let res = format_option_a_content_for_path(
+                    target,
                     &text,
                     DEFAULT_FMT_TOLERANCE,
                     profile,
@@ -2161,7 +2187,128 @@ fn evaluate_file_before_mint(
     Ok(template_summary)
 }
 
-/// Executes `omnicheck seal` study, mint, or cryptographic verify workflow.
+struct MintWitnessTriad<'a> {
+    kjv: crate::scripture::LoadedWitness,
+    web: crate::scripture::LoadedWitness,
+    third: crate::scripture::ThirdKeyWitness,
+    third_text: String,
+    _marker: std::marker::PhantomData<&'a ()>,
+}
+
+/// Loads KJV/WEB witnesses and derives the deterministic V2 3rd key witness.
+#[allow(clippy::too_many_arguments)]
+fn load_mint_witness_triad<'a>(
+    sc_root: &Path,
+    kjv_ref: &str,
+    web_ref: &str,
+    file_id: &str,
+    group_tag: &str,
+    principle: &str,
+    seal_mode: crate::scripture::SealMode,
+    report: &mut CheckReport,
+) -> Option<MintWitnessTriad<'a>> {
+    use crate::scripture::{
+        derive_third_key_witness, load_third_key_text, load_witness_from_store,
+        validate_distinct_witness_refs,
+    };
+
+    if let Err(e) = validate_distinct_witness_refs(kjv_ref, web_ref) {
+        report.push_error(Path::new("scripture"), None, e);
+        return None;
+    }
+    let kjv = match load_witness_from_store(sc_root, "KJV", kjv_ref) {
+        Ok(w) => w,
+        Err(e) => {
+            report.push_error(Path::new("scripture/KJV"), None, e);
+            return None;
+        }
+    };
+    let web = match load_witness_from_store(sc_root, "WEB", web_ref) {
+        Ok(w) => w,
+        Err(e) => {
+            report.push_error(Path::new("scripture/WEB"), None, e);
+            return None;
+        }
+    };
+    let third = match derive_third_key_witness(
+        sc_root,
+        &kjv,
+        &web,
+        file_id,
+        group_tag,
+        principle,
+        seal_mode,
+    ) {
+        Ok(t) => t,
+        Err(e) => {
+            report.push_error(Path::new("scripture"), None, e);
+            return None;
+        }
+    };
+    let third_text = match load_third_key_text(sc_root, &third) {
+        Ok(t) => t,
+        Err(e) => {
+            report.push_error(Path::new("scripture"), None, e);
+            return None;
+        }
+    };
+    Some(MintWitnessTriad {
+        kjv,
+        web,
+        third,
+        third_text,
+        _marker: std::marker::PhantomData,
+    })
+}
+
+/// Replaces one `@scripture_seal OMNI-SEAL-V*` token on a single formatted line.
+fn replace_scripture_seal_token(line: &str, new_seal: &str) -> Option<String> {
+    let idx = line.find("@scripture_seal ")?;
+    let after_tag = &line[idx + "@scripture_seal ".len()..];
+    let ws_skip = after_tag.len() - after_tag.trim_start().len();
+    let tok_start = idx + "@scripture_seal ".len() + ws_skip;
+    let rest = &line[tok_start..];
+    if !rest.starts_with("OMNI-SEAL-V") {
+        return None;
+    }
+    let tok_len = rest
+        .find(|c: char| c.is_ascii_whitespace())
+        .unwrap_or(rest.len());
+    let old_tok = &rest[..tok_len];
+    let mut rebuilt = String::with_capacity(line.len() + new_seal.len());
+    rebuilt.push_str(&line[..tok_start]);
+    rebuilt.push_str(new_seal);
+    let tail = &rest[tok_len..];
+    if let Some(col) = tail.find(": ||")
+        && old_tok.len() != new_seal.len()
+    {
+        let diff = new_seal.len() as isize - old_tok.len() as isize;
+        let spaces = col.saturating_sub(usize::try_from(diff.max(0)).unwrap_or(0));
+        let extra = usize::try_from((-diff).max(0)).unwrap_or(0);
+        rebuilt.push_str(&" ".repeat(spaces + extra));
+        rebuilt.push_str(&tail[col..]);
+    } else {
+        rebuilt.push_str(tail);
+    }
+    Some(rebuilt)
+}
+
+/// Rewrites Block 1 `@scripture_seal` in-place while preserving exact frame geometry.
+fn replace_scripture_seal_in_place(text: &str, new_seal: &str) -> Option<String> {
+    let mut replaced = false;
+    let mut lines: Vec<String> = Vec::new();
+    for line in text.split('\n') {
+        if !replaced && let Some(next_line) = replace_scripture_seal_token(line, new_seal) {
+            lines.push(next_line);
+            replaced = true;
+        } else {
+            lines.push(line.to_string());
+        }
+    }
+    replaced.then(|| lines.join("\n"))
+}
+
+/// Executes `omnicheck seal` study, mint, remint, or cryptographic verify workflow.
 fn execute_seal_command(
     scmd: &SealCmd,
     rules: &RuleSet,
@@ -2169,13 +2316,14 @@ fn execute_seal_command(
     report: &mut CheckReport,
     out: &mut impl Write,
 ) {
-    use crate::auditors::metadata::{MetadataFileKind, audit_metadata_with_rules};
+    use crate::auditors::metadata::{
+        MetadataFileKind, audit_metadata_with_rules, extract_metadata_with_rules,
+    };
     use crate::auditors::opening::audit_opening_with_rules;
     use crate::scripture::{
-        SEAL_MATURITY, ScriptureLedger, SealVersion, StudyOptions, compute_file_shape_digest,
-        derive_third_key_witness, detect_seal_version, discover_default_ledger_path,
-        discover_scripture_root, load_third_key_text, load_witness_from_store,
-        study_scripture_with_options, validate_distinct_witness_refs,
+        SEAL_MATURITY, SealMode, ScriptureLedger, SealVersion, StudyOptions,
+        compute_file_shape_digest, detect_seal_version, discover_default_ledger_path,
+        discover_scripture_root, study_scripture_with_options, validate_distinct_witness_refs,
     };
 
     let resolve_ledger_path = |explicit: Option<&PathBuf>| -> PathBuf {
@@ -2343,42 +2491,20 @@ fn execute_seal_command(
                 )
             };
 
-            let kjv = match load_witness_from_store(&sc_root, "KJV", kjv_ref) {
-                Ok(w) => w,
-                Err(e) => {
-                    report.push_error(Path::new("scripture/KJV"), None, e);
-                    return;
-                }
-            };
-            let web = match load_witness_from_store(&sc_root, "WEB", web_ref) {
-                Ok(w) => w,
-                Err(e) => {
-                    report.push_error(Path::new("scripture/WEB"), None, e);
-                    return;
-                }
-            };
-            let third = match derive_third_key_witness(
+            let Some(triad) = load_mint_witness_triad(
                 &sc_root,
-                &kjv,
-                &web,
+                kjv_ref,
+                web_ref,
                 file_id,
                 group_tag,
                 principle,
                 *seal_mode,
-            ) {
-                Ok(t) => t,
-                Err(e) => {
-                    report.push_error(Path::new("scripture"), None, e);
-                    return;
-                }
+                report,
+            ) else {
+                return;
             };
-            let third_text = match load_third_key_text(&sc_root, &third) {
-                Ok(t) => t,
-                Err(e) => {
-                    report.push_error(Path::new("scripture"), None, e);
-                    return;
-                }
-            };
+            let (kjv, web, third, third_text) =
+                (triad.kjv, triad.web, triad.third, triad.third_text);
 
             let mut ledger = if lp.is_file() {
                 match fs::read(&lp).and_then(|b| {
@@ -2463,6 +2589,153 @@ fn execute_seal_command(
                 let _ = writeln!(out, "  ledger    : {}", lp.display());
             }
             report.push_trace("mint", &lp, format!("seq={} id={file_id}", entry.seq));
+        }
+        SealCmd::Remint { paths, ledger_path } => {
+            let Some(sc_root) = discover_scripture_root() else {
+                report.push_error(
+                    Path::new("scripture"),
+                    None,
+                    "Track 3 bedrock/scripture (or legacy Track 4) store not found for reminting",
+                );
+                return;
+            };
+            let lp = resolve_ledger_path(ledger_path.as_ref());
+            let mut ledger = match fs::read(&lp).and_then(|b| {
+                ScriptureLedger::from_toml_bytes(&b).map_err(std::io::Error::other)
+            }) {
+                Ok(l) => l,
+                Err(e) => {
+                    report.push_error(&lp, None, format!("Failed to load ledger: {e}"));
+                    return;
+                }
+            };
+            let canon_lp = fs::canonicalize(&lp).ok();
+            let mut ledger_dirty = false;
+
+            for p in paths {
+                report.items_checked += 1;
+                let is_ledger = fs::canonicalize(p)
+                    .ok()
+                    .is_some_and(|cp| canon_lp.as_ref().is_some_and(|cl| *cl == cp))
+                    || p.as_path() == lp.as_path();
+                if is_ledger && ledger_dirty {
+                    if let Err(e) = fs::write(&lp, ledger.to_toml_string().as_bytes()) {
+                        report.push_error(&lp, None, format!("Failed to flush ledger: {e}"));
+                        return;
+                    }
+                    ledger_dirty = false;
+                }
+                let raw = match fs::read(p) {
+                    Ok(b) => b,
+                    Err(e) => {
+                        report.push_error(p, None, format!("Failed to read file: {e}"));
+                        continue;
+                    }
+                };
+                let text = String::from_utf8_lossy(&raw).into_owned();
+                let fkind = MetadataFileKind::from_path(p);
+                let meta = extract_metadata_with_rules(&text, fkind, rules);
+                let Some(id_str) = meta.tags.get("id").map(String::as_str) else {
+                    report.push_error(p, None, "Missing Block 1 '@id' for seal --remint");
+                    continue;
+                };
+                let Some(existing) = ledger
+                    .entries
+                    .iter()
+                    .find(|e| e.file_id == id_str)
+                    .cloned()
+                else {
+                    report.push_error(
+                        p,
+                        None,
+                        format!("Ledger entry '{id_str}' not found; run 'seal --mint' first"),
+                    );
+                    continue;
+                };
+                if evaluate_file_before_mint(
+                    p,
+                    fkind,
+                    &raw,
+                    &existing.file_id,
+                    &existing.group_tag,
+                    &existing.kjv_ref,
+                    &existing.web_ref,
+                    &existing.principle,
+                    rules,
+                    report,
+                )
+                .is_err()
+                {
+                    continue;
+                }
+                let mode = if existing.seal_mode == "close" {
+                    SealMode::Close
+                } else {
+                    SealMode::Open
+                };
+                let Some(triad) = load_mint_witness_triad(
+                    &sc_root,
+                    &existing.kjv_ref,
+                    &existing.web_ref,
+                    &existing.file_id,
+                    &existing.group_tag,
+                    &existing.principle,
+                    mode,
+                    report,
+                ) else {
+                    continue;
+                };
+                let shape_digest = compute_file_shape_digest(fkind.shape_tag(), Some(&text));
+                let entry = match ledger.mint_or_update_v2(
+                    &existing.file_id,
+                    &existing.file_path,
+                    &existing.group_tag,
+                    &triad.kjv,
+                    &triad.web,
+                    &triad.third,
+                    &triad.third_text,
+                    &existing.principle,
+                    &shape_digest,
+                    "+1:PROCEED",
+                ) {
+                    Ok(e) => e,
+                    Err(e) => {
+                        report.push_error(&lp, None, e);
+                        continue;
+                    }
+                };
+                if !is_ledger {
+                    let Some(updated_text) = replace_scripture_seal_in_place(&text, &entry.seal)
+                    else {
+                        report.push_error(
+                            p,
+                            None,
+                            "Missing Block 1 '@scripture_seal OMNI-SEAL-V*' line to update",
+                        );
+                        continue;
+                    };
+                    if let Err(e) = fs::write(p, updated_text.as_bytes()) {
+                        report.push_error(p, None, format!("Failed to write file: {e}"));
+                        continue;
+                    }
+                }
+                ledger_dirty = true;
+                if opts.format == OutputFormat::Text && !opts.quiet {
+                    let _ = writeln!(
+                        out,
+                        "SEAL REMINTED [seq={} id={} seal={}]",
+                        entry.seq, entry.file_id, entry.seal
+                    );
+                }
+                report.push_trace(
+                    "remint",
+                    p,
+                    format!("seq={} id={}", entry.seq, entry.file_id),
+                );
+            }
+            if ledger_dirty && let Err(e) = fs::write(&lp, ledger.to_toml_string().as_bytes()) {
+                report.push_error(&lp, None, format!("Failed to write ledger: {e}"));
+            }
         }
         SealCmd::Verify { paths, ledger_path } => {
             let lp = resolve_ledger_path(ledger_path.as_ref());
@@ -2923,6 +3196,36 @@ mod tests {
         assert!(ldg_txt.contains("t4_mint = \"0:AWAIT\""));
         assert!(ldg_txt.contains("seal_version = \"V2\""));
         let _ = fs::remove_dir_all(&tmp);
+    }
+
+    #[test]
+    fn test_cli_sec3_seal_remint_args_and_in_place_seal_width() {
+        let parsed = parse_check_args(&vec_args(&["seal", "--remint", "a.toml", "b.toml"]))
+            .expect("valid remint args");
+        assert!(matches!(
+            parsed.cmd,
+            CheckCmd::Seal(SealCmd::Remint { ref paths, .. }) if paths.len() == 2
+        ));
+        assert!(parse_check_args(&vec_args(&["seal", "--remint"])).is_err());
+        assert!(
+            parse_check_args(&vec_args(&[
+                "seal", "--remint", "--mint", "--id", "i", "--file", "f", "--group", "g",
+                "--kjv", "Genesis 1:1", "--web", "Revelation 21:22", "--principle", "p", "a.toml",
+            ]))
+            .is_err()
+        );
+
+        let old_seal = "OMNI-SEAL-V2:O:000000000000000000000000:\
+                        000000000000000000000000000000000000000000000000";
+        let new_seal = "OMNI-SEAL-V2:O:111111111111111111111111:\
+                        222222222222222222222222222222222222222222222222";
+        let line = format!("# ||   : @scripture_seal {old_seal}       : || [Z:-1] CIPHER   ||");
+        assert_eq!(line.len(), 143);
+        let updated = replace_scripture_seal_in_place(&format!("{line}\n"), new_seal).unwrap();
+        let out_line = updated.lines().next().unwrap();
+        assert_eq!(out_line.len(), 143);
+        assert!(out_line.contains(new_seal));
+        assert!(updated.ends_with('\n'));
     }
 
     // -------------------------------------------------------------------------

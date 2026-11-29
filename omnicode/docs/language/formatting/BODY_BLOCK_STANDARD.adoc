@@ -1,8 +1,15 @@
 ////
 +=============================================================================================================================================+
-|| BLOCK 1: METADATA VAULT | Canonical Block 3 Body Block Standard (Option A 143+1 LF = 144 B)        | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+|| BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Canonical Block 3 Body Block Standard   | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+|| Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract      || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [REQ] M.0 INDEX ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, version, coordinate & Rev 5.  | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : Body Theorem role, Option A 143+1 LF = 144 B hull, seams & invariants.        | || [M.0] ITEM_2    ||
+|| | - [M.7]      Triadic V2 Seal       : 1 Chronicles 28:21 (KJV=0) + Titus 3:1 (WEB=+1) + ALGO-02 V2 HMAC96 cipher.   | || [M.0] ITEM_3    ||
+|| | - [M.8..M.9] Dual Purpose & Gate   : Everyday/Systems brief + `@metadata_contract` locking Static X --> Block 2.   | || [M.0] ITEM_4    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [REQ] M.1..M.3  ||
 || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
 || | @file          docs/language/formatting/BODY_BLOCK_STANDARD.adoc                                                   | || [M.1] FILE      ||
 || | @id            omnicode.docs.language.formatting.body_block_standard                                               | || [M.2] IDENTITY  ||
@@ -13,34 +20,38 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-25                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
-|| | @system        OmniCode Block 3 B.0..B.N Protocol Card, Shape Org Chart & @body_contract Standard                  | || [M.4] SYSTEM    ||
-|| | @role          Define B.0 Order List, Geometric Cogs, Active <=100-Col Framing & 143+1 LF = 144 B Cards            | || [M.4] ROLE      ||
-|| | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 0:MINIMAL / -1:OUTDATED)                           | || [M.4] MATURITY  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [REQ] M.4..M.6  ||
+|| | @system        OmniCode Block 3 B.0..B.K Theorem Cogs, Subsection Grammar, TOML Classes & `@body_contract`         | || [M.4] SYSTEM    ||
+|| | @role          Define Axioms->Theorem Law, Subsections, `toml_body`/`cargo_body`, `DOC:` Triad & 143+1 LF Cards    | || [M.4] ROLE      ||
+|| | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 0:MINIMAL / -1:OUTDATED; NULL:ERROR)               | || [M.4] MATURITY  ||
 || | @chassis       plain-ascii | unix-lf-only | asciidoctor-clean | omnicheck-rev5                                     | || [M.5] CHASSIS   ||
-|| | @scale         B.0 Order List + B.1..B.N modular cogs; active code <=100 cols; outer card 143+1 LF = 144 B         | || [M.5] SCALE     ||
-|| | @seams         auditors/body.rs | body_standard.{toml,tablet} | templates/c/body_block.h | Track 0 & 7             | || [M.6] SEAMS     ||
-|| | @invariants    1. Every Body Card carries B.0 Order List, monotonic B.1..B.N, Z=-1 WHY & honest @body_contract.    | || [M.6] INVAR 1   ||
-|| | 2. Active implementation stays <=100 cols inside col-121 closed boxes; zero Block 1/2/4/5 leaks.                   | || [M.6] INVAR 2   ||
+|| | @scale         B.0 Org Chart + B.1..B.K-1 subsections + unified B.K {Circle}; code <=100 inside 143+1 LF = 144 B   | || [M.5] SCALE     ||
+|| | @seams         auditors/body.rs | body_standard.{toml,tablet} | templates/toml/body_block{,_cargo}.toml | Track 0/7| || [M.6] SEAMS     ||
+|| | @invariants    1. Block 3 derives only from Block 2 Axioms (`no_leak=true`); zero blank gutters & zero magic pins. | || [M.6] INVAR 1   ||
+|| | 2. Working subsections B.1..B.K-1 carry shapes, co-located `DOC:`, & canonical `@body_contract` (`bins`, 22 keys). | || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
 ||   : @scripture_kjv 1 Chronicles 28:21                                                                                : || [Z:-1] KJV (0)  ||
 ||   :   "...even they shall be with thee for all the service... every willing skilful man..." [C45.229]                : || [Z:-1] ANCHOR   ||
 ||   : @scripture_web Titus 3:1                                                                                         : || [Z:-1] WEB (+1) ||
 ||   :   "Remind them to be in subjection to rulers and to authorities, to be obedient, ready for every good work"      : || [Z:-1] LIGHT    ||
 ||   : @principle     Modular rooms organize skillful body work cleanly for every builder                               : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V2:O:98a5c7b7b2a4ca60c921b95c:58a19201da8b58c28039d1c62c736ed7dc5ae4a3724196db         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:4964fa6bc67959a1d53a348b:78516d2801c3d0d29e7c09039af8f7fd4411e9ea26c1fb96         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
-||   :   For Everyday Builders: Organizes active code, tables, and rules into numbered rooms (`B.0` List + `B.1..N`)    : || [M.8] HUMAN     ||
-||   :     so nobody has to read 500 lines just to find one working subsystem.                                          : || [M.8] HUMAN     ||
-||   :   For Systems Programmers & Architects: Specifies Option A `143+1 LF = 144 B` Body Cards, shape-coded cogs       : || [M.8] ENGINE    ||
-||   :     (`[Square]`/`<Triangle>`/`{Circle}`), zero-leak separation, and quantitative `@body_contract` validation.    : || [M.8] ENGINE    ||
+||   :   For Everyday Builders: Organizes active code, tables, and rules into numbered, well-documented rooms           : || [M.8] HUMAN     ||
+||   :     (`B.0` Org Chart + `B.1..B.K-1` + unified `B.K` sanctuary) so every reader can navigate safely.              : || [M.8] HUMAN+    ||
+||   :   For Systems Programmers & Architects: Specifies Option A `143+1 LF = 144 B` Body Cards, TOML classes           : || [M.8] ENGINE    ||
+||   :     (`toml_body` vs. `cargo_body`), co-located `DOC:` triads, zero blank gutters & 22 `@body_contract` keys.     : || [M.8] ENGINE+   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+||   : @metadata_contract archetype=documentation | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.        : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 ////
@@ -52,75 +63,126 @@
 
 ////
 +=============================================================================================================================================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Body Standard Intake      | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Role | O.2 Firewall | O.3 Lane Bounds | O.4 Shapes | O.5 Model | O.6 Gate                        || [Z:0] BLUEPRINT ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Body Standard Intake Axioms        | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Role | O.2 Firewall | O.3 Bounds | O.4 Classes & DOC | O.5 Model | O.6 Gate        || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ O.1: Engine of Simple Cogs Scope | Z=0 VESTIBULE SURFACE ]-----------------------------------------------------+ || [O.1] IDENTITY  ||
-|| | Block 3 (`[PROTO] SYNTYNE | BODY --> AUDIT`) holds pure protocols & functional rooms inside shape-indexed bays.    | || [O.1] ROLE      ||
+|| +---[ O.0: Opening Index & Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------------------------+ || [REQ] O.0 INDEX ||
+|| | O.1 Mandate | O.2 Zero-Leak Firewall | O.3 Geometry & Shapes | O.4 Classes & DOC | O.5 Model | O.6 Intake Gate     | || [O.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+|| +---[ O.1: Engine of Simple Cogs & Theorem Mandate | Z=0 VESTIBULE SURFACE ]-----------------------------------------+ || [REQ] O.1 ROLE  ||
+|| | DOC: WHAT - Locks Block 3 as pure derived theorem/operations/tables strictly downstream of Block 2 axioms.         | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Separating axioms (Block 2) from theorem (Block 3) prevents bottom-up invention and circular coupling. | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - `[PROTO] SYNTYNE | BODY --> AUDIT` frames every Block 3 chamber (`B.0 -> B.1..B.K`) in Option A hull.  | || [O.1] DOC_HOW   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 || +---[ O.2: Anti-Sprawl & Zero-Leakage Firewall | Z=0 FIREWALL ]------------------------------------------------------+ || [O.2] FIREWALL  ||
-|| | Forbids metadata/opening boilerplate or audit/closing prose leaking into Body implementation lanes.                | || [O.2] NO_LEAK   ||
+|| | DOC: WHAT - Forbids Block 1/2 axioms (`[package]`, `[dependencies]`, `[schema]`) and Block 4/5 artifacts in Body.  | || [O.2] DOC_WHAT  ||
+|| | DOC: WHY  - Surgical extraction of data & general helpers requires Block 3 to hold zero config/test/profile bleed. | || [O.2] DOC_WHY   ||
+|| | DOC: HOW  - Enforced by `auditors/body.rs` (`check_section_leakage` & Cargo/non-Cargo class walls, `no_leak=true`).| || [O.2] DOC_HOW   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-|| +---[ O.3: Body Lane & Card Bounds | Z=0 SILICON RULER ]-------------------------------------------------------------+ || [O.3] BOUNDS    ||
-|| | Outer Card: 143+1 LF = 144 B; active code/data <=100 cols; rail `// |` / `# |` @ col 121; || @ 123..124.           | || [O.3] GEOMETRY  ||
+|| +---[ O.3: Body Lane Bounds, Shapes & T-B-Q Subsections | Z=0 SILICON RULER ]----------------------------------------+ || [REQ] O.3 BOUNDS||
+|| | DOC: WHAT - Fixes 143+1 LF = 144 B hull, <=100 active col lane, three B.0 shapes, and atomic subsection grammar.   | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Subsections provide T-level editability, CAN/CANNOT extraction seams & transparent `[RESERVED]` state. | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - `[Square]` data | `<Triangle>` logic/rules | `{Circle}` boundaries & unified `B.K` sanctuary.          | || [O.3] DOC_HOW   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
-|| +---[ O.4: Geometric Shape Ontology in B.0 | Z=0 GRAMMAR ]-----------------------------------------------------------+ || [O.4] SHAPES    ||
-|| | `[Square]` anchored data/structs | `<Triangle>` transforms/branches | `{Circle}` IO/public boundaries & seals.     | || [O.4] TAXONOMY  ||
+|| +---[ O.4: TOML Body Classes, Co-Located DOC & Canonical Bins | Z=0 EXTENSION MAP ]----------------------------------+ || [O.4] CLASSES   ||
+|| | DOC: WHAT - Splits TOML Block 3 into Class A `toml_body` vs Class B `cargo_body`, requiring `DOC: WHAT/WHY/HOW`.   | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - General TOMLs obey full Body rules under `Data==Code==Docs`; Cargo manifests obey Cargo table grammar. | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - Zero blank gutters, `[B.x] DOC_*`, unified `B.K`, canonical `bins`, and 22 `@body_contract` keys.      | || [O.4] DOC_HOW   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
-||   : For Everyday Builders: `B.0` acts like a museum floorplan showing each room's job before you step inside.        : || [O.5] HUMAN     ||
-||   : For Systems Programmers & Architects: Bounding code at <=100 cols inside a 143-col envelope keeps algorithms     : || [O.5] ENGINE    ||
-||   :   terse while leaving dedicated right-hand real estate for `[B.x]` cog indices and invariant callouts.           : || [O.5] ENGINE    ||
+||   : For Everyday Builders: `B.0` acts like a clean floorplan & `DOC: WHAT/WHY/HOW` signs each workshop room clearly. : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: Bounding active lines <=100 cols inside 143-col envelopes binds code,      : || [O.5] ENGINE    ||
+||   :   TOML data, and human docs into one lossless projection (`Data == Code == Docs`) ahead of Block 4 QA checks.    : || [O.5] ENGINE+   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
 ||   : @intake_posture archetype=documentation | width_ceiling=143 | record_bytes=144 | code_max=100 | shapes=3         : || [O.6] POSTURE   ||
+||   : @intake_posture+ no_leak=true | toml_classes=2 | contract_keys=22                                                : || [O.6] POSTURE+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 +=========================================================================================================================+===================+
 ////
 
-== `B.0` Order & Classification List -> `B.1..B.N` Pure Protocol Rooms
+== From the Axioms (Block 2) Comes a Theorem (Block 3)
 
-Block 3 (`Y` -- Pure Functional / Protocol Layer) defines a file's reusable functions, protocol macros, layer topologies, or rule contracts organized cleanly from `B.0 -> B.1..B.N`, consuming Static Hemisphere `X` (`Block 1 + Block 2`) fallback floors and ABI bounds while keeping verification (`Block 4`) and execution entrypoints (`Block 5`) outside Block 3.
+In the 5-Block OmniCode architecture (*Genesis 1* forming before filling), Block 3 (`BODY BLOCK`, Dynamic Hemisphere `Y` -- `[PROTO] SYNTYNE | BODY --> AUDIT`) is never a dumping ground for configuration constants or ad-hoc tests. Every block occupies a strict logical tier:
+
+1. *Block 1 (`METADATA` -- The Preamble):* Names who the file is, its architectural lineage, ALGO-02 V2 Scripture seal, and dual-audience purpose before declarations begin.
+2. *Block 2 (`OPENING` -- The Axioms):* Declares all self-asserting truths (`t = 0`), schemas, safety firewalls, immutable geometry/width pins, elastic fallback corridors (`NULL / MIN / IDEAL / MAX`), POD types, and general helpers accepted upfront. *No bottom-up genesis* is permitted: local Block 3 logic cannot invent or mutate global axioms.
+3. *Block 3 (`BODY` -- The Theorem):* Derives and instantiates this file's *specified* theorem, functions, rules, or declarative tables strictly by consuming Block 2's axioms, without re-declaring axioms (`no_leak=true`), embedding verification tests (`Block 4`), or running entrypoints/compiler profiles (`Block 5`).
+4. *Blocks 4 & 5 (`AUDIT` & `CLOSING` -- The Witness & Seal):* Independently prove the theorem holds (`Block 4`), then bind runtime execution, profiles, T4 outputs, and the Triadic 3rd Key (`Block 5`).
+
+Because OmniCode rests on *Data == Code == Docs* (one truth expressed across three projections), **all non-Cargo TOML files obey the full Body Block standard** rather than bypassing it as "mere config": Block 2 locks their axioms (`[schema]`, bounds, firewalls) and Block 3 states their declarative theorem (`[[layers]]`, `[[tiers]]`, `[[surfaces]]`, `[[registers]]`, `[body_full_standard]`, `[[seals]]`, `[groups.*]`). Only Cargo manifests (`Cargo.toml` and `.cargo/config.toml`) carve out a strict external-parser class (`cargo_body`) so `cargo` receives zero unrecognized tables.
 
 ////
 +=============================================================================================================================================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | B.0..B.N Modular Architecture                   | [Z:+1] BODY || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Index | [B.1] Org Chart Shapes | [B.2] Active Code Rail | [B.3] Contracts | [B.4] WHY & Seal       || [Z:0] BLUEPRINT ||
-+=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | B.0..B.K Modular Theorem Architecture           | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Index | [B.1] Org Chart Shapes | [B.2] Active Code Rail | [B.3] Classes/Contracts | [B.4] WHY/Seal || [Z:0] BLUEPRINT ||
++=============================================================================================================================================+
 || +---[ B.0: Internal Org Chart & Block 3 Standard Cogs | Z=0 NAVIGATION MAP ]-----------------------------------------+ || [B.0] ORG_CHART ||
-|| | - [B.1] [Square]   `B.0` Geometric Org Chart: Shape-coded directory naming every working cog `B.1..B.N`.           | || [B.0] COG_1     ||
-|| | - [B.2] <Triangle> Active Code Rail Geometry: `<= 100`-col active code padded cleanly to col 121 + \|\| @ 123..124 | || [B.0] COG_2     ||
-|| | - [B.3] {Circle}   Quantitative `@body_contract`: Exact item/target counts verified by `auditors/body.rs`.         | || [B.0] COG_3     ||
-|| | - [B.4] {Circle} Z=-1 WHY & @body_contract: Design rationale & zero-leakage handoff into Block 4 (`AUDIT`).        | || [B.0] COG_4     ||
+|| | - [B.1] [Square]   Two-Level Hierarchy: Open-ended B.1..B.K-1 sections + B.x.1..B.x.M internal subsections.        | || [B.0] COG_1     ||
+|| | - [B.2] <Triangle> Active Lane, `DOC:` Triad & Class Rules: <=100-col lane, zero blank gutters, TOML Body classes. | || [B.0] COG_2     ||
+|| | - [B.3] {Circle}   Canonical 22-Key `@body_contract`: Quantitative counts (`bins`, `records`, etc.) verified live. | || [B.0] COG_3     ||
+|| | - [B.4] {Circle} Z=-1 Unified Sanctuary (WHY & `@body_contract`): Design rationale & zero-leak handoff to Block 4. | || [B.0] COG_4     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 ||   + - [ B.4: {Circle} Dual WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.4] WHY       ||
-||   : For Everyday Builders: Consistent cog numbering turns unfamiliar source files into navigable city blocks.        : || [B.4] HUMAN     ||
-||   : For Systems Programmers & Architects: Separating `Z=0` code rooms from `Z=-1` WHY & contract prevents sprawl.    : || [B.4] ENGINE    ||
+||   : For Everyday Builders: Consistent cog numbering & co-located `DOC:` rows turn source/TOML files into clear rooms.: || [B.4] HUMAN     ||
+||   : For Systems Programmers & Architects: Enforces open-ended `B.1..B.K-1` + `B.x.y` subsections & 1 `B.K` sanctuary.: || [B.4] ENGINE    ||
 ||   : @body_contract archetype=documentation | width_ceiling=143 | record_bytes=144 | code_max=100 | no_leak=true      : || [B.4] CONTRACT  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 +=========================================================================================================================+===================+
 ////
 
+== Why Subsections Exist (Fractal `T-B-Q`, Two-Level Hierarchy & `[RESERVED]`)
+
+Within the fractal *T-B-Q* (*Atomic / Transitional / Complete*) hierarchy across files (*File -> Block -> Major Section -> Internal Subsection -> Line*), Block 3 implements an explicit **Two-Level Hierarchy**, with TOML Body establishing the clean baseline before full multi-language code subsection enforcement scales across C, Rust, Go, and CMake:
+
+1. *Open-Ended Major Sections (`B.1..B.K-1`, Never Capped at 2):* A Body Block scales to as many major domain/functional rooms (`B.1`, `B.2`, `B.3`, ...) as the file's theorem genuinely owns, followed by one unified `B.K` `{Circle}` `Z=-1` Sanctuary. Templates intentionally show 3+ working major sections so builders never assume Block 3 is fixed at two sections.
+2. *Internal Subsections Inside Every Major Section (`B.x.1..B.x.M`):* Within each working major section `B.x`, related tables, functions, or target definitions are partitioned cleanly by numbered subsection shelf rails (`| ---[ B.x.y: <Subsection Title> ]--- |` inside framed `143`-col Option A cards, or `# ---[ B.x.y: ... ]---` / `// B.x.y:` in unframed streams/code), enforced by `body_require_subsections = true` for strict parent nesting (`x == enclosing B.x`) and monotonic order (`B.x.1 < B.x.2 < ...`).
+3. *Nehemiah Top-Down Survey (`B.0` Org Chart) & Intentional Progression:* Every reader inspects `B.0` first to see `[class]`, major rooms (`B.1..B.K-1`), and their `B.x.y` subsection ranges before stepping inside. Progression follows `definition_flow`: `[Square]` anchored definitions/data -> `<Triangle>` operational surfaces, rules, lints, or harnesses -> `{Circle}` outward boundary/consumers/sanctuary (mirroring Code's `Org Chart -> Helpers/Constructors -> Core Logic -> Queries/Errors -> Public APIs`).
+4. *`CAN / CANNOT / DEFER` Modularity Boundaries (`specified` vs. `general`):* Explicit section and subsection boundaries expose when one group has grown too large or general and can be extracted into a shared library without fracturing the specified file.
+5. *Form Awareness, `[RESERVED]` Omission & Zero Blank Spacers:* When a standard room is omitted by form rule (for example `[lints.*]` in a root workspace manifest or `[[bin]]` in a pure library crate), marking `[RESERVED]` turns absence into explicit contract. Never emit `[B.x] OPEN` spacer rows or `||                 ||` blank right-hand gutter cells inside Option A cards; every row must teach.
+
 === Three Shape Classifications in `B.0`
 
-* *`[Square]` (Fixed Anchors / Data):* Immutable tables, struct/enum contracts, `RegBank` definitions, static manifests (`[lib]`, `[dependencies]`).
-* *`<Triangle>` (Transforms / Logic / Tests):* Calculators, decoders, balance gates (`[-100..+100]`), compiler lint sets, 4-tier test suites.
-* *`{Circle}` (Boundary / Public Ports):* Public APIs, CLI binary dispatchers, cross-track consumers, outward flow connectors (`BODY --> AUDIT`).
+* *`[Square]` (Fixed Anchors / Data):* Immutable tables, struct/enum contracts, `RegBank` definitions, static targets (`[lib]`, `[alias]`, `[body_full_standard]`, `[[tiers]]`, `[[seals]]`).
+* *`<Triangle>` (Transforms / Rules / Tests / Rollups):* Calculators, decoders, balance gates (`[-100..+100]`), `[[surfaces]]`, compiler lints (`[lints.*]`), external harnesses (`[[test]]`), and `[groups.*]` chain rollups.
+* *`{Circle}` (Boundary / Public Ports / Sanctuary):* Public APIs, CLI binary dispatchers (`[[bin]]`), outward flow connectors (`BODY --> AUDIT`), and the mandatory terminal `B.K` `{Circle}` Dual-Audience WHY + `@body_contract` sanctuary.
+
+=== Co-Located `DOC: WHAT / WHY / HOW` & Unified `B.K` `{Circle}` Sanctuary
+
+Every working subsection `B.1..B.K-1` in framed TOML (and target template cards) adopts Block 2's flat co-located docstring triad directly above its active payload, replacing legacy nested `+ - [ DOC: ... ]` sub-boxes:
+
+* `DOC: WHAT - ...` (`|| [B.x] DOC_WHAT  ||`) -- plain-English summary of what this subsection declares or executes.
+* `DOC: WHY  - ...` (`|| [B.x] DOC_WHY   ||`) -- architectural necessity connecting it back to Block 2 axioms or downstream safety.
+* `DOC: HOW  - ...` (`|| [B.x] DOC_HOW   ||`) -- exact structural wiring, schema binding, or tool consumer.
+
+Every Block 3 ends with **one unified final chamber `B.K` `{Circle}`** (`Z=-1 SANCTUARY`) combining `For Everyday Builders:`, `For Systems Programmers & Architects:`, `@body_contract ...`, and handoff to Block 4 (`BODY --> AUDIT`). Split two-room endings (`B.K-1` WHY + `B.K` Contract) are normalized into this single `B.K` `{Circle}` sanctuary.
+
+=== Two TOML Body Block Classes (`toml_body` vs. `cargo_body`)
+
+Mirroring Block 2's class split (`toml_opening` vs. `cargo_opening`), `auditors/body.rs` validates TOML files under two strict Block 3 host classes declared both in `B.0` (`- [class] ...`) and in `@body_contract class=...`:
+
+1. *Class A -- General / OmniCode TOML (`class=toml_body`, link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/body_block.toml[body_block.toml]):* Applies to all non-Cargo TOMLs (`track.toml`, `rules/*/*.toml`, `data/*/*.toml`, `include/registry.toml`, `presets.toml`, `scripture_hash_ledger.toml`). Houses pure declarative theorem tables (`[[tiers]]`, `[[surfaces]]`, `[[layers]]`, `[[registers]]`, `[body_full_standard]`, `[[seals]]`, `[groups.*]`) inside `B.1..B.K-1`. Forbids Block 2 axioms (`[schema]`, `[track]`, `[opening.*]`, `[package]`, `[dependencies]`, `[features]`), Block 4 (`[audit.*]`), and Block 5 (`[closing.*]`, `[profile.*]`).
+   - *Generated Stream Profile (`scripture_hash_ledger.toml`):* Emits Option A `143`-col Block 3 cards (`B.0` Org Chart `[class] toml_body`, framed `B.1` `[Square]` `[[seals]]` header + `DOC:` triad, framed `B.2` `<Triangle>` `[groups.*]` header + `DOC:` triad, unified `B.3` `{Circle}` WHY + `@body_contract records=N`) framing `<= 100`-col unframed `[[seals]]` and `[groups.*]` tables sorted deterministically by architectural domain/sublayer so multiline `"""\` capsules remain 100% lossless.
+2. *Class B -- Cargo-Strict TOML (`class=cargo_body`, link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/body_block_cargo.toml[body_block_cargo.toml]):* Applies to `Cargo.toml` and `.cargo/config.toml`. Strictly forbids custom OmniCode tables in Block 3 and strictly assigns Cargo tables across the 5-Block spine:
+   - *Block 2 (`cargo_opening`):* `[package]`, `[workspace]`, `[dependencies]`, `[features]` (and `[build]` for `.cargo/config.toml`).
+   - *Block 3 (`cargo_body`):* Only Cargo targets/lints/aliases -- `[lib]`, `[[bin]]`, `[[test]]`, `[[bench]]`, `[[example]]`, `[lints.rust]`, `[lints.clippy]`, `[alias]`, `[target.*]`, `[net]`. Unpopulated target/lint rooms post `[RESERVED]`.
+   - *Block 4 (`AUDIT`):* `[dev-dependencies]`, `[build-dependencies]`, `[package.metadata.audit]`.
+   - *Block 5 (`CLOSING`):* `[profile.*]` (`[profile.dev]`, `[profile.release]`, `[profile.bench]`), `[package.metadata.closing*]`.
 
 === Active Code Inside Option A (`<= 100` Cols Inside `143 + 1 LF = 144 B`)
 
 For framed config/data formats (`.toml`, `.slate`, `.frame`), active payloads terminate at or before column `100`, leaving whitespace breathing room up to column `118`, closing with `# |` / `// |` at columns `119..121` (`|` on `col 121` = Lucas `L(10)`), followed by ` || <16-char Gutter>||` ending at column `143` + Unix `LF` (`byte 144`).
 
-For standalone code files (`.c`, `.h`, `.rs`) whose active invariants enforce `<= 100`-col hard lines and `<= 80`-col structural banners, `body.rs` verifies `B.0 -> B.1..B.N` monotonic headings (`[B.1]`, `// B.1`), `Z=-1 WHY`, and `@body_contract` honestly, while allowing `#define OMNI_STATIC_ASSERT(...)` protocol definitions inside `protocol_prelude` headers without misclassifying them as Block 4 assertions. Note: `facade_umbrella` and `protocol_prelude` archetypes forbid inline/pub function implementations inside Block 3.
+For standalone code files (`.c`, `.h`, `.rs`, `.go`, `.cmake`) whose active invariants enforce `<= 100`-col hard lines and `<= 80`-col structural banners, `body.rs` verifies `B.0 -> B.1..B.K` monotonic headings (`[B.1]`, `// B.1`), `Z=-1 WHY`, and `@body_contract` honestly, while allowing `#define OMNI_STATIC_ASSERT(...)` protocol definitions inside `protocol_prelude` headers without misclassifying them as Block 4 assertions. Note: `facade_umbrella` and `protocol_prelude` archetypes forbid inline/pub function implementations inside Block 3.
 
-=== `@body_contract` Quantitative Honesty & Quad-State `T4` Placement
+=== `@body_contract` Canonical 22-Key Honesty & Quad-State `T4` Placement
 
-Every `@body_contract` claim (`layers=7`, `binaries=2`, `suites=4`, `rules_pairs=7`, `subsystems=N`, etc.) is cross-checked directly by `auditors/body.rs` against actual entries declared in Block 3. Under Quad-State `T4`:
+Every `@body_contract` claim uses the canonical 22-key vocabulary defined in `body_standard.{toml,tablet}` (`class`, `archetype`, `acyclic_dag`, `no_leak`, `strict_lints`, `strict_link`, `layers`, `surfaces`, `lib`, `tests`, `bins`, `records`, `tiers`, `subsystems`, `factory`, `zero_heap`, `no_inline`, `omni_null`, `no_std`, `zero_unsafe`, `cgo`, `zero_deps`) and is cross-checked directly by `auditors/body.rs` (for example `layers=7`, `bins=2`, `tests=4`, `records=167`, `strict_lints=true`). Legacy `binaries=` is explicitly rejected in favor of canonical `bins=`. Under Quad-State `T4`:
 
-* `+1:STANDARD`: `143`-col Option A Body Card (`[PROTO] SYNTYNE | BODY --> AUDIT`) with ordered `B.0 -> B.1..B.N` shape list matching downstream rooms, dual-audience `WHY`, and zero leaks/contradictions.
+* `+1:STANDARD`: `143`-col Option A Body Card (`[PROTO] SYNTYNE | BODY --> AUDIT`) with ordered `B.0 -> B.1..B.K` shape list matching downstream rooms, monotonic `B.x.1..B.x.M` subsections (`body_require_subsections = true`) inside working sections, co-located `DOC: WHAT/WHY/HOW` (`body_require_colocated_doc = true`), zero blank gutters, unified `B.K` `{Circle}` sanctuary, matching `class=`, and zero leaks/contradictions.
 * `0:MINIMAL`: Clean minimal skeleton Block 3 stub awaiting full population (`0` hard errors).
-* `-1:OUTDATED`: Clean rollback compatibility (`[EXEC]` header, transitional `140`-col hull, missing `B.0` shape tags, or unframed legacy Rev 5 code; `0` hard errors).
-* `NULL:ERROR`: Missing `BLOCK 3:`, fractured frame, leaked Block 2/4/5 sections/assertions/entrypoints (`main`), `B.0..B.N` mismatch, or `@body_contract` drift.
+* `-1:OUTDATED`: Clean rollback compatibility (`[EXEC]` header, transitional `140`-col hull, missing `B.0` shape tags, missing TOML `class=`, missing `DOC:` triad or `B.x.y` subsections, blank gutters, or unframed legacy Rev 5 code; `0` hard errors).
+* `NULL:ERROR`: Missing `BLOCK 3:`, fractured frame, leaked Block 2/4/5 sections/assertions/entrypoints (`main`, `[profile.*]`), class/host mismatch, `B.0..B.K` mismatch, mis-nested/out-of-order `B.x.y` subsection, legacy `binaries=` key, or `@body_contract` drift.
 
 ////
 +=============================================================================================================================================+
@@ -129,12 +191,12 @@ Every `@body_contract` claim (`layers=7`, `binaries=2`, `suites=4`, `rules_pairs
 +=========================================================================================================================+===================+
 || +---[ A.0: QA INDEX & Body Contract Checks | Z=0 BENCH ]-------------------------------------------------------------+ || [A.0] QA_INDEX  ||
 || | [A.1] Run `omnicheck doc -v`, `omnicheck rules -v`, and `omnicheck track -v` on Track 0 & Track 7 files.           | || [A.0] STEP_1    ||
-|| | [A.2] T4 Tripwires: B.0 present, B.1..B.N monotonic, <=100 code max, 143+1 LF = 144 B frame, zero count drift.     | || [A.0] STEP_2    ||
+|| | [A.2] T4 Tripwires: B.0..B.K shapes, DOC triad, 0 blank gutters, class match, bins & 22 contract keys verified.    | || [A.0] STEP_2    ||
 || | [A.3] Verify Body checks remain non-destructive and strictly isolated from Block 4 & Block 5 content.              | || [A.0] STEP_3    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 ||   + - [ A.3: Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
 ||   : For Everyday Builders: Ensures the table of contents (`B.0`) matches every actual room implemented below.        : || [A.3] HUMAN     ||
-||   : For Verifiers & Systems Architects: Audits count honesty, code trim <=100, and 143+1 LF card framing.            : || [A.3] ENGINE    ||
+||   : For Verifiers & Systems Architects: Audits class honesty, DOC triads, `bins` counts & 143+1 LF card framing.     : || [A.3] ENGINE    ||
 ||   : @audit_contract archetype=documentation | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
 +=========================================================================================================================+===================+
@@ -153,7 +215,8 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/BODY_BLOC
 == Connected Reference Anchors
 
 * *Overview & Sibling Block Specs:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc] | link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc] | link:AUDIT_BLOCK_STANDARD.adoc[AUDIT_BLOCK_STANDARD.adoc] | link:CLOSING_BLOCK_STANDARD.adoc[CLOSING_BLOCK_STANDARD.adoc]
-* *Validator Implementation & Rules:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/body.rs[auditors/body.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/body_standard.toml[body_standard.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/body_standard.tablet[body_standard.tablet] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/body_block.h[body_block.h]
+* *Validator Implementation & Rules:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/body.rs[auditors/body.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/body_standard/body_standard.toml[body_standard.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/body_standard/body_standard.tablet[body_standard.tablet]
+* *Validator Templates:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/body_block.toml[toml/body_block.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/body_block_cargo.toml[toml/body_block_cargo.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/body_block.h[c/body_block.h] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/rust/body_block.rs[rust/body_block.rs]
 
 ////
 +=============================================================================================================================================+
@@ -163,14 +226,14 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/BODY_BLOC
 || | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key                | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
-|| | - proceed  : +1:PROCEED   ( B.0..B.N modular cogs, <=100 code lane, 143+1 LF = 144 B & honest contract verified )  | || [C.1] POS_1     ||
+|| | - proceed  : +1:PROCEED   ( B.0..B.K modular cogs, DOC triad, 0 blank gutters, 143+1 LF = 144 B & honest contract )| || [C.1] POS_1     ||
 || | - await    : 0:AWAIT      ( Minimal 0:MINIMAL stub or legacy [EXEC]/140-col Body holding cleanly at -1:OUTDATED )  | || [C.1] POS_2     ||
-|| | - rollback : -1:ROLLBACK  ( Missing B.0, out-of-order B.x, >100 active code, count drift, or upstream leakage )    | || [C.1] POS_3     ||
+|| | - rollback : -1:ROLLBACK  ( Missing B.0, class conflict, >100 active code, binaries=/count drift, or block leak )  | || [C.1] POS_3     ||
 || | - halt     : NULL:HALT    ( Unreadable source or fatal architecture breach blocking QA verification )              | || [C.1] POS_4     ||
 || | - batons   : omnicheck::body | body_standard.{toml,tablet} | Block 4 audit.rs                                      | || [C.1] CONSUMERS ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 ||   + - [ C.2: Dual-Audience Closing WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
-||   : For Everyday Builders: Hands clean, honest, cleanly-indexed work straight to Block 4 QA inspection.              : || [C.2] HUMAN     ||
+||   : For Everyday Builders: Hands clean, honest, clearly-documented working rooms straight to Block 4 QA inspection.  : || [C.2] HUMAN     ||
 ||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||

@@ -199,7 +199,7 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 | `0`
 | `data/`
 | *(none)*
-| Pure `[schema]`-contracted `.tablet` twins (`data/abi/{registers,sentinels}`, `data/profiles/{elasticity_tiers,host_inspiron_16_5640}`) paired 1:1 with `.toml` for C/Rust/Track-2 consumption (`.vessel` reserved for Track 3 storage).
+| Pure `[schema]`-contracted `.tablet` twins (`data/abi/{asm_codes,chassis,registers,sentinels,trit}/*`, `data/profiles/{elasticity_tiers,host_inspiron_16_5640}/*`) paired 1:1 with `.toml` for C/Rust/Track-2 consumption (`.vessel` reserved for Track 3 storage).
 
 | `1`
 | `include/`
@@ -209,7 +209,7 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 | `1`
 | `bedrock/`
 | `data`
-| `no_std` / `ALLOC_ZERO_HEAP` Rust modules (`chassis`, `scan`, `trit`, `sentinels`, `registers`, `readers`), and mirrored `bedrock/omni/{bedrock,scan,tablet_reader}.{omni,tape}` witnesses.
+| `no_std` / `ALLOC_ZERO_HEAP` Rust modules (`chassis`, `scan`, `trit`, `sentinels`, `registers`, `readers`), and mirrored `bedrock/omni/{bedrock/bedrock,scan/scan,tablet_reader/tablet_reader}.{omni,tape}` witnesses.
 
 | `2`
 | `hal/`

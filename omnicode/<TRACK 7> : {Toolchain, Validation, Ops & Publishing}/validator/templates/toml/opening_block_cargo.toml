@@ -1,0 +1,64 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | <CARGO-STRICT AXIOMS & POLICY>   | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Pkg/Build | O.2 Firewall | O.3 Cargo Pins | O.4 Features | O.5 Model | O.6 Gate  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Class B Cargo-Strict Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------+ || [REQ] O.0 INDEX ||
+# || | - [class]  cargo_opening : Cargo rejects unknown root tables -- custom `[opening.*]` root tables are FORBIDDEN.  | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Cargo Identity & Workspace  : Folded `[package]` + `[workspace]` (or `.cargo` `[build]`).       | || [O.0] ITEM_1    ||
+# || | - [O.2]    Zero-Dependency Firewall          : Empty `[dependencies]` (or framed portability wall on .cargo).    | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Immutable Compiler/ABI Pins : Framed `#` comments only (Edition/MSRV/143-col/no_std invariants).| || [O.0] ITEM_3    ||
+# || | - [O.4]    Dynamic Switches & Feature Gates  : Active `[features]` (`default`/`std`/`bare_metal`) or consumer    | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual-Audience Model & Intake Gate : Plain human + systems model + verified `class=cargo_opening` seal.| || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: Folded Crate Identity & Workspace Anchor | Z=0 CRATE SURFACE ]------------------------------------------+ || [REQ] O.1 CARGO ||
+# || | DOC: WHAT - Declares Cargo package identity, edition, MSRV & isolated `[workspace]` (or `[build]` target-dir).   | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps active Cargo tables folded inside O.1 (`orphan_preamble == 0`) with zero warnings under Cargo. | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Semver X.Y.Z matches Block 1 `@version` (X-Hemisphere Parity); `.cargo/config.toml` uses [build].    | || [O.1] DOC_HOW   ||
+[package]                                                                                                             # | || [O.1] PACKAGE   ||
+name = "omnicode-template-crate"                                                                                      # | || [O.1] CRATE_NAME||
+version = "0.1.3"                                                                                                     # | || [O.1] VERSION   ||
+edition = "2024"                                                                                                      # | || [O.1] EDITION   ||
+rust-version = "1.93.1"                                                                                               # | || [O.1] MSRV      ||
+authors = ["CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren"]                                                # | || [O.1] AUTHORS   ||
+description = "Cargo-strict Option A crate manifest template for sovereign zero-dep OmniCode crates"                  # | || [O.1] DESC      ||
+license = "MIT OR Apache-2.0"                                                                                         # | || [O.1] LICENSE   ||
+repository = "https://github.com/Novaking34/OmniCode_Framework"                                                       # | || [O.1] REPO      ||
+autobins = false                                                                                                      # | || [O.1] AUTOBINS  ||
+autotests = false                                                                                                     # | || [O.1] AUTOTESTS ||
+autobenches = false                                                                                                   # | || [O.1] AUTOBENCH ||
+autoexamples = false                                                                                                  # | || [O.1] AUTOEXAMP ||
+[workspace]                                                                                                           # | || [O.1] WORKSPACE ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: Strict Zero-Dependency & Supply-Chain Firewall | Z=0 FIREWALL ]-----------------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks out all external crates.io / git dependencies (`[dependencies]` empty) and host-bound scripts. | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Zero external deps guarantees offline reproducibility, audits cleanly & prevents supply-chain drift. | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Cargo crates keep empty `[dependencies]`; `.cargo/config.toml` documents host-vs-repo split in `#`.  | || [O.2] DOC_HOW   ||
+[dependencies]                                                                                                        # | || [O.2] ZERO_DEPS ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: Immutable Edition, Silicon & Option A Geometry Pins | Z=0 PINS ]----------------------------------------+ || [REQ] O.3 PINS  ||
+# || | DOC: WHAT - Locks immutable compiler floor (Edition 2024, MSRV 1.93.1) and Option A hull constants in comments.  | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Cargo forbids unknown `[opening.pins]` tables; framed `#` pins document invariants warning-free.     | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `vault_cols=143 | record_bytes=144 | content_cols=121 | max_active_cols=100`; zero magic constants.  | || [O.3] DOC_HOW   ||
+# || | - [pin] Edition 2024 | MSRV 1.93.1 | `autobins=false` & `autotests=false` block implicit un-audited targets.     | || [O.3] PIN_RULE  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: Dynamic Feature Switches & Discovery Envelope | Z=0 FEATURES ]------------------------------------------+ || [O.4] FEATURES  ||
+# || | DOC: WHAT - Declares compile-time build switches (`default`, `std`, `bare_metal`) or consumer map before Body.   | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: feature flags toggle compilation posture without changing Block 3 code. | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Crates populate `[features]`; `.cargo/config.toml` uses framed consumer list & `[RESERVED]` posture. | || [O.4] DOC_HOW   ||
+[features]                                                                                                            # | || [O.4] FEATURES  ||
+default = ["std"]                                                                                                     # | || [O.4] DEF_FEAT  ||
+std = []                                                                                                              # | || [O.4] STD_FEAT  ||
+bare_metal = []                                                                                                       # | || [O.4] BARE_FEAT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Explains the crate name, zero external libraries & build modes in plain English directly: || [O.5] HUMAN     ||
+# ||   :   above the build targets so anyone can read and verify a Cargo manifest safely.                               : || [O.5] HUMAN+    ||
+# ||   : For Systems Programmers & Architects: Enforces Cargo-strict `O.0..O.4` folding without custom `[opening.*]`    : || [O.5] ENGINE    ||
+# ||   :   tables while co-located `DOC:` rows preserve lossless `Code <-> Data <-> Docs` projection across crates.     : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=cargo_opening | wx_safe=true | zero_deps=true | python=false | no_leak=true              : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ width_ceiling=143 | record_bytes=144                                                          : || [O.6] PROMISE+  ||
+# ||   : Equilibrium Confirmed: Cargo-strict O.0..O.6 axioms locked warning-free before Block 3 crate targets begin.    : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+

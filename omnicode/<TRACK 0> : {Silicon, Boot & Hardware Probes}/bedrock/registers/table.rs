@@ -25,7 +25,7 @@
 // || | @seams         in: registers/{types,bank}.rs, scan | out: registers/mod.rs, readers/, registers/table.h         | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Strictly pure core:: only (#![no_std], zero std, zero unsafe, zero dynamic allocations).      | || [M.6] INVAR 2   ||
-// || |                3. Canonical 27-slot RegisterTable matches data/abi/registers.{toml,tablet} and C table.h 1:1.   | || [M.6] INVAR 3   ||
+// || |                3. Canonical 27-slot RegisterTable matches data/abi/registers/registers.{toml,tablet} & table.h. | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv Isaiah 28:21                                                                                   : || [Z:-1] KJV (0)  ||
@@ -215,7 +215,7 @@ impl RegisterTable {                                                            
             regbank_size_bytes: 0, planes: [zp; PLANE_COUNT], entries: [zr; REGISTER_SLOTS_TOTAL],                   // | || [B.1] RT_ZS2    ||
         }                                                                                                            // | || [B.1] RT_ZSE    ||
     }                                                                                                                // | || [B.1] RT_ZE     ||
-    /** Returns the pinned 27-slot register contract matching `data/abi/registers.*`. */                             // | || [B.1] RT_CD     ||
+    /** Returns the pinned 27-slot register contract matching `data/abi/registers/registers.*`. */                   // | || [B.1] RT_CD     ||
     #[must_use]                                                                                                      // | || [B.1] RT_CM     ||
     pub const fn canonical() -> Self {                                                                               // | || [B.1] RT_C      ||
         Self {                                                                                                       // | || [B.1] RT_CS     ||

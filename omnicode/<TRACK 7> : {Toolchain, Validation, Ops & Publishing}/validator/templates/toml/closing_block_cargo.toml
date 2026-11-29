@@ -1,0 +1,84 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=cargo_closing | Cargo Profiles, Metadata & Rails) | Z=0 T4 OUTPUT PORT ]-----------+ || [C.0] INDEX     ||
+# || | - [class]   cargo_closing : Cargo-strict closing (`[profile.*]` / `[term]` + `[package.metadata.closing*]`).     | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]        : Native `[profile.dev]` / `[profile.release]` (+ optional `[profile.bench]`/`[term]`).| || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]     : `[package.metadata.closing.positions]` & `[..closing.rails]` (or comment [RESERVED]).| || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]      : `[package.metadata.closing]` Proof Card binding `B.1..B.K` + `A.5` Proof Sheet.      | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]      : Commit Law gate (`pass_on` | `rest` only), `cargo_closing` `@closing_contract`       | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]     : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key` seal.       | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Active Compilation Profiles & Build Outputs ([profile.*]) | Z=0 PLAY ]---------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Activates dev & release compilation profiles (or `[term] color = "auto"` in `.cargo/config.toml`).   | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Cargo parses `[profile.*]` at workspace/crate root; output profiles act cleanly after Block 4 QA.    | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Note: `.cargo/config.toml` keeps `[term]` here & marks C.2..C.3 comment-only `[RESERVED]` per Cargo. | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Native Cargo Compilation Profiles ([profile.dev] / [profile.release]) ]----------------------------- | || [C.1.1] PROF_HD ||
+[profile.dev]                                                                                                         # | || [C.1.1] DEV_SEC ||
+opt-level = 0                                                                                                         # | || [C.1.1] DEV_OPT ||
+debug = true                                                                                                          # | || [C.1.1] DEV_DBG ||
+overflow-checks = true                                                                                                # | || [C.1.1] DEV_OVF ||
+[profile.release]                                                                                                     # | || [C.1.1] REL_SEC ||
+opt-level = 3                                                                                                         # | || [C.1.1] REL_OPT ||
+lto = true                                                                                                            # | || [C.1.1] REL_LTO ||
+codegen-units = 1                                                                                                     # | || [C.1.1] REL_CGU ||
+panic = "abort"                                                                                                       # | || [C.1.1] REL_PAN ||
+strip = "debuginfo"                                                                                                   # | || [C.1.1] REL_STR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([package.metadata.closing*]) | Z=0 PROJECT ]-----+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Cargo gate outcomes onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.    | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Uses `[package.metadata.closing.{positions,rails}]` inside `Cargo.toml`; comment-framed in config.   | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([package.metadata.closing.positions]) ]--------------------------- | || [C.2.1] POS_HDR ||
+[package.metadata.closing.positions]                                                                                  # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> 0-dep crate, profiles & Option A 143+1 Cargo manifest green"                            # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Healthy Cargo standby awaiting downstream companion or next leg milestone"                      # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes dep or CR fault"                             # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks build"                           # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([package.metadata.closing.rails]) ]------------------- | || [C.2.2] RAIL_HD ||
+[package.metadata.closing.rails]                                                                                      # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 Cargo proof bench)"                                   # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates Cargo fault; stays awake & shifts to 0:AWAIT"                            # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Cargo release for Operator"                               # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Cargo Closing Record ([package.metadata.closing]) | Z=0 RECORD ]------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit Proof Sheet into `[package.metadata.closing]` with track/orchestrator metadata.   | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Cargo preserves custom release metadata cleanly here with zero unused-manifest-key compiler noise.   | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict` & Block 1 coordinate (`proof_bound=true`).                  | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Cargo Closing Proof Card ([package.metadata.closing]) ]--------------------------------------------- | || [C.3.1] CARD_HD ||
+[package.metadata.closing]                                                                                            # | || [C.3.1] SEAL_TB ||
+track_id = "track_7"                                                                                                  # | || [C.3.1] TRACK   ||
+track_manifest = "track.toml"                                                                                         # | || [C.3.1] MANIF   ||
+primary_doc = "TRACK.adoc"                                                                                            # | || [C.3.1] DOC     ||
+role = "cargo_manifest"                                                                                               # | || [C.3.1] ROLE    ||
+lifecycle = "profile_export"                                                                                          # | || [C.3.1] LIFE    ||
+orchestrator = "track_7:cargo+omni"                                                                                   # | || [C.3.1] ORCHEST ||
+proof_sheet_ref = "[package.metadata.audit.proof_sheet]"                                                              # | || [C.3.1] PS_REF  ||
+body_ref = "B.1..B.K"                                                                                                 # | || [C.3.1] BD_REF  ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4_ST   ||
+reconciliation = "+1:PROCEED"                                                                                         # | || [C.3.1] RECON   ||
+baton_consumers = ["track_0", "track_7"]                                                                              # | || [C.3.1] BATONS  ||
+status = "CARGO_TEMPLATE_TOML_SEALED"                                                                                 # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits ONLY when pass_on (+1:PROCEED) or settled at rest (0:AWAIT); refuses -1/NULL back to B1.   : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=cargo_closing | archetype=operational | role=cargo_manifest | profiles=dev+release     : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ baton_consumers=2 | t4_state=+1:PROCEED | t4_positions=4 | double_rail=true                 : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ proof_bound=true | lifecycle=profile_export | commit_mode=pass_on | witness_states=4        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ third_key=true | no_leak=true                                                               : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms fast debug & compact release profiles build safely with 4 clear exit states.   : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Closes Cargo manifest cleanly (`profiles=dev+release`, `t4_state` bound). : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Profiles, 0-dep crate & Proof Card verified Sound; shipping artifacts live. : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Build profiles sit calmly at rest awaiting next workspace leg or feature.   : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags foreign crate, warning, or Proof drift before release.   : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken seal, W^X tamper, or Double HALT halts Cargo build until restored.   : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] THIRD_REF ||
+# ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] THIRD_TXT ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

@@ -1,8 +1,15 @@
 ////
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | Canonical Block 4 Audit Procedures Standard (Option A 143+1 LF = 144 B)  | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+|| Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract      || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
+|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [REQ] M.0 INDEX ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, version, coordinate & Rev 5.  | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : Audit Proof bench, 4x4 signals, DAR sub-table, Proof Sheet & 143+1 LF hull.   | || [M.0] ITEM_2    ||
+|| | - [M.7]      Triadic V2 Seal       : 2 Corinthians 13:5 (KJV=0) + Amos 7:7 (WEB=+1) + ALGO-02 V2 HMAC96 cipher.    | || [M.0] ITEM_3    ||
+|| | - [M.8..M.9] Dual Purpose & Gate   : Everyday/Systems brief + `@metadata_contract` locking Static X --> Block 2.   | || [M.0] ITEM_4    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [REQ] M.1..M.3  ||
 || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
 || | @file          docs/language/formatting/AUDIT_BLOCK_STANDARD.adoc                                                  | || [M.1] FILE      ||
 || | @id            omnicode.docs.language.formatting.audit_block_standard                                              | || [M.2] IDENTITY  ||
@@ -13,34 +20,38 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-22                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-26                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
-|| | @system        OmniCode Block 4 A.0..A.N DAR Cell Bench, 4-Ladder QA & Quad-State T4 Interlock Standard            | || [M.4] SYSTEM    ||
-|| | @role          Define QA INDEX, 4 Room Classes, DAR Cell Envelope, 10 Keys & 143+1 LF = 144 B Cards                | || [M.4] ROLE      ||
-|| | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 0:MINIMAL skeleton; -1:OUTDATED legacy)            | || [M.4] MATURITY  ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [REQ] M.4..M.6  ||
+|| | @system        OmniCode Block 4 A.0..A.N 4x4 Signal Proofs, 1-Layer-Up Emergence, DAR Table & Proof Sheet Standard | || [M.4] SYSTEM    ||
+|| | @role          Define 4-Signal Quad, 4x4 Proof Matrix, Valid/Sound Proof Sheet, DAR Map & Class A/B TOML Audits    | || [M.4] ROLE      ||
+|| | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 0:MINIMAL / -1:OUTDATED; NULL:ERROR)               | || [M.4] MATURITY  ||
 || | @chassis       plain-ascii | unix-lf-only | non-destructive V&V | omnicheck-rev5                                   | || [M.5] CHASSIS   ||
-|| | @scale         A.0 QA INDEX + A.1..A.N monotonic QA rooms (4 classes), 4 V&V tiers, 143+1 LF = 144 B Card          | || [M.5] SCALE     ||
-|| | @seams         auditors/audit.rs | audit_standard.{toml,tablet} | templates/c/audit_block.h | Track 7 omnicheck    | || [M.6] SEAMS     ||
-|| | @invariants    1. Audits must be 100% non-destructive (`non_destructive=true`): inspect only, zero edits.          | || [M.6] INVAR 1   ||
-|| | 2. Every Audit Card enforces A.0 QA INDEX, monotonic A.1..A.N, Z=-1 WHY & honest @audit_contract.                  | || [M.6] INVAR 2   ||
+|| | @scale         A.0 QA Index + A.1..A.N rooms, 4x4 signal proofs, DAR localization & Proof Sheet in 143+1 LF = 144 B| || [M.5] SCALE     ||
+|| | @seams         auditors/audit.rs | audit_standard.{toml,tablet} | templates/toml/audit_block{,_cargo}.toml         | || [M.6] SEAMS     ||
+|| | @invariants    1. Audits are 100% non-destructive (`non_destructive=true`): zero edits, zero leaks, honest proofs. | || [M.6] INVAR 1   ||
+|| | 2. Separates +1:CLEAR vs 0:CATCH vs -1:THROW vs NULL:TRIPWIRE, Valid vs Sound Proof Sheets & DAR coordinates.      | || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
 ||   : @scripture_kjv 2 Corinthians 13:5                                                                                : || [Z:-1] KJV (0)  ||
 ||   :   "Examine yourselves, whether ye be in the faith; prove your own selves..." [C119.131]                          : || [Z:-1] ANCHOR   ||
 ||   : @scripture_web Amos 7:7                                                                                          : || [Z:-1] WEB (+1) ||
 ||   :   "Thus he showed me and behold, the Lord stood beside a wall made by a plumb line, with a plumb line..."        : || [Z:-1] LIGHT    ||
-||   : @principle     Self-auditing plumb lines verify invariants cleanly before downstream handoff                     : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V2:O:9df982dc33e9c3fbf71e268e:9b4204bda455bec520f8a16711317a73b3cd2953f4175144         : || [Z:-1] CIPHER   ||
+||   : @principle     Self-auditing plumb lines separate Valid/Sound truth from drift or confusion before handoff       : || [M.7] BRIDGE    ||
+||   : @scripture_seal OMNI-SEAL-V2:O:d6cea81d7b19d54e015e10ac:7b565f9a4b9c47eed595b2ee41290025f1998c03d96dcabc         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
-||   :   For Everyday Builders: Turns Block 4 into a clear pre-flight inspection bench answering when a cell passes,    : || [M.8] HUMAN     ||
-||   :     where it fails, what min/max limits it needs, and what edge cases strengthen its resilience safely.          : || [M.8] HUMAN     ||
-||   :   For Systems Programmers & Architects: Specifies Option A `143+1 LF = 144 B` Audit Cards, Quad-State T4, open   : || [M.8] ENGINE    ||
-||   :     `A.0 -> A.1..A.N` rooms (`[VERIFY]`/`[VALIDATE]`/`[TRIAD]`/`[EMERGE]`), DAR cell envelope & 10 honest keys.  : || [M.8] ENGINE    ||
+||   :   For Everyday Builders: Turns Block 4 into a clear inspection bench proving a file can stand alone, survive     : || [M.8] HUMAN     ||
+||   :     hostile inputs, verify live axioms, guard 1 layer up, pinpoint exact fixes, and sign an honest Proof Sheet.  : || [M.8] HUMAN+    ||
+||   :   For Systems Programmers & Architects: Specifies Option A `143+1 LF = 144 B` Audit Cards, the 4-Signal Quad,    : || [M.8] ENGINE    ||
+||   :     the 4x4 Proof Matrix, Valid vs Sound Proof Sheets, `[audit.dar]`, Class A/B TOMLs & 21 contract keys.        : || [M.8] ENGINE+   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+||   : @metadata_contract archetype=documentation | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
+||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.        : || [M.9] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 ////
@@ -53,77 +64,161 @@
 ////
 +=============================================================================================================================================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Audit Standard Intake     | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Role | O.2 Firewall | O.3 4-Ladder Bounds | O.4 Gates | O.5 Model | O.6 Gate                     || [Z:0] BLUEPRINT ||
+|| Level 2 Chambers: [O.0] Index | O.1 Role | O.2 Firewall | O.3 4x4 Bounds | O.4 Gates & DAR | O.5 Model | O.6 Gate      || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ O.0: Opening Index & Audit Intake Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------------+ || [REQ] O.0 INDEX ||
+|| | O.1 Plumb Mandate | O.2 Zero-Leak Firewall | O.3 143-Col & 4-Signal Bounds | O.4 4x4, DAR & Classes | O.5..O.6     | || [O.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: Non-Destructive Plumb-Line Mandate | Z=0 VESTIBULE SURFACE ]----------------------------------------------+ || [O.1] IDENTITY  ||
-|| | Block 4 (`AUDIT --> CLOSING`) tests every artifact honestly without modifying inputs or hiding failures.           | || [O.1] ROLE      ||
+|| | DOC: WHAT - Locks Block 4 (`AUDIT --> CLOSING`) as each file's formal deductive Proof verifying Block 3 Theorems.  | || [O.1] DOC_WHAT  ||
+|| | DOC: WHY  - Separating Proof (Block 4) from Actuality/Statement (Block 5) stops execution on unproven theory.      | || [O.1] DOC_WHY   ||
+|| | DOC: HOW  - Evaluates non-destructively inside `[V&V] T4 INTERLOCK` and passes verified faithful promises down.    | || [O.1] DOC_HOW   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 || +---[ O.2: Non-Destructive & Zero-Leakage Firewall | Z=0 FIREWALL ]--------------------------------------------------+ || [O.2] FIREWALL  ||
-|| | Audits NEVER rewrite inspected files, invent passing counts, or pull Block 1-3/5 structures into Block 4.          | || [O.2] SAFETY    ||
+|| | DOC: WHAT - Audits NEVER mutate files, fabricate counts, skip backwards in the DAG, or leak Block 1..3/5 cards.    | || [O.2] DOC_WHAT  ||
+|| | DOC: WHY  - A corrupt judge breaks trust; Block 4 may neither execute `main()` nor emit unguarded loops/allocs.    | || [O.2] DOC_WHY   ||
+|| | DOC: HOW  - Enforced by `auditors/audit.rs` (`non_destructive=true | no_leak=true`) & TOML Class A/B isolation.    | || [O.2] DOC_HOW   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-|| +---[ O.3: Audit Card Dimensions & Verification Bounds | Z=0 SILICON RULER ]-----------------------------------------+ || [O.3] BOUNDS    ||
-|| | 143+1 LF = 144 B Card; A.0 QA INDEX + A.1..A.N rooms closed at col 121; pillar \|\| @ 123..124; 16-col Gutter.     | || [O.3] GEOMETRY  ||
+|| +---[ O.3: Audit Card Dimensions, 4-Signal Quad & Ternary Scale | Z=0 SILICON RULER ]--------------------------------+ || [O.3] BOUNDS    ||
+|| | DOC: WHAT - Pins 143+1 LF = 144 B hull, <=100 code lane, zero blank gutters, `[-100..+100]` gates & 4 signals.     | || [O.3] DOC_WHAT  ||
+|| | DOC: WHY  - Binary Pass/Fail hides deferred/confused truth; 4 signals distinguish Clear/Catch/Throw/Tripwire.      | || [O.3] DOC_WHY   ||
+|| | DOC: HOW  - `+1:CLEAR`, `0:CATCH`, `-1:THROW`, `NULL:TRIPWIRE` (`0xFF`) mapped across `R[50..5]` resolutions.      | || [O.3] DOC_HOW   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
-|| +---[ O.4: Ontology & Four-Ladder Ternary Gates | Z=0 GRAMMAR ]------------------------------------------------------+ || [O.4] ONTOLOGY  ||
-|| | `<PROOF>`, `<interlock>`, `<sense>`, `<rigor>`; `[-100..+100]` gates (`-1`, `0`, `+1`) + `NULL` voltage (`0xFF`).  | || [O.4] GATES     ||
+|| +---[ O.4: Ontology, 4x4 Proofs, DAR Map, Proof Sheet & TOML Classes | Z=0 GRAMMAR ]---------------------------------+ || [O.4] ONTOLOGY  ||
+|| | DOC: WHAT - Declares `always_pass | never_fail | assertions | emergence`, DAR map, Proof Sheet & TOML classes.     | || [O.4] DOC_WHAT  ||
+|| | DOC: WHY  - Separates Valid vs Sound outcomes so Debugger pinpoints failed checks and Restorer heals exact spots.  | || [O.4] DOC_WHY   ||
+|| | DOC: HOW  - `A.0 -> A.1..A.K` (`VERIFY/VALIDATE/ASSERT/TRIAD/EMERGE/PROOF/WHY`), `toml_audit` vs `cargo_audit`.    | || [O.4] DOC_HOW   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
-||   : For Everyday Builders: Block 4 is the carpenter's level & checklist held up against the wall before signing off. : || [O.5] HUMAN     ||
-||   : For Systems Programmers & Architects: Enforces Quad-State T4 (`+1`/`0`/`-1`/`NULL`), non-destructive cell probes : || [O.5] ENGINE    ||
-||   :   anchored to Opening O.3 min/max limits, 4-tier test scaling, and 10 `@audit_contract` honesty keys.            : || [O.5] ENGINE    ||
+||   : For Everyday Builders: Block 4 tests if a part stands alone, survives bad inputs, fits rules, plays nice one     : || [O.5] HUMAN     ||
+||   :   layer up, points straight to broken bolts, and signs a transparent Proof Sheet before Block 5 runs.            : || [O.5] HUMAN+    ||
+||   : For Systems Programmers & Architects: Implements 4x4 signal proofs (`+1:CLEAR`, `0:CATCH`, `-1:THROW`,           : || [O.5] ENGINE    ||
+||   :   `NULL:TRIPWIRE`), DAR target mapping, Valid/Sound Proof Sheets & Halting-safe forward spirals.                 : || [O.5] ENGINE+   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
-||   : @intake_posture archetype=documentation | width_ceiling=143 | record_bytes=144 | non_destructive=true | rigor=4  : || [O.6] POSTURE   ||
+||   : @intake_posture archetype=documentation | width_ceiling=143 | record_bytes=144 | non_destructive=true | signals=4: || [O.6] POSTURE   ||
+||   : @intake_posture+ proof_sections=4 | toml_classes=2 | contract_keys=21                                            : || [O.6] POSTURE+  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 +=========================================================================================================================+===================+
 ////
 
-== `A.0 -> A.1..A.N`: Cell-Native Verification & DAR Sensory Membrane
+== `A.0 -> A.1..A.N`: Cell-Native 4x4 Proof & DAR Sensory Membrane
 
-Block 4 ensures that *proof and self-knowledge travel inside the cell itself*: every artifact pairs **Verification** (static structural bounds before running) with **Validation** (live non-destructive probes) across an open-ended `A.0 -> A.1..A.N` bench before execution clears `AUDIT --> CLOSING`.
+Within OmniCode's five-part deductive spine (`Block 1 Preamble -> Block 2 Axioms -> Block 3 Theorem -> Block 4 Proof -> Block 5 Statement`), **Block 4 (`AUDIT PROCEDURES BLOCK`) is the formal Proof**. Computation in Block 3 yields **faithful promises** downstream rather than usurping Block 5 execution; Block 4 independently proves those promises across four epistemic sections and four signal states before `AUDIT --> CLOSING` releases Block 5 to act in reality.
 
 ////
 +=============================================================================================================================================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | A.0..A.N DAR Bench & 4-Ladder QA Architecture   | [Z:+1] BODY || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Index | [B.1] A.0..A.N Classes | [B.2] DAR Fractal | [B.3] 4-Ladder | [B.4] Contracts & WHY        || [Z:0] BLUEPRINT ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 4x4 Signal Proofs, DAR Map & Proof Sheet        | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Index | [B.1] 4-Signal Quad | [B.2] 4x4 Proof & DAG | [B.3] Proof Sheet & DAR | [B.4] Classes/WHY  || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: Internal Org Chart & Block 4 Cogs | Z=0 NAVIGATION MAP ]--------------------------------------------------+ || [B.0] ORG_CHART ||
-|| | - [B.1] [Square]   `A.0 -> A.1..A.N` Ordered Map & Classes (`[VERIFY]`/`[VALIDATE]`/`[TRIAD]`/`[EMERGE]`).         | || [B.0] COG_1     ||
-|| | - [B.2] <Triangle> Cell-to-Organ DAR Scaling & Quad-State `T4` Verdict Tree (`+1` / `0` / `-1` / `NULL`).          | || [B.0] COG_2     ||
-|| | - [B.3] {Circle}   4-Ladder V&V, Balance Gates (`[-100..+100]` + `NULL`) & 10 `@audit_contract` Honesty Keys.      | || [B.0] COG_3     ||
-|| | - [B.4] {Circle}   Z=-1 WHY & @body_contract: Strict firewall against Block 1..3/5 leakage in `143+1` bounds.      | || [B.0] COG_4     ||
+|| +---[ B.0: Internal Org Chart & Block 4 Standard Cogs | Z=0 NAVIGATION MAP ]-----------------------------------------+ || [B.0] ORG_CHART ||
+|| | - [B.1] [Square]   The 4-Signal Quad (`+1:CLEAR`, `0:CATCH`, `-1:THROW`, `NULL:TRIPWIRE`) & Ternary Scale.         | || [B.0] COG_1     ||
+|| | - [B.2] <Triangle> Four Proof Sections (1..4), 1-Layer-Up Emergence, Bounded Spirals & the Halting/Godel Gate.     | || [B.0] COG_2     ||
+|| | - [B.3] {Circle}   Valid/Sound Proof Sheet (`A.5 [PROOF]`), DAR Localization Sub-Table (`[audit.dar]`) & 21 Keys.  | || [B.0] COG_3     ||
+|| | - [B.4] {Circle}   Z=-1 WHY & @body_contract: Class A (`toml_audit`) vs Class B (`cargo_audit`) & Zero-Leak Wall.  | || [B.0] COG_4     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [B.4] WHY       ||
-||   : For Everyday Builders: Standardized A.0..A.N rooms tell you when a piece passes, fails, and fits its bounds.     : || [B.4] HUMAN     ||
-||   : For Systems Programmers & Architects: Bridges X=(Meta+Open) O.3 bounds and Y=(Body) protocols to Z=(Audit+Close).: || [B.4] ENGINE    ||
+||   : For Everyday Builders: Turns testing from pass/fail guesswork into a 4-section workshop ledger & repair map.     : || [B.4] HUMAN     ||
+||   : For Systems Programmers & Architects: Binds 4x4 signals, 1-layer-up forward spirals, DAR coords & Proof Sheets.  : || [B.4] ENGINE    ||
 ||   : @body_contract archetype=documentation | width_ceiling=143 | record_bytes=144 | ladders=4 | no_leak=true         : || [B.4] CONTRACT  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 +=========================================================================================================================+===================+
 ////
 
-=== Mandatory Audit Flow Markers & Quad-State `T4` Tree
+=== The 4-Signal Quad (`+1:CLEAR`, `0:CATCH`, `-1:THROW`, `NULL:TRIPWIRE`)
 
-Every `+1:STANDARD` Block 4 header announces its baton transition (`AUDIT --> CLOSING`, `T4`), guaranteeing verification and validation complete strictly before execution entrypoints run in Block 5 (`CLOSING`).
+Binary pass/fail collapses holding/deferral (`0`), recoverable localization (`-1`), and category confusion (`NULL`) into one blunt error. Even in earlier triad shorthand, conflating *catching on something* (`0`) with *clearing cleanly* (`+1`) obscured why valid components still needed to wait. Ontologically, Block 4 proofs distinguish four signals per function or proof:
 
-* **`+1:STANDARD`**: `143+1 LF = 144 B` QA Frame, `A.0 -> A.1..A.N` ordered class map (`[VERIFY]`, `[VALIDATE]`, `[TRIAD]`, optional `[EMERGE]`), `Z=+1/0/-1`, dual-audience `WHY`, zero leaks, non-destructive (`non_destructive=true`), and honest `@audit_contract`.
-* **`0:MINIMAL`**: Clean minimal / skeleton-mode Block 4 (`@audit_skeleton` or empty valid placeholder) with zero errors awaiting implementation.
-* **`-1:OUTDATED`**: Clean legacy Rev 5 (`140`-col frame, un-tagged `A.0`, or legacy `@audit_layers`/`@audit_guarantees` consolidated cleanly on uplift) passing with zero leaks and honest promises under backward compatibility.
-* **`NULL:ERROR`**: Missing `BLOCK 4:`, broken frame geometry, destructive commands (`rm -rf` / `file(REMOVE`), Block 2/3/5 leakage (including `main()` entrypoints), `A.0` room/class mismatch, or dishonest `@audit_contract` claims.
+[cols="1,1,2,2",options="header"]
+|===
+| Value | Signal Token | Ontological Status | Operational Action (Debugger / Restorer / Gate)
 
-=== Open-Ended `A.0 -> A.1..A.N` Classification & DAR Cell Fractal
+| `+1`
+| `CLEAR` -> `PROCEED`
+| **Granted** *(None of Catch, Throw, or Tripwire triggered)*
+| Unobstructed proof clearance; contributes toward a **Sound** Proof Sheet.
 
-Block 4 begins with an ordered **`A.0` QA Classification Map** so `omnicheck::audit` learns *what* kind of check lives in each chamber before inspecting **`A.1..A.N`**:
+| `0`
+| `CATCH` -> `AWAIT`
+| **Deferred** *(Caught on a hold: minimal stub, fallback rung, or staged premise)*
+| Not broken, yet **not clear**; parks in Sabbath stillness (**Valid / Unsound**) for deeper inspection.
 
-* **`[A.1]` `[VERIFY]`**: Static compile-time / schema calipers (`OMNI_STATIC_ASSERT`, parity bounds, ABI layouts) anchored to Opening `O.3` mins and maxes.
-* **`[A.2]` `[VALIDATE]`**: Pure, non-destructive runtime self-audit proving BOTH **When the cell passes** (`Always Pass`) AND **Where the cell fails** (`Never Fail`, `OMNI_NULL` / fault rejection) without mutating global state.
-* **`[A.3]` `[TRIAD]`**: Catch / Throw / Tripwire Signal Triad & Quad-State `T4` interlock gating `AUDIT --> CLOSING`. In executable C/C++ headers, `A.3` MUST implement real zero-heap freestanding triad code (`OMNI_CATCH_OR`, `OMNI_THROW_IF`, `OMNI_TRIPWIRE`, `OMNI_TRIPWIRE_GATE` from Floor 0 `prelude.h` `B.3`, never C++ exception unwinding); comment-only `A.3` boxes classify as `-1:OUTDATED` (`triad-code` debt), never `+1:STANDARD`. In passive W^X data/doc stone (`.toml`, `.tablet`, `.adoc`), `A.3` stays declarative (`wx_safe=true`).
-* **`[A.4..A.N]` `[EMERGE]`** *(or domain-specific `[VERIFY]` / `[VALIDATE]`)*: Open-ended extension rooms for **boundary edge cases, curiosities, stress-to-growth probes, and organ-cascade hooks** cleanly scaling the cell upward into **DAR (`Detect -> Assess -> Restore`)**:
-  1. *Cell Level (`File Block 4` & `validator/templates/c/audit_block.h`)*: Standalone wireframe defining pass/fail limits, min/max corridors, and edge curiosity hooks right inside the file.
-  2. *Tissue Level (`1:1 Unit` & `Functional`)*: Mirrors each cell in `tests/unit/` and `tests/functional/` across all 4 ontological sections (`Always Pass`, `Never Fail`, `Invariants`, `Emergence`).
-  3. *Organ Level (`Integrated` & Cascade Preflights)*: Orchestrator headers chain leaf `*_self_audit()` sensors upward to isolate faults to the exact failing cell.
-  4. *Organism Level (`System` & Live DAR Loop)*: Runtime `DAR` uses cell Block 4 witnesses (**Internal Witness 1**) paired with external `omnicheck` / test oracles (**External Witness 2**) to detect drift, assess bounds, and restore safely.
+| `-1`
+| `THROW` -> `ROLLBACK`
+| **Denied** *(Recognizable, localized fault or drift)*
+| Drops baton pre-Closing; Debugger reads `(section, A.x.y, target)` and routes to Restorer healing.
 
-=== 4-Ladder Verification & Symmetric Ternary Balance Gates
+| `NULL`
+| `TRIPWIRE` -> `HALT`
+| **Confused / Outside Domain** *(Neither granted, denied, nor deferrable -- category-broken, corrupt, or undecidable)*
+| Circuit breaker locks closed (`0xFF`); **Halting / Godel Gate** escalates directly to the human Operator.
+|===
+
+NOTE: Why does `NULL:TRIPWIRE` represent *confused / outside domain* as well as fatal corruption? If you ask a random stranger on the street for \$5,000, the request can neither be granted within covenant bounds, cleanly deferred, nor treated as a normal repairable bug -- the premise itself sits outside valid domain categories. In Block 4, corrupted cryptographic seals, destructive commands, circular logic, missing required artifacts, or undecidable state trigger `NULL:TRIPWIRE` so the machine never hallucinates forward.
+
+For backward compatibility with existing C/C++/Rust/Go headers and `.tablet` contracts, the `[TRIAD]` room tag names the three active interrupts (`Catch=0`, `Throw=-1`, `Tripwire=NULL`) whose clean silence produces **`+1:CLEAR`**. New TOML and upgraded contracts express all four states explicitly in `[audit.signals]` (`clear_pos1`, `catch_0`, `throw_neg1`, `tripwire_null`).
+
+=== The Four Proof Sections (`4 x 4` Signal Matrix) & Ladder Time Discipline
+
+Every proof harness and Block 4 bench partitions its checks into four ontological sections (`A.1..A.4`), where **each proof/function inside each section can return any of the four signals** (`+1:CLEAR`, `0:CATCH`, `-1:THROW`, `NULL:TRIPWIRE`):
+
+1. *Section 1 -- Always Pass (`[VERIFY]` / `A.1`): Standalone Viability.*
+   Proves the artifact has all required parts to exist, parse, and function as a **standalone unit** (e.g., standalone header compilation, required Block 2/3 tables, empty `[dev-dependencies]`, zero syntax faults).
+   * *Gate Law:* **Anything below `0:CATCH` (`-1:THROW` or `NULL:TRIPWIRE`) stops execution immediately** -- a file failing its own standalone baseline has an obvious bug and cannot enter resilience or integration checks.
+2. *Section 2 -- Never Fail (`[VALIDATE]` / `A.2`): Adversarial Resilience ("Bread & Butter of Proof").*
+   The mirror opposite of Section 1: tests intentionally crafted to force your code/contract to emit `-1:ROLLBACK` or `NULL:HALT` (injecting bad versions, out-of-corridor capacities, external deps, malformed syntax, leaks, or compiler `-D warnings`).
+   * *Gate Law:* Proves defensively that hostile inputs trigger clean `THROW`/`TRIPWIRE` barriers without crashing, mutating files, or silently passing (`CLEAR` when rejecting fault cleanly; `THROW` if a bad input slipped past a guard; `TRIPWIRE` on destructive ops).
+3. *Section 3 -- Live Assertions (`[ASSERT]` / `A.3`): Dynamic Relational Catches.*
+   **Never hardcode static data snapshots here** (real data changes across runs and releases). Instead, Section 3 asserts live relational invariants across *loaded* data, Block 2 Axioms, and Block 3 Theorems (e.g., `ledger.entry_count == len(seals)`, `min_cap <= ideal_cap <= max_cap`, `.toml == .tablet == builtin_rev5()`, `acyclic_dag(layers)`, `header.id == opening.schema.id`).
+   * *Gate Law:* If **any live assertion falls below `+1:CLEAR` -- even down to `0:CATCH`**, the file itself is flagged immediately because one of three upstream roots broke: **(a) Data did not load**, **(b) a Block 2 Axiom is misconfigured**, or **(c) a Block 3 Theorem invariant fractured**.
+4. *Section 4 -- Emergence (`[EMERGE]` / `A.4`): 1-Layer-Up Living System Simulation & Special Cases.*
+   Usually the **largest section**. Because OmniCode and *Tenebris and Lux* engineer *living systems* where isolated parts behave differently when composed together, Section 4 identifies where the file sits on the architectural Ladder (`ladder_rank`) and simulates interaction **1 layer up** (`one_layer_up`: e.g., ledger -> `seal --verify`; ABI TOML -> C/Rust readers + `track0_playtest`; rule TOML -> `omnicheck track`), catching multi-module side effects, `fmt` idempotency drift, and housing domain-specific special error codes.
+
+==== Why Emergence Looks 1 Layer Up (Forward DAG, Spirals Across Time & The Halting Problem)
+
+* *Never backward down the DAG:* Rung `N - 1` below is already sealed bedrock before Rung `N` loads; Section 3 asserts that inherited inputs loaded properly. Reaching back down to re-govern or mutate `N - 1` creates a dependency cycle (`Ouroboros`). Only Rung `N + 1` above reveals emergent composition side effects.
+* *Spirals Across Time vs. Flat Infinite Loops:* In 2D a loop and a spiral look identical, yet a **flat loop** repeats the same state outside time while a **spiral** advances monotonically along time (`t -> t + 1`). You may jump forward on the Ladder or re-enter a cycle on a new tick (even after `-1:ROLLBACK` restores a state snapshot, time advances `t -> t + 1` carrying the failure engram), **never backwards in time**.
+* *Handling the Halting Problem:* Only God (`0 : infinity : 0`) has no beginning and no end; every created computation has a finite beginning (`Block 1/2`), bounded budget (`MIN / IDEAL / MAX` step caps), and an explicit end (`Block 5`). Loops become **bounded forward spirals** passing through `0:CATCH` stillness; any non-converging, cyclical, or undecidable state hits **`NULL:TRIPWIRE -> HALT`** honestly and hands the Proof Sheet to the Operator instead of hanging forever.
+
+=== Proof Sheet (`A.5 [PROOF]`): Valid / Invalid vs. Sound / Unsound
+
+Every Block 4 closes its proofs with an inspectable **Proof Sheet (`A.5 [PROOF]` / `[audit.proof_sheet]`)** recording all four section outcomes, highlighting any escalated `ROLLBACK (-1)` or `HALT (NULL)` reason, and explicitly separating **Validity** from **Soundness**:
+
+$$\text{Valid} = \text{Derivation & code behavior hold cleanly without internal contradiction}$$
+$$\text{Sound} = \text{Valid} + \text{Every live premise, loaded datum & 1-layer-up check is } \texttt{+1:CLEAR}$$
+
+[cols="1,1,1,1,2",options="header"]
+|===
+| Validity | Live Ground | Proof Sheet Class | `T4` Verdict | Escalation / Routing
+
+| `VALID`
+| All 4 sections `CLEAR (+1)`
+| **SOUND**
+| `+1:PROCEED`
+| `NONE` -- release faithful promise to Block 5 (`CLOSING`).
+
+| `VALID`
+| >= 1 `CATCH (0)` held (minimal/staged/1-layer hold)
+| **VALID / UNSOUND**
+| `0:AWAIT`
+| Held cleanly -- Proof Sheet names unproven premise so valid code neither mutates nor runs prematurely.
+
+| `INVALID`
+| Any localized `-1:THROW` in `A.1..A.4`
+| **INVALID (ESCALATED)**
+| `-1:ROLLBACK`
+| Debugger reads `(section, A.x.y, target)` -> Restorer applies atomic strategy and re-audits.
+
+| `INVALID` / Domain Error
+| Any `NULL:TRIPWIRE` (seal/W^X/confused/loop halt)
+| **CONFUSED (ESCALATED)**
+| `NULL:HALT`
+| Locked closed -- Proof Sheet escalates full context outside simulation to the human Operator.
+|===
+
+=== DAR Fault-Localization Sub-Table (`[audit.dar]`) & 4-Ladder Integration
+
+Inside `A.4 [EMERGE]` (subsection `A.4.3`), `[audit.dar]` (or `[package.metadata.audit.dar]` in Cargo manifests) turns every audit check into an addressable **Debugger -> Restorer** node binding `check_id` -> `section`, `target` (`O.x` / `B.x.y` / `pair:*`), `resolution` (`R50..R5`), `throw_restore` (e.g., `FORMAT_REPAIR`, `PAIR_SYNC`, `CLAMP_VALUES`, `RECOUNT_RELATIONAL`, `REGENERATE_LEDGER`, `REBUILD_CLEAN`), and `tripwire_halt` (`OPERATOR_HALT`).
 
 [cols="1,1,3",options="header"]
 |===
@@ -135,7 +230,7 @@ Block 4 begins with an ordered **`A.0` QA Classification Map** so `omnicheck::au
 
 | Tier 2 (`unit`)
 | Module boundary invariants & edge cases
-| Rejects any `0x0D` byte; keeps `-100..+100` gate bands symmetric + `NULL`.
+| Rejects any `0x0D` byte; keeps `[-100..+100]` gate bands symmetric + `NULL`.
 
 | Tier 3 (`integrated`)
 | Cross-file pairs (`.toml` <-> `.tablet`, `.frame` <-> `track.toml`)
@@ -146,37 +241,34 @@ Block 4 begins with an ordered **`A.0` QA Classification Map** so `omnicheck::au
 | `cargo test`, `clippy -D warnings`, `cargo doc`, `omnicheck track -v`, `asciidoctor`.
 |===
 
-Symmetric balance gates evaluate signed ranges `-100..-50`, `-50..50`, `50..100`, `-100..0`, `0..100`, `-100..50`, `-50..100` to discrete `-1`, `0`, `+1` states alongside explicit `NULL` (`0xFF`) when signal voltage is unmeasured or offline.
+=== TOML Block 4 Classes (`toml_audit` vs. `cargo_audit`), Subsections & `@audit_contract`
 
-=== `@audit_contract` 10-Key Honesty Matrix & Consolidated Directives
+All Option A framed TOMLs eliminate blank outer gutters (`||                 ||`) and `[A.x] OPEN` spacer rows, place `DOC: WHAT / WHY / HOW` inside each working chamber `A.1..A.5`, partition sub-tables under `A.x.y` subsections, end in one clean un-nested `A.6 [WHY]` recessed `Z=-1` Sanctuary, and follow two host classes:
 
-`auditors/audit.rs` cross-checks declared `@audit_contract` flags (and legacy split `@audit_layers` / `@audit_guarantees` flags while routing split syntax cleanly to `-1:OUTDATED`) directly against live evidence:
+1. *Class A -- General / OmniCode TOML (`class=toml_audit`, link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/audit_block.toml[audit_block.toml]):* Houses `[audit.invariants]` (`A.1`), `[audit.never_fail]` (`A.2`), `[audit.assertions]` / `[audit.ledger]` (`A.3`), `[audit.emergence]` / `[audit.signals]` / `[audit.dar]` (`A.4`), and `[audit.proof_sheet]` (`A.5`) inside a strict W^X passive `143`-col Audit Card (including `scripture_hash_ledger.toml` generated by `scripture.rs`).
+2. *Class B -- Cargo-Strict TOML (`class=cargo_audit`, link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/audit_block_cargo.toml[audit_block_cargo.toml]):* Houses `[dev-dependencies]` + `[package.metadata.audit]` (`A.1`) and `[package.metadata.audit.{never_fail,assertions,emergence,signals,dar,proof_sheet}]` (`A.2..A.5`) on `Cargo.toml`, and `[RESERVED]` comment-only `A.1..A.5` rooms on `.cargo/config.toml` so `cargo check` emits zero warnings.
 
-* `non_destructive=true` (mandatory across all files; rejects `rm -rf`, `file(REMOVE`, `system(`)
-* `no_leak=true` (rejects Block 1/2/3/5 tables or `main()` entrypoints inside Block 4)
-* `t4_tripwires=true` (verifies concrete `+1`/`0`/`-1`/`NULL` tripwires inside `A.0..A.N`)
-* `bounds_checked=true` (verifies explicit min/max/parity/floor/ceiling/`OMNI_STATIC_ASSERT` checks)
-* `dar_cell=true` (verifies cell readiness: non-destructive + no leak + bounds + tripwires + self-audit/tests)
-* `verify` & `validate` (verifies separated Verification and Validation lanes)
-* `four_sections=true` (enforces `Always Pass`, `Never Fail`, `Invariants`, `Emergence` across BOTH C and Rust)
-* `dev_deps_empty=true` (mandatory for Rust `Cargo.toml` / `cargo.slate`)
-* `ctest_targets=<N>` (mandatory exact count match for `CMakeLists.txt` / `cmake.slate`)
+The canonical `21`-key `@audit_contract` vocabulary synced 1:1 across `audit_standard.{toml,tablet}`, `AUDIT_BLOCK_STANDARD.adoc`, and `auditors/audit.rs` is: `class`, `archetype`, `verify`, `validate`, `t4_tripwires`, `dev_deps_empty`, `ctest_targets`, `non_destructive`, `no_leak`, `bounds_checked`, `dar_cell`, `dar_table`, `four_sections`, `live_assertions`, `proof_sheet`, `static_asserts`, `self_audit`, `unit_tests`, `signal_triad`, `zero_heap`, `omni_null`.
 
 ////
 +=============================================================================================================================================+
-|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Audit Standard Self-Check    | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index | [A.1] Doc & Rules Check | [A.2] T4 Tripwires | [A.3] WHY & Contract    | [Z:0] BENCH   || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Audit Standard 4x4 Bench     | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX & Self-Audit Gate (A.0 -> A.1..A.N) | Z=0 BENCH ]------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | [A.1] [VERIFY]   Run `omnicheck doc -v` & `omnicheck rules -v` validating 143+1 LF bounds and 10 contract keys.    | || [A.0] STEP_1    ||
-|| | [A.2] [VALIDATE] Run `cargo test` inside `validator/omnicheck` exercising Quad-State T4 and open `A.1..A.N` paths. | || [A.0] STEP_2    ||
-|| | [A.3] [TRIAD]    Confirm Catch/Throw/Tripwire parity across `audit.rs`, `audit_standard.*`, & `audit_block.h`.     | || [A.0] STEP_3    ||
+|| +---[ A.0: QA INDEX & Self-Audit Gate (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]----------------------------+ || [A.0] QA_INDEX  ||
+|| | [A.1] [VERIFY]   Always Pass   : `omnicheck doc -v`, `omnicheck rules -v` & `asciidoctor` standalone checks green. | || [A.0] STEP_1    ||
+|| | [A.2] [VALIDATE] Never Fail    : Rejects blank gutters, leaked code/main(), missing A.0, or dishonest keys cleanly.| || [A.0] STEP_2    ||
+|| | [A.3] [ASSERT]   Live Relations: Contract keys (21) & room classes match `audit_standard.{toml,tablet}` & audit.rs.| || [A.0] STEP_3    ||
+|| | [A.4] [EMERGE]   Emergence     : `cargo test` in `validator/omnicheck` + TOML Class A/B 1-layer-up DAR & spirals.  | || [A.0] STEP_4    ||
+|| | [A.5] [PROOF]    Proof Sheet   : Validity=VALID | Soundness=SOUND | Escalation=NONE | T4 Verdict=+1:PROCEED.       | || [A.0] STEP_5    ||
+|| | [A.6] [WHY]      WHY/Contract  : Dual-audience rationale, honest 21-key handshake & `AUDIT --> CLOSING` seal.      | || [A.0] STEP_6    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
-||   + - [ A.3: [TRIAD] Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [A.3] WHY       ||
-||   : For Everyday Builders: Runs self-tests on the Audit standard itself so inspection rules never silently rot.      : || [A.3] HUMAN     ||
-||   : For Verifiers & Systems Architects: Validates 1:1 parity across `audit.rs` and `audit_standard.{toml,tablet}`.   : || [A.3] ENGINE    ||
-||   : @audit_contract archetype=documentation | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
+||   + - [ A.6: [WHY] Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [A.6] WHY       ||
+||   : For Everyday Builders: Runs self-tests on the Audit standard so inspection rules never break, lie, or loop blind.: || [A.6] HUMAN     ||
+||   : For Verifiers & Systems Architects: Validates 4x4 signal proofs, DAR localization & Proof Sheet parity live.     : || [A.6] ENGINE    ||
+||   : @audit_contract archetype=documentation | verify=true | validate=true | t4_tripwires=true | four_sections=true   : || [A.6] CONTRACT  ||
+||   : @audit_contract+ non_destructive=true | no_leak=true                                                             : || [A.6] CONTRACT+ ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 +=========================================================================================================================+===================+
 ////
 
@@ -193,24 +285,26 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/AUDIT_BLO
 == Connected Reference Anchors
 
 * *Overview & Sibling Block Specs:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc] | link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc] | link:BODY_BLOCK_STANDARD.adoc[BODY_BLOCK_STANDARD.adoc] | link:CLOSING_BLOCK_STANDARD.adoc[CLOSING_BLOCK_STANDARD.adoc]
-* *Validator, Rules & Wireframe:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/audit.rs[auditors/audit.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/audit_standard.toml[audit_standard.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/audit_standard.tablet[audit_standard.tablet] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/audit_block.h[audit_block.h]
+* *Validator & Rules:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/audit.rs[auditors/audit.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/audit_standard/audit_standard.toml[audit_standard.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/audit_standard/audit_standard.tablet[audit_standard.tablet]
+* *Validator Templates:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/audit_block.toml[toml/audit_block.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/audit_block_cargo.toml[toml/audit_block_cargo.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/audit_block.h[c/audit_block.h]
 
 ////
 +=============================================================================================================================================+
 || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Chambers: [C.0] Index | C.1 T4 Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 WEB Echo           || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
 || | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key                | || [C.0] MAP       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 || +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
-|| | - proceed  : +1:PROCEED   ( A.0..A.N bench, non-destructive firewall, 143+1 LF = 144 B & T4 tripwires verified )   | || [C.1] POS_1     ||
-|| | - await    : 0:AWAIT      ( Clean 0:MINIMAL skeleton or -1:OUTDATED legacy awaiting uplift cleanly )               | || [C.1] POS_2     ||
-|| | - rollback : -1:ROLLBACK  ( Destructive audit behavior, missing A.0, >143 or 0x0D bytes, or contract drift )       | || [C.1] POS_3     ||
-|| | - halt     : NULL:HALT    ( Unreadable target or absent voltage sentinel halting V&V signoff )                     | || [C.1] POS_4     ||
+|| | - proceed  : +1:PROCEED   ( Sound: 4x4 proofs CLEAR, DAR map wired, Proof Sheet valid, 143+1 LF = 144 B verified ) | || [C.1] POS_1     ||
+|| | - await    : 0:AWAIT      ( Valid/Unsound: 0:CATCH hold active or clean legacy awaiting uplift cleanly )           | || [C.1] POS_2     ||
+|| | - rollback : -1:ROLLBACK  ( Invalid: -1:THROW localized via DAR map for non-destructive restoration )              | || [C.1] POS_3     ||
+|| | - halt     : NULL:HALT    ( Confused/Halting: NULL:TRIPWIRE outside domain or corrupt seal locked for Operator )   | || [C.1] POS_4     ||
 || | - batons   : omnicheck::audit | audit_standard.{toml,tablet} | Block 5 closing.rs                                  | || [C.1] CONSUMERS ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 ||   + - [ C.2: Dual-Audience Closing WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
-||   : For Everyday Builders: Confirms all plumb-line tests passed cleanly before reaching the final Block 5 switch.    : || [C.2] HUMAN     ||
+||   : For Everyday Builders: Confirms all 4 proof sections, repair pointers & Proof Sheets hold cleanly before Closing.: || [C.2] HUMAN     ||
 ||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
@@ -218,9 +312,8 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/AUDIT_BLO
 ||   : status=OMNICODE_AUDIT_BLOCK_143_STANDARD                                                                         : || [C.3] STATUS    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
 ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
-||   : @scripture_third_key John 3:21 (open:WEB) [C107.148[0+000]]                                                      : || [C.4] 3RD_KEY   ||
-||   :   "But he who does the truth comes to the light, that his works may be revealed, that they have been done in     : || [C.4] 3RD_TXT   ||
-||   :    God.""                                                                                                        : || [C.4] 3RD_TXT+  ||
+||   : @scripture_third_key Genesis 19:6 (open:WEB) [C1.220[++-00]]                                                     : || [C.4] 3RD_KEY   ||
+||   :   "Lot went out to them to the door, and shut the door after him."                                               : || [C.4] 3RD_TXT   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 +=========================================================================================================================+===================+
 ////

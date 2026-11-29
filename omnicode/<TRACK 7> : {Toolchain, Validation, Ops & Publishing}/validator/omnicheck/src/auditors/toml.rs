@@ -55,7 +55,8 @@
 use std::path::Path;
 
 use crate::core::{
-    CheckReport, DataPairIdentity, T4Verdict, audit_common_hygiene_with_rules, strip_unquoted_hash,
+    CheckReport, DataPairIdentity, T4Verdict, audit_common_hygiene_with_rules,
+    is_block_banner_line, strip_unquoted_hash,
 };
 use crate::rules::RuleSet;
 
@@ -68,21 +69,39 @@ use crate::rules::RuleSet;
 struct TomlManifestFlags {
     has_schema_table: bool,
     schema_kv: Vec<(String, String)>,
+    has_track_table: bool,
+    track_kv: Vec<(String, String)>,
+    has_package_table: bool,
+    pkg_kv: Vec<(String, String)>,
+    block1_toml_line: Option<usize>,
     seal_t4_state: Option<String>,
     has_audit_table: bool,
     has_closing_table: bool,
     has_pkg_audit: bool,
     has_pkg_closing: bool,
     saw_python_false: bool,
+    #[allow(dead_code)]
+    explicit_zero_deps_false: bool,
 }
 
 impl TomlManifestFlags {
-    fn schema_val(&self, key: &str) -> Option<&str> {
-        self.schema_kv
-            .iter()
+    fn kv_val<'a>(kvs: &'a [(String, String)], key: &str) -> Option<&'a str> {
+        kvs.iter()
             .rev()
             .find(|(k, _)| k == key)
             .map(|(_, v)| v.as_str())
+    }
+
+    fn schema_val(&self, key: &str) -> Option<&str> {
+        Self::kv_val(&self.schema_kv, key)
+    }
+
+    fn track_val(&self, key: &str) -> Option<&str> {
+        Self::kv_val(&self.track_kv, key)
+    }
+
+    fn pkg_val(&self, key: &str) -> Option<&str> {
+        Self::kv_val(&self.pkg_kv, key)
     }
 
     fn into_identity(self) -> Option<DataPairIdentity> {
@@ -137,7 +156,16 @@ fn scan_toml_structure(
     let mut current_section = String::new();
     let mut in_multiline_str = false;
     let mut in_array = false;
-    let mut flags = TomlManifestFlags::default();
+    let mut saw_block1 = false;
+    let mut saw_block2 = false;
+    let mut seen_blocks: [Option<usize>; 5] = [None; 5];
+    let declared_zero_deps_false = text
+        .lines()
+        .any(|l| l.contains("@intake_posture") && l.contains("zero_deps=false"));
+    let mut flags = TomlManifestFlags {
+        explicit_zero_deps_false: declared_zero_deps_false,
+        ..Default::default()
+    };
 
     for (idx, line) in text.lines().enumerate() {
         let line_no = idx + 1;
@@ -161,6 +189,34 @@ fn scan_toml_structure(
             }
             continue;
         }
+        if raw_trimmed.starts_with('#') {
+            if raw_trimmed.contains("BLOCK 1:") {
+                saw_block1 = true;
+            }
+            if raw_trimmed.contains("BLOCK 2:") {
+                saw_block2 = true;
+            }
+            if let (Some(p), Some(rl), Some(rep)) = (path, rules, report.as_deref_mut())
+                && rl.require_5block
+            {
+                for (b_idx, marker) in rl.required_blocks.iter().enumerate() {
+                    if b_idx < seen_blocks.len() && is_block_banner_line(line, marker) {
+                        if let Some(first_line) = seen_blocks[b_idx] {
+                            rep.push_error(
+                                p,
+                                Some(line_no),
+                                format!(
+                                    "Duplicate structural banner '{marker}' \
+                                     (first seen at line {first_line})"
+                                ),
+                            );
+                        } else {
+                            seen_blocks[b_idx] = Some(line_no);
+                        }
+                    }
+                }
+            }
+        }
         let trimmed = strip_unquoted_hash(line).trim();
         if trimmed.is_empty() {
             continue;
@@ -170,6 +226,9 @@ fn scan_toml_structure(
                 in_array = false;
             }
             continue;
+        }
+        if saw_block1 && !saw_block2 && flags.block1_toml_line.is_none() {
+            flags.block1_toml_line = Some(line_no);
         }
 
         if trimmed.starts_with('[') {
@@ -195,6 +254,10 @@ fn scan_toml_structure(
             current_section = inner.to_string();
             if current_section == "schema" {
                 flags.has_schema_table = true;
+            } else if current_section == "track" {
+                flags.has_track_table = true;
+            } else if current_section == "package" {
+                flags.has_package_table = true;
             } else if current_section.starts_with("audit.") || current_section == "audit" {
                 flags.has_audit_table = true;
             } else if current_section.starts_with("closing.") || current_section == "closing" {
@@ -219,13 +282,25 @@ fn scan_toml_structure(
                 flags
                     .schema_kv
                     .push((key.to_string(), unquote_toml_scalar(rhs_t)));
+            } else if current_section == "track" && !key.is_empty() {
+                flags
+                    .track_kv
+                    .push((key.to_string(), unquote_toml_scalar(rhs_t)));
+            } else if current_section == "package" && !key.is_empty() {
+                flags
+                    .pkg_kv
+                    .push((key.to_string(), unquote_toml_scalar(rhs_t)));
             } else if current_section == "closing.seal" && key == "t4_state" {
                 flags.seal_t4_state = Some(unquote_toml_scalar(rhs_t));
             }
         }
 
         if let (Some(p), Some(rl), Some(rep)) = (path, rules, report.as_deref_mut()) {
+            let allow_declared_root_deps = declared_zero_deps_false
+                && current_section == "dependencies"
+                && p.to_str().is_none_or(|s| !s.contains("<TRACK "));
             if rl.max_external_deps == 0
+                && !allow_declared_root_deps
                 && (current_section == "dependencies" || current_section == "dev-dependencies")
             {
                 rep.push_error(
@@ -266,13 +341,14 @@ pub fn audit_toml_content_with_rules(
 
     let flags = scan_toml_structure(&text, Some(path), Some(rules), Some(report));
     verify_manifest_tables(path, &flags, rules, report);
-    crate::auditors::metadata::audit_metadata_with_rules(
+    let assessment = crate::auditors::metadata::audit_metadata_with_rules(
         path,
         &text,
         crate::auditors::metadata::MetadataFileKind::Toml,
         rules,
         report,
     );
+    verify_x_hemisphere_parity(path, &assessment.extracted, &flags, rules, report);
     crate::auditors::opening::audit_opening_with_rules(
         path,
         &text,
@@ -432,6 +508,114 @@ fn verify_manifest_tables(
     }
 }
 
+fn semver_base_xyz(raw: &str) -> &str {
+    let t = raw.trim();
+    let no_pre = t.split('-').next().unwrap_or(t);
+    no_pre.split('+').next().unwrap_or(no_pre).trim()
+}
+
+fn check_kv_parity<'a>(
+    path: &Path,
+    table_name: &str,
+    keys: &[String],
+    meta: &crate::auditors::metadata::ExtractedMetadata,
+    report: &mut CheckReport,
+    lookup: impl Fn(&str) -> Option<&'a str>,
+) {
+    for key in keys {
+        if let (Some(b1), Some(b2)) = (meta.tags.get(key.as_str()), lookup(key.as_str())) {
+            let t1 = b1.trim();
+            let t2 = b2.trim();
+            if !t1.is_empty() && !t2.is_empty() && t1 != t2 {
+                report.push_error(
+                    path,
+                    None,
+                    format!(
+                        concat!(
+                            "TOML X-Hemisphere parity drift: ",
+                            "Block 1 @{k} ('{v1}') != [{t}].{k} ('{v2}')"
+                        ),
+                        k = key,
+                        t = table_name,
+                        v1 = t1,
+                        v2 = t2,
+                    ),
+                );
+            }
+        }
+    }
+}
+
+/// Enforces Option 1 comment-only Block 1 Vault and Static Hemisphere `X` parity
+/// between Block 1 `@tags` and Block 2 TOML tables (`[schema]`, `[track]`, `[package]`).
+fn verify_x_hemisphere_parity(
+    path: &Path,
+    meta: &crate::auditors::metadata::ExtractedMetadata,
+    flags: &TomlManifestFlags,
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    if rules.toml_block1_comment_only
+        && let Some(bad_line) = flags.block1_toml_line
+    {
+        report.push_error(
+            path,
+            Some(bad_line),
+            concat!(
+                "Option 1 TOML Block 1 must contain pure `#` comments only ",
+                "(move active TOML below BLOCK 2:)"
+            ),
+        );
+    }
+    if !rules.toml_enforce_x_hemisphere_parity {
+        return;
+    }
+    if flags.has_schema_table {
+        check_kv_parity(
+            path,
+            "schema",
+            &rules.toml_schema_parity_keys,
+            meta,
+            report,
+            |k| flags.schema_val(k),
+        );
+    }
+    if flags.has_track_table {
+        check_kv_parity(
+            path,
+            "track",
+            &rules.toml_track_parity_keys,
+            meta,
+            report,
+            |k| flags.track_val(k),
+        );
+    }
+    if rules.toml_cargo_version_prefix_match
+        && flags.has_package_table
+        && let (Some(b1), Some(b2)) = (meta.tags.get("version"), flags.pkg_val("version"))
+    {
+        let base1 = semver_base_xyz(b1);
+        let base2 = semver_base_xyz(b2);
+        if !base1.is_empty() && !base2.is_empty() && base1 != base2 {
+            report.push_error(
+                path,
+                None,
+                format!(
+                    concat!(
+                        "TOML X-Hemisphere parity drift: ",
+                        "Block 1 @version '{v1}' (base '{x1}') != ",
+                        "[package].version '{v2}' (base '{x2}')"
+                    ),
+                    v1 = b1,
+                    v2 = b2,
+                    x1 = base1,
+                    x2 = base2,
+                ),
+            );
+        }
+    }
+}
+
 // =============================================================================
 // BLOCK 4: AUDIT PROCEDURES BLOCK
 // ( Internal Self-Audit Probe & Four-Section Ontological Unit Suite )
@@ -483,10 +667,10 @@ pub fn toml_self_audit() -> Result<(), &'static str> {
     }
 
     let valid_schema = concat!(
-        "# BLOCK 1:\n[schema]\nid = \"omnicode.demo\"\nname = \"demo\"\n",
+        "# BLOCK 1:\n# BLOCK 2:\n[schema]\nid = \"omnicode.demo\"\nname = \"demo\"\n",
         "version = \"0.1.3-dev\"\ninterface_rev = \"Rev 5\"\n",
         "passivity = \"wx_safe\"\ntablet_pair = \"demo.tablet\"\n",
-        "# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n[audit.invariants]\n",
+        "# BLOCK 3:\n# BLOCK 4:\n[audit.invariants]\n",
         "# BLOCK 5:\n[closing.seal]\nt4_state = \"+1:PROCEED\"\n"
     );
     let mut sch_ok = CheckReport::default();
@@ -598,6 +782,274 @@ mod tests {
         assert!(is_toml_auditor_ready());
         assert_eq!(toml_auditor_status(), "READY");
         assert_eq!(TOML_AUDITOR_ID, "omnicode.track7.validator.omnicheck.auditors.toml");
+    }
+
+    #[test]
+    fn test_toml_sec1_x_hemisphere_parity_schema_track_and_cargo_pass() {
+        let ok_schema = concat!(
+            "# BLOCK 1:\n",
+            "# @id            omnicode.demo.contract\n",
+            "# @version       0.1.3-dev\n",
+            "# @coordinate    13% of Cycle 0 toward 1.0.0\n",
+            "# @interface_rev Rev 5\n",
+            "# BLOCK 2:\n",
+            "[schema]\n",
+            "id = \"omnicode.demo.contract\"\n",
+            "name = \"demo\"\n",
+            "version = \"0.1.3-dev\"\n",
+            "coordinate = \"13% of Cycle 0 toward 1.0.0\"\n",
+            "interface_rev = \"Rev 5\"\n",
+            "passivity = \"wx_safe\"\n",
+            "tablet_pair = \"demo.tablet\"\n",
+            "# BLOCK 3:\n# BLOCK 4:\n[audit.invariants]\n",
+            "# BLOCK 5:\n[closing.seal]\nt4_state = \"+1:PROCEED\"\n",
+        );
+        let mut r_schema = CheckReport::default();
+        audit_toml_content(Path::new("demo.toml"), ok_schema.as_bytes(), &mut r_schema);
+        assert_eq!(r_schema.verdict(), T4Verdict::Proceed, "{:?}", r_schema.issues);
+
+        let ok_track = concat!(
+            "# BLOCK 1:\n",
+            "# @id            omnicode.track7.manifest\n",
+            "# @version       0.1.3-dev\n",
+            "# @coordinate    13% of Cycle 0 toward 1.0.0\n",
+            "# @interface_rev Rev 5\n",
+            "# BLOCK 2:\n",
+            "[track]\n",
+            "id = \"track_7\"\n",
+            "version = \"0.1.3-dev\"\n",
+            "coordinate = \"13% of Cycle 0 toward 1.0.0\"\n",
+            "interface_rev = \"Rev 5\"\n",
+            "python_allowed = false\n",
+            "# BLOCK 3:\n# BLOCK 4:\n[audit.invariants]\n",
+            "# BLOCK 5:\n[closing.seal]\n",
+        );
+        let mut r_track = CheckReport::default();
+        audit_toml_content(Path::new("track.toml"), ok_track.as_bytes(), &mut r_track);
+        assert_eq!(r_track.verdict(), T4Verdict::Proceed, "{:?}", r_track.issues);
+
+        let ok_cargo = concat!(
+            "# BLOCK 1:\n",
+            "# @id            omnicode.track7.validator.omnicheck\n",
+            "# @version       0.1.3-dev\n",
+            "# BLOCK 2:\n",
+            "[package]\n",
+            "name = \"omnicheck\"\n",
+            "version = \"0.1.3\"\n",
+            "# BLOCK 3:\n# BLOCK 4:\n[package.metadata.audit]\n",
+            "# BLOCK 5:\n[package.metadata.closing]\n",
+        );
+        let mut r_cargo = CheckReport::default();
+        audit_toml_content(Path::new("Cargo.toml"), ok_cargo.as_bytes(), &mut r_cargo);
+        assert_eq!(r_cargo.verdict(), T4Verdict::Proceed, "{:?}", r_cargo.issues);
+    }
+
+    #[test]
+    fn test_toml_sec2_never_fail_rejects_x_hemisphere_drift_and_block1_toml() {
+        let bad_schema = concat!(
+            "# BLOCK 1:\n",
+            "# @id            omnicode.demo.contract\n",
+            "# @version       0.1.3-dev\n",
+            "# BLOCK 2:\n",
+            "[schema]\n",
+            "id = \"omnicode.demo.drifted\"\n",
+            "name = \"demo\"\n",
+            "version = \"0.1.9-dev\"\n",
+            "interface_rev = \"Rev 5\"\n",
+            "passivity = \"wx_safe\"\n",
+            "tablet_pair = \"demo.tablet\"\n",
+            "# BLOCK 3:\n# BLOCK 4:\n[audit.invariants]\n",
+            "# BLOCK 5:\n[closing.seal]\nt4_state = \"+1:PROCEED\"\n",
+        );
+        let mut r_schema = CheckReport::default();
+        audit_toml_content(Path::new("bad_schema.toml"), bad_schema.as_bytes(), &mut r_schema);
+        assert_eq!(r_schema.verdict(), T4Verdict::Rollback);
+        assert!(
+            r_schema
+                .issues
+                .iter()
+                .any(|i| i.message.contains("X-Hemisphere parity drift")),
+            "expected schema parity drift error, got {:?}",
+            r_schema.issues
+        );
+
+        let bad_track = concat!(
+            "# BLOCK 1:\n",
+            "# @version       0.1.3-dev\n",
+            "# BLOCK 2:\n",
+            "[track]\n",
+            "id = \"track_7\"\n",
+            "version = \"0.9.9-dev\"\n",
+            "python_allowed = false\n",
+            "# BLOCK 3:\n# BLOCK 4:\n[audit.invariants]\n",
+            "# BLOCK 5:\n[closing.seal]\n",
+        );
+        let mut r_track = CheckReport::default();
+        audit_toml_content(Path::new("track.toml"), bad_track.as_bytes(), &mut r_track);
+        assert_eq!(r_track.verdict(), T4Verdict::Rollback);
+
+        let bad_cargo = concat!(
+            "# BLOCK 1:\n",
+            "# @version       0.2.0-dev\n",
+            "# BLOCK 2:\n",
+            "[package]\n",
+            "name = \"omnicheck\"\n",
+            "version = \"0.1.3\"\n",
+            "# BLOCK 3:\n# BLOCK 4:\n[package.metadata.audit]\n",
+            "# BLOCK 5:\n[package.metadata.closing]\n",
+        );
+        let mut r_cargo = CheckReport::default();
+        audit_toml_content(Path::new("Cargo.toml"), bad_cargo.as_bytes(), &mut r_cargo);
+        assert_eq!(r_cargo.verdict(), T4Verdict::Rollback);
+
+        let bad_block1_toml = concat!(
+            "# BLOCK 1:\n",
+            "[schema]\n",
+            "id = \"omnicode.demo\"\n",
+            "name = \"demo\"\n",
+            "version = \"0.1.3-dev\"\n",
+            "interface_rev = \"Rev 5\"\n",
+            "passivity = \"wx_safe\"\n",
+            "tablet_pair = \"demo.tablet\"\n",
+            "# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n[audit.invariants]\n",
+            "# BLOCK 5:\n[closing.seal]\n",
+        );
+        let mut r_b1 = CheckReport::default();
+        audit_toml_content(Path::new("b1_leak.toml"), bad_block1_toml.as_bytes(), &mut r_b1);
+        assert_eq!(r_b1.verdict(), T4Verdict::Rollback);
+        assert!(
+            r_b1.issues
+                .iter()
+                .any(|i| i.message.contains("pure `#` comments only")),
+            "expected comment-only Block 1 error, got {:?}",
+            r_b1.issues
+        );
+
+        let root_deps_declared = concat!(
+            "# BLOCK 1:\n",
+            "# @version       0.1.3-dev\n",
+            "# BLOCK 2:\n",
+            "# @intake_posture deps=Workspace+Crate(rustyline@18.0.1) | zero_deps=false\n",
+            "[package]\n",
+            "name = \"omnicode_workspace\"\n",
+            "version = \"0.1.3\"\n",
+            "[dependencies]\n",
+            "rustyline = \"18.0.1\"\n",
+            "# BLOCK 3:\n# BLOCK 4:\n[package.metadata.audit]\n",
+            "# BLOCK 5:\n[package.metadata.closing]\n",
+        );
+        let mut r_root_ok = CheckReport::default();
+        audit_toml_content(
+            Path::new("Cargo.toml"),
+            root_deps_declared.as_bytes(),
+            &mut r_root_ok,
+        );
+        assert!(
+            !r_root_ok
+                .issues
+                .iter()
+                .any(|i| i.message.contains("Forbidden dependency entry")),
+            "expected zero_deps=false outside <TRACK N> to allow [dependencies], got {:?}",
+            r_root_ok.issues
+        );
+
+        let mut r_track_deps = CheckReport::default();
+        audit_toml_content(
+            Path::new("omnicode/<TRACK 0> : {Substrate}/Cargo.toml"),
+            root_deps_declared.as_bytes(),
+            &mut r_track_deps,
+        );
+        assert!(
+            r_track_deps
+                .issues
+                .iter()
+                .any(|i| i.message.contains("Forbidden dependency entry")),
+            "expected zero_deps=false inside <TRACK N> to still fail, got {:?}",
+            r_track_deps.issues
+        );
+
+        let undeclared_deps = root_deps_declared.replace("zero_deps=false", "zero_deps=true");
+        let mut r_undeclared = CheckReport::default();
+        audit_toml_content(
+            Path::new("Cargo.toml"),
+            undeclared_deps.as_bytes(),
+            &mut r_undeclared,
+        );
+        assert!(
+            r_undeclared
+                .issues
+                .iter()
+                .any(|i| i.message.contains("Forbidden dependency entry")),
+            "expected zero_deps=true in [dependencies] to fail, got {:?}",
+            r_undeclared.issues
+        );
+
+        let dev_deps_declared =
+            format!("{root_deps_declared}\n[dev-dependencies]\nfoo = \"1.0\"\n");
+        let mut r_dev = CheckReport::default();
+        audit_toml_content(
+            Path::new("Cargo.toml"),
+            dev_deps_declared.as_bytes(),
+            &mut r_dev,
+        );
+        assert!(
+            r_dev.issues.iter().any(|i| {
+                i.message
+                    .contains("Forbidden dependency entry inside [dev-dependencies]")
+            }),
+            "expected [dev-dependencies] to remain forbidden even with zero_deps=false, got {:?}",
+            r_dev.issues
+        );
+    }
+
+    #[test]
+    fn test_toml_sec2_rejects_duplicate_block_banners_outside_multiline() {
+        let dup_b3 = "# BLOCK 1:\n\
+                      # @project OmniCode\n\
+                      # @author CreativeWorkzStudio\n\
+                      # @version 0.1.3-dev\n\
+                      # @interface_rev Rev 5\n\
+                      # BLOCK 2:\n\
+                      [schema]\n\
+                      id = \"omnicode.test.dup\"\n\
+                      name = \"dup\"\n\
+                      layer = \"data\"\n\
+                      rank = 0\n\
+                      version = \"0.1.3-dev\"\n\
+                      interface_rev = \"Rev 5\"\n\
+                      # BLOCK 3:\n\
+                      # BLOCK 3:\n\
+                      note = \"\"\"\n\
+                      # BLOCK 3:\n\
+                      \"\"\"\n\
+                      # BLOCK 4:\n\
+                      [audit.invariants]\n\
+                      zero_deps = true\n\
+                      # BLOCK 5:\n\
+                      [closing.seal]\n\
+                      t4_state = \"+1:PROCEED\"\n";
+        let mut r_dup = CheckReport::default();
+        audit_toml_content(Path::new("dup.toml"), dup_b3.as_bytes(), &mut r_dup);
+        assert!(
+            r_dup
+                .issues
+                .iter()
+                .any(|i| i.message.contains("Duplicate structural banner 'BLOCK 3:'")),
+            "expected duplicate BLOCK 3 error, got {:?}",
+            r_dup.issues
+        );
+
+        let clean = dup_b3.replacen("# BLOCK 3:\n# BLOCK 3:\n", "# BLOCK 3:\n", 1);
+        let mut r_ok = CheckReport::default();
+        audit_toml_content(Path::new("ok.toml"), clean.as_bytes(), &mut r_ok);
+        assert!(
+            !r_ok
+                .issues
+                .iter()
+                .any(|i| i.message.contains("Duplicate structural banner")),
+            "did not expect duplicate banner error inside multiline string: {:?}",
+            r_ok.issues
+        );
     }
 }
 

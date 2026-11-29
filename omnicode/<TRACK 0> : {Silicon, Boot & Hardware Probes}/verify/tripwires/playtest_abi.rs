@@ -111,24 +111,27 @@ use omnicode_track0::{                                                          
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Stack-Backed Text Formatter & Four-Schema / Six-Omni Tables | Z=0 BOUNDS ]-----------------------------+ || [O.3] Z=0 BOX   ||
 const PLAYTEST_SCHEMA_PAIRS: [(&str, &str); 7] = [                                                                   // | || [O.3] TBL_SCH1  ||
-    ("data/abi/sentinels.toml", "data/abi/sentinels.tablet"),                                                        // | || [O.3] TBL_SCH2  ||
-    ("data/abi/registers.toml", "data/abi/registers.tablet"),                                                        // | || [O.3] TBL_SCH3  ||
-    ("data/abi/trit.toml", "data/abi/trit.tablet"),                                                                  // | || [O.3] TBL_SCH3B ||
-    ("data/abi/chassis.toml", "data/abi/chassis.tablet"),                                                            // | || [O.3] TBL_SCH3C ||
-    ("data/abi/asm_codes.toml", "data/abi/asm_codes.tablet"),                                                        // | || [O.3] TBL_SCH3D ||
-    ("data/profiles/elasticity_tiers.toml", "data/profiles/elasticity_tiers.tablet"),                                // | || [O.3] TBL_SCH4  ||
+    ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] TBL_SCH2  ||
+    ("data/abi/registers/registers.toml", "data/abi/registers/registers.tablet"),                                    // | || [O.3] TBL_SCH3  ||
+    ("data/abi/trit/trit.toml", "data/abi/trit/trit.tablet"),                                                        // | || [O.3] TBL_SCH3B ||
+    ("data/abi/chassis/chassis.toml", "data/abi/chassis/chassis.tablet"),                                            // | || [O.3] TBL_SCH3C ||
+    ("data/abi/asm_codes/asm_codes.toml", "data/abi/asm_codes/asm_codes.tablet"),                                    // | || [O.3] TBL_SCH3D ||
+    (                                                                                                                // | || [O.3] TBL_SCH4A ||
+        "data/profiles/elasticity_tiers/elasticity_tiers.toml",                                                      // | || [O.3] TBL_SCH4B ||
+        "data/profiles/elasticity_tiers/elasticity_tiers.tablet",                                                    // | || [O.3] TBL_SCH4C ||
+    ),                                                                                                               // | || [O.3] TBL_SCH4D ||
     (                                                                                                                // | || [O.3] TBL_SCH5A ||
-        "data/profiles/host_inspiron_16_5640.toml",                                                                  // | || [O.3] TBL_SCH5B ||
-        "data/profiles/host_inspiron_16_5640.tablet",                                                                // | || [O.3] TBL_SCH5C ||
+        "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml",                                            // | || [O.3] TBL_SCH5B ||
+        "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet",                                          // | || [O.3] TBL_SCH5C ||
     ),                                                                                                               // | || [O.3] TBL_SCH5D ||
 ];                                                                                                                   // | || [O.3] TBL_SCHE  ||
 const PLAYTEST_OMNI_FILES: [&str; 6] = [                                                                             // | || [O.3] TBL_OMN1  ||
-    "bedrock/omni/tablet_reader.tape",                                                                               // | || [O.3] TBL_OMN2  ||
-    "bedrock/omni/tablet_reader.omni",                                                                               // | || [O.3] TBL_OMN3  ||
-    "bedrock/omni/bedrock.tape",                                                                                     // | || [O.3] TBL_OMN4  ||
-    "bedrock/omni/bedrock.omni",                                                                                     // | || [O.3] TBL_OMN5  ||
-    "bedrock/omni/scan.tape",                                                                                        // | || [O.3] TBL_OMN6  ||
-    "bedrock/omni/scan.omni",                                                                                        // | || [O.3] TBL_OMN7  ||
+    "bedrock/omni/tablet_reader/tablet_reader.tape",                                                                 // | || [O.3] TBL_OMN2  ||
+    "bedrock/omni/tablet_reader/tablet_reader.omni",                                                                 // | || [O.3] TBL_OMN3  ||
+    "bedrock/omni/bedrock/bedrock.tape",                                                                             // | || [O.3] TBL_OMN4  ||
+    "bedrock/omni/bedrock/bedrock.omni",                                                                             // | || [O.3] TBL_OMN5  ||
+    "bedrock/omni/scan/scan.tape",                                                                                   // | || [O.3] TBL_OMN6  ||
+    "bedrock/omni/scan/scan.omni",                                                                                   // | || [O.3] TBL_OMN7  ||
 ];                                                                                                                   // | || [O.3] TBL_OMNE  ||
 struct StackBuf<const N: usize> {                                                                                    // | || [O.3] ST_BUF    ||
     buf: [u8; N],                                                                                                    // | || [O.3] BUF_ARR   ||
@@ -312,8 +315,8 @@ fn check_five_block_envelope(raw: &[u8]) -> Result<(usize, bool, bool), &'static
     }                                                                                                                // | || [B.1] ENV_SL3   ||
     Ok((                                                                                                             // | || [B.1] ENV_OK1   ||
         lines,                                                                                                       // | || [B.1] ENV_OK2   ||
-        text.contains("data/abi/sentinels.tablet"),                                                                  // | || [B.1] ENV_OK3   ||
-        text.contains("data/abi/registers.tablet"),                                                                  // | || [B.1] ENV_OK4   ||
+        text.contains("data/abi/sentinels/sentinels.tablet"),                                                        // | || [B.1] ENV_OK3   ||
+        text.contains("data/abi/registers/registers.tablet"),                                                        // | || [B.1] ENV_OK4   ||
     ))                                                                                                               // | || [B.1] ENV_OK5   ||
 }                                                                                                                    // | || [B.1] FN_ENVE   ||
 /** Renders the fixed 60-col inner-width (`62` chars/line) Track 0 status card. */                                   // | || [B.1] DOC_CRD   ||
@@ -452,8 +455,8 @@ fn verify_all_omni_envelopes(base: &Path) -> Result<bool, String> {             
     for rel in PLAYTEST_OMNI_FILES {                                                                                 // | || [B.2] OMN_LP    ||
         let raw = read_rel(base, rel)?;                                                                              // | || [B.2] OMN_RAW   ||
         let (lines, has_s, has_r) = check_five_block_envelope(&raw).map_err(str::to_owned)?;                         // | || [B.2] OMN_CHK   ||
-        if rel == "bedrock/omni/tablet_reader.tape" { reader_pair_ok &= has_s; }                                     // | || [B.2] OMN_TP    ||
-        if rel == "bedrock/omni/tablet_reader.omni" { reader_pair_ok &= has_r; }                                     // | || [B.2] OMN_OM    ||
+        if rel == "bedrock/omni/tablet_reader/tablet_reader.tape" { reader_pair_ok &= has_s; }                       // | || [B.2] OMN_TP    ||
+        if rel == "bedrock/omni/tablet_reader/tablet_reader.omni" { reader_pair_ok &= has_r; }                       // | || [B.2] OMN_OM    ||
         println!("  {rel:<34} : {lines} lines | Option A 143-col OK");                                               // | || [B.2] OMN_PR    ||
     }                                                                                                                // | || [B.2] OMN_LPE   ||
     Ok(reader_pair_ok)                                                                                               // | || [B.2] OMN_RET   ||
@@ -467,10 +470,10 @@ fn read_rel(base: &Path, rel: &str) -> Result<Vec<u8>, String> {                
     })                                                                                                               // | || [B.2] RD_FE     ||
 }                                                                                                                    // | || [B.2] FN_RDE    ||
 fn run_live_playtest(base: &Path) -> Result<(), String> {                                                            // | || [B.2] FN_RUN    ||
-    let s_tab_raw = read_rel(base, "data/abi/sentinels.tablet")?;                                                    // | || [B.2] RUN_F1    ||
-    let s_toml_raw = read_rel(base, "data/abi/sentinels.toml")?;                                                     // | || [B.2] RUN_F2    ||
-    let r_tab_raw = read_rel(base, "data/abi/registers.tablet")?;                                                    // | || [B.2] RUN_F3    ||
-    let r_toml_raw = read_rel(base, "data/abi/registers.toml")?;                                                     // | || [B.2] RUN_F4    ||
+    let s_tab_raw = read_rel(base, "data/abi/sentinels/sentinels.tablet")?;                                          // | || [B.2] RUN_F1    ||
+    let s_toml_raw = read_rel(base, "data/abi/sentinels/sentinels.toml")?;                                           // | || [B.2] RUN_F2    ||
+    let r_tab_raw = read_rel(base, "data/abi/registers/registers.tablet")?;                                          // | || [B.2] RUN_F3    ||
+    let r_toml_raw = read_rel(base, "data/abi/registers/registers.toml")?;                                           // | || [B.2] RUN_F4    ||
     let (s_tab, s_tab_tr) = parse_sentinels_tablet_with_trace(&s_tab_raw)                                            // | || [B.2] RUN_P1A   ||
         .map_err(|_| "bad s.tab".to_owned())?;                                                                       // | || [B.2] RUN_P1B   ||
     let (s_toml, s_toml_tr) = parse_sentinels_toml_with_trace(&s_toml_raw)                                           // | || [B.2] RUN_P2A   ||

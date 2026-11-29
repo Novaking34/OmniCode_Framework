@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @coordinate    13% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-11-21
-@updated       2026-11-22
+@updated       2026-11-28
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        Track 0 Data Contracts (data/*/*.{toml,tablet}) <-> Track 7 Gates
@@ -73,7 +73,7 @@ BLOCK 3: BODY BLOCK
 
 == The Rev 5 `[data_contract_policy]` Standard (`ROOM 3.5` & `body_standard`)
 
-Track 7 enforces the passive data standard cleanly across paired policy tables in link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.toml[language_policies.toml], link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/body_standard.toml[body_standard.toml], and `RuleSet::builtin_rev5()`:
+Track 7 enforces the passive data standard cleanly across paired policy tables in link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies/language_policies.toml[language_policies.toml], link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/body_standard/body_standard.toml[body_standard.toml], and `RuleSet::builtin_rev5()`:
 
 [cols="2,2,4",options="header"]
 |===
@@ -126,28 +126,28 @@ All eight Sovereign `140`-col data files (`4` paired datasets, ledger `seq = 8..
 |===
 | Contract Pair | Canonical Schema `id` | Seal `seq` | `.toml` LOC | `.tablet` LOC | Domain Scope & Active Parity Targets
 
-| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers.toml[data/abi/registers.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers.tablet[.tablet])
+| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers/registers.toml[data/abi/registers/*.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers/registers.tablet[.tablet])
 | `omnicode.track0.data.abi.registers`
 | `8` / `9`
 | `665`
 | `147`
 | `27` signed tribble registers (`-13..0..+13`); `26` stored `x 8B = 208B` `RegBank` / `omnicode_regbank_t`; parsed live across `8`-col (140) and `7`-col (100 legacy) by zero-heap Rust (`bedrock/registers/reader.rs`) and C (`include/bedrock/registers/reader.h`).
 
-| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/sentinels.toml[data/abi/sentinels.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/sentinels.tablet[.tablet])
+| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/sentinels/sentinels.toml[data/abi/sentinels/*.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/sentinels/sentinels.tablet[.tablet])
 | `omnicode.track0.data.abi.sentinels`
 | `10` / `11`
 | `411`
 | `132`
 | Tryte5 radix `243` (`3^5`) payload space (`0..242`) + `13` contiguous sentinels (`243..255` / `0xF3..0xFF`), locking `0xF7` (`ESCAPE_DOMAIN`) and `0xFF` (`TRIT_NULL_SENTINEL`); parsed live across `6`-col (140) and `5`-col (100 legacy) by Rust and C dual-readers.
 
-| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/elasticity_tiers.toml[data/profiles/elasticity_tiers.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/elasticity_tiers.tablet[.tablet])
+| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/elasticity_tiers/elasticity_tiers.toml[data/profiles/elasticity_tiers/*.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/elasticity_tiers/elasticity_tiers.tablet[.tablet])
 | `omnicode.track0.data.profiles.elasticity_tiers`
 | `12` / `13`
 | `451`
 | `177`
 | Three vertical envelopes (`min`, `ideal`, `max`), `16` deterministic CSR `@[ -8 ]` (`cap`) bits (`0x0001..0x8000`, high 48 bits `0`), and `7` required Track 0 HAL surfaces matching `track.toml` rank `0..6`. Planned Leg 0 Pass 2 targets: `bedrock/capabilities/`, `hal/surfaces/`.
 
-| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640.toml[data/profiles/host_inspiron_16_5640.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640.tablet[.tablet])
+| link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml[data/profiles/host_inspiron_16_5640/*.{toml,tablet}] (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet[.tablet])
 | `omnicode.track0.data.profiles.host_inspiron_16_5640`
 | `14` / `15`
 | `356`
@@ -160,7 +160,7 @@ All eight Sovereign `140`-col data files (`4` paired datasets, ledger `seq = 8..
 The dual-reader implementation in link:TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc[TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc] reads Block 3 records directly from both `140`-col `.toml` and `.tablet` (while retaining `100`-col legacy vault compatibility):
 
 * **Tablet Parser Hooks (`ROOM 2.1`, `ROOM 2.2`, `ROOM 2.3`, `ROOM 3.1..3.4`):** `.tablet` table rows inside ABI files preserve exact `[CODE group]` gutter markers (`registers.tablet`), `[T4]` gutter badges (`sentinels.tablet`), `8/7` columns in `registers`, and `6/5` columns in `sentinels`, so prose upgrades never disturb Block 3 parsing.
-* **Structural Provenance Assertions (Zero Brittle Line Numbers):** Unit tests in link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/tests/unit/bedrock/registers/reader_unit.rs[registers/reader_unit.rs], link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/tests/unit/bedrock/sentinels/reader_unit.rs[sentinels/reader_unit.rs], and link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/tests/unit/bedrock/c_dual_reader_parity.c[c_dual_reader_parity.c] assert *structural invariants* (`block == 3`, `room_major == 3`, `room_minor == 1..4`, strictly increasing `line_start` across all `27` registers / `13` sentinels, non-inverted `line_end >= line_start`, comment-stripped section markers, and static `128 KiB` C fixture buffers) rather than brittle hardcoded file line indices.
+* **Structural Provenance Assertions (Zero Brittle Line Numbers):** Unit tests in link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/tests/unit/bedrock/registers/reader_unit.rs[registers/reader_unit.rs], link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/tests/unit/bedrock/sentinels/reader_unit.rs[sentinels/reader_unit.rs], and link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/tests/unit/bedrock/readers/c_dual_reader_parity.c[readers/c_dual_reader_parity.c] assert *structural invariants* (`block == 3`, `room_major == 3`, `room_minor == 1..4`, strictly increasing `line_start` across all `27` registers / `13` sentinels, non-inverted `line_end >= line_start`, comment-stripped section markers, and static `128 KiB` C fixture buffers) rather than brittle hardcoded file line indices.
 
 ////
 ================================================================================
@@ -201,7 +201,7 @@ BLOCK 5: CLOSING BLOCK
 
 * *Track 0 Master Spec & Dual-Reader Design:* link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/TRACK.adoc[Track 0 TRACK.adoc] | link:TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc[TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc] | link:OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc]
 * *Language & Geometric Format Specs:* link:../language/formatting/TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc] | link:../language/formatting/FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc]
-* *Toolchain & Policy Validators:* link:../toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc] | link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.toml[language_policies.toml] | link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.tablet[language_policies.tablet]
+* *Toolchain & Policy Validators:* link:../toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc] | link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies/language_policies.toml[language_policies.toml] | link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies/language_policies.tablet[language_policies.tablet]
 
 *License:* Dual-licensed under *MIT OR Apache-2.0*.
 

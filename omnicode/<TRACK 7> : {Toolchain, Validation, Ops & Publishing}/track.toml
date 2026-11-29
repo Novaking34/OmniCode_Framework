@@ -1,52 +1,91 @@
-# +===========================================================================================================================================+
-# || BLOCK 1: METADATA VAULT | Track 7 Sovereign Track Policy Contract (143+1 LF = 144 B)             | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
 # +=======================================================================================================================+===================+
-# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-----------------------------------+ || [Z:0] M.1..M.3  ||
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 7 Sovereign Policy Contract       | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect contract summary.        | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
 # || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
 # || | @file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/track.toml                                  | || [M.1] FILE      ||
-# || | @id            omnicode.track7.contract                                                                          | || [M.2] IDENTITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track7.contract                                                                          | || [M.2] ID        ||
 # || | @group         track7.root.contract                                                                              | || [M.2] GROUP     ||
 # || | @layer         Track 7 Governance - Sovereign Track Policy Contract                                              | || [M.2] LAYER     ||
 # || | @archetype     operational | track_policy_manifest | wx_safe                                                     | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_track_policy ] | Option A 143+1 LF = 144 B                               | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
 # || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-27                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-----------------------------------+ || [Z:0] M.4..M.6  ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
 # || | @system        OmniCode Track 7 Policy Manifest & Validator Governance Truth Source                              | || [M.4] SYSTEM    ||
 # || | @role          Pin Track 7 Toolchains, 6-Layer DAG, Zero-Python Law & Data Rule Paths                            | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B Vault; 1:1 Twin of track.frame)                   | || [M.4] MATURITY  ||
-# || | @chassis       clean-room | Rust 2024 | zero external crates | C99..23 + C++20..23 | wx_safe                     | || [M.5] CHASSIS   ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD | 1:1 Twin of track.frame)                         | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       clean-room | Rust 2024 | Go 1.26 | zero external crates | C99..23 + C++20..23 | wx_safe           | || [M.5] PROFILE   ||
 # || | @scale         O(L) 6-layer downward DAG over 7 validator rule pairs; <=100 code in 143+1 LF hull                | || [M.5] SCALE     ||
-# || | @seams         pairs: track.frame | doc: TRACK.adoc | bin: validator/omnicheck | rules: validator/rules          | || [M.6] SEAMS     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | @format        toml_track_policy                                                                                 | || [EXT] FORMAT    ||
+# || | @schema_kind   track_policy_frame                                                                                | || [EXT] SCHEMA    ||
+# || | @envelope      NULL:HALT | MIN=16 | IDEAL=64 | MAX=256                                                           | || [EXT] ENVELOPE  ||
+# || | @tags          domain:toolchain track:7 policy:dagger wx_safe:true                                               | || [EXT] CUSTOM    ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         pairs: track.frame | doc: TRACK.adoc | validator/omnicheck | infra/omni | validator/{rules,ledger}| || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B; max_line_cols=100; banner=80).          | || [M.6] INVAR 1   ||
-# || | 2. Zero external crates, zero operational Python (`python_allowed=false`), strict W^X passivity.                 | || [M.6] INVAR 2   ||
+# || |                2. Zero external crates, zero operational Python (`python_allowed=false`), strict W^X passivity.  | || [M.6] INVAR 2   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
 # ||   : @scripture_kjv Isaiah 28:16                                                                                    : || [Z:-1] KJV (0)  ||
 # ||   :   "Behold, I lay in Zion for a foundation a stone, a tried stone, a precious corner stone..." [C74.198]        : || [Z:-1] ANCHOR   ||
 # ||   : @scripture_web Ephesians 2:20                                                                                  : || [Z:-1] WEB (+1) ||
 # ||   :   "...built on the foundation of the apostles and prophets, Christ Jesus himself being the chief cornerstone":   || [Z:-1] LIGHT    ||
 # ||   : @principle     Tried cornerstones anchor Track 7 toolchains with zero dependency drift                         : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:68df5cbf7f6241973fb661f0:19f93c5cc2b02b03ce9bb56041710ab3ddaa73302ba24f70       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:e1bf923139262e7d1ed9eaf1:32be97d939dd824fd32de334371ee683546343559e336520       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Lists Track 7's approved tools, directory rules, and safety checks in plain view      : || [M.8] HUMAN     ||
-# ||   :     so automated builds stay simple, offline, and free of hidden dependencies.                                 : || [M.8] HUMAN     ||
+# ||   :     so automated builds stay simple, offline, and free of hidden dependencies.                                 : || [M.8] HUMAN+    ||
 # ||   :   For Systems Programmers & Architects: Establishes Track 7's TrackPolicy truth table (`track_frame` 1:1 twin),: || [M.8] ENGINE    ||
-# ||   :     6-layer acyclic DAG (`standards` -> `infra`), and Option A 143+1 LF = 144 B structural compliance.         : || [M.8] ENGINE    ||
+# ||   :     6-layer acyclic DAG (`standards` -> `infra`), and Option A 143+1 LF = 144 B structural compliance.         : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
-# +===========================================================================================================================================+
-# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Track Policy Intake     | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-# || Level 2 Chambers: O.1 Identity | O.2 Firewall | O.3 Bounds | O.4 Extensions | O.5 Model | O.6 Gate                   || [Z:0] BLUEPRINT ||
+
 # +=======================================================================================================================+===================+
-# || +---[ O.1: Folded Track Identity & Supported Toolchains | Z=0 VESTIBULE SURFACE ]----------------------------------+ || [O.1] Z=0 BOX   ||
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class A Track 7 Axioms | [Z:+1] THRESHOLD           || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Identity | O.2 Firewall | O.3 Bounds | O.4 Units | O.5 Model | O.6 Gate          || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Class A Track 7 Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : OmniCode Track 7 (`[track]`, `[toolchains]`, `[filesystem]`, `[toolchain_units]`).     | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Track Identity & Toolchains : Folded `[track]` & `[toolchains]` pins (zero-orphan at t = 0).    | || [O.0] ITEM_1    ||
+# || | - [O.2]    Zero-Bloat & W^X Firewall         : Zero external Rust deps (`0`), zero Python, strict `wx_safe`.     | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Geometry & Extensions       : `[filesystem]` isolating `.tablet` data vs `.omni`/`.tape` code.  | || [O.0] ITEM_3    ||
+# || | - [O.4]    Standalone Toolchain Units        : `[toolchain_units]` listing `omnicheck`, `omnitool`, `omni`, 15.  | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual Model & Intake Gate          : Plain human + systems model + verified `class=toml_opening` seal. | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: Folded Track Identity & Supported Toolchains | Z=0 VESTIBULE SURFACE ]----------------------------------+ || [REQ] O.1 TRACK ||
+# || | DOC: WHAT - Declares Track 7 identity (`track_7`), zero-Python lock, Rust/C/C++/Go & AsciiDoc toolchains.        | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures toolchain versions and paths power on cleanly at t = 0.          | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched 1:1 with `track.frame` (`TrackPolicy`) and Block 1 `@tags` ahead of Block 3 layer DAG.       | || [O.1] DOC_HOW   ||
 [track]                                                                                                               # | || [O.1] TRACK     ||
 id = "track_7"                                                                                                        # | || [O.1] ID        ||
 number = 7                                                                                                            # | || [O.1] NUMBER    ||
@@ -65,15 +104,23 @@ python_allowed = false                                                          
 rust_edition = "2024"                                                                                                 # | || [O.1] EDITION   ||
 rust_msrv = "1.93.1"                                                                                                  # | || [O.1] MSRV      ||
 rust_verified = "1.100.0"                                                                                             # | || [O.1] VERIFIED  ||
+go_min_version = "1.26.0"                                                                                             # | || [O.1] GO_MIN    ||
+go_verified = "1.26.8"                                                                                                # | || [O.1] GO_VER    ||
 c_standards = ["c99", "c11", "c17", "c23"]                                                                            # | || [O.1] C_STDS    ||
 cpp_compat_standards = ["c++20", "c++23"]                                                                             # | || [O.1] CXX_STDS  ||
 header_dirs = []                                                                                                      # | || [O.1] HEADERS   ||
 doc_compiler = "asciidoctor"                                                                                          # | || [O.1] DOC_TOOL  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 # || +---[ O.2: Zero-Bloat & W^X Safety Firewall | Z=0 FIREWALL ]-------------------------------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Enforces zero external Rust crates (`0`), zero operational Python, and passive W^X safety.           | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Validator and CLI tooling must build cleanly offline without external supply-chain drift.            | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Enforced across `[track].python_allowed=false`, `omnicheck/Cargo.toml` & `auditors/opening.rs`.      | || [O.2] DOC_HOW   ||
 # || | Zero external crates (`max_external_rust_deps=0`); zero operational Python (`python_allowed=false`); wx_safe.    | || [O.2] GUARD     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-# || +---[ O.3: Track 7 Physical Ceiling & Extensions | Z=0 SILICON BOUNDS ]--------------------------------------------+ || [O.3] BOUNDS    ||
+# || +---[ O.3: Track 7 Physical Ceiling & Extensions | Z=0 SILICON BOUNDS ]--------------------------------------------+ || [REQ] O.3 BOUNDS||
+# || | DOC: WHAT - Pins Option A `143+1 LF = 144 B` geometry and `[filesystem]` W^X file extensions upfront.            | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero magic suffix checks reach Block 3: all audited file extensions live as Block 2 axioms.          | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `[filesystem]` separates passive `.tablet`/`.toml` data from `.omni`/`.tape` code & `.frame` rules.  | || [O.3] DOC_HOW   ||
 # || | Option A Governance: 143+1 LF = 144 B (`L(10)=121` court); Rust sources stay <=100 cols & <=80-col banners.      | || [O.3] GEOMETRY  ||
 [filesystem]                                                                                                          # | || [O.3] FS_SEC    ||
 data_dirs = ["validator/rules"]                                                                                       # | || [O.3] DATA_DIRS ||
@@ -84,156 +131,286 @@ transpile_text_target = ".toml"                                                 
 code_ext = [".omni", ".tape"]                                                                                         # | || [O.3] CODE_EXT  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Standalone Toolchain Units | Z=0 TOOL UNITS ]-----------------------------------------------------------+ || [O.4] UNITS     ||
+# || | DOC: WHAT - Declares `omnicheck`, `omnitool`, `omni` Go conductor, and all 15 active auditor domain modules.     | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: new auditor domains register here without changing Track 7 layer flow.  | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - `[toolchain_units]` maps cleanly to `omnicheck::auditors::ACTIVE_AUDITORS` and `cli.rs` dispatch.    | || [O.4] DOC_HOW   ||
 [toolchain_units]                                                                                                     # | || [O.4] UNITS_SEC ||
 standalone_validator = "omnicheck"                                                                                    # | || [O.4] VALIDATOR ||
 unified_chain = "omnitool"                                                                                            # | || [O.4] CHAIN_CLI ||
-auditors = ["adoc", "toml", "tablet", "frame", "slate",                                                               # | || [O.4] AUDIT_A   ||
-            "rust_src", "c_src", "go_src", "omni_tape", "track"]                                                      # | || [O.4] AUDIT_B   ||
+conductor = "omni"                                                                                                    # | || [O.4] CONDUCTOR ||
+auditors = ["adoc", "toml", "tablet", "frame", "slate", "rust_src", "c_src",                                          # | || [O.4] AUDIT_A   ||
+            "go_src", "omni_tape", "track", "metadata", "opening", "body",                                            # | || [O.4] AUDIT_B   ||
+            "audit", "closing"]                                                                                       # | || [O.4] AUDIT_C   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] MODEL     ||
 # ||   : For Everyday Builders: Declares all approved compilers, folders, and rules cleanly up front before layers run. : || [O.5] HUMAN     ||
 # ||   : For Systems Programmers & Architects: Folding `[track]` and `[toolchains]` into O.1 keeps zero orphan lines    : || [O.5] ENGINE    ||
-# ||   :   and locks exact 1:1 `TrackPolicy` equivalence with `track.frame` across `frame.rs` & `track.rs`.             : || [O.5] ENGINE    ||
+# ||   :   while locking exact 1:1 `TrackPolicy` parity & co-located `DOC:` lines for `Data <-> Code <-> Docs`.         : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] GATE      ||
-# ||   : @intake_posture wx_safe=true | zero_deps=true | python=false | width_ceiling=143 | record_bytes=144            : || [O.6] POSTURE   ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | python=false | width_ceiling=143          : || [O.6] POSTURE   ||
+# ||   : @intake_posture+ record_bytes=144 | no_leak=true                                                               : || [O.6] POSTURE+  ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
-# +===========================================================================================================================================+
-# || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Track 7 6-Layer DAG & Seams                    | [Z:+1] BODY || [Z:+1] BODY     ||
-# || Level 2 Cogs: [B.0] Org Chart | [B.1] Rank 0 | [B.2] Rank 1 Validator | [B.3] Rank 2..3 | [B.4] Seams | [B.5] WHY    || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: Internal Org Chart & 6-Layer Track 7 Cogs | Z=0 NAVIGATION MAP ]----------------------------------------+ || [B.0] ORG_CHART ||
-# || | - [B.1] [Square]   Rank 0 (`standards`, `validator_rules`): Pure passive W^X documentation & rule truth tables.  | || [B.0] COG_1     ||
-# || | - [B.2] <Triangle> Rank 1 (`validator`): `omnicheck` / `omnitool` library depending only strictly downward.      | || [B.0] COG_2     ||
-# || | - [B.3] {Circle}   Rank 2..3 (`validator_tests`, `publishing`, `infra`): Verification suites & release conduits. | || [B.0] COG_3     ||
-# || | - [B.4] {Circle}   Cross-Track `[seams]`: Inbound rules -> Outbound governance over Tracks 0..6.                 | || [B.0] COG_4     ||
-# || | - [B.5] Z=-1 WHY & @body_contract: Downward acyclic DAG verified 1:1 with `track.frame` & zero leaks.            | || [B.0] COG_5     ||
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Track 7 6-Layer DAG & Seams                                 || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1] Rank 0 | [B.2] Rank 1 Validator | [B.3] Rank 2..3 | [B.4] Seams | [B.5] Sanctuary   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.5 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]------------+ || [B.0] ORG_CHART ||
+# || | - [B.1] [Square]   Rank 0 (`standards`, `validator_rules`): Pure passive W^X documentation & rule truth tables.  | || [B.0] ROOM_1    ||
+# || | - [B.2] <Triangle> Rank 1 (`validator`): `omnicheck` / `omnitool` library depending only strictly downward.      | || [B.0] ROOM_2    ||
+# || | - [B.3] {Circle}   Rank 2..3 (`validator_tests`, `publishing`, `infra`): Verification suites & release conduits. | || [B.0] ROOM_3    ||
+# || | - [B.4] {Circle}   Cross-Track `[seams]`: Inbound rules -> Outbound governance over Tracks 0..6.                 | || [B.0] ROOM_4    ||
+# || | - [B.5] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `layers=6`, `acyclic_dag`).| || [B.0] ROOM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-# || +---[ B.1: Rank 0 Foundation Layers (`standards`, `validator_rules`) | Z=0 COGS ]----------------------------------+ || [B.1] RANK_0    ||
-[[layers]]                                                                                                            # | || [B.1] LAYER_0A  ||
-name = "standards"                                                                                                    # | || [B.1] L0A_NAME  ||
-rank = 0                                                                                                              # | || [B.1] L0A_RANK  ||
-allowed_dependencies = []                                                                                             # | || [B.1] L0A_DEPS  ||
-path = "standards"                                                                                                    # | || [B.1] L0A_PATH  ||
-[[layers]]                                                                                                            # | || [B.1] LAYER_0B  ||
-name = "validator_rules"                                                                                              # | || [B.1] L0B_NAME  ||
-rank = 0                                                                                                              # | || [B.1] L0B_RANK  ||
-allowed_dependencies = []                                                                                             # | || [B.1] L0B_DEPS  ||
-path = "validator/rules"                                                                                              # | || [B.1] L0B_PATH  ||
+# || +---[ B.1: [Square] Rank 0 Foundation Layers (standards, validator_rules) | Z=0 COGS ]-----------------------------+ || [B.1] RANK_0    ||
+# || | DOC: WHAT - Defines Rank 0 zero-dependency foundation layers (`standards`, `validator_rules`).                   | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Root specs and rule truth tables need empty dependency sets so downward DAG edges stay grounded.     | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Checked by `body.rs` `acyclic_dag=true` verifier and `track.rs` against `track.frame` cleanly.       | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Standards Layer (Rank 0 Foundation Docs) ]---------------------------------------------------------- | || [B.1.1] STD_LYR ||
+[[layers]]                                                                                                            # | || [B.1.1] L0A     ||
+name = "standards"                                                                                                    # | || [B.1.1] L0A_NM  ||
+rank = 0                                                                                                              # | || [B.1.1] L0A_RNK ||
+allowed_dependencies = []                                                                                             # | || [B.1.1] L0A_DEP ||
+path = "standards"                                                                                                    # | || [B.1.1] L0A_PTH ||
+# || | ---[ B.1.2: Validator Rule Truth Tables Layer (Rank 0) ]-------------------------------------------------------- | || [B.1.2] RUL_LYR ||
+[[layers]]                                                                                                            # | || [B.1.2] L0B     ||
+name = "validator_rules"                                                                                              # | || [B.1.2] L0B_NM  ||
+rank = 0                                                                                                              # | || [B.1.2] L0B_RNK ||
+allowed_dependencies = []                                                                                             # | || [B.1.2] L0B_DEP ||
+path = "validator/rules"                                                                                              # | || [B.1.2] L0B_PTH ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-# || +---[ B.2: Rank 1 Core Engine (`validator`) | Z=0 COGS ]-----------------------------------------------------------+ || [B.2] RANK_1    ||
-[[layers]]                                                                                                            # | || [B.2] LAYER_1   ||
-name = "validator"                                                                                                    # | || [B.2] L1_NAME   ||
-rank = 1                                                                                                              # | || [B.2] L1_RANK   ||
-allowed_dependencies = ["standards", "validator_rules"]                                                               # | || [B.2] L1_DEPS   ||
-path = "validator/omnicheck/src"                                                                                      # | || [B.2] L1_PATH   ||
+# || +---[ B.2: <Triangle> Rank 1 Core Validator Engine (validator) | Z=0 COGS ]----------------------------------------+ || [B.2] RANK_1    ||
+# || | DOC: WHAT - Declares the core Rust `validator` engine depending strictly on Rank 0 layers.                       | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Isolates auditing algorithms cleanly from test harnesses and publishing scripts above it.            | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Mapped 1:1 to `validator/omnicheck/src` and verified strictly downward by `body.rs`.                 | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Core Validator Source Crate Layer (Rank 1) ]-------------------------------------------------------- | || [B.2.1] VAL_LYR ||
+[[layers]]                                                                                                            # | || [B.2.1] L1      ||
+name = "validator"                                                                                                    # | || [B.2.1] L1_NAME ||
+rank = 1                                                                                                              # | || [B.2.1] L1_RANK ||
+allowed_dependencies = ["standards", "validator_rules"]                                                               # | || [B.2.1] L1_DEPS ||
+path = "validator/omnicheck/src"                                                                                      # | || [B.2.1] L1_PATH ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-# || +---[ B.3: Rank 2..3 Suites, Publishing & Infra (`validator_tests`, `publishing`, `infra`) | Z=0 COGS ]------------+ || [B.3] RANK_2_3  ||
-[[layers]]                                                                                                            # | || [B.3] LAYER_2A  ||
-name = "validator_tests"                                                                                              # | || [B.3] L2A_NAME  ||
-rank = 2                                                                                                              # | || [B.3] L2A_RANK  ||
-allowed_dependencies = ["standards", "validator_rules", "validator"]                                                  # | || [B.3] L2A_DEPS  ||
-path = "validator/omnicheck/tests"                                                                                    # | || [B.3] L2A_PATH  ||
-[[layers]]                                                                                                            # | || [B.3] LAYER_2B  ||
-name = "publishing"                                                                                                   # | || [B.3] L2B_NAME  ||
-rank = 2                                                                                                              # | || [B.3] L2B_RANK  ||
-allowed_dependencies = ["standards", "validator_rules", "validator"]                                                  # | || [B.3] L2B_DEPS  ||
-path = "publishing"                                                                                                   # | || [B.3] L2B_PATH  ||
-[[layers]]                                                                                                            # | || [B.3] LAYER_3   ||
-name = "infra"                                                                                                        # | || [B.3] L3_NAME   ||
-rank = 3                                                                                                              # | || [B.3] L3_RANK   ||
-allowed_dependencies = ["standards", "validator_rules", "validator", "publishing"]                                    # | || [B.3] L3_DEPS   ||
-path = "infra"                                                                                                        # | || [B.3] L3_PATH   ||
+# || +---[ B.3: {Circle} Rank 2..3 Suites, Publishing & CLI Infra | Z=0 COGS ]------------------------------------------+ || [B.3] RANK_2_3  ||
+# || | DOC: WHAT - Declares Rank 2 verification/publishing layers and Rank 3 Go CLI orchestration (`infra`).            | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Tests and launchers sit cleanly above core validation so infra never pulls cycles downward.          | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Divided into Rank 2 verification/publishing (`B.3.1`) and Rank 3 `infra` CLI (`B.3.2`).              | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Rank 2 Verification Suites & Publishing Layers ]---------------------------------------------------- | || [B.3.1] RANK_2  ||
+[[layers]]                                                                                                            # | || [B.3.1] L2A     ||
+name = "validator_tests"                                                                                              # | || [B.3.1] L2A_NM  ||
+rank = 2                                                                                                              # | || [B.3.1] L2A_RNK ||
+allowed_dependencies = ["standards", "validator_rules", "validator"]                                                  # | || [B.3.1] L2A_DEP ||
+path = "validator/omnicheck/tests"                                                                                    # | || [B.3.1] L2A_PTH ||
+[[layers]]                                                                                                            # | || [B.3.1] L2B     ||
+name = "publishing"                                                                                                   # | || [B.3.1] L2B_NM  ||
+rank = 2                                                                                                              # | || [B.3.1] L2B_RNK ||
+allowed_dependencies = ["standards", "validator_rules", "validator"]                                                  # | || [B.3.1] L2B_DEP ||
+path = "publishing"                                                                                                   # | || [B.3.1] L2B_PTH ||
+# || | ---[ B.3.2: Rank 3 Orchestrator & Build/Gate CLI Layer (infra) ]------------------------------------------------ | || [B.3.2] RANK_3  ||
+[[layers]]                                                                                                            # | || [B.3.2] L3      ||
+name = "infra"                                                                                                        # | || [B.3.2] L3_NAME ||
+rank = 3                                                                                                              # | || [B.3.2] L3_RANK ||
+allowed_dependencies = ["standards", "validator_rules", "validator", "publishing"]                                    # | || [B.3.2] L3_DEPS ||
+path = "infra"                                                                                                        # | || [B.3.2] L3_PATH ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
-# || +---[ B.4: Inbound Rules & Outbound Cross-Track Seams | Z=0 SEAMS ]------------------------------------------------+ || [B.4] SEAMS     ||
-[seams]                                                                                                               # | || [B.4] SEAMS_SEC ||
-inbound = ["../docs/toolchain/", "validator/rules/"]                                                                  # | || [B.4] INBOUND   ||
-outbound = ["track_0", "track_1", "track_2", "track_3", "track_4", "track_5", "track_6"]                              # | || [B.4] OUTBOUND  ||
+# || +---[ B.4: {Circle} Inbound Rules & Outbound Cross-Track Seams ([seams]) | Z=0 COGS ]------------------------------+ || [B.4] SEAMS     ||
+# || | DOC: WHAT - Documents inbound doc/rule anchors and outbound audit custody across Tracks 0..6.                    | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Makes Track 7's workspace-wide oversight boundary explicit and inspectable without side effects.     | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Cross-checked statically by Track 7 health audits against live sibling track directories.            | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Directional Inbound & Outbound Governance Seams ([seams]) ]----------------------------------------- | || [B.4.1] PORTS   ||
+[seams]                                                                                                               # | || [B.4.1] SEAMS_S ||
+inbound = ["../docs/toolchain/", "../docs/language/formatting/", "validator/rules/"]                                  # | || [B.4.1] INBOUND ||
+outbound = ["track_0", "track_1", "track_2", "track_3", "track_4", "track_5", "track_6"]                              # | || [B.4.1] OUTBND  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
-# ||   + - [ B.5: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + || [B.5] WHY       ||
-# ||   : For Everyday Builders: Clear ranked layers stop test tools or publishing scripts from leaking down into rules. : || [B.5] HUMAN     ||
+# ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Clear ranked layers stop test tools or publishing scripts from leaking down.            : || [B.5] HUMAN     ||
 # ||   : For Systems Programmers & Architects: Guarantees acyclic rank dependency order across 6 Track 7 subsystems.    : || [B.5] ENGINE    ||
-# ||   : @body_contract archetype=operational | layers=6 | acyclic_dag=true | no_leak=true                              : || [B.5] CONTRACT  ||
+# ||   : @body_contract class=toml_body | archetype=operational | layers=6 | acyclic_dag=true | no_leak=true            : || [B.5] CONTRACT  ||
+# ||   : Track 7 6-layer downward DAG & cross-track governance seams verified; yielding cleanly to Block 4 QA bench.    : || [B.5] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
 # +=======================================================================================================================+===================+
-# +===========================================================================================================================================+
-# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Track 7 QA Gates           | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
-# || Level 2 Rooms: [A.0] QA Index | [A.1] Invariants | [A.2] CLI Commands | [A.3] Tripwires & WHY        | [Z:0] BENCH   || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ A.0: QA INDEX & Track 7 Verification Bench | Z=0 BENCH ]-----------------------------------------------------+ || [A.0] QA_INDEX  ||
-# || | [A.1] Enforce `[audit.invariants]` (`max_line_cols=100`, `banner=80` on `.rs`; `143+1` Option A on contracts).   | || [A.0] STEP_1    ||
-# || | [A.2] Execute `[audit.commands]` (`omnicheck`, `omnitool`, `asciidoctor`, `clippy`, `cargo test`, `cargo doc`).  | || [A.0] STEP_2    ||
-# || | [A.3] Enforce quad-state `[audit.tripwires]` and honest `@audit_contract` before Block 5 closing handoff.        | || [A.0] STEP_3    ||
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Track 7 4x4 Proofs & DAR   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Track 7 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]----------------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Track 7 operational contract (`[audit.invariants]` + 4x4 proofs + DAR + Proof Sheet).   | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` structural, line-col, 0-dep & layer parity bounds.   | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` hostile crate, Python shebang & layer leak gates.    | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` live Track 7 CLI checks (`omnicheck`, `clippy`).     | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
-# || +---[ A.1: Track 7 Structural Invariant Table | Z=0 INVARIANTS ]---------------------------------------------------+ || [A.1] INVAR_BOX ||
-[audit.invariants]                                                                                                    # | || [A.1] INVAR_SEC ||
-require_5block = true                                                                                                 # | || [A.1] FIVE_BLK  ||
-ascii_only = true                                                                                                     # | || [A.1] ASCII     ||
-structural_banner_cols = 80                                                                                           # | || [A.1] BANNER_80 ||
-max_line_cols = 100                                                                                                   # | || [A.1] CODE_100  ||
-max_external_rust_deps = 0                                                                                            # | || [A.1] ZERO_DEPS ||
-python_allowed = false                                                                                                # | || [A.1] NO_PYTHON ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Track 7 Structural Invariants) | Z=0 ALWAYS_PASS ]--------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Enforces Track 7 line/banner caps, 5-block law, zero external crates, zero Python & 6 DAG layers.    | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on fractured Track 7 build invariants.        | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` exports machine-readable bounds consumed by `TrackPolicy` in `rules.rs`.        | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] INV_SEC ||
+require_5block = true                                                                                                 # | || [A.1.1] FIVEBLK ||
+ascii_only = true                                                                                                     # | || [A.1.1] ASCII   ||
+structural_banner_cols = 80                                                                                           # | || [A.1.1] BANNER  ||
+max_line_cols = 100                                                                                                   # | || [A.1.1] CODE100 ||
+max_external_rust_deps = 0                                                                                            # | || [A.1.1] ZERODEP ||
+python_allowed = false                                                                                                # | || [A.1.1] NOPY    ||
+expected_layer_count = 6                                                                                              # | || [A.1.1] LAYERS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
-# || +---[ A.2: Self-Contained Audit Commands & Tripwires | Z=0 BENCH ]-------------------------------------------------+ || [A.2] CMD_BOX   ||
-[audit.commands]                                                                                                      # | || [A.2] CMD_SEC   ||
-omnicheck_status = "omnicheck status -v"                                                                              # | || [A.2] STATUS    ||
-omnicheck_rules = "omnicheck rules -v"                                                                                # | || [A.2] RULES     ||
-omnicheck_self_track = "omnicheck track -v ."                                                                         # | || [A.2] TRACK     ||
-omnitool_all = "omnitool --all"                                                                                       # | || [A.2] TOOL_ALL  ||
-omnitool_check = "omnitool --omnicheck status"                                                                        # | || [A.2] TOOL_CHK  ||
-doc_check = "asciidoctor --failure-level=WARN -o /dev/null TRACK.adoc"                                                # | || [A.2] DOC_CHK   ||
-rust_clippy = "cargo clippy --all-targets -- -D warnings"                                                             # | || [A.2] CLIPPY    ||
-rust_test = "cargo test"                                                                                              # | || [A.2] TEST      ||
-rust_doc = "RUSTDOCFLAGS='-D warnings' cargo doc --no-deps --document-private-items"                                  # | || [A.2] RUSTDOC   ||
-[audit.tripwires]                                                                                                     # | || [A.2] TRIP_SEC  ||
-proceed_pos1 = "All rules pair 1:1, crate self-audits green, docs warn-free"                                          # | || [A.2] TRIP_POS1 ||
-await_0 = "Track 7 governance armed awaiting downstream Track activation"                                             # | || [A.2] TRIP_0    ||
-rollback_neg1 = "TOML/tablet rule drift, crate dependency added, or framing break"                                    # | || [A.2] TRIP_NEG1 ||
-halt_null = "Operational Python introduced or W^X rule violated"                                                      # | || [A.2] TRIP_NULL ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` triggers on dep leaks, Python & layer breaches.   | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves Track 7 gates fail closed when someone slips a dependency, script, or backward DAG edge.      | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits without mutating files on disk.                | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_external_crate = "returns -1:ROLLBACK when any non-std crate enters Track 7"                                   # | || [A.2.1] BAD_DEP ||
+reject_python_shebang = "triggers NULL:HALT if operational .py appears in Track 7"                                    # | || [A.2.1] NO_PY   ||
+reject_layer_leak = "returns -1:ROLLBACK when validator/infra rank exceeds acyclic DAG"                               # | || [A.2.1] DAG_LK  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
-# ||   + - [ A.3: Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [A.3] WHY       ||
-# ||   : For Everyday Builders: Clear rules check Track 7 safely without deleting or rewriting code automatically.      : || [A.3] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Keeps .rs 100-col limit intact while contracts run at Option A 143+1 LF.   : || [A.3] ENGINE    ||
-# ||   : @audit_contract archetype=operational | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures live Track 7 status across `omnicheck`, `omnitool`, `omni`, `asciidoctor`, Cargo & Go.      | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero stale claims: falling below `+1:CLEAR` flags rule data load, axiom, or theorem drift fast.      | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` runs read-only verification commands & checks live Track 7 parity.              | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_status = "../target/release/omnicheck status -v"                                                            # | || [A.3.1] STATUS  ||
+omnicheck_rules = "../target/release/omnicheck rules -v"                                                              # | || [A.3.1] RULES   ||
+omnicheck_self_track = "../target/release/omnicheck track -v ."                                                       # | || [A.3.1] TRACK   ||
+omnitool_all = "../target/release/omnitool --all"                                                                     # | || [A.3.1] TOOLALL ||
+omnitool_check = "../target/release/omnitool --omnicheck status"                                                      # | || [A.3.1] TOOLCHK ||
+omni_gate = "../target/release/omni gate t7"                                                                          # | || [A.3.1] GATE_T7 ||
+doc_check = "asciidoctor --failure-level=WARN -o /dev/null TRACK.adoc"                                                # | || [A.3.1] DOC_CHK ||
+rust_clippy = "cargo clippy --all-targets -- -D warnings"                                                             # | || [A.3.1] CLIPPY  ||
+rust_test = "cargo test"                                                                                              # | || [A.3.1] TEST    ||
+rust_doc = "cargo docs"                                                                                               # | || [A.3.1] RUSTDOC ||
+go_test = "cd infra/omni && go test ./..."                                                                            # | || [A.3.1] GO_TEST ||
+relational_invariant = "track.toml [audit.invariants] == TrackPolicy == live Track 7 files"                           # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Simulates 1-layer-up `omni gate t7` composition, 4-Signal Quad (`CLEAR..TRIPWIRE`) & DAR map.        | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Track 7 governs Tracks 0..6; forward DAG & Halting Gate prevent validator circularity or blind work. | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Binds rung rank, 4 signals & exact DAR coordinates for rapid repair.                                 | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 7 Manifest -> TrackPolicy & omnicheck/omni workspace gates 1 layer up"                            # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if external crates, Python, or W^X violations breach Track 7"                           # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> all Track 7 rules pair 1:1, crates pass -D warnings & docs clean"                           # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> legacy 140-col companion files held cleanly as VALID/UNSOUND (0:AWAIT)"                         # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> rule skew, lint fail, or CR byte breach routed via [audit.dar]"                             # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> external dep, operational .py, or W^X tamper -> Operator"                           # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync Policy | halt=NULL"                      # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=validator/omnicheck | res=R10 | restore=strip dep/py"                              # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=infra/omni | res=R15 | restore=run omni gate t7"                                 # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=TRACK.adoc | res=R5 | restore=sync seams | halt=NULL"                             # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps Valid `0:AWAIT` legacy companions separate from Sound `+1:PROCEED` contracts.                  | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Clear rules check Track 7 safely without deleting or rewriting code automatically.      : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Keeps .rs 100-col limit intact while contracts run at Option A 143+1 LF.   : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=operational | verify=true | validate=true | t4_tripwires=true     : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
-# +===========================================================================================================================================+
-# || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 # +=======================================================================================================================+===================+
-# || +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]--------------------------------------------------------------------+ || [C.0] INDEX     ||
-# || | C.1 Lifecycle, Handoff & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key   | || [C.0] MAP       ||
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=track_charter | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Track 7 charter closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).                   | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` Track 0..6 batons, CLI binaries & `stateless_exempt` init.        | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.         | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.4` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `@closing_contract`.               | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
-# || +---[ C.1: Lifecycle, Handoff & Quad-State T4 Switch | Z=0 PORT ]--------------------------------------------------+ || [C.1] PORT_BOX  ||
-[closing.lifecycle]                                                                                                   # | || [C.1] LIFE_SEC  ||
-t4_state = "+1:PROCEED"                                                                                               # | || [C.1] T4_STATE  ||
-active_phase = "data_driven_validator_v0_1_3"                                                                         # | || [C.1] PHASE     ||
-coordinate_lock = "v0.1.3-dev"                                                                                        # | || [C.1] COORD     ||
-next_gate = "track2_syntax_tables_and_git_hooks"                                                                      # | || [C.1] NEXT_GATE ||
-[closing.handoff]                                                                                                     # | || [C.1] HANDOFF   ||
-binaries = ["omnicheck", "omnitool", "omni"]                                                                          # | || [C.1] BINARIES  ||
-primary_artifacts = ["validator/rules/structural_rulers", "validator/rules/language_policies",                        # | || [C.1] ART_1     ||
-  "validator/omnicheck", "validator/omnicheck/tests"]                                                                 # | || [C.1] ART_2     ||
-[closing.seal]                                                                                                        # | || [C.1] SEAL_SEC  ||
-status = "TRACK_7_CONTRACT_TOML_SEALED"                                                                               # | || [C.1] STATUS    ||
-reconciliation = "+1:PROCEED"                                                                                         # | || [C.1] RECONCILE ||
-# || | - proceed  : +1:PROCEED   ( Track 7 policy, 6-layer DAG & zero-dep CLI contracts aligned at 143+1 Option A )     | || [C.1] POS_1     ||
-# || | - await    : 0:AWAIT      ( Legacy 140-col track files queued safely at 0:PASSED_OUTDATED pending uplift )       | || [C.1] POS_2     ||
-# || | - rollback : -1:ROLLBACK  ( Rule skew, external crate leak, operational Python, CR 0x0D, or W^X breach )         | || [C.1] POS_3     ||
-# || | - halt     : NULL:HALT    ( Corrupted seal or missing validator environment halting downstream tracks )          | || [C.1] POS_4     ||
-# || | - batons   : track_0 | track_1 | track_2 | track_3 | track_4 | track_5 | track_6 | track.frame                   | || [C.1] CONSUMERS ||
+# || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Declares `track_charter` role, `stateless_exempt` delegation, CLI tools & `baton_consumers`.         | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden startup: Track 7 validator/runner binaries execute cleanly from declared charter ports.  | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Downstream tracks check Block 4 `A.5` Proof Sheet before consuming Track 7 charter batons.           | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Charter Baton Consumers & Artifacts ([closing.handoff]) ]------------------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "track_charter"                                                                                                # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_7:validator/omnicheck"                                                                          # | || [C.1.1] ORCHEST ||
+baton_consumers = ["track_0", "track_1", "track_2", "track_3", "track_4", "track_5", "track_6"]                       # | || [C.1.1] BATONS  ||
+binaries = ["omnicheck", "omnitool", "omni"]                                                                          # | || [C.1.1] BIN     ||
+primary_artifacts = ["validator/rules", "validator/ledger", "validator/templates",                                    # | || [C.1.1] ART_1   ||
+  "validator/omnicheck", "infra/omni"]                                                                                # | || [C.1.1] ART_2   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
-# ||   + - [ C.2: Dual-Audience Closing WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
-# ||   : For Everyday Builders: Confirms Track 7's safety charter, binaries, and rule books agree cleanly end-to-end.   : || [C.2] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.     : || [C.2] ENGINE    ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
-# ||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-# ||   : @closing_contract archetype=operational | t4_positions=4 | t4_state=+1:PROCEED | third_key=true                : || [C.3] VERDICT   ||
-# ||   : status=TRACK_7_CONTRACT_TOML_SEALED                                                                            : || [C.3] SEAL_ST   ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
-# ||   : @scripture_third_key Zechariah 10:4 (open:WEB) [C94.186[+-++-]]                                                : || [C.4] 3RD_KEY   ||
-# ||   :   "From him will come forth the cornerstone, from him the nail, from him the battle bow, from him every ruler  : || [C.4] 3RD_TXT   ||
-# ||   :    together."                                                                                                  : || [C.4] 3RD_TXT+  ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> Track 7 policies, 6-layer DAG & 0-dep CLI aligned 143+1 Option A"                       # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Legacy 140-col track files queued safely at 0:MINIMAL pending uplift"                           # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk catches leak, dep, or skew"                            # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks Track 7 gate"                           # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Track 7 proof bench)"                                         # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates Track 7 drift; steps to 0:AWAIT once cleared"                            # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Track 7 release for Operator"                             # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into one authoritative Closing Proof Card (`[closing.seal]`).     | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates split status & refuses promotion over non-`+1:PROCEED` Proofs.          | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + Block 1 coordinate before `[COMMIT]` evaluates.                      | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.4 (Track 7 6-layer DAG & [seams])"                                                         # | || [C.3.1] BODY    ||
+active_phase = "data_driven_validator_v0_1_3"                                                                         # | || [C.3.1] PHASE   ||
+next_gate = "track2_syntax_tables_and_git_hooks"                                                                      # | || [C.3.1] NEXT    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_7_CONTRACT_TOML_SEALED"                                                                               # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=operational | role=track_charter | baton_consumers=7          : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms Track 7's safety charter, binaries, and rule books agree cleanly end-to-end.   : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Closes Block 5 inside one 143-col frame with honest rails & 4 witnesses.  : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Track 7 charter, binaries & rules aligned; passing baton to Tracks 0..6.    : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Tracks 0..6 stand calm at equilibrium while staged uplift continues.        : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags rule skew, dep leak, CR 0x0D, or geometry drift cleanly. : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken seal or W^X breach halts Track 7 promotion autonomously for review.  : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Zechariah 10:4 (open:WEB) [C94.186[+-++-]]                                                : || [C.5] 3RD_KEY   ||
+# ||   :   "From him will come forth the cornerstone, from him the nail, from him the battle bow, from him every ruler  : || [C.5] 3RD_TXT   ||
+# ||   :    together."                                                                                                  : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
 # +=======================================================================================================================+===================+

@@ -1,56 +1,89 @@
 # +=======================================================================================================================+===================+
-# || BLOCK 1: METADATA VAULT | Track 0 Zero-Dependency Rust 2024 Crate Contract                      | [Z:+1] OUTER HULL  || [Z:+1] SOVEREIGN||
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Zero-Dep Rust Crate Contract    | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-----------------------------------+ || [Z:0] M.1..M.3  ||
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Cargo crate contract.    | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
 # || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
 # || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml                                          | || [M.1] FILE      ||
-# || | @id            omnicode.track0.cargo                                                                             | || [M.2] IDENTITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track0.cargo                                                                             | || [M.2] ID        ||
 # || | @group         track0.root.build_rust                                                                            | || [M.2] GROUP     ||
 # || | @layer         Track 0 Rust Silicon Substrate Manifest                                                           | || [M.2] LAYER     ||
 # || | @archetype     manifest | zero_dep_rust_crate                                                                    | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_cargo_manifest ] | Option A 143+1 LF = 144 B                             | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
 # || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-20                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-26                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-----------------------------------+ || [Z:0] M.4..M.6  ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
 # || | @system        OmniCode Track 0 Silicon, HAL Surfaces & Hardware Probes                                          | || [M.4] SYSTEM    ||
 # || | @role          Enforce Zero External Dependencies & Edition 2024 Hygiene                                         | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (Leg 0 Pass 1 Dual-Reader, include/bedrock/, Playtest & 4-Tier)                   | || [M.4] MATURITY  ||
-# || | @chassis       zero-deps | Rust 2024 (MSRV 1.93.1 / Verified 1.100.0) | wx_safe                                  | || [M.5] CHASSIS   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       zero-deps | Rust 2024 (MSRV 1.93.1 / Verified 1.100.0) | wx_safe                                  | || [M.5] PROFILE   ||
 # || | @scale         O(T) explicit declaration over T targets (0 external crates, offline build)                       | || [M.5] SCALE     ||
-# || | @seams         pairs: ./track.toml, ./cargo.slate, ./TRACK.adoc | dirs: data, include, bedrock, verify           | || [M.6] SEAMS     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         pairs: ./track.toml, ./cargo.slate, ./TRACK.adoc | dirs: data, include, bedrock, verify, tests    | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).                | || [M.6] INVAR 1   ||
 # || |                2. Strictly zero external Rust dependencies; auto-discovery disabled per Leg.                     | || [M.6] INVAR 2   ||
 # || |                3. 100% pure 7-bit printable ASCII across manifest, code, and profiles.                           | || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
 # ||   : @scripture_kjv Proverbs 16:11                                                                                  : || [Z:-1] KJV (0)  ||
 # ||   :   "A just weight and balance are the LORD's: all the weights of the bag are his work." [C69.84]                : || [Z:-1] ANCHOR   ||
 # ||   : @scripture_web 1 Thessalonians 5:21                                                                            : || [Z:-1] WEB (+1) ||
 # ||   :   "Test all things, and hold firmly that which is good." [C121.239]                                            : || [Z:-1] LIGHT    ||
-# ||   : @principle     Honest zero-dependency weights prove every crate target cleanly                                 : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:33c86d02f464d4f2ccd42e44:cba1d5b0d57939a15e34f56a04dca14d6933fb703aedfbff       : || [Z:-1] CIPHER   ||
+# ||   : @principle     Honest zero-dependency weights prove every crate target cleanly                                 : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:505cb3715b06d37dadf445fa:4a499eb51b6aa914a74eac957ceb62a754078e65ef910f85       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Guarantees Track 0 hardware code compiles completely offline using only               : || [M.8] HUMAN     ||
 # ||   :     standard Rust with zero hidden third-party downloads or surprise crates.                                   : || [M.8] HUMAN     ||
 # ||   :   For Systems Programmers & Architects: Pins Edition 2024, MSRV 1.93.1, explicit [[test]]/[[bin]]              : || [M.8] ENGINE    ||
 # ||   :     entries, bare_metal no_std feature isolation, and strict warning/doc lint gates.                           : || [M.8] ENGINE    ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_cargo_manifest | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true: || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Zero-Dep Crate Intake      | [Z:+1] THRESHOLD       || [Z:+1] OPENING  ||
-# || Level 2 Chambers: O.1 Package | O.2 Zero-Deps | O.3 Bounds | O.4 Features | O.5 Model | O.6 Posture                  || [Z:0] BLUEPRINT ||
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class B Cargo-Strict Intake  | [Z:+1] THRESHOLD     || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Pkg/Ws | O.2 Zero-Deps | O.3 Pins | O.4 Features | O.5 Model | O.6 Gate          || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# ||                                                                                                                      || [O.1] OPEN      ||
-# || +---[ O.1: Threshold Declarations & Workspace Isolation | Z=0 CRATE SURFACE ] -------------------------------------+ || [O.1] Z=0 BOX   ||
-# || | Crate identity, MSRV, explicit target discovery disables, and workspace isolation power on here.                 | || [O.1] INTENT    ||
+# || +---[ O.0: Opening Index & Class B Cargo-Strict Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------+ || [REQ] O.0 INDEX ||
+# || | - [class]  cargo_opening : Cargo rejects unknown root tables -- custom `[opening.*]` root tables are FORBIDDEN.  | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Crate Identity & Workspace  : Folded `[package]` and isolated `[workspace]` (zero-orphan).      | || [O.0] ITEM_1    ||
+# || | - [O.2]    Zero-Dependency Firewall          : Empty `[dependencies]` enforcing offline Core / optional Std.     | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Immutable Silicon/ABI Pins  : Framed `#` pins (Edition 2024, MSRV 1.93.1, ALLOC_ZERO_HEAP).     | || [O.0] ITEM_3    ||
+# || | - [O.4]    Feature Switches & Modes          : Dynamic `[features]` (`default=["std"]`, `std`, `bare_metal`).    | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual-Audience Model & Intake Gate : Plain human + systems model + verified `class=cargo_opening`.     | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: Threshold Declarations & Workspace Isolation | Z=0 CRATE SURFACE ]--------------------------------------+ || [REQ] O.1 CARGO ||
+# || | DOC: WHAT - Declares crate identity, MSRV, manual discovery (`autobins=false`), excludes & `[workspace]`.        | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps active Cargo tables folded inside O.1 (`orphan_preamble == 0`) with 0 warnings under Cargo.    | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Semver `0.1.3` matches Block 1 `@version` (X-Hemisphere Parity) while isolating nested crates.       | || [O.1] DOC_HOW   ||
 [package]                                                                                                             # | || [O.1] PACKAGE   ||
 name = "omnicode-track0"                                                                                              # | || [O.1] CRATE_NAME||
 version = "0.1.3"                                                                                                     # | || [O.1] VERSION   ||
@@ -72,227 +105,319 @@ categories = ["os", "no-std", "hardware-support"]                               
 autobins = false                                                                                                      # | || [O.1] AUTOBINS  ||
 autotests = false                                                                                                     # | || [O.1] AUTOTESTS ||
 autobenches = false                                                                                                   # | || [O.1] AUTOBENCH ||
-autoexamples = false                                                                                                  # | || [O.1] AUTOEX    ||
+autoexamples = false                                                                                                  # | || [O.1] AUTOEXAMP ||
 exclude = [                                                                                                           # | || [O.1] EXCLUDE   ||
     "images/esp/**",                                                                                                  # | || [O.1] EXCL_ESP  ||
     "images/roms/**",                                                                                                 # | || [O.1] EXCL_ROM  ||
 ]                                                                                                                     # | || [O.1] EXCL_END  ||
-# ||                                                                                                                      || [O.1] WORKSPACE ||
 [workspace]                                                                                                           # | || [O.1] ISOLATE   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
-# ||                                                                                                                      || [O.2] OPEN      ||
-# || +---[ O.2: Strict Zero-Dependency Supply-Chain Firewall | Z=0 FIREWALL ] ------------------------------------------+ || [O.2] Z=0 BOX   ||
-# || | Tier 1: Rust `core` / optional `std` only. Tier 2 (External Third-Party Crates): STRICTLY EMPTY.                 | || [O.2] TIER_WALL ||
+# || +---[ O.2: Strict Zero-Dependency Supply-Chain Firewall | Z=0 FIREWALL ]-------------------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks out external crates.io/git deps: Tier 1 Rust `core`/opt `std` only; Tier 2 strictly empty.     | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Zero third-party dependencies guarantees offline bare-metal recovery and deterministic audits.       | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Audited via `cargo metadata --no-deps`, `auditors/opening.rs`, & Block 4 `[dev-dependencies]`.       | || [O.2] DOC_HOW   ||
 [dependencies]                                                                                                        # | || [O.2] ZERO_DEPS ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-# ||                                                                                                                      || [O.3] OPEN      ||
-# || +---[ O.3: Compilation, Memory & Archive Footprint Bounds | Z=0 BOUNDS ] ------------------------------------------+ || [O.3] Z=0 BOX   ||
+# || +---[ O.3: Compilation, Memory & Archive Footprint Bounds | Z=0 BOUNDS ]-------------------------------------------+ || [REQ] O.3 PINS  ||
+# || | DOC: WHAT - Locks compiler floor, `ALLOC_ZERO_HEAP`, RegBank/cacheline ABI & Option A geometry.                  | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Cargo rejects unknown `[opening.pins]` tables; framed `#` pins guard ABI with 0 warnings.            | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Mirrors `track.toml` & `registers.toml` upfront (`208B` RegBank, `64B` cache, `143+1 LF = 144 B`).   | || [O.3] DOC_HOW   ||
 # || | - Compiler Envelope : Edition 2024 | MSRV 1.93.1 -> verified 1.100.0 stable (Option A 143+1 LF = 144 B).         | || [O.3] COMPILER  ||
 # || | - Runtime Discipline: Zero heap allocation inside bedrock/ & bare_metal targets (208B RegBank, 64B cacheline).   | || [O.3] ZERO_HEAP ||
 # || | - Archive Hygiene   : Heavy ESP/ROM build artifacts excluded so clean clones stay small.                         | || [O.3] ARCHIVE   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
-# ||                                                                                                                      || [O.4] OPEN      ||
-# || +---[ O.4: Feature Switches & Compilation Modes | Z=0 SWITCHES ] --------------------------------------------------+ || [O.4] Z=0 BOX   ||
-# || | `std` (default) enables Host-in-Waiting /proc + sysfs probes; `bare_metal` compiles no_std MMIO.                 | || [O.4] MODES     ||
+# || +---[ O.4: Feature Switches & Compilation Modes | Z=0 SWITCHES ]---------------------------------------------------+ || [O.4] SWITCHES  ||
+# || | DOC: WHAT - Toggles `std` (default host probes) vs `bare_metal` (no_std MMIO) cleanly ahead of Body.             | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: feature flags switch host vs bare metal cleanly with 0 code rewrites.   | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - `default = ["std"]` runs `track0_playtest`; `--no-default-features --features bare_metal` is no_std. | || [O.4] DOC_HOW   ||
 [features]                                                                                                            # | || [O.4] FEATURES  ||
 default = ["std"]                                                                                                     # | || [O.4] DEFAULT   ||
 std = []                                                                                                              # | || [O.4] STD_MODE  ||
 bare_metal = []                                                                                                       # | || [O.4] NO_STD    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
-# ||                                                                                                                      || [O.5] OPEN      ||
-# ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Keeping features clean and dependencies empty means this crate builds                   : || [O.5] HUMAN     ||
-# ||   :   anywhere offline with zero mysterious third-party downloads or internet requirements.                        : || [O.5] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Keeps [package]/[workspace] out of orphan preambles and                  : || [O.5] ENGINE    ||
-# ||   :   gates std vs bare_metal cleanly before Block 3 registers targets and strict compiler lints.                  : || [O.5] ENGINE    ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Keeping features clear and `[dependencies]` empty means Track 0 compiles offline        : || [O.5] HUMAN     ||
+# ||   :   safely anywhere with zero mysterious downloads, surprise crates, or internet requirements.                   : || [O.5] HUMAN+    ||
+# ||   : For Systems Programmers & Architects: Folds `[package]`/`[workspace]` into O.1 under Cargo-strict O.0..O.4     : || [O.5] ENGINE    ||
+# ||   :   while co-located `DOC:` comments keep lossless projection between Data, Code & Docs.                         : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
-# ||                                                                                                                      || [O.6] OPEN      ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture wx_safe=true | zero_deps=true | zero_heap=true | python=false                                  : || [O.6] PROMISE   ||
+# ||   : @intake_posture class=cargo_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false            : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ width_ceiling=143 | record_bytes=144 | no_leak=true                                           : || [O.6] PROMISE+  ||
 # ||   : Crate identity, MSRV 1.93.1, zero-dep firewall, and feature switches aligned cleanly at t = 0.                 : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Crate Cogs & Lint Wall     | [Z:+1] BODY                    || [Z:+1] BODY     ||
-# || Level 2 Cogs: [B.0] Org Map | [B.1] [lib] | [B.2] [[test]] | [B.3] [[bin]] | [B.4] Lints | [B.5..B.6] WHY            || [Z:0] BLUEPRINT ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Crate Targets & Lint Wall  | [Z:+1] BODY                    || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1] [lib] | [B.2] [[test]] | [B.3] [[bin]] | [B.4] Lints | [B.5] WHY & Contract         || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# ||                                                                                                                      || [B.0] OPEN      ||
-# || +---[ B.0: Internal Org Chart & Composable Crate Cogs | Z=0 NAVIGATION MAP ] --------------------------------------+ || [B.0] Z=0 BOX   ||
-# || | - [B.1] [Square]   [lib] Core    : `omnicode_track0` (`bedrock/lib.rs`) freestanding hardware library.           | || [B.0] COG_1     ||
-# || | - [B.2] <Triangle> [[test]] 4-Tier: Stratified suite (`functional`/`unit`/`integrated`/`system`).                | || [B.0] COG_2     ||
-# || | - [B.3] {Circle}   [[bin]] Playtest: Host CLI witness (`track0_playtest`, `required-features = ["std"]`).        | || [B.0] COG_3     ||
-# || | - [B.4] <Triangle> [lints.*] Wall : Enforces `unsafe_op_in_unsafe_fn`, `missing_docs`, and clippy `all`.         | || [B.0] COG_4     ||
-# || | - [B.5] Z=-1 WHY   Dual Logic    : Everyday Builder & Systems Architect rationale for target layering.           | || [B.0] COG_5     ||
-# || | - [B.6] Z=-1 Contract & Audit    : `@body_contract` honesty declaration yielding cleanly to Block 4.             | || [B.0] COG_6     ||
+# || +---[ B.0: Internal Org Chart (class=cargo_body | B.0->B.1..B.5 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]-----------+ || [B.0] Z=0 BOX   ||
+# || | - [B.1] [Square]   `[lib]` Core   : `omnicode_track0` (`bedrock/lib.rs`) freestanding hardware library.          | || [B.0] COG_1     ||
+# || | - [B.2] <Triangle> `[[test]]` 4-T : Stratified suite (`functional`/`unit`/`integrated`/`system`).                | || [B.0] COG_2     ||
+# || | - [B.3] {Circle}   `[[bin]]` Play : Host CLI witness (`track0_playtest`, `required-features = ["std"]`).         | || [B.0] COG_3     ||
+# || | - [B.4] <Triangle> `[lints.*]` Wall: Enforces `unsafe_op_in_unsafe_fn`, `missing_docs`, and clippy `all`.        | || [B.0] COG_4     ||
+# || | - [B.5] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=cargo_body`, `lib=1`, `tests=4`).      | || [B.0] COG_5     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-# ||                                                                                                                      || [B.1] OPEN      ||
-# || +---[ B.1: Bedrock Core Library Target ([lib]) | Z=0 BEDROCK COG ] ------------------------------------------------+ || [B.1] Z=0 BOX   ||
-# || | Bottom cog of the Rust machine: zero-heap, core/no_std-compatible silicon ABI root (`bedrock/lib.rs`).           | || [B.1] LIB_INTENT||
-[lib]                                                                                                                 # | || [B.1] LIB_SEC   ||
-name = "omnicode_track0"                                                                                              # | || [B.1] LIB_NAME  ||
-path = "bedrock/lib.rs"                                                                                               # | || [B.1] LIB_PATH  ||
+# || +---[ B.1: [Square] Bedrock Core Library Target ([lib]) | Z=0 BEDROCK COG ]----------------------------------------+ || [B.1] Z=0 BOX   ||
+# || | DOC: WHAT - Declares the freestanding zero-heap `omnicode_track0` core library root at `bedrock/lib.rs`.         | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Anchors all silicon primitives, registers, and C/ASM mirrors in one `no_std`-capable library crate.  | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Audited as `lib=1` under `class=cargo_body` and built under `--no-default-features` or `std`.        | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Core Library Target Manifest ([lib]) ]-------------------------------------------------------------- | || [B.1.1] LIB     ||
+[lib]                                                                                                                 # | || [B.1.1] LIB_SEC ||
+name = "omnicode_track0"                                                                                              # | || [B.1.1] LIB_NM  ||
+path = "bedrock/lib.rs"                                                                                               # | || [B.1.1] LIB_PTH ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-# ||                                                                                                                      || [B.2] OPEN      ||
-# || +---[ B.2: Stratified 4-Tier External Test Suite ([[test]]) | Z=0 TEST HARNESS ] ----------------------------------+ || [B.2] Z=0 BOX   ||
-# || | Mounts each verification tier cleanly atop [lib]: functional -> unit -> integrated -> system.                    | || [B.2] TEST_GOAL ||
-[[test]]                                                                                                              # | || [B.2] TEST_1    ||
-name = "functional_tests"                                                                                             # | || [B.2] T1_NAME   ||
-path = "tests/functional/main.rs"                                                                                     # | || [B.2] T1_PATH   ||
-# ||                                                                                                                      || [B.2] GAP_1     ||
-[[test]]                                                                                                              # | || [B.2] TEST_2    ||
-name = "unit_tests"                                                                                                   # | || [B.2] T2_NAME   ||
-path = "tests/unit/main.rs"                                                                                           # | || [B.2] T2_PATH   ||
-# ||                                                                                                                      || [B.2] GAP_2     ||
-[[test]]                                                                                                              # | || [B.2] TEST_3    ||
-name = "integrated_tests"                                                                                             # | || [B.2] T3_NAME   ||
-path = "tests/integrated/main.rs"                                                                                     # | || [B.2] T3_PATH   ||
-# ||                                                                                                                      || [B.2] GAP_3     ||
-[[test]]                                                                                                              # | || [B.2] TEST_4    ||
-name = "system_tests"                                                                                                 # | || [B.2] T4_NAME   ||
-path = "tests/system/main.rs"                                                                                         # | || [B.2] T4_PATH   ||
+# || +---[ B.2: <Triangle> Stratified 4-Tier External Test Suite ([[test]] x 4) | Z=0 TEST HARNESS ]--------------------+ || [B.2] Z=0 BOX   ||
+# || | DOC: WHAT - Registers the 4 external test harnesses (`functional`, `unit`, `integrated`, `system`).              | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Separates lower functional/unit bedrock checks from integrated HAL and system boot verification.     | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Counted as `tests=4` by `body.rs` and run in ascending tier order by `omni gate t0`.                 | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Tier 1..2 Functional & Unit External Harnesses ]---------------------------------------------------- | || [B.2.1] T1_T2   ||
+[[test]]                                                                                                              # | || [B.2.1] TEST_1  ||
+name = "functional_tests"                                                                                             # | || [B.2.1] T1_NAME ||
+path = "tests/functional/main.rs"                                                                                     # | || [B.2.1] T1_PATH ||
+[[test]]                                                                                                              # | || [B.2.1] TEST_2  ||
+name = "unit_tests"                                                                                                   # | || [B.2.1] T2_NAME ||
+path = "tests/unit/main.rs"                                                                                           # | || [B.2.1] T2_PATH ||
+# || | ---[ B.2.2: Tier 3..4 Integrated & System External Harnesses ]-------------------------------------------------- | || [B.2.2] T3_T4   ||
+[[test]]                                                                                                              # | || [B.2.2] TEST_3  ||
+name = "integrated_tests"                                                                                             # | || [B.2.2] T3_NAME ||
+path = "tests/integrated/main.rs"                                                                                     # | || [B.2.2] T3_PATH ||
+[[test]]                                                                                                              # | || [B.2.2] TEST_4  ||
+name = "system_tests"                                                                                                 # | || [B.2.2] T4_NAME ||
+path = "tests/system/main.rs"                                                                                         # | || [B.2.2] T4_PATH ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-# ||                                                                                                                      || [B.3] OPEN      ||
-# || +---[ B.3: Live Host ABI Witness CLI Binary ([[bin]]) | Z=0 HOST SURFACE ] ----------------------------------------+ || [B.3] Z=0 BOX   ||
-# || | Surfaces live host probes and ABI state to operators; compiled strictly under std feature gating.                | || [B.3] BIN_INTENT||
-[[bin]]                                                                                                               # | || [B.3] BIN_SEC   ||
-name = "track0_playtest"                                                                                              # | || [B.3] BIN_NAME  ||
-path = "verify/tripwires/playtest_abi.rs"                                                                             # | || [B.3] BIN_PATH  ||
-required-features = ["std"]                                                                                           # | || [B.3] BIN_FEAT  ||
+# || +---[ B.3: {Circle} Live Host ABI Witness CLI Binary ([[bin]] x 1) | Z=0 HOST SURFACE ]----------------------------+ || [B.3] Z=0 BOX   ||
+# || | DOC: WHAT - Exposes the `track0_playtest` binary at `verify/tripwires/playtest_abi.rs` under `std`.              | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Surfaces live host probes and silicon ABI checks to operators without polluting bare-metal builds.   | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Gated by `required-features = ["std"]` and accounted for as `bins=1` under `class=cargo_body`.       | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Host ABI Witness CLI Binary Target (track0_playtest) ]---------------------------------------------- | || [B.3.1] BIN_1   ||
+[[bin]]                                                                                                               # | || [B.3.1] BIN_SEC ||
+name = "track0_playtest"                                                                                              # | || [B.3.1] BIN_NM  ||
+path = "verify/tripwires/playtest_abi.rs"                                                                             # | || [B.3.1] BIN_PTH ||
+required-features = ["std"]                                                                                           # | || [B.3.1] BIN_FT  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
-# ||                                                                                                                      || [B.4] OPEN      ||
-# || +---[ B.4: Strict Safety & Documentation Compiler Lints ([lints.*]) | Z=0 LINT WALL ] -----------------------------+ || [B.4] Z=0 BOX   ||
-# || | Requires documented public hardware APIs and explicit `unsafe {}` fences inside unsafe silicon ops.              | || [B.4] LINT_GOAL ||
-[lints.rust]                                                                                                          # | || [B.4] LINT_RUST ||
-unsafe_op_in_unsafe_fn = "warn"                                                                                       # | || [B.4] UNSAFE_OP ||
-missing_docs = "warn"                                                                                                 # | || [B.4] DOCS_WARN ||
-# ||                                                                                                                      || [B.4] GAP_LINT  ||
-[lints.clippy]                                                                                                        # | || [B.4] CLIPPY    ||
-all = "warn"                                                                                                          # | || [B.4] CLIPPY_ALL||
+# || +---[ B.4: <Triangle> Strict Safety & Documentation Compiler Lints ([lints.*]) | Z=0 LINT WALL ]-------------------+ || [B.4] Z=0 BOX   ||
+# || | DOC: WHAT - Enforces `unsafe_op_in_unsafe_fn`, `undocumented_unsafe_blocks`, `missing_docs` & `clippy.all`.      | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Requires documented public hardware APIs and explicit `unsafe` + `// SAFETY:` comments in silicon.   | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Verified for `strict_lints=true` consistency across `[lints.rust]` and `[lints.clippy]`.             | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Rust Safety & Documentation Warnings ([lints.rust]) ]----------------------------------------------- | || [B.4.1] RUST_L  ||
+[lints.rust]                                                                                                          # | || [B.4.1] LINT_RS ||
+unsafe_op_in_unsafe_fn = "warn"                                                                                       # | || [B.4.1] UNSF_OP ||
+missing_docs = "warn"                                                                                                 # | || [B.4.1] DOCS_W  ||
+# || | ---[ B.4.2: Clippy All-Lint & Safety Comment Wall ([lints.clippy]) ]-------------------------------------------- | || [B.4.2] CLIPPY  ||
+[lints.clippy]                                                                                                        # | || [B.4.2] CLIP_SC ||
+all = "warn"                                                                                                          # | || [B.4.2] CLIP_AL ||
+undocumented_unsafe_blocks = "warn"                                                                                   # | || [B.4.2] UNDOC_U ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
-# ||                                                                                                                      || [B.5] OPEN      ||
-# ||   + - [ B.5: Dual-Audience WHY: Composable Cargo Machine | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - + || [B.5] Z=-1 BOX  ||
+# ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Separates the core library, its 4 inspection rings, the command-line tool,              : || [B.5] HUMAN     ||
 # ||   :   and safety rules into labeled bins so no piece secretly breaks another.                                      : || [B.5] HUMAN     ||
 # ||   : For Systems Programmers & Engine Architects: Keeps `[lib] -> [[test]] -> [[bin]]` bottom-up so                 : || [B.5] ENGINE    ||
-# ||   :   `no_std` compiles cleanly with `--no-default-features --features bare_metal` while gating `std` CLI.         : || [B.5] ENGINE    ||
+# ||   :   `no_std` compiles cleanly with `--no-default-features --features bare_metal` while gating `std` CLI.         : || [B.5] ENGINE+   ||
+# ||   : @body_contract class=cargo_body | archetype=operational | lib=1 | tests=4 | bins=1                             : || [B.5] CONTRACT  ||
+# ||   : @body_contract+ strict_lints=true | no_leak=true                                                               : || [B.5] CONTRACT+ ||
+# ||   : Four composable Cargo target/lint rooms sealed under `cargo_body`; yielding to Block 4 dev/audit wall.         : || [B.5] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
-# ||                                                                                                                      || [B.6] OPEN      ||
-# ||   + - [ B.6: Body-to-Audit Contract & Handoff (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [B.6] Z=-1 BOX  ||
-# ||   : @body_contract archetype=operational|lib=1|tests=4|bins=1|strict_lints=true|no_leak=true                       : || [B.6] CONTRACT  ||
-# ||   : Four composable Cargo target/lint cogs sealed inside 143 cols; yielding to Block 4 dev/audit wall.             : || [B.6] HANDOFF   ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 4: AUDIT PROCEDURES BLOCK (Zero-Dep Test Supply-Chain Firewall & V&V Metadata)                                 || Z=+1 | [B4]     ||
-# ||                                                                                                                      || [A.0] OPEN      ||
-# || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] ------------------------------------+ || Z=0 | A.0: MAP  ||
-# || | [A.1] [VERIFY] Zero-Dep Firewall ([dev-deps]) | [A.2] [VALIDATE] [TRIAD] Audit & T4 Halts | [EMERGE]             | || Z=-1 | MAP      ||
-# ||   + - [ [A.0] DUAL-AUDIENCE WHY & @audit_contract HANDSHAKE | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + || Z=-1 | SANCTUARY||
-# ||   : WHY Everyday: Guarantees test builds never sneak in third-party crates (`[dev-dependencies]` empty),           : || Z=-1 | WHY      ||
-# ||   :   and records the exact Rust MSRV, C/C++ standards, and 4-ladder test suites Cargo must pass.                  : || Z=-1 | WHY      ||
-# ||   : WHY Systems: Verification locks dev-deps=0 and -D warnings doc/clippy gates; Validation spans 4x4              : || Z=-1 | WHY      ||
-# ||   :   test_tiers x test_micro_sections + track0_playtest before Block 5 profiles/closing emit output.              : || Z=-1 | WHY      ||
-# ||   : GATE: AUDIT VERIFIED & VALIDATED (+1:PROCEED) --> CLOSING BLOCK ([profile.*] & Live Send-Off).                 : || Z=-1 | HANDOFF  ||
-# ||   : @audit_contract archetype=cargo_qa_gate | verify=calipers | validate=4_ladder                                  : || Z=-1 | CONTRACT ||
-# ||   : @audit_contract+ t4_tripwires=true | dev_deps_empty=true | non_destructive=true | no_leak=true                 : || Z=-1 | CONTRACT ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.0]    ||
-# ||                                                                                                                      || [A.1] OPEN      ||
-# || +---[ A.1: ZERO-DEP TEST SUPPLY-CHAIN FIREWALL (Strictly Empty [dev-dependencies]) ] ------------------------------+ || Z=0 | A.1: DEPS ||
-# || | Test dependencies stay empty so unit through system checks run self-contained on std/alloc/core.                 | || Z=-1 | FIREWALL ||
-[dev-dependencies]                                                                                                    # | || Z=+1 | DEV=ZERO ||
-# || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.1]    ||
-# ||                                                                                                                      || [A.2] OPEN      ||
-# || +---[ A.2: CARGO QA METADATA, 4-LADDER BOUNDS & T4 HALT CONDITIONS (+1 / 0 / -1 / NULL) ] -------------------------+ || Z=0 | A.2: V&V  ||
-# || | Single [package.metadata.audit] table consumed by tooling (`cargo metadata`) & Track 7 validator.                | || Z=-1 | V&V + T4 ||
-# ||   + - [ T4 VERDICT SEMANTICS BEFORE BLOCK 5 OUTPUT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || Z=-1 | SANCTUARY||
-# ||   : +1 PROCEED / 0 AWAIT / -1 ROLLBACK / NULL HALT mapped in t4_halt_conditions (non-destructive).                 : || Z=-1 | T4 HALTS ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/T4]     ||
-[package.metadata.audit]                                                                                              # | || Z=+1 | TABLE    ||
-require_5block = true                                                                                                 # | || Z=0 | 5-BLOCK   ||
-ascii_only = true                                                                                                     # | || Z=0 | ASCII     ||
-structural_banner_cols = 80                                                                                           # | || Z=0 | BANNER=80 ||
-max_line_cols = 100                                                                                                   # | || Z=0 | LINE<=100 ||
-max_external_deps = 0                                                                                                 # | || Z=0 | DEPS=0    ||
-rust_msrv = "1.93.1"                                                                                                  # | || Z=0 | MSRV      ||
-rust_verified = "1.100.0"                                                                                             # | || Z=0 | VERIFIED  ||
-rustdoc_deny_warnings = true                                                                                          # | || Z=0 | RUSTDOC -D||
-header_dirs = ["include"]                                                                                             # | || Z=0 | HEADERS   ||
-c_compat_standards = ["c99", "c11", "c17", "c23"]                                                                     # | || Z=0 | C99..C23  ||
-cpp_compat_standards = ["c++20", "c++23"]                                                                             # | || Z=0 | CXX20..23 ||
-native_data_ext = ".tablet"                                                                                           # | || Z=0 | DATA EXT  ||
-test_tiers = ["functional", "unit", "integrated", "system"]                                                           # | || Z=0 | MACRO     ||
-test_micro_sections = ["always_pass", "never_fail", "invariants", "emergence"]                                        # | || Z=0 | MICRO     ||
-playtest_bin = "track0_playtest"                                                                                      # | || Z=0 | PLAYTEST  ||
-non_destructive = true                                                                                                # | || Z=0 | NO RM-RF  ||
-t4_halt_conditions = [                                                                                                # | || Z=-1 | T4 HALTS ||
-    "external_crate_added",                                                                                           # | || Z=-1 | HALT     ||
-    "operational_python_added",                                                                                       # | || Z=-1 | HALT     ||
-    "warning_under_deny",                                                                                             # | || Z=-1 | HALT     ||
-]                                                                                                                     # | || Z=-1 | END HALTS||
-# || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.2]    ||
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | T0 Cargo 4x4 Proofs & DAR  | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: T0 Cargo 4x4 Bench (class=cargo_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]--------------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   cargo_audit: Cargo manifest audit (`[dev-dependencies]` + `[package.metadata.audit*]` only).         | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : Empty `[dev-dependencies]` firewall & `[package.metadata.audit]` bounds.  | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[package.metadata.audit.never_fail]` dep/lint/Python rejection gates.    | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[package.metadata.audit.assertions]` live Track 0 Cargo & C parity.      | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[package.metadata.audit.{emergence,signals,dar}]` + 4-Signal Quad.       | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[package.metadata.audit.proof_sheet]` Valid/Sound summary pre-Closing.   | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Empty Dev-Deps & Bounds) | Z=0 ALWAYS_PASS ]--------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Locks empty `[dev-dependencies]` firewall & Track 0 no_std/C99..C23 bounds in `[package.metadata]`.  | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken offline zero-dep crate guarantees.  | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Keeps raw `[audit.*]` absent while preserving all Track 0 calipers inside `[package.metadata.audit]`.| || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Strict Empty Test Dependencies ([dev-dependencies]) ]----------------------------------------------- | || [A.1.1] DEV_DEP ||
+[dev-dependencies]                                                                                                    # | || [A.1.1] EMP_DEV ||
+# || | ---[ A.1.2: Machine-Readable Track 0 Bounds ([package.metadata.audit]) ]---------------------------------------- | || [A.1.2] META_AD ||
+[package.metadata.audit]                                                                                              # | || [A.1.2] AUD_SEC ||
+require_5block = true                                                                                                 # | || [A.1.2] FIVEBLK ||
+ascii_only = true                                                                                                     # | || [A.1.2] ASCII   ||
+structural_banner_cols = 80                                                                                           # | || [A.1.2] BANNER  ||
+option_a_vault_cols = 143                                                                                             # | || [A.1.2] VAULT_C ||
+max_line_cols = 100                                                                                                   # | || [A.1.2] CODE100 ||
+max_external_deps = 0                                                                                                 # | || [A.1.2] ZERODEP ||
+rust_msrv = "1.93.1"                                                                                                  # | || [A.1.2] MSRV    ||
+rust_verified = "1.100.0"                                                                                             # | || [A.1.2] VERIF   ||
+rustdoc_deny_warnings = true                                                                                          # | || [A.1.2] RUSTDOC ||
+header_dirs = ["include"]                                                                                             # | || [A.1.2] HEADERS ||
+c_compat_standards = ["c99", "c11", "c17", "c23"]                                                                     # | || [A.1.2] C_STDS  ||
+cpp_compat_standards = ["c++20", "c++23"]                                                                             # | || [A.1.2] CXXSTDS ||
+native_data_ext = ".tablet"                                                                                           # | || [A.1.2] DATAEXT ||
+test_tiers = ["functional", "unit", "integrated", "system"]                                                           # | || [A.1.2] TIERS   ||
+test_micro_sections = ["always_pass", "never_fail", "invariants", "emergence"]                                        # | || [A.1.2] MICRO   ||
+playtest_bin = "track0_playtest"                                                                                      # | || [A.1.2] PLAYTST ||
+non_destructive = true                                                                                                # | || [A.1.2] NODEST  ||
+t4_halt_conditions = [                                                                                                # | || [A.1.2] HALT_0  ||
+    "external_crate_added",                                                                                           # | || [A.1.2] HALT_1  ||
+    "operational_python_added",                                                                                       # | || [A.1.2] HALT_2  ||
+    "warning_under_deny",                                                                                             # | || [A.1.2] HALT_3  ||
+]                                                                                                                     # | || [A.1.2] HALT_E  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` triggers on dep leaks, warnings & raw `[audit]`.  | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves Track 0 Cargo & `omnicheck` reject external crates, bare-metal alloc leaks & raw `[audit.*]`. | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[package.metadata.audit.never_fail]` declares expected negative exits without network access.       | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([package.metadata.audit.never_fail]) ]------------------------------------ | || [A.2.1] FAULTS  ||
+[package.metadata.audit.never_fail]                                                                                   # | || [A.2.1] NF_TB   ||
+reject_dev_dep_leak = "triggers NULL:HALT when any external crate enters [dev-dependencies]"                          # | || [A.2.1] BAD_DEV ||
+reject_bare_metal_alloc = "returns -1:ROLLBACK when bare_metal no_std hits forbidden heap"                            # | || [A.2.1] NO_STD  ||
+reject_raw_audit_table = "returns -1:ROLLBACK if raw [audit.*] leaks into Cargo.toml"                                 # | || [A.2.1] NO_RAWA ||
+reject_python_in_t0 = "triggers NULL:HALT if operational Python enters Track 0"                                       # | || [A.2.1] NO_PY   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Executes live std + `bare_metal` checks, 4-tier tests, clippy `-D warnings` & `omni gate t0`.        | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Live catches keep std/no_std targets, headers & playtest aligned (`< +1:CLEAR` flags drift).         | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - Runs `cargo clippy`, `cargo check --features bare_metal`, `cargo test` & `track0_playtest` live.     | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([package.metadata.audit.assertions]) ]------------------------------------- | || [A.3.1] LIVE    ||
+[package.metadata.audit.assertions]                                                                                   # | || [A.3.1] AS_TB   ||
+verify_cmd = "cargo test -- --test-threads=1"                                                                         # | || [A.3.1] VFY_CMD ||
+bare_metal_cmd = "cargo check --no-default-features --features bare_metal"                                            # | || [A.3.1] NO_STD  ||
+clippy_cmd = "cargo clippy --all-targets -- -D warnings"                                                              # | || [A.3.1] CLP_CMD ||
+playtest_cmd = "cargo run --bin track0_playtest"                                                                      # | || [A.3.1] PLY_CMD ||
+relational_invariant = "Cargo.toml (lib=1, tests=4, bin=1) == Track 0 disk files & bare_metal lane"                   # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up `track0_playtest` & `omni gate t0` kernel behavior, 4 signals & DAR map.           | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Track 0 manifest drift breaks C/Rust ABI parity upward; forward DAG + Halting Gate stop blind boots. | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[package.metadata.audit.{emergence,signals,dar}]` binds Cargo-safe 1-layer-up coordinates.          | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([package.metadata.audit.emergence]) ]----------------------- | || [A.4.1] EM_HDR  ||
+[package.metadata.audit.emergence]                                                                                    # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Crate Manifest -> bedrock kernel, track0_playtest & omni gate t0 1 up"                          # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if external crates, no_std alloc leak, or corrupt seal triggers"                        # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([package.metadata.audit.signals]) ]------------------------------------- | || [A.4.2] SIG_HDR ||
+[package.metadata.audit.signals]                                                                                      # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> std + bare_metal lanes, 4 test tiers & playtest pass with 0 warnings"                       # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> clean companion cargo.slate parked cleanly as VALID/UNSOUND (0:AWAIT)"                          # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> clippy fail, target skew, or bare_metal drift via [..audit.dar]"                            # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> external crate leak or corrupt ALGO-02 seal -> Operator"                            # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([package.metadata.audit.dar]) ]----------------------------------- | || [A.4.3] DAR_HDR ||
+[package.metadata.audit.dar]                                                                                          # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[dev-dependencies] | res=R20 | restore=purge extra crates"                           # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=bedrock/no_std | res=R10 | restore=strip heap/std leaks"                           # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=tests/ & playtest | res=R15 | restore=run omni gate t0"                          # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=Cargo.toml | res=R5 | restore=sync targets | halt=NULL"                           # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Separates Valid staged `0:AWAIT` bare_metal builds from Sound `+1:PROCEED` output profiles.          | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[package.metadata.audit.proof_sheet]` seals readiness pre-Closing.                 | || [A.5] DOC_HOW   ||
+[package.metadata.audit.proof_sheet]                                                                                  # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms test builds never sneak in crates & all 4 bare-metal test tiers run offline.   : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Binds empty `[dev-dependencies]` + 4-ladder bounds under `cargo_audit`.    : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=cargo_audit | archetype=operational | verify=true | validate=true | dev_deps_empty=true  : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true | four_sections=true | live_assertions=true | proof_sheet=true              : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dar_table=true | non_destructive=true | no_leak=true | bounds_checked=true                    : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 5: CLOSING BLOCK (Compiler Output Profiles, 4 T4 Switch Positions & Cargo Seal)                                || Z=+1 | [B5]     ||
-# ||                                                                                                                      || [C.0] OPEN      ||
-# || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] -------------------------------+ || Z=0 | C.0: MAP  ||
-# || | [C.1] [profile.dev] & [profile.release] | [C.2] [package.metadata.closing.positions] (+1/0/-1/NULL)              | || Z=-1 | MAP      ||
-# || | [C.3] [package.metadata.closing] (Baton Consumers) | [C.4] WEB Decrypting Echo (1 Thess 5:21)                    | || Z=-1 | MAP      ||
-# ||   + - [ [C.0] DUAL-AUDIENCE WHY & @closing_contract HANDSHAKE | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || Z=-1 | SANCTUARY||
-# ||   : WHY Everyday: Once Block 4 confirms zero third-party crates and all test suites, Block 5 sets how              : || Z=-1 | WHY      ||
-# ||   :   Rust builds fast test code vs tight release images, lists stop conditions, and signs the crate seal.         : || Z=-1 | WHY      ||
-# ||   : WHY Systems: Hosts compiler codegen targets (`[profile.*]`), places the 4 T4 switch states inside              : || Z=-1 | WHY      ||
-# ||   :   `[package.metadata.closing.positions]` (zero Cargo unknown-key warnings), and tracks 5 consumers.            : || Z=-1 | WHY      ||
-# ||   : GATE: AUDIT VERIFIED (+1:PROCEED) --> CLOSING OUTPUT PORT --> Cargo Profiles & Baton 1 Seal.                   : || Z=-1 | HANDOFF  ||
-# ||   : @closing_contract archetype=cargo_closing | profiles=dev+release | baton_consumers=5                           : || Z=-1 | CONTRACT ||
-# ||   : @closing_contract+ t4_state=0:AWAIT | t4_positions=4 | third_key=true | no_leak=true                           : || Z=-1 | CONTRACT+||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/C.0]    ||
-# ||                                                                                                                      || [C.1] OPEN      ||
-# || +---[ C.1: COMPILER OUTPUT PROFILES ([profile.dev] & [profile.release]) ] -----------------------------------------+ || Z=0 | C.1 PLAY  ||
-# || | Dev builds retain fast checks & overflow traps; release strips debuginfo with abort panic.                       | || Z=-1 | PROFILES ||
-[profile.dev]                                                                                                         # | || Z=+1 | DEV PROF ||
-opt-level = 0                                                                                                         # | || Z=0 | OPT=0     ||
-debug = true                                                                                                          # | || Z=0 | DEBUG=1   ||
-overflow-checks = true                                                                                                # | || Z=0 | OVERFLOW  ||
-[profile.release]                                                                                                     # | || Z=+1 | REL PROF ||
-opt-level = 3                                                                                                         # | || Z=0 | OPT=3     ||
-lto = true                                                                                                            # | || Z=0 | LTO=TRUE  ||
-codegen-units = 1                                                                                                     # | || Z=0 | CGU=1     ||
-panic = "abort"                                                                                                       # | || Z=0 | ABORT     ||
-strip = "debuginfo"                                                                                                   # | || Z=0 | STRIP     ||
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=cargo_closing | role=track0_cargo | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
+# || | - [class]   cargo_closing : Cargo-strict manifest closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).            | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]        : Native `[profile.dev]`, `[profile.release]` & `[profile.release-bare]` outputs.      | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]     : `[package.metadata.closing.positions]` & `[package.metadata.closing.rails]`.         | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]      : `[package.metadata.closing]` Proof Card + `0:AWAIT` (`leg_0_pass_1`) & 5 batons.     | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]      : Commit Law gate (`rest` at `0:AWAIT`), 14-key `cargo_closing` contract.              | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]     : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.            | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Active Compilation Profiles & Build Outputs ([profile.*]) | Z=0 PLAY ]---------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Activates `dev`, `release` & size-tuned `release-bare` profiles for Track 0 `std` & boot builds.     | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Dev checks overflow; release enables LTO/abort; `release-bare` shrinks `no_std` boot arena size.     | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Defines `[profile.dev]`, `[profile.release]` & `[profile.release-bare]` under Cargo's schema.        | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Native Cargo Profiles ([profile.dev], [profile.release], [profile.release-bare]) ]-----------------  | || [C.1.1] PROF_HD ||
+[profile.dev]                                                                                                         # | || [C.1.1] DEV_SEC ||
+opt-level = 0                                                                                                         # | || [C.1.1] DEV_OPT ||
+debug = true                                                                                                          # | || [C.1.1] DEV_DBG ||
+overflow-checks = true                                                                                                # | || [C.1.1] DEV_OVF ||
+[profile.release]                                                                                                     # | || [C.1.1] REL_SEC ||
+opt-level = 3                                                                                                         # | || [C.1.1] REL_OPT ||
+lto = true                                                                                                            # | || [C.1.1] REL_LTO ||
+codegen-units = 1                                                                                                     # | || [C.1.1] REL_CGU ||
+panic = "abort"                                                                                                       # | || [C.1.1] REL_PAN ||
+strip = "debuginfo"                                                                                                   # | || [C.1.1] REL_STR ||
+[profile.release-bare]                                                                                                # | || [C.1.1] BARE_S  ||
+inherits = "release"                                                                                                  # | || [C.1.1] BARE_I  ||
+opt-level = "z"                                                                                                       # | || [C.1.1] BARE_O  ||
+strip = "symbols"                                                                                                     # | || [C.1.1] BARE_Z  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
-# ||                                                                                                                      || [C.2] OPEN      ||
-# || +---[ C.2: QUAD-STATE T4 OPERATIONAL SWITCH POSITIONS ([package.metadata.closing.positions]) ] --------------------+ || Z=0 | C.2 T4    ||
-# || | Governs Cargo artifact promotion, standby leg pause, pre-HALT rollback, and subsystem locks.                     | || Z=-1 | SWITCHES ||
-[package.metadata.closing.positions]                                                                                  # | || Z=+1 | POSITIONS||
-proceed_pos1 = "+1:PROCEED -> all Rust std + bare_metal + clippy + doc green; release OK"                             # | || Z=+1 | +1 OK    ||
-await_0 = "0:AWAIT -> standby at v0.1.3-dev / leg_0_pass_1 awaiting Pass 2 modules"                                   # | || Z=0 |  0 AWAIT  ||
-rollback_neg1 = "-1:ROLLBACK -> test fail, warning, or profile drift stops build pre-HALT"                            # | || Z=-1 | -1 BRAKE ||
-halt_null = "NULL:HALT -> external crate added or seal tampered locks Cargo inspect"                                  # | || Z=-1 | NULL HALT||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([package.metadata.closing*]) | Z=0 PROJECT ]-----+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Cargo gate outcomes onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.    | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([package.metadata.closing.positions]) ]--------------------------- | || [C.2.1] POS_HDR ||
+[package.metadata.closing.positions]                                                                                  # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> all Rust std + bare_metal + clippy + doc green; release OK"                             # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> standby at v0.1.3-dev / leg_0_pass_1 awaiting Pass 2 modules"                                   # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk stops warning or profile drift"                        # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks Track 0 Cargo"                          # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([package.metadata.closing.rails]) ]------------------- | || [C.2.2] RAIL_HD ||
+[package.metadata.closing.rails]                                                                                      # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 Track 0 Cargo bench)"                                 # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates Track 0 Cargo drift; steps to 0:AWAIT once aligned"                      # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Track 0 release for Operator"                             # | || [C.2.2] R_2HALT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
-# ||                                                                                                                      || [C.3] OPEN      ||
-# || +---[ C.3: CARGO CLOSING METADATA & BATON HANDOFF ([package.metadata.closing]) ] ----------------------------------+ || Z=0 | C.3 BATON ||
-# || | Structured release metadata linking Cargo outputs back to track.toml & 5 downstream tracks.                      | || Z=-1 | HANDOFF  ||
-[package.metadata.closing]                                                                                            # | || Z=+1 | TABLE    ||
-track_id = "track_0"                                                                                                  # | || Z=0 | TRACK 0   ||
-track_manifest = "track.toml"                                                                                         # | || Z=0 | MANIFEST  ||
-primary_doc = "TRACK.adoc"                                                                                            # | || Z=0 | DOC       ||
-validator_track = "track_7"                                                                                           # | || Z=0 | VALIDATOR ||
-coordinate = "v0.1.3-dev"                                                                                             # | || Z=0 | COORD     ||
-t4_state = "0:AWAIT"                                                                                                  # | || Z=0 | STATE     ||
-baton_consumers = ["track_1", "track_3", "track_4", "track_5", "track_6"]                                             # | || Z=0 | CONSUMERS ||
-status = "TRACK_0_CARGO_MANIFEST_SEALED"                                                                              # | || Z=0 | SEALED    ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative Track 0 Cargo Seal ([package.metadata.closing]) | Z=0 RECORD ]------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into authoritative Track 0 Cargo Proof Card at rest (`0:AWAIT`).  | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Commits calm `0:AWAIT` rest (`leg_0_pass_1` awaiting Pass 2) without lying `+1:PROCEED`.             | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Binds `[package.metadata.audit.proof_sheet]` + 5 downstream Track batons into `[closing]` card.      | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([package.metadata.closing]) ]-------------------------------------------  | || [C.3.1] CARD_HD ||
+[package.metadata.closing]                                                                                            # | || [C.3.1] CLOSE_S ||
+proof_sheet_ref = "Block 4 A.5 [package.metadata.audit.proof_sheet] (VALID+SOUND)"                                    # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.4 ([lib], [[test]] x 4, [[bin]], [lints.*])"                                               # | || [C.3.1] BODY    ||
+track_id = "track_0"                                                                                                  # | || [C.3.1] TRACK   ||
+track_manifest = "track.toml"                                                                                         # | || [C.3.1] MANIF   ||
+primary_doc = "TRACK.adoc"                                                                                            # | || [C.3.1] DOC     ||
+validator_track = "track_7"                                                                                           # | || [C.3.1] VALIDTR ||
+baton_consumers = ["track_1", "track_3", "track_4", "track_5", "track_6"]                                             # | || [C.3.1] BATONS  ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "0:AWAIT"                                                                                                  # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_CARGO_MANIFEST_SEALED"                                                                              # | || [C.3.1] STATUS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
-# ||                                                                                                                      || [C.4] OPEN      ||
-# || +---[ C.4: WEB DECRYPTING ECHO (UNSEALED BY 1 THESSALONIANS 5:21) ] -----------------------------------------------+ || Z=0 | C.4 COMMIT||
-# ||   + - [ SCRIPTURE:THIRD:KEY | TEST ALL THINGS, HOLD FIRMLY THAT WHICH IS GOOD ] - - - - - - - - - - - - - - - - - -+ || Z=-1 | WEB ECHO ||
-# ||   : @scripture_third_key John 7:37 (open:WEB) [C108.129[00+0-]]                                                    : || [Z:-1] 3RD KEY  ||
-# ||   :   "Now on the last and greatest day of the feast, Jesus stood and cried out, "If anyone is thirsty, let him    : || [Z:-1] VERSE    ||
-# ||   :    come to me and drink!"                                                                                      : || [Z:-1] VERSE+   ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=-1 | FLOOR    ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [C.4] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; settles cleanly at `rest` for leg_0_pass_1.   : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=cargo_closing | archetype=cargo_closing | role=track0_cargo | profiles=dev+release     : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ baton_consumers=5 | t4_state=0:AWAIT | t4_positions=4 | double_rail=true | proof_bound=true : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=leg_0_pass_1 | commit_mode=rest | witness_states=4 | third_key=true               : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Sets fast dev tests vs tight release images and calmly pauses at Pass 1 equilibrium.    : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Hosts Cargo profiles, Double Rails, 5 batons & settled `0:AWAIT` commit.  : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : All Track 0 Rust std + bare_metal + Pass 2+ targets green; passing baton.   : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Leg 0 Pass 1 settled in calm living equilibrium awaiting Pass 2 modules.    : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags clippy warning, warning bleed, or profile drift pre-halt.: || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Foreign crate leak, corrupted seal, or Double HALT locks Track 0 Cargo.     : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key John 7:37 (open:WEB) [C108.129[00+0-]]                                                    : || [C.5] 3RD_KEY   ||
+# ||   :   "Now on the last and greatest day of the feast, Jesus stood and cried out, "If anyone is thirsty, let him    : || [C.5] 3RD_TXT   ||
+# ||   :    come to me and drink!"                                                                                      : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
 # +=======================================================================================================================+===================+

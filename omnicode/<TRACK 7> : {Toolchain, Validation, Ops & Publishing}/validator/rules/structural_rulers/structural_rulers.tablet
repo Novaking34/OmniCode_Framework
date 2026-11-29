@@ -1,0 +1,180 @@
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | Track 7 Structural Rulers & Option A Geometry Data Contract              | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
++=========================================================================================================================+===================+
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-------------------------------------+ || [Z:0] M.1..M.3  ||
+|| | ROOM 1.1: IDENTITY, PROVENANCE & W^X SCHEMA GUARD                                                                  | || [ROOM 1.1] PROV ||
+|| | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                             | || [M.1] PROJECT   ||
+|| | @file          validator/rules/structural_rulers/structural_rulers.tablet                                          | || [M.1] FILE      ||
+|| | @id            omnicode.track7.validator.rules.structural_rulers.tablet                                            | || [M.2] IDENTITY  ||
+|| | @group         track7.validator.rules                                                                              | || [M.2] GROUP     ||
+|| | @layer         Track 7 Layer 0 - Data-Driven Validation Rules                                                      | || [M.2] LAYER     ||
+|| | @archetype     data_contract | structural_rulers | wx_safe                                                         | || [M.2] KIND      ||
+|| | @version       0.1.3-dev                                                                                           | || [M.3] VERSION   ||
+|| | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
+|| | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
+|| | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
+|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
+|| | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
+|| | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
+|| | @wx_safe       true                                                                                                | || [M.1] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
+|| | ROOM 1.2: GEOMETRIC & DATA-DRIVEN RULE INVARIANTS                                                                  | || [ROOM 1.2] INVAR||
+|| | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)                                                | || [M.4] SYSTEM    ||
+|| | @role          Twin Stone Tablet Locking Rulers, Vault Bounds, Envelopes & Verdicts                                | || [M.4] ROLE      ||
+|| | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B Vault; 1:1 Twin of structural_rulers.toml)          | || [M.4] MATURITY  ||
+|| | @chassis       plain-ascii | W^X pure data | passive geometric .tablet contract                                    | || [M.5] CHASSIS   ||
+|| | @scale         O(1) ruler truth table paired 1:1 with structural_rulers.toml and RuleSet::builtin_rev5()           | || [M.5] SCALE     ||
+|| | @seams         pairs: structural_rulers.toml | out: omnicheck::rules, validators                                   | || [M.6] SEAMS     ||
+|| | @invariants    1. Pure 7-bit ASCII; 143+1 LF = 144 B hull with pillar @ X=123..124 and right rail @ X=121.         | || [M.6] INVAR 1   ||
+|| | 2. Mirrors structural_rulers.toml 1:1 with RuleSet::builtin_rev5() and compiled ruler defaults.                    | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv Job 38:6                                                                                          : || [Z:-1] KJV (0)  ||
+||   : @scripture_web Isaiah 28:16                                                                                      : || [Z:-1] WEB (+1) ||
+||   :   "Therefore thus says the Lord Yahweh, \"Behold, I lay in Zion for a foundation a stone, a tried stone...\""    : || [Z:-1] LIGHT    ||
+||   :   Coordinates: [C56.191] (Job 38:6) | [C74.198] (Isaiah 28:16) dual-witness tablet coordinates                   : || [Z:-1] ANCHOR   ||
+||   : @principle     Stone structural tablets fasten exact ruler constants to TOML                                     : || [M.7] BRIDGE    ||
+||   : @scripture_seal OMNI-SEAL-V2:O:61a6626b2eb9eb711ec69b05:daddc44c99fdd691ad188cacd07eb7c080b070686feda16f         : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
+||   :   For Everyday Builders: Instead of burying column limits inside compiled Rust alone, `omnicheck` reads its      : || [M.8] HUMAN     ||
+||   :     rulers from this stone cabinet and verifies exact 1:1 agreement with the TOML sheet and built-in checks.     : || [M.8] HUMAN     ||
+||   :   For Systems Programmers & Architects: Establishes canonical Option A ruler constants (`143/123/20/72/121`)     : || [M.8] ENGINE    ||
+||   :     inside passive `.tablet` rooms aligned with `structural_rulers.toml` & `RuleSet::builtin_rev5()`.            : || [M.8] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Schema & Rulers           | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Rulers | O.4 Parity Pair | O.5 Model | O.6 Gate                      || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.1: FOLDED SCHEMA IDENTITY & W^X PASSIVITY | Z=0 VESTIBULE SURFACE ]------------------------------------------+ || [O.1] SCHEMA    ||
+|| | ROOM 2.1: RULE SCHEMA IDENTITY & TWIN PAIRING CONTRACT                                                             | || [ROOM 2.1] HDR  ||
+|| | id            : omnicode.track7.validator.rules.structural_rulers                                                  | || [ROOM 2.1] ID   ||
+|| | name          : structural_rulers                                                                                  | || [ROOM 2.1] NAME ||
+|| | version       : 0.1.3-dev                                                                                          | || [ROOM 2.1] VER  ||
+|| | interface_rev : Rev 5                                                                                              | || [ROOM 2.1] REV  ||
+|| | passivity     : wx_safe                                                                                            | || [ROOM 2.1] PASS ||
+|| | toml_pair     : structural_rulers.toml                                                                             | || [ROOM 2.1] PAIR ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+|| +---[ O.2: ZERO-EXECUTION W^X FIREWALL | Z=0 FIREWALL ]--------------------------------------------------------------+ || [O.2] GUARD     ||
+|| | Pure passive stone cabinet (`wx_safe`); zero executable hooks, zero external crates, zero network I/O.             | || [O.2] FIREWALL  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+|| +---[ O.3: CANONICAL RULERS & OPTION A VAULT GEOMETRY CONSTANTS | Z=0 SILICON BOUNDS ]-------------------------------+ || [O.3] RULERS    ||
+|| | ROOM 2.2: CANONICAL RULERS & VAULT COORDINATE BOUNDS                                                               | || [ROOM 2.2] HDR  ||
+|| | banner_cols           : 80                                                                                         | || [O.3] BANNER_80 ||
+|| | max_line_cols         : 100                                                                                        | || [O.3] CODE_100  ||
+|| | tablet_vault_cols     : 100                                                                                        | || [O.3] TAB_100   ||
+|| | tablet_pillar_col     : 77                                                                                         | || [O.3] TAB_PIL   ||
+|| | tablet_room_left_col  : 3                                                                                          | || [O.3] TAB_LEFT  ||
+|| | tablet_room_right_col : 75                                                                                         | || [O.3] TAB_RIGHT ||
+|| | vault_cols            : 143                                                                                        | || [O.3] VAULT_143 ||
+|| | vault_inner_cols      : 123                                                                                        | || [O.3] INNER_123 ||
+|| | vault_gutter_cols     : 20                                                                                         | || [O.3] GUTTR_20  ||
+|| | vault_center_col      : 72                                                                                         | || [O.3] CENTER_72 ||
+|| | lucas_inner_cols      : 121                                                                                        | || [O.3] LUCAS_121 ||
+|| | require_5block        : true                                                                                       | || [O.3] FIVE_BLK  ||
+|| | ascii_only            : true                                                                                       | || [O.3] ASCII     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+|| +---[ O.4: TWIN RULE PAIR TARGET | Z=0 PAIRING ]---------------------------------------------------------------------+ || [O.4] PAIRING   ||
+|| | Paired 1:1 with `structural_rulers.toml`; verified before any Track check runs inside `omnicheck::rules`.          | || [O.4] TARGET    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
+||   : For Everyday Builders: Keeps page widths and column landmarks visible so layout errors are easy to spot.         : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: Locks Option A (`143+1 LF = 144 B`) geometry (`L(10)=121`, `X=72`)         : || [O.5] ENGINE    ||
+||   :   across twin stone `.tablet` and `.toml` truth tables with zero hardcoded drift.                                : || [O.5] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+||   + - [ O.6: PRE-BODY EQUILIBRIUM & INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
+||   : @intake_posture wx_safe=true | zero_deps=true | python=false | width_ceiling=143 | record_bytes=144              : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Envelopes & T4 Verdict Tokens                    | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Org Chart | [B.1] Envelopes | [B.2] W^X & Heads | [B.3] T4 Verdicts | [B.4] WHY & Contract         || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: INTERNAL ORG CHART & RULE COGS | Z=0 NAVIGATION MAP ]-----------------------------------------------------+ || [B.0] ORG_CHART ||
+|| | - [B.1] [Square]   ROOM 3.1: Mandatory `BLOCK 1..5` transition spine.                                              | || [B.0] COG_1     ||
+|| | - [B.2] [Square]   ROOM 3.2: W^X passivity tokens (`wx_safe`, `pure_data`) & leaked scaffold guards.               | || [B.0] COG_2     ||
+|| | - [B.3] <Triangle> ROOM 3.3: Closed 4-position balanced ternary + NULL voltage T4 verdict tokens.                  | || [B.0] COG_3     ||
+|| | - [B.4] Z=-1 WHY & @body_contract: Pure stone rule table with zero leakage.                                        | || [B.0] COG_4     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+|| +---[ B.1: MANDATORY MONOTONIC 5-BLOCK ENVELOPE MARKERS | Z=0 COGS ]-------------------------------------------------+ || [B.1] ENVELOPES ||
+|| | ROOM 3.1: MANDATORY MONOTONIC 5-BLOCK ENVELOPE MARKERS                                                             | || [ROOM 3.1] HDR  ||
+|| | required_blocks : BLOCK 1: | BLOCK 2: | BLOCK 3: | BLOCK 4: | BLOCK 5:                                             | || [B.1] REQ_BLKS  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+|| +---[ B.2: W^X PASSIVITY MARKERS & LEAKED SCAFFOLD HEADINGS | Z=0 COGS ]---------------------------------------------+ || [B.2] WX_SCAF   ||
+|| | ROOM 3.2: W^X PASSIVITY MARKERS & LEAKED SCAFFOLD HEADINGS                                                         | || [ROOM 3.2] HDR  ||
+|| | wx_markers      : wx_safe | pure_data                                                                              | || [B.2] WX_MK     ||
+|| | scaffold_heads  : PLAY | PROJECT | RECORD | COMMIT                                                                 | || [B.2] SCAFFOLD  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+|| +---[ B.3: CANONICAL QUAD-STATE T4 VERDICT TOKENS | Z=0 COGS ]-------------------------------------------------------+ || [B.3] VERDICTS  ||
+|| | ROOM 3.3: CANONICAL QUAD-STATE T4 VERDICT TOKENS                                                                   | || [ROOM 3.3] HDR  ||
+|| | proceed  : +1:PROCEED                                                                                              | || [B.3] VRD_POS1  ||
+|| | await    : 0:AWAIT                                                                                                 | || [B.3] VRD_0     ||
+|| | rollback : -1:ROLLBACK                                                                                             | || [B.3] VRD_NEG1  ||
+|| | halt     : NULL:HALT                                                                                               | || [B.3] VRD_NULL  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+||   + - [ B.4: DUAL-AUDIENCE WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.4] WHY       ||
+||   : For Everyday Builders: Names the 5 bookend sections and 4 outcome switches clearly across the workspace.         : || [B.4] HUMAN     ||
+||   : For Systems Programmers & Architects: Pins envelope markers, W^X tokens & T4 states for `rules.rs` parity.       : || [B.4] ENGINE    ||
+||   : @body_contract archetype=data_contract | no_leak=true                                                            : || [B.4] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Parity Bounds & Tripwires    | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index | [A.1] ROOM 4.1 Parity | [A.2] Verify & Tripwires | [A.3] WHY & Contract                || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX & STRUCTURAL RULERS VERIFICATION BENCH | Z=0 BENCH ]---------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | [A.1] Check ROOM 4.1 counts against `structural_rulers.toml` `[audit.parity]` cleanly.                             | || [A.0] STEP_1    ||
+|| | [A.2] Verify via `./target/release/omnicheck rules -v` & `seal --verify` (non-destructive).                        | || [A.0] STEP_2    ||
+|| | [A.3] Confirm `@audit_contract` honesty and quad-state T4 tripwires before Block 5 closing seal.                   | || [A.0] STEP_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+|| +---[ A.1: MACHINE-READABLE PARITY BOUNDS | Z=0 PARITY ]-------------------------------------------------------------+ || [A.1] PARITY    ||
+|| | ROOM 4.1: MACHINE-READABLE PARITY BOUNDS                                                                           | || [ROOM 4.1] HDR  ||
+|| | expected_block_count     : 5                                                                                       | || [A.1] BLK_CNT   ||
+|| | expected_wx_marker_count : 2                                                                                       | || [A.1] WX_CNT    ||
+|| | expected_scaffold_count  : 4                                                                                       | || [A.1] SCAF_CNT  ||
+|| | expected_verdict_count   : 4                                                                                       | || [A.1] VRD_CNT   ||
+|| | require_tablet_pair      : true                                                                                    | || [A.1] PAIR_REQ  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+|| +---[ A.2: VERIFICATION BENCH & QUAD-STATE T4 TRIPWIRES | Z=0 TRIPWIRES ]--------------------------------------------+ || [A.2] TRIPWIRES ||
+|| | Verify Command : ./target/release/omnicheck rules -v  (triangle parity: TOML <-> tablet <-> compiled RuleSet)      | || [A.2] CMD       ||
+|| | +1:PROCEED     : All 13 rulers, 5 envelopes, and 4 verdicts match `structural_rulers.toml` 1:1.                    | || [A.2] TRIP_POS1 ||
+|| | 0:AWAIT        : Legacy ruler tables graded cleanly without blocking downstream Track development.                 | || [A.2] TRIP_0    ||
+|| | -1:ROLLBACK    : Pillar alignment drift, ruler mismatch, missing room, or non-ASCII/CRLF byte defect.              | || [A.2] TRIP_NEG1 ||
+|| | NULL:HALT      : Missing companion `structural_rulers.toml` or W^X shebang breach halting rule loader.             | || [A.2] TRIP_NULL ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+||   + - [ A.3: DUAL-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
+||   : For Everyday Builders: Confirms stone tablet numbers agree 1:1 with the TOML table before checking code.         : || [A.3] HUMAN     ||
+||   : For Verifiers & Systems Architects: Non-destructive count lock enforced cleanly in zero-dep compiled Rust.       : || [A.3] ENGINE    ||
+||   : @audit_contract archetype=data_contract | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
++=========================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & T4 | [C.2] WHY | [C.3] Contract | [C.4] WEB Echo            || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
+|| | C.1 ROOM 5.1 Seal & T4 Switch Positions | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key          | || [C.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+|| +---[ C.1: TRACK 7 CONSUMER, QUAD-STATE T4 SWITCH & TRIANGLE SEAL | Z=0 PORT ]---------------------------------------+ || [C.1] PORT_BOX  ||
+|| | ROOM 5.1: TRACK 7 CONSUMER & TRIANGLE PARITY SEAL                                                                  | || [ROOM 5.1] HDR  ||
+|| | consumer : track_7:validator/omnicheck                                                                             | || [C.1] CONSUMER  ||
+|| | t4_state : +1:PROCEED                                                                                              | || [C.1] T4_STATE  ||
+|| | status   : TRACK7_STRUCTURAL_RULERS_SEALED                                                                         | || [C.1] STATUS    ||
+|| | - proceed  : +1:PROCEED   ( Option A 143/123/20/72/121 rulers locked 1:1 with structural_rulers.toml )             | || [C.1] POS_1     ||
+|| | - await    : 0:AWAIT      ( Legacy 140/100 tablets held safely at 0:PASSED_OUTDATED during uplift )                | || [C.1] POS_2     ||
+|| | - rollback : -1:ROLLBACK  ( Triangle parity skew between tablet, TOML, and RuleSet::builtin_rev5() )               | || [C.1] POS_3     ||
+|| | - halt     : NULL:HALT    ( Unpaired tablet or corrupt seal halting omnicheck initialization )                     | || [C.1] POS_4     ||
+|| | - batons   : omnicheck::rules | track_0..track_7 | structural_rulers.toml                                          | || [C.1] CONSUMERS ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
+||   : For Everyday Builders: Seals this stone reference sheet cleanly so all builders share exact measurements.        : || [C.2] HUMAN     ||
+||   : For Systems Programmers & Consumers: Releases verified tablet parity lock to omnicheck::rules at T4=+1.          : || [C.2] ENGINE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
+||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
+||   : @closing_contract archetype=data_contract | t4_positions=4 | t4_state=+1:PROCEED | third_key=true | no_leak=true : || [C.3] VERDICT   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Joshua 19:29 (open:WEB) [C26.33[-0-+-]]                                                     : || [C.4] 3RD_KEY   ||
+||   :   "and the border turned to Ramah, and to the fortified city of Tyre; and the border turned to Hosah; and the    : || [C.4] 3RD_TXT   ||
+||   :    goings out of it were at the sea by the region of Achzib;"                                                    : || [C.4] 3RD_TXT+  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
++=============================================================================================================================================+

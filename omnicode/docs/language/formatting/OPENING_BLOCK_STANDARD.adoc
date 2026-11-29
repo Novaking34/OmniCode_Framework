@@ -13,7 +13,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-26                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -35,7 +35,7 @@
 ||   : @scripture_web 1 Corinthians 14:26                                                                               : || [Z:-1] WEB (+1) ||
 ||   :   "...each one of you has a psalm, has a teaching... Let all things be done to build each other up."             : || [Z:-1] LIGHT    ||
 ||   : @principle     Four gate pillars admit only checked intake bounds before execution                               : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V2:O:1e80c8511b8365eb19bb507f:2496b75160d730ba16c03f15a79a392ebd28d8b5076a2f6c         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:34b092a527abc995ce2c10c7:1eb06aa8ea0a22664ccae88ca081c7e03570a2b4918f22d9         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -54,37 +54,41 @@
 
 ////
 +=============================================================================================================================================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Countable O.1..O.K Spec Intake     | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Core | O.2 Firewall | O.3 Pins | O.4 Envelope | O.5 Model | O.6 Gate (expandable O.1..O.K)       || [Z:0] BLUEPRINT ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Countable O.0..O.K Spec Intake     | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Core | O.2 Firewall | O.3 Pins | O.4 Envelope | O.5 Model | O.6 Gate (O.0..O.K)    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ O.0: Opening Index & Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------------------------+ || [REQ] O.0 INDEX ||
+|| | O.1 Mandate/Hosts | O.2 Zero-Orphan Firewall | O.3 Geometry/Data=Code=Docs | O.4 Envelope/Classes | O.5..O.6 Gate  | || [O.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: Vestibule Mandate & Intake Scope | Z=0 VESTIBULE SURFACE ]------------------------------------------------+ || [REQ] O.1 CORE  ||
-|| | Block 2 stands cleanly between Block 1 (`METADATA`) and Block 3 (`BODY`) as the single equilibrium vestibule.      | || [O.1] ROLE      ||
+|| | Block 2 stands cleanly between Block 1 (`METADATA`) and Block 3 (`BODY`) as the single equilibrium axiom manifold. | || [O.1] ROLE      ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 || +---[ O.2: Zero-Orphan Folding Firewall | Z=0 FIREWALL ]-------------------------------------------------------------+ || [O.2] FIREWALL  ||
 || | Folds `[schema]`, `[track]`, `[package]`/`[workspace]` cleanly inside O.1 so `orphan_preamble_lines == 0`.         | || [O.2] ZERO_ORPH ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-|| +---[ O.3: Immutable Silicon & Word/Trit Rungs | Z=0 SILICON RULER ]-------------------------------------------------+ || [REQ] O.3 PINS  ||
-|| | 143+1 LF = 144 B hull; core O.1/O.3 non-omittable; 16b..64b<=>8t..32t pins; pillar \|\| @ 123..124; Gutter 16 cols.| || [O.3] GEOMETRY  ||
+|| +---[ O.3: Immutable Geometry, Axiom Quarantine & Data=Code=Docs | Z=0 SILICON RULER ]-------------------------------+ || [REQ] O.3 PINS  ||
+|| | 143+1 LF = 144 B hull; core O.0/O.1/O.3 non-omittable; zero magic numbers leak beyond O.3; 4-Level docstrings.     | || [O.3] GEOMETRY  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
-|| +---[ O.4: Elastic Envelope, Declared Omission & Equilibrium Family | Z=0 EXTENSION MAP ]----------------------------+ || [O.4] ENVELOPE  ||
-|| | `NULL/MIN/IDEAL/MAX` rungs; countable `O.1..O.K`; honest `omit=O.x` on non-core rooms; `OPENING --> BODY` baton.   | || [O.4] FAMILY    ||
+|| +---[ O.4: Elastic Envelope, Two TOML Classes & Equilibrium Family | Z=0 EXTENSION MAP ]-----------------------------+ || [O.4] ENVELOPE  ||
+|| | `toml_opening` vs `cargo_opening` (Cargo-strict); `NULL/MIN/IDEAL/MAX` rungs; honest `[RESERVED]` / `omit=O.x`.    | || [O.4] FAMILY    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
-||   : For Everyday Builders: Like a clean workshop entryway -- tools are accounted for, safety stops are posted,       : || [O.5] HUMAN     ||
-||   :   and optional rooms clearly post `[OMITTED]` instead of disappearing silently.                                  : || [O.5] HUMAN     ||
-||   : For Systems Programmers & Architects: "Fixed" means countable/ordered (`O.1..O.K`), not capped at 6; core `O.1`  : || [O.5] ENGINE    ||
-||   :   and `O.3` lock structural continuity while `O.4..O.6+` expand (`O.1..O.8`) or declare omission honestly.       : || [O.5] ENGINE    ||
+||   : For Everyday Builders: Like a clean workshop entryway -- tools are accounted for, plain docstrings explain every : || [O.5] HUMAN     ||
+||   :   rule table, and optional rooms post `[RESERVED]` or `[OMITTED]` instead of hiding silently.                    : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: "Fixed" means countable/ordered (`O.0..O.K`); Block 2 holds ALL axioms,    : || [O.5] ENGINE    ||
+||   :   constants, firewalls & general helpers so Block 3 holds only specified logic and projects cleanly to Docs.     : || [O.5] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
-||   : @intake_posture archetype=documentation | chambers=O.1..O.6 | omit=none | orphan_preamble=0 | width_ceiling=143  : || [O.6] POSTURE   ||
+||   : @intake_posture archetype=documentation | chambers=O.0..O.6 | omit=none | orphan_preamble=0 | no_leak=true       : || [O.6] POSTURE   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 +=========================================================================================================================+===================+
 ////
 
-== Countable & Ordered `O.1..O.K` Chambers of Block 2 -- Static Hemisphere `X` (Part 2)
+== Countable & Ordered `O.0..O.K` Chambers of Block 2 -- Static Hemisphere `X` (Part 2)
 
-Block 2 is the file's *Vestibule (`[V-SPACE] 0 SHALEM | OPENING --> BODY`)*, completing Static Hemisphere `X = Block 1 + Block 2`.
-While Block 1 establishes identity and sealing, Block 2 is *fixed in the countable, ordered sense (`O.1..O.K`, monotonic sequence)* rather than statically frozen at 6 rooms. It expands cleanly (`O.1..O.8` in freestanding C headers and `prelude.h`) to separate immutable silicon pins (`O.3`), elastic `NULL/MIN/IDEAL/MAX` fallback envelopes (`O.4`), static host width/dialect latches (`O.5`), and domain ontology (`O.6`, or declared `O.6: [OMITTED]` when a file adds no domain types), while locking load-bearing core `O.1` and `O.3` against omission.
+Block 2 is the file's *Axiom Universe & Vestibule (`[V-SPACE] 0 SHALEM | OPENING --> BODY`)*, completing Static Hemisphere `X = Block 1 + Block 2`.
+While Block 1 establishes the *Preamble* (identity, purpose, and cryptographic sealing), Block 2 establishes the *Axioms* -- all declarations, contracts, safety firewalls, immutable constants/pins, dynamic switches/envelopes, types, and general helpers accepted upfront before Block 3 begins specified operations.
+Block 2 is *fixed in the countable, ordered sense (`O.0..O.K`, monotonic sequence)* rather than statically frozen at one fixed room count: every file opens with an explicit `[O.0]` Opening Index & Axiom Map, separates immutable pins (`O.3`) from elastic fallback envelopes (`O.4`), expands cleanly (`O.0..O.8` in freestanding C headers) or declares `[RESERVED]` / `O.x: [OMITTED]` honestly, and locks load-bearing core chambers `O.0`, `O.1`, and `O.3` against omission.
 
 ////
 +=============================================================================================================================================+
@@ -105,13 +109,17 @@ While Block 1 establishes identity and sealing, Block 2 is *fixed in the countab
 +=========================================================================================================================+===================+
 ////
 
-=== Countable & Ordered `O.1..O.K` Chamber Ladder (`O.1..O.8` Expansion)
+=== Countable & Ordered `O.0..O.K` Chamber Ladder (`O.0..O.8` Expansion)
 
-"Fixed" in Block 2 means every chamber carries an explicit countable, strictly non-decreasing index (`O.1 <= O.2 <= ... <= O.K`, including dotted sub-chambers such as `O.3.1`). Baseline spec/config artifacts commonly use `6` chambers (`O.1..O.6`), whereas freestanding C headers (`prelude.h`, `opening_block.h`) expand cleanly to `8` chambers (`O.1..O.8`):
+"Fixed" in Block 2 means every file opens with `O.0` followed by explicitly indexed, non-decreasing chambers (`O.0 <= O.1 <= ... <= O.K`, including dotted `[EXT]` sub-chambers such as `O.4.1`). Baseline spec and TOML files use `O.0..O.6`, whereas freestanding C headers (`prelude.h`, `opening_block.h`) expand cleanly to `O.0..O.8`:
 
 [cols="1,1,3",options="header"]
 |===
 | Chamber | Z-Depth | Purpose
+
+| `O.0` Opening Index & Axiom Map `[REQ]`
+| `Z = 0`
+| Block 2 Table of Contents (`O.1..O.K`), declared host class (`toml_opening`, `cargo_opening`, etc.), `[EXT]` rooms, and any `[RESERVED]`/`[OMITTED]` markers; *non-omittable core* matching `M.0 / B.0 / A.0 / C.0`.
 
 | `O.1` Anchor / Guard & Folded Manifests `[REQ]`
 | `Z = 0`
@@ -155,12 +163,34 @@ Track 0 and standalone C headers anchor every data-driven fallback and graceful 
 3. *`IDEAL` (Nominal Target):* `64-bit <-> 32-trit` (`8 B` native pointer, `OMNI_TEMPLATE_IDEAL_CAP = 64`), wrapped in `#ifndef` so `.toml`/`.slate`/build profiles override upward or downward cleanly.
 4. *`MAX` (Envelope Ceiling):* `64-bit <-> 32-trit` word ceiling (`16 B` max pointer envelope / `OMNI_TEMPLATE_MAX_CAP = 256`), capping elastic growth and catching overflow cleanly with `-1:ROLLBACK`.
 
-=== Honest Declared Omission (`O.x: [OMITTED]` & `omit=...`)
+=== Preamble -> Axioms -> Specified Body & Dynamic Structure
 
-A module may intentionally omit non-core chambers (`O.2`, `O.4`, `O.5`, `O.6`) *only* by declaring the omission explicitly in the frame (`O.6: [OMITTED]`) and matching it inside `@intake_posture` (`omit=O.6`):
+* *Block 1 (Preamble -- "Here is what this IS"):* Identity, lineage, seams, V2 Scripture seal, and dual-audience purpose before any declarations run.
+* *Block 2 (Axioms -- "Here is what we HAVE"):* Declarations, dependencies/firewalls, immutable constants/geometry pins, dynamic switches/fallback envelopes, types, and general cross-module helpers. Zero magic numbers or configuration-based literals may leak past Block 2 into Block 3.
+* *Block 3 (Specified Body -- "Here is what CAN HAPPEN"):* Only the specified operations, rules, or data tables unique to that file, looking up constants and switches from Block 2. When architecture evolves, Block 2 structure grows cleanly while Block 3 logic stays stable -- enabling clean extraction of data from code (`-> .toml/.tablet`) and general helpers from specified code without breaking call sites.
 
-* Silent omissions remain invalid (`NULL:ERROR`) when a file skips structural order.
-* Attempting to omit load-bearing core chambers `O.1` or `O.3` via `[OMITTED]` or `omit=O.1`/`omit=O.3` triggers an immediate honesty contradiction (`NULL:ERROR` in `auditors/opening.rs`).
+=== Data == Code == Docs (Same Idea, Different Focus) & 4-Level Commenting
+
+In OmniCode, *Data*, *Code*, and *Docs* are three projections of the same 5-Block unit. Because every Block 2 chamber and Block 3/4/5 unit binds executable/data declarations directly to human semantics via 4-Level Commenting, converting a code or TOML file into human documentation is a lossless change of focus rather than a rewrite:
+
+1. *Level 1 -- Co-Located Chamber Docstrings:* Inside each active chamber (`O.1..O.4`), a crisp `DOC:` block (`WHAT`, `WHY`, `HOW / See:`) sits directly above the declared table, constant, or type so non-coders and systems engineers read the exact same semantic truth before reading syntax.
+2. *Level 2 -- Section Rails:* `[O.0]` Index Map plus chamber roof rails (`+---[ O.x: ... | Z=0 ... ]---+`) expose structure at a glance.
+3. *Level 3 -- Group Framing:* Clear visual sub-boxes separate docstrings from active keys and keep every group unambiguous.
+4. *Level 4 -- Meaningful Gutter Tags (Zero Blank Gutters):* Every row's right-hand `|| [O.x] TAG ||` slot carries an informative human/parser cue rather than empty padding (`||                 ||`).
+
+=== Honest Declared Omission (`O.x: [OMITTED]`) & `[RESERVED]` Honesty
+
+Non-core chambers (`O.2`, `O.4`, plus optional `O.5`/`O.6` in expanded C profiles) follow two honest patterns:
+
+* *`[RESERVED]` Frame:* When a chamber has no active keys today (such as `O.2` or `O.4` in `.cargo/config.toml` or firewall prose rules in `rule_standard.toml`), the chamber remains open and explains what belongs there and why it is currently unoccupied -- *structure teaches even when content is absent*.
+* *Explicit `[OMITTED]`:* A module may omit a non-core chamber *only* by declaring `O.x: [OMITTED]` in the frame (or `O.0` index) and matching `omit=O.x` inside `@intake_posture`. Silent omissions fail structural order, and attempting to omit load-bearing core chambers `O.0`, `O.1`, or `O.3` triggers an immediate honesty contradiction (`NULL:ERROR`).
+
+=== Two TOML Opening Block Host Classes (`toml_opening` vs. `cargo_opening`)
+
+TOML files divide into two structural Opening Block classes so OmniCode framing never collides with Cargo's strict manifest schema:
+
+1. *Class A -- General / OmniCode-Owned TOML (`class=toml_opening`, link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/opening_block.toml[opening_block.toml]):* Covers data contracts (`data/*.toml`), rules (`rules/*/*.toml`), `track.toml`, `include/registry.toml`, `presets.toml`, and `scripture_hash_ledger.toml`. Owns its root tables (`[schema]`/`[track]`/`[ledger]`, `[opening.policy]`, `[opening.pins]` or domain pins, `[opening.envelope]` or domain switches). Domain-specific root chambers (such as `presets.toml` `[workspace]`) sit cleanly as dotted `[EXT]` chambers (`O.4.1`) before the `Z=-1` Sanctuary.
+2. *Class B -- Cargo-Strict TOML (`class=cargo_opening`, link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/opening_block_cargo.toml[opening_block_cargo.toml]):* Covers `Cargo.toml` and `.cargo/config.toml`. Cargo strictly rejects unknown root tables, so custom `[opening.*]` root tables are *FORBIDDEN* in Class B (`NULL:ERROR`). Fold `[package]`/`[workspace]` or `[build]` inside `O.1`, `[dependencies]` (or framed portability firewall) inside `O.2`, immutable Edition/MSRV/ABI/path pins in framed `#` comments inside `O.3`, and `[features]` (or framed consumer roster / `[RESERVED]`) inside `O.4`.
 
 === Zero-Orphan Folding Rule
 
@@ -216,7 +246,8 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/OPENING_B
 
 * *Overview & Sibling Block Specs:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc] | link:BODY_BLOCK_STANDARD.adoc[BODY_BLOCK_STANDARD.adoc] | link:AUDIT_BLOCK_STANDARD.adoc[AUDIT_BLOCK_STANDARD.adoc] | link:CLOSING_BLOCK_STANDARD.adoc[CLOSING_BLOCK_STANDARD.adoc]
 * *Config Shapes & Geometry:* link:FRAME_AND_SLATE_CONFIG_NOTES.adoc[FRAME_AND_SLATE_CONFIG_NOTES.adoc] | link:TABLET_GEOMETRIC_FORMATTING.adoc[TABLET_GEOMETRIC_FORMATTING.adoc]
-* *Validator Implementation & Rules:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/opening.rs[auditors/opening.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/opening_standard.toml[opening_standard.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/opening_standard.tablet[opening_standard.tablet] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/opening_block.h[opening_block.h]
+* *Validator Implementation & Rules:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/opening.rs[auditors/opening.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/opening_standard/opening_standard.toml[opening_standard.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/opening_standard/opening_standard.tablet[opening_standard.tablet]
+* *Validator Templates:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/opening_block.toml[toml/opening_block.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/opening_block_cargo.toml[toml/opening_block_cargo.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/opening_block.h[c/opening_block.h]
 
 ////
 +=============================================================================================================================================+

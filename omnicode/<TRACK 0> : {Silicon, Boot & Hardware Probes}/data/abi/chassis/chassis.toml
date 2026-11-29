@@ -1,0 +1,437 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Host Silicon Chassis ABI        | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Floor 1 chassis ABI.     | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/chassis/chassis.toml                       | || [M.1] FILE      ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track0.data.abi.chassis                                                                  | || [M.2] ID        ||
+# || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Floor 1 Host Silicon Chassis ABI Schema                                         | || [M.2] LAYER     ||
+# || | @archetype     data | host_silicon_chassis_abi                                                                   | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_twin ] | Option A 143+1 LF = 144 B | Floor 1 Chassis Twin                | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-27                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || | @status        active_leg_0_pass_1                                                                               | || [M.3] STATUS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Floor 1 Host Chassis ABI (`target`, `view`, `cells`, 12B `ChassisProbe`)         | || [M.4] SYSTEM    ||
+# || | @role          Passive W^X Reference Schema Mirroring Floor 1 C/Rust Target, View, Cells & 12B Probe Layout      | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Pass-1 Active Twin)                       | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
+# || | @scale         4 arches, 5 platforms, 4 view tiers, 6 view modes, 4 SIMD grades, 9-line slabs, 12B probe POD     | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         pairs: ./chassis.tablet | mirrors: include/bedrock/chassis/{target,view,cells,probe}.h            | || [M.6] WIRING    ||
+# || | @invariants    1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, <=100-col TOML code).       | || [M.6] INVAR 1   ||
+# || |                2. Every constant mirrors `chassis/{target,view,cells,probe}.{h,rs}` and `chassis.tablet` 1:1.    | || [M.6] INVAR 2   ||
+# || |                3. 100% pure 7-bit printable ASCII; zero executable code (`W^X` passive data).                    | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv 1 Kings 5:18                                                                                    : || [Z:-1] KJV (0)  ||
+# ||   :   "And Solomon's builders and Hiram's builders did hew them, and the stonesquarers: so they prepared timber    : || [Z:-1] ANCHOR   ||
+# ||   :    and stones to build the house." [C36.148]                                                                   : || [Z:-1] ANCHOR+  ||
+# ||   : @scripture_web 2 Corinthians 5:8                                                                               : || [Z:-1] WEB (+1) ||
+# ||   :   "We are of good courage, I say, and are willing rather to be absent from the body, and to be at home with    : || [Z:-1] LIGHT    ||
+# ||   :    the Lord." [C118.211]                                                                                       : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Measured timber and squared silicon stones anchor the chassis house before work starts          : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:da153c52c8caf982721d1a9e:03b9b2e509ecc2d7b3b3d0201c055a332563e9d545743a4d       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Lists the CPU types, terminal sizes, cache lines & 12B hardware probe card cleanly.   : || [M.8] HUMAN     ||
+# ||   :   For Systems Programmers & Architects: Passive data twin matching Floor 1 C/Rust leaves and 12B ABI offsets.  : || [M.8] ENGINE    ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class A Floor-1 Chassis    | [Z:+1] THRESHOLD       || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Chassis Bounds | O.4 Bitmasks | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Class A Floor-1 Chassis Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : OmniCode Floor 1 chassis ABI (`[schema]`, `[opening.policy]`, `[chassis_*]`).          | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` linking `chassis.tablet` ROOM 2.1 (zero-orphan).        | || [O.0] ITEM_1    ||
+# || | - [O.2]    Passivity & Probe Wall    : `[opening.policy]` locking W^X passivity, no Python & read-only probes.   | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Floor 1 ABI Bounds  : Fixed `[chassis_bounds]` (`12B` ChassisProbe, `144B` vault, `6T` SRAM).   | || [O.0] ITEM_3    ||
+# || | - [O.4]    Chassis Leaf Bitmasks     : Four `[chassis_bits]` switches mapping C/Rust Floor 1 header leaves.      | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Identifies `host_silicon_chassis_abi` and pairs 1:1 with `chassis.tablet` under Track 0 Layer 0.     | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures schema identity powers on in O.1 before Floor 1 tables start.    | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and `chassis.tablet` `ROOM 2.1` cleanly.       | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.track0.data.abi.chassis"                                                                               # | || [O.1] ID        ||
+name = "host_silicon_chassis_abi"                                                                                     # | || [O.1] NAME      ||
+layer = "data/abi"                                                                                                    # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK=0    ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "active_leg_0_pass_1"                                                                                        # | || [O.1] STATUS    ||
+tablet_pair = "chassis.tablet"                                                                                        # | || [O.1] PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & STANDING BOUNDARIES ([opening.policy]) | Z=0 CHAMBER ]------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Enforces no Python execution, zero global network egress, and pure read-only W^X telemetry data.     | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Hardware chassis definitions stay passive so hardware probes cannot trigger side effects at intake.  | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.policy]` booleans cross-check `@intake_posture` (`wx_safe=true | read_only=true`).         | || [O.2] DOC_HOW   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
+allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
+zero_brick_probes = true                                                                                              # | || [O.2] READ-ONLY ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: CHASSIS FLOOR 1 SUMMARY BOUNDS ([chassis_bounds]) | Z=0 CHAMBER ]---------------------------------------+ || [REQ] O.3 BOUNDS||
+# || | DOC: WHAT - Locks Floor 1 Rev 5, `12B` ChassisProbe POD size, `0x0F` leaf mask & `143+1 LF` vault constants.     | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero magic numbers reach Block 3: C headers (`chassis.h`) and Rust structs share these exact pins.   | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `[chassis_bounds]` fixes all ABI limits upfront ahead of Block 3 `[target]`, `[view]`, and `[probe]`.| || [O.3] DOC_HOW   ||
+[chassis_bounds]                                                                                                      # | || [O.3] BOUNDS    ||
+chassis_interface_rev = 5                                                                                             # | || [O.3] REV=5     ||
+chassis_probe_bytes = 12                                                                                              # | || [O.3] PROBE=12B ||
+leaf_mask_all = 15                                                                                                    # | || [O.3] 0x0F MASK ||
+vault_record_bytes = 144                                                                                              # | || [O.3] 144B REC  ||
+view_cols_sovereign = 143                                                                                             # | || [O.3] 143 COLS  ||
+sram_6t_per_bit = 6                                                                                                   # | || [O.3] 6T SRAM   ||
+sram_6t_workstation_line = 3072                                                                                       # | || [O.3] 3072 TR   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: FOUR FLOOR 1 CHASSIS LEAF MASKS ([chassis_bits]) | Z=0 CHAMBER ]----------------------------------------+ || [O.4] BITS      ||
+# || | DOC: WHAT - Maps Floor 1 orchestrator bit positions (`target=1`, `view=2`, `cells=4`, `probe=8`).                | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: bitmask switches coordinate Floor 1 leaf checks across C and Rust.      | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - `[chassis_bits]` mirrors `chassis.h` & `bedrock/chassis/mod.rs` bitflags cleanly upfront.            | || [O.4] DOC_HOW   ||
+[chassis_bits]                                                                                                        # | || [O.4] BITS      ||
+bit_target = 1                                                                                                        # | || [O.4] 0x01 TGT  ||
+bit_view = 2                                                                                                          # | || [O.4] 0x02 VW   ||
+bit_cells = 4                                                                                                         # | || [O.4] 0x04 CELL ||
+bit_probe = 8                                                                                                         # | || [O.4] 0x08 PRB  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Records CPU/OS codes, console widths, and memory cache constants cleanly in plain data. : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Mirrors Floor 1 C/Rust constants & 12B POD offsets deterministically     : || [O.5] ENGINE    ||
+# ||   :   with co-located `DOC:` lines keeping Data, Code, and Docs projections 1:1 equivalent across Track 0.         : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ probe_bytes=12 | egress=false | read_only=true | width_ceiling=143 | record_bytes=144         : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ no_leak=true                                                                                  : || [O.6] PROMISE++ ||
+# ||   : Floor 1 chassis revision & bitmask locked; yielding custody to target, view, cells & 12B probe sections.       : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Target, View, Cells & 12B Probe Layout                      || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Graph | [B.1] Target | [B.2] View | [B.3] Cells | [B.4] 12B Probe | [B.5] WHY & Contract        || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: CHASSIS LEAF GRAPH & BODY ORG CHART (class=toml_body) | Z=0 NAVIGATION MAP ]----------------------------+ || [B.0] DIAGRAM   ||
+# || |   [0x01 target: ISA/OS] + [0x02 view: Cols/Rows] + [0x04 cells: Cache/SIMD/Slab] ===> [0x08 probe: 12B POD]      | || [B.0] GRAPH     ||
+# || | - [B.1] [Square]   `target.{h,rs}`: ISA, platform, pointer & endian identifiers.                                 | || [B.0] COG_1     ||
+# || | - [B.2] <Triangle> `view.{h,rs}`: console columns (80/100/121/143), rows & output modes.                         | || [B.0] COG_2     ||
+# || | - [B.3] <Triangle> `cells.{h,rs}`: elasticity tiers, cachelines, SIMD & 9-line vault slabs.                      | || [B.0] COG_3     ||
+# || | - [B.4] {Circle}   `probe.{h,rs}`: fixed 12-byte POD ABI byte offset map.                                        | || [B.0] COG_4     ||
+# || | - [B.5] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `subsystems=4`).           | || [B.0] COG_5     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Target Architecture & Platform Identifiers ([target]) | Z=0 CHAMBER ]--------------------------+ || [B.1] TARGET    ||
+# || | DOC: WHAT - Pins ISA IDs (`x86_64`, `aarch64`, `riscv64`), OS platform codes, pointer widths & endian flags.     | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Gives C99..C23, Rust, and ASM a single hardware-target vocabulary shared across Floor 1 headers.     | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Defines scalar numeric constants in `[target]` audited for 1:1 Floor 1 C/Rust header parity.         | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: ISA, Platform, Pointer & Endian Constants ([target]) ]---------------------------------------------- | || [B.1.1] TARGET  ||
+[target]                                                                                                              # | || Z=+1 | TARGET   ||
+arch_unknown = 0                                                                                                      # | || Z=0 | ARCH 0    ||
+arch_x86_64 = 1                                                                                                       # | || Z=0 | X86_64=1  ||
+arch_aarch64 = 2                                                                                                      # | || Z=0 | ARM64=2   ||
+arch_riscv64 = 3                                                                                                      # | || Z=0 | RV64=3    ||
+plat_bare_metal = 0                                                                                                   # | || Z=0 | BARE=0    ||
+plat_linux = 1                                                                                                        # | || Z=0 | LINUX=1   ||
+plat_windows = 2                                                                                                      # | || Z=0 | WIN=2     ||
+plat_macos = 3                                                                                                        # | || Z=0 | MAC=3     ||
+plat_uefi = 4                                                                                                         # | || Z=0 | UEFI=4    ||
+valid_ptr_bits = [32, 64]                                                                                             # | || Z=0 | 32/64 PTR ||
+endian_little_flag = 1                                                                                                # | || Z=0 | LE=1      ||
+endian_big_flag = 0                                                                                                   # | || Z=0 | BE=0      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Operator View Columns, Rows, Tiers & Modes ([view]) | Z=0 CHAMBER ]--------------------------+ || [B.2] VIEW      ||
+# || | DOC: WHAT - Declares console column steps (`80/100/121/143`), row floors, view tiers & render modes.             | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Enables deterministic responsive framing from rescue serial shells up to 143-col Sovereign consoles. | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Groups view width/height bounds, elastic tier enums & output mode IDs cleanly inside `[view]`.       | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: View Geometry, Elasticity Tiers & Output Modes ([view]) ]------------------------------------------- | || [B.2.1] VIEW    ||
+[view]                                                                                                                # | || Z=+1 | VIEW     ||
+cols_rescue = 80                                                                                                      # | || Z=0 | 80 COLS   ||
+cols_compact = 100                                                                                                    # | || Z=0 | 100 COLS  ||
+cols_content = 121                                                                                                    # | || Z=0 | 121 COLS  ||
+cols_sovereign = 143                                                                                                  # | || Z=0 | 143 COLS  ||
+vault_lf_bytes = 1                                                                                                    # | || Z=0 | +1 LF     ||
+rows_min = 24                                                                                                         # | || Z=0 | 24 ROWS   ||
+rows_vga = 25                                                                                                         # | || Z=0 | 25 ROWS   ||
+rows_ideal = 40                                                                                                       # | || Z=0 | 40 ROWS   ||
+rows_tall = 60                                                                                                        # | || Z=0 | 60 ROWS   ||
+tier_rescue = 0                                                                                                       # | || Z=0 | TIER 0    ||
+tier_compact = 1                                                                                                      # | || Z=0 | TIER 1    ||
+tier_content = 2                                                                                                      # | || Z=0 | TIER 2    ||
+tier_sovereign = 3                                                                                                    # | || Z=0 | TIER 3    ||
+tier_null = 255                                                                                                       # | || Z=0 | 0xFF NULL ||
+mode_headless = 0                                                                                                     # | || Z=0 | MODE 0    ||
+mode_serial_tty = 1                                                                                                   # | || Z=0 | MODE 1    ||
+mode_vga_text = 2                                                                                                     # | || Z=0 | MODE 2    ||
+mode_ansi_compact = 3                                                                                                 # | || Z=0 | MODE 3    ||
+mode_ansi_sovereign = 4                                                                                               # | || Z=0 | MODE 4    ||
+mode_framebuffer = 5                                                                                                  # | || Z=0 | MODE 5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: <Triangle> Silicon Cells, Cachelines, SIMD & Vault Slabs ([cells]) | Z=0 CHAMBER ]----------------------+ || [B.3] CELLS     ||
+# || | DOC: WHAT - Specifies `min/ideal/max` cell tiers, page sizes, cachelines, SIMD widths & 9-line vault slabs.      | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps cache-aligned allocations & RegBank strides uniform across bare metal, desktop & SIMD lanes.   | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Defines deterministic byte-stride multiples in `[cells]` verified by Block 4 T4 tests.               | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Cell Tiers, Page/Cacheline/SIMD Geometry & Slabs ([cells]) ]---------------------------------------- | || [B.3.1] CELLS   ||
+[cells]                                                                                                               # | || Z=+1 | CELLS    ||
+tier_min = 0                                                                                                          # | || Z=0 | MIN=0     ||
+tier_ideal = 1                                                                                                        # | || Z=0 | IDEAL=1   ||
+tier_max = 2                                                                                                          # | || Z=0 | MAX=2     ||
+tier_null = 255                                                                                                       # | || Z=0 | 0xFF NULL ||
+page_size_bytes = 4096                                                                                                # | || Z=0 | 4K PAGE   ||
+page_huge_bytes = 2097152                                                                                             # | || Z=0 | 2M HUGE   ||
+cacheline_bytes_min = 32                                                                                              # | || Z=0 | CL 32B    ||
+cacheline_bytes_ideal = 64                                                                                            # | || Z=0 | CL 64B    ||
+cacheline_bytes_max = 128                                                                                             # | || Z=0 | CL 128B   ||
+simd_bytes_min = 8                                                                                                    # | || Z=0 | SIMD 8B   ||
+simd_bytes_base = 16                                                                                                  # | || Z=0 | SIMD 16B  ||
+simd_bytes_ideal = 32                                                                                                 # | || Z=0 | SIMD 32B  ||
+simd_bytes_max = 64                                                                                                   # | || Z=0 | SIMD 64B  ||
+vault_slab_cachelines = 9                                                                                             # | || Z=0 | SLAB 9 CL ||
+vault_slab_records = [2, 4, 8]                                                                                        # | || Z=0 | 2/4/8 REC ||
+vault_slab_bytes = [288, 576, 1152]                                                                                   # | || Z=0 | 288..1152 ||
+regbank_cachelines_ideal = 4                                                                                          # | || Z=0 | RB 4 CL   ||
+regbank_stride_bytes = 256                                                                                            # | || Z=0 | 256B STRD ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: {Circle} 12-Byte repr(C) ChassisProbe ABI Wire Layout ([probe_abi]) | Z=0 CHAMBER ]---------------------+ || [B.4] PROBE ABI ||
+# || | DOC: WHAT - Locks the exact byte offsets (`0..11`) and field widths of the 12-byte `ChassisProbe` struct.        | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Guarantees C, Rust, and assembly share a packed zero-padding binary wire layout across FFI calls.    | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Enumerates `off_0..off_10` byte fields in `[probe_abi]` with explicit size invariance (`12` bytes).  | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Packed 12-Byte ChassisProbe Wire Field Map ([probe_abi]) ]------------------------------------------ | || [B.4.1] PROBE   ||
+[probe_abi]                                                                                                           # | || Z=+1 | PROBE 12B||
+struct_bytes = 12                                                                                                     # | || Z=0 | SIZE 12B  ||
+off_0_arch_id = "u8 (byte 0: ARCH_0..3)"                                                                              # | || Z=0 | OFF 0     ||
+off_1_plat_id = "u8 (byte 1: PLAT_0..4)"                                                                              # | || Z=0 | OFF 1     ||
+off_2_ptr_bits = "u8 (byte 2: 32 or 64)"                                                                              # | || Z=0 | OFF 2     ||
+off_3_endian_little = "u8 (byte 3: 1=LE, 0=BE)"                                                                       # | || Z=0 | OFF 3     ||
+off_4_c_std_tier = "u8 (byte 4: 9/11/17/23 or 0)"                                                                     # | || Z=0 | OFF 4     ||
+off_5_cxx_std_tier = "u8 (byte 5: 11/17/20/23 or 0)"                                                                  # | || Z=0 | OFF 5     ||
+off_6_hosted_env = "u8 (byte 6: 0 or 1)"                                                                              # | || Z=0 | OFF 6     ||
+off_7_default_tier = "u8 (byte 7: TIER_MIN=0)"                                                                        # | || Z=0 | OFF 7     ||
+off_8_view_cols_min = "u16 (bytes 8..9: 80)"                                                                          # | || Z=0 | OFF 8..9  ||
+off_10_view_cols_max = "u16 (bytes 10..11: 143)"                                                                      # | || Z=0 | OFF 10..11||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Organizes CPU targets, terminal widths, cache slabs & the 12B probe card cleanly.       : || [B.5] HUMAN     ||
+# ||   : For Systems Programmers: Pins Floor 1 C/Rust ABI bounds and 12-byte `ChassisProbe` field offsets cleanly.      : || [B.5] SYSTEMS   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | subsystems=4 | no_leak=true                         : || [B.5] CONTRACT  ||
+# ||   : Target, view, cells & 12B ChassisProbe ABI frame locked cleanly; yielding custody to Block 4 Audit Gate.       : || [B.5] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Chassis 4x4 Proofs & DAR   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Chassis ABI 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]------------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Track 0 Floor 1 chassis ABI contract (`[audit.invariants]` + 4x4 + DAR + Proof Sheet).  | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` slab math (288/576/1152/3072) & 12B ChassisProbe.    | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` 12B offset drift, slab skew & W^X fault exits.       | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` live parity (`chassis.toml <-> C/Rust <-> tablet`).  | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Chassis Slab & 12B ABI) | Z=0 ALWAYS_PASS ]---------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Pins `143+1=144` record framing, `9*64=576`, `6*8*64=3072`, `256B` stride & `12B` ChassisProbe ABI.  | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken Floor 1 geometry or struct offset.  | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` enforces exact C/Rust arithmetic matching `chassis.tablet` 1:1.                 | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Checked Invariants ([audit.invariants]) ]--------------------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
+vault_record_math = "143 + 1 == 144"                                                                                  # | || [A.1.1] REC_144 ||
+slab_min_math = "9 * 32 == 288"                                                                                       # | || [A.1.1] SLB_MIN ||
+slab_ideal_math = "9 * 64 == 576"                                                                                     # | || [A.1.1] SLB_IDL ||
+slab_max_math = "9 * 128 == 1152"                                                                                     # | || [A.1.1] SLB_MAX ||
+sram_6t_line_math = "6 * 8 * 64 == 3072"                                                                              # | || [A.1.1] TR_3072 ||
+regbank_stride_math = "4 * 64 == 256 (208 <= 256)"                                                                    # | || [A.1.1] STR_256 ||
+probe_struct_math = "8 * 1 + 2 * 2 == 12"                                                                             # | || [A.1.1] PRB_12B ||
+require_zero_external_deps = true                                                                                     # | || [A.1.1] ZERODEP ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` triggers on 12B offset drift, slab skew & W^X.    | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves Floor 1 C struct, Rust `bedrock::chassis` & `omnicheck` reject ABI layout drift fail-closed.  | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits without modifying hardware probes on disk.     | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_probe_offset_drift = "returns -1:ROLLBACK when ChassisProbe != 12B or offsets shift"                           # | || [A.2.1] ABI_DRF ||
+reject_slab_math_skew = "returns -1:ROLLBACK when 9*64 or 6*8*64 cache-slab parity breaks cleanly"                    # | || [A.2.1] SLB_DRF ||
+reject_active_shebang = "triggers NULL:HALT on #! injection, non-ASCII, or corrupt V2 witness seal"                   # | || [A.2.1] W_X_HLT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures live 1:1 relational parity across `chassis.toml`, `chassis.tablet`, `chassis.h` & Rust.     | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Live catches keep 12B ChassisProbe offsets synced; `< +1:CLEAR` flags Data Load/Axiom/Theorem drift. | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` runs `omnicheck` across TOML, stone tablet & C/Rust mirror sources cleanly.     | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml data/abi/chassis/chassis.toml"                                                       # | || [A.3.1] TOMLCHK ||
+omnicheck_tablet = "omnicheck tablet data/abi/chassis/chassis.tablet"                                                 # | || [A.3.1] TAB_CHK ||
+omnicheck_seal = "omnicheck seal --verify data/abi/chassis/chassis.toml"                                              # | || [A.3.1] SEALCHK ||
+omnicheck_track = "omnicheck track -v ."                                                                              # | || [A.3.1] TRK_CHK ||
+ctest_cmd = "ctest --test-dir ../target/cmake_track0 -R chassis --output-on-failure"                                  # | || [A.3.1] CTEST   ||
+cargo_test = "cargo test chassis"                                                                                     # | || [A.3.1] CARGTST ||
+relational_invariant = "chassis.toml (143+1, 576, 12B probe) == tablet == chassis.h == mod.rs"                        # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
+active_parity_targets = [                                                                                             # | || [A.3.1] ACTIVE  ||
+    "data/abi/chassis/chassis.tablet",                                                                                # | || [A.3.1] PAIRTAB ||
+    "include/bedrock/chassis/chassis.h",                                                                              # | || [A.3.1] CCHASS  ||
+    "bedrock/chassis/mod.rs",                                                                                         # | || [A.3.1] RCHASS  ||
+]                                                                                                                     # | || [A.3.1] END_LST ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up `bedrock::chassis` & Track 1/4 HAL consumers, 4-Signal Quad & DAR localization.    | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Misaligned 12B ChassisProbe breaks telemetry across callers; forward DAG + Halting Gate stop skew.   | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every layout fault cleanly.          | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Floor 1 Chassis -> bedrock::chassis, C struct & HAL 1 layer up"                                 # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if 12B probe layout, 144B record width, or seal breaks"                                 # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> Floor 1 target/view/cells & 12B Probe match C/Rust & tablet 1:1"                            # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> baseline standby awaiting host HAL telemetry as VALID/UNSOUND (0:AWAIT)"                        # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> 12B probe offset drift or slab math skew routed via [audit.dar]"                            # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> shebang, non-ASCII byte, or corrupt V2 seal -> Operator"                            # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync slab/12B math"                           # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=chassis.h / mod.rs | res=R10 | restore=fix offset layout"                          # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=chassis.tablet | res=R15 | restore=align 1:1 twin"                               # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=Track 1/4 HAL | res=R5 | restore=sync | halt=NULL"                                # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Ensures Floor 1 geometry and 12B probe ABI are Sound before Block 5 emits consumer batons.           | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms display widths, cache slabs & the 12-byte hardware card never drift.           : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Locks 9*64=576, 6*8*64=3072, 12B ChassisProbe & C/Rust/tablet parity 1:1.  : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=abi_dataset | AUDIT --> CLOSING) | Z=0 T4 PORT ]---------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Floor 1 Chassis ABI closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).               | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` `chassis.tablet` pair, 4 consumers & `stateless_exempt`.          | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.         | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.4` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `data_contract_closing` contract.  | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Tablet Pairing & Baton Handoff ([closing.handoff]) | Z=0 PLAY ]----------------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Pairs 1:1 with `chassis.tablet`, locking 4 Track 0/1/7 downstream consumers cleanly.                 | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden startup: C/Rust chassis headers & HAL probes ingest passive ABI rows post-Block 4.       | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before consuming Floor 1 slabs & 12B `ChassisProbe`.       | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Tablet Pairing & Downstream Consumers ([closing.handoff]) ]----------------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "abi_dataset"                                                                                                  # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_0:bedrock/chassis"                                                                              # | || [C.1.1] ORCHEST ||
+source_of_truth_pair = "data/abi/chassis/chassis.tablet"                                                              # | || [C.1.1] PAIR    ||
+contract_role = "Canonical Rank 0 Floor 1 Chassis ABI (`target`, `view`, `cells`, `probe`)"                           # | || [C.1.1] DROLE   ||
+doc_ref = "../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc"                                      # | || [C.1.1] DOC     ||
+downstream_consumers = [                                                                                              # | || [C.1.1] BATONS  ||
+    "track_0:include/bedrock/chassis",                                                                                # | || [C.1.1] C_CHAS  ||
+    "track_0:bedrock/chassis",                                                                                        # | || [C.1.1] RS_CHAS ||
+    "track_0:hal/probes",                                                                                             # | || [C.1.1] PROBE   ||
+    "track_7:validator/omnicheck",                                                                                    # | || [C.1.1] TRACK_7 ||
+]                                                                                                                     # | || [C.1.1] END_B   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> Floor 1 ABI, slabs & 12B ChassisProbe match chassis.tablet 1:1"                         # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> standby pending live HAL telemetry calibration"                                                 # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches view, cell, or probe ABI drift"                             # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks chassis ABI"                            # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 Chassis proof bench)"                                 # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates Chassis ABI drift; steps to 0:AWAIT once paired"                         # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Chassis ABI for Operator check"                           # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative Chassis Seal ([closing.seal]) | Z=0 RECORD ]------------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into authoritative Closing Proof Card (`[closing.seal]`).         | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` avoids split status & refuses promotion over non-`+1:PROCEED` Proof Sheets.        | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + `chassis.tablet` parity before `[COMMIT]` evaluates.                 | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.4 (Floor 1 Chassis | 12B ChassisProbe | slabs)"                                            # | || [C.3.1] BODY    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_DATA_CHASSIS_TOML_SEALED"                                                                           # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract_closing | role=abi_dataset | baton_consumers=4  : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms Floor 1 hardware rules and 12B probe layout live cleanly in pure passive data. : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Pairs 1:1 with `chassis.tablet`, locking 4 consumers & Double Rails.      : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Floor 1 ABI, slabs & 12B ChassisProbe match `chassis.tablet`; baton ready.  : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Rests calmly in living equilibrium pending HAL telemetry calibration.       : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags view/cell/probe ABI drift or tablet mismatch cleanly.    : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Corrupt ALGO-02 seal or W^X violation locks Floor 1 Chassis ABI.            : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key 1 Corinthians 10:18 (open:WEB) [C117.162[+----]]                                          : || [C.5] 3RD_KEY   ||
+# ||   :   "Consider Israel according to the flesh. Don't those who eat the sacrifices have communion with              : || [C.5] 3RD_TXT   ||
+# ||   :    the altar?"                                                                                                 : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

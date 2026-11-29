@@ -47,9 +47,13 @@
 #[path = "../common/mod.rs"]
 mod common;
 
+#[path = "auditors/auditors.rs"]
 mod auditors;
+#[path = "cli/cli.rs"]
 mod cli;
+#[path = "core/core.rs"]
 mod core;
+#[path = "rules/rules.rs"]
 mod rules;
 
 // =============================================================================

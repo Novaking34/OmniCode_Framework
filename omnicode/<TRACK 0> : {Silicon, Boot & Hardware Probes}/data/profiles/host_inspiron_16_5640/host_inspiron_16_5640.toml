@@ -1,0 +1,542 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Host Inspiron-16-5640 Profile   | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect host probe baseline.     | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/                                                    | || [M.1] FILE      ||
+# || |                data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml                                    | || [M.1] FILE+     ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track0.data.profiles.host_inspiron_16_5640                                               | || [M.2] ID        ||
+# || | @group         track0.data.profiles                                                                              | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Reference Physical Host Telemetry Profile                                       | || [M.2] LAYER     ||
+# || | @archetype     data | physical_host_reference_profile                                                            | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_twin ] | Option A 143+1 LF = 144 B | Physical Chassis Twin               | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Dell Inspiron 16 5640 Host-in-Waiting Parity Anchor                              | || [M.4] SYSTEM    ||
+# || | @role          Pinned Physical Host Hardware Baseline for BodyProbe, Cornerstone & FaithNet                      | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Verified Live Host Baseline)                     | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
+# || | @scale         5 measured physical subsystems (2P+8E CPU, RAM/Swap, Dual GPU, NVMe/cAVS/Wi-Fi, AI Clamp)         | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         pairs: ./host_inspiron_16_5640.tablet | out: hal/probes/, Track 1 Calibration, FaithNet           | || [M.6] WIRING    ||
+# || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; L(10)=121; <=100-col TOML code).   | || [M.6] INVAR 1   ||
+# || |                2. 100% pure 7-bit printable ASCII; zero executable code (`W^X` pure data).                       | || [M.6] INVAR 2   ||
+# || |                3. Matches verified live probes; protects >=3072 MiB RAM and >=350 MiB display VRAM.              | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Proverbs 27:23                                                                                  : || [Z:-1] KJV (0)  ||
+# ||   :   "Be thou diligent to know the state of thy flocks, and look well to thy herds." [C70.182]                    : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web Luke 14:28                                                                                      : || [Z:-1] WEB (+1) ||
+# ||   :   "For which of you, desiring to build a tower, doesn't first sit down and count the cost, to see if he        : || [Z:-1] LIGHT    ||
+# ||   :    has enough to complete it?" [C105.66]                                                                       : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Measured physical host limits count hardware cost before running work                           : || [Z:-1] BRIDGE   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:c5472380c40176041718edb0:bc16586b0cebe8652876ecde2fabfa012850e8122f698ce2       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Records the exact physical measurements of our Inspiron-16-5640 laptop so builds      : || [M.8] HUMAN     ||
+# ||   :     and local AI models never starve the screen, wear out the SSD, or break Wi-Fi connections.                 : || [M.8] HUMAN+    ||
+# ||   :   For Systems Programmers & Architects: Immutable `{ ]` baseline (`11064 MiB` compute RAM, `1387 MiB`          : || [M.8] ENGINE    ||
+# ||   :     compute VRAM) read directly by `hal/probes/` tests with zero runtime JSON parsing inside Track 0.          : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class A Host Profile Axioms| [Z:+1] THRESHOLD       || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Host ID | O.4 Safety Guards | O.5 Model | O.6 Gate     || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Class A Host Profile Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : OmniCode host baseline (`[schema]`, `[opening.policy]`, `[host]`, `[safety_guards]`).  | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` linking `host_inspiron_16_5640.tablet` ROOM 2.1.        | || [O.0] ITEM_1    ||
+# || | - [O.2]    Passivity & Probe Wall    : `[opening.policy]` locking W^X passivity, no Python & read-only probes.   | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Reference Host ID   : `[host]` pinning Inspiron 16 5640, Ubuntu 26.04, Wayland & `ideal` tier.  | || [O.0] ITEM_3    ||
+# || | - [O.4]    Non-Headless Guardrails   : `[safety_guards]` reserving `3072 MiB` desktop RAM & `350 MiB` VRAM.      | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Identifies `reference_host_inspiron_16_5640` and pairs 1:1 with `host_inspiron_16_5640.tablet` L0.   | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures host identity powers on cleanly before hardware tables load.     | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and twin `.tablet` `ROOM 2.1` cleanly.         | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || Z=+1 | TABLE    ||
+id = "omnicode.track0.data.profiles.host_inspiron_16_5640"                                                            # | || Z=0 | ID        ||
+name = "reference_host_inspiron_16_5640"                                                                              # | || Z=0 | NAME      ||
+layer = "data/profiles"                                                                                               # | || Z=0 | LAYER     ||
+rank = 0                                                                                                              # | || Z=0 | RANK=0    ||
+version = "0.1.3-dev"                                                                                                 # | || Z=0 | VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || Z=0 | COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || Z=0 | REV5      ||
+status = "verified_live_host_baseline"                                                                                # | || Z=0 | STATUS    ||
+tablet_pair = "host_inspiron_16_5640.tablet"                                                                          # | || Z=0 | PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || Z=0 | PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & STANDING BOUNDARIES ([opening.policy]) | Z=0 CHAMBER ]------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks Python prohibition, global egress closure, and read-only Zero-Brick telemetry policy.          | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Host telemetry calibration snapshots stay passive W^X facts without mutating hardware registers.     | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.policy]` booleans cross-check `@intake_posture` (`wx_safe=true | read_only=true`).         | || [O.2] DOC_HOW   ||
+[opening.policy]                                                                                                      # | || Z=+1 | POLICY   ||
+python_allowed = false                                                                                                # | || Z=0 | NO PYTHON ||
+allow_global_egress = false                                                                                           # | || Z=0 | EGRESS=NO ||
+zero_brick_probes = true                                                                                              # | || Z=0 | READ-ONLY ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: ACTIVE REFERENCE HOST IDENTITY ([host]) | Z=0 CHAMBER ]-------------------------------------------------+ || [REQ] O.3 HOST  ||
+# || | DOC: WHAT - Pins Dell Inspiron 16 5640 OS (`Ubuntu 26.04.1`), kernel `7.0.0`, Wayland, `ideal` tier & SSOT.      | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero magic host assumptions leak past Block 2: hardware facts stay anchored to calibrated sysfs.     | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `[host]` provides `{ ]` machine identity ahead of Block 3 CPU/RAM/GPU/I-O/AI tables.                 | || [O.3] DOC_HOW   ||
+[host]                                                                                                                # | || Z=+1 | TABLE    ||
+hostname = "professorseanex-Inspiron-16-5640"                                                                         # | || Z=0 | HOSTNAME  ||
+chassis = "Dell Inspiron 16 5640"                                                                                     # | || Z=0 | CHASSIS   ||
+bios_version = "1.24.0"                                                                                               # | || Z=0 | BIOS VER  ||
+bios_date = "08/25/2026"                                                                                              # | || Z=0 | BIOS DATE ||
+arch = "x86_64"                                                                                                       # | || Z=0 | ARCH      ||
+os_distro = "Ubuntu 26.04.1 LTS"                                                                                      # | || Z=0 | OS        ||
+kernel_baseline = "7.0.0-44-generic"                                                                                  # | || Z=0 | KERNEL    ||
+desktop_session = "wayland"                                                                                           # | || Z=0 | WAYLAND   ||
+desktop_env = "ubuntu:GNOME"                                                                                          # | || Z=0 | GNOME     ||
+elasticity_tier = "ideal"                                                                                             # | || Z=0 | TIER      ||
+power_profile = "performance"                                                                                         # | || Z=0 | PWR PROF  ||
+battery_model = "DELL XDY9K46"                                                                                        # | || Z=0 | BATTERY   ||
+battery_health_pct = 80.5                                                                                             # | || Z=0 | BAT 80.5% ||
+probe_policy = "read_only_zero_brick"                                                                                 # | || Z=0 | READ-ONLY ||
+upstream_ssot = "../.agents/host/hardware_calibration.json"                                                           # | || Z=0 | SSOT JSON ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: NON-HEADLESS SAFETY GUARDRAILS ([safety_guards]) | Z=0 CHAMBER ]----------------------------------------+ || [O.4] GUARDS    ||
+# || | DOC: WHAT - Protects `3072 MiB` desktop RAM, `350 MiB` display VRAM, DRAM-less flash life & STA+AP single radio. | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: desktop safety clamps adjust here without rewriting runtime hal code.   | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - `[safety_guards]` sets hard memory/VRAM/Wi-Fi floors enforced across all 5 Block 3 subsystems.       | || [O.4] DOC_HOW   ||
+[safety_guards]                                                                                                       # | || Z=+1 | TABLE    ||
+desktop_ram_reserve_mib = 3072                                                                                        # | || Z=0 | RAM RESV  ||
+vram_display_floor_mib = 350                                                                                          # | || Z=0 | VRAM FLR  ||
+usable_compute_vram_mib = 1387                                                                                        # | || Z=0 | VRAM CMP  ||
+continue_min_ctx = 4096                                                                                               # | || Z=0 | CTX MIN   ||
+allow_global_egress = false                                                                                           # | || Z=0 | EGRESS=NO ||
+avoid_dramless_nvme_thrash = true                                                                                     # | || Z=0 | NVME SAFE ||
+single_channel_wifi_guard = true                                                                                      # | || Z=0 | WIFI GUARD||
+earlyoom_active = true                                                                                                # | || Z=0 | EARLYOOM  ||
+thermald_active = true                                                                                                # | || Z=0 | THERMALD  ||
+fstrim_timer_active = true                                                                                            # | || Z=0 | FSTRIM    ||
+inotify_max_user_watches = 524288                                                                                     # | || Z=0 | INOTIFY   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Captures laptop limits once so tools never starve screen, battery, or Wi-Fi.            : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Pins Linux 7.0 sysfs/procfs hardware facts (`Core 7 150U`, `MX570 A`)    : || [O.5] ENGINE    ||
+# ||   :   into `{ ]` storage for `hal/probes/` with zero JSON parsing & co-located `DOC:` Data/Code/Docs equivalence.  : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | python=false | egress=false               : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true                          : || [O.6] PROMISE+  ||
+# ||   : Host identity and desktop/VRAM/Wi-Fi guardrails locked; yielding custody to 5 subsystem measurements.          : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Inspiron 16 5640 Physical Hardware Topology & Bounds        || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Bus Map | [B.1] CPU | [B.2] RAM/Swap | [B.3] GPUs | [B.4] I/O & Wi-Fi | [B.5] AI | [B.6] WHY    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: VISUAL INSPIRON-16-5640 CHASSIS BUS, DISPLAY & ORG CHART (class=toml_body) | Z=0 DIAGRAM ]--------------+ || [B.0] VISUAL    ||
+# || |  [Core 7 150U: 2P+8E / 12T / 12M L3] ===> [RAM 15160 MiB: 3072M OS + 11064M Compute] + [/dev/zram0 p=100]        | || [B.0] CPU->RAM  ||
+# || |    +---> PCIe 00:02.0 [Raptor Lake iGPU] ---> eDP-1 (2560x1600@120Hz | 4/3=1920x1200 | 143 cols @ 13px)          | || [B.0] DISPLAY   ||
+# || |    +---> PCIe 01:00.0 [MX570 A 2048M]    ---> [311M HW] + [350M Floor] + [1387M AI Compute]                      | || [B.0] VRAM      ||
+# || |    +---> PCIe 02:00/03:00 [Micron 2550 1T DRAM-less] + [RTL8852CE STA+AP] + [cAVS 48k/9.6k]                      | || [B.0] PERIPHS   ||
+# || | - [B.1] [Square]   CPU Topology (`Intel Core 7 150U`, 2P+8E = 10 cores / 12 threads, 400..5400 MHz).             | || [B.0] COG_1     ||
+# || | - [B.2] [Square]   RAM & Swap (`15160 MiB` RAM, `3072 MiB` reserve, `/dev/zram0` p=100, `/swap.img` p=-1).       | || [B.0] COG_2     ||
+# || | - [B.3] <Triangle> Dual GPUs + `eDP-1` (`Intel` scanout + `NVIDIA MX570 A` `1387 MiB` compute ceiling).          | || [B.0] COG_3     ||
+# || | - [B.4] <Triangle> I/O & Wi-Fi (`Micron 2550 DRAM-less NVMe`, `cAVS` 48k/9.6k, `RTL8852CE` STA+AP radio).        | || [B.0] COG_4     ||
+# || | - [B.5] {Circle}   AI Calibration Envelope (`continue_min_ctx=4096`, `jobs<=8`, `0.5b..7b` model tiers).         | || [B.0] COG_5     ||
+# || | - [B.6] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `subsystems=5`).           | || [B.0] COG_6     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Hybrid CPU Topology & Cache Budget ([cpu]) | Z=0 CHAMBER ]-------------------------------------+ || [B.1] CPU 2P+8E ||
+# || | DOC: WHAT - Records exact Core 7 150U `2P+8E` topology, L1/L2/L3 caches, SIMD width & supported ISA flags.       | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Pins core/thread budgets so builds keep interactive desktop response smooth on P-cores `0..3`.       | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Populates scalar telemetry fields in `[cpu]` checked against Block 4 arithmetic invariants.          | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Intel Core 7 150U Core, Cache & ISA Inventory ([cpu]) ]--------------------------------------------- | || [B.1.1] CPU_INV ||
+[cpu]                                                                                                                 # | || Z=+1 | TABLE    ||
+model_name = "Intel(R) Core(TM) 7 150U"                                                                               # | || Z=0 | MODEL     ||
+vendor_id = "GenuineIntel"                                                                                            # | || Z=0 | VENDOR    ||
+family = 6                                                                                                            # | || Z=0 | FAMILY=6  ||
+model = 186                                                                                                           # | || Z=0 | MODEL=186 ||
+stepping = 3                                                                                                          # | || Z=0 | STEP=3    ||
+physical_cores = 10                                                                                                   # | || Z=0 | CORES=10  ||
+logical_threads = 12                                                                                                  # | || Z=0 | THREAD=12 ||
+numa_nodes = 1                                                                                                        # | || Z=0 | NUMA=1    ||
+virtualization = "VT-x"                                                                                               # | || Z=0 | VTX       ||
+min_freq_mhz = 400                                                                                                    # | || Z=0 | 400 MHz   ||
+max_freq_mhz = 5400                                                                                                   # | || Z=0 | 5400 MHz  ||
+p_cores = 2                                                                                                           # | || Z=0 | P-CORE=2  ||
+p_threads = [0, 1, 2, 3]                                                                                              # | || Z=0 | P-THREAD  ||
+p_max_freq_mhz = 5400                                                                                                 # | || Z=0 | P 5.4GHz  ||
+e_cores = 8                                                                                                           # | || Z=0 | E-CORE=8  ||
+e_threads = [4, 5, 6, 7, 8, 9, 10, 11]                                                                                # | || Z=0 | E-THREAD  ||
+e_max_freq_mhz = 4000                                                                                                 # | || Z=0 | E 4.0GHz  ||
+l1d_kib = 352                                                                                                         # | || Z=0 | L1D=352K  ||
+l1i_kib = 576                                                                                                         # | || Z=0 | L1I=576K  ||
+l2_kib = 6656                                                                                                         # | || Z=0 | L2=6656K  ||
+l3_kib = 12288                                                                                                        # | || Z=0 | L3=12MB   ||
+cacheline_bytes = 64                                                                                                  # | || Z=0 | CACHE=64B ||
+clflush_bytes = 64                                                                                                    # | || Z=0 | CLFLUSH   ||
+phys_addr_bits = 39                                                                                                   # | || Z=0 | PHYS 39B  ||
+virt_addr_bits = 48                                                                                                   # | || Z=0 | VIRT 48B  ||
+process_node_class = "Intel 7 (10nm-class FinFET)"                                                                    # | || Z=0 | CPU NODE  ||
+p_l1d_kib = 48                                                                                                        # | || Z=0 | P_L1D=48K ||
+p_l1i_kib = 32                                                                                                        # | || Z=0 | P_L1I=32K ||
+p_l2_kib = 1280                                                                                                       # | || Z=0 | P_L2=1280K||
+e_l1d_kib = 32                                                                                                        # | || Z=0 | E_L1D=32K ||
+e_l1i_kib = 64                                                                                                        # | || Z=0 | E_L1I=64K ||
+e_l2_cluster_kib = 2048                                                                                               # | || Z=0 | E_L2=2M   ||
+simd_width_bytes = 32                                                                                                 # | || Z=0 | SIMD=32B  ||
+sram_6t_per_cacheline = 3072                                                                                          # | || Z=0 | 6T=3072   ||
+isa_features = ["avx2", "aes", "sha_ni"]                                                                              # | || Z=0 | ISA FEAT  ||
+avx512_supported = false                                                                                              # | || Z=0 | NO AVX512 ||
+aside = "2P+8E hybrid silicon lets interactive UI stay responsive during builds."                                     # | || Z=-1 | ASIDE    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [Square] System RAM Reserve & Priority-Ordered Swap ([memory]) | Z=0 CHAMBER ]--------------------------+ || [B.2] RAM/SWAP  ||
+# || | DOC: WHAT - Pins `15160 MiB` RAM partitioning and priority-ordered swap tiers (`/dev/zram0`, `/swap.img`).       | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Shields desktop responsiveness (`>=3072 MiB` reserve) and absorbs spikes in RAM swap before flash.   | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Separates `[memory]` budget scalars (`B.2.1`) from `[[memory.swap_devices]]` tiers (`B.2.2`).        | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Physical Memory Reserve & Compute Budget ([memory]) ]----------------------------------------------- | || [B.2.1] MEM_BUD ||
+[memory]                                                                                                              # | || Z=+1 | TABLE    ||
+ram_total_mib = 15160                                                                                                 # | || Z=0 | 15160 MiB ||
+non_headless_reserve_mib = 3072                                                                                       # | || Z=0 | RESV 3072 ||
+compute_budget_mib = 11064                                                                                            # | || Z=0 | CMP 11064 ||
+swap_total_mib = 11676                                                                                                # | || Z=0 | SWAP11676 ||
+zram_algorithm = "lz4"                                                                                                # | || Z=0 | ZRAM LZ4  ||
+vm_swappiness = 15                                                                                                    # | || Z=0 | SWAPP=15  ||
+vm_vfs_cache_pressure = 50                                                                                            # | || Z=0 | VFS=50    ||
+aside = "Protects >=3072 MiB RAM for Wayland/GNOME, audio, and terminal tools."                                       # | || Z=-1 | ASIDE    ||
+# || | ---[ B.2.2: Priority-Ordered Swap Devices (`/dev/zram0` p=100, `/swap.img` p=-1) ]------------------------------ | || [B.2.2] SWAP_DV ||
+[[memory.swap_devices]]                                                                                               # | || Z=0 | ZRAM0     ||
+name = "/dev/zram0"                                                                                                   # | || Z=0 | ZRAM DEV  ||
+device_type = "partition"                                                                                             # | || Z=0 | PART      ||
+size = "7.4G"                                                                                                         # | || Z=0 | 7.4G      ||
+priority = 100                                                                                                        # | || Z=0 | PRIO=100  ||
+aside = "High-priority compressed RAM swap shields flash from burst writes."                                          # | || Z=-1 | ASIDE    ||
+                                                                                                                      # | || Z=0 | SWAP FILE ||
+[[memory.swap_devices]]                                                                                               # | || Z=0 | SWAP IMG  ||
+name = "/swap.img"                                                                                                    # | || Z=0 | FILE DEV  ||
+device_type = "file"                                                                                                  # | || Z=0 | FILE      ||
+size = "4G"                                                                                                           # | || Z=0 | 4G        ||
+priority = -1                                                                                                         # | || Z=0 | PRIO=-1   ||
+aside = "Last-resort backing file kept at lowest priority on DRAM-less NVMe."                                         # | || Z=-1 | ASIDE    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: <Triangle> Hybrid Display iGPU + Bounded Compute dGPU ([gpu.*]) | Z=0 CHAMBER ]-------------------------+ || [B.3] DUAL GPU  ||
+# || | DOC: WHAT - Captures Intel Raptor Lake-U `eDP-1` scanout and bounded NVIDIA MX570 A `1387 MiB` compute ceiling.  | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Protects Wayland scanout smoothness (`350 MiB` floor) when offloading local LLMs onto MX570 A VRAM.  | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Splits integrated display (`B.3.1`) from discrete compute (`B.3.2`) under `[gpu.*]`.                 | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Integrated Display Scanout (`[gpu.display_igpu]`, eDP-1 @ 120Hz) ]---------------------------------- | || [B.3.1] IGPU    ||
+[gpu.display_igpu]                                                                                                    # | || Z=+1 | IGPU     ||
+name = "Intel Corporation Raptor Lake-U [Intel Graphics]"                                                             # | || Z=0 | INTEL GPU ||
+revision = "04"                                                                                                       # | || Z=0 | REV 04    ||
+pci_slot = "00:02.0"                                                                                                  # | || Z=0 | PCI 00:02 ||
+role = "Primary Wayland / GNOME display scanout"                                                                      # | || Z=0 | SCANOUT   ||
+panel_connector = "eDP-1"                                                                                             # | || Z=0 | PANEL EDP1||
+panel_native_mode = "2560x1600@120.002Hz"                                                                             # | || Z=0 | MODE 120HZ||
+panel_physical_mm = "340x220"                                                                                         # | || Z=0 | MM 340X220||
+gnome_scale_logical = "1920x1200 (4/3)"                                                                               # | || Z=0 | GNOME 4/3 ||
+option_a_editor_fit = "143 cols @ 13px Ubuntu Sans Mono"                                                              # | || Z=0 | OPT A 143 ||
+aside = "Dedicated integrated GPU drives calibrated 120Hz eDP-1 scanout smoothly."                                    # | || Z=-1 | ASIDE    ||
+# || | ---[ B.3.2: Discrete Bounded Compute dGPU (`[gpu.compute_dgpu]`, 1387 MiB Compute) ]---------------------------- | || [B.3.2] DGPU    ||
+[gpu.compute_dgpu]                                                                                                    # | || Z=+1 | DGPU     ||
+name = "NVIDIA GeForce MX570 A"                                                                                       # | || Z=0 | MX570 A   ||
+architecture = "GA107M"                                                                                               # | || Z=0 | GA107M    ||
+process_node_class = "Samsung 8N (8nm-class)"                                                                         # | || Z=0 | GPU NODE  ||
+revision = "a1"                                                                                                       # | || Z=0 | REV A1    ||
+pci_slot = "01:00.0"                                                                                                  # | || Z=0 | PCI 01:00 ||
+pci_bus_id = "0000:01:00.0"                                                                                           # | || Z=0 | BUS ID    ||
+driver_version = "595.99.02"                                                                                          # | || Z=0 | DRV595.99 ||
+total_vram_mib = 2048                                                                                                 # | || Z=0 | 2048 MiB  ||
+hw_reserve_mib = 311                                                                                                  # | || Z=0 | RESV 311  ||
+addressable_vram_mib = 1737                                                                                           # | || Z=0 | ADDR 1737 ||
+display_floor_mib = 350                                                                                               # | || Z=0 | FLR 350   ||
+usable_compute_vram_mib = 1387                                                                                        # | || Z=0 | CMP 1387  ||
+aside = "1387 MiB ceiling runs 0.5b-1.5b fully offloaded without starving display."                                   # | || Z=-1 | ASIDE    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: <Triangle> Storage, Audio cAVS & Zero-Brick Wi-Fi Radio | Z=0 CHAMBER ]---------------------------------+ || [B.4] PERIPHS   ||
+# || | DOC: WHAT - Declares Micron 2550 DRAM-less NVMe (`nvme0n1`), cAVS audio rates, and RTL8852CE Wi-Fi constraints.  | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents unbuffered flash write amplification and enforces Zero-Brick `STA+AP` radio discipline.     | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Groups block storage (`B.4.1`) apart from real-time audio & radio NIC config (`B.4.2`).              | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: DRAM-Less NVMe Block Storage (`[storage]`) ]-------------------------------------------------------- | || [B.4.1] NVME    ||
+[storage]                                                                                                             # | || Z=+1 | STORAGE  ||
+block_device = "nvme0n1"                                                                                              # | || Z=0 | NVME0N1   ||
+model = "Micron Technology Inc 2550 NVMe SSD (DRAM-less)"                                                             # | || Z=0 | MICRON SSD||
+revision = "01"                                                                                                       # | || Z=0 | REV 01    ||
+pci_slot = "02:00.0"                                                                                                  # | || Z=0 | PCI 02:00 ||
+capacity_gb = 1024                                                                                                    # | || Z=0 | 1024 GB   ||
+dram_cache = false                                                                                                    # | || Z=0 | DRAM-LESS ||
+root_partition = "/dev/nvme0n1p2"                                                                                     # | || Z=0 | ROOT PART ||
+aside = "DRAM-less flash prefers bounded, batched writes over tiny unbuffered churn."                                 # | || Z=-1 | ASIDE    ||
+# || | ---[ B.4.2: Raptor Lake cAVS Audio & RTL8852CE Zero-Brick Wi-Fi (`[audio]`, `[network]`) ]---------------------- | || [B.4.2] AUD_NET ||
+[audio]                                                                                                               # | || Z=+1 | AUDIO    ||
+model = "Intel Corporation Raptor Lake-P/U/H cAVS"                                                                    # | || Z=0 | CAVS AUDIO||
+revision = "01"                                                                                                       # | || Z=0 | REV 01    ||
+pci_slot = "00:1f.3"                                                                                                  # | || Z=0 | PCI 00:1F ||
+ideal_hz = 48000                                                                                                      # | || Z=0 | 48000 Hz  ||
+afsk_floor_hz = 9600                                                                                                  # | || Z=0 | 9600 Hz   ||
+aside = "Drives 7-bus Cornerstone mixing and FaithNet Rung 1 AFSK/Morse audio."                                       # | || Z=-1 | ASIDE    ||
+                                                                                                                      # | || Z=0 | WIFI NEXT ||
+[network]                                                                                                             # | || Z=+1 | WIFI     ||
+controller = "Realtek RTL8852CE"                                                                                      # | || Z=0 | RTL8852CE ||
+full_model = "Realtek Semiconductor Co., Ltd. RTL8852CE PCIe 802.11ax Wireless"                                       # | || Z=0 | 802.11AX  ||
+driver = "rtw89_8852ce"                                                                                               # | || Z=0 | RTW89     ||
+pci_slot = "03:00.0"                                                                                                  # | || Z=0 | PCI 03:00 ||
+interfaces = ["lo", "wlp3s0", "ap0"]                                                                                  # | || Z=0 | IFACES    ||
+faithnet_ap_ssid = "FaithNet-HomeRoom"                                                                                # | || Z=0 | AP SSID   ||
+faithnet_ap_service_state = "inactive_paused"                                                                         # | || Z=0 | AP PAUSED ||
+single_channel_sta_ap = true                                                                                          # | || Z=0 | STA+AP=OK ||
+powersave_disabled = true                                                                                             # | || Z=0 | PWRSV=OFF ||
+weak_uplink_band = "2.4 GHz"                                                                                          # | || Z=0 | 2.4 GHZ   ||
+beacon_int_weak_uplink = 200                                                                                          # | || Z=0 | BEACON200 ||
+aside = "Single-channel radio shares wlp3s0 + ap0 safely via Zero-Brick rules."                                       # | || Z=-1 | ASIDE    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# || +---[ B.5: {Circle} Local AI Calibration Envelope & Pinned Toolchains | Z=0 CHAMBER ]------------------------------+ || [B.5] AI CLAMP  ||
+# || | DOC: WHAT - Pins local AI context/tier ceilings (`0.5b..7b`, `jobs<=8`) and exact compiler/linker versions.      | || [B.5] DOC_WHAT  ||
+# || | DOC: WHY  - Guarantees zero-threshing local inference and reproducible toolchains on the Inspiron 16 5640 host.  | || [B.5] DOC_WHY   ||
+# || | DOC: HOW  - Declares calibration limits and host toolchain versions side by side inside `[calibration_envelope]`.| || [B.5] DOC_HOW   ||
+# || | ---[ B.5.1: Calibration Bounds & Pinned Host Toolchain Versions ([calibration_envelope]) ]---------------------- | || [B.5.1] CAL_ENV ||
+[calibration_envelope]                                                                                                # | || Z=+1 | TABLE    ||
+continue_min_ctx = 4096                                                                                               # | || Z=0 | CTX=4096  ||
+safe_parallel_build_jobs = 8                                                                                          # | || Z=0 | JOBS=8    ||
+calibrated_model_tiers = ["0.5b", "1.5b", "3b", "7b"]                                                                 # | || Z=0 | 0.5B..7B  ||
+fast_inline_tier = "0.5b"                                                                                             # | || Z=0 | 0.5B FAST ||
+default_coding_tier = "1.5b"                                                                                          # | || Z=0 | 1.5B DEF  ||
+balanced_synthesis_tier = "3b"                                                                                        # | || Z=0 | 3B SYNTH  ||
+heavy_reasoning_tier = "7b"                                                                                           # | || Z=0 | 7B HEAVY  ||
+zero_threshing_delta_verified = true                                                                                  # | || Z=0 | ZERO THRSH||
+toolchain_gcc = "15.2.0"                                                                                              # | || Z=0 | GCC 15.2  ||
+toolchain_clang = "21.1.8"                                                                                            # | || Z=0 | CLANG 21  ||
+toolchain_cmake = "4.2.3"                                                                                             # | || Z=0 | CMAKE 4.2 ||
+toolchain_ninja = "1.13.2"                                                                                            # | || Z=0 | NINJA     ||
+toolchain_mold = "2.40.4"                                                                                             # | || Z=0 | MOLD      ||
+toolchain_sccache = "0.13.0"                                                                                          # | || Z=0 | SCCACHE   ||
+toolchain_nasm = "3.01"                                                                                               # | || Z=0 | NASM 3.01 ||
+toolchain_qemu = "10.2.1"                                                                                             # | || Z=0 | QEMU 10.2 ||
+toolchain_rustc = "1.100.0"                                                                                           # | || Z=0 | RUST1.100 ||
+toolchain_go = "1.26.8"                                                                                               # | || Z=0 | GO 1.26.8 ||
+aside = "Caps parallel builds (8/12 threads) and model ctx inside 1387 MiB VRAM."                                     # | || Z=-1 | ASIDE    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.5] END       ||
+# ||   + - [ B.6: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.6] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Exact physical ledger keeping desktop UI responsive under builds or local inference.    : || [B.6] HUMAN     ||
+# ||   : For Systems Architects: Declares `subsystems=5` across `B.1..B.5` yielding cleanly to Block 4 calipers.        : || [B.6] SYSTEMS   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | subsystems=5 | no_leak=true                         : || [B.6] CONTRACT  ||
+# ||   : All 5 measured host subsystems locked within safety guardrails; yielding cleanly to Block 4 Audit Gate.        : || [B.6] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Host 4x4 Proofs & DAR      | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Host Baseline 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]----------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Track 0 host baseline contract (`[audit.invariants]` + 4x4 + DAR + Proof Sheet).        | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` VRAM, core/thread, L1/L2 sums, jobs<=12 & zero-brick.| || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` VRAM/RAM floor underflow & math drift halts.         | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` live parity across JSON cal, host profile & tablet.  | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Host Hardware Bounds) | Z=0 ALWAYS_PASS ]-----------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Pins Inspiron 16 5640 VRAM (`2048-311-350==1387`), CPU `4+8==12`, L1/L2 sums, `jobs<=12` & 3072 MiB. | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately before host-breaking concurrency or VRAM runs.| || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` locks arithmetic & zero-brick bounds matched 1:1 with `hardware_calibration`.   | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Checked Invariants ([audit.invariants]) ]--------------------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
+expected_subsystem_count = 5                                                                                          # | || [A.1.1] SUBSYS5 ||
+vram_partition_check = "2048 - 311 - 350 == 1387"                                                                     # | || [A.1.1] VRAMMTH ||
+cpu_thread_sum_check = "4 + 8 == 12"                                                                                  # | || [A.1.1] THREADS ||
+cpu_core_sum_check = "2 + 8 == 10"                                                                                    # | || [A.1.1] CORES10 ||
+cpu_l1d_sum_check = "2 * 48 + 8 * 32 == 352"                                                                          # | || [A.1.1] L1D_SUM ||
+cpu_l1i_sum_check = "2 * 32 + 8 * 64 == 576"                                                                          # | || [A.1.1] L1I_SUM ||
+cpu_l2_sum_check = "2 * 1280 + 2 * 2048 == 6656"                                                                      # | || [A.1.1] L2_SUM  ||
+parallel_jobs_within_threads = "8 <= 12"                                                                              # | || [A.1.1] JOBS12  ||
+non_headless_ram_reserve_mib = 3072                                                                                   # | || [A.1.1] RESV3K  ||
+zero_brick_network_guard = true                                                                                       # | || [A.1.1] ZROBRK  ||
+require_zero_external_deps = true                                                                                     # | || [A.1.1] ZERODEP ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` triggers on VRAM/RAM underflow & zero-brick trips.| || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves HAL probes & build caps reject unsafe job concurrency or RAM starvation before host damage.   | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits non-destructively ahead of live probes.        | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_vram_ram_underflow = "returns -1:ROLLBACK when VRAM floor < 350 MiB or RAM < 3072 MiB"                         # | || [A.2.1] FLR_UND ||
+reject_core_cache_drift = "returns -1:ROLLBACK when P/E core, thread, or L1/L2 sums diverge"                          # | || [A.2.1] CPU_DRF ||
+reject_active_shebang = "triggers NULL:HALT on #! injection, non-ASCII, or corrupt V2 witness seal"                   # | || [A.2.1] W_X_HLT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures live parity across host TOML, tablet, `.agents/host/hardware_calibration.json` & `.md`.     | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Live catches prevent stale baseline assumptions (`< +1:CLEAR` flags Data Load/Axiom/Theorem drift).  | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` runs `omnicheck` across calibrated host specs & planned HAL probe seams cleanly.| || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml"                      # | || [A.3.1] TOMLCHK ||
+tablet_cmd = "omnicheck tablet data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet"                      # | || [A.3.1] TAB_CHK ||
+seal_cmd = "omnicheck seal --verify data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml"                   # | || [A.3.1] SEALCHK ||
+omnicheck_track = "omnicheck track -v ."                                                                              # | || [A.3.1] TRK_CHK ||
+relational_invariant = "host_inspiron_16_5640 (5 subsys, eDP-1) == hardware_calibration & tablet"                     # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
+active_parity_targets = [                                                                                             # | || [A.3.1] ACTIVE  ||
+    "../.agents/host/hardware_calibration.json",                                                                      # | || [A.3.1] JSONCAL ||
+    "../.agents/host/host_pc_hardware_profile.md",                                                                    # | || [A.3.1] HOST_MD ||
+    "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet",                                               # | || [A.3.1] PAIRTAB ||
+]                                                                                                                     # | || [A.3.1] END_ACT ||
+planned_parity_targets = [                                                                                            # | || [A.3.1] PLANNED ||
+    "hal/probes/cpu/",                                                                                                # | || [A.3.1] PRB_CPU ||
+    "hal/probes/memory/",                                                                                             # | || [A.3.1] PRB_MEM ||
+    "hal/probes/gpu/",                                                                                                # | || [A.3.1] PRB_GPU ||
+    "hal/probes/network/",                                                                                            # | || [A.3.1] PRB_NET ||
+]                                                                                                                     # | || [A.3.1] END_PLN ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up `hal/probes/*` & build parallelism governance, 4-Signal Quad & DAR localization.   | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Wrong thread/VRAM/network guards can brick or OOM host hardware; forward DAG keeps probes bounded.   | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every host-baseline skew cleanly.    | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Host Baseline -> hal/probes/{cpu,memory,gpu,network} 1 layer up"                                # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if zero-brick Wi-Fi guard or VRAM/RAM reserve safety breaks"                            # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> all 5 subsystems + eDP-1 match hardware_calibration.json & 143-col pair"                    # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> baseline fixture idle standby awaiting live HAL probe as VALID/UNSOUND"                         # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> VRAM < 350 MiB, RAM < 3072 MiB, or core sum mismatch via [audit.dar]"                       # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> shebang injection, corrupt V2 seal, or non-ASCII -> Operator"                       # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync VRAM/CPU/L2 sums"                        # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=hal/probes/* | res=R10 | restore=clamp jobs<=12 & reserve"                         # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=hardware_calibration.json | res=R15 | restore=align 1:1"                         # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=zero-brick network guard | res=R5 | restore=lock | halt=NULL"                     # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Confirms host thermal/RAM/zero-brick limits are Sound before Block 5 dispatches probe consumers.     | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms CPU thread math, VRAM reserves & build caps add up honestly before use.        : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Locks 1387 VRAM, 4+8=12 threads, L1/L2 sums & hardware_calibration 1:1.    : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=host_profile | AUDIT --> CLOSING) | Z=0 T4 PORT ]--------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Host silicon profile closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).              | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` `host_inspiron_16_5640.tablet` pair, 4 consumers & exempt init.   | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.         | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.5` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `data_contract_closing` contract.  | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Tablet Pairing & Baton Handoff ([closing.handoff]) | Z=0 PLAY ]----------------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Pairs 1:1 with `host_inspiron_16_5640.tablet`, locking 4 probe & FaithNet consumers safely.          | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden startup: host silicon limits protect Wayland/MX570 headroom before probes touch devices. | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers verify Block 4 `A.5` Proof Sheet before syncing RAM/VRAM headroom guards from `[handoff]`. | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Tablet Pairing & Downstream Consumers ([closing.handoff]) ]----------------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "host_profile"                                                                                                 # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_0:hal/probes"                                                                                   # | || [C.1.1] ORCHEST ||
+source_of_truth_pair = "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet"                             # | || [C.1.1] PAIR    ||
+contract_role = "Physical host silicon fixture protecting Wayland/MX570 headroom"                                     # | || [C.1.1] DROLE   ||
+doc_ref = "../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc"                                      # | || [C.1.1] DOC     ||
+downstream_consumers = [                                                                                              # | || [C.1.1] BATONS  ||
+    "track_0:hal/probes",                                                                                             # | || [C.1.1] PROBES  ||
+    "track_0:verify/qemu",                                                                                            # | || [C.1.1] QEMU_0  ||
+    "track_1:cognitive/calibration",                                                                                  # | || [C.1.1] TRACK_1 ||
+    "track_4:faithnet_wifi_guard",                                                                                    # | || [C.1.1] TRACK_4 ||
+]                                                                                                                     # | || [C.1.1] END_B   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> 5 subsystems & headroom guards verified 1:1 with .tablet"                               # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> standby pending live sysfs/DRM/procfs host probes"                                              # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches VRAM/RAM reserve drop or math skew"                         # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks host profile"                           # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 host proof bench)"                                    # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates host fixture drift; steps to 0:AWAIT cleanly"                            # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks host fixture for Operator check"                          # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative Host Seal ([closing.seal]) | Z=0 RECORD ]---------------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into authoritative Closing Proof Card (`[closing.seal]`).         | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` avoids split status & refuses promotion over non-`+1:PROCEED` Proof Sheets.        | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + `host_inspiron_16_5640.tablet` parity pre-`[COMMIT]`.                | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.5 (5 host subsystems | Wayland/MX570 reserves)"                                            # | || [C.3.1] BODY    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_DATA_HOST_PROFILE_TOML_SEALED"                                                                      # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract_closing | role=host_profile | baton_consumers=4 : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms hardware cost was counted before builds, probes, or Wi-Fi touch the host.      : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Pairs 1:1 with `host_inspiron_16_5640.tablet` & locks 4 consumers + Rails.: || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : 5 host subsystems & headroom guards match `.tablet`; baton released.        : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby pending live sysfs/DRM/procfs host probes.          : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags VRAM/RAM reserve drop or host math skew pre-halt.        : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Corrupt seal, Wi-Fi/egress safety breach, or Double HALT locks fixture.     : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Genesis 24:35 (open:WEB) [C2.140[0+-0+]]                                                  : || [C.5] 3RD_KEY   ||
+# ||   :   "Yahweh has blessed my master greatly. He has become great. He has given him flocks and herds, silver and    : || [C.5] 3RD_TXT   ||
+# ||   :    gold, male servants and female servants, and camels and donkeys."                                           : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

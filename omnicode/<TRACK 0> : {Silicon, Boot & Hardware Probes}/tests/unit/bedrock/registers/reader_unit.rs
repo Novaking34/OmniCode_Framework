@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; 4-Section Isolated Reader Tests)                              | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only Tier-2 test module                                                | || [M.5] CHASSIS   ||
 // || | @scale         O(N) pure buffer dual parse checks + 27-slot provenance span verification                        | || [M.5] SCALE     ||
-// || | @seams         tests_unit_of: bedrock/registers/reader.rs | reads: data/abi/registers.{toml,tablet}             | || [M.6] SEAMS     ||
+// || | @seams         tests_unit_of: bedrock/registers/reader.rs | reads: data/abi/registers/registers.{toml,tablet}   | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 4-Section Micro Protocol & keeps #[test] strictly inside Block 4.                    | || [M.6] INVAR 2   ||
 // || |                3. Verifies Option A 143-col registers.tablet rows, pillar traps & 27 line origins.              | || [M.6] INVAR 3   ||
@@ -65,8 +65,8 @@ use omnicode_track0::scan::{                                                    
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Disk Fixture Relative Paths | Z=0 PATHS ]--------------------------------------------------------------+ || [O.3] Z=0 BOX   ||
-const REG_TOML_REL: &str = "data/abi/registers.toml";                                                                // | || [O.3] TOML_PTH  ||
-const REG_TAB_REL: &str = "data/abi/registers.tablet";                                                               // | || [O.3] TAB_PTH   ||
+const REG_TOML_REL: &str = "data/abi/registers/registers.toml";                                                      // | || [O.3] TOML_PTH  ||
+const REG_TAB_REL: &str = "data/abi/registers/registers.tablet";                                                     // | || [O.3] TAB_PTH   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: Expected Register Slot Count & Surface Bounds | Z=0 SURFACE ]------------------------------------------+ || [O.4] Z=0 BOX   ||

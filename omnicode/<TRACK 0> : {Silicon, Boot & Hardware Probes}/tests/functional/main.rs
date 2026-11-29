@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-11-28                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; 4-Tier Macro Verification Entrypoint)                         | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only                                                                   | || [M.5] CHASSIS   ||
 // || | @scale         O(F) over 3 domain functional modules + crate ABI surface & DAG coherence checks                 | || [M.5] SCALE     ||
-// || | @seams         in: functional/{bedrock,sentinels,registers} | out: cargo test --test functional_tests           | || [M.6] SEAMS     ||
+// || | @seams         in: functional/bedrock/*.rs (6 suites) | out: cargo test --test functional_tests                 | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 4-Section Micro Protocol across coarse public domain checks.                         | || [M.6] INVAR 2   ||
 // || |                3. Verifies Tier-1 identity, 0x3F active mask coherence & 12B ChassisProbe public ABI.           | || [M.6] INVAR 3   ||
@@ -57,11 +57,17 @@ mod common;                                                                     
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Functional Domain Verification Submodules | Z=0 FIREWALL ]---------------------------------------------+ || [O.2] Z=0 BOX   ||
+#[path = "bedrock/bedrock.rs"]                                                                                       // | || [O.2] PTH_BDR   ||
 mod bedrock;                                                                                                         // | || [O.2] MOD_BDR   ||
+#[path = "bedrock/chassis.rs"]                                                                                       // | || [O.2] PTH_CHS   ||
 mod chassis;                                                                                                         // | || [O.2] MOD_CHS   ||
+#[path = "bedrock/registers.rs"]                                                                                     // | || [O.2] PTH_REG   ||
 mod registers;                                                                                                       // | || [O.2] MOD_REG   ||
+#[path = "bedrock/scan.rs"]                                                                                          // | || [O.2] PTH_SCN   ||
 mod scan;                                                                                                            // | || [O.2] MOD_SCN   ||
+#[path = "bedrock/sentinels.rs"]                                                                                     // | || [O.2] PTH_SNT   ||
 mod sentinels;                                                                                                       // | || [O.2] MOD_SNT   ||
+#[path = "bedrock/trit.rs"]                                                                                          // | || [O.2] PTH_TRT   ||
 mod trit;                                                                                                            // | || [O.2] MOD_TRT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||

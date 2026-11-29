@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; Silicon-Cell Split-Guard ABI)                                 | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | C99..C23 + C++20..23 + Rust #[repr(C)] + Go CGO + GAS/NASM Freestanding              | || [M.5] CHASSIS   ||
 // || | @scale         O(1) compile-time limb bitmask dispatch + exact 12-byte host chassis probe                       | || [M.5] SCALE     ||
-// || | @seams         peers: bedrock/omni/bedrock.{omni,tape}, lib.rs | routes: {sentinels,scan,trit,registers}        | || [M.6] SEAMS     ||
+// || | @seams         peers: bedrock/omni/bedrock/bedrock.{omni,tape}, lib.rs | out: {sentinels,scan,trit,registers}   | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).               | || [M.6] INVAR 1   ||
 // || |                2. Zero <stdio.h>, <stdlib.h>, or <string.h>; ALLOC_ZERO_HEAP; 7-bit printable ASCII.            | || [M.6] INVAR 2   ||
 // || |                3. Split-Guard Law: core types & chassis probe once-guarded; OMNI_BEDROCK_NEED_* re-entrant.     | || [M.6] INVAR 3   ||

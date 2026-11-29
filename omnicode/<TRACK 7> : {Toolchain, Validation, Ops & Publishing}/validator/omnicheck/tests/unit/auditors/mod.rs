@@ -11,7 +11,7 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-11-28
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Format Auditors (`omnicheck::auditors`)
@@ -43,20 +43,35 @@
 // ( Fourteen 1:1 Per-Auditor Unit Modules & Portal Imports )
 // =============================================================================
 
+#[path = "adoc/adoc_unit.rs"]
 mod adoc_unit;
+#[path = "audit/audit_unit.rs"]
 mod audit_unit;
+#[path = "body/body_unit.rs"]
 mod body_unit;
+#[path = "c_src/c_src_unit.rs"]
 mod c_src_unit;
+#[path = "closing/closing_unit.rs"]
 mod closing_unit;
+#[path = "frame/frame_unit.rs"]
 mod frame_unit;
+#[path = "go_src/go_src_unit.rs"]
 mod go_src_unit;
+#[path = "metadata/metadata_unit.rs"]
 mod metadata_unit;
+#[path = "omni_tape/omni_tape_unit.rs"]
 mod omni_tape_unit;
+#[path = "opening/opening_unit.rs"]
 mod opening_unit;
+#[path = "rust_src/rust_src_unit.rs"]
 mod rust_src_unit;
+#[path = "slate/slate_unit.rs"]
 mod slate_unit;
+#[path = "tablet/tablet_unit.rs"]
 mod tablet_unit;
+#[path = "toml/toml_unit.rs"]
 mod toml_unit;
+#[path = "track/track_unit.rs"]
 mod track_unit;
 
 use omnicheck::auditors::{

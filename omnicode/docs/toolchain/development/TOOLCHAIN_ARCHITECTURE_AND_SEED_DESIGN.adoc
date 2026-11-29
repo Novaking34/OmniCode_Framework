@@ -60,7 +60,7 @@ Before touching any line of code inside Track 7, orient around the settled file 
 | `16` `.rs` modules (`lib.rs`, `core.rs`, `rules.rs`, `cli.rs`, `bin/omnitool.rs`, `main.rs`, `auditors/{mod,adoc,toml,tablet,frame,slate,rust_src,c_src,omni_tape,track}.rs`) plus the 4-tier external `tests/` mesh (`functional`, `unit`, `integrated`, `system`; see link:OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[Auditor Suite Reference]).
 
 | Data-Driven Rules
-| link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/structural_rulers.toml[validator/rules/structural_rulers.{toml,tablet}] & link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.toml[language_policies.{toml,tablet}] + per-Track `track.toml` / `track.frame` (`RuleSet` + `TrackPolicy`).
+| link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/structural_rulers/structural_rulers.toml[validator/rules/structural_rulers/*.{toml,tablet}] & link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies/language_policies.toml[language_policies/*.{toml,tablet}] + per-Track `track.toml` / `track.frame` (`RuleSet` + `TrackPolicy`).
 
 | Workspace Router
 | link:../../../.cargo/config.toml[omnicode/.cargo/config.toml] & link:../../../.cargo/config.slate[config.slate] -- shared colon-free `target-dir = "target"` + `lint`/`docs` aliases.

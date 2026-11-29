@@ -183,9 +183,19 @@ pub struct ExtractedMetadata {
     pub has_block5_third_key: bool,
     /// Extracted Block 5 `@scripture_third_key` line content.
     pub block5_third_key_line: String,
-    /// Exploratory domain `@tag` keys declared beyond the 23 canonical Vault tags.
+    /// Exploratory domain `@tag` keys declared beyond the 24 canonical Vault tags.
     pub custom_tags: Vec<String>,
-    /// Optional exploratory Block 1 chambers (`M.9`..`M.99`, `M.X`) beyond `M.1..M.8`.
+    /// True if Block 1 declares `[M.0]` Metadata Index / TOC (`meta_require_index_m0`).
+    pub has_m0_index: bool,
+    /// True if Block 1 declares `[M.9]` Metadata Contract gate (`meta_require_metadata_contract`).
+    pub has_m9_contract: bool,
+    /// True if Block 1 declares `METADATA --> OPENING` flow arrow (`meta_require_flow_arrow`).
+    pub has_flow_arrow: bool,
+    /// Extracted `@metadata_contract` payload when declared inside Block 1.
+    pub metadata_contract_line: Option<String>,
+    /// True when `@metadata_contract` explicitly includes `no_leak=true`.
+    pub has_metadata_contract_no_leak: bool,
+    /// Optional exploratory Block 1 chambers (`M.10`..`M.99`, `M.X`) beyond `M.0`..`M.9`.
     pub exploratory_modules: Vec<String>,
 }
 
@@ -254,6 +264,15 @@ pub fn extract_metadata_with_rules(
                 meta.modules_found.push(m.clone());
             }
         }
+        if contains_module_token(&inner, "M.0") {
+            meta.has_m0_index = true;
+        }
+        if contains_module_token(&inner, "M.9") {
+            meta.has_m9_contract = true;
+        }
+        if raw_line.contains("METADATA --> OPENING") || inner.contains("METADATA --> OPENING") {
+            meta.has_flow_arrow = true;
+        }
         if let Some(ext_m) = extract_exploratory_module(&inner)
             && !meta.exploratory_modules.contains(&ext_m)
         {
@@ -308,11 +327,17 @@ pub fn extract_metadata_with_rules(
     if kind == MetadataFileKind::Tablet {
         extract_tablet_fallback_tags(block1_lines, &mut meta);
     }
+    if let Some(contract_raw) = meta.tags.get("metadata_contract") {
+        let trimmed = contract_raw.trim().to_string();
+        meta.has_metadata_contract_no_leak = parse_contract_kv_tokens(&trimmed)
+            .is_some_and(|pairs| pairs.iter().any(|(k, v)| *k == "no_leak" && *v == "true"));
+        meta.metadata_contract_line = Some(trimmed);
+    }
     let std_tags = rules.all_standard_metadata_tags();
     meta.custom_tags = meta
         .tags
         .keys()
-        .filter(|k| k.as_str() != "group" && !std_tags.contains(&k.as_str()))
+        .filter(|k| k.as_str() != "metadata_contract" && !std_tags.contains(&k.as_str()))
         .cloned()
         .collect();
     meta.has_purpose_dual_audience = has_purpose && has_everyday && has_systems;
@@ -349,7 +374,7 @@ fn contains_module_token(line: &str, module_id: &str) -> bool {
     line.contains(&colon) || line.contains(&bracket) || line.contains(&space)
 }
 
-/// Detects optional exploratory Block 1 chambers (`M.9`..`M.99` or `M.X`).
+/// Detects optional exploratory Block 1 chambers (`M.10`..`M.99` or `M.X`).
 fn extract_exploratory_module(line: &str) -> Option<String> {
     let bytes = line.as_bytes();
     let mut i = 0usize;
@@ -372,7 +397,7 @@ fn extract_exploratory_module(line: &str) -> Option<String> {
                     && j < bytes.len()
                     && matches!(bytes[j], b':' | b']' | b' ')
                     && let Ok(n) = line[i + 2..j].parse::<usize>()
-                    && n >= 9
+                    && n >= 10
                 {
                     return Some(format!("M.{n}"));
                 }
@@ -433,6 +458,24 @@ pub(crate) fn strip_metadata_line_decor(line: &str, vault_cols: usize) -> String
     s.to_string()
 }
 
+fn parse_contract_kv_tokens(raw: &str) -> Option<Vec<(&str, &str)>> {
+    let mut pairs = Vec::new();
+    for segment in raw.split('|') {
+        let seg = segment.trim();
+        if seg.is_empty() {
+            return None;
+        }
+        for tok in seg.split_whitespace() {
+            let (k, v) = tok.split_once('=')?;
+            if k.is_empty() || v.is_empty() || v.contains('=') {
+                return None;
+            }
+            pairs.push((k, v));
+        }
+    }
+    (!pairs.is_empty()).then_some(pairs)
+}
+
 fn is_multiline_metadata_key(key: &str) -> bool {
     !matches!(
         key,
@@ -441,6 +484,7 @@ fn is_multiline_metadata_key(key: &str) -> bool {
             | "project"
             | "layer"
             | "archetype"
+            | "ontology"
             | "version"
             | "coordinate"
             | "interface_rev"
@@ -455,6 +499,7 @@ fn is_multiline_metadata_key(key: &str) -> bool {
             | "format"
             | "width_ladder"
             | "envelope"
+            | "metadata_contract"
     )
 }
 
@@ -1222,6 +1267,20 @@ pub fn audit_metadata_with_rules(
     if rules.meta_reject_bare_date && meta.bare_date_line.is_some() {
         gaps.push("legacy:@date (split into @created + @updated)".into());
     }
+    if let Some(contract_raw) = meta.metadata_contract_line.as_deref() {
+        match parse_contract_kv_tokens(contract_raw) {
+            None => hard_errors.push((
+                None,
+                "Malformed @metadata_contract payload (expected key=value pairs)".into(),
+            )),
+            Some(_) if !meta.has_metadata_contract_no_leak => hard_errors.push((
+                None,
+                "@metadata_contract missing mandatory no_leak=true lock".into(),
+            )),
+            Some(_) => {}
+        }
+    }
+
     if kind.supports_vault_140() {
         for m in &rules.meta_standard_modules {
             if !meta.modules_found.contains(m) {
@@ -1249,6 +1308,24 @@ pub fn audit_metadata_with_rules(
                 );
             } else if rules.meta_require_block5_web_echo {
                 gaps.push("block5-third-key".into());
+            }
+        }
+        if kind == MetadataFileKind::Toml {
+            let (target, prefix) = if meta.has_140_vault_hull {
+                (&mut legacy_gaps, "legacy:")
+            } else {
+                (&mut gaps, "")
+            };
+            if rules.meta_require_index_m0 && !meta.has_m0_index {
+                target.push(format!("{prefix}m0-index"));
+            }
+            if rules.meta_require_flow_arrow && !meta.has_flow_arrow {
+                target.push(format!("{prefix}flow-arrow"));
+            }
+            if rules.meta_require_metadata_contract
+                && (!meta.has_m9_contract || meta.metadata_contract_line.is_none())
+            {
+                target.push(format!("{prefix}m9-contract"));
             }
         }
     } else if !meta.has_block5_third_key {
@@ -1582,11 +1659,16 @@ mod tests {
             let rpad = format!("{right:<16}");
             format!("# || {lpad}|| {rpad}||")
         };
+        let m0_hdr = "+---[ M.0: METADATA INDEX (M.0 -> M.1..M.9 | METADATA --> OPENING) ]---+";
         let m1_hdr = "+---[ M.1: HEADER & LINEAGE | M.2: IDENTITY | M.3: LIFECYCLE ]---+";
         let m4_hdr = "+---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS | M.6: SEAMS ]---+";
         let mut out = vec![
             top.clone(),
-            row("BLOCK 1: METADATA VAULT | Z=+1 HULL | M.1..M.8", "[Z:+1] HULL"),
+            row(
+                "BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | M.0..M.9",
+                "[Z:+1] METADATA",
+            ),
+            row(m0_hdr, "[M.0] INDEX"),
             row(m1_hdr, "[M.1..M.3] Z=0"),
             row("| @project       OmniCode", "[Z:0] SURFACE"),
             row("| @file          sample.toml", "[M.1] ID"),
@@ -1618,6 +1700,14 @@ mod tests {
             row(": PURPOSE & ARCHITECTURAL ROLE:", "[M.8] INTENT"),
             row(": For Everyday Builders: Clear 140-col Vault.", "[M.8] HUMAN"),
             row(": For Systems Architects: Verified Z-relief.", "[M.8] ENGINE"),
+            row("+ - [ M.9: METADATA CONTRACT & HANDOFF GATE (Z=-1) ] - +", "[M.9] Z=-1"),
+            row(
+                concat!(
+                    ": @metadata_contract archetype=toml_metadata | ",
+                    "modules=10 | tags=24 | seal=V2 | no_leak=true"
+                ),
+                "[M.9] CONTRACT",
+            ),
             top,
         ];
         out.extend([
@@ -1674,8 +1764,8 @@ mod tests {
             row("| @width_ladder  16b..64b <=> 8t..32t", "[EXT] LADDER"),
             row("| @envelope      NULL..MIN..IDEAL..MAX", "[EXT] ENVELOPE"),
             row("| @format        multi_target | polyglot", "[EXT] FORMAT"),
-            row("+---[ M.9: EXPLORATORY DOMAIN PROFILE ]---+", "[M.9] EXPLORE"),
-            row("| @tags          tier_elastic,dar_sensor", "[M.9] TAGS"),
+            row("+---[ M.10: EXPLORATORY DOMAIN PROFILE ]---+", "[M.10] EXPLORE"),
+            row("| @tags          tier_elastic,dar_sensor", "[M.10] TAGS"),
         ]
         .join("\n");
         let with_ext = src.replacen(
@@ -1697,7 +1787,7 @@ mod tests {
         assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "envelope"));
         assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "format"));
         assert!(a_ext.extracted.custom_tags.iter().any(|t| t == "tags"));
-        assert_eq!(a_ext.extracted.exploratory_modules, vec!["M.9"]);
+        assert_eq!(a_ext.extracted.exploratory_modules, vec!["M.10"]);
 
         let empty_ext = with_ext.replacen(
             &row("| @envelope      NULL..MIN..IDEAL..MAX", "[EXT] ENVELOPE"),
@@ -2047,6 +2137,169 @@ mod tests {
             assert!(!a_bad.seal_verified_crypto);
             assert!(r_bad.error_count() >= 1);
         }
+    }
+
+    #[test]
+    fn test_metadata_sec2_never_fail_rejects_malformed_or_leaky_metadata_contract() {
+        let rules = RuleSet::builtin_rev5();
+        let src = sample_140_standard_toml();
+        let row = |left: &str, right: &str| format!("# || {left:<117}|| {right:<16}||");
+        let old_contract = row(
+            concat!(
+                ": @metadata_contract archetype=toml_metadata | ",
+                "modules=10 | tags=24 | seal=V2 | no_leak=true"
+            ),
+            "[M.9] CONTRACT",
+        );
+
+        let leaky = src.replacen(
+            &old_contract,
+            &row(
+                ": @metadata_contract archetype=toml_metadata | modules=10 | tags=24 | seal=V2",
+                "[M.9] CONTRACT",
+            ),
+            1,
+        );
+        let mut r_leaky = CheckReport::default();
+        let a_leaky = audit_metadata_with_rules(
+            Path::new("leaky_contract.toml"),
+            &leaky,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_leaky,
+        );
+        assert_eq!(a_leaky.tier, MetadataTier::Misaligned);
+        assert_eq!(r_leaky.verdict(), T4Verdict::Rollback);
+        assert!(
+            r_leaky
+                .issues
+                .iter()
+                .any(|i| i.message.contains("no_leak=true")),
+            "expected no_leak=true error, got {:?}",
+            r_leaky.issues
+        );
+
+        let malformed = src.replacen(
+            &old_contract,
+            &row(
+                ": @metadata_contract broken_unkeyed_prose_without_equals",
+                "[M.9] CONTRACT",
+            ),
+            1,
+        );
+        let mut r_bad = CheckReport::default();
+        let a_bad = audit_metadata_with_rules(
+            Path::new("bad_contract.toml"),
+            &malformed,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_bad,
+        );
+        assert_eq!(a_bad.tier, MetadataTier::Misaligned);
+        assert_eq!(r_bad.verdict(), T4Verdict::Rollback);
+        assert!(
+            r_bad
+                .issues
+                .iter()
+                .any(|i| i.message.contains("Malformed @metadata_contract")),
+            "expected malformed contract error, got {:?}",
+            r_bad.issues
+        );
+    }
+
+    #[test]
+    fn test_metadata_sec3_toml_legacy_vault_without_m0_m9_is_outdated_zero_errors() {
+        let rules = RuleSet::builtin_rev5();
+        let (kjv, web) = sample_witnesses();
+        let principle = "Truthful geometry holds";
+        let (third, third_text) =
+            sample_third_for(&kjv, &web, "omnicode.test.legacy", "test.group", principle);
+        let placeholder = "OMNI-SEAL-V2:O:000000000000000000000000:\
+                           000000000000000000000000000000000000000000000000";
+        let top = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
+        let row = |left: &str, right: &str| format!("# || {left:<117}|| {right:<16}||");
+        let m1_hdr = "+---[ M.1: HEADER & LINEAGE | M.2: IDENTITY | M.3: LIFECYCLE ]---+";
+        let m4_hdr = "+---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS | M.6: SEAMS ]---+";
+        let draft = [
+            top.clone(),
+            row("BLOCK 1: METADATA VAULT | Z=+1 HULL | M.1..M.8", "[Z:+1] HULL"),
+            row(m1_hdr, "[M.1..M.3] Z=0"),
+            row("| @project       OmniCode", "[Z:0] SURFACE"),
+            row("| @file          legacy_143.toml", "[M.1] ID"),
+            row("| @id            omnicode.test.legacy", "[M.2] GROUP"),
+            row("| @group         test.group", "[M.2] CLUSTER"),
+            row("| @layer         Track 7 Test", "[M.2] LAYER"),
+            row("| @archetype     contract", "[M.2] KIND"),
+            row("| @version       0.1.3-dev", "[M.3] VER"),
+            row("| @coordinate    13%", "[M.3] COORD"),
+            row("| @interface_rev Rev 5", "[M.3] REV5"),
+            row("| @created       2026-11-22", "[M.3] BIRTH"),
+            row("| @updated       2026-11-22", "[M.3] EDIT"),
+            row("| @author        CreativeWorkzStudio LLC", "[M.3] OWNER"),
+            row("| @repository    https://example.invalid/repo", "[M.3] REPO"),
+            row(m4_hdr, "[M.4..M.6] Z=0"),
+            row("| @system        Validator", "[M.4] SYS"),
+            row("| @role          Legacy 143 Vault", "[M.4] ROLE"),
+            row("| @maturity      Rev 5", "[M.4] STAGE"),
+            row("| @chassis       zero-deps", "[M.5] FLOOR"),
+            row("| @scale         O(1)", "[M.5] BIG-O"),
+            row("| @seams         in: rules | out: cli", "[M.6] SEAMS"),
+            row("| @invariants    1. Pure ASCII 143 cols.", "[M.6] RULES"),
+            row("+ - [ M.7: DUAL-WITNESS SEAL (Z=-1 RECESS) ] - +", "[M.7] Z=-1"),
+            row(": @scripture_kjv Proverbs 22:28", "[Z:-1] ANCHOR"),
+            row(": @scripture_web Proverbs 24:3", "[Z:-1] LIGHT"),
+            row(": @principle     Truthful geometry holds", "[M.7] BRIDGE"),
+            row(&format!(": @scripture_seal {placeholder}"), "[M.7] CIPHER"),
+            row("+ - [ M.8: PURPOSE & ARCHITECTURAL ROLE (Z=-1) ] - +", "[M.8] Z=-1"),
+            row(": PURPOSE & ARCHITECTURAL ROLE:", "[M.8] INTENT"),
+            row(": For Everyday Builders: Clear 143-col Vault.", "[M.8] HUMAN"),
+            row(": For Systems Architects: Verified Z-relief.", "[M.8] ENGINE"),
+            top,
+            "# BLOCK 2: OPENING".to_string(),
+            "# BLOCK 3: BODY".to_string(),
+            "# BLOCK 4: AUDIT".to_string(),
+            "# BLOCK 5: CLOSING".to_string(),
+            format!(
+                "# @scripture_third_key {} (open:WEB) [{}]",
+                third.reference, third.coord.label
+            ),
+            format!("#   \"{third_text}\""),
+        ]
+        .join("\n");
+        let shape = compute_file_shape_digest("toml", Some(&draft));
+        let tok = seal_metadata_payload_v2(
+            &kjv,
+            &web,
+            &third,
+            &third_text,
+            "omnicode.test.legacy",
+            "test.group",
+            principle,
+            &shape,
+        )
+        .unwrap();
+        let src = draft.replacen(placeholder, &tok.token, 1);
+
+        let mut r = CheckReport::default();
+        let a = audit_metadata_with_rules(
+            Path::new("legacy_143.toml"),
+            &src,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r,
+        );
+        assert_eq!(
+            a.tier,
+            MetadataTier::AlignedOutdated,
+            "issues: {:?} gaps: {:?}",
+            r.issues,
+            a.gaps
+        );
+        assert_eq!(r.error_count(), 0);
+        assert_eq!(r.verdict(), T4Verdict::Proceed);
+        assert!(a.gaps.iter().any(|g| g == "legacy:m0-index"));
+        assert!(a.gaps.iter().any(|g| g == "legacy:flow-arrow"));
+        assert!(a.gaps.iter().any(|g| g == "legacy:m9-contract"));
     }
 
     // -------------------------------------------------------------------------

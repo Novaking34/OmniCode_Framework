@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Core)                                         | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 bare_metal no_std + std | C bedrock.h ABI parity                           | || [M.5] CHASSIS   ||
 // || | @scale         O(1) 12B ChassisProbe & 8-bit DAG check; O(N) pure-core leaf cascades                            | || [M.5] SCALE     ||
-// || | @seams         peers: include/bedrock/bedrock.h, bedrock/omni/bedrock.{omni,tape} | mods: chassis,scan,trt,snt,r| || [M.6] SEAMS     ||
+// || | @seams         peers: include/bedrock/bedrock.h, bedrock/omni/bedrock/bedrock.* | mods: chassis..registers      | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Compiles under #![cfg_attr(not(feature = "std"), no_std)] with zero deps/heap/unsafe.         | || [M.6] INVAR 2   ||
 // || |                3. Enforces 12B #[repr(C)] ChassisProbe, silicon bounds, 8-bit DAG & self-audits.                | || [M.6] INVAR 3   ||

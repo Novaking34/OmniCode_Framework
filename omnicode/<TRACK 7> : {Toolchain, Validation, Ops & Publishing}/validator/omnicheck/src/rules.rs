@@ -11,7 +11,7 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-11-28
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Data-Driven Structural Validator (`omnicheck`)
@@ -19,7 +19,7 @@
 // @maturity      Rev 5 5-Block Hardened | 1:1 Data Parity + Zero-Dep Parsers
 // @chassis       zero-deps | Rust 2024 std-only (compiled builtin fallback)
 // @scale         O(N) bytes across 4 rule files + 1 track.toml per sweep
-// @seams         in: validator/rules/*.{toml,tablet}, <TRACK N>/track.toml |
+// @seams         in: validator/rules/*/*.{toml,tablet}, <TRACK N>/track.toml |
 //                out: core + all 7 auditors + lib + cli rules/track commands
 // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, [80, 100] cols).
 //                2. Zero external TOML crates; quote-aware line scanners only.
@@ -29,7 +29,7 @@
 // PURPOSE & ARCHITECTURAL ROLE:
 //   Turns `omnicheck` from a fixed-constant linter into a data-driven
 //   validator. Reads global Rev 5 structural rulers and language policies from
-//   `validator/rules/*.{toml,tablet}`, proves 1:1 parity across both formats,
+//   `validator/rules/*/*.{toml,tablet}`, proves 1:1 parity across both formats,
 //   and parses per-Track `track.toml` contracts (`[[layers]]`, `[toolchains]`,
 //   `[filesystem]`, `[audit.invariants]`) so `omnicheck track` adapts across
 //   Tracks 0..7 without Track-specific paths compiled into Rust.
@@ -188,6 +188,16 @@ pub struct RuleSet {
     pub enforce_room_block_alignment: bool,
     /// Whether `omnicheck track` enforces `.toml` <-> `.tablet` schema identity parity.
     pub enforce_pair_identity_parity: bool,
+    /// Whether TOML files keep Block 1 strictly in `#` comments (`true` under Option 1).
+    pub toml_block1_comment_only: bool,
+    /// Whether `omnicheck toml` enforces Block 1 <-> Block 2 `X`-Hemisphere parity.
+    pub toml_enforce_x_hemisphere_parity: bool,
+    /// `[schema]` keys matched 1:1 against Block 1 `@tags` on data `.toml` contracts.
+    pub toml_schema_parity_keys: Vec<String>,
+    /// `[track]` keys matched 1:1 against Block 1 `@tags` on `track.toml`.
+    pub toml_track_parity_keys: Vec<String>,
+    /// Whether `Cargo.toml` verifies `[package].version` prefix parity against Block 1 `@version`.
+    pub toml_cargo_version_prefix_match: bool,
     /// Maximum extended column width permitted inside `.adoc` documents (`1024`).
     pub adoc_max_line_cols: usize,
     /// Preferred border style for modern `.adoc` documentation frames (`"open"`).
@@ -220,27 +230,33 @@ pub struct RuleSet {
     pub meta_require_vault_140: bool,
     /// Full standard gate requiring distinct/paired KJV + WEB + seal fields.
     pub meta_require_dual_witness: bool,
-    /// Full standard gate requiring a Block 5 WEB Decrypting Echo.
+    /// Full standard gate requiring a Block 5 derived 3rd-key witness (`@scripture_third_key`).
     pub meta_require_block5_web_echo: bool,
+    /// Full standard gate requiring a `M.0` Metadata Index inside Block 1.
+    pub meta_require_index_m0: bool,
+    /// Full standard gate requiring `METADATA --> OPENING` flow marker inside Block 1.
+    pub meta_require_flow_arrow: bool,
+    /// Full standard gate requiring `[M.9]` `@metadata_contract` handoff gate in Block 1.
+    pub meta_require_metadata_contract: bool,
     /// Full standard gate rejecting legacy single `@date` in favor of `@created`/`@updated`.
     pub meta_reject_bare_date: bool,
     /// Mandatory Sovereign Vault module headers (`M.1`..`M.8`).
     pub meta_standard_modules: Vec<String>,
     /// Mandatory Z-axis elevation markers (`Z=+1`, `Z=0`, `Z=-1`).
     pub meta_z_markers: Vec<String>,
-    /// Mandatory M.1 identity & archetype metadata tags.
+    /// Mandatory M.1 header & lineage metadata tags (`project`, `file`).
     pub meta_m1_id_tags: Vec<String>,
-    /// Mandatory M.2 version & coordinate metadata tags.
+    /// Mandatory M.2 identity, cluster & layer metadata tags (`id`, `group`, `layer`, `archetype`).
     pub meta_m2_ver_tags: Vec<String>,
-    /// Mandatory M.3 creation, update & attribution tags.
+    /// Mandatory M.3 version & lifecycle tags (`version`..`repository`).
     pub meta_m3_time_tags: Vec<String>,
-    /// Mandatory M.4 system, role & scale tags.
+    /// Mandatory M.4 architectural role tags (`system`, `role`, `maturity`).
     pub meta_m4_sys_tags: Vec<String>,
-    /// Mandatory M.5 seam & invariant tags.
+    /// Mandatory M.5 chassis & scale tags (`chassis`, `scale`).
     pub meta_m5_seam_tags: Vec<String>,
-    /// Mandatory M.6 dual-witness Scripture reference tags.
+    /// Mandatory M.6 seam & invariant tags (`seams`, `invariants`).
     pub meta_m6_kjv_tags: Vec<String>,
-    /// Mandatory M.7 governing principle & cryptographic seal tags.
+    /// Mandatory M.7 Scripture witness, principle & seal tags.
     pub meta_m7_seal_tags: Vec<String>,
     /// Canonical opening conformance token emitted for `FAILED` (`NULL:ERROR`) violations.
     pub open_tier_failed: String,
@@ -258,6 +274,8 @@ pub struct RuleSet {
     pub open_forbid_orphan_preamble: bool,
     /// Enables `0:MINIMAL` classification for clean lean Block 2 skeletons.
     pub open_allow_minimal_skeleton: bool,
+    /// Full standard gate requiring a `O.0` Opening Index inside Block 2.
+    pub open_require_index_o0: bool,
     /// Full standard gate requiring `[V-SPACE] 0 SHALEM` / `OPENING --> BODY` gate.
     pub open_require_flow_gate: bool,
     /// Full standard gate requiring dual-audience mental model in Block 2.
@@ -272,6 +290,8 @@ pub struct RuleSet {
     pub open_vestibule_markers: Vec<String>,
     /// Canonical `@intake_posture` key names verified against Block 2 wiring.
     pub open_posture_keys: Vec<String>,
+    /// Canonical TOML Opening Block host classes (`toml_opening`, `cargo_opening`).
+    pub open_toml_classes: Vec<String>,
     /// Canonical body conformance token emitted for `FAILED` (`NULL:ERROR`) violations.
     pub body_tier_failed: String,
     /// Canonical body conformance token emitted for legacy/outdated (`-1:OUTDATED`) files.
@@ -295,6 +315,10 @@ pub struct RuleSet {
     pub body_require_flow_gate: bool,
     /// Full standard gate requiring dual-audience `WHY` rationale in Block 3.
     pub body_require_dual_audience: bool,
+    /// Full standard gate requiring co-located `DOC: WHAT / WHY / HOW` in TOML working sections.
+    pub body_require_colocated_doc: bool,
+    /// Full standard gate requiring internal `B.x.1..B.x.M` subsections in TOML working sections.
+    pub body_require_subsections: bool,
     /// Full standard gate requiring declared `@body_contract` handshake.
     pub body_require_contract: bool,
     /// Honesty gate rejecting any contradiction between `@body_contract` and code.
@@ -303,8 +327,10 @@ pub struct RuleSet {
     pub body_forbid_block_leakage: bool,
     /// Allowed `@body_contract archetype=...` taxonomy tokens.
     pub body_archetypes: Vec<String>,
-    /// Mandatory Block 3 flow tokens (`EXEC`, `BODY`, `AUDIT`).
+    /// Mandatory Block 3 flow tokens (`PROTO`, `BODY`, `AUDIT`).
     pub body_flow_markers: Vec<String>,
+    /// Canonical TOML Body Block host classes (`toml_body`, `cargo_body`).
+    pub body_toml_classes: Vec<String>,
     /// Core `@body_contract` keys verified against active Block 3 cogs.
     pub body_contract_keys: Vec<String>,
     /// Failure status string reported for broken/dishonest Block 4 Audit QA (`NULL:ERROR`).
@@ -337,10 +363,18 @@ pub struct RuleSet {
     pub audit_forbid_block_leakage: bool,
     /// Non-destructive law rejecting `rm -rf` or `file(REMOVE` in Block 4.
     pub audit_require_non_destructive: bool,
-    /// Canonical Block 4 QA room classification tags (`VERIFY`, `VALIDATE`, `TRIAD`, `EMERGE`).
+    /// Canonical Block 4 QA room classification tags
+    /// (`VERIFY`, `VALIDATE`, `ASSERT`, `TRIAD`, `EMERGE`, `PROOF`, `WHY`).
     pub audit_room_classes: Vec<String>,
     /// Required Block 4 flow-handoff tokens (`AUDIT`, `CLOSING`, `T4`).
     pub audit_flow_markers: Vec<String>,
+    /// Canonical TOML Block 4 host classes (`toml_audit`, `cargo_audit`).
+    pub audit_toml_classes: Vec<String>,
+    /// Canonical 4x4 epistemic proof sections
+    /// (`always_pass`, `never_fail`, `assertions`, `emergence`).
+    pub audit_proof_sections: Vec<String>,
+    /// Canonical Block 4 4-Signal Quad states (`CLEAR:+1`, `CATCH:0`, `THROW:-1`, `TRIPWIRE:NULL`).
+    pub audit_signal_states: Vec<String>,
     /// Core `@audit_contract` keys verified against active Block 4 QA checks.
     pub audit_contract_keys: Vec<String>,
     /// Failure status string reported for broken/dishonest Block 5 Closing (`NULL:ERROR`).
@@ -381,7 +415,7 @@ pub struct RuleSet {
 
 impl RuleSet {
     /// Returns the compiled offline Rev 5 reference ruleset matching all
-    /// `validator/rules/*.{toml,tablet}` defaults.
+    /// `validator/rules/*/*.{toml,tablet}` defaults.
     pub fn builtin_rev5() -> Self {
         Self {
             banner_cols: 80,
@@ -434,6 +468,11 @@ impl RuleSet {
             require_data_audit_closing: true,
             enforce_room_block_alignment: true,
             enforce_pair_identity_parity: true,
+            toml_block1_comment_only: true,
+            toml_enforce_x_hemisphere_parity: true,
+            toml_schema_parity_keys: svec(&["id", "version", "coordinate", "interface_rev"]),
+            toml_track_parity_keys: svec(&["version", "coordinate", "interface_rev"]),
+            toml_cargo_version_prefix_match: true,
             adoc_max_line_cols: 1024,
             adoc_border_style: "open".to_string(),
             adoc_ceiling_cols: 143,
@@ -451,18 +490,34 @@ impl RuleSet {
             meta_require_vault_140: true,
             meta_require_dual_witness: true,
             meta_require_block5_web_echo: true,
+            meta_require_index_m0: true,
+            meta_require_flow_arrow: true,
+            meta_require_metadata_contract: true,
             meta_reject_bare_date: true,
             meta_standard_modules: svec(&[
                 "M.1", "M.2", "M.3", "M.4", "M.5", "M.6", "M.7", "M.8",
             ]),
             meta_z_markers: svec(&["Z=+1", "Z=0", "Z=-1"]),
-            meta_m1_id_tags: svec(&["project", "file", "id", "layer", "archetype"]),
-            meta_m2_ver_tags: svec(&["version", "coordinate", "interface_rev"]),
-            meta_m3_time_tags: svec(&["created", "updated", "author", "repository"]),
-            meta_m4_sys_tags: svec(&["system", "role", "maturity", "chassis", "scale"]),
-            meta_m5_seam_tags: svec(&["seams", "invariants"]),
-            meta_m6_kjv_tags: svec(&["scripture_kjv", "scripture_web"]),
-            meta_m7_seal_tags: svec(&["principle", "scripture_seal"]),
+            meta_m1_id_tags: svec(&["project", "file"]),
+            meta_m2_ver_tags: svec(&["id", "group", "layer", "archetype"]),
+            meta_m3_time_tags: svec(&[
+                "version",
+                "coordinate",
+                "interface_rev",
+                "created",
+                "updated",
+                "author",
+                "repository",
+            ]),
+            meta_m4_sys_tags: svec(&["system", "role", "maturity"]),
+            meta_m5_seam_tags: svec(&["chassis", "scale"]),
+            meta_m6_kjv_tags: svec(&["seams", "invariants"]),
+            meta_m7_seal_tags: svec(&[
+                "scripture_kjv",
+                "scripture_web",
+                "principle",
+                "scripture_seal",
+            ]),
             open_tier_failed: "NULL:ERROR".to_string(),
             open_tier_outdated: "-1:OUTDATED".to_string(),
             open_tier_minimal: "0:MINIMAL".to_string(),
@@ -471,6 +526,7 @@ impl RuleSet {
             open_require_vestibule_140: true,
             open_forbid_orphan_preamble: true,
             open_allow_minimal_skeleton: true,
+            open_require_index_o0: true,
             open_require_flow_gate: true,
             open_require_dual_audience: true,
             open_require_intake_posture: true,
@@ -485,6 +541,7 @@ impl RuleSet {
                 "egress",
                 "python",
             ]),
+            open_toml_classes: svec(&["toml_opening", "cargo_opening"]),
             body_tier_failed: "NULL:ERROR".to_string(),
             body_tier_outdated: "-1:OUTDATED".to_string(),
             body_tier_minimal: "0:MINIMAL".to_string(),
@@ -496,6 +553,8 @@ impl RuleSet {
             body_allow_minimal_skeleton: true,
             body_require_flow_gate: true,
             body_require_dual_audience: true,
+            body_require_colocated_doc: true,
+            body_require_subsections: true,
             body_require_contract: true,
             body_require_contract_honesty: true,
             body_forbid_block_leakage: true,
@@ -509,12 +568,30 @@ impl RuleSet {
                 "protocol_prelude",
             ]),
             body_flow_markers: svec(&["PROTO", "BODY", "AUDIT"]),
+            body_toml_classes: svec(&["toml_body", "cargo_body"]),
             body_contract_keys: svec(&[
+                "class",
                 "archetype",
                 "acyclic_dag",
                 "no_leak",
                 "strict_lints",
                 "strict_link",
+                "layers",
+                "surfaces",
+                "lib",
+                "tests",
+                "bins",
+                "records",
+                "tiers",
+                "subsystems",
+                "factory",
+                "zero_heap",
+                "no_inline",
+                "omni_null",
+                "no_std",
+                "zero_unsafe",
+                "cgo",
+                "zero_deps",
             ]),
             audit_tier_failed: "NULL:ERROR".to_string(),
             audit_tier_outdated: "-1:OUTDATED".to_string(),
@@ -531,9 +608,26 @@ impl RuleSet {
             audit_require_contract_honesty: true,
             audit_forbid_block_leakage: true,
             audit_require_non_destructive: true,
-            audit_room_classes: svec(&["VERIFY", "VALIDATE", "TRIAD", "EMERGE"]),
+            audit_room_classes: svec(&[
+                "VERIFY",
+                "VALIDATE",
+                "ASSERT",
+                "TRIAD",
+                "EMERGE",
+                "PROOF",
+                "WHY",
+            ]),
             audit_flow_markers: svec(&["AUDIT", "CLOSING", "T4"]),
+            audit_toml_classes: svec(&["toml_audit", "cargo_audit"]),
+            audit_proof_sections: svec(&[
+                "always_pass",
+                "never_fail",
+                "assertions",
+                "emergence",
+            ]),
+            audit_signal_states: svec(&["CLEAR:+1", "CATCH:0", "THROW:-1", "TRIPWIRE:NULL"]),
             audit_contract_keys: svec(&[
+                "class",
                 "archetype",
                 "verify",
                 "validate",
@@ -544,6 +638,16 @@ impl RuleSet {
                 "no_leak",
                 "bounds_checked",
                 "dar_cell",
+                "dar_table",
+                "four_sections",
+                "live_assertions",
+                "proof_sheet",
+                "static_asserts",
+                "self_audit",
+                "unit_tests",
+                "signal_triad",
+                "zero_heap",
+                "omni_null",
             ]),
             closing_tier_failed: "NULL:ERROR".to_string(),
             closing_tier_outdated: "-1:OUTDATED".to_string(),
@@ -562,18 +666,25 @@ impl RuleSet {
             closing_require_t4_positions: true,
             closing_flow_markers: svec(&["AUDIT", "CLOSING", "T4"]),
             closing_contract_keys: svec(&[
+                "class",
                 "archetype",
+                "role",
                 "profiles",
                 "baton_consumers",
                 "t4_state",
                 "t4_positions",
+                "double_rail",
+                "proof_bound",
+                "lifecycle",
+                "commit_mode",
+                "witness_states",
                 "third_key",
                 "no_leak",
             ]),
         }
     }
 
-    /// Returns all 23 canonical Block 1 metadata tag keys required for `STANDARD`.
+    /// Returns all 24 canonical Block 1 metadata tag keys required for `STANDARD`.
     pub fn all_standard_metadata_tags(&self) -> Vec<&str> {
         self.meta_m1_id_tags
             .iter()
@@ -1085,6 +1196,24 @@ pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
                 out.adoc_allow_closed_legacy =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
+            ("toml_policy", "toml_block1_comment_only") => {
+                out.toml_block1_comment_only =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("toml_policy", "toml_enforce_x_hemisphere_parity") => {
+                out.toml_enforce_x_hemisphere_parity =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("toml_policy", "toml_schema_parity_keys") => {
+                out.toml_schema_parity_keys = expect_list(&entry.val, key)?;
+            }
+            ("toml_policy", "toml_track_parity_keys") => {
+                out.toml_track_parity_keys = expect_list(&entry.val, key)?;
+            }
+            ("toml_policy", "toml_cargo_version_prefix_match") => {
+                out.toml_cargo_version_prefix_match =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
             _ => {}
         }
     }
@@ -1135,8 +1264,21 @@ pub fn parse_metadata_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
                 out.meta_require_dual_witness =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
-            ("metadata_full_standard", "require_web_echo") => {
+            ("metadata_full_standard", "require_web_echo")
+            | ("metadata_full_standard", "require_third_key") => {
                 out.meta_require_block5_web_echo =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("metadata_full_standard", "require_index_m0") => {
+                out.meta_require_index_m0 =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("metadata_full_standard", "require_flow_arrow") => {
+                out.meta_require_flow_arrow =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("metadata_full_standard", "require_metadata_contract") => {
+                out.meta_require_metadata_contract =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
             ("metadata_full_standard", "reject_bare_date") => {
@@ -1149,22 +1291,28 @@ pub fn parse_metadata_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
             ("metadata_full_standard", "z_markers") => {
                 out.meta_z_markers = expect_list(&entry.val, key)?;
             }
-            ("metadata_full_standard", "m1_id_tags") => {
+            ("metadata_full_standard", "m1_id_tags")
+            | ("metadata_full_standard", "m1_header_tags") => {
                 out.meta_m1_id_tags = expect_list(&entry.val, key)?;
             }
-            ("metadata_full_standard", "m2_ver_tags") => {
+            ("metadata_full_standard", "m2_ver_tags")
+            | ("metadata_full_standard", "m2_id_tags") => {
                 out.meta_m2_ver_tags = expect_list(&entry.val, key)?;
             }
-            ("metadata_full_standard", "m3_time_tags") => {
+            ("metadata_full_standard", "m3_time_tags")
+            | ("metadata_full_standard", "m3_lifecycle_tags") => {
                 out.meta_m3_time_tags = expect_list(&entry.val, key)?;
             }
-            ("metadata_full_standard", "m4_sys_tags") => {
+            ("metadata_full_standard", "m4_sys_tags")
+            | ("metadata_full_standard", "m4_role_tags") => {
                 out.meta_m4_sys_tags = expect_list(&entry.val, key)?;
             }
-            ("metadata_full_standard", "m5_seam_tags") => {
+            ("metadata_full_standard", "m5_seam_tags")
+            | ("metadata_full_standard", "m5_chassis_tags") => {
                 out.meta_m5_seam_tags = expect_list(&entry.val, key)?;
             }
-            ("metadata_full_standard", "m6_kjv_tags") => {
+            ("metadata_full_standard", "m6_kjv_tags")
+            | ("metadata_full_standard", "m6_seam_tags") => {
                 out.meta_m6_kjv_tags = expect_list(&entry.val, key)?;
             }
             ("metadata_full_standard", "m7_seal_tags") => {
@@ -1209,6 +1357,10 @@ pub fn parse_opening_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
                 out.open_allow_minimal_skeleton =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
+            ("opening_full_standard", "open_require_index_o0") => {
+                out.open_require_index_o0 =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
             ("opening_full_standard", "open_require_flow_gate") => {
                 out.open_require_flow_gate =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
@@ -1233,6 +1385,9 @@ pub fn parse_opening_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             }
             ("opening_full_standard", "open_posture_keys") => {
                 out.open_posture_keys = expect_list(&entry.val, key)?;
+            }
+            ("opening_full_standard", "open_toml_classes") => {
+                out.open_toml_classes = expect_list(&entry.val, key)?;
             }
             _ => {}
         }
@@ -1371,6 +1526,17 @@ pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
             "adoc_allow_closed_legacy" => {
                 out.adoc_allow_closed_legacy = parse_bool_field(&v, &k)?;
             }
+            "toml_block1_comment_only" => {
+                out.toml_block1_comment_only = parse_bool_field(&v, &k)?;
+            }
+            "toml_enforce_x_hemisphere_parity" => {
+                out.toml_enforce_x_hemisphere_parity = parse_bool_field(&v, &k)?;
+            }
+            "toml_schema_parity_keys" => out.toml_schema_parity_keys = split_pipe_list(&v),
+            "toml_track_parity_keys" => out.toml_track_parity_keys = split_pipe_list(&v),
+            "toml_cargo_version_prefix_match" => {
+                out.toml_cargo_version_prefix_match = parse_bool_field(&v, &k)?;
+            }
             _ => {}
         }
     }
@@ -1394,16 +1560,23 @@ pub fn parse_metadata_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
             "minimal_max_tags" => out.meta_minimal_max_tags = parse_usize_field(&v, &k)?,
             "require_vault_140" => out.meta_require_vault_140 = parse_bool_field(&v, &k)?,
             "require_dual_witness" => out.meta_require_dual_witness = parse_bool_field(&v, &k)?,
-            "require_web_echo" => out.meta_require_block5_web_echo = parse_bool_field(&v, &k)?,
+            "require_web_echo" | "require_third_key" => {
+                out.meta_require_block5_web_echo = parse_bool_field(&v, &k)?;
+            }
+            "require_index_m0" => out.meta_require_index_m0 = parse_bool_field(&v, &k)?,
+            "require_flow_arrow" => out.meta_require_flow_arrow = parse_bool_field(&v, &k)?,
+            "require_metadata_contract" => {
+                out.meta_require_metadata_contract = parse_bool_field(&v, &k)?;
+            }
             "reject_bare_date" => out.meta_reject_bare_date = parse_bool_field(&v, &k)?,
             "standard_modules" => out.meta_standard_modules = split_pipe_list(&v),
             "z_markers" => out.meta_z_markers = split_pipe_list(&v),
-            "m1_id_tags" => out.meta_m1_id_tags = split_pipe_list(&v),
-            "m2_ver_tags" => out.meta_m2_ver_tags = split_pipe_list(&v),
-            "m3_time_tags" => out.meta_m3_time_tags = split_pipe_list(&v),
-            "m4_sys_tags" => out.meta_m4_sys_tags = split_pipe_list(&v),
-            "m5_seam_tags" => out.meta_m5_seam_tags = split_pipe_list(&v),
-            "m6_kjv_tags" => out.meta_m6_kjv_tags = split_pipe_list(&v),
+            "m1_id_tags" | "m1_header_tags" => out.meta_m1_id_tags = split_pipe_list(&v),
+            "m2_ver_tags" | "m2_id_tags" => out.meta_m2_ver_tags = split_pipe_list(&v),
+            "m3_time_tags" | "m3_lifecycle_tags" => out.meta_m3_time_tags = split_pipe_list(&v),
+            "m4_sys_tags" | "m4_role_tags" => out.meta_m4_sys_tags = split_pipe_list(&v),
+            "m5_seam_tags" | "m5_chassis_tags" => out.meta_m5_seam_tags = split_pipe_list(&v),
+            "m6_kjv_tags" | "m6_seam_tags" => out.meta_m6_kjv_tags = split_pipe_list(&v),
             "m7_seal_tags" => out.meta_m7_seal_tags = split_pipe_list(&v),
             _ => {}
         }
@@ -1429,6 +1602,9 @@ pub fn parse_opening_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
             "open_allow_minimal_skeleton" => {
                 out.open_allow_minimal_skeleton = parse_bool_field(&v, &k)?;
             }
+            "open_require_index_o0" => {
+                out.open_require_index_o0 = parse_bool_field(&v, &k)?;
+            }
             "open_require_flow_gate" => {
                 out.open_require_flow_gate = parse_bool_field(&v, &k)?;
             }
@@ -1444,6 +1620,7 @@ pub fn parse_opening_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
             "open_standard_chambers" => out.open_standard_chambers = split_pipe_list(&v),
             "open_vestibule_markers" => out.open_vestibule_markers = split_pipe_list(&v),
             "open_posture_keys" => out.open_posture_keys = split_pipe_list(&v),
+            "open_toml_classes" => out.open_toml_classes = split_pipe_list(&v),
             _ => {}
         }
     }
@@ -1495,6 +1672,14 @@ pub fn parse_body_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), Str
                 out.body_require_dual_audience =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
+            ("body_full_standard", "body_require_colocated_doc") => {
+                out.body_require_colocated_doc =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("body_full_standard", "body_require_subsections") => {
+                out.body_require_subsections =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
             ("body_full_standard", "body_require_contract") => {
                 out.body_require_contract =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
@@ -1512,6 +1697,9 @@ pub fn parse_body_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), Str
             }
             ("body_full_standard", "body_flow_markers") => {
                 out.body_flow_markers = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_toml_classes") => {
+                out.body_toml_classes = expect_list(&entry.val, key)?;
             }
             ("body_full_standard", "body_contract_keys") => {
                 out.body_contract_keys = expect_list(&entry.val, key)?;
@@ -1541,6 +1729,12 @@ pub fn parse_body_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), S
             "body_require_dual_audience" => {
                 out.body_require_dual_audience = parse_bool_field(&v, &k)?;
             }
+            "body_require_colocated_doc" => {
+                out.body_require_colocated_doc = parse_bool_field(&v, &k)?;
+            }
+            "body_require_subsections" => {
+                out.body_require_subsections = parse_bool_field(&v, &k)?;
+            }
             "body_require_contract" => out.body_require_contract = parse_bool_field(&v, &k)?,
             "body_require_contract_honesty" => {
                 out.body_require_contract_honesty = parse_bool_field(&v, &k)?;
@@ -1551,8 +1745,10 @@ pub fn parse_body_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), S
             "body_archetypes" => out.body_archetypes = split_pipe_list(&v),
             "body_archetypes_ext" => out.body_archetypes.extend(split_pipe_list(&v)),
             "body_flow_markers" => out.body_flow_markers = split_pipe_list(&v),
+            "body_toml_classes" => out.body_toml_classes = split_pipe_list(&v),
             "body_contract_keys" => out.body_contract_keys = split_pipe_list(&v),
             "body_contract_more" => out.body_contract_keys.extend(split_pipe_list(&v)),
+            "body_contract_ext" => out.body_contract_keys.extend(split_pipe_list(&v)),
             _ => {}
         }
     }
@@ -1564,7 +1760,9 @@ pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), St
     for entry in parse_toml_entries(raw)? {
         let key = entry.key.as_str();
         match (entry.section.as_str(), key) {
-            ("schema", _) | ("audit.parity", _) | ("audit.tripwires", _) | ("closing.seal", _) => {}
+            ("schema", _) => {}
+            (tbl, _) if tbl.starts_with("closing.") => {}
+            (tbl, _) if tbl.starts_with("audit.") => {}
             ("audit_tiers", "audit_tier_failed") => {
                 out.audit_tier_failed = expect_scalar(&entry.val, key)?.to_string();
             }
@@ -1625,6 +1823,15 @@ pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), St
             ("audit_full_standard", "audit_flow_markers") => {
                 out.audit_flow_markers = expect_list(&entry.val, key)?;
             }
+            ("audit_full_standard", "audit_toml_classes") => {
+                out.audit_toml_classes = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_proof_sections") => {
+                out.audit_proof_sections = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_signal_states") => {
+                out.audit_signal_states = expect_list(&entry.val, key)?;
+            }
             ("audit_full_standard", "audit_contract_keys") => {
                 out.audit_contract_keys = expect_list(&entry.val, key)?;
             }
@@ -1667,8 +1874,11 @@ pub fn parse_audit_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             }
             "audit_room_classes" => out.audit_room_classes = split_pipe_list(&v),
             "audit_flow_markers" => out.audit_flow_markers = split_pipe_list(&v),
+            "audit_toml_classes" => out.audit_toml_classes = split_pipe_list(&v),
+            "audit_proof_sections" => out.audit_proof_sections = split_pipe_list(&v),
+            "audit_signal_states" => out.audit_signal_states = split_pipe_list(&v),
             "audit_contract_keys" => out.audit_contract_keys = split_pipe_list(&v),
-            "audit_contract_more" | "audit_contract_tail" => {
+            "audit_contract_more" | "audit_contract_tail" | "audit_contract_ext" => {
                 out.audit_contract_keys.extend(split_pipe_list(&v));
             }
             _ => {}
@@ -1683,9 +1893,11 @@ pub fn parse_closing_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
         let key = entry.key.as_str();
         match (entry.section.as_str(), key) {
             ("schema", _)
-            | ("audit.parity", _)
+            | ("closing.handoff", _)
             | ("closing.positions", _)
+            | ("closing.rails", _)
             | ("closing.seal", _) => {}
+            (tbl, _) if tbl.starts_with("audit.") => {}
             ("closing_tiers", "closing_tier_failed") => {
                 out.closing_tier_failed = expect_scalar(&entry.val, key)?.to_string();
             }
@@ -1810,28 +2022,42 @@ pub fn parse_closing_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
 // Sub-Assembly 3.3: Disk Rule Directory Loader, Discovery & TrackPolicy Parser
 // -----------------------------------------------------------------------------
 
+/// Resolves a rule contract path inside `rules_dir`, preferring per-rule capsule
+/// subdirectories (`<stem>/<stem>.<ext>`) with flat directory fallback.
+pub fn resolve_rule_file(rules_dir: &Path, stem: &str, ext: &str) -> PathBuf {
+    let nested = rules_dir.join(stem).join(format!("{stem}.{ext}"));
+    if nested.is_file() {
+        return nested;
+    }
+    let flat = rules_dir.join(format!("{stem}.{ext}"));
+    if flat.is_file() || !rules_dir.join(stem).is_dir() {
+        return flat;
+    }
+    nested
+}
+
 /// Audits and loads both rule pairs inside `rules_dir`, enforcing exact
 /// `from_toml == from_tablet` parity and recording provenance traces.
 pub fn load_ruleset_from_dir(rules_dir: &Path, report: &mut CheckReport) -> (RuleSet, RuleSource) {
     let bootstrap = RuleSet::builtin_rev5();
-    let rulers_toml_p = rules_dir.join("structural_rulers.toml");
-    let rulers_tab_p = rules_dir.join("structural_rulers.tablet");
-    let pol_toml_p = rules_dir.join("language_policies.toml");
-    let pol_tab_p = rules_dir.join("language_policies.tablet");
-    let meta_toml_p = rules_dir.join("metadata_standard.toml");
-    let meta_tab_p = rules_dir.join("metadata_standard.tablet");
+    let rulers_toml_p = resolve_rule_file(rules_dir, "structural_rulers", "toml");
+    let rulers_tab_p = resolve_rule_file(rules_dir, "structural_rulers", "tablet");
+    let pol_toml_p = resolve_rule_file(rules_dir, "language_policies", "toml");
+    let pol_tab_p = resolve_rule_file(rules_dir, "language_policies", "tablet");
+    let meta_toml_p = resolve_rule_file(rules_dir, "metadata_standard", "toml");
+    let meta_tab_p = resolve_rule_file(rules_dir, "metadata_standard", "tablet");
     let has_meta_pair = meta_toml_p.is_file() || meta_tab_p.is_file();
-    let open_toml_p = rules_dir.join("opening_standard.toml");
-    let open_tab_p = rules_dir.join("opening_standard.tablet");
+    let open_toml_p = resolve_rule_file(rules_dir, "opening_standard", "toml");
+    let open_tab_p = resolve_rule_file(rules_dir, "opening_standard", "tablet");
     let has_open_pair = open_toml_p.is_file() || open_tab_p.is_file();
-    let body_toml_p = rules_dir.join("body_standard.toml");
-    let body_tab_p = rules_dir.join("body_standard.tablet");
+    let body_toml_p = resolve_rule_file(rules_dir, "body_standard", "toml");
+    let body_tab_p = resolve_rule_file(rules_dir, "body_standard", "tablet");
     let has_body_pair = body_toml_p.is_file() || body_tab_p.is_file();
-    let audit_toml_p = rules_dir.join("audit_standard.toml");
-    let audit_tab_p = rules_dir.join("audit_standard.tablet");
+    let audit_toml_p = resolve_rule_file(rules_dir, "audit_standard", "toml");
+    let audit_tab_p = resolve_rule_file(rules_dir, "audit_standard", "tablet");
     let has_audit_pair = audit_toml_p.is_file() || audit_tab_p.is_file();
-    let close_toml_p = rules_dir.join("closing_standard.toml");
-    let close_tab_p = rules_dir.join("closing_standard.tablet");
+    let close_toml_p = resolve_rule_file(rules_dir, "closing_standard", "toml");
+    let close_tab_p = resolve_rule_file(rules_dir, "closing_standard", "tablet");
     let has_closing_pair = close_toml_p.is_file() || close_tab_p.is_file();
 
     let mut read_checked = |p: &Path, is_tablet: bool| -> Option<Vec<u8>> {
@@ -2030,13 +2256,13 @@ pub fn load_ruleset_from_dir(rules_dir: &Path, report: &mut CheckReport) -> (Rul
 /// Discovers `<TRACK 7>/validator/rules` automatically when running inside `omnicode/`.
 pub fn discover_default_rules_dir() -> Option<PathBuf> {
     let manifest_rel = Path::new(env!("CARGO_MANIFEST_DIR")).join("../rules");
-    if manifest_rel.join("structural_rulers.toml").is_file() {
+    if resolve_rule_file(&manifest_rel, "structural_rulers", "toml").is_file() {
         return Some(fs::canonicalize(&manifest_rel).unwrap_or(manifest_rel));
     }
     let cwd_rel = Path::new(
         "<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/rules",
     );
-    if cwd_rel.join("structural_rulers.toml").is_file() {
+    if resolve_rule_file(cwd_rel, "structural_rulers", "toml").is_file() {
         return Some(cwd_rel.to_path_buf());
     }
     None
@@ -2339,7 +2565,7 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         || base.vault_gutter_cols != 20
         || base.vault_center_col != 72
         || base.lucas_inner_cols != 121
-        || base.all_standard_metadata_tags().len() != 23
+        || base.all_standard_metadata_tags().len() != 24
         || base.required_blocks.len() != 5
     {
         return Err("rules self-audit failed: builtin_rev5 ruler bounds drifted");
@@ -2349,20 +2575,24 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         "[conformance_tiers]\ntier_standard = \"+1:STANDARD\"\ntier_minimal = \"0:MINIMAL\"\n",
         "tier_outdated = \"-1:OUTDATED\"\ntier_failed = \"NULL:ERROR\"\n",
         "[metadata_pass_minimum]\nallow_minimal_skeleton = true\nminimal_max_tags = 6\n",
-        "[metadata_full_standard]\nm6_kjv_tags = [\"scripture_kjv\", \"scripture_web\"]\n"
+        "[metadata_full_standard]\nrequire_third_key = true\nrequire_index_m0 = true\n",
+        "m7_seal_tags = [\"scripture_kjv\", \"scripture_web\", \"principle\", \"scripture_seal\"]\n"
     );
     let mut meta_out = RuleSet::builtin_rev5();
     meta_out.meta_tier_standard.clear();
     meta_out.meta_tier_minimal.clear();
     meta_out.meta_tier_outdated.clear();
     meta_out.meta_tier_failed.clear();
-    meta_out.meta_m6_kjv_tags.clear();
+    meta_out.meta_require_index_m0 = false;
+    meta_out.meta_m7_seal_tags.clear();
     if parse_metadata_standard_toml(meta_toml.as_bytes(), &mut meta_out).is_err()
         || meta_out.meta_tier_standard != "+1:STANDARD"
         || meta_out.meta_tier_minimal != "0:MINIMAL"
         || meta_out.meta_tier_outdated != "-1:OUTDATED"
         || meta_out.meta_tier_failed != "NULL:ERROR"
-        || meta_out.meta_m6_kjv_tags.len() != 2
+        || !meta_out.meta_require_index_m0
+        || meta_out.meta_m7_seal_tags.len() != 4
+        || meta_out.all_standard_metadata_tags().len() != 24
     {
         return Err("rules self-audit failed: metadata_standard.toml parse drifted");
     }
@@ -2372,20 +2602,26 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         "open_tier_minimal = \"0:MINIMAL\"\nopen_tier_outdated = \"-1:OUTDATED\"\n",
         "open_tier_failed = \"NULL:ERROR\"\n",
         "[opening_pass_minimum]\nopen_allow_minimal_skeleton = true\n",
-        "[opening_full_standard]\nopen_standard_chambers = [\"O.1\", \"O.2\"]\n"
+        "[opening_full_standard]\nopen_require_index_o0 = true\n",
+        "open_standard_chambers = [\"O.1\", \"O.2\"]\n",
+        "open_toml_classes = [\"toml_opening\", \"cargo_opening\"]\n"
     );
     let mut open_out = RuleSet::builtin_rev5();
     open_out.open_tier_standard.clear();
     open_out.open_tier_minimal.clear();
     open_out.open_tier_outdated.clear();
     open_out.open_tier_failed.clear();
+    open_out.open_require_index_o0 = false;
     open_out.open_standard_chambers.clear();
+    open_out.open_toml_classes.clear();
     if parse_opening_standard_toml(open_toml.as_bytes(), &mut open_out).is_err()
         || open_out.open_tier_standard != "+1:STANDARD"
         || open_out.open_tier_minimal != "0:MINIMAL"
         || open_out.open_tier_outdated != "-1:OUTDATED"
         || open_out.open_tier_failed != "NULL:ERROR"
+        || !open_out.open_require_index_o0
         || open_out.open_standard_chambers.len() != 2
+        || open_out.open_toml_classes.len() != 2
     {
         return Err("rules self-audit failed: opening_standard.toml parse drifted");
     }
@@ -2393,20 +2629,33 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
     let body_toml = concat!(
         "[body_tiers]\nbody_tier_standard = \"+1:STANDARD\"\nbody_tier_minimal = \"0:MINIMAL\"\n",
         "body_tier_outdated = \"-1:OUTDATED\"\nbody_tier_failed = \"NULL:ERROR\"\n",
-        "[body_full_standard]\nbody_archetypes = [\"operational\", \"protocol_prelude\"]\n"
+        "[body_full_standard]\n\
+         body_require_colocated_doc = true\n\
+         body_require_subsections = true\n",
+        "body_archetypes = [\"operational\", \"protocol_prelude\"]\n",
+        "body_toml_classes = [\"toml_body\", \"cargo_body\"]\n",
+        "body_contract_keys = [\"class\", \"archetype\", \"bins\"]\n"
     );
     let mut body_out = RuleSet::builtin_rev5();
     body_out.body_tier_standard.clear();
     body_out.body_tier_minimal.clear();
     body_out.body_tier_outdated.clear();
     body_out.body_tier_failed.clear();
+    body_out.body_require_colocated_doc = false;
+    body_out.body_require_subsections = false;
     body_out.body_archetypes.clear();
+    body_out.body_toml_classes.clear();
+    body_out.body_contract_keys.clear();
     if parse_body_standard_toml(body_toml.as_bytes(), &mut body_out).is_err()
         || body_out.body_tier_standard != "+1:STANDARD"
         || body_out.body_tier_minimal != "0:MINIMAL"
         || body_out.body_tier_outdated != "-1:OUTDATED"
         || body_out.body_tier_failed != "NULL:ERROR"
+        || !body_out.body_require_colocated_doc
+        || !body_out.body_require_subsections
         || body_out.body_archetypes.len() != 2
+        || body_out.body_toml_classes.len() != 2
+        || body_out.body_contract_keys.len() != 3
     {
         return Err("rules self-audit failed: body_standard.toml parse drifted");
     }
@@ -2417,7 +2666,11 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         "audit_tier_failed = \"NULL:ERROR\"\n",
         "[audit_pass_minimum]\naudit_allow_minimal_skeleton = true\n",
         "[audit_full_standard]\naudit_room_classes = [\"VERIFY\", \"VALIDATE\"]\n",
-        "audit_flow_markers = [\"AUDIT\", \"CLOSING\", \"T4\"]\n"
+        "audit_flow_markers = [\"AUDIT\", \"CLOSING\", \"T4\"]\n",
+        "audit_toml_classes = [\"toml_audit\", \"cargo_audit\"]\n",
+        "audit_proof_sections = [\"always_pass\", \"never_fail\", \"assertions\", \"emergence\"]\n",
+        "audit_signal_states = [\"CLEAR:+1\", \"CATCH:0\", \"THROW:-1\", \"TRIPWIRE:NULL\"]\n",
+        "audit_contract_keys = [\"class\", \"archetype\", \"dar_table\", \"proof_sheet\"]\n"
     );
     let mut audit_out = RuleSet::builtin_rev5();
     audit_out.audit_tier_standard.clear();
@@ -2426,6 +2679,10 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
     audit_out.audit_tier_failed.clear();
     audit_out.audit_room_classes.clear();
     audit_out.audit_flow_markers.clear();
+    audit_out.audit_toml_classes.clear();
+    audit_out.audit_proof_sections.clear();
+    audit_out.audit_signal_states.clear();
+    audit_out.audit_contract_keys.clear();
     if parse_audit_standard_toml(audit_toml.as_bytes(), &mut audit_out).is_err()
         || audit_out.audit_tier_standard != "+1:STANDARD"
         || audit_out.audit_tier_minimal != "0:MINIMAL"
@@ -2433,6 +2690,10 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         || audit_out.audit_tier_failed != "NULL:ERROR"
         || audit_out.audit_room_classes.len() != 2
         || audit_out.audit_flow_markers.len() != 3
+        || audit_out.audit_toml_classes.len() != 2
+        || audit_out.audit_proof_sections.len() != 4
+        || audit_out.audit_signal_states.len() != 4
+        || audit_out.audit_contract_keys.len() != 4
     {
         return Err("rules self-audit failed: audit_standard.toml parse drifted");
     }
@@ -2521,6 +2782,24 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         || !go_out.go_forbid_cgo
     {
         return Err("rules self-audit failed: go_policy parse drifted");
+    }
+
+    let toml_pol = concat!(
+        "[toml_policy]\ntoml_block1_comment_only = true\ntoml_enforce_x_hemisphere_parity = true\n",
+        "toml_schema_parity_keys = [\"id\", \"version\"]\ntoml_cargo_version_prefix_match = true\n"
+    );
+    let mut toml_out = RuleSet::builtin_rev5();
+    toml_out.toml_block1_comment_only = false;
+    toml_out.toml_enforce_x_hemisphere_parity = false;
+    toml_out.toml_schema_parity_keys.clear();
+    toml_out.toml_cargo_version_prefix_match = false;
+    if parse_language_policies_toml(toml_pol.as_bytes(), &mut toml_out).is_err()
+        || !toml_out.toml_block1_comment_only
+        || !toml_out.toml_enforce_x_hemisphere_parity
+        || toml_out.toml_schema_parity_keys.len() != 2
+        || !toml_out.toml_cargo_version_prefix_match
+    {
+        return Err("rules self-audit failed: toml_policy parse drifted");
     }
 
     Ok(())

@@ -68,25 +68,28 @@ use omnicode_track0::scan::validate_ascii;                                      
 static PROBE_SEQ: AtomicUsize = AtomicUsize::new(1);                                                                 // | || [O.3] STAT_SEQ  ||
 /** All four Track 0 `.toml` and `.tablet` schema pairs (`data/abi/` and `data/profiles/`). */                       // | || [O.3] DOC_PAIRS ||
 pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 7] = [                                                            // | || [O.3] PAIRS_1   ||
-    ("data/abi/sentinels.toml", "data/abi/sentinels.tablet"),                                                        // | || [O.3] PAIRS_2   ||
-    ("data/abi/registers.toml", "data/abi/registers.tablet"),                                                        // | || [O.3] PAIRS_3   ||
-    ("data/abi/trit.toml", "data/abi/trit.tablet"),                                                                  // | || [O.3] PAIRS_3B  ||
-    ("data/abi/chassis.toml", "data/abi/chassis.tablet"),                                                            // | || [O.3] PAIRS_3C  ||
-    ("data/abi/asm_codes.toml", "data/abi/asm_codes.tablet"),                                                        // | || [O.3] PAIRS_3D  ||
-    ("data/profiles/elasticity_tiers.toml", "data/profiles/elasticity_tiers.tablet"),                                // | || [O.3] PAIRS_4   ||
+    ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] PAIRS_2   ||
+    ("data/abi/registers/registers.toml", "data/abi/registers/registers.tablet"),                                    // | || [O.3] PAIRS_3   ||
+    ("data/abi/trit/trit.toml", "data/abi/trit/trit.tablet"),                                                        // | || [O.3] PAIRS_3B  ||
+    ("data/abi/chassis/chassis.toml", "data/abi/chassis/chassis.tablet"),                                            // | || [O.3] PAIRS_3C  ||
+    ("data/abi/asm_codes/asm_codes.toml", "data/abi/asm_codes/asm_codes.tablet"),                                    // | || [O.3] PAIRS_3D  ||
+    (                                                                                                                // | || [O.3] PAIRS_4A  ||
+        "data/profiles/elasticity_tiers/elasticity_tiers.toml",                                                      // | || [O.3] PAIRS_4B  ||
+        "data/profiles/elasticity_tiers/elasticity_tiers.tablet",                                                    // | || [O.3] PAIRS_4C  ||
+    ),                                                                                                               // | || [O.3] PAIRS_4D  ||
     (                                                                                                                // | || [O.3] PAIRS_5A  ||
-        "data/profiles/host_inspiron_16_5640.toml",                                                                  // | || [O.3] PAIRS_5B  ||
-        "data/profiles/host_inspiron_16_5640.tablet",                                                                // | || [O.3] PAIRS_5C  ||
+        "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml",                                            // | || [O.3] PAIRS_5B  ||
+        "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet",                                          // | || [O.3] PAIRS_5C  ||
     ),                                                                                                               // | || [O.3] PAIRS_5D  ||
 ];                                                                                                                   // | || [O.3] PAIRS_END ||
 /** All six paired Option A `.tape` and `.omni` bedrock specifications under `bedrock/omni/`. */                     // | || [O.3] DOC_OMNI  ||
 pub const TRACK0_BEDROCK_OMNI_FILES: [&str; 6] = [                                                                   // | || [O.3] OMNI_1    ||
-    "bedrock/omni/tablet_reader.tape",                                                                               // | || [O.3] OMNI_2    ||
-    "bedrock/omni/tablet_reader.omni",                                                                               // | || [O.3] OMNI_3    ||
-    "bedrock/omni/bedrock.tape",                                                                                     // | || [O.3] OMNI_4    ||
-    "bedrock/omni/bedrock.omni",                                                                                     // | || [O.3] OMNI_5    ||
-    "bedrock/omni/scan.tape",                                                                                        // | || [O.3] OMNI_6    ||
-    "bedrock/omni/scan.omni",                                                                                        // | || [O.3] OMNI_7    ||
+    "bedrock/omni/tablet_reader/tablet_reader.tape",                                                                 // | || [O.3] OMNI_2    ||
+    "bedrock/omni/tablet_reader/tablet_reader.omni",                                                                 // | || [O.3] OMNI_3    ||
+    "bedrock/omni/bedrock/bedrock.tape",                                                                             // | || [O.3] OMNI_4    ||
+    "bedrock/omni/bedrock/bedrock.omni",                                                                             // | || [O.3] OMNI_5    ||
+    "bedrock/omni/scan/scan.tape",                                                                                   // | || [O.3] OMNI_6    ||
+    "bedrock/omni/scan/scan.omni",                                                                                   // | || [O.3] OMNI_7    ||
 ];                                                                                                                   // | || [O.3] OMNI_END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
@@ -255,48 +258,48 @@ pub fn compile_and_run_c_source(                                                
         bytes_to_utf8_string(&run.stderr),                                                                           // | || [B.3] CSRC_RET4 ||
     )                                                                                                                // | || [B.3] CSRC_RET5 ||
 }                                                                                                                    // | || [B.3] FN_CSRCE  ||
-/** Compiles and executes `tests/unit/bedrock/c_dual_reader_parity.c` cleanly. */                                    // | || [B.3] DOC_CPAR  ||
+/** Compiles and executes `tests/unit/bedrock/readers/c_dual_reader_parity.c` cleanly. */                            // | || [B.3] DOC_CPAR  ||
 pub fn compile_and_run_c_parity(                                                                                     // | || [B.3] FN_CPAR1  ||
     compiler: &str, std_flag: &str, run_args: &[&str],                                                               // | || [B.3] FN_CPAR2  ||
 ) -> (i32, String, String) {                                                                                         // | || [B.3] FN_CPAR3  ||
     compile_and_run_c_source(                                                                                        // | || [B.3] FN_CPAR4A ||
-        "tests/unit/bedrock/c_dual_reader_parity.c", compiler, std_flag, run_args,                                   // | || [B.3] FN_CPAR4B ||
+        "tests/unit/bedrock/readers/c_dual_reader_parity.c", compiler, std_flag, run_args,                           // | || [B.3] FN_CPAR4B ||
     )                                                                                                                // | || [B.3] FN_CPAR4C ||
 }                                                                                                                    // | || [B.3] FN_CPARE  ||
-/** Compiles and executes `tests/unit/bedrock/c_bedrock_orchestrator_test.c` cleanly. */                             // | || [B.3] DOC_CORC  ||
+/** Compiles and executes `tests/unit/bedrock/orchestrator/c_bedrock_orchestrator_test.c`. */                        // | || [B.3] DOC_CORC  ||
 pub fn compile_and_run_c_orchestrator(compiler: &str, std_flag: &str) -> (i32, String, String) {                     // | || [B.3] FN_CORC1  ||
     compile_and_run_c_source(                                                                                        // | || [B.3] FN_CORC2  ||
-        "tests/unit/bedrock/c_bedrock_orchestrator_test.c", compiler, std_flag, &[],                                 // | || [B.3] FN_CORC3  ||
+        "tests/unit/bedrock/orchestrator/c_bedrock_orchestrator_test.c", compiler, std_flag, &[],                    // | || [B.3] FN_CORC3  ||
     )                                                                                                                // | || [B.3] FN_CORC4  ||
 }                                                                                                                    // | || [B.3] FN_CORCE  ||
-/** Compiles and executes `tests/unit/bedrock/c_prelude_test.c` cleanly. */                                          // | || [B.3] DOC_CPRE  ||
+/** Compiles and executes `tests/unit/bedrock/prelude/c_prelude_test.c` cleanly. */                                  // | || [B.3] DOC_CPRE  ||
 pub fn compile_and_run_c_prelude(compiler: &str, std_flag: &str) -> (i32, String, String) {                          // | || [B.3] FN_CPRE1  ||
     compile_and_run_c_source(                                                                                        // | || [B.3] FN_CPRE2  ||
-        "tests/unit/bedrock/c_prelude_test.c", compiler, std_flag, &[],                                              // | || [B.3] FN_CPRE3  ||
+        "tests/unit/bedrock/prelude/c_prelude_test.c", compiler, std_flag, &[],                                      // | || [B.3] FN_CPRE3  ||
     )                                                                                                                // | || [B.3] FN_CPRE4  ||
 }                                                                                                                    // | || [B.3] FN_CPREE  ||
-/** Compiles and executes `tests/unit/bedrock/c_chassis_test.c` cleanly. */                                          // | || [B.3] DOC_CCHS  ||
+/** Compiles and executes `tests/unit/bedrock/chassis/c_chassis_test.c` cleanly. */                                  // | || [B.3] DOC_CCHS  ||
 pub fn compile_and_run_c_chassis(compiler: &str, std_flag: &str) -> (i32, String, String) {                          // | || [B.3] FN_CCHS1  ||
     compile_and_run_c_source(                                                                                        // | || [B.3] FN_CCHS2  ||
-        "tests/unit/bedrock/c_chassis_test.c", compiler, std_flag, &[],                                              // | || [B.3] FN_CCHS3  ||
+        "tests/unit/bedrock/chassis/c_chassis_test.c", compiler, std_flag, &[],                                      // | || [B.3] FN_CCHS3  ||
     )                                                                                                                // | || [B.3] FN_CCHS4  ||
 }                                                                                                                    // | || [B.3] FN_CCHSE  ||
-/** Compiles and executes `tests/unit/bedrock/c_sentinels_test.c` cleanly. */                                        // | || [B.3] DOC_CSNT  ||
+/** Compiles and executes `tests/unit/bedrock/sentinels/c_sentinels_test.c` cleanly. */                              // | || [B.3] DOC_CSNT  ||
 pub fn compile_and_run_c_sentinels(compiler: &str, std_flag: &str) -> (i32, String, String) {                        // | || [B.3] FN_CSNT1  ||
     compile_and_run_c_source(                                                                                        // | || [B.3] FN_CSNT2  ||
-        "tests/unit/bedrock/c_sentinels_test.c", compiler, std_flag, &[],                                            // | || [B.3] FN_CSNT3  ||
+        "tests/unit/bedrock/sentinels/c_sentinels_test.c", compiler, std_flag, &[],                                  // | || [B.3] FN_CSNT3  ||
     )                                                                                                                // | || [B.3] FN_CSNT4  ||
 }                                                                                                                    // | || [B.3] FN_CSNTE  ||
-/** Compiles and executes `tests/unit/bedrock/c_trit_test.c` cleanly. */                                             // | || [B.3] DOC_CTRT  ||
+/** Compiles and executes `tests/unit/bedrock/trit/c_trit_test.c` cleanly. */                                        // | || [B.3] DOC_CTRT  ||
 pub fn compile_and_run_c_trit(compiler: &str, std_flag: &str) -> (i32, String, String) {                             // | || [B.3] FN_CTRT1  ||
     compile_and_run_c_source(                                                                                        // | || [B.3] FN_CTRT2  ||
-        "tests/unit/bedrock/c_trit_test.c", compiler, std_flag, &[],                                                 // | || [B.3] FN_CTRT3  ||
+        "tests/unit/bedrock/trit/c_trit_test.c", compiler, std_flag, &[],                                            // | || [B.3] FN_CTRT3  ||
     )                                                                                                                // | || [B.3] FN_CTRT4  ||
 }                                                                                                                    // | || [B.3] FN_CTRTE  ||
-/** Compiles and executes `tests/unit/bedrock/c_scan_test.c` cleanly. */                                             // | || [B.3] DOC_CSCN  ||
+/** Compiles and executes `tests/unit/bedrock/scan/c_scan_test.c` cleanly. */                                        // | || [B.3] DOC_CSCN  ||
 pub fn compile_and_run_c_scan(compiler: &str, std_flag: &str) -> (i32, String, String) {                             // | || [B.3] FN_CSCN1  ||
     compile_and_run_c_source(                                                                                        // | || [B.3] FN_CSCN2  ||
-        "tests/unit/bedrock/c_scan_test.c", compiler, std_flag, &[],                                                 // | || [B.3] FN_CSCN3  ||
+        "tests/unit/bedrock/scan/c_scan_test.c", compiler, std_flag, &[],                                            // | || [B.3] FN_CSCN3  ||
     )                                                                                                                // | || [B.3] FN_CSCN4  ||
 }                                                                                                                    // | || [B.3] FN_CSCNE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
@@ -342,9 +345,9 @@ pub fn common_self_audit() -> Result<(), &'static str> {                        
     {                                                                                                                // | || [A.2] SA_HB     ||
         return Err("include/bedrock/{bedrock,tablet_reader}.h missing");                                             // | || [A.2] SA_HE     ||
     }                                                                                                                // | || [A.2] SA_HBE    ||
-    if !track0_root().join("data/abi/sentinels.tablet").is_file()                                                    // | || [A.2] SA_D1     ||
-        || !track0_root().join("data/abi/registers.tablet").is_file()                                                // | || [A.2] SA_D2     ||
-        || !track0_root().join("bedrock/omni/bedrock.omni").is_file()                                                // | || [A.2] SA_O1     ||
+    if !track0_root().join("data/abi/sentinels/sentinels.tablet").is_file()                                          // | || [A.2] SA_D1     ||
+        || !track0_root().join("data/abi/registers/registers.tablet").is_file()                                      // | || [A.2] SA_D2     ||
+        || !track0_root().join("bedrock/omni/bedrock/bedrock.omni").is_file()                                        // | || [A.2] SA_O1     ||
     {                                                                                                                // | || [A.2] SA_DB     ||
         return Err("Track 0 ABI data or bedrock/omni file missing");                                                 // | || [A.2] SA_DE     ||
     }                                                                                                                // | || [A.2] SA_DBE    ||

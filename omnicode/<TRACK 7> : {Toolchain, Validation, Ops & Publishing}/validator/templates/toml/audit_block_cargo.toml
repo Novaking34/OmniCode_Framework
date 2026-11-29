@@ -1,0 +1,94 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Class B Cargo 4x4 & DAR    | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: QA INDEX & Class B Cargo Audit Bench (class=cargo_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]--+ || [A.0] QA_INDEX  ||
+# || | - [class]   cargo_audit : Cargo manifest (`[dev-dependencies]` + `[package.metadata.audit*]`; no `[audit]`).     | || [A.0] HOST_CLS  ||
+# || | - [note]    .cargo/config.toml keeps A.1..A.6 strictly comment-only `[RESERVED]` (`zero` active tables here).    | || [A.0] CFG_NOTE  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[dev-dependencies]` & `[package.metadata.audit]` zero-dep viability.     | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[package.metadata.audit.never_fail]` hostile Cargo/lint fault injection. | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[package.metadata.audit.assertions]` live `cargo test/clippy/fmt` check. | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[package.metadata.audit.{emergence,signals,dar}]` 4-Signal & DAR map.    | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[package.metadata.audit.proof_sheet]` Valid/Sound Cargo release gate.    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Cargo Zero-Dep Viability) | Z=0 ALWAYS_PASS ]-------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Locks empty `[dev-dependencies]` and Cargo-safe `[package.metadata.audit]` zero-external-dep bounds. | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Unapproved dev-crates or raw `[audit.*]` tables poison Cargo sovereignty and break `cargo check`.    | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - Keeps Cargo native `[dev-dependencies]` explicit & metadata under `[package.metadata.audit]`.        | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Native Dev-Dependencies & Package Audit Bounds ]---------------------------------------------------- | || [A.1.1] BOUNDS  ||
+[dev-dependencies]                                                                                                    # | || [A.1.1] DEVD_TB ||
+# Reserved intentionally empty (`dev_deps_empty = true`): core & Track 7 stay 100% zero-dep.                          # | || [A.1.1] EMPTY   ||
+[package.metadata.audit]                                                                                              # | || [A.1.1] META_TB ||
+require_5block = true                                                                                                 # | || [A.1.1] REQ_5BK ||
+max_dev_dependencies = 0                                                                                              # | || [A.1.1] MAX_DEV ||
+max_line_cols = 100                                                                                                   # | || [A.1.1] MAX_COL ||
+structural_banner_cols = 80                                                                                           # | || [A.1.1] BNR_COL ||
+non_destructive = true                                                                                                # | || [A.1.1] SAFE_VV ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` triggers against hostile Cargo manifest faults.   | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves `cargo check`, `clippy -D warnings`, and `omnicheck` reject polluted manifests fail-closed.   | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[package.metadata.audit.never_fail]` declares negative exit contracts without disk mutation.        | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Cargo Fault Matrix ([package.metadata.audit.never_fail]) ]------------------------------ | || [A.2.1] FAULTS  ||
+[package.metadata.audit.never_fail]                                                                                   # | || [A.2.1] NF_TB   ||
+reject_raw_audit_table = "triggers NULL:HALT when bare [audit.*] leaks into Cargo.toml"                               # | || [A.2.1] NO_ROOT ||
+reject_nonempty_dev_deps = "returns -1:ROLLBACK when [dev-dependencies] contradicts dev_deps_empty"                   # | || [A.2.1] NO_DEVD ||
+reject_clippy_warning = "returns -1:ROLLBACK under cargo clippy --all-targets -- -D warnings"                         # | || [A.2.1] CLIPPY  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures live relational equilibrium among `Cargo.toml` package metadata, targets, and validator.    | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Static target counts rot; falling below `+1:CLEAR` flags Cargo load, Axiom, or Target drift.         | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[package.metadata.audit.assertions]` runs `cargo clippy`, `cargo test` & `omnicheck toml -v`.       | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Cargo Relational Checks ([package.metadata.audit.assertions]) ]-------------------------------- | || [A.3.1] LIVE    ||
+[package.metadata.audit.assertions]                                                                                   # | || [A.3.1] AS_TB   ||
+clippy_cmd = "cargo clippy --all-targets -- -D warnings"                                                              # | || [A.3.1] CLIP_CM ||
+test_cmd = "cargo test"                                                                                               # | || [A.3.1] TEST_CM ||
+toml_audit_cmd = "./target/release/omnicheck toml -v <Cargo.toml>"                                                    # | || [A.3.1] TOML_CM ||
+relational_invariant = "[package] identity == Block 2 deps == Block 3 [lib]/[bin]/[lints]"                            # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Places this crate manifest on the build ladder, simulates 1 layer up, & binds Quad + DAR pointers.   | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Workspace Cargo inheritance & cross-crate linking happen 1 layer up; forward DAG bounds cycles.      | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[package.metadata.audit.{emergence,signals,dar}]` pin rung, signals & exact DAR repair paths.       | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Workspace Emergence ([package.metadata.audit.emergence]) ]----------------------------- | || [A.4.1] EM_HDR  ||
+[package.metadata.audit.emergence]                                                                                    # | || [A.4.1] EM_TB   ||
+rung_layer = "Crate manifest rung -> workspace cargo build / downstream consumers 1 layer up"                         # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE on dependency cycle, raw [audit.*] leak, or W^X corruption"                             # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([package.metadata.audit.signals]) ]------------------------------------- | || [A.4.2] SIG_HDR ||
+[package.metadata.audit.signals]                                                                                      # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> zero dev-deps, clean clippy/test, Valid+Sound Cargo manifest"                               # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> held premise or minimal skeleton parked cleanly as VALID/UNSOUND (0:AWAIT)"                     # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> localized warning, dev-dep drift, or bad contract routed via DAR"                           # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> bare [audit.*] leak, cycle, or corrupt seal -> Operator"                            # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([package.metadata.audit.dar]) ]----------------------------------- | || [A.4.3] DAR_HDR ||
+[package.metadata.audit.dar]                                                                                          # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[dev-deps] | res=R20 | restore=zero_deps | halt=NULL"                                # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=meta.audit.never_fail | res=R10 | restore=fix lints"                               # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=meta.audit.assertions | res=R15 | restore=sync B1..B3"                           # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=workspace/Cargo.toml | res=R5 | restore=DAG | halt=NULL"                          # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & escalations under Cargo metadata namespace.    | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Stops Valid-but-Unsound builds (`0:AWAIT`) or leaky Cargo manifests from entering Block 5 release.   | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - `[package.metadata.audit.proof_sheet]` publishes final Cargo readiness before Block 5 executes.      | || [A.5] DOC_HOW   ||
+[package.metadata.audit.proof_sheet]                                                                                  # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms Cargo crates stay zero-dep, clean under clippy, & free of illegal TOML tables. : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Enforces Class B `cargo_audit` 4x4 proofs & DAR under package metadata.    : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=cargo_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true  : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ dev_deps_empty=true | non_destructive=true | no_leak=true | bounds_checked=true               : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+

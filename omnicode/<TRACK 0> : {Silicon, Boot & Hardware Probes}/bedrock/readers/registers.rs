@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Dual Registers Reader)                        | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 no_std pure core | C include/bedrock/readers/registers.h parity            | || [M.5] CHASSIS   ||
 // || | @scale         O(N) single-pass byte scan with zero heap allocations; O(1) RegisterTrace spans                  | || [M.5] SCALE     ||
-// || | @seams         in: data/abi/registers.{toml,tablet} | peers: readers/registers.h | out: readers/mod.rs          | || [M.6] SEAMS     ||
+// || | @seams         in: data/abi/registers/registers.{toml,tablet} | peer: readers/registers.h | out: readers/mod.rs | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 143@123 Option A, 140@120 transitional & 100@77 legacy walls via TabletVaultCursor.  | || [M.6] INVAR 2   ||
 // || |                3. Verifies all 4 polarity planes, 27 tribble slots, and 1:1 RegisterTable symmetry.             | || [M.6] INVAR 3   ||
@@ -185,7 +185,7 @@ impl PendingRegister {                                                          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
 // || +---[ B.1: [Square] Traditional `.toml` Registers Reader | Z=0 COGS ]---------------------------------------------+ || [B.1] Z=0 BOX   ||
-/** Parses `data/abi/registers.toml` into `(RegisterTable, RegisterTrace)` cleanly without heap. */                  // | || [B.1] TM_DOC1   ||
+/** Parses `data/abi/registers/registers.toml` into `(RegisterTable, RegisterTrace)` (zero heap). */                 // | || [B.1] TM_DOC1   ||
 /** */                                                                                                               // | || [B.1] TM_DOC2   ||
 /** # Errors */                                                                                                      // | || [B.1] TM_DOC3   ||
 /** Returns [`ScanError`] if ASCII, counts (`4`/`27`), offsets, or tribble symmetry fail. */                         // | || [B.1] TM_DOC4   ||
@@ -319,7 +319,7 @@ fn verify_counts(                                                               
     }                                                                                                                // | || [B.1] VC_RGE    ||
     Ok(())                                                                                                           // | || [B.1] VC_OK     ||
 }                                                                                                                    // | || [B.1] FN_VCE    ||
-/** Parses `data/abi/registers.toml` into [`RegisterTable`] without allocating. */                                   // | || [B.1] TM_SDOC1  ||
+/** Parses `data/abi/registers/registers.toml` into [`RegisterTable`] without allocating. */                         // | || [B.1] TM_SDOC1  ||
 /** */                                                                                                               // | || [B.1] TM_SDOC2  ||
 /** # Errors */                                                                                                      // | || [B.1] TM_SDOC3  ||
 /** Returns [`ScanError`] if ASCII, TOML counts (`4`/`27`), offsets, or symmetry fail. */                            // | || [B.1] TM_SDOC4  ||
@@ -361,7 +361,7 @@ fn split_code_and_group(tag: &str, line_no: usize)                              
     let (code, group) = split_two_tokens(tag).ok_or(ScanError::InvalidField(line_no))?;                              // | || [B.2] SCG_SPLT  ||
     Ok((FixedStr::from_checked_str(code, line_no)?, FixedStr::from_checked_str(group, line_no)?))                    // | || [B.2] SCG_OK    ||
 }                                                                                                                    // | || [B.2] FN_SCGE   ||
-/** Parses geometric `data/abi/registers.tablet` into `(RegisterTable, RegisterTrace)` cleanly. */                   // | || [B.2] TB_DOC1   ||
+/** Parses `data/abi/registers/registers.tablet` into `(RegisterTable, RegisterTrace)` cleanly. */                   // | || [B.2] TB_DOC1   ||
 /** */                                                                                                               // | || [B.2] TB_DOC2   ||
 /** Enforces Option A `143`-col / transitional `140` / legacy `100` walls, W^X & 5-Block order. */                   // | || [B.2] TB_DOC3   ||
 /** */                                                                                                               // | || [B.2] TB_DOC4   ||
@@ -456,7 +456,7 @@ fn parse_tablet_r3(                                                             
     }                                                                                                                // | || [B.2] PR3_ME    ||
     Ok(())                                                                                                           // | || [B.2] PR3_OK    ||
 }                                                                                                                    // | || [B.2] FN_PR3E   ||
-/** Parses geometric `data/abi/registers.tablet` directly into [`RegisterTable`]. */                                 // | || [B.2] TB_SDOC1  ||
+/** Parses geometric `data/abi/registers/registers.tablet` directly into [`RegisterTable`]. */                       // | || [B.2] TB_SDOC1  ||
 /** */                                                                                                               // | || [B.2] TB_SDOC2  ||
 /** Enforces Option A `143`-col / transitional `140` / legacy `100` walls, W^X & 5-Block order. */                   // | || [B.2] TB_SDOC3  ||
 /** */                                                                                                               // | || [B.2] TB_SDOC4  ||

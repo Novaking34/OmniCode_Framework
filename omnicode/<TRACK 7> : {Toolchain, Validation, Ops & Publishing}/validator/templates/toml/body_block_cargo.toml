@@ -1,0 +1,63 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Class B Cargo Cogs & Subsections  | [Z:+1] BODY             || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Map | [B.1] [lib] | [B.2] [[test]] (2) | [B.3] [[bin]] | [B.4] [lints.*] | [B.5] WHY/Seal    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Order & Cargo Target Map (class=cargo_body | B.1..B.K-1 + B.x.y Subsections) | Z=0 NAVIGATION ]+ || [B.0] ORG CHART ||
+# || | - [class]  cargo_body : Open-ended B.1..B.K-1 Cargo sections, each organized via B.x.1..B.x.M subsections.       | || [B.0] HOST_CLS  ||
+# || | - [B.1] [Square]   [lib]         : Core library target (`B.1.1` primary crate root built over Block 2).          | || [B.0] ITEM_1    ||
+# || | - [B.2] <Triangle> [[test]]      : Verification suites (`B.2.1` unit harness, `B.2.2` integrated harness).       | || [B.0] ITEM_2    ||
+# || | - [B.3] {Circle}   [[bin]]       : Public CLI binary dispatch (`B.3.1` or `[RESERVED]` on pure library crates).  | || [B.0] ITEM_3    ||
+# || | - [B.4] <Triangle> [lints.*]     : Warning walls (`B.4.1` `[lints.rust]`, `B.4.2` `[lints.clippy]`).             | || [B.0] ITEM_4    ||
+# || | - [B.5] {Circle}   Dual WHY & Contract: Y=Body Cargo theorem + `@body_contract` yielding cleanly to Block 4.     | || [B.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Core Library Target ([lib]) | Z=0 LIBRARY COG ]------------------------------------------------+ || [B.1] LIB_COG   ||
+# || | DOC: WHAT - Declares the single crate library compilation root (`name` and `path`) derived from `[package]`.     | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Anchors Cargo library builds inside Block 3 without mixing test harnesses or dev dependencies.       | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Explicit `[lib]` subsection `B.1.1` paired with Block 2 `autobins = false` & `autotests = false`.    | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Primary Crate Library Root ([lib]) ]---------------------------------------------------------------- | || [B.1.1] LIB     ||
+[lib]                                                                                                                 # | || [B.1.1] LIB_SEC ||
+name = "omnicode_template_crate"                                                                                      # | || [B.1.1] NAME    ||
+path = "src/lib.rs"                                                                                                   # | || [B.1.1] PATH    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Explicit Test Harnesses ([[test]]) | Z=0 TEST COG ]------------------------------------------+ || [B.2] TEST_COG  ||
+# || | DOC: WHAT - Enumerates every explicit verification harness when `autotests = false`, grouped by test tier.       | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Separating unit and integrated harnesses inside `B.2.1..B.2.2` prevents ad-hoc binary sprawl.        | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Standard `[[test]]` tables declared in Block 3 while `[dev-dependencies]` stay isolated in Block 4.  | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Core Unit Harness (unit_tests) ]-------------------------------------------------------------------- | || [B.2.1] UNIT    ||
+[[test]]                                                                                                              # | || [B.2.1] TEST_1  ||
+name = "unit_tests"                                                                                                   # | || [B.2.1] T1_NAME ||
+path = "tests/unit/main.rs"                                                                                           # | || [B.2.1] T1_PATH ||
+# || | ---[ B.2.2: Integrated Verification Harness (integrated_tests) ]------------------------------------------------ | || [B.2.2] INTEG   ||
+[[test]]                                                                                                              # | || [B.2.2] TEST_2  ||
+name = "integrated_tests"                                                                                             # | || [B.2.2] T2_NAME ||
+path = "tests/integrated/main.rs"                                                                                     # | || [B.2.2] T2_PATH ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: {Circle} Executable Dispatch Binary ([[bin]] or [RESERVED]) | Z=0 BIN COG ]-----------------------------+ || [B.3] BIN_COG   ||
+# || | DOC: WHAT - Declares public CLI dispatch binary (`name`, `path`); mark `[RESERVED]` on pure library crates.      | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps public binary surfaces explicitly accountable under `bins=N` without implicit `src/main.rs`.   | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Standard Cargo `[[bin]]` under `B.3.1` (`[RESERVED]` note replaces array when library omits `bin`).  | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Public CLI Binary Target ([[bin]] or [RESERVED]) ]-------------------------------------------------- | || [B.3.1] BIN     ||
+[[bin]]                                                                                                               # | || [B.3.1] BIN_1   ||
+name = "omnicode-template-cli"                                                                                        # | || [B.3.1] B1_NAME ||
+path = "src/main.rs"                                                                                                  # | || [B.3.1] B1_PATH ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: <Triangle> Strict Compiler & Clippy Lints ([lints.*]) | Z=0 LINT COG ]----------------------------------+ || [B.4] LINTS_COG ||
+# || | DOC: WHAT - Locks compiler warning and Clippy denial walls partitioned cleanly into `[lints.rust]` & Clippy.     | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Separating rustc vs clippy rules in `B.4.1..B.4.2` clarifies which compiler pass enforces each wall. | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Verified by `auditors/body.rs` (`strict_lints=true`); root workspace or `.cargo` adjusts cleanly.    | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Rust Compiler Lint Wall ([lints.rust]) ]------------------------------------------------------------ | || [B.4.1] RUST_L  ||
+[lints.rust]                                                                                                          # | || [B.4.1] SECTION ||
+unsafe_op_in_unsafe_fn = "deny"                                                                                       # | || [B.4.1] UNSAFE  ||
+missing_docs = "warn"                                                                                                 # | || [B.4.1] DOCS    ||
+# || | ---[ B.4.2: Clippy Lint Wall ([lints.clippy]) ]----------------------------------------------------------------- | || [B.4.2] CLIPPY  ||
+[lints.clippy]                                                                                                        # | || [B.4.2] SECTION ||
+all = "warn"                                                                                                          # | || [B.4.2] ALL     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Organizes library, test suites, binary targets, and lints into labeled subsections.     : || [B.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Enforces Class B `cargo_body` (`lib`, `tests`, `bins`, `strict_lints`)   : || [B.5] ENGINE    ||
+# ||   :   with `B.x.y` subsections inside `143+1` walls and zero custom tables or `[profile.*]` Block 5 leakage.       : || [B.5] ENGINE+   ||
+# ||   : @body_contract class=cargo_body | archetype=operational | lib=1 | tests=2 | bins=1 | strict_lints=true         : || [B.5] CONTRACT  ||
+# ||   : @body_contract+ no_leak=true                                                                                   : || [B.5] CONTRACT+ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# +=======================================================================================================================+===================+

@@ -1,0 +1,181 @@
++=============================================================================================================================================+
+|| BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Host Silicon Chassis ABI [Option A]   | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
++=========================================================================================================================+===================+
+|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
+|| | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
+|| | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
+|| | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/chassis/chassis.tablet                      | || [M.1] FILE      ||
+|| | @id             omnicode.track0.data.abi.chassis.tablet                                                            | || [M.2] IDENTITY  ||
+|| | @group          track0.data.abi                                                                                    | || [M.2] GROUP     ||
+|| | @layer          Track 0 Layer 0 - Sovereign Geometric ABI Vault (Truth Source)                                     | || [M.2] LAYER     ||
+|| | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
+|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | X=72 | Floor 1 Chassis ABI             | || [M.2] ONTOLOGY  ||
+|| | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
+|| | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
+|| | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
+|| | @created        2026-11-27                                                                                         | || [M.3] CREATED   ||
+|| | @updated        2026-11-28                                                                                         | || [M.3] UPDATED   ||
+|| | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
+|| | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
+|| | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+|| | ROOM 1.2: FLOOR 1 SILICON CHASSIS ROLE, SCALE, SEAMS & INVARIANTS                                                  | || [ROOM 1.2] INVAR||
+|| | @system         OmniCode Track 0 Floor 1 Host Chassis (`target`, `view`, `cells`, `omnicode_chassis_probe_t`)      | || [M.4] SYSTEM    ||
+|| | @role           Stone Reference Table for Target ISA/OS, Elastic Console Viewports, Silicon Cells & 12B Probe ABI  | || [M.4] ROLE      ||
+|| | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Twin)                                      | || [M.4] MATURITY  ||
+|| | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
+|| | @scale          4 arches, 5 platforms, 4 view tiers, 6 view modes, 4 SIMD grades, 9-line slabs, 12B probe POD      | || [M.5] SCALE     ||
+|| | @seams          pairs: ./chassis.toml | mirrors: include/bedrock/chassis/{target,view,cells,probe}.h               | || [M.6] SEAMS     ||
+|| | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
+|| |                 2. Every constant & offset matches `chassis.toml` and Floor 1 C/Rust headers byte-for-byte.        | || [M.6] INVAR 2   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 <-> WEB=+1) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+||   : @scripture_kjv 2 Chronicles 8:16                                                                                 : || [Z:-1] KJV (0)  ||
+||   :   "Now all the work of Solomon was prepared unto the day of the foundation of the house of the LORD, and until   : || [Z:-1] ANCHOR   ||
+||   :    it was finished. So the house of the LORD was perfected." [C46.184]                                           : || [Z:-1] ANCHOR+  ||
+||   : @scripture_web Matthew 23:31                                                                                     : || [Z:-1] WEB (+1) ||
+||   :   "Therefore you testify to yourselves that you are children of those who killed the prophets." [C98.135]        : || [Z:-1] LIGHT    ||
+||   : @principle     True chassis foundations witness every CPU, console & memory bound in open light                  : || [Z:-1] BRIDGE   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:8c3a9a0984802b43c24a4bfb:70a1dfd395bde220f30f5fea8ef4a254eef436e96a21d448         : || [Z:-1] CIPHER   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
+||   :   For Everyday Builders: Sculpted <stone> blueprint showing CPU types, console sizes & 12B probe card layout.    : || [Z:-1] HUMAN    ||
+||   :   For Systems Programmers & Architects: Canonical Option A W^X truth parsed 1:1 with `chassis.toml` by scanner.  : || [Z:-1] ENGINE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Schema & Floor 1 Mask     | [Z:+1] OPENING   || [Z:+1] OPENING  ||
+|| Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Chassis Bounds | O.4 Bitmask Map | O.5 Model | O.6 Gate              || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
+|| | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
+|| | id : omnicode.track0.data.abi.chassis | name : host_silicon_chassis_abi | toml_pair : chassis.toml                 | || [O.1] SCHEMA    ||
+|| | layer : data/abi | version : 0.1.3-dev | rank : 0 | passivity : pure_data_wx_safe | status : active_leg_0_pass_1   | || [O.1] MODE      ||
+|| | python_allowed : false | allow_global_egress : false | zero_brick_probes : true | O.2 Firewall Verified            | || [O.2] W^X GUARD ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.3: CORE FLOOR 1 BOUNDS & 12B PROBE ENVELOPE | Z=0 SILICON RULER ]--------------------------------------------+ || [O.3] LAYOUT    ||
+|| | ROOM 2.2: FLOOR 1 SILICON BOUNDS & PROBE FOOTPRINT                                                                 | || [O.3] HEADER    ||
+|| | chassis_interface_rev : 5 | leaf_mask_all : 0x0F (4 leaves) | heap : 0 (ZERO)                                      | || [REV 5 / 0x0F]  ||
+|| | probe_bytes : 12B POD     | view_cols_sovereign : 143 (+1 LF = 144 B) | sram_6t_line : 3072 (6*8*64)               | || [SIZE: 12B/144B]||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ O.4: FOUR FLOOR 1 CHASSIS LEAVES & DAG DEPENDENCIES | Z=0 PARTITION ]------------------------------------------+ || [O.4] LEAVES    ||
+|| | ROOM 2.3: FOUR FLOOR 1 CHASSIS LEAVES (0x01..0x08)                                                                 | || [O.4] HEADER    ||
+|| | LEAF         | BIT  | DEPS            | ARCHITECTURAL ROLE                                                         | || [HDR] LEAVES    ||
+|| +--------------+------+-----------------+----------------------------------------------------------------------------+ || [DIV] TABLE     ||
+|| | target.{h,rs}| 0x01 | prelude only    | CPU ISA (0..3), OS/firmware (0..4), pointer bits (32/64) & byte order      | || [BIT 0x01] TGT  ||
+|| | view.{h,rs}  | 0x02 | prelude only    | Elastic viewport cols (80/100/121/143), rows (24/25/40/60) & modes (0..5)  | || [BIT 0x02] VW   ||
+|| | cells.{h,rs} | 0x04 | prelude only    | Elasticity tiers (0..2/FF), cacheline (32/64/128), SIMD (8..64) & 9-cl slab| || [BIT 0x04] CELL ||
+|| | probe.{h,rs} | 0x08 | target+view+cell| Fixed 12-byte POD chassis descriptor & coherent host validation bridge     | || [BIT 0x08] PRB  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
+||   : O.5: For Everyday Builders: Splits CPU, screen & RAM rules; For Systems Architects: Feeds 12B probe card.        : || [O.5] WHY       ||
+||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Target, View, Cells & 12B Probe Layout      | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Floor 1 Map | [B.1] Target | [B.2] View | [B.3] Cells | [B.4] 12B Probe ABI | [B.5] Contract       || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ B.0: CHASSIS LEAF GRAPH & DUAL-AUDIENCE WHY | Z=0 CHAMBER ]----------------------------------------------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: FLOOR 1 COMPOSITE CHASSIS DAG & WHY                                                                      | || [B.0] MAP       ||
+|| |  [target 0x01] + [view 0x02] + [cells 0x04] ====> [probe 0x08: 12B ChassisProbe POD] ====> [chassis 0x0F]          | || [VIS] GRAPH     ||
+|| |  For Everyday Builders: Separates screen sizes from CPU/RAM. For Systems Architects: Mirrors Floor 1 C/Rust ABI.   | || [B.0] WHY       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.1: TARGET ISA, PLATFORM, POINTER & ENDIAN TABLE | Z=0 CHAMBER ]----------------------------------------------+ || [B.1] TARGET    ||
+|| | ROOM 3.1: TARGET IDENTIFIER TABLE                                                                                  | || [B.1] HEADER    ||
+|| | KIND     | CODE | SYMBOL               | MEANING                                                                   | || [HDR]           ||
+|| +----------+------+----------------------+---------------------------------------------------------------------------+ || [DIV]           ||
+|| | ARCH     |    0 | OMNI_ARCH_UNKNOWN    | Unrecognized CPU architecture                                             | || [ARCH 0]        ||
+|| | ARCH     |    1 | OMNI_ARCH_X86_64     | 64-bit x86_64 AMD/Intel target                                            | || [ARCH 1]        ||
+|| | ARCH     |    2 | OMNI_ARCH_AARCH64    | 64-bit ARM AArch64 target                                                 | || [ARCH 2]        ||
+|| | ARCH     |    3 | OMNI_ARCH_RISCV64    | 64-bit RISC-V RV64 target                                                 | || [ARCH 3]        ||
+|| | PLAT     |    0 | OMNI_PLAT_BARE_METAL | Freestanding bare-metal / QEMU ring-0                                     | || [PLAT 0]        ||
+|| | PLAT     |    1 | OMNI_PLAT_LINUX      | Hosted Linux target                                                       | || [PLAT 1]        ||
+|| | PLAT     |    2 | OMNI_PLAT_WINDOWS    | Hosted Windows target                                                     | || [PLAT 2]        ||
+|| | PLAT     |    3 | OMNI_PLAT_MACOS      | Hosted Apple Darwin/macOS target                                          | || [PLAT 3]        ||
+|| | PLAT     |    4 | OMNI_PLAT_UEFI       | Freestanding UEFI firmware target                                         | || [PLAT 4]        ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.2: VIEWPORT TIERS, COLUMN CEILINGS & SURFACE MODES | Z=0 CHAMBER ]-------------------------------------------+ || [B.2] VIEW      ||
+|| | ROOM 3.2: OPERATOR VIEWPORT CORRIDOR                                                                               | || [B.2] HEADER    ||
+|| | TIER/MODE | ID   | COLS/ROWS     | SYMBOL                        | ROLE                                            | || [HDR]           ||
+|| +-----------+------+---------------+-------------------------------+-------------------------------------------------+ || [DIV]           ||
+|| | TIER 0    |    0 | 80x24 rescue  | VIEW_TIER_RESCUE              | Minimum serial TTY / UART rescue terminal       | || [VIEW T0]       ||
+|| | TIER 1    |    1 | 100x40 compct | VIEW_TIER_COMPACT             | Compact pane; fits active TOML/C/Rust lane      | || [VIEW T1]       ||
+|| | TIER 2    |    2 | 121x40 inner  | VIEW_TIER_CONTENT             | Option A inner content room (L(10)=121)         | || [VIEW T2]       ||
+|| | TIER 3    |    3 | 143x60 sovrn  | VIEW_TIER_SOVEREIGN           | Full 143+1 LF = 144 B Sovereign Vault lane      | || [VIEW T3]       ||
+|| | MODES 0-5 | 0..5 | headless..fb  | HEADLESS/TTY/VGA/COMP/SOV/FB  | Six canonical surface output targets            | || [VIEW MODES]    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.3: SILICON CELLS, CACHELINES, SIMD GRADES & VAULT SLABS | Z=0 CHAMBER ]--------------------------------------+ || [B.3] CELLS     ||
+|| | ROOM 3.3: ELASTICITY, CACHE, SIMD & 9-LINE VAULT SLABS                                                             | || [B.3] HEADER    ||
+|| | GRADE     | TIER | CACHELINE | SIMD  | VAULT_SLAB (9 CL) | NOTES                                                   | || [HDR]           ||
+|| +-----------+------+-----------+-------+-------------------+---------------------------------------------------------+ || [DIV]           ||
+|| | MIN (-1)  |    0 |      32 B |   8 B | 2 rec /  288 B    | Rescue 64-bit scalar baseline (`SSE2`/`NEON`=16 base)   | || [CELL MIN]      ||
+|| | IDEAL (0) |    1 |      64 B |  32 B | 4 rec /  576 B    | Workstation AVX2 default; 4 CL = 256 B RegBank stride   | || [CELL IDEAL]    ||
+|| | MAX (+1)  |    2 |     128 B |  64 B | 8 rec / 1152 B    | AVX-512 wide spatial cache line ceiling                 | || [CELL MAX]      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+|| +---[ B.4: 12-BYTE REPR(C) CHASSIS PROBE ABI WIRE TABLE | Z=0 CHAMBER ]----------------------------------------------+ || [B.4] PROBE     ||
+|| | ROOM 3.4: 12-BYTE OMNICODE_CHASSIS_PROBE_T BYTE MAP                                                                | || [B.4] HEADER    ||
+|| | OFF  | SIZE | TYPE | FIELD          | ALLOWED VALUES / CORRIDOR                                                    | || [HDR]           ||
+|| +------+------+------+----------------+------------------------------------------------------------------------------+ || [DIV]           ||
+|| |    0 |    1 | u8   | arch_id        | 0..3 (`ARCH_UNKNOWN` .. `ARCH_RISCV64`)                                      | || [PROBE 0]       ||
+|| |    1 |    1 | u8   | plat_id        | 0..4 (`PLAT_BARE_METAL` .. `PLAT_UEFI`)                                      | || [PROBE 1]       ||
+|| |    2 |    1 | u8   | ptr_bits       | 32 or 64 (`OMNI_PTR_BITS`)                                                   | || [PROBE 2]       ||
+|| |    3 |    1 | u8   | endian_little  | 0 or 1 (`1` on x86_64 little-endian)                                         | || [PROBE 3]       ||
+|| |    4 |    1 | u8   | c_std_tier     | 0 (Rust) or 99/11/17/23 (ISO C)                                              | || [PROBE 4]       ||
+|| |    5 |    1 | u8   | cxx_std_tier   | 0 (Rust/C) or 20/23 (ISO C++)                                                | || [PROBE 5]       ||
+|| |    6 |    1 | u8   | hosted_env     | 0 (freestanding/UEFI) or 1 (hosted Linux/Win/macOS)                          | || [PROBE 6]       ||
+|| |    7 |    1 | u8   | default_tier   | 0 (`TIER_MIN` at cold boot t=0)                                              | || [PROBE 7]       ||
+|| | 8..9 |    2 | u16  | view_cols_min  | 80 (`VIEW_COLS_RESCUE`)                                                      | || [PROBE 8..9]    ||
+|| |10..11|    2 | u16  | view_cols_max  | 143 (`VIEW_COLS_SOVEREIGN`)                                                  | || [PROBE 10..11]  ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ B.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : @body_contract archetype=data_contract|subsystems=5|no_leak=true                                                 : || [BODY CONTRACT] ||
+||   : All Floor 1 target, view, cells & 12B ChassisProbe fields verified cleanly; handing off to Block 4 Audit Gate.   : || [Z:-1] HANDOFF  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 4: AUDIT BLOCK | [V&V] T4 Inspection Gate | AUDIT --> CLOSING | Verification & Validation        | [Z:+1] AUDIT  || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] QA Index & WHY | [A.1] ROOM 4.1 Calipers | [A.2] Verify Matrix & Tripwires | [A.3] Contract       || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ A.0: QA INDEX, SIGNAL TRIAD & DUAL-AUDIENCE WHY | Z=0 ATRIUM ]-------------------------------------------------+ || [A.0] QA_INDEX  ||
+|| | ROOM 4.1: S.1..S.4 ABI VERIFICATION & VALIDATION BENCH                                                             | || [A.0] HEADER    ||
+|| | WHY Everyday: Confirms slab byte math and the 12-byte hardware card match chassis.toml honestly.                   | || [A.0] HUMAN WHY ||
+|| | WHY Systems: Verification (9*64=576, 6*8*64=3072, 12B POD) + Validation (Floor 1 C99..23 & Rust parity checks).    | || [A.0] SYS WHY   ||
+|| | Index : [A.1] [VERIFY] Static Calipers (S.1..S.3) | [A.2] [VALIDATE] Parity & T4 (S.4) | [A.3] [TRIAD] [EMERGE]    | || [A.0] MAP       ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.0]    ||
+|| +---[ A.1: STATIC VERIFICATION CALIPERS & INVARIANTS (S.1..S.3) | Z=0 VERIFY ]---------------------------------------+ || [A.1] VERIFY    ||
+|| | [S.1] Always Pass (S.1)  : chassis_rev=5 | leaves=4 (0x0F) | probe_bytes=12 | vault_record=144                     | || [S.1] VERIFY    ||
+|| | [S.2] Never Fail  (S.2)  : ascii_only=true | immutable_stone=true | exec_lines=0 | forbid_heap_strings=true        | || [S.2] GUARD     ||
+|| | [S.3] Invariants  (S.3)  : slab_9x64_576=true | sram_6t_3072=true | regbank_stride_256=true                        | || [S.3] CALIPER   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
+|| +---[ A.2: LIVE VALIDATION MATRIX & T4 TRIPWIRES (S.4) | Z=0 VALIDATE ]----------------------------------------------+ || [A.2] VALIDATE  ||
+|| | [S.4] Emergence   (S.4)  : chassis_c_rust_parity=true | playtest=true | T4 triad Catch/Throw/Tripwire=active       | || [S.4] PARITY    ||
+|| | Verify Cmd : omnicheck {tablet,toml} data/abi/chassis/chassis.{tablet,toml} | track0_playtest                      | || [A.2] COMMANDS  ||
+|| | proceed : +1:PROCEED -> 12B & slabs ok | await : 0:AWAIT -> standby | rollback : -1:ROLLBACK | halt : NULL         | || [A.2] TRIPWIRES ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ A.3: AUDIT CONTRACT SANCTUARY (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
+||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                                 : || [AUDIT CONTRACT]||
+||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                         : || [AUDIT+ CTR]    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=========================================================================================================================+===================+
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | 4-Position Relay & Baton      | [Z:+1] CLOSE  || [Z:+1] CLOSING  ||
+|| Level 2 Rooms: [C.0] Closing Index | [C.1] ROOM 5.1 Seal & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo    || [Z:0] BLUEPRINT ||
++=========================================================================================================================+===================+
+|| +---[ C.0: CLOSING INDEX, C.1 HANDSHAKE, QUAD-STATE T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]--------------------------+ || [C.1..C.4] Z=0  ||
+|| | ROOM 5.1: OUTPUT HANDSHAKE, T4 SWITCH POSITIONS & BATON                                                            | || [C.0] HEADER    ||
+|| | C.0: Closing Index | C.1: Positions & Baton | C.2: Dual-Audience WHY | C.3: Seal Contract | C.4: WEB Echo          | || [C.0] MAP       ||
+|| | C.1: proceed  : +1:PROCEED -> 12B probe & slabs exact | await : 0:AWAIT -> standby pending HAL telemetry           | || [POS +1/0]      ||
+|| | C.1: rollback : -1:ROLLBACK -> offset/slab skew aborts | halt  : NULL:HALT -> corrupt seal or W^X breach locks ABI | || [POS -1/NULL]   ||
+|| | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : chassis.toml | status : TRACK_0_DATA_CHASSIS_SEALED            | || [C.1] STATE     ||
+|| | C.1: Baton    | downstream_consumers : [track_0:chassis, track_0:hal/probes, track_0:playtest, track_7:omnicheck]  | || [C.1] BATON=4   ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & C.3 CONTRACT SANCTUARY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [Z:-1] CLOSING  ||
+||   : C.2: For Everyday Builders: Shipping sign-off confirming Floor 1 CPU/view/memory bounds are sealed in pure stone.| || [C.2] HUMAN WHY ||
+||   : C.2: For Systems Programmers & Consumers: Delivers checked Chassis ABI to 4 consumers across 4 T4 switch states. : || [C.2] SYS WHY   ||
+||   : C.3: @closing_contract archetype=data_contract_closing | baton_consumers=4                                       : || [CONTRACT]      ||
+||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                          : || [CONTRACT+]     ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+||   : @scripture_third_key Acts 19:30 (open:WEB) [C113.164[+---+]]                                                     : || [Z:-1] 3RD KEY  ||
+||   :   "When Paul wanted to enter in to the people, the disciples didn't allow him."                                  : || [Z:-1] VERSE    ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
++=============================================================================================================================================+

@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-26                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-11-28                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -51,11 +51,15 @@
 // ||                                                                                                                     || [O.1] OPEN      ||
 // || +---[ O.1: Module Documentation & Nested 1:1 Bedrock Unit Child Benches | Z=0 MACHINE SURFACE ]-------------------+ || [O.1] Z=0 BOX   ||
 /*! Nested 1:1 Tier-2 unit verification mesh mirroring `bedrock/`. */                                                // | || [O.1] DOC_M1    ||
+#[path = "chassis/chassis_unit.rs"]                                                                                  // | || [O.1] PTH_CHS   ||
 mod chassis_unit;                                                                                                    // | || [O.1] MOD_CHS   ||
+#[path = "orchestrator/lib_unit.rs"]                                                                                 // | || [O.1] PTH_LIB   ||
 mod lib_unit;                                                                                                        // | || [O.1] MOD_LIB   ||
 mod registers;                                                                                                       // | || [O.1] MOD_REG   ||
+#[path = "scan/scan_unit.rs"]                                                                                        // | || [O.1] PTH_SCN   ||
 mod scan_unit;                                                                                                       // | || [O.1] MOD_SCN   ||
 mod sentinels;                                                                                                       // | || [O.1] MOD_SNT   ||
+#[path = "trit/trit_unit.rs"]                                                                                        // | || [O.1] PTH_TRT   ||
 mod trit_unit;                                                                                                       // | || [O.1] MOD_TRT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
@@ -185,8 +189,9 @@ fn test_bedrock_unit_sec3_invariants_headers_moved_cleanly_out_of_bedrock() {   
         assert!(inc_dir.join(rel).is_file(), "missing include/bedrock/{rel}");                                       // | || [A.3] T3_HISF   ||
     }                                                                                                                // | || [A.3] T3_HLPE   ||
     for rel in common::TRACK0_BEDROCK_OMNI_FILES {                                                                   // | || [A.3] T3_OLP    ||
-        let name = rel.strip_prefix("bedrock/omni/").unwrap();                                                       // | || [A.3] T3_ONM    ||
+        let name = rel.rsplit('/').next().unwrap();                                                                  // | || [A.3] T3_ONM    ||
         assert!(!bedrock_dir.join(name).exists(), "stale root {name}");                                              // | || [A.3] T3_OSTL   ||
+        assert!(!bedrock_dir.join("omni").join(name).exists(), "stale flat {name}");                                 // | || [A.3] T3_OSTLF  ||
         assert!(common::track0_root().join(rel).is_file(), "missing {rel}");                                         // | || [A.3] T3_OISF   ||
     }                                                                                                                // | || [A.3] T3_OLPE   ||
 }                                                                                                                    // | || [A.3] T3_END    ||

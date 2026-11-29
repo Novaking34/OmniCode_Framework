@@ -1,35 +1,51 @@
-# +===========================================================================================================================================+
-# || BLOCK 1: METADATA VAULT | <PASSIVE> <inert> Track 0 Include House Registry [Option A]            | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
 # +=======================================================================================================================+===================+
-# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]-----------------------------------+ || [Z:0] M.1..M.3  ||
-# || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
-# || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/include/registry.toml                              | || [M.1] FILE      ||
-# || | @id             omnicode.track0.include.registry                                                                 | || [M.2] IDENTITY  ||
-# || | @group          track0.bedrock.headers                                                                           | || [M.2] GROUP     ||
-# || | @layer          Track 0 Layer 1 - Include House Architecture & Dependency DAG                                    | || [M.2] LAYER     ||
-# || | @archetype      data | include_house_registry | wx_safe                                                          | || [M.2] KIND      ||
-# || | @ontology       <PASSIVE> <inert> [ toml_registry ] | Option A 143+1 LF = 144 B | Acyclic Floor 0..7 DAG         | || [M.2] ONTOLOGY  ||
-# || | @version        0.1.3-dev                                                                                        | || [M.3] VERSION   ||
-# || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
-# || | @interface_rev  Rev 5                                                                                            | || [M.3] REV5 LOCK ||
-# || | @created        2026-11-25                                                                                       | || [M.3] CREATED   ||
-# || | @updated        2026-11-26                                                                                       | || [M.3] UPDATED   ||
-# || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
-# || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Include House Registry          | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Include House blueprint. | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/include/registry.toml                               | || [M.1] FILE      ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track0.include.registry                                                                  | || [M.2] ID        ||
+# || | @group         track0.bedrock.headers                                                                            | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 1 - Include House Architecture & Dependency DAG                                     | || [M.2] LAYER     ||
+# || | @archetype     data | include_house_registry | wx_safe                                                           | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_registry ] | Option A 143+1 LF = 144 B | Acyclic Floor 0..6 DAG          | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-25                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-----------------------------------+ || [Z:0] M.4..M.6  ||
-# || | @system         OmniCode Track 0 Silicon & Hardware Foundation                                                   | || [M.4] SYSTEM    ||
-# || | @role           Build Track 0 C/C++/ASM Include House Bottom-Up to bedrock.h                                     | || [M.4] ROLE      ||
-# || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Flrs 0..2A Active / Scan Next)                  | || [M.4] MATURITY  ||
-# || | @chassis        clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                   | || [M.5] CHASSIS   ||
-# || | @scale          O(F+H) 7 floors -> 35 headers; 0x3F Pass-1 mask (48/256 DAG coherent); 0xFF Pass-2 cap           | || [M.5] SCALE     ||
-# || | @seams          orchestrator: bedrock/bedrock.h | doorway: bedrock/readers/readers.h | rust: bedrock/lib.rs      | || [M.6] SEAMS     ||
-# || | @wx_safe        true                                                                                             | || [M.6] wx_safe   ||
-# || | @invariants     1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; L(10)=121; <=100-col TOML code).  | || [M.6] INVAR 1   ||
-# || |                 2. Strictly upward floor dependency order (Floor 0 -> Floor 7); zero circular header includes.   | || [M.6] INVAR 2   ||
-# || |                 3. Pass-2 headers stay absent on disk until Pass 2 because bedrock.h probes __has_include.       | || [M.6] INVAR 3   ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                    | || [M.4] SYSTEM    ||
+# || | @role          Build Track 0 C/C++/ASM Include House Bottom-Up to bedrock.h                                      | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Flrs 0..4+6 Active 33/35 / Flr 5 Pass-2)         | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
+# || | @scale         O(F+H) 7 floors -> 35 headers; 0x3F Pass-1 mask (48/256 DAG coherent); 0xFF Pass-2 cap            | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         orchestrator: bedrock/bedrock.h | doorway: bedrock/readers/readers.h | rust: bedrock/lib.rs       | || [M.6] WIRING    ||
+# || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; L(10)=121; <=100-col TOML code).   | || [M.6] INVAR 1   ||
+# || |                2. Strictly upward floor dependency order (Floor 0 -> Floor 6); zero circular header includes.    | || [M.6] INVAR 2   ||
+# || |                3. Pass-2 headers stay absent on disk until Pass 2 because bedrock.h probes __has_include.        | || [M.6] INVAR 3   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
 # ||   : @scripture_kjv Ezekiel 42:5                                                                                    : || [Z:-1] KJV (0)  ||
 # ||   :   "Now the upper chambers were shorter: for the galleries were higher than these, than the lower, and than     : || [Z:-1] ANCHOR   ||
 # ||   :    the middlemost of the building." [C88.173]                                                                  : || [Z:-1] ANCHOR+  ||
@@ -37,24 +53,39 @@
 # ||   :   "also for the divisions of the priests and the Levites, and for all the work of the service of the house of  : || [Z:-1] LIGHT    ||
 # ||   :    Yahweh, and for all the vessels of service in the house of Yahweh;" [C45.221]                               : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Every lower, middle, and upper header chamber aligns after one clear house pattern              : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:dc387271acda58e566303aa9:36c551afbcc96bb09af3245cfa00c0a3b683c8cf2203ee97       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:803f8ead37171ecf35ba8f63:3cd8da7989c92e7c24e62533d51162dd690a276afead5d53       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Draws the floor plan of Track 0's header house from basement macros (`prelude.h`)     : || [M.8] HUMAN     ||
 # ||   :     up to the main breaker box (`bedrock.h`) and Floor 4 readers hub (`readers/readers.h`) before cutting wood.: || [M.8] HUMAN+    ||
 # ||   :   For Systems Programmers & Architects: Pins the Floor 0..6 acyclic #include DAG, 8-bit limb mask (`0x3F`/     : || [M.8] ENGINE    ||
 # ||   :     `0xFF`), __ASSEMBLER__ safety flags, Pass-2 absence pins, and 1:1 Rust mirror targets in one contract.     : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_registry | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
 
-# +===========================================================================================================================================+
-# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Include House Schema, Policy & Pass-2 Guard         || [Z:+1] OPENING  ||
-# || Chambers: O.1 Schema | O.2 Policy Firewall | O.3 House Bounds | O.4 Pass-2 Guard | O.5 Why | O.6 Intake              || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# ||                                                                                                                      || [O.1] OPEN      ||
-# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ] --------------------------------------------+ || [Z:0] O.1 ID    ||
-# || | Identifies this passive include-house blueprint inside Track 0 Layer 1.                                          | || [Z:-1] IDENTITY ||
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class A Include House Intake | [Z:+1] THRESHOLD     || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Bounds | O.4 Pass-2 Guard | O.5 Model | O.6 Gate       || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Class A Include House Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : OmniCode Track 0 blueprint (`[schema]`, `[opening.policy]`, `[house]`).                | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` linking `include_registry` at Track 0 Rank 1.           | || [O.0] ITEM_1    ||
+# || | - [O.2]    Zero-Libc & W^X Firewall  : Explicit `[opening.policy]` locking zero hosted libc/heap/Pass-2 files.   | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] House Capacity Pins : Fixed `[house]` invariants (`7` floors, `35` headers, `0x3F` Pass-1).     | || [O.0] ITEM_3    ||
+# || | - [O.4]    __has_include Guard       : Switch boundary protecting `capabilities.h`/`landmarks.h` Pass-1 absence. | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Identifies this passive include-house blueprint (`include_registry`) inside Track 0 Layer 1.         | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures schema identity powers on in O.1 before any floor/header runs.   | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and self-contained without a `.tablet` twin.   | || [O.1] DOC_HOW   ||
 [schema]                                                                                                              # | || Z=+1 | TABLE    ||
 id = "omnicode.track0.include.registry"                                                                               # | || Z=0 | ID        ||
 name = "include_registry"                                                                                             # | || Z=0 | NAME      ||
@@ -66,20 +97,22 @@ interface_rev = "Rev 5"                                                         
 status = "floor_4_readers_active_pass2_next"                                                                          # | || Z=0 | STATUS    ||
 tablet_pair = "none_include_house_blueprint"                                                                          # | || Z=0 | PAIR REF  ||
 passivity = "pure_data_wx_safe"                                                                                       # | || Z=0 | PASSIVE   ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.1]    ||
-# ||                                                                                                                      || [O.2] OPEN      ||
-# || +---[ O.2: OPENING PASSIVITY & ZERO-LIBC FIREWALL ([opening.policy]) | Z=0 CHAMBER ] ------------------------------+ || [Z:0] O.2 GUARD ||
-# || | Locks zero hosted libc, zero heap, zero Python, and zero premature Pass-2 placeholders before Body wiring.       | || [Z:-1] POLICY   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & ZERO-LIBC FIREWALL ([opening.policy]) | Z=0 CHAMBER ]-------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks zero hosted libc, zero heap (`ALLOC_ZERO_HEAP`), zero Python, and zero premature Pass-2 stubs. | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Include-house invariants must fail closed at intake t = 0 rather than leaking libc into headers.     | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.policy]` booleans cross-check `@intake_posture` (`wx_safe=true | python=false`).           | || [O.2] DOC_HOW   ||
 [opening.policy]                                                                                                      # | || Z=+1 | POLICY   ||
 python_allowed = false                                                                                                # | || Z=0 | NO PYTHON ||
 allow_global_egress = false                                                                                           # | || Z=0 | EGRESS=NO ||
 zero_libc = true                                                                                                      # | || Z=0 | ZERO LIBC ||
 zero_heap = true                                                                                                      # | || Z=0 | ZERO HEAP ||
 no_empty_pass2_files = true                                                                                           # | || Z=0 | NO PASS2  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.2]    ||
-# ||                                                                                                                      || [O.3] OPEN      ||
-# || +---[ O.3: INCLUDE HOUSE CEILING & BITMASK BOUNDS ([house]) | Z=0 CHAMBER ] ---------------------------------------+ || [Z:0] O.3 HOUSE ||
-# || | Pins the orchestrator, doorway, 0x3F Pass-1 bitmask, 48/256 DAG states, and 7-floor / 35-header capacity.        | || [Z:-1] BOUNDS   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: INCLUDE HOUSE CEILING & BITMASK BOUNDS ([house]) | Z=0 CHAMBER ]----------------------------------------+ || [REQ] O.3 HOUSE ||
+# || | DOC: WHAT - Pins `bedrock.h`, doorway, `0x3F`/`0x07` masks, `48/256` DAG states & `7`-floor/`35`-hdr ceiling.    | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero magic numbers reach Block 3: every floor rank and mask boundary is declared upfront as an axiom.| || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Static `[house]` scalars govern Block 3 `[[floors]]`, `[[headers]]` & `[orchestrator.stages]` maps.  | || [O.3] DOC_HOW   ||
 [house]                                                                                                               # | || Z=+1 | TABLE    ||
 orchestrator = "bedrock/bedrock.h"                                                                                    # | || Z=0 | ORCHEST   ||
 front_doorway = "bedrock/readers/readers.h"                                                                           # | || Z=0 | DOORWAY   ||
@@ -88,36 +121,36 @@ active_floor = 4                                                                
 next_floor = 5                                                                                                        # | || Z=0 | NXT_FLR=5 ||
 next_target = "bedrock/capabilities/capabilities.h"                                                                   # | || Z=0 | NXT_HDR   ||
 active_mask_pass1 = "0x3F"                                                                                            # | || Z=0 | MASK 0x3F ||
+readers_hub_mask = "0x07"                                                                                             # | || Z=0 | HUB 0x07  ||
 full_mask_8bit = "0xFF"                                                                                               # | || Z=0 | MASK 0xFF ||
 coherent_dag_states = 48                                                                                              # | || Z=0 | DAG=48    ||
 total_dag_states = 256                                                                                                # | || Z=0 | STATES=256||
 floor_count = 7                                                                                                       # | || Z=0 | FLOORS=7  ||
 header_count = 35                                                                                                     # | || Z=0 | HDRS=35   ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.3]    ||
-# ||                                                                                                                      || [O.4] OPEN      ||
-# || +---[ O.4: PASS-2 __has_include ABSENCE GUARD | Z=0 CHAMBER ] -----------------------------------------------------+ || [Z:0] O.4 PASS2 ||
-# || | bedrock.h probes capabilities/capabilities.h and landmarks/landmarks.h via __has_include(...).                   | || [O.4] PROBE_INC ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: PASS-2 __has_include ABSENCE GUARD | Z=0 CHAMBER ]------------------------------------------------------+ || [O.4] PASS2     ||
+# || | DOC: WHAT - Guards Floor 5 Pass-2 probe paths so zero-byte placeholders never prematurely flip `AVAIL_*` bits.   | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: compile-time `__has_include` toggles Pass 2 cleanly when headers land.  | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - `bedrock.h` probes `capabilities/capabilities.h` & `landmarks/landmarks.h` via `__has_include(...)`. | || [O.4] DOC_HOW   ||
 # || | Leaving even 0-byte placeholders on disk during Pass 1 would flip AVAIL_* to 1 and corrupt the 0x3F mask.        | || [O.4] STAY_OUT  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.4]    ||
-# ||                                                                                                                      || [O.5] OPEN      ||
-# || +---[ O.5: DUAL-AUDIENCE OPENING MENTAL MODEL & BEDROCK ENHANCEMENT | Z=0 CHAMBER ] -------------------------------+ || [Z:0] O.5 WHY   ||
-# || | For Everyday Builders: Lists every header floor from shared macros up to the front door before writing C code.   | || [O.5] HUMAN     ||
-# || | For Systems Engineers:                                                                                           | || [O.5] SYSTEMS   ||
-# || |   - [STANDARD OS BEDROCK]: Ad-hoc header #includes hide circular dependencies and copy-pasted macro preludes.    | || [O.5] BEDROCK   ||
-# || |   - [OMNICODE ENHANCEMENT]: Makes Floor 0 (prelude) and Floor 1 (chassis) explicit beneath bedrock.h's DAG.      | || [O.5] ENHANCE   ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/O.5]    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Lists every header floor from shared macros up to the front door before C code builds.  : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Ad-hoc `#include` graphs hide cycles; Block 2 makes Floor 0 (`prelude.h`): || [O.5] ENGINE    ||
+# ||   :   and `0x3F` Pass-1 absence guards explicit so co-located `DOC:` lines yield lossless `Data/Code/Docs` parity. : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture wx_safe=true | zero_deps=true | python=false | width_ceiling=143 | record_bytes=144            : || [O.6] PROMISE   ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ egress=false | width_ceiling=143 | record_bytes=144 | no_leak=true                            : || [O.6] PROMISE+  ||
 # ||   : Include-house schema, zero-libc firewall, and 0x3F Pass-2 absence guard locked; yielding to Block 3 house DAG. : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
-# +===========================================================================================================================================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Track 0 Include House Floors, 35 Headers & Stages           || [Z:+1] BODY     ||
-# || Cogs: [B.0] Floor-Plan Visual | [B.1] [[floors]] 0..6 | [B.2] [[headers]] 1..35 | [B.3] Stages | [B.4] Contract      || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# ||                                                                                                                      || [B.0] OPEN      ||
-# || +---[ B.0: VISUAL INCLUDE HOUSE BLUEPRINT & INTERNAL ORG CHART | Z=0 DIAGRAM ]-------------------------------------+ || [B.0] VISUAL    ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Track 0 Include House Floors, 35 Headers & Stages           || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Diagram & Org | [B.1] Floors 0..6 | [B.2] Headers 1..35 | [B.3] Stages | [B.4] WHY & Contract   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: VISUAL INCLUDE HOUSE BLUEPRINT & INTERNAL ORG CHART (class=toml_body) | Z=0 DIAGRAM ]-------------------+ || [B.0] VISUAL    ||
 # || |  +---------------------------------------------------------------------------------------------------+           | || [B.0] ROOF      ||
 # || |  | FLOOR 6 ORCHESTRATOR  : bedrock/bedrock.h        (re-entrant Block 3 DAG router | Rust: lib.rs)   |           | || [B.0] FL6       ||
 # || |  | FLOOR 5 PASS-2 HOLDS  : capabilities.h (0x40) | landmarks.h (0x80) [ABSENT in Pass 1]             |           | || [B.0] FL5       ||
@@ -127,16 +160,16 @@ header_count = 35                                                               
 # || |  | FLOOR 1 SILICON BASE  : chassis/chassis.h  (12B host probe & SRAM cells)    [+1:STANDARD]         |           | || [B.0] FL1       ||
 # || |  | FLOOR 0 FOUNDATION    : prelude.h          (C99..C23 / C++20..23 / ASM / 5+3) [+1:STANDARD]       |           | || [B.0] FL0       ||
 # || |  +---------------------------------------------------------------------------------------------------+           | || [B.0] BASE      ||
-# || | - [B.1] Floors (`[[floors]]`): 7 strictly ordered architectural ranks (`0..6`).                                  | || [B.0] COG_1     ||
-# || | - [B.2] Headers (`[[headers]]`): 35 headers (33 active, 0 staged scaffolds, 2 Pass-2 reserved).                  | || [B.0] COG_2     ||
-# || | - [B.3] Orchestrator Stages (`[orchestrator.stages]`): Monotonic limb masks `0x00 -> 0x3F`.                      | || [B.0] COG_3     ||
-# || | - [B.4] Z=-1 Body Contract Sanctuary: Declares `no_leak=true` yielding cleanly to Block 4 QA Gate.               | || [B.0] COG_4     ||
-# || | For Everyday Builders: Like wiring a house floor by floor so upstairs rooms never supply power to basement joists| || [B.0] HUMAN WHY ||
-# || | For Systems Architects: Acyclic rank graph forbids reverse #includes and pins 1:1 Rust mirrors before splitting. | || [B.0] SYS WHY   ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] [/B.0]    ||
-# ||                                                                                                                      || [B.1] OPEN      ||
-# || +---[ B.1: Sub-Assembly 3.1: Include House Floors (`[[floors]]`, Rank 0..6) | Z=0 CHAMBER ]------------------------+ || [B.1] FLOORS    ||
-# || | Lower floors supply stable primitives upward; higher ranks depend strictly downward (`rank_dep <= rank_cur`).    | || [B.1] DAG_LAW   ||
+# || | - [B.1] [Square]   Floors (`[[floors]]`): 7 strictly ordered architectural ranks (`0..6`).                       | || [B.0] COG_1     ||
+# || | - [B.2] <Triangle> Headers (`[[headers]]`): 35 headers (33 active, 0 staged scaffolds, 2 Pass-2 reserved).       | || [B.0] COG_2     ||
+# || | - [B.3] {Circle}   Orchestrator Stages (`[orchestrator.stages]`): Monotonic limb masks `0x00 -> 0x3F`.           | || [B.0] COG_3     ||
+# || | - [B.4] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `no_leak=true`).           | || [B.0] COG_4     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Include House Floors ([[floors]], Rank 0..6) | Z=0 CHAMBER ]-----------------------------------+ || [B.1] FLOORS    ||
+# || | DOC: WHAT - Defines the 7 ordered Include House floor ranks (`0..6`) and their downward allowed dependencies.    | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps header topology strictly acyclic so base joists never depend back on upstairs rooms.           | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Splits foundation/silicon (`B.1.1`), primitives/hubs (`B.1.2`), and Pass-2/orchestrator (`B.1.3`).   | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Floors 0..1 Foundation & Chassis (`foundation`, `chassis`) ]---------------------------------------- | || [B.1.1] FL0_1   ||
 [[floors]]                                                                                                            # | || Z=+1 | FLOOR 0  ||
 name = "foundation"                                                                                                   # | || Z=0 | FL0 NAME  ||
 rank = 0                                                                                                              # | || Z=0 | FL0 RANK  ||
@@ -166,7 +199,7 @@ headers = [                                                                     
   "bedrock/chassis/chassis.h",                                                                                        # | || Z=0 | FL1 HUB   ||
 ]                                                                                                                     # | || Z=0 | END FL1_H ||
 role = "Guarded-once ISA, OS, viewport, and SRAM silicon-cell leaves and 0x00..0x0F hub"                              # | || Z=0 | FL1 ROLE  ||
-                                                                                                                      # | || Z=0 | FLOOR 2   ||
+# || | ---[ B.1.2: Floors 2..4 Primitives, ABI Tables & Readers Hub (`primitives`, `abi_tables`, `readers`) ]---------- | || [B.1.2] FL2_4   ||
 [[floors]]                                                                                                            # | || Z=+1 | FLOOR 2  ||
 name = "primitives"                                                                                                   # | || Z=0 | FL2 NAME  ||
 rank = 2                                                                                                              # | || Z=0 | FL2 RANK  ||
@@ -213,7 +246,7 @@ headers = [                                                                     
   "bedrock/readers/readers.h",                                                                                        # | || Z=0 | FL4 HUB   ||
 ]                                                                                                                     # | || Z=0 | END FL4_H ||
 role = "Floor 4 dual + generic fallback readers (0x10/0x20) & 3-limb readers.h doorway"                               # | || Z=0 | FL4 ROLE  ||
-                                                                                                                      # | || Z=0 | FLOOR 5   ||
+# || | ---[ B.1.3: Floors 5..6 Pass-2 Reserved & Root Orchestrator (`pass2_reserved`, `orchestrator`) ]---------------- | || [B.1.3] FL5_6   ||
 [[floors]]                                                                                                            # | || Z=+1 | FLOOR 5  ||
 name = "pass2_reserved"                                                                                               # | || Z=0 | FL5 NAME  ||
 rank = 5                                                                                                              # | || Z=0 | FL5 RANK  ||
@@ -232,10 +265,12 @@ status = "active_standard"                                                      
 depends_on_floors = [0, 1, 2, 3, 4, 5]                                                                                # | || Z=0 | FL6 DEPS  ||
 headers = ["bedrock/bedrock.h"]                                                                                       # | || Z=0 | FL6 HDRS  ||
 role = "Split-Guard re-entrant OMNI_BEDROCK_NEED_* router & 8-bit DAG (0x3F/0xFF)"                                    # | || Z=0 | FL6 ROLE  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] [/B.1]    ||
-# ||                                                                                                                      || [B.2] OPEN      ||
-# || +---[ B.2: Sub-Assembly 3.2: Header Blueprint Registry (`[[headers]]`, 27 Entries) | Z=0 CHAMBER ]-----------------+ || [B.2] HEADERS   ||
-# || | Tracks each header's floor, dependency graph, Rust 1:1 mirror, ASM safety & staged scaffold readiness.           | || [B.2] HDR_MAP   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Header Blueprint Registry ([[headers]], 35 Entries) | Z=0 CHAMBER ]--------------------------+ || [B.2] HEADERS   ||
+# || | DOC: WHAT - Tracks each of the 35 Include House headers, its rank, dependency graph, and 1:1 Rust mirror.        | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Pinpoints every header's floor & ASM safety before splitting C/Rust siblings across Block 3 seams.   | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Groups headers by floor tiers (`B.2.1` Floors 0..2, `B.2.2` Floors 3..4, `B.2.3` Floors 5..6).       | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Floors 0..2 Header Blueprints (`foundation`, `chassis`, `primitives`) ]----------------------------- | || [B.2.1] H_0_2   ||
 [[headers]]                                                                                                           # | || Z=+1 | HDR 01A  ||
 path = "bedrock/prelude/dialect.h"                                                                                    # | || Z=0 | PRE DIAL  ||
 floor = "foundation"                                                                                                  # | || Z=0 | FLR=0     ||
@@ -367,7 +402,7 @@ role = "Re-entrant 0x00..0x0F Floor 1 hub wiring target/view/cells/probe leaves"
 path = "bedrock/sentinels/codes.h"                                                                                    # | || Z=0 | SENT CODE ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 depends_on = ["bedrock/prelude.h"]                                                                                    # | || Z=0 | DEPS=1    ||
 rust_mirror = "bedrock/sentinels/codes.rs"                                                                            # | || Z=0 | RUST=SCOD ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
@@ -377,7 +412,7 @@ role = "Out-of-band Tryte5 control byte definitions (0xF3..0xFF) above 0xF2 payl
 path = "bedrock/sentinels/dispatch.h"                                                                                 # | || Z=0 | SENT DISP ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 depends_on = ["bedrock/prelude.h", "bedrock/sentinels/codes.h"]                                                       # | || Z=0 | DEPS=2    ||
 rust_mirror = "bedrock/sentinels/dispatch.rs"                                                                         # | || Z=0 | RUST=SDSP ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
@@ -387,7 +422,7 @@ role = "O(1) sentinel sub-band classification, recoverability & T4 verdict dispa
 path = "bedrock/sentinels/table.h"                                                                                    # | || Z=0 | SENT TBL  ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 depends_on = [                                                                                                        # | || Z=0 | DEPS=4    ||
   "bedrock/prelude.h",                                                                                                # | || Z=0 | DEP 1     ||
   "bedrock/prelude/bytes.h",                                                                                          # | || Z=0 | DEP 2     ||
@@ -402,7 +437,7 @@ role = "Complete 13-slot sentinel rulebook table structs, spans & 0xFF Halt pari
 path = "bedrock/sentinels/sentinels.h"                                                                                # | || Z=0 | SENTINELS ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 limb_bit = "0x01"                                                                                                     # | || Z=0 | BIT=0x01  ||
 need_macro = "OMNI_BEDROCK_NEED_SENTINELS"                                                                            # | || Z=0 | NEED_SENT ||
 depends_on = [                                                                                                        # | || Z=0 | DEPS=4    ||
@@ -419,7 +454,7 @@ role = "Re-entrant 0x00..0x07 Floor 2A hub routing codes/dispatch/table (0xF3..0
 path = "bedrock/scan/types.h"                                                                                         # | || Z=0 | SCN TYPES ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 depends_on = ["bedrock/prelude.h", "bedrock/sentinels/sentinels.h"]                                                   # | || Z=0 | DEPS=2    ||
 rust_mirror = "bedrock/scan/types.rs"                                                                                 # | || Z=0 | RUST=TYPS ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
@@ -429,17 +464,17 @@ role = "omni_slice_t, scan status codes, source_origin_t, data_identity_t"      
 path = "bedrock/scan/parse.h"                                                                                         # | || Z=0 | SCN PARSE ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 depends_on = ["bedrock/prelude.h", "bedrock/scan/types.h"]                                                            # | || Z=0 | DEPS=2    ||
 rust_mirror = "bedrock/scan/parse.rs"                                                                                 # | || Z=0 | RUST=PARS ||
-asm_safe = false                                                                                                      # | || Z=0 | ASM=FALSE ||
+asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
 role = "Pure ASCII checks, radix/dec/hex/bool/range decoders & colon KV split"                                        # | || Z=0 | ROLE      ||
                                                                                                                       # | || Z=0 | HDR 06    ||
 [[headers]]                                                                                                           # | || Z=+1 | HDR 06   ||
 path = "bedrock/scan/vault.h"                                                                                         # | || Z=0 | SCN VAULT ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 depends_on = ["bedrock/prelude.h", "bedrock/scan/types.h", "bedrock/scan/parse.h"]                                    # | || Z=0 | DEPS=3    ||
 rust_mirror = "bedrock/scan/vault.rs"                                                                                 # | || Z=0 | RUST=VALT ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
@@ -449,15 +484,14 @@ role = "143/140/100 collider, TOML/tablet framing, DataIdentity & tablet cursor"
 path = "bedrock/scan/scan.h"                                                                                          # | || Z=0 | SCAN FACD ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 limb_bit = "0x02"                                                                                                     # | || Z=0 | BIT=0x02  ||
 need_macro = "OMNI_BEDROCK_NEED_SCAN"                                                                                 # | || Z=0 | NEED_SCAN ||
-depends_on = [                                                                                                        # | || Z=0 | DEPS=5    ||
+depends_on = [                                                                                                        # | || Z=0 | DEPS=4    ||
   "bedrock/prelude.h",                                                                                                # | || Z=0 | DEP 1     ||
-  "bedrock/sentinels/sentinels.h",                                                                                    # | || Z=0 | DEP 2     ||
-  "bedrock/scan/types.h",                                                                                             # | || Z=0 | DEP 3     ||
-  "bedrock/scan/parse.h",                                                                                             # | || Z=0 | DEP 4     ||
-  "bedrock/scan/vault.h",                                                                                             # | || Z=0 | DEP 5     ||
+  "bedrock/scan/types.h",                                                                                             # | || Z=0 | DEP 2     ||
+  "bedrock/scan/parse.h",                                                                                             # | || Z=0 | DEP 3     ||
+  "bedrock/scan/vault.h",                                                                                             # | || Z=0 | DEP 4     ||
 ]                                                                                                                     # | || Z=0 | END DEPS  ||
 rust_mirror = "bedrock/scan/mod.rs"                                                                                   # | || Z=0 | RUST=MOD  ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
@@ -467,8 +501,8 @@ role = "Public scanner facade preserving direct #include compatibility"         
 path = "bedrock/trit/types.h"                                                                                         # | || Z=0 | TRT TYPES ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
-depends_on = ["bedrock/prelude.h"]                                                                                    # | || Z=0 | DEPS=1    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
+depends_on = ["bedrock/prelude.h", "bedrock/sentinels/codes.h"]                                                       # | || Z=0 | DEPS=2    ||
 rust_mirror = "bedrock/trit/types.rs"                                                                                 # | || Z=0 | RUST=TTYP ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
 role = "T4 trit encodings (0/+1/-1/NULL), PackMode, WallPolicy, DualRail8..64 PODs"                                   # | || Z=0 | ROLE      ||
@@ -477,8 +511,8 @@ role = "T4 trit encodings (0/+1/-1/NULL), PackMode, WallPolicy, DualRail8..64 PO
 path = "bedrock/trit/codec.h"                                                                                         # | || Z=0 | TRT CODEC ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
-depends_on = ["bedrock/prelude.h", "bedrock/trit/types.h"]                                                            # | || Z=0 | DEPS=2    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
+depends_on = ["bedrock/prelude.h", "bedrock/sentinels/codes.h", "bedrock/trit/types.h"]                               # | || Z=0 | DEPS=3    ||
 rust_mirror = "bedrock/trit/codec.rs"                                                                                 # | || Z=0 | RUST=TCDC ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
 role = "3^0..3^26 pow3 table, 8 byte pack shapes, Tryte5/Tribble3/Word27 codecs"                                      # | || Z=0 | ROLE      ||
@@ -487,8 +521,13 @@ role = "3^0..3^26 pow3 table, 8 byte pack shapes, Tryte5/Tribble3/Word27 codecs"
 path = "bedrock/trit/arith.h"                                                                                         # | || Z=0 | TRT ARITH ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
-depends_on = ["bedrock/prelude.h", "bedrock/trit/types.h", "bedrock/trit/codec.h"]                                    # | || Z=0 | DEPS=3    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
+depends_on = [                                                                                                        # | || Z=0 | DEPS=4    ||
+  "bedrock/prelude.h",                                                                                                # | || Z=0 | DEP 1     ||
+  "bedrock/sentinels/codes.h",                                                                                        # | || Z=0 | DEP 2     ||
+  "bedrock/trit/types.h",                                                                                             # | || Z=0 | DEP 3     ||
+  "bedrock/trit/codec.h",                                                                                             # | || Z=0 | DEP 4     ||
+]                                                                                                                     # | || Z=0 | END DEPS  ||
 rust_mirror = "bedrock/trit/arith.rs"                                                                                 # | || Z=0 | RUST=TART ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
 role = "Strict Kleene/T4 logic gates, half/full/mul adders & 4 wall policies"                                         # | || Z=0 | ROLE      ||
@@ -497,24 +536,25 @@ role = "Strict Kleene/T4 logic gates, half/full/mul adders & 4 wall policies"   
 path = "bedrock/trit/trit.h"                                                                                          # | || Z=0 | TRIT HUB  ||
 floor = "primitives"                                                                                                  # | || Z=0 | FLR=2     ||
 rank = 2                                                                                                              # | || Z=0 | RANK=2    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 limb_bit = "0x04"                                                                                                     # | || Z=0 | BIT=0x04  ||
 need_macro = "OMNI_BEDROCK_NEED_TRIT"                                                                                 # | || Z=0 | NEED_TRIT ||
-depends_on = [                                                                                                        # | || Z=0 | DEPS=4    ||
+depends_on = [                                                                                                        # | || Z=0 | DEPS=5    ||
   "bedrock/prelude.h",                                                                                                # | || Z=0 | DEP 1     ||
-  "bedrock/trit/types.h",                                                                                             # | || Z=0 | DEP 2     ||
-  "bedrock/trit/codec.h",                                                                                             # | || Z=0 | DEP 3     ||
-  "bedrock/trit/arith.h",                                                                                             # | || Z=0 | DEP 4     ||
+  "bedrock/sentinels/codes.h",                                                                                        # | || Z=0 | DEP 2     ||
+  "bedrock/trit/types.h",                                                                                             # | || Z=0 | DEP 3     ||
+  "bedrock/trit/codec.h",                                                                                             # | || Z=0 | DEP 4     ||
+  "bedrock/trit/arith.h",                                                                                             # | || Z=0 | DEP 5     ||
 ]                                                                                                                     # | || Z=0 | END DEPS  ||
 rust_mirror = "bedrock/trit/mod.rs"                                                                                   # | || Z=0 | RUST=TRIT ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
 role = "Re-entrant 0x00..0x07 Floor 2C hub routing types/codec/arith balanced trit ABI"                               # | || Z=0 | ROLE      ||
-                                                                                                                      # | || Z=0 | HDR 08A   ||
+# || | ---[ B.2.2: Floors 3..4 Header Blueprints (`abi_tables`, `readers`) ]------------------------------------------- | || [B.2.2] H_3_4   ||
 [[headers]]                                                                                                           # | || Z=+1 | HDR 08A  ||
 path = "bedrock/registers/types.h"                                                                                    # | || Z=0 | REG TYPES ||
 floor = "abi_tables"                                                                                                  # | || Z=0 | FLR=3     ||
 rank = 3                                                                                                              # | || Z=0 | RANK=3    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 depends_on = ["bedrock/prelude.h", "bedrock/sentinels/codes.h", "bedrock/trit/trit.h"]                                # | || Z=0 | DEPS=3    ||
 rust_mirror = "bedrock/registers/types.rs"                                                                            # | || Z=0 | RUST=RTYP ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
@@ -524,7 +564,7 @@ role = "27-slot signed tribble bounds (-13..+13), plane/index enums & span/plane
 path = "bedrock/registers/bank.h"                                                                                     # | || Z=0 | REG BANK  ||
 floor = "abi_tables"                                                                                                  # | || Z=0 | FLR=3     ||
 rank = 3                                                                                                              # | || Z=0 | RANK=3    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 depends_on = ["bedrock/registers/types.h"]                                                                            # | || Z=0 | DEPS=1    ||
 rust_mirror = "bedrock/registers/bank.rs"                                                                             # | || Z=0 | RUST=RBNK ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
@@ -534,7 +574,7 @@ role = "208B omnicode_regbank_t POD, 5 static offset pins & Z0-drop R/W accessor
 path = "bedrock/registers/table.h"                                                                                    # | || Z=0 | REG TABLE ||
 floor = "abi_tables"                                                                                                  # | || Z=0 | FLR=3     ||
 rank = 3                                                                                                              # | || Z=0 | RANK=3    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 depends_on = [                                                                                                        # | || Z=0 | DEPS=3    ||
   "bedrock/prelude/bytes.h",                                                                                          # | || Z=0 | DEP 1     ||
   "bedrock/registers/types.h",                                                                                        # | || Z=0 | DEP 2     ||
@@ -548,7 +588,7 @@ role = "27-slot RegisterTable POD, canonical ROM seed, verifier & byte comparato
 path = "bedrock/registers/registers.h"                                                                                # | || Z=0 | REGISTERS ||
 floor = "abi_tables"                                                                                                  # | || Z=0 | FLR=3     ||
 rank = 3                                                                                                              # | || Z=0 | RANK=3    ||
-status = "active"                                                                                                     # | || Z=0 | ACTIVE    ||
+status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 limb_bit = "0x08"                                                                                                     # | || Z=0 | BIT=0x08  ||
 need_macro = "OMNI_BEDROCK_NEED_REGISTERS"                                                                            # | || Z=0 | NEED_REG  ||
 depends_on = [                                                                                                        # | || Z=0 | DEPS=6    ||
@@ -569,11 +609,11 @@ floor = "readers"                                                               
 rank = 4                                                                                                              # | || Z=0 | RANK=4    ||
 status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 limb_bit = "0x10"                                                                                                     # | || Z=0 | BIT=0x10  ||
+hub_limb_bit = "0x01"                                                                                                 # | || Z=0 | HBIT=0x01 ||
 need_macro = "OMNI_BEDROCK_NEED_SENTINEL_READER"                                                                      # | || Z=0 | NEED_SR   ||
-depends_on = [                                                                                                        # | || Z=0 | DEPS=3    ||
-  "bedrock/prelude.h",                                                                                                # | || Z=0 | DEP 1     ||
-  "bedrock/scan/scan.h",                                                                                              # | || Z=0 | DEP 2     ||
-  "bedrock/sentinels/sentinels.h",                                                                                    # | || Z=0 | DEP 3     ||
+depends_on = [                                                                                                        # | || Z=0 | DEPS=2    ||
+  "bedrock/scan/scan.h",                                                                                              # | || Z=0 | DEP 1     ||
+  "bedrock/sentinels/sentinels.h",                                                                                    # | || Z=0 | DEP 2     ||
 ]                                                                                                                     # | || Z=0 | END DEPS  ||
 rust_mirror = "bedrock/readers/sentinels.rs"                                                                          # | || Z=0 | RUST=SRDR ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
@@ -585,11 +625,11 @@ floor = "readers"                                                               
 rank = 4                                                                                                              # | || Z=0 | RANK=4    ||
 status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
 limb_bit = "0x20"                                                                                                     # | || Z=0 | BIT=0x20  ||
+hub_limb_bit = "0x02"                                                                                                 # | || Z=0 | HBIT=0x02 ||
 need_macro = "OMNI_BEDROCK_NEED_REG_READER"                                                                           # | || Z=0 | NEED_RR   ||
-depends_on = [                                                                                                        # | || Z=0 | DEPS=3    ||
-  "bedrock/prelude.h",                                                                                                # | || Z=0 | DEP 1     ||
-  "bedrock/scan/scan.h",                                                                                              # | || Z=0 | DEP 2     ||
-  "bedrock/registers/registers.h",                                                                                    # | || Z=0 | DEP 3     ||
+depends_on = [                                                                                                        # | || Z=0 | DEPS=2    ||
+  "bedrock/scan/scan.h",                                                                                              # | || Z=0 | DEP 1     ||
+  "bedrock/registers/registers.h",                                                                                    # | || Z=0 | DEP 2     ||
 ]                                                                                                                     # | || Z=0 | END DEPS  ||
 rust_mirror = "bedrock/readers/registers.rs"                                                                          # | || Z=0 | RUST=RRDR ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
@@ -600,7 +640,7 @@ path = "bedrock/readers/tablet.h"                                               
 floor = "readers"                                                                                                     # | || Z=0 | FLR=4     ||
 rank = 4                                                                                                              # | || Z=0 | RANK=4    ||
 status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
-limb_bit = "0x04"                                                                                                     # | || Z=0 | BIT=0x04  ||
+hub_limb_bit = "0x04"                                                                                                 # | || Z=0 | HBIT=0x04 ||
 need_macro = "OMNI_BEDROCK_NEED_TABLET_READER"                                                                        # | || Z=0 | NEED_TR   ||
 depends_on = [                                                                                                        # | || Z=0 | DEPS=2    ||
   "bedrock/prelude.h",                                                                                                # | || Z=0 | DEP 1     ||
@@ -615,18 +655,21 @@ path = "bedrock/readers/readers.h"                                              
 floor = "readers"                                                                                                     # | || Z=0 | FLR=4     ||
 rank = 4                                                                                                              # | || Z=0 | RANK=4    ||
 status = "active_standard"                                                                                            # | || Z=0 | ACTIVE+1  ||
+hub_mask = "0x07"                                                                                                     # | || Z=0 | HUB=0x07  ||
 need_macro = "OMNI_BEDROCK_NEED_READERS"                                                                              # | || Z=0 | NEED_RDR  ||
-depends_on = [                                                                                                        # | || Z=0 | DEPS=5    ||
-  "bedrock/prelude.h",                                                                                                # | || Z=0 | DEP 1     ||
-  "bedrock/chassis/chassis.h",                                                                                        # | || Z=0 | DEP 2     ||
-  "bedrock/readers/sentinels.h",                                                                                      # | || Z=0 | DEP 3     ||
-  "bedrock/readers/registers.h",                                                                                      # | || Z=0 | DEP 4     ||
-  "bedrock/readers/tablet.h",                                                                                         # | || Z=0 | DEP 5     ||
+depends_on = [                                                                                                        # | || Z=0 | DEPS=7    ||
+  "bedrock/chassis/chassis.h",                                                                                        # | || Z=0 | DEP 1     ||
+  "bedrock/scan/scan.h",                                                                                              # | || Z=0 | DEP 2     ||
+  "bedrock/sentinels/sentinels.h",                                                                                    # | || Z=0 | DEP 3     ||
+  "bedrock/registers/registers.h",                                                                                    # | || Z=0 | DEP 4     ||
+  "bedrock/readers/sentinels.h",                                                                                      # | || Z=0 | DEP 5     ||
+  "bedrock/readers/registers.h",                                                                                      # | || Z=0 | DEP 6     ||
+  "bedrock/readers/tablet.h",                                                                                         # | || Z=0 | DEP 7     ||
 ]                                                                                                                     # | || Z=0 | END DEPS  ||
 rust_mirror = "bedrock/readers/mod.rs"                                                                                # | || Z=0 | RUST=RDRS ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
 role = "Floor 4 3-limb re-entrant hub & standalone readers doorway"                                                   # | || Z=0 | ROLE      ||
-                                                                                                                      # | || Z=0 | HDR 11    ||
+# || | ---[ B.2.3: Floors 5..6 Header Blueprints (`pass2_reserved`, `orchestrator`) ]---------------------------------- | || [B.2.3] H_5_6   ||
 [[headers]]                                                                                                           # | || Z=+1 | HDR 11   ||
 path = "bedrock/capabilities/capabilities.h"                                                                          # | || Z=0 | PASS2 CAP ||
 floor = "pass2_reserved"                                                                                              # | || Z=0 | FLR=5     ||
@@ -679,123 +722,222 @@ routes = [                                                                      
 ]                                                                                                                     # | || Z=0 | END ROUTE ||
 rust_mirror = "bedrock/lib.rs"                                                                                        # | || Z=0 | RUST=LIB  ||
 asm_safe = true                                                                                                       # | || Z=0 | ASM=TRUE  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] [/B.2]    ||
-# ||                                                                                                                      || [B.3] OPEN      ||
-# || +---[ B.3: Sub-Assembly 3.3: Re-Entrant Orchestrator Limb Bitmask Stages | Z=0 CHAMBER ]---------------------------+ || [B.3] STAGES    ||
-# || | Pins accumulative Stage 0..4 masks exercised by c_bedrock_orchestrator_test.c (`0x00 -> 0x3F`).                  | || [B.3] STAGE_PIN ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: {Circle} Re-Entrant Orchestrator Limb Bitmask Stages | Z=0 CHAMBER ]------------------------------------+ || [B.3] STAGES    ||
+# || | DOC: WHAT - Pins the monotonic Stage 0..4 limb bitmasks exercised by `c_bedrock_orchestrator_test.c`.            | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Proves each re-entrant include pass accumulates limbs cleanly (`0x00 -> 0x3F`) without cycles.       | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Anchored as `[orchestrator.stages]` key-value flags audited by Block 4 T4 tests.                     | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Monotonic Stage 0..4 Limb Bitmask Flags ([orchestrator.stages]) ]----------------------------------- | || [B.3.1] STAGES  ||
 [orchestrator.stages]                                                                                                 # | || Z=+1 | STAGES   ||
 stage_0 = "0x00"                                                                                                      # | || Z=0 | STAGE 0   ||
 stage_1 = "0x01"                                                                                                      # | || Z=0 | STAGE 1   ||
-stage_2 = "0x03"                                                                                                      # | || Z=0 | STAGE 2   ||
-stage_3 = "0x2F"                                                                                                      # | || Z=0 | STAGE 3   ||
-stage_4 = "0x3F"                                                                                                      # | || Z=0 | STAGE 4   ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] [/B.3]    ||
-# ||   + - [ B.4: Body Contract Sanctuary | BODY --> AUDIT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - + || [B.4] Z=-1 BOX  ||
-# ||   : @body_contract archetype=data_contract|no_leak=true                                                            : || [B.4] CONTRACT  ||
-# ||   : All 7 floors and 35 header blueprints mapped strictly upward to bedrock.h; yielding cleanly to Block 4 Audit.  : || [B.4] HANDOFF   ||
+stage_2 = "0x03"                                                                                                      # | || [B.3.1] STAGE_2 ||
+stage_3 = "0x2F"                                                                                                      # | || [B.3.1] STAGE_3 ||
+stage_4 = "0x3F"                                                                                                      # | || [B.3.1] STAGE_4 ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Like wiring a house floor by floor so upstairs rooms never power basement joists.       : || [B.4] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Acyclic rank graph forbids reverse `#includes` and pins 1:1 Rust         : || [B.4] ENGINE    ||
+# ||   :   mirrors across 7 floors and 35 headers before splitting any sibling module.                                  : || [B.4] ENGINE+   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | no_leak=true                                        : || [B.4] CONTRACT  ||
+# ||   : All 7 floors and 35 header blueprints mapped strictly upward to `bedrock.h`; yielding cleanly to Block 4.      : || [B.4] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 # +=======================================================================================================================+===================+
 
-# +===========================================================================================================================================+
-# || BLOCK 4: AUDIT BLOCK | [V&V] T4 Gate | Include House Acyclic DAG, Counts & Pass-2 Parity Verification                || [Z:+1] AUDIT    ||
-# ||                                                                                                                      || [A.0] OPEN      ||
-# || +---[ A.0: QA INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] ------------------------------------+ || Z=0 | A.0: MAP  ||
-# || | [A.1] [VERIFY] [audit.invariants] | [A.2] [VALIDATE] [audit.checks] | [A.3] [TRIAD] Quad-State T4 Matrix         | || Z=-1 | MAP      ||
-# ||   + - [ [A.0] DUAL-AUDIENCE WHY & @audit_contract HANDSHAKE | Z=-1 SANCTUARY ] ------------------------------------+ || Z=-1 | SANCTUARY||
-# ||   : WHY Everyday: Checks that every header floor rests only on lower floors before C and Rust share definitions.   : || Z=-1 | WHY      ||
-# ||   : WHY Systems: Pairs Verification (exact floor/header counts) + Validation (omnicheck, seals & polyglot CMake).  : || Z=-1 | WHY      ||
-# ||   : GATE: AUDIT VERIFIED & VALIDATED (+1:PROCEED) --> CLOSING BLOCK (Staged Blueprint vs Sealed Handoff State).    : || Z=-1 | HANDOFF  ||
-# ||   : @audit_contract archetype=data_contract | verify=calipers | validate=full_matrix                               : || Z=-1 | CONTRACT ||
-# ||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                       : || Z=-1 | CONTRACT+||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.0]    ||
-# ||                                                                                                                      || [A.1] OPEN      ||
-# || +---[ A.1: [VERIFY] MACHINE-CHECKED HOUSE DAG & COUNT INVARIANTS ([audit.invariants]) | Z=0 CHAMBER ] -------------+ || Z=0 | A.1 VERIFY||
-[audit.invariants]                                                                                                    # | || Z=+1 | TABLE    ||
-floor_count = 7                                                                                                       # | || Z=0 | FLOORS=7  ||
-header_count = 35                                                                                                     # | || Z=0 | HDRS=35   ||
-active_headers = 33                                                                                                   # | || Z=0 | ACTIVE=33 ||
-scaffold_headers = 0                                                                                                  # | || Z=0 | STAGED=0  ||
-planned_pass2_headers = 2                                                                                             # | || Z=0 | PASS2=2   ||
-active_floor = 4                                                                                                      # | || Z=0 | ACT_FLR=4 ||
-next_floor = 5                                                                                                        # | || Z=0 | NXT_FLR=5 ||
-acyclic_downward_dag = true                                                                                           # | || Z=0 | ACYCLIC   ||
-no_empty_pass2_files = true                                                                                           # | || Z=0 | NO PASS2  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.1]    ||
-# ||                                                                                                                      || [A.2] OPEN      ||
-# || +---[ A.2: [VALIDATE] VERIFICATION & VALIDATION MATRIX ([audit.checks]) | Z=0 CHAMBER ] ---------------------------+ || Z=0 | A.2 CHECK ||
-[audit.checks]                                                                                                        # | || Z=+1 | VALIDATE ||
-omnicheck_toml = "omnicheck toml include/registry.toml -v"                                                            # | || Z=0 | TOML CHK  ||
-omnicheck_seal = "omnicheck seal --verify include/registry.toml"                                                      # | || Z=0 | SEAL CHK  ||
-cargo_test = "cargo test"                                                                                             # | || Z=0 | CARGO TST ||
-playtest_cmd = "cargo run --bin track0_playtest"                                                                      # | || Z=0 | PLAYTEST  ||
-parity_targets = [                                                                                                    # | || Z=0 | PARITY    ||
-    "include/bedrock/prelude.h",                                                                                      # | || Z=0 | FLOOR 0   ||
-    "include/bedrock/chassis/chassis.h",                                                                              # | || Z=0 | FLOOR 1   ||
-    "include/bedrock/scan/types.h",                                                                                   # | || Z=0 | FLOOR 2A  ||
-    "include/bedrock/scan/parse.h",                                                                                   # | || Z=0 | FLOOR 2B  ||
-    "include/bedrock/scan/vault.h",                                                                                   # | || Z=0 | FLOOR 2C  ||
-    "include/bedrock/scan/scan.h",                                                                                    # | || Z=0 | FACADE 2  ||
-    "include/bedrock/bedrock.h",                                                                                      # | || Z=0 | FLOOR 6   ||
-    "include/bedrock/readers/tablet.h",                                                                               # | || Z=0 | FLOOR 4T  ||
-    "include/bedrock/readers/readers.h",                                                                              # | || Z=0 | FLOOR 4H  ||
-    "bedrock/lib.rs",                                                                                                 # | || Z=0 | RUST LIB  ||
-]                                                                                                                     # | || Z=0 | END LIST  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.2]    ||
-# ||                                                                                                                      || [A.3] OPEN      ||
-# || +---[ A.3: [TRIAD] QUAD-STATE T4 TRIPWIRE MATRIX ([audit.tripwires]) | Z=0 CHAMBER ] ------------------------------+ || Z=0 | A.3 T4    ||
-[audit.tripwires]                                                                                                     # | || Z=+1 | TRIPWIRES||
-proceed_pos1 = "All 7 floors, 35 headers, Rust mirrors, and C99..C23/C++20..23 suites pass cleanly"                   # | || Z=+1 | +1 OK    ||
-await_0 = "Flrs 0..4 +1:STANDARD active across 33 headers; PASS-2 absent cleanly"                                     # | || Z=0 |  0 AWAIT  ||
-rollback_neg1 = "Any upward #include inversion, duplicate prelude, or count mismatch aborts cleanly"                  # | || Z=-1 | -1 BRAKE ||
-halt_null = "Premature Pass-2 file creation flipping __has_include and breaking 0x3F locks gate"                      # | || Z=-1 | NULL HALT||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/A.3]    ||
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Include 4x4 Proofs & DAR   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Registry 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]---------------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Include House data contract (`[audit.invariants]` + 4x4 proofs + DAR + Proof Sheet).    | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 7 floors, 35 headers & acyclic DAG bounds.           | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` upward `#include`, duplicate prelude & Pass-2 halts. | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` live parity across C headers, Rust & registry.       | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (House DAG & Header Bounds) | Z=0 ALWAYS_PASS ]------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Pins 7 floors, 35 planned headers (33 active, 2 Pass-2), acyclic downward DAG & no empty Pass-2s.    | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on fractured Include House floor counts.      | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` enforces exact floor & header bounds verified before C/Rust compilation.        | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Checked House DAG & Count Bounds ([audit.invariants]) ]------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
+floor_count = 7                                                                                                       # | || [A.1.1] FLOORS  ||
+header_count = 35                                                                                                     # | || [A.1.1] HDRS    ||
+active_headers = 33                                                                                                   # | || [A.1.1] ACTIVE  ||
+active_standard_headers = 32                                                                                          # | || [A.1.1] STD_HDR ||
+asm_safe_active_headers = 33                                                                                          # | || [A.1.1] ASM_SAFE||
+rust_mirror_count = 26                                                                                                # | || [A.1.1] RUST_MIR||
+scaffold_headers = 0                                                                                                  # | || [A.1.1] STAGED  ||
+planned_pass2_headers = 2                                                                                             # | || [A.1.1] PASS2   ||
+active_floor = 4                                                                                                      # | || [A.1.1] ACTFLR  ||
+next_floor = 5                                                                                                        # | || [A.1.1] NXTFLR  ||
+option_a_vault_cols = 143                                                                                             # | || [A.1.1] VAULT_W ||
+max_line_cols = 100                                                                                                   # | || [A.1.1] MAX_COL ||
+acyclic_downward_dag = true                                                                                           # | || [A.1.1] ACYCLIC ||
+no_empty_pass2_files = true                                                                                           # | || [A.1.1] NOPASS2 ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` triggers on upward `#include` or empty Pass-2s.   | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves C headers, CMake & `omnicheck` reject reverse floor dependencies & `__has_include` skew.      | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares adversarial fault triggers without mutating headers on disk.           | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_upward_include = "returns -1:ROLLBACK when any header includes a strictly higher floor"                        # | || [A.2.1] UP_INC  ||
+reject_duplicate_prelude = "returns -1:ROLLBACK when prelude.h macros re-define outside Floor 0"                      # | || [A.2.1] DUP_PRL ||
+reject_premature_pass2 = "triggers NULL:HALT when Pass-2 stub flips __has_include & breaks 0x3F"                      # | || [A.2.1] PASS2_H ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures live parity across `registry.toml`, 10 mirrored C/Rust targets, `seal --verify` & CTest.    | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents header-floor drift before C99..C23 / Rust builds run (`< +1:CLEAR` flags mismatch fast).    | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` runs `omnicheck`, `cargo test` & `track0_playtest` over all pinned targets.     | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml include/registry.toml -v"                                                            # | || [A.3.1] TOMLCHK ||
+omnicheck_seal = "omnicheck seal --verify include/registry.toml"                                                      # | || [A.3.1] SEALCHK ||
+c_header_cmd = "omnicheck c include/bedrock/scan/parse.h"                                                             # | || [A.3.1] CHDRCHK ||
+asm_probe_cmd = "gcc -D__ASSEMBLER__ -I include -E -P -x assembler-with-cpp"                                          # | || [A.3.1] ASMCHK  ||
+ctest_cmd = "ctest --test-dir ../target/cmake_track0 --output-on-failure"                                             # | || [A.3.1] CTEST   ||
+cargo_test = "cargo test"                                                                                             # | || [A.3.1] CARGTST ||
+playtest_cmd = "cargo run --bin track0_playtest"                                                                      # | || [A.3.1] PLAYTST ||
+relational_invariant = "registry.toml (7 floors, 35 headers) == include/bedrock/** & bedrock/lib.rs"                  # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
+parity_targets = [                                                                                                    # | || [A.3.1] PARITY  ||
+    "include/bedrock/prelude.h",                                                                                      # | || [A.3.1] FLOOR0  ||
+    "include/bedrock/chassis/chassis.h",                                                                              # | || [A.3.1] FLOOR1  ||
+    "include/bedrock/sentinels/sentinels.h",                                                                          # | || [A.3.1] FLOOR2A ||
+    "include/bedrock/scan/scan.h",                                                                                    # | || [A.3.1] FLOOR2B ||
+    "include/bedrock/trit/trit.h",                                                                                    # | || [A.3.1] FLOOR2C ||
+    "include/bedrock/registers/registers.h",                                                                          # | || [A.3.1] FLOOR3  ||
+    "include/bedrock/readers/tablet.h",                                                                               # | || [A.3.1] FLOOR4T ||
+    "include/bedrock/readers/readers.h",                                                                              # | || [A.3.1] FLOOR4H ||
+    "include/bedrock/bedrock.h",                                                                                      # | || [A.3.1] FLOOR6  ||
+    "bedrock/lib.rs",                                                                                                 # | || [A.3.1] RUSTLIB ||
+]                                                                                                                     # | || [A.3.1] END_LST ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up `bedrock.h` & C99..C23/C++20..23 consumer behavior, 4-Signal Quad & DAR map.       | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Circular `#include` loops halt compilers blindly; forward DAG + Halting Gate lock bottom-up order.   | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Binds rung rank, 4 signals (`+1:CLEAR`..`NULL:TRIPWIRE`) & DAR repair pointers cleanly.              | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Include House -> C99..C23 headers & bedrock Rust mirrors 1 layer up"                            # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if upward #include, Pass-2 stub, or seal break triggers"                                # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> all 7 floors, 35 header records & C/Rust mirrors pass cleanly"                              # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> Floors 0..4+6 active while Floor 5 Pass-2 held cleanly as 0:AWAIT"                              # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> upward #include, duplicate prelude, or count drift via [audit.dar]"                         # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> premature Pass-2 stub flipping __has_include -> Operator"                           # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync floor/hdr counts"                        # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=include/bedrock/** | res=R10 | restore=prune upward #include"                      # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=bedrock/lib.rs | res=R15 | restore=run cargo & playtest"                         # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=registry.toml | res=R5 | restore=sync Pass-2 | halt=NULL"                         # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents staged Pass-2 `0:AWAIT` headers from claiming Sound completion prematurely.                 | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms every C header rests only on lower floors before compiling shared code.        : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Binds 7-floor Include House DAG bounds with 1:1 Rust/C parity checks.      : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
-# +===========================================================================================================================================+
-# || BLOCK 5: CLOSING BLOCK | Baton Delivery, 4 T4 Switch Positions & 1 Chronicles 28:13 Seal                             || [Z:+1] CLOSING  ||
-# ||                                                                                                                      || [C.0] OPEN      ||
-# || +---[ C.0: CLOSING INDEX, AUDIT --> CLOSING GATE & DUAL-AUDIENCE WHY | Z=0 ATRIUM ] -------------------------------+ || Z=0 | C.0: MAP  ||
-# || | [C.1] [closing.handoff] | [C.2] [closing.positions] (+1 / 0 / -1 / NULL) | [C.3] [closing.seal] & WEB Echo       | || Z=-1 | MAP      ||
-# ||   + - [ [C.0] DUAL-AUDIENCE WHY & @closing_contract HANDSHAKE | Z=-1 SANCTUARY ] ----------------------------------+ || Z=-1 | SANCTUARY||
-# ||   : WHY Everyday: Confirms the blueprint of every header floor is locked cleanly before we carve any C code.       : || Z=-1 | WHY      ||
-# ||   : WHY Systems: Holds cleanly at 0:AWAIT while scoping 4 build/audit baton consumers across Rust, C & omnicheck.  : || Z=-1 | WHY      ||
-# ||   : GATE: AUDIT VERIFIED (+1:PROCEED) --> CLOSING OUTPUT PORT --> 4 Include-House Baton Consumers.                 : || Z=-1 | HANDOFF  ||
-# ||   : @closing_contract archetype=data_contract_closing | baton_consumers=4                                          : || Z=-1 | CONTRACT ||
-# ||   : @closing_contract+ t4_state=0:AWAIT | t4_positions=4 | third_key=true | no_leak=true                           : || Z=-1 | CONTRACT+||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || Z=0 | [/ASIDE]  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || Z=0 | [/C.0]    ||
-# ||                                                                                                                      || [C.1] OPEN      ||
-# || +---[ C.1: INCLUDE HOUSE BATON HANDOFF ([closing.handoff]) | Z=0 CHAMBER ] ----------------------------------------+ || [Z:0] C.1 BATON ||
-[closing.handoff]                                                                                                     # | || Z=+1 | HANDOFF  ||
-orchestrator_target = "include/bedrock/bedrock.h"                                                                     # | || Z=0 | ORCHEST   ||
-front_doorway = "include/bedrock/readers/readers.h"                                                                   # | || Z=0 | DOORWAY   ||
-contract_role = "Floor 0..6 acyclic header topology aligned 1:1 with Track 0 Rust mirrors"                            # | || Z=0 | ROLE      ||
-downstream_consumers = [                                                                                              # | || Z=0 | CONSUMERS ||
-    "track_0:include/bedrock",                                                                                        # | || Z=0 | HDR TREE  ||
-    "track_0:bedrock/rust_mirrors",                                                                                   # | || Z=0 | RUST MODS ||
-    "track_0:cmake_polyglot_matrix",                                                                                  # | || Z=0 | POLYGLOT  ||
-    "track_7:validator/omnicheck",                                                                                    # | || Z=0 | VALIDATOR ||
-]                                                                                                                     # | || Z=0 | END LIST  ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.1]    ||
-# ||                                                                                                                      || [C.2] OPEN      ||
-# || +---[ C.2: QUAD-STATE T4 OPERATIONAL SWITCH POSITIONS ([closing.positions]) | Z=0 CHAMBER ] -----------------------+ || Z=0 | C.2 T4    ||
-[closing.positions]                                                                                                   # | || Z=+1 | SWITCHES ||
-proceed_pos1 = "+1:PROCEED -> Floors 0..4 active across 33 headers, sealed, and C/C++/Rust verified"                  # | || Z=+1 | +1 OK    ||
-await_0 = "Flrs 0..4 active +1 (33 headers); 0 scan scaffolds remain; PASS-2 absent"                                  # | || Z=0 |  0 AWAIT  ||
-rollback_neg1 = "-1:ROLLBACK -> Header dependency inversion, duplicate prelude, or parity drift"                      # | || Z=-1 | -1 BRAKE ||
-halt_null = "NULL:HALT -> Premature Pass-2 file corrupting 0x3F mask or broken seal locks house"                      # | || Z=-1 | NULL HALT||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.2]    ||
-# ||                                                                                                                      || [C.3] OPEN      ||
-# || +---[ C.3: RECONCILIATION SEAL & WEB ECHO ([closing.seal]) | Z=0 CHAMBER ] ----------------------------------------+ || [C.3] SEAL      ||
-[closing.seal]                                                                                                        # | || Z=+1 | SEAL     ||
-coordinate = "v0.1.3-dev"                                                                                             # | || Z=0 | COORD     ||
-t4_state = "0:AWAIT"                                                                                                  # | || Z=0 | T4 STATE  ||
-status = "TRACK0_INCLUDE_HOUSE_FLOOR4_ACTIVE"                                                                         # | || Z=0 | F4 ACTIVE ||
-# ||   + - [ SCRIPTURE:THIRD:KEY | UNSEALED BY 1 CHRONICLES 28:13 ] - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] 3RD KEY  ||
-# ||   : @scripture_third_key Genesis 28:5 (open:WEB) [C3.49[-0+00]]                                                    : || [Z:-1] 3RD KEY  ||
-# ||   :   "Isaac sent Jacob away. He went to Paddan Aram to Laban, son of Bethuel the Syrian, Rebekah's brother,       : || [Z:-1] VERSE    ||
-# ||   :    Jacob's and Esau's mother."                                                                                 : || [Z:-1] VERSE+   ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] [/C.3]    ||
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=include_house | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Include House registry closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).            | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` Floor 0..6 header topology & 4 C/Rust/omnicheck baton consumers.  | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.         | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.3` + `A.5` Proof Sheet at `0:AWAIT`.      | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`rest` at `0:AWAIT`), 13-key `data_contract_closing` contract.       | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Include House Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]--------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Declares `include_house` role, `floor_4_active` lifecycle & C/Rust `downstream_consumers`.           | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden C/C++ initialization: `bedrock.h` & `readers.h` orchestrate include order acyclically.   | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers verify Block 4 `A.5` Proof Sheet before syncing headers against `downstream_consumers`.    | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Include House Baton Consumers & Orchestrator ([closing.handoff]) ]---------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "include_house"                                                                                                # | || [C.1.1] ROLE    ||
+lifecycle = "floor_4_active"                                                                                          # | || [C.1.1] LIFE    ||
+orchestrator = "include/bedrock/bedrock.h"                                                                            # | || [C.1.1] ORCHEST ||
+front_doorway = "include/bedrock/readers/readers.h"                                                                   # | || [C.1.1] DOORWAY ||
+contract_role = "Floor 0..6 acyclic header topology aligned 1:1 with Track 0 Rust mirrors"                            # | || [C.1.1] DROLE   ||
+downstream_consumers = [                                                                                              # | || [C.1.1] BATONS  ||
+    "track_0:include/bedrock",                                                                                        # | || [C.1.1] HDR_0   ||
+    "track_0:bedrock/rust_mirrors",                                                                                   # | || [C.1.1] RUST_0  ||
+    "track_0:cmake_polyglot_matrix",                                                                                  # | || [C.1.1] POLY    ||
+    "track_7:validator/omnicheck",                                                                                    # | || [C.1.1] VALIDTR ||
+]                                                                                                                     # | || [C.1.1] END_B   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> Floors 0..4+6 (33 active) & Pass-2 sealed, C/C++/ASM/Rust green"                        # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Floors 0..4+6 active (33/35, 33/33 ASM-safe); Floor 5 Pass-2 absent"                            # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches header inversion or parity drift"                           # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks Include House"                          # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 Include House proof bench)"                           # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates Floor 0..6 header drift; steps to 0:AWAIT cleanly"                       # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Include House release for Operator"                       # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative Include Seal ([closing.seal]) | Z=0 RECORD ]------------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into authoritative Include House Proof Card (`0:AWAIT`).          | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` holds honest `0:AWAIT` (`floor_4_active`) while Floor 5 Pass-2 headers await.      | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + Floors 0..4+6 status before `[COMMIT]` evaluates.                    | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.3 (Floors 0..4+6 | 33 active | stages 0x00..0x3F)"                                         # | || [C.3.1] BODY    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "0:AWAIT"                                                                                                  # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK0_INCLUDE_HOUSE_FLOOR4_ACTIVE"                                                                         # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; settles cleanly at `rest` for Floor 4 active. : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract_closing | role=include_house | baton_consumers=4: || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=0:AWAIT | t4_positions=4 | double_rail=true | proof_bound=true                     : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=floor_4_active | commit_mode=rest | witness_states=4 | third_key=true             : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms every header floor's blueprint is locked before carving any new C code.        : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Holds calm `0:AWAIT` equilibrium across 4 consumers & Floors 0..4+6 parity: || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : All Floors 0..6 active headers & C/C++/Rust mirrors verified; baton open.   : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Floors 0..4+6 active across 33 headers; resting calmly pre-Floor 5 Pass-2.  : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags header dependency inversion or duplicate prelude cleanly.: || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Premature Pass-2 0x3F mask breach or broken seal locks the Include House.   : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Genesis 28:5 (open:WEB) [C3.49[-0+00]]                                                    : || [C.5] 3RD_KEY   ||
+# ||   :   "Isaac sent Jacob away. He went to Paddan Aram to Laban, son of Bethuel the Syrian, Rebekah's brother,       : || [C.5] 3RD_TXT   ||
+# ||   :    Jacob's and Esau's mother."                                                                                 : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
 # +=======================================================================================================================+===================+

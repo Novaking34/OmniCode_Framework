@@ -12,7 +12,7 @@ BLOCK 1: METADATA BLOCK
 @coordinate    13% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-11-21
-@updated       2026-11-21
+@updated       2026-11-28
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Track 0 Bedrock + Track 1/2 Transpiler Runway
@@ -80,8 +80,8 @@ Leg 0 Pass 1 replaces hope with an automated **Triangle of Equivalence**:
                    +---------------------------------+
 ----
 
-* **Traditional Code Reads BOTH Formats:** Both freestanding C/C++ (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/tablet_reader.h[tablet_reader.h]) and `no_std` Rust (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/lib.rs[bedrock/lib.rs]) ingest plain `.toml` AND geometric `100`-column `.tablet` vaults using zero heap allocations (`ALLOC_ZERO_HEAP`), proving `from_toml == from_tablet == compiled_bedrock` and recording exact disk provenance (`SourceFormat`, `SourceZone`, `SourceOrigin`).
-* **Native `.tape` / `.omni` Treats `.tablet` Directly as a Machine Object:** Paired with C and Rust, link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.tape[tablet_reader.tape] and link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.omni[tablet_reader.omni] express the OmniCode machine colliding outer walls (`100` cols), latching `BLOCK 1..5` and `ROOM X.Y`, decoding the `13` sentinels and `27` register slots, and raising `Tryte5` traps (`0xF3`, `0xF9`, `0xFB`) on violation.
+* **Traditional Code Reads BOTH Formats:** Both freestanding C/C++ (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/include/bedrock/readers/tablet.h[readers/tablet.h]) and `no_std` Rust (link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/lib.rs[bedrock/lib.rs]) ingest plain `.toml` AND geometric `100`-column `.tablet` vaults using zero heap allocations (`ALLOC_ZERO_HEAP`), proving `from_toml == from_tablet == compiled_bedrock` and recording exact disk provenance (`SourceFormat`, `SourceZone`, `SourceOrigin`).
+* **Native `.tape` / `.omni` Treats `.tablet` Directly as a Machine Object:** Paired with C and Rust, link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/tablet_reader/tablet_reader.tape[tablet_reader.tape] and link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/tablet_reader/tablet_reader.omni[tablet_reader.omni] express the OmniCode machine colliding outer walls (`100` cols), latching `BLOCK 1..5` and `ROOM X.Y`, decoding the `13` sentinels and `27` register slots, and raising `Tryte5` traps (`0xF3`, `0xF9`, `0xFB`) on violation.
 
 == Track 0 vs. Track 7 Separation and the Permanent Playtest Bridge
 
@@ -144,7 +144,7 @@ BLOCK 3: BODY BLOCK
 
 === Dogfooding Parity Inside Track 7 (`validator/rules/`)
 
-The same dual-format `from_toml == from_tablet == builtin` proof pattern now drives Track 7's own rule contracts under link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/structural_rulers.toml[validator/rules/structural_rulers.{toml,tablet}] and link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.toml[language_policies.{toml,tablet}], while `omnicheck track` reads `<TRACK N>/track.toml` (`TrackPolicy`) dynamically across both Track 0 and Track 7.
+The same dual-format `from_toml == from_tablet == builtin` proof pattern now drives Track 7's own rule contracts under link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/structural_rulers/structural_rulers.toml[validator/rules/structural_rulers/*.{toml,tablet}] and link:../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies/language_policies.toml[language_policies/*.{toml,tablet}], while `omnicheck track` reads `<TRACK N>/track.toml` (`TrackPolicy`) dynamically across both Track 0 and Track 7.
 
 == Lineage Context: Setting Up the Universal Transpiler and Dogfood Step
 
@@ -158,8 +158,8 @@ Inspecting the ancestral compiler & transpiler architecture preserved read-only 
 
 By pinning **identical semantics across `.toml`, `.tablet`, `C99..C23`/`C++20..C++23`, `no_std` Rust, and `.tape`/`.omni`** right at Leg 0:
 
-* **Structure Comes Before Emitter:** Track 2's future transpiler can read link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers.tablet[registers.tablet] and link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.tape[tablet_reader.tape] knowing the *exact bitwise `.toml`, `.h`, and `.rs` output it must reproduce* (`Triangle of Equivalence`), instead of guessing against toy strings.
-* **Agile `tier_1` Working Grammar:** link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/tablet_reader.tape[tablet_reader.tape] uses settled `tier_1_working` and `tier_0_bedrock` constructs while keeping domain nouns cleanly inside borders until Track 2 compiler bootstrapping puts real execution pressure on them.
+* **Structure Comes Before Emitter:** Track 2's future transpiler can read link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/data/abi/registers/registers.tablet[registers.tablet] and link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/tablet_reader/tablet_reader.tape[tablet_reader.tape] knowing the *exact bitwise `.toml`, `.h`, and `.rs` output it must reproduce* (`Triangle of Equivalence`), instead of guessing against toy strings.
+* **Agile `tier_1` Working Grammar:** link:../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/tablet_reader/tablet_reader.tape[tablet_reader.tape] uses settled `tier_1_working` and `tier_0_bedrock` constructs while keeping domain nouns cleanly inside borders until Track 2 compiler bootstrapping puts real execution pressure on them.
 
 ////
 ================================================================================

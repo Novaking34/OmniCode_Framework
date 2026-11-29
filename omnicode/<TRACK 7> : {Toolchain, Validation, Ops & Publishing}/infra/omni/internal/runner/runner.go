@@ -254,7 +254,9 @@ func openContext(opts Options, out, errOut io.Writer) (*Context, error) {       
         tmap[td.ID] = td                                                                                             // | || [B.1] MAP_ID    ||
         tmap[td.Alias] = td                                                                                          // | || [B.1] MAP_AL    ||
         if td.ID == "t7" {                                                                                           // | || [B.1] IF_T7     ||
-            presetsPath = filepath.Join(td.AbsPath, "infra", "omni", "presets.toml")                                 // | || [B.1] SET_PP    ||
+            presetsPath = filepath.Join(                                                                             // | || [B.1] SET_PP    ||
+                td.AbsPath, "infra", "omni", "data", "presets", "presets.toml",                                      // | || [B.1] SET_PP+   ||
+            )                                                                                                        // | || [B.1] SET_PPE   ||
         }                                                                                                            // | || [B.1] END_T7    ||
     }                                                                                                                // | || [B.1] END_LPTD  ||
     manifest, err := presets.LoadValidatedManifest(presetsPath)                                                      // | || [B.1] LD_MAN    ||
@@ -785,11 +787,9 @@ func (c *Context) gateTrack(tid string) error {                                 
     if err := c.testTrack(tid); err != nil {                                                                         // | || [B.3] G_TST     ||
         return fmt.Errorf("gate %s test failed: %w", tid, err)                                                       // | || [B.3] ERR_GTST  ||
     }                                                                                                                // | || [B.3] END_GTST  ||
-    if tid == "t7" {                                                                                                 // | || [B.3] IF_GT7    ||
-        if err := c.lintTrack(tid); err != nil {                                                                     // | || [B.3] G_LNT     ||
-            return fmt.Errorf("gate %s lint failed: %w", tid, err)                                                   // | || [B.3] ERR_GLNT  ||
-        }                                                                                                            // | || [B.3] END_GLNT  ||
-    }                                                                                                                // | || [B.3] END_GT7   ||
+    if err := c.lintTrack(tid); err != nil {                                                                         // | || [B.3] G_LNT     ||
+        return fmt.Errorf("gate %s lint failed: %w", tid, err)                                                       // | || [B.3] ERR_GLNT  ||
+    }                                                                                                                // | || [B.3] END_GLNT  ||
     if err := c.trackAudit(tid); err != nil {                                                                        // | || [B.3] G_TRK     ||
         return fmt.Errorf("gate %s track audit failed: %w", tid, err)                                                // | || [B.3] ERR_GTRK  ||
     }                                                                                                                // | || [B.3] END_GTRK  ||

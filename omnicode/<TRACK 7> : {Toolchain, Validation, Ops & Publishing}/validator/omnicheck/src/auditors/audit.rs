@@ -62,8 +62,8 @@ use crate::auditors::metadata::{
     inspect_open_border_adoc_span, strip_metadata_line_decor,
 };
 use crate::auditors::opening::{
-    has_c_call_token, has_rust_heap_alloc, has_standalone_c_ident, strip_c_comments_on_line,
-    strip_rust_comments_on_line,
+    has_c_call_token, has_rust_heap_alloc, has_standalone_c_ident, is_cargo_strict_toml_path,
+    strip_c_comments_on_line, strip_rust_comments_on_line,
 };
 use crate::core::{
     AuditTier, CheckReport, find_audit_frame_span, find_open_border_adoc_span,
@@ -159,6 +159,25 @@ pub struct AuditContractProfile {
     pub observed_go_self_audit: bool,
     /// Count of `func Test*` / `func Benchmark*` items inside Go Block 4.
     pub observed_go_unit_tests: usize,
+    /// True when Block 4 covers all 4 epistemic proof sections (Always Pass,
+    /// Never Fail, Live Assertions, Emergence).
+    pub observed_four_proof_sections: bool,
+    /// True when Block 4 contains a live relational assertions section/table.
+    pub observed_live_assertions: bool,
+    /// True when Block 4 declares a `[audit.dar]` / DAR localization table.
+    pub observed_dar_table: bool,
+    /// True when Block 4 declares a `[audit.proof_sheet]` / Valid+Sound Proof Sheet.
+    pub observed_proof_sheet: bool,
+    /// Ordered `(room, subsection)` tags (`A.1.1`, `A.4.3`) inside Block 4 rooms.
+    pub subsections_found: Vec<(usize, usize)>,
+    /// Working rooms `A.1..A.5` (excluding `A.0` and `[WHY]`) missing `DOC: WHAT/WHY/HOW`.
+    pub working_rooms_missing_doc: Vec<usize>,
+    /// Proof rooms `A.1..A.4` missing any `A.x.y:` subsection divider.
+    pub working_rooms_missing_subsections: Vec<usize>,
+    /// Block 4 lines carrying empty `||                 ||` right gutters.
+    pub blank_gutter_lines: Vec<usize>,
+    /// Uncommented root `[audit.*]` tables found inside a Cargo-strict manifest.
+    pub cargo_audit_forbidden_tables: Vec<(usize, String)>,
     /// Hard geometry or monotonic/class errors observed inside Block 4.
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between declared `@audit_contract` and live Block 4 QA.
@@ -188,6 +207,15 @@ pub struct AuditAssessment {
 /// Extracts Block 4 QA Bench chambers, `140`-col frame geometry, non-destructive
 /// safety signals, and [`AuditContractProfile`] truth values across formats.
 pub fn extract_audit_profile_with_rules(
+    text: &str,
+    kind: MetadataFileKind,
+    rules: &RuleSet,
+) -> AuditContractProfile {
+    extract_audit_profile_inner(None, text, kind, rules)
+}
+
+fn extract_audit_profile_inner(
+    path: Option<&Path>,
     text: &str,
     kind: MetadataFileKind,
     rules: &RuleSet,
@@ -280,10 +308,98 @@ pub fn extract_audit_profile_with_rules(
         prof.has_skeleton_marker = true;
     }
 
+    let cargo_strict =
+        kind == MetadataFileKind::Toml && path.is_some_and(is_cargo_strict_toml_path);
     let block_slice = &lines[b4_idx..block5_idx.min(lines.len())];
-    scan_block4_slice(block_slice, b4_line, kind, rules, &mut prof);
-    verify_audit_contract_consistency(block_slice, kind, rules, &mut prof);
+    scan_block4_slice(block_slice, b4_line, kind, cargo_strict, rules, &mut prof);
+    verify_audit_contract_consistency(block_slice, kind, cargo_strict, rules, &mut prof);
     prof
+}
+
+fn detect_audit_doc_triad_marker(clean: &str) -> Option<u8> {
+    let body = clean.trim_start_matches('|').trim_start();
+    if body.starts_with("DOC: WHAT") {
+        Some(0)
+    } else if body.starts_with("DOC: WHY") {
+        Some(1)
+    } else if body.starts_with("DOC: HOW") {
+        Some(2)
+    } else {
+        None
+    }
+}
+
+fn detect_audit_subsection_decl(raw_line: &str, clean: &str) -> Option<(usize, usize)> {
+    if raw_line.contains("DOC:")
+        || raw_line.contains("For Everyday")
+        || raw_line.contains("For Systems")
+        || raw_line.contains("For Verifiers")
+        || raw_line.contains("@audit_contract")
+        || clean.contains("BLOCK 4:")
+        || clean.contains("Level 2 ")
+    {
+        return None;
+    }
+    let body = clean.trim_start_matches('|').trim_start();
+    let rt = raw_line.trim_start();
+    let is_explicit = body.starts_with("---[")
+        || body.starts_with("--- ")
+        || body.starts_with("A.")
+        || rt.starts_with("# ---[")
+        || rt.starts_with("# A.")
+        || rt.starts_with("// ---[")
+        || rt.starts_with("// A.");
+    if !is_explicit {
+        return None;
+    }
+    let bytes = body.as_bytes();
+    for i in 0..bytes.len().saturating_sub(4) {
+        if bytes[i] == b'A' && bytes[i + 1] == b'.' {
+            let prev_ok = i == 0 || matches!(bytes[i - 1], b' ' | b'[' | b'(' | b'-');
+            if !prev_ok {
+                continue;
+            }
+            let mut j = i + 2;
+            while j < bytes.len() && bytes[j].is_ascii_digit() {
+                j += 1;
+            }
+            if j == i + 2 || j >= bytes.len() || bytes[j] != b'.' {
+                continue;
+            }
+            let sec_str = &body[i + 2..j];
+            let mut k = j + 1;
+            while k < bytes.len() && bytes[k].is_ascii_digit() {
+                k += 1;
+            }
+            if k == j + 1 || k >= bytes.len() || bytes[k] != b':' {
+                continue;
+            }
+            if let (Ok(sec), Ok(sub_idx)) =
+                (sec_str.parse::<usize>(), body[j + 1..k].parse::<usize>())
+                && sec >= 1
+                && sub_idx >= 1
+            {
+                return Some((sec, sub_idx));
+            }
+        }
+    }
+    None
+}
+
+fn strip_frame_chrome_for_t4(upper: &str) -> String {
+    let mut s = upper.to_string();
+    for pat in [
+        "[Z:+1]",
+        "[Z:-1]",
+        "[Z:0]",
+        "Z=+1",
+        "Z=-1",
+        "Z=0",
+        "T4 INTERLOCK",
+    ] {
+        s = s.replace(pat, " ");
+    }
+    s
 }
 
 /// Scans Block 4 lines for `A.0 -> A.1..A.N` rooms, classes, Z-markers, V&V cues,
@@ -292,6 +408,7 @@ fn scan_block4_slice(
     block_slice: &[&str],
     scan_start_ln: usize,
     kind: MetadataFileKind,
+    cargo_strict: bool,
     rules: &RuleSet,
     prof: &mut AuditContractProfile,
 ) {
@@ -313,7 +430,14 @@ fn scan_block4_slice(
     let mut sec1_always_pass = false;
     let mut sec2_never_fail = false;
     let mut sec3_invariants = false;
+    let mut sec3_assertions = false;
     let mut sec4_emergence = false;
+    let mut has_dar = false;
+    let mut has_proof_table = false;
+    let mut has_proof_room = false;
+    let mut has_ps_validity = false;
+    let mut has_ps_soundness = false;
+    let mut has_ps_verdict = false;
     let mut t4_tokens: BTreeSet<&'static str> = BTreeSet::new();
 
     let mut in_dev_deps = false;
@@ -321,12 +445,21 @@ fn scan_block4_slice(
     let mut cmake_add_tests: usize = 0;
     let mut last_room: usize = 0;
     let mut in_a0_box = false;
+    let mut in_sanctuary_aside = false;
+    let mut working_rooms: Vec<usize> = Vec::new();
+    let mut sanctuary_rooms: BTreeSet<usize> = BTreeSet::new();
+    let mut room_doc_flags: BTreeMap<usize, (bool, bool, bool)> = BTreeMap::new();
+    let mut room_last_sub: BTreeMap<usize, usize> = BTreeMap::new();
+    let mut room_sub_count: BTreeMap<usize, usize> = BTreeMap::new();
 
     for (rel_idx, &raw_line) in block_slice.iter().enumerate() {
         let line_no = scan_start_ln + rel_idx;
         if kind == MetadataFileKind::Adoc && raw_line.trim() == "////" {
             last_room = 0;
             in_a0_box = false;
+        }
+        if prof.has_140_frame && raw_line.ends_with("||                 ||") {
+            prof.blank_gutter_lines.push(line_no);
         }
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
         if clean.contains("@audit_skeleton")
@@ -350,8 +483,62 @@ fn scan_block4_slice(
         }
 
         detect_qa_room_and_markers(&clean, line_no, &mut last_room, &mut in_a0_box, prof);
+        if !in_a0_box {
+            if let Some((n, cls)) = detect_qa_room_decl(&clean) {
+                let is_sanctuary = clean.trim_start().starts_with("+ -")
+                    || cls.as_deref() == Some("WHY");
+                if is_sanctuary {
+                    sanctuary_rooms.insert(n);
+                    working_rooms.retain(|&w| w != n);
+                    in_sanctuary_aside = true;
+                } else {
+                    in_sanctuary_aside = false;
+                    if !sanctuary_rooms.contains(&n) && !working_rooms.contains(&n) {
+                        working_rooms.push(n);
+                    }
+                }
+            } else if clean.trim_start().starts_with("+ - [")
+                || clean.to_ascii_uppercase().contains("Z=-1 SANCTUARY")
+            {
+                in_sanctuary_aside = true;
+            }
+
+            if let Some((sec, sub_idx)) = detect_audit_subsection_decl(raw_line, &clean) {
+                prof.subsections_found.push((sec, sub_idx));
+                if last_room > 0 && sec == last_room {
+                    let prev_sub = room_last_sub.get(&sec).copied().unwrap_or(0);
+                    if sub_idx > prev_sub {
+                        room_last_sub.insert(sec, sub_idx);
+                        *room_sub_count.entry(sec).or_insert(0) += 1;
+                    }
+                }
+            }
+
+            if !in_sanctuary_aside
+                && last_room > 0
+                && !sanctuary_rooms.contains(&last_room)
+                && let Some(slot) = detect_audit_doc_triad_marker(&clean)
+            {
+                let entry = room_doc_flags
+                    .entry(last_room)
+                    .or_insert((false, false, false));
+                match slot {
+                    0 => entry.0 = true,
+                    1 => entry.1 = true,
+                    2 => entry.2 = true,
+                    _ => {}
+                }
+            }
+        }
 
         let upper = clean.to_ascii_uppercase();
+        let is_contract_directive = clean
+            .trim_start_matches('|')
+            .trim_start()
+            .starts_with("@audit_")
+            || raw_line.trim_start().starts_with("# @audit_")
+            || raw_line.trim_start().starts_with("// @audit_")
+            || raw_line.trim_start().starts_with(": @audit_");
         if upper.contains("WHY") {
             has_why = true;
         }
@@ -361,33 +548,67 @@ fn scan_block4_slice(
         if upper.contains("SYSTEMS") || upper.contains("ARCHITECT") || upper.contains("VERIFIER") {
             has_systems = true;
         }
-        if upper.contains("VERIF") {
-            has_verify_signal = true;
-        }
-        if upper.contains("VALID") {
-            has_validate_signal = true;
-        }
-        if upper.contains("ALWAYS PASS") || upper.contains("ALWAYS_PASS") {
-            sec1_always_pass = true;
-        }
-        if upper.contains("NEVER FAIL") || upper.contains("NEVER_FAIL") {
-            sec2_never_fail = true;
-        }
-        if upper.contains("INVARIANT") {
-            sec3_invariants = true;
-        }
-        if upper.contains("EMERGENCE") {
-            sec4_emergence = true;
-        }
-        if !clean.starts_with("+---") {
-            if upper.contains("CATCH") {
-                has_catch = true;
+        if !is_contract_directive {
+            if upper.contains("VERIF") {
+                has_verify_signal = true;
             }
-            if upper.contains("THROW") {
-                has_throw = true;
+            if upper.contains("VALID") {
+                has_validate_signal = true;
             }
-            if upper.contains("TRIPWIRE") {
-                has_tripwire = true;
+            if upper.contains("ALWAYS PASS") || upper.contains("ALWAYS_PASS") {
+                sec1_always_pass = true;
+            }
+            if upper.contains("NEVER FAIL") || upper.contains("NEVER_FAIL") {
+                sec2_never_fail = true;
+            }
+            if upper.contains("INVARIANT") {
+                sec3_invariants = true;
+            }
+            if upper.contains("ASSERTION")
+                || upper.contains("LIVE RELATION")
+                || upper.contains("[ASSERT]")
+            {
+                sec3_assertions = true;
+            }
+            if upper.contains("EMERGENCE") {
+                sec4_emergence = true;
+            }
+            if upper.contains("[AUDIT.DAR]")
+                || upper.contains("[PACKAGE.METADATA.AUDIT.DAR]")
+                || upper.contains("DAR_MAP")
+                || upper.contains("DAR FAULT")
+                || ((upper.contains("SEC=") || upper.contains("SECTION="))
+                    && upper.contains("TARGET="))
+            {
+                has_dar = true;
+            }
+            if upper.contains("[AUDIT.PROOF_SHEET]")
+                || upper.contains("[PACKAGE.METADATA.AUDIT.PROOF_SHEET]")
+            {
+                has_proof_table = true;
+            }
+            if upper.contains("[PROOF]") {
+                has_proof_room = true;
+            }
+            if upper.contains("VALIDITY") {
+                has_ps_validity = true;
+            }
+            if upper.contains("SOUNDNESS") {
+                has_ps_soundness = true;
+            }
+            if upper.contains("T4_VERDICT") {
+                has_ps_verdict = true;
+            }
+            if !clean.starts_with("+---") {
+                if upper.contains("CATCH") {
+                    has_catch = true;
+                }
+                if upper.contains("THROW") {
+                    has_throw = true;
+                }
+                if upper.contains("TRIPWIRE") {
+                    has_tripwire = true;
+                }
             }
         }
         if clean.contains("-->") || upper.contains("GATE") || upper.contains("HANDOFF") {
@@ -398,17 +619,39 @@ fn scan_block4_slice(
                 flow_seen.insert(marker.clone());
             }
         }
-        for tok in ["+1", "-1", "NULL", "T4"] {
-            if upper.contains(tok) {
-                t4_tokens.insert(tok);
+        if kind == MetadataFileKind::Toml {
+            if !is_contract_directive
+                && !(is_block_banner_line(raw_line, "BLOCK 4:")
+                    || clean.starts_with("Level 2 "))
+            {
+                let sig_upper = strip_frame_chrome_for_t4(&upper);
+                for tok in ["+1", "-1", "NULL", "TRIPWIRE"] {
+                    if sig_upper.contains(tok) {
+                        t4_tokens.insert(tok);
+                    }
+                }
+                if sig_upper.contains(" 0")
+                    || sig_upper.contains("|0")
+                    || sig_upper.contains("[0")
+                    || sig_upper.contains("(0")
+                    || sig_upper.contains("0:")
+                {
+                    t4_tokens.insert("0");
+                }
             }
-        }
-        if upper.contains(" 0")
-            || upper.contains("|0")
-            || upper.contains("[0")
-            || upper.contains("(0")
-        {
-            t4_tokens.insert("0");
+        } else {
+            for tok in ["+1", "-1", "NULL", "T4"] {
+                if upper.contains(tok) {
+                    t4_tokens.insert(tok);
+                }
+            }
+            if upper.contains(" 0")
+                || upper.contains("|0")
+                || upper.contains("[0")
+                || upper.contains("(0")
+            {
+                t4_tokens.insert("0");
+            }
         }
 
         if kind == MetadataFileKind::C {
@@ -475,6 +718,42 @@ fn scan_block4_slice(
         if has_block_leak_token(&active_low, kind) {
             prof.has_block_leakage = true;
         }
+        if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Slate) {
+            let norm: String = active_low
+                .trim()
+                .chars()
+                .filter(|c| !c.is_whitespace())
+                .collect();
+            if cargo_strict
+                && kind == MetadataFileKind::Toml
+                && (norm == "[audit]"
+                    || norm.starts_with("[audit.")
+                    || norm == "[[audit]]"
+                    || norm.starts_with("[[audit."))
+            {
+                prof.cargo_audit_forbidden_tables.push((
+                    line_no,
+                    "Cargo-strict Block 4 forbids root [audit.*] tables; use \
+                     [package.metadata.audit*] or [dev-dependencies]"
+                        .to_string(),
+                ));
+            }
+            if norm.starts_with("[audit.assertions]")
+                || norm.starts_with("[package.metadata.audit.assertions]")
+            {
+                sec3_assertions = true;
+            }
+            if norm.starts_with("[audit.dar]")
+                || norm.starts_with("[package.metadata.audit.dar]")
+            {
+                has_dar = true;
+            }
+            if norm.starts_with("[audit.proof_sheet]")
+                || norm.starts_with("[package.metadata.audit.proof_sheet]")
+            {
+                has_proof_table = true;
+            }
+        }
 
         scan_dev_deps_and_ctest(
             active,
@@ -487,12 +766,39 @@ fn scan_block4_slice(
         );
     }
 
+    for r in working_rooms {
+        if sanctuary_rooms.contains(&r) {
+            continue;
+        }
+        if room_doc_flags.get(&r).copied() != Some((true, true, true)) {
+            prof.working_rooms_missing_doc.push(r);
+        }
+        let is_proof_or_why = matches!(
+            prof.room_classes.get(&r).and_then(|c| c.as_deref()),
+            Some("PROOF" | "WHY")
+        );
+        if r <= 4 && !is_proof_or_why && room_sub_count.get(&r).copied().unwrap_or(0) == 0 {
+            prof.working_rooms_missing_subsections.push(r);
+        }
+    }
+
     if cmake_add_tests > 0 {
         prof.observed_ctest_targets = Some(cmake_add_tests);
     }
     prof.has_qa_class_tags = prof.qa_index_rooms.iter().any(|(_, c)| c.is_some());
     if prof.has_140_frame && prof.has_qa_class_tags && kind != MetadataFileKind::Adoc {
         verify_a0_room_contract(scan_start_ln, prof);
+    }
+    if prof.observed_c_static_asserts > 0 || prof.observed_rust_const_asserts > 0 {
+        has_verify_signal = true;
+    }
+    if prof.observed_c_self_audit
+        || prof.observed_rust_self_audit
+        || prof.observed_rust_unit_tests > 0
+        || prof.observed_go_self_audit
+        || prof.observed_go_unit_tests > 0
+    {
+        has_validate_signal = true;
     }
     prof.has_dual_audience = has_why && has_everyday && has_systems;
     prof.has_flow_gate =
@@ -504,12 +810,24 @@ fn scan_block4_slice(
         || prof.observed_rust_const_asserts > 0
         || prof.cmake_expected_total.is_some()
         || has_bounds_line;
-    prof.observed_rust_four_sections =
-        sec1_always_pass && sec2_never_fail && sec3_invariants && sec4_emergence;
+    prof.observed_rust_four_sections = sec1_always_pass
+        && sec2_never_fail
+        && (sec3_invariants || sec3_assertions)
+        && sec4_emergence;
+    prof.observed_four_proof_sections =
+        sec1_always_pass && sec2_never_fail && sec3_assertions && sec4_emergence;
+    prof.observed_live_assertions = sec3_assertions;
+    prof.observed_dar_table = has_dar;
+    prof.observed_proof_sheet = has_proof_table
+        || (has_proof_room && has_ps_validity && has_ps_soundness && has_ps_verdict);
     if !prof.has_t4_tripwires {
-        prof.has_t4_tripwires = t4_tokens.contains("+1")
-            && t4_tokens.contains("-1")
-            && (t4_tokens.contains("NULL") || t4_tokens.contains("T4"));
+        let third_tok = if kind == MetadataFileKind::Toml {
+            t4_tokens.contains("NULL") || t4_tokens.contains("TRIPWIRE")
+        } else {
+            t4_tokens.contains("NULL") || t4_tokens.contains("T4")
+        };
+        prof.has_t4_tripwires =
+            t4_tokens.contains("+1") && t4_tokens.contains("-1") && third_tok;
     }
     if !prof.rooms_found.is_empty() {
         prof.has_content = true;
@@ -779,10 +1097,14 @@ fn extract_audit_room_class(clean: &str) -> Option<String> {
         Some("VERIFY".to_string())
     } else if upper.contains("[VALIDATE]") {
         Some("VALIDATE".to_string())
+    } else if upper.contains("[ASSERT]") {
+        Some("ASSERT".to_string())
     } else if upper.contains("[TRIAD]") {
         Some("TRIAD".to_string())
     } else if upper.contains("[EMERGE]") {
         Some("EMERGE".to_string())
+    } else if upper.contains("[PROOF]") {
+        Some("PROOF".to_string())
     } else if upper.contains("[WHY]") || clean.to_ascii_lowercase().contains("{circle}") {
         Some("WHY".to_string())
     } else {
@@ -907,7 +1229,12 @@ fn detect_qa_room_and_markers(
     if *in_a0_box {
         if is_a0_closing_boundary(clean) || detect_qa_room_decl(clean).is_some() {
             *in_a0_box = false;
-        } else if !clean.contains("@audit_") && !clean.starts_with("For ") {
+        } else if !clean
+            .trim_start_matches('|')
+            .trim_start()
+            .starts_with("@audit_")
+            && !clean.starts_with("For ")
+        {
             let spans = extract_a_number_spans(clean, true);
             for (idx, &(pos, n)) in spans.iter().enumerate() {
                 let end = spans
@@ -1109,7 +1436,8 @@ fn scan_dev_deps_and_ctest(
 fn verify_audit_contract_consistency(
     block_slice: &[&str],
     kind: MetadataFileKind,
-    _rules: &RuleSet,
+    cargo_strict: bool,
+    rules: &RuleSet,
     prof: &mut AuditContractProfile,
 ) {
     if prof.declared_contract.is_empty() {
@@ -1133,6 +1461,27 @@ fn verify_audit_contract_consistency(
             continue;
         }
         match k.as_str() {
+            "class" => {
+                if !rules.audit_toml_classes.iter().any(|c| c == v) {
+                    prof.contradictions.push(format!(
+                        "@audit_contract declares unknown class '{v}' (allowed: {:?})",
+                        rules.audit_toml_classes
+                    ));
+                } else if kind == MetadataFileKind::Toml {
+                    if cargo_strict && v != "cargo_audit" {
+                        prof.contradictions.push(format!(
+                            "@audit_contract declares class={v} on Cargo-strict manifest; \
+                             expected class=cargo_audit"
+                        ));
+                    } else if !cargo_strict && v == "cargo_audit" {
+                        prof.contradictions.push(
+                            "@audit_contract declares class=cargo_audit on non-Cargo TOML; \
+                             expected class=toml_audit"
+                                .to_string(),
+                        );
+                    }
+                }
+            }
             "archetype" => {}
             "no_leak" if v == "true" && prof.has_block_leakage => {
                 prof.contradictions.push(
@@ -1250,16 +1599,39 @@ fn verify_audit_contract_consistency(
                     "@audit_contract key 'unit_tests={v}' is not a valid uint"
                 )),
             },
-            "four_sections"
-                if v == "true"
-                    && matches!(
-                        kind,
-                        MetadataFileKind::Rust | MetadataFileKind::C | MetadataFileKind::Go
-                    )
-                    && !prof.observed_rust_four_sections =>
-            {
+            "four_sections" if v == "true" => {
+                let ok = if matches!(
+                    kind,
+                    MetadataFileKind::Rust | MetadataFileKind::C | MetadataFileKind::Go
+                ) {
+                    prof.observed_rust_four_sections
+                } else {
+                    prof.observed_four_proof_sections
+                };
+                if !ok {
+                    prof.contradictions.push(
+                        "@audit_contract claims four_sections=true without Always Pass..Emergence"
+                            .to_string(),
+                    );
+                }
+            }
+            "live_assertions" if v == "true" && !prof.observed_live_assertions => {
                 prof.contradictions.push(
-                    "@audit_contract claims four_sections=true without Always Pass..Emergence"
+                    "@audit_contract claims live_assertions=true without [ASSERT] / \
+                     [audit.assertions]"
+                        .to_string(),
+                );
+            }
+            "dar_table" if v == "true" && !prof.observed_dar_table => {
+                prof.contradictions.push(
+                    "@audit_contract claims dar_table=true without [audit.dar] / DAR_MAP"
+                        .to_string(),
+                );
+            }
+            "proof_sheet" if v == "true" && !prof.observed_proof_sheet => {
+                prof.contradictions.push(
+                    "@audit_contract claims proof_sheet=true without [PROOF] / \
+                     [audit.proof_sheet]"
                         .to_string(),
                 );
             }
@@ -1326,7 +1698,7 @@ pub fn audit_audit_with_rules(
     rules: &RuleSet,
     report: &mut CheckReport,
 ) -> AuditAssessment {
-    let profile = extract_audit_profile_with_rules(text, kind, rules);
+    let profile = extract_audit_profile_inner(Some(path), text, kind, rules);
     let mut hard_failed = false;
     let mut gaps = Vec::new();
 
@@ -1340,6 +1712,10 @@ pub fn audit_audit_with_rules(
     }
 
     for &(ln, ref msg) in &profile.frame_geometry_errors {
+        hard_failed = true;
+        report.push_error(path, Some(ln), msg.clone());
+    }
+    for &(ln, ref msg) in &profile.cargo_audit_forbidden_tables {
         hard_failed = true;
         report.push_error(path, Some(ln), msg.clone());
     }
@@ -1426,8 +1802,49 @@ pub fn audit_audit_with_rules(
         && !profile.has_qa_class_tags
     {
         gaps.push(
-            "qa-class-tags (A.0 missing [VERIFY]/[VALIDATE]/[TRIAD]/[EMERGE] tags)".to_string(),
+            "qa-class-tags (A.0 missing [VERIFY]/[VALIDATE]/[ASSERT]/[EMERGE]/[PROOF] tags)"
+                .to_string(),
         );
+    }
+    if kind == MetadataFileKind::Toml && profile.has_140_frame {
+        if !profile.declared_contract.contains_key("class") {
+            gaps.push(
+                "audit-class (missing class=toml_audit|cargo_audit in @audit_contract)".to_string(),
+            );
+        }
+        if !profile.working_rooms_missing_doc.is_empty() {
+            gaps.push(format!(
+                "colocated-doc (rooms {:?} missing DOC: WHAT/WHY/HOW)",
+                profile.working_rooms_missing_doc
+            ));
+        }
+        if !profile.working_rooms_missing_subsections.is_empty() {
+            gaps.push(format!(
+                "subsections (proof rooms {:?} missing A.x.y subsections)",
+                profile.working_rooms_missing_subsections
+            ));
+        }
+        if !profile.observed_four_proof_sections {
+            gaps.push(
+                "four-sections (missing 4x4 Always Pass..Never Fail..Assertions..Emergence)"
+                    .to_string(),
+            );
+        }
+        if !profile.observed_dar_table {
+            gaps.push("dar-table (missing [audit.dar] / DAR_MAP fault pointers)".to_string());
+        }
+        if !profile.observed_proof_sheet {
+            gaps.push(
+                "proof-sheet (missing [audit.proof_sheet] / [PROOF] Valid/Sound verdict)"
+                    .to_string(),
+            );
+        }
+        if !profile.blank_gutter_lines.is_empty() {
+            gaps.push(format!(
+                "blank-gutter ({} line(s) carry empty `||                 ||` right gutters)",
+                profile.blank_gutter_lines.len()
+            ));
+        }
     }
     if kind == MetadataFileKind::C
         && profile.has_140_frame
@@ -1534,91 +1951,19 @@ mod tests {
     use crate::core::T4Verdict;
 
     fn sample_standard_audit_toml() -> String {
-        fn row_hull(left: &str, right: &str) -> String {
-            format!("# || {left:<117}|| {right:<16}||")
-        }
-        fn row_code(code: &str, right: &str) -> String {
-            format!("{code:<118}# | || {right:<16}||")
-        }
-        let cap = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
-        let box_bot = format!("+{}+", "-".repeat(114));
-        [
-            "# BLOCK 1: METADATA BLOCK".to_string(),
-            "# BLOCK 2: OPENING BLOCK".to_string(),
-            "# BLOCK 3: BODY BLOCK".to_string(),
-            cap.clone(),
-            row_hull(
-                "BLOCK 4: AUDIT PROCEDURES BLOCK (Verification + Validation Bench)",
-                "Z=+1 | A.0",
-            ),
-            row_hull(
-                &format!(
-                    "+---[ A.0: QA INDEX & AUDIT --> CLOSING GATE ] {}+",
-                    "-".repeat(69)
-                ),
-                "Z=0 | [A.0]",
-            ),
-            row_hull(
-                &format!(
-                    "| {:<113}|",
-                    "WHY Everyday: Checks test gates. WHY Systems: V&V + T4 interlock."
-                ),
-                "Z=-1 | WHY",
-            ),
-            row_hull(
-                &format!(
-                    "| {:<113}|",
-                    "[A.1] [VERIFY] Zero-Dep Firewall | [A.2] [VALIDATE] V&V & T4"
-                ),
-                "Z=-1 | MAP",
-            ),
-            row_hull(
-                &format!(
-                    "| {:<113}|",
-                    "@audit_contract archetype=qa_bench | verify=true | validate=true"
-                ),
-                "Z=-1 | CONTRACT",
-            ),
-            row_hull(
-                &format!(
-                    "| {:<113}|",
-                    "@audit_contract+ t4_tripwires=true | dev_deps_empty=true | \
-                     non_destructive=true | no_leak=true"
-                ),
-                "Z=-1 | CONTRACT",
-            ),
-            row_hull(&box_bot, "Z=0 | [/A.0]"),
-            row_hull(
-                &format!("+---[ A.1: [VERIFY] ZERO-DEP DEV FIREWALL ] {}+", "-".repeat(72)),
-                "Z=0 | A.1: DEPS",
-            ),
-            row_code("[dev-dependencies]", "Z=+1 | [dev-dep]"),
-            row_hull(&box_bot, "Z=0 | [/A.1]"),
-            row_hull(
-                &format!(
-                    "+---[ A.2: [VALIDATE] T4 TRIPWIRE & V&V METADATA ] {}+",
-                    "-".repeat(65)
-                ),
-                "Z=0 | A.2: V&V",
-            ),
-            row_code("[package.metadata.audit]", "Z=+1 | [audit]"),
-            row_code(
-                "verify_calipers = [\"80_col_banner\", \"100_col_code\"]",
-                "Z=0 | VERIFY",
-            ),
-            row_code(
-                "validate_ladders = [\"unit\", \"functional\", \"integrated\", \"system\"]",
-                "Z=0 | VALIDATE",
-            ),
-            row_code(
-                "t4_halt_conditions = [\"+1\", \"0\", \"-1\", \"NULL\"]",
-                "Z=0 | T4",
-            ),
-            row_hull(&box_bot, "Z=0 | [/A.2]"),
-            cap,
-            "# BLOCK 5: CLOSING BLOCK".to_string(),
-        ]
-        .join("\n")
+        format!(
+            "# BLOCK 1: METADATA BLOCK\n# BLOCK 2: OPENING BLOCK\n# BLOCK 3: BODY BLOCK\n\
+             {}# BLOCK 5: CLOSING BLOCK\n",
+            include_str!("../../../templates/toml/audit_block_cargo.toml")
+        )
+    }
+
+    fn sample_standard_toml_audit() -> String {
+        format!(
+            "# BLOCK 1: METADATA BLOCK\n# BLOCK 2: OPENING BLOCK\n# BLOCK 3: BODY BLOCK\n\
+             {}# BLOCK 5: CLOSING BLOCK\n",
+            include_str!("../../../templates/toml/audit_block.toml")
+        )
     }
 
     fn sample_standard_c_audit_header() -> String {
@@ -1723,11 +2068,11 @@ mod tests {
     #[test]
     fn test_audit_sec1_always_pass_standard_qa_frame() {
         let rules = RuleSet::builtin_rev5();
-        let src = sample_standard_audit_toml();
+        let src_cargo = sample_standard_audit_toml();
         let mut r = CheckReport::default();
         let a = audit_audit_with_rules(
-            Path::new("std.toml"),
-            &src,
+            Path::new("Cargo.toml"),
+            &src_cargo,
             MetadataFileKind::Toml,
             &rules,
             &mut r,
@@ -1735,7 +2080,7 @@ mod tests {
         assert_eq!(
             a.tier,
             AuditTier::Standard,
-            "gaps: {:?}, issues: {:?}",
+            "cargo gaps: {:?}, issues: {:?}",
             a.gaps,
             r.issues
         );
@@ -1743,6 +2088,28 @@ mod tests {
         assert_eq!(r.audit_standard, 1);
         assert!(a.profile.dev_deps_declared && a.profile.dev_deps_empty);
         assert!(a.profile.has_t4_tripwires && a.profile.has_v_and_v_separation);
+        assert!(a.profile.observed_four_proof_sections);
+        assert!(a.profile.observed_live_assertions);
+        assert!(a.profile.observed_dar_table);
+        assert!(a.profile.observed_proof_sheet);
+
+        let src_toml = sample_standard_toml_audit();
+        let mut r_t = CheckReport::default();
+        let a_t = audit_audit_with_rules(
+            Path::new("std.toml"),
+            &src_toml,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_t,
+        );
+        assert_eq!(
+            a_t.tier,
+            AuditTier::Standard,
+            "toml gaps: {:?}, issues: {:?}",
+            a_t.gaps,
+            r_t.issues
+        );
+        assert_eq!(r_t.error_count(), 0);
 
         let c_src = sample_standard_c_audit_header();
         let mut r_c = CheckReport::default();
@@ -1781,7 +2148,7 @@ mod tests {
         );
         let mut r1 = CheckReport::default();
         let a1 = audit_audit_with_rules(
-            Path::new("bad_deps.toml"),
+            Path::new("bad_deps/Cargo.toml"),
             &non_empty_deps,
             MetadataFileKind::Toml,
             &rules,
@@ -1797,7 +2164,7 @@ mod tests {
         );
         let mut r2 = CheckReport::default();
         let a2 = audit_audit_with_rules(
-            Path::new("leak.toml"),
+            Path::new("leak/Cargo.toml"),
             &leaked,
             MetadataFileKind::Toml,
             &rules,
@@ -1807,13 +2174,13 @@ mod tests {
         assert_eq!(r2.verdict(), T4Verdict::Rollback);
 
         let destructive = sample_standard_audit_toml().replacen(
-            "t4_halt_conditions = [\"+1\", \"0\", \"-1\", \"NULL\"]",
+            "max_dev_dependencies = 0",
             "cmd = \"rm -rf /tmp/build\"",
             1,
         );
         let mut r3 = CheckReport::default();
         let a3 = audit_audit_with_rules(
-            Path::new("rm.toml"),
+            Path::new("rm/Cargo.toml"),
             &destructive,
             MetadataFileKind::Toml,
             &rules,
@@ -1824,12 +2191,12 @@ mod tests {
 
         let unclosed = sample_standard_audit_toml()
             .lines()
-            .filter(|l| !l.contains("[/A.2]"))
+            .filter(|l| !l.contains("[A.2] END"))
             .collect::<Vec<_>>()
             .join("\n");
         let mut r4 = CheckReport::default();
         let a4 = audit_audit_with_rules(
-            Path::new("unclosed.toml"),
+            Path::new("unclosed/Cargo.toml"),
             &unclosed,
             MetadataFileKind::Toml,
             &rules,
@@ -1837,6 +2204,82 @@ mod tests {
         );
         assert_eq!(a4.tier, AuditTier::Misaligned);
         assert!(!a4.profile.frame_geometry_errors.is_empty());
+
+        let cargo_with_root_audit = sample_standard_audit_toml().replacen(
+            "\n[package.metadata.audit]",
+            "\n[audit.invariants]\n[package.metadata.audit]",
+            1,
+        );
+        let mut r_root = CheckReport::default();
+        let a_root = audit_audit_with_rules(
+            Path::new("root_leak/Cargo.toml"),
+            &cargo_with_root_audit,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_root,
+        );
+        assert_eq!(a_root.tier, AuditTier::Misaligned);
+        assert!(!a_root.profile.cargo_audit_forbidden_tables.is_empty());
+
+        let mut r_cls_a = CheckReport::default();
+        let a_cls_a = audit_audit_with_rules(
+            Path::new("wrong/Cargo.toml"),
+            &sample_standard_toml_audit(),
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_cls_a,
+        );
+        assert_eq!(a_cls_a.tier, AuditTier::Misaligned);
+
+        let mut r_cls_b = CheckReport::default();
+        let a_cls_b = audit_audit_with_rules(
+            Path::new("wrong_host.toml"),
+            &sample_standard_audit_toml(),
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_cls_b,
+        );
+        assert_eq!(a_cls_b.tier, AuditTier::Misaligned);
+
+        let fake_chrome_tripwire = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n",
+            "# BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | [Z:+1]\n",
+            "# [A.0] Index Z=0 [Z:-1]\n",
+            "# @audit_contract t4_tripwires=true\n",
+            "# BLOCK 5:\n",
+        );
+        let mut r_b1 = CheckReport::default();
+        let a_b1 = audit_audit_with_rules(
+            Path::new("chrome_only.toml"),
+            fake_chrome_tripwire,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_b1,
+        );
+        assert_eq!(a_b1.tier, AuditTier::Misaligned);
+        assert!(!a_b1.profile.has_t4_tripwires);
+
+        let fake_dar = concat!(
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 4:\n",
+            "# @audit_contract class=toml_audit | four_sections=true | live_assertions=true | ",
+            "dar_table=true | proof_sheet=true\n",
+            "[audit.invariants]\n# BLOCK 5:\n",
+        );
+        let mut r_fdar = CheckReport::default();
+        let a_fdar = audit_audit_with_rules(
+            Path::new("fake_dar.toml"),
+            fake_dar,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_fdar,
+        );
+        assert_eq!(a_fdar.tier, AuditTier::Misaligned);
+        assert!(
+            a_fdar.profile.contradictions.len() >= 4,
+            "contradictions={:?} decl={:?}",
+            a_fdar.profile.contradictions,
+            a_fdar.profile.declared_contract
+        );
 
         let missing_b4 = "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:\n# BLOCK 5:\n";
         let mut r5 = CheckReport::default();
@@ -2076,6 +2519,241 @@ mod tests {
         assert_eq!(r_tr.error_count(), 0);
         assert!(!a_tr.profile.observed_c_triad_code);
         assert!(a_tr.gaps.iter().any(|g| g.contains("triad-code")));
+
+        let cap = format!("# +{}+{}+", "=".repeat(119), "=".repeat(19));
+        let line_143 = |left: &str, right: &str| format!("# || {left:<117}|| {right:<16}||");
+        let box_bot = format!("+{}+", "-".repeat(114));
+        let sub_bar = |title: &str| {
+            let s = format!("| ---[ {title} ]");
+            let dashes = "-".repeat(114usize.saturating_sub(s.len()));
+            format!("{s}{dashes}")
+        };
+        let a0_with_contract_tok = [
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:".to_string(),
+            cap.clone(),
+            line_143(
+                "BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] AUDIT --> CLOSING | T4",
+                "[Z:+1] AUDIT",
+            ),
+            line_143("+---[ A.0: QA INDEX (A.0 -> A.1) ]", "[A.0] QA_INDEX"),
+            line_143(
+                "| - [A.1] Clean room @audit_contract mentioned inline",
+                "[A.0] STEP_1",
+            ),
+            line_143(&box_bot, "[A.0] END"),
+            line_143("+---[ A.1: Untitled Check ]", "[A.1] VERIFY"),
+            line_143("| DOC: WHAT - standalone", "[A.1] DOC_WHAT"),
+            line_143(&box_bot, "[A.1] END"),
+            cap.clone(),
+            "# BLOCK 5:".to_string(),
+        ]
+        .join("\n");
+        let mut r_b2 = CheckReport::default();
+        let a_b2 = audit_audit_with_rules(
+            Path::new("bug2.toml"),
+            &a0_with_contract_tok,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_b2,
+        );
+        assert!(!a_b2.profile.qa_index_rooms.is_empty());
+        assert!(!a_b2.profile.has_qa_class_tags);
+
+        let roof = |title: &str| {
+            let s = format!("+---[ {title} ]");
+            let dashes = "-".repeat(115usize.saturating_sub(s.len()));
+            format!("{s}{dashes}+")
+        };
+        let aside_bot = format!("  +{}", " -".repeat(56)) + "+";
+        let aside_roof = |t: &str| {
+            let mut s = format!("  + - [ {t} ]");
+            while s.len() + 2 <= 115 {
+                s.push_str(" -");
+            }
+            while s.len() < 115 {
+                s.push('-');
+            }
+            s.push('+');
+            s
+        };
+        let aside_ln = |t: &str| format!("  : {t:<111}:");
+        let cargo_cfg = [
+            "# BLOCK 1:\n# BLOCK 2:\n# BLOCK 3:".to_string(),
+            cap.clone(),
+            line_143(
+                "BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | \
+                 AUDIT --> CLOSING | [Z:+1] AUDIT",
+                "[Z:+1] AUDIT",
+            ),
+            line_143(
+                "Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | \
+                 [A.3] Assert | [A.4] Emerge | [A.5] Proof | [A.6] WHY",
+                "[Z:0] BLUEPRINT",
+            ),
+            cap.clone(),
+            line_143(
+                &roof(
+                    "A.0: QA INDEX (class=cargo_audit | A.0 -> A.1..A.6 | \
+                     AUDIT --> CLOSING) | Z=0",
+                ),
+                "[A.0] QA_INDEX",
+            ),
+            line_143(
+                "| - [A.1] [VERIFY] Always Pass [RESERVED] | [A.2] [VALIDATE] \
+                 Never Fail | [A.3] [ASSERT] Live",
+                "[A.0] MAP_1",
+            ),
+            line_143(
+                "| - [A.4] [EMERGE] 1-Layer Up & DAR | [A.5] [PROOF] Proof Sheet | \
+                 [A.6] [WHY] WHY/Contract",
+                "[A.0] MAP_2",
+            ),
+            line_143(&box_bot, "[A.0] END"),
+            line_143(
+                &roof("A.1: [VERIFY] Section 1 - Always Pass (Comment-Only [RESERVED])"),
+                "[A.1] VERIFY",
+            ),
+            line_143(
+                "| DOC: WHAT - Clean-room Cargo workspace verification gates.",
+                "[A.1] DOC_WHAT",
+            ),
+            line_143(
+                "| DOC: WHY  - Keeps .cargo/config.toml free of invalid tables.",
+                "[A.1] DOC_WHY",
+            ),
+            line_143(
+                "| DOC: HOW  - Runs cargo clippy/test externally across crates.",
+                "[A.1] DOC_HOW",
+            ),
+            line_143(&sub_bar("A.1.1: Reserved Workspace Lanes"), "[A.1.1] LANES"),
+            line_143(&box_bot, "[A.1] END"),
+            line_143(
+                &roof("A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Faults)"),
+                "[A.2] VALIDATE",
+            ),
+            line_143(
+                "| DOC: WHAT - Rejects hostile local host paths and non-Cargo keys.",
+                "[A.2] DOC_WHAT",
+            ),
+            line_143(
+                "| DOC: WHY  - Fail-closed guarantees prevent workspace pollution.",
+                "[A.2] DOC_WHY",
+            ),
+            line_143(
+                "| DOC: HOW  - Tested via clippy and omnicheck toml.",
+                "[A.2] DOC_HOW",
+            ),
+            line_143(&sub_bar("A.2.1: Negative Exits"), "[A.2.1] NEG"),
+            line_143(&box_bot, "[A.2] END"),
+            line_143(
+                &roof("A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations)"),
+                "[A.3] ASSERT",
+            ),
+            line_143(
+                "| DOC: WHAT - Live check between [alias] and workspace crates.",
+                "[A.3] DOC_WHAT",
+            ),
+            line_143(
+                "| DOC: WHY  - No hardcoded crate snapshot counts.",
+                "[A.3] DOC_WHY",
+            ),
+            line_143("| DOC: HOW  - cargo lint & cargo t0-test.", "[A.3] DOC_HOW"),
+            line_143(&sub_bar("A.3.1: Relational Targets"), "[A.3.1] LIVE"),
+            line_143(&box_bot, "[A.3] END"),
+            line_143(
+                &roof("A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR"),
+                "[A.4] EMERGE",
+            ),
+            line_143(
+                "| DOC: WHAT - Simulates crates 1 layer up; binds Quad + DAR.",
+                "[A.4] DOC_WHAT",
+            ),
+            line_143(
+                "| DOC: WHY  - Catches upward alias/cycle drift cleanly.",
+                "[A.4] DOC_WHY",
+            ),
+            line_143(
+                "| DOC: HOW  - Forward DAG spiral + DAR_MAP below.",
+                "[A.4] DOC_HOW",
+            ),
+            line_143(&sub_bar("A.4.1: Forward Spiral, Quad & A.4.3 DAR"), "[A.4.1] EM"),
+            line_143(
+                "| +1:CLEAR | 0:CATCH | -1:THROW | NULL:TRIPWIRE",
+                "[A.4.2] QUAD",
+            ),
+            line_143(
+                "| DAR_MAP: sec=A.1 | target=[alias] | sec=A.4 | target=Cargo.toml",
+                "[A.4.3] DAR",
+            ),
+            line_143(&box_bot, "[A.4] END"),
+            line_143(
+                &roof("A.5: [PROOF] Proof Sheet (Valid vs Sound Summary)"),
+                "[A.5] PROOF",
+            ),
+            line_143("| DOC: WHAT - Records Proof Sheet status.", "[A.5] DOC_WHAT"),
+            line_143(
+                "| DOC: WHY  - Distinguishes VALID vs SOUND cleanly.",
+                "[A.5] DOC_WHY",
+            ),
+            line_143(
+                "| DOC: HOW  - validity=VALID | soundness=SOUND | \
+                 t4_verdict=+1:PROCEED",
+                "[A.5] DOC_HOW",
+            ),
+            line_143(&box_bot, "[A.5] END"),
+            line_143(
+                &aside_roof(
+                    "A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY",
+                ),
+                "[A.6] WHY",
+            ),
+            line_143(&aside_ln("For Everyday Builders: Clear clean-room aliases."), "[A.6] HUMAN"),
+            line_143(
+                &aside_ln("For Verifiers & Systems Architects: Class B cargo_audit gate."),
+                "[A.6] ENGINE",
+            ),
+            line_143(
+                &aside_ln(
+                    "@audit_contract class=cargo_audit | archetype=data_contract | \
+                     verify=true | validate=true",
+                ),
+                "[A.6] CONTRACT",
+            ),
+            line_143(
+                &aside_ln(
+                    "@audit_contract+ t4_tripwires=true | four_sections=true | \
+                     live_assertions=true",
+                ),
+                "[A.6] CONTRACT+",
+            ),
+            line_143(
+                &aside_ln(
+                    "@audit_contract+ proof_sheet=true | dar_table=true | \
+                     non_destructive=true | no_leak=true",
+                ),
+                "[A.6] CONTRACT++",
+            ),
+            line_143(&aside_bot, "[A.6] FLOOR"),
+            cap,
+            "# BLOCK 5:".to_string(),
+        ]
+        .join("\n");
+        let mut r_cfg = CheckReport::default();
+        let a_cfg = audit_audit_with_rules(
+            Path::new("omnicode/.cargo/config.toml"),
+            &cargo_cfg,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_cfg,
+        );
+        assert_eq!(
+            a_cfg.tier,
+            AuditTier::Standard,
+            "cfg gaps: {:?}, issues: {:?}",
+            a_cfg.gaps,
+            r_cfg.issues
+        );
+        assert_eq!(r_cfg.error_count(), 0);
     }
 
     // -------------------------------------------------------------------------

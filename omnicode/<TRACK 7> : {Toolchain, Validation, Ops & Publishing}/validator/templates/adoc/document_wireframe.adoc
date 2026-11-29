@@ -15,7 +15,7 @@ BLOCK 1: METADATA VAULT | OPEN-BORDER ASCIIDOC WIREFRAME TEMPLATE (Option A 143-
 @coordinate    16% of Cycle 0 toward 1.0.0
 @interface_rev Rev 5
 @created       2026-11-26
-@updated       2026-11-26
+@updated       2026-11-28
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 +---------------------------------------------------------------------------------------------------------+ [Z:0] FLOOR
@@ -30,7 +30,7 @@ BLOCK 1: METADATA VAULT | OPEN-BORDER ASCIIDOC WIREFRAME TEMPLATE (Option A 143-
 @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> 16-bit..64-bit
 @envelope      NULL:HALT | RESCUE=80 | COMPACT=100 | CONTENT=121 | SOVEREIGN=143 | ADOC_MAX=1024
 @tags          track7 templates adoc wireframe open-border documentation
-@seams         in: rules/language_policies.{toml,tablet} | out: omnicheck doc + .vscode/settings.json
+@seams         in: rules/language_policies/language_policies.{toml,tablet} | out: omnicheck doc + .vscode/settings.json
 @invariants    1. Universal 5-Block Protocol with Open-Border Documentation Geometry (143-col ceiling & floor `=` beams only).
                2. ZERO `||` side walls inside open-border structural spans; prose lines permitted up to 1024 cols.
                3. Balanced `////` comment blocks, balanced `----` listings, no scaffold headings, and valid local links.
@@ -67,8 +67,8 @@ This template defines OmniCode's open-border AsciiDoc (`.adoc`) layout: horizont
 +---------------------------------------------------------------------------------------------------------+
 
 +---[ O.2: Authoritative Policy Dependencies | Z=0 FIREWALL ]---------------------------------------------+ [O.2] FIREWALL
-- Policy TOML   : validator/rules/language_policies.toml (`[adoc_policy]`)
-- Policy Tablet : validator/rules/language_policies.tablet (`ROOM 3.6`)
+- Policy TOML   : validator/rules/language_policies/language_policies.toml (`[adoc_policy]`)
+- Policy Tablet : validator/rules/language_policies/language_policies.tablet (`ROOM 3.6`)
 - Editor Rules  : .vscode/settings.json (`[asciidoc]` wordWrapColumn=143, maxTokenizationLineLength=20000)
 +---------------------------------------------------------------------------------------------------------+
 
@@ -237,7 +237,7 @@ Ready open-border `.adoc` template wireframe; copy Block 1..5 hidden spans and a
 
   + - [ C.4: Dual-Audience Closing WHY & 3rd Key Witness | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + [C.4] WHY
   : For Everyday Builders: Gives every documentation author an open, stress-free wireframe that keeps clean top and bottom landmarks.
-  : For Systems Programmers & Consumers: Validates 1:1 against `language_policies.toml` `[adoc_policy]` & `.vscode/settings.json`.
+  : For Systems Programmers & Consumers: Validates 1:1 against `language_policies/language_policies.toml` `[adoc_policy]` & `.vscode/settings.json`.
   : @closing_contract archetype=adoc_closing|open_border=true|t4_positions=4|third_key=true|no_leak=true
   : @scripture_third_key 1 Kings 15:9 (open:WEB) [C38.25[--++0]]
   :   "In the twentieth year of Jeroboam king of Israel began Asa to reign over Judah."

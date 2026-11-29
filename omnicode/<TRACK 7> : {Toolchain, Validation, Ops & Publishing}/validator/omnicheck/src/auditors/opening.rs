@@ -76,6 +76,28 @@ pub const OPENING_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.audito
 // Sub-Assembly 2.2: Deterministic Intake Behavioral Profile & Assessment
 // -----------------------------------------------------------------------------
 
+/// Returns `true` when `path` uses Cargo-strict manifest syntax (`Cargo.toml`,
+/// `opening_block_cargo.toml`, `body_block_cargo.toml`, `audit_block_cargo.toml`,
+/// or `.cargo/config.toml`) where custom `[opening.*]` or non-Cargo Block 3/4 root
+/// tables are forbidden.
+pub fn is_cargo_strict_toml_path(path: &Path) -> bool {
+    let name = path.file_name().and_then(|s| s.to_str()).unwrap_or("");
+    if name.eq_ignore_ascii_case("Cargo.toml")
+        || name.eq_ignore_ascii_case("opening_block_cargo.toml")
+        || name.eq_ignore_ascii_case("body_block_cargo.toml")
+        || name.eq_ignore_ascii_case("audit_block_cargo.toml")
+        || name.eq_ignore_ascii_case("closing_block_cargo.toml")
+    {
+        return true;
+    }
+    name.eq_ignore_ascii_case("config.toml")
+        && path
+            .parent()
+            .and_then(|p| p.file_name())
+            .and_then(|s| s.to_str())
+            == Some(".cargo")
+}
+
 /// Deterministic behavioral intake vector extracted from Block 2 wiring and
 /// declared `@intake_posture` contracts, ready for future `ALGO-02` v2 binding.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -92,10 +114,18 @@ pub struct IntakeBehavioralProfile {
     pub observed_egress_allowed: Option<bool>,
     /// Observed `zero_brick_read_only_probes` setting when declared.
     pub observed_read_only_probes: Option<bool>,
+    /// Observed `[opening.policy].wx_safe` setting when declared.
+    pub observed_policy_wx_safe: Option<bool>,
+    /// Observed `[opening.policy].zero_deps` setting when declared.
+    pub observed_policy_zero_deps: Option<bool>,
+    /// First custom `[opening]` or `[opening.*]` table encountered in TOML.
+    pub observed_cargo_forbidden_opening_table: Option<String>,
     /// True when CMake/Clang strict warning walls (`-Werror` / `/WX`) appear.
     pub observed_strict_warnings: bool,
     /// Count of active non-comment preamble lines stranded before `BLOCK 2:`.
     pub orphan_preamble_lines: usize,
+    /// True when `O.0` Opening Index & Axiom Map appears inside Block 2.
+    pub has_opening_index: bool,
     /// Detected `O.1..O.K` chamber markers inside Block 2.
     pub chambers_found: Vec<String>,
     /// Ordered countable `O.1..O.K` chamber numbers extracted in Block 2.
@@ -472,7 +502,6 @@ fn extract_omitted_chambers_on_line(
                     || (is_box_header && extract_o_numbers(clean).len() == 1);
                 if explicit_omit
                     && let Ok(n) = upper[i + 2..j].parse::<usize>()
-                    && n >= 1
                 {
                     let tag = format!("O.{n}");
                     if !out.contains(&tag) {
@@ -510,6 +539,7 @@ fn scan_block2_chambers_and_wiring(
     let mut in_go_import_block = false;
     let mut rust_block_depth = 0usize;
     let mut in_adoc_comment = false;
+    let mut in_o0_index_box = false;
 
     for (rel_idx, raw_line) in block2_lines.iter().enumerate() {
         let line_no = scan_start_ln + rel_idx;
@@ -519,6 +549,7 @@ fn scan_block2_chambers_and_wiring(
                 in_adoc_comment = !in_adoc_comment;
                 last_chamber = 0;
                 combined_range = None;
+                in_o0_index_box = false;
                 continue;
             }
             if trim == "----" {
@@ -527,9 +558,17 @@ fn scan_block2_chambers_and_wiring(
             }
         }
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
-        for c in &rules.open_standard_chambers {
-            if contains_chamber_token(&clean, c) && !prof.chambers_found.contains(c) {
-                prof.chambers_found.push(c.clone());
+        if !in_adoc_fence
+            && ((clean.starts_with("+---") && !clean.starts_with("+---["))
+                || clean.starts_with("+ - -"))
+        {
+            in_o0_index_box = false;
+        }
+        if !in_o0_index_box {
+            for c in &rules.open_standard_chambers {
+                if contains_chamber_token(&clean, c) && !prof.chambers_found.contains(c) {
+                    prof.chambers_found.push(c.clone());
+                }
             }
         }
         if !in_adoc_fence {
@@ -542,37 +581,53 @@ fn scan_block2_chambers_and_wiring(
             if clean.starts_with("+ - -") || clean.starts_with("+---") {
                 combined_range = None;
             }
-            let nums = extract_o_numbers(&clean);
-            let is_combined_roof = (clean.starts_with("+ - [") || clean.starts_with("+---["))
-                && nums.len() >= 2
-                && nums.windows(2).all(|w| w[0] <= w[1]);
-            for &n in &nums {
-                let tag = format!("O.{n}");
-                if !prof.chambers_found.contains(&tag) {
-                    prof.chambers_found.push(tag);
-                }
-                if !prof.chamber_numbers.contains(&n) {
-                    prof.chamber_numbers.push(n);
-                }
-                if prof.has_140_vestibule {
-                    let in_open_combo =
-                        combined_range.is_some_and(|(lo, hi)| n >= lo && n <= hi);
-                    if n < last_chamber && !in_open_combo {
+            if contains_chamber_token(&clean, "O.0") {
+                prof.has_opening_index = true;
+                if clean.starts_with("+---[") || clean.starts_with("+ - [") {
+                    in_o0_index_box = true;
+                    if prof.has_140_vestibule && last_chamber > 0 {
                         prof.vestibule_geometry_errors.push((
                             line_no,
                             format!(
-                                "Out-of-order Block 2 chambers: O.{last_chamber} before O.{n}"
+                                "Out-of-order Block 2 chambers: O.0 must precede O.{last_chamber}"
                             ),
                         ));
-                    } else if n > last_chamber {
-                        last_chamber = n;
                     }
                 }
             }
-            if is_combined_roof
-                && let (Some(&lo), Some(&hi)) = (nums.first(), nums.last())
-            {
-                combined_range = Some((lo, hi));
+            if !in_o0_index_box {
+                let nums = extract_o_numbers(&clean);
+                let is_combined_roof = (clean.starts_with("+ - [") || clean.starts_with("+---["))
+                    && nums.len() >= 2
+                    && nums.windows(2).all(|w| w[0] <= w[1]);
+                for &n in &nums {
+                    let tag = format!("O.{n}");
+                    if !prof.chambers_found.contains(&tag) {
+                        prof.chambers_found.push(tag);
+                    }
+                    if !prof.chamber_numbers.contains(&n) {
+                        prof.chamber_numbers.push(n);
+                    }
+                    if prof.has_140_vestibule {
+                        let in_open_combo =
+                            combined_range.is_some_and(|(lo, hi)| n >= lo && n <= hi);
+                        if n < last_chamber && !in_open_combo {
+                            prof.vestibule_geometry_errors.push((
+                                line_no,
+                                format!(
+                                    "Out-of-order Block 2 chambers: O.{last_chamber} before O.{n}"
+                                ),
+                            ));
+                        } else if n > last_chamber {
+                            last_chamber = n;
+                        }
+                    }
+                }
+                if is_combined_roof
+                    && let (Some(&lo), Some(&hi)) = (nums.first(), nums.last())
+                {
+                    combined_range = Some((lo, hi));
+                }
             }
         }
         for z in &rules.meta_z_markers {
@@ -605,11 +660,7 @@ fn scan_block2_chambers_and_wiring(
         {
             has_systems = true;
         }
-        if let Some(after) = clean.strip_prefix("@intake_posture") {
-            parse_posture_tokens(after, &mut prof.declared_posture);
-        } else if let Some(after) = raw_line.trim().strip_prefix("# @intake_posture") {
-            parse_posture_tokens(after, &mut prof.declared_posture);
-        } else if let Some(after) = raw_line.trim().strip_prefix("// @intake_posture") {
+        if let Some(after) = strip_posture_directive(&clean, raw_line) {
             parse_posture_tokens(after, &mut prof.declared_posture);
         }
         if let Some(omit_val) = prof.declared_posture.get("omit").cloned() {
@@ -786,6 +837,11 @@ fn inspect_active_wiring_line(
                 .trim();
             *active_toml_sec = sec.to_string();
             *in_deps_section = sec == "dependencies" || sec == "dev-dependencies";
+            if (sec == "opening" || sec.starts_with("opening."))
+                && prof.observed_cargo_forbidden_opening_table.is_none()
+            {
+                prof.observed_cargo_forbidden_opening_table = Some(sec.to_string());
+            }
             return;
         }
         if *in_deps_section {
@@ -797,8 +853,14 @@ fn inspect_active_wiring_line(
                 "allow_global_egress" | "allow_global_egress_default" => {
                     prof.observed_egress_allowed = parse_bool_prefix(rhs);
                 }
-                "zero_brick_read_only_probes" => {
+                "zero_brick_probes" | "zero_brick_read_only_probes" => {
                     prof.observed_read_only_probes = parse_bool_prefix(rhs);
+                }
+                "wx_safe" if *active_toml_sec == "opening.policy" => {
+                    prof.observed_policy_wx_safe = parse_bool_prefix(rhs);
+                }
+                "zero_deps" if *active_toml_sec == "opening.policy" => {
+                    prof.observed_policy_zero_deps = parse_bool_prefix(rhs);
                 }
                 _ => {}
             }
@@ -1124,6 +1186,21 @@ fn parse_bool_prefix(rhs: &str) -> Option<bool> {
     }
 }
 
+fn strip_posture_directive<'a>(clean: &'a str, raw_line: &'a str) -> Option<&'a str> {
+    let trim = raw_line.trim();
+    let hash_s = trim.strip_prefix("# ").unwrap_or("");
+    let slash_s = trim.strip_prefix("// ").unwrap_or("");
+    for s in [clean, hash_s, slash_s] {
+        if let Some(after) = s.strip_prefix("@intake_posture+") {
+            return Some(after);
+        }
+        if let Some(after) = s.strip_prefix("@intake_posture") {
+            return Some(after);
+        }
+    }
+    None
+}
+
 fn parse_posture_tokens(raw: &str, out: &mut BTreeMap<String, String>) {
     for part in raw.split(['|', ' ', '\t']) {
         let p = part.trim().trim_start_matches(':').trim_end_matches(':').trim();
@@ -1139,15 +1216,20 @@ fn parse_posture_tokens(raw: &str, out: &mut BTreeMap<String, String>) {
 
 fn verify_posture_consistency(prof: &mut IntakeBehavioralProfile) {
     let decl = &prof.declared_posture;
-    if decl.get("wx_safe").map(String::as_str) == Some("true") && !prof.observed_wx_passive {
-        prof.contradictions.push(
-            "@intake_posture claims wx_safe=true but executable `#!` shebang was detected".into(),
-        );
-    }
-    if decl.get("zero_deps").map(String::as_str) == Some("true") && prof.observed_has_external_deps
+    if decl.get("wx_safe").map(String::as_str) == Some("true")
+        && (!prof.observed_wx_passive || prof.observed_policy_wx_safe == Some(false))
     {
         prof.contradictions.push(
-            "@intake_posture claims zero_deps=true while external dependencies are declared".into(),
+            "@intake_posture claims wx_safe=true but executable `#!` or wx_safe=false detected"
+                .into(),
+        );
+    }
+    if decl.get("zero_deps").map(String::as_str) == Some("true")
+        && (prof.observed_has_external_deps || prof.observed_policy_zero_deps == Some(false))
+    {
+        prof.contradictions.push(
+            "@intake_posture claims zero_deps=true while external deps or zero_deps=false detected"
+                .into(),
         );
     }
     if decl.get("python").map(String::as_str) == Some("false")
@@ -1233,7 +1315,7 @@ fn verify_posture_consistency(prof: &mut IntakeBehavioralProfile) {
             "@intake_posture claims cgo=false while import \"C\" (CGO) was detected".into(),
         );
     }
-    for core in ["O.1", "O.3"] {
+    for core in ["O.0", "O.1", "O.3"] {
         if prof.omitted_chambers.iter().any(|c| c == core) {
             prof.contradictions.push(format!(
                 "Load-bearing Block 2 core chamber {core} cannot be omitted via [OMITTED]/omit="
@@ -1270,6 +1352,43 @@ pub fn audit_opening_with_rules(
     if rules.open_require_posture_honesty {
         for c in &profile.contradictions {
             hard_errors.push((None, c.clone()));
+        }
+    }
+    if kind == MetadataFileKind::Toml {
+        let cargo_strict = is_cargo_strict_toml_path(path);
+        if cargo_strict
+            && let Some(ref tbl) = profile.observed_cargo_forbidden_opening_table
+        {
+            hard_errors.push((
+                None,
+                format!(
+                    "Cargo-strict TOML forbids custom [{tbl}] root table (use cargo_opening class)"
+                ),
+            ));
+        }
+        if let Some(cls) = profile.declared_posture.get("class").map(String::as_str) {
+            if !rules.open_toml_classes.is_empty()
+                && !rules.open_toml_classes.iter().any(|c| c == cls)
+            {
+                hard_errors.push((
+                    None,
+                    format!("Unknown @intake_posture TOML Opening class '{cls}'"),
+                ));
+            } else if cargo_strict && cls == "toml_opening" {
+                hard_errors.push((
+                    None,
+                    "@intake_posture class=toml_opening conflicts with Cargo-strict manifest \
+                     (expected class=cargo_opening)"
+                        .into(),
+                ));
+            } else if !cargo_strict && cls == "cargo_opening" {
+                hard_errors.push((
+                    None,
+                    "@intake_posture class=cargo_opening used on non-Cargo TOML \
+                     (expected class=toml_opening)"
+                        .into(),
+                ));
+            }
         }
     }
 
@@ -1315,6 +1434,9 @@ pub fn audit_opening_with_rules(
                 ),
             ));
         }
+        if rules.open_require_index_o0 && !profile.has_opening_index {
+            gaps.push("index:O.0 (upgrade Block 2 to include O.0 Opening Index)".into());
+        }
         if profile.has_140_vestibule
             && profile.detected_vault_cols != 0
             && profile.detected_vault_cols != rules.vault_cols
@@ -1337,6 +1459,7 @@ pub fn audit_opening_with_rules(
         && profile.detected_vault_cols != rules.vault_cols;
     let is_legacy_rev5 = !profile.has_skeleton_marker
         && (profile.orphan_preamble_lines > 0 || profile.has_legacy_subassembly);
+    let has_framed_upgrade_debt = profile.has_140_vestibule && !gaps.is_empty();
 
     let tier = if !hard_errors.is_empty() {
         for (line_no, msg) in hard_errors {
@@ -1345,7 +1468,11 @@ pub fn audit_opening_with_rules(
         OpeningTier::Misaligned
     } else if gaps.is_empty() {
         OpeningTier::Standard
-    } else if !rules.open_allow_minimal_skeleton || is_transitional_140 || is_legacy_rev5 {
+    } else if !rules.open_allow_minimal_skeleton
+        || is_transitional_140
+        || is_legacy_rev5
+        || has_framed_upgrade_debt
+    {
         OpeningTier::AlignedOutdated
     } else {
         OpeningTier::Minimal
@@ -1495,10 +1622,16 @@ mod tests {
             "".to_string(),
             cap.clone(),
             row(
-                "BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6",
+                "BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6",
                 "[Z:+1] OPENING",
             ),
             cap.clone(),
+            box_roof("O.0: Opening Index & Axiom Map | Z=0 INDEX", "[REQ] O.0 INDEX"),
+            row(
+                "  | O.1 Anchor | O.2 Firewall | O.3 Bounds | O.4 Switches | O.5..O.6 Gate",
+                "[O.0] MAP",
+            ),
+            box_floor("[O.0] END"),
             box_roof("O.1: Threshold & Toolchain", "[O.1] Z=0 BOX"),
             code("[track]", "[O.1] TRACK"),
             code("id = \"sample\"", "[O.1] ID"),
@@ -1824,6 +1957,84 @@ mod tests {
             &mut r11,
         );
         assert_eq!(a11.tier, OpeningTier::Misaligned);
+
+        let no_o0: String = sample_standard_opening_toml()
+            .replace("O.0..O.6", "O.1..O.6")
+            .lines()
+            .filter(|l| !l.contains("O.0"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        let mut r_leg_143 = CheckReport::default();
+        let a_leg_143 = audit_opening_with_rules(
+            Path::new("legacy_no_o0.toml"),
+            &no_o0,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_leg_143,
+        );
+        assert_eq!(a_leg_143.tier, OpeningTier::AlignedOutdated);
+        assert_eq!(r_leg_143.error_count(), 0);
+
+        let omit_o0 = sample_standard_opening_toml().replacen(
+            "@intake_posture wx_safe=true | zero_deps=true | python=false",
+            "@intake_posture wx_safe=true|zero_deps=true|python=false|omit=O.0",
+            1,
+        );
+        let mut r_omit0 = CheckReport::default();
+        let a_omit0 = audit_opening_with_rules(
+            Path::new("omit_o0.toml"),
+            &omit_o0,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_omit0,
+        );
+        assert_eq!(a_omit0.tier, OpeningTier::Misaligned);
+        assert!(a_omit0.profile.contradictions.iter().any(|c| c.contains("O.0")));
+
+        let cargo_bad_tbl = sample_standard_opening_toml().replacen(
+            "id = \"sample\"",
+            "[opening.policy]\npython_allowed = false",
+            1,
+        );
+        let mut r_cargo_tbl = CheckReport::default();
+        let a_cargo_tbl = audit_opening_with_rules(
+            Path::new("Cargo.toml"),
+            &cargo_bad_tbl,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_cargo_tbl,
+        );
+        assert_eq!(a_cargo_tbl.tier, OpeningTier::Misaligned);
+
+        let cargo_bad_cls = sample_standard_opening_toml().replacen(
+            "@intake_posture wx_safe=true | zero_deps=true | python=false",
+            "@intake_posture class=toml_opening|wx_safe=true|zero_deps=true",
+            1,
+        );
+        let mut r_cargo_cls = CheckReport::default();
+        let a_cargo_cls = audit_opening_with_rules(
+            Path::new(".cargo/config.toml"),
+            &cargo_bad_cls,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_cargo_cls,
+        );
+        assert_eq!(a_cargo_cls.tier, OpeningTier::Misaligned);
+
+        let policy_lie = sample_standard_opening_toml().replacen(
+            "id = \"sample\"",
+            "[opening.policy]\nwx_safe = false",
+            1,
+        );
+        let mut r_pol = CheckReport::default();
+        let a_pol = audit_opening_with_rules(
+            Path::new("pol_lie.toml"),
+            &policy_lie,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_pol,
+        );
+        assert_eq!(a_pol.tier, OpeningTier::Misaligned);
     }
 
     // -------------------------------------------------------------------------

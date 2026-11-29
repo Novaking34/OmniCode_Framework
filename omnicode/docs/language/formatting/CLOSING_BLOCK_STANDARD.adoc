@@ -7,25 +7,25 @@
 || | @file          docs/language/formatting/CLOSING_BLOCK_STANDARD.adoc                                                | || [M.1] FILE      ||
 || | @id            omnicode.docs.language.formatting.closing_block_standard                                            | || [M.2] IDENTITY  ||
 || | @group         omnicode.docs.formatting                                                                            | || [M.2] GROUP     ||
-|| | @layer         Language Specification - Block 5 Closing Block (`C.0..C.4`, `T4` Switch & WEB Echo)                 | || [M.2] LAYER     ||
+|| | @layer         Language Specification - Block 5 Closing Block (`C.0..C.5`, Double/Triple Rails & 3rd Key)          | || [M.2] LAYER     ||
 || | @archetype     documentation | language_spec | tier_2_quarantine                                                   | || [M.2] KIND      ||
 || | @version       0.1.3-dev                                                                                           | || [M.3] VERSION   ||
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-22                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-26                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-------------------------------------+ || [Z:0] M.4..M.6  ||
-|| | @system        OmniCode Block 5 C.0..C.4 Unified Closing Frame, 4-Position T4 Switch & WEB Echo Closure            | || [M.4] SYSTEM    ||
-|| | @role          Define Unified Closing Frame, All 4 T4 Switch Positions, @closing_contract & @scripture_web_echo    | || [M.4] ROLE      ||
+|| | @system        OmniCode Block 5 C.0..C.5 PLAY->PROJECT->RECORD->COMMIT->WITNESS Output Port & Rail Standard        | || [M.4] SYSTEM    ||
+|| | @role          Define Action Port, 4 Safe Exits, Double/Triple Rails, Init Orchestration & Class A/B Contracts     | || [M.4] ROLE      ||
 || | @maturity      Option A Active (+1:STANDARD = 143+1 LF; 0:MINIMAL; 140-col = -1:OUTDATED)                          | || [M.4] MATURITY  ||
-|| | @chassis       plain-ascii | unix-lf-only | ALGO-02 WEB Echo | omnicheck-rev5                                      | || [M.5] CHASSIS   ||
-|| | @scale         C.0..C.N countable in 143+1 LF = 144 B Closing Frame; 4 T4 switch states                            | || [M.5] SCALE     ||
-|| | @seams         auditors/closing.rs | auditors/metadata.rs | closing_standard.{toml,tablet} | closing_block.h       | || [M.6] SEAMS     ||
-|| | @invariants    1. C.0 -> C.1..C.N closes inside ONE continuous 143+1 LF frame with honest WEB Echo & EOF #endif.   | || [M.6] INVAR 1   ||
-|| | 2. All four T4 positions (`+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`) + Quad-State tiers modeled.         | || [M.6] INVAR 2   ||
+|| | @chassis       plain-ascii | unix-lf-only | ALGO-02 V2 Triadic 3rd Key | omnicheck-rev5                            | || [M.5] CHASSIS   ||
+|| | @scale         C.0..C.N countable in 143+1 LF = 144 B Closing Frame; 4 T4 switch states; 14 contract keys          | || [M.5] SCALE     ||
+|| | @seams         auditors/closing.rs | auditors/metadata.rs | closing_standard.{toml,tablet} | closing_block*.toml   | || [M.6] SEAMS     ||
+|| | @invariants    1. C.0 -> C.1..C.N closes in ONE 143+1 LF frame: PLAY->PROJECT->RECORD->COMMIT->WITNESS + #endif.   | || [M.6] INVAR 1   ||
+|| | 2. Safe-Stop-First 4 exits, Double/Triple Rail reverse walk, Single vs Double HALT & 14-key @closing_contract.     | || [M.6] INVAR 2   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
 ||   : @scripture_kjv Ecclesiastes 7:8                                                                                  : || [Z:-1] KJV (0)  ||
@@ -33,14 +33,14 @@
 ||   : @scripture_web Deuteronomy 32:34                                                                                 : || [Z:-1] WEB (+1) ||
 ||   :   "Isn't this laid up in store with me, sealed up among my treasures?"                                           : || [Z:-1] LIGHT    ||
 ||   : @principle     Honest four-state T4 gates seal finished work cleanly for consumers                               : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V2:O:acae4c10684143553c48ebd9:24b1936bc7b0eb896f426b31a92d3e81d8a003776cc34ae7         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:c963277819b45617025485f0:8a7134d49dd205541c63976ee1d6f09d6359412df9d677d8         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
-||   :   For Everyday Builders: Gives every file a clean sign-off panel showing whether it is safe to use, wait,        : || [M.8] HUMAN     ||
-||   :     roll back, or stop -- plus who consumes its output next.                                                     : || [M.8] HUMAN     ||
-||   :   For Systems Programmers & Architects: Unifies `C.0..C.N`, the 4-state `T4` switch (`+1/0/-1/NULL`), honest     : || [M.8] ENGINE    ||
-||   :     `@closing_contract`, and the `ALGO-02` WEB Decrypting Echo inside one continuous Option A `143+1 LF` frame.  : || [M.8] ENGINE    ||
+||   :   For Everyday Builders: Gives every file a clear sign-off dock saying what ran, what rested or stopped, who     : || [M.8] HUMAN     ||
+||   :     takes the baton next, and how it double-checks errors cleanly before sealing.                                : || [M.8] HUMAN     ||
+||   :   For Systems Programmers & Architects: Unifies PLAY->PROJECT->RECORD->COMMIT->WITNESS, Double/Triple Rails,     : || [M.8] ENGINE    ||
+||   :     orchestrator init delegation, Class A/B contracts, and the ALGO-02 V2 3rd key inside 143+1 LF frames.        : || [M.8] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 ////
@@ -53,58 +53,58 @@
 ////
 +=============================================================================================================================================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Closing Standard Intake   | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Role | O.2 Firewall | O.3 Closing Bounds | O.4 T4 Map | O.5 Model | O.6 Gate                     || [Z:0] BLUEPRINT ||
+|| Level 2 Chambers: O.1 Role | O.2 Firewall | O.3 Closing Bounds | O.4 Rails & T4 | O.5 Model | O.6 Gate                 || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ O.1: Unified Closing Port Mandate | Z=0 VESTIBULE SURFACE ]----------------------------------------------------+ || [O.1] IDENTITY  ||
-|| | Block 5 reconciles lifecycle state, hands the baton cleanly downstream, and unseals Block 1 via WEB=+1 echo.       | || [O.1] ROLE      ||
+|| +---[ O.1: Unified Action & Reconciliation Port Mandate | Z=0 VESTIBULE SURFACE ]------------------------------------+ || [O.1] IDENTITY  ||
+|| | Block 5 turns Block 4 proof into Statement=Action (PLAY->PROJECT->RECORD->COMMIT->WITNESS) + ALGO-02 V2 3rd key.   | || [O.1] ROLE      ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 || +---[ O.2: Zero-Upstream-Leakage Firewall | Z=0 FIREWALL ]-----------------------------------------------------------+ || [O.2] FIREWALL  ||
-|| | Forbids upstream package/dependency/DAR assertions in Block 5; enforces unbroken C.0..C.N Closing Frame walls.     | || [O.2] NO_LEAK   ||
+|| | Forbids upstream package/dependency/DAR assertions in Block 5; enforces 0 blank gutters & unbroken Closing walls.  | || [O.2] NO_LEAK   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-|| +---[ O.3: Closing Card & Unification Bounds | Z=0 SILICON RULER ]---------------------------------------------------+ || [O.3] BOUNDS    ||
-|| | Option A: 143+1 LF = 144 B unified hull; C.0..C.N countable; right wall col 121; \|\| @ 123..124; Gutter 16 cols.  | || [O.3] GEOMETRY  ||
+|| +---[ O.3: Closing Card, Subsections & Class A/B Bounds | Z=0 SILICON RULER ]----------------------------------------+ || [O.3] BOUNDS    ||
+|| | Option A: 143+1 LF = 144 B hull; C.0..C.N countable; C.x.y subsections; Class A toml_closing vs B cargo_closing.   | || [O.3] GEOMETRY  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
-|| +---[ O.4: Four-State T4 Switch & Batons | Z=0 GRAMMAR ]-------------------------------------------------------------+ || [O.4] T4_SWITCH ||
-|| | `+1:PROCEED` (ready) | `0:AWAIT` (pending) | `-1:ROLLBACK` (revert) | `NULL:HALT` (absent voltage / hard stop).    | || [O.4] POSITIONS ||
+|| +---[ O.4: Safe-Stop-First 4 Exits & 3-Trit Rail Grouping | Z=0 GRAMMAR ]--------------------------------------------+ || [O.4] T4_SWITCH ||
+|| | +1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT (Single HALT -> 0:AWAIT; Double HALT <-- + --> -> autonomous stop). | || [O.4] POSITIONS ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] MODEL     ||
-||   : For Everyday Builders: Just like signing and dating the back of an architectural drawing, Block 5 closes the     : || [O.5] HUMAN     ||
-||   :   conversation cleanly and matches the front seal before handing work to the next crew.                          : || [O.5] HUMAN     ||
-||   : For Systems Programmers & Architects: Closing `C.0..C.N` inside ONE continuous 143-col Block 5 card keeps        : || [O.5] ENGINE    ||
-||   :   `@closing_contract`, `[OMITTED]` markers, and `@scripture_web_echo` bound atomically for `closing.rs`.         : || [O.5] ENGINE    ||
+||   : For Everyday Builders: Just like observing today's finished room and deciding to hand off keys or rest at peace, : || [O.5] HUMAN     ||
+||   :   Block 5 runs safely, records its Proof Card, commits only what settled, and signs off with four clear voices.  : || [O.5] HUMAN     ||
+||   : For Systems Programmers & Architects: Closing C.0..C.5 binds Proof-Sheet handoff, bounded reverse-walk rails,    : || [O.5] ENGINE    ||
+||   :   form-aware init delegation, @closing_contract (14 keys) & V2 @scripture_third_key atomically for closing.rs.   : || [O.5] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [O.6] GATE      ||
-||   : @intake_posture archetype=documentation | width_ceiling=143 | record_bytes=144 | t4_positions=4 | web_echo=true  : || [O.6] POSTURE   ||
+||   : @intake_posture archetype=documentation | width_ceiling=143 | record_bytes=144 | t4_positions=4 | third_key=true : || [O.6] POSTURE   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 +=========================================================================================================================+===================+
 ////
 
-== `C.0 -> C.1..C.N`: Unified Closing Port, Countable Chambers & Outward WEB Echo
+== `C.0 -> C.1..C.5`: Statement as Action, Safe-Stop Exits & Double/Triple Rails
 
-Block 5 reconciles the work of Blocks 1-4 inside *one continuous `143`-col Closing Frame (`144` bytes with Unix `LF`)*:
+In OmniCode's ontological progression (**Preamble [Block 1] -> Axioms [Block 2] -> Theorem [Block 3] -> Proof [Block 4] -> Statement [Block 5]**), a formal **Statement** is never a passive decorative footer. To state on top of verified proof is to act (`PLAY -> PROJECT -> RECORD -> COMMIT -> WITNESS`) within the observed *today* handed to the machine inside *one continuous `143`-col Closing Frame (`144` bytes with Unix `LF`)*:
 
 ////
 +=============================================================================================================================================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | C.0..C.N Unification & T4 Switch Spec           | [Z:+1] BODY || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Index | [B.1] C.0..C.N Rooms | [B.2] Four T4 States | [B.3] WEB Echo Loop | [B.4] WHY & Contract   || [Z:0] BLUEPRINT ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | C.0..C.5 Closing Action, Rails & Classes        | [Z:+1] BODY || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Index | [B.1] C.0..C.5 Pipeline | [B.2] Rails & Exits | [B.3] Init & Classes  | [B.4] WHY/Contract || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ B.0: Internal Org Chart & Block 5 Cogs | Z=0 NAVIGATION MAP ]--------------------------------------------------+ || [B.0] ORG_CHART ||
-|| | - [B.1] [Square]   Countable `C.0 -> C.1..C.N`: CLOSING INDEX, T4 switch, dual WHY, contract & WEB Echo unified.   | || [B.0] COG_1     ||
-|| | - [B.2] <Triangle> Four-State T4 Switch & Batons: Balanced ternary (`+1/0/-1`) + `NULL` missing-voltage sentinel.  | || [B.0] COG_2     ||
-|| | - [B.3] {Circle}   Form-Aware `[OMITTED]` & EOF `#endif`: Headers close `#endif` at logical EOF below bottom hull. | || [B.0] COG_3     ||
-|| | - [B.4] Z=-1 WHY & @body_contract: Eliminates detached banners & closes end-to-end cryptographic loops.            | || [B.0] COG_4     ||
+|| | - [B.1] [Square]   PLAY->PROJECT->RECORD->COMMIT->WITNESS: Statement=Action inside countable C.0..C.5 (no gutters).| || [B.0] COG_1     ||
+|| | - [B.2] <Triangle> 5 Blocks -> 3 Trits & Reverse Walk: Double/Triple Rails, Safe-Stop-First, Single vs Double HALT.| || [B.0] COG_2     ||
+|| | - [B.3] {Circle}   Init Orchestrator, Form Awareness & Class A/B: Lifecycle roles, toml_closing vs cargo_closing.  | || [B.0] COG_3     ||
+|| | - [B.4] Z=-1 WHY & @body_contract: 14-key @closing_contract & ALGO-02 V2 @scripture_third_key witness alignment.   | || [B.0] COG_4     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 ||   + - [ B.4: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.4] WHY       ||
-||   : For Everyday Builders: Ending with one unified closing panel means status and next steps sit together clearly.   : || [B.4] HUMAN     ||
-||   : For Systems Programmers & Architects: Countable C.1..C.N + form-aware [OMITTED] scales cleanly without distortion: || [B.4] ENGINE    ||
+||   : For Everyday Builders: Turns the file's ending into a clear flight-log check before handing work to the world.   : || [B.4] HUMAN     ||
+||   : For Systems Programmers & Architects: Standardizes C.0..C.5 order, Double/Triple Rails & 14 contract keys evenly.: || [B.4] ENGINE    ||
 ||   : @body_contract archetype=documentation | width_ceiling=143 | record_bytes=144 | t4_states=4 | no_leak=true       : || [B.4] CONTRACT  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 +=========================================================================================================================+===================+
 ////
 
-=== Canonical `C.0 -> C.1..C.N` Closing Frame Layout (Countable & Form-Aware)
+=== Canonical `C.0 -> C.1..C.5` Closing Action Sequence (`PLAY -> PROJECT -> RECORD -> COMMIT -> WITNESS`)
 
-Like `O.1..O.N`, `B.0..B.N`, and `A.0..A.N`, Block 5's internal room count is *fixed-position countable* rather than locked to a rigid integer ceiling. Any ordered monotonic chain `C.0 -> C.1..C.N` (`N >= 1`) satisfies Track 7 verification as long as the Closing Index names every active room in declaration order:
+Block 5's internal room count stays *fixed-position countable* (`C.0 -> C.1..C.N`, `N >= 1`, including optional `C.6..C.N` polyglot/header guards or `[OMITTED]` markers), organized internally by two-level `C.x.y` subsection rails, co-located `DOC: WHAT / WHY / HOW` blocks, and zero blank outer gutters (`# ||   ||`). Standard `C.0..C.5` chambers execute the complete **`REEL` Action Pipeline**:
 
 [cols="1,1,3",options="header"]
 |===
@@ -112,44 +112,63 @@ Like `O.1..O.N`, `B.0..B.N`, and `A.0..A.N`, Block 5's internal room count is *f
 
 | `C.0` `CLOSING INDEX`
 | `Z = 0`
-| Navigation map linking `C.1..C.N` and declaring any form-aware `[OMITTED]` slots explicitly.
+| Navigation map naming `class=toml_closing \| cargo_closing`, operational `role`, form-aware `[OMITTED]`/`[RESERVED]`/`[EXEMPT]` slots, and active `C.1..C.N` rooms in monotonic order.
 
-| `C.1` `T4` Switch & Identity/Batons
+| `C.1` `[PLAY]` Action, Lifecycle & Active Profiles
 | `Z = 0`
-| Identity seal macro (C headers), all 4 explicit switch positions (`proceed`, `await`, `rollback`, `halt`), plus `batons` downstream consumer list.
+| Executes the **Sandwich Effect** by acting strictly downstream of Block 4 (`main()` / `Execute*` in code; `[profile.{dev,release,bench}]` or `[term]` in Cargo Class B; `[closing.handoff]` consumer routing and explicit `role`/`lifecycle`/`orchestrator` delegation in Class A TOMLs -- zero duplicate `t4_state` or `status` fields).
 
-| `C.2` Polyglot Closure / Profiles
+| `C.2` `[PROJECT]` 4 Exit Doors & Rail Diagnostics
 | `Z = 0`
-| Language-specific guard closure (`#ifdef __cplusplus { } #endif` + `#endif /* !__ASSEMBLER__ */` for C/C++ headers, `[profile.{dev,release}]` for TOML/Cargo manifests, or `[OMITTED]` on forms that have no `extern "C"` or runtime orchestrator).
+| Projects what Blocks 3 & 4 proved onto the **Safe-Stop-First 4 Exit Switchboard** (`[closing.positions]` / `[package.metadata.closing.positions]`: `proceed_pos1`, `await_0`, `rollback_neg1`, `halt_null`) and **Double-Rail Reverse-Walk policy** (`[closing.rails]` / `[package.metadata.closing.rails]`).
 
-| `C.3` Dual `WHY` & `@closing_contract`
+| `C.3` `[RECORD]` Proof Card & Authoritative State Seal
+| `Z = 0`
+| Formalizes **Body + Audit + Projected Exit** into one authoritative **Proof Card** (`[closing.seal]` / `[package.metadata.closing]`): binds `proof_sheet_ref` (`[audit.proof_sheet]`), `body_ref`, `coordinate`, single authoritative `t4_state`, `reconciliation`, and `status`. In C/C++ headers, also carries seal macros (`#define OMNI_*_HEADER_ID`) and polyglot/header closure rules.
+
+| `C.4` `[COMMIT]` Final Commit Check & `@closing_contract`
 | `Z = -1`
-| `For Everyday Builders:` + `For Systems Programmers & Consumers:` plus verifiable `@closing_contract` key/value pairs audited by `closing.rs`.
+| Enforces the **Two-Outcome Commit Law**: commits **ONLY IF** the state properly projects to pass onward (**`pass_on`** via `+1:PROCEED` handing batons forward) or is settled calmly at rest (**`rest`** via `0:AWAIT` living standby); **refuses** to commit `-1:ROLLBACK` (unwinds with `[audit.dar]`) or `NULL:HALT` (`Single HALT` -> `0:AWAIT` when conditions clear; `Double HALT` -> autonomous lock). Reconciles back to Block 1 (`METADATA <-> CLOSING`) and declares the `14`-key `@closing_contract`.
 
-| `C.4..C.N` `@scripture_web_echo` & Domain Handoffs
+| `C.5..C.N` `[WITNESS]` Dual-Audience `WHY`, 4 Witness Statements & Triadic 3rd Key
 | `Z = -1` / `Z = 0`
-| Exact Block 1 `@scripture_web` reference, coordinate (`[C94.87]` syntax kept distinct from `C.<N>` room markers), and verse closing `ALGO-02`, plus optional `C.5..C.N` `[EXEC]` entrypoints or domain handoffs.
+| Ends with the **Dual-Audience Closing `WHY`** (`For Everyday Builders:` + `For Systems Programmers & Consumers:`), **4 State Witness Statements** (`witness_proceed`, `witness_await`, `witness_rollback`, `witness_halt`) testifying what the file does in all four states, and the derived **`@scripture_third_key`** (`open:WEB` or `close:KJV`, wrapped Track 3 verse text, `third_key=true`), followed by logical EOF `#endif` in C/C++ headers.
 |===
 
-Notice two structural laws discovered through four eras of Block 5 evolution:
+=== Five Blocks Into Three Trits & Top-Down / Bottom-Up Rail Execution
 
-1. *Unification Inside One Continuous Hull (`+1:STANDARD`):* Never split Block 5 into an unframed closing section above a separate `143`-col WEB Echo banner. Instead, `C.0..C.N` close inside one unbroken Option A `143`-col Closing Frame so `metadata.rs` and `closing.rs` verify identity, ledger parity, and status atomically.
-2. *Logical Placement of Header Guard `#endif` at EOF:* When a C/C++ header guard (`#ifndef GUARD_H`) wraps all five blocks from Block 2 (`O.1`), its matching `#endif /* GUARD_H */` *must* sit on the final line immediately below Block 5's bottom `+===...===+` hull at true EOF so Blocks 1-5 remain enclosed without leaving the bottom frame unguarded. For single-banner/preamble-only guards, `#endif` closes right inside the banner where its scope ends. `closing.rs` scans `&lines[b5_idx..]` all the way through EOF to recognize both placements cleanly.
+Why do **Block 1 (`METADATA`)** and **Block 2 (`OPENING`)** never form dynamic Double or Triple rails? Because the 5-Block unit groups cleanly into **three balanced-ternary functional trits**:
 
-=== Form-Aware `[OMITTED]` & `[RESERVED]` Slots (Resolving Rigid Zero-Omission)
+1. **Trit 1 -- Static Bedrock (`Block 1 + Block 2`):** Fixed `t = 0` circuit board (identity, axioms, bounds). If broken, the file never powers on; it acts as the unmoving ruler during diagnostics.
+2. **Trit 2 -- Live Capability (`Block 3`):** Passive structured data in TOMLs; executable theorems emitting a *faithful promise* in C, Rust, Go, `.omni`, and `.tape`.
+3. **Trit 3 -- Proof & Verdict (`Block 4 + Block 5`):** The coupled V&V/Action interlock pairing Proof (**Rail 1: `AUDIT`**) with Action/Statement (**Rail 2: `CLOSING`**).
 
-Early standards (`CWS-STD-008`) forbade all section omission, forcing blank stubs into non-executable headers and pure data contracts. OmniCode restores Era 2 `reserved-omission` discipline:
+* **Double Rail (`Audit <-> Closing` in Data/TOMLs -- `16` Quad States) vs. Triple Rail (`Body <-> Audit <-> Closing` in Code -- `27` Balanced / `64` Quad States):** Passive TOMLs hold two dynamic rails (`Audit` + `Closing`); executable code elevates `Body` into the 3rd live rail (`Deut 19:15`: two or three witnesses).
+* **Safe-Stop-First Mindset:** Never architect files assuming `+1:PROCEED`. Every audit section has 4 possible answers (`+1:CLEAR`, `0:CATCH`, `-1:THROW`, `NULL:TRIPWIRE`), and every Closing dock must stop, pause, or unwind gracefully without dangling state (`0:AWAIT` is a calm, living standby loop while power is on -- never a frozen corpse).
+* **Top-Down (`-->`) vs. Bottom-Up (`<--`) Reverse Walk:**
+  * *Top-Down (`-->`):* Execution descends along the ladder toward Block 5 (`what you want`). Even non-`+1:PROCEED` signals still enter Block 5's airlock rather than silently crashing mid-file.
+  * *Bottom-Up (`<--`):* Whenever Block 5 receives **anything other than `+1:PROCEED`**, it triggers a **bounded diagnostic reverse walk** up the active rails (`Closing <-- Audit` in TOML; `Closing <-- Audit <-- Body` in Code), halting firmly at the immutable Block 2/1 ruler (never creating an unbounded loop) to localize what faulted:
+    * **Single `HALT` (`NULL -->` down, reverse walk succeeds `<--`):** Lane isolated cleanly with exact DAR coordinates; organism remains awake and steps back to **`0:AWAIT`** when conditions clear.
+    * **Double `HALT` (`NULL -->` down AND `NULL <--` reverse check fails):** Both safety/verification paths failed -- machine declares autonomous lock (**`<HALT>!`**), halting self-recovery until an external Operator intervenes (analogous to x86 `#DF`).
+    * **Triple `HALT` (3-Rail Code collapse: `Body`, `Audit`, and `Closing` all `NULL`):** Total substrate fault -- immediate hardware watchdog lock (`0xFF`).
 
-* *Headers without an orchestrator `main()`* (such as `<TRACK 0>/include/bedrock/prelude.h` and `closing_block.h`) mark runtime `[EXEC]` entrypoint sub-slots as `[OMITTED]` (keeping `C.0` honest while letting C header consumers proceed).
-* *Pure `.c` implementation files without an include guard* omit `#endif /* GUARD_H */` with `guard_close=omitted` / `[OMITTED]` rather than forging a meaningless macro.
-* *Block 5 Leak Firewall:* DAR assertions (`OMNI_STATIC_ASSERT`, `OMNI_TRIPWIRE`, `OMNI_TRIPWIRE_GATE`, `OMNI_THROW_IF`, `OMNI_CATCH_OR`) belong strictly in Block 4 (`AUDIT`); placing them inside Block 5 triggers an immediate `NULL:ERROR` block-leakage failure.
+=== Solving the `"init"` Problem Through Orchestrator Patterns & Class A/B Forms
 
-=== Four-Era Block 5 Lineage & Bit-to-Trit Context (`8 -> 5 + 3`)
+Hidden static initializers and cyclic module `init()` hooks destroy boot predictability. Track 0 (`prelude.h` -> `bedrock.h` / `lib.rs`), FaithNet (`Dispatcher` -> `cmd/faithnet-node`), and Cornerstone (`init_engine_manifest` -> `game/src/main.c`) solve `"init"` together through Block 5 form-awareness (`1 Corinthians 12:18-20`):
 
-1. *Era 1 (`CWS-STD-008` / `CPSI-PAT-003-DOC-05`):* Established 2-part Closing (`Execution Entry Point` + `Closing Metadata`), 13 mandatory sections, and the *Sandwich Effect* (Closing calls downward into Body rather than duplicating Body or Audit logic).
-2. *Era 2 (`form-awareness` / `reserved-omission`):* Introduced *Closing-First* discovery (`[Cv]` / `[Ce]` / `[X1]`) and replaced blind zero-omission with explicit `REQUIRED` / `AVAILABLE` / `RESERVED` markers (`[OMITTED]`).
-3. *Era 3 (`06_dissertation` / `main_template.rs` / `10_covenant_logic`):* Bound exit gates to geometric spines (`| | ||`, `N=11`, `W_root=121`) and `REEL` execution handoffs.
-4. *Era 4 (`OmniCode v0.1.3` Rev 5 + Option A):* Synthesized countable `C.0 -> C.1..C.N`, Quad-State validation conformance tiers (`+1:STANDARD`, `0:MINIMAL`, `-1:OUTDATED`, `NULL:ERROR`), `@closing_contract`, and the `8 -> 5 + 3` bit-to-trit link: an 8-bit byte holds `256` states (`3^5 = 243` packed tryte states + `13` control states = `5` balanced trits + `3` spare/directional bits). Under Living Grammar Working Tier (`[d | b1 b0]`), adding a direction bit `d` elevates 2-bit dual-rail pairs (`00=0, 01=+1, 10=-1, 11=NULL`) into directional expressions (`000/100` = `0 (-->)`/`(<--)`, `011/111` = `NULL (-->)`/`(<--)`) held open for empirical evolution in Track 0.
+* **Stateless Leaves / Data (`stateless_exempt`):** Hold zero hidden globals or runtime init; declare their owning Track/module orchestrator in `[closing.handoff]` rather than faking startup hooks.
+* **Stateful Subsystems (`init_teardown`):** Isolate dormant `init()` / `New*()` / `Stop()` / `Close()` teardown strictly inside Block 5, never self-invoking at import/load time.
+* **Orchestrators (`orchestrator`):** Act as the sole bottom-up ignition switch (`Rank 0 -> 1 -> 2`), running Block 4 pre-flight before simulation/networking starts and guaranteeing deterministic teardown on every exit path.
+* **Class A (`toml_closing`) vs. Class B (`cargo_closing`):** Class A TOMLs use `[closing.{handoff,positions,rails,seal}]` (`closing_block.toml`). Class B Cargo manifests (`Cargo.toml`) place Cargo-native `[profile.{dev,release,bench}]` in `C.1 [PLAY]` and nest closing tables under `[package.metadata.closing*]` (`closing_block_cargo.toml`), while `.cargo/config.toml` keeps Cargo-native `[term]` plus strictly comment-framed `[RESERVED]` / `[POSITIONS]` / `[RAILS]` / `[PROOF CARD]` boxes so `cargo` never rejects unknown keys.
+
+=== Canonical `14`-Key `@closing_contract` & Four-Era / Triadic Witness Notes
+
+`C.4` declares only keys honest for the file's class (`14` canonical keys defined in `closing_standard.{toml,tablet}`):
+`class`, `archetype`, `role`, `profiles`, `baton_consumers`, `t4_state`, `t4_positions`, `double_rail`, `proof_bound`, `lifecycle`, `commit_mode` (`pass_on|rest|refused`), `witness_states` (`4`), `third_key`, `no_leak`. Notice `C.5` uses `@scripture_third_key` (`open:WEB` or `close:KJV` under `ALGO-02 V2`); valid untampered legacy `OMNI-SEAL-V1` files carrying `@scripture_web_echo` + `web_echo=true` still degrade gracefully to `-1:OUTDATED` without halting builds.
+
+1. *Unification & Logical EOF `#endif`:* `C.0..C.N` close inside one unbroken `143`-col Block 5 frame (`#endif /* GUARD_H */` placed immediately below the bottom hull at true EOF when wrapping Blocks 1-5).
+2. *Block 5 Leak Firewall:* DAR assertions (`OMNI_STATIC_ASSERT`, `OMNI_TRIPWIRE`, `OMNI_THROW_IF`, `OMNI_CATCH_OR`) and Block 1-4 tables (`[package]`, `[audit.*]`, `[package.metadata.audit.*]`, `[[layers]]`, `[dependencies]`) belong strictly upstream; placing them in Block 5 triggers `NULL:ERROR`.
+3. *Four-Era & Bit-to-Trit Lineage (`8 -> 5 + 3`):* Preserves Era 1 Sandwich Effect, Era 2 `[OMITTED]`/`[RESERVED]` form-awareness, Era 3 lattice/EOF discipline, and Era 4 Option A `143+1` + `8 -> 5 + 3` (`3^5 = 243` trytes + `13` sentinels; Working-Tier `[d | b1 b0]` encoding `d=0 (-->)` forward vs `d=1 (<--)` reverse-walk across `0/+1/-1/NULL`).
 
 === Four-Position `T4` Switch & Quad-State Conformance Tiers
 
@@ -159,36 +178,40 @@ Early standards (`CWS-STD-008`) forbade all section omission, forcing blank stub
 
 | `proceed` (`Standard`)
 | `+1:PROCEED` / `+1:STANDARD`
-| Verified `+1:STANDARD` artifact (143+1 LF, countable `C.0 -> C.1..C.N`, 4 `T4` states, WEB echo, honest contract).
+| Verified `5/5 +1:STANDARD` (`143+1 LF`, `C.0..C.5` `PLAY->PROJECT->RECORD->COMMIT->WITNESS`, Double-Rail Proof Card, `4` witness statements, 3rd key, honest 14-key contract); `commit_mode=pass_on`.
 
 | `await` (`Minimal` / `Outdated`)
 | `0:AWAIT` / `0:MINIMAL` / `-1:OUTDATED`
-| Clean skeleton stubs settle at `0:MINIMAL` (zero debt); clean legacy Rev 5 or transitional `140`-col files settle at `-1:OUTDATED` without blocking downstream builds.
+| Settled living standby (`commit_mode=rest`), clean skeleton (`0:MINIMAL`), or clean legacy `140`-col / `V1` `@scripture_web_echo` file (`-1:OUTDATED`).
 
 | `rollback` (`Misaligned`)
 | `-1:ROLLBACK` / `NULL:ERROR`
-| Blocking structural, `C.10 < C.4` order error, leaked DAR tripwire/heap/manifest item, CRLF (`0x0D`), or dishonest `@closing_contract`.
+| Refused commit: reverse-walk localized fault via `[audit.dar]`, dishonest `+1` promotion over non-PROCEED Block 4 Proof Sheet, leaked Block 1-4 item, missing witness state, CRLF, or geometry fracture.
 
 | `halt`
-| `NULL:HALT`
-| Unreadable file, absent hardware voltage (`0xFF` sentinel), or corrupt seal halting downstream release.
+| `NULL:HALT` / `<HALT>!`
+| Single `HALT` isolates lane and watches for recovery back to `0:AWAIT`; Double `HALT` (`NULL -->` + `NULL <--`) triggers autonomous stop yielding to external Operator.
 |===
 
 ////
 +=============================================================================================================================================+
-|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Closing Standard QA Bench    | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
-|| Level 2 Rooms: [A.0] QA Index | [A.1] Closing Audit | [A.2] T4 Tripwires | [A.3] WHY & Contract          | [Z:0] BENCH || [Z:0] BLUEPRINT ||
+|| BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Closing Standard 4x4 Bench   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+|| Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY    || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ A.0: QA INDEX & Closing Gate Checks | Z=0 BENCH ]--------------------------------------------------------------+ || [A.0] QA_INDEX  ||
-|| | [A.1] Run `omnicheck doc -v`, `omnicheck seal --verify`, and `omnicheck rules -v` across Closing targets.          | || [A.0] STEP_1    ||
-|| | [A.2] T4 Tripwires: C.0..C.N countable in 143+1 LF, all 4 T4 states, no DAR tripwire leak, EOF #endif & WEB echo.  | || [A.0] STEP_2    ||
-|| | [A.3] Non-destructive V&V firewall ensures Block 5 never leaks upstream manifest, layer, or audit section markers. | || [A.0] STEP_3    ||
+|| +---[ A.0: QA INDEX & Self-Audit Gate (A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]----------------------------+ || [A.0] QA_INDEX  ||
+|| | [A.1] [VERIFY]   Always Pass   : `omnicheck doc -v`, `omnicheck rules -v` & `asciidoctor` standalone checks green. | || [A.0] STEP_1    ||
+|| | [A.2] [VALIDATE] Never Fail    : Rejects blank gutters, DAR/Block leaks, illegal `+1` commit, or dishonest keys.   | || [A.0] STEP_2    ||
+|| | [A.3] [ASSERT]   Live Relations: Contract keys (14) & Class A/B align with `closing_standard.{toml,tablet}`.       | || [A.0] STEP_3    ||
+|| | [A.4] [EMERGE]   Emergence     : `cargo test` in `validator/omnicheck` + Class A/B 1-layer-up DAR & reverse walks. | || [A.0] STEP_4    ||
+|| | [A.5] [PROOF]    Proof Sheet   : Validity=VALID | Soundness=SOUND | Escalation=NONE | T4 Verdict=+1:PROCEED.       | || [A.0] STEP_5    ||
+|| | [A.6] [WHY]      WHY/Contract  : Dual-audience rationale, honest 21-key handshake & `AUDIT --> CLOSING` seal.      | || [A.0] STEP_6    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
-||   + - [ A.3: Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.3] WHY       ||
-||   : For Everyday Builders: Confirms the final signature box is unbroken and agrees with the front plate seal.        : || [A.3] HUMAN     ||
-||   : For Verifiers & Systems Architects: Validates C.0..C.N unification, [OMITTED], T4 switch & WEB Echo equality.    : || [A.3] ENGINE    ||
-||   : @audit_contract archetype=documentation | non_destructive=true | no_leak=true | t4_tripwires=true                : || [A.3] CONTRACT  ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
+||   + - [ A.6: [WHY] Dual-Audience WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [A.6] WHY       ||
+||   : For Everyday Builders: Confirms the final dock checks every safety rule cleanly before handing work forward.     : || [A.6] HUMAN     ||
+||   : For Verifiers & Systems Architects: Validates C.0..C.5 pipeline, Double Rails, 14 contract keys & 3rd key parity.: || [A.6] ENGINE    ||
+||   : @audit_contract archetype=documentation | verify=true | validate=true | t4_tripwires=true | four_sections=true   : || [A.6] CONTRACT  ||
+||   : @audit_contract+ non_destructive=true | no_leak=true                                                             : || [A.6] CONTRACT+ ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
 +=========================================================================================================================+===================+
 ////
 
@@ -205,34 +228,48 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/CLOSING_B
 == Connected Reference Anchors
 
 * *Overview & Sibling Block Specs:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc] | link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc] | link:BODY_BLOCK_STANDARD.adoc[BODY_BLOCK_STANDARD.adoc] | link:AUDIT_BLOCK_STANDARD.adoc[AUDIT_BLOCK_STANDARD.adoc]
-* *Validator Implementation, Rules & C Template:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/closing.rs[auditors/closing.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/closing_standard.toml[closing_standard.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/closing_standard.tablet[closing_standard.tablet] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/closing_block.h[closing_block.h]
+* *Validator Implementation, Rules & Templates:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/closing.rs[auditors/closing.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/closing_standard/closing_standard.toml[closing_standard.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/closing_standard/closing_standard.tablet[closing_standard.tablet] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/closing_block.toml[closing_block.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/toml/closing_block_cargo.toml[closing_block_cargo.toml]
 
 ////
 +=============================================================================================================================================+
-|| BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING                                  | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+|| BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING              | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
 +=========================================================================================================================+===================+
-|| +---[ C.0: CLOSING INDEX | Z=0 T4 OUTPUT PORT ]----------------------------------------------------------------------+ || [C.0] INDEX     ||
-|| | C.1 T4 Four-State Switch & Batons | C.2 Dual WHY | C.3 @closing_contract | C.4 @scripture_third_key                | || [C.0] MAP       ||
+|| +---[ C.0: CLOSING INDEX & OPERATIONAL ROLE (C.0 -> C.1..C.5 | AUDIT --> CLOSING) | Z=0 T4 OUTPUT PORT ]-------------+ || [C.0] INDEX     ||
+|| | - [role]    language_spec : Authoritative Block 5 standard (`PLAY -> PROJECT -> RECORD -> COMMIT -> WITNESS`).     | || [C.0] FORM_ROLE ||
+|| | - [C.1..2]  [PLAY] & [PROJECT]   : Consumer batons (`omnicheck::closing`) + Safe-Stop 4 Exits & Double-Rail Walk.  | || [C.0] STEP_1_2  ||
+|| | - [C.3]     [RECORD] Proof Card  : Valid+Sound Proof Sheet bound to authoritative `t4_state=+1:PROCEED` output.    | || [C.0] STEP_3    ||
+|| | - [C.4..5]  [COMMIT] & [WITNESS] : Pass-on commit gate + Dual-Audience WHY, 4 Witness Statements & 3rd Key Seal.   | || [C.0] STEP_4_5  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
-|| +---[ C.1: T4 Switch Positions & Downstream Consumers | Z=0 PORT ]---------------------------------------------------+ || [C.1] T4_GATE   ||
-|| | - proceed  : +1:PROCEED   ( C.0..C.N unified in 143+1 LF = 144 B frame with 4 T4 states & matching WEB echo )      | || [C.1] POS_1     ||
-|| | - await    : 0:AWAIT      ( Clean skeletons at 0:MINIMAL; legacy 140-col/Rev 5 at -1:OUTDATED pending uplift )     | || [C.1] POS_2     ||
-|| | - rollback : -1:ROLLBACK  ( Detached WEB echo, missing T4 state, upstream leakage, 0x0D CR, or geometry error )    | || [C.1] POS_3     ||
-|| | - halt     : NULL:HALT    ( Unreadable source or broken cryptographic bond halting release )                       | || [C.1] POS_4     ||
-|| | - batons   : omnicheck::closing | closing_standard.{toml,tablet} | Track 0..7 release seals                        | || [C.1] CONSUMERS ||
+|| +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation | Z=0 PLAY ]-----------------------------------------------+ || [C.1] PLAY      ||
+|| | - role      : language_spec | lifecycle : stateless_exempt | orchestrator : validator/omnicheck + omni CLI         | || [C.1] LIFECYCLE ||
+|| | - batons    : omnicheck::closing | closing_standard.{toml,tablet} | closing_block*.toml | Track 0..7 specs         | || [C.1] CONSUMERS ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
-||   + - [ C.2: Dual-Audience Closing WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
-||   : For Everyday Builders: Completes the 9-manual formatting suite with a clear final stamp on every file.           : || [C.2] HUMAN     ||
-||   : For Systems Programmers & Consumers: Closes Block 5 inside one unified 143-col frame with honest T4 state.       : || [C.2] ENGINE    ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
-||   + - [ C.3: @closing_contract | Z=-1 SEAL ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.3] CONTRACT  ||
-||   : @closing_contract archetype=documentation | t4_positions=4 | t4_state=+1:PROCEED | third_key=true                : || [C.3] VERDICT   ||
-||   : status=OMNICODE_CLOSING_BLOCK_143_STANDARD                                                                       : || [C.3] STATUS    ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.3] FLOOR     ||
-||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
-||   : @scripture_third_key Leviticus 11:33 (open:WEB) [C12.114[00-+-]]                                                 : || [C.4] 3RD_KEY   ||
-||   :   "Every earthen vessel, into which any of them falls, all that is in it shall be unclean, and you shall break   : || [C.4] 3RD_TXT   ||
-||   :    it."                                                                                                          : || [C.4] 3RD_TXT+  ||
+|| +---[ C.2: [PROJECT] Safe-Stop-First 4 Exits & Double-Rail Reverse Walk | Z=0 PROJECT ]------------------------------+ || [C.2] PROJECT   ||
+|| | - proceed   : +1:PROCEED   ( C.0..C.5 unified in 143+1 LF frame, Proof-bound, Double-Rail & 4 witness statements ) | || [C.2] POS_1     ||
+|| | - await     : 0:AWAIT      ( Living standby or clean rest; skeleton 0:MINIMAL; legacy 140-col/V1 at -1:OUTDATED )  | || [C.2] POS_2     ||
+|| | - rollback  : -1:ROLLBACK  ( Dishonest +1 over !=+1 Proof, missing witness/rail, DAR leak, or 143-col mismatch )   | || [C.2] POS_3     ||
+|| | - halt      : NULL:HALT    ( Single HALT -> 0:AWAIT when state clears; Double HALT <-- + --> -> Operator lock )    | || [C.2] POS_4     ||
+|| | - rails     : Double-Rail Audit<->Closing (reverse walk Closing <-- Audit on !=+1; Elevates 3-Rail in Code)        | || [C.2] RAILS     ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+|| +---[ C.3: [RECORD] Proof Card & Authoritative State Seal | Z=0 RECORD ]---------------------------------------------+ || [C.3] RECORD    ||
+|| | proof_sheet_ref = Block 4 A.5 (VALID+SOUND) | t4_state = +1:PROCEED | status = OMNICODE_CLOSING_BLOCK_143_STANDARD | || [C.3] CARD      ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+||   + - [ C.4: [COMMIT] Final Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [C.4] COMMIT    ||
+||   : Commit Law: Commits ONLY on settled +1:PROCEED (pass_on) or 0:AWAIT (rest); reconciles cleanly back to Block 1.  : || [C.4] LAW       ||
+||   : @closing_contract archetype=documentation | role=language_spec | t4_positions=4 | t4_state=+1:PROCEED            : || [C.4] CONTRACT  ||
+||   : @closing_contract+ double_rail=true | proof_bound=true | lifecycle=stateless_exempt | commit_mode=pass_on        : || [C.4] CONTRACT+ ||
+||   : @closing_contract+ witness_states=4 | third_key=true | no_leak=true                                              : || [C.4] CONTRACT++||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key Seal | Z=-1 SANCTUARY ] - - - - - - - - - - + || [C.5] WITNESS   ||
+||   : For Everyday Builders: Closes every OmniCode manual cleanly so builders see four clear outcomes before acting.   : || [C.5] HUMAN     ||
+||   : For Systems Programmers & Consumers: WHY & 14-key closing contract bind C.0..C.5 rails & V2 witness parity live. : || [C.5] ENGINE    ||
+||   : - witness_proceed  (+1:PROCEED)  : Closing Action Spec certified cleanly; passing baton to rules & templates.    : || [C.5] WIT_P1    ||
+||   : - witness_await    (0:AWAIT)     : Standing calm while rule twins, templates, or language units align steadily.  : || [C.5] WIT_0     ||
+||   : - witness_rollback (-1:ROLLBACK) : Spec rejects dishonest contracts, leaks, or gutter drift before publishing.   : || [C.5] WIT_N1    ||
+||   : - witness_halt     (NULL:HALT)   : Corrupted framing or broken witness triad halts publication for inspection.   : || [C.5] WIT_NULL  ||
+||   : @scripture_third_key Leviticus 11:33 (open:WEB) [C12.114[00-+-]]                                                 : || [C.5] 3RD_KEY   ||
+||   :   "Every earthen vessel, into which any of them falls, all that is in it shall be unclean, and you shall break   : || [C.5] 3RD_TXT   ||
+||   :    it."                                                                                                          : || [C.5] 3RD_TXT+  ||
+||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
 +=========================================================================================================================+===================+
 ////

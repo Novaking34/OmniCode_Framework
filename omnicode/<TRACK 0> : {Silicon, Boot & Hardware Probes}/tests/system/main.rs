@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; 4-Tier Macro System Entrypoint)                               | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 std-only                                                                   | || [M.5] CHASSIS   ||
 // || | @scale         O(6) compiler parity matrix + O(9) header root + O(1) playtest binary probe                      | || [M.5] SCALE     ||
-// || | @seams         in: system/{bedrock,sentinels,registers} | out: cargo test --test system_tests                   | || [M.6] SEAMS     ||
+// || | @seams         in: system/bedrock/* | out: cargo test --test system_tests                                       | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 4-Section Micro Protocol across compiler/binary automation seams.                    | || [M.6] INVAR 2   ||
 // || |                3. Pins Tier-4 identity, 9 separated headers, and 0x3F active mask closure before suite exit.    | || [M.6] INVAR 3   ||
@@ -56,11 +56,17 @@ mod common;                                                                     
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Tier-4 System Verification Submodules | Z=0 FIREWALL ]-------------------------------------------------+ || [O.2] Z=0 BOX   ||
+#[path = "bedrock/bedrock.rs"]                                                                                       // | || [O.2] PTH_BDR   ||
 mod bedrock;                                                                                                         // | || [O.2] MOD_BDR   ||
+#[path = "bedrock/chassis.rs"]                                                                                       // | || [O.2] PTH_CHS   ||
 mod chassis;                                                                                                         // | || [O.2] MOD_CHS   ||
+#[path = "bedrock/registers.rs"]                                                                                     // | || [O.2] PTH_REG   ||
 mod registers;                                                                                                       // | || [O.2] MOD_REG   ||
+#[path = "bedrock/scan.rs"]                                                                                          // | || [O.2] PTH_SCN   ||
 mod scan;                                                                                                            // | || [O.2] MOD_SCN   ||
+#[path = "bedrock/sentinels.rs"]                                                                                     // | || [O.2] PTH_SNT   ||
 mod sentinels;                                                                                                       // | || [O.2] MOD_SNT   ||
+#[path = "bedrock/trit.rs"]                                                                                          // | || [O.2] PTH_TRT   ||
 mod trit;                                                                                                            // | || [O.2] MOD_TRT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||

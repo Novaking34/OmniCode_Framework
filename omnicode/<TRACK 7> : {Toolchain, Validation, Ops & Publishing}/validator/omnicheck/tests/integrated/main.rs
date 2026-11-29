@@ -11,7 +11,7 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-11-28
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Integrated Pipeline Suite (`cli/rules/auditors`)
@@ -47,8 +47,11 @@
 #[path = "../common/mod.rs"]
 mod common;
 
+#[path = "auditors/auditors.rs"]
 mod auditors;
+#[path = "cli/cli.rs"]
 mod cli;
+#[path = "rules/rules.rs"]
 mod rules;
 
 // =============================================================================

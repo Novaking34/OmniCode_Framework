@@ -207,7 +207,7 @@ func PreflightBench() error {                                                   
     if !verifyBenchCalipers() {                                                                                      // | || [A.2] CAL_CHK   ||
         return errors.New("test bench preflight failed: static caliper bounds drifted")                              // | || [A.2] CAL_ERR   ||
     }                                                                                                                // | || [A.2] CAL_END   ||
-    if _, err := os.Stat(moduleRootFile("presets.toml")); err != nil {                                               // | || [A.2] CHK_PRE   ||
+    if _, err := os.Stat(moduleRootFile("data/presets/presets.toml")); err != nil {                                  // | || [A.2] CHK_PRE   ||
         return err                                                                                                   // | || [A.2] ERR_PRE   ||
     }                                                                                                                // | || [A.2] END_PRE   ||
     return nil                                                                                                     // ==| || [A.2] PF_OK     ||
@@ -246,7 +246,7 @@ func TestSec1AlwaysPassRootAndPresets(t *testing.T) {                           
     if err != nil || len(tracks) < 2 {                                                                               // | || [A.4] S1_TERR   ||
         t.Fatalf("expected >= 2 tracks under %s, got %d (err=%v)", root, len(tracks), err)                           // | || [A.4] S1_TFAT   ||
     }                                                                                                                // | || [A.4] S1_TEND   ||
-    mf, err := presets.LoadPresets(moduleRootFile("presets.toml"))                                                   // | || [A.4] S1_MF     ||
+    mf, err := presets.LoadPresets(moduleRootFile("data/presets/presets.toml"))                                      // | || [A.4] S1_MF     ||
     if err != nil {                                                                                                  // | || [A.4] S1_MERR   ||
         t.Fatalf("LoadPresets(presets.toml) failed: %v", err)                                                        // | || [A.4] S1_MFAT   ||
     }                                                                                                                // | || [A.4] S1_MEND   ||

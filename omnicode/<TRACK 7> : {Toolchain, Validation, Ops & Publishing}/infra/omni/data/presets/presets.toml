@@ -1,0 +1,450 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | TRACK 7 WORKSPACE & CMAKE PRESETS       | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect contract summary.        | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/infra/omni/data/presets/presets.toml        | || [M.1] FILE      ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track7.infra.omni.presets_toml                                                           | || [M.2] ID        ||
+# || | @group         track7.infra.omni                                                                                 | || [M.2] GROUP     ||
+# || | @layer         Track 7 Layer 3 - Toolchain Infrastructure Presets                                                | || [M.2] LAYER     ||
+# || | @archetype     data_contract                                                                                     | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data_contract ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-27                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]-----------------------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 7 Autonomic Toolchain Conductor (`omni`)                                           | || [M.4] SYSTEM    ||
+# || | @role          Declare Colon-Free Workspace Aliases, Track Manifests & CMake/Ninja Build Presets                 | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Target)                                            | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero-deps | zero_shebang                           | || [M.5] PROFILE   ||
+# || | @scale         O(T + P) over workspace Tracks and configured CMake preset entries                                | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | @format        toml_data_contract                                                                                | || [EXT] FORMAT    ||
+# || | @schema_kind   blueprint                                                                                         | || [EXT] SCHEMA    ||
+# || | @envelope      NULL:HALT | MIN=16 | IDEAL=64 | MAX=256                                                           | || [EXT] ENVELOPE  ||
+# || | @tags          domain:toolchain cmake:presets wx_safe:true zero_deps:true                                        | || [EXT] CUSTOM    ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         in: data/presets/presets.toml | out: internal/presets -> internal/runner | audited_by: track_7    | || [M.6] WIRING    ||
+# || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active TOML; 80 banner).   | || [M.6] INVAR 1   ||
+# || |                2. Strictly W^X passive ASCII data: zero `#!` shebangs, zero third-party crates, zero Python.     | || [M.6] INVAR 2   ||
+# || |                3. Every relative path anchors strictly to `omnicode/` (`target/` & `target/.aliases/`).          | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Isaiah 40:12                                                                                    : || [Z:-1] KJV (0)  ||
+# ||   :   "Who hath measured the waters in the hollow of his hand, and meted out heaven with the span, and             : || [Z:-1] KJV_TXT  ||
+# ||   :   comprehended the dust of the earth in a measure, and weighed the mountains in scales, and the hills in a     : || [Z:-1] KJV_TXT+ ||
+# ||   :   balance?" [C75.207[+0+--]]                                                                                   : || [Z:-1] KJV_TXT+ ||
+# ||   : @scripture_web 1 Chronicles 23:31                                                                              : || [Z:-1] WEB (+1) ||
+# ||   :   "and to offer all burnt offerings to Yahweh, on the Sabbaths, on the new moons, and on the set feasts, in    : || [Z:-1] LIGHT    ||
+# ||   :   number according to the ordinance concerning them, continually before Yahweh;" [C45.79[-+++0]]               : || [Z:-1] LIGHT+   ||
+# ||   :   Coordinates: [C75.207[+0+--]] (Isaiah 40:12) | [C45.79[-+++0]] (1 Chronicles 23:31) dual-witness anchor      : || [Z:-1] ANCHOR   ||
+# ||   : @principle     Exact measured presets preserve clean workspace builds without hard-coded local paths.          : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:7df9a7e0c6aae182c9aa8cb2:01d37aeca1187be17b320ff1d7458e9526f8f831b9ac1912       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Keeps all build folders, Track short names (`t0`, `t7`), and compiler choices in one  : || [M.8] HUMAN     ||
+# ||   :     readable file so you can type `omni build t0` instead of remembering long CMake commands.                  : || [M.8] HUMAN+    ||
+# ||   :   For Systems Programmers & Architects: Replaces host-coupled CMakePresets.json with an Option A W^X TOML      : || [M.8] ENGINE    ||
+# ||   :     contract parsed cleanly by zero-dep Go 1.26 (`internal/presets`), binding decoupled `.aliases/` symlinks.  : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class A Presets Axioms | [Z:+1] THRESHOLD           || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Pins | O.4 Envelope | O.4.1 Ws | O.5..6 Gate         || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Class A Presets Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : OmniCode workspace preset config (`[schema]`, `[opening.*]`, `[EXT] [workspace]`).     | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` declaring `omni_workspace_presets` (zero-orphan).       | || [O.0] ITEM_1    ||
+# || | - [O.2]    W^X & Offline Firewall    : `[opening.policy]` locking `wx_safe`, zero deps, no Python & read-only.   | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Geometry & Rev Pins : `[opening.pins]` fixing `143` cols, `144B` record, `L(10)=121` & Rev `5`. | || [O.0] ITEM_3    ||
+# || | - [O.4]    Elastic Corridor & Ws     : `[opening.envelope]` (`16/64/256`) + `[EXT] O.4.1` `[workspace]` routes.  | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: Schema Identity & Passive Declaration | Z=0 THRESHOLD ]-------------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Declares `omni_workspace_presets` identity, W^X passive mode & self-contained Track 7 Infra status.  | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures preset schema metadata powers on in O.1 before any target path.  | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and consumed by Go `infra/omni` at startup.    | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.track7.infra.omni.presets_toml"                                                                        # | || [O.1] ID        ||
+name = "omni_workspace_presets"                                                                                       # | || [O.1] NAME      ||
+layer = "infra"                                                                                                       # | || [O.1] LAYER     ||
+rank = 3                                                                                                              # | || [O.1] RANK      ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "active_workspace_preset_manifest"                                                                           # | || [O.1] STATUS    ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] WX_SAFE   ||
+tablet_pair = "self_contained_toml"                                                                                   # | || [O.1] PAIR      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: W^X Passivity, Zero-Dep & Offline Firewall | Z=0 FIREWALL ]---------------------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks pure data passivity, zero external crates, no Python, no global egress & read-only probes.     | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Workspace CLI presets remain pure configuration facts without spawning side effects on load.         | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.policy]` booleans cross-check `@intake_posture` cleanly at intake t = 0.                   | || [O.2] DOC_HOW   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+wx_safe = true                                                                                                        # | || [O.2] WX_SAFE   ||
+zero_deps = true                                                                                                      # | || [O.2] ZERO_DEPS ||
+python_allowed = false                                                                                                # | || [O.2] NO_PYTHON ||
+allow_global_egress_default = false                                                                                   # | || [O.2] NO_EGRESS ||
+zero_brick_read_only_probes = true                                                                                    # | || [O.2] READ_ONLY ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: Immutable Option A Geometry & Revision Pins | Z=0 PINS ]------------------------------------------------+ || [REQ] O.3 PINS  ||
+# || | DOC: WHAT - Locks Option A vault width (`143`), record (`144` B), Lucas court (`121`) & interface rev (`5`).     | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero magic geometry literals leak into Block 3 preset or CMake preset definitions below.             | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.pins]` exposes immutable constants upfront ahead of workspace path routing.                | || [O.3] DOC_HOW   ||
+[opening.pins]                                                                                                        # | || [O.3] PINS      ||
+interface_rev = 5                                                                                                     # | || [O.3] REV=5     ||
+vault_cols = 143                                                                                                      # | || [O.3] VAULT=143 ||
+vault_record_bytes = 144                                                                                              # | || [O.3] REC=144   ||
+content_cols = 121                                                                                                    # | || [O.3] LUCAS=121 ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: Elastic Fallback Corridor (MIN / IDEAL / MAX) | Z=0 ENVELOPE ]------------------------------------------+ || [O.4] ENVELOPE  ||
+# || | DOC: WHAT - Declares safe survival floor (`16`), ideal nominal (`64`), workstation max (`256`) & `min` fallback. | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: scale preset budgets in Block 2 while Block 3 preset tables stay static.| || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.envelope]` sets execution bounds consumed by Block 3 `[[tiers]]` & CMake presets.          | || [O.4] DOC_HOW   ||
+[opening.envelope]                                                                                                    # | || [O.4] ENVELOPE  ||
+min_cap = 16                                                                                                          # | || [O.4] MIN=16    ||
+ideal_cap = 64                                                                                                        # | || [O.4] IDEAL=64  ||
+max_cap = 256                                                                                                         # | || [O.4] MAX=256   ||
+fallback_tier = "min"                                                                                                 # | || [O.4] FALLBACK  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# || +---[ [EXT] O.4.1: Shared Colon-Free Workspace Output & Alias Roots | Z=0 WORKSPACE ]------------------------------+ || [O.4.1] WORKSPC ||
+# || | DOC: WHAT - Pins `target/`, `.aliases/`, release bin dir & `omnicheck`/`omnitool`/`omni` binary output routes.   | || [O.4.1] DOC_WHT ||
+# || | DOC: WHY  - Separating workspace output roots in `[EXT] O.4.1` keeps Block 3 track/CMake presets 100% portable.  | || [O.4.1] DOC_WHY ||
+# || | DOC: HOW  - `[workspace]` paths avoid colons (`<TRACK N> : ...`) for clean Ninja, CMake & Cargo invocations.     | || [O.4.1] DOC_HOW ||
+[workspace]                                                                                                           # | || [O.4.1] TABLE   ||
+target_dir = "target"                                                                                                 # | || [O.4.1] TARGET  ||
+aliases_dir = "target/.aliases"                                                                                       # | || [O.4.1] ALIASES ||
+release_bin_dir = "target/release"                                                                                    # | || [O.4.1] BIN_DIR ||
+omnicheck_bin = "target/release/omnicheck"                                                                            # | || [O.4.1] CHK_BIN ||
+omnitool_bin = "target/release/omnitool"                                                                              # | || [O.4.1] TL_BIN  ||
+omni_bin = "target/release/omni"                                                                                      # | || [O.4.1] OM_BIN  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4.1] END     ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Sets workspace folders and safety locks once up top before build presets start.         : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Pins static workspace routes (`target/` & `target/.aliases/`) in Block 2 : || [O.5] ENGINE    ||
+# ||   :   so Block 3 track/CMake presets stay pure & co-located `DOC:` lines keep Data/Code/Docs 1:1 portable.         : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | python=false | egress=false               : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true                          : || [O.6] PROMISE+  ||
+# ||   : Equilibrium Confirmed: All workspace roots, W^X walls, and O.3/O.4 pins locked upfront at t = 0.               : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Tiers, Surfaces, Tracks & CMake Presets                     || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1] Tiers | [B.2] Surfaces | [B.3] Tracks | [B.4] CMake Presets | [B.5] Sanctuary       || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Order & Classification (class=toml_body | B.0->B.1..B.5 | BODY --> AUDIT) | Z=0 MAP ]----------+ || [B.0] ORG CHART ||
+# || | - [B.1] [Square]   `[[tiers]]`         : 3 structural elasticity rungs (`min`, `ideal`, `max`) ordered bottom-up.| || [B.0] ITEM_1    ||
+# || | - [B.2] <Triangle> `[[surfaces]]`      : 2 declarative build/gate surface contracts bound to `min` fallback tier.| || [B.0] ITEM_2    ||
+# || | - [B.3] [Square]   `[[tracks]]`        : Registered Track entries (`t0` & `t7`) with alias and manifest routes.  | || [B.0] ITEM_3    ||
+# || | - [B.4] <Triangle> `[[cmake_presets]]` : GCC & Clang Debug + Release Ninja presets (`target/.aliases/track0`).   | || [B.0] ITEM_4    ||
+# || | - [B.5] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `tiers=3`, `surfaces=2`).  | || [B.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Vertical Elasticity Tiers ([[tiers]], Ranks 0..2) | Z=0 TIER TABLE ]---------------------------+ || [B.1] TIERS     ||
+# || | DOC: WHAT - Defines 3 ordered preset elasticity tiers (`min`, `ideal`, `max`) with monotonic floor caps.         | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Subdivides survival/workstation rungs from peak headroom so CLI build/gate presets scale gracefully. | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Loaded by `infra/omni` Go CLI and audited for `tiers=3` count inside `body.rs`.                      | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Baseline Min & Ideal Operational Tiers (Ranks 0..1) ]----------------------------------------------- | || [B.1.1] BASE    ||
+[[tiers]]                                                                                                             # | || [B.1.1] TIER_0  ||
+name = "min"                                                                                                          # | || [B.1.1] T0_NM   ||
+rank = 0                                                                                                              # | || [B.1.1] T0_RNK  ||
+floor_cap = 16                                                                                                        # | || [B.1.1] T0_CAP  ||
+[[tiers]]                                                                                                             # | || [B.1.1] TIER_1  ||
+name = "ideal"                                                                                                        # | || [B.1.1] T1_NM   ||
+rank = 1                                                                                                              # | || [B.1.1] T1_RNK  ||
+floor_cap = 64                                                                                                        # | || [B.1.1] T1_CAP  ||
+# || | ---[ B.1.2: Peak Workstation Ceiling Tier (Rank 2) ]------------------------------------------------------------ | || [B.1.2] MAX     ||
+[[tiers]]                                                                                                             # | || [B.1.2] TIER_2  ||
+name = "max"                                                                                                          # | || [B.1.2] T2_NM   ||
+rank = 2                                                                                                              # | || [B.1.2] T2_RNK  ||
+floor_cap = 256                                                                                                       # | || [B.1.2] T2_CAP  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Declarative Surface Contracts ([[surfaces]]) | Z=0 SURFACE TABLE ]---------------------------+ || [B.2] SURFACES  ||
+# || | DOC: WHAT - Registers the 2 core `omni` CLI operation surfaces (`cmake_build`, `track_gate`).                    | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Pins deterministic cached/read-only execution semantics and explicit `min` fallback targets.         | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Counted against `surfaces=2` in `@body_contract` and paired with CMake presets in `B.4`.             | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Cached Build & Read-Only Gate Surface Contracts ([[surfaces]]) ]------------------------------------ | || [B.2.1] SURF_LS ||
+[[surfaces]]                                                                                                          # | || [B.2.1] SURF_0  ||
+name = "cmake_build"                                                                                                  # | || [B.2.1] S0_NM   ||
+fallback_tier = "min"                                                                                                 # | || [B.2.1] S0_FALL ||
+mode = "cached_incremental"                                                                                           # | || [B.2.1] S0_MODE ||
+[[surfaces]]                                                                                                          # | || [B.2.1] SURF_1  ||
+name = "track_gate"                                                                                                   # | || [B.2.1] S1_NM   ||
+fallback_tier = "min"                                                                                                 # | || [B.2.1] S1_FALL ||
+mode = "read_only_audit"                                                                                              # | || [B.2.1] S1_MODE ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: [Square] Workspace Track Registry ([[tracks]]) | Z=0 TRACK TABLE ]--------------------------------------+ || [B.3] TRACKS    ||
+# || | DOC: WHAT - Maps active workspace tracks (`t0`, `t7`) to colon-free CMake presets, Cargo & Go manifests.         | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Gives `omni` one static lookup table instead of hardcoding track directory strings across commands.  | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Read purely as passive TOML data by `infra/omni` at startup without dynamic filesystem probes.       | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Registered Workspace Tracks (t0 Silicon & t7 Validator) ]------------------------------------------- | || [B.3.1] TRACKS  ||
+[[tracks]]                                                                                                            # | || [B.3.1] TRK_0   ||
+id = "t0"                                                                                                             # | || [B.3.1] T0_ID   ||
+alias = "track0"                                                                                                      # | || [B.3.1] T0_ALS  ||
+track_number = 0                                                                                                      # | || [B.3.1] T0_NUM  ||
+dir_prefix = "<TRACK 0>"                                                                                              # | || [B.3.1] T0_PRE  ||
+kind = "c_rust"                                                                                                       # | || [B.3.1] T0_KND  ||
+cmake_preset = "track0-gcc-ninja"                                                                                     # | || [B.3.1] T0_PRST ||
+cargo_manifest = "Cargo.toml"                                                                                         # | || [B.3.1] T0_CRG  ||
+go_module = ""                                                                                                        # | || [B.3.1] T0_GO   ||
+[[tracks]]                                                                                                            # | || [B.3.1] TRK_1   ||
+id = "t7"                                                                                                             # | || [B.3.1] T7_ID   ||
+alias = "track7"                                                                                                      # | || [B.3.1] T7_ALS  ||
+track_number = 7                                                                                                      # | || [B.3.1] T7_NUM  ||
+dir_prefix = "<TRACK 7>"                                                                                              # | || [B.3.1] T7_PRE  ||
+kind = "rust_go"                                                                                                      # | || [B.3.1] T7_KND  ||
+cmake_preset = ""                                                                                                     # | || [B.3.1] T7_PRST ||
+cargo_manifest = "validator/omnicheck/Cargo.toml"                                                                     # | || [B.3.1] T7_CRG  ||
+go_module = "infra/omni"                                                                                              # | || [B.3.1] T7_GO   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: <Triangle> Colon-Free CMake/Ninja Build Presets ([[cmake_presets]]) | Z=0 CMAKE TABLE ]-----------------+ || [B.4] PRESETS   ||
+# || | DOC: WHAT - Registers GCC and Clang Debug/Release Ninja presets routed through `use_alias = true`.               | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Separating Debug vs Release lanes stops colons in track directory names from tripping Ninja build.   | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Consumed by `omni build` / `omni gate` with zero blank right-hand gutter cells.                      | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Debug GCC & Clang Ninja Presets ]------------------------------------------------------------------- | || [B.4.1] DBG_CFG ||
+[[cmake_presets]]                                                                                                     # | || [B.4.1] CP_0    ||
+name = "track0-gcc-ninja"                                                                                             # | || [B.4.1] CP0_NM  ||
+track = "t0"                                                                                                          # | || [B.4.1] CP0_TRK ||
+generator = "Ninja"                                                                                                   # | || [B.4.1] CP0_GEN ||
+build_dir = "target/cmake_track0"                                                                                     # | || [B.4.1] CP0_BDR ||
+c_compiler = "gcc"                                                                                                    # | || [B.4.1] CP0_CC  ||
+cxx_compiler = "g++"                                                                                                  # | || [B.4.1] CP0_CXX ||
+build_type = "Debug"                                                                                                  # | || [B.4.1] CP0_TYP ||
+use_alias = true                                                                                                      # | || [B.4.1] CP0_ALS ||
+[[cmake_presets]]                                                                                                     # | || [B.4.1] CP_1    ||
+name = "track0-clang-ninja"                                                                                           # | || [B.4.1] CP1_NM  ||
+track = "t0"                                                                                                          # | || [B.4.1] CP1_TRK ||
+generator = "Ninja"                                                                                                   # | || [B.4.1] CP1_GEN ||
+build_dir = "target/cmake_track0_clang"                                                                               # | || [B.4.1] CP1_BDR ||
+c_compiler = "clang"                                                                                                  # | || [B.4.1] CP1_CC  ||
+cxx_compiler = "clang++"                                                                                              # | || [B.4.1] CP1_CXX ||
+build_type = "Debug"                                                                                                  # | || [B.4.1] CP1_TYP ||
+use_alias = true                                                                                                      # | || [B.4.1] CP1_ALS ||
+# || | ---[ B.4.2: Release GCC & Clang Ninja Presets ]----------------------------------------------------------------- | || [B.4.2] REL_CFG ||
+[[cmake_presets]]                                                                                                     # | || [B.4.2] CP_2    ||
+name = "track0-gcc-ninja-release"                                                                                     # | || [B.4.2] CP2_NM  ||
+track = "t0"                                                                                                          # | || [B.4.2] CP2_TRK ||
+generator = "Ninja"                                                                                                   # | || [B.4.2] CP2_GEN ||
+build_dir = "target/cmake_track0_release"                                                                             # | || [B.4.2] CP2_BDR ||
+c_compiler = "gcc"                                                                                                    # | || [B.4.2] CP2_CC  ||
+cxx_compiler = "g++"                                                                                                  # | || [B.4.2] CP2_CXX ||
+build_type = "Release"                                                                                                # | || [B.4.2] CP2_TYP ||
+use_alias = true                                                                                                      # | || [B.4.2] CP2_ALS ||
+[[cmake_presets]]                                                                                                     # | || [B.4.2] CP_3    ||
+name = "track0-clang-ninja-release"                                                                                   # | || [B.4.2] CP3_NM  ||
+track = "t0"                                                                                                          # | || [B.4.2] CP3_TRK ||
+generator = "Ninja"                                                                                                   # | || [B.4.2] CP3_GEN ||
+build_dir = "target/cmake_track0_clang_release"                                                                       # | || [B.4.2] CP3_BDR ||
+c_compiler = "clang"                                                                                                  # | || [B.4.2] CP3_CC  ||
+cxx_compiler = "clang++"                                                                                              # | || [B.4.2] CP3_CXX ||
+build_type = "Release"                                                                                                # | || [B.4.2] CP3_TYP ||
+use_alias = true                                                                                                      # | || [B.4.2] CP3_ALS ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Keeps Track definitions and GCC/Clang CMake build recipes clean and portable.           : || [B.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Binds 3 tiers, 2 surfaces, 2 tracks & 4 Ninja presets cleanly.           : || [B.5] ENGINE    ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | tiers=3 | surfaces=2 | no_leak=true                 : || [B.5] CONTRACT  ||
+# ||   : Body preset tables sealed with 0 blank gutters, DOC & subsections inside 143+1 cols; yielding to Block 4.      : || [B.5] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Presets 4x4 Proofs & DAR   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Presets 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]----------------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Track 7 presets data contract (`[audit.invariants]` + 4x4 proofs + DAR + Proof Sheet).  | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` structural, ASCII, bounds & zero-Python calipers.    | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` colon escape, bad track & parse fault exits.         | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` non-destructive CLI checks & live runner parity.     | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Structural & Bounds Calipers) | Z=0 ALWAYS_PASS ]---------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Pins `vault_cols`, `max_line_cols`, preset cap bounds (`16..256`), 0 external deps & 0 Python.       | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on fractured preset geometry or bounds.       | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` binds static calipers consumed by Go preset tests & `omnicheck`.                | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Checked Bounds & Calipers ([audit.invariants]) ]-------------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
+require_5block = true                                                                                                 # | || [A.1.1] FIVEBLK ||
+ascii_only = true                                                                                                     # | || [A.1.1] ASCII   ||
+vault_cols = 143                                                                                                      # | || [A.1.1] VAULT   ||
+max_line_cols = 100                                                                                                   # | || [A.1.1] LINE100 ||
+expected_min_cap = 16                                                                                                 # | || [A.1.1] MIN16   ||
+expected_max_cap = 256                                                                                                # | || [A.1.1] MAX256  ||
+max_external_deps = 0                                                                                                 # | || [A.1.1] DEPS0   ||
+python_allowed = false                                                                                                # | || [A.1.1] NOPY    ||
+non_destructive_audit = true                                                                                          # | || [A.1.1] NODEST  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` triggers on Ninja colons, bad prefixes & drift.   | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves `internal/presets` & `omnicheck` reject corrupt preset keys or ALGO-02 seals fail-closed.     | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` records negative exits cleanly with zero disk writes.                           | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_ninja_colon_alias = "triggers NULL:HALT when colon directory escape hits Ninja preset"                         # | || [A.2.1] COLON   ||
+reject_unknown_track_prefix = "returns -1:ROLLBACK on unmapped track directory or bad surface"                        # | || [A.2.1] BAD_TRK ||
+reject_bounds_overflow = "returns -1:ROLLBACK if preset count falls outside 16..256 cap"                              # | || [A.2.1] CAP_OF  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Executes read-only `omnicheck toml`, `seal --verify`, `fmt --check` & Go `presets` suite live.       | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Live catches ensure 3 tiers, 2 surfaces, 2 tracks & CMake presets stay aligned (`< +1:CLEAR` flags). | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` pairs shell probes with the live `presets.toml <-> internal/presets` invariant. | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "../../../target/release/omnicheck toml data/presets/presets.toml -v -s"                             # | || [A.3.1] TOMLCHK ||
+omnicheck_seal = "../../../target/release/omnicheck seal --verify data/presets/presets.toml"                          # | || [A.3.1] SEALCHK ||
+omnicheck_fmt = "../../../target/release/omnicheck fmt -v --check data/presets/presets.toml"                          # | || [A.3.1] FMT_CHK ||
+go_test_presets = "go test ./internal/presets ./tests/unit"                                                           # | || [A.3.1] GOTEST  ||
+relational_invariant = "presets.toml (tiers=3, surfaces=2, tracks=2, presets=4) == internal/presets"                  # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up `internal/presets` & `internal/runner`, 4-Signal Quad & DAR fault localization.    | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Corrupt preset tables break `omni gate` everywhere; forward DAG & Halting Gate prevent blind runs.   | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - Binds rung rank, 4 signals & exact DAR coordinates for rapid repair.                                 | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 7 Layer 3 (presets data -> internal/presets & internal/runner 1 layer up)"                        # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if ALGO-02 fails or Ninja colon alias escapes cleanly"                                  # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> all tiers, surfaces, tracks, Ninja presets & V2 seal align 1:1"                             # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> clean staged presets.toml awaiting V2 seal as VALID/UNSOUND (0:AWAIT)"                          # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> missing key, parse error, or bounds slip routed via [audit.dar]"                            # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> colon path escape, Python leak, or corrupt seal -> Operator"                        # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync caps 16..256"                            # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=internal/presets | res=R10 | restore=guard colon alias"                            # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=internal/runner | res=R15 | restore=run omni_test.go"                            # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=presets.toml | res=R5 | restore=sync | halt=NULL"                                 # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Distinguishes Valid staged `0:AWAIT` manifests from Sound `+1:PROCEED` runner inputs.                | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 runs.                          | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms preset names, width bounds, and read-only checks hold before `omni` runs.      : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Binds static 16..256 calipers with live Go & `omnicheck` gates pre-Closing.: || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=presets_manifest | AUDIT --> CLOSING) | Z=0 T4 PORT ]----------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Track presets manifest closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).            | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` Go omni CLI baton consumers & `stateless_exempt` delegation.      | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.         | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.4` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `@closing_contract`.               | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Declares `presets_manifest` role, `stateless_exempt` init delegation & Go CLI `baton_consumers`.     | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden runtime init: Go `omni` orchestrator reads passive preset tables directly after A.5.     | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers verify Block 4 `A.5` Proof Sheet before trusting `[closing.handoff]` build presets.        | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Preset Baton Consumers & Delegation ([closing.handoff]) ]------------------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "presets_manifest"                                                                                             # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_7:infra/omni"                                                                                   # | || [C.1.1] ORCHEST ||
+baton_consumers = ["internal/presets", "internal/runner"]                                                             # | || [C.1.1] BATONS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> Presets valid, Ninja colon-free alias configured, ALGO-02 verified"                     # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Presets staged awaiting V2 seal or runner verification"                                         # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk catches prefix, alias, or skew"                        # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks omni runner"                            # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 preset proof bench)"                                  # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates preset drift; steps to 0:AWAIT once cleared"                             # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks runner presets for Operator check"                        # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into one authoritative Closing Proof Card (`[closing.seal]`).     | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates split status & refuses promotion over non-`+1:PROCEED` Proofs.          | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + Block 1 coordinate before `[COMMIT]` evaluates.                      | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.4 (3 tiers | 2 surfaces | 2 tracks | 4 presets)"                                           # | || [C.3.1] BODY    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "PRESETS_TOML_READY"                                                                                         # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract | role=presets_manifest | baton_consumers=2     : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms who reads this preset manifest, lists all 4 outcomes, and seals cleanly.       : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Exports 2 baton_consumers, single t4_state=+1:PROCEED & zero-leak W^X.    : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Preset table & Ninja targets verified; passing baton to Go omni CLI runner. : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Presets rest calmly while staged runner or track additions complete.        : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags bad track prefix, colon escape, or geometry drift early. : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Corrupt seal, double fault, or W^X violation locks Go omni CLI dispatch.    : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Luke 9:54 (open:WEB) [C104.91[0-0-0]]                                                     : || [C.5] 3RD_KEY   ||
+# ||   :   "When his disciples, James and John, saw this, they said, 'Lord, do you want us to command fire to come      : || [C.5] 3RD_TXT   ||
+# ||   :   down from the sky, and destroy them, just as Elijah did?'"                                                   : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

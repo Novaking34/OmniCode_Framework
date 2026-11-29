@@ -17,7 +17,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
 // || | @interface_rev Rev 5                                                                                            | ||                 ||
 // || | @created       2026-11-27                                                                                       | ||                 ||
-// || | @updated       2026-11-27                                                                                       | ||                 ||
+// || | @updated       2026-11-28                                                                                       | ||                 ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -33,7 +33,7 @@
 // || | @envelope      NULL:HALT (-2) | MIN=16 | IDEAL=64 | MAX=256                                                     | || [EXT] ENVELOPE  ||
 // || | @tags          domain:toolchain lang:go pkg:presets toml_parser:zero_dep cgo:false                              | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: presets.toml bytes | out: internal/runner + tests/unit                                       | ||                 ||
+// || | @seams         in: data/presets/presets.toml bytes | out: internal/runner + tests/unit                          | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; 80 banner).    | ||                 ||
 // || |                2. Strictly Go stdlib-only (quote-aware TOML parser strips `#` comments only outside quotes).    | ||                 ||
 // || |                3. Safe offline fallback via `DefaultManifest()` if disk preset overrides are absent.            | ||                 ||
@@ -619,7 +619,7 @@ func PresetsStatus() string {                                                   
 // || | - await    : 0:AWAIT      ( Healthy MIN-cap fallback or offline `DefaultManifest()` awaiting disk manifest )    | || [C.3] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Malformed TOML header/literal or empty `[[tracks]]` array rejected cleanly )        | || [C.3] POS_3     ||
 // || | - halt     : NULL:HALT    ( Static caliper drift or preflight tripwire failure locks preset resolution )        | || [C.3] POS_4     ||
-// || | - batons   : internal/runner | tests/unit/omni_test.go | presets.toml                                           | || [C.3] CONSUMERS ||
+// || | - batons   : internal/runner | tests/unit/omni_test.go | data/presets/presets.toml                              | || [C.3] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.4: Canonical Module Identity Seal, Dual WHY & Contract | Z=0 SEAL ]---------------------------------------+ || [C.4] SEAL      ||

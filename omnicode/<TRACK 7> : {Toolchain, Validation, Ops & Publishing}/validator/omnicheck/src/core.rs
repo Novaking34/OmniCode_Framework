@@ -966,49 +966,26 @@ pub fn strip_unquoted_hash(line: &str) -> &str {
 /// Locates optional `1..`-based `[start, end]` span of a wide `140`-col Sovereign
 /// Terminal-Image card framing `block_line` (`BLOCK 2:` or `BLOCK 3:`) strictly
 /// before `next_block_line`.
-pub fn find_sovereign_block_span(
-    text: &str,
-    block_line: usize,
-    next_block_line: usize,
+pub fn is_sovereign_wide_cap(line: &str, max_cols: usize, vault_cols: usize) -> bool {
+    let b = strip_vault_comment_prefix(line);
+    line.len() <= vault_cols
+        && line.len() > max_cols
+        && b.starts_with("+===")
+        && b.ends_with('+')
+        && b.len() > max_cols
+}
+
+fn scan_sovereign_card_close(
+    lines: &[&str],
+    open_idx: usize,
+    max_scan: usize,
     max_cols: usize,
     vault_cols: usize,
 ) -> Option<(usize, usize)> {
-    if block_line == usize::MAX || block_line >= next_block_line {
-        return None;
-    }
-    let lines: Vec<&str> = text.lines().collect();
-    let is_wide_cap = |line: &str| -> bool {
-        let b = strip_vault_comment_prefix(line);
-        line.len() <= vault_cols
-            && line.len() > max_cols
-            && b.starts_with("+===")
-            && b.ends_with('+')
-            && b.len() > max_cols
-    };
-    let search_lo = block_line.saturating_sub(2);
-    let search_hi = (block_line + 1)
-        .min(lines.len())
-        .min(next_block_line.saturating_sub(1));
-    let mut open_idx = None;
-    for (idx, line) in lines.iter().enumerate().take(search_hi).skip(search_lo) {
-        if is_wide_cap(line) {
-            let prev_is_hull =
-                idx > 0 && strip_vault_comment_prefix(lines[idx - 1]).starts_with("||");
-            let shared_frame_joint = idx + 1 == block_line.saturating_sub(1)
-                && idx + 1 < lines.len()
-                && strip_vault_comment_prefix(lines[idx + 1]).starts_with("||");
-            if !prev_is_hull || shared_frame_joint {
-                open_idx = Some(idx);
-                break;
-            }
-        }
-    }
-    let open_idx = open_idx?;
-    let max_scan = lines.len().min(next_block_line.saturating_sub(1));
     let mut close_idx = open_idx;
     for (idx, line) in lines.iter().enumerate().take(max_scan).skip(open_idx + 1) {
         let b = strip_vault_comment_prefix(line);
-        if is_wide_cap(line) {
+        if is_sovereign_wide_cap(line, max_cols, vault_cols) {
             close_idx = idx;
             continue;
         }
@@ -1026,6 +1003,40 @@ pub fn find_sovereign_block_span(
         }
     }
     (close_idx > open_idx).then_some((open_idx + 1, close_idx + 1))
+}
+
+fn find_sovereign_block_span(
+    text: &str,
+    block_line: usize,
+    next_block_line: usize,
+    max_cols: usize,
+    vault_cols: usize,
+) -> Option<(usize, usize)> {
+    if block_line == usize::MAX || block_line >= next_block_line {
+        return None;
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    let search_lo = block_line.saturating_sub(2);
+    let search_hi = (block_line + 1)
+        .min(lines.len())
+        .min(next_block_line.saturating_sub(1));
+    let mut open_idx = None;
+    for (idx, line) in lines.iter().enumerate().take(search_hi).skip(search_lo) {
+        if is_sovereign_wide_cap(line, max_cols, vault_cols) {
+            let prev_is_hull =
+                idx > 0 && strip_vault_comment_prefix(lines[idx - 1]).starts_with("||");
+            let shared_frame_joint = idx + 1 == block_line.saturating_sub(1)
+                && idx + 1 < lines.len()
+                && strip_vault_comment_prefix(lines[idx + 1]).starts_with("||");
+            if !prev_is_hull || shared_frame_joint {
+                open_idx = Some(idx);
+                break;
+            }
+        }
+    }
+    let open_idx = open_idx?;
+    let max_scan = lines.len().min(next_block_line.saturating_sub(1));
+    scan_sovereign_card_close(&lines, open_idx, max_scan, max_cols, vault_cols)
 }
 
 /// Locates optional `1..`-based `[start, end]` span of a wide Opening Card
@@ -1050,6 +1061,45 @@ pub fn find_body_frame_span(
     vault_cols: usize,
 ) -> Option<(usize, usize)> {
     find_sovereign_block_span(text, block3_line, block4_line, max_cols, vault_cols)
+}
+
+/// Locates all `1..`-based `[start, end]` Option A framed card spans inside Block 3
+/// (`block3_line..block4_line`), supporting hybrid multi-card streams like ledgers.
+pub fn find_body_card_spans(
+    text: &str,
+    block3_line: usize,
+    block4_line: usize,
+    max_cols: usize,
+    vault_cols: usize,
+) -> Vec<(usize, usize)> {
+    let Some(first) = find_body_frame_span(text, block3_line, block4_line, max_cols, vault_cols)
+    else {
+        return Vec::new();
+    };
+    let mut spans = vec![first];
+    if block3_line == usize::MAX || block3_line >= block4_line {
+        return spans;
+    }
+    let lines: Vec<&str> = text.lines().collect();
+    let max_scan = lines.len().min(block4_line.saturating_sub(1));
+    let mut cursor = first.1;
+    while cursor < max_scan {
+        let Some(open_idx) = (cursor..max_scan).find(|&idx| {
+            is_sovereign_wide_cap(lines[idx], max_cols, vault_cols)
+                && (idx == 0 || !strip_vault_comment_prefix(lines[idx - 1]).starts_with("||"))
+        }) else {
+            break;
+        };
+        if let Some(span) =
+            scan_sovereign_card_close(&lines, open_idx, max_scan, max_cols, vault_cols)
+        {
+            cursor = span.1;
+            spans.push(span);
+        } else {
+            cursor = open_idx + 1;
+        }
+    }
+    spans
 }
 
 /// Locates optional `1..`-based `[start, end]` span of a wide Audit QA Frame
@@ -1214,7 +1264,7 @@ pub fn audit_common_hygiene_with_rules(
         rules.max_line_cols,
         rules.vault_cols,
     );
-    let body_frame_span = find_body_frame_span(
+    let body_card_spans = find_body_card_spans(
         text,
         block3_line,
         block4_line,
@@ -1245,7 +1295,9 @@ pub fn audit_common_hygiene_with_rules(
     for (idx, line) in text.lines().enumerate() {
         let line_no = idx + 1;
         let in_opening = opening_vestibule_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
-        let in_body = body_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
+        let in_body = body_card_spans
+            .iter()
+            .any(|&(s, e)| line_no >= s && line_no <= e);
         let in_audit = audit_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
         let in_closing = closing_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
         let in_framed_block = in_opening || in_body || in_audit || in_closing;

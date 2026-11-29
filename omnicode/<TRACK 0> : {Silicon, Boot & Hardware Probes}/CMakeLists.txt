@@ -377,7 +377,7 @@ if(BUILD_TESTING)                                                               
     foreach(c_std IN ITEMS 99 11 17 23)                                                                               # | || Z=+1 | C99..C23 ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | PARITY C  ||
             "omnicode_parity_c${c_std}"                                                                               # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_dual_reader_parity.c"                                                               # | || Z=0 | C PROBE   ||
+            "tests/unit/bedrock/readers/c_dual_reader_parity.c"                                                       # | || Z=0 | C PROBE   ||
             "C"                                                                                                       # | || Z=0 | LANG      ||
             "${c_std}"                                                                                                # | || Z=0 | STD       ||
             "${CMAKE_CURRENT_SOURCE_DIR}"                                                                             # | || Z=0 | RO ARG    ||
@@ -388,7 +388,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | ORCH C    ||
             "omnicode_orchestrator_c${c_std}"                                                                         # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_bedrock_orchestrator_test.c"                                                        # | || Z=0 | ORCH SRC  ||
+            "tests/unit/bedrock/orchestrator/c_bedrock_orchestrator_test.c"                                           # | || Z=0 | ORCH SRC  ||
             "C"                                                                                                       # | || Z=0 | LANG      ||
             "${c_std}"                                                                                                # | || Z=0 | STD       ||
         )                                                                                                             # | || Z=0 | END CALL  ||
@@ -398,7 +398,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | PRE C     ||
             "omnicode_prelude_c${c_std}"                                                                              # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_prelude_test.c"                                                                     # | || Z=0 | PRE SRC   ||
+            "tests/unit/bedrock/prelude/c_prelude_test.c"                                                             # | || Z=0 | PRE SRC   ||
             "C"                                                                                                       # | || Z=0 | LANG      ||
             "${c_std}"                                                                                                # | || Z=0 | STD       ||
         )                                                                                                             # | || Z=0 | END CALL  ||
@@ -408,7 +408,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | CHASSIS C ||
             "omnicode_chassis_c${c_std}"                                                                              # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_chassis_test.c"                                                                     # | || Z=0 | CHS SRC   ||
+            "tests/unit/bedrock/chassis/c_chassis_test.c"                                                             # | || Z=0 | CHS SRC   ||
             "C"                                                                                                       # | || Z=0 | LANG      ||
             "${c_std}"                                                                                                # | || Z=0 | STD       ||
         )                                                                                                             # | || Z=0 | END CALL  ||
@@ -418,7 +418,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | SENT C    ||
             "omnicode_sentinels_c${c_std}"                                                                            # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_sentinels_test.c"                                                                   # | || Z=0 | SNT SRC   ||
+            "tests/unit/bedrock/sentinels/c_sentinels_test.c"                                                         # | || Z=0 | SNT SRC   ||
             "C"                                                                                                       # | || Z=0 | LANG      ||
             "${c_std}"                                                                                                # | || Z=0 | STD       ||
         )                                                                                                             # | || Z=0 | END CALL  ||
@@ -428,7 +428,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | SCAN C    ||
             "omnicode_scan_c${c_std}"                                                                                 # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_scan_test.c"                                                                        # | || Z=0 | SCN SRC   ||
+            "tests/unit/bedrock/scan/c_scan_test.c"                                                                   # | || Z=0 | SCN SRC   ||
             "C"                                                                                                       # | || Z=0 | LANG      ||
             "${c_std}"                                                                                                # | || Z=0 | STD       ||
         )                                                                                                             # | || Z=0 | END CALL  ||
@@ -438,7 +438,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | TRIT C    ||
             "omnicode_trit_c${c_std}"                                                                                 # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_trit_test.c"                                                                        # | || Z=0 | TRT SRC   ||
+            "tests/unit/bedrock/trit/c_trit_test.c"                                                                   # | || Z=0 | TRT SRC   ||
             "C"                                                                                                       # | || Z=0 | LANG      ||
             "${c_std}"                                                                                                # | || Z=0 | STD       ||
         )                                                                                                             # | || Z=0 | END CALL  ||
@@ -464,7 +464,7 @@ if(BUILD_TESTING)                                                               
     foreach(cxx_std IN ITEMS 20 23)                                                                                   # | || Z=+1 | CXX20..23||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | PARITY CXX||
             "omnicode_parity_cxx${cxx_std}"                                                                           # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_dual_reader_parity.c"                                                               # | || Z=0 | CXX PROBE ||
+            "tests/unit/bedrock/readers/c_dual_reader_parity.c"                                                       # | || Z=0 | CXX PROBE ||
             "CXX"                                                                                                     # | || Z=0 | LANG      ||
             "${cxx_std}"                                                                                              # | || Z=0 | STD       ||
             "${CMAKE_CURRENT_SOURCE_DIR}"                                                                             # | || Z=0 | RO ARG    ||
@@ -475,7 +475,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | ORCH CXX  ||
             "omnicode_orchestrator_cxx${cxx_std}"                                                                     # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_bedrock_orchestrator_test.c"                                                        # | || Z=0 | ORCH SRC  ||
+            "tests/unit/bedrock/orchestrator/c_bedrock_orchestrator_test.c"                                           # | || Z=0 | ORCH SRC  ||
             "CXX"                                                                                                     # | || Z=0 | LANG      ||
             "${cxx_std}"                                                                                              # | || Z=0 | STD       ||
         )                                                                                                             # | || Z=0 | END CALL  ||
@@ -485,7 +485,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | PRE CXX   ||
             "omnicode_prelude_cxx${cxx_std}"                                                                          # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_prelude_test.c"                                                                     # | || Z=0 | PRE SRC   ||
+            "tests/unit/bedrock/prelude/c_prelude_test.c"                                                             # | || Z=0 | PRE SRC   ||
             "CXX"                                                                                                     # | || Z=0 | LANG      ||
             "${cxx_std}"                                                                                              # | || Z=0 | STD       ||
         )                                                                                                             # | || Z=0 | END CALL  ||
@@ -495,7 +495,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | CHS CXX   ||
             "omnicode_chassis_cxx${cxx_std}"                                                                          # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_chassis_test.c"                                                                     # | || Z=0 | CHS SRC   ||
+            "tests/unit/bedrock/chassis/c_chassis_test.c"                                                             # | || Z=0 | CHS SRC   ||
             "CXX"                                                                                                     # | || Z=0 | LANG      ||
             "${cxx_std}"                                                                                              # | || Z=0 | STD       ||
         )                                                                                                             # | || Z=0 | END CALL  ||
@@ -505,7 +505,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || Z=0 | COUNT+1   ||
         omnicode_add_track0_probe(                                                                                    # | || Z=0 | SENT CXX  ||
             "omnicode_sentinels_cxx${cxx_std}"                                                                        # | || Z=0 | TARGET    ||
-            "tests/unit/bedrock/c_sentinels_test.c"                                                                   # | || Z=0 | SNT SRC   ||
+            "tests/unit/bedrock/sentinels/c_sentinels_test.c"                                                         # | || Z=0 | SNT SRC   ||
             "CXX"                                                                                                     # | || Z=0 | LANG      ||
             "${cxx_std}"                                                                                              # | || Z=0 | STD       ||
         )                                                                                                             # | || Z=0 | END CALL  ||
@@ -515,7 +515,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || [O] COUNT+1     ||
         omnicode_add_track0_probe(                                                                                    # | || [O] SCAN CXX    ||
             "omnicode_scan_cxx${cxx_std}"                                                                             # | || [O] TARGET      ||
-            "tests/unit/bedrock/c_scan_test.c"                                                                        # | || [O] SCN SRC     ||
+            "tests/unit/bedrock/scan/c_scan_test.c"                                                                   # | || [O] SCN SRC     ||
             "CXX"                                                                                                     # | || [O] LANG        ||
             "${cxx_std}"                                                                                              # | || [O] STD         ||
         )                                                                                                             # | || [O] END CALL    ||
@@ -525,7 +525,7 @@ if(BUILD_TESTING)                                                               
         math(EXPR OMNI_TRACK0_REGISTERED_PROBES "${OMNI_TRACK0_REGISTERED_PROBES} + 1")                               # | || [O] COUNT+1     ||
         omnicode_add_track0_probe(                                                                                    # | || [O] TRIT CXX    ||
             "omnicode_trit_cxx${cxx_std}"                                                                             # | || [O] TARGET      ||
-            "tests/unit/bedrock/c_trit_test.c"                                                                        # | || [O] TRT SRC     ||
+            "tests/unit/bedrock/trit/c_trit_test.c"                                                                   # | || [O] TRT SRC     ||
             "CXX"                                                                                                     # | || [O] LANG        ||
             "${cxx_std}"                                                                                              # | || [O] STD         ||
         )                                                                                                             # | || [O] END CALL    ||

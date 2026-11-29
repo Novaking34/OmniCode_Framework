@@ -1,0 +1,549 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Tryte5 Sentinels 243..255 ABI   | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect 13-byte sentinel ABI.    | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/sentinels/sentinels.toml                   | || [M.1] FILE      ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track0.data.abi.sentinels                                                                | || [M.2] ID        ||
+# || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Declarative Data & ABI Schemas                                                  | || [M.2] LAYER     ||
+# || | @archetype     data | declarative_sentinel_contract                                                              | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_twin ] | Option A 143+1 LF = 144 B | Balanced {-1, 0, +1, NULL}          | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Tryte5 Control Plane (`243..255` / `0xF3..0xFF`)                                         | || [M.4] SYSTEM    ||
+# || | @role          Zero-Collision Control Signals, Escape Byte & 7 Hardware Traps                                    | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rust/C99/FaithNet Parity)                        | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
+# || | @scale         O(1) 13 contiguous control bytes (`243..255`); zero overlap with `0..242` Tryte5 data             | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         pairs: ./sentinels.tablet, FaithNet/engine/trit.go | out: bedrock/sentinels/, Track 1/3/4         | || [M.6] WIRING    ||
+# || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; L(10)=121; <=100-col TOML code).   | || [M.6] INVAR 1   ||
+# || |                2. 100% pure 7-bit printable ASCII; zero executable code (`W^X` pure data).                       | || [M.6] INVAR 2   ||
+# || |                3. Data owns `0..242` (`3^5`); sentinels own `243..255`; byte `255` (`0xFF`) = FaithNet NULL.     | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Ezekiel 33:7                                                                                    : || [Z:-1] KJV (0)  ||
+# ||   :   "So thou, O son of man, I have set thee a watchman unto the house of Israel; therefore thou shalt hear       : || [Z:-1] ANCHOR   ||
+# ||   :    the word at my mouth, and warn them from me." [C87.146]                                                     : || [Z:-1] ANCHOR+  ||
+# ||   : @scripture_web Proverbs 4:26                                                                                   : || [Z:-1] WEB (+1) ||
+# ||   :   "Make the path of your feet level. Let all of your ways be established." [C67.235]                           : || [Z:-1] LIGHT    ||
+# ||   : @principle     Dedicated sentinel watchmen guard silicon faults without colliding                              : || [Z:-1] BRIDGE   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:6cb5d43b968549d907479a82:5b4786bbf21b68187be8b500690d872d8d5919fa05f3c778       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Reserves the 13 leftover byte patterns (`243..255`) above `3^5 = 243` as              : || [M.8] HUMAN     ||
+# ||   :     clear warning lights and verdict signals that can never disguise themselves as user text or numbers.       : || [M.8] HUMAN+    ||
+# ||   :   For Systems Programmers & Architects: Locks contiguous `0xF3..0xFF` trap codes across Track 0 silicon        : || [M.8] ENGINE    ||
+# ||   :     probes, Track 1 `T4` verdicts, Track 3 `VX02` escapes, and FaithNet `TritNullSentinel` (`0xFF`).           : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class A Sentinel Axioms    | [Z:+1] THRESHOLD       || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Tryte5 Math | O.4 Bands | O.5 Model | O.6 Gate         || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Class A Sentinel Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : Tryte5 control plane (`[schema]`, `[opening.policy]`, `[tryte5]`, `[[bands]]`).        | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` linking `sentinels.tablet` ROOM 2.1 (zero-orphan).      | || [O.0] ITEM_1    ||
+# || | - [O.2]    Passivity & Read Firewall : `[opening.policy]` locking W^X passivity, no Python & read-only probes.   | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Tryte5 Radix Math   : Immutable `[tryte5]` (`3^5=243` data `0..0xF2`, `13` control `243..255`). | || [O.0] ITEM_3    ||
+# || | - [O.4]    Four Sentinel Sub-Bands   : `[[bands]]` partitioning `t4_verdicts`, escape, `hardware_traps`, NULL.   | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Identifies `tryte5_sentinel_table` and pairs 1:1 with `sentinels.tablet` at Track 0 Layer 0.         | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures sentinel table identity powers on before any control byte.       | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and `sentinels.tablet` `ROOM 2.1` cleanly.     | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.track0.data.abi.sentinels"                                                                             # | || [O.1] ID        ||
+name = "tryte5_sentinel_table"                                                                                        # | || [O.1] NAME      ||
+layer = "data/abi"                                                                                                    # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK=0    ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "active_leg_0_pass_1"                                                                                        # | || [O.1] STATUS    ||
+dual_reader_verified = true                                                                                           # | || [O.1] DUAL READ ||
+tablet_pair = "sentinels.tablet"                                                                                      # | || [O.1] PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & STANDING BOUNDARIES ([opening.policy]) | Z=0 CHAMBER ]------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks Python prohibition, egress closure, and read-only Zero-Brick discipline before Tryte5 setup.   | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Control-plane specifications stay inert W^X data without triggering traps or network activity.       | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.policy]` booleans cross-check `@intake_posture` (`wx_safe=true | read_only=true`).         | || [O.2] DOC_HOW   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
+allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
+zero_brick_probes = true                                                                                              # | || [O.2] READ-ONLY ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: TRYTE5 RADIX GEOMETRY & FAITHNET PARITY ([tryte5]) | Z=0 CHAMBER ]--------------------------------------+ || [REQ] O.3 TRYTE5||
+# || | DOC: WHAT - Fixes `3^5 = 243` payload range (`0..242`), disjoint `243..255` control bytes & FaithNet parity.     | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero magic byte offsets reach Block 3: all LUT arithmetic (`byte - 243`) derives from O.3 axioms.    | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `[tryte5]` aligns Track 0 hardware traps directly with `FaithNet/engine/trit.go` on the wire.        | || [O.3] DOC_HOW   ||
+[tryte5]                                                                                                              # | || [O.3] TABLE     ||
+trits_per_tryte = 5                                                                                                   # | || [O.3] TRITS=5   ||
+radix_states = 243                                                                                                    # | || [O.3] RADIX=243 ||
+signed_min = -121                                                                                                     # | || [O.3] MIN=-121  ||
+signed_max = 121                                                                                                      # | || [O.3] MAX=+121  ||
+data_byte_min = 0                                                                                                     # | || [O.3] DATA MIN  ||
+data_byte_max = 242                                                                                                   # | || [O.3] DATA MAX  ||
+data_byte_max_hex = "0xF2"                                                                                            # | || [O.3] HEX=0xF2  ||
+sentinel_byte_min = 243                                                                                               # | || [O.3] SENT MIN  ||
+sentinel_byte_min_hex = "0xF3"                                                                                        # | || [O.3] HEX=0xF3  ||
+sentinel_byte_max = 255                                                                                               # | || [O.3] SENT MAX  ||
+sentinel_byte_max_hex = "0xFF"                                                                                        # | || [O.3] HEX=0xFF  ||
+sentinel_count = 13                                                                                                   # | || [O.3] SLOTS=13  ||
+binary_bridge_trits_per_byte = 6                                                                                      # | || [O.3] BRIDGE=6  ||
+binary_bridge_states = 729                                                                                            # | || [O.3] 3^6=729   ||
+faithnet_parity_ref = "FaithNet/engine/trit.go"                                                                       # | || [O.3] FAITHNET  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: CONTIGUOUS SENTINEL SUB-BAND PARTITION ([[bands]]) | Z=0 CHAMBER ]--------------------------------------+ || [O.4] BANDS     ||
+# || | DOC: WHAT - Partitions bytes `243..255` into T4 verdicts, domain escape, hardware traps & universal NULL `0xFF`. | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: clean band ranges let Block 3 define all 13 signals with zero overlap.  | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Four `[[bands]]` objects mirror Block 3 rooms `B.1..B.4` (`0xF3..0xF6`, `0xF7`, `0xF8..0xFE`, `FF`). | || [O.4] DOC_HOW   ||
+[[bands]]                                                                                                             # | || Z=+1 | BAND 1   ||
+id = "t4_verdicts"                                                                                                    # | || Z=0 | T4 BAND   ||
+byte_min = 243                                                                                                        # | || Z=0 | MIN=243   ||
+byte_max = 246                                                                                                        # | || Z=0 | MAX=246   ||
+slot_count = 4                                                                                                        # | || Z=0 | COUNT=4   ||
+role = "Quad-state verdict tokens (HALT, ROLLBACK, AWAIT, PROCEED)."                                                  # | || Z=0 | ROLE      ||
+# ||                                                                                                                      || [O.4] BAND 2    ||
+[[bands]]                                                                                                             # | || Z=+1 | BAND 2   ||
+id = "domain_escape"                                                                                                  # | || Z=0 | ESCAPE    ||
+byte_min = 247                                                                                                        # | || Z=0 | MIN=247   ||
+byte_max = 247                                                                                                        # | || Z=0 | MAX=247   ||
+slot_count = 1                                                                                                        # | || Z=0 | COUNT=1   ||
+role = "Typed stream prefix avoiding VX02/scripture byte collisions."                                                 # | || Z=0 | ROLE      ||
+# ||                                                                                                                      || [O.4] BAND 3    ||
+[[bands]]                                                                                                             # | || Z=+1 | BAND 3   ||
+id = "hardware_traps"                                                                                                 # | || Z=0 | HW TRAPS  ||
+byte_min = 248                                                                                                        # | || Z=0 | MIN=248   ||
+byte_max = 254                                                                                                        # | || Z=0 | MAX=254   ||
+slot_count = 7                                                                                                        # | || Z=0 | COUNT=7   ||
+role = "Seven Track 0 bare-metal and host probe fault syndromes."                                                     # | || Z=0 | ROLE      ||
+# ||                                                                                                                      || [O.4] BAND 4    ||
+[[bands]]                                                                                                             # | || Z=+1 | BAND 4   ||
+id = "null_anchor"                                                                                                    # | || Z=0 | NULL=0xFF ||
+byte_min = 255                                                                                                        # | || Z=0 | MIN=255   ||
+byte_max = 255                                                                                                        # | || Z=0 | MAX=255   ||
+slot_count = 1                                                                                                        # | || Z=0 | COUNT=1   ||
+role = "Universal sentinel matching FaithNet `TritNullSentinel = 0xFF`."                                              # | || Z=0 | ROLE      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Bytes hold `0..255`; 5 three-way signals take `0..242`, freeing `243..255` as flags.    : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: An 8-bit byte gives 256 states where `3^5` leaves `0xF3..0xFF` cleanly   : || [O.5] ENGINE    ||
+# ||   :   out-of-band across Track 0 traps, Track 1 T4 & FaithNet, with `DOC:` rows keeping Data/Code/Docs in 1:1.     : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | python=false | egress=false               : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true                          : || [O.6] PROMISE+  ||
+# ||   : Tryte5 radix and four sentinel bands locked without overlap; yielding custody to Block 3 13-slot table.        : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 13 Control Sentinels (`243..255` / `0xF3..0xFF`)            || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Diagram | [B.1] T4 Signals | [B.2] Escape | [B.3] 7 Traps | [B.4] Null | [B.5] WHY & Contract   || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: VISUAL 256-BYTE PARTITION, BALANCE GATE & ORG CHART (class=toml_body) | Z=0 DIAGRAM ]-------------------+ || [B.0] VISUAL    ||
+# || |  +---------------------------------------------------------------++----+---+---------------+----+                | || [B.0] BYTE MAP  ||
+# || |  | TRYTE5 PAYLOAD (0x00..0xF2 = 243 states, 3^5 = -121..+121)    || T4 |ESC|  7 HW TRAPS   |NULL|                | || [B.0] BANDS     ||
+# || |  | [DATA SPACE: zero collision with control plane below -->]     ||F3-6| F7|  0xF8..0xFE   |0xFF|                | || [B.0] RANGES    ||
+# || |  +---------------------------------------------------------------++----+---+---------------+----+                | || [B.0] FLOOR     ||
+# || |  BALANCED -100..+100 GATE: [-100..-50] -> -1:ROLLBACK | [-50..+50] -> 0:AWAIT | [+50..+100] -> +1:PROCEED | NULL | || [B.0] T4 GATE   ||
+# || |  SUB-GATES: [-100..0] & [0..+100] (half), [-100..+50] & [-50..+100] (2/3 bias), NULL = offline/floating voltage. | || [B.0] BIAS      ||
+# || | - [B.1] [Square]   T4 Verdict Signals (243..246 / 0xF3..0xF6): HALT, ROLLBACK, AWAIT, PROCEED tokens.            | || [B.0] COG_1     ||
+# || | - [B.2] <Triangle> Cross-Domain Escape (247 / 0xF7): Separates VX02/scripture/UTF-8 headers from raw Tryte5.     | || [B.0] COG_2     ||
+# || | - [B.3] <Triangle> Silicon Hardware Traps (248..254 / 0xF8..0xFE): 7 contiguous traps in CSR `@[-4]` (`truth`).  | || [B.0] COG_3     ||
+# || | - [B.4] {Circle}   Universal NULL Anchor (255 / 0xFF): Matches FaithNet `TritNullSentinel` across transports.    | || [B.0] COG_4     ||
+# || | - [B.5] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `records=13`).             | || [B.0] COG_5     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] T4 Verdict Signals (243..246 / 0xF3..0xF6) | Z=0 CHAMBER ]-------------------------------------+ || [B.1] T4 SIGNALS||
+# || | DOC: WHAT - Pins the 4 balanced-ternary verdict bytes (`HALT`, `ROLLBACK`, `AWAIT`, `PROCEED`) at `0xF3..0xF6`.  | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps execution verdicts contiguous above `0xF2` Tryte5 payload for single-instruction range check.  | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Separates fault/brake tokens (`B.1.1`) from neutral/proceed tokens (`B.1.2`) across `[[sentinels]]`. | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Fault & Brake Verdicts (`0xF3 HALT`, `0xF4 ROLLBACK`) ]--------------------------------------------- | || [B.1.1] FAULT_V ||
+[[sentinels]]                                                                                                         # | || [NULL:HALT]     ||
+byte_dec = 243                                                                                                        # | || Z=0 | 0xF3      ||
+byte_hex = "0xF3"                                                                                                     # | || Z=0 | HEX=0xF3  ||
+band = "t4_verdicts"                                                                                                  # | || Z=0 | T4 BAND   ||
+symbol = "HALT"                                                                                                       # | || Z=0 | HALT      ||
+c_macro = "OMNI_SENTINEL_HALT"                                                                                        # | || Z=0 | C MACRO   ||
+t4_state = "NULL:HALT"                                                                                                # | || Z=0 | NULL      ||
+recoverable = false                                                                                                   # | || Z=0 | FATAL     ||
+summary = "Immediate protective halt due to an unrecoverable tripwire breach."                                        # | || Z=0 | SUMMARY   ||
+aside = "Emergency brake byte; forces shutdown or safe quarantine rather than guessing."                              # | || Z=-1 | ASIDE    ||
+                                                                                                                      # | || Z=0 | SLOT 244  ||
+[[sentinels]]                                                                                                         # | || [-1:ROLLBACK]   ||
+byte_dec = 244                                                                                                        # | || Z=0 | 0xF4      ||
+byte_hex = "0xF4"                                                                                                     # | || Z=0 | HEX=0xF4  ||
+band = "t4_verdicts"                                                                                                  # | || Z=0 | T4 BAND   ||
+symbol = "ROLLBACK"                                                                                                   # | || Z=0 | ROLLBACK  ||
+c_macro = "OMNI_SENTINEL_ROLLBACK"                                                                                    # | || Z=0 | C MACRO   ||
+t4_state = "-1:ROLLBACK"                                                                                              # | || Z=0 | -1 BRAKE  ||
+recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
+summary = "Active contradiction or invariant breach; revert step and repair."                                         # | || Z=0 | SUMMARY   ||
+aside = "Reverse-gear signal telling runtime and Immune DAR to step back cleanly."                                    # | || Z=-1 | ASIDE    ||
+# || | ---[ B.1.2: Equilibrium & Authorized Verdicts (`0xF5 AWAIT`, `0xF6 PROCEED`) ]---------------------------------- | || [B.1.2] PASS_V  ||
+[[sentinels]]                                                                                                         # | || [0:AWAIT]       ||
+byte_dec = 245                                                                                                        # | || Z=0 | 0xF5      ||
+byte_hex = "0xF5"                                                                                                     # | || Z=0 | HEX=0xF5  ||
+band = "t4_verdicts"                                                                                                  # | || Z=0 | T4 BAND   ||
+symbol = "AWAIT"                                                                                                      # | || Z=0 | AWAIT     ||
+c_macro = "OMNI_SENTINEL_AWAIT"                                                                                       # | || Z=0 | C MACRO   ||
+t4_state = "0:AWAIT"                                                                                                  # | || Z=0 | 0 AWAIT   ||
+recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
+summary = "Neutral pause awaiting human review, clock alignment, or missing data."                                    # | || Z=0 | SUMMARY   ||
+aside = "Present-tense equilibrium checkpoint ('park here safely until ready')."                                      # | || Z=-1 | ASIDE    ||
+                                                                                                                      # | || Z=0 | SLOT 246  ||
+[[sentinels]]                                                                                                         # | || [+1:PROCEED]    ||
+byte_dec = 246                                                                                                        # | || Z=0 | 0xF6      ||
+byte_hex = "0xF6"                                                                                                     # | || Z=0 | HEX=0xF6  ||
+band = "t4_verdicts"                                                                                                  # | || Z=0 | T4 BAND   ||
+symbol = "PROCEED"                                                                                                    # | || Z=0 | PROCEED   ||
+c_macro = "OMNI_SENTINEL_PROCEED"                                                                                     # | || Z=0 | C MACRO   ||
+t4_state = "+1:PROCEED"                                                                                               # | || Z=0 | +1 OK     ||
+recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
+summary = "All prerequisites verified; forward progression authorized."                                               # | || Z=0 | SUMMARY   ||
+aside = "Green-light pulse emitted only after audit gates pass cleanly."                                              # | || Z=-1 | ASIDE    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Cross-Domain Stream Escape (247 / 0xF7) | Z=0 CHAMBER ]--------------------------------------+ || [B.2] ESCAPE    ||
+# || | DOC: WHAT - Defines byte `247` (`0xF7` `ESCAPE_DOMAIN`) separating `VX02` scripture & UTF-8 headers from Tryte5. | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents multi-byte wire or scripture runs from masquerading as balanced ternary payload trits.      | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Declares the single recoverable `0xF7` boundary token with `OMNI_SENTINEL_ESCAPE_DOMAIN`.            | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Stream Domain Boundary Token (`0xF7 ESCAPE_DOMAIN`) ]----------------------------------------------- | || [B.2.1] ESC_TK  ||
+[[sentinels]]                                                                                                         # | || [0:AWAIT]       ||
+byte_dec = 247                                                                                                        # | || Z=0 | 0xF7      ||
+byte_hex = "0xF7"                                                                                                     # | || Z=0 | HEX=0xF7  ||
+band = "domain_escape"                                                                                                # | || Z=0 | ESCAPE    ||
+symbol = "ESCAPE_DOMAIN"                                                                                              # | || Z=0 | SYM ESC   ||
+c_macro = "OMNI_SENTINEL_ESCAPE_DOMAIN"                                                                               # | || Z=0 | C MACRO   ||
+t4_state = "0:AWAIT"                                                                                                  # | || Z=0 | 0 AWAIT   ||
+recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
+summary = "Marks boundary entry into Track 3 Scripture or multi-byte wire headers."                                   # | || Z=0 | SUMMARY   ||
+aside = "Keeps raw `VX02` scripture blocks or UTF-8 spans from mimicking raw Tryte5."                                 # | || Z=-1 | ASIDE    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: <Triangle> Seven Silicon Hardware & Fault Traps (248..254 / 0xF8..0xFE) | Z=0 CHAMBER ]-----------------+ || [B.3] 7 TRAPS   ||
+# || | DOC: WHAT - Reserves the 7 contiguous hardware traps (`0xF8..0xFE`) captured straight into CSR `@[-4]` (`truth`).| || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Eliminates ad-hoc magic trap integers across peripheral buses, bounds, IRQ, CRC, watchdog & thermal. | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Splits bus/bounds/IRQ/CRC (`B.3.1`) and watchdog/thermal/reserved (`B.3.2`) cleanly.                 | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Peripheral Bus, Bounds, IRQ & CRC Traps (`0xF8..0xFB`) ]-------------------------------------------- | || [B.3.1] TRAPS_A ||
+[[sentinels]]                                                                                                         # | || [-1:ROLLBACK]   ||
+byte_dec = 248                                                                                                        # | || Z=0 | 0xF8      ||
+byte_hex = "0xF8"                                                                                                     # | || Z=0 | HEX=0xF8  ||
+band = "hardware_traps"                                                                                               # | || Z=0 | TRAP      ||
+symbol = "TRAP_BUS"                                                                                                   # | || Z=0 | BUS FAULT ||
+c_macro = "OMNI_TRAP_BUS"                                                                                             # | || Z=0 | C MACRO   ||
+t4_state = "-1:ROLLBACK"                                                                                              # | || Z=0 | -1 BRAKE  ||
+recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
+summary = "MMIO, PCI, UART, or peripheral bus alignment/ack fault."                                                   # | || Z=0 | SUMMARY   ||
+aside = "Signals a hardware bus mismatch before stale peripheral state corrupts RAM."                                 # | || Z=-1 | ASIDE    ||
+                                                                                                                      # | || Z=0 | SLOT 249  ||
+[[sentinels]]                                                                                                         # | || [-1:ROLLBACK]   ||
+byte_dec = 249                                                                                                        # | || Z=0 | 0xF9      ||
+byte_hex = "0xF9"                                                                                                     # | || Z=0 | HEX=0xF9  ||
+band = "hardware_traps"                                                                                               # | || Z=0 | TRAP      ||
+symbol = "TRAP_BOUNDS"                                                                                                # | || Z=0 | BOUNDS    ||
+c_macro = "OMNI_TRAP_BOUNDS"                                                                                          # | || Z=0 | C MACRO   ||
+t4_state = "-1:ROLLBACK"                                                                                              # | || Z=0 | -1 BRAKE  ||
+recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
+summary = "Arena, buffer, ring-queue, or register bounds ceiling exceeded."                                           # | || Z=0 | SUMMARY   ||
+aside = "Enforces `bound` (`@+10`) and `ALLOC_ZERO_HEAP` size limits without leaks."                                  # | || Z=-1 | ASIDE    ||
+                                                                                                                      # | || Z=0 | SLOT 250  ||
+[[sentinels]]                                                                                                         # | || [0:AWAIT]       ||
+byte_dec = 250                                                                                                        # | || Z=0 | 0xFA      ||
+byte_hex = "0xFA"                                                                                                     # | || Z=0 | HEX=0xFA  ||
+band = "hardware_traps"                                                                                               # | || Z=0 | TRAP      ||
+symbol = "TRAP_IRQ_PREEMPT"                                                                                           # | || Z=0 | IRQ YIELD ||
+c_macro = "OMNI_TRAP_IRQ_PREEMPT"                                                                                     # | || Z=0 | C MACRO   ||
+t4_state = "0:AWAIT"                                                                                                  # | || Z=0 | 0 AWAIT   ||
+recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
+summary = "Asynchronous hardware interrupt or cooperative yield request."                                             # | || Z=0 | SUMMARY   ||
+aside = "Pauses active work cleanly so timers or peripherals receive immediate service."                              # | || Z=-1 | ASIDE    ||
+                                                                                                                      # | || Z=0 | SLOT 251  ||
+[[sentinels]]                                                                                                         # | || [-1:ROLLBACK]   ||
+byte_dec = 251                                                                                                        # | || Z=0 | 0xFB      ||
+byte_hex = "0xFB"                                                                                                     # | || Z=0 | HEX=0xFB  ||
+band = "hardware_traps"                                                                                               # | || Z=0 | TRAP      ||
+symbol = "TRAP_PARITY_CRC"                                                                                            # | || Z=0 | CRC FAULT ||
+c_macro = "OMNI_TRAP_PARITY_CRC"                                                                                      # | || Z=0 | C MACRO   ||
+t4_state = "-1:ROLLBACK"                                                                                              # | || Z=0 | -1 BRAKE  ||
+recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
+summary = "FNV-1a checksum, ECC, or wire-sector integrity verification failure."                                      # | || Z=0 | SUMMARY   ||
+aside = "Matches FaithNet's strict corruption rejection (zero leaking bad sectors)."                                  # | || Z=-1 | ASIDE    ||
+# || | ---[ B.3.2: Watchdog, Thermal-Power & Reserved Fault Slots (`0xFC..0xFE`) ]------------------------------------- | || [B.3.2] TRAPS_B ||
+[[sentinels]]                                                                                                         # | || [NULL:HALT]     ||
+byte_dec = 252                                                                                                        # | || Z=0 | 0xFC      ||
+byte_hex = "0xFC"                                                                                                     # | || Z=0 | HEX=0xFC  ||
+band = "hardware_traps"                                                                                               # | || Z=0 | TRAP      ||
+symbol = "TRAP_WATCHDOG"                                                                                              # | || Z=0 | WATCHDOG  ||
+c_macro = "OMNI_TRAP_WATCHDOG"                                                                                        # | || Z=0 | C MACRO   ||
+t4_state = "NULL:HALT"                                                                                                # | || Z=0 | NULL      ||
+recoverable = false                                                                                                   # | || Z=0 | FATAL     ||
+summary = "Monotonic `clock` (`@-6`) stall or unyielding infinite-loop watchdog trip."                                # | || Z=0 | SUMMARY   ||
+aside = "Trips when time stops progressing or a locked task refuses to yield."                                        # | || Z=-1 | ASIDE    ||
+                                                                                                                      # | || Z=0 | SLOT 253  ||
+[[sentinels]]                                                                                                         # | || [0:AWAIT]       ||
+byte_dec = 253                                                                                                        # | || Z=0 | 0xFD      ||
+byte_hex = "0xFD"                                                                                                     # | || Z=0 | HEX=0xFD  ||
+band = "hardware_traps"                                                                                               # | || Z=0 | TRAP      ||
+symbol = "TRAP_THERMAL_POWER"                                                                                         # | || Z=0 | THERMAL   ||
+c_macro = "OMNI_TRAP_THERMAL_POWER"                                                                                   # | || Z=0 | C MACRO   ||
+t4_state = "0:AWAIT"                                                                                                  # | || Z=0 | 0 AWAIT   ||
+recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
+summary = "Battery critical, thermal ceiling, or non-headless power throttle event."                                  # | || Z=0 | SUMMARY   ||
+aside = "Lets schedulers drop cleanly from `max` toward `min` before silicon throttles."                              # | || Z=-1 | ASIDE    ||
+                                                                                                                      # | || Z=0 | SLOT 254  ||
+[[sentinels]]                                                                                                         # | || [0:AWAIT]       ||
+byte_dec = 254                                                                                                        # | || Z=0 | 0xFE      ||
+byte_hex = "0xFE"                                                                                                     # | || Z=0 | HEX=0xFE  ||
+band = "hardware_traps"                                                                                               # | || Z=0 | TRAP      ||
+symbol = "TRAP_RESERVED"                                                                                              # | || Z=0 | RESERVED  ||
+c_macro = "OMNI_TRAP_RESERVED"                                                                                        # | || Z=0 | C MACRO   ||
+t4_state = "0:AWAIT"                                                                                                  # | || Z=0 | 0 AWAIT   ||
+recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
+summary = "Future hardware fault slot guarded cleanly inside the sentinel band."                                      # | || Z=0 | SUMMARY   ||
+aside = "Prevents ad-hoc magic numbers from grabbing unassigned control bytes."                                       # | || Z=-1 | ASIDE    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: {Circle} Universal Null Anchor (255 / 0xFF) | Z=0 CHAMBER ]---------------------------------------------+ || [B.4] NULL 0xFF ||
+# || | DOC: WHAT - Pins byte `255` (`0xFF` `TRIT_NULL_SENTINEL`) 1:1 with FaithNet across all silicon & wire transports.| || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Marks absent or uninitialized state without conflating `NULL` with binary false or balanced zero.    | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Isolates `byte_dec = 255` as non-recoverable `NULL:HALT` inside `null_anchor`.                       | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Universal Wire & Silicon Null Anchor (`0xFF TRIT_NULL_SENTINEL`) ]---------------------------------- | || [B.4.1] NULL_TK ||
+[[sentinels]]                                                                                                         # | || [NULL:HALT]     ||
+byte_dec = 255                                                                                                        # | || Z=0 | 0xFF      ||
+byte_hex = "0xFF"                                                                                                     # | || Z=0 | HEX=0xFF  ||
+band = "null_anchor"                                                                                                  # | || Z=0 | NULL      ||
+symbol = "TRIT_NULL_SENTINEL"                                                                                         # | || Z=0 | SYM NULL  ||
+c_macro = "OMNI_SENTINEL_NULL"                                                                                        # | || Z=0 | C MACRO   ||
+t4_state = "NULL:HALT"                                                                                                # | || Z=0 | NULL      ||
+recoverable = false                                                                                                   # | || Z=0 | VOID/NULL ||
+summary = "Universal Void/NULL marker; identical to FaithNet `TritNullSentinel`."                                     # | || Z=0 | SUMMARY   ||
+aside = "Marks absent or uninitialized state without pretending it equals false or zero."                             # | || Z=-1 | ASIDE    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Assigns each fault or stop signal one fixed byte so errors never mimic data text.       : || [B.5] HUMAN     ||
+# ||   : For Systems Architects: Contiguous `byte - 243` table gives branch-free O(1) dispatch in Rust & C99..C23.      : || [B.5] SYSTEMS   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | records=13 | no_leak=true                           : || [B.5] CONTRACT  ||
+# ||   : All 13 sentinels contiguous (`243..255`) with zero payload overlap; handing off to Block 4 Audit Gate.         : || [B.5] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Sentinels 4x4 Proofs & DAR | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Sentinels 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]--------------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Track 0 control-plane ABI (`[audit.invariants]` + 4x4 + DAR + Proof Sheet).             | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 4 bands, 13 sentinels (`243..255`) & FaithNet 0xFF.  | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` byte collision, duplicate C macro & W^X fault exits. | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` live parity across C99/Rust/Omni/FaithNet targets.   | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Tryte5 Disjoint Bounds) | Z=0 ALWAYS_PASS ]---------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Pins 4 bands, 13 contiguous sentinels (`243..255`), FaithNet `0xFF`, 0 data overlap & unique C macro.| || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on fractured Tryte5 control-byte disjoints.   | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` enforces exact control-plane range bounds across Track 0 & FaithNet 1:1.        | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Checked Invariants ([audit.invariants]) ]--------------------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
+expected_bands = 4                                                                                                    # | || [A.1.1] BANDS4  ||
+expected_sentinels = 13                                                                                               # | || [A.1.1] SLOTS13 ||
+contiguous_range = [243, 255]                                                                                         # | || [A.1.1] RNG243  ||
+zero_overlap_with_data_bytes = true                                                                                   # | || [A.1.1] DISJN   ||
+faithnet_null_byte = 255                                                                                              # | || [A.1.1] NULLFF  ||
+require_unique_c_macros = true                                                                                        # | || [A.1.1] UNIQUE  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` triggers on `0..242` overlap or duplicate macro.  | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves C headers, Rust dispatchers & FaithNet reject sentinel aliasing before corrupting streams.    | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits without altering hardware control tables.      | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_data_byte_collision = "returns -1:ROLLBACK when sentinel enters 0..242 payload space"                          # | || [A.2.1] COL_0   ||
+reject_duplicate_c_macro = "returns -1:ROLLBACK on duplicate or shifted C macro sentinel index"                       # | || [A.2.1] DUP_MAC ||
+reject_active_shebang = "triggers NULL:HALT on #! injection, non-ASCII, or corrupt V2 seal"                           # | || [A.2.1] W_X_HLT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures live 1:1 parity across `sentinels.toml`, `tablet`, Rust, C99, Omni/Tape & FaithNet `0xFF`.  | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Live catches prevent cross-track byte skew; `< +1:CLEAR` flags Data Load, Axiom, or Theorem drift.   | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` runs `omnicheck`, CTest & `track0_playtest` over all 8 pinned control targets.  | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml data/abi/sentinels/sentinels.toml"                                                   # | || [A.3.1] TOMLCHK ||
+omnicheck_tablet = "omnicheck tablet data/abi/sentinels/sentinels.tablet"                                             # | || [A.3.1] TAB_CHK ||
+omnicheck_seal = "omnicheck seal --verify data/abi/sentinels/sentinels.toml"                                          # | || [A.3.1] SEALCHK ||
+omnicheck_track = "omnicheck track -v ."                                                                              # | || [A.3.1] TRK_CHK ||
+ctest_cmd = "ctest --test-dir ../target/cmake_track0 -R sentinels --output-on-failure"                                # | || [A.3.1] CTEST   ||
+playtest_cmd = "cargo run --bin track0_playtest"                                                                      # | || [A.3.1] PLAYTST ||
+relational_invariant = "sentinels.toml (13 slots 243..255) == C/Rust readers & FaithNet 0xFF"                         # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
+parity_targets = [                                                                                                    # | || [A.3.1] PARITY  ||
+    "data/abi/sentinels/sentinels.tablet",                                                                            # | || [A.3.1] PAIRTAB ||
+    "bedrock/sentinels/mod.rs",                                                                                       # | || [A.3.1] RST_MOD ||
+    "bedrock/readers/sentinels.rs",                                                                                   # | || [A.3.1] RST_RD  ||
+    "include/bedrock/sentinels/sentinels.h",                                                                          # | || [A.3.1] C_HDR   ||
+    "include/bedrock/readers/sentinels.h",                                                                            # | || [A.3.1] C_READ  ||
+    "bedrock/omni/tablet_reader/tablet_reader.omni",                                                                  # | || [A.3.1] OMNI    ||
+    "bedrock/omni/tablet_reader/tablet_reader.tape",                                                                  # | || [A.3.1] TAPE    ||
+    "../../FaithNet/engine/trit.go",                                                                                  # | || [A.3.1] FNET    ||
+]                                                                                                                     # | || [A.3.1] END_LST ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up trap dispatch & Track 4 FaithNet `0xFF` wire framing, 4-Signal Quad & DAR map.     | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Sentinel collision corrupts OS traps & packets; forward DAG + Halting Gate prevent silent aliasing.  | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every byte skew cleanly.             | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Sentinels -> OS trap tables & FaithNet 0xFF frame 1 layer up"                                   # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if 243..255 collides with data space or V2 seal breaks"                                 # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> all 13 sentinels 243..255, FaithNet 0xFF & C/Rust parity pass"                              # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> clean sentinel table standby awaiting Tryte5 wire lookup as VALID/UNSOUND"                      # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> byte collision with 0..242 or duplicate C macro via [audit.dar]"                            # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> shebang injection, corrupt V2 seal, or non-ASCII -> Operator"                       # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 243..255"                                # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=sentinels.h / mod.rs | res=R10 | restore=dedupe macros"                            # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=sentinels.tablet | res=R15 | restore=align 0xFF wire"                            # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=FaithNet/engine/trit.go | res=R5 | restore=sync | halt=NULL"                      # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Confirms 243..255 disjoint control bytes are Sound before Block 5 dispatches consumers.              | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Guarantees warning bytes 243..255 never collide with printable text or 0..242 data.     : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Locks branch-free byte-243 dispatch, 0xFF wire & C99/Rust/FaithNet parity. : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=abi_dataset | AUDIT --> CLOSING) | Z=0 T4 PORT ]---------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Tryte5 sentinel plane closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).             | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` `sentinels.tablet` pair, 4 consumers & `stateless_exempt`.        | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.         | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.4` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `data_contract_closing` contract.  | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Tablet Pairing & Baton Handoff ([closing.handoff]) | Z=0 PLAY ]----------------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Pairs 1:1 with `sentinels.tablet`, locking 4 OS traps & FaithNet consumers cleanly.                  | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden startup: Tryte5 sentinels 243..255 export cleanly to C/C++/Rust/FaithNet post-audit.     | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before mapping Tryte5 sentinel traps from `[handoff]`.     | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Tablet Pairing & Downstream Consumers ([closing.handoff]) ]----------------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "abi_dataset"                                                                                                  # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_0:bedrock/sentinels"                                                                            # | || [C.1.1] ORCHEST ||
+source_of_truth_pair = "data/abi/sentinels/sentinels.tablet"                                                          # | || [C.1.1] PAIR    ||
+contract_role = "Tryte5 sentinel truth read 1:1 across C99..C23, C++20..23, Rust, and FaithNet"                       # | || [C.1.1] DROLE   ||
+doc_ref = "../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc"                                      # | || [C.1.1] DOC     ||
+downstream_consumers = [                                                                                              # | || [C.1.1] BATONS  ||
+    "track_0:bedrock/sentinels",                                                                                      # | || [C.1.1] TRAPS_0 ||
+    "track_1:primitives/tryte5",                                                                                      # | || [C.1.1] TRYTE5  ||
+    "track_3:bedrock/scripture",                                                                                      # | || [C.1.1] TRACK_3 ||
+    "track_4:bridges/faithnet_seam",                                                                                  # | || [C.1.1] TRACK_4 ||
+]                                                                                                                     # | || [C.1.1] END_B   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> SentinelTable 243..255 verified 1:1 vs sentinels.tablet"                                # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> standby pending Tryte5 escape or trap consumer binding"                                         # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches 0..242 byte overlap"                                        # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT locks sentinels"                                        # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 proof bench)"                                         # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (stops at Block 2/1 ruler)"                                        # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates sentinel drift; steps to 0:AWAIT cleanly"                                # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks SentinelTable ABI"                                        # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative Sentinels Seal ([closing.seal]) | Z=0 RECORD ]----------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into authoritative Closing Proof Card (`[closing.seal]`).         | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` avoids split status & refuses promotion over non-`+1:PROCEED` Proof Sheets.        | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + `sentinels.tablet` parity before `[COMMIT]` evaluates.               | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.4 (T4 verdicts | Escape | 7 Traps | 0xFF NULL)"                                            # | || [C.3.1] BODY    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_DATA_SENTINELS_TOML_SEALED"                                                                         # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract_closing | role=abi_dataset | baton_consumers=4  : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Keeps escape and fault bytes cleanly separated from ordinary data bytes.                : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Pairs 1:1 with `sentinels.tablet`, locking 4 consumers & Double Rails.    : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : SentinelTable 243..255 & Tryte5 match `sentinels.tablet`; baton set.        : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Rests at standby pending Tryte5 escape or trap consumer binding.            : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags 0..242 byte overlap or pair mismatch pre-halt.           : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Corrupt seal or 0xFF FaithNet drift locks Track 0 sentinel plane.           : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Judges 4:7 (open:WEB) [C27.46[-0+-0]]                                                     : || [C.5] 3RD_KEY   ||
+# ||   :   "I will draw to you, to the river Kishon, Sisera, the captain of Jabin's army, with his chariots and his     : || [C.5] 3RD_TXT   ||
+# ||   :    multitude; and I will deliver him into your hand."                                                          : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

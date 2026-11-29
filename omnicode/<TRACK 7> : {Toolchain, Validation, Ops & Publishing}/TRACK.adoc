@@ -13,7 +13,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-24                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -33,7 +33,7 @@
 ||   : @scripture_web Titus 1:5                                                                                         : || [Z:-1] WEB (+1) ||
 ||   :   "I left you in Crete for this reason, that you would set in order the things that were lacking..." [C123.8]    : || [Z:-1] LIGHT    ||
 ||   : @principle     Clear track blueprints teach the work to be done before tools run                                 : || [M.7] BRIDGE    ||
-||   : @scripture_seal OMNI-SEAL-V2:O:27dfbb6bddbca0c622d1857e:9df83e34f6b5f147a5f35c2fb61248d68c3b640fe4e23333         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:62e5810cc3c0627b229cbd1a:e1030bdc88ec5adff56cd7ef27524a9a1db1d1d6b0e784ad         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -105,7 +105,7 @@ Equally, `language_policies` keeps `keep_tier1_unfrozen = true` so Living `.omni
 ||   + - [ B.4: Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + || [B.4] WHY       ||
 ||   : For Everyday Builders: Grouping governance, rules, and CLI tools keeps Track 7 simple to inspect and trust.      : || [B.4] HUMAN     ||
 ||   : For Systems Programmers & Architects: Enforces 6 acyclic layers (`standards..infra`) & Option A 143+1 B records. : || [B.4] ENGINE    ||
-||   : @body_contract archetype=documentation | layers=6 | rule_pairs=7 | binaries=2 | no_leak=true                     : || [B.4] CONTRACT  ||
+||   : @body_contract archetype=documentation | layers=6 | rule_pairs=7 | bins=2     | no_leak=true                     : || [B.4] CONTRACT  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 +=========================================================================================================================+===================+
 ////
@@ -121,7 +121,7 @@ Equally, `language_policies` keeps `keep_tier1_unfrozen = true` so Living `.omni
 | Option A `143+1 LF = 144 B` governance contracts pairing Track 7 policies and 6-layer DAG.
 
 | `validator_rules` (`0`)
-| link:validator/rules/structural_rulers.toml[validator/rules/structural_rulers.{toml,tablet}] & link:validator/rules/language_policies.toml[language_policies.{toml,tablet}] + 5 Block standards
+| link:validator/rules/structural_rulers/structural_rulers.toml[validator/rules/structural_rulers/*.{toml,tablet}] & link:validator/rules/language_policies/language_policies.toml[language_policies/*.{toml,tablet}] + 5 Block standards
 | `7` 1:1 paired TOML + Tablet W^X rule contracts verified identically against `RuleSet::builtin_rev5()`.
 
 | `validator` (`1`) & `validator_tests` (`2`)
@@ -181,7 +181,7 @@ cargo build --release --manifest-path "$M7"
 
 == Connected Framework & Documentation Anchors
 
-* *Track 7 Manifests & Rule Contracts:* link:track.toml[track.toml] | link:track.frame[track.frame] | link:validator/omnicheck/cargo.slate[cargo.slate] | link:validator/rules/structural_rulers.toml[structural_rulers.toml] | link:validator/rules/structural_rulers.tablet[structural_rulers.tablet] | link:validator/rules/language_policies.toml[language_policies.toml] | link:validator/rules/language_policies.tablet[language_policies.tablet]
+* *Track 7 Manifests & Rule Contracts:* link:track.toml[track.toml] | link:track.frame[track.frame] | link:validator/omnicheck/cargo.slate[cargo.slate] | link:validator/rules/structural_rulers/structural_rulers.toml[structural_rulers.toml] | link:validator/rules/structural_rulers/structural_rulers.tablet[structural_rulers.tablet] | link:validator/rules/language_policies/language_policies.toml[language_policies.toml] | link:validator/rules/language_policies/language_policies.tablet[language_policies.tablet] | link:infra/omni/data/presets/presets.toml[presets.toml]
 * *Track 7 Manuals:* link:../docs/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc[OMNICHECK_OPERATOR_GUIDE.adoc] | link:../docs/toolchain/development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc[TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc] | link:../docs/toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc] | link:../docs/toolchain/benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc[OMNICHECK_BASELINE_BENCHMARKS.adoc]
 * *Architecture & Peer Tracks:* link:../README.adoc[omnicode/README.adoc] | link:../docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc] | link:../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/TRACK.adoc[Track 0 TRACK.adoc]
 

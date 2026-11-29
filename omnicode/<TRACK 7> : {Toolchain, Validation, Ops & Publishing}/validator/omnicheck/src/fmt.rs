@@ -61,17 +61,19 @@
 // Sub-Assembly 2.1: Standard Library Imports & Template Blueprint Embeddings
 // -----------------------------------------------------------------------------
 
+use std::collections::BTreeSet;
 use std::fmt;
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 
-use crate::auditors::metadata::contains_z_compact;
+use crate::auditors::metadata::{contains_z_compact, strip_metadata_line_decor};
 use crate::core::{
     CheckReport, ColumnZone, ColumnZoneMetrics, LEGACY_VAULT_COLS, MAX_LINE_COLS,
     SOVEREIGN_VAULT_COLS, classify_framed_code_zone, detect_framed_code_rail,
     is_block_banner_line,
 };
+use crate::rules::RuleSet;
 
 /// Default near-alignment repair tolerance (`+/- 8` columns around `143`).
 pub const DEFAULT_FMT_TOLERANCE: usize = 8;
@@ -107,6 +109,15 @@ const EMBEDDED_TOML_BLOCKS: [&str; 5] = [
     include_str!("../../templates/toml/body_block.toml"),
     include_str!("../../templates/toml/audit_block.toml"),
     include_str!("../../templates/toml/closing_block.toml"),
+];
+
+/// Embedded compile-time Cargo-strict TOML 5-Block templates (offline fallback).
+const EMBEDDED_TOML_CARGO_BLOCKS: [&str; 5] = [
+    include_str!("../../templates/toml/metadata_block.toml"),
+    include_str!("../../templates/toml/opening_block_cargo.toml"),
+    include_str!("../../templates/toml/body_block_cargo.toml"),
+    include_str!("../../templates/toml/audit_block_cargo.toml"),
+    include_str!("../../templates/toml/closing_block_cargo.toml"),
 ];
 
 /// Embedded compile-time CMake 5-Block Option A templates (offline fallback).
@@ -152,6 +163,15 @@ const TOML_TEMPLATE_FILES: [&str; 5] = [
     "toml/body_block.toml",
     "toml/audit_block.toml",
     "toml/closing_block.toml",
+];
+
+/// Canonical relative Cargo-strict TOML template filenames under `validator/templates/`.
+const TOML_CARGO_TEMPLATE_FILES: [&str; 5] = [
+    "toml/metadata_block.toml",
+    "toml/opening_block_cargo.toml",
+    "toml/body_block_cargo.toml",
+    "toml/audit_block_cargo.toml",
+    "toml/closing_block_cargo.toml",
 ];
 
 /// Canonical relative CMake template filenames under `validator/templates/`.
@@ -217,8 +237,10 @@ pub enum TemplateFamily {
     Rust,
     /// C/C++/ASM Option A (`//` frame, `__ASSEMBLER__` / `extern "C"` & `C.1`).
     C,
-    /// TOML/Slate/Frame Option A (`#` or beam hull, passive data, no `C.1 [EXEC]`).
+    /// General TOML/Slate/Frame Option A (`#` or beam hull, passive data, no `C.1 [EXEC]`).
     Toml,
+    /// Cargo-strict TOML (`Cargo.toml`, `.cargo/config.toml`; no custom `[opening.*]` tables).
+    TomlCargo,
     /// CMake Option A (`#` frame, `CTest` parity, `OMNI_TEMPLATE_T4_*` & `C.1`).
     Cmake,
     /// Go Option A (`//` frame, stdlib-only, zero CGO, `Preflight*` & `C.1 [EXEC]`).
@@ -232,6 +254,7 @@ impl TemplateFamily {
             Self::Rust => "rust",
             Self::C => "c",
             Self::Toml => "toml",
+            Self::TomlCargo => "toml_cargo",
             Self::Cmake => "cmake",
             Self::Go => "go",
         }
@@ -245,6 +268,9 @@ impl TemplateFamily {
         }
         if name.eq_ignore_ascii_case("go.mod") {
             return Self::Go;
+        }
+        if crate::auditors::opening::is_cargo_strict_toml_path(path) {
+            return Self::TomlCargo;
         }
         let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
         if ext.eq_ignore_ascii_case("rs") {
@@ -349,6 +375,12 @@ pub struct FmtTemplateProfile {
     pub block_markers: Vec<String>,
     /// Ordered countable chamber IDs (`M.1..M.8`, `O.1..O.8`, ..., `C.0..C.5`).
     pub chamber_markers: Vec<String>,
+    /// Required structural bedrock chambers (`M.0..M.9`, `O.1..O.6`, `B.0`, `A.0`, `C.0`).
+    pub bedrock_chambers: Vec<String>,
+    /// Canonical Block 1 metadata `@tag` keys declared in this family's template.
+    pub bedrock_tags: Vec<String>,
+    /// Inter-block flow markers extracted from the template (`METADATA --> OPENING`, etc.).
+    pub bedrock_flow_markers: Vec<String>,
     /// Governance contract and seal tags present in the templates.
     pub contract_markers: Vec<String>,
     /// Structural depth relief tokens present in the templates (`Z:+1`, `Z:0`, `Z:-1`).
@@ -366,6 +398,8 @@ pub struct FmtTemplateSet {
     pub c: FmtTemplateProfile,
     /// Target profile derived from `templates/toml/{metadata..closing}_block.toml`.
     pub toml: FmtTemplateProfile,
+    /// Target profile derived from `templates/toml/opening_block_cargo.toml` + TOML blocks.
+    pub toml_cargo: FmtTemplateProfile,
     /// Target profile derived from `templates/cmake/{metadata..closing}_block.cmake`.
     pub cmake: FmtTemplateProfile,
     /// Target profile derived from `templates/go/{metadata..closing}_block.go`.
@@ -389,10 +423,22 @@ pub struct TemplateAlignment {
     pub blocks_matched: usize,
     /// Expected Block markers from template (`5`).
     pub blocks_expected: usize,
-    /// Count of countable chamber headers matched (`M.*`, `O.*`, `B.*`, `A.*`, `C.*`).
+    /// Count of Bedrock structural chambers matched (`M.0..M.9`, `O.1..O.6`, `B.0`, `A.0`, `C.0`).
     pub chambers_matched: usize,
-    /// Expected template chambers.
+    /// Expected Bedrock structural chambers for this template family.
     pub chambers_expected: usize,
+    /// Count of Bedrock structural chambers matched (explicit alias of `chambers_matched`).
+    pub bedrock_chambers_matched: usize,
+    /// Expected Bedrock structural chambers (explicit alias of `chambers_expected`).
+    pub bedrock_chambers_expected: usize,
+    /// Count of canonical Block 1 Bedrock `@tags` matched (`0..=24`).
+    pub bedrock_tags_matched: usize,
+    /// Canonical Block 1 Bedrock `@tags` expected from this template family.
+    pub bedrock_tags_expected: usize,
+    /// Count of added/extension Block 1 `@tags` beyond canonical Bedrock tags.
+    pub ext_tags_count: usize,
+    /// Count of added/extension chambers (`M.10+`, `M.X`, domain cogs beyond bedrock).
+    pub ext_chambers_count: usize,
     /// Count of contract/seal directives matched (`@intake_posture`, etc.).
     pub contracts_matched: usize,
     /// Expected template contract/seal directives.
@@ -409,13 +455,13 @@ pub struct TemplateAlignment {
     pub framed_lines: usize,
     /// Percentage of `framed_lines` matching Option A template geometry (`0..=100`).
     pub geometry_pct: u8,
-    /// Percentage of structural landmarks (blocks/chambers/contracts/Z) matched.
+    /// Percentage of Bedrock landmarks (blocks/chambers/tags/contracts/Z) matched.
     pub structure_pct: u8,
     /// Weighted template conformance score (`60% geometry + 40% structure`).
     pub alignment_pct: u8,
     /// Column-zone distribution and asymmetric `[-100, +100]` hygiene score.
     pub zone_metrics: ColumnZoneMetrics,
-    /// Concise list of missing template landmarks explaining gaps vs goal.
+    /// Concise list of missing Bedrock landmarks explaining gaps vs goal.
     pub missing_landmarks: Vec<String>,
 }
 
@@ -428,8 +474,11 @@ impl TemplateAlignment {
             self.missing_landmarks.join(",")
         };
         format!(
-            "template={}({}) posture={} align={}% geom={}%({}/{}) \
-             struct={}% blocks={}/{} chambers={}/{} contracts={}/{} zone={} missing=[{}]",
+            concat!(
+                "template={}({}) posture={} align={}% geom={}%({}/{}) ",
+                "struct={}% blocks={}/{} chambers={}/{} tags={}/{} ",
+                "contracts={}/{} ext=[tags:+{},chambers:+{}] zone={} missing=[{}]"
+            ),
             self.family.as_str(),
             self.source.describe(),
             self.posture.as_str(),
@@ -440,10 +489,14 @@ impl TemplateAlignment {
             self.structure_pct,
             self.blocks_matched,
             self.blocks_expected,
-            self.chambers_matched,
-            self.chambers_expected,
+            self.bedrock_chambers_matched,
+            self.bedrock_chambers_expected,
+            self.bedrock_tags_matched,
+            self.bedrock_tags_expected,
             self.contracts_matched,
             self.contracts_expected,
+            self.ext_tags_count,
+            self.ext_chambers_count,
             self.zone_metrics.format_gauge(),
             missing,
         )
@@ -508,6 +561,7 @@ fn has_all_template_files(dir: &Path) -> bool {
         .iter()
         .chain(C_TEMPLATE_FILES.iter())
         .chain(TOML_TEMPLATE_FILES.iter())
+        .chain(TOML_CARGO_TEMPLATE_FILES.iter())
         .chain(CMAKE_TEMPLATE_FILES.iter())
         .chain(GO_TEMPLATE_FILES.iter())
         .all(|rel| dir.join(rel).is_file())
@@ -560,50 +614,102 @@ fn read_five_blocks(dir: &Path, rel_files: [&str; 5]) -> Result<[String; 5], Str
         .map_err(|_| "internal template block array error".to_string())
 }
 
-/// Extracts countable `<CH>.<N>` chamber IDs (`M.1..8`, `O.1..8`, `B.0..4`,
-/// `A.0..4`, `C.0..5`) in declaration order from box/agenda headers.
-fn extract_chamber_markers(blocks: &[&str; 5]) -> Vec<String> {
+/// Returns `true` when chamber token `tok` belongs to the fixed Bedrock spine
+/// (`M.0..M.9`, `O.1..O.6`, `B.0`, `A.0`, `C.0`) rather than extension/domain cogs.
+fn is_bedrock_chamber(tok: &str) -> bool {
+    let Some((head, num)) = tok.split_once('.') else {
+        return false;
+    };
+    let Ok(n) = num.parse::<usize>() else {
+        return false;
+    };
+    match head {
+        "M" => n <= 9,
+        "O" => n <= 6,
+        "B" | "A" | "C" => n == 0,
+        _ => false,
+    }
+}
+
+/// Checks whether a line declares `tok`, guarding `@metadata_contract` against prose.
+fn has_contract_marker_line(line: &str, tok: &str) -> bool {
+    if tok == "@metadata_contract" {
+        let inner = line
+            .trim()
+            .trim_start_matches(['/', '#', '*', ' '])
+            .trim_start_matches([' ', '|', ':']);
+        return inner.starts_with(tok);
+    }
+    line.contains(tok)
+}
+
+/// Extracts an `@tag` key from one Block 1 line after stripping Vault borders.
+fn extract_block1_at_tag_key(line: &str, vault_cols: usize) -> Option<String> {
+    let inner = strip_metadata_line_decor(line, vault_cols);
+    let after_at = inner.strip_prefix('@')?;
+    let end = after_at
+        .bytes()
+        .position(|b| !(b.is_ascii_alphanumeric() || b == b'_'))
+        .unwrap_or(after_at.len());
+    (end > 0).then(|| after_at[..end].to_ascii_lowercase())
+}
+
+/// Extracts countable `<CH>.<N>` or `M.X` chamber IDs in declaration order
+/// from box and Level 2 banner headers inside `lines`.
+fn extract_chamber_tokens<'a, I>(lines: I) -> Vec<String>
+where
+    I: IntoIterator<Item = &'a str>,
+{
     let mut markers: Vec<String> = Vec::new();
-    for block in blocks {
-        for raw_line in block.lines() {
-            let line = raw_line.strip_suffix('\r').unwrap_or(raw_line);
-            if !(line.contains("+---[")
-                || line.contains("+ - [")
-                || line.contains("| - [")
-                || line.contains("Level 2 "))
+    for raw_line in lines {
+        let line = raw_line.strip_suffix('\r').unwrap_or(raw_line);
+        if !(line.contains("+---[")
+            || line.contains("+ - [")
+            || line.contains("| - [")
+            || line.contains("Level 2 "))
+        {
+            continue;
+        }
+        let bytes = line.as_bytes();
+        let mut i = 0usize;
+        while i + 2 < bytes.len() {
+            let ch = bytes[i];
+            let prev_ok = i == 0
+                || matches!(bytes[i - 1], b' ' | b'[' | b'|' | b'.' | b',' | b'/' | b'(');
+            let third_ok = bytes[i + 2].is_ascii_digit()
+                || (ch == b'M' && bytes[i + 2] == b'X');
+            if prev_ok
+                && matches!(ch, b'M' | b'O' | b'B' | b'A' | b'C')
+                && bytes[i + 1] == b'.'
+                && third_ok
             {
+                let mut end = i + 3;
+                if bytes[i + 2].is_ascii_digit()
+                    && end < bytes.len()
+                    && bytes[end].is_ascii_digit()
+                {
+                    end += 1;
+                }
+                let next_ok = end == bytes.len() || !bytes[end].is_ascii_alphanumeric();
+                if next_ok {
+                    let tok = &line[i..end];
+                    if !markers.iter().any(|m| m == tok) {
+                        markers.push(tok.to_string());
+                    }
+                }
+                i = end;
                 continue;
             }
-            let bytes = line.as_bytes();
-            let mut i = 0usize;
-            while i + 2 < bytes.len() {
-                let ch = bytes[i];
-                let prev_ok = i == 0
-                    || matches!(bytes[i - 1], b' ' | b'[' | b'|' | b'.' | b',' | b'/' | b'(');
-                if prev_ok
-                    && matches!(ch, b'M' | b'O' | b'B' | b'A' | b'C')
-                    && bytes[i + 1] == b'.'
-                    && bytes[i + 2].is_ascii_digit()
-                {
-                    let mut end = i + 3;
-                    if end < bytes.len() && bytes[end].is_ascii_digit() {
-                        end += 1;
-                    }
-                    let next_ok = end == bytes.len() || !bytes[end].is_ascii_alphanumeric();
-                    if next_ok {
-                        let tok = &line[i..end];
-                        if !markers.iter().any(|m| m == tok) {
-                            markers.push(tok.to_string());
-                        }
-                    }
-                    i = end;
-                    continue;
-                }
-                i += 1;
-            }
+            i += 1;
         }
     }
     markers
+}
+
+/// Extracts countable `<CH>.<N>` chamber IDs (`M.1..8`, `O.1..8`, `B.0..4`,
+/// `A.0..4`, `C.0..5`) in declaration order from box/agenda headers.
+fn extract_chamber_markers(blocks: &[&str; 5]) -> Vec<String> {
+    extract_chamber_tokens(blocks.iter().flat_map(|b| b.lines()))
 }
 
 impl FmtTemplateProfile {
@@ -702,7 +808,35 @@ impl FmtTemplateProfile {
         }
 
         let chamber_markers = extract_chamber_markers(&blocks);
+        let bedrock_chambers: Vec<String> = chamber_markers
+            .iter()
+            .filter(|tok| is_bedrock_chamber(tok))
+            .cloned()
+            .collect();
+        let rules = RuleSet::builtin_rev5();
+        let std_tags: BTreeSet<&str> = rules.all_standard_metadata_tags().into_iter().collect();
+        let mut bedrock_tags: Vec<String> = Vec::new();
+        for line in blocks[0].lines() {
+            if let Some(key) = extract_block1_at_tag_key(line, target_cols)
+                && std_tags.contains(key.as_str())
+                && !bedrock_tags.iter().any(|t| t == &key)
+            {
+                bedrock_tags.push(key);
+            }
+        }
+        let flow_candidates = [
+            "METADATA --> OPENING",
+            "OPENING --> BODY",
+            "BODY --> AUDIT",
+            "AUDIT --> CLOSING",
+        ];
+        let bedrock_flow_markers: Vec<String> = flow_candidates
+            .iter()
+            .filter(|&&tok| blocks.iter().any(|b| b.contains(tok)))
+            .map(|&s| s.to_string())
+            .collect();
         let contract_candidates = [
+            "@metadata_contract",
             "@scripture_seal",
             "@intake_posture",
             "@body_contract",
@@ -713,7 +847,11 @@ impl FmtTemplateProfile {
         ];
         let contract_markers: Vec<String> = contract_candidates
             .iter()
-            .filter(|&&tok| blocks.iter().any(|b| b.contains(tok)))
+            .filter(|&&tok| {
+                blocks
+                    .iter()
+                    .any(|b| b.lines().any(|l| has_contract_marker_line(l, tok)))
+            })
             .map(|&s| s.to_string())
             .collect();
         let z_relief_markers: Vec<String> = ["Z:+1", "Z:0", "Z:-1"]
@@ -739,6 +877,9 @@ impl FmtTemplateProfile {
             right_cap_len,
             block_markers,
             chamber_markers,
+            bedrock_chambers,
+            bedrock_tags,
+            bedrock_flow_markers,
             contract_markers,
             z_relief_markers,
             expects_exec_port,
@@ -755,6 +896,9 @@ impl FmtTemplateProfile {
             && self.right_cap_len == other.right_cap_len
             && self.block_markers == other.block_markers
             && self.chamber_markers == other.chamber_markers
+            && self.bedrock_chambers == other.bedrock_chambers
+            && self.bedrock_tags == other.bedrock_tags
+            && self.bedrock_flow_markers == other.bedrock_flow_markers
             && self.contract_markers == other.contract_markers
             && self.z_relief_markers == other.z_relief_markers
             && self.expects_exec_port == other.expects_exec_port
@@ -791,6 +935,7 @@ impl FmtTemplateSet {
             rust: load(TemplateFamily::Rust, EMBEDDED_RUST_BLOCKS)?,
             c: load(TemplateFamily::C, EMBEDDED_C_BLOCKS)?,
             toml: load(TemplateFamily::Toml, EMBEDDED_TOML_BLOCKS)?,
+            toml_cargo: load(TemplateFamily::TomlCargo, EMBEDDED_TOML_CARGO_BLOCKS)?,
             cmake: load(TemplateFamily::Cmake, EMBEDDED_CMAKE_BLOCKS)?,
             go: load(TemplateFamily::Go, EMBEDDED_GO_BLOCKS)?,
         })
@@ -805,6 +950,11 @@ impl FmtTemplateSet {
             rust: load_disk_profile(dir, TemplateFamily::Rust, RUST_TEMPLATE_FILES)?,
             c: load_disk_profile(dir, TemplateFamily::C, C_TEMPLATE_FILES)?,
             toml: load_disk_profile(dir, TemplateFamily::Toml, TOML_TEMPLATE_FILES)?,
+            toml_cargo: load_disk_profile(
+                dir,
+                TemplateFamily::TomlCargo,
+                TOML_CARGO_TEMPLATE_FILES,
+            )?,
             cmake: load_disk_profile(dir, TemplateFamily::Cmake, CMAKE_TEMPLATE_FILES)?,
             go: load_disk_profile(dir, TemplateFamily::Go, GO_TEMPLATE_FILES)?,
         })
@@ -829,6 +979,7 @@ impl FmtTemplateSet {
             TemplateFamily::Rust => &self.rust,
             TemplateFamily::C => &self.c,
             TemplateFamily::Toml => &self.toml,
+            TemplateFamily::TomlCargo => &self.toml_cargo,
             TemplateFamily::Cmake => &self.cmake,
             TemplateFamily::Go => &self.go,
         }
@@ -901,14 +1052,33 @@ fn should_skip_as_legacy(lines: &[&str], tolerance: usize, profile: &FmtTemplate
     all_exact_140 && !has_near_target
 }
 
+/// Returns true when `path` requires a `+` pillar junction on commented Option A hull caps.
+pub fn should_enforce_cap_junction(path: &Path) -> bool {
+    !matches!(
+        path.extension()
+            .and_then(|e| e.to_str())
+            .map(str::to_ascii_lowercase)
+            .as_deref(),
+        Some("tablet" | "slate" | "frame" | "omni" | "tape")
+    )
+}
+
 /// Checks whether a line at `profile.target_cols` satisfies Option A framing.
-fn is_clean_option_a_line(line: &str, profile: &FmtTemplateProfile) -> bool {
+fn is_clean_option_a_line(
+    line: &str,
+    profile: &FmtTemplateProfile,
+    enforce_cap_junction: bool,
+) -> bool {
     if line.len() != profile.target_cols || !line.is_ascii() {
         return false;
     }
     let b = line.as_bytes();
     let p = profile.pillar_idx;
     if is_hull_cap_candidate(line) {
+        let (prefix, _) = split_comment_prefix(line);
+        if enforce_cap_junction && !prefix.is_empty() {
+            return b[p] == b'+';
+        }
         return b[p] == b'=' || b[p] == b'+';
     }
     &b[p..p + 2] == b"||" && &b[profile.target_cols - 2..profile.target_cols] == b"||"
@@ -942,6 +1112,7 @@ fn normalize_gutter(raw: &str, width: usize) -> Result<String, String> {
 fn try_repair_hull_cap(
     line: &str,
     profile: &FmtTemplateProfile,
+    enforce_cap_junction: bool,
 ) -> Result<Option<String>, (String, FmtTier)> {
     let (prefix, rest) = split_comment_prefix(line);
     let is_cap = rest.starts_with("+===") || rest.starts_with("+==[");
@@ -950,6 +1121,15 @@ fn try_repair_hull_cap(
     }
     let inner = &rest[1..rest.len() - 1];
     if inner.bytes().all(|b| b == b'=') {
+        if enforce_cap_junction && !prefix.is_empty() {
+            let left_eq = profile.pillar_idx - prefix.len() - 1;
+            let right_eq = profile.right_cap_len - 2;
+            return Ok(Some(format!(
+                "{prefix}+{}+{}+",
+                "=".repeat(left_eq),
+                "=".repeat(right_eq)
+            )));
+        }
         let eq_count = profile.target_cols - prefix.len() - 2;
         return Ok(Some(format!("{prefix}+{}+", "=".repeat(eq_count))));
     }
@@ -1311,7 +1491,118 @@ fn has_z_relief_line(line: &str, z_tok: &str) -> bool {
     contains_z_compact(line, z_tok) || line.contains(eq_tok)
 }
 
+/// Returns true when a slice of lines contains Option A hull caps or framed rails.
+fn is_segment_option_a_framed(
+    seg: &[&str],
+    tolerance: usize,
+    profile: &FmtTemplateProfile,
+) -> bool {
+    seg.iter().any(|&raw| {
+        let t = raw.strip_suffix('\r').unwrap_or(raw);
+        let wide_cap = is_hull_cap_candidate(t)
+            && t.len() >= profile.room_right_idx
+            && t.len() != LEGACY_VAULT_COLS;
+        let framed_rail = (t.ends_with("||") || detect_framed_code_rail(t).is_some())
+            && t.len().abs_diff(profile.target_cols) <= tolerance;
+        wide_cap || framed_rail
+    })
+}
+
+/// Computes per-line mask of Option A framed blocks vs classic `[80, 100]` blocks,
+/// returning `(mask, framed_banner_block_count)` for hybrid block-by-block upgrades.
+fn compute_option_a_block_mask(
+    raw_lines: &[&str],
+    tolerance: usize,
+    profile: &FmtTemplateProfile,
+) -> (Vec<bool>, usize) {
+    let banners: [&str; 5] = [
+        "BLOCK 1:", "BLOCK 2:", "BLOCK 3:", "BLOCK 4:", "BLOCK 5:",
+    ];
+    let mut segs: Vec<(usize, bool)> = Vec::new();
+    for (idx, &raw) in raw_lines.iter().enumerate() {
+        if !banners.iter().any(|m| is_block_banner_line(raw, m)) {
+            continue;
+        }
+        let mut start = idx;
+        if idx > 0 {
+            let prev = raw_lines[idx - 1].strip_suffix('\r').unwrap_or(raw_lines[idx - 1]);
+            let (_, prev_rest) = split_comment_prefix(prev);
+            let is_classic_beam =
+                prev_rest.len() >= 20 && prev_rest.bytes().all(|b| b == b'=');
+            let is_shared_floor = idx >= 2
+                && raw_lines[idx - 2]
+                    .strip_suffix('\r')
+                    .unwrap_or(raw_lines[idx - 2])
+                    .contains("||");
+            if is_classic_beam || (is_hull_cap_candidate(prev) && !is_shared_floor) {
+                start = idx - 1;
+            }
+        }
+        if segs.last().is_none_or(|&(prev_s, _)| start > prev_s) {
+            segs.push((start, true));
+        }
+    }
+
+    if segs.is_empty() {
+        return (vec![true; raw_lines.len()], 1);
+    }
+
+    let mut mask = vec![false; raw_lines.len()];
+    if segs[0].0 > 0 {
+        let lead_framed =
+            is_segment_option_a_framed(&raw_lines[..segs[0].0], tolerance, profile);
+        for slot in &mut mask[..segs[0].0] {
+            *slot = lead_framed;
+        }
+    }
+
+    let mut framed_blocks = 0usize;
+    for i in 0..segs.len() {
+        let start = segs[i].0;
+        let end = segs.get(i + 1).map_or(raw_lines.len(), |&(s, _)| s);
+        let seg_lines = &raw_lines[start..end];
+        let framed = is_segment_option_a_framed(seg_lines, tolerance, profile);
+        if framed && segs[i].1 {
+            framed_blocks += 1;
+        }
+        let is_ledger_stream = framed
+            && seg_lines.iter().any(|l| l.trim() == "[[seals]]")
+            && seg_lines.iter().any(|l| l.trim().starts_with("[groups."));
+        if is_ledger_stream {
+            let mut in_card = false;
+            for (rel_idx, &raw) in seg_lines.iter().enumerate() {
+                let t = raw.strip_suffix('\r').unwrap_or(raw);
+                let wide_cap = is_hull_cap_candidate(t)
+                    && t.len() >= profile.room_right_idx
+                    && t.len() != LEGACY_VAULT_COLS;
+                if wide_cap {
+                    mask[start + rel_idx] = true;
+                    if !in_card {
+                        in_card = true;
+                    } else {
+                        let continues_inside_frame = seg_lines[rel_idx + 1..]
+                            .iter()
+                            .map(|l| l.strip_suffix('\r').unwrap_or(l))
+                            .find(|l| !l.trim().is_empty())
+                            .is_some_and(|next| next.starts_with("# || "));
+                        in_card = continues_inside_frame;
+                    }
+                } else if in_card {
+                    mask[start + rel_idx] = !t.trim().is_empty();
+                }
+            }
+        } else {
+            for slot in &mut mask[start..end] {
+                *slot = framed;
+            }
+        }
+    }
+
+    (mask, framed_blocks)
+}
+
 /// Computes `TemplateAlignment` comparing file lines against `profile` goal.
+#[allow(clippy::too_many_arguments)]
 fn assess_template_alignment(
     raw_lines: &[&str],
     skipped_legacy: bool,
@@ -1319,6 +1610,7 @@ fn assess_template_alignment(
     diagnostics: &[FmtDiagnostic],
     profile: &FmtTemplateProfile,
     line_counts: (usize, usize),
+    framed_blocks: usize,
     zone_metrics: ColumnZoneMetrics,
 ) -> TemplateAlignment {
     let (aligned_lines, framed_lines) = line_counts;
@@ -1335,15 +1627,71 @@ fn assess_template_alignment(
         }
     }
 
-    let chambers_matched = profile
-        .chamber_markers
+    let mut bedrock_chambers_matched = 0usize;
+    let mut missing_chambers_list = Vec::new();
+    for ch in &profile.bedrock_chambers {
+        if raw_lines.iter().any(|l| has_bounded_chamber_token(l, ch)) {
+            bedrock_chambers_matched += 1;
+        } else {
+            missing_chambers_list.push(ch.clone());
+        }
+    }
+    if !missing_chambers_list.is_empty() {
+        if missing_chambers_list.len() <= 10 {
+            missing_landmarks.extend(missing_chambers_list);
+        } else {
+            missing_landmarks.push(format!("chambers(-{})", missing_chambers_list.len()));
+        }
+    }
+
+    let rules = RuleSet::builtin_rev5();
+    let std_tags: BTreeSet<&str> = rules.all_standard_metadata_tags().into_iter().collect();
+    let mut found_block1_tags: BTreeSet<String> = BTreeSet::new();
+    for l in raw_lines {
+        if has_block_marker_line(l, "BLOCK 2:") {
+            break;
+        }
+        if let Some(key) = extract_block1_at_tag_key(l, profile.target_cols) {
+            found_block1_tags.insert(key);
+        }
+    }
+    let mut bedrock_tags_matched = 0usize;
+    let mut missing_tags = Vec::new();
+    for tag in &profile.bedrock_tags {
+        if found_block1_tags.contains(tag.as_str()) {
+            bedrock_tags_matched += 1;
+        } else {
+            missing_tags.push(format!("@{tag}"));
+        }
+    }
+    if !missing_tags.is_empty() {
+        if missing_tags.len() <= 6 {
+            missing_landmarks.extend(missing_tags);
+        } else {
+            missing_landmarks.push(format!("tags(-{})", missing_tags.len()));
+        }
+    }
+    let ext_tags_count = found_block1_tags
         .iter()
-        .filter(|ch| raw_lines.iter().any(|l| has_bounded_chamber_token(l, ch)))
+        .filter(|k| !std_tags.contains(k.as_str()) && k.as_str() != "metadata_contract")
         .count();
+    let ext_chambers_count = extract_chamber_tokens(raw_lines.iter().copied())
+        .into_iter()
+        .filter(|tok| !is_bedrock_chamber(tok))
+        .count();
+
+    let mut flow_matched = 0usize;
+    for f in &profile.bedrock_flow_markers {
+        if raw_lines.iter().any(|l| l.contains(f.as_str())) {
+            flow_matched += 1;
+        } else {
+            missing_landmarks.push(f.clone());
+        }
+    }
 
     let mut contracts_matched = 0usize;
     for c in &profile.contract_markers {
-        if raw_lines.iter().any(|l| l.contains(c.as_str())) {
+        if raw_lines.iter().any(|l| has_contract_marker_line(l, c)) {
             contracts_matched += 1;
         } else {
             missing_landmarks.push(c.clone());
@@ -1363,14 +1711,6 @@ fn assess_template_alignment(
         missing_landmarks.push("C.1 [EXEC]".to_string());
     }
 
-    let missing_chambers = profile
-        .chamber_markers
-        .len()
-        .saturating_sub(chambers_matched);
-    if missing_chambers > 0 {
-        missing_landmarks.push(format!("chambers(-{missing_chambers})"));
-    }
-
     let geometry_pct = if skipped_legacy || framed_lines == 0 {
         0u8
     } else {
@@ -1378,12 +1718,16 @@ fn assess_template_alignment(
     };
 
     let matched_landmarks = blocks_matched
-        + chambers_matched
+        + bedrock_chambers_matched
+        + bedrock_tags_matched
+        + flow_matched
         + contracts_matched
         + z_relief_matched
         + usize::from(profile.expects_exec_port && has_exec_port);
     let expected_landmarks = profile.block_markers.len()
-        + profile.chamber_markers.len()
+        + profile.bedrock_chambers.len()
+        + profile.bedrock_tags.len()
+        + profile.bedrock_flow_markers.len()
         + profile.contract_markers.len()
         + profile.z_relief_markers.len()
         + usize::from(profile.expects_exec_port);
@@ -1417,7 +1761,9 @@ fn assess_template_alignment(
         TemplatePosture::DriftedTemplate
     } else if changed {
         TemplatePosture::NearTemplate
-    } else if blocks_matched == profile.block_markers.len() {
+    } else if blocks_matched == profile.block_markers.len()
+        && framed_blocks >= profile.block_markers.len()
+    {
         TemplatePosture::OnTemplate
     } else {
         TemplatePosture::OnTemplateFragment
@@ -1431,8 +1777,14 @@ fn assess_template_alignment(
         target_pillar_idx: profile.pillar_idx,
         blocks_matched,
         blocks_expected: profile.block_markers.len(),
-        chambers_matched,
-        chambers_expected: profile.chamber_markers.len(),
+        chambers_matched: bedrock_chambers_matched,
+        chambers_expected: profile.bedrock_chambers.len(),
+        bedrock_chambers_matched,
+        bedrock_chambers_expected: profile.bedrock_chambers.len(),
+        bedrock_tags_matched,
+        bedrock_tags_expected: profile.bedrock_tags.len(),
+        ext_tags_count,
+        ext_chambers_count,
         contracts_matched,
         contracts_expected: profile.contract_markers.len(),
         z_relief_matched,
@@ -1452,12 +1804,13 @@ fn assess_template_alignment(
 // Sub-Assembly 3.4: Public Buffer & File Formatting Engines
 // -----------------------------------------------------------------------------
 
-/// Safely formats an in-memory Option A buffer against an explicit loaded
-/// [`FmtTemplateProfile`], scoring templated vs untemplated conformance.
-pub fn format_option_a_content_with_profile(
+/// Safely formats an in-memory Option A buffer using an explicit loaded
+/// [`FmtTemplateProfile`] and hull-cap pillar-junction toggle.
+pub fn format_option_a_content_with_options(
     text: &str,
     tolerance: usize,
     profile: &FmtTemplateProfile,
+    enforce_cap_junction: bool,
 ) -> FmtFileResult {
     let mut res = FmtFileResult::default();
     if text.is_empty() {
@@ -1468,6 +1821,7 @@ pub fn format_option_a_content_with_profile(
             &[],
             profile,
             (0, 0),
+            0,
             ColumnZoneMetrics::default(),
         );
         return res;
@@ -1494,11 +1848,13 @@ pub fn format_option_a_content_with_profile(
             &[],
             profile,
             (0, framed),
+            0,
             ColumnZoneMetrics::default(),
         );
         return res;
     }
 
+    let (opt_a_mask, framed_blocks) = compute_option_a_block_mask(&raw_lines, tolerance, profile);
     let mut out_lines = Vec::with_capacity(raw_lines.len());
     let mut aligned_lines = 0usize;
     let mut framed_lines = 0usize;
@@ -1519,6 +1875,17 @@ pub fn format_option_a_content_with_profile(
 
         let trimmed = line.trim();
         if trimmed.is_empty() || (trimmed.starts_with("#endif") && !line.contains("||")) {
+            out_lines.push(line.to_string());
+            continue;
+        }
+        if !opt_a_mask[idx] {
+            if !line.is_ascii() {
+                res.diagnostics.push(FmtDiagnostic {
+                    line: line_no,
+                    tier: FmtTier::Tier3Locked,
+                    message: "non-ASCII byte(s) refuse auto-formatting".to_string(),
+                });
+            }
             out_lines.push(line.to_string());
             continue;
         }
@@ -1560,7 +1927,7 @@ pub fn format_option_a_content_with_profile(
         }
 
         if is_tier3_immutable_line(line) || in_tier3_multiline_principle {
-            if is_clean_option_a_line(line, profile) {
+            if is_clean_option_a_line(line, profile, enforce_cap_junction) {
                 if !had_cr {
                     aligned_lines += 1;
                 }
@@ -1576,7 +1943,7 @@ pub fn format_option_a_content_with_profile(
             continue;
         }
 
-        if is_clean_option_a_line(line, profile) {
+        if is_clean_option_a_line(line, profile, enforce_cap_junction) {
             if let Err((msg, tier)) = check_or_repair_active_line(line, profile) {
                 res.diagnostics.push(FmtDiagnostic {
                     line: line_no,
@@ -1601,7 +1968,7 @@ pub fn format_option_a_content_with_profile(
                 Err(e) => Err(e),
             }
         } else {
-            match try_repair_hull_cap(line, profile) {
+            match try_repair_hull_cap(line, profile, enforce_cap_junction) {
                 Ok(Some(fixed)) => Ok(fixed),
                 Err((msg, tier)) if within_tol || msg.contains("collides") => Err((msg, tier)),
                 Err(_) | Ok(None) => match try_repair_hull_interior(line, profile) {
@@ -1661,9 +2028,35 @@ pub fn format_option_a_content_with_profile(
         &res.diagnostics,
         profile,
         (aligned_lines, framed_lines),
+        framed_blocks,
         zone_metrics,
     );
     res
+}
+
+/// Safely formats an in-memory Option A buffer against an explicit loaded
+/// [`FmtTemplateProfile`], enforcing commented hull-cap pillar junctions.
+pub fn format_option_a_content_with_profile(
+    text: &str,
+    tolerance: usize,
+    profile: &FmtTemplateProfile,
+) -> FmtFileResult {
+    format_option_a_content_with_options(text, tolerance, profile, true)
+}
+
+/// Formats an Option A buffer using `path`'s extension to select cap-junction rules.
+pub fn format_option_a_content_for_path(
+    path: &Path,
+    text: &str,
+    tolerance: usize,
+    profile: &FmtTemplateProfile,
+) -> FmtFileResult {
+    format_option_a_content_with_options(
+        text,
+        tolerance,
+        profile,
+        should_enforce_cap_junction(path),
+    )
 }
 
 /// Safely formats an in-memory Option A buffer using the embedded Rust template
@@ -1721,7 +2114,7 @@ pub fn format_option_a_file_with_templates(
     };
 
     let profile = templates.profile_for_path(path);
-    let res = format_option_a_content_with_profile(&text, tolerance, profile);
+    let res = format_option_a_content_for_path(path, &text, tolerance, profile);
     report.push_trace("fmt", path, res.alignment.summary_line());
     if res.skipped_legacy {
         return res;
@@ -1891,16 +2284,23 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
         (&embedded.rust, true),
         (&embedded.c, true),
         (&embedded.toml, false),
+        (&embedded.toml_cargo, false),
         (&embedded.cmake, true),
         (&embedded.go, true),
     ] {
+        let is_toml = matches!(prof.family, TemplateFamily::Toml | TemplateFamily::TomlCargo);
+        let expect_contracts = if is_toml { 7 } else { 6 };
+        let toml_tags_ok = !is_toml || prof.bedrock_tags.len() == 24;
         if prof.target_cols != SOVEREIGN_VAULT_COLS
             || prof.pillar_idx != 122
             || prof.room_right_idx != 120
             || prof.gutter_width != 17
             || prof.right_cap_len != 21
             || prof.block_markers.len() != 5
-            || prof.contract_markers.len() != 6
+            || prof.bedrock_chambers.is_empty()
+            || !toml_tags_ok
+            || prof.bedrock_flow_markers.is_empty()
+            || prof.contract_markers.len() != expect_contracts
             || prof.z_relief_markers.len() != 3
             || prof.expects_exec_port != expect_exec
         {
@@ -1916,6 +2316,7 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
         if !disk.rust.same_target_shape(&embedded.rust)
             || !disk.c.same_target_shape(&embedded.c)
             || !disk.toml.same_target_shape(&embedded.toml)
+            || !disk.toml_cargo.same_target_shape(&embedded.toml_cargo)
             || !disk.cmake.same_target_shape(&embedded.cmake)
             || !disk.go.same_target_shape(&embedded.go)
         {
@@ -1927,6 +2328,7 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
         (&embedded.rust, EMBEDDED_RUST_BLOCKS),
         (&embedded.c, EMBEDDED_C_BLOCKS),
         (&embedded.toml, EMBEDDED_TOML_BLOCKS),
+        (&embedded.toml_cargo, EMBEDDED_TOML_CARGO_BLOCKS),
         (&embedded.cmake, EMBEDDED_CMAKE_BLOCKS),
         (&embedded.go, EMBEDDED_GO_BLOCKS),
     ] {
@@ -2068,6 +2470,7 @@ mod tests {
             (EMBEDDED_RUST_BLOCKS, &set.rust),
             (EMBEDDED_C_BLOCKS, &set.c),
             (EMBEDDED_TOML_BLOCKS, &set.toml),
+            (EMBEDDED_TOML_CARGO_BLOCKS, &set.toml_cargo),
             (EMBEDDED_CMAKE_BLOCKS, &set.cmake),
             (EMBEDDED_GO_BLOCKS, &set.go),
         ] {
@@ -2100,6 +2503,7 @@ mod tests {
                     || line.contains("[B.1] FN_VAL")
                     || line.contains("[C.2] SEAL_ID")
                     || line.contains("[O.1] ID")
+                    || line.contains("[O.1] CRATE_NAME")
                     || line.contains("[B.1] T0_NAME")
                     || line.contains("[B.1] FN_BIND")
                     || line.contains("[C.2] POS_1");
@@ -2260,10 +2664,66 @@ mod tests {
         assert!(set.rust.same_target_shape(&emb.rust));
         assert!(set.c.same_target_shape(&emb.c));
         assert!(set.toml.same_target_shape(&emb.toml));
+        assert!(set.toml_cargo.same_target_shape(&emb.toml_cargo));
         assert!(set.cmake.same_target_shape(&emb.cmake));
         assert!(set.go.same_target_shape(&emb.go));
 
         assert_eq!(TemplateFamily::for_path(Path::new("x.rs")), TemplateFamily::Rust);
+        assert_eq!(TemplateFamily::for_path(Path::new("Cargo.toml")), TemplateFamily::TomlCargo);
+        assert_eq!(
+            TemplateFamily::for_path(Path::new(".cargo/config.toml")),
+            TemplateFamily::TomlCargo
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("opening_block_cargo.toml")),
+            TemplateFamily::TomlCargo
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("opening_block.toml")),
+            TemplateFamily::Toml
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("body_block_cargo.toml")),
+            TemplateFamily::TomlCargo
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("audit_block_cargo.toml")),
+            TemplateFamily::TomlCargo
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("closing_block_cargo.toml")),
+            TemplateFamily::TomlCargo
+        );
+        assert_eq!(
+            TemplateFamily::for_path(Path::new("closing_block.toml")),
+            TemplateFamily::Toml
+        );
+        assert!(emb.toml.bedrock_chambers.iter().any(|c| c == "O.0"));
+        assert!(emb.toml_cargo.bedrock_chambers.iter().any(|c| c == "O.0"));
+        assert!(!EMBEDDED_TOML_BLOCKS[1].lines().any(|l| l.ends_with("||                 ||")));
+        assert!(
+            !EMBEDDED_TOML_CARGO_BLOCKS[1]
+                .lines()
+                .any(|l| l.ends_with("||                 ||"))
+        );
+        assert!(!EMBEDDED_TOML_BLOCKS[2].lines().any(|l| l.ends_with("||                 ||")));
+        assert!(
+            !EMBEDDED_TOML_CARGO_BLOCKS[2]
+                .lines()
+                .any(|l| l.ends_with("||                 ||"))
+        );
+        assert!(!EMBEDDED_TOML_BLOCKS[3].lines().any(|l| l.ends_with("||                 ||")));
+        assert!(
+            !EMBEDDED_TOML_CARGO_BLOCKS[3]
+                .lines()
+                .any(|l| l.ends_with("||                 ||"))
+        );
+        assert!(!EMBEDDED_TOML_BLOCKS[4].lines().any(|l| l.ends_with("||                 ||")));
+        assert!(
+            !EMBEDDED_TOML_CARGO_BLOCKS[4]
+                .lines()
+                .any(|l| l.ends_with("||                 ||"))
+        );
         assert_eq!(TemplateFamily::for_path(Path::new("main.go")), TemplateFamily::Go);
         assert_eq!(TemplateFamily::for_path(Path::new("go.mod")), TemplateFamily::Go);
         assert_eq!(TemplateFamily::for_path(Path::new("x.h")), TemplateFamily::C);
@@ -2301,6 +2761,51 @@ mod tests {
             &set.toml,
         );
         assert!(frame_rep.changed && frame_rep.diagnostics.is_empty());
+
+        let ledger_cap = format!("# +={}+{}+", "=".repeat(118), "=".repeat(19));
+        assert_eq!(ledger_cap.len(), SOVEREIGN_VAULT_COLS);
+        let ledger_hdr = format!(
+            "# || BLOCK 3: BODY BLOCK {}|| [Z:+1] BODY     ||",
+            " ".repeat(97)
+        );
+        let ledger_row_ok = format!(
+            "# || +---[ B.0: Ledger Body Map ]{}+ || [REQ] B.0 INDEX ||",
+            "-".repeat(87)
+        );
+        let ledger_row_drift = format!(
+            "# || | DOC: WHAT - Drifted width inside ledger card.{}| || [B.0] DOC_WHAT  ||",
+            " ".repeat(66)
+        );
+        assert_eq!(ledger_hdr.len(), SOVEREIGN_VAULT_COLS);
+        assert_eq!(ledger_row_ok.len(), SOVEREIGN_VAULT_COLS);
+        assert_eq!(ledger_row_drift.len(), SOVEREIGN_VAULT_COLS - 2);
+        let hybrid_ledger = format!(
+            "{ledger_cap}\n{ledger_hdr}\n{ledger_cap}\n\n\
+             {ledger_cap}\n{ledger_row_ok}\n{ledger_row_drift}\n{ledger_cap}\n\n\
+             # ---[ B.1.1: DOMAIN 01 ]---\n\
+             [[seals]]\n\
+             seq = 1\n\
+             [groups.demo]\n\
+             count = 1\n"
+        );
+        let ledger_fmt = format_option_a_content_with_profile(
+            &hybrid_ledger,
+            DEFAULT_FMT_TOLERANCE,
+            &set.toml,
+        );
+        assert!(
+            ledger_fmt.changed && ledger_fmt.diagnostics.is_empty(),
+            "expected hybrid ledger fmt repair with 0 diagnostics, got {:?}",
+            ledger_fmt.diagnostics
+        );
+        assert!(ledger_fmt.formatted.contains("[[seals]]\nseq = 1\n[groups.demo]\ncount = 1\n"));
+        assert!(
+            ledger_fmt
+                .formatted
+                .lines()
+                .filter(|l| l.starts_with("# +=") || l.starts_with("# || "))
+                .all(|l| l.len() == SOVEREIGN_VAULT_COLS)
+        );
         assert_eq!(frame_rep.lines_fixed, 1);
         assert_eq!(
             frame_rep.formatted,
@@ -2335,6 +2840,163 @@ mod tests {
     // -------------------------------------------------------------------------
     // Section 4: Emergence (Self-Audit & Epilogue Readiness Probe)
     // -------------------------------------------------------------------------
+
+    #[test]
+    fn test_fmt_sec3_bedrock_vs_ext_awareness_and_toml_protection() {
+        let set = FmtTemplateSet::load_embedded().expect("embedded templates load");
+        assert_eq!(set.toml.bedrock_tags.len(), 24);
+        assert!(set.toml.bedrock_chambers.iter().any(|c| c == "M.0"));
+        assert!(set.toml.bedrock_chambers.iter().any(|c| c == "M.9"));
+        assert!(set.toml.contract_markers.iter().any(|c| c == "@metadata_contract"));
+
+        let base_toml = concat_template_blocks(EMBEDDED_TOML_BLOCKS);
+        let base =
+            format_option_a_content_with_profile(&base_toml, DEFAULT_FMT_TOLERANCE, &set.toml);
+        let status_body = "@status        verified_probe | custom Option A tag";
+        let status_cell = format!("| {status_body:<113}|");
+        let custom_tag = format!("# || {status_cell} ||{:<17}||\n", " [EXT] STATUS");
+        let m10_banner = "M.10: EXPLORATORY TELEMETRY DRAWER ] ";
+        let m10_drawer = format!("# || +---[ {m10_banner:-<109}+ ||{:<17}||\n", " [EXT] M.10");
+        let hdr_m10 = "# ||   + - [ M.7";
+        let mut ext_toml =
+            base_toml.replacen("# || | @tags", &format!("{custom_tag}# || | @tags"), 1);
+        ext_toml = ext_toml.replacen(hdr_m10, &format!("{m10_drawer}{hdr_m10}"), 1);
+        assert!(ext_toml.contains("M.10: EXPLORATORY TELEMETRY DRAWER"));
+
+        let clean =
+            format_option_a_content_with_profile(&ext_toml, DEFAULT_FMT_TOLERANCE, &set.toml);
+        assert!(clean.diagnostics.is_empty(), "diags: {:?}", clean.diagnostics);
+        assert_eq!(clean.alignment.geometry_pct, 100);
+        assert_eq!(clean.alignment.structure_pct, 100);
+        assert_eq!(clean.alignment.bedrock_tags_matched, 24);
+        assert_eq!(
+            clean.alignment.ext_tags_count,
+            base.alignment.ext_tags_count + 1
+        );
+        assert_eq!(
+            clean.alignment.ext_chambers_count,
+            base.alignment.ext_chambers_count + 1
+        );
+
+        let legacy_missing = ext_toml
+            .replace("M.0", "MX0")
+            .replace("M.9", "MX9")
+            .replace("@metadata_contract", "legacy_note_marker")
+            .replace("METADATA --> OPENING", "LEGACY_X --> OPENING");
+        let leg =
+            format_option_a_content_with_profile(&legacy_missing, DEFAULT_FMT_TOLERANCE, &set.toml);
+        assert!(leg.alignment.structure_pct < 100);
+        for tok in ["M.0", "M.9", "@metadata_contract", "METADATA --> OPENING"] {
+            assert!(
+                leg.alignment.missing_landmarks.iter().any(|m| m == tok),
+                "expected missing {tok} in {:?}",
+                leg.alignment.missing_landmarks
+            );
+        }
+
+        let drift_status_cell = format!("| {status_body:<111}|");
+        let drift_m10 = format!("# || +---[ {m10_banner:-<107}+ ||{:<17}||\n", " [EXT] M.10");
+        let drifted = ext_toml
+            .replacen(&status_cell, &drift_status_cell, 1)
+            .replacen(&m10_drawer, &drift_m10, 1)
+            .replacen(
+                "wx_safe=true | no_leak=true      :",
+                "wx_safe=true | no_leak=true    :",
+                1,
+            );
+        let repaired =
+            format_option_a_content_with_profile(&drifted, DEFAULT_FMT_TOLERANCE, &set.toml);
+        assert!(repaired.changed && repaired.diagnostics.is_empty());
+        assert_eq!(repaired.lines_fixed, 3);
+        assert!(repaired.formatted.contains(status_body));
+        assert!(repaired.formatted.contains("M.10: EXPLORATORY TELEMETRY DRAWER"));
+        assert!(repaired.formatted.contains("wx_safe=true | no_leak=true"));
+        for line in repaired.formatted.lines().filter(|l| !l.trim().is_empty()) {
+            assert_eq!(line.len(), SOVEREIGN_VAULT_COLS);
+        }
+    }
+
+    #[test]
+    fn test_fmt_sec3_hybrid_block_scoped_option_a_and_classic_blocks() {
+        let set = FmtTemplateSet::load_embedded().expect("embedded templates load");
+        let block1 = EMBEDDED_TOML_BLOCKS[0];
+        let bar = format!("# {}\n", "=".repeat(78));
+        let mut buf = String::from(block1);
+        buf.push('\n');
+        buf.push_str(&bar);
+        buf.push_str("# BLOCK 2: OPENING BLOCK\n");
+        buf.push_str(&bar);
+        buf.push_str("[ledger]\nalgorithm = \"ALGO-02\"\n\n");
+        buf.push_str(&bar);
+        buf.push_str("# BLOCK 3: BODY BLOCK\n");
+        buf.push_str(&bar);
+        buf.push_str("[[seals]]\nseq = 1\n\n");
+        buf.push_str(&bar);
+        buf.push_str("# BLOCK 4: AUDIT PROCEDURES BLOCK\n");
+        buf.push_str(&bar);
+        buf.push_str("[audit.ledger]\nexpected_entries = 1\n\n");
+        buf.push_str(&bar);
+        buf.push_str("# BLOCK 5: CLOSING BLOCK\n");
+        buf.push_str(&bar);
+        buf.push_str("[closing.seal]\nt4_state = \"+1:PROCEED\"\n");
+
+        let clean = format_option_a_content_with_profile(&buf, DEFAULT_FMT_TOLERANCE, &set.toml);
+        assert!(
+            !clean.changed && clean.diagnostics.is_empty(),
+            "unexpected diags: {:?}",
+            clean.diagnostics
+        );
+        assert_eq!(clean.alignment.posture, TemplatePosture::OnTemplateFragment);
+        assert_eq!(clean.alignment.geometry_pct, 100);
+
+        let drifted = buf.replacen("# || | @wx_safe", "# || | drifted_b1", 1);
+        let bad_line = drifted
+            .lines()
+            .position(|l| l.contains("drifted_b1"))
+            .unwrap()
+            + 1;
+        let bad_s = drifted.replacen(
+            &drifted.lines().nth(bad_line - 1).unwrap().to_string(),
+            "# || | drifted_short_in_framed_block1 ||                 ||",
+            1,
+        );
+        let bad = format_option_a_content_with_profile(&bad_s, DEFAULT_FMT_TOLERANCE, &set.toml);
+        assert_eq!(bad.alignment.posture, TemplatePosture::DriftedTemplate);
+        assert!(
+            bad.diagnostics
+                .iter()
+                .any(|d| d.line == bad_line && d.tier == FmtTier::Tier2ReportOnly)
+        );
+    }
+
+    #[test]
+    fn test_fmt_sec3_commented_hull_cap_pillar_junction_repair() {
+        let set = FmtTemplateSet::load_embedded().expect("embedded templates load");
+        let unbroken = format!("# +{}+", "=".repeat(139));
+        assert_eq!(unbroken.len(), SOVEREIGN_VAULT_COLS);
+        let row = format!("# || {} || [Z:+1] AUDIT    ||", " ".repeat(116));
+        let buf = format!("{unbroken}\n{row}\n{unbroken}\n");
+
+        let fixed = format_option_a_content_for_path(
+            Path::new("track.toml"),
+            &buf,
+            DEFAULT_FMT_TOLERANCE,
+            &set.toml,
+        );
+        assert!(fixed.diagnostics.is_empty(), "diags: {:?}", fixed.diagnostics);
+        assert_eq!(fixed.lines_fixed, 2);
+        let cap0 = fixed.formatted.lines().next().unwrap();
+        assert_eq!(cap0.as_bytes()[set.toml.pillar_idx], b'+');
+        assert_eq!(cap0.len(), SOVEREIGN_VAULT_COLS);
+
+        let slate = format_option_a_content_for_path(
+            Path::new("cargo.slate"),
+            &buf,
+            DEFAULT_FMT_TOLERANCE,
+            &set.toml,
+        );
+        assert!(!slate.changed && slate.diagnostics.is_empty());
+    }
 
     #[test]
     fn test_fmt_sec4_emergence_self_audit_and_readiness() {

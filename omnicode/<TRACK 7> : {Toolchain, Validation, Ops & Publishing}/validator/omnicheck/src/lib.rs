@@ -267,12 +267,12 @@ pub fn run_self_audit() -> CheckReport {
     report.items_checked += 1;
 
     // Section 4 probe (Emergence): Self-audit Cargo.toml + all 12 modular .rs files
-    // and verify validator/rules/*.{toml,tablet} parity when present.
+    // and verify validator/rules/*/*.{toml,tablet} parity when present.
     let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
     audit_crate_sources(manifest_dir, &mut report);
 
     let rules_dir = manifest_dir.join("../rules");
-    if rules_dir.join("structural_rulers.toml").is_file() {
+    if crate::rules::resolve_rule_file(&rules_dir, "structural_rulers", "toml").is_file() {
         let (loaded, _src) = load_ruleset_from_dir(&rules_dir, &mut report);
         if loaded != RuleSet::builtin_rev5() {
             report.push_error(
@@ -370,35 +370,26 @@ mod tests {
     fn test_lib_sec4_emergence_full_crate_self_audit_and_readiness() {
         let r = run_self_audit();
         assert_eq!(r.verdict(), T4Verdict::Proceed, "issues: {:?}", r.issues);
-        let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let rules_dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("../rules");
         let extra_rule_files = usize::from(
-            manifest_dir
-                .join("../rules/structural_rulers.toml")
-                .is_file(),
+            crate::rules::resolve_rule_file(&rules_dir, "structural_rulers", "toml").is_file(),
         ) * 4
             + usize::from(
-                manifest_dir
-                    .join("../rules/metadata_standard.toml")
+                crate::rules::resolve_rule_file(&rules_dir, "metadata_standard", "toml")
                     .is_file(),
             ) * 2
             + usize::from(
-                manifest_dir
-                    .join("../rules/opening_standard.toml")
+                crate::rules::resolve_rule_file(&rules_dir, "opening_standard", "toml")
                     .is_file(),
             ) * 2
             + usize::from(
-                manifest_dir
-                    .join("../rules/body_standard.toml")
-                    .is_file(),
+                crate::rules::resolve_rule_file(&rules_dir, "body_standard", "toml").is_file(),
             ) * 2
             + usize::from(
-                manifest_dir
-                    .join("../rules/audit_standard.toml")
-                    .is_file(),
+                crate::rules::resolve_rule_file(&rules_dir, "audit_standard", "toml").is_file(),
             ) * 2
             + usize::from(
-                manifest_dir
-                    .join("../rules/closing_standard.toml")
+                crate::rules::resolve_rule_file(&rules_dir, "closing_standard", "toml")
                     .is_file(),
             ) * 2;
         assert_eq!(

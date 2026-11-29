@@ -17,7 +17,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
 // || | @interface_rev Rev 5                                                                                            | ||                 ||
 // || | @created       2026-11-27                                                                                       | ||                 ||
-// || | @updated       2026-11-27                                                                                       | ||                 ||
+// || | @updated       2026-11-29                                                                                       | ||                 ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -26,7 +26,7 @@
 // || | @role          Isolate 11 Slice Helpers + 14 ASCII/Line/Decimal/Hex/Bool/Copy Decoders Without Heap or Libc     | ||                 ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Floor 2B Leaf 1)                              | ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
-// || | @chassis       zero-deps | C99..C23 + C++20..23 Freestanding (asm_safe=false; guarded above in vault.h/scan.h)  | ||                 ||
+// || | @chassis       zero-deps | C99..C23 + C++20..23 + __ASSEMBLER__ Freestanding (asm_safe=true)                    | ||                 ||
 // || | @scale         O(N) non-owning ASCII scans & overflow-checked decimal/hex/bool decoders                         | ||                 ||
 // || | @format        c_header_leaf | freestanding_decoders | zero_libc                                                | || [EXT] FORMAT    ||
 // || | @width_ladder  8-bit / 16-bit / 32-bit / 64-bit unsigned & i8 / i16 signed + 1..16 hex nibble bounds            | || [EXT] LADDER    ||
@@ -45,7 +45,7 @@
 // ||   :   "Fill up, then, the measure of your fathers."                                                               : ||                 ||
 // ||   :   Coordinates: [C67.121[00000]] (Proverbs 1:2) | [C98.136[0+--0]] (Matthew 23:32) dual-witness anchor         : ||                 ||
 // ||   : @principle     Validate 7-bit ASCII spans and overflow limits strictly before decoding any token value        : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:efe3ec372d595f79c028ba73:f76465f657b16ed41f0f9dd391a7ab6dfaff858dda6558b0      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:db6fd9bd2c5f9cb6b7eba0f0:e1a87ab086b95332986355e1e01d9a95f8c5178aa69988f6      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
@@ -67,12 +67,14 @@
 #define OMNICODE_TRACK0_BEDROCK_SCAN_PARSE_H                                                                       // ==| || [PIN] ONCE_GUARD||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ O.2: Prelude, Scan Types & Extern C Firewall (asm_safe=false) | Z=0 FIREWALL ]------------------------------+ || [O.2] FIREWALL  ||
+// || +---[ O.2: Prelude, Scan Types & Extern C Firewall (asm_safe=true) | Z=0 FIREWALL ]-------------------------------+ || [O.2] FIREWALL  ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #include "bedrock/scan/types.h"                                                                                      // | || [O.2] SCAN_TYPS ||
+#ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] EXTERN_IF ||
 extern "C" {                                                                                                       // ==| || [C++] LINKAGE   ||
 #endif                                                                                                               // | || [C++] END_IF    ||
+#endif /* !__ASSEMBLER__ */                                                                                          // | || [!] END_GUARD   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ O.3: Immutable Scan Parse ABI Revision & Printable ASCII Envelope Pins | Z=0 PINS ]-------------------------+ || [REQ] O.3 PINS  ||
@@ -90,12 +92,12 @@ extern "C" {                                                                    
 // ||                                                                                                                     ||                 ||
 // ||   + - [ O.7: Dual-Audience Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] O.7 MODEL||
 // ||   : For Everyday Builders: Confirms C/C++ string, line, and number helpers never pull in libc or heap allocators. : || [O.7] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Pure C99..23/C++20..23 Leaf 1 atop scan/types.h with overflow guards.   : || [O.7] ENGINE    ||
+// ||   : For Systems Programmers & Architects: Guards C99..23/C++20..23 Leaf 1 cleanly from __ASSEMBLER__ includes.    : || [O.7] ENGINE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ O.8: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] O.8 GATE ||
 // ||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|freestanding=true                                  : || [O.8] POSTURE1  ||
-// ||   : @intake_posture+ polyglot=true|extern_c=true|asm_safe=false|chambers=O.1..O.8|omit=O.4..O.6                   : || [O.8] POSTURE2  ||
+// ||   : @intake_posture+ polyglot=true|extern_c=true|asm_safe=true|chambers=O.1..O.8|omit=O.4..O.6                    : || [O.8] POSTURE2  ||
 // ||   : ASCII ceiling & Rev 5 pin settled cleanly over scan/types.h; yielding across OPENING --> BODY to slice cogs.  : || [O.8] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // +======================================================================================================================+===================+
@@ -111,6 +113,7 @@ extern "C" {                                                                    
 // || | - [B.3] {Circle}   Dual WHY & Contract    : Pure Y-space freestanding decoders yielding cleanly to Block 4 QA.  | || [B.0] ITEM_3    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
+#ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 // || +---[ B.1: [Square] ASCII Whitespace, Slice Matching & Bounded Span Splitting (11 Helpers) | Z=0 COGS ]-----------+ || [B.1] SLICES    ||
 /** @brief Return true when `ch` is ASCII horizontal whitespace (`' '`, `'\t'`, or `'\r'`). */                       // | || [B.1] DOC_SPC   ||
 OMNI_NODISCARD static inline bool omni_is_space(char ch) OMNI_NOEXCEPT {                                             // | || [B.1] FN_SPC    ||
@@ -704,6 +707,7 @@ omni_scan_parse_triad_gate(const char *buf, size_t len) OMNI_NOEXCEPT {         
   return OMNI_CATCH_OR(len > 0U, 1, 0);                                                                              // | || [A.3] TG_CATCH  ||
 }                                                                                                                    // | || [A.3] END_TG    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+#endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_END     ||
 // ||                                                                                                                     ||                 ||
 // || +---[ A.4: [EMERGE] Dual WHY & @audit_contract Handshake | Z=0 EMERGENCE ]----------------------------------------+ || [A.4] EMERGE    ||
 // ||   : For Everyday Builders: Confirms slice matching, 7-bit ASCII checks & overflow traps align cleanly.            : || [A.4] HUMAN     ||
@@ -722,7 +726,7 @@ omni_scan_parse_triad_gate(const char *buf, size_t len) OMNI_NOEXCEPT {         
 // || +---[ C.0: CLOSING INDEX & Form-Aware Output Map (C.0 -> C.1..C.5) | Z=0 BENCH ]----------------------------------+ || [C.0] INDEX     ||
 // || | - [C.1] [EXEC] [OMITTED] Pure Atomic Leaf  : Leaf exports pure inline slice & decoder primitives (no main()).   | || [C.0] ITEM_1    ||
 // || | - [C.2] Header Seal & Quad-State T4 Switch : OMNI_SCAN_PARSE_HEADER_ID & +1/0/-1/NULL switch states.            | || [C.0] ITEM_2    ||
-// || | - [C.3] Polyglot Extern-C & Header Close   : Closes O.2 extern "C" cleanly before vault.h (asm_safe=false).     | || [C.0] ITEM_3    ||
+// || | - [C.3] Polyglot Extern-C & ASM Guard Pop  : Closes O.2 !__ASSEMBLER__ & extern "C" cleanly before scan/vault.h.| || [C.0] ITEM_3    ||
 // || | - [C.4] Dual WHY & @closing_contract       : Readable sign-off & zero Block 1..4 leakage.                       | || [C.0] ITEM_4    ||
 // || | - [C.5] Outward 3rd Key & EOF Guard Close  : Final #endif closes OMNICODE_TRACK0_BEDROCK_SCAN_PARSE_H cleanly.  | || [C.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
@@ -741,15 +745,17 @@ omni_scan_parse_triad_gate(const char *buf, size_t len) OMNI_NOEXCEPT {         
 // || | - batons   : scan/vault.h | bedrock/scan/scan.h | readers/sentinels.h | readers/registers.h | scan/parse.rs     | || [C.2] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ C.3: Polyglot Extern-C Closure | Z=0 CLOSURE ]--------------------------------------------------------------+ || [C.3] CPP_ASM   ||
+// || +---[ C.3: Polyglot Extern-C & Assembler Firewall Closure | Z=0 CLOSURE ]-----------------------------------------+ || [C.3] CPP_ASM   ||
+#ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_OPEN    ||
 #ifdef __cplusplus                                                                                                   // | || [C++] EXTERN_IF ||
 }                                                                                                                    // | || [C++] EXTERN_CL ||
 #endif /* __cplusplus */                                                                                             // | || [C++] EXTERN_EN ||
+#endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_CLOSE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ C.4: Dual-Audience Closing WHY & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + || [C.4] WHY_SEAL  ||
 // ||   : For Everyday Builders: Confirms slice helpers & safe number decoders seal cleanly without libc or heap leaks. : || [C.4] HUMAN     ||
-// ||   : For Systems Programmers & Consumers: Pops extern "C" cleanly ahead of scan/vault.h & scan.h facade.           : || [C.4] ENGINE    ||
+// ||   : For Systems Programmers & Consumers: Pops extern "C" + !__ASSEMBLER__ cleanly ahead of scan/vault.h & scan.h. : || [C.4] ENGINE    ||
 // ||   : @closing_contract archetype=c_header|seal_macro=true|guard_close=true|extern_c_close=true                     : || [C.4] CONTRACT  ||
 // ||   : @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                  : || [C.4] CONTRACT+ ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||

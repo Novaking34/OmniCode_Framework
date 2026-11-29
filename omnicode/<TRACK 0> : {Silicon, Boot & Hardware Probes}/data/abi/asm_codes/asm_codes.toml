@@ -1,0 +1,569 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 ASM Codes to OmniCode Seed ABI  | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect ISA seed contract.       | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/asm_codes/asm_codes.toml                   | || [M.1] FILE      ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track0.data.abi.asm_codes                                                                | || [M.2] ID        ||
+# || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Bedrock ASM-to-OmniCode Seed Mapping Schema                                     | || [M.2] LAYER     ||
+# || | @archetype     data | bedrock_asm_to_omnicode_seed                                                               | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_twin ] | Option A 143+1 LF = 144 B | ASM Seed Twin (Non-Prelude)         | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-11-27                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || | @status        seed_passive_not_prelude                                                                          | || [M.3] STATUS    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Assembly-to-OmniCode Rosette Seed (`x86_64`, `arm64`, `riscv64`)                 | || [M.4] SYSTEM    ||
+# || | @role          Passive Seed Dataset Mapping 24 Core Silicon ASM Ops to OmniCode Symbols & Keywords               | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Passive Seed, NOT Consumed by `prelude.h`)       | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
+# || | @scale         24 primitives across 5 families (Arith 5, Connectives 6, Bind/Mem 5, Flow 4, Sanctuary/Trap 4)    | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         pairs: ./asm_codes.tablet | feeds: Track 1/2 Compiler Backend & ISA Lowering (never prelude.h)    | || [M.6] WIRING    ||
+# || | @invariants    1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, <=100-col TOML code).       | || [M.6] INVAR 1   ||
+# || |                2. Passive data seed: `include/bedrock/prelude.h` MUST remain 100% independent of `asm_codes`.    | || [M.6] INVAR 2   ||
+# || |                3. Aligns `!`-connectives (`|!`, `&!`, `!&`, `!|`) and full-word math keywords with silicon ISAs. | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Psalms 147:15                                                                                   : || [Z:-1] KJV (0)  ||
+# ||   :   "He sendeth forth his commandment upon earth: his word runneth very swiftly." [C67.85]                       : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web 1 Corinthians 14:9                                                                              : || [Z:-1] WEB (+1) ||
+# ||   :   "So also you, unless you uttered by the tongue words easy to understand, how would it be known what is       : || [Z:-1] LIGHT    ||
+# ||   :    spoken? For you would be speaking into the air." [C118.13]                                                  : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Clear intelligible keywords translate swiftly down to silicon machine commands                  : || [Z:-1] BRIDGE   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:dd8755d58f74c770894b2952:07584aba3985435995b22a920d27ed9dfd1349b0ba8fbd51       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
+# ||   :   For Everyday Builders: Plain dictionary linking OmniCode human words to CPU assembly instructions.           : || [Z:-1] HUMAN    ||
+# ||   :   For Systems Programmers & Architects: 24-op seed pairing dual-rail semantics to x86_64/arm64/riscv64 ISA.    : || [Z:-1] ENGINE   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Class A ASM Seed Axioms    | [Z:+1] THRESHOLD       || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Policy | O.3 Seed Bounds | O.4 Families | O.5 Model | O.6 Gate      || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Class A ASM Seed Axiom Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : OmniCode passive ISA seed (`[schema]`, `[opening.policy]`, `[asm_*]`).                 | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` linking `asm_codes.tablet` ROOM 2.1 (zero-orphan).      | || [O.0] ITEM_1    ||
+# || | - [O.2]    Passivity & Rank-0 Wall   : `[opening.policy]` locking W^X passivity and `consumed_by_prelude=false`. | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Seed Count & ISAs   : Immutable `[asm_seed_bounds]` (`24` ops, `5` families, `3` target ISAs).  | || [O.0] ITEM_3    ||
+# || | - [O.4]    Instruction Families Map  : Partition roster `[asm_families]` gating all 24 primitives cleanly.       | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Declares `bedrock_asm_to_omnicode_seed` identity & pairs 1:1 with `asm_codes.tablet` at Track 0 L0.  | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures schema identity powers on in O.1 before any lowering table runs. | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched against Block 1 `@tags` (X-Hemisphere Parity) and twin `asm_codes.tablet` `ROOM 2.1`.        | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] TABLE     ||
+id = "omnicode.track0.data.abi.asm_codes"                                                                             # | || [O.1] ID        ||
+name = "bedrock_asm_to_omnicode_seed"                                                                                 # | || [O.1] NAME      ||
+layer = "data/abi"                                                                                                    # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK=0    ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
+status = "seed_passive_not_prelude"                                                                                   # | || [O.1] STATUS    ||
+tablet_pair = "asm_codes.tablet"                                                                                      # | || [O.1] PAIR REF  ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: OPENING PASSIVITY & STANDING BOUNDARIES ([opening.policy]) | Z=0 CHAMBER ]------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Locks Python prohibition, zero egress, read-only probes, and non-consumption by `prelude.h`.         | || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps lowering seeds cleanly decoupled from Floor 0 `prelude.h` and verifiable at t = 0.             | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - `[opening.policy]` booleans cross-check `@intake_posture` (`python=false | prelude=false`).          | || [O.2] DOC_HOW   ||
+[opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
+allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
+zero_brick_probes = true                                                                                              # | || [O.2] READ-ONLY ||
+consumed_by_prelude = false                                                                                           # | || [O.2] NO PRELUDE||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: ASM SEED BOUNDS & TARGET ISA FAMILIES ([asm_seed_bounds]) | Z=0 CHAMBER ]-------------------------------+ || [REQ] O.3 BOUNDS||
+# || | DOC: WHAT - Fixes `24` primitives, `5` families, `3` target ISAs, and key register slot anchors upfront.         | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Zero magic numbers reach Block 3: ISA count and register roles are explicit Block 2 axioms.          | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - `[asm_seed_bounds]` governs the 24 `[op.*]` entries evaluated in Block 3 `B.1..B.5`.                 | || [O.3] DOC_HOW   ||
+[asm_seed_bounds]                                                                                                     # | || [O.3] BOUNDS    ||
+primitive_count = 24                                                                                                  # | || [O.3] 24 OPS    ||
+family_count = 5                                                                                                      # | || [O.3] 5 FAMILIES||
+target_isas = ["x86_64", "arm64", "riscv64"]                                                                          # | || [O.3] 3 ISAS    ||
+primary_accumulator = "@it (+4)"                                                                                      # | || [O.3] @IT ACCUM ||
+link_register = "@link (+13)"                                                                                         # | || [O.3] @LINK RET ||
+zero_sink = "@discard (0)"                                                                                            # | || [O.3] @DISCARD  ||
+t4_latch = "@state (+8)"                                                                                              # | || [O.3] @STATE T4 ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: FIVE PRIMITIVE INSTRUCTION FAMILIES ([asm_families]) | Z=0 CHAMBER ]------------------------------------+ || [O.4] FAMILY    ||
+# || | DOC: WHAT - Partitions the 24 primitive verbs across Arithmetic, Connectives, Memory/Bind, Control & Sanctuary.  | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Dynamic Structure Principle: grouping families here lets Block 3 expand ISA encodings cleanly.       | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Five ordered string lists in `[asm_families]` map 1:1 to Block 3 chambers `B.1..B.5`.                | || [O.4] DOC_HOW   ||
+[asm_families]                                                                                                        # | || [O.4] FAMILIES  ||
+arithmetic = ["ADD", "SUBTRACT", "MULTIPLY", "DIVIDE", "NEGATE"]                                                      # | || [O.4] 5 ARITH   ||
+connectives = ["WITH", "OR", "EITHER", "WITHOUT", "NOT_BOTH", "NEITHER"]                                              # | || [O.4] 6 LOGIC   ||
+memory_bind = ["BIND", "LOAD", "STORE", "SWAP", "BALANCE"]                                                            # | || [O.4] 5 MEM/BND ||
+control_flow = ["ACT", "REPEAT", "PLAY", "RETURN"]                                                                    # | || [O.4] 4 FLOW    ||
+sanctuary_trap = ["AWAIT", "REST", "GUARD", "HALT"]                                                                   # | || [O.4] 4 SANCT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Bridges human-readable words (`EITHER`, `SUBTRACT`, `GUARD`) directly to CPU opcodes.   : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Establishes ISA lowering anchors early while leaving `prelude.h` free    : || [O.5] ENGINE    ||
+# ||   :   of lowering clutter, with co-located `DOC:` rows keeping `Data <-> Code <-> Docs` projections in lockstep.   : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ prelude=false | egress=false | read_only=true | width_ceiling=143 | record_bytes=144          : || [O.6] PROMISE+  ||
+# ||   : @intake_posture+ no_leak=true                                                                                  : || [O.6] PROMISE++ ||
+# ||   : 24 seed primitives partitioned across 5 families; entering Body lowering tables across x86_64/arm64/riscv64.   : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 24 Core ASM Primitives Across 5 Families                    || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Rosette | [B.1] Arith | [B.2] Logic | [B.3] Mem/Bind | [B.4] Flow | [B.5] Traps | [B.6] WHY     || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: OMNICODE TO SILICON ISA ROSETTE & ORG CHART (class=toml_body) | Z=0 NAVIGATION MAP ]--------------------+ || [B.0] ROSETTE   ||
+# || |  OMNICODE SYNTAX (Prose/Operator) ===> DUAL-RAIL / T4 SEMANTIC ===> ISA MNEMONICS (x86_64 | arm64 | riscv64)     | || [B.0] PIPELINE  ||
+# || | - [B.1] [Square]   Arithmetic (5): ADD, SUBTRACT, MULTIPLY, DIVIDE, NEGATE.                                      | || [B.0] COG_1     ||
+# || | - [B.2] [Square]   Connectives (6): WITH, OR, EITHER, WITHOUT, NOT_BOTH, NEITHER.                                | || [B.0] COG_2     ||
+# || | - [B.3] <Triangle> Memory & Bind (5): BIND, LOAD, STORE, SWAP, BALANCE.                                          | || [B.0] COG_3     ||
+# || | - [B.4] <Triangle> Control Flow (4): ACT, REPEAT, PLAY, RETURN.                                                  | || [B.0] COG_4     ||
+# || | - [B.5] {Circle}   Sanctuary & Trap (4): AWAIT, REST, GUARD, HALT.                                               | || [B.0] COG_5     ||
+# || | - [B.6] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `subsystems=5`).           | || [B.0] COG_6     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Family 1 - Arithmetic Primitives (5 Ops: ADD..NEGATE) | Z=0 CHAMBER ]--------------------------+ || [B.1] ARITH 5   ||
+# || | DOC: WHAT - Pins the 5 arithmetic primitives (`ADD`, `SUBTRACT`, `MULTIPLY`, `DIVIDE`, `NEGATE`) across 3 ISAs.  | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps balanced ternary & dual-rail lowering free of architecture-specific `prelude.h` leakage.       | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Splits binary ops (`B.1.1`) from trap-on-zero divide & rail-swap negate (`B.1.2`) across `[op.*]`.   | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Core Binary Arithmetic Ops (ADD, SUBTRACT, MULTIPLY) ]---------------------------------------------- | || [B.1.1] ARITH_A ||
+[op.ADD]                                                                                                              # | || Z=+1 | ADD      ||
+family = "arithmetic"                                                                                                 # | || Z=0 | FAM ARITH ||
+symbol = "+"                                                                                                          # | || Z=0 | SYM +     ||
+x86_64 = "ADD r64, r/m64"                                                                                             # | || Z=0 | X64 ADD   ||
+arm64 = "ADD Xd, Xn, Xm"                                                                                              # | || Z=0 | ARM ADD   ||
+riscv64 = "ADD rd, rs1, rs2"                                                                                          # | || Z=0 | RV ADD    ||
+encoding_note = "ModRM 0x01/0x03 / A64 0x8B / RV 0x33 f3=0; dual-rail ripples carry+wall"                             # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.SUBTRACT]                                                                                                         # | || Z=+1 | SUBTRACT ||
+family = "arithmetic"                                                                                                 # | || Z=0 | FAM ARITH ||
+symbol = "-"                                                                                                          # | || Z=0 | SYM -     ||
+x86_64 = "SUB r64, r/m64"                                                                                             # | || Z=0 | X64 SUB   ||
+arm64 = "SUB Xd, Xn, Xm"                                                                                              # | || Z=0 | ARM SUB   ||
+riscv64 = "SUB rd, rs1, rs2"                                                                                          # | || Z=0 | RV SUB    ||
+encoding_note = "ModRM 0x29/0x2B / A64 0xCB / RV f7=0x20; dual-rail swaps B and adds"                                 # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.MULTIPLY]                                                                                                         # | || Z=+1 | MULTIPLY ||
+family = "arithmetic"                                                                                                 # | || Z=0 | FAM ARITH ||
+symbol = "*"                                                                                                          # | || Z=0 | SYM *     ||
+x86_64 = "IMUL r64, r/m64"                                                                                            # | || Z=0 | X64 IMUL  ||
+arm64 = "MUL Xd, Xn, Xm"                                                                                              # | || Z=0 | ARM MUL   ||
+riscv64 = "MUL rd, rs1, rs2"                                                                                          # | || Z=0 | RV MUL    ||
+encoding_note = "REX.W 0F AF / A64 MADD / RV M-ext; signed mul with 4-wall overflow guard"                            # | || Z=0 | NOTE      ||
+# || | ---[ B.1.2: Division & Zero-Borrow Sign Flip (DIVIDE, NEGATE) ]------------------------------------------------- | || [B.1.2] ARITH_B ||
+[op.DIVIDE]                                                                                                           # | || Z=+1 | DIVIDE   ||
+family = "arithmetic"                                                                                                 # | || Z=0 | FAM ARITH ||
+symbol = "/"                                                                                                          # | || Z=0 | SYM /     ||
+x86_64 = "CQO; IDIV r/m64"                                                                                            # | || Z=0 | X64 IDIV  ||
+arm64 = "SDIV Xd, Xn, Xm"                                                                                             # | || Z=0 | ARM SDIV  ||
+riscv64 = "DIV rd, rs1, rs2"                                                                                          # | || Z=0 | RV DIV    ||
+encoding_note = "REX.W F7 /7 / A64 0x9AC / RV f3=4; divisor 0 traps directly to NULL"                                 # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.NEGATE]                                                                                                           # | || Z=+1 | NEGATE   ||
+family = "arithmetic"                                                                                                 # | || Z=0 | FAM ARITH ||
+symbol = "!"                                                                                                          # | || Z=0 | SYM !     ||
+x86_64 = "NEG r64 (binary) / LOCK-free reg XCHG or XOR-swap (dual-rail)"                                              # | || Z=0 | X64 NEG   ||
+arm64 = "NEG Xd, Xm / REV-free lane swap"                                                                             # | || Z=0 | ARM NEG   ||
+riscv64 = "SUB rd, x0, rs2 / dual-rail (neg,pos) swap"                                                                # | || Z=0 | RV NEG    ||
+encoding_note = "DualRail{8..64}: O(1) 1-cycle zero-borrow lane swap of pos/neg rails"                                # | || Z=0 | NOTE      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: [Square] Family 2 - Logical & Bit-Lane Connectives (6 Ops: WITH..NEITHER) | Z=0 CHAMBER ]---------------+ || [B.2] LOGIC 6   ||
+# || | DOC: WHAT - Maps all 6 logical connectives (`WITH`, `OR`, `EITHER`, `WITHOUT`, `NOT_BOTH`, `NEITHER`) onto ISAs. | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Unifies T4 truth-gate semantics and bitwise lane lowers across x86_64, arm64, and riscv64.           | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Groups primary ops (`B.2.1`) and compound/negated ops (`B.2.2`) across `[op.*]` entries.             | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Primary Bitwise & T4 Connectives (WITH, OR, EITHER) ]----------------------------------------------- | || [B.2.1] LOGIC_A ||
+[op.WITH]                                                                                                             # | || Z=+1 | WITH     ||
+family = "connectives"                                                                                                # | || Z=0 | FAM LOGIC ||
+symbol = "& / [&]"                                                                                                    # | || Z=0 | SYM &     ||
+x86_64 = "AND r64, r/m64"                                                                                             # | || Z=0 | X64 AND   ||
+arm64 = "AND Xd, Xn, Xm"                                                                                              # | || Z=0 | ARM AND   ||
+riscv64 = "AND rd, rs1, rs2"                                                                                          # | || Z=0 | RV AND    ||
+encoding_note = "ModRM 0x21 / A64 0x8A / RV f3=7; strict T4 min or bitwise [&] lane"                                  # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.OR]                                                                                                               # | || Z=+1 | OR       ||
+family = "connectives"                                                                                                # | || Z=0 | FAM LOGIC ||
+symbol = "| / [|]"                                                                                                    # | || Z=0 | SYM |     ||
+x86_64 = "OR r64, r/m64"                                                                                              # | || Z=0 | X64 OR    ||
+arm64 = "ORR Xd, Xn, Xm"                                                                                              # | || Z=0 | ARM ORR   ||
+riscv64 = "OR rd, rs1, rs2"                                                                                           # | || Z=0 | RV OR     ||
+encoding_note = "ModRM 0x09 / A64 0xAA / RV f3=6; strict T4 max or bitwise [|] lane"                                  # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.EITHER]                                                                                                           # | || Z=+1 | EITHER   ||
+family = "connectives"                                                                                                # | || Z=0 | FAM LOGIC ||
+symbol = "|! / [|!]"                                                                                                  # | || Z=0 | SYM |! XOR||
+x86_64 = "XOR r64, r/m64"                                                                                             # | || Z=0 | X64 XOR   ||
+arm64 = "EOR Xd, Xn, Xm"                                                                                              # | || Z=0 | ARM EOR   ||
+riscv64 = "XOR rd, rs1, rs2"                                                                                          # | || Z=0 | RV XOR    ||
+encoding_note = "ModRM 0x31 / A64 0xCA / RV f3=4; speech 'or-but-not' XOR/sign-oppose gate"                           # | || Z=0 | NOTE      ||
+# || | ---[ B.2.2: Compound & Negated Connectives (WITHOUT, NOT_BOTH, NEITHER) ]--------------------------------------- | || [B.2.2] LOGIC_B ||
+[op.WITHOUT]                                                                                                          # | || Z=+1 | WITHOUT  ||
+family = "connectives"                                                                                                # | || Z=0 | FAM LOGIC ||
+symbol = "&! / [&!]"                                                                                                  # | || Z=0 | SYM &!    ||
+x86_64 = "ANDN r64, r64, r/m64 (BMI1 VEX) or NOT+AND"                                                                 # | || Z=0 | X64 ANDN  ||
+arm64 = "BIC Xd, Xn, Xm"                                                                                              # | || Z=0 | ARM BIC   ||
+riscv64 = "ANDN rd, rs1, rs2 (Zbb) or NOT+AND"                                                                        # | || Z=0 | RV ANDN   ||
+encoding_note = "Bit clear (A AND !B): 1-op BMI1 ANDN / ARM64 BIC / RV64 Zbb ANDN"                                    # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.NOT_BOTH]                                                                                                         # | || Z=+1 | NOT_BOTH ||
+family = "connectives"                                                                                                # | || Z=0 | FAM LOGIC ||
+symbol = "!& / [!&]"                                                                                                  # | || Z=0 | SYM !&    ||
+x86_64 = "AND r, r; NOT r"                                                                                            # | || Z=0 | X64 NAND  ||
+arm64 = "AND Xd, Xn, Xm; MVN Xd, Xd"                                                                                  # | || Z=0 | ARM NAND  ||
+riscv64 = "AND rd, rs1, rs2; NOT rd, rd"                                                                              # | || Z=0 | RV NAND   ||
+encoding_note = "2-op composite unless fused; strict T4 !(A & B) preserving NULL traps"                               # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.NEITHER]                                                                                                          # | || Z=+1 | NEITHER  ||
+family = "connectives"                                                                                                # | || Z=0 | FAM LOGIC ||
+symbol = "!| / [!|]"                                                                                                  # | || Z=0 | SYM !| NOR||
+x86_64 = "OR r, r; NOT r"                                                                                             # | || Z=0 | X64 NOR   ||
+arm64 = "ORN/ORR + MVN (2-op NOR)"                                                                                    # | || Z=0 | ARM NOR   ||
+riscv64 = "OR rd, rs1, rs2; NOT rd, rd"                                                                               # | || Z=0 | RV NOR    ||
+encoding_note = "2-op OR+NOT; strict T4 !(A | B) matching speech 'neither A nor B'"                                   # | || Z=0 | NOTE      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: <Triangle> Family 3 - Binding, Memory & Balance (5 Ops: BIND..BALANCE) | Z=0 CHAMBER ]------------------+ || [B.3] MEM/BND 5 ||
+# || | DOC: WHAT - Encodes register binding, 208B RegBank transfers, swaps, and zero-clear ops (`BIND..BALANCE`).       | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Protects CSR read-only semantics and avoids hardware `LOCK` hazards on memory-operand `XCHG`.        | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Separates bind/load/store (`B.3.1`) from swap/balance clear (`B.3.2`) cleanly.                       | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Register Binding & 208B RegBank Transfers (BIND, LOAD, STORE) ]------------------------------------- | || [B.3.1] MEM_A   ||
+[op.BIND]                                                                                                             # | || Z=+1 | BIND     ||
+family = "memory_bind"                                                                                                # | || Z=0 | FAM BIND  ||
+symbol = ":= / @"                                                                                                     # | || Z=0 | SYM := @  ||
+x86_64 = "MOV r64, imm64 / MOV r64, r64"                                                                              # | || Z=0 | X64 MOV   ||
+arm64 = "MOVZ/MOVK Xd, imm16 / MOV Xd, Xm"                                                                            # | || Z=0 | ARM MOV   ||
+riscv64 = "ADDI/LUI rd, imm / MV rd, rs"                                                                              # | || Z=0 | RV MV     ||
+encoding_note = "Binds immediate or handle to named RegBank slot (+1..+13) or reg"                                    # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.LOAD]                                                                                                             # | || Z=+1 | LOAD     ||
+family = "memory_bind"                                                                                                # | || Z=0 | FAM MEM   ||
+symbol = "@slot -> @it"                                                                                               # | || Z=0 | SYM LOAD  ||
+x86_64 = "MOV r64, [base + off8]"                                                                                     # | || Z=0 | X64 LDR   ||
+arm64 = "LDR Xt, [Xn, #off8]"                                                                                         # | || Z=0 | ARM LDR   ||
+riscv64 = "LD rd, off8(rs1)"                                                                                          # | || Z=0 | RV LD     ||
+encoding_note = "64-bit aligned read from 208B RegBank (+1..+13 exec, -1..-8 CSR, -9..-13 ext)"                       # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.STORE]                                                                                                            # | || Z=+1 | STORE    ||
+family = "memory_bind"                                                                                                # | || Z=0 | FAM MEM   ||
+symbol = "@it -> @slot"                                                                                               # | || Z=0 | SYM STORE ||
+x86_64 = "MOV [base + off8], r64"                                                                                     # | || Z=0 | X64 STR   ||
+arm64 = "STR Xt, [Xn, #off8]"                                                                                         # | || Z=0 | ARM STR   ||
+riscv64 = "SD rs2, off8(rs1)"                                                                                         # | || Z=0 | RV SD     ||
+encoding_note = "64-bit store to +1..+13 (@discard drops writes; -1..-13 CSR/ext read-only)"                          # | || Z=0 | NOTE      ||
+# || | ---[ B.3.2: Register-Only Exchange & Zero-Breaking Clear (SWAP, BALANCE) ]-------------------------------------- | || [B.3.2] MEM_B   ||
+[op.SWAP]                                                                                                             # | || Z=+1 | SWAP     ||
+family = "memory_bind"                                                                                                # | || Z=0 | FAM MEM   ||
+symbol = "><"                                                                                                         # | || Z=0 | SYM ><    ||
+x86_64 = "XCHG r64, r64"                                                                                              # | || Z=0 | X64 XCHG  ||
+arm64 = "MOV tmp, Xn; MOV Xn, Xm; MOV Xm, tmp"                                                                        # | || Z=0 | ARM SWAP  ||
+riscv64 = "MV tmp, rs1; MV rs1, rs2; MV rs2, tmp"                                                                     # | || Z=0 | RV SWAP   ||
+encoding_note = "Reg-to-reg swap only (x86 XCHG reg,[mem] asserts hardware LOCK)"                                     # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.BALANCE]                                                                                                          # | || Z=+1 | BALANCE  ||
+family = "memory_bind"                                                                                                # | || Z=0 | FAM BAL   ||
+symbol = "0 / @discard"                                                                                               # | || Z=0 | SYM 0     ||
+x86_64 = "XOR r32, r32"                                                                                               # | || Z=0 | X64 ZERO  ||
+arm64 = "MOV Xd, XZR"                                                                                                 # | || Z=0 | ARM XZR   ||
+riscv64 = "MV rd, x0"                                                                                                 # | || Z=0 | RV X0     ||
+encoding_note = "Zero-breaking clear (x86 XOR dep-break; ARM XZR / RV x0 Z0 sink)"                                    # | || Z=0 | NOTE      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# || +---[ B.4: <Triangle> Family 4 - Control Flow & Call Dispatch (4 Ops: ACT..RETURN) | Z=0 CHAMBER ]-----------------+ || [B.4] FLOW 4    ||
+# || | DOC: WHAT - Pins quad-state branch dispatch, bounded iteration, call link & return (`ACT..RETURN`).              | || [B.4] DOC_WHAT  ||
+# || | DOC: WHY  - Enforces bounded loops (`@turn <= @bound`) and ABI link preservation (`@link +13`).                  | || [B.4] DOC_WHY   ||
+# || | DOC: HOW  - Splits conditional/loop dispatch (`B.4.1`) from call/return ABI (`B.4.2`).                           | || [B.4] DOC_HOW   ||
+# || | ---[ B.4.1: Quad-State Branch & Bounded Loop Control (ACT, REPEAT) ]-------------------------------------------- | || [B.4.1] FLOW_A  ||
+[op.ACT]                                                                                                              # | || Z=+1 | ACT      ||
+family = "control_flow"                                                                                               # | || Z=0 | FAM FLOW  ||
+symbol = "-> / ?:"                                                                                                    # | || Z=0 | SYM ->    ||
+x86_64 = "TEST/CMP + Jcc rel32"                                                                                       # | || Z=0 | X64 JCC   ||
+arm64 = "CMP/TST + B.cond"                                                                                            # | || Z=0 | ARM B.CND ||
+riscv64 = "BEQ/BNE/BLT/BGE"                                                                                           # | || Z=0 | RV BRANCH ||
+encoding_note = "T4 dispatch on @state (+8): +1:PROCEED, 0:AWAIT, -1:ROLLBACK, NULL"                                  # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.REPEAT]                                                                                                           # | || Z=+1 | REPEAT   ||
+family = "control_flow"                                                                                               # | || Z=0 | FAM FLOW  ||
+symbol = "^ (@turn..@bound)"                                                                                          # | || Z=0 | SYM ^     ||
+x86_64 = "DEC r64; CMP r64, bnd; JB loop"                                                                             # | || Z=0 | X64 LOOP  ||
+arm64 = "SUBS Xn, Xn, #1; B.NE loop"                                                                                  # | || Z=0 | ARM LOOP  ||
+riscv64 = "ADDI t, t, -1; BNEZ t, loop"                                                                               # | || Z=0 | RV LOOP   ||
+encoding_note = "Bounded loop over @turn (+9) <= @bound (+10); unbounded jumps banned"                                # | || Z=0 | NOTE      ||
+# || | ---[ B.4.2: Sub-Routine Call & Caller Return (PLAY, RETURN) ]--------------------------------------------------- | || [B.4.2] FLOW_B  ||
+[op.PLAY]                                                                                                             # | || Z=+1 | PLAY     ||
+family = "control_flow"                                                                                               # | || Z=0 | FAM FLOW  ||
+symbol = "PLAY / CALL"                                                                                                # | || Z=0 | SYM PLAY  ||
+x86_64 = "CALL rel32"                                                                                                 # | || Z=0 | X64 CALL  ||
+arm64 = "BL imm26"                                                                                                    # | || Z=0 | ARM BL    ||
+riscv64 = "JAL ra, off20"                                                                                             # | || Z=0 | RV JAL    ||
+encoding_note = "Stashes return cursor in @link (+13) matching ARM X30/LR and RV ra"                                  # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.RETURN]                                                                                                           # | || Z=+1 | RETURN   ||
+family = "control_flow"                                                                                               # | || Z=0 | FAM FLOW  ||
+symbol = "<- / RETURN"                                                                                                # | || Z=0 | SYM <-    ||
+x86_64 = "RET"                                                                                                        # | || Z=0 | X64 RET   ||
+arm64 = "RET (X30)"                                                                                                   # | || Z=0 | ARM RET   ||
+riscv64 = "JALR x0, 0(ra)"                                                                                            # | || Z=0 | RV RET    ||
+encoding_note = "Returns to caller via @link (+13); preserves callee-saved ABI frame"                                 # | || Z=0 | NOTE      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
+# || +---[ B.5: {Circle} Family 5 - Sanctuary, Wait, Barrier & Halt Control (4 Ops: AWAIT..HALT) | Z=0 CHAMBER ]--------+ || [B.5] SANCT 4   ||
+# || | DOC: WHAT - Defines spin-pause, kernel sleep, memory barrier & fail-closed hardware trap (`AWAIT..HALT`).        | || [B.5] DOC_WHAT  ||
+# || | DOC: WHY  - Serializes DMA/MMIO transitions cleanly and guarantees fail-closed trapping on `11 NULL`.            | || [B.5] DOC_WHY   ||
+# || | DOC: HOW  - Consolidates wait, idle, fence & trap lowering instructions inside `[op.AWAIT..op.HALT]`.            | || [B.5] DOC_HOW   ||
+# || | ---[ B.5.1: Spin Pause, Sleep, Fence & Fail-Closed Traps (AWAIT, REST, GUARD, HALT) ]--------------------------- | || [B.5.1] SANCT_A ||
+[op.AWAIT]                                                                                                            # | || Z=+1 | AWAIT    ||
+family = "sanctuary_trap"                                                                                             # | || Z=0 | FAM SANCT ||
+symbol = "0:AWAIT"                                                                                                    # | || Z=0 | SYM 0:WAIT||
+x86_64 = "PAUSE (F3 90)"                                                                                              # | || Z=0 | X64 PAUSE ||
+arm64 = "YIELD / WFE"                                                                                                 # | || Z=0 | ARM YIELD ||
+riscv64 = "PAUSE (Zihintpause FENCE W,0)"                                                                             # | || Z=0 | RV PAUSE  ||
+encoding_note = "Throttles pipeline spin-wait without starving sibling worker cores"                                  # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.REST]                                                                                                             # | || Z=+1 | REST     ||
+family = "sanctuary_trap"                                                                                             # | || Z=0 | FAM SANCT ||
+symbol = "REST / IDLE"                                                                                                # | || Z=0 | SYM REST  ||
+x86_64 = "HLT (F4, ring-0)"                                                                                           # | || Z=0 | X64 HLT   ||
+arm64 = "WFI"                                                                                                         # | || Z=0 | ARM WFI   ||
+riscv64 = "WFI"                                                                                                       # | || Z=0 | RV WFI    ||
+encoding_note = "Quiescent low-power hardware sleep until IRQ (kernel privilege)"                                     # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.GUARD]                                                                                                            # | || Z=+1 | GUARD    ||
+family = "sanctuary_trap"                                                                                             # | || Z=0 | FAM SANCT ||
+symbol = "GUARD / FENCE"                                                                                              # | || Z=0 | SYM GUARD ||
+x86_64 = "MFENCE (0F AE F0)"                                                                                          # | || Z=0 | X64 MFENCE||
+arm64 = "DMB SY"                                                                                                      # | || Z=0 | ARM DMB   ||
+riscv64 = "FENCE rw, rw"                                                                                              # | || Z=0 | RV FENCE  ||
+encoding_note = "Serializes DMA/MMIO and T4 @guard (-5) / @state (+8) before baton exit"                              # | || Z=0 | NOTE      ||
+                                                                                                                      # | || Z=0 | NEXT OP   ||
+[op.HALT]                                                                                                             # | || Z=+1 | HALT     ||
+family = "sanctuary_trap"                                                                                             # | || Z=0 | FAM SANCT ||
+symbol = "NULL:HALT"                                                                                                  # | || Z=0 | SYM HALT  ||
+x86_64 = "UD2 (0F 0B)"                                                                                                # | || Z=0 | X64 UD2   ||
+arm64 = "BRK #0"                                                                                                      # | || Z=0 | ARM BRK   ||
+riscv64 = "EBREAK"                                                                                                    # | || Z=0 | RV EBREAK ||
+encoding_note = "Fail-closed hardware trap raised on 11 NULL or bounds fault"                                         # | || Z=0 | NOTE      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.5] END       ||
+# ||   + - [ B.6: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.6] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Groups 24 core verbs into 5 families bridging human speech and silicon CPU instructions.: || [B.6] HUMAN     ||
+# ||   : For Systems Programmers: Pins `x86_64`/`arm64`/`riscv64` lowering seeds keeping `prelude.h` independent.       : || [B.6] SYSTEMS   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | subsystems=5 | no_leak=true                         : || [B.6] CONTRACT  ||
+# ||   : 24 seed primitives across 5 families locked for `x86_64`, `arm64` & `riscv64`; yielding to Block 4 Gate.       : || [B.6] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | ASM 4x4 Proofs & DAR       | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: ASM Seeds 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]--------------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Track 0 ASM seed data contract (`[audit.invariants]` + 4x4 + DAR + Proof Sheet).        | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 24-op arithmetic, 3 ISAs & prelude independence.     | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` count drift, shorthand & executable shebang exits.   | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` live parity (`asm_codes.toml <-> tablet <-> Reg`).   | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (ASM Seed Arithmetic) | Z=0 ALWAYS_PASS ]------------------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Proves 5 + 6 + 5 + 4 + 4 == 24 primitives across 3 ISAs with strict prelude independence & 0 deps.   | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken primitive sums or shorthand drift.  | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` locks arithmetic bounds paired 1:1 against `asm_codes.tablet`.                  | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Checked Invariants ([audit.invariants]) ]--------------------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
+expected_primitive_count = 24                                                                                         # | || [A.1.1] EXP_24  ||
+primitive_sum_check = "5 + 6 + 5 + 4 + 4 == 24"                                                                       # | || [A.1.1] 24_OPS  ||
+isa_column_count = 3                                                                                                  # | || [A.1.1] 3_ISAS  ||
+prelude_independence_verified = true                                                                                  # | || [A.1.1] NO_PRLD ||
+bang_connective_family_complete = true                                                                                # | || [A.1.1] BANG_CM ||
+full_word_math_keywords_locked = true                                                                                 # | || [A.1.1] FULLWRD ||
+require_zero_external_deps = true                                                                                     # | || [A.1.1] ZERODEP ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` triggers on op drift, shorthand & `#!` injection. | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves lowerer seeds & `omnicheck` reject mutated op counts, `prelude.h` leaks & broken seals fast.  | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits without touching active lowering tables.       | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_op_count_drift = "returns -1:ROLLBACK when primitive count != 24 or ISA col != 3"                              # | || [A.2.1] CNT_DRF ||
+reject_prelude_coupling = "returns -1:ROLLBACK if prelude.h leaks ASM keyword coupling cleanly"                       # | || [A.2.1] NO_PRLD ||
+reject_active_shebang = "triggers NULL:HALT on executable #! or forged V2 witness seal"                               # | || [A.2.1] W_X_HLT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures live 1:1 relational parity across `asm_codes.toml`, `asm_codes.tablet` & `registers.toml`.  | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Live catches keep seed lowering tables aligned; `< +1:CLEAR` flags Data Load / Axiom / Theorem drift.| || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` runs `omnicheck` validators across active and planned Track 1/2 parity targets. | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml data/abi/asm_codes/asm_codes.toml"                                                   # | || [A.3.1] TOMLCHK ||
+omnicheck_tablet = "omnicheck tablet data/abi/asm_codes/asm_codes.tablet"                                             # | || [A.3.1] TAB_CHK ||
+omnicheck_seal = "omnicheck seal --verify data/abi/asm_codes/asm_codes.toml"                                          # | || [A.3.1] SEALCHK ||
+omnicheck_track = "omnicheck track -v ."                                                                              # | || [A.3.1] TRK_CHK ||
+ctest_cmd = "ctest --test-dir ../target/cmake_track0 -R parity --output-on-failure"                                   # | || [A.3.1] CTEST   ||
+playtest_cmd = "cargo run --bin track0_playtest"                                                                      # | || [A.3.1] PLAYTST ||
+relational_invariant = "asm_codes.toml (24 ops, 5 families, 3 ISAs) == tablet & registers ABI"                        # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
+active_parity_targets = [                                                                                             # | || [A.3.1] ACTIVE  ||
+    "data/abi/asm_codes/asm_codes.tablet",                                                                            # | || [A.3.1] PAIRTAB ||
+    "data/abi/registers/registers.toml",                                                                              # | || [A.3.1] REGSABI ||
+]                                                                                                                     # | || [A.3.1] END_ACT ||
+planned_parity_targets = [                                                                                            # | || [A.3.1] PLANNED ||
+    "track_1:lowering/asm",                                                                                           # | || [A.3.1] T1_ASM  ||
+    "track_2:codegen/elf",                                                                                            # | || [A.3.1] T2_ELF  ||
+]                                                                                                                     # | || [A.3.1] END_PLN ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up `track_1:lowering/asm` & `codegen/elf` behavior, 4-Signal Quad & DAR localization. | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Wrong lowering mnemonics poison generated machine ops upward; forward DAG + Halting Gate lock order. | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` point straight to drifted ISA or seed rows.   | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Rank 0 Seed -> Track 1/2 lowering & RegBank consumers 1 layer up"                               # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if 24-op table couples prelude.h or fails V2 seal"                                      # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> 24 primitives x 5 families x 3 ISAs match tablet & RegBank 1:1"                             # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> Passive Rank 0 seed held idle away from prelude.h as VALID/UNSOUND"                             # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> primitive count != 24 or shorthand drift routed via [audit.dar]"                            # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> executable #! injection or corrupt V2 seal -> Operator"                             # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 5+6+5+4+4==24"                           # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=asm_codes.toml | res=R10 | restore=restore full words"                             # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=asm_codes.tablet | res=R15 | restore=align RegBank ABI"                          # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=Track 1/2 lowering | res=R5 | restore=sync | halt=NULL"                           # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict & Block 5 readiness.                             | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps passive Rank 0 seed readiness honest prior to Block 5 consumer handoff.                        | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` seals readiness before Block 5 executes.                      | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms all 24 words map cleanly across 3 CPU ISAs without disturbing boot prelude.    : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Locks 5+6+5+4+4 == 24 arithmetic, 1:1 tablet parity & zero prelude link.   : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=abi_dataset | AUDIT --> CLOSING) | Z=0 T4 PORT ]---------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Rank 0 ASM seed closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).                   | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` `asm_codes.tablet` pair, 4 consumers & `stateless_exempt`.        | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail walk.         | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.5` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `data_contract_closing` contract.  | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Tablet Pairing & Baton Handoff ([closing.handoff]) | Z=0 PLAY ]----------------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Pairs 1:1 with `asm_codes.tablet` as passive Rank 0 seed with zero `prelude.h` coupling.             | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden runtime init: `playtest_abi.rs` & lowering gates verify seed ISA rows before lowering.   | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before ingesting 24-primitive ISA seed rows.               | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Tablet Pairing & Downstream Consumers ([closing.handoff]) ]----------------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "abi_dataset"                                                                                                  # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_0:verify/tripwires"                                                                             # | || [C.1.1] ORCHEST ||
+source_of_truth_pair = "data/abi/asm_codes/asm_codes.tablet"                                                          # | || [C.1.1] PAIR    ||
+contract_role = "Canonical Rank 0 Passive ASM-to-OmniCode 24-Primitive Seed Dataset"                                  # | || [C.1.1] DROLE   ||
+doc_ref = "../.agents/language/reference/KEYWORD.md"                                                                  # | || [C.1.1] DOC     ||
+downstream_consumers = [                                                                                              # | || [C.1.1] BATONS  ||
+    "track_0:verify/tripwires",                                                                                       # | || [C.1.1] PLAY    ||
+    "track_1:lowering/asm",                                                                                           # | || [C.1.1] TRACK_1 ||
+    "track_2:codegen/elf",                                                                                            # | || [C.1.1] TRACK_2 ||
+    "track_7:validator/omnicheck",                                                                                    # | || [C.1.1] TRACK_7 ||
+]                                                                                                                     # | || [C.1.1] END_B   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> 24 ops x 3 ISAs & prelude-free match asm_codes.tablet 1:1"                              # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> standby pending Track 1/2 compiler ISA lowering ingestion"                                      # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches ISA mnemonic or keyword drift"                              # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks seed ABI"                               # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 ASM proof bench)"                                     # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates ASM seed drift; steps to 0:AWAIT once paired"                            # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) locks ASM seed release for Operator"                            # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative ASM Seed Seal ([closing.seal]) | Z=0 RECORD ]-----------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Binds Body + Audit A.5 Proof Sheet into authoritative Closing Proof Card (`[closing.seal]`).         | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` avoids split status & refuses promotion over non-`+1:PROCEED` Proof Sheets.        | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Reconciles `A.5` `t4_verdict` + `asm_codes.tablet` parity before `[COMMIT]` evaluates.               | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.5 (24 ops x 3 ISAs | prelude-free)"                                                        # | || [C.3.1] BODY    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_DATA_ASM_CODES_TOML_SEALED"                                                                         # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits pass_on (+1:PROCEED) or rest (0:AWAIT) ONLY; refuses -1/NULL & reconciles to Block 1.      : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract_closing | role=abi_dataset | baton_consumers=4  : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 State Witnesses & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms OmniCode core words and CPU instructions stand paired for higher compilers.    : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Pairs 1:1 with `asm_codes.tablet`, locking 4 consumers & Double Rails.    : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : 24 ops x 3 ISAs & prelude-free match `asm_codes.tablet`; passing baton on.  : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Rests ready at standby pending Track 1/2 compiler ISA lowering ingestion.   : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags ISA mnemonic drift, keyword skew, or pair mismatch.      : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Corrupt ALGO-02 seal or prelude coupling breach locks seed ABI safety plane.: || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Romans 16:15 (open:WEB) [C116.171[+-0--]]                                                 : || [C.5] 3RD_KEY   ||
+# ||   :   "Greet Philologus and Julia, Nereus and his sister, and Olympas, and all the saints who are                  : || [C.5] 3RD_TXT   ||
+# ||   :    with them."                                                                                                 : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

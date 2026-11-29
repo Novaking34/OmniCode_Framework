@@ -13,7 +13,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-26                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -82,11 +82,11 @@
 +=========================================================================================================================+===================+
 ////
 
-== Highlighted Required Core (`M.1..M.8`, `23` Tags) & Open Exploratory Extensions -- Static Hemisphere `X` (Part 1)
+== Highlighted Required Core (`M.0..M.9`, `24` Tags) & Open Exploratory Extensions -- Static Hemisphere `X` (Part 1)
 
-Before a single line of implementation compiles, Block 1 (`Metadata`, forming the front half of Static Hemisphere `X = Block 1 + Block 2`) declares scan-alone identity: who owns a file, where it sits in the layer stack, what invariants and data/fallback boundaries it guards, why it exists for both builders and engine architects, and which unique Scriptural seal (`KJV=0` -> `WEB=+1`) binds it end-to-end.
+Before a single line of implementation compiles, Block 1 (`Metadata`, forming the front half of Static Hemisphere `X = Block 1 + Block 2`) declares scan-alone identity as a complete **Block Unit**: who owns a file, where it sits in the layer stack, what invariants and data/fallback boundaries it guards, why it exists for both builders and engine architects, which unique Scriptural seal (`KJV=0` + `WEB=+1`) binds it end-to-end, and its closing `@metadata_contract` gate yielding cleanly into Block 2 (`METADATA --> OPENING`).
 
-Unlike fixed single-layout boilerplate headers, Block 1 highlights its mandatory required core (`[REQ] M.1..M.8` and the `23` canonical tags) while leaving formats, custom `@tags`, and exploratory modules (`M.9+`) open for domain evolution across languages, capsules, and width tiers.
+Unlike fixed single-layout boilerplate headers, Block 1 highlights its mandatory required core (`[REQ] M.1..M.8`, `24` canonical tags, plus Block-Unit `[M.0]` Index & `[M.9]` Handoff Contract) while leaving formats, custom `@tags`, and exploratory modules (`M.10+`) open for domain evolution across languages, capsules, and width tiers.
 
 ////
 +=============================================================================================================================================+
@@ -107,13 +107,17 @@ Unlike fixed single-layout boilerplate headers, Block 1 highlights its mandatory
 +=========================================================================================================================+===================+
 ////
 
-=== Highlighted Required Core (`[REQ] M.1..M.8`, `23` Canonical Tags)
+=== Highlighted Required Core (`[REQ] M.0..M.9`, `24` Canonical Tags)
 
-Required Vault anchors carry `[REQ]` right-gutter markers so both human readers and automated auditors immediately distinguish non-negotiable provenance from exploratory annotations:
+Required Vault anchors carry `[REQ]` right-gutter markers so both human readers and automated auditors immediately distinguish non-negotiable provenance and Block-Unit closure from exploratory annotations:
 
 [cols="1,1,3",options="header"]
 |===
 | Module | Depth | Required Tags & Semantics
+
+| `M.0` Metadata Index `[REQ]`
+| `Z = 0`
+| Blueprint entry map (`Level 2 Modules:` + `M.0` index mapping `M.1..M.9` + `METADATA --> OPENING` flow marker)
 
 | `M.1` Header & Lineage `[REQ]`
 | `Z = 0`
@@ -121,7 +125,7 @@ Required Vault anchors carry `[REQ]` right-gutter markers so both human readers 
 
 | `M.2` Identity & Layer `[REQ]`
 | `Z = 0`
-| `@id`, `@group` (linked into ledger), `@layer`, `@archetype`
+| `@id`, `@group` (linked into ledger & V2 key), `@layer`, `@archetype` (plus optional `@ontology`)
 
 | `M.3` Version & Lifecycle `[REQ]`
 | `Z = 0`
@@ -133,41 +137,45 @@ Required Vault anchors carry `[REQ]` right-gutter markers so both human readers 
 
 | `M.5` Chassis & Scale `[REQ]`
 | `Z = 0`
-| `@chassis`, `@scale` (plus optional `[EXT]` `@format`, `@width_ladder`, `@envelope`, `@tags`)
+| `@chassis`, `@scale` (plus TOML `@wx_safe`, and optional `[EXT]` `@format`, `@width_ladder`, `@envelope`, `@tags`)
 
 | `M.6` Seams & Invariants `[REQ]`
 | `Z = 0`
-| `@seams`, `@invariants`
+| `@seams` (`pairs:` / `in:` / `out:` / `audited_by:`), `@invariants`
 
 | `M.7` Scripture Seal `[REQ]`
 | `Z = -1`
-| `@scripture_kjv` (`0` encrypt key), `@scripture_web` (`+1` decrypt key), `@principle`, `@scripture_seal` (`OMNI-SEAL-V1:<16hex>:<48hex>`)
+| `@scripture_kjv` (`0` encrypt key), `@scripture_web` (`+1` decrypt key), `@principle`, `@scripture_seal` (`OMNI-SEAL-V2:<O\|C>:<24hex>:<48hex>`)
 
 | `M.8` Purpose Brief `[REQ]`
 | `Z = -1`
 | `PURPOSE & ARCHITECTURAL ROLE:` with both `For Everyday Builders:` and `For Systems Programmers & Architects:`
+
+| `M.9` Metadata Contract `[REQ]`
+| `Z = -1`
+| `@metadata_contract` closing handoff gate (`METADATA --> OPENING`, `no_leak=true`) attesting Block 1 integrity
 |===
 
-=== Open Exploratory Tagging (`[EXT]`, `M.9+`) & Multi-Format Profiles
+=== Open Exploratory Tagging (`[EXT]`, `M.10+`) & Multi-Format Profiles
 
-Block 1 intentionally welcomes domain-specific metadata beyond the 23 canonical keys and beyond 3 rigid file archetypes:
+Block 1 intentionally welcomes domain-specific metadata beyond the 24 canonical keys and beyond 3 rigid file archetypes:
 
-* *Non-Penalized Custom `@tags`:* Inside `M.5` or adjacent surface boxes, authors may declare custom tags such as `@format`, `@width_ladder`, `@envelope`, `@tags`, `@cap_policy`, or domain markers. `auditors/metadata.rs` records custom `@tags` cleanly without penalty, while still flagging empty (`@foo` with blank value) declarations.
-* *Open Exploratory Modules (`M.9..M.K`, `M.X`):* Files may append experimental metadata drawers (`M.9`, `M.10`, `M.X`) for new subsystem telemetry without modifying the canonical 8-module core (`M.1..M.8`).
-* *Multi-Format Profiles:* Instead of restricting files to three fixed variants, `@format` and the format family span full Option A `143+1 LF = 144 B` Vault headers, polyglot freestanding C/ASM preludes, rule `.toml`/`.tablet`/`.frame`/`.slate` headers, documentation plaques, `0:MINIMAL` skeleton capsules, and bare identity headers while preserving uniform Block 1 -> Block 5 seal continuity.
+* *Non-Penalized Custom `@tags`:* Inside `M.2`/`M.5` or adjacent surface boxes, authors may declare first-class `@ontology`, `@wx_safe`, `@format`, `@width_ladder`, `@envelope`, `@tags`, `@cap_policy`, or domain markers. `auditors/metadata.rs` records custom `@tags` cleanly without penalty, while still flagging empty (`@foo` with blank value) declarations.
+* *Open Exploratory Modules (`M.10..M.K`, `M.X`):* Files may append experimental metadata drawers (`M.10`, `M.11`, `M.X`) for new subsystem telemetry without disturbing the Block-Unit core (`M.0..M.9`). Existing legacy vaults carrying exploratory `M.9` or lacking `M.0`/`M.9`/`@metadata_contract` stay supported via Quad-State `-1:OUTDATED` (`errors=0`).
+* *Multi-Format Profiles & TOML Option 1 Block 1 Posture:* Instead of restricting files to three fixed variants, `@format` and the format family span full Option A `143+1 LF = 144 B` Vault headers, polyglot freestanding C/ASM preludes, rule `.toml`/`.tablet`/`.frame`/`.slate` headers, documentation plaques, `0:MINIMAL` skeleton capsules, and bare identity headers while preserving uniform Block 1 -> Block 5 seal continuity. Under *TOML Option 1*, TOML files keep Block 1 strictly in `#` comments (keeping `Cargo.toml` and bare TOML parsers compatible), promote first-class `@ontology`, `@wx_safe`, and directional `@seams` (`pairs:` / `out:` / `audited_by:`), and enforce variant-aware *Static Hemisphere `X` Parity* between Block 1 comments and Block 2 tables: `[schema]` matches `@id`, `@version`, `@coordinate`, and `@interface_rev` 1:1; `[track]` matches `@version`, `@coordinate`, and `@interface_rev` 1:1 (preserving short `[track].id` slugs); and `[package]` matches the base `X.Y.Z` SemVer prefix of `@version`.
 
 === End-to-End `ALGO-02` Seal Loop (Block 1 <-> Block 5)
 
-1. `omnicheck seal --mint` looks up the offline KJV (`0`) and WEB (`+1`) verse texts + 5-trit coordinates, checks uniqueness across `validator/ledger/scripture_hash_ledger.toml`, computes the SHA-256 Stream + 8-byte MAC capsule (`OMNI-SEAL-V1`), and updates the Merkle chain head.
+1. `omnicheck seal --mint` looks up the offline KJV (`0`) and WEB (`+1`) verse texts + 5-trit coordinates, checks uniqueness across `validator/ledger/scripture_hash_ledger.toml`, binds `@group` + structural `shape_digest` (including `@metadata_contract` and Blocks 2..5 contracts), derives the deterministic 3rd-key witness, computes `OMNI-SEAL-V2` (`24`-hex HMAC-96 + `48`-hex cipher capsule), and updates the Merkle chain head.
 2. Block 1 embeds the resulting `@scripture_seal` and pair in `M.7`.
-3. Block 5 closes the file with `@scripture_web_echo` echoing the exact Block 1 WEB reference and text (`C.4`), verified cryptographically by `auditors/metadata.rs` and `closing.rs`.
+3. Block 5 closes the file with `@scripture_third_key` (`C.4`/`C.5`) echoing the derived witness mode (`open:WEB` or `close:KJV`), reference, and text, verified cryptographically by `auditors/metadata.rs` and `closing.rs`. Legacy `OMNI-SEAL-V1` + `@scripture_web_echo` files remain supported under `-1:OUTDATED`.
 
 === Quad-State (`T4`) Metadata Conformance
 
-* *`+1:STANDARD`:* Exact `143`-col Vault (`144` B with `LF`), col `123..124` `||` pillar, all `8` required `[REQ]` modules & `23` canonical tags (plus any non-empty `[EXT]` custom `@tags` / `M.9+` modules), valid `OMNI-SEAL-V1` + ledger entry, and matching Block 5 `@scripture_web_echo`.
+* *`+1:STANDARD`:* Exact `143`-col Vault (`144` B with `LF`), col `123..124` `||` pillar, populated right-gutter lane, `M.0` Index + `M.1..M.8` `[REQ]` modules + `M.9` `@metadata_contract` + `METADATA --> OPENING` flow marker, all `24` canonical tags (plus any non-empty `[EXT]` custom `@tags` / `M.10+` modules), valid `OMNI-SEAL-V2`, and matching Block 5 `@scripture_third_key` (with Block 1 <-> Block 2 `X`-Hemisphere parity on TOML).
 * *`0:MINIMAL`:* Clean minimal skeleton-mode Block 1 stub carrying baseline identity while awaiting full Vault expansion (`0` hard errors).
-* *`-1:OUTDATED`:* Genuine rollback-compatible legacy `140`-col Vault (col `120` pillar) or legacy Rev 5 Block 1 passing without breaking builds while itemizing exact upgrade debt.
-* *`NULL:ERROR`:* Missing mandatory Block 1 identity, empty custom `@tag` value, any `0x0D` `CR` byte, broken `140`/`143` wall geometry, `@updated < @created`, bare `@date`, duplicate `(KJV, WEB)` pair, missing Block 5 WEB echo, or MAC verification failure.
+* *`-1:OUTDATED`:* Genuine rollback-compatible legacy `140`-col Vault (col `120` pillar), legacy `OMNI-SEAL-V1` + `@scripture_web_echo`, or `143`-col Block 1 vaults lacking `M.0` Index / `METADATA --> OPENING` / `M.9` `@metadata_contract` passing with `0` hard errors while itemizing exact upgrade debt.
+* *`NULL:ERROR`:* Missing mandatory Block 1 identity, empty custom `@tag` value, malformed `@metadata_contract`, Block 1 <-> Block 2 `X`-Hemisphere identity/version skew, any `0x0D` `CR` byte, broken `140`/`143` wall geometry, `@updated < @created`, bare `@date`, duplicate `(KJV, WEB)` pair, missing Block 5 third key, or MAC verification failure.
 
 ////
 +=============================================================================================================================================+
@@ -200,7 +208,7 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/METADATA_
 == Connected Reference Anchors
 
 * *Overview & Sibling Block Specs:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc] | link:BODY_BLOCK_STANDARD.adoc[BODY_BLOCK_STANDARD.adoc] | link:AUDIT_BLOCK_STANDARD.adoc[AUDIT_BLOCK_STANDARD.adoc] | link:CLOSING_BLOCK_STANDARD.adoc[CLOSING_BLOCK_STANDARD.adoc]
-* *Validator Implementation & Rules:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/metadata.rs[auditors/metadata.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/metadata_standard.toml[metadata_standard.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/metadata_standard.tablet[metadata_standard.tablet] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/metadata_block.h[metadata_block.h]
+* *Validator Implementation & Rules:* link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/omnicheck/src/auditors/metadata.rs[auditors/metadata.rs] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/metadata_standard/metadata_standard.toml[metadata_standard.toml] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/metadata_standard/metadata_standard.tablet[metadata_standard.tablet] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/templates/c/metadata_block.h[metadata_block.h]
 * *Workstation Rulers:* link:../../../../.vscode/settings.json[.vscode/settings.json]
 
 ////

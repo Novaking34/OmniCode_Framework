@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Dual Sentinels Reader)                        | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 no_std pure core | C include/bedrock/readers/sentinels.h parity            | || [M.5] CHASSIS   ||
 // || | @scale         O(N) single-pass byte scan with zero heap allocations; O(1) SentinelTrace spans                  | || [M.5] SCALE     ||
-// || | @seams         in: data/abi/sentinels.{toml,tablet} | peers: readers/sentinels.h | out: readers/mod.rs          | || [M.6] SEAMS     ||
+// || | @seams         in: data/abi/sentinels/sentinels.{toml,tablet} | peer: readers/sentinels.h | out: readers/mod.rs | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 143@123 Option A, 140@120 transitional & 100@77 legacy walls via TabletVaultCursor.  | || [M.6] INVAR 2   ||
 // || |                3. Verifies 4 sub-bands, 13 sentinel bytes (byte_dec == byte_hex), & exact SourceOrigin lines.   | || [M.6] INVAR 3   ||
@@ -249,7 +249,7 @@ fn apply_sentinels_toml_kv(                                                     
     }                                                                                                                // | || [B.1] KV_MATE   ||
     Ok(())                                                                                                           // | || [B.1] KV_OK     ||
 }                                                                                                                    // | || [B.1] FN_KVE    ||
-/** Parses `data/abi/sentinels.toml` into `(SentinelTable, SentinelTrace)` with zero heap. */                        // | || [B.1] TM_DOC1   ||
+/** Parses `data/abi/sentinels/sentinels.toml` into `(SentinelTable, SentinelTrace)` zero-heap. */                   // | || [B.1] TM_DOC1   ||
 /** */                                                                                                               // | || [B.1] TM_DOC2   ||
 /** Preserves exact 1-based line spans per band and sentinel record. */                                              // | || [B.1] TM_DOC3   ||
 /** */                                                                                                               // | || [B.1] TM_DOC4   ||
@@ -313,7 +313,7 @@ pub fn parse_sentinels_toml_with_trace(                                         
     table.validate_invariants()?;                                                                                    // | || [B.1] TM_VAL    ||
     Ok((table, trace))                                                                                               // | || [B.1] TM_OK     ||
 }                                                                                                                    // | || [B.1] FN_TME    ||
-/** Parses `data/abi/sentinels.toml` directly into [`SentinelTable`] without heap allocation. */                     // | || [B.1] TS_DOC1   ||
+/** Parses `data/abi/sentinels/sentinels.toml` directly into [`SentinelTable`] (zero-heap). */                       // | || [B.1] TS_DOC1   ||
 /** */                                                                                                               // | || [B.1] TS_DOC2   ||
 /** # Errors */                                                                                                      // | || [B.1] TS_DOC3   ||
 /** Returns [`ScanError`] if ASCII, TOML values, counts (`4` / `13`), or invariants fail. */                         // | || [B.1] TS_DOC4   ||
@@ -389,7 +389,7 @@ fn parse_tablet_sentinel_row(                                                   
         SourceOrigin::tablet_row(SourceZone::TabletInnerAndGutter, block, room.0, room.1, ln);                       // | || [B.2] PSR_TR2   ||
     Ok(())                                                                                                           // | || [B.2] PSR_OK    ||
 }                                                                                                                    // | || [B.2] FN_PSRE   ||
-/** Parses geometric `data/abi/sentinels.tablet` into `(SentinelTable, SentinelTrace)`. */                           // | || [B.2] TB_DOC1   ||
+/** Parses geometric `data/abi/sentinels/sentinels.tablet` into `(SentinelTable, SentinelTrace)`. */                 // | || [B.2] TB_DOC1   ||
 /** */                                                                                                               // | || [B.2] TB_DOC2   ||
 /** Enforces Option A `143`-col (`123..124` pillar), `140` & `100` walls, W^X and 5-Block order. */                  // | || [B.2] TB_DOC3   ||
 /** */                                                                                                               // | || [B.2] TB_DOC4   ||
@@ -441,7 +441,7 @@ pub fn parse_sentinels_tablet_with_trace(                                       
     table.validate_invariants()?;                                                                                    // | || [B.2] TBT_VAL   ||
     Ok((table, trace))                                                                                               // | || [B.2] TBT_OK    ||
 }                                                                                                                    // | || [B.2] FN_TBTE   ||
-/** Parses geometric `data/abi/sentinels.tablet` directly into [`SentinelTable`]. */                                 // | || [B.2] TS_DOC1   ||
+/** Parses geometric `data/abi/sentinels/sentinels.tablet` directly into [`SentinelTable`]. */                       // | || [B.2] TS_DOC1   ||
 /** */                                                                                                               // | || [B.2] TS_DOC2   ||
 /** Enforces Option A `143`-col / transitional `140` / legacy `100` walls, W^X & 5-Block order. */                   // | || [B.2] TS_DOC3   ||
 /** */                                                                                                               // | || [B.2] TS_DOC4   ||

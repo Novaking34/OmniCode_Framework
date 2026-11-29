@@ -55,7 +55,7 @@
 // Sub-Assembly 2.1: Standard Library & Shared Track 7 Imports
 // -----------------------------------------------------------------------------
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use crate::auditors::metadata::{
@@ -64,11 +64,11 @@ use crate::auditors::metadata::{
 };
 use crate::auditors::opening::{
     has_c_call_token, has_rust_heap_alloc, has_rust_std_import, has_standalone_c_ident,
-    has_standalone_rust_ident, scan_go_import_line, strip_c_comments_on_line,
-    strip_rust_comments_on_line,
+    has_standalone_rust_ident, is_cargo_strict_toml_path, scan_go_import_line,
+    strip_c_comments_on_line, strip_rust_comments_on_line,
 };
 use crate::core::{
-    BodyTier, CheckReport, find_body_frame_span, find_open_border_adoc_span, is_block_banner_line,
+    BodyTier, CheckReport, find_body_card_spans, find_open_border_adoc_span, is_block_banner_line,
     is_open_border_beam, is_supported_vault_width, strip_unquoted_hash,
     strip_vault_comment_prefix, vault_pillar_idx_for_width, vault_room_right_idx_for_width,
 };
@@ -99,8 +99,20 @@ pub struct BodyContractProfile {
     pub org_chart_rooms: Vec<(usize, Option<String>)>,
     /// Detected ordered room indices (`1..=N`) declared via `B.1..B.N` below `B.0`.
     pub rooms_found: Vec<usize>,
+    /// Working `Z=0` subsystem rooms (`B.1..B.K-1`) excluding the `Z=-1` Sanctuary room.
+    pub working_rooms: Vec<usize>,
     /// Shape classifications observed directly on `B.1..B.N` headings below `B.0`.
     pub room_shapes: BTreeMap<usize, Option<String>>,
+    /// Ordered two-level subsection indices `(section, subsection)` seen below `B.0`.
+    pub subsections_found: Vec<(usize, usize)>,
+    /// `Z=0` working rooms missing complete `DOC: WHAT / WHY / HOW` co-located triads.
+    pub working_rooms_missing_doc: Vec<usize>,
+    /// `Z=0` working rooms containing zero `B.x.y` internal subsections.
+    pub working_rooms_missing_subsections: Vec<usize>,
+    /// Line numbers carrying forbidden blank right-hand outer gutters (`||                 ||`).
+    pub blank_gutter_lines: Vec<usize>,
+    /// Non-Cargo tables placed inside Cargo-strict Block 3 (`class=cargo_body`).
+    pub cargo_body_forbidden_tables: Vec<(usize, String)>,
     /// Detected `Z=+1`, `Z=0`, `Z=-1` markers inside Block 3.
     pub z_markers_found: Vec<String>,
     /// True when canonical `[PROTO]` + `BODY --> AUDIT` flow gate appears.
@@ -131,6 +143,8 @@ pub struct BodyContractProfile {
     pub observed_tests: usize,
     /// Observed `[[bin]]` / `[ [[bin]] ]` count inside Block 3.
     pub observed_bins: usize,
+    /// Observed `[alias]` entries inside Cargo config Block 3 (`portable_aliases`).
+    pub observed_aliases: usize,
     /// True when strict Rust / Clippy lint tables appear inside Cargo/slate Block 3.
     pub observed_strict_lints: bool,
     /// True when strict `-Werror` / `OMNI_BEDROCK_STRICT_FLAGS` wiring appears in Block 3.
@@ -188,6 +202,15 @@ pub fn extract_body_profile_with_rules(
     kind: MetadataFileKind,
     rules: &RuleSet,
 ) -> BodyContractProfile {
+    extract_body_profile_inner(None, text, kind, rules)
+}
+
+fn extract_body_profile_inner(
+    path: Option<&Path>,
+    text: &str,
+    kind: MetadataFileKind,
+    rules: &RuleSet,
+) -> BodyContractProfile {
     let mut prof = BodyContractProfile::default();
     let lines: Vec<&str> = text.lines().collect();
 
@@ -239,9 +262,18 @@ pub fn extract_body_profile_with_rules(
         prof.has_skeleton_marker = true;
     }
 
+    let cargo_strict =
+        kind == MetadataFileKind::Toml && path.is_some_and(is_cargo_strict_toml_path);
     let block3_lines = &lines[scan_start..block4_idx];
-    scan_block3_cogs_and_wiring(block3_lines, scan_start + 1, kind, rules, &mut prof);
-    verify_body_contract_consistency(&lines[..block3_idx], kind, rules, &mut prof);
+    scan_block3_cogs_and_wiring(
+        block3_lines,
+        scan_start + 1,
+        kind,
+        cargo_strict,
+        rules,
+        &mut prof,
+    );
+    verify_body_contract_consistency(&lines[..block3_idx], kind, cargo_strict, rules, &mut prof);
 
     prof
 }
@@ -255,24 +287,31 @@ fn inspect_body_frame_geometry(
     rules: &RuleSet,
     prof: &mut BodyContractProfile,
 ) {
-    if let Some((start_ln, end_ln)) = find_body_frame_span(
+    let spans = find_body_card_spans(
         text,
         block3_line,
         block4_line,
         rules.max_line_cols,
         rules.vault_cols,
-    ) {
+    );
+    if !spans.is_empty() {
         prof.has_140_frame = true;
-        let span = &lines[start_ln - 1..end_ln];
-        prof.detected_vault_cols = span.first().copied().map_or(rules.vault_cols, str::len);
-        let errs = inspect_framed_image_span(
-            span,
-            start_ln,
-            "Body Image",
-            kind == MetadataFileKind::Frame,
-            rules,
-        );
-        prof.frame_geometry_errors.extend(errs);
+        let first = spans[0];
+        prof.detected_vault_cols = lines
+            .get(first.0.saturating_sub(1))
+            .copied()
+            .map_or(rules.vault_cols, str::len);
+        for (start_ln, end_ln) in spans {
+            let span = &lines[start_ln - 1..end_ln];
+            let errs = inspect_framed_image_span(
+                span,
+                start_ln,
+                "Body Image",
+                kind == MetadataFileKind::Frame,
+                rules,
+            );
+            prof.frame_geometry_errors.extend(errs);
+        }
         return;
     }
 
@@ -445,9 +484,90 @@ fn is_b0_header_line(clean: &str) -> bool {
         && (clean.contains("B.0:") || clean.contains("[B.0]") || clean.contains("(B.0)"))
 }
 
-fn is_b0_closing_boundary(clean: &str) -> bool {
+fn is_b0_closing_boundary(raw_line: &str, clean: &str) -> bool {
     clean.starts_with("+===")
-        || ((clean.starts_with("+---") || clean.starts_with("+-")) && !clean.contains('['))
+        || (strip_vault_comment_prefix(raw_line).starts_with("|| +---") && !clean.contains('['))
+}
+
+fn is_sanctuary_room_header(raw_line: &str, clean: &str) -> bool {
+    raw_line.contains("Z=-1")
+        || raw_line.contains("[Z:-1]")
+        || (!raw_line.contains("Z=0") && clean.to_ascii_uppercase().contains("SANCTUARY"))
+        || clean.starts_with("+ - [")
+}
+
+fn detect_doc_triad_marker(clean: &str) -> Option<u8> {
+    let body = clean.trim_start_matches('|').trim_start();
+    if body.starts_with("DOC: WHAT") {
+        Some(0)
+    } else if body.starts_with("DOC: WHY") {
+        Some(1)
+    } else if body.starts_with("DOC: HOW") {
+        Some(2)
+    } else {
+        None
+    }
+}
+
+fn detect_subsection_decl(raw_line: &str, clean: &str) -> Option<(usize, usize)> {
+    if raw_line.contains("DOC:")
+        || raw_line.contains("For Everyday")
+        || raw_line.contains("For Systems")
+        || raw_line.contains("@body_contract")
+        || clean.contains("BLOCK 3:")
+        || clean.contains("Level 2 ")
+    {
+        return None;
+    }
+    let body = clean.trim_start_matches('|').trim_start();
+    let rt = raw_line.trim_start();
+    let is_explicit = body.starts_with("---[")
+        || body.starts_with("--- ")
+        || body.starts_with("B.")
+        || rt.starts_with("# ---[")
+        || rt.starts_with("# B.")
+        || rt.starts_with("// ---[")
+        || rt.starts_with("// B.");
+    if !is_explicit {
+        return None;
+    }
+    let bytes = body.as_bytes();
+    for i in 0..bytes.len().saturating_sub(4) {
+        if bytes[i] == b'B' && bytes[i + 1] == b'.' {
+            let prev_ok = i == 0 || matches!(bytes[i - 1], b' ' | b'[' | b'(' | b'-');
+            if !prev_ok {
+                continue;
+            }
+            let mut j = i + 2;
+            while j < bytes.len() && bytes[j].is_ascii_digit() {
+                j += 1;
+            }
+            if j == i + 2 || j >= bytes.len() || bytes[j] != b'.' {
+                continue;
+            }
+            let sec_str = &body[i + 2..j];
+            let mut k = j + 1;
+            while k < bytes.len() && bytes[k].is_ascii_digit() {
+                k += 1;
+            }
+            if k == j + 1 {
+                continue;
+            }
+            let next_ok =
+                k >= bytes.len() || matches!(bytes[k], b':' | b']' | b')' | b' ');
+            if !next_ok {
+                continue;
+            }
+            if let (Ok(sec), Ok(sub_idx)) =
+                (sec_str.parse::<usize>(), body[j + 1..k].parse::<usize>())
+                && sec >= 1
+                && sub_idx >= 1
+            {
+                return Some((sec, sub_idx));
+            }
+        }
+    }
+    None
 }
 
 fn verify_b0_room_contract(scan_start_ln: usize, prof: &mut BodyContractProfile) {
@@ -491,6 +611,7 @@ fn scan_block3_cogs_and_wiring(
     block3_lines: &[&str],
     scan_start_ln: usize,
     kind: MetadataFileKind,
+    cargo_strict: bool,
     rules: &RuleSet,
     prof: &mut BodyContractProfile,
 ) {
@@ -500,6 +621,12 @@ fn scan_block3_cogs_and_wiring(
     let mut has_exec = false;
     let mut has_flow_arrow = false;
     let mut in_b0_box = false;
+    let mut in_sanctuary_aside = false;
+    let mut working_rooms: Vec<usize> = Vec::new();
+    let mut sanctuary_rooms: BTreeSet<usize> = BTreeSet::new();
+    let mut room_doc_flags: BTreeMap<usize, (bool, bool, bool)> = BTreeMap::new();
+    let mut room_last_sub: BTreeMap<usize, usize> = BTreeMap::new();
+    let mut room_sub_count: BTreeMap<usize, usize> = BTreeMap::new();
     let mut st = BodyScanState::default();
 
     for (rel_idx, &raw_line) in block3_lines.iter().enumerate() {
@@ -507,7 +634,14 @@ fn scan_block3_cogs_and_wiring(
         if kind == MetadataFileKind::Adoc && raw_line.trim() == "////" {
             st.last_room = 0;
             in_b0_box = false;
+            in_sanctuary_aside = false;
             continue;
+        }
+        if kind == MetadataFileKind::Toml
+            && is_supported_vault_width(raw_line.len(), rules.vault_cols)
+            && raw_line.ends_with("||                 ||")
+        {
+            prof.blank_gutter_lines.push(line_no);
         }
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
         if clean.contains("@body_skeleton")
@@ -524,8 +658,11 @@ fn scan_block3_cogs_and_wiring(
 
         if is_b0_header_line(&clean) {
             in_b0_box = true;
+            in_sanctuary_aside = false;
         } else if in_b0_box {
-            if is_b0_closing_boundary(&clean) || detect_room_decl_and_shape(&clean).is_some() {
+            if is_b0_closing_boundary(raw_line, &clean)
+                || detect_room_decl_and_shape(&clean).is_some()
+            {
                 in_b0_box = false;
             } else {
                 let b0_nums = extract_b_numbers(&clean, true);
@@ -538,27 +675,84 @@ fn scan_block3_cogs_and_wiring(
             }
         }
 
-        if !in_b0_box
-            && let Some((n, shape)) = detect_room_decl_and_shape(&clean)
-            && n >= 1
-        {
-            if !prof.rooms_found.contains(&n) {
-                prof.rooms_found.push(n);
+        if !in_b0_box {
+            if let Some((n, shape)) = detect_room_decl_and_shape(&clean)
+                && n >= 1
+            {
+                if !prof.rooms_found.contains(&n) {
+                    prof.rooms_found.push(n);
+                }
+                let entry = prof.room_shapes.entry(n).or_insert(None);
+                if entry.is_none() {
+                    *entry = shape;
+                }
+                if prof.has_140_frame && n < st.last_room {
+                    prof.frame_geometry_errors.push((
+                        line_no,
+                        format!(
+                            "Out-of-order Block 3 chambers: B.{} declared before B.{n}",
+                            st.last_room
+                        ),
+                    ));
+                } else {
+                    st.last_room = n;
+                }
+                if is_sanctuary_room_header(raw_line, &clean) {
+                    in_sanctuary_aside = true;
+                    sanctuary_rooms.insert(n);
+                    working_rooms.retain(|&w| w != n);
+                } else {
+                    in_sanctuary_aside = false;
+                    if !sanctuary_rooms.contains(&n) && !working_rooms.contains(&n) {
+                        working_rooms.push(n);
+                    }
+                }
+            } else if is_sanctuary_room_header(raw_line, &clean) {
+                in_sanctuary_aside = true;
             }
-            let entry = prof.room_shapes.entry(n).or_insert(None);
-            if entry.is_none() {
-                *entry = shape;
+
+            if let Some((sec, sub_idx)) = detect_subsection_decl(raw_line, &clean) {
+                prof.subsections_found.push((sec, sub_idx));
+                if st.last_room == 0 || sec != st.last_room {
+                    prof.frame_geometry_errors.push((
+                        line_no,
+                        format!(
+                            "Block 3 subsection B.{sec}.{sub_idx} declared outside parent section \
+                             B.{sec} (active: B.{})",
+                            st.last_room
+                        ),
+                    ));
+                } else {
+                    let prev_sub = room_last_sub.get(&sec).copied().unwrap_or(0);
+                    if sub_idx <= prev_sub {
+                        prof.frame_geometry_errors.push((
+                            line_no,
+                            format!(
+                                "Out-of-order Block 3 subsection: B.{sec}.{sub_idx} declared \
+                                 after B.{sec}.{prev_sub}"
+                            ),
+                        ));
+                    } else {
+                        room_last_sub.insert(sec, sub_idx);
+                        *room_sub_count.entry(sec).or_insert(0) += 1;
+                    }
+                }
             }
-            if prof.has_140_frame && n < st.last_room {
-                prof.frame_geometry_errors.push((
-                    line_no,
-                    format!(
-                        "Out-of-order Block 3 chambers: B.{} declared before B.{n}",
-                        st.last_room
-                    ),
-                ));
-            } else {
-                st.last_room = n;
+
+            if !in_sanctuary_aside
+                && st.last_room > 0
+                && !sanctuary_rooms.contains(&st.last_room)
+                && let Some(slot) = detect_doc_triad_marker(&clean)
+            {
+                let entry = room_doc_flags
+                    .entry(st.last_room)
+                    .or_insert((false, false, false));
+                match slot {
+                    0 => entry.0 = true,
+                    1 => entry.1 = true,
+                    2 => entry.2 = true,
+                    _ => {}
+                }
             }
         }
         for z in &rules.meta_z_markers {
@@ -592,7 +786,13 @@ fn scan_block3_cogs_and_wiring(
         {
             has_systems = true;
         }
-        if let Some(after) = clean.strip_prefix("@body_contract") {
+        if let Some(after) = clean.strip_prefix("@body_contract+") {
+            parse_kv_pipe_tokens(after, &mut prof.declared_contract);
+        } else if let Some(after) = raw_line.trim().strip_prefix("# @body_contract+") {
+            parse_kv_pipe_tokens(after, &mut prof.declared_contract);
+        } else if let Some(after) = raw_line.trim().strip_prefix("// @body_contract+") {
+            parse_kv_pipe_tokens(after, &mut prof.declared_contract);
+        } else if let Some(after) = clean.strip_prefix("@body_contract") {
             parse_kv_pipe_tokens(after, &mut prof.declared_contract);
         } else if let Some(after) = raw_line.trim().strip_prefix("# @body_contract") {
             parse_kv_pipe_tokens(after, &mut prof.declared_contract);
@@ -604,7 +804,28 @@ fn scan_block3_cogs_and_wiring(
             prof.has_content = true;
         }
 
-        inspect_block3_active_line(raw_line, line_no, kind, rules, &mut st, prof);
+        inspect_block3_active_line(
+            raw_line,
+            line_no,
+            kind,
+            cargo_strict,
+            rules,
+            &mut st,
+            prof,
+        );
+    }
+
+    prof.working_rooms = working_rooms.clone();
+    for r in working_rooms {
+        if sanctuary_rooms.contains(&r) {
+            continue;
+        }
+        if room_doc_flags.get(&r).copied() != Some((true, true, true)) {
+            prof.working_rooms_missing_doc.push(r);
+        }
+        if room_sub_count.get(&r).copied().unwrap_or(0) == 0 {
+            prof.working_rooms_missing_subsections.push(r);
+        }
     }
 
     st.flush_layer(prof);
@@ -628,6 +849,7 @@ fn inspect_block3_active_line(
     raw_line: &str,
     line_no: usize,
     kind: MetadataFileKind,
+    cargo_strict: bool,
     rules: &RuleSet,
     st: &mut BodyScanState,
     prof: &mut BodyContractProfile,
@@ -678,7 +900,7 @@ fn inspect_block3_active_line(
     }
     if kind == MetadataFileKind::Toml {
         prof.has_legacy_active_code = true;
-        inspect_toml_block3_line(active, line_no, st, prof);
+        inspect_toml_block3_line(active, line_no, cargo_strict, st, prof);
     }
 }
 
@@ -929,8 +1151,41 @@ fn inspect_go_block3_line(
     }
 }
 
-fn check_section_leakage(sec: &str, line_no: usize, prof: &mut BodyContractProfile) {
-    let leaked = sec == "dependencies"
+fn is_cargo_body_table(sec: &str) -> bool {
+    matches!(
+        sec,
+        "lib"
+            | "bin"
+            | "test"
+            | "bench"
+            | "example"
+            | "lints"
+            | "alias"
+            | "build"
+            | "net"
+            | "env"
+            | "term"
+            | "cargo-new"
+            | "doc"
+            | "future-incompat-report"
+            | "http"
+            | "badges"
+    ) || sec.starts_with("lints.")
+        || sec.starts_with("target.")
+        || sec.starts_with("registries.")
+        || sec.starts_with("source.")
+        || sec.starts_with("patch.")
+        || sec.starts_with("replace.")
+}
+
+fn check_section_leakage(
+    sec: &str,
+    line_no: usize,
+    is_toml: bool,
+    cargo_strict: bool,
+    prof: &mut BodyContractProfile,
+) {
+    let common_leaked = sec == "dependencies"
         || sec == "dev-dependencies"
         || sec == "schema"
         || sec.starts_with("profile.")
@@ -942,10 +1197,28 @@ fn check_section_leakage(sec: &str, line_no: usize, prof: &mut BodyContractProfi
         || sec == "package.metadata.closing"
         || sec.ends_with(".audit")
         || sec.ends_with(".closing");
-    if leaked {
+    let block2_axiom_leaked = is_toml
+        && (sec == "package"
+            || sec.starts_with("package.")
+            || sec == "workspace"
+            || sec.starts_with("workspace.")
+            || sec == "features"
+            || sec == "track"
+            || sec == "ledger"
+            || sec == "opening"
+            || sec.starts_with("opening."));
+    if common_leaked || block2_axiom_leaked {
         prof.leakage_violations.push((
             line_no,
             format!("Section `[{sec}]` belongs in Block 2/4/5, not Block 3"),
+        ));
+    } else if cargo_strict && !is_cargo_body_table(sec) {
+        prof.cargo_body_forbidden_tables.push((
+            line_no,
+            format!(
+                "Cargo-strict Block 3 forbids custom table `[{sec}]`; only Cargo \
+                 manifest/config tables are valid under class=cargo_body"
+            ),
         ));
     }
 }
@@ -979,7 +1252,7 @@ fn inspect_slate_block3_line(
 ) {
     if active.starts_with('[') && active.ends_with(']') {
         let sec = active.trim_matches(|c| c == '[' || c == ']' || c == ' ');
-        check_section_leakage(sec, line_no, prof);
+        check_section_leakage(sec, line_no, false, false, prof);
         st.sec = sec.to_string();
         if sec == "lib" {
             prof.observed_lib += 1;
@@ -1013,6 +1286,7 @@ fn inspect_slate_block3_line(
 fn inspect_toml_block3_line(
     active: &str,
     line_no: usize,
+    cargo_strict: bool,
     st: &mut BodyScanState,
     prof: &mut BodyContractProfile,
 ) {
@@ -1023,14 +1297,17 @@ fn inspect_toml_block3_line(
             .trim_start_matches('[')
             .trim_end_matches(']')
             .trim();
-        check_section_leakage(sec, line_no, prof);
+        check_section_leakage(sec, line_no, true, cargo_strict, prof);
         st.sec = sec.to_string();
         st.in_surfaces_array = false;
         if active.starts_with("[[test]]") {
             prof.observed_tests += 1;
         } else if active.starts_with("[[bin]]") {
             prof.observed_bins += 1;
-        } else if active.starts_with("[[registers]]") || active.starts_with("[[sentinels]]") {
+        } else if active.starts_with("[[registers]]")
+            || active.starts_with("[[sentinels]]")
+            || active.starts_with("[[seals]]")
+        {
             prof.observed_records += 1;
         } else if active.starts_with("[[tiers]]") {
             prof.observed_tiers += 1;
@@ -1080,6 +1357,8 @@ fn inspect_toml_block3_line(
             if r.starts_with('[') && !r.contains(']') {
                 st.in_surfaces_array = true;
             }
+        } else if st.sec == "alias" && !key.is_empty() {
+            prof.observed_aliases += 1;
         }
     }
 }
@@ -1099,7 +1378,7 @@ fn inspect_frame_block3_line(
         }
         if let Some(end) = rest.find(']') {
             let sec = rest[..end].trim();
-            check_section_leakage(sec, line_no, prof);
+            check_section_leakage(sec, line_no, false, false, prof);
             st.sec = sec.to_string();
         }
         st.in_crate_array = false;
@@ -1207,10 +1486,37 @@ fn parse_frame_layer_stmt(stmt: &str, prof: &mut BodyContractProfile) {
 fn verify_body_contract_consistency(
     pre_block3_lines: &[&str],
     kind: MetadataFileKind,
+    cargo_strict: bool,
     rules: &RuleSet,
     prof: &mut BodyContractProfile,
 ) {
     let decl = &prof.declared_contract;
+    if decl.contains_key("binaries") {
+        prof.contradictions.push(
+            "@body_contract uses deprecated key 'binaries='; use canonical 'bins=' instead".into(),
+        );
+    }
+    if let Some(cls) = decl.get("class") {
+        if !rules.body_toml_classes.iter().any(|c| c == cls) {
+            prof.contradictions.push(format!(
+                "@body_contract declares unknown class '{cls}' (allowed: {:?})",
+                rules.body_toml_classes
+            ));
+        } else if kind == MetadataFileKind::Toml {
+            if cargo_strict && cls != "cargo_body" {
+                prof.contradictions.push(format!(
+                    "@body_contract declares class={cls} on Cargo-strict manifest; expected \
+                     class=cargo_body"
+                ));
+            } else if !cargo_strict && cls == "cargo_body" {
+                prof.contradictions.push(
+                    "@body_contract declares class=cargo_body on non-Cargo TOML; expected \
+                     class=toml_body"
+                        .into(),
+                );
+            }
+        }
+    }
     if let Some(arch) = decl.get("archetype")
         && !rules.body_archetypes.iter().any(|a| a == arch)
     {
@@ -1278,17 +1584,39 @@ fn verify_body_contract_consistency(
         check_exact_count_claim(decl, "bins", prof.observed_bins, &mut prof.contradictions);
         check_exact_count_claim(
             decl,
+            "portable_aliases",
+            prof.observed_aliases,
+            &mut prof.contradictions,
+        );
+        check_exact_count_claim(
+            decl,
             "records",
             prof.observed_records,
             &mut prof.contradictions,
         );
         check_exact_count_claim(decl, "tiers", prof.observed_tiers, &mut prof.contradictions);
-        check_exact_count_claim(
-            decl,
-            "subsystems",
-            prof.rooms_found.len(),
-            &mut prof.contradictions,
-        );
+        let strict_working =
+            kind == MetadataFileKind::Toml || !prof.subsections_found.is_empty();
+        let working_cnt = if prof.working_rooms.is_empty() {
+            prof.rooms_found.len()
+        } else {
+            prof.working_rooms.len()
+        };
+        if strict_working {
+            check_exact_count_claim(decl, "subsystems", working_cnt, &mut prof.contradictions);
+        } else if let Some(raw) = decl.get("subsystems") {
+            match raw.parse::<usize>() {
+                Ok(claimed)
+                    if claimed == working_cnt || claimed == prof.rooms_found.len() => {}
+                Ok(claimed) => prof.contradictions.push(format!(
+                    "@body_contract claims subsystems={claimed} while Block 3 declares \
+                     {working_cnt}"
+                )),
+                Err(_) => prof.contradictions.push(format!(
+                    "@body_contract subsystems='{raw}' must be a non-negative integer"
+                )),
+            }
+        }
     }
 
     if decl.get("strict_lints").map(String::as_str) == Some("true") && !prof.observed_strict_lints
@@ -1468,7 +1796,7 @@ pub fn audit_body_with_rules(
     rules: &RuleSet,
     report: &mut CheckReport,
 ) -> BodyAssessment {
-    let profile = extract_body_profile_with_rules(text, kind, rules);
+    let profile = extract_body_profile_inner(Some(path), text, kind, rules);
     let mut hard_errors: Vec<(Option<usize>, String)> = Vec::new();
     let mut gaps: Vec<String> = Vec::new();
 
@@ -1477,6 +1805,9 @@ pub fn audit_body_with_rules(
     }
 
     for (line_no, msg) in &profile.frame_geometry_errors {
+        hard_errors.push((Some(*line_no), msg.clone()));
+    }
+    for (line_no, msg) in &profile.cargo_body_forbidden_tables {
         hard_errors.push((Some(*line_no), msg.clone()));
     }
 
@@ -1559,6 +1890,36 @@ pub fn audit_body_with_rules(
                     "org-chart-shapes (legacy B.0 missing [Square]/<Triangle>/{Circle} tags)"
                         .into(),
                 );
+            }
+            if kind == MetadataFileKind::Toml {
+                if !profile.declared_contract.contains_key("class") {
+                    gaps.push(
+                        "body-class (missing class=toml_body|cargo_body in @body_contract)".into(),
+                    );
+                }
+                if rules.body_require_colocated_doc
+                    && !profile.working_rooms_missing_doc.is_empty()
+                {
+                    gaps.push(format!(
+                        "colocated-doc (rooms {:?} missing DOC: WHAT/WHY/HOW)",
+                        profile.working_rooms_missing_doc
+                    ));
+                }
+                if rules.body_require_subsections
+                    && !profile.working_rooms_missing_subsections.is_empty()
+                {
+                    gaps.push(format!(
+                        "subsections (working rooms {:?} missing B.x.y subsections)",
+                        profile.working_rooms_missing_subsections
+                    ));
+                }
+                if !profile.blank_gutter_lines.is_empty() {
+                    gaps.push(format!(
+                        "blank-gutter ({} line(s) carry empty `||                 ||` right \
+                         gutters)",
+                        profile.blank_gutter_lines.len()
+                    ));
+                }
             }
         }
     } else if rules.body_require_contract && profile.declared_contract.is_empty() {
@@ -1773,6 +2134,11 @@ mod tests {
             let rpad = format!("{right:<16}");
             format!("{lpad}# | || {rpad}||")
         };
+        let sub_rail = |title: &str, right: &str| -> String {
+            let head = format!("| ---[ {title} ]");
+            let dashes = "-".repeat(114usize.saturating_sub(head.len()));
+            row(&format!("{head}{dashes} |"), right)
+        };
         let aside_roof = |title: &str, right: &str| -> String {
             let head = format!("  + - [ {title} ] ");
             let dashes = "-".repeat(114usize.saturating_sub(head.len()));
@@ -1797,18 +2163,45 @@ mod tests {
             row("| - [B.2] <Triangle> Elastic Surfaces Contract", "[B.0] MAP_2"),
             box_floor("[B.0] END"),
             box_roof("B.1: [Square] Downward Layer DAG | Z=0 COGS", "[B.1] Z=0 BOX"),
-            code("[[layers]]", "[B.1] LAYER"),
-            code("name = \"data\"", "[B.1] NAME"),
-            code("rank = 0", "[B.1] RANK"),
-            code("allowed_dependencies = []", "[B.1] DEPS"),
-            code("[[layers]]", "[B.1] LAYER"),
-            code("name = \"bedrock\"", "[B.1] NAME"),
-            code("rank = 1", "[B.1] RANK"),
-            code("allowed_dependencies = [\"data\"]", "[B.1] DEPS"),
+            row(
+                "| DOC: WHAT - Defines ordered architectural layers from bedrock up.",
+                "[B.1] DOC_WHAT",
+            ),
+            row(
+                "| DOC: WHY  - Enforces strict downward dependencies cleanly.",
+                "[B.1] DOC_WHY",
+            ),
+            row(
+                "| DOC: HOW  - Evaluated linearly by omnicheck DAG verification.",
+                "[B.1] DOC_HOW",
+            ),
+            sub_rail("B.1.1: Downward Layer Records", "[B.1.1] LAYERS"),
+            code("[[layers]]", "[B.1.1] LAYER"),
+            code("name = \"data\"", "[B.1.1] NAME"),
+            code("rank = 0", "[B.1.1] RANK"),
+            code("allowed_dependencies = []", "[B.1.1] DEPS"),
+            sub_rail("B.1.2: Bedrock Layer Record", "[B.1.2] BEDROCK"),
+            code("[[layers]]", "[B.1.2] LAYER"),
+            code("name = \"bedrock\"", "[B.1.2] NAME"),
+            code("rank = 1", "[B.1.2] RANK"),
+            code("allowed_dependencies = [\"data\"]", "[B.1.2] DEPS"),
             box_floor("[B.1] END"),
             box_roof("B.2: <Triangle> Elastic Surfaces | Z=0 CONTRACT", "[B.2] Z=0 BOX"),
-            code("[surfaces]", "[B.2] SURFACES"),
-            code("required = [\"clock_entropy\", \"display\"]", "[B.2] REQ"),
+            row(
+                "| DOC: WHAT - Declares required elastic runtime surfaces.",
+                "[B.2] DOC_WHAT",
+            ),
+            row(
+                "| DOC: WHY  - Separates platform contracts from layer topology.",
+                "[B.2] DOC_WHY",
+            ),
+            row(
+                "| DOC: HOW  - Checked by Block 4 host parity guards before launch.",
+                "[B.2] DOC_HOW",
+            ),
+            sub_rail("B.2.1: Required Elastic Surfaces", "[B.2.1] SURFACES"),
+            code("[surfaces]", "[B.2.1] SURFS"),
+            code("required = [\"clock_entropy\", \"display\"]", "[B.2.1] REQ"),
             box_floor("[B.2] END"),
             aside_roof("WHY: Dual-Audience Rationale | Z=-1 SANCTUARY", "[Z:-1] WHY"),
             row("  : For Everyday Builders: Lower ranks stay simple foundations.", "[Z:-1] HUMAN"),
@@ -1820,7 +2213,7 @@ mod tests {
             aside_roof("Contract & Block 4 Handoff | Z=-1 SANCTUARY", "[Z:-1] CONTRACT"),
             row(
                 concat!(
-                    "  : @body_contract archetype=operational|layers=2",
+                    "  : @body_contract class=toml_body|archetype=operational|layers=2",
                     "|surfaces=2|acyclic_dag=true|no_leak=true",
                 ),
                 "[Z:-1] PROMISE",
@@ -1915,14 +2308,35 @@ mod tests {
             format!("{b10_head}{}+", "-".repeat(114usize.saturating_sub(b10_head.len()))),
             "[B.10] Z=0 BOX"
         );
+        let b10_dw = format!(
+            "# || {:<117}|| {:<16}||",
+            "| DOC: WHAT - Tail room probe.", "[B.10] DOC_WHAT"
+        );
+        let b10_dy = format!(
+            "# || {:<117}|| {:<16}||",
+            "| DOC: WHY  - Open-ended scaling.", "[B.10] DOC_WHY"
+        );
+        let b10_dh = format!(
+            "# || {:<117}|| {:<16}||",
+            "| DOC: HOW  - Static B.10 marker.", "[B.10] DOC_HOW"
+        );
+        let b10_shead = "| ---[ B.10.1: Tail Markers ]";
+        let b10_sub = format!(
+            "# || {:<117}|| {:<16}||",
+            format!("{b10_shead}{} |", "-".repeat(114usize.saturating_sub(b10_shead.len()))),
+            "[B.10.1] SUB"
+        );
         let b10_row = format!("# || {:<117}|| {:<16}||", "| Pure B.10 marker.", "[B.10] INFO");
         let b10_floor = format!("+{}+", "-".repeat(114));
         let b10_end = format!("# || {:<117}|| {:<16}||", b10_floor, "[B.10] END");
         let end_b0 = format!("# || {:<117}|| {:<16}||", b10_floor, "[B.0] END");
         let end_b2 = format!("# || {:<117}|| {:<16}||", b10_floor, "[B.2] END");
+        let b10_block = format!(
+            "{end_b2}\n{b10_hdr}\n{b10_dw}\n{b10_dy}\n{b10_dh}\n{b10_sub}\n{b10_row}\n{b10_end}"
+        );
         let open_ended = sample_standard_body_toml()
             .replacen(&end_b0, &format!("{tail_row}\n{end_b0}"), 1)
-            .replacen(&end_b2, &format!("{end_b2}\n{b10_hdr}\n{b10_row}\n{b10_end}"), 1);
+            .replacen(&end_b2, &b10_block, 1);
         let mut r_ext = CheckReport::default();
         let a_ext = audit_body_with_rules(
             Path::new("b10.toml"),
@@ -1934,6 +2348,7 @@ mod tests {
         assert_eq!(r_ext.verdict(), T4Verdict::Proceed, "{:?}", r_ext.issues);
         assert_eq!(a_ext.tier, BodyTier::Standard, "gaps: {:?}", a_ext.gaps);
         assert_eq!(a_ext.profile.rooms_found, vec![1, 2, 10]);
+        assert!(a_ext.profile.subsections_found.contains(&(10, 1)));
     }
 
     // -------------------------------------------------------------------------
@@ -2181,6 +2596,318 @@ mod tests {
         assert_eq!(a_ex.tier, BodyTier::AlignedOutdated);
         assert_eq!(r_ex.error_count(), 0);
         assert!(a_ex.gaps.iter().any(|g| g.contains("flow-proto")));
+    }
+
+    #[test]
+    fn test_body_subsections_classes_b0_diagram_and_debt_gaps() {
+        let rules = RuleSet::builtin_rev5();
+        let row = |left: &str, right: &str| format!("# || {left:<117}|| {right:<16}||");
+        let end_b0 = format!("# || +{}+ || [B.0] END        ||", "-".repeat(114));
+
+        // 1. Embedded ASCII diagram inside B.0 stays bounded within B.0.
+        let diagram_rows = [
+            row("|  +--- 512B SECTOR / TEST BOX ---+", "[B.0] DIAGRAM"),
+            row("|  | B.90=IGNORE_ME               |", "[B.0] DIAG_ROW"),
+            row("|  +------------------------------+", "[B.0] DIAG_END"),
+        ]
+        .join("\n");
+        let with_diagram = sample_standard_body_toml()
+            .replacen(&end_b0, &format!("{diagram_rows}\n{end_b0}"), 1);
+        let mut r_diag = CheckReport::default();
+        let a_diag = audit_body_with_rules(
+            Path::new("registers.toml"),
+            &with_diagram,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_diag,
+        );
+        assert_eq!(
+            a_diag.tier,
+            BodyTier::Standard,
+            "gaps: {:?}, issues: {:?}",
+            a_diag.gaps,
+            r_diag.issues
+        );
+        assert_eq!(a_diag.profile.rooms_found, vec![1, 2]);
+        assert!(!a_diag.profile.rooms_found.contains(&90));
+
+        // 2. Wrong-parent and out-of-order subsections fail hard.
+        let wrong_parent = sample_standard_body_toml()
+            .replacen("B.1.2: Bedrock Layer Record", "B.2.1: Wrong Parent Record ", 1);
+        let mut r_wp = CheckReport::default();
+        let a_wp = audit_body_with_rules(
+            Path::new("wrong_parent.toml"),
+            &wrong_parent,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_wp,
+        );
+        assert_eq!(a_wp.tier, BodyTier::Misaligned);
+        assert!(r_wp.issues.iter().any(|i| i.message.contains("outside parent section")));
+
+        let out_of_order_sub = sample_standard_body_toml()
+            .replacen("B.1.2: Bedrock Layer Record", "B.1.1: Duplicate Reorder  ", 1);
+        let mut r_oo = CheckReport::default();
+        let a_oo = audit_body_with_rules(
+            Path::new("ooo_sub.toml"),
+            &out_of_order_sub,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_oo,
+        );
+        assert_eq!(a_oo.tier, BodyTier::Misaligned);
+        assert!(r_oo.issues.iter().any(|i| i.message.contains("Out-of-order Block 3 subsection")));
+
+        // 3. Cargo-strict firewall: forbidden tables & class mismatches fail hard.
+        let cargo_template = include_str!("../../../templates/toml/body_block_cargo.toml");
+        let full_cargo = format!(
+            "# BLOCK 1: METADATA\n# BLOCK 2: OPENING\n\n{cargo_template}\n# BLOCK 4: AUDIT\n\
+             # BLOCK 5: CLOSING\n"
+        );
+        let mut r_cg = CheckReport::default();
+        let a_cg = audit_body_with_rules(
+            Path::new("Cargo.toml"),
+            &full_cargo,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_cg,
+        );
+        assert_eq!(
+            a_cg.tier,
+            BodyTier::Standard,
+            "gaps: {:?}, issues: {:?}",
+            a_cg.gaps,
+            r_cg.issues
+        );
+        assert_eq!(
+            a_cg.profile.declared_contract.get("class").map(String::as_str),
+            Some("cargo_body")
+        );
+        assert!(a_cg.profile.subsections_found.contains(&(1, 1)));
+        assert!(a_cg.profile.subsections_found.contains(&(4, 2)));
+
+        let cargo_wrong_class = full_cargo.replace("class=cargo_body", "class=toml_body ");
+        let mut r_cwc = CheckReport::default();
+        let a_cwc = audit_body_with_rules(
+            Path::new("Cargo.toml"),
+            &cargo_wrong_class,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_cwc,
+        );
+        assert_eq!(a_cwc.tier, BodyTier::Misaligned);
+
+        let toml_wrong_class = sample_standard_body_toml()
+            .replacen("class=toml_body", "class=cargo_body", 1);
+        let mut r_twc = CheckReport::default();
+        let a_twc = audit_body_with_rules(
+            Path::new("registry.toml"),
+            &toml_wrong_class,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_twc,
+        );
+        assert_eq!(a_twc.tier, BodyTier::Misaligned);
+
+        let cargo_forbidden_table = full_cargo.replacen("\n[lib]", "\n[tiers]", 1);
+        let mut r_cft = CheckReport::default();
+        let a_cft = audit_body_with_rules(
+            Path::new("Cargo.toml"),
+            &cargo_forbidden_table,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_cft,
+        );
+        assert_eq!(a_cft.tier, BodyTier::Misaligned);
+        assert!(!a_cft.profile.cargo_body_forbidden_tables.is_empty());
+
+        let cargo_block2_leak = full_cargo.replacen("\n[lib]", "\n[package]", 1);
+        let mut r_cbl = CheckReport::default();
+        let a_cbl = audit_body_with_rules(
+            Path::new("Cargo.toml"),
+            &cargo_block2_leak,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_cbl,
+        );
+        assert_eq!(a_cbl.tier, BodyTier::Misaligned);
+        assert!(!a_cbl.profile.leakage_violations.is_empty());
+
+        // 4. Deprecated binaries= rejected, [[seals]] counted, @body_contract+ merged.
+        let binaries_dep = full_cargo.replacen("bins=1", "binaries=1", 1);
+        let mut r_bin = CheckReport::default();
+        let a_bin = audit_body_with_rules(
+            Path::new("Cargo.toml"),
+            &binaries_dep,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_bin,
+        );
+        assert_eq!(a_bin.tier, BodyTier::Misaligned);
+        assert!(r_bin.issues.iter().any(|i| i.message.contains("binaries=")));
+
+        let seals_cont = sample_standard_body_toml()
+            .replacen("[[layers]]", "[[seals]] ", 1)
+            .replacen("[[layers]]", "[[seals]] ", 1)
+            .replacen(
+                "| DOC: WHY  - Enforces strict downward dependencies cleanly.",
+                "| DOC: WHY  - Enforces seal record ordering cleanly.        ",
+                1,
+            )
+            .replacen("allowed_dependencies = []", "seq = 1                  ", 1)
+            .replacen("allowed_dependencies = [\"data\"]", "seq = 2                        ", 1)
+            .replacen(
+                "archetype=operational|layers=2|surfaces=2|acyclic_dag=true|no_leak=true",
+                "archetype=data_contract|surfaces=2|no_leak=true                        ",
+                1,
+            )
+            .replacen(
+                "BODY --> AUDIT staged cleanly without Block 2/4/5 leaks.",
+                "@body_contract+ records=2                               ",
+                1,
+            );
+        let mut r_sc = CheckReport::default();
+        let a_sc = audit_body_with_rules(
+            Path::new("seals.toml"),
+            &seals_cont,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_sc,
+        );
+        assert_eq!(
+            a_sc.tier,
+            BodyTier::Standard,
+            "gaps: {:?}, issues: {:?}",
+            a_sc.gaps,
+            r_sc.issues
+        );
+        assert_eq!(a_sc.profile.observed_records, 2);
+
+        // 5. Missing DOC / subsection / blank gutter -> -1:OUTDATED, 0 errors.
+        let missing_sub_and_doc = sample_standard_body_toml()
+            .replacen("DOC: WHY", "NOTE_WHY", 1)
+            .replacen("B.2.1: Required Elastic Surfaces", "TOPIC_NOTE: Elastic Surfaces    ", 1)
+            .replacen("[B.2] Z=0 BOX   ", "                ", 1);
+        let mut r_debt = CheckReport::default();
+        let a_debt = audit_body_with_rules(
+            Path::new("debt.toml"),
+            &missing_sub_and_doc,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_debt,
+        );
+        assert_eq!(a_debt.tier, BodyTier::AlignedOutdated, "issues: {:?}", r_debt.issues);
+        assert_eq!(r_debt.error_count(), 0);
+        assert!(a_debt.gaps.iter().any(|g| g.contains("colocated-doc")));
+        assert!(a_debt.gaps.iter().any(|g| g.contains("subsections")));
+        assert!(a_debt.gaps.iter().any(|g| g.contains("blank-gutter")));
+
+        // 6. Strict TOML subsystems=working_rooms vs legacy non-TOML rooms_found compat.
+        let toml_strict_sub = seals_cont
+            .replacen("records=2", "subsystems=2", 1)
+            .replacen("Contract & Block 4 Handoff", "B.3: Contract & Block 4", 1);
+        let mut r_ts_ok = CheckReport::default();
+        let a_ts_ok = audit_body_with_rules(
+            Path::new("sub_ok.toml"),
+            &toml_strict_sub,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_ts_ok,
+        );
+        assert!(a_ts_ok.profile.contradictions.is_empty(), "{:?}", a_ts_ok.profile.contradictions);
+        let toml_strict_bad = toml_strict_sub.replacen("subsystems=2", "subsystems=3", 1);
+        let mut r_ts_bad = CheckReport::default();
+        let a_ts_bad = audit_body_with_rules(
+            Path::new("sub_bad.toml"),
+            &toml_strict_bad,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_ts_bad,
+        );
+        assert_eq!(a_ts_bad.tier, BodyTier::Misaligned);
+
+        let c_legacy = sample_standard_body_c("facade_umbrella", "")
+            .replacen("Contract & Block 4 Handoff", "B.2: Contract & Block 4", 1)
+            .replacen("subsystems=1", "subsystems=2", 1);
+        let mut r_c_ok = CheckReport::default();
+        let a_c_ok = audit_body_with_rules(
+            Path::new("legacy.h"),
+            &c_legacy,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_c_ok,
+        );
+        assert!(a_c_ok.profile.contradictions.is_empty(), "{:?}", a_c_ok.profile.contradictions);
+        let c_legacy_bad = c_legacy.replacen("subsystems=2", "subsystems=9", 1);
+        let mut r_c_bad = CheckReport::default();
+        let a_c_bad = audit_body_with_rules(
+            Path::new("legacy_bad.h"),
+            &c_legacy_bad,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_c_bad,
+        );
+        assert_eq!(a_c_bad.tier, BodyTier::Misaligned);
+    }
+
+    #[test]
+    fn test_cargo_body_enforces_portable_aliases_count() {
+        let rules = RuleSet::builtin_rev5();
+        let cargo_template = include_str!("../../../templates/toml/body_block_cargo.toml");
+        let code_row = |code: &str, tag: &str| format!("{code:<118}# | || {tag:<16}||");
+        let alias_block = [
+            code_row("[alias]", "[B.1.1] ALIAS"),
+            code_row("lint = \"clippy --all-targets -- -D warnings\"", "[B.1.1] LINT_AL"),
+            code_row("docs = \"doc --no-deps --document-private-items\"", "[B.1.1] DOCS_AL"),
+        ]
+        .join("\n");
+        let base_cfg = format!(
+            "# BLOCK 1: METADATA\n# BLOCK 2: OPENING\n\n{cargo_template}\n\
+             # BLOCK 4: AUDIT\n# BLOCK 5: CLOSING\n"
+        );
+        let target_anchor = code_row("path = \"src/lib.rs\"", "[B.1.1] PATH");
+        let with_aliases = base_cfg
+            .replacen(&target_anchor, &format!("{target_anchor}\n{alias_block}"), 1)
+            .replacen(
+                &format!(": @body_contract+ {:<95}:", "no_leak=true"),
+                &format!(": @body_contract+ {:<95}:", "no_leak=true | portable_aliases=2"),
+                1,
+            );
+        assert!(with_aliases.contains("portable_aliases=2"));
+
+        let mut r_ok = CheckReport::default();
+        let a_ok = audit_body_with_rules(
+            Path::new(".cargo/config.toml"),
+            &with_aliases,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_ok,
+        );
+        assert_eq!(
+            a_ok.tier,
+            BodyTier::Standard,
+            "gaps: {:?}, issues: {:?}",
+            a_ok.gaps,
+            r_ok.issues
+        );
+        assert_eq!(a_ok.profile.observed_aliases, 2);
+        assert!(a_ok.profile.contradictions.is_empty(), "{:?}", a_ok.profile.contradictions);
+
+        let bad_count = with_aliases.replacen("portable_aliases=2", "portable_aliases=5", 1);
+        let mut r_bad = CheckReport::default();
+        let a_bad = audit_body_with_rules(
+            Path::new(".cargo/config.toml"),
+            &bad_count,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_bad,
+        );
+        assert_eq!(a_bad.tier, BodyTier::Misaligned);
+        assert!(
+            r_bad.issues.iter().any(|i| i.message.contains("portable_aliases")),
+            "{:?}",
+            r_bad.issues
+        );
     }
 
     // -------------------------------------------------------------------------

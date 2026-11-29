@@ -125,7 +125,7 @@
 # ||                                                                                                                      || [B.2] OPEN      ||
 # || +---[ B.2: Dual-Reader Cross-Standard Parity Roster ([ [[probe]] ]) | Z=0 PARITY COG ]-----------------------------+ || [B.2] Z=0 BOX   ||
 [ [[probe]] ]                                                                                                         # | || [B.2] PROBE_1   ||
-  . parity_matrix => "tests/unit/bedrock/c_dual_reader_parity.c"                                                      # | || [B.2] P1_SRC    ||
+  . parity_matrix => "tests/unit/bedrock/readers/c_dual_reader_parity.c"                                              # | || [B.2] P1_SRC    ||
     c_standards   := [ "99", "11", "17", "23" ]                                                                       # | || [B.2] P1_C      ||
     cxx_standards := [ "20", "23" ]                                                                                   # | || [B.2] P1_CXX    ||
     argv_payload  => [ "${CMAKE_CURRENT_SOURCE_DIR}" ]                                                                # | || [B.2] P1_ARGV   ||
@@ -133,32 +133,32 @@
 # ||                                                                                                                      || [B.3] OPEN      ||
 # || +---[ B.3: Split-Guard Orchestrator & Preflight Roster ([ [[probe]] ]) | Z=0 ORCH COG ]----------------------------+ || [B.3] Z=0 BOX   ||
 [ [[probe]] ]                                                                                                         # | || [B.3] PROBE_2   ||
-  . orchestrator  => "tests/unit/bedrock/c_bedrock_orchestrator_test.c"                                               # | || [B.3] P2_SRC    ||
+  . orchestrator  => "tests/unit/bedrock/orchestrator/c_bedrock_orchestrator_test.c"                                  # | || [B.3] P2_SRC    ||
     c_standards   := [ "99", "11", "17", "23" ]                                                                       # | || [B.3] P2_C      ||
     cxx_standards := [ "20", "23" ]                                                                                   # | || [B.3] P2_CXX    ||
     verifies      => "OMNI_BEDROCK_NEED_* split-guard DAG & OMNI_BEDROCK_PREFLIGHT_OK"                                # | || [B.3] P2_VERIFY ||
 [ [[probe]] ]                                                                                                         # | || [B.3] PROBE_3   ||
-  . prelude       => "tests/unit/bedrock/c_prelude_test.c"                                                            # | || [B.3] P3A_SRC   ||
+  . prelude       => "tests/unit/bedrock/prelude/c_prelude_test.c"                                                    # | || [B.3] P3A_SRC   ||
     c_standards   := [ "99", "11", "17", "23" ]                                                                       # | || [B.3] P3A_C     ||
     cxx_standards := [ "20", "23" ]                                                                                   # | || [B.3] P3A_CXX   ||
     verifies      => "standalone Floor 0 prelude leaves and orchestrator 0x00..0x3F"                                  # | || [B.3] P3A_VERIFY||
 [ [[probe]] ]                                                                                                         # | || [B.3] PROBE_4   ||
-  . chassis       => "tests/unit/bedrock/c_chassis_test.c"                                                            # | || [B.3] P3_SRC    ||
+  . chassis       => "tests/unit/bedrock/chassis/c_chassis_test.c"                                                    # | || [B.3] P3_SRC    ||
     c_standards   := [ "99", "11", "17", "23" ]                                                                       # | || [B.3] P3_C      ||
     cxx_standards := [ "20", "23" ]                                                                                   # | || [B.3] P3_CXX    ||
     verifies      => "standalone Floor 0 prelude.h + Floor 1 chassis.h without bedrock.h"                             # | || [B.3] P3_VERIFY ||
 [ [[probe]] ]                                                                                                         # | || [B.3] PROBE_5   ||
-  . sentinels     => "tests/unit/bedrock/c_sentinels_test.c"                                                          # | || [B.3] P4A_SRC   ||
+  . sentinels     => "tests/unit/bedrock/sentinels/c_sentinels_test.c"                                                # | || [B.3] P4A_SRC   ||
     c_standards   := [ "99", "11", "17", "23" ]                                                                       # | || [B.3] P4A_C     ||
     cxx_standards := [ "20", "23" ]                                                                                   # | || [B.3] P4A_CXX   ||
     verifies      => "standalone Floor 2A sentinels leaves and hub 0x00..0x07"                                        # | || [B.3] P4A_VERIFY||
 [ [[probe]] ]                                                                                                         # | || [B.3] PROBE_6   ||
-  . scan          => "tests/unit/bedrock/c_scan_test.c"                                                               # | || [B.3] P5_SRC    ||
+  . scan          => "tests/unit/bedrock/scan/c_scan_test.c"                                                          # | || [B.3] P5_SRC    ||
     c_standards   := [ "99", "11", "17", "23" ]                                                                       # | || [B.3] P5_C      ||
     cxx_standards := [ "20", "23" ]                                                                                   # | || [B.3] P5_CXX    ||
     verifies      => "standalone Floor 2B scan leaves and hub 0x00..0x07"                                             # | || [B.3] P5_VERIFY ||
 [ [[probe]] ]                                                                                                         # | || [B.3] PROBE_6B  ||
-  . trit          => "tests/unit/bedrock/c_trit_test.c"                                                               # | || [B.3] P6_SRC    ||
+  . trit          => "tests/unit/bedrock/trit/c_trit_test.c"                                                          # | || [B.3] P6_SRC    ||
     c_standards   := [ "99", "11", "17", "23" ]                                                                       # | || [B.3] P6_C      ||
     cxx_standards := [ "20", "23" ]                                                                                   # | || [B.3] P6_CXX    ||
     verifies      => "standalone Floor 2C trit stages 0x00..0x07 & 8 byte packs"                                      # | || [B.3] P6_VERIFY ||

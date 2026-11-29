@@ -1,56 +1,72 @@
 # +=======================================================================================================================+===================+
-# || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & 3RD KEY | AUDIT --> CLOSING                   | [Z:+1] CLOSE               || [Z:+1] CLOSING  ||
-# || Level 2 Rooms: [C.0] Index | [C.1] Handoff | [C.2] T4 Positions | [C.3] Seal | [C.4] WHY | [C.5] 3rd Key             || [Z:0] BLUEPRINT ||
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# ||                                                                                                                      ||                 ||
-# || +---[ C.0: CLOSING INDEX & Output Switchboard (C.0 -> C.1..C.5) | Z=0 BENCH ]--------------------------------------+ || [C.0] INDEX     ||
-# || | - [C.1] [closing.handoff]   : Baton consumers & live passive data export (passive data; zero runtime entry).     | || [C.0] ITEM_1    ||
-# || | - [C.2] [closing.positions] : Explicit Quad-State T4 positions (+1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT). | || [C.0] ITEM_2    ||
-# || | - [C.3] [closing.seal]      : Authoritative `t4_state`, reconciliation verdict & final sealed coordinate status. | || [C.0] ITEM_3    ||
-# || | - [C.4] Dual WHY & Contract : Human + architect closing sign-off & `@closing_contract` zero-leak attestation.    | || [C.0] ITEM_4    ||
-# || | - [C.5] Outward 3rd Key     : Derived Block 5 `@scripture_third_key` witness at SANCTUARY bottom (logical EOF).  | || [C.0] ITEM_5    ||
-# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
-# ||                                                                                                                      ||                 ||
-# || +---[ C.1: Baton Handoff & Downstream Consumers ([closing.handoff]) | Z=0 BATON ]----------------------------------+ || [C.1] HANDOFF   ||
-# ||   + - [ DOC: Consumer Surface & Manifest Notes ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-# ||   : Everyday: Names which Track tools read this validated data contract once Block 4 finishes checking it.         : ||                 ||
-# ||   : Systems : Cargo.toml maps `[profile.dev]`/`[profile.release]` + `[package.metadata.closing]` in C.1..C.3.      : ||                 ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
-[closing.handoff]                                                                                                     # | || [C.1] TABLE     ||
-t4_state = "+1:PROCEED"                                                                                               # | || [C.1] STATE     ||
-status = "TEMPLATE_TOML_SEALED"                                                                                       # | || [C.1] STATUS    ||
-baton_consumers = ["track_0", "track_7"]                                                                              # | || [C.1] CONSUMERS ||
-# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
-# ||                                                                                                                      ||                 ||
-# || +---[ C.2: Quad-State T4 Operational Switch Positions ([closing.positions]) | Z=0 T4 ]-----------------------------+ || [C.2] T4_SWITCH ||
-# ||   + - [ DOC: Four Unambiguous Promotion States ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-# ||   : Everyday: Spells out all four operational switch positions before downstream files consume this contract.      : ||                 ||
-# ||   : Systems : Machine-readable T4 position table paired strictly with `@closing_contract t4_positions=4`.          : ||                 ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
-[closing.positions]                                                                                                   # | || [C.2] POSITIONS ||
-proceed_pos1 = "+1:PROCEED -> 5/5 +1:STANDARD verified + seal valid; ready for consumers"                             # | || [C.2] POS_1     ||
-await_0 = "0:AWAIT -> Healthy standby waiting on paired .tablet or next milestone"                                    # | || [C.2] POS_2     ||
-rollback_neg1 = "-1:ROLLBACK -> Schema mismatch, missing table, or geometry slip pre-HALT"                            # | || [C.2] POS_3     ||
-halt_null = "NULL:HALT -> Corrupt ALGO-02 seal, dependency leak, or W^X breach locks gate"                            # | || [C.2] POS_4     ||
-# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
-# ||                                                                                                                      ||                 ||
-# || +---[ C.3: Final Reconciliation Seal ([closing.seal]) | Z=0 SEAL ]-------------------------------------------------+ || [C.3] SEAL      ||
-[closing.seal]                                                                                                        # | || [C.3] TABLE     ||
-coordinate = "v0.1.3-dev"                                                                                             # | || [C.3] COORD     ||
-t4_state = "+1:PROCEED"                                                                                               # | || [C.3] STATE     ||
-reconciliation = "+1:PROCEED"                                                                                         # | || [C.3] RECONCILE ||
-status = "TEMPLATE_TOML_SEALED"                                                                                       # | || [C.3] SEALED    ||
-# || +------------------------------------------------------------------------------------------------------------------+ ||                 ||
-# ||                                                                                                                      ||                 ||
-# ||   + - [ C.4: Dual-Audience Closing WHY & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] WHY_SEAL  ||
-# ||   : For Everyday Builders: Confirms who receives this contract, prints all four safety positions, and closes out.  : || [C.4] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Exports 2 baton_consumers, matches `t4_state=+1:PROCEED`, and passes W^X. : || [C.4] ENGINE    ||
-# ||   : @closing_contract archetype=toml_data_closing | baton_consumers=2                                              : || [C.4] CONTRACT  ||
-# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true                        : || [C.4] CONTRACT+ ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
-# ||                                                                                                                      ||                 ||
-# ||   + - [ C.5: OUTWARD 3RD KEY WITNESS (FROM M.7 KJV+WEB) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + || [C.5] THIRD_KEY ||
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=<role> | AUDIT --> CLOSING) | Z=0 T4 OUTPUT PORT ]-------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Standard TOML data/rule/policy contract (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).   | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` consumer batons & `stateless_exempt` orchestrator delegation.     | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail reverse walk. | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.K` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13/14-key `@closing_contract`.            | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key` seal.        | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Declares operational role, `stateless_exempt` init delegation & downstream `baton_consumers`.        | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden runtime init: pure data contracts delegate startup to their named Track orchestrator.    | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers verify Block 4 Proof Sheet before accepting the baton emitted by `[closing.handoff]`.      | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Consumer Routing & Lifecycle Delegation ([closing.handoff]) ]--------------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "data_contract"                                                                                                # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_7:validator/omnicheck"                                                                          # | || [C.1.1] ORCHEST ||
+baton_consumers = ["track_0", "track_7"]                                                                              # | || [C.1.1] BATONS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> 5/5 +1:STANDARD verified + Double Rails clear; handing baton forward"                   # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Healthy standby settled cleanly or awaiting paired artifact / milestone"                        # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes schema or proof skew"                        # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks gate"                            # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 proof bench)"                                         # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates fault; stays awake & shifts to 0:AWAIT cleanly"                          # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operator lock"                              # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Formalizes Body + Audit Proof Sheet into one authoritative Proof Card (`[closing.seal]`).            | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates duplicated status fields & forbids promotion over non-PROCEED Proofs.   | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict` & Block 1 coordinate (`proof_bound=true`).                  | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "[audit.proof_sheet]"                                                                               # | || [C.3.1] PS_REF  ||
+body_ref = "B.1..B.K"                                                                                                 # | || [C.3.1] BD_REF  ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4_ST   ||
+reconciliation = "+1:PROCEED"                                                                                         # | || [C.3.1] RECON   ||
+status = "TEMPLATE_TOML_SEALED"                                                                                       # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits ONLY when pass_on (+1:PROCEED) or settled at rest (0:AWAIT); refuses -1/NULL back to B1.   : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=toml_data_closing | role=data_contract | baton_consumers=2    : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms who receives the baton, four clear safety exits, commit state & matching seal. : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Exports 2 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.   : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; committing baton forward cleanly to consumers.   : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Contract sits calmly at rest without drift until next trigger or companion. : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints broken Proof, key, or geometry fault into DAR map.   : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, dep leak, or Double HALT locks downstream promotion.   : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key <Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]                               : || [C.5] THIRD_REF ||
 # ||   :   "<Exact Track 3 .txt verse text of derived 3rd key witness>"                                                 : || [C.5] THIRD_TXT ||
-# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
 # +=======================================================================================================================+===================+

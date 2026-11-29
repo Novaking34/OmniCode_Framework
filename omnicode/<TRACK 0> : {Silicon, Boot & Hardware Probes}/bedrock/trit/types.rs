@@ -416,7 +416,7 @@ mod tests {                                                                     
     fn test_trit_types_sec2_never_fail_null_traps() {                                                                // | || [A.3] T2_FN     ||
         assert_eq!(T4Trit::clamp(3), T4Trit::Null);                                                                  // | || [A.3] T2_A1     ||
         assert_eq!(T4Trit::clamp(255).to_i8(), None);                                                                // | || [A.3] T2_A2     ||
-        assert!(DualRail16::new(0x0100, 0x0100).is_clean() == false);                                                // | || [A.3] T2_A3     ||
+        assert!(!DualRail16::new(0x0100, 0x0100).is_clean());                                                        // | || [A.3] T2_A3     ||
         assert_eq!(TritError::NullPoison.as_byte(), 0xF3);                                                           // | || [A.3] T2_A4     ||
     }                                                                                                                // | || [A.3] T2_END    ||
     // Section 3: Invariants (Involution, FFI Size & Error Traps)                                                    // | || [A.3] SEC3      ||

@@ -13,7 +13,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-26                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -84,11 +84,11 @@
 OmniCode files combine clean human clarity with strict machine verifiability.
 Instead of burying authorship, architecture, invariants, tests, and exit state in external wikis, every file in OmniCode executes the *Universal 5-Block Lifecycle Protocol*:
 
-1. *Block 1 (`METADATA`) -- Static Hemisphere `X` (Part 1):* Who owns this file, its layer rank, physical scale, invariants, KJV `0` -> WEB `+1` dual-witness Seal (`ALGO-02`), and dual-audience `PURPOSE & ARCHITECTURAL ROLE`.
+1. *Block 1 (`METADATA`) -- Static Hemisphere `X` (Part 1):* Who owns this file (`M.1..M.8`, `24` canonical tags), `[M.0]` index + `METADATA --> OPENING` blueprint, physical scale, invariants, KJV `0` + WEB `+1` triadic Seal (`OMNI-SEAL-V2`), dual-audience `PURPOSE & ARCHITECTURAL ROLE`, and closing `[M.9]` `@metadata_contract` gate (paired on TOML with Static Hemisphere `X` parity against Block 2).
 2. *Block 2 (`OPENING`) -- Static Hemisphere `X` (Part 2):* Countable intake chambers (`O.1..O.N`, explicit `[OMITTED]` when inapplicable), zero-dependency / W^X firewall, immutable ABI bounds vs. hardcode-quarantined bare-minimum fallback floors, and `OPENING --> BODY` posture.
 3. *Block 3 (`BODY`) -- Functional / Protocol Layer `Y`:* Ordered classification list (`B.0 -> B.1..B.N`), pure functional & protocol rooms (`[PROTO] SYNTYNE`), `Z=-1` `WHY` rationale, and `@body_contract` yielding cleanly to `BODY --> AUDIT` without verification or execution leakage.
 4. *Block 4 (`AUDIT`) -- Verification / Execution Pair `Z` (Part 1):* `QA INDEX` (`A.0 -> A.1..A.N`), runnable static/runtime verification checks, Catch/Throw/Tripwire triad, non-destructive firewall, and `@audit_contract`.
-5. *Block 5 (`CLOSING`) -- Verification / Execution Pair `Z` (Part 2):* Countable closing index (`C.0 -> C.1..C.N`, form-aware `[OMITTED]`, logical EOF `#endif` for header guards), procedure setup & execution wiring, four-state `T4` switch (`+1:PROCEED` / `0:AWAIT` / `-1:ROLLBACK` / `NULL:HALT`), `@closing_contract`, and `@scripture_web_echo`.
+5. *Block 5 (`CLOSING`) -- Verification / Execution Pair `Z` (Part 2):* Countable closing index (`C.0 -> C.1..C.N`, form-aware `[OMITTED]`, logical EOF `#endif` for header guards), procedure setup & execution wiring, four-state `T4` switch (`+1:PROCEED` / `0:AWAIT` / `-1:ROLLBACK` / `NULL:HALT`), `@closing_contract`, and `@scripture_third_key` (with legacy `@scripture_web_echo` supported as `-1:OUTDATED`).
 
 ////
 +=============================================================================================================================================+
@@ -168,7 +168,7 @@ On CreativeWorkzStudio's primary development machine (`Dell Inspiron 16 5640`, `
 
 | `+1:STANDARD`
 | `STANDARD`
-| `143`-col Sovereign Vault/Card + `[PROTO] SYNTYNE` + `B.0 -> B.1..B.N` + full Block 1..5 contracts + Unix `LF` only + live `OMNI-SEAL-V1` + Block 5 WEB echo.
+| `143`-col Sovereign Vault/Card + `[M.0]`/`[M.9]` `@metadata_contract` + `[PROTO] SYNTYNE` + `B.0 -> B.1..B.N` + full Block 1..5 contracts + Unix `LF` only + live `OMNI-SEAL-V2` + Block 5 `@scripture_third_key`.
 
 | `0:MINIMAL`
 | `MINIMAL`
@@ -176,11 +176,11 @@ On CreativeWorkzStudio's primary development machine (`Dell Inspiron 16 5640`, `
 
 | `-1:OUTDATED`
 | `OUTDATED`
-| Clean rollback-compatible legacy formats: legacy `140`-col hulls, `[EXEC] SYNTYNE` Block 3 headers, unannotated `B.0` org charts, or unframed Rev 5 code passing with `0` hard errors and itemized upgrade deltas.
+| Clean rollback-compatible legacy formats: legacy `140`-col hulls, `OMNI-SEAL-V1` + `@scripture_web_echo`, `[EXEC] SYNTYNE` Block 3 headers, unannotated `B.0` org charts, pre-Block-Unit vaults lacking `M.0`/`M.9`, or unframed Rev 5 code passing with `0` hard errors and itemized upgrade deltas.
 
 | `NULL:ERROR`
 | `ERROR`
-| Any `0x0D` (`CRLF`), non-ASCII byte, malformed Vault geometry, broken `\|\|` pillar, missing block, leaked section/entrypoint, `B.0..B.N` contradiction, or `OMNI-SEAL-V1` tamper.
+| Any `0x0D` (`CRLF`), non-ASCII byte, malformed Vault geometry, broken `\|\|` pillar, missing block, leaked section/entrypoint, `B.0..B.N` contradiction, `X`-Hemisphere identity skew, or `OMNI-SEAL-V2` tamper.
 
 | `NULL:HALT`
 | `HALT`
@@ -238,7 +238,7 @@ Categories 1-7 bind grammar structure, parts of speech, ternary balance, and ont
 
 | link:METADATA_BLOCK_STANDARD.adoc[METADATA_BLOCK_STANDARD.adoc]
 | Block 1 (`X`)
-| `M.1..M.8` Sovereign Vault tags, KJV `0` -> WEB `+1` cipher seals (`ALGO-02`), Static Hemisphere `X` identity.
+| `M.0..M.9` Sovereign Vault tags (`24` canonical), KJV `0` + WEB `+1` triadic seals (`OMNI-SEAL-V2`), `@metadata_contract` & TOML `X`-Hemisphere parity.
 
 | link:OPENING_BLOCK_STANDARD.adoc[OPENING_BLOCK_STANDARD.adoc]
 | Block 2 (`X`)

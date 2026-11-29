@@ -1,0 +1,171 @@
+# +===========================================================================================================================================+
+# || BLOCK 1: METADATA VAULT | <FRAME> <stone> <inert> Bedrock Orchestrator: Split-Guard DAG | [Z:+1] OUTER HULL          || [Z:+1] METADATA ||
+# +=======================================================================================================================+===================+
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]-------------------+ || [Z:0] M.1..M.3  ||
+# || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                   | || [ROOM 1.1] PROV ||
+# || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+# || | @file           <TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/omni/bedrock/bedrock.omni                  | || [M.1] FILE      ||
+# || | @id             omnicode.track0.bedrock.orchestrator.omni                                                        | || [M.2] IDENTITY  ||
+# || | @group          track0.bedrock.omni                                                                              | || [M.2] GROUP     ||
+# || | @layer          Track 0 Bedrock Layer 2 - Acyclic Demand-Driven Split-Guard & Chassis Orchestrator               | || [M.2] LAYER     ||
+# || | @archetype      operational                                                                                      | || [M.2] KIND      ||
+# || | @ontology       <FRAME> <stone> <inert> | Option A 143+1 LF = 144 B | Square / Triangle / Circle Z-Relief        | || [M.2] ONTOLOGY  ||
+# || | @version        0.1.3-dev                                                                                        | || [M.3] VERSION   ||
+# || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+# || | @interface_rev  Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+# || | @created        2026-11-19                                                                                       | || [M.3] CREATED   ||
+# || | @updated        2026-11-25                                                                                       | || [M.3] UPDATED   ||
+# || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+# || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
+# || | @wx_safe        true                                                                                             | || [M.1] WX_SAFE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & CONTRACT | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
+# || | ROOM 1.2: BEDROCK ORCHESTRATOR ROLE, CHASSIS & BOUNDARIES                                                        | || [ROOM 1.2] INVAR||
+# || | @system         OmniCode Track 0 Bedrock Orchestrator (`bedrock/omni/bedrock/bedrock.omni`)                      | || [M.4] SYSTEM    ||
+# || | @role           Pre-Fitted Split-Guard Stone Joiner (OMNI_BEDROCK_ACTIVE_MASK 0..7) & ChassisProbe 12c Router    | || [M.4] ROLE      ||
+# || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; 8-Bit DAG Breaker & Dual Rust/C99 Parity)       | || [M.4] MATURITY  ||
+# || | @chassis        operational | zero_heap | acyclic_dag | 143+1 LF = 144 B Split-Guard Breaker Spec                | || [M.5] CHASSIS   ||
+# || | @scale          8 limb bits (0..7, mask 0xFF), 12c ChassisProbe strip, 3 Z-shapes (Square/Triangle/Circle)       | || [M.5] SCALE     ||
+# || | @seams          in: ./scan.omni, ./tablet_reader.omni, bedrock.rs | out: Track 1 Tryte5 & Kernel Boot            | || [M.6] SEAMS     ||
+# || | @body_contract  archetype=operational; no_leak=true                                                              | || [M.6] CONTRACT  ||
+# || | @invariants     1. Preserves Option A 143+1 LF = 144 B hull and <= 100 active code; zero header bloat.           | || [M.6] INVAR 1   ||
+# || |                 2. [ ONCE ] latches bits 0..7 exactly once; [ RE-ENTER ] short-circuits safely in O(1).          | || [M.6] INVAR 2   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 <-> WEB=+1) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + || [Z:-1] M.7 WELL ||
+# ||   : @scripture_kjv 1 Kings 6:7                                                                                     : || [Z:-1] KJV (0)  ||
+# ||   :   "And the house, when it was in building, was built of stone made ready before it was brought thither: so     : || [Z:-1] ANCHOR   ||
+# ||   :    that there was neither hammer nor axe nor any tool of iron heard in the house, while it was in building."   : || [Z:-1] ANCHOR+  ||
+# ||   : @scripture_web Colossians 2:5                                                                                  : || [Z:-1] WEB (+1) ||
+# ||   :   "For though I am absent in the flesh, yet am I with you in the spirit, rejoicing and seeing your order,      : || [Z:-1] LIGHT    ||
+# ||   :    and the steadfastness of your faith in Christ."                                                             : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Pre-fitted split-guard stones join cleanly without header bloat                                 : || [Z:-1] BRIDGE   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:1a54a849a7c003496517112a:11e12c6127cb291fe59a41fdeff27333ae03fe4966d1abff       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [Z:-1] PURPOSE  ||
+# ||   :   For Everyday Builders: A circuit breaker board joining eight pre-cut stone parts cleanly without noise.      : || [Z:-1] HUMAN    ||
+# ||   :   For Systems Programmers & Architects: Selective DAG split-guard latching OMNI_BEDROCK_ACTIVE_MASK 0..7.      : || [Z:-1] ENGINE   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 DAG & 3 Shapes | [Z:+1] THRESHOLD          || [Z:+1] OPENING  ||
+# || Level 2 Chambers: O.1 Schema | O.2 Passivity | O.3 3-Shape Z | O.4 Bitmask 0..7 | O.5 Model | O.6 Gate               || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.1: SCHEMA IDENTITY & O.2: <inert> SPLIT-GUARD POLICY | Z=0 VESTIBULE SURFACE ]-----------------------------+ || [O.1/O.2] Z=0   ||
+# || | ROOM 2.1: THREE-SHAPE Z-RELIEF (Square [Z:+1] | Triangle [Z:0] | Circle [Z:-1])                                  | || [O.1] Z_SHAPES  ||
+# || | [Square] Z:+1 = Outer 143+1 Hull Frame | <Triangle> Z:0 = T4 Decision Switch | (Circle) Z:-1 = Sealed Sanctuary  | || [O.1] GEOMETRY  ||
+# || | @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              | || [O.2] POSTURE   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+ORIGIN =<God>= = <God> = <Jesus Christ>                                                                               # | || [O.1] ORIGIN    ||
+<Manifest> <FRAME> <stone> { id := "omnicode.track0.bedrock.orchestrator.omni", rev := "Rev 5" }                      # | || [O.1] MANIFEST  ||
+# || +---[ O.3: OMNI_BEDROCK_ACTIVE_MASK (BITS 0..7) & O.4: CHASSISPROBE 12C STRIP | Z=0 SILICON RULER ]----------------+ || [O.3/O.4] MASK  ||
+# || | ROOM 2.2: EIGHT-BIT BREAKER MASK (0xFF) & 12-CHAR CHASSISPROBE TELEMETRY STRIP                                   | || [O.3] HEADER    ||
+# || | ACTIVE_MASK bits: b0=sentinels|b1=scan|b2=trit|b3=registers|b4=sent_rdr|b5=reg_rdr|b6=cap|b7=lmk (Pass1=0x3F)    | || [O.3] BITS_0_7  ||
+# || | ChassisProbe 12c Strip: "T0:BDRK:OA+1" (12 ASCII bytes tracking Track, Layer, Option A, and T4 Gate state)       | || [O.4] PROBE_12C ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+<HEAD> <FRAME> <stone> {                                                                                              # | || [O.1] HEAD      ||
+  <stone> MaskBits     := ( b0 := 0x01, b1 := 0x02, b2 := 0x04, pass1 := 0x3F, full := 0xFF )                         # | || [O.3] MASK_BITS ||
+  <inert> ChassisProbe := "T0:BDRK:OA+1"                                                                              # | || [O.4] PROBE_12C ||
+  <inert> ZRelief      := { hull := "Square:Z+1", switch := "Triangle:Z0", seal := "Circle:Z-1" }                     # | || [O.3] Z_RELIEF  ||
+}                                                                                                                     # | || [O.6] HEAD_END  ||
+# ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: INTAKE HANDSHAKE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - -+ || [O.5/O.6] Z=-1  ||
+# ||   : For Everyday Builders: Checks all 8 breaker switches before assembling Track 0 stones into a single chassis.   : || [O.5] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Pre-flights scan & tablet_reader verdicts prior to 8-bit DAG join.       : || [O.5] ENGINE    ||
+# ||   : GATE PASS --> OPENING --> BODY unlocked after tablet_reader.omni delivers clean 256B/208B POD cells at T4=+1.  : || [O.6] GATE      ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Split-Guard Breaker & 12c Strip | [Z:+1] BODY                || [Z:+1] BODY     ||
+# || Level 2 Chambers: [B.0] Breaker Box | [B.1] Split-Guard DAG | [B.2] ChassisProbe 12c | [B.3] Z-Relief Gate           || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: SPLIT-GUARD BREAKER BOX, 12C STRIP & 3-SHAPE Z-RELIEF SCHEMATIC | Z=0 CHAMBER ]-------------------------+ || [B.0] SCHEMATIC ||
+# || | ROOM 3.0: VISUAL CIRCUIT BOARD FOR SELECTIVE DEMAND-DRIVEN JOINING                                               | || [B.0] MAP       ||
+# || |  1. [ ONCE ] + [ RE-ENTER ] SPLIT-GUARD BREAKER BOX (`OMNI_BEDROCK_ACTIVE_MASK` BITS 0..7):                      | || [VIS] BREAKER   ||
+# || |  +------------------------------------+------------------------------------+----------------------------------+  | || [VIS] BOX_TOP   ||
+# || |  | [ ONCE ] (bit == 0 -> latch limb)  | MASK:[b0|b1|b2|b3|b4|b5|b6|b7]=0xFF | [ RE-ENTER ] (bit == 1 -> O(1))  | | || [VIS] STATES    ||
+# || |  +------------------------------------+------------------------------------+----------------------------------+  | || [VIS] BOX_BOT   ||
+# || |  2. CHASSISPROBE `12c` STRIP + 3-SHAPE Z-RELIEF STACK:                                                           | || [VIS] PROBE_Z   ||
+# || |  12c Strip: [ T 0 : B D R K : O A + 1 ]  |  (Square Z:+1 Hull) -> <Triangle Z:0 Gate> -> (Circle Z:-1 Seal Loop) | || [VIS] STRIP_Z   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+<BODY> <FRAME> <stone> {                                                                                              # | || [BODY] ENTER    ||
+# || +---[ B.1: Split-Guard [ ONCE ] + [ RE-ENTER ] (OMNI_BEDROCK_ACTIVE_MASK 0..7) | Z=0 CHAMBER ]---------------------+ || [B.1] PARAGRAPH ||
+  ROOM [B.1] "Split-Guard Breaker Box" {                                                                              # | || [B.1] ROOM      ||
+    <inert> [frame] read_mask(@+1)    := load_atomic(OMNI_BEDROCK_ACTIVE_MASK)                                        # | || [B.1] SENTENCE1 ||
+    <stone> [frame] once_gate(@+2)    := when((@+1 & limb_bit) == 0) --> init_limb --> set_bit(@+1)                   # | || [B.1] SENTENCE2 ||
+    <inert> [frame] reenter_fast(@+2) := when((@+1 & limb_bit) != 0) --> return_clean(0:AWAIT | +1)                   # | || [B.1] SENTENCE3 ||
+  }                                                                                                                   # | || [B.1] EXIT      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] FLOOR     ||
+# || +---[ B.2: ChassisProbe 12c Strip & 3-Shape Z-Relief Assembly | Z=0 CHAMBER ]--------------------------------------+ || [B.2] PARAGRAPH ||
+  ROOM [B.2] "ChassisProbe 12c & Z-Relief" {                                                                          # | || [B.2] ROOM      ||
+    <inert> [frame] emit_strip(@+3)   := format_12c("T0:BDRK:OA+1", bytes := 12)                                      # | || [B.2] SENTENCE1 ||
+    <stone> [frame] fold_z(@+3) := ( Square(@+1.hull) | Triangle(@+4.switch) | Circle(@+2.seal) )                     # | || [B.2] SENTENCE2 ||
+    <inert> [frame] join_limbs(@+2)   := verify_dag(b0..b7 == 0xFF) | miss => @-1 := 0xFC                             # | || [B.2] SENTENCE3 ||
+  }                                                                                                                   # | || [B.2] EXIT      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] FLOOR     ||
+# || +---[ B.3: Final Track 0 Pre-Flight Parity & [-100..+100] + NULL Gate | Z=0 CHAMBER ]------------------------------+ || [B.3] PARAGRAPH ||
+  ROOM [B.3] "Pre-Flight Gate & Kernel Bridge" {                                                                      # | || [B.3] ROOM      ||
+    <inert> [frame] verify_parity(@+3):= compare(rust_bedrock_probe, c_bedrock_probe)                                 # | || [B.3] SENTENCE1 ||
+    <stone> [frame] trap_bloat(@-1)   := assert(malloc_calls == 0 & cycle == acyclic)                                 # | || [B.3] SENTENCE2 ||
+    <FRAME> [frame] gate_verdict(@+4) := clamp_t4(@+3 in -100..+100 --> -1 | 0 | +1)                                  # | || [B.3] SENTENCE3 ||
+  }                                                                                                                   # | || [B.3] EXIT      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] FLOOR     ||
+}                                                                                                                     # | || [BODY] EXIT     ||
+# ||   + - [ B.4: DUAL WHY & BODY CONTRACT (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - -+ || [B.4] WHY       ||
+# ||   : For Everyday Builders: Locks seven pre-fit switches once so Track 0 boots smoothly without re-doing work.      : || [B.4] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Executes B.1..B.3 split-guard DAG join with 12c strip & Z-relief.        : || [B.4] ENGINE    ||
+# ||   : @body_contract archetype=operational | no_leak=true                                                            : || [B.4] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 4: AUDIT BLOCK | [V&V] T4 INTERLOCK | BODY --> AUDIT | DAG Split-Guard V&V | [Z:+1] AUDIT                      || [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] V&V Index | [A.1] Verification | [A.2] Validation & Tripwires | [A.3] WHY & Contract            || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: VERIFICATION & VALIDATION INDEX (BODY --> AUDIT) | Z=0 BENCH ]------------------------------------------+ || [A.0] VV_INDEX  ||
+# || | Verification (Mask & Bloat): Prove OMNI_BEDROCK_ACTIVE_MASK 0..7 == 0xFF, 12c probe length == 12, zero heap.     | || [A.0] VERIFY    ||
+# || | Validation (Track 0 Matrix): Confirm bedrock.{omni,tape} parity with bedrock.rs, track0_playtest, and ctest.     | || [A.0] VALIDATE  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: DAG & MASK INVARIANTS | Z=0 VERIFICATION LANE ]---------------------------------------------------------+ || [A.1] ASSERT    ||
+<AUDIT> <FRAME> <inert> {                                                                                             # | || [AUDIT] ENTER   ||
+  CHECK split_guard_mask   := ( bits == 0xFF & once == true & reenter == true ) --> +1:PROCEED                        # | || [A.1] MASK_CHK  ||
+  CHECK probe_12c_len      := ( strip_len == 12 & shapes == 3 & zero_heap == true ) --> +1:PROCEED                    # | || [A.1] PROBE_12C ||
+  CHECK parity_rust_c      := ( rust_bedrock_probe() == c_bedrock_probe() ) --> +1:PROCEED                            # | || [A.3] DUAL_READ ||
+}                                                                                                                     # | || [AUDIT] EXIT    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] FLOOR     ||
+# || +---[ A.2: VALIDATION BENCHMARKS & QUAD-STATE T4 TRIPWIRES | Z=0 VALIDATION LANE ]---------------------------------+ || [A.2] VALIDATE  ||
+# || | Verify Command : omnicheck omni bedrock.omni | cargo test -- --test-threads=1 | ctest --output-on-failure        | || [A.2] COMMANDS  ||
+# || | +1:PROCEED     : All 8 mask bits latched cleanly, 12c strip valid, and C/Rust runtime probes pass 100%.          | || [A.2] TRIP_POS1 ||
+# || | 0:AWAIT        : Valid 140/100 bridge envelope held cleanly without corrupting DAG orchestration order.          | || [A.2] TRIP_0    ||
+# || | -1:ROLLBACK    : Cyclic include or mask drift != 0xFF trips split-guard breaker to @-4 rollback verdict.         | || [A.2] TRIP_NEG1 ||
+# || | NULL:HALT      : 0xFF null trap or corrupted header bloat halts Track 0 boot handoff immediately at @-1.         | || [A.2] TRIP_NULL ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] FLOOR     ||
+# ||   + - [ A.3: DUAL-AUDIENCE WHY & AUDIT CONTRACT (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [A.3] WHY       ||
+# ||   : For Everyday Builders: Double-checks every breaker switch and size strip before passing control upward.        : || [A.3] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Locks DAG mask Verification and Track 0 playtest/CTest Validation parity.  : || [A.3] ENGINE    ||
+# ||   : @audit_contract archetype=operational|verify=calipers|validate=full_matrix|non_destructive=true|no_leak=true   : || [A.3] CONTRACT  ||
+# ||   : @audit_contract+ t4_tripwires=true                                                                             : || [A.3] CONTRACT+ ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.3] FLOOR     ||
+# +=======================================================================================================================+===================+
+# +===========================================================================================================================================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] T4 GATE & WEB ECHO | AUDIT --> CLOSING | Relay to Track 1 & Runtime                  || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] 4-Pos Switch & Baton | [C.2] Dual WHY | [C.3] Contract | [C.4] WEB Echo           || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX | C.1: 4-POSITION T4 SWITCHES & BATON | Z=0 OUTPUT PORT ]---------------------------------+ || [C.0/C.1] Z=0   ||
+# || | C.0: Closing Index | C.1: T4 Switch Positions & Baton | C.2: Dual WHY | C.3: Contract | C.4: WEB Echo            | || [C.0] MAP       ||
+# || | proceed  : +1:PROCEED -> Split-guard mask 0xFF + 12c strip verified; hand Track 0 runtime to Track 1 Tryte5      | || [POS +1]        ||
+# || | await    :  0:AWAIT -> orchestrator parked awaiting tablet_reader.omni ABI lower                                 | || [POS 0]         ||
+# || | rollback : -1:ROLLBACK -> DAG cycle or header bloat aborts Track 0 assembly cleanly                              | || [POS -1]        ||
+# || | halt     : NULL:HALT -> 0xFF null sentinel or corrupt seal freezes boot transition                               | || [POS NULL]      ||
+# || | Baton    | t4_state : +1:PROCEED | status : TRACK_0_BEDROCK_ORCHESTRATOR_SEALED | next : Track_1_Tryte5          | || [C.1] BATON     ||
+<REEL> <FRAME> <stone> { emit(@+4 := +1:PROCEED) --> handoff("omnicode.track1.tryte5") }                              # | || [REEL] HANDOFF  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||   + - [ C.2: DUAL WHY & C.3 CLOSING CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] C.2..C.3 ||
+# ||   : For Everyday Builders: Seals the full foundation cleanly so upper tracks can build without wobble or noise.    : || [C.2] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Releases verified Track 0 0xFF bedrock baton cleanly at T4=+1.            : || [C.2] ENGINE    ||
+# ||   : @closing_contract archetype=operational | t4_state=+1:PROCEED | t4_positions=4 | third_key=true | no_leak=true : || [C.3] CONTRACT  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||   + - [ C.4: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] 3RD_KEY   ||
+# ||   : @scripture_third_key Exodus 9:7 (open:WEB) [C7.48[-0+0-]]                                                      : || [Z:-1] 3RD KEY  ||
+# ||   :   "Pharaoh sent, and, behold, there was not so much as one of the livestock of the Israelites dead. But the    : || [Z:-1] VERSE    ||
+# ||   :    heart of Pharaoh was stubborn, and he didn't let the people go."                                            : || [Z:-1] VERSE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +===========================================================================================================================================+

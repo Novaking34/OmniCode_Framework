@@ -121,10 +121,28 @@ pub struct ClosingContractProfile {
     pub has_profile_dev: bool,
     /// True when `[profile.release]` or `[ [profile.release] ]` appears in Block 5.
     pub has_profile_release: bool,
+    /// True when `[profile.bench]` or `[ [profile.bench] ]` appears in Block 5.
+    pub has_profile_bench: bool,
+    /// True when a `[closing]` or `[closing.*]` TOML table appears in Block 5.
+    pub has_closing_table: bool,
+    /// True when `[package.metadata.closing]` or `[package.metadata.closing.*]` appears.
+    pub has_pkg_closing_table: bool,
+    /// True when a Cargo `[term]` table appears in Block 5.
+    pub has_cargo_term_table: bool,
+    /// True when Double-Rail reverse walk evidence (`double_rail`/`reverse_walk`/`<--`) appears.
+    pub has_double_rail_reverse_walk: bool,
+    /// True when Block 5 explicitly binds to Block 4 Proof Sheet (`proof_sheet` / `[PROOF]`).
+    pub has_proof_sheet_binding: bool,
+    /// Observed `t4_verdict` from Block 4 Proof Sheet (`lines[..b5_idx]`) when present.
+    pub block4_t4_verdict: Option<String>,
+    /// Observed C.5 state witness identifiers (`proceed`, `await`, `rollback`, `halt`).
+    pub observed_witness_states: BTreeSet<&'static str>,
     /// Count of downstream consumers in `baton_consumers` when declared.
     pub observed_baton_consumers: Option<usize>,
     /// Observed `t4_state` string value when declared inside Block 5.
     pub observed_t4_state: Option<String>,
+    /// Observed `role` scalar inside `[closing.handoff]` or `[package.metadata.closing]`.
+    pub observed_closing_role: Option<String>,
     /// True when Block 5 carries legacy `@scripture_web_echo` / `[SCRIPTURE:WEB:ECHO]`.
     pub has_web_echo: bool,
     /// True when Block 5 carries triadic V2 `@scripture_third_key` / `[SCRIPTURE:THIRD:KEY]`.
@@ -256,6 +274,23 @@ pub fn extract_closing_profile_with_rules(
         prof.has_skeleton_marker = true;
     }
 
+    if let Some(b4_idx) = lines[..b5_idx]
+        .iter()
+        .rposition(|line| is_block_banner_line(line, "BLOCK 4:"))
+    {
+        for &raw_b4 in &lines[b4_idx..b5_idx] {
+            if let Some(active_b4) = extract_active_closing_line(raw_b4, kind)
+                && let Some((lhs, rhs)) = split_closing_kv(active_b4)
+                && lhs == "t4_verdict"
+            {
+                let val = rhs.trim().trim_matches('"').to_string();
+                if !val.is_empty() {
+                    prof.block4_t4_verdict = Some(val);
+                }
+            }
+        }
+    }
+
     let block_slice = &lines[b5_idx..];
     scan_block5_slice(block_slice, b5_line, kind, rules, &mut prof);
     verify_closing_contract_consistency(kind, &mut prof);
@@ -308,6 +343,7 @@ fn scan_block5_slice(
 
     let mut in_baton_array = false;
     let mut baton_buf = String::new();
+    let mut current_toml_section = String::new();
 
     for (rel_idx, &raw_line) in block_slice.iter().enumerate() {
         let line_no = b5_line + rel_idx;
@@ -371,6 +407,34 @@ fn scan_block5_slice(
             }
         }
         collect_t4_position_tokens(&upper, &mut prof.observed_t4_positions);
+        if !clean_low.contains("@closing_contract") {
+            if clean_low.contains("double_rail")
+                || clean_low.contains("reverse_walk")
+                || clean_low.contains("double_halt")
+                || clean.contains("<--")
+            {
+                prof.has_double_rail_reverse_walk = true;
+            }
+            if clean_low.contains("proof_sheet_ref")
+                || clean_low.contains("audit.proof_sheet")
+                || clean_low.contains("proof_sheet")
+                || upper.contains("[PROOF]")
+            {
+                prof.has_proof_sheet_binding = true;
+            }
+        }
+        if clean_low.contains("witness_proceed") {
+            prof.observed_witness_states.insert("proceed");
+        }
+        if clean_low.contains("witness_await") {
+            prof.observed_witness_states.insert("await");
+        }
+        if clean_low.contains("witness_rollback") {
+            prof.observed_witness_states.insert("rollback");
+        }
+        if clean_low.contains("witness_halt") {
+            prof.observed_witness_states.insert("halt");
+        }
         if kind == MetadataFileKind::C {
             inspect_c_block5_line(raw_line, rules, &mut c_state, prof);
         } else if kind == MetadataFileKind::Rust {
@@ -397,6 +461,7 @@ fn scan_block5_slice(
         scan_closing_profiles_and_state(
             active,
             &active_low,
+            &mut current_toml_section,
             &mut in_baton_array,
             &mut baton_buf,
             prof,
@@ -797,6 +862,7 @@ fn has_closing_block_leak(active_low: &str, kind: MetadataFileKind) -> bool {
             || norm.starts_with("[seams]")
             || norm.starts_with("[audit.")
             || norm.starts_with("[package.metadata.audit]")
+            || norm.starts_with("[package.metadata.audit.")
             || norm.starts_with("[[cmake.audit]]");
     }
     if kind == MetadataFileKind::Cmake {
@@ -809,10 +875,11 @@ fn has_closing_block_leak(active_low: &str, kind: MetadataFileKind) -> bool {
     false
 }
 
-/// Tracks `[profile.*]`, `t4_state`, and `baton_consumers` array length in Block 5.
+/// Tracks `[profile.*]`, `t4_state`, `role`, and `baton_consumers` array length in Block 5.
 fn scan_closing_profiles_and_state(
     active: &str,
     active_low: &str,
+    current_section: &mut String,
     in_baton_array: &mut bool,
     baton_buf: &mut String,
     prof: &mut ClosingContractProfile,
@@ -822,6 +889,17 @@ fn scan_closing_profiles_and_state(
         prof.has_profile_dev = true;
     } else if norm == "[profile.release]" || norm == "[[profile.release]]" {
         prof.has_profile_release = true;
+    } else if norm == "[profile.bench]" || norm == "[[profile.bench]]" {
+        prof.has_profile_bench = true;
+    }
+    if norm == "[closing]" || norm.starts_with("[closing.") {
+        prof.has_closing_table = true;
+    }
+    if norm == "[package.metadata.closing]" || norm.starts_with("[package.metadata.closing.") {
+        prof.has_pkg_closing_table = true;
+    }
+    if norm == "[term]" {
+        prof.has_cargo_term_table = true;
     }
 
     if *in_baton_array {
@@ -835,6 +913,10 @@ fn scan_closing_profiles_and_state(
         return;
     }
 
+    if norm.starts_with('[') && norm.ends_with(']') && !norm.contains('=') {
+        *current_section = norm.trim_matches(|c| c == '[' || c == ']').to_string();
+    }
+
     for seg in active.split('|') {
         let seg_t = seg.trim();
         if let Some((lhs, rhs)) = split_closing_kv(seg_t) {
@@ -842,6 +924,16 @@ fn scan_closing_profiles_and_state(
                 let clean = rhs.trim().trim_matches('"').to_string();
                 if !clean.is_empty() {
                     prof.observed_t4_state = Some(clean);
+                }
+            } else if lhs == "role"
+                && matches!(
+                    current_section.as_str(),
+                    "closing.handoff" | "package.metadata.closing"
+                )
+            {
+                let clean = rhs.trim().trim_matches('"').to_string();
+                if !clean.is_empty() {
+                    prof.observed_closing_role = Some(clean);
                 }
             } else if (lhs == "baton_consumers" || lhs == "downstream_consumers")
                 && !*in_baton_array
@@ -929,7 +1021,40 @@ fn verify_closing_contract_consistency(kind: MetadataFileKind, prof: &mut Closin
             continue;
         }
         match k.as_str() {
-            "archetype" => {}
+            "archetype" | "lifecycle" => {}
+            "role" => {
+                if let Some(ref obs) = prof.observed_closing_role
+                    && obs != v
+                {
+                    prof.contradictions.push(format!(
+                        "@closing_contract claims role={v} while closing table declares \
+                         role=\"{obs}\""
+                    ));
+                }
+            }
+            "class"
+                if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Slate) =>
+            {
+                if v == "toml_closing" && !prof.has_closing_table {
+                    prof.contradictions.push(
+                        "@closing_contract claims class=toml_closing without [closing.*] tables"
+                            .to_string(),
+                    );
+                } else if v == "cargo_closing"
+                    && !prof.has_pkg_closing_table
+                    && !prof.has_cargo_term_table
+                {
+                    prof.contradictions.push(
+                        "@closing_contract claims class=cargo_closing without \
+                         [package.metadata.closing*] or [term]"
+                            .to_string(),
+                    );
+                } else if v != "toml_closing" && v != "cargo_closing" {
+                    prof.contradictions.push(format!(
+                        "@closing_contract key 'class={v}' unsupported for TOML/Slate Closing"
+                    ));
+                }
+            }
             "no_leak" if v == "true" && prof.has_block_leakage => {
                 prof.contradictions.push(
                     "@closing_contract claims no_leak=true while upstream items leaked into Block 5"
@@ -956,6 +1081,103 @@ fn verify_closing_contract_consistency(kind: MetadataFileKind, prof: &mut Closin
                     );
                 }
             }
+            "profiles" if v == "dev+release+bench" => {
+                if !prof.has_profile_dev || !prof.has_profile_release || !prof.has_profile_bench {
+                    prof.contradictions.push(
+                        "@closing_contract claims profiles=dev+release+bench without all three \
+                         profiles"
+                            .to_string(),
+                    );
+                }
+            }
+            "double_rail" if v == "true" && !prof.has_double_rail_reverse_walk => {
+                prof.contradictions.push(
+                    "@closing_contract claims double_rail=true without Double-Rail reverse-walk \
+                     diagnostics"
+                        .to_string(),
+                );
+            }
+            "proof_bound" if v == "true" => {
+                if !prof.has_proof_sheet_binding {
+                    prof.contradictions.push(
+                        "@closing_contract claims proof_bound=true without Proof Sheet binding \
+                         in C.3"
+                            .to_string(),
+                    );
+                }
+                if prof.observed_t4_state.as_deref() == Some("+1:PROCEED")
+                    && matches!(
+                        prof.block4_t4_verdict.as_deref(),
+                        Some("0:AWAIT" | "-1:ROLLBACK" | "NULL:HALT")
+                    )
+                {
+                    prof.contradictions.push(format!(
+                        "@closing_contract claims proof_bound=true & t4_state=+1:PROCEED while \
+                         Block 4 t4_verdict is {}",
+                        prof.block4_t4_verdict.as_deref().unwrap_or("unknown")
+                    ));
+                }
+            }
+            "commit_mode" => match v.as_str() {
+                "pass_on" => {
+                    if let Some(ref obs) = prof.observed_t4_state
+                        && obs != "+1:PROCEED"
+                    {
+                        prof.contradictions.push(format!(
+                            "@closing_contract claims commit_mode=pass_on while t4_state is {obs}"
+                        ));
+                    }
+                    if prof.declared_contract.get("proof_bound").map(String::as_str) == Some("true")
+                        && matches!(
+                            prof.block4_t4_verdict.as_deref(),
+                            Some("0:AWAIT" | "-1:ROLLBACK" | "NULL:HALT")
+                        )
+                    {
+                        prof.contradictions.push(format!(
+                            "@closing_contract claims commit_mode=pass_on over Block 4 \
+                             t4_verdict={}",
+                            prof.block4_t4_verdict.as_deref().unwrap_or("unknown")
+                        ));
+                    }
+                }
+                "rest" => {
+                    if let Some(ref obs) = prof.observed_t4_state
+                        && obs != "0:AWAIT"
+                    {
+                        prof.contradictions.push(format!(
+                            "@closing_contract claims commit_mode=rest while t4_state is {obs}"
+                        ));
+                    }
+                }
+                "refused" => {
+                    if let Some(ref obs) = prof.observed_t4_state
+                        && obs != "-1:ROLLBACK"
+                        && obs != "NULL:HALT"
+                    {
+                        prof.contradictions.push(format!(
+                            "@closing_contract claims commit_mode=refused while t4_state is {obs}"
+                        ));
+                    }
+                }
+                _ => {
+                    prof.contradictions.push(format!(
+                        "@closing_contract key 'commit_mode={v}' must be pass_on|rest|refused"
+                    ));
+                }
+            },
+            "witness_states" => match v.parse::<usize>() {
+                Ok(expected) if prof.observed_witness_states.len() < expected => {
+                    prof.contradictions.push(format!(
+                        "@closing_contract claims witness_states={expected}, observed {} ({:?})",
+                        prof.observed_witness_states.len(),
+                        prof.observed_witness_states
+                    ));
+                }
+                Ok(_) => {}
+                Err(_) => prof.contradictions.push(format!(
+                    "@closing_contract key 'witness_states={v}' is not an unsigned integer"
+                )),
+            },
             "baton_consumers" => match v.parse::<usize>() {
                 Ok(expected)
                     if matches!(
@@ -1803,6 +2025,63 @@ mod tests {
         assert_eq!(al.tier, ClosingTier::AlignedOutdated, "issues: {:?}", rl.issues);
         assert_eq!(rl.error_count(), 0);
         assert!(al.gaps.iter().any(|g| g.starts_with("legacy:")));
+    }
+
+    #[test]
+    fn test_closing_sec3_flags_handoff_role_mismatch() {
+        let rules = RuleSet::builtin_rev5();
+        let c_old = format!(
+            "{:<113}|",
+            "@closing_contract archetype=cargo | profiles=dev+release | baton_consumers=2"
+        );
+        let c_bad = format!(
+            "{:<113}|",
+            "@closing_contract archetype=cargo | role=abi_dataset | profiles=dev+release | \
+             baton_consumers=2"
+        );
+        let h_old = format!("{:<118}# | || {:<16}||", "[closing.handoff]", "Z=0 | HANDOFF");
+        let h_new = format!(
+            "{h_old}\n{:<118}# | || {:<16}||",
+            "role = \"elastic_profile\"", "Z=0 | ROLE"
+        );
+        let mismatch = sample_standard_closing_toml()
+            .replace(&c_old, &c_bad)
+            .replace(&h_old, &h_new);
+        let mut r_bad = CheckReport::default();
+        let a_bad = audit_closing_with_rules(
+            Path::new("role_bad.toml"),
+            &mismatch,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_bad,
+        );
+        assert!(
+            a_bad
+                .profile
+                .contradictions
+                .iter()
+                .any(|c| c.contains("claims role=abi_dataset")),
+            "expected role mismatch contradiction, got {:?}",
+            a_bad.profile.contradictions
+        );
+        assert!(r_bad.error_count() > 0);
+
+        let c_ok = format!(
+            "{:<113}|",
+            "@closing_contract archetype=cargo | role=elastic_profile | profiles=dev+release | \
+             baton_consumers=2"
+        );
+        let aligned = mismatch.replace(&c_bad, &c_ok);
+        let mut r_ok = CheckReport::default();
+        let a_ok = audit_closing_with_rules(
+            Path::new("role_ok.toml"),
+            &aligned,
+            MetadataFileKind::Toml,
+            &rules,
+            &mut r_ok,
+        );
+        assert!(a_ok.profile.contradictions.is_empty(), "{:?}", r_ok.issues);
+        assert_eq!(r_ok.error_count(), 0);
     }
 
     // -------------------------------------------------------------------------

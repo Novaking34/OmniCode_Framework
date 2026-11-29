@@ -13,7 +13,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-24                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-11-28                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -170,9 +170,9 @@ asciidoctor --failure-level=WARN -o /dev/null docs/language/formatting/OMNI_AND_
 
 == Connected Track 0 `.omni` & `.tape` Dogfood Files
 
-* *Track 0 Living `.omni` Sources:* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/bedrock.omni[bedrock/omni/bedrock.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/scan.omni[bedrock/omni/scan.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/tablet_reader.omni[bedrock/omni/tablet_reader.omni]
-* *Track 0 Signed Ternary `.tape` Twins:* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/bedrock.tape[bedrock/omni/bedrock.tape] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/scan.tape[bedrock/omni/scan.tape] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/tablet_reader.tape[bedrock/omni/tablet_reader.tape]
-* *Companion Specs & Policies:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md] | link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies.toml[language_policies.toml]
+* *Track 0 Living `.omni` Sources:* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/bedrock/bedrock.omni[bedrock/omni/bedrock/bedrock.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/scan/scan.omni[bedrock/omni/scan/scan.omni] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/tablet_reader/tablet_reader.omni[bedrock/omni/tablet_reader/tablet_reader.omni]
+* *Track 0 Signed Ternary `.tape` Twins:* link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/bedrock/bedrock.tape[bedrock/omni/bedrock/bedrock.tape] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/scan/scan.tape[bedrock/omni/scan/scan.tape] | link:../../../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/bedrock/omni/tablet_reader/tablet_reader.tape[bedrock/omni/tablet_reader/tablet_reader.tape]
+* *Companion Specs & Policies:* link:FORMATTING_OVERVIEW_AND_STABILITY.adoc[FORMATTING_OVERVIEW_AND_STABILITY.adoc] | link:../../../.agents/language/reference/SYNTAX.md[SYNTAX.md] | link:../../../.agents/language/reference/KEYWORD.md[KEYWORD.md] | link:../../../%3CTRACK%207%3E%20%3A%20%7BToolchain%2C%20Validation%2C%20Ops%20%26%20Publishing%7D/validator/rules/language_policies/language_policies.toml[language_policies.toml]
 
 ////
 +=============================================================================================================================================+
