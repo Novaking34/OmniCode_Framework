@@ -60,6 +60,7 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use crate::auditors::adoc::audit_adoc_content_with_rules;
+use crate::auditors::md::audit_md_content_with_rules;
 use crate::auditors::c_src::audit_c_content_with_rules;
 use crate::auditors::frame::audit_frame_with_pair_with_rules;
 use crate::auditors::go_src::audit_go_content_with_rules;
@@ -190,6 +191,11 @@ pub enum CheckCmd {
     },
     /// Audit one or more AsciiDoc documents.
     Doc {
+        /// File paths to audit.
+        paths: Vec<PathBuf>,
+    },
+    /// Audit one or more Markdown documents.
+    Md {
         /// File paths to audit.
         paths: Vec<PathBuf>,
     },
@@ -659,6 +665,9 @@ pub fn parse_check_args(args: &[String]) -> Result<CheckInvocation, CliError> {
         }
         "doc" => CheckCmd::Doc {
             paths: require_paths("doc", rest)?,
+        },
+        "md" => CheckCmd::Md {
+            paths: require_paths("md", rest)?,
         },
         "toml" => CheckCmd::Toml {
             paths: require_paths("toml", rest)?,
@@ -1297,6 +1306,7 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
             "self-audit" => "omnicheck self-audit: Run 4-section fixture, rule, and crate checks",
             "rules" => "omnicheck rules [dir]: Verify .toml == .tablet == builtin rule parity",
             "doc" => "omnicheck doc <file.adoc...>: Audit AsciiDoc 5-Block, ASCII, links & CLI",
+            "md" => "omnicheck md <file.md...>: Audit Markdown 5-Block, fences & links",
             "toml" => "omnicheck toml <file.toml...>: Audit TOML 5-Block, Block 4/5 & zero-deps",
             "tablet" => "omnicheck tablet <file.tablet...>: Audit 100-col vault & pillars",
             "frame" => "omnicheck frame <file.frame...>: Audit 80-col beam frame & W^X",
@@ -1358,6 +1368,7 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
     let _ = writeln!(out, "  self-audit            Self-audit without telemetry card");
     let _ = writeln!(out, "  rules [dir]           Verify .toml == .tablet == builtin rules");
     let _ = writeln!(out, "  doc <file.adoc...>    Audit AsciiDoc docs & local links");
+    let _ = writeln!(out, "  md <file.md...>       Audit Markdown 5-Block, fences & links");
     let _ = writeln!(out, "  toml <file.toml...>   Audit TOML 5-Block & zero-deps");
     let _ = writeln!(out, "  tablet <file.tablet.> Audit 100-col vault & pillars");
     let _ = writeln!(out, "  frame <file.frame...> Audit 80-col beam frames & Track parity");
@@ -1732,6 +1743,13 @@ pub fn run_check_invocation(
                 audit_adoc_content_with_rules(path, raw, run_cli, rl, r);
             });
             label = "doc";
+        }
+        CheckCmd::Md { paths } => {
+            let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
+            audit_file_list(paths, &rules, &mut report, |path, raw, rl, r| {
+                audit_md_content_with_rules(path, raw, rl, r);
+            });
+            label = "md";
         }
         CheckCmd::Toml { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
@@ -2131,6 +2149,7 @@ fn evaluate_file_before_mint(
             Err(e) => eval_rep.push_error(target, None, format!("Template load error: {e}")),
         },
         MetadataFileKind::Adoc => {
+            let eff_adoc_max = crate::core::effective_adoc_max_line_cols(&text, rules);
             let mut in_comment = false;
             let mut in_listing = false;
             for (idx, line) in text.lines().enumerate() {
@@ -2146,15 +2165,11 @@ fn evaluate_file_before_mint(
                 }
                 let ok_framed = is_sovereign_vault_line(line, rules.vault_cols)
                     || is_open_border_beam(line, rules.adoc_ceiling_cols);
-                if !in_listing && !ok_framed && line.len() > rules.adoc_max_line_cols {
+                if !in_listing && !ok_framed && line.len() > eff_adoc_max {
                     eval_rep.push_error(
                         target,
                         Some(lno),
-                        format!(
-                            "AsciiDoc line {} > {} cols",
-                            line.len(),
-                            rules.adoc_max_line_cols
-                        ),
+                        format!("AsciiDoc line {} > {eff_adoc_max} cols", line.len()),
                     );
                 }
             }
@@ -2169,7 +2184,7 @@ fn evaluate_file_before_mint(
                 cl.tier.as_token()
             );
         }
-        MetadataFileKind::Tablet | MetadataFileKind::OmniTape => {
+        MetadataFileKind::Md | MetadataFileKind::Tablet | MetadataFileKind::OmniTape => {
             template_summary = format!(
                 "blocks open={} body={} audit={} closing={}",
                 o.tier.as_token(),
@@ -2295,8 +2310,29 @@ fn replace_scripture_seal_token(line: &str, new_seal: &str) -> Option<String> {
     Some(rebuilt)
 }
 
-/// Rewrites Block 1 `@scripture_seal` in-place while preserving exact frame geometry.
+/// Rewrites Block 1 `@scripture_seal` (or split `:seal-head:`/`:seal-body:`) in-place
+/// while preserving exact frame or 100-col open-border geometry.
 fn replace_scripture_seal_in_place(text: &str, new_seal: &str) -> Option<String> {
+    if text.lines().any(|l| l.trim_start().starts_with(":seal-head:"))
+        && text.lines().any(|l| l.trim_start().starts_with(":seal-body:"))
+        && let Some((head, body)) = new_seal.rsplit_once(':')
+    {
+        let mut saw_head = false;
+        let mut saw_body = false;
+        let mut lines: Vec<String> = Vec::new();
+        for line in text.split('\n') {
+            if !saw_head && line.trim_start().starts_with(":seal-head:") {
+                lines.push(format!(":seal-head: {head}"));
+                saw_head = true;
+            } else if !saw_body && line.trim_start().starts_with(":seal-body:") {
+                lines.push(format!(":seal-body: {body}"));
+                saw_body = true;
+            } else {
+                lines.push(line.to_string());
+            }
+        }
+        return (saw_head && saw_body).then(|| lines.join("\n"));
+    }
     let mut replaced = false;
     let mut lines: Vec<String> = Vec::new();
     for line in text.split('\n') {
@@ -3056,6 +3092,21 @@ mod tests {
             topic_help.cmd,
             CheckCmd::Help {
                 topic: Some("doc".to_string())
+            }
+        );
+
+        let md_parsed = parse_check_args(&vec_args(&["md", "a.md"])).unwrap();
+        assert_eq!(
+            md_parsed.cmd,
+            CheckCmd::Md {
+                paths: vec![PathBuf::from("a.md")]
+            }
+        );
+        let md_help = parse_check_args(&vec_args(&["md", "-h"])).unwrap();
+        assert_eq!(
+            md_help.cmd,
+            CheckCmd::Help {
+                topic: Some("md".to_string())
             }
         );
 

@@ -169,6 +169,8 @@ pub struct ClosingContractProfile {
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between `@closing_contract` and live Block 5 code.
     pub contradictions: Vec<String>,
+    /// True when Block 5 uses modern `100`-col tagged open-border ceilings/floors.
+    pub is_open_border_doc: bool,
 }
 
 /// Complete quad-state Block 5 assessment outcome for a single audited file.
@@ -249,12 +251,21 @@ fn extract_closing_profile_inner(
                 let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
                 prof.detected_vault_cols =
                     span.first().copied().map_or(rules.adoc_ceiling_cols, str::len);
+                prof.is_open_border_doc = crate::core::is_tagged_open_border_adoc_open(
+                    lines[start_ln.saturating_sub(1)],
+                    rules.adoc_ceiling_cols,
+                );
+                let max_cols = if prof.is_open_border_doc {
+                    rules.adoc_max_line_cols
+                } else {
+                    crate::core::effective_adoc_max_line_cols(text, rules)
+                };
                 prof.frame_geometry_errors = inspect_open_border_adoc_span(
                     span,
                     start_ln,
                     "BLOCK 5 (Closing Frame)",
                     rules.adoc_ceiling_cols,
-                    rules.adoc_max_line_cols,
+                    max_cols,
                 );
             } else {
                 let lo = b5_line.saturating_sub(2);
@@ -273,6 +284,40 @@ fn extract_closing_profile_inner(
                             .into(),
                     ));
                 }
+            }
+        } else if kind == MetadataFileKind::Md {
+            if let Some((start_ln, end_ln)) = crate::core::find_open_border_md_span(
+                &lines,
+                b5_line,
+                total_lines.saturating_add(1),
+                rules.md_ceiling_cols,
+            ) {
+                prof.has_140_frame = true;
+                prof.is_open_border_doc = true;
+                let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
+                prof.detected_vault_cols =
+                    span.first().copied().map_or(rules.md_ceiling_cols, str::len);
+                prof.frame_geometry_errors =
+                    crate::auditors::metadata::inspect_open_border_md_span(
+                        span,
+                        start_ln,
+                        "BLOCK 5 (Closing Frame)",
+                        rules.md_ceiling_cols,
+                        rules.md_max_line_cols,
+                    );
+            } else if b5_line >= 1
+                && b5_line <= lines.len()
+                && crate::core::is_tagged_open_border_md_open(
+                    lines[b5_line - 1],
+                    rules.md_ceiling_cols,
+                )
+            {
+                prof.has_140_frame = true;
+                prof.is_open_border_doc = true;
+                prof.frame_geometry_errors.push((
+                    b5_line,
+                    "Block 5 Open-Border Closing opens without closing HTML floor".into(),
+                ));
             }
         }
     }
@@ -365,6 +410,17 @@ fn scan_block5_slice(
             last_room = 0;
             in_c0_box = false;
         }
+        let is_open_seam = prof.is_open_border_doc
+            && ((kind == MetadataFileKind::Adoc
+                && crate::core::is_tagged_open_border_adoc_seam(raw_line, rules.adoc_ceiling_cols))
+                || (kind == MetadataFileKind::Md
+                    && crate::core::is_tagged_open_border_md_seam(
+                        raw_line,
+                        rules.md_ceiling_cols,
+                    )));
+        if is_open_seam && raw_line.contains(" end::") {
+            in_c0_box = false;
+        }
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
         parse_closing_contract_directives(raw_line, &clean, &mut prof.declared_contract);
 
@@ -375,8 +431,10 @@ fn scan_block5_slice(
         }
 
         if clean.starts_with("@scripture_third_key")
+            || clean.starts_with("@scripture-third-key")
             || clean.contains("[SCRIPTURE:THIRD:KEY]")
             || clean.starts_with("scripture_third_key")
+            || clean.starts_with("scripture-third-key")
         {
             prof.has_third_key = true;
         }
@@ -394,22 +452,43 @@ fn scan_block5_slice(
             prof.has_omitted_marker = true;
         }
 
-        detect_closing_room_and_markers(
-            &clean,
-            line_no,
-            &mut last_room,
-            &mut in_c0_box,
-            prof,
-        );
+        if prof.is_open_border_doc {
+            if is_open_seam {
+                detect_closing_room_and_markers(
+                    &clean,
+                    line_no,
+                    &mut last_room,
+                    &mut in_c0_box,
+                    prof,
+                );
+            }
+        } else {
+            detect_closing_room_and_markers(
+                &clean,
+                line_no,
+                &mut last_room,
+                &mut in_c0_box,
+                prof,
+            );
+        }
 
         let upper = clean.to_ascii_uppercase();
         if upper.contains("WHY") {
             has_why = true;
         }
-        if upper.contains("EVERYDAY") || upper.contains("NON-PROGRAMMER") {
+        if upper.contains("EVERYDAY")
+            || upper.contains("NON-PROGRAMMER")
+            || upper.contains("LAYMAN")
+            || upper.contains("PLAIN")
+        {
             has_everyday = true;
         }
-        if upper.contains("SYSTEMS") || upper.contains("ARCHITECT") || upper.contains("CONSUMER") {
+        if upper.contains("SYSTEMS")
+            || upper.contains("ARCHITECT")
+            || upper.contains("CONSUMER")
+            || upper.contains("EXPERT")
+            || upper.contains("ENGINEER")
+        {
             has_systems = true;
         }
         if clean.contains("-->") || upper.contains("GATE") || upper.contains("HANDOFF") {
@@ -679,7 +758,12 @@ fn parse_closing_contract_directives(
     clean: &str,
     out: &mut BTreeMap<String, String>,
 ) {
-    let trimmed = raw_line.trim();
+    let trimmed = raw_line
+        .trim()
+        .strip_suffix("-->")
+        .unwrap_or(raw_line.trim())
+        .trim();
+    let html = trimmed.strip_prefix("<!-- ").unwrap_or("");
     let payload = clean
         .strip_prefix("@closing_contract+")
         .or_else(|| clean.strip_prefix("@closing_contract"))
@@ -688,7 +772,10 @@ fn parse_closing_contract_directives(
         .or_else(|| trimmed.strip_prefix("// @closing_contract+"))
         .or_else(|| trimmed.strip_prefix("// @closing_contract"))
         .or_else(|| trimmed.strip_prefix(": @closing_contract+"))
-        .or_else(|| trimmed.strip_prefix(": @closing_contract"));
+        .or_else(|| trimmed.strip_prefix(": @closing_contract"))
+        .or_else(|| trimmed.strip_prefix("// :closing-contract:"))
+        .or_else(|| html.strip_prefix(":closing-contract:"))
+        .or_else(|| html.strip_prefix("@closing_contract:"));
 
     let Some(rest) = payload else {
         return;
@@ -812,7 +899,7 @@ fn detect_closing_room_and_markers(
 
 /// Extracts active code payload from a Block 5 line, ignoring pure comment prose.
 fn extract_active_closing_line(raw_line: &str, kind: MetadataFileKind) -> Option<&str> {
-    if kind == MetadataFileKind::Adoc {
+    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md) {
         return None;
     }
     if kind == MetadataFileKind::Tablet {
@@ -1368,7 +1455,7 @@ pub fn audit_closing_with_rules(
         report.push_error(path, Some(ln), msg.clone());
     }
 
-    let enforce_guard = kind != MetadataFileKind::Adoc;
+    let enforce_guard = !matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md);
     if rules.closing_forbid_block_leakage && enforce_guard && profile.has_block_leakage {
         hard_failed = true;
         report.push_error(
@@ -1385,6 +1472,13 @@ pub fn audit_closing_with_rules(
         }
     }
 
+    let open_ceiling_cols = if kind == MetadataFileKind::Md {
+        rules.md_ceiling_cols
+    } else {
+        rules.adoc_ceiling_cols
+    };
+    let is_matched_open_border =
+        profile.is_open_border_doc && profile.detected_vault_cols == open_ceiling_cols;
     if kind.supports_vault_140() && rules.closing_require_frame_140 && !profile.has_140_frame {
         gaps.push(format!(
             "frame-{} (missing {}-col Block 5 Closing Frame)",
@@ -1393,6 +1487,7 @@ pub fn audit_closing_with_rules(
     } else if kind.supports_vault_140()
         && rules.closing_require_frame_140
         && profile.has_140_frame
+        && !is_matched_open_border
         && profile.detected_vault_cols != 0
         && profile.detected_vault_cols != rules.vault_cols
     {
@@ -1411,7 +1506,7 @@ pub fn audit_closing_with_rules(
     if rules.closing_require_non_empty && (profile.rooms_found.is_empty() || !profile.has_content) {
         gaps.push("rooms-content (missing C.1..C.K chambers or Closing body)".to_string());
     }
-    if rules.closing_require_flow_gate && !profile.has_flow_gate {
+    if !profile.is_open_border_doc && rules.closing_require_flow_gate && !profile.has_flow_gate {
         gaps.push("flow-gate (missing AUDIT --> CLOSING & T4 gate)".to_string());
     }
     if rules.closing_require_dual_audience && !profile.has_dual_audience {
@@ -1437,6 +1532,7 @@ pub fn audit_closing_with_rules(
     }
 
     let is_transitional_140 = profile.has_140_frame
+        && !is_matched_open_border
         && profile.detected_vault_cols != 0
         && profile.detected_vault_cols != rules.vault_cols;
     let has_legacy_gap = gaps.iter().any(|g| g.starts_with("legacy:"));

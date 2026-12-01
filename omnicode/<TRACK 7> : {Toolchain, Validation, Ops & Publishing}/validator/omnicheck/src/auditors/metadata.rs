@@ -78,6 +78,8 @@ pub const METADATA_AUDITOR_ID: &str = "omnicode.track7.validator.omnicheck.audit
 pub enum MetadataFileKind {
     /// AsciiDoc manual or specification (`.adoc`).
     Adoc,
+    /// Markdown manual, README storefront, or Cognitive BIOS document (`.md`).
+    Md,
     /// TOML manifest or rule data contract (`.toml`).
     Toml,
     /// Sealed 100-column Sovereign Vellum vault (`.tablet`).
@@ -110,6 +112,7 @@ impl MetadataFileKind {
         }
         match path.extension().and_then(|s| s.to_str()).unwrap_or("") {
             "adoc" => Self::Adoc,
+            "md" | "markdown" => Self::Md,
             "toml" => Self::Toml,
             "tablet" => Self::Tablet,
             "frame" => Self::Frame,
@@ -132,6 +135,7 @@ impl MetadataFileKind {
     pub const fn shape_tag(self) -> &'static str {
         match self {
             Self::Adoc => "adoc",
+            Self::Md => "md",
             Self::Toml => "toml",
             Self::Tablet => "tablet",
             Self::Frame => "frame",
@@ -197,6 +201,8 @@ pub struct ExtractedMetadata {
     pub has_metadata_contract_no_leak: bool,
     /// Optional exploratory Block 1 chambers (`M.10`..`M.99`, `M.X`) beyond `M.0`..`M.9`.
     pub exploratory_modules: Vec<String>,
+    /// True when Block 1 uses modern `100`-col tagged open-border ceilings/floors.
+    pub is_open_border_doc: bool,
 }
 
 /// Complete quad-state Block 1 assessment outcome for a single audited file.
@@ -251,14 +257,20 @@ pub fn extract_metadata_with_rules(
     let mut has_everyday = false;
     let mut has_systems = false;
     let mut active_multiline_tag: Option<String> = None;
+    let mut adoc_raw_attrs: BTreeMap<String, String> = BTreeMap::new();
+    let mut saw_adoc_title = false;
+    let mut idx = 0usize;
 
-    for (idx, raw_line) in block1_lines.iter().enumerate() {
+    while idx < block1_lines.len() {
+        let raw_line = block1_lines[idx];
         let line_no = idx + 1;
+        let trimmed_raw = raw_line.trim();
         let inner = strip_metadata_line_decor(raw_line, rules.vault_cols);
         if raw_line.contains("SKELETON") || raw_line.contains("MINIMAL SKELETON") {
             meta.has_skeleton_marker = true;
         }
 
+        expand_module_range_tokens(&inner, &rules.meta_standard_modules, &mut meta.modules_found);
         for m in &rules.meta_standard_modules {
             if contains_module_token(&inner, m) && !meta.modules_found.contains(m) {
                 meta.modules_found.push(m.clone());
@@ -286,7 +298,9 @@ pub fn extract_metadata_with_rules(
             }
         }
 
-        if inner.contains("PURPOSE & ARCHITECTURAL ROLE") {
+        if inner.contains("PURPOSE & ARCHITECTURAL ROLE")
+            || inner.contains("DUAL-AUDIENCE PURPOSE")
+        {
             has_purpose = true;
         }
         if inner.contains("For Everyday Builders") || inner.contains("Everyday:") {
@@ -300,8 +314,68 @@ pub fn extract_metadata_with_rules(
             has_systems = true;
         }
 
+        if kind == MetadataFileKind::Adoc {
+            if trimmed_raw.starts_with("= ") && !saw_adoc_title {
+                saw_adoc_title = true;
+                if idx + 1 < block1_lines.len() {
+                    let next_t = block1_lines[idx + 1].trim();
+                    if !next_t.is_empty()
+                        && !next_t.starts_with("//")
+                        && !next_t.starts_with(':')
+                    {
+                        meta.tags
+                            .entry("author".to_string())
+                            .or_insert_with(|| next_t.to_string());
+                    }
+                }
+            } else if let Some(after_colon) = trimmed_raw.strip_prefix(':')
+                && let Some((attr_raw, val_first)) = after_colon.split_once(':')
+            {
+                let attr_name = attr_raw.trim().to_ascii_lowercase();
+                if !attr_name.is_empty()
+                    && attr_name
+                        .bytes()
+                        .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+                {
+                    let mut val_joined = val_first.trim().to_string();
+                    while val_joined.ends_with(" \\") && idx + 1 < block1_lines.len() {
+                        val_joined.truncate(val_joined.len() - 2);
+                        idx += 1;
+                        let cont = block1_lines[idx].trim();
+                        if !val_joined.is_empty() && !cont.is_empty() {
+                            val_joined.push(' ');
+                        }
+                        val_joined.push_str(cont);
+                    }
+                    let expanded = resolve_adoc_attr_refs(&val_joined, &adoc_raw_attrs);
+                    adoc_raw_attrs.insert(attr_name.clone(), expanded.clone());
+                    record_doc_attr_tag(
+                        &attr_name,
+                        &expanded,
+                        &mut meta,
+                        &mut has_purpose,
+                        &mut has_everyday,
+                        &mut has_systems,
+                    );
+                    active_multiline_tag = None;
+                    idx += 1;
+                    continue;
+                }
+            }
+        }
+
         if let Some(after_at) = inner.strip_prefix('@') {
-            let parsed_key = parse_at_tag_line(after_at, line_no, &mut meta);
+            let parsed_key = parse_at_tag_line(after_at, line_no, kind, &mut meta);
+            if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md) {
+                if meta.tags.contains_key("purpose_layman") {
+                    has_purpose = true;
+                    has_everyday = true;
+                }
+                if meta.tags.contains_key("purpose_expert") {
+                    has_purpose = true;
+                    has_systems = true;
+                }
+            }
             active_multiline_tag = parsed_key.filter(|k| is_multiline_metadata_key(k));
         } else if is_multiline_break_line(&inner) {
             active_multiline_tag = None;
@@ -313,6 +387,7 @@ pub fn extract_metadata_with_rules(
             }
             existing.push_str(&inner);
         }
+        idx += 1;
     }
 
     for tag_key in ["archetype", "maturity"] {
@@ -345,8 +420,10 @@ pub fn extract_metadata_with_rules(
     for raw_line in &lines[block5_idx..] {
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
         if clean.starts_with("@scripture_third_key")
+            || clean.starts_with("@scripture-third-key")
             || clean.contains("[SCRIPTURE:THIRD:KEY]")
             || clean.starts_with("scripture_third_key")
+            || clean.starts_with("scripture-third-key")
         {
             meta.has_block5_third_key = true;
             if meta.block5_third_key_line.is_empty() {
@@ -520,24 +597,117 @@ fn is_multiline_break_line(inner: &str) -> bool {
         || inner.starts_with("M.")
 }
 
+fn expand_module_range_tokens(line: &str, std_mods: &[String], out: &mut Vec<String>) {
+    let bytes = line.as_bytes();
+    let mut i = 0usize;
+    while i + 5 < bytes.len() {
+        if bytes[i] == b'M' && bytes[i + 1] == b'.' && bytes[i + 2].is_ascii_digit() {
+            let start = (bytes[i + 2] - b'0') as usize;
+            if bytes[i + 3] == b'.'
+                && bytes[i + 4] == b'.'
+                && i + 7 < bytes.len()
+                && bytes[i + 5] == b'M'
+                && bytes[i + 6] == b'.'
+                && bytes[i + 7].is_ascii_digit()
+            {
+                let end = (bytes[i + 7] - b'0') as usize;
+                if end >= start {
+                    for n in start..=end {
+                        let tok = format!("M.{n}");
+                        if std_mods.contains(&tok) && !out.contains(&tok) {
+                            out.push(tok);
+                        }
+                    }
+                }
+            }
+        }
+        i += 1;
+    }
+}
+
+fn normalize_doc_meta_key(raw_key: &str, kind: MetadataFileKind) -> String {
+    let norm = raw_key.trim_end_matches(':').replace('-', "_");
+    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md) {
+        let mapped = norm.strip_prefix("doc_").unwrap_or(&norm);
+        match mapped {
+            "meta_contract" => "metadata_contract".to_string(),
+            "scripture_principle" => "principle".to_string(),
+            other => other.to_string(),
+        }
+    } else {
+        norm
+    }
+}
+
+fn resolve_adoc_attr_refs(val: &str, attrs: &BTreeMap<String, String>) -> String {
+    let mut out = String::with_capacity(val.len());
+    let mut rest = val;
+    while let Some(open) = rest.find('{') {
+        out.push_str(&rest[..open]);
+        let after = &rest[open + 1..];
+        if let Some(close) = after.find('}') {
+            let name = after[..close].trim().to_ascii_lowercase();
+            if let Some(rep) = attrs.get(&name) {
+                out.push_str(rep);
+            } else {
+                out.push('{');
+                out.push_str(&after[..close]);
+                out.push('}');
+            }
+            rest = &after[close + 1..];
+        } else {
+            out.push_str(&rest[open..]);
+            return out;
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
+fn record_doc_attr_tag(
+    attr_name: &str,
+    val: &str,
+    meta: &mut ExtractedMetadata,
+    has_purpose: &mut bool,
+    has_everyday: &mut bool,
+    has_systems: &mut bool,
+) {
+    let key = normalize_doc_meta_key(attr_name, MetadataFileKind::Adoc);
+    if key == "purpose_layman" && !val.is_empty() {
+        *has_purpose = true;
+        *has_everyday = true;
+    } else if key == "purpose_expert" && !val.is_empty() {
+        *has_purpose = true;
+        *has_systems = true;
+    }
+    if key == "group" && !val.is_empty() {
+        meta.group = Some(val.to_string());
+    }
+    if !val.is_empty() {
+        meta.tags.entry(key).or_insert_with(|| val.to_string());
+    }
+}
+
 fn parse_at_tag_line(
     after_at: &str,
     line_no: usize,
+    kind: MetadataFileKind,
     meta: &mut ExtractedMetadata,
 ) -> Option<String> {
     let mut split_at = after_at.len();
     for (idx, b) in after_at.bytes().enumerate() {
-        if !(b.is_ascii_alphanumeric() || b == b'_') {
+        if !(b.is_ascii_alphanumeric() || b == b'_' || b == b'-') {
             split_at = idx;
             break;
         }
     }
-    let key = after_at[..split_at].to_ascii_lowercase();
+    let raw_key = after_at[..split_at].to_ascii_lowercase();
+    let key = normalize_doc_meta_key(&raw_key, kind);
     if key.is_empty() {
         return None;
     }
     let mut val = after_at[split_at..].trim();
-    for op in [":=", "=>"] {
+    for op in [":=", "=>", ":", "="] {
         if let Some(rest) = val.strip_prefix(op) {
             val = rest.trim();
             break;
@@ -608,12 +778,24 @@ fn inspect_block1_vault_geometry(
             ) {
                 meta.has_140_vault_hull = true;
                 meta.detected_vault_cols = block1_lines[start_ln - 1].len();
+                meta.is_open_border_doc = crate::core::is_tagged_open_border_adoc_open(
+                    block1_lines[start_ln - 1],
+                    rules.adoc_ceiling_cols,
+                );
+                let span_limit = if meta.is_open_border_doc {
+                    rules.adoc_max_line_cols
+                } else {
+                    crate::core::effective_adoc_max_line_cols(
+                        &block1_lines.join("\n"),
+                        rules,
+                    )
+                };
                 meta.vault_geometry_errors.extend(inspect_open_border_adoc_span(
                     &block1_lines[start_ln - 1..end_ln],
                     start_ln,
                     "Vault",
                     rules.adoc_ceiling_cols,
-                    rules.adoc_max_line_cols,
+                    span_limit,
                 ));
             } else if let Some((idx, _)) = block1_lines
                 .iter()
@@ -625,6 +807,41 @@ fn inspect_block1_vault_geometry(
                     idx + 1,
                     "Block 1 Open-Border Vault opens without closing `===...===` floor".into(),
                 ));
+            }
+        } else if kind == MetadataFileKind::Md {
+            let b1_ln = block1_lines
+                .iter()
+                .position(|l| is_block_banner_line(l, "BLOCK 1:"))
+                .map_or(usize::MAX, |i| i + 1);
+            if let Some((start_ln, end_ln)) = crate::core::find_open_border_md_span(
+                block1_lines,
+                b1_ln,
+                block1_lines.len() + 1,
+                rules.md_ceiling_cols,
+            ) {
+                meta.has_140_vault_hull = true;
+                meta.is_open_border_doc = true;
+                meta.detected_vault_cols = block1_lines[start_ln - 1].len();
+                for (rel_idx, &raw_line) in block1_lines[start_ln - 1..end_ln].iter().enumerate() {
+                    let ln = start_ln + rel_idx;
+                    if raw_line.len() > rules.md_max_line_cols {
+                        meta.vault_geometry_errors.push((
+                            ln,
+                            format!(
+                                "Vault open-border line {} cols exceeds {} cols",
+                                raw_line.len(),
+                                rules.md_max_line_cols
+                            ),
+                        ));
+                    }
+                    let tr = raw_line.trim();
+                    if tr.starts_with("||") || tr.ends_with("||") {
+                        meta.vault_geometry_errors.push((
+                            ln,
+                            "Vault open-border frame forbids vertical '||' side walls".into(),
+                        ));
+                    }
+                }
             }
         }
         return;
@@ -761,6 +978,63 @@ pub(crate) fn inspect_open_border_adoc_span(
                 line_no,
                 format!(
                     "{label} open-border line {} cols exceeds {max_adoc_cols} cols",
+                    raw_line.len()
+                ),
+            ));
+        }
+        let trimmed = raw_line.trim();
+        if trimmed.starts_with("||") || trimmed.ends_with("||") {
+            errs.push((
+                line_no,
+                format!("{label} open-border frame forbids vertical '||' side walls"),
+            ));
+        }
+    }
+    errs
+}
+
+/// Validates open-border `.md` documentation frame: tagged HTML-comment ceiling & floor
+/// beams ONLY, forbidding vertical `||` side walls and keeping lines `<= max_md_cols`.
+pub(crate) fn inspect_open_border_md_span(
+    span: &[&str],
+    start_ln: usize,
+    label: &str,
+    ceiling_cols: usize,
+    max_md_cols: usize,
+) -> Vec<(usize, String)> {
+    let mut errs = Vec::new();
+    if span.len() < 2 {
+        errs.push((
+            start_ln,
+            format!("{label} open-border frame missing closing floor beam"),
+        ));
+        return errs;
+    }
+    for (rel_idx, &raw_line) in span.iter().enumerate() {
+        let line_no = start_ln + rel_idx;
+        if rel_idx == 0 {
+            if !crate::core::is_tagged_open_border_md_open(raw_line, ceiling_cols) {
+                errs.push((
+                    line_no,
+                    format!("{label} Markdown ceiling beam must be exact {ceiling_cols} cols"),
+                ));
+            }
+            continue;
+        }
+        if rel_idx + 1 == span.len() {
+            if !crate::core::is_tagged_open_border_md_close(raw_line, ceiling_cols) {
+                errs.push((
+                    line_no,
+                    format!("{label} Markdown floor beam must be exact {ceiling_cols} cols"),
+                ));
+            }
+            continue;
+        }
+        if raw_line.len() > max_md_cols {
+            errs.push((
+                line_no,
+                format!(
+                    "{label} open-border line {} cols exceeds {max_md_cols} cols",
                     raw_line.len()
                 ),
             ));
@@ -1013,7 +1287,16 @@ pub fn audit_metadata_with_rules(
 
     let mut seal_verified_crypto = false;
     let mut legacy_gaps: Vec<String> = Vec::new();
-    if let Some(seal_val) = seal_tag {
+    let open_ceiling_cols = if kind == MetadataFileKind::Md {
+        rules.md_ceiling_cols
+    } else {
+        rules.adoc_ceiling_cols
+    };
+    let pending_md_seal = kind == MetadataFileKind::Md
+        && seal_tag.is_some_and(|s| s.starts_with("PENDING_"));
+    if pending_md_seal {
+        gaps.push("seal:pending-mint (run seal --mint once md ledger row activates)".into());
+    } else if let Some(seal_val) = seal_tag {
         match detect_seal_version(seal_val) {
             None => {
                 hard_errors.push((
@@ -1055,6 +1338,7 @@ pub fn audit_metadata_with_rules(
                         false,
                         rules,
                         report,
+                        open_ceiling_cols,
                     );
                 };
                 let Some(web_ref) = web_tag else {
@@ -1067,6 +1351,7 @@ pub fn audit_metadata_with_rules(
                         false,
                         rules,
                         report,
+                        open_ceiling_cols,
                     );
                 };
                 let Some(file_id) = meta.tags.get("id").map(String::as_str) else {
@@ -1079,6 +1364,7 @@ pub fn audit_metadata_with_rules(
                         false,
                         rules,
                         report,
+                        open_ceiling_cols,
                     );
                 };
                 let Some(principle) = meta.tags.get("principle").map(String::as_str) else {
@@ -1091,6 +1377,7 @@ pub fn audit_metadata_with_rules(
                         false,
                         rules,
                         report,
+                        open_ceiling_cols,
                     );
                 };
 
@@ -1116,6 +1403,7 @@ pub fn audit_metadata_with_rules(
                                     false,
                                     rules,
                                     report,
+                                    open_ceiling_cols,
                                 );
                             };
                             let shape_digest =
@@ -1227,6 +1515,7 @@ pub fn audit_metadata_with_rules(
                                     false,
                                     rules,
                                     report,
+                                    open_ceiling_cols,
                                 );
                             };
                             match (
@@ -1287,12 +1576,20 @@ pub fn audit_metadata_with_rules(
                 gaps.push(format!("module:{m}"));
             }
         }
-        for z in &rules.meta_z_markers {
-            if !meta.z_markers_found.contains(z) {
-                gaps.push(format!("z-relief:{z}"));
+        if !meta.is_open_border_doc {
+            for z in &rules.meta_z_markers {
+                if !meta.z_markers_found.contains(z) {
+                    gaps.push(format!("z-relief:{z}"));
+                }
             }
         }
         for tag in rules.all_standard_metadata_tags() {
+            if meta.is_open_border_doc
+                && (matches!(tag, "system" | "chassis" | "scale")
+                    || (kind == MetadataFileKind::Md && tag == "author"))
+            {
+                continue;
+            }
             if !meta.tags.contains_key(tag) {
                 gaps.push(format!("tag:@{tag}"));
             }
@@ -1306,12 +1603,12 @@ pub fn audit_metadata_with_rules(
                     "legacy:block5-web-echo (replace @scripture_web_echo with @scripture_third_key)"
                         .into(),
                 );
-            } else if rules.meta_require_block5_web_echo {
+            } else if rules.meta_require_block5_web_echo && !pending_md_seal {
                 gaps.push("block5-third-key".into());
             }
         }
-        if kind == MetadataFileKind::Toml {
-            let (target, prefix) = if meta.has_140_vault_hull {
+        if kind == MetadataFileKind::Toml || meta.is_open_border_doc {
+            let (target, prefix) = if kind == MetadataFileKind::Toml && meta.has_140_vault_hull {
                 (&mut legacy_gaps, "legacy:")
             } else {
                 (&mut gaps, "")
@@ -1319,7 +1616,7 @@ pub fn audit_metadata_with_rules(
             if rules.meta_require_index_m0 && !meta.has_m0_index {
                 target.push(format!("{prefix}m0-index"));
             }
-            if rules.meta_require_flow_arrow && !meta.has_flow_arrow {
+            if !meta.is_open_border_doc && rules.meta_require_flow_arrow && !meta.has_flow_arrow {
                 target.push(format!("{prefix}flow-arrow"));
             }
             if rules.meta_require_metadata_contract
@@ -1339,7 +1636,7 @@ pub fn audit_metadata_with_rules(
         }
     }
 
-    if meta.has_140_vault_hull && !gaps.is_empty() {
+    if meta.has_140_vault_hull && !gaps.is_empty() && !pending_md_seal {
         hard_errors.push((
             None,
             format!(
@@ -1352,8 +1649,11 @@ pub fn audit_metadata_with_rules(
 
     gaps.extend(legacy_gaps);
 
+    let is_matched_open_border =
+        meta.is_open_border_doc && meta.detected_vault_cols == open_ceiling_cols;
     if kind.supports_vault_140()
         && meta.has_140_vault_hull
+        && !is_matched_open_border
         && meta.detected_vault_cols != 0
         && meta.detected_vault_cols != rules.vault_cols
         && hard_errors.is_empty()
@@ -1375,6 +1675,7 @@ pub fn audit_metadata_with_rules(
         seal_verified_crypto,
         rules,
         report,
+        open_ceiling_cols,
     )
 }
 
@@ -1386,8 +1687,12 @@ fn finalize_assessment(
     seal_verified_crypto: bool,
     rules: &RuleSet,
     report: &mut CheckReport,
+    open_ceiling_cols: usize,
 ) -> MetadataAssessment {
+    let is_matched_open_border =
+        extracted.is_open_border_doc && extracted.detected_vault_cols == open_ceiling_cols;
     let is_transitional_140 = extracted.has_140_vault_hull
+        && !is_matched_open_border
         && extracted.detected_vault_cols != 0
         && extracted.detected_vault_cols != rules.vault_cols;
     let has_legacy_gap = gaps.iter().any(|g| g.starts_with("legacy:"));

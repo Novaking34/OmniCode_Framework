@@ -1,246 +1,1033 @@
-////
-===============================================================================================================================================
-BLOCK 1: METADATA VAULT | OPEN-BORDER ASCIIDOC WIREFRAME TEMPLATE (Option A 143-Col Ceiling/Floor) | [Z:+1] OUTER HULL | [Z:+1] SOVEREIGN
-
-+===[ FILE:IDENTITY | TRACK 7 OPEN-BORDER ASCIIDOC WIREFRAME TEMPLATE ]===================================+ [Z:+1] IDENTITY
-
-+---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]--------------------------+ [REQ] M.1..M.3
-@project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
-@file          <TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/templates/adoc/document_wireframe.adoc
-@id            omnicode.track7.validator.templates.adoc.wireframe
-@group         track7.validator.templates
-@layer         Track 7 Automated Toolchain - Open-Border AsciiDoc Documentation Wireframe
-@archetype     operational | adoc_wireframe_template
-@version       0.1.3-dev
-@coordinate    16% of Cycle 0 toward 1.0.0
-@interface_rev Rev 5
-@created       2026-11-26
-@updated       2026-11-28
-@author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-@repository    https://github.com/Novaking34/OmniCode_Framework
-+---------------------------------------------------------------------------------------------------------+ [Z:0] FLOOR
-
-+---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]--------------------------+ [REQ] M.4..M.6
-@system        OmniCode Track 7 Documentation Governance & Open-Border AsciiDoc Standard
-@role          Canonical 5-Block Open-Border AsciiDoc Wireframe (143-Col Ceilings/Floors, Zero Side Walls)
-@maturity      Option A Active (Open-Border Documentation Policy; 1024-Col Hard Ceiling)
-@chassis       zero-deps | pure-ascii-7bit | open_border=true | ceiling_cols=143 | max_line_cols=1024
-@scale         O(N) linear validator pass across comments, headings, prose, code listings, and local links
-@format        asciidoc_open_border_wireframe
-@width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> 16-bit..64-bit
-@envelope      NULL:HALT | RESCUE=80 | COMPACT=100 | CONTENT=121 | SOVEREIGN=143 | ADOC_MAX=1024
-@tags          track7 templates adoc wireframe open-border documentation
-@seams         in: rules/language_policies/language_policies.{toml,tablet} | out: omnicheck doc + .vscode/settings.json
-@invariants    1. Universal 5-Block Protocol with Open-Border Documentation Geometry (143-col ceiling & floor `=` beams only).
-               2. ZERO `||` side walls inside open-border structural spans; prose lines permitted up to 1024 cols.
-               3. Balanced `////` comment blocks, balanced `----` listings, no scaffold headings, and valid local links.
-+---------------------------------------------------------------------------------------------------------+ [Z:0] FLOOR
-
-  + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 -> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - + [REQ] M.7 SEAL
-  : @scripture_kjv Exodus 37:14
-  :   "Over against the border were the rings, the places for the staves to bear the table." [C10.188[+-+++]]
-  : @scripture_web Deuteronomy 27:8
-  :   "You shall write on the stones all the words of this law very plainly." [C23.4[---00]]
-  :   Coordinates: [C10.188[+-+++]] (Exodus 37:14) | [C23.4[---00]] (Deuteronomy 27:8) dual-witness anchor
-  : @principle     Open-border documentation carries clear ceiling and floor beams without cramped side walls.
-  : @scripture_seal OMNI-SEAL-V2:O:5e8a139b2f3269bb34f7fc1b:37e5090d2f0f42fb97139c1856d705501b8d8092260c377a
-  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
-
-  + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - + [REQ] M.8 BRIEF
-  : PURPOSE & ARCHITECTURAL ROLE:
-  :   For Everyday Builders: Demonstrates how OmniCode technical guides, design notes, and manuals breathe horizontally without side walls.
-  :     Top and bottom 143-column ceiling/floor beams still mark every architectural room clearly inside hidden `////` structural blocks.
-  :   For Systems Programmers & Architects: Pins the live open-border AsciiDoc layout governed by `[adoc_policy]` (`adoc_border_style = "open"`,
-  :     `adoc_ceiling_cols = 143`, `adoc_max_line_cols = 1024`) across `omnicheck` metadata/opening/body/audit/closing/adoc auditors.
-  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
-===============================================================================================================================================
-////
-
-////
-===============================================================================================================================================
-BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | OPEN-BORDER DOCUMENTATION INTAKE | [Z:+1] THRESHOLD
-Level 2 Chambers: O.1 Format Scope | O.2 Policy Bindings | O.3 Rulers & Ceilings | O.4 Listing & Table Safety | O.5 Model | O.6 Intake Posture
-[Z:0] BLUEPRINT
-
-+---[ O.1: Open-Border Scope & Legacy Coexistence Rules | Z=0 THRESHOLD ]----------------------------------+ [O.1] SCOPE
-This template defines OmniCode's open-border AsciiDoc (`.adoc`) layout: horizontal ceiling and floor beams mark Block boundaries without enclosing left/right `||` walls.
-+---------------------------------------------------------------------------------------------------------+
-
-+---[ O.2: Authoritative Policy Dependencies | Z=0 FIREWALL ]---------------------------------------------+ [O.2] FIREWALL
-- Policy TOML   : validator/rules/language_policies/language_policies.toml (`[adoc_policy]`)
-- Policy Tablet : validator/rules/language_policies/language_policies.tablet (`ROOM 3.6`)
-- Editor Rules  : .vscode/settings.json (`[asciidoc]` wordWrapColumn=143, maxTokenizationLineLength=20000)
-+---------------------------------------------------------------------------------------------------------+
-
-+---[ O.3: Canonical Open-Border Width & Column Bounds | Z=0 PINS ]---------------------------------------+ [O.3] PINS
-- Ceiling / Floor Beam Width : 143 '=' characters (Option A Sovereign Hull Span)
-- Side Walls (`||`)          : FORBIDDEN inside open-border spans (`adoc_border_style = "open"`)
-- Max Prose / Comment Length : 1024 ASCII bytes per line (`adoc_max_line_cols = 1024`)
-+---------------------------------------------------------------------------------------------------------+
-
-+---[ O.4: Delimiter & Link Integrity Constraints | Z=0 SURFACE ]-----------------------------------------+ [O.4] SURFACE
-- Comment Fences : `////` strictly paired around Block 1..5 metadata/structural spans
-- Listing Fences : `[source,...]` paired with `----` without trailing unclosed blocks
-- Cross Links    : Every local `link:<path>[label]` outside code fences resolves on disk
-+---------------------------------------------------------------------------------------------------------+
-
-  + - [ O.5: Dual-Audience Opening Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - + [O.5] MODEL
-  : For Everyday Builders: Keeps documentation comfortable to write and reflow in any editor without chasing right-margin wall spaces on every edit.
-  : For Systems Programmers & Architects: Enforces `is_open_border_beam(l, 143)` + zero-`||` side walls + 1024-col hard bound ahead of Block 3 prose.
-  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
-
-  + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - + [O.6] GATE
-  : @intake_posture wx_safe=true|zero_deps=true|open_border=true|max_line_cols=1024|ceiling_cols=143
-  : Static Intake Hemisphere X settled across O.1..O.6; yielding context cleanly across OPENING --> BODY to rendered open-border AsciiDoc content.
-  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
-===============================================================================================================================================
-////
-
-////
-===============================================================================================================================================
-BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | OPEN-BORDER DOCUMENTATION WIREFRAME | [Z:+1] BODY
-Level 2 Cogs: [B.0] Org Map | [B.1] Prose Flow | [B.2] Wireframe Schematic | [B.3] Policy Table | [B.4] Body Contract & Dual WHY
-[Z:0] BLUEPRINT
-
-+---[ B.0: Internal Order & Wireframe Sections | Z=0 NAVIGATION MAP ]-------------------------------------+ [B.0] ORG CHART
-- [B.1] [Square]   Open-Border Long-Prose Flow      : Natural paragraph lines freely spanning >143 cols up to 1024-col ceiling.
-- [B.2] <Triangle> ASCII Open-Border Wireframe      : Rendered architectural sketch showing 143-col ceiling/floor with open sides.
-- [B.3] {Circle}   Policy Comparison Table          : Code files (closed 143-col Sovereign box) vs Documentation (open 143/1024 layout).
-- [B.4] {Circle}   Body Rationale & @body_contract  : Dual WHY & `open_border=true` declaration yielding cleanly to Block 4 QA.
-+---------------------------------------------------------------------------------------------------------+
-
-+---[ B.1: [Square] Open-Border Long-Prose Section Spec | Z=0 GUARD ]-------------------------------------+ [B.1] PROSE
-Renders natural technical documentation sentences horizontally past 143 cols up to `adoc_max_line_cols = 1024` cleanly.
-+---------------------------------------------------------------------------------------------------------+
-
-+---[ B.2: <Triangle> Visual Wireframe Diagram Spec | Z=0 WIREFRAME ]-------------------------------------+ [B.2] DIAGRAM
-Renders a balanced `[source,text]` `----` diagram illustrating the 143-col ceiling beam, open horizontal flanks, and 143-col floor beam.
-+---------------------------------------------------------------------------------------------------------+
-
-+---[ B.3: {Circle} Policy Comparison Matrix Spec | Z=0 SURFACE ]-----------------------------------------+ [B.3] MATRIX
-Renders an AsciiDoc comparison table contrasting closed Option A code files with open-border `.adoc` documentation manuals.
-+---------------------------------------------------------------------------------------------------------+
-
-+---[ B.4: {Circle} Body Synthesis & Contract Anchor | Z=0 EMERGE ]---------------------------------------+ [B.4] EMERGE
-Unites rendered overview, schematic wireframe, and comparison table under one open-border `BODY --> AUDIT` boundary.
-+---------------------------------------------------------------------------------------------------------+
-
-  + - [ Dual-Audience WHY & @body_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - + [B.4] WHY
-  : For Everyday Builders: Documents the visible manual cleanly using natural sentences, clear diagrams, and comparison tables.
-  : For Systems Programmers & Architects: B.1..B.4 structural anchors inside hidden `////` precede live rendered AsciiDoc sections cleanly.
-  : @body_contract archetype=documentation|subsystems=4|open_border=true|no_leak=true
-  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
-===============================================================================================================================================
-////
-
-= OmniCode Open-Border AsciiDoc Wireframe
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA):
+//   WHAT : Live AsciiDoc Document Header (title, author/rev, :attr: metadata, M.0..M.9).
+//   HOW  : Keep zero blank lines inside Block 1; fuse 100-col borders with tag::[] / end::[].
+//   WHEN : Required at line 1 of every .adoc document (Book Spine, Chapter Index, or Page).
+//   WHERE: Top of file before Block 2 (Axioms); invisible settings + dry attributes live here.
+//   WHY  : Makes Metadata real Asciidoctor attributes while tag::[]/end::[] ceilings/floors
+//          enable surgical machine lookups & include::[tag=...] without boxing prose in walls.
+// [PAGE 01: Cover -- Title, Author/Rev, Epigraph, Lead, Abstract & Print Edition Note]
+= OmniCode AsciiDoc Documentation Wireframe: Living 5-Block Reference
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-11-30
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (no blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: <TRACK 7> : \{Toolchain, Validation, Ops & Publishing}
+:doc-file: validator/templates/adoc/document_wireframe.adoc
+:doc-id: omnicode.track7.validator.templates.adoc.wireframe
+:doc-group: track7.validator.templates
+:doc-layer: Track 7 Documentation Governance - AsciiDoc Wireframe
+:doc-archetype: wireframe | documentation-template | reference-spine
+:doc-version: 0.1.3-dev
+:doc-coordinate: 16% of Cycle 0 toward 1.0.0
+:doc-interface-rev: Rev 5
+:doc-status: active-framing
+:doc-created: 2026-11-26
+:doc-updated: 2026-11-30
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: track-7-publishing-and-validation
+:doc-chapter: validator/templates/adoc
+:doc-role: Full-AsciiDoc 5-Block Wireframe (Metadata, Axioms, Theorem, Proofs, Statement)
+:doc-audience: Everyday Builders (layman clarity) + Systems Engineers & CPI-SI (exact rigor)
+:doc-maturity: Framing Active (100-Col Tagged Ceiling/Floor; Whole-Document Wireframe)
+:doc-seams: in: rules/language_policies/language_policies.toml | out: docs/ + publishing/
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Exodus 37:14
+:scripture-kjv-text: Over against the border were the rings, the places \
+  for the staves to bear the table.
+:scripture-web: Deuteronomy 27:8
+:scripture-web-text: You shall write on the stones all the words of this law very plainly.
+:scripture-principle: Open-border documentation carries clear ceiling and floor beams \
+  without cramped side walls.
+:seal-head: OMNI-SEAL-V2:O:4ae66fada1b26f35c258aab5
+:seal-body: d8a82b9691d71cc8ff2961f2dfe64fa745b26c8205cb55cd
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Shows every AsciiDoc tool, where it fits, and why it serves plain reading.
+:purpose-expert: Pins live :attr: metadata, 100-col tag::/end:: ceilings/floors, and M.0..M.9.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
 :toc: macro
+:toclevels: 3
 :sectnums:
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:stem: latexmath
+:reproducible:
+:docs-root: ../../../docs/
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
 
-== Overview of Open-Border Documentation
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 2 - TRUE PREAMBLE + AXIOMS):
+//   WHAT : Projects Block 1 metadata into the visible Preamble (O.1..O.3) and sets settled
+//          ground, scope, terms, and bounds (O.4..O.7) before Block 3 argues any Theorem.
+//   HOW  : Keep O.1..O.3 BEFORE the first `==` heading so asciidoctor builds a true #preamble.
+//          Start natural `==` headings at O.4. Wrap every line <= 100 cols; zero side walls.
+//   WHEN : Required in every .adoc document (Book Spine, Chapter Index, or Page).
+//   WHERE: Immediately below Block 1 Metadata; above Block 3 Theorem.
+//   WHY  : Docs compile in the mind, not on the CPU. Opening gives the layman a warm front
+//          porch while locking the exact vocabulary, limits, and scope an expert checks first.
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph ([quote]/[verse]) | O.2 Lead, Abstract, Open Block (--), inline, footnote, toc::[]
+// O.3 Conditionals (ifdef/ifndef) & Book front matter | O.4 Scope & All 5 Admonitions (`==`)
+// O.5 Vocabulary ([horizontal], [glossary], ((indexterm))) | O.6 Bounds Checklist | O.7 Sidebar
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH - QUOTE & VERSE ]--------------------------- tag::preamble-epigraph[]
+// WHAT : [quote, Author, Source] and [verse] attribution blocks inside the Preamble.
+// HOW  : Use `____` delimiters. Project Block 1 Scripture attributes directly via `{...}`.
+// WHEN : Open with [quote] when anchoring a guiding principle; use [verse] when line breaks carry
+//        meaning (poetry, liturgy, or stanza form). Omit if a quick mechanical note needs neither.
+// WHERE: Very first visible element after Block 1 Metadata (top of the Preamble).
+// WHY  : Gives the page moral and conceptual gravity before technical details begin.
 
-Open-border documentation separates prose manuals from source-code vaults so writers can craft natural, readable technical explanations without constantly re-padding right-hand gutter walls across every paragraph edit, while hidden structural comment spans retain strict 143-column top ceiling beams and bottom floor beams for tooling clarity.
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT, OPEN BLOCK, TOC & LISTS ]---------------- tag::preamble-lead-abstract[]
+// WHAT : [.lead] hook, Open Block (--), [abstract] scan card, inline formatting, footnote, toc::[].
+// HOW  : Wrap multi-block scan summaries inside `--` delimiters with `[abstract]`. Use *strong*,
+//        _emphasis_, `mono`, #highlight#, ^super^, ~sub~, icon:name[], and footnote:[aside].
+// WHEN : Use [.lead] + [abstract] on Books, Papers, and Spines where readers scan in 5 seconds.
+// WHERE: Inside the Preamble between the Epigraph (O.1) and the first `==` section (O.4).
+// WHY  : Serves two speeds at once -- a builder grasps the thesis immediately while footnotes hold
+//        deeper scholarly notes off the main reading lane.
 
-== Visual Wireframe Schematic
+[.lead]
+Every document in this library has to compile in a human mind before anything else. Plain English
+gets you into the room fast, and exact engineering specs sit right beside it on the same bench.
 
-[source,text]
-----
-////
-================================================================================  <-- Ceiling Beam (143 '=' chars, ZERO '||' side walls)
-BLOCK N: STRUCTURAL HEADER | Open-Border Documentation Room | [Z:+1]
-[Z:0] BLUEPRINT / [Z:-1] SANCTUARY
+[abstract]
+--
+icon:book[] *Purpose ({doc-version}, `{doc-status}`):* {purpose-layman} +
+icon:compass[] *Systems Contract:* {purpose-expert}footnote:[Under `asciidoctor-lists`, dissertation
+spines also unlock `list-of::table`, `list-of::image`, and `list-of::listing` macros right below
+the main TOC.]
 
-Free-flowing documentation content or metadata tags without vertical wall rails.
-Prose paragraphs and narrative lines may extend up to 1024 ASCII bytes cleanly.
+*Reading Palette:* *bold* carries anchor terms, _emphasis_ marks spoken cadence, `monospace`
+pins literal syntax, #mark# flags key distinctions, and relations scale as 2^4^ * 3^2^ (T~4~
+grounds every verdict).
+--
 
-================================================================================  <-- Floor Beam (143 '=' chars, ZERO '||' side walls)
-////
-----
+ifdef::backend-pdf[]
+_Print Edition Note:_ Viewing compiled PDF output (`asciidoctor-pdf` with offline `rouge`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition Note:_ Rendered from `{doc-file}` (`{doc-interface-rev}`, `{doc-coordinate}`).
+endif::[]
 
-== Code Framing vs. Documentation Framing
+<<<
 
-[cols="2,2,2,3",options="header"]
+// [PAGE 02: Compiled Table of Contents (Full Section Hierarchy via toc::[])]
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & BOOK FRONT MATTER ]------------------- tag::preamble-book-conditionals[]
+// WHAT : Preprocessor conditionals (`ifdef::`, `ifndef::`, `ifeval::`), page breaks (`<<<`),
+//        and Book front matter placement.
+// HOW  : Place output-specific notes via `ifdef::backend-pdf[]` / `ifndef::backend-pdf[]`, and use
+//        `<<<` sparingly at logical spreads so print pages avoid widows, orphans, or sparse
+//        spillover. Track verified breaks with hidden `// [PAGE NN: ...]` comments; on
+//        `:doctype: book`, `[dedication]` and `[preface]` extend this short article Preamble.
+// WHEN : Use conditionals and `<<<` only when print pagination or HTML/PDF differences matter.
+// WHERE: End of Preamble right before Block 2 Axioms (`==`).
+// WHY  : Keeps one single source clean across terminals, HTML, EPUB, and page-bounded PDFs while
+//        giving humans and CPI-SI tools 1:1 tracking between 1D `.adoc` prose and 2D PDF spreads.
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: SCOPE & ALL FIVE ADMONITIONS ]------------------------- tag::axioms-scope-admonitions[]
+// WHAT : First natural `==` section (Axioms begin), `[NOTE]`/`[IMPORTANT]` blocks, 5-level matrix.
+// HOW  : Never write `== Block 2: Axioms`. Name what the section actually holds, add `[#anchor]`,
+//        and wrap multi-paragraph admonitions inside `====` example delimiters.
+// WHEN : Use admonitions sparingly so each signal keeps its weight (never stack them back-to-back).
+// WHERE: At the start of the Axioms room (`==`), setting non-negotiable boundaries before Theorem.
+// WHY  : Separates settled premises from claims so readers never mistake rules for opinions.
+
+// [PAGE 03: Axioms 1.0..1.1 -- Scope, Signals, Admonition Matrix & Vocabulary]
+[#axioms-scope]
+== Ground Rules, Scope, and Reader Signals
+
+Before diving into how chapters and proofs fit together, every page puts its ground rules on the
+table plainly. Notice that you do not see mechanical code labels like "Block 2" printed in the
+headings -- those live quietly inside comments so the page reads like a real book.
+
+[NOTE]
+====
+*Scope Boundary:* This wireframe organizes _all_ AsciiDoc tools (what, how, when, where, and why)
+inside one complete page. Real documents choose only the features that fit *who* that doc is.
+====
+
+[IMPORTANT]
+====
+*1:1 Structure Without Boxed Code Rigidity:* Documentation uses the exact same five deductive
+stages as code (*Metadata -> Axioms -> Theorem -> Proofs -> Statement*), but stays unboxed so prose
+can breathe naturally in human language.
+====
+
+[cols="2,3,3,4",options="header"]
 |===
-| Surface Category | Border Style | Width Envelope | Validator Enforcement
+| Admonition | What It Signals | Where It Fits Best | Why We Reserve It
+
+| `NOTE`
+| Helpful background or scope boundary
+| Axioms (`O.4`) & Theorem (`B`)
+| Clarifies context without interrupting the main lesson.
+
+| `TIP`
+| Practical shortcut or craft habit
+| Theorem (`B`) & Statement (`C`)
+| Rewards curiosity and keeps building enjoyable.
+
+| `IMPORTANT`
+| Core invariant that must not slip
+| Axioms (`O.4`) & Theorem (`B`)
+| Pins load-bearing truths an architect relies on.
+
+| `WARNING`
+| Silent failure trap or edge hazard
+| Proofs (`A`) & Statement (`C`)
+| Stops subtle bugs or doc drift before damage occurs.
+
+| `CAUTION`
+| Irreversible loss or host risk
+| Proofs (`A`) (Zero-Brick gates)
+| Reserved strictly for destructive commands or hardware danger.
+|===
+// ----------------------------------------------------------------- end::axioms-scope-admonitions[]
+// ---[ O.5: VOCABULARY, LISTS, GLOSSARY & INDEXTERMS ]-------------------- tag::axioms-vocabulary[]
+// WHAT : Description lists (`Term::`, `[horizontal]`), `[glossary]` rules, and `((indexterm))`.
+// HOW  : Use stacked `Term::` for deep multi-line entries, or `[horizontal,labelwidth=...,
+//        itemwidth=...]` for compact side-by-side tables of terms. Mark book index entries inline
+//        with `((visible term))` or hidden `(((Primary, Secondary)))`.
+// WHEN : Define any loaded term BEFORE using it in Block 3's Theorem. Use `[glossary]` only at
+//        the back of multi-chapter `:doctype: book` volumes.
+// WHERE: Inside Axioms right after Scope (O.4).
+// WHY  : Prevents talking past beginners while keeping definitions tight enough for experts.
+
+[#axioms-vocabulary]
+=== Shared Vocabulary for Layman and Expert
+
+[horizontal,labelwidth=26,itemwidth=74]
+((Wireframe)):: A living reference page that both follows every formatting rule and demonstrates
+where each tool lives (`What / How / When / Where / Why`).(((Documentation, Wireframe)))
+((Implicit 5-Block)):: Keeping the five stages inside hidden comments while rendering natural prose
+headings (`Metadata -> Axioms -> Theorem -> Proofs -> Statement`).(((Five-Block, Implicit Docs)))
+((Floor and Ceiling)):: Framing blocks with `100`-col `tag::[]` and `end::[]` horizontal comment
+lines while leaving side margins open so paragraphs edit freely.(((Geometry, Floor and Ceiling)))
+((The Who)):: The identity and purpose of a specific document (Book Spine, Guide, or Standard)
+that decides which wireframe tools to activate.(((Documentation, Doc as Who)))
+((Layered Reading)):: Writing one page that scans in 5 seconds, skims in 1 minute, reads smoothly
+end-to-end, and supports deep verification without duplication.(((Pedagogy, Layered Reading)))
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: FIXED BOUNDS & CHECKLISTS ]----------------------------- tag::axioms-bounds-checklist[]
+// WHAT : Native AsciiDoc checklists (`[*]`, `[ ]`, `[%interactive]`) locking Block 2 bounds.
+// HOW  : Prefix unordered items (`*`) with `[*] ` (verified true) or `[ ] ` (pending/staged).
+// WHEN : Use in Axioms for prerequisite floors and in Proofs/Plans for crisp verification gates.
+// WHERE: Late Axioms (O.6) once scope and terms are settled.
+// WHY  : Gives both humans and CPI-SI agents an instant, zero-ambiguity readiness baseline.
+
+// [PAGE 04: Axioms 1.2 & Sidebar (Natural Flow Break) -- Format Bounds & Teacher/Architect]
+[#axioms-bounds]
+=== Fixed Format Bounds and Offline PhD Toolchain
+
+* [*] Hard line ceiling locked at `100` ASCII columns (`adocweave(line-too-long)` zero-warning fit).
+* [*] Zero `||` vertical side walls; pure 7-bit printable ASCII and Unix LF (`0x0A`) everywhere.
+* [*] Ceiling (`tag::[]`) and Floor (`end::[]`) borders sit at exact column `100` in 1:1 pairs.
+* [*] Offline PhD publishing engine ready: `asciidoctor`, `asciidoctor-pdf`, `rouge`,
+  `asciidoctor-diagram` (`dot`, `plantuml`, `ditaa`), `asciidoctor-bibtex`, `asciidoctor-lists`,
+  `asciidoctor-reducer`, and `asciidoctor-epub3`.
+* [*] *Textbook Page Rhythm (PDF):* Compiled print pages balance macro whitespace deliberately --
+  avoiding widow lines, orphan headings, and sparse spillover pages -- with hidden
+  `// [PAGE NN: ...]` landmarks mapping 1D source to rendered PDF pages 1:1.
+* [*] Track 7 `omnicheck doc` & `md` enforce `100`-col borders (`guide_builder` at `0:AWAIT`).
+// ------------------------------------------------------------------ end::axioms-bounds-checklist[]
+// ---[ O.7: SIDEBAR MENTAL MODEL, DISCRETE & POSTURE ]------------------ tag::axioms-mental-model[]
+// WHAT : Sidebar (`****`), `[discrete]` bridgehead, and hidden `:intake-posture:` handoff pin.
+// HOW  : Place `[discrete]` above a heading inside `****` so it styles clearly without entering
+//        the document TOC. End Block 2 with a hidden `// :intake-posture:` summary line.
+// WHEN : Use `****` sidebars when stepping beside the main narrative helps two audiences click.
+// WHERE: Closing room of Block 2 (Axioms) directly ahead of Block 3 (Theorem).
+// WHY  : Lets Seanje's direct teaching voice explain *how to think* about the page before claims.
+
+.Thinking Like a Teacher and an Architect
+****
+[discrete]
+=== How Two Readers Walk the Same Page
+
+If you are opening this for the first time, walk straight down the main trail: read the quote,
+skim the summary, check the table, and watch how each claim proves itself. You do not need to
+memorize every macro on day one.
+
+If you are wiring systems or tuning a CPI-SI partner, look right behind those same paragraphs:
+every `tag::[]` / `end::[]` pair locks an addressable block (`block-1-metadata` through
+`block-5-statement`), every `:attr:` prevents copy-paste drift, and the page stays
+machine-checkable without reading like a machine wrote it.
+****
+
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 3 - BODY: THEOREM):
+//   WHAT : The teaching & deductive core -- hierarchy, lists, tables, code/callouts, math,
+//          diagrams, figures, auto-counters, multi-page includes, citations, and Book/Page fit.
+//   HOW  : Keep headings natural (`==`, `===`, `====`). Every line <= 100 ASCII cols; zero `||`
+//          side walls; frame every sub-room with exact 100-col `tag::[]`/`end::[]` Ceilings/Floors.
+//   WHEN : Required in every .adoc doc. Omit optional heavy blocks (math, PlantUML, CSV tables)
+//          when the document's identity (`Who`) is a brief README or quick operational note.
+//   WHERE: Immediately below Block 2 (Axioms); directly above Block 4 (Audit: Proofs).
+//   WHY  : Axioms set the rules; Theorem builds the argument. Plain words explain *why* to a reader
+//          while structured AsciiDoc blocks organize every proof step for both human and tool.
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// Maps T.1..T.8 inside Block 3 (Body - Theorem):
+//   T.1 Hierarchy & Cross-Refs | T.2 Lists, Continuations & Q&A | T.3 Tables & Framing Matrices
+//   T.4 Verbatim, Code & Callouts | T.5 Formal Math & UI | T.6 Diagrams & Figure Media
+//   T.7 Book Assembly, Counters & Citations | T.8 Dual-Audience Synthesis & :body-contract:
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: HIERARCHY & CROSS-REFS ]----------------------------- tag::theorem-hierarchy-and-refs[]
+// WHAT : Section levels (`==`..`=====`), `[#id]` anchors, `<<id,label>>`, `xref:`, and `link:`.
+// HOW  : Bind lowercase `[#kebab-id]` anchors above key headings. Jump inside the same page with
+//        `<<anchor-id,Readable Label>>`, across `.adoc` pages with `xref:path/file.adoc#id[Label]`,
+//        and to non-AsciiDoc files or HTTPS URLs with `link:path/file.rs[Label]`.
+// WHEN : Use `==`/`===` whenever a doc has 2+ distinct topics. Prefer `xref:` over `link:` between
+//        `.adoc` files so `adocweave(asciidoc-file-link)` stays silent and chapter links survive.
+// WHERE: Top of Block 3 right after Block 2's Axioms close.
+// WHY  : Gives both quick scanners and deep researchers exact, refactor-safe landmarks.
+
+<<<
+
+// [PAGE 05: Theorem 2.0..2.2 -- Craft, Hierarchy, Cross-Refs, Lists & Q&A]
+[#theorem-craft]
+== Building the Theorem: Full AsciiDoc Craft
+
+Once the Axioms are settled, the middle of a document is where the real case gets built. Plain
+sentences say what problem we are solving, and AsciiDoc puts each piece of evidence in a clear
+drawer where you can inspect it.
+
+[#theorem-hierarchy]
+=== Section Hierarchy, Anchors, and Cross-References
+
+Deep technical docs stay clear when levels step in order from chapter (`==`) to subtopic (`===`) to
+narrow point (`====`), without skipping ranks (`invalid-heading-level`). Inside this document, an
+internal anchor jump links straight back to <<axioms-bounds,Fixed Format Bounds>> or forward to
+<<theorem-matrix,Code Framing vs. Documentation Framing Matrix>> without touching URLs.
+
+.Cross-Document Links vs. Non-AsciiDoc Links
+[source,asciidoc]
+----
+// Same-document jump:
+See <<axioms-scope,Ground Rules and Scope>> before changing widths.
+
+// Cross-document AsciiDoc jump (preferred by adocweave over link:):
+Read xref:../chapters/track_0_overview.adoc#memory-bounds[Track 0 Bounds].
+
+// Code artifact or non-AsciiDoc target:
+Inspect link:../../auditors/adoc.rs[Track 7 AsciiDoc Auditor Source].
+----
+// --------------------------------------------------------------- end::theorem-hierarchy-and-refs[]
+// ---[ T.2: LISTS, CONTINUATIONS & Q&A ]---------------------------- tag::theorem-lists-and-qanda[]
+// WHAT : Ordered steps (`.`), nested items (`..`), `+` continuations, and `[qanda]` dialogues.
+// HOW  : Attach a `[TIP]`, paragraph, or listing inside a numbered step by placing `+` alone on
+//        the line right before it. Wrap reader FAQ pairs with `[qanda]` and `Question::` syntax.
+// WHEN : Use ordered steps when sequence matters, and `[qanda]` when anticipating honest pushback.
+// WHERE: Right after Hierarchy whenever readers need clear sequence before examining tables/code.
+// WHY  : Prevents detached walls of tips and directly answers the reader's likely "Wait, why?"
+
+[#theorem-lists]
+=== Structured Lists, Continuations, and Q&A Dialogues
+
+When order matters, numbered steps carry the reader forward step by step -- and `+` continuations
+keep notes attached to the exact step they belong to:
+
+. Read Block 1 (`Metadata`) to learn *who* the document is and which attributes apply globally.
+. Scan Block 2 (`Axioms`) so vocabulary, scope, and `100`-column bounds are settled upfront.
++
+[TIP]
+====
+You do not need every macro below in every file. Activate only what your document (`Who`) truly
+needs -- extra formatting without extra clarity is noise.
+====
+. Walk through Block 3 (`Theorem`) room by room (`T.1..T.7`) to see each feature on live display.
+
+[qanda]
+Why keep one whole-document wireframe instead of separate Block 1..5 snippet files?::
+Code files compile by swapping isolated function templates mechanically. A document compiles in a
+human mind: Block 1 `:attr:` variables flow downward into Blocks 2..5, cross-references resolve
+across sections, and the whole page must build as one deductive argument.
+
+When should an author omit advanced Block 3 constructs like `[stem]` or `[format="csv"]`?::
+Whenever the document (`Who`) is a short operational guide or quick hub README that does not prove
+equations or matrix large tables. Clarity beats decoration every time.
+// ------------------------------------------------------------------ end::theorem-lists-and-qanda[]
+// ---[ T.3: TABLES & FRAMING MATRICES ]------------------------- tag::theorem-tables-and-matrices[]
+// WHAT : `[cols=...]`, header/footer rows, `2+|` col spans, cell styles (`a|`, `m|`, `s|`),
+//        `stripes=even`, and `[format="csv"]` compact data tables.
+// HOW  : Size column weights deliberately (`cols="2,2,2,3"`). Use `a|` only when a cell holds rich
+//        AsciiDoc (`*bold*`, lists, sub-blocks). Use `[format="csv"]` for dense feature matrices.
+// WHEN : Replace long parallel prose comparisons with tables so readers compare traits in 1 glance.
+// WHERE: Middle of Block 3 (Theorem) once terms and sequence are clear.
+// WHY  : Tables turn multi-variable tradeoffs (Code vs. Docs, Spine vs. Page) into visible form.
+
+<<<
+
+// [PAGE 06: Theorem 2.3 -- Framing Tables, Cell Specifiers & Role Matrix]
+[#theorem-matrix]
+=== Tables, Cell Specifiers, and Framing Matrices
+
+Below is the actual structural comparison showing why code stays boxed inside `143`-column walls
+while documentation keeps `100`-column tagged Ceilings and Floors with open sides:
+
+.Code Framing vs. Documentation Framing Matrix
+[cols="2,2,2,3",options="header",stripes=even]
+|===
+| Surface Category | Border Style | Width Envelope | Validator & Reader Behavior
 
 | C / C++ / Rust / TOML / CMake
-| Closed Option A Hull (`||`)
-| 143-col frame (`<=80` Golden / `<=100` active code)
-| Strict side walls, pillar `@122`, and Tier 1..3 format repair
+m| Closed Option A (`\|\|`)
+| `143`-col hull (`+<=80+` / `+<=100+` code)
+a| *Fixed code rails:* Enforces column `@122` pillars and machine block surgery.
 
 | AsciiDoc Manuals (`.adoc`)
-| Open Border (`=` ceiling & floor only)
-| 143-col beams / `<=1024`-col prose & comments
-| Rejects `||` walls in open-border spans; validates fences & links
+m| Tagged Open Border (`100` cols)
+| `100`-col Ceiling/Floor, open sides
+a| *Human-first layout:* `tag::[]`/`end::[]` lookup seams with zero gutter padding churn.
 
 | Legacy Closed `.adoc` Docs
-| Closed Transitional (compatibility)
-| Permitted when `adoc_allow_closed_legacy = true`
-| Preserved non-destructively until migrated to open borders
+m| Closed Transitional (`////`)
+| `143`-col legacy ceiling or walls
+| Preserved non-destructively under Track 7 compatibility flags until migrated.
+
+| *Book Spine (`index.adoc`)*
+s| Book `:doctype: book`
+| `+<=100+`-col chapter `include::[]`
+| Assembles Chapters and Pages with shared TOC, list-of tables, and bibliography.
+
+4+a| *Shared Structural Rule:* Every surface above obeys the exact same 5-Block spine; only wall
+geometry shifts from boxed code (`143`) to open-sided human prose (`100`).
 |===
 
-////
-===============================================================================================================================================
-BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | OPEN-BORDER DOC QA | [Z:+1] AUDIT
-Level 2 Rooms: [A.0] QA Index | [A.1] Structural Verify | [A.2] Validator Run | [A.3] Signal Triad & T4 Gate | [Z:0] BLUEPRINT
+Different documents inside the ecosystem need different AsciiDoc weight. Notice how CSV formatting
+also keeps dense matrices crisp and well inside `100` columns:
 
-+---[ A.0: QA INDEX & Open-Border Verification Plan | Z=0 BENCH ]-----------------------------------------+ [A.0] QA_INDEX
-- [A.1] [VERIFY]   Structural Beam Audit : Confirm 143-col `=` ceiling/floor beams and zero `||` side walls inside every `////` span.
-- [A.2] [VALIDATE] Live Validator Gate   : Run `omnicheck doc -v` & `omnicheck seal --verify` (`+1:PROCEED`, `errors=0`, `crypto=true`).
-- [A.3] [TRIAD]    Signal Triad & T4     : Enforce T4 Proceed / Await / Rollback / Halt thresholds without destructive edits.
-+---------------------------------------------------------------------------------------------------------+
+.Feature Activation by Document Identity (`Who`)
+[format="csv",options="header",cols="2,3,3"]
+|===
+Document Role (`Who`),Recommended Features (Always On),Optional Heavy Features (By Need)
+Quick Track Page,Header + Epigraph + Lists + Code + 1 Table,Admonitions or 1 Small Diagram
+Architecture Spec,Lead + Abstract + Hierarchy + Matrix,"Callouts, Math, Diagrams, Footnotes"
+Book Spine,`:doctype: book` + `include` + Counters,"BibTeX `cite:[]`, Index, Glossary, EPUB3"
+|===
+// -------------------------------------------------------------- end::theorem-tables-and-matrices[]
+// ---[ T.4: VERBATIM, CODE & CALLOUTS ]------------------------- tag::theorem-source-and-verbatim[]
+// WHAT : `[source,lang]` with `linenums` / `highlight=` / `<1>` callouts (rouge), `....` literal
+//        schematics, `[%collapsible]` `====` example drawers, and `++++` passthrough guardrails.
+// HOW  : Keep `----` strictly for syntax-highlighted code (`source-highlighter: rouge`), `....` for
+//        plain ASCII diagrams/traces, `====` for worked examples, and wrap raw HTML `++++` inside
+//        `ifndef::backend-pdf[]` so print PDFs never choke on raw HTML tags.
+// WHEN : Use `<1>` callouts instead of long inline code comments so source stays <= 100 cols clean.
+// WHERE: Core demonstration zone inside Block 3 (Theorem).
+// WHY  : Keeps live code readable, highlighted offline via `rouge`, and self-documenting.
 
-+---[ A.1: [VERIFY] Ceiling/Floor Beam & Zero-Side-Wall Invariants | Z=0 CALIBERS ]-----------------------+ [A.1] VERIFY
-Every hidden Block 1..5 `////` span starts and closes with exact 143-col `=` beams, omits `||` side walls, and keeps all lines <= 1024 cols.
-+---------------------------------------------------------------------------------------------------------+
+<<<
 
-+---[ A.2: [VALIDATE] Live Toolchain Documentation & Seal Check | Z=0 RUNTIME PROBE ]---------------------+ [A.2] VALIDATE
-Validate with `omnicheck doc -v <file>` and `omnicheck seal --verify <file>`, expecting `5/5 +1:STANDARD` and `crypto=true`.
-+---------------------------------------------------------------------------------------------------------+
+// [PAGE 07: Theorem 2.4 -- Rouge Rust Code, Callouts, Schematic & Collapsible]
+[#theorem-verbatim]
+=== Code Listings, Callouts, Schematics, and Collapsible Examples
 
-+---[ A.3: [TRIAD] Catch / Throw / Tripwire T4 Interlock | AUDIT --> CLOSING ]----------------------------+ [A.3] TRIAD
-- Catch    (+1:PROCEED / 0:AWAIT) : Accept prose <= 1024 cols and note optional missing `asciidoctor` cleanly as `0:AWAIT`.
-- Throw    (-1:ROLLBACK)          : Reject `||` walls in open-border spans, unclosed fences, or broken local links cleanly.
-- Tripwire (NULL:HALT)            : Abort on non-ASCII bytes, scaffold headings, or broken Exodus 37:14 ALGO-02 cipher seal.
-+---------------------------------------------------------------------------------------------------------+
+In real docs, code blocks tell two stories at once: the highlighted lines up top (powered offline
+by `rouge`), and numbered callout notes underneath so long explanations never blow past `100`
+columns:
 
-  + - [ Dual WHY, Triad & @audit_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + [Z:-1] WHY
-  : For Everyday Builders: Confirms every manual renders cleanly, links resolve, and prose never silently truncates at short margins.
-  : For Systems Programmers & Architects: Catch=1024-col limit | Throw=Rollback on `||` wall or broken fence | Tripwire=ALGO-02 ledger seal.
-  : @audit_contract archetype=adoc_qa|verify=omnicheck_doc|validate=open_border|t4_tripwires=true|non_destructive=true|no_leak=true
-  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
-===============================================================================================================================================
-////
+.Annotated Rust Ceiling Check (Offline Rouge Highlighting)
+[source,rust,linenums,highlight=3]
+----
+pub fn within_adoc_ceiling(line: &str, max_cols: usize) -> bool {
+    let cols = line.chars().count(); // <1>
+    cols <= max_cols && !line.contains('\r') // <2>
+}
+----
+<1> Measures Unicode scalar column count rather than raw bytes so alignment matches editor rulers.
+<2> Enforces both the `100`-column `adocweave` width cap and Unix LF hygiene on every document line.
 
-////
-===============================================================================================================================================
-BLOCK 5: CLOSING BLOCK | AUDIT --> CLOSING | T4 SWITCH & 3RD KEY | [Z:+1] CLOSING
-Level 2 Rooms: [C.0] Index | [C.1] Exec Summary | [C.2] T4 Switch | [C.3] Consumers | [C.4] WHY & 3rd Key | [Z:0] BLUEPRINT
+Literal (`....`) blocks hold fixed-width schematics with zero syntax highlighting or macro
+interference -- scaled neatly here to fit A4 print margins (live file beams stay exact `100` cols):
 
-+---[ C.0: CLOSING INDEX & Open-Border Sign-Off | Z=0 BENCH ]---------------------------------------------+ [C.0] INDEX
-- [C.1] [EXEC] Ready Wireframe     : Template manual provides drop-in open-border `.adoc` architecture for all Tracks.
-- [C.2] Quad-State T4 Switch       : +1:PROCEED / 0:AWAIT / -1:ROLLBACK / NULL:HALT outcomes mapped explicitly below.
-- [C.3] Consumers & Batons         : Used by `omnicheck doc`, Track documentation guides, and `.vscode/settings.json`.
-- [C.4] Dual WHY & 3rd Key         : Pairs readable manual sign-off with derived Block 5 `@scripture_third_key` witness.
-+---------------------------------------------------------------------------------------------------------+
+.Tagged Open-Border Geometry (Scaled 74-Col Print Silhouette)
+....
+  // ===[ BLOCK N: HEADER ]============================== tag::block-n[]
+  //   WHAT/HOW/WHEN/WHERE/WHY notes or :attr: headers inside comments.
+  //
+  // Prose flows freely between Ceiling and Floor with zero '||' walls,
+  // staying <= 100 cols so editors, terminals, and PDFs show all words.
+  //
+  // ====================================================== end::block-n[]
+....
 
-+---[ C.1: [EXEC] Template Readiness & Operational Handoff | Z=0 EXEC ]-----------------------------------+ [C.1] EXEC
-Ready open-border `.adoc` template wireframe; copy Block 1..5 hidden spans and author rendered AsciiDoc naturally between Block 3 and Block 4.
-+---------------------------------------------------------------------------------------------------------+
+When a deeper derivation helps advanced readers without slowing down beginners, tuck it neatly
+inside a `[%collapsible]` example block:
 
-+---[ C.2: Quad-State T4 Switch Positions | Z=0 T4 ]------------------------------------------------------+ [C.2] T4
-- +1:PROCEED  -> All 5 blocks use 143-col `=` beams, zero `||` walls, prose <= 1024 cols, and verified Exodus 37:14 ALGO-02 seal.
--  0:AWAIT    -> Optional `asciidoctor` HTML compiler unavailable on host; structural and link checks still verified cleanly.
-- -1:ROLLBACK -> Illegal `||` side wall inside open-border span, unclosed `----`/`////` fence, broken link, or line > 1024 cols.
-- NULL:HALT   -> Corrupted UTF-8/non-ASCII byte, scaffold heading leak, or ALGO-02 ledger seal tamper halts validation.
-+---------------------------------------------------------------------------------------------------------+
+.Worked Derivation: Why 100 Columns Fits Dual-Audience Craft
+[%collapsible]
+====
+Old `143`-column documentation forced horizontal scrolling and tripped `adocweave(line-too-long)`
+warnings inside the IDE. Stepping documentation to `100` columns while dropping `||` walls keeps
+tables, URLs, and code callouts crisp on split-screen laptops with zero manual re-wrapping churn.
+====
 
-  + - [ C.4: Dual-Audience Closing WHY & 3rd Key Witness | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - + [C.4] WHY
-  : For Everyday Builders: Gives every documentation author an open, stress-free wireframe that keeps clean top and bottom landmarks.
-  : For Systems Programmers & Consumers: Validates 1:1 against `language_policies/language_policies.toml` `[adoc_policy]` & `.vscode/settings.json`.
-  : @closing_contract archetype=adoc_closing|open_border=true|t4_positions=4|third_key=true|no_leak=true
-  : @scripture_third_key 1 Kings 15:9 (open:WEB) [C38.25[--++0]]
-  :   "In the twentieth year of Jeroboam king of Israel began Asa to reign over Judah."
-  + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +
-===============================================================================================================================================
-////
+Finally, reserve raw `pass:[++++]` passthrough blocks strictly for backend-specific widgets guarded
+behind `ifndef::backend-pdf[]` -- never emit unguarded raw HTML inside portable PDF books.
+// -------------------------------------------------------------- end::theorem-source-and-verbatim[]
+// ---[ T.5: FORMAL MATH & UI MACROS ]----------------------------------- tag::theorem-math-and-ui[]
+// WHAT : Inline `stem:[...]` & display `[stem]` LaTeX math plus `kbd:`, `btn:`, `menu:` UI macros.
+// HOW  : Needs `:stem: latexmath` and `:experimental:` in M.9. Pair `ifndef::backend-pdf`
+//        MathJax equations with `ifdef::backend-pdf` subscript/numeric formatting when offline
+//        PDF builds run without C++ `asciidoctor-mathematical`, so print PDFs never show raw TeX.
+// WHEN : Use `stem:` when symbolic equations beat English prose; use UI macros in operator guides.
+// WHERE: Deductive core (T.5) alongside specifications and interactive tool documentation.
+// WHY  : Gives rigorous proofs clean math typesetting while giving operators exact keystroke cues.
+
+<<<
+
+// [PAGE 08: Theorem 2.5..2.6 -- Backend-Safe Math, UI Macros & Graphviz Diagram]
+[#theorem-math-ui]
+=== Formal Mathematics and Interactive Operator Controls
+
+When precision calls for algebra rather than approximation, pair `:stem: latexmath` for HTML with
+backend-safe print typography for offline PDF (avoiding raw TeX when native math gems are absent) --
+expressing our Option A rhythm
+ifndef::backend-pdf[]
+stem:[2^4 \times 3^2 = 144] inline, or laying out the five-stage deduction flow as a display block:
+
+[stem]
+++++
+B_1\;(\text{Metadata}) \rightarrow B_2\;(\text{Axioms}) \rightarrow
+B_3\;(\text{Theorem}) \rightarrow B_4\;(\text{Proofs}) \rightarrow B_5\;(\text{Statement})
+++++
+endif::[]
+ifdef::backend-pdf[]
+2^4^ &#215; 3^2^ = 144 inline, or laying out the five-stage deduction flow for print:
+
+[%unbreakable]
+====
+*Deductive Flow:* B~1~ (Metadata) -> B~2~ (Axioms) -> B~3~ (Theorem) -> B~4~ (Proofs) -> B~5~
+(Statement)
+====
+endif::[]
+
+For operator guides and IDE workflows, `:experimental:` activates unmistakable inline UI controls:
+open live AsciiDoc preview to the side with kbd:[Ctrl+K, V], trigger the build on btn:[Proceed],
+or inspect workspace settings via menu:View[Command Palette].
+// ---------------------------------------------------------------------- end::theorem-math-and-ui[]
+// ---[ T.6: DIAGRAMS & FIGURE MEDIA ]---------------------------- tag::theorem-diagrams-and-media[]
+// WHAT : Offline `asciidoctor-diagram` (`[graphviz]`, `[plantuml]`, `[ditaa]`) + `image::` figs.
+// HOW  : Keep diagram source inside `....` delimiters with an explicit `target=` and `format=svg`.
+//        When rendering SVGs, pass `-r asciidoctor-diagram` plus isolated `-a imagesoutdir=...` and
+//        `-a diagram-cachedir=...` flags so generated files stay out of source directories.
+// WHEN : Use diagrams when data flow or state topology clarifies faster than prose paragraphs.
+// WHERE: Visual proof anchor inside Block 3 (Theorem).
+// WHY  : Graphviz/PlantUML/ditaa render crisply offline in HTML, EPUB3, and PDF from plain text.
+
+[#theorem-diagrams]
+=== Offline Diagrams and Captioned Figures
+
+Text-native diagrams stay diffable in Git and render offline into SVG figures via Graphviz `dot`,
+`plantuml`, or `ditaa`. Bare `asciidoctor` leaves the source readable; compiling with `-r
+asciidoctor-diagram` builds the vector figure automatically:
+
+.Five-Block Deductive Document Flow (Graphviz SVG)
+[graphviz,target=wireframe-five-block-flow,format=svg]
+....
+digraph FiveBlockDoc {
+  rankdir=LR;
+  node [shape=box, style=rounded, fontname="sans-serif"];
+  b1 [label="1. Metadata\n(:attr: header)"];
+  b2 [label="2. Axioms\n(Preamble + Scope)"];
+  b3 [label="3. Theorem\n(Craft & Logic)"];
+  b4 [label="4. Proofs\n(QA & Audits)"];
+  b5 [label="5. Statement\n(Seal & Outcome)"];
+  b1 -> b2 -> b3 -> b4 -> b5;
+}
+....
+
+.Static Figures, PlantUML, and Out-of-Tree Build Flags
+[source,asciidoc]
+----
+// Static image with accessible alt text and centered sizing:
+image::diagrams/track7_pipeline.svg[Track 7 pipeline flow,width=560,align=center]
+
+// Offline diagram + isolated output dir (zero repo clutter):
+// asciidoctor-pdf -r asciidoctor-diagram -a imagesoutdir=out/img -a diagram-cachedir=out/cache
+----
+// --------------------------------------------------------------- end::theorem-diagrams-and-media[]
+// ---[ T.7: BOOK ASSEMBLY & CITATIONS ]----------------------- tag::theorem-composition-citations[]
+// WHAT : Auto-increment `{counter:name}`, `include::...[tag=...,leveloffset=+1]`, `list-of::`, and
+//        academic BibTeX citations (`cite:[key]` + `bibliography::[]` rendered in Block 5).
+// HOW  : Wrap live theorems with `{counter:theorem}`. Assemble Book Spines by pulling tagged body
+//        sections from child files via `include::` while leaving child Block 1 headers behind.
+// WHEN : Activate counters in Theorem specifications; activate `include::` and `cite:` in Book
+//        Spines, multi-chapter Manuals, and Academic Dissertation papers.
+// WHERE: Closing instructional room of Block 3 before handing off to Block 4 (Proofs).
+// WHY  : Connects isolated pages into one unified Book Spine without copy-paste drift.
+
+<<<
+
+// [PAGE 09: Theorem 2.7 & T.8 -- Book Composition, Counters, Page Rhythm & Handoff]
+[#theorem-composition]
+=== Book Composition, Auto-Counters, and Academic Citations
+
+Built-in attribute counters keep numbered claims synchronized automatically across long papers:
+
+* *Theorem {counter:theorem} (Whole-Document Integrity):* A single `.adoc` document remains one
+  complete deductive argument whose Block 1 attributes govern all downstream blocks consistently.
+* *Theorem {counter:theorem} (Surgical Lookup via Tags):* A parent Book Spine can pull only
+  `tag::theorem-matrix[]` or `tag::block-3-theorem[]` from a child file via `leveloffset=+1`,
+  inheriting body content without colliding with the parent Book's Block 1 header.
+
+.Multi-Page Spine Assembly & Academic Citations (`asciidoctor-bibtex`)
+[source,asciidoc]
+----
+// Inside a Book Spine (`:doctype: book`):
+= OmniCode Reference Volume
+\include::chapters/01_syntax.adoc[tag=block-3-theorem,leveloffset=+1]
+list-of::table[title="List of Tables"]
+cite:[knuth1984literate,allen2020asciidoctor]
+// Paired with bibliography::[] in Block 5 (Closing).
+----
+
+*Textbook Page Rhythm:* When compiling to PDF, treat each page spread as a bounded cognitive unit:
+pair a claim with its companion table, code witness, or diagram rather than trailing orphan lines
+onto the next sheet. Comparing rendered PDF pages against hidden `// [PAGE NN: ...]` comments gives
+both human authors and CPI-SI partners spatial eyes on how linear `.adoc` fills real paper.
+// ------------------------------------------------------------ end::theorem-composition-citations[]
+// ---[ T.8: THEOREM HANDOFF & CONTRACT ]----------------------------------- tag::theorem-contract[]
+
+Every claim built across `T.1..T.7` now stands ready for verification: plain prose tells any new
+builder *why* these pieces fit together, while structured blocks, formulas, and tagged boundaries
+give Block 4 (`Proofs`) concrete invariants to audit.
+
+// :body-contract: archetype=documentation.theorem|rooms=8|ceiling_cols=100|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 4 - AUDIT: PROOFS):
+//   WHAT : The Crucible bridging Block 3 (Theorem -- ideas on paper) and Block 5 (Statement --
+//          verified reality): Validity vs. Soundness, [WARNING]/[CAUTION], reproducible proof runs,
+//          falsification checks, and the Quad-State T4 signal matrix (+1:CLEAR vs. +1:PROCEED).
+//   HOW  : Keep headings natural (`==`, `===`). Every line <= 100 ASCII cols; zero `||` walls;
+//          frame every room with exact 100-col `tag::[]`/`end::[]` Ceilings and Floors.
+//   WHEN : Required in every .adoc doc. Scale proof weight to *who* it is: 1 command + checklist
+//          for a short guide; counterexamples, traps, and T4 verification for core specs or papers.
+//   WHERE: Immediately below Block 3 (Theorem); directly above Block 5 (Closing: Statement).
+//   WHY  : Ideas stay cheap until tested against reality. Block 4 shows what breaks, how to prove
+//          it holds, and earns the right to state conclusions cleanly in Block 5.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// Maps P.1..P.6 inside Block 4 (Audit - Proofs):
+//   P.1 Bridge: Validity vs. Soundness (Worked Counterexample) | P.2 Hazards: WARNING & CAUTION
+//   P.3 Reproducible Three-Lens Bench & Witness | P.4 Falsification & Accessibility Checklist
+//   P.5 T4 Proof Matrix (CLEAR vs. PROCEED) | P.6 Proofs Handoff & :audit-contract:
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: BRIDGE, VALIDITY & SOUNDNESS ]----------------- tag::proofs-bridge-validity-soundness[]
+// WHAT : Proof Bridge explaining Code Audit = Paper Proofs = Act 4 Crucible + Counterexample.
+// HOW  : Open with a natural `==` heading (`[#proofs-bridge]`), separate Structural Validity from
+//        Semantic Soundness, and ground the rule in an `====` Example counterexample.
+// WHEN : Always separate "compiles cleanly" from "honestly works and reads true" on serious specs.
+// WHERE: Top of Block 4 immediately after Block 3 hands off `:body-contract:`.
+// WHY  : A doc differs from code in one decisive secret: missing information betrays itself right
+//        in the reading, whereas unproved gaps left unexamined turn Block 5 into wishful thinking.
+
+<<<
+
+// [PAGE 10: Proofs 3.0..3.1 -- Idea-to-Reality Bridge, Soundness & Counterexample]
+[#proofs-bridge]
+== Proving the Bridge: From Ideas to Reality
+
+Everything built through Block 3 (`Theorem`) -- the prose, tables, math, and diagrams -- is still
+a structured set of ideas on paper. In software, Block 4 is an audit suite; in academic writing, it
+is the Proof section; in five-act storytelling, it is the crucible where comfortable claims meet
+friction. Jump straight from Theorem to Closing without passing through Proofs, and a technical
+manual collapses into a brochure.
+
+[#proofs-validity-soundness]
+=== Structural Validity, Semantic Soundness, and Honest Gaps
+
+Documentation has a structural advantage over compiled code: when logic is missing in C or Rust, a
+clever trick can still compile green until runtime bites someone later. When explanation or evidence
+is missing in prose, faithful section structure makes the hole visible to the next reader on sight.
+Even so, every serious document still owes its readers two distinct proofs before claiming truth:
+
+* *Structural Validity (Grammar & Layout):* Every attribute resolves, every delimiter closes,
+  `adocweave` sees zero errors inside `100` columns, and HTML/PDF backends build with zero warnings.
+* *Semantic Soundness (Reality & Mind):* Cross-references land on the right rooms, code examples
+  actually run, diagrams match prose claims, and a builder leaves understanding what was broken
+  before reading.
+
+.Worked Counterexample: Valid Syntax, Broken Meaning
+====
+During Block 2 framing of this very wireframe, a footnote citing `asciidoctor-lists` placed
+`list-of::table[]` inside an inline `+footnote:[...]+` macro:
+
+[source,asciidoc]
+----
+footnote:[Under asciidoctor-lists, spines also unlock list-of::table[] below TOC.]
+----
+
+Bare HTML compilation exited `0` (`+1` syntactically valid at first glance), yet silently severed
+the footnote at the first inner closing bracket (`]`), leaking broken raw prose onto the page. Only
+running `asciidoctor-pdf --failure-level=WARN` surfaced the real bracket error. *Lesson:* a quiet
+zero-warning HTML pass never replaces multi-backend proof against real parsers.
+====
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: HAZARDS - WARNING & CAUTION ]------------------ tag::proofs-hazards-warnings-cautions[]
+// WHAT : `[WARNING]` (silent failure traps) and `[CAUTION]` (Zero-Brick / irreversible host risk).
+// HOW  : Wrap multi-line caveats inside `====` example delimiters with `[WARNING]` or `[CAUTION]`.
+// WHEN : Reserve `WARNING` for silent pitfalls that corrupt meaning or builds, and `CAUTION` ONLY
+//        where careless action can damage host packages, ledgers, or live user environments.
+// WHERE: Early Block 4 (Proofs) right after Validity vs. Soundness exposes what can fail silently.
+// WHY  : Placing hazards inside Proofs earns reader trust -- we name our sharp edges openly instead
+//        of hiding them behind happy-path screenshots.
+
+<<<
+
+// [PAGE 11: Proofs 3.2 -- Silent Traps (WARNING) & Zero-Brick Host Boundary (CAUTION)]
+[#proofs-hazards]
+=== Failure Traps and Host Safety: WARNING and CAUTION
+
+Honest engineering documents do not save pitfalls for troubleshooting forums; they name sharp edges
+right inside the proof suite where builders verify their work.
+
+[WARNING%unbreakable]
+====
+*Four Silent AsciiDoc Traps Caught by Real Tooling:* +
+1. *Attributes & Macros in Code Spans:* Backticks alone do *not* stop `+{attr}+`,
+`+footnote:[...]+`, or `+<<anchor>>+`; use `pass:[\{Text}]` or `pass:[+...+]` passthrough. +
+2. *Unescaped Include Directives:* Preprocessor `include::` lines execute even inside
+`[source,asciidoc]` listings unless prefixed with a backslash (`\include::path[...]`). +
+3. *Stray Diagram Output Clutter:* Running `-r asciidoctor-diagram` without isolated output paths
+writes `.asciidoctor/` caches and `.svg` binaries directly into source directories. +
+4. *Typographic & Entity Traps:* Bare `+<=+` becomes a double arrow in prose, and named HTML
+entities like `+&times;+` fail PDF parsing; use `pass:[+...+]` passthrough or numeric `+&#215;+`.
+====
+
+[CAUTION%unbreakable]
+====
+*Zero-Brick Workstation Boundary (APT Ruby / System State):* On Debian and Ubuntu hosts where
+`ruby-rubygems` is package-managed, never run `sudo gem update --system` or layer conflicting older
+`prawn` gems under `~/.local` over APT's `/usr/lib/ruby/vendor_ruby/` stack. Keep one unified Ruby
+provider (`gem install --user-install` only for pure-Ruby extensions) and verify `ruby -r` loads
+without errors before scripting doc builds.
+====
+
+Notice how both blocks honor Section 1's ladder: `WARNING` guards silent meaning or parse drift
+inside documents, while `CAUTION` guards host packages, filesystems, and verification ledgers.
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE PROOF BENCH ]---------------------------- tag::proofs-reproducible-bench[]
+// WHAT : Live `[source,bash]` proof commands (`linenums` + `<1>`..`<4>` callouts) paired with a
+//        literal `....` witness output block showing readers exact expected tool telemetry.
+// HOW  : Keep commands copy-pasteable, isolate diagram outputs inside `/tmp/`, pass
+//        `--failure-level=WARN` on HTML/PDF runs, alongside Track 7 governance checks.
+// WHEN : Required on every standard, wireframe, and spec claiming reproducible verification craft.
+// WHERE: Center of Block 4 (Proofs) once traps are clear and verification steps can run.
+// WHY  : A dissertation or reference wireframe never asks for blind trust -- any reader can re-run
+//        the bench on their own machine and observe the exact same verdict.
+
+<<<
+
+// [PAGE 12: Proofs 3.3 -- Reproducible Three-Lens Verification Bench & Witness Output]
+[#proofs-bench]
+=== Reproducible Three-Lens Verification Bench
+
+Three independent lenses grade every page in this library before its verdict clears: workspace
+style and structural lint (`adocweave`), HTML5 / PDF rendering (`asciidoctor` and
+`asciidoctor-pdf`), and OmniCode governance (`omnicheck doc` plus ALGO-02 ledger seal checks).
+Both `adocweave` and Track 7's `omnicheck doc -v` plus `omnicheck seal --verify` enforce this
+`100`-column tagged open-border standard today, keeping `toc::[]` as an upstream lint notice.
+
+.Three-Lens Document Verification Bench
+[source,bash,linenums]
+----
+TMPD="$(mktemp -d)"
+adocweave check --summary "$DOC"                                    # <1>
+asciidoctor -r asciidoctor-diagram -r asciidoctor-lists \
+  -a imagesoutdir="$TMPD/img" -a imagesdir="$TMPD/img" \
+  -a diagram-cachedir="$TMPD/cache" \
+  --failure-level=WARN -o "$TMPD/out.html" "$DOC"                   # <2>
+asciidoctor-pdf -r asciidoctor-diagram -r asciidoctor-lists \
+  -a imagesoutdir="$TMPD/pdf" -a imagesdir="$TMPD/pdf" \
+  -a diagram-cachedir="$TMPD/cache" \
+  --failure-level=WARN -o "$TMPD/out.pdf" "$DOC"                    # <3>
+omnicheck doc -v "$DOC" && omnicheck seal --verify "$DOC"           # <4>
+rm -rf "$TMPD"
+----
+<1> Confirms zero parser errors, `+<= 100+`-column line discipline, valid anchors, and `xref:`
+    links (`adocweave 0.58.0` currently flags `toc::[]` once upstream under `invalid-url-scheme`).
+<2> Builds standalone HTML5 with Graphviz SVGs isolated in `"$TMPD/img"` and fails on any
+    Asciidoctor warning (`--failure-level=WARN`), keeping zero `.asciidoctor/` caches inside Git.
+<3> Compiles print-ready PDF via unified APT `asciidoctor-pdf` + `prawn` and offline `rouge` themes,
+    exposing inline syntax defects (like severed footnotes) that permissive HTML passes can mask.
+<4> Runs Track 7 workspace validator + ALGO-02 cipher check (`Exodus 37:14` / `1 Kings 15:9`).
+
+.Expected Passing Witness Output
+[%unbreakable]
+....
+adocweave check: errors=0, warnings<=1 (upstream toc::[] caveat only)
+HTML5 compile:   exit 0 (--failure-level=WARN), SVG generated cleanly in outdir
+PDF compile:     exit 0 (--failure-level=WARN), multi-page layout verified, 0 warnings
+omnicheck doc:   errors=0 | omnicheck seal --verify: crypto=true (verified=1)
+....
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION & ACCESSIBILITY ]-------------- tag::proofs-falsification-accessibility[]
+// WHAT : Dual-half proof checklist (`[*]`, `[ ]`) covering human readability/accessibility AND
+//        machine invariants, paired with explicit falsification conditions.
+// HOW  : State plainly what observations would *disprove* the claim that the document works, using
+//        native AsciiDoc checkboxes cleanly under 100 columns.
+// WHEN : Always pair automated checks with human accessibility & falsifiability on public papers.
+// WHERE: Late Block 4 right after the live command bench runs.
+// WHY  : "Passes the linter" is not enough if a tired engineer or screen reader cannot navigate it;
+//        and if a claim cannot state what would falsify it, it is dogma rather than engineering.
+
+<<<
+
+// [PAGE 13: Proofs 3.4..3.5 & P.6 -- Falsification, Page Balance, T4 Matrix & Contract]
+[#proofs-falsification]
+=== Falsification Criteria and Dual-Audience Accessibility
+
+Before granting `+1:CLEAR`, prove both **mind soundness** and **machine rigor**:
+
+* [*] *5-Second Scan Test:* Does Block 2's `[quote]`, `[.lead]`, and `[abstract]` tell a busy
+  builder *what* this page solves before hitting the first `==` heading?
+* [*] *Accessibility & Alt Text:* Do `image::` and `[graphviz]` blocks carry descriptive labels
+  so screen readers and terminal browsers (`adocweave view`) never face blank boxes?
+* [*] *100-Col Geometry & Textbook Page Balance:* Zero lines over `100` cols, `100`-col tagged
+  borders in 1:1 pairs, open side gutters, zero orphan/runt PDF pages, and `// [PAGE NN]` synced.
+* [*] *Clean Cross-Links:* Do all `+<<anchor>>+` and `xref:` jumps resolve cleanly without dead
+  fragments or broken footnote brackets across both HTML and PDF builds?
+* [ ] *Falsification Rule (Active Watch):* Any warn-level build failure, stray `.asciidoctor/`
+  artifact in source trees, non-ASCII/CR byte, or prose-vs-tool contradiction *falsifies*
+  `+1:CLEAR` at once into `0:AWAIT` or `-1:ROLLBACK`.
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: T4 VERDICT & CLEAR VS PROCEED ]------------------------ tag::proofs-t4-verdict-matrix[]
+// WHAT : Quad-State T4 Proof Matrix explicitly teaching `+1:CLEAR` (Audit surface verified) vs.
+//        `+1:PROCEED` (Closing gate step transition) across Catch / Throw / Tripwire.
+// HOW  : Map every T4 state to concrete documentation conditions in a striped 4-column table, then
+//        pin the ontological distinction right above the matrix so no reader confuses `+1` roles.
+// WHEN : Standard across all Track 7 verified docs and CPI-SI operational specifications.
+// WHERE: Climactic decision point of Block 4 right before crossing into Block 5 (Closing).
+// WHY  : Foundational `+1` has two distinct ontological jobs: *CLEAR* certifies all checks on this
+//        surface; *PROCEED* authorizes advancing from this step to the next inside Block 5.
+
+[#proofs-t4-matrix]
+=== Quad-State T4 Proof Signals (CLEAR vs. PROCEED)
+
+In OmniCode reasoning, **`+1:CLEAR`** and **`+1:PROCEED`** share the `+1` ternary pole yet fill
+distinct roles: inside Block 4 (`Audit`), **`+1:CLEAR`** certifies that *all* verified checks hold
+on this surface; in Block 5 (`Closing`), **`+1:PROCEED`** authorizes advancing to the next gate.
+
+.Quad-State T4 Documentation Proof Matrix
+[%unbreakable,cols="2,2,3,3",options="header",stripes=even]
+|===
+| Audit Signal | Closing Position | Observable Documentation State | Required Action
+
+| *Clear (`+1`)*
+| `+1:PROCEED`
+a| `100`-col tagged borders pass, `errors=0`, HTML/PDF warn-free, links alive.
+a| *Earn Block 5:* Issue `+1:PROCEED` and hand verified ground to Book Spines.
+
+| *Catch (`0`)*
+| `0:AWAIT`
+a| Minor tool caveat (`toc::[]` notice) or staged track twin parity open.
+a| *Hold & Name Loudly:* Keep caveats visible and pin open items at `0:AWAIT`.
+
+| *Throw (`-1`)*
+| `-1:ROLLBACK`
+a| Stray `\|\|` walls, broken `+footnote:[...]+`, dead `xref:`, or line `> 100`.
+a| *Repair Immediately:* Undo formatting drift and re-run the Three-Lens bench.
+
+| *Tripwire (`NULL`)*
+| `NULL:HALT`
+a| Non-ASCII/CR corruption, unsafe host cmd, or tampered `OMNI-SEAL-V2`.
+a| *Hard Lock:* Halt publishing at once and verify source integrity first.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
+Every claim across `P.1..P.5` has now faced real parsers, known syntax traps, accessibility
+checks, and ternary T~4~ grading -- so Block 5 only states what survived the bench.
+
+// :audit-contract: archetype=proofs|lenses=3|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 5 - CLOSING: STATEMENT):
+//   WHAT : Final Statement answering Block 2's Premise from Block 4's Proofs, downstream handoff
+//          and Active T4 Switch (`PLAY / PROJECT`), scholarly back-matter (`[appendix]`,
+//          `[bibliography]`, Book `[glossary]`/`[index]`), and Block 1 / 3rd-Key reconciliation.
+//   HOW  : Keep headings natural (`==`, `===`), `[bibliography]` at the academic end, every
+//          line <= 100 ASCII cols, and all Ceilings/Floors exact 100-col `tag::[]` pairs.
+//   WHEN : Required at the close of every .adoc document (`C.1..C.2` everywhere; `C.3` back-matter
+//          scaled to Chapters, Papers, and `:doctype: book` Spines).
+//   WHERE: Final block directly below Block 4 (Audit: Proofs) closing the entire file.
+//   WHY  : Closes the Premise -> Axioms -> Theorem -> Proofs loop directly so the reader leaves
+//          with verified facts and exact next steps, never an empty wrap-up.
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// Maps C.1..C.4 inside Block 5 (Closing - Statement):
+//   C.1 Premise Verdict Statements (`<<knuth1984>>`, `<<asciidoctor2024>>`)
+//   C.2 Downstream Consumers, Active T4 Closing Switch & 1 Kings 15:9 Witness
+//   C.3 Scholarly Back-Matter Apparatus (`[appendix]`, `[bibliography]` + Book Reference)
+//   C.4 Block 1 Reconciliation, Hidden `:closing-contract:` & Derived 3rd Key Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICT STATEMENTS ]-------------------------- tag::statement-premise-verdict[]
+// WHAT : Closing verdict statements answering Block 2's Premise after Block 4 cleared all proofs.
+// HOW  : Use a natural `==` heading (`[#statement-verdict]`), restate the Premise briefly, and land
+//        clear numbered claims anchored by live bibliography citations (`<<knuth1984>>`).
+// WHEN : Required in every document; let conclusions match only what Block 4 actually verified.
+// WHERE: Top of Block 5 right after Block 4 hands off settled ground (`+1:CLEAR`).
+// WHY  : Closes the deductive loop: Preamble opened the question, Proofs tested it, and Statement
+//        declares what stands verified for every reader.
+
+<<<
+
+// [PAGE 14: Closing 4.0 -- Premise Verdict Statements (1..4) & Handoff Summary]
+[#statement-verdict]
+== Closing Statement: What Stands on the Premise
+
+Every document opens by placing a Premise on the table. Block 2's Preamble wagered that because
+documentation compiles first in a human mind rather than on silicon, one single `.adoc` source can
+stay unboxed and plainspoken while preserving exact 1:1 five-block addressability for engineers and
+CPI-SI partners. Passing Blocks `1..4` across live compilers and linters verifies four claims:
+
+1. *Unboxed Rigor Without Boxed Friction:* Framing blocks with `100`-column `tag::[]`/`end::[]`
+   Ceilings and Floors delivers full 1:1 structural alignment across Code and Docs while keeping
+   horizontal gutters open so prose reads like a real book (cf. <<knuth1984>>, <<asciidoctor2024>>).
+2. *Whole-Document Wireframe, Document Identity as Selector (`Who`):* Keeping one living reference
+   wireframe teaches every AsciiDoc feature alongside *when* to omit it -- letting a small guide
+   stay lean while a Book Spine assembles full Track volumes without losing focus.
+3. *Earned `+1:PROCEED` Through Multi-Lens `+1:CLEAR`:* Passing syntax checks never substitutes for
+   live proof; publishing safety holds strictly when `adocweave`, bare HTML, full `-r` SVG/PDF
+   rendering, and human accessibility hold true together.
+4. *Spatial Eyes Between 1D Source and 2D Print:* Rendering `.adoc` to balanced print PDFs paired
+   with hidden `// [PAGE NN: ...]` markers lets humans and CPI-SI partners inspect page breaks
+   directly instead of reading blindly down an unbroken scroll.
+
+The map below routes these verified rules directly to active workspace consumers and `T4` gates.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONSUMERS & T4 CLOSING SWITCH ]---------------------- tag::statement-switch-consumers[]
+// WHAT : Downstream consumer routing (`[horizontal]`), Active T4 Switch, and Closing Witness Quote.
+// HOW  : Map concrete consumers using `[horizontal,labelwidth=26,itemwidth=74]`, print actual T4
+//        switch positions (`+1:PROCEED` vs. staged `0:AWAIT`), and quote Block 5's 3rd key.
+// WHEN : Required on specifications, templates, and operational guides gating downstream systems.
+// WHERE: Middle of Block 5 bridging settled conclusions to active workspace adoption.
+// WHY  : Turns static conclusions into an actionable handoff keeping staged work transparent.
+
+<<<
+
+// [PAGE 15: Closing 4.1 -- Downstream Consumers, Active T4 Switch & 1 Kings 15:9 Seal]
+[#statement-handoff]
+=== Downstream Consumers, Active T4 Switch, and Closing Witness
+
+*Where This Wireframe Feeds Right Now (`PROJECT`):*
+
+[horizontal,labelwidth=26,itemwidth=74]
+`omnicode/docs/` Shelf:: Guides the Book, Spine, Chapter, and Page migration across all Tracks using
+`100`-column prose, `xref:` cross-links, and zero stray build artifacts.
+Track 7 `omnicheck` Parity:: Enforced today across `language_policies` (`.toml` + `.tablet`) and
+Rust auditors (`adoc.rs`, `md.rs`, `core.rs`), passing `5/5 +1:STANDARD` on this wireframe.
+Workspace Workbench:: Enforced automatically across `.adocweave.toml` (`schema-version = 2`),
+`.vscode/settings.json` (`100`-col wrap/rulers), and unified APT/user-gem offline PDF publishing.
+CPI-SI Living Corpus:: Supplies two-layer source text where rendered prose teaches humans while
+tagged raw Ceilings, Contracts, and `WHAT/HOW/WHEN/WHERE/WHY` notes ground partner reasoning.
+
+*Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** All 5 Blocks use `100`-col tagged Ceilings/Floors, `errors=0` in `adocweave`,
+  `0` macro/footnote leaks, and bare HTML + `-r asciidoctor-diagram -r asciidoctor-lists` PDF.
+* **`0:AWAIT` (Staged Watch):** Track 7 `guide_builder` / `pdf_pipeline` book automation and
+  upstream `adocweave` `toc::[]` notice remain on watch until dedicated follow-up waves land.
+* **`-1:ROLLBACK`:** Lines `> 100` cols, `||` walls, dead `xref:`, or `--failure-level=WARN`
+  regression sends work back into Block 4 repair before re-publishing.
+* **`NULL:HALT`:** Any non-ASCII/CR corruption, Zero-Brick breach, or broken `OMNI-SEAL-V2` witness
+  locks publication immediately.
+
+[quote, "1 Kings 15:9 (WEB) -- Derived Block 5 Third Key [C38.25[--++0]]"]
+____
+In the twentieth year of Jeroboam king of Israel began Asa to reign over Judah.
+____
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: SCHOLARLY BACK MATTER ]----------------------------------- tag::statement-back-matter[]
+// WHAT : Academic end-of-document apparatus (`[appendix]`, `[bibliography]` + `:doctype: book`
+//        `[glossary]`, `[index]`, `[colophon]`, and `asciidoctor-bibtex` `bibliography::[]`).
+// HOW  : Place `[appendix]` and `[bibliography]` last so section numbering switches to `Appendix
+//        A: ...` cleanly and bibliography anchors (`[[[key,num]]]`) resolve `<<key>>` jumps.
+// WHEN : Use `[appendix]` + `[bibliography]` in formal Specs, Papers, and PhD Theses; activate
+//        `[glossary]`, `[index]`, and `[colophon]` when `:doctype: book` compiles full Book Spines.
+// WHERE: True bottom of rendered prose directly above C.4's hidden Closing Seal.
+// WHY  : Keeps main chapters clear of archival reference dumps while giving researchers primary
+//        citations, indexed concepts, and edition provenance at the natural close of the volume.
+
+<<<
+
+// [PAGE 16: Appendix A & References -- Book-Mode Back-Matter, Knuth/Allen Citations & Footnote]
+[appendix]
+[#appendix-book-backmatter]
+== Back-Matter Apparatus and Book-Mode Reference
+
+Inside a `:doctype: book` Book Spine, four additional back-matter containers sit alongside
+`[appendix]` cleanly without polluting shorter article pages:
+
+.Full `:doctype: book` Back-Matter Syntax
+[source,asciidoc]
+----
+[glossary]
+== Glossary
+// Compiles term:: definition lists alphabetically across chapters.
+
+[bibliography]
+== References
+bibliography::[] // Expands asciidoctor-bibtex citations (cite:[key]) automatically.
+
+[index]
+== Index
+// Renders every inline ((term)) and hidden (((Category, Term))) in Block 2..4.
+
+[colophon]
+== Colophon
+// Records toolchain versions, fonts, paper geometry, and edition print provenance.
+----
+
+[bibliography]
+[#statement-references]
+== References
+
+* [[[knuth1984,1]]] Donald E. Knuth. _Literate Programming_. The Computer Journal, 27(2):97-111,
+  1984.
+* [[[asciidoctor2024,2]]] Dan Allen, Sarah White, et al. _Asciidoctor User Manual and AsciiDoc
+  Language Reference_. Asciidoctor Project, 2024.
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Exodus 37:14`, `Deuteronomy 27:8`, `OMNI-SEAL-V2`),
+// preserves the ledger-registered Block 5 third key, and seals the closing contract cleanly.
+// :closing-contract: archetype=statement|t4=4|third_key=true|ceiling_cols=100|no_leak=true
+// :scripture-third-key: 1 Kings 15:9 (open:WEB) [C38.25[--++0]]
+// :scripture-third-key-text: "In the twentieth year of Jeroboam king of Israel
+//   began Asa to reign over Judah."
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

@@ -173,6 +173,8 @@ pub struct BodyContractProfile {
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between declared `@body_contract` and live Block 3 code.
     pub contradictions: Vec<String>,
+    /// True when Block 3 uses modern `100`-col tagged open-border ceilings/floors.
+    pub is_open_border_doc: bool,
 }
 
 /// Complete quad-state Block 3 assessment outcome for a single audited file.
@@ -247,7 +249,12 @@ fn extract_body_profile_inner(
         && block3_idx > 0
         && (strip_vault_comment_prefix(lines[block3_idx - 1]).starts_with("+===")
             || (kind == MetadataFileKind::Adoc
-                && is_open_border_beam(lines[block3_idx - 1], rules.adoc_ceiling_cols)))
+                && is_open_border_beam(lines[block3_idx - 1], rules.adoc_ceiling_cols))
+            || (kind == MetadataFileKind::Md
+                && crate::core::is_tagged_open_border_md_open(
+                    lines[block3_idx - 1],
+                    rules.md_ceiling_cols,
+                )))
     {
         block3_idx - 1
     } else {
@@ -336,12 +343,21 @@ fn inspect_body_frame_geometry(
             let span = &lines[start_ln - 1..end_ln];
             let first_len = span.first().copied().map_or(rules.adoc_ceiling_cols, str::len);
             prof.detected_vault_cols = first_len;
+            prof.is_open_border_doc = crate::core::is_tagged_open_border_adoc_open(
+                lines[start_ln - 1],
+                rules.adoc_ceiling_cols,
+            );
+            let max_cols = if prof.is_open_border_doc {
+                rules.adoc_max_line_cols
+            } else {
+                crate::core::effective_adoc_max_line_cols(text, rules)
+            };
             prof.frame_geometry_errors.extend(inspect_open_border_adoc_span(
                 span,
                 start_ln,
                 "Body Image",
                 rules.adoc_ceiling_cols,
-                rules.adoc_max_line_cols,
+                max_cols,
             ));
             return;
         }
@@ -358,6 +374,46 @@ fn inspect_body_frame_geometry(
             prof.frame_geometry_errors.push((
                 idx + 1,
                 "Block 3 Open-Border Body opens without closing `===...===` floor".into(),
+            ));
+            return;
+        }
+    } else if kind == MetadataFileKind::Md {
+        if let Some((start_ln, end_ln)) = crate::core::find_open_border_md_span(
+            lines,
+            block3_line,
+            block4_line,
+            rules.md_ceiling_cols,
+        ) {
+            prof.has_140_frame = true;
+            prof.is_open_border_doc = true;
+            let span = &lines[start_ln - 1..end_ln];
+            prof.detected_vault_cols = span
+                .first()
+                .copied()
+                .map_or(rules.md_ceiling_cols, str::len);
+            prof.frame_geometry_errors.extend(
+                crate::auditors::metadata::inspect_open_border_md_span(
+                    span,
+                    start_ln,
+                    "Body Image",
+                    rules.md_ceiling_cols,
+                    rules.md_max_line_cols,
+                ),
+            );
+            return;
+        }
+        if block3_line >= 1
+            && block3_line <= lines.len()
+            && crate::core::is_tagged_open_border_md_open(
+                lines[block3_line - 1],
+                rules.md_ceiling_cols,
+            )
+        {
+            prof.has_140_frame = true;
+            prof.is_open_border_doc = true;
+            prof.frame_geometry_errors.push((
+                block3_line,
+                "Block 3 Open-Border Body opens without closing HTML floor".into(),
             ));
             return;
         }
@@ -653,6 +709,14 @@ fn scan_block3_cogs_and_wiring(
         {
             prof.blank_gutter_lines.push(line_no);
         }
+        let is_open_seam = prof.is_open_border_doc
+            && ((kind == MetadataFileKind::Adoc
+                && crate::core::is_tagged_open_border_adoc_seam(raw_line, rules.adoc_ceiling_cols))
+                || (kind == MetadataFileKind::Md
+                    && crate::core::is_tagged_open_border_md_seam(
+                        raw_line,
+                        rules.md_ceiling_cols,
+                    )));
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
         if clean.contains("@body_skeleton")
             || clean.to_ascii_lowercase().contains("archetype=skeleton")
@@ -662,11 +726,18 @@ fn scan_block3_cogs_and_wiring(
         if clean.contains("Sub-Assembly 3.") || clean.contains("Sub-Cog") {
             prof.has_legacy_active_code = true;
         }
-        if clean.contains("B.0:") || clean.contains("[B.0]") || clean.contains("(B.0)") {
+        if is_open_seam && raw_line.contains(" end::") {
+            in_b0_box = false;
+        }
+        if clean.contains("B.0:")
+            || clean.contains("[B.0]")
+            || clean.contains("(B.0)")
+            || (is_open_seam && clean.contains("T.0:"))
+        {
             prof.has_org_chart = true;
         }
 
-        if is_b0_header_line(&clean) {
+        if is_b0_header_line(&clean) || (is_open_seam && clean.contains("T.0:")) {
             in_b0_box = true;
             in_sanctuary_aside = false;
         } else if in_b0_box {
@@ -690,7 +761,27 @@ fn scan_block3_cogs_and_wiring(
             }
         }
 
-        if !in_b0_box {
+        if !in_b0_box && prof.is_open_border_doc {
+            if is_open_seam
+                && let Some(t_pos) = raw_line.find("[ T.")
+                && let Some(colon_rel) = raw_line[t_pos + 4..].find(':')
+                && let Ok(n) = raw_line[t_pos + 4..t_pos + 4 + colon_rel].trim().parse::<usize>()
+                && n >= 1
+            {
+                if !prof.rooms_found.contains(&n) {
+                    prof.rooms_found.push(n);
+                }
+                if n < st.last_room {
+                    let last = st.last_room;
+                    let msg = format!(
+                        "Out-of-order Block 3 chambers: T.{last} declared before T.{n}"
+                    );
+                    prof.frame_geometry_errors.push((line_no, msg));
+                } else {
+                    st.last_room = n;
+                }
+            }
+        } else if !in_b0_box {
             if let Some((n, shape)) = detect_room_decl_and_shape(&clean)
                 && n >= 1
             {
@@ -791,27 +882,46 @@ fn scan_block3_cogs_and_wiring(
                 has_flow_arrow = true;
             }
         }
-        if raw_line.contains("For Everyday") || raw_line.contains("Everyday:") {
+        let raw_low = raw_line.to_ascii_lowercase();
+        if raw_low.contains("for everyday")
+            || raw_low.contains("everyday:")
+            || raw_low.contains("layman")
+            || raw_low.contains("plain prose")
+        {
             has_everyday = true;
         }
-        if raw_line.contains("For Systems")
-            || raw_line.contains("Systems :")
-            || raw_line.contains("Engine Architects")
-            || raw_line.contains("Systems Architects")
+        if raw_low.contains("for systems")
+            || raw_low.contains("systems :")
+            || raw_low.contains("engine architects")
+            || raw_low.contains("systems architects")
+            || raw_low.contains("expert")
+            || raw_low.contains("architect")
         {
             has_systems = true;
         }
+        let body_trim = raw_line
+            .trim()
+            .strip_suffix("-->")
+            .unwrap_or(raw_line.trim())
+            .trim();
+        let body_html = body_trim.strip_prefix("<!-- ").unwrap_or("");
         if let Some(after) = clean.strip_prefix("@body_contract+") {
             parse_kv_pipe_tokens(after, &mut prof.declared_contract);
-        } else if let Some(after) = raw_line.trim().strip_prefix("# @body_contract+") {
+        } else if let Some(after) = body_trim.strip_prefix("# @body_contract+") {
             parse_kv_pipe_tokens(after, &mut prof.declared_contract);
-        } else if let Some(after) = raw_line.trim().strip_prefix("// @body_contract+") {
+        } else if let Some(after) = body_trim.strip_prefix("// @body_contract+") {
             parse_kv_pipe_tokens(after, &mut prof.declared_contract);
         } else if let Some(after) = clean.strip_prefix("@body_contract") {
             parse_kv_pipe_tokens(after, &mut prof.declared_contract);
-        } else if let Some(after) = raw_line.trim().strip_prefix("# @body_contract") {
+        } else if let Some(after) = body_trim.strip_prefix("# @body_contract") {
             parse_kv_pipe_tokens(after, &mut prof.declared_contract);
-        } else if let Some(after) = raw_line.trim().strip_prefix("// @body_contract") {
+        } else if let Some(after) = body_trim.strip_prefix("// @body_contract") {
+            parse_kv_pipe_tokens(after, &mut prof.declared_contract);
+        } else if let Some(after) = body_trim.strip_prefix("// :body-contract:") {
+            parse_kv_pipe_tokens(after, &mut prof.declared_contract);
+        } else if let Some(after) = body_html.strip_prefix(":body-contract:") {
+            parse_kv_pipe_tokens(after, &mut prof.declared_contract);
+        } else if let Some(after) = body_html.strip_prefix("@body_contract:") {
             parse_kv_pipe_tokens(after, &mut prof.declared_contract);
         }
 
@@ -855,7 +965,9 @@ fn scan_block3_cogs_and_wiring(
     prof.has_legacy_exec_flow = !has_proto && has_exec && has_flow_arrow;
     prof.has_flow_gate = prof.has_proto_flow || prof.has_legacy_exec_flow;
 
-    if prof.has_140_frame && prof.has_proto_flow && kind != MetadataFileKind::Adoc {
+    if prof.has_140_frame && prof.has_proto_flow && !prof.is_open_border_doc
+        && kind != MetadataFileKind::Adoc
+    {
         verify_b0_room_contract(scan_start_ln, prof);
     }
 }
@@ -869,7 +981,7 @@ fn inspect_block3_active_line(
     st: &mut BodyScanState,
     prof: &mut BodyContractProfile,
 ) {
-    if kind == MetadataFileKind::Adoc {
+    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md) {
         return;
     }
     if kind == MetadataFileKind::Tablet {
@@ -1555,10 +1667,11 @@ fn verify_body_contract_consistency(
         }
     }
     if let Some(arch) = decl.get("archetype")
-        && !rules.body_archetypes.iter().any(|a| a == arch)
+        && !is_valid_body_archetype(arch, &rules.body_archetypes)
     {
         prof.contradictions.push(format!(
-            "@body_contract declares unknown archetype '{arch}' (allowed: {:?})",
+            "@body_contract declares unknown archetype '{arch}' \
+             (allowed <root>[.<sub_category>]: {:?})",
             rules.body_archetypes
         ));
     }
@@ -1693,8 +1806,11 @@ fn verify_body_contract_consistency(
     }
 
     let arch = decl.get("archetype").map(String::as_str);
-    let forbid_inline = matches!(arch, Some("facade_umbrella") | Some("protocol_prelude"))
-        || decl.get("no_inline").map(String::as_str) == Some("true");
+    let arch_root = arch.map(|a| a.split('.').next().unwrap_or(a));
+    let forbid_inline = matches!(
+        arch_root,
+        Some("facade_umbrella") | Some("protocol_prelude")
+    ) || decl.get("no_inline").map(String::as_str) == Some("true");
 
     if kind == MetadataFileKind::C && forbid_inline && prof.observed_c_inline_fns > 0 {
         let tag = arch.unwrap_or("no_inline=true");
@@ -1751,6 +1867,21 @@ fn verify_body_contract_consistency(
             );
         }
     }
+}
+
+fn is_valid_body_archetype(arch: &str, allowed_roots: &[String]) -> bool {
+    let mut parts = arch.split('.');
+    let Some(root) = parts.next() else {
+        return false;
+    };
+    if !allowed_roots.iter().any(|a| a == root) {
+        return false;
+    }
+    parts.all(|sub| {
+        let mut bytes = sub.bytes();
+        bytes.next().is_some_and(|b| b.is_ascii_lowercase())
+            && bytes.all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_')
+    })
 }
 
 fn check_exact_count_claim(
@@ -1883,13 +2014,15 @@ pub fn audit_body_with_rules(
         {
             gaps.push("rooms-b1-bn (missing monotonic B.1..B.N cogs)".into());
         }
-        for z in &rules.meta_z_markers {
-            if !profile.z_markers_found.contains(z) {
-                gaps.push(format!("z-relief:{z}"));
+        if !profile.is_open_border_doc {
+            for z in &rules.meta_z_markers {
+                if !profile.z_markers_found.contains(z) {
+                    gaps.push(format!("z-relief:{z}"));
+                }
             }
-        }
-        if rules.body_require_flow_gate && !profile.has_flow_gate {
-            gaps.push("flow-gate (PROTO / BODY --> AUDIT)".into());
+            if rules.body_require_flow_gate && !profile.has_flow_gate {
+                gaps.push("flow-gate (PROTO / BODY --> AUDIT)".into());
+            }
         }
         if rules.body_require_dual_audience && !profile.has_dual_audience {
             gaps.push("dual-audience-body (Everyday + Systems WHY)".into());
@@ -1907,8 +2040,18 @@ pub fn audit_body_with_rules(
                 ),
             ));
         }
+        let open_ceiling_cols = if kind == MetadataFileKind::Md {
+            rules.md_ceiling_cols
+        } else {
+            rules.adoc_ceiling_cols
+        };
+        let is_matched_open_border =
+            profile.is_open_border_doc && profile.detected_vault_cols == open_ceiling_cols;
         if profile.has_140_frame && hard_errors.is_empty() {
-            if profile.detected_vault_cols != 0 && profile.detected_vault_cols != rules.vault_cols {
+            if !is_matched_open_border
+                && profile.detected_vault_cols != 0
+                && profile.detected_vault_cols != rules.vault_cols
+            {
                 gaps.push(format!(
                     "frame-{} (transitional {}-col hull; upgrade to Option A {}+1 LF = {} B)",
                     rules.vault_cols,
@@ -1917,12 +2060,16 @@ pub fn audit_body_with_rules(
                     rules.vault_cols + 1
                 ));
             }
-            if profile.has_legacy_exec_flow && !profile.has_proto_flow {
+            if !profile.is_open_border_doc
+                && profile.has_legacy_exec_flow
+                && !profile.has_proto_flow
+            {
                 gaps.push(
                     "flow-proto (legacy [EXEC] flow marker; upgrade to [PROTO] SYNTYNE)".into(),
                 );
             }
             if kind != MetadataFileKind::Adoc
+                && !profile.is_open_border_doc
                 && !profile.org_chart_rooms.is_empty()
                 && profile.org_chart_rooms.iter().all(|(_, s)| s.is_none())
             {
@@ -1966,7 +2113,15 @@ pub fn audit_body_with_rules(
         gaps.push("body-contract (@body_contract declaration)".into());
     }
 
+    let open_ceiling_cols = if kind == MetadataFileKind::Md {
+        rules.md_ceiling_cols
+    } else {
+        rules.adoc_ceiling_cols
+    };
+    let is_matched_open_border =
+        profile.is_open_border_doc && profile.detected_vault_cols == open_ceiling_cols;
     let is_transitional_140 = profile.has_140_frame
+        && !is_matched_open_border
         && profile.detected_vault_cols != 0
         && profile.detected_vault_cols != rules.vault_cols;
     let is_legacy_rev5 = !profile.has_skeleton_marker
@@ -3017,6 +3172,53 @@ mod tests {
             "expected legend shapes to backfill flow-line None entries: {:?}",
             a.gaps
         );
+    }
+
+    #[test]
+    fn test_body_sec2_archetype_subcategories_and_rejections() {
+        let rules = RuleSet::builtin_rev5();
+        for valid in ["documentation.theorem", "operational.verification"] {
+            let doc = sample_standard_body_c(valid, "");
+            let mut rep = CheckReport::default();
+            let res = audit_body_with_rules(
+                Path::new("valid.h"),
+                &doc,
+                MetadataFileKind::C,
+                &rules,
+                &mut rep,
+            );
+            assert_eq!(res.tier, BodyTier::Standard, "{valid} -> {:?}", rep.issues);
+        }
+        let facade = sample_standard_body_c(
+            "facade_umbrella.sub",
+            "static inline int f(void) { return 0; }",
+        );
+        let mut f_rep = CheckReport::default();
+        let f_res = audit_body_with_rules(
+            Path::new("facade.h"),
+            &facade,
+            MetadataFileKind::C,
+            &rules,
+            &mut f_rep,
+        );
+        assert_eq!(f_res.tier, BodyTier::Misaligned);
+        for bad in [
+            "md_theorem",
+            "bogus.theorem",
+            "documentation.",
+            "documentation..theorem",
+        ] {
+            let doc = sample_standard_body_c(bad, "");
+            let mut rep = CheckReport::default();
+            let res = audit_body_with_rules(
+                Path::new("bad.h"),
+                &doc,
+                MetadataFileKind::C,
+                &rules,
+                &mut rep,
+            );
+            assert_eq!(res.tier, BodyTier::Misaligned, "{bad} should fail");
+        }
     }
 
     // -------------------------------------------------------------------------

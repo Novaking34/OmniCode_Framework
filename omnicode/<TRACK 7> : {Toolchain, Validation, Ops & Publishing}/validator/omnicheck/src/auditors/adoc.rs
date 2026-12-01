@@ -94,27 +94,38 @@ pub fn audit_adoc_content_with_rules(
     let Some(text) = audit_common_hygiene_with_rules(path, raw, false, rules, report) else {
         return;
     };
+    let eff_adoc_max = crate::core::effective_adoc_max_line_cols(&text, rules);
+    let lines: Vec<&str> = text.lines().collect();
 
     let mut in_comment = false;
     let mut in_listing = false;
+    let mut in_literal = false;
     let mut comment_open_line = 0usize;
     let mut listing_open_line = 0usize;
+    let mut literal_open_line = 0usize;
 
-    for (idx, line) in text.lines().enumerate() {
+    for (idx, line) in lines.iter().enumerate() {
         let line_no = idx + 1;
         let trimmed = line.trim();
 
-        if trimmed == "////" && !in_listing {
+        if trimmed == "////" && !in_listing && !in_literal {
             in_comment = !in_comment;
             if in_comment {
                 comment_open_line = line_no;
             }
             continue;
         }
-        if trimmed == "----" && !in_comment {
+        if trimmed == "----" && !in_comment && !in_literal {
             in_listing = !in_listing;
             if in_listing {
                 listing_open_line = line_no;
+            }
+            continue;
+        }
+        if trimmed == "...." && !in_comment && !in_listing {
+            in_literal = !in_literal;
+            if in_literal {
+                literal_open_line = line_no;
             }
             continue;
         }
@@ -122,33 +133,25 @@ pub fn audit_adoc_content_with_rules(
         if in_comment {
             let is_closed_vault = crate::core::is_sovereign_vault_line(line, rules.vault_cols);
             let is_open_beam = crate::core::is_open_border_beam(line, rules.adoc_ceiling_cols);
-            if !is_closed_vault && !is_open_beam && line.len() > rules.adoc_max_line_cols {
+            if !is_closed_vault && !is_open_beam && line.len() > eff_adoc_max {
                 report.push_error(
                     path,
                     Some(line_no),
-                    format!(
-                        "Comment block line {} > {} cols",
-                        line.len(),
-                        rules.adoc_max_line_cols
-                    ),
+                    format!("Comment block line {} > {eff_adoc_max} cols", line.len()),
                 );
             }
             continue;
         }
 
-        if line.len() > rules.adoc_max_line_cols {
+        if line.len() > eff_adoc_max {
             report.push_error(
                 path,
                 Some(line_no),
-                format!(
-                    "AsciiDoc line {} > {} cols",
-                    line.len(),
-                    rules.adoc_max_line_cols
-                ),
+                format!("AsciiDoc line {} > {eff_adoc_max} cols", line.len()),
             );
         }
 
-        if !in_listing && trimmed.starts_with('=') {
+        if !in_listing && !in_literal && trimmed.starts_with('=') {
             let hashes = trimmed.bytes().take_while(|&b| b == b'=').count();
             let rest = &trimmed[hashes..];
             if hashes <= 6
@@ -163,7 +166,7 @@ pub fn audit_adoc_content_with_rules(
             }
         }
 
-        if !in_listing {
+        if !in_listing && !in_literal && !trimmed.starts_with("//") {
             verify_adoc_links_on_line(path, line_no, line, report);
         }
     }
@@ -181,6 +184,48 @@ pub fn audit_adoc_content_with_rules(
             Some(listing_open_line),
             "Unclosed AsciiDoc listing delimiter '----'",
         );
+    }
+    if in_literal {
+        report.push_error(
+            path,
+            Some(literal_open_line),
+            "Unclosed AsciiDoc literal delimiter '....'",
+        );
+    }
+
+    if crate::core::is_tagged_open_border_adoc_doc(&text) {
+        for (ln, msg) in
+            crate::core::audit_tagged_open_border_pairs(&lines, false, rules.adoc_ceiling_cols)
+        {
+            report.push_error(path, Some(ln), msg);
+        }
+        for (ln, msg) in crate::core::audit_optional_page_markers(&lines, false) {
+            report.push_error(path, Some(ln), msg);
+        }
+        let b1_ln = lines
+            .iter()
+            .position(|l| crate::core::is_block_banner_line(l, "BLOCK 1:"))
+            .map_or(usize::MAX, |i| i + 1);
+        let b2_ln = lines
+            .iter()
+            .position(|l| crate::core::is_block_banner_line(l, "BLOCK 2:"))
+            .map_or(lines.len() + 1, |i| i + 1);
+        if let Some((start_ln, end_ln)) =
+            crate::core::find_open_border_adoc_span(&lines, b1_ln, b2_ln, rules.adoc_ceiling_cols)
+        {
+            for (rel_idx, &bline) in lines[start_ln - 1..end_ln].iter().enumerate() {
+                if bline.trim().is_empty() {
+                    report.push_error(
+                        path,
+                        Some(start_ln + rel_idx),
+                        concat!(
+                            "AsciiDoc Block 1 Header contains blank line ",
+                            "(attribute header must stay unbroken)"
+                        ),
+                    );
+                }
+            }
+        }
     }
 
     if run_compiler {
@@ -247,11 +292,27 @@ pub fn audit_adoc_content(
 // Sub-Assembly 3.2: Local Relative Link Target Verifier
 // -----------------------------------------------------------------------------
 
-/// Checks every `link:<target>[...]` macro on `line` against the parent directory.
+fn strip_inline_backticks(line: &str) -> String {
+    let mut out = String::with_capacity(line.len());
+    let mut in_bt = false;
+    for ch in line.chars() {
+        if ch == '`' {
+            in_bt = !in_bt;
+            out.push(' ');
+        } else if in_bt {
+            out.push(' ');
+        } else {
+            out.push(ch);
+        }
+    }
+    out
+}
+
+/// Checks every `link:<target>[...]` and local file `xref:<target>[...]` macro on `line`.
 ///
-/// Strips URL `#anchor` fragments, percent-decodes safe 7-bit ASCII paths via
-/// [`url_decode_ascii`], skips external `http(s)://` links and spaces, and flags
-/// nonexistent local targets with exact 1-based line numbers.
+/// Strips inline backtick spans first so documentation syntax examples never trigger false
+/// errors, skips external `http(s)://` links, intra-document `xref:` section IDs, and
+/// whitespace tokens, and flags nonexistent local targets with exact 1-based line numbers.
 pub fn verify_adoc_links_on_line(
     path: &Path,
     line_no: usize,
@@ -259,32 +320,53 @@ pub fn verify_adoc_links_on_line(
     report: &mut CheckReport,
 ) {
     let parent = path.parent().unwrap_or_else(|| Path::new("."));
-    let mut search_from = 0usize;
-    while let Some(rel) = line[search_from..].find("link:") {
-        let target_start = search_from + rel + 5;
-        let Some(bracket_rel) = line[target_start..].find('[') else {
-            break;
-        };
-        let raw_target = &line[target_start..target_start + bracket_rel];
-        search_from = target_start + bracket_rel + 1;
+    let scan = strip_inline_backticks(line);
+    for (macro_kw, is_xref) in [("link:", false), ("xref:", true)] {
+        let mut search_from = 0usize;
+        while let Some(rel) = scan[search_from..].find(macro_kw) {
+            let start = search_from + rel;
+            if start > 0 {
+                let prev = scan.as_bytes()[start - 1];
+                if prev.is_ascii_alphanumeric() || prev == b'_' {
+                    search_from = start + macro_kw.len();
+                    continue;
+                }
+            }
+            let target_start = start + macro_kw.len();
+            let Some(bracket_rel) = scan[target_start..].find('[') else {
+                break;
+            };
+            let raw_target = &scan[target_start..target_start + bracket_rel];
+            search_from = target_start + bracket_rel + 1;
 
-        if raw_target.is_empty()
-            || raw_target.contains(' ')
-            || raw_target.starts_with("http://")
-            || raw_target.starts_with("https://")
-        {
-            continue;
-        }
+            if raw_target.is_empty()
+                || raw_target.contains(' ')
+                || raw_target.starts_with("http://")
+                || raw_target.starts_with("https://")
+            {
+                continue;
+            }
+            if is_xref && !raw_target.contains(".adoc") && !raw_target.contains('/') {
+                continue;
+            }
 
-        let no_frag = raw_target.split('#').next().unwrap_or(raw_target);
-        let decoded = url_decode_ascii(no_frag);
-        let candidate = parent.join(&decoded);
-        if !candidate.exists() {
-            report.push_error(
-                path,
-                Some(line_no),
-                format!("Broken AsciiDoc link target '{raw_target}' -> {}", candidate.display()),
-            );
+            let no_frag = raw_target.split('#').next().unwrap_or(raw_target);
+            if no_frag.is_empty() {
+                continue;
+            }
+            let decoded = url_decode_ascii(no_frag);
+            let candidate = parent.join(&decoded);
+            if !candidate.exists() {
+                let label = if is_xref { "xref" } else { "link" };
+                report.push_error(
+                    path,
+                    Some(line_no),
+                    format!(
+                        "Broken AsciiDoc {label} target '{raw_target}' -> {}",
+                        candidate.display()
+                    ),
+                );
+            }
         }
     }
 }
@@ -299,6 +381,7 @@ pub fn verify_adoc_links_on_line(
 /// rescue shells can still run structural checks cleanly.
 fn run_asciidoctor_warn_check(path: &Path, report: &mut CheckReport) {
     let output = Command::new("asciidoctor")
+        .env("TMPDIR", std::env::temp_dir())
         .arg("--failure-level=WARN")
         .arg("-o")
         .arg("/dev/null")
@@ -428,6 +511,22 @@ mod tests {
         let mut r2 = CheckReport::default();
         audit_adoc_content(Path::new("link.adoc"), missing_link.as_bytes(), false, &mut r2);
         assert_eq!(r2.error_count(), 1);
+
+        let missing_xref = concat!(
+            "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
+            "See xref:missing_sibling.adoc#sec[here] and <<local-sec>>.\n"
+        );
+        let mut r3 = CheckReport::default();
+        audit_adoc_content(Path::new("xref.adoc"), missing_xref.as_bytes(), false, &mut r3);
+        assert_eq!(r3.error_count(), 1);
+
+        let literal_doc = concat!(
+            "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
+            "....\nlink:not_checked_inside_literal.adoc[ok]\n"
+        );
+        let mut r4 = CheckReport::default();
+        audit_adoc_content(Path::new("lit.adoc"), literal_doc.as_bytes(), false, &mut r4);
+        assert!(r4.issues.iter().any(|i| i.message.contains("Unclosed AsciiDoc literal")));
     }
 
     // -------------------------------------------------------------------------
@@ -443,6 +542,16 @@ mod tests {
         let mut r = CheckReport::default();
         audit_adoc_content(Path::new("h.adoc"), bad_head.as_bytes(), false, &mut r);
         assert_eq!(r.verdict(), T4Verdict::Rollback);
+
+        let mut r_skip = CheckReport::default();
+        let comment_and_bt = concat!(
+            "////\nBLOCK 1:\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
+            "// HOW : Example link:path/file.rs[f] in single-line comment\n",
+            "Inline `link:path/file.rs[bt]` and xref:same-file-anchor[ok].\n",
+            "....\nlink:literal_example.rs[lit]\n....\n"
+        );
+        audit_adoc_content(Path::new("skip.adoc"), comment_and_bt.as_bytes(), false, &mut r_skip);
+        assert_eq!(r_skip.verdict(), T4Verdict::Proceed, "{:?}", r_skip.issues);
     }
 
     // -------------------------------------------------------------------------
@@ -454,13 +563,25 @@ mod tests {
         let rules = RuleSet::builtin_rev5();
         let over = format!(
             "////\nBLOCK 1:\n{}\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n",
-            "x".repeat(rules.adoc_max_line_cols + 1)
+            "x".repeat(crate::core::LEGACY_ADOC_MAX_LINE_COLS + 1)
         );
         let mut r = CheckReport::default();
         audit_adoc_content(Path::new("wall.adoc"), over.as_bytes(), false, &mut r);
         assert_eq!(r.verdict(), T4Verdict::Rollback);
 
-        let beam = "=".repeat(rules.adoc_ceiling_cols);
+        let modern_b1 = concat!(
+            "// ===[ BLOCK 1: METADATA ]=================================================",
+            " tag::block-1-metadata[]\n"
+        );
+        let modern_over = format!(
+            "{modern_b1}{}\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n",
+            "x".repeat(rules.adoc_max_line_cols + 1)
+        );
+        let mut rm = CheckReport::default();
+        audit_adoc_content(Path::new("modern_over.adoc"), modern_over.as_bytes(), false, &mut rm);
+        assert_eq!(rm.verdict(), T4Verdict::Rollback);
+
+        let beam = "=".repeat(crate::core::SOVEREIGN_VAULT_COLS);
         let bad_wall = format!(
             "////\n{beam}\nBLOCK 1:\n|| illegal side wall ||\n{beam}\n////\n\
              ////\nBLOCK 2:\nBLOCK 3:\nBLOCK 4:\nBLOCK 5:\n////\n"
@@ -479,14 +600,24 @@ mod tests {
         audit_adoc_content(Path::new("open_long.adoc"), prose_300.as_bytes(), false, &mut rok);
         assert_eq!(rok.verdict(), T4Verdict::Proceed, "{:?}", rok.issues);
         let long_in_beam = "word ".repeat(60);
-        let beam_errs = crate::auditors::metadata::inspect_open_border_adoc_span(
+        let beam_errs_legacy = crate::auditors::metadata::inspect_open_border_adoc_span(
             &[&beam, "@project OmniCode", &long_in_beam, &beam],
             1,
             "Open Beam",
+            crate::core::SOVEREIGN_VAULT_COLS,
+            crate::core::LEGACY_ADOC_MAX_LINE_COLS,
+        );
+        assert!(beam_errs_legacy.is_empty(), "{beam_errs_legacy:?}");
+
+        let short_beam = "=".repeat(rules.adoc_ceiling_cols);
+        let beam_errs_modern = crate::auditors::metadata::inspect_open_border_adoc_span(
+            &[&short_beam, ":doc-project: OmniCode", &short_beam],
+            1,
+            "Modern Open Beam",
             rules.adoc_ceiling_cols,
             rules.adoc_max_line_cols,
         );
-        assert!(beam_errs.is_empty(), "{beam_errs:?}");
+        assert!(beam_errs_modern.is_empty(), "{beam_errs_modern:?}");
     }
 
     #[test]

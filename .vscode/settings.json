@@ -12,7 +12,7 @@
     // @coordinate    13% of Cycle 0 toward 1.0.0
     // @interface_rev Rev 5
     // @created       2026-10-07
-    // @updated       2026-11-24
+    // @updated       2026-11-29
     // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
     // @repository    https://github.com/Novaking34/OmniCode_Framework
     // @system        OmniCode Big House (Core + FaithNet + Tenebris-and-Lux)
@@ -293,14 +293,10 @@
         "editor.rulers": [
             { "column": 72, "color": "#3b4252" },
             { "column": 80, "color": "#4c566a" },
-            { "column": 100, "color": "#d08770" },
-            { "column": 121, "color": "#88c0d0" },
-            { "column": 124, "color": "#ebcb8b" },
-            { "column": 140, "color": "#5e81ac" },
-            { "column": 143, "color": "#bf616a" }
+            { "column": 100, "color": "#bf616a" }
         ],
-        "editor.wordWrap": "on",
-        "editor.wordWrapColumn": 143,
+        "editor.wordWrap": "wordWrapColumn",
+        "editor.wordWrapColumn": 100,
         "editor.maxTokenizationLineLength": 20000,
         "editor.tabSize": 2,
         "editor.insertSpaces": true,
@@ -312,12 +308,29 @@
         }
     },
 
-    // --- AsciiDoc Previewer & Diagram Rendering Support ---
+    // --- AsciiDoc Previewer, PDF Publishing & Diagram Rendering Support ---
     "asciidoc.preview.defaultStyle": "asciidoctor",
+    "asciidoc.preview.asciidoctorAttributes": {
+        "icons": "font",
+        "experimental": "",
+        "stem": "latexmath"
+    },
     "asciidoc.preview.openLinksToAsciidocFiles": "inPreview",
     "asciidoc.preview.scrollEditorWithPreview": true,
     "asciidoc.preview.scrollPreviewWithEditor": true,
+    "asciidoc.pdf.engine": "asciidoctor-pdf",
+    "asciidoc.pdf.asciidoctorPdfCommandPath": "",
+    "asciidoc.pdf.asciidoctorPdfCommandArgs": [
+        "-r",
+        "asciidoctor-diagram",
+        "-r",
+        "asciidoctor-lists",
+        "-r",
+        "asciidoctor-bibtex"
+    ],
     "asciidoc.extensions.enableKroki": true,
+    "asciidoc.debug.enableErrorDiagnostics": true,
+    "asciidoc.antora.showEnableAntoraPrompt": false,
 
     // --- Markdown Rendering, Typography, KaTeX Math & Link Validation ---
     "markdown.math.enabled": true,
@@ -372,11 +385,12 @@
     // BLOCK 5: CLOSING BLOCK
     // ( Workstation Invariants & Status Seal )
     // =========================================================================
-    // - Sovereign Option A rulers: 72 (margin), 80 (banner), 100 (code),
-    //   121/124 (inner/pillar), 140 (legacy vault), 143 (Option A hull).
-    // - AsciiDoc open-border policy: 143-col ceiling/floor beams, zero side
-    //   walls, and prose wrapping at 143 cols (up to 1024-col hard ceiling).
-    // - Portable ${workspaceFolder} submodule binding; zero machine lock-in.
-    // Status: VSCODE_SETTINGS_OPTION_A_143_OPEN_ADOC_SEALED (+1:PROCEED)
+    // - Sovereign Option A code/TOML rulers: 72 (margin), 80 (banner),
+    //   100 (active code), 121/124 (inner/pillar), 140 (legacy), 143 (hull).
+    // - AsciiDoc Tagged Ceiling/Floor policy (.adocweave.toml schema-version 2):
+    //   100-col rulers & wordWrapColumn, zero side walls, offline asciidoctor-pdf
+    //   args (-r asciidoctor-diagram, asciidoctor-lists, asciidoctor-bibtex).
+    // - Portable ${workspaceFolder} & PATH binding; zero machine lock-in.
+    // Status: VSCODE_SETTINGS_OPTION_A_143_CODE_100_ADOC_SEALED (+1:PROCEED)
     // =========================================================================
 }

@@ -198,14 +198,22 @@ pub struct RuleSet {
     pub toml_track_parity_keys: Vec<String>,
     /// Whether `Cargo.toml` verifies `[package].version` prefix parity against Block 1 `@version`.
     pub toml_cargo_version_prefix_match: bool,
-    /// Maximum extended column width permitted inside `.adoc` documents (`1024`).
+    /// Maximum line width permitted inside modern `.adoc` documents (`100`).
     pub adoc_max_line_cols: usize,
     /// Preferred border style for modern `.adoc` documentation frames (`"open"`).
     pub adoc_border_style: String,
-    /// Canonical width of open-border `.adoc` ceiling and floor `=` beams (`143`).
+    /// Canonical width of open-border `.adoc` ceiling and floor beams (`100`).
     pub adoc_ceiling_cols: usize,
     /// Permits existing closed-border legacy `.adoc` vaults alongside open-border docs.
     pub adoc_allow_closed_legacy: bool,
+    /// Maximum line column width permitted inside modern `.md` documents (`100`).
+    pub md_max_line_cols: usize,
+    /// Preferred border style for modern `.md` documentation frames (`"html_comment_open"`).
+    pub md_border_style: String,
+    /// Canonical width of open-border `.md` HTML-comment ceiling and floor beams (`100`).
+    pub md_ceiling_cols: usize,
+    /// Permits legacy `<= 80`-col HTML-framed `.md` files (`.agents/` BIOS & `README.md`).
+    pub md_allow_80_col_legacy: bool,
     /// Canonical metadata conformance token emitted for `FAILED` (`NULL:ERROR`) violations.
     pub meta_tier_failed: String,
     /// Canonical metadata conformance token emitted for `OUTDATED` (`-1:OUTDATED`) legacy files.
@@ -473,10 +481,14 @@ impl RuleSet {
             toml_schema_parity_keys: svec(&["id", "version", "coordinate", "interface_rev"]),
             toml_track_parity_keys: svec(&["version", "coordinate", "interface_rev"]),
             toml_cargo_version_prefix_match: true,
-            adoc_max_line_cols: 1024,
+            adoc_max_line_cols: 100,
             adoc_border_style: "open".to_string(),
-            adoc_ceiling_cols: 143,
+            adoc_ceiling_cols: 100,
             adoc_allow_closed_legacy: true,
+            md_max_line_cols: 100,
+            md_border_style: "html_comment_open".to_string(),
+            md_ceiling_cols: 100,
+            md_allow_80_col_legacy: true,
             meta_tier_failed: "NULL:ERROR".to_string(),
             meta_tier_outdated: "-1:OUTDATED".to_string(),
             meta_tier_minimal: "0:MINIMAL".to_string(),
@@ -1196,6 +1208,19 @@ pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
                 out.adoc_allow_closed_legacy =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
+            ("md_policy", "md_max_line_cols") => {
+                out.md_max_line_cols = parse_usize_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("md_policy", "md_border_style") => {
+                out.md_border_style = expect_scalar(&entry.val, key)?.to_string();
+            }
+            ("md_policy", "md_ceiling_cols") => {
+                out.md_ceiling_cols = parse_usize_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("md_policy", "md_allow_80_col_legacy") => {
+                out.md_allow_80_col_legacy =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
             ("toml_policy", "toml_block1_comment_only") => {
                 out.toml_block1_comment_only =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
@@ -1525,6 +1550,12 @@ pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
             "adoc_ceiling_cols" => out.adoc_ceiling_cols = parse_usize_field(&v, &k)?,
             "adoc_allow_closed_legacy" => {
                 out.adoc_allow_closed_legacy = parse_bool_field(&v, &k)?;
+            }
+            "md_max_line_cols" => out.md_max_line_cols = parse_usize_field(&v, &k)?,
+            "md_border_style" => out.md_border_style = v,
+            "md_ceiling_cols" => out.md_ceiling_cols = parse_usize_field(&v, &k)?,
+            "md_allow_80_col_legacy" => {
+                out.md_allow_80_col_legacy = parse_bool_field(&v, &k)?;
             }
             "toml_block1_comment_only" => {
                 out.toml_block1_comment_only = parse_bool_field(&v, &k)?;
@@ -2758,12 +2789,62 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         return Err("rules self-audit failed: .frame TrackPolicy fields drifted");
     }
 
-    if base.adoc_max_line_cols != 1024
+    if base.adoc_max_line_cols != 100
         || base.adoc_border_style != "open"
-        || base.adoc_ceiling_cols != 143
+        || base.adoc_ceiling_cols != 100
         || !base.adoc_allow_closed_legacy
     {
         return Err("rules self-audit failed: adoc_policy defaults drifted");
+    }
+
+    if base.md_max_line_cols != 100
+        || base.md_border_style != "html_comment_open"
+        || base.md_ceiling_cols != 100
+        || !base.md_allow_80_col_legacy
+    {
+        return Err("rules self-audit failed: md_policy defaults drifted");
+    }
+
+    let md_toml = concat!(
+        "[md_policy]\nmd_max_line_cols = 100\nmd_border_style = \"html_comment_open\"\n",
+        "md_ceiling_cols = 100\nmd_allow_80_col_legacy = true\n"
+    );
+    let mut md_out = RuleSet::builtin_rev5();
+    md_out.md_max_line_cols = 0;
+    md_out.md_border_style.clear();
+    md_out.md_ceiling_cols = 0;
+    md_out.md_allow_80_col_legacy = false;
+    if parse_language_policies_toml(md_toml.as_bytes(), &mut md_out).is_err()
+        || md_out.md_max_line_cols != 100
+        || md_out.md_border_style != "html_comment_open"
+        || md_out.md_ceiling_cols != 100
+        || !md_out.md_allow_80_col_legacy
+    {
+        return Err("rules self-audit failed: md_policy TOML parse drifted");
+    }
+
+    let md_tab = concat!(
+        "| | md_max_line_cols : 100                                               ",
+        " | | [B.9] |\n",
+        "| | md_border_style : html_comment_open                                  ",
+        " | | [B.9] |\n",
+        "| | md_ceiling_cols : 100                                                ",
+        " | | [B.9] |\n",
+        "| | md_allow_80_col_legacy : true                                        ",
+        " | | [B.9] |\n"
+    );
+    let mut md_tab_out = RuleSet::builtin_rev5();
+    md_tab_out.md_max_line_cols = 0;
+    md_tab_out.md_border_style.clear();
+    md_tab_out.md_ceiling_cols = 0;
+    md_tab_out.md_allow_80_col_legacy = false;
+    if parse_language_policies_tablet(md_tab.as_bytes(), &mut md_tab_out).is_err()
+        || md_tab_out.md_max_line_cols != 100
+        || md_tab_out.md_border_style != "html_comment_open"
+        || md_tab_out.md_ceiling_cols != 100
+        || !md_tab_out.md_allow_80_col_legacy
+    {
+        return Err("rules self-audit failed: md_policy tablet parse drifted");
     }
 
     let go_toml = concat!(

@@ -191,6 +191,8 @@ pub struct IntakeBehavioralProfile {
     pub has_legacy_subassembly: bool,
     /// True when Block 2 explicitly declares skeleton / minimal mode.
     pub has_skeleton_marker: bool,
+    /// True when Block 2 uses modern `100`-col tagged open-border ceilings/floors.
+    pub is_open_border_doc: bool,
 }
 
 /// Complete quad-state Block 2 assessment outcome for a single audited file.
@@ -278,9 +280,16 @@ pub fn extract_opening_profile_with_rules(
         && block2_idx > 0
         && (strip_vault_comment_prefix(lines[block2_idx - 1]).starts_with("+===")
             || (kind == MetadataFileKind::Adoc
-                && is_open_border_beam(lines[block2_idx - 1], rules.adoc_ceiling_cols)))
+                && is_open_border_beam(lines[block2_idx - 1], rules.adoc_ceiling_cols))
+            || (kind == MetadataFileKind::Md
+                && crate::core::is_tagged_open_border_md_open(
+                    lines[block2_idx - 1],
+                    rules.md_ceiling_cols,
+                )))
     {
         block2_idx - 1
+    } else if prof.is_open_border_doc {
+        block2_idx
     } else {
         preamble_end
     };
@@ -332,12 +341,21 @@ fn inspect_opening_vestibule_geometry(
             let span = &lines[start_ln - 1..end_ln];
             let first_len = span.first().copied().map_or(rules.adoc_ceiling_cols, str::len);
             prof.detected_vault_cols = first_len;
+            prof.is_open_border_doc = crate::core::is_tagged_open_border_adoc_open(
+                lines[start_ln - 1],
+                rules.adoc_ceiling_cols,
+            );
+            let max_cols = if prof.is_open_border_doc {
+                rules.adoc_max_line_cols
+            } else {
+                crate::core::effective_adoc_max_line_cols(text, rules)
+            };
             prof.vestibule_geometry_errors.extend(inspect_open_border_adoc_span(
                 span,
                 start_ln,
                 "Opening Image",
                 rules.adoc_ceiling_cols,
-                rules.adoc_max_line_cols,
+                max_cols,
             ));
             return;
         }
@@ -354,6 +372,46 @@ fn inspect_opening_vestibule_geometry(
             prof.vestibule_geometry_errors.push((
                 idx + 1,
                 "Block 2 Open-Border Opening opens without closing `===...===` floor".into(),
+            ));
+            return;
+        }
+    } else if kind == MetadataFileKind::Md {
+        if let Some((start_ln, end_ln)) = crate::core::find_open_border_md_span(
+            lines,
+            block2_line,
+            block3_line,
+            rules.md_ceiling_cols,
+        ) {
+            prof.has_140_vestibule = true;
+            prof.is_open_border_doc = true;
+            let span = &lines[start_ln - 1..end_ln];
+            prof.detected_vault_cols = span
+                .first()
+                .copied()
+                .map_or(rules.md_ceiling_cols, str::len);
+            prof.vestibule_geometry_errors.extend(
+                crate::auditors::metadata::inspect_open_border_md_span(
+                    span,
+                    start_ln,
+                    "Opening Image",
+                    rules.md_ceiling_cols,
+                    rules.md_max_line_cols,
+                ),
+            );
+            return;
+        }
+        if block2_line >= 1
+            && block2_line <= lines.len()
+            && crate::core::is_tagged_open_border_md_open(
+                lines[block2_line - 1],
+                rules.md_ceiling_cols,
+            )
+        {
+            prof.has_140_vestibule = true;
+            prof.is_open_border_doc = true;
+            prof.vestibule_geometry_errors.push((
+                block2_line,
+                "Block 2 Open-Border Opening opens without closing HTML floor".into(),
             ));
             return;
         }
@@ -386,7 +444,10 @@ fn count_orphan_preamble_lines(
     kind: MetadataFileKind,
     rules: &RuleSet,
 ) -> usize {
-    if matches!(kind, MetadataFileKind::Tablet | MetadataFileKind::Adoc) {
+    if matches!(
+        kind,
+        MetadataFileKind::Tablet | MetadataFileKind::Adoc | MetadataFileKind::Md
+    ) {
         return 0;
     }
     let is_wide_cap = |l: &str| -> bool {
@@ -576,14 +637,25 @@ fn scan_block2_chambers_and_wiring(
                 continue;
             }
         }
+        let is_open_seam = prof.is_open_border_doc
+            && ((kind == MetadataFileKind::Adoc
+                && crate::core::is_tagged_open_border_adoc_seam(raw_line, rules.adoc_ceiling_cols))
+                || (kind == MetadataFileKind::Md
+                    && crate::core::is_tagged_open_border_md_seam(
+                        raw_line,
+                        rules.md_ceiling_cols,
+                    )));
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
+        if is_open_seam && raw_line.contains(" end::") {
+            in_o0_index_box = false;
+        }
         if !in_adoc_fence
             && ((clean.starts_with("+---") && !clean.starts_with("+---["))
                 || clean.starts_with("+ - -"))
         {
             in_o0_index_box = false;
         }
-        if !in_o0_index_box {
+        if !in_o0_index_box && (!prof.is_open_border_doc || is_open_seam) {
             for c in &rules.open_standard_chambers {
                 if contains_chamber_token(&clean, c) && !prof.chambers_found.contains(c) {
                     prof.chambers_found.push(c.clone());
@@ -600,9 +672,9 @@ fn scan_block2_chambers_and_wiring(
             if clean.starts_with("+ - -") || clean.starts_with("+---") {
                 combined_range = None;
             }
-            if contains_chamber_token(&clean, "O.0") {
+            if contains_chamber_token(&clean, "O.0") && (!prof.is_open_border_doc || is_open_seam) {
                 prof.has_opening_index = true;
-                if clean.starts_with("+---[") || clean.starts_with("+ - [") {
+                if clean.starts_with("+---[") || clean.starts_with("+ - [") || is_open_seam {
                     in_o0_index_box = true;
                     if prof.has_140_vestibule && last_chamber > 0 {
                         prof.vestibule_geometry_errors.push((
@@ -614,7 +686,7 @@ fn scan_block2_chambers_and_wiring(
                     }
                 }
             }
-            if !in_o0_index_box {
+            if !in_o0_index_box && (!prof.is_open_border_doc || is_open_seam) {
                 let nums = extract_o_numbers(&clean);
                 let is_combined_roof = (clean.starts_with("+ - [") || clean.starts_with("+---["))
                     && nums.len() >= 2
@@ -668,12 +740,18 @@ fn scan_block2_chambers_and_wiring(
         if raw_line.contains("-->") && raw_line.contains("OPENING") && raw_line.contains("BODY") {
             has_flow_arrow = true;
         }
-        if raw_line.contains("For Everyday") || clean.contains("Everyday:") {
+        let raw_low = raw_line.to_ascii_lowercase();
+        if raw_low.contains("for everyday")
+            || raw_low.contains("layman")
+            || clean.contains("Everyday:")
+        {
             has_everyday = true;
         }
-        if raw_line.contains("For Systems")
-            || raw_line.contains("Engine Architects")
-            || raw_line.contains("Systems Architects")
+        if raw_low.contains("for systems")
+            || raw_low.contains("engine architects")
+            || raw_low.contains("systems architects")
+            || raw_low.contains("expert")
+            || raw_low.contains("architect")
             || clean.contains("Systems:")
             || clean.contains("Systems :")
         {
@@ -1208,15 +1286,24 @@ fn parse_bool_prefix(rhs: &str) -> Option<bool> {
 }
 
 fn strip_posture_directive<'a>(clean: &'a str, raw_line: &'a str) -> Option<&'a str> {
-    let trim = raw_line.trim();
+    let trim = raw_line
+        .trim()
+        .strip_suffix("-->")
+        .unwrap_or(raw_line.trim())
+        .trim();
     let hash_s = trim.strip_prefix("# ").unwrap_or("");
     let slash_s = trim.strip_prefix("// ").unwrap_or("");
-    for s in [clean, hash_s, slash_s] {
-        if let Some(after) = s.strip_prefix("@intake_posture+") {
-            return Some(after);
-        }
-        if let Some(after) = s.strip_prefix("@intake_posture") {
-            return Some(after);
+    let html_s = trim.strip_prefix("<!-- ").unwrap_or("");
+    for s in [clean, trim, hash_s, slash_s, html_s] {
+        for pfx in [
+            "@intake_posture+",
+            "@intake_posture",
+            ":intake-posture:",
+            ":intake_posture:",
+        ] {
+            if let Some(after) = s.strip_prefix(pfx) {
+                return Some(after);
+            }
         }
     }
     None
@@ -1455,13 +1542,15 @@ pub fn audit_opening_with_rules(
                 gaps.push(format!("chamber:{c}"));
             }
         }
-        for z in &rules.meta_z_markers {
-            if !profile.z_markers_found.contains(z) {
-                gaps.push(format!("z-relief:{z}"));
+        if !profile.is_open_border_doc {
+            for z in &rules.meta_z_markers {
+                if !profile.z_markers_found.contains(z) {
+                    gaps.push(format!("z-relief:{z}"));
+                }
             }
-        }
-        if rules.open_require_flow_gate && !profile.has_flow_gate {
-            gaps.push("flow-gate (V-SPACE / OPENING --> BODY)".into());
+            if rules.open_require_flow_gate && !profile.has_flow_gate {
+                gaps.push("flow-gate (V-SPACE / OPENING --> BODY)".into());
+            }
         }
         if rules.open_require_dual_audience && !profile.has_dual_audience {
             gaps.push("dual-audience-opening (Everyday + Systems)".into());
@@ -1482,7 +1571,15 @@ pub fn audit_opening_with_rules(
         if rules.open_require_index_o0 && !profile.has_opening_index {
             gaps.push("index:O.0 (upgrade Block 2 to include O.0 Opening Index)".into());
         }
+        let open_ceiling_cols = if kind == MetadataFileKind::Md {
+            rules.md_ceiling_cols
+        } else {
+            rules.adoc_ceiling_cols
+        };
+        let is_matched_open_border =
+            profile.is_open_border_doc && profile.detected_vault_cols == open_ceiling_cols;
         if profile.has_140_vestibule
+            && !is_matched_open_border
             && profile.detected_vault_cols != 0
             && profile.detected_vault_cols != rules.vault_cols
             && hard_errors.is_empty()
@@ -1499,7 +1596,15 @@ pub fn audit_opening_with_rules(
         gaps.push("intake-posture (@intake_posture t=0 declaration)".into());
     }
 
+    let open_ceiling_cols = if kind == MetadataFileKind::Md {
+        rules.md_ceiling_cols
+    } else {
+        rules.adoc_ceiling_cols
+    };
+    let is_matched_open_border =
+        profile.is_open_border_doc && profile.detected_vault_cols == open_ceiling_cols;
     let is_transitional_140 = profile.has_140_vestibule
+        && !is_matched_open_border
         && profile.detected_vault_cols != 0
         && profile.detected_vault_cols != rules.vault_cols;
     let is_legacy_rev5 = !profile.has_skeleton_marker

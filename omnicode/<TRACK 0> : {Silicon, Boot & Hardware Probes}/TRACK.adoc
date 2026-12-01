@@ -1,175 +1,209 @@
-////
-+======================================================================================================================+===================+
-|| BLOCK 1: METADATA VAULT | Volume 0 Master Specification: Silicon, Boot, HAL & Probes           | [Z:+1] OUTER HULL  || [Z:+1] SOVEREIGN||
-+======================================================================================================================+===================+
-|| +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
-|| | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
-|| | @file          omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/TRACK.adoc                                | || [M.1] FILE      ||
-|| | @id            omnicode.track0.spec                                                                             | || [M.2] IDENTITY  ||
-|| | @group         track0.root.spec                                                                                 | || [M.2] GROUP     ||
-|| | @layer         Track 0 Master Specification & Volume 0 Seed                                                     | || [M.2] LAYER     ||
-|| | @archetype     documentation | track_specification                                                              | || [M.2] KIND      ||
-|| | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
-|| | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
-|| | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
-|| | @created       2026-11-20                                                                                       | || [M.3] CREATED   ||
-|| | @updated       2026-11-22                                                                                       | || [M.3] UPDATED   ||
-|| | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
-|| | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
-|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
-|| | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                   | || [M.4] SYSTEM    ||
-|| | @role          Canonical Specification of Track 0 Surfaces, Register ABI & Layer Architecture                   | || [M.4] ROLE      ||
-|| | @maturity      Leg 0 Pass 1 Bedrock, include/bedrock/, Dual-Reader & 4-Tier Tests Active                        | || [M.4] MATURITY  ||
-|| | @chassis       clean-room | Rust 2024 + C99..23 / C++20..23 + NASM + AsciiDoctor                                | || [M.5] CHASSIS   ||
-|| | @scale         O(N) 7 hardware surfaces, 27 register slots, 243-state balanced trytes                           | || [M.5] SCALE     ||
-|| | @seams         in: track.toml, track.frame, Cargo.toml, cargo.slate, CMakeLists.txt | out: Track 1..7           | || [M.6] SEAMS     ||
-|| | @invariants    1. Universal 5-Block Protocol (Rev 5; implicit prose; 140-col Block 1/5 Vaults; 100-col prose).  | || [M.6] INVAR 1   ||
-|| |                2. Zero operational Python; data-driven ABI truth lives in data/ before code in bedrock/.        | || [M.6] INVAR 2   ||
-|| |                3. Standard PC reality ([STANDARD OS BEDROCK]) separated cleanly from OmniCode enhancements.     | || [M.6] INVAR 3   ||
-|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
-||   : @scripture_kjv Proverbs 25:2                                                                                  : || [Z:-1] KJV (0)  ||
-||   :   "It is the glory of God to conceal a thing: but the honour of kings is to search out a matter." [C70.105]   : || [Z:-1] ANCHOR   ||
-||   : @scripture_web Psalms 119:105                                                                                 : || [Z:-1] WEB (+1) ||
-||   :   "Your word is a lamp to my feet, and a light for my path." [C65.208]                                        : || [Z:-1] LIGHT    ||
-||   : @principle     Deep hardware mysteries unfold clearly under honest documentation                              : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:0621ce0395dba43c2cdc9fee:ba62a2f08dd04b40ee7d0ecc3db20dada349f8ab92cab39b      : || [Z:-1] CIPHER   ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
-||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
-||   :   For Everyday Builders: Explains Track 0's binary/ternary silicon floor, rescue tiers, and seven             : || [M.8] HUMAN     ||
-||   :     hardware surfaces in plain English before any low-level kernel code begins.                               : || [M.8] HUMAN     ||
-||   :   For Systems Programmers & Architects: Specifies Register ABI bounds (208B), Tryte5 [-121..+121], 512B       : || [M.8] ENGINE    ||
-||   :     sectors, downward layer dependency order, and live 4-tier verification commands.                          : || [M.8] ENGINE    ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
-+======================================================================================================================+===================+
-////
-
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// Track 0 Master Specification -- Volume 0 Seed (Silicon, Boot, HAL & Probes)
 = Track 0: Silicon, Boot, and Hardware Probes
 CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-11-20
+v0.1.3-dev, 2026-11-30
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
+//   M.1..M.3 Identity & Lifecycle | M.4..M.6 Role, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Constants
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: <TRACK 0> : \{Silicon, Boot & Hardware Probes}
+:doc-file: <TRACK 0> : \{Silicon, Boot & Hardware Probes}/TRACK.adoc
+:doc-id: omnicode.track0.spec
+:doc-group: track0.root.spec
+:doc-layer: Track 0 Master Specification & Volume 0 Seed
+:doc-archetype: documentation | track-specification | volume-spine
+:doc-version: 0.1.3-dev
+:doc-coordinate: 13% of Cycle 0 toward 1.0.0
+:doc-interface-rev: Rev 5
+:doc-status: leg_0_pass_1_bedrock_active
+:doc-created: 2026-11-20
+:doc-updated: 2026-11-30
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: track-0-silicon-and-boot
+:doc-chapter: root
+:doc-role: Canonical Specification of Track 0 Surfaces, Register ABI & Downward Layer Order
+:doc-audience: Builders (clear hardware model) + Systems Engineers & CPI-SI (exact silicon spec)
+:doc-maturity: Leg 0 Pass 1 Bedrock, 33 Freestanding Headers, 43 CTest Probes & 350 Cargo Tests
+:doc-seams: in: track.toml, track.frame, Cargo.toml, cmake/registry.toml | out: Track 1..7
+:doc-invariants: 100-col open ADOC; 0 external crates; 0 Python; std bedrock vs enhancement split
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Proverbs 25:2
+:scripture-kjv-text: It is the glory of God to conceal a thing: but the honour of kings is \
+  to search out a matter. [C70.105]
+:scripture-web: Psalms 119:105
+:scripture-web-text: Your word is a lamp to my feet, and a light for my path. [C65.208]
+:scripture-principle: Deep hardware mysteries unfold clearly under honest documentation
+:seal-head: OMNI-SEAL-V2:O:dcad89f6a3e47ac79914d6f7
+:seal-body: 8f3155426a7b6137ba42606bc49fd0d505363a19e2efa7c2
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Explains Track 0 silicon bounds, rescue tiers, and seven surfaces before OS boot.
+:purpose-expert: Pins 208B RegBank, Tryte5 sentinels, Rank 0..5 DAG, 5-Floor CMake & 4-tier tests.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, CONSTANTS & CONTRACT ]------------------ tag::meta-asciidoc[]
 :doctype: article
-:toc: left
-:toc-title: Contents
+:toc: macro
 :toclevels: 3
 :sectnums:
 :icons: font
-:source-highlighter: highlight.js
-:coordinate: v0.1.3-dev (13% of Cycle 0 toward 1.0.0)
-:regbank_bytes: 208
-:sector_bytes: 512
-:arena_size: 1.42 MB
-:ram_floor: 3,072 MiB
-:vram_display_floor: 350 MiB
-:vram_compute_cap: 1,387 MiB
+:source-highlighter: rouge
+:reproducible:
+:regbank-bytes: 208
+:sector-bytes: 512
+:arena-size: 1.42 MB
+:ram-floor: 3,072 MiB
+:vram-display-floor: 350 MiB
+:vram-compute-cap: 1,387 MiB
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
 
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph ([quote]) | O.2 Lead, Abstract & TOC | O.3 Scope & Zero-Bloat Firewall
+// O.4 Physical Bounds & Elasticity | O.5 Downstream Consumers | O.6 Bounds & Mental Model Posture
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT & TOC ]----------------------------------- tag::preamble-lead-abstract[]
 [.lead]
-Where mathematical logic touches physical silicon -- giving MillenniumOS, Cornerstone, FaithNet, and grounded CPI-SI models one honest, elastic hardware floor from survival rescue media up to modern workstations.
+Where mathematical logic touches raw transistors -- giving MillenniumOS, Cornerstone, FaithNet,
+and grounded CPI-SI models one honest hardware floor from `64 MiB` rescue media up to modern
+workstations.
 
-////
-+======================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Cognitive Intake Manifold | [Z:+1] THRESHOLD       || [Z:+1] OPENING  ||
-+======================================================================================================================+===================+
-||                                                                                                                     || [Z:0] MAP       ||
-|| +---[ Z=0: BUILDING-BLOCK INTAKE MAP (4-LEVEL MONOTONIC SPINE: O.1..O.6) ] ---------------------------------------+ || [Z:0] CHAMBERS  ||
-|| | O.1: Threshold & Cognitive Anchor  | Track 0 t=0 silicon boundary & plain-English overview.                     | || [O.1] ANCHOR    ||
-|| | O.2: Scope & Zero-Bloat Firewall   | Pure 7-bit ASCII, zero external crates, zero Python, zero egress.          | || [O.2] FIREWALL  ||
-|| | O.3: Physical Bounds & Elasticity  | 208B RegBank, 243 Tryte5, 512B Sector, Min 64M <-> Desk 3G/350M.           | || [O.3] BOUNDS    ||
-|| | O.4: Consumers & Blueprint Diagram | Track 1 VM, Cornerstone, FaithNet FNP/1 & Track 3 storage.                 | || [O.4] SWITCHES  ||
-|| +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] END       ||
-||                                                                                                                     || [Z:-1] ASIDES   ||
-||   + - [ O.5 -> O.6 DUAL-AUDIENCE MODEL & T=0 EQUILIBRIUM | Z=-1 SANCTUARY ] --------------------------------------+ || [Z:-1] SANCTUARY||
-||   : O.5: Everyday Builders + Engine Architects rationale expands cleanly in Sidebar (****) prose below.           : || [O.5] MODEL     ||
-||   : O.6: Pre-Body Equilibrium & Verified Intake Posture Gate (t = 0 | OPENING --> BODY):                          : || [O.6] GATE      ||
-||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|read_only=true|egress=false|python=false           : || [O.6] PROMISE   ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
-+======================================================================================================================+===================+
-////
+[abstract]
+--
+icon:microchip[] *Track 0 (`{doc-version}`, `{doc-status}`):* Takes cold custody of silicon
+at power-on (`t = 0`), whether booting bare metal (`BIOS` / `UEFI` / `Multiboot`) or running
+inside a Linux host (`Host-in-Waiting`). Everything above it depends downward; Track 0 depends on
+nothing above silicon.
 
-== Welcome to Track 0 (`t = 0`) (`O.1`)
+*Boundary Discipline:* Standard PC hardware reality (`[STANDARD OS BEDROCK]`) stays separate from
+ternary ABI extensions (`[OMNICODE ENHANCEMENT]`), so ordinary C99..C23 / C++20..C23 toolchains
+compile and test every header without external dependencies.
+--
 
-Before windows open, files load, or network packets move, the computer wakes up on raw transistors. *Track 0* is the substrate that takes clean custody of that machine whether starting on bare silicon (`BIOS` / `UEFI` / `Multiboot`) or running inside an existing operating system (`Host-in-Waiting`).
+toc::[]
 
-=== Scope, Prerequisites & Zero-Bloat Boundary (`O.2`)
+'''
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: SCOPE & FIREWALL ]-------------------------------------- tag::preamble-scope-firewall[]
+[#track0-axioms]
+== Ground Rules, Physical Bounds, and Downstream Consumers
 
-* *Included in Track 0 (`Rank 0..5`):* Immutable ABI data tables (`data/`), polyglot freestanding C99..C23 / C++20..C23 headers (`include/`), zero-heap `bedrock/` modules, seven elastic `hal/surfaces/`, read-only `BodyProbe` telemetry, clean-room firmware entry (`boot/`), and colon-free QEMU / 4-tier test verification (`verify/` + `tests/`).
-* *Excluded by Contract:* Zero external Rust crates, zero operational Python helpers, zero automatic outward network egress, and zero non-ASCII bytes anywhere in Track 0 artifacts.
-* *Prerequisites at `t = 0`:* Read-only host inspection (`/proc` and `sysfs` on Linux Host-in-Waiting), out-of-source Ninja CMake builds (`../target/cmake_track0`, avoiding `:` issues in GNU Make), and Rust `1.93.1+` / C99..C23 / C++20..C23 toolchains.
+Before any bootloader jumps or driver probes hardware, Track 0 sets hard boundaries around what
+enters this directory and what physical limits it honors:
 
-=== Physical Constants & Vertical Elasticity Bounds (`O.3`)
+* *Included in Track 0 (`Rank 0..5`):* Pure `[schema]` ABI contracts (`data/`), `33` freestanding
+  C99..C23 / C++20..C23 headers plus `include/registry.toml` (`include/`), zero-heap Rust
+  `bedrock/` modules, seven elastic `hal/surfaces/`, read-only `BodyProbe` telemetry, clean-room
+  firmware entry (`boot/`), and QEMU / 4-tier verification (`verify/` + `tests/`).
+* *Excluded by Contract:* Zero external Rust crates (`[dependencies]` and `[dev-dependencies]`
+  empty), zero operational Python helpers, zero automatic network egress, and zero non-ASCII bytes
+  in any Track 0 source or doc.
+* *Host Prerequisites at `t = 0`:* Read-only inspection under `/proc` and `sysfs` on Linux,
+  colon-safe out-of-source Ninja CMake builds (`target/cmake_track0`, avoiding `:` errors in GNU
+  Make), and Rust `1.93.1+` / GCC `15.2` / Clang `21.1` / NASM `3.01` / QEMU `10.2`.
+// ------------------------------------------------------------------ end::preamble-scope-firewall[]
+// ---[ O.4: PHYSICAL BOUNDS ]---------------------------------------- tag::axioms-physical-bounds[]
+[#track0-physical-limits]
+=== Fixed Silicon Numbers and Elastic Floors
 
-* *Fixed Physical Limits (`{regbank_bytes}`B / `{sector_bytes}`B):* Every register fits cleanly inside `27` architectural `Word64` slots (`-13..0..+13`, half of one `512`-byte disk/network sector) with `Tryte5` values `-121..+121` (`243` states) leaving bytes `243..255` reserved for hardware traps.
-* *Elastic Memory Tiers:* Graceful degradation from headless rescue media (`64 MiB` / `{arena_size}` Stage 2 arena) up to workstations (`{ram_floor}`, `{vram_display_floor}` display floor, `{vram_compute_cap}` discrete compute cap).
+Every register in Track 0 fits inside `27` signed `Word64` slots (`-13..0..+13`, `{regbank-bytes}`
+bytes total, under half of a `{sector-bytes}`-byte disk or network sector). Five-trit `Tryte5`
+values span `-121..+121` (`243` ternary states), reserving bytes `243..255` (`0xF3..0xFF`) for `T4`
+control signals (`HALT`, `ROLLBACK`, `AWAIT`, `PROCEED`), domain escape `247`, seven hardware
+traps (`248..254`), and `255` (`TRIT_NULL_SENTINEL`).
 
-=== Downstream Ecosystem Consumers & 4-Level Building-Block Blueprint (`O.4`)
+Memory and device expectations scale smoothly across hardware tiers without rewriting callers: down
+to headless rescue media (`64 MiB` / `{arena-size}` Stage 2 arena) or up to workstation ceilings
+(`{ram-floor}` RAM floor, `{vram-display-floor}` display floor, `{vram-compute-cap}` compute cap).
+// ------------------------------------------------------------------- end::axioms-physical-bounds[]
+// ---[ O.5: DOWNSTREAM CONSUMERS ]----------------------------------------- tag::axioms-consumers[]
+[#track0-consumers]
+=== Four Downstream Consumers
 
-In the clean-room architecture under `omnicode/`, Track 0 serves four downstream consumers through one unified skeleton framed from high-level file envelopes down to bounded Z-depth chambers:
+1. *Track 1 VM and Cognitive Kernel:* Inherits the fixed `{regbank-bytes}`-byte `#[repr(C)]`
+   `RegBank` and collision-free `Tryte5` sentinel codes (`243..255`).
+2. *Cornerstone Engine (Track 6):* Consumes `display`, `audio`, `input`, `clock_entropy`, and
+   `storage` interfaces that fall back safely to software raster / headless sinks (`Min`) or scale
+   up to double-buffered GPU compute (`Ideal` / `Max`).
+3. *FaithNet (`FNP/1`, Track 4):* Reads `HardwareProfile` telemetry (`NIC`, Zero-Brick `rtw89`
+   Wi-Fi probe, raw `UART`, full-duplex `9600 Hz` `AFSK` PCM audio, local IPC/RAM).
+4. *Track 3 Pre-Login Storage:* Uses current Track 3 `bedrock/scripture/` landmark seams rather
+   than retired legacy Track 4 hardcoded scripture offsets.
+// ------------------------------------------------------------------------- end::axioms-consumers[]
+// ---[ O.6: BOUNDS & MENTAL MODEL ]----------------------------------- tag::axioms-bounds-posture[]
+*Readiness Bounds (`Leg 0 Pass 1`):*
 
-[source,text]
-----
-+--- LEVEL 4: FILE CHASSIS (5-Block Envelope: Block 1 -> 2 -> 3 -> 4 -> 5) ---+
-| +--- LEVEL 3: 140-COL TERMINAL-IMAGE OPENING CARD (Z=+1 Lintel..Floor) ----+ |
-| | +--- LEVEL 2: SIX MONOTONIC CHAMBERS (O.1 -> O.2 -> O.3 -> O.4 -> O.5 -> O.6) |
-| | |   Z=+1 : Hull Lintel & Closing Floor                                   | |
-| | |   Z=0  : Closed O.1..O.4 Surfaces (Active Code <= 100 | Wall 118 | || 120) |
-| | |   Z=-1 : Closed O.5..O.6 Asides (Mental Model & @intake_posture Gate)  | |
-+----------------------------------------------------------------------------+
-----
+* [*] Data-driven truth in `data/*.tablet` comes before Rust/C implementation (`include/` /
+  `bedrock/`).
+* [*] Zero heap allocation (`ALLOC_ZERO_HEAP`) across `bedrock/` bare-metal targets.
+* [*] Strictly downward dependency DAG (`Rank 0..5`) verified across CMake and Cargo.
+* [ ] Pass 2 runtime expansion (`capabilities/` and `landmarks/`) stays gated behind active
+  `0:AWAIT` legs until Track 0 Pass 1 stabilizes downstream handoffs.
 
-1. *Track 1 VM & Runtime:* Inherits a fixed-size, zero-heap `{regbank_bytes}`-byte signed register bank and collision-free `Tryte5` sentinel contract.
-2. *Cornerstone Engine (MillenniumOS Motor):* Receives elastic `display`, `audio`, `input`, `clock_entropy`, and `storage` contracts that degrade gracefully down to software raster / headless mode (`Min`) or climb cleanly onto modern GPU compute (`Ideal` / `Max`).
-3. *FaithNet (`FNP/1` Nervous System):* Receives read-only `HardwareProfile` telemetry (`NIC`, `Wi-Fi` Zero-Brick probe, raw `UART`, full-duplex `9600 Hz` `AFSK` PCM audio, local IPC/RAM).
-4. *Track 3 Pre-Login Storage:* Replaces the retired legacy `<TRACK 4>` hardcoded scripture offset with clean Track 3 `bedrock/scripture/` landmark awareness.
-
-.Why Track 0 Uses Data-Driven Non-Flat Layers (`O.5`)
+.Why Track 0 Pairs Hardware Pronouns With Layered Tables
 ****
-*For Everyday Learners:* CPU registers inside Track 0 mirror human *pronouns* (`it`, `self`, `caller`, `other`, `home`, `head`, `from`, `into`, `discard`) so hardware addressing reads like natural speech rather than cryptic acronyms.
+[discrete]
+==== Plain Silicon Mental Model
 
-*For Engine Architects & Systems Programmers:* Separating declarative `data/` schemas, zero-heap `bedrock/` types, `hal/surfaces/` capability traits, native Rust `BodyProbe`, clean-room `boot/`, and 4-tier `tests/` keeps dependencies strictly downward with zero bloated legacy binaries or Python helpers.
+Track 0 names CPU register lanes after everyday pronouns (`it`, `self`, `caller`, `other`, `home`,
+`head`, `from`, `into`, `discard`) so assembly and low-level dumps read like sentences instead of
+unexplained hex numbers. Putting raw measurement tables (`data/`) underneath freestanding headers
+(`include/`), `no_std` Rust logic (`bedrock/`), capability traits (`hal/`), boot entry (`boot/`),
+and probes (`verify/` + `tests/`) means any bug stops at the lowest floor instead of tangling the
+whole stack together.
 ****
 
-[NOTE]
-.Pre-Body Equilibrium (`O.6` | `t = 0` | `OPENING --> BODY`)
-====
-With Track 0's `O.1..O.5` bounds, zero-dep firewall, and dual-audience mental model staged cleanly above, Block 3 below details how each hardware surface and downward layer wires together in practice.
-====
+// Holds both layman clarity and systems architect invariants together on one page.
+// :intake-posture: archetype=axioms|wx_safe=true|zero_deps=true|zero_heap=true|egress=false
+// -------------------------------------------------------------------- end::axioms-bounds-posture[]
+// =========================================================================== end::block-2-axioms[]
 
-////
-================================================================================
-END OF BLOCK 2: OPENING BLOCK (t = 0 | OPENING --> BODY)
-================================================================================
-////
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// Maps Track 0 Body rooms (plain prose alongside architectural tables for every reader):
+//   T.1 Six Core Responsibilities | T.2 Signed Tribble Register Plane (`@-Addressed`)
+//   T.3 Rank 0..5 Downward Layer DAG & 5-Floor CMake House | T.4 Seven Elastic Hardware Surfaces
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: SILICON CUSTODY ]------------------------------------------------ tag::track0-custody[]
+[#track0-custody]
+== How Track 0 Takes Custody of the Machine
 
-////
-+======================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [EXEC] SYNTYNE | BODY --> AUDIT | Track 0 Composable Architecture | [Z:+1] BODY               || [Z:+1] BODY     ||
-+======================================================================================================================+===================+
-||                                                                                                                     || [B.0] MAP       ||
-|| +---[ B.0: INTERNAL ORG CHART & COMPOSABLE COGS (B.0..B.5) | Z=0 NAV MAP ] ---------------------------------------+ || [Z:0] CHAMBERS  ||
-|| | [B.1] [Square]   Six Core Responsibilities : Multi-ISA portability, RegBank, Tryte5, Elasticity & QEMU.         | || [B.1] SCOPE     ||
-|| | [B.2] <Triangle> Signed Tribble Plane     : 27 architectural Word64 lanes (-13..0..+13) inside 208 bytes.       | || [B.2] REGS      ||
-|| | [B.3] {Circle}   Layer DAG & 3-Cog CMake  : Rank 0..5 downward topology + refactored 3-stage CMake factory.     | || [B.3] LAYERS    ||
-|| | [B.4] <Triangle> Seven Elastic Surfaces   : `hal/surfaces/` Min/Ideal/Max profiles across Cornerstone/FNP1.     | || [B.4] SURFACES  ||
-|| +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-||                                                                                                                     || [Z:-1] ASIDES   ||
-||   + - [ [B.5] DUAL-AUDIENCE WHY & BODY --> AUDIT CONTRACT | Z=-1 SANCTUARY ] -------------------------------------+ || [Z:-1] SANCTUARY||
-||   : For Everyday Builders & Architects: Full dual-audience WHY expands cleanly in Sidebar (****) prose.           : || [B.5] MODEL     ||
-||   : @body_contract archetype=documentation|no_leak=true                                                           : || [B.5] CONTRACT  ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
-+======================================================================================================================+===================+
-////
+Track 0 carries six core jobs from cold reset (`t = 0`) up to handoff:
 
-== B.1: Six Core Track 0 Responsibilities
-
-1. *Silicon Multi-ISA Portability (`[STANDARD OS BEDROCK]` + `[OMNICODE ENHANCEMENT]`):* Align Track 0 across `x86_64`, `ARM64` (`aarch64`), and `RISC-V` (`riscv64`), separating universal firmware/timer/bus reality from OmniCode's ternary ABI.
-2. *Signed Tribble Register Arming (`-13 .. 0 .. +13`):* Expose 27 architectural `Word64` slots partitioned symmetrically by ternary polarity, fitting inside a `{regbank_bytes}`-byte `#[repr(C)] RegBank`.
-3. *Unified `Tryte5` Sentinel Governance (`243..255`):* Lock the `13` non-ternary bytes (`0xF3..0xFF`) to `HALT`/`ROLLBACK`/`AWAIT`/`PROCEED`, domain escape `247`, seven hardware traps (`248..254`), and `255` (`TRIT_NULL_SENTINEL`).
-4. *Vertical Elasticity (`Min <-> Ideal <-> Max`):* Expose all seven `hal/surfaces/` contracts with mandatory `Min`/headless fallbacks so Cornerstone and FaithNet fall down without crashing and rise up without rewriting code.
-5. *Zero-Dep Native `BodyProbe`:* Probe CPU P/E topology, RAM (`{ram_floor}` floor), GPU compute VRAM (`{vram_display_floor}` display floor / `{vram_compute_cap}` cap on discrete adapters), audio, storage, power/thermal state, and `FaithNet` interfaces directly in Rust from `/proc` and `sysfs`.
-6. *Automated Colon-Free Verification:* Drive clean QEMU bare-metal boots (`bios`, `stage2` `{arena_size}` arena, `multiboot`, `uefi`) with colon-free temp ESP staging (`fat:rw:` path safety) and KVM detection.
-
-== B.2: Signed Tribble Register Plane Overview (`@`-Addressed)
+1. *Multi-ISA Portability (`[STANDARD OS BEDROCK]` + `[OMNICODE ENHANCEMENT]`):* Targets `x86_64`,
+   `ARM64` (`aarch64`), and `RISC-V` (`riscv64`), separating universal firmware/timer/bus reality
+   from OmniCode's ternary register and codec ABI.
+2. *Signed Tribble Register Arming (`-13 .. 0 .. +13`):* Exposes `27` architectural `Word64` slots
+   packed inside `{regbank-bytes}` bytes (`#[repr(C)] RegBank`).
+3. *Unified `Tryte5` Sentinel Governance (`243..255`):* Reserves all `13` non-ternary bytes for
+   `T4` verdicts, escape byte `247`, seven hardware traps, and `255` (`TRIT_NULL_SENTINEL`).
+4. *Vertical Elasticity (`Min <-> Ideal <-> Max`):* Every `hal/surfaces/` trait anchors at a safe
+   `Min` headless fallback so upper systems degrade without crashing and scale without rewrites.
+5. *Zero-Dep Native `BodyProbe`:* Reads CPU P/E topology, RAM (`{ram-floor}` floor), VRAM
+   (`{vram-display-floor}` display / `{vram-compute-cap}` compute cap), audio, storage, thermal
+   state, and `FaithNet` links straight from `/proc` and `sysfs`.
+6. *Colon-Free QEMU Verification:* Drives `bios`, `stage2` (`{arena-size}`), `multiboot`, and
+   `uefi` boots with colon-free temp ESP staging (`fat:rw:` path safety) and KVM detection.
+// --------------------------------------------------------------------------- end::track0-custody[]
+// ---[ T.2: SIGNED TRIBBLE REGISTERS ]--------------------------------------- tag::track0-regbank[]
+[#track0-regbank]
+=== Signed Tribble Register Plane (`@`-Addressed)
 
 [source,text]
 ----
@@ -183,14 +217,22 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
    |          +--------------------------------------------------- -8..-7 Latched cap & bus <2>
    +-------------------------------------------------------------- -13..-9 Reserved lanes  <1>
 ----
-<1> `ext1..ext5` (`-9..-13`): Reserved hardware lanes for IRQ, DMA, SIMD/vector, GPU/VRAM budgets, and power/thermal events.
-<2> `cap` (`-8`) and `bus` (`-7`): Dynamically-static `{ ]` (`CAPTURE`) capability mask latched by `BodyProbe` at `t = 0`, plus active HAL bus pointer.
-<3> `clock`, `guard`, `truth`, `trans`, `part` (`-6..-2`): Monotonic tick counter, hardware fence/watchdog mask, fault syndrome, codec transducer mode, partition base.
+<1> `ext1..ext5` (`-9..-13`): Reserved lanes for IRQ, DMA, vector/SIMD, GPU VRAM, and power.
+<2> `cap` (`-8`) and `bus` (`-7`): Dynamically-static `{ ]` (`CAPTURE`) capability mask latched
+    by `BodyProbe` at `t = 0`, paired with the active HAL bus pointer.
+<3> `clock`, `guard`, `truth`, `trans`, `part` (`-6..-2`): Monotonic tick counter, hardware fence/
+    watchdog mask, fault syndrome, codec mode, and active partition base.
 <4> `root` (`-1`): Root page-table or memory arena anchor (`CR3` / `TTBR0_EL1` / `satp`).
-<5> `discard` (`0` / `Z0`): Center equilibrium sink mapping directly onto `ARM64` `XZR` and `RISC-V` `x0`.
-<6> `+1..+13`: Pronouns (`self`, `caller`, `other`, `it`=`RAX`), spatial anchors (`head`, `home`, `spool`), state/rhythm (`state`, `turn`, `bound`), and flow (`from`, `into`, `link`), addressed via `@` (`AT`).
+<5> `discard` (`0` / `Z0`): Equilibrium zero sink tied straight to `ARM64` `XZR` / `RISC-V` `x0`.
+<6> `+1..+13`: Pronouns (`self`, `caller`, `other`, `it`=`RAX`), spatial anchors (`head`, `home`,
+    `spool`), rhythm/bounds (`state`, `turn`, `bound`), and data flow (`from`, `into`, `link`).
+// --------------------------------------------------------------------------- end::track0-regbank[]
+// ---[ T.3: DOWNWARD DAG & 5-FLOOR CMAKE ]------------------------------ tag::track0-layers-cmake[]
+[#track0-layers]
+=== Downward Layer Architecture and the 5-Floor CMake House
 
-== B.3: Downward Organic Layers & 3-Cog CMake Parity (`track.toml` / `CMakeLists.txt`)
+Nothing inside Track 0 may reach upward: rank `0..5` dependencies point strictly downward toward
+data tables and freestanding headers.
 
 [cols="1,2,3,4",options="header"]
 |===
@@ -199,58 +241,74 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 | `0`
 | `data/`
 | *(none)*
-| Pure `[schema]`-contracted `.tablet` twins (`data/abi/{asm_codes,chassis,registers,sentinels,trit}/*`, `data/profiles/{elasticity_tiers,host_inspiron_16_5640}/*`) paired 1:1 with `.toml` for C/Rust/Track-2 consumption (`.vessel` reserved for Track 3 storage).
+| Pure `[schema]` `.tablet` twins (`abi/*`, `profiles/*`) paired 1:1 with `.toml` specs.
 
 | `1`
 | `include/`
 | `data`
-| Public movable C99..C23 / C++20..23 polyglot headers (`include/bedrock/bedrock.h` split-guard orchestrator, `scan/`, `trit/`, `sentinels/`, `registers/`, `readers/`) included cleanly via `-I include` and `#include "bedrock/..."`.
+| `33` freestanding C99..C23 / C++20..C23 headers (`bedrock.h`, `prelude/`, `chassis/`, `readers/`,
+`registers/`, `scan/`, `sentinels/`, `trit/`) + `include/registry.toml`.
 
 | `1`
 | `bedrock/`
 | `data`
-| `no_std` / `ALLOC_ZERO_HEAP` Rust modules (`chassis`, `scan`, `trit`, `sentinels`, `registers`, `readers`), and mirrored `bedrock/omni/{bedrock/bedrock,scan/scan,tablet_reader/tablet_reader}.{omni,tape}` witnesses.
+| `no_std` / `ALLOC_ZERO_HEAP` Rust modules (`chassis`, `scan`, `trit`, `sentinels`, `registers`,
+`readers`) plus `.omni`/`.tape` mirrors under `bedrock/omni/`.
 
 | `2`
 | `hal/`
 | `data`, `include`, `bedrock`
-| `platform/{arch,host}`, 7 elastic `surfaces/`, 6 `probes/` domains, and raw `mmio/{serial,vga}`.
+| `platform/{arch,host}`, `7` elastic `surfaces/`, `6` `probes/`, raw `mmio/{serial,vga}`.
 
 | `3`
 | `boot/`
 | `include`, `bedrock`, `hal`
-| Clean-room firmware entry (`common`, `bios`, `stage2`, `multiboot`, `uefi`) targeting `images/`.
+| Firmware entry (`common`, `bios`, `stage2`, `multiboot`, `uefi`) emitting into `images/`.
 
 | `4`
 | `verify/`
 | `include`, `bedrock`, `hal`, `boot`
-| Native Rust `track0_playtest` (`verify/tripwires/playtest_abi.rs`) plus future QEMU supervisor (`qemu/` colon-free ESP staging).
+| Native `track0_playtest` (`verify/tripwires/playtest_abi.rs`) and future `qemu/` staging.
 
 | `5`
 | `tests/`
-| `data`, `include`, `bedrock`, `hal`, `boot`, `verify`
-| Stratified 4-tier verification (`common`, `functional/`, nested `unit/bedrock/{scan_unit,sentinels,registers}`, `integrated/`, `system/` + 6-std C parity).
+| `data..verify`
+| Stratified 4-tier Rust suites (`unit`, `functional`, `integrated`, `system`) + `43` CTest probes.
 |===
 
-.Composable 3-Cog CMake Build Factory (`CMakeLists.txt` / `cmake.slate`)
-[cols="1,2,3",options="header"]
+Because `<TRACK 0> : {...}` contains spaces and a colon (`:`), GNU Make splits variables on `:` if
+built naively. Track 0 uses the shared **5-Floor CMake House** (`cmake/registry.toml`) with Ninja
+out-of-source builds (`target/cmake_track0`) and `file(REAL_PATH)` resolution:
+
+[cols="1,2,4",options="header"]
 |===
-| Cog | CMake Function | Single Responsibility
+| Floor | Module | Responsibility
 
-| `[B.1]`
-| `omnicode_prepare_probe_source`
-| Resolves native C paths or stages clean `.cpp` copies for strict `CXX` compilation.
+| `0`
+| `../cmake/toolchain.cmake`
+| Locks ISO C99..C23 & C++20..C23 (`EXTENSIONS OFF`) and strict `-Wall -Wextra -Wpedantic -Werror`.
 
-| `[B.2]`
-| `omnicode_bind_polyglot_std`
-| Locks C99..23 / C++20..23 (`EXTENSIONS OFF`), links `omnicode_track0_bedrock`, binds `-Werror`.
+| `1`
+| `../cmake/probe_factory.cmake`
+| Stages native C or `.cpp` probe targets and registers labeled CTest targets (`43` total).
 
-| `[B.3]`
-| `omnicode_add_track0_probe`
-| Composes `[B.1]` + `add_executable` + `[B.2]` + `add_test` across all 12 CTest targets.
+| `2`
+| `../cmake/track_0/headers.cmake`
+| Validates header inventory (`33` headers) and freestanding `include/` include paths.
+
+| `3`
+| `../cmake/track_0/probe_matrix.cmake`
+| Instantiates `29` `-L verification` (C99..C23 + `omnicode_asm_bedrock`) and
+`14` `-L validation` (C++20/23) probes.
+
+| `4`
+| `CMakeLists.txt`
+| Top-level Track 0 CMake orchestrator consuming Floors `0..3` and enforcing `43`-probe parity.
 |===
-
-== B.4: Seven Elastic Hardware Surfaces (`hal/surfaces/`)
+// ---------------------------------------------------------------------- end::track0-layers-cmake[]
+// ---[ T.4: SEVEN ELASTIC SURFACES ]---------------------------------------- tag::track0-surfaces[]
+[#track0-surfaces]
+=== Seven Elastic Hardware Surfaces
 
 [cols="2,3,3,3",options="header"]
 |===
@@ -258,7 +316,7 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 
 | `clock_entropy/`
 | Cornerstone, FaithNet, Track 1
-| Poll counter / PIT + OS/static fallback seed
+| Poll counter / PIT + static fallback seed
 | `CLOCK_MONOTONIC` / `RDTSC` + `RDRAND`
 
 | `display/`
@@ -278,7 +336,7 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 
 | `storage/`
 | Track 0 ROMs, Track 3 VFS
-| `{sector_bytes}B` sectors & `.rodata` Config ROM
+| `{sector-bytes}B` sectors & `.rodata` Config ROM
 | NVMe direct-IO (Micron 2550 DRAM-less aware)
 
 | `comms/`
@@ -292,209 +350,166 @@ ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
 | Live battery/AC/thermal cap preventing throttling
 |===
 
-== B.5: Dual-Audience WHY & Body-to-Audit Contract (`BODY --> AUDIT`)
+// Plain prose explanations paired directly with architect-checked layer and surface contracts.
+// :body-contract: archetype=documentation.theorem|layers=7|surfaces=7|ceiling_cols=100|no_leak=true
+// -------------------------------------------------------------------------- end::track0-surfaces[]
+// ========================================================================== end::block-3-theorem[]
 
-****
-*For Everyday Builders:* Track 0 works like a layered workbench: rock-solid measurement tables
-(`data/`) sit on the bottom, clean C/Rust interfaces (`include/`, `bedrock/`) sit above them,
-hardware probes (`hal/`) read real sensors without changing anything, and every C/C++ build step is
-split into 3 simple single-job gears (`prepare`, `bind`, `add_probe`) instead of one tangled macro.
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Static Verification & Runtime Validation Bench | P.3 Reproducible Commands & Pitfalls
+// P.5 Quad-State T4 Proof Matrix (CLEAR vs PROCEED) | P.6 Proofs Handoff & :audit-contract:
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.3: REPRODUCIBLE PROOF BENCH ]---------------------------- tag::proofs-reproducible-bench[]
+[#track0-proofs]
+== Verifying Silicon Reality: Static Calipers and Live Suites
 
-*For Systems Programmers & Engine Architects:* Enforcing strict rank 0..5 downward dependencies
-(`[[layers]]`), composable CMake factory functions (`omnicode_prepare_probe_source` ->
-`omnicode_bind_polyglot_std` -> `omnicode_add_track0_probe`), and `min`-anchored `hal/surfaces/`
-guarantees an acyclic DAG before Block 4 triggers Rust, Clippy, CTest, and `omnicheck` gates.
-****
+Static checks inspect structure, geometry, zero external crate leaks, and compiler warnings before
+any test binary runs. Live suites then prove bare-metal `no_std`, 4-tier Rust behavior, FFI C/C++
+parity, and hardware probing across host kernels:
 
-[NOTE]
-====
-*Body Contract (`BODY --> AUDIT`):*
-`@body_contract archetype=documentation|no_leak=true`
-====
-
-////
-================================================================================
-END OF BLOCK 3: BODY BLOCK (EXEC | BODY --> AUDIT)
-================================================================================
-////
-
-////
-+======================================================================================================================+===================+
-|| BLOCK 4: AUDIT PROCEDURES BLOCK | [VERIFY + VALIDATE] QA BAY | AUDIT --> CLOSING | [Z:+1] AUDIT                     || Z=+1 | AUDIT    ||
-||                                                                                                                     || [A.0] MAP       ||
-|| +---[ A.0: QA BENCH ORG CHART, V&V SEPARATION & AUDIT --> CLOSING INTERLOCK | Z=0 NAV MAP ] ----------------------+ || Z=0 | CHAMBERS  ||
-|| | [A.1] [Square]  Static Verification  : Calipers (5-Block, ASCII, 80/100/140), zero dev-deps, clippy/doc -D warn.| || Z=-1 | VERIFY   ||
-|| | [A.2] <Triangle> 4x4 Validation      : 109 Rust tests, track0_playtest, C99..23 + C++20..23 12-target CTest.    | || Z=-1 | VALIDATE ||
-|| | [A.3] {Circle}  T4 Tripwire Matrix   : +1 PROCEED / 0 AWAIT / -1 ROLLBACK / NULL reset (non-destructive law).   | || Z=-1 | A.3 T4   ||
-|| | [A.4] <Shield>  AUDIT --> CLOSING    : Verification proves proof; Block 5 Closing emits live output & send-off. | || Z=-1 | A.4 GATE ||
-|| +-----------------------------------------------------------------------------------------------------------------+ || Z=0 | [/A.0]    ||
-||                                                                                                                     || [Z:-1] ASIDES   ||
-||   + - [ [A.4] DUAL-AUDIENCE WHY & @audit_contract HANDSHAKE | Z=-1 SANCTUARY ] -----------------------------------+ || Z=-1 | SANCTUARY||
-||   : WHY Everyday & Systems: Full dual-audience explanation + runnable battery appear below in AsciiDoc prose.     : || Z=-1 | WHY      ||
-||   : @audit_contract archetype=documentation | verify=calipers | validate=4_ladder                                 : || Z=-1 | CONTRACT ||
-||   : @audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true                                      : || Z=-1 | CONTRACT ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=-1 | FLOOR    ||
-+======================================================================================================================+===================+
-////
-
-== A.1: Static Verification Calipers
-
-Static Verification under room `A.1` inspects structure, geometry, supply-chain boundaries, and diagnostics *before* executing any binary test suite:
-
-* *Universal 5-Block & 7-Bit ASCII Geometry:* `80`-column structural divider banners, `<= 100`-column active lines, `140`-column Sovereign Terminal Cards (`Z=+1 / Z=0 / Z=-1`), and `1:1` `[policy-pair]` parity between `track.toml` and `track.frame`.
-* *Zero-Dependency Supply-Chain Lock:* `[dependencies]` and `[dev-dependencies]` remain strictly empty across `Cargo.toml` and `cargo.slate`; zero operational Python files enter Track 0.
-* *Compiler & Linter Walls:* `cargo check --no-default-features --features bare_metal`, `cargo clippy --all-targets -- -D warnings`, `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --document-private-items`, and strict C/C++ `-Wall -Wextra -Wpedantic -Werror` syntax gates.
-
-== A.2: 4x4 Macro x Micro Validation Matrix & Runnable Battery
-
-Runtime Validation under room `A.2` exercises compiled behavior across four orthogonal test tiers (`unit`, `functional`, `integrated`, `system`), four internal stress modes (`Always Pass`, `Never Fail`, `Invariants`, `Emergence`), six C/C++ standards (`12` CTest targets), and live hardware sensing (`track0_playtest`).
-
-[cols="1,1,2,1"]
+[cols="1,1,3,1",options="header"]
 |===
-| Lane | Jurisdiction | Concrete Track 0 Targets | Verdict Role
+| Lane | Checks | Concrete Track 0 Targets (Observed) | Role
 
-| `A.1` Verification
-| Static structure, geometry & dependency walls
-| `omnicheck rules -v`, `omnicheck seal --verify`, `clippy -D warnings`, `cargo doc -D warnings`, `8` C99/C11/C17/C23 CTest probes (`-L verification`)
-| Structural clearance (`+1`)
+| Static (`A.1`)
+| Structure, widths, deps & compiler walls
+| `omnicheck rules -v`, `omnicheck seal --verify`, `cargo check --no-default-features --features
+bare_metal`, `clippy -D warnings`, `cargo doc -D warnings`, `29` C99..C23 + ASM CTest probes
+(`-L verification`)
+| Structural `+1`
 
-| `A.2` Validation
-| Live execution, FFI ABI linkage & hardware probes
-| `cargo test -- --test-threads=1` (`109` tests), `track0_playtest`, `4` C++20/C++23 FFI CTest probes (`-L validation`, total `12/12` CTest)
-| Runtime truth (`+1`)
+| Runtime (`A.2`)
+| Live tests, FFI & hardware probes
+| `cargo test -- --test-threads=1` (`350` passing tests: `104` lib + `4` playtest + `44` unit +
+`28` functional + `28` integrated + `28` system + `114` doc-tests), `track0_playtest`, `14` C++20/23
+CTest probes (`-L validation`, total `43/43` CTest)
+| Runtime `+1`
 
-| `A.3` T4 Tripwires
-| Halt & promotion gate (`AUDIT --> CLOSING`)
-| `+1 PROCEED`, `0 AWAIT`, `-1 ROLLBACK`, `NULL HALT` (strictly non-destructive: zero `rm -rf` / `file(REMOVE` ops inside Block 4)
-| Clears Block 5 output
+| `T4` Gate
+| Non-destructive halt/pass fence
+| `+1 PROCEED`, `0 AWAIT`, `-1 ROLLBACK`, `NULL HALT` (zero `rm -rf` or `file(REMOVE` ops allowed)
+| Clears Block 5
 |===
 
 [source,bash]
 ----
 cd /home/professorseanex/OmniCode/omnicode
-./target/release/omnicheck rules -v && \
-./target/release/omnicheck track -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}" && \
-./target/release/omnitool --omnicheck track -v "<TRACK 0> : {Silicon, Boot & Hardware Probes}" && \
-cmake -G Ninja -S "<TRACK 0> : {Silicon, Boot & Hardware Probes}" -B target/cmake_track0 && \
-cmake --build target/cmake_track0 && \
-ctest --test-dir target/cmake_track0 --output-on-failure && \
-ctest --test-dir target/cmake_track0 -L verification --output-on-failure && \
-ctest --test-dir target/cmake_track0 -L validation --output-on-failure && \
-cargo check --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --no-default-features --features bare_metal && \
-cargo clippy --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --all-targets -- -D warnings && \
-cargo test --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" -- --test-threads=1 && \
-RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --no-deps --document-private-items && \
-cargo run --manifest-path "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" --bin track0_playtest && \
-asciidoctor --failure-level=WARN -o /dev/null "<TRACK 0> : {Silicon, Boot & Hardware Probes}/TRACK.adoc"
+T0="<TRACK 0> : {Silicon, Boot & Hardware Probes}"
+./target/debug/omnicheck rules -v
+./target/debug/omnicheck track -v "$T0"
+cmake -G Ninja -S "$T0" -B target/cmake_track0
+cmake --build target/cmake_track0
+ctest --test-dir target/cmake_track0 --output-on-failure
+ctest --test-dir target/cmake_track0 -L verification --output-on-failure
+ctest --test-dir target/cmake_track0 -L validation --output-on-failure
+cargo check --manifest-path "$T0/Cargo.toml" --no-default-features --features bare_metal
+cargo clippy --manifest-path "$T0/Cargo.toml" --all-targets -- -D warnings
+cargo test --manifest-path "$T0/Cargo.toml" -- --test-threads=1
+RUSTDOCFLAGS="-D warnings" cargo doc --manifest-path "$T0/Cargo.toml" --no-deps \
+  --document-private-items
+cargo run --manifest-path "$T0/Cargo.toml" --bin track0_playtest
+asciidoctor --failure-level=WARN -o /dev/null "$T0/TRACK.adoc"
 ----
 
-== A.3: T4 Tripwire Decision Matrix & QA FAQ
-
-[qanda]
-What do `+1 PROCEED`, `0 AWAIT`, `-1 ROLLBACK`, and `NULL HALT` enforce at the Block 4 gate?::
-  `+1 PROCEED` confirms all static Verification checks under `A.1` and runtime Validation suites under `A.2` passed cleanly so control may hand off into Block 5 (`CLOSING`) live output. `0 AWAIT` holds in-progress engineering legs cleanly without false failure (`BUILD_TESTING=OFF` or Pass 2 work pending). `-1 ROLLBACK` blocks immediately on any compiler warning, test failure, `12`-probe CTest mismatch, or Block leakage. `NULL HALT` stops cold on architectural invariant violations (adding any external crate, Python runtime code, or destructive cleanup).
-
-Why are cleanup wipes (`rm -rf` / `file(REMOVE`) and release profiles banned inside Block 4?::
-  Because Block 4 is an idempotent quality-control inspection station: running checks repeatedly must measure the workpiece cleanly without mutating or deleting workspace files. Destructive cleanups, live `[profile.*]` release targets, `main()` launch wiring, and outward Scripture seals belong strictly downstream in Block 5 (`CLOSING`).
-
-== A.4: Dual-Audience WHY & Audit-to-Closing Interlock (AUDIT --> CLOSING)
-
-****
-*For Everyday Builders:* Think of Block 4 as the final factory inspection bay before a circuit board goes into its box: first an inspector checks the blueprints, dimensions, and parts list (*Verification*), next the board is plugged into test harnesses across six different C and C++ toolchains and 109 Rust tests (*Validation*), and only after the `+1` green stamp clears does Block 5 (`CLOSING`) power on the shipping port and seal the manifest.
-
-*For Systems Programmers & Engine Architects:* Separating Block 4 (`AUDIT`) from Block 5 (`CLOSING`) prevents half-verified builds from emitting release profiles or downstream consumer handoffs, enforces strictly empty `[dev-dependencies]`, pairs `12` labeled C/C++ CTest targets (`8` Verification + `4` Validation) with an automated `EQUAL 12` CMake guard, and cross-checks `@audit_contract` promises via `omnicheck::auditors::audit`.
-****
-
-[NOTE]
+[WARNING]
 ====
-*Audit Contract (`AUDIT --> CLOSING`):*
-`@audit_contract archetype=documentation | verify=calipers | validate=4_ladder`
-`@audit_contract+ t4_tripwires=true | non_destructive=true | no_leak=true`
+Because `<TRACK 0> : {...}` contains a literal colon, never run default GNU Make generators or pass
+unescaped track paths into QEMU `fat:rw:` arguments. Keep CMake on Ninja out-of-source under
+`target/cmake_track0` and keep Block 4 strictly read-only (`0` destructive `rm` or cleanup hooks).
 ====
-
-////
-================================================================================
-END OF BLOCK 4: AUDIT PROCEDURES BLOCK (VERIFIED & VALIDATED | AUDIT --> CLOSING)
-================================================================================
-////
-
-////
-+======================================================================================================================+===================+
-|| BLOCK 5: CLOSING BLOCK | [OUTPUT PORT] T4 SWITCH & SEND-OFF | AUDIT --> CLOSING | [Z:+1] CLOSE                      || Z=+1 | CLOSE    ||
-||                                                                                                                     || [C.0] MAP       ||
-|| +---[ C.0: CLOSING ORG CHART, 4 T4 POSITIONS & AUDIT --> CLOSING INTERLOCK | Z=0 NAV MAP ] -----------------------+ || Z=0 | CHAMBERS  ||
-|| | [C.1] Live Output Port : Release profiles, configure status & Track 0 lifecycle state (`0:AWAIT`).              | || Z=-1 | PLAY     ||
-|| | [C.2] 4 T4 Switch Matrix : Explicit `+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK` (pre-HALT), & `NULL:HALT`.           | || Z=-1 | C.2 T4   ||
-|| | [C.3] Baton Handoff    : Cross-track anchors (`track_1`, `track_3`, `track_4`, `track_5`, `track_6`).           | || Z=-1 | PROJECT  ||
-|| | [C.4] Closing Seal     : Dual-Audience Closing Rationale & `Psalms 119:105` WEB Decrypting Echo.                | || Z=-1 | COMMIT   ||
-|| +-----------------------------------------------------------------------------------------------------------------+ || Z=0 | [/C.0]    ||
-||                                                                                                                     || [Z:-1] ASIDES   ||
-||   + - [ [C.0] DUAL-AUDIENCE WHY & @closing_contract HANDSHAKE | Z=-1 SANCTUARY ] ---------------------------------+ || Z=-1 | SANCTUARY||
-||   : WHY Everyday & Systems: Full dual-audience closing breakdown + Baton 1 links follow in AsciiDoc.              : || Z=-1 | WHY      ||
-||   : @closing_contract archetype=documentation | t4_state=0:AWAIT                                                  : || Z=-1 | CONTRACT ||
-||   : @closing_contract+ t4_positions=4 | third_key=true | no_leak=true                                             : || Z=-1 | CONTRACT+||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || Z=-1 | FLOOR    ||
-+======================================================================================================================+===================+
-////
-
-== C.1: Live Execution, Compiler Profiles & Output Port Overview
-
-Block 5 (`CLOSING`) serves as Track 0's live output bay once Block 4 (`AUDIT`) clears verification and validation (`AUDIT --> CLOSING`). Across the six companion manifests, this bay controls real emission rather than repeating upstream definitions:
-
-* *Cargo Release Emission (`Cargo.toml` / `cargo.slate`):* Compiles `omnicode-track0` under `[profile.dev]` (`overflow-checks = true`) or hardened bare-metal `[profile.release]` (`opt-level = 3`, `lto = true`, `codegen-units = 1`, `panic = "abort"`, `strip = "debuginfo"`).
-* *CMake Staging Telemetry (`CMakeLists.txt` / `cmake.slate`):* Emits live configure-time `OMNI_TRACK0_*` status summaries into `../target/cmake_track0` strictly after Block 4's `EQUAL 12` probe guard succeeds.
-* *Track Lifecycle Equilibrium (`track.toml` / `track.frame`):* Locks `coordinate_lock = "v0.1.3-dev"`, `active_leg = "leg_0_pass_1"`, and `t4_state = "0:AWAIT"` while promoting Baton 1 artifacts cleanly downstream.
-
-== C.2: Quad-State T4 Operational Switch Positions
-
-Every Track 0 root manifest now exposes all four explicit `T4` switch positions governing when the subsystem fires, pauses cleanly on standby, brakes the grander machine *before* escalating into a hard lock, or enters operator inspection:
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.5: T4 VERDICT & CLEAR VS PROCEED ]------------------------ tag::proofs-t4-verdict-matrix[]
+[#track0-t4-signals]
+=== Quad-State T4 Proof Matrix
 
 [cols="1,1,3",options="header"]
 |===
-| Switch Position | Token | Track 0 Behavioral Semantics
+| Verdict | Token | Track 0 Meaning
 
 | *Proceed*
-| `+1:PROCEED` (`proceed_pos1`)
-| All Block 4 gates (`109` Rust tests, `12` C/C++ CTest probes, `omnicheck seal`, `asciidoctor`) are green; release profiles, staging output, and Baton 1 consumer handoff may fire.
+| `+1:PROCEED`
+| All `350` Cargo tests, `43/43` CTest probes, `bare_metal` check, `clippy`, `doc`, and
+`omnicheck seal` pass at `0` warnings.
 
 | *Awaiting*
-| `0:AWAIT` (`await_0`)
-| Healthy quiescent equilibrium (`t4_state = "0:AWAIT"`, `active_leg = "leg_0_pass_1"`), waiting cleanly on `leg_0_capabilities_and_landmarks` or `BUILD_TESTING=OFF` without error noise.
+| `0:AWAIT`
+| Healthy `leg_0_pass_1` equilibrium waiting on Pass 2 modules (`capabilities/` and `landmarks/`)
+or `BUILD_TESTING=OFF`.
 
 | *Rollback*
-| `-1:ROLLBACK` (`rollback_neg1`)
-| Pre-flight, in-flight, or post-flight reversible brake triggered by test failure, probe count mismatch, compiler warning, or parity skew -- halting downstream machine promotion *prior to escalating into `HALT`*.
+| `-1:ROLLBACK`
+| Reversible stop on compiler warning, probe count != `43`, test failure, or width/border drift.
 
 | *Halted*
-| `NULL:HALT` (`halt_null`)
-| Hard safety lock triggered by external crate injection, operational Python, destructive `file(REMOVE` / `rm -rf`, or corrupted cryptographic seal -- freezing the subsystem for focused inspection.
+| `NULL:HALT`
+| Hard stop on external crate leak, operational Python entering Track 0, or broken `OMNI-SEAL-V2`.
 |===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS HANDOFF & CONTRACT ]------------------------------------- tag::proofs-contract[]
+// WHY: Plain proof steps let both layman readers and systems verifiers re-run every gate.
+// :audit-contract: archetype=proofs|verify=calipers|t4=4|non_destructive=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
 
-== C.3: Baton Handoff & Connected Framework Anchors
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Live Output Ports | C.2 Active T4 Closing Switch | C.3 Connected Anchors | C.4 3rd-Key Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICT STATEMENTS ]-------------------------- tag::statement-premise-verdict[]
+[#track0-closing]
+== Closing Statement: Output Port, T4 Switch, and Connected Anchors
 
-* Track 0 Manifests: link:track.toml[track.toml] | link:track.frame[track.frame] | link:Cargo.toml[Cargo.toml] | link:cargo.slate[cargo.slate] | link:CMakeLists.txt[CMakeLists.txt] | link:cmake.slate[cmake.slate]
-* Track 0 Reasoning Plan: link:../docs/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[TRACK_0_SILICON_SKELETON_PLAN.adoc]
-* Clean-Room Architecture Baseline: link:../docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[OMNICODE_ARCHITECTURE_AND_VISION.adoc] | link:../docs/architecture/TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc[TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc] | link:../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc[TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc]
-* Clean-Room Root Front Doors: link:../README.adoc[omnicode/README.adoc] | link:../README.md[omnicode/README.md]
-* Verified Host Hardware Calibration: link:../.agents/host/host_pc_hardware_profile.md[host_pc_hardware_profile.md]
-* Protocol & Engine Peers: link:../../FaithNet/data/profile.go[FaithNet HardwareProfile] | link:../../Tenebris-and-Lux/engine/include/core/clock_pacer.h[Cornerstone Clock Pacer]
+Block 5 controls live release emission once Block 4 verification clears:
 
-== C.4: Dual-Audience Closing Rationale & WEB Decrypting Echo Seal
+* *Cargo Emission (`Cargo.toml` / `cargo.slate`):* Builds `omnicode-track0` under
+  `[profile.dev]` (`overflow-checks = true`), `[profile.release]` (`opt-level = 3`, `lto = true`,
+  `panic = "abort"`), or `[profile.release-bare]` for size-tuned boot images.
+* *CMake Staging (`CMakeLists.txt` / `cmake.slate`):* Emits `OMNI_TRACK0_*` status summaries into
+  `target/cmake_track0` after Floors `0..3` pass `EQUAL 43` probe parity.
+* *Lifecycle Equilibrium (`track.toml` / `track.frame`):* Locks `coordinate = "v0.1.3-dev"`,
+  `status = "leg_0_pass_1_bedrock_active"`, and `t4_state = "0:AWAIT"` while releasing Baton 1
+  surfaces downstream.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONSUMERS & T4 CLOSING SWITCH ]---------------------- tag::statement-switch-consumers[]
+=== Active Quad-State T4 Closing Switch & Connected Framework Anchors
 
-****
-*For Everyday Builders:* Think of Block 5 as the final circuit breaker and shipping label on a completed workbench module: it turns power on only after Block 4 passes inspection, tells everyone plainly whether Track 0 is ready to ship, resting safely on standby, hitting the reversible brakes, or locked for repair, and hands finished parts to downstream tracks.
+* **`+1:PROCEED` (`Pass 1` floor verified):** `33` freestanding C/C++ headers, `350` Cargo tests,
+  `43/43` CTest probes, `bare_metal` compile, and `track0_playtest` all stand green.
+* **`0:AWAIT` (Active Equilibrium):** Track 0 holds responsibly at `0:AWAIT` (`leg_0_pass_1`) while
+  Pass 2 `capabilities/` and `landmarks/` expand.
+* **`-1:ROLLBACK` / `NULL:HALT`:** Compiler warning, probe count skew, external crate leak, or
+  broken seal reverses or halts downstream consumers before silent breakage reaches Track `1..6`.
 
-*For Systems Programmers & Engine Architects:* Unifying `C.0..C.4` around explicit `T4` switch positions (`+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`, `NULL:HALT`) turns passive footers into auditable machine ports verified by `omnicheck::auditors::closing` while answering Block 1's KJV `0` seed with `Psalms 119:105` (`+1`).
-****
+*Connected Track 0 Manifests & Peer Anchors:*
 
-////
-+======================================================================================================================+===================+
-|| BLOCK 5 CLOSING VAULT: WEB DECRYPTING ECHO | UNSEALED BY PSALMS 119:105                        | [Z:+1] CLOSE HULL  || [Z:-1] WEB ECHO ||
-+======================================================================================================================+===================+
-||   + - [ SCRIPTURE:THIRD:KEY | YOUR WORD IS A LAMP TO MY FEET AND A LIGHT FOR MY PATH ] - - - - - - - - - - - - - -+ || [Z:-1] 3RD KEY  ||
-||   : @scripture_third_key 2 Samuel 23:35 (open:WEB) [C35.184[+-+00]]                                               : || [Z:-1] 3RD KEY  ||
-||   :   "Hezro the Carmelite, Paarai the Arbite,"                                                                   : || [Z:-1] VERSE    ||
-||   : END OF BLOCK 5: CLOSING SEAL | Status: TRACK_0_MASTER_SPEC_ADOC_ESTABLISHED (+1:PROCEED)                      : || [B5] SEALED     ||
-||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
-+======================================================================================================================+===================+
-////
+* *Track 0 Contracts:* link:track.toml[track.toml] | link:track.frame[track.frame] |
+  link:Cargo.toml[Cargo.toml] | link:cargo.slate[cargo.slate] |
+  link:CMakeLists.txt[CMakeLists.txt] | link:cmake.slate[cmake.slate] |
+  link:include/registry.toml[include/registry.toml] |
+  link:../cmake/registry.toml[cmake/registry.toml]
+* *Reasoning & Architecture (`.adoc`):*
+  xref:../docs/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[Track 0 Skeleton Plan] |
+  xref:../docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Architecture & Vision] |
+  xref:../docs/architecture/TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc[Bridge] |
+  xref:../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc[Data Contracts]
+* *Root Doors & Sibling Repos:* xref:../README.adoc[omnicode/README.adoc] |
+  link:../README.md[omnicode/README.md] |
+  link:../.agents/host/host_pc_hardware_profile.md[host_pc_hardware_profile.md] |
+  link:../../FaithNet/data/profile.go[FaithNet HardwareProfile] |
+  link:../../Tenebris-and-Lux/engine/include/core/clock_pacer.h[Clock Pacer]
+
+[quote, "2 Samuel 23:35 (WEB) -- Derived Block 5 Third Key [C35.184[+-+00]]"]
+____
+Hezro the Carmelite, Paarai the Arbite,
+____
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Proverbs 25:2`, `Psalms 119:105`, `OMNI-SEAL-V2`),
+// preserves the ledger-registered Block 5 third key, and locks the closing contract.
+// WHY: Plain closing status connects downstream consumers and systems architects to one switch.
+// :closing-contract: archetype=statement|t4_state=0:AWAIT|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: 2 Samuel 23:35 (open:WEB) [C35.184[+-+00]]
+// :scripture-third-key-text: "Hezro the Carmelite, Paarai the Arbite,"
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

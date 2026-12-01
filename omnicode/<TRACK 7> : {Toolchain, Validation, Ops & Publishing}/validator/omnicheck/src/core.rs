@@ -106,11 +106,20 @@ pub const CODE_RISKY_MAX_COLS: usize = 100;
 /// Zero-based gap start column (`121`, 1-based col `122`) before central `||` gutter.
 pub const GUTTER_START_COL: usize = 122;
 
-/// Extended line ceiling for unwrapped AsciiDoc (`.adoc`) prose and tables (`1024`).
-pub const ADOC_MAX_LINE_COLS: usize = 1024;
+/// Standard line ceiling for modern AsciiDoc (`.adoc`) open-border documents (`100`).
+pub const ADOC_MAX_LINE_COLS: usize = 100;
 
-/// Canonical open-border ceiling/floor width (`143` `=` beams) for `.adoc` files.
-pub const ADOC_CEILING_COLS: usize = 143;
+/// Legacy extended line ceiling retained for unwrapped legacy `.adoc` prose/tables (`1024`).
+pub const LEGACY_ADOC_MAX_LINE_COLS: usize = 1024;
+
+/// Canonical open-border ceiling/floor width (`100`-col tagged beams) for modern `.adoc` files.
+pub const ADOC_CEILING_COLS: usize = 100;
+
+/// Standard line ceiling for modern Markdown (`.md`) open-border documents (`100`).
+pub const MD_MAX_LINE_COLS: usize = 100;
+
+/// Canonical open-border ceiling/floor width (`100`-col HTML-comment seams) for modern `.md`.
+pub const MD_CEILING_COLS: usize = 100;
 
 /// Asymmetric zone score weight for Golden (`1..=80`) active code lines (`+1`).
 pub const ZONE_WEIGHT_GOLDEN: i64 = 1;
@@ -792,8 +801,9 @@ pub fn banner_line_over_limit(line: &str) -> Option<usize> {
 
 /// Returns `true` when `line` opens a structural banner beginning with `marker`.
 ///
-/// Strips leading comment/vault markers (`///`, `//!`, `//`, `/*`, `*`, `#`, `|`)
-/// so quoted strings mid-line never pose as out-of-order block transitions.
+/// Strips leading comment/vault markers (`///`, `//!`, `//`, `/*`, `<!--`, `*`, `#`, `|`)
+/// plus tagged open-border wrappers (`===[ ... ]===`) so quoted strings and exposed
+/// AsciiDoc headings (`=== BLOCK 1:`) never pose as out-of-order block transitions.
 pub fn is_block_banner_line(line: &str, marker: &str) -> bool {
     let mut s = line.trim();
     loop {
@@ -803,6 +813,7 @@ pub fn is_block_banner_line(line: &str, marker: &str) -> bool {
             s
         };
         let next = slash_stripped
+            .trim_start_matches("<!--")
             .trim_start_matches("/*")
             .trim_start_matches('*')
             .trim_start_matches('#')
@@ -812,6 +823,11 @@ pub fn is_block_banner_line(line: &str, marker: &str) -> bool {
             break;
         }
         s = next;
+    }
+    if let Some(after_eq) = s.strip_prefix("===[")
+        && after_eq.contains("]===")
+    {
+        s = after_eq.trim_start();
     }
     s.starts_with(marker)
 }
@@ -1114,15 +1130,103 @@ pub fn find_audit_frame_span(
     find_sovereign_block_span(text, block4_line, block5_line, max_cols, vault_cols)
 }
 
-/// Returns `true` when `line` is a pure `=` open-border `.adoc` ceiling/floor beam.
+/// Extracts `(tag_name, is_open)` from a tagged open-border `.adoc` or `.md` seam line.
+pub fn extract_open_border_tag(line: &str) -> Option<(&str, bool)> {
+    let core = line.strip_suffix(" -->").unwrap_or(line);
+    let rest = core.strip_suffix("[]")?;
+    for (marker, is_open) in [(" tag::", true), (" end::", false)] {
+        if let Some(pos) = rest.rfind(marker) {
+            let name = &rest[pos + marker.len()..];
+            if !name.is_empty()
+                && name
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+            {
+                return Some((name, is_open));
+            }
+        }
+    }
+    None
+}
+
+/// Returns `true` when `line` opens a tagged open-border `.adoc` Block ceiling at `ceiling_cols`.
+pub fn is_tagged_open_border_adoc_open(line: &str, ceiling_cols: usize) -> bool {
+    line.len() == ceiling_cols
+        && line.starts_with("// ===")
+        && matches!(extract_open_border_tag(line), Some((_, true)))
+}
+
+/// Returns `true` when `line` closes a tagged open-border `.adoc` Block floor at `ceiling_cols`.
+pub fn is_tagged_open_border_adoc_close(line: &str, ceiling_cols: usize) -> bool {
+    line.len() == ceiling_cols
+        && line.starts_with("// ===")
+        && matches!(extract_open_border_tag(line), Some((_, false)))
+}
+
+/// Returns `true` when `line` is any exact-width tagged open-border `.adoc` Block/Room seam.
+pub fn is_tagged_open_border_adoc_seam(line: &str, ceiling_cols: usize) -> bool {
+    line.len() == ceiling_cols
+        && (line.starts_with("// ===") || line.starts_with("// ---"))
+        && extract_open_border_tag(line).is_some()
+}
+
+/// Returns `true` when `line` opens a tagged open-border `.md` Block ceiling at `ceiling_cols`.
+pub fn is_tagged_open_border_md_open(line: &str, ceiling_cols: usize) -> bool {
+    line.len() == ceiling_cols
+        && line.starts_with("<!-- ===")
+        && line.ends_with("[] -->")
+        && matches!(extract_open_border_tag(line), Some((_, true)))
+}
+
+/// Returns `true` when `line` closes a tagged open-border `.md` Block floor at `ceiling_cols`.
+pub fn is_tagged_open_border_md_close(line: &str, ceiling_cols: usize) -> bool {
+    line.len() == ceiling_cols
+        && line.starts_with("<!-- ===")
+        && line.ends_with("[] -->")
+        && matches!(extract_open_border_tag(line), Some((_, false)))
+}
+
+/// Returns `true` when `line` is any exact-width tagged open-border `.md` Block/Room seam.
+pub fn is_tagged_open_border_md_seam(line: &str, ceiling_cols: usize) -> bool {
+    line.len() == ceiling_cols
+        && (line.starts_with("<!-- ===") || line.starts_with("<!-- ---"))
+        && line.ends_with("[] -->")
+        && extract_open_border_tag(line).is_some()
+}
+
+/// Returns `true` when an `.adoc` payload declares modern tagged open-border Block ceilings.
+pub fn is_tagged_open_border_adoc_doc(text: &str) -> bool {
+    text.lines().any(|l| {
+        let t = l.trim_start();
+        t.starts_with("// ===[ BLOCK ") && t.contains("]===") && t.contains(" tag::")
+    })
+}
+
+/// Computes the effective `.adoc` line limit (`100` for modern tagged docs, `1024` for legacy).
+pub fn effective_adoc_max_line_cols(text: &str, rules: &RuleSet) -> usize {
+    if rules.adoc_allow_closed_legacy && !is_tagged_open_border_adoc_doc(text) {
+        rules.adoc_max_line_cols.max(LEGACY_ADOC_MAX_LINE_COLS)
+    } else {
+        rules.adoc_max_line_cols
+    }
+}
+
+/// Returns `true` when `line` is a pure `=` or tagged open-border `.adoc` ceiling/floor beam.
 pub fn is_open_border_beam(line: &str, ceiling_cols: usize) -> bool {
+    if is_tagged_open_border_adoc_open(line, ceiling_cols)
+        || is_tagged_open_border_adoc_close(line, ceiling_cols)
+    {
+        return true;
+    }
     !line.is_empty()
         && line.bytes().all(|b| b == b'=')
-        && (line.len() == ceiling_cols || line.len() == LEGACY_VAULT_COLS)
+        && (line.len() == ceiling_cols
+            || line.len() == SOVEREIGN_VAULT_COLS
+            || line.len() == LEGACY_VAULT_COLS)
 }
 
 /// Locates `[start, end]` 1-based line span of an open-border `.adoc` block framed by
-/// top ceiling and bottom floor `=` beams without vertical side walls.
+/// tagged `// ===... tag::[]` / `end::[]` seams or legacy `=` beams without vertical walls.
 pub fn find_open_border_adoc_span(
     lines: &[&str],
     block_line: usize,
@@ -1130,6 +1234,21 @@ pub fn find_open_border_adoc_span(
     ceiling_cols: usize,
 ) -> Option<(usize, usize)> {
     if block_line == usize::MAX || block_line >= next_block_line {
+        return None;
+    }
+    if block_line >= 1
+        && block_line <= lines.len()
+        && is_tagged_open_border_adoc_open(lines[block_line - 1], ceiling_cols)
+    {
+        let (open_tag, _) = extract_open_border_tag(lines[block_line - 1])?;
+        let max_scan = lines.len().min(next_block_line.saturating_sub(1));
+        for (idx, line) in lines.iter().enumerate().take(max_scan).skip(block_line) {
+            if is_tagged_open_border_adoc_close(line, ceiling_cols)
+                && matches!(extract_open_border_tag(line), Some((tag, false)) if tag == open_tag)
+            {
+                return Some((block_line, idx + 1));
+            }
+        }
         return None;
     }
     let search_lo = block_line.saturating_sub(2);
@@ -1158,6 +1277,217 @@ pub fn find_open_border_adoc_span(
         }
     }
     (close_idx > open_idx).then_some((open_idx + 1, close_idx + 1))
+}
+
+/// Locates `[start, end]` 1-based line span of a tagged open-border `.md` HTML-comment block.
+pub fn find_open_border_md_span(
+    lines: &[&str],
+    block_line: usize,
+    next_block_line: usize,
+    ceiling_cols: usize,
+) -> Option<(usize, usize)> {
+    if block_line == usize::MAX || block_line == 0 || block_line >= next_block_line {
+        return None;
+    }
+    if block_line > lines.len()
+        || !is_tagged_open_border_md_open(lines[block_line - 1], ceiling_cols)
+    {
+        return None;
+    }
+    let (open_tag, _) = extract_open_border_tag(lines[block_line - 1])?;
+    let max_scan = lines.len().min(next_block_line.saturating_sub(1));
+    for (idx, line) in lines.iter().enumerate().take(max_scan).skip(block_line) {
+        if is_tagged_open_border_md_close(line, ceiling_cols)
+            && matches!(extract_open_border_tag(line), Some((tag, false)) if tag == open_tag)
+        {
+            return Some((block_line, idx + 1));
+        }
+    }
+    None
+}
+
+fn md_fence_marker(trimmed: &str) -> Option<(u8, usize)> {
+    let first = trimmed.as_bytes().first().copied()?;
+    if first != b'`' && first != b'~' {
+        return None;
+    }
+    let count = trimmed.bytes().take_while(|&b| b == first).count();
+    (count >= 3).then_some((first, count))
+}
+
+/// Verifies `1:1` `tag::<name>[]` / `end::<name>[]` seam pairing and exact `ceiling_cols`
+/// geometry across `.adoc` (`is_md = false`) or `.md` (`is_md = true`) lines outside code fences.
+pub fn audit_tagged_open_border_pairs(
+    lines: &[&str],
+    is_md: bool,
+    ceiling_cols: usize,
+) -> Vec<(usize, String)> {
+    let mut errs = Vec::new();
+    let mut stack: Vec<(&str, usize)> = Vec::new();
+    let mut fence: Option<(u8, usize)> = None;
+    let mut in_adoc_delim = false;
+
+    for (idx, raw) in lines.iter().enumerate() {
+        let line_no = idx + 1;
+        let trimmed = raw.trim();
+        if is_md {
+            if let Some((f_ch, f_len)) = md_fence_marker(trimmed) {
+                match fence {
+                    None => fence = Some((f_ch, f_len)),
+                    Some((o_ch, o_len))
+                        if o_ch == f_ch && f_len >= o_len && trimmed.bytes().all(|b| b == o_ch) =>
+                    {
+                        fence = None;
+                    }
+                    _ => {}
+                }
+                continue;
+            }
+            if fence.is_some() {
+                continue;
+            }
+        } else {
+            if trimmed == "----" || trimmed == "...." {
+                in_adoc_delim = !in_adoc_delim;
+                continue;
+            }
+            if in_adoc_delim {
+                continue;
+            }
+        }
+
+        let is_seam_candidate = if is_md {
+            (raw.starts_with("<!-- ===") || raw.starts_with("<!-- ---"))
+                && (raw.contains(" tag::") || raw.contains(" end::"))
+        } else {
+            (raw.starts_with("// ===") || raw.starts_with("// ---"))
+                && (raw.contains(" tag::") || raw.contains(" end::"))
+        };
+        if !is_seam_candidate {
+            continue;
+        }
+        if raw.len() != ceiling_cols {
+            errs.push((
+                line_no,
+                format!(
+                    "Tagged open-border seam {} cols does not match {ceiling_cols}-col ruler",
+                    raw.len()
+                ),
+            ));
+        }
+        let Some((name, is_open)) = extract_open_border_tag(raw) else {
+            errs.push((line_no, "Malformed tagged open-border tag::/end:: token".into()));
+            continue;
+        };
+        if is_open {
+            if let Some((_, prev_ln)) = stack.iter().find(|(n, _)| *n == name) {
+                errs.push((
+                    line_no,
+                    format!("Duplicate open tag '{name}' already active from line {prev_ln}"),
+                ));
+            } else {
+                stack.push((name, line_no));
+            }
+        } else {
+            match stack.last().copied() {
+                Some((top_name, _)) if top_name == name => {
+                    stack.pop();
+                }
+                Some((top_name, top_ln)) => {
+                    errs.push((
+                        line_no,
+                        format!(
+                            "Out-of-order end::{name}[]: expected end::{top_name}[] (line {top_ln})"
+                        ),
+                    ));
+                    if let Some(pos) = stack.iter().rposition(|(n, _)| *n == name) {
+                        stack.remove(pos);
+                    }
+                }
+                None => errs.push((
+                    line_no,
+                    format!("Unmatched end::{name}[] with no matching tag::{name}[]"),
+                )),
+            }
+        }
+    }
+
+    for (name, open_ln) in stack {
+        errs.push((open_ln, format!("Unclosed tag::{name}[] without matching end::{name}[]")));
+    }
+    errs
+}
+
+/// Validates optional `// [PAGE NN: ...]` (`.adoc`) or `<!-- [PAGE NN: ...] -->` (`.md`)
+/// markers outside fenced blocks. Returns zero errors when no page markers appear.
+pub fn audit_optional_page_markers(lines: &[&str], is_md: bool) -> Vec<(usize, String)> {
+    let mut errs = Vec::new();
+    let mut prev_page: Option<u32> = None;
+    let mut fence: Option<(u8, usize)> = None;
+    let mut in_adoc_delim = false;
+
+    for (idx, raw) in lines.iter().enumerate() {
+        let line_no = idx + 1;
+        let trimmed = raw.trim();
+        if is_md {
+            if let Some((f_ch, f_len)) = md_fence_marker(trimmed) {
+                match fence {
+                    None => fence = Some((f_ch, f_len)),
+                    Some((o_ch, o_len))
+                        if o_ch == f_ch && f_len >= o_len && trimmed.bytes().all(|b| b == o_ch) =>
+                    {
+                        fence = None;
+                    }
+                    _ => {}
+                }
+                continue;
+            }
+            if fence.is_some() {
+                continue;
+            }
+        } else {
+            if trimmed == "----" || trimmed == "...." {
+                in_adoc_delim = !in_adoc_delim;
+                continue;
+            }
+            if in_adoc_delim {
+                continue;
+            }
+        }
+
+        let rest = if is_md {
+            trimmed.strip_prefix("<!-- [PAGE ")
+        } else {
+            trimmed.strip_prefix("// [PAGE ")
+        };
+        let Some(after_prefix) = rest else {
+            continue;
+        };
+        let digits: String = after_prefix
+            .bytes()
+            .take_while(u8::is_ascii_digit)
+            .map(char::from)
+            .collect();
+        let Ok(page_no) = digits.parse::<u32>() else {
+            errs.push((line_no, "Page landmark marker missing numeric NN after '[PAGE '".into()));
+            continue;
+        };
+        if page_no == 0 {
+            errs.push((line_no, "Page landmark index must be >= 01".into()));
+            continue;
+        }
+        if let Some(prev) = prev_page
+            && page_no <= prev
+        {
+            errs.push((
+                line_no,
+                format!("Page landmark [PAGE {page_no:02}] is not monotonic after {prev:02}"),
+            ));
+            continue;
+        }
+        prev_page = Some(page_no);
+    }
+    errs
 }
 
 /// Locates optional `1..`-based `[start, end]` span of a wide Closing Output Frame
@@ -1291,6 +1621,10 @@ pub fn audit_common_hygiene_with_rules(
         .extension()
         .and_then(|s| s.to_str())
         .is_some_and(|e| e.eq_ignore_ascii_case("adoc"));
+    let is_md = path
+        .extension()
+        .and_then(|s| s.to_str())
+        .is_some_and(|e| e.eq_ignore_ascii_case("md"));
 
     for (idx, line) in text.lines().enumerate() {
         let line_no = idx + 1;
@@ -1302,7 +1636,11 @@ pub fn audit_common_hygiene_with_rules(
         let in_closing = closing_frame_span.is_some_and(|(s, e)| line_no >= s && line_no <= e);
         let in_framed_block = in_opening || in_body || in_audit || in_closing;
         let in_vault_zone = line_no < block2_line || in_framed_block || line_no >= block5_line;
-        if is_adoc && is_open_border_beam(line, rules.adoc_ceiling_cols) {
+        if (is_adoc
+            && (is_open_border_beam(line, rules.adoc_ceiling_cols)
+                || is_tagged_open_border_adoc_seam(line, rules.adoc_ceiling_cols)))
+            || (is_md && is_tagged_open_border_md_seam(line, rules.md_ceiling_cols))
+        {
             continue;
         }
         if let Some(len) = banner_line_over_limit_with(line, rules.banner_cols) {
@@ -1468,6 +1806,40 @@ pub fn core_self_audit() -> Result<(), &'static str> {
     );
     if non_ascii.is_some() || dirty_report.verdict() != T4Verdict::Rollback {
         return Err("core self-audit failed: non-ASCII fault escaped");
+    }
+
+    let adoc_open = concat!(
+        "// ===[ BLOCK 1: METADATA ]=================================================",
+        " tag::block-1-metadata[]"
+    );
+    let adoc_close = concat!(
+        "// =========================================================================",
+        " end::block-1-metadata[]"
+    );
+    let md_open = concat!(
+        "<!-- ===[ BLOCK 1: METADATA ]===========================================",
+        " tag::block-1-metadata[] -->"
+    );
+    let md_close = concat!(
+        "<!-- ===================================================================",
+        " end::block-1-metadata[] -->"
+    );
+    if !is_block_banner_line(adoc_open, "BLOCK 1:")
+        || !is_block_banner_line(md_open, "BLOCK 1:")
+        || is_block_banner_line("=== BLOCK 1: Exposed Heading", "BLOCK 1:")
+    {
+        return Err("core self-audit failed: tagged open-border banner matching drifted");
+    }
+    let adoc_pair = [adoc_open, "body", adoc_close];
+    let md_pair = [md_open, "body", md_close];
+    if find_open_border_adoc_span(&adoc_pair, 1, usize::MAX, 100) != Some((1, 3))
+        || find_open_border_md_span(&md_pair, 1, usize::MAX, 100) != Some((1, 3))
+        || !audit_tagged_open_border_pairs(&adoc_pair, false, 100).is_empty()
+        || !audit_tagged_open_border_pairs(&md_pair, true, 100).is_empty()
+        || !audit_optional_page_markers(&["// [PAGE 01: Cover]", "// [PAGE 02: Index]"], false)
+            .is_empty()
+    {
+        return Err("core self-audit failed: tagged open-border span/pair/page probe drifted");
     }
 
     Ok(())
@@ -1651,6 +2023,55 @@ mod tests {
         cut.record(ColumnZone::RefactorOptimize);
         assert_eq!(cut.asymmetric_score_100(), -23);
         assert!(cut.format_gauge().starts_with("-23(-0.23)"));
+    }
+
+    #[test]
+    fn test_core_sec3_invariants_tagged_open_borders_and_page_markers() {
+        let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let adoc_path = manifest_dir.join("../templates/adoc/document_wireframe.adoc");
+        let md_path = manifest_dir.join("../templates/md/document_wireframe.md");
+        let adoc_raw = std::fs::read(&adoc_path).expect("read document_wireframe.adoc");
+        let md_raw = std::fs::read(&md_path).expect("read document_wireframe.md");
+
+        let rules = RuleSet::builtin_rev5();
+        let mut r_adoc = CheckReport::default();
+        let adoc_txt =
+            audit_common_hygiene_with_rules(&adoc_path, &adoc_raw, true, &rules, &mut r_adoc)
+                .expect("utf8 adoc");
+        assert_eq!(r_adoc.verdict(), T4Verdict::Proceed, "{:?}", r_adoc.issues);
+        let adoc_lines: Vec<&str> = adoc_txt.lines().collect();
+        assert!(audit_tagged_open_border_pairs(&adoc_lines, false, 100).is_empty());
+        assert!(audit_optional_page_markers(&adoc_lines, false).is_empty());
+
+        let mut r_md = CheckReport::default();
+        let md_txt = audit_common_hygiene_with_rules(&md_path, &md_raw, true, &rules, &mut r_md)
+            .expect("utf8 md");
+        assert_eq!(r_md.verdict(), T4Verdict::Proceed, "{:?}", r_md.issues);
+        let md_lines: Vec<&str> = md_txt.lines().collect();
+        assert!(audit_tagged_open_border_pairs(&md_lines, true, 100).is_empty());
+        assert!(audit_optional_page_markers(&md_lines, true).is_empty());
+
+        let adoc_b2 = adoc_lines
+            .iter()
+            .position(|l| l.contains("tag::block-2-axioms[]"))
+            .expect("block-2-axioms tag")
+            + 1;
+        assert_eq!(
+            find_open_border_adoc_span(&adoc_lines, 1, adoc_b2, 100),
+            Some((1, adoc_b2 - 2))
+        );
+        assert_eq!(find_open_border_md_span(&md_lines, 1, 75, 100), Some((1, 73)));
+
+        let bad_pages = ["// [PAGE 02: Two]", "// [PAGE 02: Dup]", "// [PAGE 00: Zero]"];
+        assert_eq!(audit_optional_page_markers(&bad_pages, false).len(), 2);
+
+        let bad_pairs = [
+            "// ---[ M.0: SHORT ]--- tag::short[]",
+            "// ===[ BLOCK 1: X ]=== tag::b1[]",
+        ];
+        assert!(audit_tagged_open_border_pairs(&bad_pairs, false, 100).len() >= 2);
+        assert!(is_open_border_beam(&"=".repeat(143), 100));
+        assert!(is_open_border_beam(&"=".repeat(140), 100));
     }
 
     // -------------------------------------------------------------------------

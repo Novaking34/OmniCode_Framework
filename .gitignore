@@ -51,6 +51,9 @@
 /target/
 target/
 
+# CMake / Ninja out-of-source build directories
+/build/
+
 # Compiler object files, static archives, and dynamic shared libraries
 *.o
 *.a

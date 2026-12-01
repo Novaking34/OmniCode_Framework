@@ -184,6 +184,8 @@ pub struct AuditContractProfile {
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between declared `@audit_contract` and live Block 4 QA.
     pub contradictions: Vec<String>,
+    /// True when Block 4 uses modern `100`-col tagged open-border ceilings/floors.
+    pub is_open_border_doc: bool,
 }
 
 /// Complete quad-state Block 4 assessment outcome for a single audited file.
@@ -275,12 +277,21 @@ fn extract_audit_profile_inner(
                 let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
                 prof.detected_vault_cols =
                     span.first().copied().map_or(rules.adoc_ceiling_cols, str::len);
+                prof.is_open_border_doc = crate::core::is_tagged_open_border_adoc_open(
+                    lines[start_ln.saturating_sub(1)],
+                    rules.adoc_ceiling_cols,
+                );
+                let max_cols = if prof.is_open_border_doc {
+                    rules.adoc_max_line_cols
+                } else {
+                    crate::core::effective_adoc_max_line_cols(text, rules)
+                };
                 prof.frame_geometry_errors = inspect_open_border_adoc_span(
                     span,
                     start_ln,
                     "BLOCK 4 (Audit Frame)",
                     rules.adoc_ceiling_cols,
-                    rules.adoc_max_line_cols,
+                    max_cols,
                 );
             } else {
                 let lo = b4_line.saturating_sub(2);
@@ -298,6 +309,40 @@ fn extract_audit_profile_inner(
                         "Block 4 Open-Border Audit opens without closing `===...===` floor".into(),
                     ));
                 }
+            }
+        } else if kind == MetadataFileKind::Md {
+            if let Some((start_ln, end_ln)) = crate::core::find_open_border_md_span(
+                &lines,
+                b4_line,
+                b5_line,
+                rules.md_ceiling_cols,
+            ) {
+                prof.has_140_frame = true;
+                prof.is_open_border_doc = true;
+                let span = &lines[start_ln.saturating_sub(1)..end_ln.min(lines.len())];
+                prof.detected_vault_cols =
+                    span.first().copied().map_or(rules.md_ceiling_cols, str::len);
+                prof.frame_geometry_errors =
+                    crate::auditors::metadata::inspect_open_border_md_span(
+                        span,
+                        start_ln,
+                        "BLOCK 4 (Audit Frame)",
+                        rules.md_ceiling_cols,
+                        rules.md_max_line_cols,
+                    );
+            } else if b4_line >= 1
+                && b4_line <= lines.len()
+                && crate::core::is_tagged_open_border_md_open(
+                    lines[b4_line - 1],
+                    rules.md_ceiling_cols,
+                )
+            {
+                prof.has_140_frame = true;
+                prof.is_open_border_doc = true;
+                prof.frame_geometry_errors.push((
+                    b4_line,
+                    "Block 4 Open-Border Audit opens without closing HTML floor".into(),
+                ));
             }
         }
     }
@@ -470,6 +515,17 @@ fn scan_block4_slice(
             last_room = 0;
             in_a0_box = false;
         }
+        let is_open_seam = prof.is_open_border_doc
+            && ((kind == MetadataFileKind::Adoc
+                && crate::core::is_tagged_open_border_adoc_seam(raw_line, rules.adoc_ceiling_cols))
+                || (kind == MetadataFileKind::Md
+                    && crate::core::is_tagged_open_border_md_seam(
+                        raw_line,
+                        rules.md_ceiling_cols,
+                    )));
+        if is_open_seam && raw_line.contains(" end::") {
+            in_a0_box = false;
+        }
         if prof.has_140_frame && raw_line.ends_with("||                 ||") {
             prof.blank_gutter_lines.push(line_no);
         }
@@ -494,7 +550,37 @@ fn scan_block4_slice(
             }
         }
 
-        detect_qa_room_and_markers(&clean, line_no, &mut last_room, &mut in_a0_box, prof);
+        if prof.is_open_border_doc {
+            if is_open_seam && raw_line.contains("P.0:") {
+                prof.has_qa_map = true;
+                in_a0_box = true;
+            } else if !in_a0_box
+                && is_open_seam
+                && let Some(p_pos) = raw_line.find("[ P.")
+                && let Some(colon_rel) = raw_line[p_pos + 4..].find(':')
+                && let Ok(n) = raw_line[p_pos + 4..p_pos + 4 + colon_rel].trim().parse::<usize>()
+                && n >= 1
+            {
+                let tag = format!("P.{n}");
+                if !prof.rooms_found.contains(&tag) {
+                    prof.rooms_found.push(tag.clone());
+                }
+                if !prof.room_numbers.contains(&n) {
+                    prof.room_numbers.push(n);
+                }
+                if n < last_room {
+                    prof.frame_geometry_errors.push((
+                        line_no,
+                        format!("Out-of-order Block 4 chambers: P.{last_room} before {tag}"),
+                    ));
+                } else {
+                    last_room = n;
+                }
+                prof.has_content = true;
+            }
+        } else {
+            detect_qa_room_and_markers(&clean, line_no, &mut last_room, &mut in_a0_box, prof);
+        }
         if !in_a0_box {
             if let Some((n, cls)) = detect_qa_room_decl(&clean) {
                 let is_sanctuary = clean.trim_start().starts_with("+ -")
@@ -554,10 +640,19 @@ fn scan_block4_slice(
         if upper.contains("WHY") {
             has_why = true;
         }
-        if upper.contains("EVERYDAY") || upper.contains("NON-PROGRAMMER") {
+        if upper.contains("EVERYDAY")
+            || upper.contains("NON-PROGRAMMER")
+            || upper.contains("LAYMAN")
+            || upper.contains("PLAIN")
+        {
             has_everyday = true;
         }
-        if upper.contains("SYSTEMS") || upper.contains("ARCHITECT") || upper.contains("VERIFIER") {
+        if upper.contains("SYSTEMS")
+            || upper.contains("ARCHITECT")
+            || upper.contains("VERIFIER")
+            || upper.contains("EXPERT")
+            || upper.contains("ENGINEER")
+        {
             has_systems = true;
         }
         if !is_contract_directive {
@@ -1061,7 +1156,12 @@ fn parse_audit_contract_directives(
     clean: &str,
     out: &mut BTreeMap<String, String>,
 ) -> bool {
-    let trimmed = raw_line.trim();
+    let trimmed = raw_line
+        .trim()
+        .strip_suffix("-->")
+        .unwrap_or(raw_line.trim())
+        .trim();
+    let html = trimmed.strip_prefix("<!-- ").unwrap_or("");
     let canonical = clean
         .strip_prefix("@audit_contract+")
         .or_else(|| clean.strip_prefix("@audit_contract"))
@@ -1070,7 +1170,10 @@ fn parse_audit_contract_directives(
         .or_else(|| trimmed.strip_prefix("// @audit_contract+"))
         .or_else(|| trimmed.strip_prefix("// @audit_contract"))
         .or_else(|| trimmed.strip_prefix(": @audit_contract+"))
-        .or_else(|| trimmed.strip_prefix(": @audit_contract"));
+        .or_else(|| trimmed.strip_prefix(": @audit_contract"))
+        .or_else(|| trimmed.strip_prefix("// :audit-contract:"))
+        .or_else(|| html.strip_prefix(":audit-contract:"))
+        .or_else(|| html.strip_prefix("@audit_contract:"));
 
     let (is_legacy_split, payload) = if let Some(rest) = canonical {
         (false, Some(rest))
@@ -1296,7 +1399,7 @@ fn detect_qa_room_and_markers(
 /// Extracts active code payload from a Block 4 line while ignoring pure comment/box
 /// prose so explanatory examples do not trigger false-positive leakage or `rm -rf`.
 fn extract_active_code_line(raw_line: &str, kind: MetadataFileKind) -> Option<&str> {
-    if kind == MetadataFileKind::Adoc {
+    if matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md) {
         return None;
     }
     if kind == MetadataFileKind::Tablet {
@@ -1769,7 +1872,7 @@ pub fn audit_audit_with_rules(
         report.push_error(path, Some(ln), msg.clone());
     }
 
-    let enforce_guard = kind != MetadataFileKind::Adoc;
+    let enforce_guard = !matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md);
     if rules.audit_forbid_block_leakage && enforce_guard && profile.has_block_leakage {
         hard_failed = true;
         report.push_error(
@@ -1795,6 +1898,13 @@ pub fn audit_audit_with_rules(
         }
     }
 
+    let open_ceiling_cols = if kind == MetadataFileKind::Md {
+        rules.md_ceiling_cols
+    } else {
+        rules.adoc_ceiling_cols
+    };
+    let is_matched_open_border =
+        profile.is_open_border_doc && profile.detected_vault_cols == open_ceiling_cols;
     if kind.supports_vault_140() && rules.audit_require_frame_140 && !profile.has_140_frame {
         gaps.push(format!(
             "frame-{} (missing {}-col Block 4 QA Frame)",
@@ -1803,6 +1913,7 @@ pub fn audit_audit_with_rules(
     } else if kind.supports_vault_140()
         && rules.audit_require_frame_140
         && profile.has_140_frame
+        && !is_matched_open_border
         && profile.detected_vault_cols != 0
         && profile.detected_vault_cols != rules.vault_cols
     {
@@ -1815,7 +1926,7 @@ pub fn audit_audit_with_rules(
         ));
     }
 
-    if kind.supports_vault_140() {
+    if kind.supports_vault_140() && !profile.is_open_border_doc {
         for z in &rules.meta_z_markers {
             if !profile.z_markers_found.contains(z) {
                 gaps.push(format!("z-relief:{z}"));
@@ -1828,7 +1939,7 @@ pub fn audit_audit_with_rules(
     if rules.audit_require_non_empty && (profile.rooms_found.is_empty() || !profile.has_content) {
         gaps.push("rooms-content (missing A.1..A.N chambers or QA body)".to_string());
     }
-    if rules.audit_require_flow_gate && !profile.has_flow_gate {
+    if !profile.is_open_border_doc && rules.audit_require_flow_gate && !profile.has_flow_gate {
         gaps.push("flow-gate (missing AUDIT --> CLOSING & T4 gate)".to_string());
     }
     if rules.audit_require_dual_audience && !profile.has_dual_audience {
@@ -1908,6 +2019,7 @@ pub fn audit_audit_with_rules(
     }
 
     let is_transitional_140 = profile.has_140_frame
+        && !is_matched_open_border
         && profile.detected_vault_cols != 0
         && profile.detected_vault_cols != rules.vault_cols;
     let is_legacy_rev5 = !profile.has_skeleton_marker

@@ -50,6 +50,7 @@ use omnicheck::auditors::adoc::audit_adoc_content;
 use omnicheck::auditors::c_src::audit_c_content;
 use omnicheck::auditors::frame::audit_frame_content;
 use omnicheck::auditors::go_src::audit_go_content;
+use omnicheck::auditors::md::audit_md_content;
 use omnicheck::auditors::omni_tape::audit_omni_tape_content;
 use omnicheck::auditors::rust_src::audit_rust_content;
 use omnicheck::auditors::slate::audit_slate_content;
@@ -123,7 +124,7 @@ fn sample_valid_frame() -> String {
 // =============================================================================
 
 fn func_auditors_self_audit() -> Result<(), &'static str> {
-    if FUNC_AUDITORS_ID.is_empty() || ACTIVE_AUDITORS.len() != 16 {
+    if FUNC_AUDITORS_ID.is_empty() || ACTIVE_AUDITORS.len() != 17 {
         return Err("functional auditors constants drifted");
     }
     auditors_self_audit()
@@ -171,8 +172,13 @@ fn test_func_auditors_sec1_always_pass_all_ten_surfaces() {
                   // BLOCK 4:\n// BLOCK 5:\n";
     audit_go_content(Path::new("a.go"), go_src.as_bytes(), &mut r);
     audit_omni_tape_content(Path::new("a.tape"), tape.as_bytes(), &mut r);
+    let md_doc = concat!(
+        "<!-- BLOCK 1: -->\n<!-- BLOCK 2: -->\n",
+        "<!-- BLOCK 3: -->\n<!-- BLOCK 4: -->\n<!-- BLOCK 5: -->\n",
+    );
+    audit_md_content(Path::new("a.md"), md_doc.as_bytes(), &mut r);
 
-    assert_eq!(r.items_checked, 9);
+    assert_eq!(r.items_checked, 10);
     assert_eq!(r.verdict(), T4Verdict::Proceed, "{:?}", r.issues);
 }
 
@@ -185,8 +191,9 @@ fn test_func_auditors_sec2_never_fail_rejects_broken_formats() {
 
 #[test]
 fn test_func_auditors_sec3_invariants_fifteen_registered() {
-    assert_eq!(ACTIVE_AUDITORS.len(), 16);
+    assert_eq!(ACTIVE_AUDITORS.len(), 17);
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::cmake::CMAKE_AUDITOR_ID));
+    assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::md::MD_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::go_src::GO_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::tablet::TABLET_AUDITOR_ID));
     assert!(ACTIVE_AUDITORS.contains(&omnicheck::auditors::frame::FRAME_AUDITOR_ID));
