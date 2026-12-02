@@ -89,9 +89,9 @@
 [ledger]                                                                                                              # | || [O.1] LEDGER_TB ||
 algorithm = "ALGO-02"                                                                                                 # | || [O.1] ALGO      ||
 seal_maturity = "V2_TRIADIC_HMAC96"                                                                                   # | || [O.1] MATURITY  ||
-entry_count = 172                                                                                                     # | || [O.1] ENTRIES   ||
-group_count = 30                                                                                                      # | || [O.1] GROUPS    ||
-chain_head = "84162ffb45a4b164a083065fe4899cc8efd6b6a13838cd26348949521e326b92"                                       # | || [O.1] CHAIN_HEAD||
+entry_count = 174                                                                                                     # | || [O.1] ENTRIES   ||
+group_count = 31                                                                                                      # | || [O.1] GROUPS    ||
+chain_head = "e7147428b903f23f15c049b8b6d26c2f68e405659425270932aae099a5a935e0"                                       # | || [O.1] CHAIN_HEAD||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 # || +---[ O.2: Append-Only, Zero-Dep & Offline Verification Firewall | Z=0 FIREWALL ]----------------------------------+ || [O.2] FIREWALL  ||
 # || | DOC: WHAT - Enforces passive read-only inspection, zero external deps, zero Python & zero network egress.        | || [O.2] DOC_WHAT  ||
@@ -3774,6 +3774,48 @@ third_coord = "C104.91[0-0-0]"
 shape_digest = "e95f8a9f35dfa741"
 t4_mint = "+1:PROCEED"
 
+# ---[ B.1.5: DOMAIN 99 - AUXILIARY ARTIFACTS ]---
+# --- GROUP: agents.games.canon (2 files, seq 173..174) ---
+[[seals]]
+seq = 173
+file_id = "cog.agent.games.and_as_to"
+file_path = ".agents/games/and_as_to.adoc"
+group_tag = "agents.games.canon"
+kjv_ref = "Proverbs 1:6"
+web_ref = "Hebrews 5:14"
+kjv_coord = "C67.125[000++]"
+web_coord = "C123.166[+--00]"
+principle = "Testing relational shape exercises discernment and exposes truth behind smooth words."
+pair_hash = "19af089d10b2f2ed0258ab23450195d8adff6c2cfcf46fa0e88ecabef9c2c359"
+chain_hash = "6a70ebc3b4ea752b264d1118775dd7148cf8df69b7dae7cf48b4598e708fc60d"
+seal = "OMNI-SEAL-V2:O:97fc8f531b0bfde283dafc45:f9652829e41ad6f5c6dbd9815abff66957ed9af126a99c16"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Exodus 24:6"
+third_coord = "C8.239[+++0+]"
+shape_digest = "e386be18863af25b"
+t4_mint = "+1:PROCEED"
+
+[[seals]]
+seq = 174
+file_id = "cog.agent.games.great_and_small"
+file_path = ".agents/games/great_and_small.adoc"
+group_tag = "agents.games.canon"
+kjv_ref = "Deuteronomy 25:13"
+web_ref = "James 3:4"
+kjv_coord = "C22.214[+0++0]"
+web_coord = "C124.202[+0000]"
+principle = "One just scale separates braided weight from raw bulk so no small helm is despised."
+pair_hash = "a67bc0b154ee1f5eb4732646b164ffc3ec3b76a116d38b9402dba2c8a82a77f7"
+chain_hash = "e7147428b903f23f15c049b8b6d26c2f68e405659425270932aae099a5a935e0"
+seal = "OMNI-SEAL-V2:O:c0e9c9f0fb18632ad0be70b3:3b542b501dc035a4e792b66cfe2502e4ff7ac8025bcabbe8"
+seal_version = "V2"
+seal_mode = "open"
+third_ref = "Judges 9:3"
+third_coord = "C27.197[+0-++]"
+shape_digest = "0464071322a54e94"
+t4_mint = "+1:PROCEED"
+
 # +=======================================================================================================================+===================+
 # || +---[ B.2: <Triangle> Learned Group Chain Digests ([groups.*]) | Z=0 GROUP STREAM ]--------------------------------+ || [REQ] B.2 GROUPS||
 # || | DOC: WHAT - Aggregates member counts, Scripture cube spans & group chain digests per static cluster.             | || [B.2] DOC_WHAT  ||
@@ -4431,6 +4473,22 @@ files = [
   "omnicode.track7.infra.omni.presets_toml",
 ]
 
+# ---[ B.2.5: DOMAIN 99 - AUXILIARY ARTIFACTS ]---
+[groups.agents_games_canon]
+member_count = 2
+cube_span = "C22..C124"
+group_chain_hash = "478f7001937c41a8b8a853e927a2fa620e80f0882cb464482846ca2742621f5c"
+books = [
+  "Deuteronomy",
+  "Hebrews",
+  "James",
+  "Proverbs",
+]
+files = [
+  "cog.agent.games.and_as_to",
+  "cog.agent.games.great_and_small",
+]
+
 # +=======================================================================================================================+===================+
 # ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.3] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Organizes all sealed files by permanent domain & role, never churn order.               : || [B.3] HUMAN     ||
@@ -4459,8 +4517,8 @@ files = [
 # || | DOC: HOW  - `[audit.ledger]` carries machine-readable expected counts for `ScriptureLedger`.                     | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Ledger Bounds ([audit.ledger]) ]--------------------------------------------------- | || [A.1.1] BOUNDS  ||
 [audit.ledger]                                                                                                        # | || [A.1.1] LDG_TB  ||
-expected_entries = 172                                                                                                # | || [A.1.1] EXP_ENT ||
-expected_groups = 30                                                                                                  # | || [A.1.1] EXP_GRP ||
+expected_entries = 174                                                                                                # | || [A.1.1] EXP_ENT ||
+expected_groups = 31                                                                                                  # | || [A.1.1] EXP_GRP ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Seal Rejection) | Z=0 ]----------------------------------+ || [A.2] VALIDATE  ||
 # || | DOC: WHAT - Verifies forged HMAC-96 seals, bit flips, and torn chains fail closed cleanly.                       | || [A.2] DOC_WHAT  ||
