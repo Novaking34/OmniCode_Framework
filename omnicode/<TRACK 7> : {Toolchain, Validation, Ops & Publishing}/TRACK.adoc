@@ -352,12 +352,12 @@ unpopulated `infra/` bays) explicitly marked at **`0:AWAIT`**:
 * *Wireframes:* xref:validator/templates/adoc/document_wireframe.adoc[AsciiDoc Wireframe] |
   link:validator/templates/md/document_wireframe.md[Markdown Wireframe]
 * *Track 7 Manuals:*
-  xref:../docs/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc[Operator Guide] |
-  xref:../docs/toolchain/development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc[Seed Design] |
-  xref:../docs/toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[Auditor Reference] |
-  xref:../docs/toolchain/benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc[Baseline Benchmarks]
+  xref:../docs/archive/toolchain/usage/OMNICHECK_OPERATOR_GUIDE.adoc[Operator Guide] |
+  xref:../docs/archive/toolchain/development/TOOLCHAIN_ARCHITECTURE_AND_SEED_DESIGN.adoc[Seed] |
+  xref:../docs/archive/toolchain/development/OMNICHECK_AUDITOR_SUITE_REFERENCE.adoc[Auditors] |
+  xref:../docs/archive/toolchain/benchmarks/OMNICHECK_BASELINE_BENCHMARKS.adoc[Baseline Benchmarks]
 * *Root & Architecture:* xref:../README.adoc[omnicode/README.adoc] |
-  xref:../docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Architecture & Vision]
+  xref:../docs/archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Architecture & Vision]
 * *Track 0 Spec:*
 xref:../%3CTRACK%200%3E%20%3A%20%7BSilicon%2C%20Boot%20%26%20Hardware%20Probes%7D/TRACK.adoc[Spec]
 

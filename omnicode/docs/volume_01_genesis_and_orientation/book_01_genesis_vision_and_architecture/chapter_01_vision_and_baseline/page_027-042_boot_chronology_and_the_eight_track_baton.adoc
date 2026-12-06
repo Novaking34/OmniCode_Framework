@@ -1,0 +1,870 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA):
+//   WHAT : Live AsciiDoc Document Header for Volume I, Book 1, Chapter 1, Logical Page 03.
+//   HOW  : Zero blank lines inside Block 1; 100-col tagged ceilings/floors; open sides.
+//   WHEN : Active published dissertation page governing boot order, earned layers, and 8 Tracks.
+//   WHERE: First document block ahead of Block 2 Preamble & Axioms; attributes flow downward.
+//   WHY  : Pins immutable logical identity, Scripture grounding, and build contracts before prose.
+// [PAGE 01: Cover -- Title, Author/Rev, Epigraph, Lead, Abstract, Toolkit Note & Print Status]
+= Boot Chronology and the Eight-Track Baton: Earned Layers From Power-On to Sovereign Cartridges
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-12-05
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (no blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: Volume I - Genesis and Orientation (Book 1, Chapter 1, Logical Page 03)
+:v1: volume_01_genesis_and_orientation
+:b1: book_01_genesis_vision_and_architecture
+:c1: chapter_01_vision_and_baseline
+:doc-file: docs/{v1}/{b1}/{c1}/page_027-042_boot_chronology_and_the_eight_track_baton.adoc
+:doc-id: omnicode.docs.v1.b1.c1.p003
+:doc-group: omnicode.docs.v1.b1.c1
+:doc-layer: Library Reconstruction - Volume I Boot Chronology & Eight-Track Architecture
+:doc-archetype: dissertation-chapter-page | boot-architecture-treatise | bedframing-reference
+:doc-version: 0.1.3-dev
+:doc-coordinate: 13% of Cycle 0 toward 1.0.0 (V1.B1.C1.P03)
+:doc-interface-rev: Rev 5
+:doc-status: active-grounded
+:doc-created: 2026-12-05
+:doc-updated: 2026-12-05
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: book-01-genesis-vision-and-architecture
+:doc-chapter: chapter-01-vision-and-baseline
+:doc-page-order: 03
+:doc-print-span: 027-042
+:doc-role: Logical Page 03 (027-042) -- Boot Chronology, Earned Layers & 8-Track Baton
+:doc-audience: Everyday Builders (layman literacy) + Systems Engineers & CPI-SI (exact rigor)
+:doc-maturity: Grounded Active Page (100-Col Tagged Open-Border; Paired Print PDF)
+:doc-seams: in: Logical Page 02 + Track 0 + archive Vision | out: Page 04 + chapter.adoc Spine
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Ezra 3:10
+:scripture-kjv-text: And when the builders laid the foundation of the temple of the LORD, they \
+  set the priests in their apparel with trumpets, and the Levites the sons of Asaph with cymbals, \
+  to praise the LORD, after the ordinance of David king of Israel.
+:scripture-web: Luke 1:3
+:scripture-web-text: it seemed good to me also, having traced the course of all things accurately \
+  from the first, to write to you in order, most excellent Theophilus;
+:scripture-principle: Lay the silicon foundation first and pass every boot baton in verified \
+  order from power-on upward.
+:seal-head: OMNI-SEAL-V2:O:80bdae58cd465eded5f775a2
+:seal-body: e041365d866922e710dcfdcd58924dc1594344d3063af0d5
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Walks step by step from pressing the power button to launching a desktop or game \
+  cartridge -- showing why strict relay order prevents mysterious crashes and keeps recovery safe.
+:purpose-expert: Grounds OmniCode's eight-track downward DAG, organic earned-layer modularity, \
+  four boot batons, pre-login Track 4 airlock, and Max->Ideal->Min graceful degradation ladder.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:stem: latexmath
+:reproducible:
+:docs-root: ../../../
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// DUAL-AUDIENCE CUE: Everyday builders trace how a computer wakes up without tripping over itself;
+// systems architects inspect strict downward Track 0..7 DAGs, batons, and failure degradation.
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Conditionals | O.4 Boot Ground Rules & Matrix
+// O.5 Vocabulary | O.6 Track 0 Silicon Bounds | O.7 Relay-Baton Sidebar & :intake-posture:
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT, OPEN BLOCK & TOC ]----------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+An operating system only survives power-on chaos when every stage wakes up in honest chronological
+order. Lay bare silicon probes first, pass each verified baton strictly upward, and every layer
+above gains a floor it can fall back onto without crashing the whole house.
+
+[abstract]
+--
+icon:book[] *Purpose ({doc-version}, `{doc-status}`):* {purpose-layman}
+
+icon:compass[] *Systems Contract ({doc-id}):* {purpose-expert}
+
+*How This Paper Pairs Rigor with Access (Continuing the Chapter Toolkit):* This sheet keeps every
+doctoral verification instrument intact -- primary systems literature (cf. <<dijkstra1968>>,
+<<parnas1972>>, <<saltzer1984>>), measured Track 0 hardware test counts, and falsifiable boot
+invariants -- while steering everyday builders clearly through plain-English parentheticals, a
+step-by-step baton pipeline map, and explicit live-versus-staged status marks so no reader has to
+guess which subsystems run on silicon today and which remain carefully staged.
+--
+
+ifdef::backend-pdf[]
+_Print Edition:_ Logical Page `03` (`{doc-id}`) | Span `{doc-print-span}` +
+(offline `asciidoctor-pdf` + `rouge`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Logical Page `03` rendered from `{doc-file}` (`{doc-interface-rev}`,
+`{doc-coordinate}`).
+endif::[]
+
+<<<
+
+// [PAGE 02: Compiled Table of Contents (Full Section Hierarchy via toc::[])]
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & PRINT BOUNDARIES ]-------------------- tag::preamble-book-conditionals[]
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: BOOT GROUND RULES & AXIOMS ]------------------------------- tag::axioms-scope-premise[]
+
+// [PAGE 03: Axioms 1.0 -- Boot Ground Rules & Monolithic vs. 8-Track Contrasting Matrix]
+// tag::ch-axioms-rules[]
+[#boot-ground-rules]
+== Ground Rules: Power-On Chronology Over Arbitrary Folder Prefixes
+
+Logical Page 01
+(xref:page_001-013_why_omnicode_exists_and_sovereignty.adoc#ground-rules[Why OmniCode Exists and
+Sovereignty]) established why owning the computing floor beats renting wrappers, and Logical Page 02
+(xref:page_014-026_the_os_is_the_model_and_equal_footing.adoc#axioms-scope[The OS Is the Model and
+Equal Footing]) showed how deterministic OS organs turn even compact local models into reliable
+partners. A practical architectural question immediately follows: *in what exact order do those
+organs wake up when power hits cold silicon -- and how do we keep higher software from tangling
+with lower hardware?*
+
+// end::ch-axioms-rules[]
+[NOTE%unbreakable]
+====
+*Archive Lineage and Open Continuity (`0:AWAIT`):* This treatise expands *"Boot Chronology With
+Organic Earned Layers"* and *"The 8-Track Boot-to-App Ladder"* from `docs/archive/architecture/`,
+corroborated against Track 0's live `TRACK.adoc`. That archived vision treatise stays open for
+Logical Pages `04..06` (Clean-Room Tree, Five Pillars, and Strangler Cutover).
+====
+// tag::ch-axioms-rules[]
+
+[IMPORTANT%unbreakable]
+====
+*Core Boot Boundary (No Track Borrows From Upstairs):* Dependency flows strictly downward along a
+directed acyclic graph (*DAG*, a one-way map with zero circular loops). Track 0 knows nothing about
+Track 5 windows or Track 6 games; Track 3 mounts grounded storage without assuming network links.
+Enforcing strict lower-to-upper proof order lets each layer be tested completely before the next
+layer wakes up (cf. <<dijkstra1968>>).
+====
+
+.Arbitrary Prefix / Monolithic Boot Habits vs. OmniCode Eight-Track Baton Order
+[%unbreakable,cols="<2,<4,<4",options="header",stripes=even]
+|===
+| Architectural Axis | Conventional Prefix or Monolithic Habit | OmniCode Eight-Track Baton Order
+
+| *Folder Layout*
+| Rigid `L0_`..`L4_` prefixes forcing empty shells or hiding sideways coupling.
+| *Organic Earned Layers* (`data`, `bedrock`, `hal`, `runtime`, `immune`) locked by `.toml` DAGs.
+
+| *Boot Sequence*
+| Tangled daemons racing in parallel until timeouts or retries mask failure.
+| Four explicit *Batons* passing verified structs strictly upward from Track 0 to Track 6.
+
+| *Security Timing*
+| Desktop logs in first while firewalls and peer policy catch up later.
+| *Track 4* arms firewall walls and `0xFA17` `FaithNet` seams *before* Track 5 opens login.
+
+| *App Isolation*
+| Game loops reach into OS internals, turning minor bugs into system hangs.
+| *Track 6* runs behind frozen `cornerstone_cartridge_v1` C ABIs with `ALLOC_ZERO_HEAP`.
+
+| *Failure Mode*
+| Single glitch triggers a whole-machine panic or endless cloud spinner.
+| Reverse-order *Failure Recovery Ladder* steps down cleanly (`Max -> Ideal -> Min`).
+|===
+// end::ch-axioms-rules[]
+// --------------------------------------------------------------------- end::axioms-scope-premise[]
+// ---[ O.5: SHARED VOCABULARY ]------------------------------------------- tag::axioms-vocabulary[]
+
+<<<
+
+// [PAGE 04: Axioms 1.1 -- Shared Vocabulary (All Six Boot Concepts Unbroken)]
+[#boot-vocabulary]
+=== Shared Vocabulary: Plain Words for Real Boot Mechanics
+
+Every technical phrase below maps to an exact folder contract or byte structure on disk so
+everyday builders and kernel engineers read the same blueprint without translation friction:
+
+// tag::ch-axioms-vocab[]
+[horizontal,labelwidth=28,itemwidth=72]
+((Boot Chronology)):: (((Boot Chronology, Chronological Ordering))) The exact time-ordered sequence
+in which hardware probes, memory pools, language runtime, storage vaults, network guards, desktop
+login, and user applications wake up after cold power-on (`t = 0`).
+((Earned Layers)):: (((Boot Chronology, Earned Layers))) Plain-English internal subfolders (`data`,
+`bedrock`, `hal`, `primitives`, `compiler`, `runtime`, `cognitive`, `immune`) created only when a
+Track genuinely owns that responsibility, ordered by machine-checked `.toml` contracts.
+((Baton Handshake)):: (((Boot Chronology, Baton Handshake))) A typed, finite data handoff -- such as
+Track 0's `208`-byte `RegBank` and `BootInfo` struct -- passed strictly upward once the lower Track
+passes its self-checks.
+((Goal 1: Desktop Home)):: (((Boot Chronology, Goal 1 Desktop Home))) The first complete milestone
+of MillenniumOS (`Boot -> Login -> Desktop Home`), crossing Track 5's `CPI-SI` login check anchored
+in `operator_database.json` inside `3,072 MiB` RAM and `350 MiB` display VRAM floors.
+((Goal 2: Cartridge Launch)):: (((Boot Chronology, Goal 2 Cartridge Launch))) The second complete
+milestone (`Open Application`), launching sandboxed engines and studios from Track 5 into Track 6
+via `Cornerstone` (`ALLOC_ZERO_HEAP`) and `cornerstone_cartridge_v1` (*Tenebris & Lux*).
+((Failure Recovery Ladder)):: (((Boot Chronology, Failure Recovery Ladder))) Reverse-chronology
+degradation (`Track 6 -> Track 5 -> Track 4 -> Track 3 -> Track 1/0`) stepping down smoothly from
+`Max` to `Ideal` to `Min` capabilities when hardware, links, or cartridges fault.
+// end::ch-axioms-vocab[]
+
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: VERIFIED TRACK 0 & SILICON BOUNDS ]------------------------ tag::axioms-silicon-floor[]
+
+<<<
+
+// [PAGE 05: Axioms 1.2..1.3 -- Verified Track 0 Bounds & Relay-Baton Mental Model Sidebar]
+[#silicon-bounds]
+=== Verified Track 0 Bedrock and Host Bounds (Live Measurements)
+
+// tag::ch-axioms-bounds[]
+No boot blueprint counts as grounded unless its lowest floor already compiles and passes tests on
+real hardware. The checklist below pins current measured bounds from Track 0 and Track 7 on disk:
+
+* [x] *Track 0 Freestanding Header Floor (`Leg 0 Pass 1`):* `33` freestanding C99..C23 / C++20..C23
+  headers separating `[STANDARD OS BEDROCK]` from `[OMNICODE ENHANCEMENT]` with `0` external crates.
+* [x] *Live Track 0 Verification Suites:* `43` CMake/CTest hardware & ABI probes plus `350` Cargo
+  unit, doc, and property tests verifying register math, `Tryte5` sentinels, and layout invariants.
+* [x] *Fixed Bare-Metal Byte Geometry:* `208`-byte `RegBank` ABI, `512`-byte floppy/storage sector
+  invariant, and `1.42 MB` safe runtime arena ceiling ahead of Track 1 VM activation.
+* [x] *Elastic Memory Corridor (`Min -> Ideal -> Max`):* `64 MiB` bare-metal rescue floor climbing
+  cleanly to `3,072 MiB` desktop RAM floor, `350 MiB` display VRAM floor, and `1,387 MiB` compute
+  VRAM cap on the live `Core 7 150U` / `MX570 A` development workstation.
+* [x] *Cross-Cutting Audit Gate (`Track 7`):* `284` automated Rust `omnicheck` tests (`17` auditors)
+  enforcing `5-Block` structure, downward `.toml` locks, and `ALGO-02 V2` Scripture seals.
+// end::ch-axioms-bounds[]
+// --------------------------------------------------------------------- end::axioms-silicon-floor[]
+// ---[ O.7: RELAY-BATON SIDEBAR & POSTURE ]----------------------------- tag::axioms-mental-model[]
+
+// tag::ch-axioms-model[]
+.Mental Model: Picture a Relay Team Checking the Track Before Passing the Baton
+[%unbreakable]
+****
+Imagine building a workshop during winter. You do not hang drywall before pouring concrete, and you
+do not unlock the front door before checking that the storm shutters latch. Computing works the
+exact same way. Each of OmniCode's eight Tracks is a relay runner responsible for one concrete
+stage of waking up the machine. Runner 0 inspects raw electricity, registers, and memory before
+handing a signed slip (`Baton 1`) to Runner 1. Nobody grabs a tool from an unfinished room upstairs
+-- so if a game cartridge misbehaves on the top floor, the desktop, network firewall, storage
+vaults, and hardware floor stay rock-steady beneath it.
+****
+// end::ch-axioms-model[]
+
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// WHY (for everyday builders & systems architects): Plain prose explains why strict power-on order
+// prevents fragile systems while pinning exact Track 0..7 batons, DAG rules, and recovery rungs.
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// Maps Block 3 logical theorem anchors exported into chapter.adoc:
+//   T.1 earned-layers-over-prefixes  (Parnas Modularity, .toml DAGs & Live vs. Staged Honesty)
+//   T.2 eight-track-baton-pipeline   (70-Col Baton Map, Dijkstra/Saltzer Synthesis & Track Matrix)
+//   T.3 graceful-recovery-ladder     (Reverse-Order Max -> Ideal -> Min Degradation Physics)
+//   T.4 theorem-contract             (Handoff & :body-contract: documentation.theorem)
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: EARNED LAYERS OVER FLAT PREFIXES ]------------------ tag::earned-layers-over-prefixes[]
+
+<<<
+
+// [PAGE 06: Theorem 2.0 -- Why Organic Earned Layers Replaced Flat L0..L4 Prefixes]
+[#earned-layers-over-prefixes]
+== Why Organic Earned Layers Replaced Flat `L0..L4` Prefixes
+
+Early prototypes of the OmniCode repository experimented with numbered `<TRACK 0>`..`<TRACK 5>`
+folders subdivided into uniform `L0_`..`L4_` layer prefixes. On paper, stamping every subsystem with
+identical numbered buckets looked tidy; in real engineering practice, it quietly distorted how a
+computer actually boots. Two predictable pathologies appeared at once:
+
+1. *Empty-Shell Inflation:* Forcing every Track to maintain identical `L0..L4` subfolders bred
+   hollow placeholder directories whose names described *abstract hierarchy slots* rather than
+   actual hardware or software responsibilities.
+2. *Disguised Circularity:* When unrelated modules shared matching numerical labels across folders,
+   developers naturally assumed peer folders could import one another sideways -- silently opening
+   dependency cycles that break cold-start compilation and bare-metal recovery.
+
+David Parnas identified the root cause of this mistake over fifty years ago in his landmark paper
+_On the Criteria To Be Used in Decomposing Systems into Modules_ (cf. <<parnas1972>>). Parnas proved
+that slicing a system along arbitrary flowchart steps or cosmetic naming tiers exposes fragile
+internal details everywhere. Durable software instead decomposes modules around **information
+hiding**: each module encapsulates one concrete design decision or hardware invariant behind a
+small, explicit boundary so internal changes never ripple across neighbors.
+
+OmniCode applies Parnas's criterion directly inside its eight-track reorganization through **organic
+earned layers**. A folder only enters a Track when that Track genuinely owns the secret behind its
+name -- `data` (declarative ABI/profile schemas), `bedrock` (registers, sentinels, capabilities),
+`hal` (hardware abstraction surfaces and MMIO probes), `primitives`, `compiler`, `runtime`,
+`cognitive`, and `immune`. Instead of trusting human memory or folder prefixes to keep layers
+acyclic, every Track pins its allowed downward edges inside a machine-checked `track.toml` contract
+audited automatically by Track 7 (`omnicheck`).
+
+Equally critical for scholarly honesty is separating what already compiles and verifies on silicon
+today (`+1:GROUNDED`) from clean-room tracks deliberately staged ahead of cutover (`0:AWAIT`). The
+ground-truth table on the next page refuses hype and records exact repository status (`v0.1.3-dev`).
+
+<<<
+
+// [PAGE 07: Theorem 2.1 -- Live Grounded vs. Staged Runway Matrix & Reading Tip]
+.Honest Ground Truth: What Runs Live on Disk vs. What Remains Staged (`v0.1.3-dev`)
+[%unbreakable,cols="<2,<2,<6",options="header",stripes=even]
+|===
+| Track / Neighbor | Current State | Disk Reality (`+1:GROUNDED`) or Staged Scope (`0:AWAIT`)
+
+| *Track 0* (Floor `0..4`)
+| `+1:GROUNDED`
+| Leg 0 Pass 1 Bedrock active: `33` freestanding C/C++ headers, `43` CTest probes, `350` Cargo
+  tests, `208B` `RegBank`, `512B` sectors, `Tryte5` sentinels (`data/` + `bedrock/`).
+
+| *Track 0* (`hal/boot`)
+| `0:AWAIT`
+| Hardware abstraction (`hal/`), bare-metal bootloader (`boot/`), and bootable images (`images/`)
+  staged behind completed Floor `0..4` contracts.
+
+| *Tracks 1 & 2*
+| `0:AWAIT`
+| Core VM (`1.42 MB` arena), `T4` runtime, `DAR` rewind engine, and `.omni`/`.tape` compiler
+  lexicon awaiting graduated Strangler-Fig migration from legacy roots.
+
+| *Track 3* (Scripture)
+| `+1:GROUNDED`
+| Immutable `64,765`-file KJV/WEB Scripture corpus + binary `VX02` ordinal/parallel indexes active
+  on disk; mutable episodic scrolls and local weight stores staged (`0:AWAIT`).
+
+| *Track 4* & `FaithNet/`
+| `Hybrid`
+| Standalone Go `1.26.8` `FaithNet/` (`FNP/1` `0xFA17` `512B` packets, RF/SLIP, `HomeRoom`) runs
+  live (`+1:GROUNDED`); OS `bridges/faithnet_seam/` integration staged (`0:AWAIT`).
+
+| *Track 5* (Desktop)
+| `0:AWAIT`
+| `CPI-SI` login handshake (`operator_database.json`) and desktop HUD staged to honor `3,072 MiB`
+  RAM and `350 MiB` display VRAM floors once Tracks `1..4` arm.
+
+| *Track 6* & *Tenebris*
+| `Hybrid`
+| Standalone `Cornerstone` (`ALLOC_ZERO_HEAP` C11/C23) and *Tenebris & Lux* run live; OS desktop
+  cartridge hosting (`cornerstone_cartridge_v1`) stages behind Goal 1.
+
+| *Track 7* (Ops/Audit)
+| `+1:GROUNDED`
+| `omnicheck` (`17` auditors, `284` Rust tests), Go `omni` conductor, Git hooks, `ALGO-02 V2`
+  sealing ledger, and 5-Volume `.adoc`/PDF publishing pipeline active live.
+|===
+
+[TIP%unbreakable]
+====
+*How to Read `+1:GROUNDED` vs. `0:AWAIT` Rows:* A `0:AWAIT` status is not broken code -- it is an
+intentional staging lock. Because Track 0 Floor `0..4`, Track 3's immutable Scripture corpus, Track
+7's `omnicheck` validator, and standalone `FaithNet` / `Cornerstone` already pass automated tests on
+disk, upper Tracks wait calmly until lower ABIs freeze rather than building castles on wet concrete.
+====
+// -------------------------------------------------------------- end::earned-layers-over-prefixes[]
+// ---[ T.2: THE EIGHT-TRACK BATON PIPELINE ]--------------------- tag::eight-track-baton-pipeline[]
+
+<<<
+
+// [PAGE 08: Theorem 3.0 -- 70-Col Eight-Track Baton Diagram (Unbroken on One Sheet)]
+[#eight-track-baton-pipeline]
+== The Eight-Track Boot-to-App Ladder and Four Batons
+
+Reorganizing around eight chronological Tracks aligns the filesystem directly with electricity and
+time. The diagram below fits inside `70` columns so print margins never distort a single wire; trace
+it strictly from top (`t = 0`) to bottom (`Goal 2`), noting the four named batons crossing walls:
+
+.The Eight-Track Power-On to Cartridge Baton Pipeline (Architecture)
+[source,text]
+----
++----------------------------------------------------------------+
+| t=0 CONSTITUTION: manifest.omni | manifest.tape | SYNTAX/KEY   |
++----------------------------------------------------------------+
+                                |
+                                v  Constitutional Ground
++----------------------------------------------------------------+
+| TRACK 0: Silicon, Boot, HAL & Probes (data->bedrock->hal)      | <1>
+|  208B RegBank | 512B Sectors | 64 MiB Rescue | 33 C/C++ Hdrs   |
++----------------------------------------------------------------+
+                                |
+                                v  Baton 1: RegBank, Probes & Boot
++----------------------------------------------------------------+
+| TRACK 1: Core Runtime, VM, Cognitive Kernel & DAR (1.42 MB)    |
+|  <==> Baton 2A: Native Lexicon & Boot Tapes <==> [TRACK 2]     |
++----------------------------------------------------------------+
+                                |
+                                v  Baton 2B: Armed VM, T4 & DAR
++----------------------------------------------------------------+
+| TRACK 3: Storage, VFS & Grounded Memory (64,765 Scripture ROM) |
++----------------------------------------------------------------+
+                                |
+                                v  Baton 3A: Vaults & Config ROMs
++----------------------------------------------------------------+
+| TRACK 4: Sovereign Comms, Firewall & IPC (Before Login!)       | <2>
+|  <==[ 512B 0xFA17 Seam ]==> FaithNet/ (Standalone Go 1.26.8)   |
++----------------------------------------------------------------+
+                                |
+                                v  Baton 3B: Peer & Airlock Guard
++----------------------------------------------------------------+
+| TRACK 5 [GOAL 1]: Login -> Desktop Home (3072 MiB / 350 VRAM)  | <3>
++----------------------------------------------------------------+
+                                |
+                                v  Baton 4: Bounded Session & VRAM
++----------------------------------------------------------------+
+| TRACK 6 [GOAL 2]: Cornerstone Motor (ALLOC_ZERO_HEAP)          | <4>
+|  <==[ cornerstone_cartridge_v1 C ABI ]==> Tenebris-and-Lux/    |
++----------------------------------------------------------------+
+TRACK 7 RAIL: omnicheck (284 tests), omni, Hooks, Docs (0 kernel bloat)
+----
+
+<<<
+
+// [PAGE 09: Theorem 3.1 -- Callouts 1..4, Plain-Language Walkthrough & Dijkstra/Saltzer Proofs]
+<1> `Track 0` takes cold custody of bare metal (`BIOS`/`UEFI`/`Multiboot`) or a Linux host
+    (`Host-in-Waiting`), establishing `Min <-> Ideal <-> Max` elasticity and signed `-13..0..+13`
+    pronoun/CSR registers before any higher code executes.
+<2> `Track 4` mounts *before* user Login so sovereign firewall rules, peer context verification,
+    and the out-of-process `0xFA17` `512`-byte `FaithNet` bridge stand armed before sessions open.
+<3> `Track 5` reaches **Goal 1 (`Boot -> Login -> Desktop Home`)**, binding the `CPI-SI` operator
+    handshake (`operator_database.json`) to the live HUD within `3,072 MiB` RAM and `350 MiB` VRAM.
+<4> `Track 6` reaches **Goal 2 (`Open Application`)**: `Cornerstone` supplies `ALLOC_ZERO_HEAP`
+    timing, software-raster fallback (`+*_fallback.h+`), and audio mixing, snapping *Tenebris & Lux*
+    in cleanly across the frozen `cornerstone_cartridge_v1` C ABI.
+
+If you are newer to systems diagrams, read each downward arrow as a **verified security gate**: no
+Track wakes up until the baton above passes inspection. Two classic computer-science theorems prove
+why this ordering works cleanly from a `64 MiB` rescue disk to a modern laptop:
+
+* *Strict Bottom-Up Proofability (`Dijkstra, 1968`):* In _The Structure of the
+  "THE"-Multiprogramming System_ (cf. <<dijkstra1968>>), Edsger Dijkstra organized an operating
+  system into strict levels (`Level 0` processor allocation through `Level 5` user programs) so
+  every layer could be tested exhaustively in isolation before activating the layer above it.
+  OmniCode extends Dijkstra's proof discipline across `Tracks 0..6`, verifying silicon registers
+  (`Track 0`), VM safety (`Track 1`), language semantics (`Track 2`), and immutable ROM vaults
+  (`Track 3`) ahead of human interaction.
+* *End-to-End Cartridge Boundaries (`Saltzer, Reed & Clark, 1984`):* In _End-to-End Arguments in
+  System Design_ (cf. <<saltzer1984>>), Saltzer, Reed, and Clark proved that lower transport and OS
+  layers should provide clean, general primitives rather than absorbing fragile application-specific
+  semantics. Putting `512B` framing inside `Track 4` / `FaithNet` and zero-heap raster primitives
+  inside `Cornerstone` while keeping Sacyra RPG lore strictly inside *Tenebris & Lux* enforces that
+  exact separation -- keeping OS binaries small, reusable, and immune to application churn.
+
+<<<
+
+// [PAGE 10: Theorem 3.2 -- Eight-Track Baton Matrix & Q&A]
+.The Eight-Track Baton Handoff, Ownership, and Memory Budget Matrix
+[%unbreakable,cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| Track | Baton Received | Core Responsibility | Budget / Isolation Contract
+
+| *Track 0*
+| `t = 0` Constitution
+| Silicon probes, `208B` `RegBank`, `Tryte5` sentinels, `HAL`, bootloaders.
+| `0` external crates; `64 MiB` rescue floor; downward-only DAG root.
+
+| *Track 1*
+| *Baton 1* (`BootInfo`)
+| Deterministic VM, cognitive kernel, `T4` quad-state logic, `DAR` rewind.
+| `1.42 MB` safe arena ceiling; depends strictly on Track 0 + Track 2 lexicon.
+
+| *Track 2*
+| *Baton 2A* (Handshake)
+| `.omni` / `.tape` living lexicon, parser, boot tapes, standard library.
+| Bidirectional lockstep with Track 1; zero runtime GUI or network imports.
+
+| *Track 3*
+| *Baton 2B* (Armed VM)
+| VFS, immutable `64,765`-file Scripture corpus, ROM schemas, scrolls.
+| Read-only sealed ROM core separated cleanly from mutable user/episodic vaults.
+
+| *Track 4*
+| *Baton 3A* (Vaults/ROM)
+| Sovereign wire framing, firewall walls, DNS, IPC, `FaithNet` `0xFA17` seam.
+| Mounted *pre-login*; out-of-process Go `1.26.8` neighbor prevents kernel halts.
+
+| *Track 5*
+| *Baton 3B* (Airlock)
+| *Goal 1:* `CPI-SI` Login (`operator_database.json`) -> Desktop Home HUD.
+| Honors `3,072 MiB` RAM floor & `350 MiB` display VRAM protection strictly.
+
+| *Track 6*
+| *Baton 4* (Session)
+| *Goal 2:* `Cornerstone` presentation motor & sandboxed cartridge slots.
+| `ALLOC_ZERO_HEAP` fixed pools + frozen `cornerstone_cartridge_v1` C ABI.
+
+| *Track 7*
+| Cross-Cutting Audit
+| `omnicheck` (`284` tests), `omni` Go CLI, Git hooks, Guide/PDF publishing.
+| Out-of-band tooling rail: zero validator bloat compiled into `Track 0..6`.
+|===
+
+[qanda]
+Why does Track 4 Networking mount before Track 5 Login instead of after the desktop appears?::
+Mounting `Track 4` before `Track 5` ensures sovereign firewall policy, peer identity verification,
+and offline `FaithNet` queuing guard the machine the instant a human or CPI-SI session opens. If
+networking waited until after desktop login, an unguarded startup window could expose session
+tokens or stall login waiting on unreachable cloud endpoints.
+
+Why keep Track 7 completely off the vertical boot spine?::
+Development validators, documentation compilers, and Git hooks exist to *verify* the OS at build and
+review time, never to consume RAM or attack surface inside a running bare-metal kernel. Keeping
+`Track 7` on a parallel audit rail preserves tiny runtime footprints (`64 MiB` rescue to `1.42 MB`
+VM arena) while enforcing `5-Block` quality across every single Track.
+// --------------------------------------------------------------- end::eight-track-baton-pipeline[]
+// ---[ T.3: GRACEFUL FAILURE RECOVERY LADDER ]--------------------- tag::graceful-recovery-ladder[]
+
+<<<
+
+// [PAGE 11: Theorem 4.0 -- Reverse-Order Resilience: Max -> Ideal -> Min Recovery Ladder]
+[#graceful-recovery-ladder]
+== Reverse-Order Resilience: The `Max -> Ideal -> Min` Failure Recovery Ladder
+
+Forward boot chronology pays its highest engineering dividend the moment something breaks. In a
+monolithic system with circular dependencies, a GPU driver timeout, dropped network cable, or
+faulty game script often freezes the whole machine because lower services implicitly depend on
+upper services staying alive. Because OmniCode passes batons strictly *upward*, every fault walks
+cleanly *downward* along the exact inverse ladder (`Max -> Ideal -> Min`):
+
+.Reverse-Chronology Degradation Across Tracks 6 Down to 0
+[%unbreakable,cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| Fault Origin | Triggered State | Immediate Containment Action | Preserved Living Floor Below
+
+| *Track 6* (Cartridge)
+| `-1:ROLLBACK`
+| Unload faulty cartridge pool cleanly via `cornerstone_cartridge_v1` fence.
+| `Track 5` Desktop Home stays responsive (`60fps`), user session untouched.
+
+| *Track 5* (Display/HUD)
+| `Safe Mode`
+| Drop compositor cleanly into text/framebuffer Safe Mode terminal.
+| `Tracks 0..4` (storage, firewall, `FaithNet`, `DAR`) remain armed live.
+
+| *Track 4* (Link/Peer)
+| `0:AWAIT` (Island)
+| Seal offline island mode; `FaithNet` queues `512B` sectors locally on disk.
+| Zero cloud spinners; desktop, local AI models, and apps work offline 100%.
+
+| *Track 3* (Mutable VFS)
+| `Safe ROMs`
+| Lock damaged mutable vault read-only; roll back via `DAR` delta logs.
+| Immutable `64,765`-file Scripture ROM and Track `0..2` binaries stay intact.
+
+| *Track 1 / 0* (Critical)
+| `State 0 Beacon`
+| Halt upper execution; emit diagnostic telemetry on `COM1` serial beacon.
+| `64 MiB` rescue floor + `208B` `RegBank` dump allow exact hardware diagnosis.
+|===
+
+[TIP%unbreakable]
+====
+*How to Read This Failure Ladder (Why Stepping Down One Rung Beats Crashing):* Notice that every row
+in the table preserves *everything underneath it*. Losing Wi-Fi (`Track 4`) never kicks you out of
+your desktop (`Track 5`) or wipes unsaved work (`Track 3`); it simply flips the network rung to
+`0:AWAIT` until packets return, then climbs back upward cleanly (`Min -> Ideal -> Max`) without a
+reboot. That elasticity turns hardware limits and flaky links from emergencies into ordinary states.
+====
+// ----------------------------------------------------------------- end::graceful-recovery-ladder[]
+// ---[ T.4: THEOREM HANDOFF & BODY CONTRACT ]------------------------------ tag::theorem-contract[]
+
+We have now grounded all three structural pillars of OmniCode's boot chronology: why organic earned
+layers under Parnas modularity replace flat `L0..L4` prefixes (`<<earned-layers-over-prefixes>>`),
+how four strict batons carry execution from cold Track 0 silicon through Goal 1 and Goal 2
+(`<<eight-track-baton-pipeline>>`), and why strict upward handoffs guarantee deterministic downward
+recovery (`<<graceful-recovery-ladder>>`). Block 4 now subjects those design claims to explicit
+counterexamples, operational hazards, reproducible CLI checks, and falsification gates.
+
+// :body-contract: archetype=documentation.theorem|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// WHY (Everyday builders + Systems engineers): Shows visible boot-order fault signals plainly
+// while pinning the reproducible Track 0 and publishing verification bench against live disk files.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Validity vs. Soundness + Worked Counterexample | P.2 Hazards | P.3 5-Gate Bash Bench
+// P.4 Falsification Criteria | P.5 Quad-State T4 Matrix | P.6 :audit-contract:
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS ]------------------------ tag::proofs-bridge-validity-soundness[]
+
+<<<
+
+// [PAGE 12: Audit 5.0..5.1 -- Validity vs. Soundness, Worked Counterexample & Hazards]
+[#p03-proofs-audit]
+== Verification and Proofs: Testing Boot Order Against Real Faults
+
+In strict systems verification, **validity** confirms that our eight-track diagram is internally
+coherent on paper (every baton names a real producer and consumer), while **soundness** verifies
+whether real compilers, linkers, CTest probes, and `.toml` rules actually enforce that order on
+silicon without hidden circular leaks.
+
+// tag::ch-proofs-check[]
+*Worked Engineering Counterexample (What Breaks When Track Order Reverses):* Consider two seemingly
+harmless shortcuts engineers often take under deadline pressure:
+
+1. *Shortcut A (Deferring Track 4 Until After Track 5 Login):* Suppose desktop login opens before
+   firewall walls and peer checks (`Track 4`) arm, intending to "start networking in the
+   background." On a hostile LAN or offline host, either (a) background daemons emit unfiltered
+   packets before firewall policy loads, violating sovereign airlock guarantees, or (b) login hangs
+   waiting on remote DNS/identity probes, turning a local workstation into a brick whenever the
+   internet drops. Mounting `Track 4` *before* `Track 5` eliminates both failure modes structurally:
+   offline hosts drop cleanly to `0:AWAIT` Island *before* login renders, so local credentials
+   (`operator_database.json`) unlock the desktop instantaneously with zero network wait.
+2. *Shortcut B (Letting Track 1 Import a Track 5 Display Helper):* Suppose a VM debug routine inside
+   `Track 1` includes a convenience font helper from `Track 5`. The moment a GPU driver faults in
+   `Track 5` and triggers `Safe Mode`, `Track 1` can no longer link or boot cleanly inside the
+   `64 MiB` rescue floor -- collapsing the Failure Recovery Ladder into one brittle knot. Track
+   `.toml` downward-only DAG enforcement catches that illegal upward import at compile time.
+// end::ch-proofs-check[]
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: OPERATIONAL HAZARDS ]-------------------------- tag::proofs-hazards-warnings-cautions[]
+
+[#p03-hazards]
+=== Operational Hazards Guarded by Boot Discipline
+
+// tag::ch-proofs-hazards[]
+[WARNING%unbreakable]
+====
+1. *Upward Dependency Leaks Across `.toml` Boundaries:* Any Cargo crate or C header in `Track N`
+   importing symbols from `Track N+1` breaks Dijkstra bottom-up testability and triggers immediate
+   `-1:ROLLBACK` inside Track 7 audit gates. +
+2. *Confusing Staged `0:AWAIT` Subsystems With Live Silicon:* Claiming `Track 5` desktop login or
+   `Track 0` UEFI bootloaders run live before their code exists on disk destroys reader trust and
+   violates honest `v0.1.3-dev` reporting. Keep `+1:GROUNDED` vs. `0:AWAIT` boundaries explicit. +
+3. *Breaking the `72`-Col Diagram or Exact `100`-Col Beam Invariant:* Allowing verbatim `----`
+   architecture maps to exceed `72` columns wraps box borders in A4 PDF prints, while even a
+   `99`-col or `101`-col `// ---` beam fails the `omnicheck` exact `100`-col open-seam gate.
+====
+// end::ch-proofs-hazards[]
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE VERIFICATION BENCH ]--------------------- tag::proofs-reproducible-bench[]
+
+<<<
+
+// [PAGE 13: Audit 5.2..5.3 -- Reproducible 5-Gate Bench & Falsification Criteria]
+[#p03-bench]
+=== Reproducible Five-Gate Verification Bench
+
+Every architectural claim and Track 0 metric on this page can be audited offline directly from the
+`omnicode/` repository root using strictly native tools (`0` Python, `0` external network calls):
+
+// tag::ch-proofs-probe[]
+[source,bash]
+----
+# 1. Confirm live Track 0 Cargo (350 tests) & CMake/CTest (43 probes) bedrock floor
+export CARGO_TARGET_DIR="/home/professorseanex/OmniCode/omnicode/target"
+cargo test --manifest-path \
+  "<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml" && \
+ctest --test-dir "$CARGO_TARGET_DIR/cmake_track0" --output-on-failure
+ifndef::omnicode-chapter-mode[]
+
+# 2. Enforce <= 100-col ceiling & exact 100-col open-border beams on this treatise
+CH="docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture"
+C1="chapter_01_vision_and_baseline"
+DOC="$CH/$C1/page_027-042_boot_chronology_and_the_eight_track_baton.adoc"
+awk 'length($0) > 100 { print NR ":" length($0) }' "$DOC"
+awk '/^\/\/ (===|---)/ && length($0) != 100 { print NR ":" length($0) }' "$DOC"
+
+# 3. Validate syntax, zero-warning PDF build, 5-Block structure & ALGO-02 V2 seal
+adocweave check --summary "$DOC" && \
+asciidoctor-pdf --failure-level=WARN -o /tmp/p003_check.pdf "$DOC" && \
+./target/release/omnicheck doc -v "$DOC" && \
+./target/release/omnicheck seal --verify "$DOC"
+endif::[]
+----
+// end::ch-proofs-probe[]
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION CRITERIA ]--------------------- tag::proofs-falsification-accessibility[]
+
+[#p03-falsification]
+=== Falsification Criteria
+
+Any independent engineer or reader can falsify the central architectural claims of this treatise by
+demonstrating any one of the following four concrete conditions:
+
+// tag::ch-proofs-falsify[]
+1. *Broken Downward DAG:* Show a single live Track 0 C/C++ header or Rust module importing an upper
+   Track (`1..7`) symbol or external crates.io dependency while still passing `omnicheck`.
+2. *Unverified Bedrock Metrics:* Run `cargo test` and `ctest` on Track 0 and observe fewer than `33`
+   freestanding headers, `43` CTest probes, or `350` Cargo tests without an explicit ledger update.
+3. *Circular Recovery Collapse:* Demonstrate a `Track 6` cartridge fault or `Track 4` network loss
+   that forces a lower Track (`0..3`) to panic instead of stepping cleanly down one recovery rung.
+4. *Typography or Seal Drift:* Show any line `+> 100+` columns, any wrapped box border inside the
+   paired A4 PDF, any `asciidoctor-pdf --failure-level=WARN` error, or an invalid `OMNI-SEAL-V2`.
+// end::ch-proofs-falsify[]
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: QUAD-STATE T4 AUDIT MATRIX ]--------------------------- tag::proofs-t4-verdict-matrix[]
+
+<<<
+
+// [PAGE 14: Audit 5.4 & Closing 6.0 -- T4 Matrix & Grounded Verdicts]
+[#p03-t4-matrix]
+=== Quad-State `T4` Audit Verdict Matrix
+
+.Quad-State `T4` Verdict Gate Governing Logical Page 03
+[%unbreakable,cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| `T4` Pole | Verdict Signal | Observed Trigger Condition | Mandatory Structural Action
+
+| *Clear (`+1`)*
+| `+1:PROCEED`
+| Track 0 proofs hold, exact `100`-col beams, `+<= 72+`-col map, `0` PDF warns, valid V2 seal.
+| *Publish & Wire:* Lock revealed span, wire `page_014-026` forward `xref:`, feed `chapter.adoc`.
+
+| *Catch (`0`)*
+| `0:AWAIT`
+| Upper clean-room Tracks (`hal/boot`, `1..2`, `5`) or Chapter PDF render intentionally paused.
+| *Hold Honestly:* Mark staged surfaces `0:AWAIT` explicitly without fabricating live claims.
+
+| *Throw (`-1`)*
+| `-1:ROLLBACK`
+| Upward `.toml` import leak, line `+> 100+` cols, split visual callout, or broken `xref:`.
+| *Rewind Cleanly:* Revert drifted section via `DAR`/edit and re-run all five bench gates.
+
+| *Tripwire (`NULL`)*
+| `NULL:HALT`
+| Non-ASCII/CR byte, private archive mount path inside `omnicode/docs/`, or seal mismatch.
+| *Hard Stop:* Freeze publishing at once until quarantine and ledger integrity are restored.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS CONTRACT ]----------------------------------------------- tag::proofs-contract[]
+
+Every boot-order invariant, recovery rung, and hardware metric above now stands pinned to
+reproducible checks and explicit falsification gates, clearing the final verdicts below.
+
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// WHY: Dual-audience closing -- summarizes the 8-Track boot baton plainly for everyday builders,
+// while sealing architectural handoffs, T4 states, and derived 3rd-key ledger reconciliation.
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Verdicts | C.2 Sibling Routing & T4 Closing Switch | C.3 Appendix & Refs | C.4 3rd Key
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICTS ]------------------------------------ tag::statement-premise-verdict[]
+
+[#p03-verdict]
+== Closing Statement: Foundation First, Batons in Order
+
+Walking from Track 0's live hardware floor through Parnas modularity, Dijkstra proof layers, and
+reverse-order recovery establishes three verifiable verdicts:
+
+// tag::ch-closing-verdicts[]
+1. *Earned Layers Beat Numbered Shells:* Modular folders (`data`, `bedrock`, `hal`, `runtime`,
+   `immune`) locked by `.toml` downward DAGs hide internal secrets cleanly (cf. <<parnas1972>>)
+   while separating `+1:GROUNDED` silicon today from staged `0:AWAIT` horizons.
+2. *Four Strict Batons Deliver Both Core Goals:* Verified structs passing upward from `Track 0`
+   (`208B` `RegBank`, `512B` sectors) through `Tracks 1..3` and pre-login `Track 4` (`0xFA17`
+   `FaithNet` guard) deliver **Goal 1** (`Track 5` Desktop Home inside `3,072 MiB` RAM / `350 MiB`
+   VRAM) and **Goal 2** (`Track 6` `Cornerstone` cartridges) with zero Track 7 bloat (cf.
+   <<dijkstra1968>>, <<saltzer1984>>).
+3. *Upward Batons Guarantee Downward Resilience:* Because no lower Track borrows from upstairs,
+   every runtime fault steps down one rung along the `Max -> Ideal -> Min` recovery ladder cleanly.
+// end::ch-closing-verdicts[]
+
+With boot chronology fixed, Logical Page `04` next maps the *Clean-Room Tree & Five Pillars*.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONSUMERS & ACTIVE T4 CLOSING SWITCH ]--------------- tag::statement-switch-consumers[]
+
+<<<
+
+// [PAGE 15: Closing 6.1, Witness, Appendix A & References]
+[#p03-handoff]
+=== Ecosystem Routing, Active `T4` Switch, and Derived Witness
+
+[horizontal,labelwidth=28,itemwidth=72]
+*Previous Sibling Page*::
+xref:page_014-026_the_os_is_the_model_and_equal_footing.adoc#axioms-scope[Logical Page 02
+(pp. 014-026)]: The OS Is the Model, Equal Footing, and Live Silicon Calibration.
+*Next Sibling Page*::
+xref:page_043-057_clean_room_staging_tree_and_workspace_topology.adoc#staging-ground-rules[Logical
+Page 04 (pp. 043-057)]: Clean-Room Staging Tree, Gitlink Gears, and Aperture Quarantine.
+*Archived Vision Seed*:: Inspect
+xref:../../../archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Archived Architecture &
+Vision Treatise] and Track 0's `TRACK.adoc` on disk for live Floor `0..4` CTest benches.
+*Tagged Reuse*:: Exports `tag::earned-layers-over-prefixes[]`, `tag::eight-track-baton-pipeline[]`,
+and `tag::graceful-recovery-ladder[]` into `chapter.adoc` (`0` duplicated prose).
+
+*Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** Print span balanced visually, `adocweave` `errors=0`, `asciidoctor-pdf` clean at
+  `--failure-level=WARN`, `omnicheck doc -v` `5/5 +1:STANDARD`, and `ALGO-02 V2` seal verified.
+* **`0:AWAIT`:** Logical Pages `05..07` and compiled Chapter `01` PDF rendering remain explicitly
+  held at `0:AWAIT` while `chapter.adoc` transcludes Movements `I..IV` cleanly.
+* **`-1:ROLLBACK`:** Any line overflow (`+> 100+` cols), wrapped `72`-col diagram border, or
+  ungrounded `+1:GROUNDED` claim rewinds immediately into proof-stage repair before sealing.
+* **`NULL:HALT`:** Any non-ASCII/CR byte, private mount path inside `omnicode/docs/`, or invalid
+  `OMNI-SEAL-V2` cryptographic signature locks publication immediately.
+
+// tag::ch-closing-witness[]
+[quote, "Exodus 3:14 (WEB) -- Derived Block 5 Third Key [C6.135[0+---]]"]
+____
+God said to Moses, "I AM WHO I AM," and he said, "You shall tell the children of Israel this:
+'I AM has sent me to you.'"
+____
+// end::ch-closing-witness[]
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: SCHOLARLY REFERENCES ]------------------------------------ tag::statement-back-matter[]
+
+<<<
+
+// [PAGE 16: Appendix A (Reader Audit Guide) & References]
+[appendix]
+[#p03-appendix]
+== Independent Verification Protocol for Every Reader
+
+Everyday builders can verify every literature citation, hardware count, and cryptographic seal in
+this treatise independently without privileged access (`Acts 17:11`):
+
+. *Verify Academic Sources:* Look up <<dijkstra1968>>, <<parnas1972>>, and <<saltzer1984>> by their
+  listed DOIs below to compare OmniCode's strict eight-track DAG and cartridge boundary directly
+  against foundational operating-systems research.
+. *Verify Track 0 Silicon Suites:* Run `cargo test` and `ctest` on Track 0 directly on disk to
+  confirm `33` freestanding headers, `43` CTest hardware probes, and `350` passing Cargo tests.
+. *Verify Cryptographic Ledger Parity:* Run `./target/release/omnicheck seal --verify` to confirm
+  verbatim `Ezra 3:10` and `Luke 1:3` witness text plus HMAC-SHA256-96 ledger parity.
+
+[bibliography]
+[#statement-references]
+== References
+
+* [[[dijkstra1968,1]]] Edsger W. Dijkstra. _The Structure of the "THE"-Multiprogramming System_.
+  Communications of the ACM, 11(5):341-346, May 1968 (`doi:10.1145/363095.363143`).
+* [[[parnas1972,2]]] David L. Parnas. _On the Criteria To Be Used in Decomposing Systems into
+  Modules_. Communications of the ACM, 15(12):1053-1058, December 1972
+  (`doi:10.1145/361598.361623`).
+* [[[saltzer1984,3]]] Jerome H. Saltzer, David P. Reed, and David D. Clark. _End-to-End Arguments
+  in System Design_. ACM Transactions on Computer Systems, 2(4):277-288, November 1984
+  (`doi:10.1145/357401.357402`).
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Ezra 3:10`, `Luke 1:3`, `OMNI-SEAL-V2`), anchors the
+// dual-audience WHY contract, and holds derived 3rd-key ledger fields for minting.
+// WHY: Plain boot chronology meets verified Track 0 silicon floors and strict downward DAG proofs.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Exodus 3:14 (open:WEB) [C6.135[0+---]]
+// :scripture-third-key-text: "God said to Moses, \"I AM WHO I AM,\" and he said, \"You shall \
+//   tell the children of Israel this: 'I AM has sent me to you.'\""
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

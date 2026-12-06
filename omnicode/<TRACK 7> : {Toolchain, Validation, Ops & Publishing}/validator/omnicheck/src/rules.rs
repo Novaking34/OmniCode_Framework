@@ -156,6 +156,10 @@ pub struct RuleSet {
     pub forbidden_allocs: Vec<String>,
     /// Documentation tokens satisfying C/C++ header brief requirements.
     pub c_doc_markers: Vec<String>,
+    /// Real compiler/AST hover docstring tokens required on Option A C/C++ files.
+    pub c_ast_doc_markers: Vec<String>,
+    /// When `true`, forbids `///`/`//!` doc comments on Option A `// | ||` framed lines.
+    pub c_forbid_framed_line_doc: bool,
     /// Ordered 5-Block envelope keywords required on active `.tape` lines.
     pub tape_spine: Vec<String>,
     /// Directional flow operators expected in documented `.omni`/`.tape` code.
@@ -292,6 +296,10 @@ pub struct RuleSet {
     pub open_require_intake_posture: bool,
     /// Security gate rejecting any contradiction between `@intake_posture` and wiring.
     pub open_require_posture_honesty: bool,
+    /// Full standard gate requiring room-welded `DOC:` comments inside `Z=0` chambers.
+    pub open_require_room_doc: bool,
+    /// Permits `O.x.y` sub-room dividers inside `O.1..O.4` while pinning `O.0..O.6`.
+    pub open_allow_subrooms: bool,
     /// Mandatory Block 2 fractal mini-machine chambers (`O.1`..`O.6`).
     pub open_standard_chambers: Vec<String>,
     /// Mandatory Vestibule flow markers (`V-SPACE`, `OPENING`, `BODY`).
@@ -300,6 +308,10 @@ pub struct RuleSet {
     pub open_posture_keys: Vec<String>,
     /// Canonical TOML Opening Block host classes (`toml_opening`, `cargo_opening`).
     pub open_toml_classes: Vec<String>,
+    /// Canonical CMake Opening Block host classes (`cmake_orchestrator`, `cmake_module`).
+    pub open_cmake_classes: Vec<String>,
+    /// Canonical C/C++ Opening Block host classes (`c_header`..`c_probe`).
+    pub open_c_classes: Vec<String>,
     /// Canonical body conformance token emitted for `FAILED` (`NULL:ERROR`) violations.
     pub body_tier_failed: String,
     /// Canonical body conformance token emitted for legacy/outdated (`-1:OUTDATED`) files.
@@ -339,6 +351,14 @@ pub struct RuleSet {
     pub body_flow_markers: Vec<String>,
     /// Canonical TOML Body Block host classes (`toml_body`, `cargo_body`).
     pub body_toml_classes: Vec<String>,
+    /// Canonical CMake Body Block host classes (`cmake_orchestrator`, `cmake_module`).
+    pub body_cmake_classes: Vec<String>,
+    /// Canonical C/C++ Body Block host classes (`c_header`..`cpp_probe`).
+    pub body_c_classes: Vec<String>,
+    /// Canonical Rust Body Block host classes (`rust_lib`, `rust_bin`, `rust_probe`).
+    pub body_rust_classes: Vec<String>,
+    /// Canonical Go Body Block host classes (`go_pkg`, `go_cmd`).
+    pub body_go_classes: Vec<String>,
     /// Core `@body_contract` keys verified against active Block 3 cogs.
     pub body_contract_keys: Vec<String>,
     /// Failure status string reported for broken/dishonest Block 4 Audit QA (`NULL:ERROR`).
@@ -378,6 +398,14 @@ pub struct RuleSet {
     pub audit_flow_markers: Vec<String>,
     /// Canonical TOML Block 4 host classes (`toml_audit`, `cargo_audit`).
     pub audit_toml_classes: Vec<String>,
+    /// Canonical CMake Block 4 host classes (`cmake_orchestrator`, `cmake_module`).
+    pub audit_cmake_classes: Vec<String>,
+    /// Canonical C/C++ Block 4 host classes (`c_*` and `cpp_*`).
+    pub audit_c_classes: Vec<String>,
+    /// Canonical Rust Block 4 host classes (`rust_lib`, `rust_mod`, `rust_bin`).
+    pub audit_rust_classes: Vec<String>,
+    /// Canonical Go Block 4 host classes (`go_pkg`, `go_main`).
+    pub audit_go_classes: Vec<String>,
     /// Canonical 4x4 epistemic proof sections
     /// (`always_pass`, `never_fail`, `assertions`, `emergence`).
     pub audit_proof_sections: Vec<String>,
@@ -419,6 +447,16 @@ pub struct RuleSet {
     pub closing_flow_markers: Vec<String>,
     /// Core `@closing_contract` keys verified against live Block 5 output ports.
     pub closing_contract_keys: Vec<String>,
+    /// Canonical TOML Closing Block host classes (`toml_closing`, `cargo_closing`).
+    pub closing_toml_classes: Vec<String>,
+    /// Canonical CMake Closing Block host classes (`cmake_orchestrator`, `cmake_module`).
+    pub closing_cmake_classes: Vec<String>,
+    /// Canonical C/C++ Closing Block host classes (`c_header`..`cpp_probe`).
+    pub closing_c_classes: Vec<String>,
+    /// Canonical Rust Closing Block host classes (`rust_lib`, `rust_mod`, `rust_bin`).
+    pub closing_rust_classes: Vec<String>,
+    /// Canonical Go Closing Block host classes (`go_pkg`, `go_cmd`).
+    pub closing_go_classes: Vec<String>,
 }
 
 impl RuleSet {
@@ -447,16 +485,24 @@ impl RuleSet {
             verdict_rollback: "-1:ROLLBACK".to_string(),
             verdict_halt: "NULL:HALT".to_string(),
             c_standards: svec(&["c99", "c11", "c17", "c23"]),
-            cpp_standards: svec(&["c++20", "c++23"]),
+            cpp_standards: svec(&["c++17", "c++20", "c++23"]),
             zero_heap_layers: svec(&["bedrock"]),
             test_exempt_dirs: svec(&["tests"]),
             forbidden_includes: svec(&["<stdio.h>", "<stdlib.h>", "<string.h>"]),
             forbidden_allocs: svec(&["malloc", "calloc", "realloc", "free"]),
-            c_doc_markers: svec(&["/**", "///", "@role", "PURPOSE & ARCHITECTURAL ROLE:"]),
+            c_doc_markers: svec(&[
+                "/**",
+                "/**<",
+                "///",
+                "@role",
+                "PURPOSE & ARCHITECTURAL ROLE:",
+            ]),
+            c_ast_doc_markers: svec(&["/**", "/*!", "/**<"]),
+            c_forbid_framed_line_doc: true,
             tape_spine: svec(&["METADATA", "HEAD", "BODY", "AUDIT", "REEL"]),
             flow_operators: svec(&["-->", "<--", ":=", "<=>", "v--"]),
             forbid_shebang: true,
-            rust_doc_prefixes: svec(&["//!", "///"]),
+            rust_doc_prefixes: svec(&["//!", "///", "/*!", "/**"]),
             max_external_deps: 0,
             go_min_version: "1.26".to_string(),
             go_doc_prefixes: svec(&["//"]),
@@ -543,6 +589,8 @@ impl RuleSet {
             open_require_dual_audience: true,
             open_require_intake_posture: true,
             open_require_posture_honesty: true,
+            open_require_room_doc: true,
+            open_allow_subrooms: true,
             open_standard_chambers: svec(&["O.1", "O.2", "O.3", "O.4", "O.5", "O.6"]),
             open_vestibule_markers: svec(&["V-SPACE", "OPENING", "BODY"]),
             open_posture_keys: svec(&[
@@ -552,8 +600,29 @@ impl RuleSet {
                 "read_only",
                 "egress",
                 "python",
+                "strict_warnings",
+                "freestanding",
+                "extern_c",
+                "asm_safe",
+                "no_std",
+                "no_std_crate",
+                "repr_c",
+                "zero_unsafe",
+                "cgo",
+                "no_leak",
             ]),
             open_toml_classes: svec(&["toml_opening", "cargo_opening"]),
+            open_cmake_classes: svec(&["cmake_orchestrator", "cmake_module"]),
+            open_c_classes: svec(&[
+                "c_header",
+                "c_sub_orchestrator",
+                "c_unit",
+                "c_probe",
+                "cpp_header",
+                "cpp_sub_orchestrator",
+                "cpp_unit",
+                "cpp_probe",
+            ]),
             body_tier_failed: "NULL:ERROR".to_string(),
             body_tier_outdated: "-1:OUTDATED".to_string(),
             body_tier_minimal: "0:MINIMAL".to_string(),
@@ -581,6 +650,19 @@ impl RuleSet {
             ]),
             body_flow_markers: svec(&["PROTO", "BODY", "AUDIT"]),
             body_toml_classes: svec(&["toml_body", "cargo_body"]),
+            body_cmake_classes: svec(&["cmake_orchestrator", "cmake_module"]),
+            body_c_classes: svec(&[
+                "c_header",
+                "c_sub_orchestrator",
+                "c_unit",
+                "c_probe",
+                "cpp_header",
+                "cpp_sub_orchestrator",
+                "cpp_unit",
+                "cpp_probe",
+            ]),
+            body_rust_classes: svec(&["rust_lib", "rust_bin", "rust_probe"]),
+            body_go_classes: svec(&["go_pkg", "go_cmd"]),
             body_contract_keys: svec(&[
                 "class",
                 "archetype",
@@ -631,6 +713,19 @@ impl RuleSet {
             ]),
             audit_flow_markers: svec(&["AUDIT", "CLOSING", "T4"]),
             audit_toml_classes: svec(&["toml_audit", "cargo_audit"]),
+            audit_cmake_classes: svec(&["cmake_orchestrator", "cmake_module"]),
+            audit_c_classes: svec(&[
+                "c_header",
+                "c_sub_orchestrator",
+                "c_unit",
+                "c_probe",
+                "cpp_header",
+                "cpp_sub_orchestrator",
+                "cpp_unit",
+                "cpp_probe",
+            ]),
+            audit_rust_classes: svec(&["rust_lib", "rust_mod", "rust_bin"]),
+            audit_go_classes: svec(&["go_pkg", "go_main"]),
             audit_proof_sections: svec(&[
                 "always_pass",
                 "never_fail",
@@ -686,13 +781,36 @@ impl RuleSet {
                 "t4_state",
                 "t4_positions",
                 "double_rail",
+                "triple_rail",
                 "proof_bound",
                 "lifecycle",
                 "commit_mode",
                 "witness_states",
                 "third_key",
+                "seal_macro",
+                "guard_close",
+                "extern_c_close",
+                "namespace_close",
+                "zero_heap",
+                "omni_null",
+                "readiness_probe",
+                "module_id",
                 "no_leak",
             ]),
+            closing_toml_classes: svec(&["toml_closing", "cargo_closing"]),
+            closing_cmake_classes: svec(&["cmake_orchestrator", "cmake_module"]),
+            closing_c_classes: svec(&[
+                "c_header",
+                "c_sub_orchestrator",
+                "c_unit",
+                "c_probe",
+                "cpp_header",
+                "cpp_sub_orchestrator",
+                "cpp_unit",
+                "cpp_probe",
+            ]),
+            closing_rust_classes: svec(&["rust_lib", "rust_mod", "rust_bin"]),
+            closing_go_classes: svec(&["go_pkg", "go_cmd"]),
         }
     }
 
@@ -1146,6 +1264,13 @@ pub fn parse_language_policies_toml(raw: &[u8], out: &mut RuleSet) -> Result<(),
                 out.forbidden_allocs = expect_list(&entry.val, key)?;
             }
             ("c_policy", "doc_markers") => out.c_doc_markers = expect_list(&entry.val, key)?,
+            ("c_policy", "ast_doc_markers") => {
+                out.c_ast_doc_markers = expect_list(&entry.val, key)?;
+            }
+            ("c_policy", "forbid_framed_line_doc") => {
+                out.c_forbid_framed_line_doc =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
             ("omni_policy", "tape_spine") => out.tape_spine = expect_list(&entry.val, key)?,
             ("omni_policy", "flow_operators") => {
                 out.flow_operators = expect_list(&entry.val, key)?;
@@ -1402,6 +1527,14 @@ pub fn parse_opening_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
                 out.open_require_posture_honesty =
                     parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
             }
+            ("opening_full_standard", "open_require_room_doc") => {
+                out.open_require_room_doc =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
+            ("opening_full_standard", "open_allow_subrooms") => {
+                out.open_allow_subrooms =
+                    parse_bool_field(expect_scalar(&entry.val, key)?, key)?;
+            }
             ("opening_full_standard", "open_standard_chambers") => {
                 out.open_standard_chambers = expect_list(&entry.val, key)?;
             }
@@ -1413,6 +1546,12 @@ pub fn parse_opening_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             }
             ("opening_full_standard", "open_toml_classes") => {
                 out.open_toml_classes = expect_list(&entry.val, key)?;
+            }
+            ("opening_full_standard", "open_cmake_classes") => {
+                out.open_cmake_classes = expect_list(&entry.val, key)?;
+            }
+            ("opening_full_standard", "open_c_classes") => {
+                out.open_c_classes = expect_list(&entry.val, key)?;
             }
             _ => {}
         }
@@ -1523,6 +1662,10 @@ pub fn parse_language_policies_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(
             "forbidden_includes" => out.forbidden_includes = split_pipe_list(&v),
             "forbidden_allocs" => out.forbidden_allocs = split_pipe_list(&v),
             "doc_markers" => out.c_doc_markers = split_pipe_list(&v),
+            "ast_doc_markers" => out.c_ast_doc_markers = split_pipe_list(&v),
+            "forbid_framed_line_doc" => {
+                out.c_forbid_framed_line_doc = parse_bool_field(&v, &k)?;
+            }
             "tape_spine" => out.tape_spine = split_pipe_list(&v),
             "flow_operators" => out.flow_operators = split_pipe_list(&v),
             "forbid_shebang" => out.forbid_shebang = parse_bool_field(&v, &k)?,
@@ -1648,10 +1791,24 @@ pub fn parse_opening_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
             "open_require_posture_honesty" => {
                 out.open_require_posture_honesty = parse_bool_field(&v, &k)?;
             }
+            "open_require_room_doc" => {
+                out.open_require_room_doc = parse_bool_field(&v, &k)?;
+            }
+            "open_allow_subrooms" => {
+                out.open_allow_subrooms = parse_bool_field(&v, &k)?;
+            }
             "open_standard_chambers" => out.open_standard_chambers = split_pipe_list(&v),
             "open_vestibule_markers" => out.open_vestibule_markers = split_pipe_list(&v),
             "open_posture_keys" => out.open_posture_keys = split_pipe_list(&v),
+            "open_posture_more" | "open_posture_ext" => {
+                out.open_posture_keys.extend(split_pipe_list(&v));
+            }
             "open_toml_classes" => out.open_toml_classes = split_pipe_list(&v),
+            "open_cmake_classes" => out.open_cmake_classes = split_pipe_list(&v),
+            "open_c_classes" => out.open_c_classes = split_pipe_list(&v),
+            "open_c_classes_ext" | "open_cpp_classes" => {
+                out.open_c_classes.extend(split_pipe_list(&v));
+            }
             _ => {}
         }
     }
@@ -1732,6 +1889,18 @@ pub fn parse_body_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), Str
             ("body_full_standard", "body_toml_classes") => {
                 out.body_toml_classes = expect_list(&entry.val, key)?;
             }
+            ("body_full_standard", "body_cmake_classes") => {
+                out.body_cmake_classes = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_c_classes") => {
+                out.body_c_classes = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_rust_classes") => {
+                out.body_rust_classes = expect_list(&entry.val, key)?;
+            }
+            ("body_full_standard", "body_go_classes") => {
+                out.body_go_classes = expect_list(&entry.val, key)?;
+            }
             ("body_full_standard", "body_contract_keys") => {
                 out.body_contract_keys = expect_list(&entry.val, key)?;
             }
@@ -1777,6 +1946,13 @@ pub fn parse_body_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), S
             "body_archetypes_ext" => out.body_archetypes.extend(split_pipe_list(&v)),
             "body_flow_markers" => out.body_flow_markers = split_pipe_list(&v),
             "body_toml_classes" => out.body_toml_classes = split_pipe_list(&v),
+            "body_cmake_classes" => out.body_cmake_classes = split_pipe_list(&v),
+            "body_c_classes" => out.body_c_classes = split_pipe_list(&v),
+            "body_c_classes_ext" | "body_cpp_classes" => {
+                out.body_c_classes.extend(split_pipe_list(&v));
+            }
+            "body_rust_classes" => out.body_rust_classes = split_pipe_list(&v),
+            "body_go_classes" => out.body_go_classes = split_pipe_list(&v),
             "body_contract_keys" => out.body_contract_keys = split_pipe_list(&v),
             "body_contract_more" => out.body_contract_keys.extend(split_pipe_list(&v)),
             "body_contract_ext" => out.body_contract_keys.extend(split_pipe_list(&v)),
@@ -1857,6 +2033,18 @@ pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), St
             ("audit_full_standard", "audit_toml_classes") => {
                 out.audit_toml_classes = expect_list(&entry.val, key)?;
             }
+            ("audit_full_standard", "audit_cmake_classes") => {
+                out.audit_cmake_classes = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_c_classes") => {
+                out.audit_c_classes = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_rust_classes") => {
+                out.audit_rust_classes = expect_list(&entry.val, key)?;
+            }
+            ("audit_full_standard", "audit_go_classes") => {
+                out.audit_go_classes = expect_list(&entry.val, key)?;
+            }
             ("audit_full_standard", "audit_proof_sections") => {
                 out.audit_proof_sections = expect_list(&entry.val, key)?;
             }
@@ -1906,6 +2094,11 @@ pub fn parse_audit_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             "audit_room_classes" => out.audit_room_classes = split_pipe_list(&v),
             "audit_flow_markers" => out.audit_flow_markers = split_pipe_list(&v),
             "audit_toml_classes" => out.audit_toml_classes = split_pipe_list(&v),
+            "audit_cmake_classes" => out.audit_cmake_classes = split_pipe_list(&v),
+            "audit_c_classes" => out.audit_c_classes = split_pipe_list(&v),
+            "audit_cpp_classes" => out.audit_c_classes.extend(split_pipe_list(&v)),
+            "audit_rust_classes" => out.audit_rust_classes = split_pipe_list(&v),
+            "audit_go_classes" => out.audit_go_classes = split_pipe_list(&v),
             "audit_proof_sections" => out.audit_proof_sections = split_pipe_list(&v),
             "audit_signal_states" => out.audit_signal_states = split_pipe_list(&v),
             "audit_contract_keys" => out.audit_contract_keys = split_pipe_list(&v),
@@ -1991,6 +2184,21 @@ pub fn parse_closing_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             ("closing_full_standard", "closing_contract_keys") => {
                 out.closing_contract_keys = expect_list(&entry.val, key)?;
             }
+            ("closing_full_standard", "closing_toml_classes") => {
+                out.closing_toml_classes = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_cmake_classes") => {
+                out.closing_cmake_classes = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_c_classes") => {
+                out.closing_c_classes = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_rust_classes") => {
+                out.closing_rust_classes = expect_list(&entry.val, key)?;
+            }
+            ("closing_full_standard", "closing_go_classes") => {
+                out.closing_go_classes = expect_list(&entry.val, key)?;
+            }
             (tbl, _) => {
                 return Err(format!(
                     "unknown key [{tbl}].{key} in closing_standard.toml"
@@ -2042,7 +2250,15 @@ pub fn parse_closing_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<()
             }
             "closing_flow_markers" => out.closing_flow_markers = split_pipe_list(&v),
             "closing_contract_keys" => out.closing_contract_keys = split_pipe_list(&v),
-            "closing_contract_more" => out.closing_contract_keys.extend(split_pipe_list(&v)),
+            "closing_contract_more"
+            | "closing_contract_code"
+            | "closing_contract_tail" => out.closing_contract_keys.extend(split_pipe_list(&v)),
+            "closing_toml_classes" => out.closing_toml_classes = split_pipe_list(&v),
+            "closing_cmake_classes" => out.closing_cmake_classes = split_pipe_list(&v),
+            "closing_c_classes" => out.closing_c_classes = split_pipe_list(&v),
+            "closing_cpp_classes" => out.closing_c_classes.extend(split_pipe_list(&v)),
+            "closing_rust_classes" => out.closing_rust_classes = split_pipe_list(&v),
+            "closing_go_classes" => out.closing_go_classes = split_pipe_list(&v),
             _ => {}
         }
     }
@@ -2598,6 +2814,18 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         || base.lucas_inner_cols != 121
         || base.all_standard_metadata_tags().len() != 24
         || base.required_blocks.len() != 5
+        || base.cpp_standards.len() != 3
+        || base.c_ast_doc_markers.len() != 3
+        || !base.c_forbid_framed_line_doc
+        || !base.open_require_room_doc
+        || !base.open_allow_subrooms
+        || base.open_posture_keys.len() != 16
+        || base.open_cmake_classes.len() != 2
+        || base.open_c_classes.len() != 8
+        || base.body_cmake_classes.len() != 2
+        || base.body_c_classes.len() != 8
+        || base.body_rust_classes.len() != 3
+        || base.body_go_classes.len() != 2
     {
         return Err("rules self-audit failed: builtin_rev5 ruler bounds drifted");
     }
@@ -2633,9 +2861,12 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         "open_tier_minimal = \"0:MINIMAL\"\nopen_tier_outdated = \"-1:OUTDATED\"\n",
         "open_tier_failed = \"NULL:ERROR\"\n",
         "[opening_pass_minimum]\nopen_allow_minimal_skeleton = true\n",
-        "[opening_full_standard]\nopen_require_index_o0 = true\n",
+        "[opening_full_standard]\nopen_require_index_o0 = true\nopen_require_room_doc = true\n\
+         open_allow_subrooms = true\n",
         "open_standard_chambers = [\"O.1\", \"O.2\"]\n",
-        "open_toml_classes = [\"toml_opening\", \"cargo_opening\"]\n"
+        "open_toml_classes = [\"toml_opening\", \"cargo_opening\"]\n",
+        "open_cmake_classes = [\"cmake_orchestrator\", \"cmake_module\"]\n",
+        "open_c_classes = [\"c_header\", \"c_sub_orchestrator\", \"c_unit\", \"c_probe\"]\n"
     );
     let mut open_out = RuleSet::builtin_rev5();
     open_out.open_tier_standard.clear();
@@ -2643,16 +2874,24 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
     open_out.open_tier_outdated.clear();
     open_out.open_tier_failed.clear();
     open_out.open_require_index_o0 = false;
+    open_out.open_require_room_doc = false;
+    open_out.open_allow_subrooms = false;
     open_out.open_standard_chambers.clear();
     open_out.open_toml_classes.clear();
+    open_out.open_cmake_classes.clear();
+    open_out.open_c_classes.clear();
     if parse_opening_standard_toml(open_toml.as_bytes(), &mut open_out).is_err()
         || open_out.open_tier_standard != "+1:STANDARD"
         || open_out.open_tier_minimal != "0:MINIMAL"
         || open_out.open_tier_outdated != "-1:OUTDATED"
         || open_out.open_tier_failed != "NULL:ERROR"
         || !open_out.open_require_index_o0
+        || !open_out.open_require_room_doc
+        || !open_out.open_allow_subrooms
         || open_out.open_standard_chambers.len() != 2
         || open_out.open_toml_classes.len() != 2
+        || open_out.open_cmake_classes.len() != 2
+        || open_out.open_c_classes.len() != 4
     {
         return Err("rules self-audit failed: opening_standard.toml parse drifted");
     }
@@ -2699,6 +2938,11 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         "[audit_full_standard]\naudit_room_classes = [\"VERIFY\", \"VALIDATE\"]\n",
         "audit_flow_markers = [\"AUDIT\", \"CLOSING\", \"T4\"]\n",
         "audit_toml_classes = [\"toml_audit\", \"cargo_audit\"]\n",
+        "audit_cmake_classes = [\"cmake_orchestrator\", \"cmake_module\"]\n",
+        "audit_c_classes = [\"c_header\", \"c_sub_orchestrator\", \"c_unit\", \"c_probe\", ",
+        "\"cpp_header\", \"cpp_sub_orchestrator\", \"cpp_unit\", \"cpp_probe\"]\n",
+        "audit_rust_classes = [\"rust_lib\", \"rust_mod\", \"rust_bin\"]\n",
+        "audit_go_classes = [\"go_pkg\", \"go_main\"]\n",
         "audit_proof_sections = [\"always_pass\", \"never_fail\", \"assertions\", \"emergence\"]\n",
         "audit_signal_states = [\"CLEAR:+1\", \"CATCH:0\", \"THROW:-1\", \"TRIPWIRE:NULL\"]\n",
         "audit_contract_keys = [\"class\", \"archetype\", \"dar_table\", \"proof_sheet\"]\n"
@@ -2711,6 +2955,10 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
     audit_out.audit_room_classes.clear();
     audit_out.audit_flow_markers.clear();
     audit_out.audit_toml_classes.clear();
+    audit_out.audit_cmake_classes.clear();
+    audit_out.audit_c_classes.clear();
+    audit_out.audit_rust_classes.clear();
+    audit_out.audit_go_classes.clear();
     audit_out.audit_proof_sections.clear();
     audit_out.audit_signal_states.clear();
     audit_out.audit_contract_keys.clear();
@@ -2722,6 +2970,10 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         || audit_out.audit_room_classes.len() != 2
         || audit_out.audit_flow_markers.len() != 3
         || audit_out.audit_toml_classes.len() != 2
+        || audit_out.audit_cmake_classes.len() != 2
+        || audit_out.audit_c_classes.len() != 8
+        || audit_out.audit_rust_classes.len() != 3
+        || audit_out.audit_go_classes.len() != 2
         || audit_out.audit_proof_sections.len() != 4
         || audit_out.audit_signal_states.len() != 4
         || audit_out.audit_contract_keys.len() != 4

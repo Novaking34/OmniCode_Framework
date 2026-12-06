@@ -1,0 +1,822 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA):
+//   WHAT : Live AsciiDoc Document Header for Volume I, Book 1, Chapter 1, Logical Page 04.
+//   HOW  : Zero blank lines inside Block 1; 100-col tagged ceilings/floors; open sides.
+//   WHEN : Active published dissertation page governing workspace topology and clean-room staging.
+//   WHERE: First document block ahead of Block 2 Preamble & Axioms; attributes flow downward.
+//   WHY  : Pins immutable logical identity, Scripture grounding, and build contracts before prose.
+// [PAGE 01: Cover -- Title, Author/Rev, Epigraph, Lead, Abstract, Toolkit Note & Print Status]
+= The Clean-Room Staging Tree: Federated Workspace Topology, Gitlink Gears, and Aperture Quarantine
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-12-05
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (no blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: Volume I - Genesis and Orientation (Book 1, Chapter 1, Logical Page 04)
+:v1: volume_01_genesis_and_orientation
+:b1: book_01_genesis_vision_and_architecture
+:c1: chapter_01_vision_and_baseline
+:doc-file: docs/{v1}/{b1}/{c1}/page_043-057_clean_room_staging_tree_and_workspace_topology.adoc
+:doc-id: omnicode.docs.v1.b1.c1.p004
+:doc-group: omnicode.docs.v1.b1.c1
+:doc-layer: Library Reconstruction - Volume I Clean-Room Tree & Workspace Topology
+:doc-archetype: dissertation-chapter-page | workspace-topology-treatise | bedframing-reference
+:doc-version: 0.1.3-dev
+:doc-coordinate: 13% of Cycle 0 toward 1.0.0 (V1.B1.C1.P04)
+:doc-interface-rev: Rev 5
+:doc-status: active-grounded
+:doc-created: 2026-12-05
+:doc-updated: 2026-12-05
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: book-01-genesis-vision-and-architecture
+:doc-chapter: chapter-01-vision-and-baseline
+:doc-page-order: 04
+:doc-print-span: 043-057
+:doc-role: Logical Page 04 (043-057) -- Clean-Room Tree, Gitlink Gears & .gitignore Apertures
+:doc-audience: Everyday Builders (layman literacy) + Systems Engineers & CPI-SI (exact rigor)
+:doc-maturity: Grounded Active Page (100-Col Tagged Open-Border; Paired Print PDF)
+:doc-seams: in: Logical Page 03 + .gitignore + .gitmodules | out: Page 05 + chapter.adoc Spine
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Ezekiel 42:15
+:scripture-kjv-text: Now when he had made an end of measuring the inner house, he brought me forth \
+  toward the gate whose prospect is toward the east, and measured it round about.
+:scripture-web: Luke 5:38
+:scripture-web-text: But new wine must be put into fresh wineskins, and both are preserved.
+:scripture-principle: Measure the inner clean-room house and outer gates distinctly so old and \
+  new work both stay whole.
+:seal-head: OMNI-SEAL-V2:O:7f1fd35145e4c2fdd432a54f
+:seal-body: 9259a5ac162ea46311d92ba17f0b167be57c6e324633b49b
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Maps exactly where live code, partner repositories, and clean-room folders sit \
+  on disk -- showing how OmniCode grows a new house without breaking the workshop already running.
+:purpose-expert: Formalizes OmniCode's three-ring federated topology, commit-pinned .gitmodules \
+  gears, six-aperture .gitignore firewall, and live v0.1.3-dev directory truth across Tracks 0..7.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:stem: latexmath
+:reproducible:
+:docs-root: ../../../
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// DUAL-AUDIENCE CUE: Everyday builders learn how one clean folder tree keeps old and new software
+// safe together; systems architects inspect .gitmodules pins and six-aperture .gitignore rules.
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Conditionals | O.4 Workspace Staging Axioms
+// O.5 Vocabulary | O.6 Verified Workspace Bounds | O.7 Courtyard Sidebar & :intake-posture:
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT, OPEN BLOCK & TOC ]----------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+Architecture fails fast when a redesign tears down the working floor before its replacement can
+hold weight. Staging an eight-track clean room inside a six-aperture Git boundary alongside
+commit-pinned partner gears lets old suites stay green while fresh rooms graduate one by one.
+
+[abstract]
+--
+icon:book[] *Purpose ({doc-version}, `{doc-status}`):* {purpose-layman}
+
+icon:compass[] *Systems Contract ({doc-id}):* {purpose-expert}
+
+*How This Paper Pairs Rigor with Access (Continuing the Chapter Toolkit):* This sheet preserves
+full doctoral verification -- peer-reviewed cleanroom, repository-scale, and build-system research
+(cf. <<mills1987>>, <<potvin2016>>, <<mokhov2018>>), live `git check-ignore -v` aperture receipts,
+and falsifiable VCS tests -- while explaining every folder wall in plain speech so everyday readers
+can trace where source files, local corpora, and partner gears live on disk with zero guesswork.
+--
+
+ifdef::backend-pdf[]
+_Print Edition:_ Logical Page `04` (`{doc-id}`) | Span `{doc-print-span}` +
+(offline `asciidoctor-pdf` + `rouge`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Logical Page `04` rendered from `{doc-file}` (`{doc-interface-rev}`,
+`{doc-coordinate}`).
+endif::[]
+
+<<<
+
+// [PAGE 02: Compiled Table of Contents (Full Section Hierarchy via toc::[])]
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & PRINT BOUNDARIES ]-------------------- tag::preamble-book-conditionals[]
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: WORKSPACE STAGING AXIOMS ]--------------------------------- tag::axioms-scope-premise[]
+
+// [PAGE 03: Axioms 1.0 -- Ground Rules & Big-Bang vs. Federated Clean-Room Contrasting Matrix]
+// tag::ch-axioms-rules[]
+[#staging-ground-rules]
+== Ground Rules: Where Clean Architecture Lives While Old Suites Keep Running
+
+Logical Page 03
+(xref:page_027-042_boot_chronology_and_the_eight_track_baton.adoc#boot-ground-rules[Boot Chronology
+and the Eight-Track Baton]) arranged OmniCode along the axis of *time* -- tracing how hardware and
+software wake up from power-on (`t = 0`) to desktop cartridges. The next question sits along the
+axis of *space*: **where do those eight clean-room Tracks physically live on disk while a legacy
+six-track workspace and two standalone partner repositories keep compiling and shipping daily?**
+
+// end::ch-axioms-rules[]
+[NOTE%unbreakable]
+====
+*Archive Lineage and Live Disk Honesty (`0:AWAIT`):* This treatise expands *"The Clean-Room
+`omnicode/` Staging Tree"* from `docs/archive/architecture/`, verified live against root
+`.gitignore`, `.gitmodules`, and `omnicode/` on `2026-12-05`. Three live evolutions since the
+original archive snapshot (`cmake/` 5-floor house, `docs/volume_01..05`, and six open `.gitignore`
+apertures) are recorded explicitly below. That archived file stays open for Logical Pages `05..06`.
+====
+// tag::ch-axioms-rules[]
+
+[IMPORTANT%unbreakable]
+====
+*Cleanroom Admission Boundary (Fresh Wineskins Preserve Both):* Never pour breaking architectural
+changes directly into a live working tree and hope failing tests sort themselves out. Building the
+eight-track house inside `omnicode/` behind an explicit `.gitignore` aperture wall protects legacy
+root suites while admitting each clean-room module only once its `5-Block` contracts and `4-tier`
+proofs pass (`Luke 5:38`; cf. <<mills1987>>).
+====
+
+.In-Place Big-Bang Rewrites & Polyrepo Sprawl vs. OmniCode Federated Clean-Room Coexistence
+[%unbreakable,cols="<2,<4,<4",options="header",stripes=even]
+|===
+| Workspace Axis | Big-Bang Rewrite or Polyrepo Sprawl | OmniCode Federated Clean-Room Tree
+
+| *Migration Safety*
+| Mutating root folders in place breaks existing test suites for weeks or months.
+| Legacy 6-Track root stays green while `omnicode/` stages 8-Track cogs safely inside.
+
+| *Cross-Repo Coupling*
+| Polyrepos fracture shared ABIs; naive monorepos melt unrelated project histories.
+| Sovereign `.gitmodules` gears (`FaithNet/`, `Tenebris-and-Lux/`) pin exact commits.
+
+| *Version-Control Gate*
+| Blanket `git add .` leaks unverified stubs, secrets, or gigabyte corpora into Git.
+| Default-deny `+/omnicode/*+` pierced by `6` explicit `!` apertures + sanctuary shields.
+
+| *Path Ergonomics*
+| Spaces in submodule paths break shell/Go/CMake tooling across developer hosts.
+| Space-free submodule roots paired with expressive `<TRACK N> : {...}` core folders.
+
+| *Build Determinism*
+| Hidden side-channel scripts silently read untracked files across tree boundaries.
+| Hermetic `cmake/registry.toml`, `.cargo/config.toml`, and `track.toml` DAGs.
+|===
+// end::ch-axioms-rules[]
+// --------------------------------------------------------------------- end::axioms-scope-premise[]
+// ---[ O.5: SHARED VOCABULARY ]------------------------------------------- tag::axioms-vocabulary[]
+
+<<<
+
+// [PAGE 04: Axioms 1.1 -- Shared Vocabulary (All Six Topology Concepts Unbroken)]
+[#staging-vocabulary]
+=== Shared Vocabulary: Plain Words for Workspace Geometry
+
+Every directory boundary and version-control mechanism below maps to an exact file or rule verified
+on disk so everyday builders and release engineers share one clear mental map:
+
+// tag::ch-axioms-vocab[]
+[horizontal,labelwidth=28,itemwidth=72]
+((Clean-Room Staging Tree)):: (((Workspace Topology, Clean-Room Staging Tree))) The dedicated inner
+directory `omnicode/` inside parent repository `OmniCode/`, where Tracks `0..7` are built cleanly
+from scratch with `5-Block` contracts before ever replacing legacy root folders.
+((Federated Gitlink Gear)):: (((Workspace Topology, Federated Gitlink Gear))) A standalone Git
+repository (`FaithNet/` or `Tenebris-and-Lux/`) mounted at parent root via `.gitmodules` so
+cross-repo seams stay commit-pinned while each repo preserves independent history and builds.
+((Parity Aperture)):: (((Workspace Topology, Parity Aperture))) An explicit `!` negation line inside
+root `.gitignore` (such as `!/omnicode/docs/`) that opens one verified clean-room folder to Git
+tracking while keeping ungraduated siblings quarantined under `+/omnicode/*+`.
+((Two-Generation Coexistence)):: (((Workspace Topology, Two-Generation Coexistence))) Running the
+working legacy 6-Track root (`<TRACK 0..5>`) alongside the staged 8-Track `omnicode/` clean room so
+active builds remain unbroken until end-to-end verification clears cutover.
+((Local-Only Sanctuary Corpus)):: (((Workspace Topology, Local-Only Sanctuary Corpus))) Active disk
+assets required for offline verification -- such as Track 3's `64,765`-file Scripture vault and
+local `scripture.rs` sealing mechanics -- kept out of public Git index bloat via `.gitignore`.
+((Fold-Over Horizon)):: (((Workspace Topology, Fold-Over Horizon))) The future `v1.0.0` milestone
+when `Goal 1`, `Goal 2`, and golden-vector checks pass, allowing `omnicode/` to lift its quarantine
+and fold cleanly onto repository root (detailed fully in Logical Page `06`).
+// end::ch-axioms-vocab[]
+
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: VERIFIED WORKSPACE & VCS BOUNDS ]------------------------ tag::axioms-workspace-floor[]
+
+<<<
+
+// [PAGE 05: Axioms 1.2..1.3 -- Verified Workspace Bounds & Courtyard Mental Model Sidebar]
+[#workspace-bounds]
+=== Verified Workspace and Version-Control Bounds (`2026-12-05` Disk Truth)
+
+// tag::ch-axioms-bounds[]
+Every spatial claim in this treatise is anchored directly to live filesystem inspection and
+`git check-ignore -v` probes rather than outdated planning assumptions:
+
+* [x] *Three Concentric Workspace Rings:* Outer working parent (`OmniCode/` legacy 6-Track suites
+  and root `manifest.omni`/`manifest.tape`), `2` commit-pinned `.gitmodules` gears, and inner
+  clean-room `omnicode/` (`Tracks 0..7`).
+* [x] *Six Active `.gitignore` Negation Apertures (`L210-216`):* Default-deny `+/omnicode/*+` opens
+  strictly `!/omnicode/.agents/`, `!/omnicode/.cargo/`, `!/omnicode/cmake/`, `!/omnicode/docs/`,
+  `!/omnicode/<TRACK 0>.../`, and `!/omnicode/<TRACK 7>.../`.
+* [x] *Two Space-Free Sovereign Submodules (`.gitmodules`):* `FaithNet` (branch `master`, Go
+  `1.26.8`) and `Tenebris-and-Lux` (branch `main`, C11/C23 + Rust) mounted cleanly while keeping
+  unrelated downstream apps strictly outside `.gitmodules`.
+* [x] *Eight Clean-Room Tracks + Five-Floor CMake House:* Tracks `0`, `3` (local Scripture vault),
+  and `7` hold live verified assets alongside top-level `omnicode/cmake/`; Tracks `1`, `2`, `4`,
+  `5`, and `6` hold clean staged skeletons.
+* [x] *Five-Volume Library & Six-Mirror BIOS:* `omnicode/docs/` houses `volume_01..volume_05` plus
+  `docs/archive/` (`19` preserved seed docs), paired with `6`-mirror `.agents/` parity (`138` `.md`,
+  `5` `.adoc`, `14` `.json`, `12` skills).
+// end::ch-axioms-bounds[]
+// ------------------------------------------------------------------- end::axioms-workspace-floor[]
+// ---[ O.7: COURTYARD-WORKSHOP SIDEBAR & POSTURE ]---------------------- tag::axioms-mental-model[]
+
+// tag::ch-axioms-model[]
+.Mental Model: Building a New Stone Workshop Inside the Courtyard Without Shutting Down the Mill
+[%unbreakable]
+****
+Suppose a family lumber mill runs orders every day in an older timber barn, and the builders need a
+stronger stone workshop with better wiring and wider bays. Tearing down the working timber barn on
+Monday morning would halt every order before a single stone cured. Instead, they survey a clean
+courtyard pad right beside the mill, keep the forge (`FaithNet`) and paint studio (*Tenebris & Lux*)
+running in their own separate sheds connected by paved paths, and open one fenced gate at a time as
+each new stone room passes inspection. Both barns stay dry, both stay usable, and nothing collapses.
+****
+// end::ch-axioms-model[]
+
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// WHY (for everyday builders & systems architects): Plain prose explains how three concentric
+// workspace rings and six .gitignore apertures preserve live suites while staging clean tracks.
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// Maps Block 3 logical theorem anchors exported into chapter.adoc (Movement IV):
+//   T.1 federated-workspace-rings   (Cleanroom Entry, Monorepo vs. Gears & Live Disk Deltas)
+//   T.2 clean-room-directory-map    (68-Col Workspace Tree, 8-Track Inventory & Q&A)
+//   T.3 gitignore-aperture-firewall (Hermetic Build/VCS Boundaries & Four-Zone Truth Table)
+//   T.4 theorem-contract            (Handoff & :body-contract: documentation.theorem)
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: THREE CONCENTRIC WORKSPACE RINGS ]-------------------- tag::federated-workspace-rings[]
+
+<<<
+
+// [PAGE 06: Theorem 2.0 -- Cleanroom Admission, Federated Gears & Three Live Disk Deltas]
+[#federated-workspace-rings]
+== Three Concentric Rings: Working Root, Gitlink Gears, and Inner Clean Room
+
+Most large software reorganizations fail between two opposite extremes. On one side, an in-place
+rewrite edits a live working tree until half the codebase follows old assumptions and half follows
+new ones, breaking tests and leaving contributors stranded. On the other side, shattering every
+subsystem into dozens of isolated repositories (*polyrepo sprawl*) destroys cross-layer visibility
+and turns simple shared interface updates into slow multi-repo release choreography.
+
+Harlan Mills, Michael Dyer, and Richard Linger addressed the first failure mode in their seminal
+IEEE paper _Cleanroom Software Engineering_ (cf. <<mills1987>>), proving that engineering teams
+achieve dramatically higher reliability by enforcing specification-first entry discipline and
+mathematical/structural verification *before* code merges into an active baseline rather than
+patching defects afterward. OmniCode translates Cleanroom entry discipline directly onto filesystem
+geometry: no file from the legacy six-track root copies blindly into `omnicode/`. A module earns a
+seat inside `omnicode/<TRACK N>` only once it carries `5-Block` contracts (`track.toml`,
+`track.frame`, `TRACK.adoc`), zero external crate bloat, and passing `4-tier` verification suites.
+
+Rachel Potvin and Josh Levenberg framed the second tension in _Why Google Stores Billions of Lines
+of Code in a Single Repository_ (cf. <<potvin2016>>), demonstrating why unified visibility, atomic
+refactoring, and shared dependency governance outperform fragmented polyrepos -- while candidly
+noting that giant monorepos ordinarily demand heavy centralized cloud tooling (`Piper` and `Blaze`)
+to prevent build coupling and history bloat. OmniCode captures unified visibility completely offline
+on one workstation through a **Federated Sovereign House** organized in three concentric rings:
+
+1. *Ring 1 -- Working Parent Root (`OmniCode/`):* Holds root constitutional files (`manifest.omni`,
+   `manifest.tape`, `.gitignore`, `.gitmodules`) plus the legacy 6-Track working suites so active
+   builds never stall while clean-room tracks mature.
+2. *Ring 2 -- Commit-Pinned Gitlink Gears (`FaithNet/`, `Tenebris-and-Lux/`):* Mounted cleanly at
+   parent root via `.gitmodules` under the maxim *"a machine becomes a big gear, yet every cog
+   remains a cog."* Each repo retains its own Git history, branch (`master` / `main`), and build
+   toolchain while unrelated external apps remain strictly outside `.gitmodules`.
+3. *Ring 3 -- Inner Clean-Room Staging Tree (`omnicode/`):* Houses the canonical eight-track
+   architecture (`Tracks 0..7`), top-level `cmake/` 5-floor house, synchronized `.agents/` BIOS,
+   and the `5`-Volume AsciiDoc library (`omnicode/docs/`).
+
+// [PAGE 07: Theorem 2.1 -- Three Live Disk Deltas Table & Honest Evolution Note]
+<<<
+
+Because living workspaces evolve rapidly, honest documentation audits archival notes against live
+disk state rather than copying stale snapshots verbatim. Inspecting `.gitignore` and `omnicode/` on
+`2026-12-05` revealed three concrete evolutions beyond the `2026-11-20` archived vision draft:
+
+.Verified Live Disk Evolutions: Archived Snapshot (`Nov 2026`) vs. Live State (`2026-12-05`)
+[%unbreakable,cols="<2,<4,<4",options="header",stripes=even]
+|===
+| Workspace Area | Early Archived Snapshot (`Nov 20-21`) | Verified Live Disk Truth (`2026-12-05`)
+
+| *`.gitignore` Quarantine*
+| Noted either blanket `/omnicode/` quarantine or only Track `0` + `docs/` unlocked.
+| Default-deny `+/omnicode/*+` pierced by **six `!` apertures**: `.agents/`, `.cargo/`, `cmake/`,
+  `docs/`, `Track 0`, and `Track 7` (plus `scripture.rs` local-only lock).
+
+| *Polyglot Build & Track 0*
+| Listed `data/`, `bedrock/`, `hal/`, `boot/`, `images/`, `verify/`, `tests/` only.
+| Added top-level `omnicode/cmake/` (`5`-Floor CMake house), Track `0` `include/` (`33` C/C++
+  headers), and `1:1` `track.toml == track.frame` manifest twins.
+
+| *Documentation Tree*
+| Flat `omnicode/docs/architecture/` and `omnicode/docs/plans/track_0/` folders.
+| Graduated into `5` structured Library Volumes (`volume_01..volume_05`) alongside `docs/archive/`
+  holding `19` preserved seed manuscripts cleanly.
+|===
+
+[TIP%unbreakable]
+====
+*Why Recording Disk Deltas Protects Both Humans and Local AI:* Whenever a blueprint lags behind real
+disk folders, small local assistants (`1.5B-3B`) hallucinate vanished paths and human newcomers lose
+faith in the manual. Pinning live evolutions right beside archival lineage turns the library into a
+trustworthy compass rather than a museum postcard.
+====
+// ---------------------------------------------------------------- end::federated-workspace-rings[]
+// ---[ T.2: CLEAN-ROOM DIRECTORY BLUEPRINT ]----------------------- tag::clean-room-directory-map[]
+
+<<<
+
+// [PAGE 08: Theorem 3.0 -- 68-Col Live Workspace & Clean-Room Directory Blueprint (Unbroken)]
+[#clean-room-directory-map]
+== The Complete Workspace and Eight-Track Directory Blueprint
+
+The map below renders all three concentric workspace rings inside `68` columns so every branch and
+aperture label prints crisp and unbent on a single page. Read from the outer parent root downward
+into the inner `omnicode/` clean-room tree:
+
+.Live Federated `OmniCode/` Parent and Clean-Room `omnicode/` Staging Tree
+[source,text]
+----
+OmniCode/  (Working Parent Repo -- Legacy 6-Track Root)          <1>
+|-- manifest.omni | manifest.tape | Cargo.toml | .gitignore
+|-- .gitmodules  (Sovereign Gitlink Gears -- Space-Free Roots)   <2>
+|-- FaithNet/            (Standalone Go 1.26.8 FNP/1 -> master)
+|-- Tenebris-and-Lux/    (Standalone Cornerstone RPG -> main)
+|-- <TRACK 0> .. <TRACK 5>  (Working Legacy 6-Track Suites)
++-- omnicode/  (CLEAN-ROOM 8-TRACK STAGING TREE -- /omnicode/*)  <3>
+    |-- README.md | README.adoc          [Quarantined]
+    |-- .agents/                         [! Open Aperture 1]
+    |-- .cargo/                          [! Open Aperture 2]
+    |-- cmake/                           [! Open Aperture 3]
+    |   +-- probe_factory.cmake | registry.toml | track_0/
+    |-- docs/                            [! Open Aperture 4]
+    |   |-- archive/                     (19 preserved seeds)
+    |   +-- volume_01 .. volume_05/      (55-Ch Living Library)
+    |-- <TRACK 0> : {Silicon, Boot & Hardware Probes}/  [! Ap 5]
+    |   +-- track.toml | track.frame | data/ | include/ | bedrock/
+    |       hal/ | boot/ | images/ | verify/ | tests/
+    |-- <TRACK 1> : {Core Runtime, VM, Cognitive & DAR}/  [Staged]
+    |   +-- primitives/ | compiler/ | runtime/ | cognitive/ | immune/
+    |-- <TRACK 2> : {Language, Lexicon & Stdlib}/         [Staged]
+    |   +-- grammar/ | lexicon/ | stdlib/ | tapes/ | examples/
+    |-- <TRACK 3> : {Storage, VFS & Grounded Memory}/     [Hybrid] <4>
+    |   +-- bedrock/{scripture(local),roms}/ | vfs/ | episodic/
+    |-- <TRACK 4> : {Networking & Sovereign Comms}/       [Staged]
+    |   +-- wire/ | drivers/ | security/ | services/ | bridges/
+    |-- <TRACK 5> : {Login, Session, Display & Home}/     [Staged]
+    |   +-- contracts/ | display/ | login/ | shell/ | desktop/
+    |-- <TRACK 6> : {Engines, Studios & Apps}/            [Staged]
+    |   +-- cartridge_abi/ | engines/ | studios/ | sandbox/
+    +-- <TRACK 7> : {Toolchain, Validation & Ops}/      [! Ap 6]
+        +-- track.toml | validator/ | standards/ | publishing/
+----
+
+<<<
+
+// [PAGE 09: Theorem 3.1 -- Tree Callouts, Eight-Track Inventory & Q&A]
+<1> `OmniCode/` stays the live Git root today, anchoring `manifest.omni`, `manifest.tape`,
+    `.gitignore`, `.gitmodules`, and working legacy `<TRACK 0..5>` suites safely intact.
+<2> `.gitmodules` pins `FaithNet/` and `Tenebris-and-Lux/` at space-free roots so Go, CMake, Cargo,
+    and shell scripts resolve every submodule build target cleanly without quoting hazards.
+<3> `omnicode/` sits inside the same working copy under the root `.gitignore` default-deny wall
+    (`+/omnicode/*+`); only the six `[! Open Aperture]` rooms enter Git tracking today.
+<4> `Track 3` holds the active `64,765`-file KJV/WEB Scripture corpus locally for offline `ALGO-02`
+    sealing (`omnicheck seal`), while `.gitignore` excludes that corpus from public Git history.
+
+Notice the **two-speed layout**: `[! Open Aperture]` and `Standalone` rooms compile and verify live
+today, while `[Staged]` rooms stand pre-carved waiting for verified modules to graduate cleanly.
+
+.Eight-Track Clean-Room Internal Earned Layers and Live Disk Status (`v0.1.3-dev`)
+[%unbreakable,cols="<2,<2,<4,<2",options="header",stripes=even]
+|===
+| Clean-Room Track | Git Aperture | Organic Earned Subfolders | Live Status
+
+| *Track 0* (Silicon)
+| Open (`! Ap 5`)
+| `data/`, `include/`, `bedrock/`, `hal/`, `boot/`, `images/`, `verify/`, `tests/`
+| Floor `0..4` Live (`33` hdrs)
+
+| *Track 1* (Runtime)
+| Quarantined
+| `primitives/`, `compiler/`, `runtime/`, `cognitive/`, `immune/`, `tests/`
+| `0:AWAIT` Staged
+
+| *Track 2* (Language)
+| Quarantined
+| `grammar/`, `lexicon/`, `stdlib/{core,covenant}/`, `tapes/`, `examples/`
+| `0:AWAIT` Staged
+
+| *Track 3* (Storage)
+| Quarantined*
+| `bedrock/{scripture,rom_schemas}/`, `vfs/`, `episodic/`, `cognitive_store/`
+| Scripture Active Local
+
+| *Track 4* (Comms)
+| Quarantined
+| `wire/`, `drivers/`, `security/{firewall,airlock,certs}/`, `bridges/`
+| `FaithNet/` Live Sibling
+
+| *Track 5* (Desktop)
+| Quarantined
+| `contracts/`, `display/`, `login/`, `shell/`, `desktop/`
+| `0:AWAIT` (Goal 1)
+
+| *Track 6* (Engines)
+| Quarantined
+| `cartridge_abi/`, `engines/cornerstone_runtime/`, `studios/`, `sandbox/`
+| *Tenebris* Live Sibling
+
+| *Track 7* (Toolchain)
+| Open (`! Ap 6`)
+| `standards/`, `validator/{omnicheck,rules,templates,ledger}/`, `publishing/`, `infra/`
+| Active (`284` Rust + `4` Go)
+|===
+
+[qanda]
+Why keep legacy 6-Track folders alive at root right now instead of deleting them immediately?::
+Deleting working roots before `Goal 1` (`Desktop Home`) and `Goal 2` (`Cornerstone`) run end to end
+inside `omnicode/` removes our regression baseline. Both generations stay intact until parity holds.
+
+Why do submodule folders stay space-free while Track directories use `<TRACK N> : {...}` labels?::
+`git submodule`, Go resolvers, and shell hooks often split unquoted whitespace in submodule root
+paths; space-free `FaithNet` and `Tenebris-and-Lux` prevent that failure, while Track labels stay
+quoted safely inside Cargo and CMake manifests.
+// ----------------------------------------------------------------- end::clean-room-directory-map[]
+// ---[ T.3: SIX-APERTURE GITIGNORE FIREWALL ]------------------- tag::gitignore-aperture-firewall[]
+
+<<<
+
+// [PAGE 10: Theorem 4.0 -- Hermetic Aperture Quarantine, Mokhov Synthesis & Four-Zone Table]
+[#gitignore-aperture-firewall]
+== The Six-Aperture `.gitignore` Firewall and Sanctuary Exclusions
+
+In _Build Systems a la Carte_ (cf. <<mokhov2018>>), Andrey Mokhov, Neil Mitchell, and Simon Peyton
+Jones formalized why deterministic engineering depends on **constructive hermeticity**: every tool
+must declare exact inputs and ignore undeclared ambient files, otherwise hidden side channels break
+reproducibility across machines. OmniCode extends that constructive boundary upward from build
+graphs (`cmake/registry.toml`, `.cargo/config.toml`) directly into version control (`.gitignore`).
+
+Rather than maintaining an error-prone blocklist of unfinished clean-room folders -- where creating
+one new scratch directory accidentally leaks into `git add .` -- root `.gitignore` (`L210-216`)
+inverts the default to **fail-closed deny** (`+/omnicode/*+`) and punches strictly six explicit `!`
+negation apertures for verified active houses. Simultaneously, Blocks `2` and `3` of `.gitignore`
+enforce Write-XOR-Execute (`+W^X+`) hygiene between permanent source files and ephemeral build
+media, runtime memory scrolls, private `.env` secrets, and local-only sanctuary corpora:
+
+.Four-Zone Version-Control, Aperture, and Sanctuary Exclusion Matrix (`.gitignore`)
+[%unbreakable,cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| Workspace Zone | Git Policy | Concrete Paths & Patterns | Engineering Rationale
+
+| *Open Clean-Room Apertures*
+| Tracked (`!`)
+| `!/omnicode/{.agents,.cargo,cmake,docs}/`, `!<TRACK 0>/`, `!<TRACK 7>/`
+| Admits only verified active clean-room rooms carrying live `5-Block` contracts.
+
+| *Quarantined Staging Rooms*
+| Ignored (`+*+`)
+| `+/omnicode/*+` covering `Tracks 1..6` and staged `omnicode/README.{md,adoc}`
+| Prevents half-populated Wave B-D skeletons from polluting public Git commits.
+
+| *Local-Only Sanctuary Assets*
+| Local Disk Only
+| `scripture/`, `+**/scripture/+` (`64,765` files), `/_INCOMING/`, `scripture.rs`
+| Preserves offline `ALGO-02` verification locally while keeping Git slim and clean.
+
+| *Ephemeral Build & Secrets*
+| Strictly Ignored
+| `target/`, `/build/`, `+*.iso+`, `+*.elf+`, `+*.scroll+`, `+*.weights+`, `+.env*+`
+| Zero binary bloat, zero runtime trace noise, and zero leaked host credentials.
+|===
+
+[TIP%unbreakable]
+====
+*How to Read `.gitignore` Negation Apertures Like a Workshop Airlock:* Think of `+/omnicode/*+` as
+a heavy latched door keeping unfinished dust inside the construction zone. Each
+`!/omnicode/<room>/` line is one deliberate inspection stamp unlocking *only* that finished room to
+public Git history. Running `git check-ignore -v <path>` lets any builder verify in milliseconds
+whether a directory is currently sealed behind the airlock or cleared for tracking.
+====
+// -------------------------------------------------------------- end::gitignore-aperture-firewall[]
+// ---[ T.4: THEOREM HANDOFF & BODY CONTRACT ]------------------------------ tag::theorem-contract[]
+
+We have now grounded all three rings (`<<federated-workspace-rings>>`), the `68`-col directory map
+(`<<clean-room-directory-map>>`), and the six-aperture `.gitignore` firewall
+(`<<gitignore-aperture-firewall>>`). Block 4 tests these walls against concrete VCS mistakes below.
+
+// :body-contract: archetype=documentation.theorem|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// WHY (Everyday builders + Systems engineers): Demonstrates what breaks without default-deny VCS
+// apertures and runs live git check-ignore, .gitmodules, and 5-Block doc gates against disk truth.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// Maps P.1..P.6 inside Block 4 (Audit - Proofs):
+//   P.1 Validity vs. Soundness + Worked VCS Counterexample | P.2 Operational Hazards ([WARNING])
+//   P.3 Reproducible 5-Gate Workspace & Doc Bench | P.4 Falsification Criteria Checklist
+//   P.5 Quad-State T4 Matrix | P.6 Proofs Handoff & :audit-contract:
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS ]------------------------ tag::proofs-bridge-validity-soundness[]
+
+<<<
+
+// [PAGE 11: Audit 5.0..5.1 -- Validity vs. Soundness, Worked VCS Check & Hazards]
+[#p04-proofs-audit]
+== Verification and Proofs: Testing Workspace Walls Against Real Mistakes
+
+In workspace engineering, **validity** checks whether a directory diagram looks orderly on paper,
+while **soundness** verifies that live Git rules (`git check-ignore -v`), submodule pointers
+(`.gitmodules`), and `omnicheck` gates actually stop accidental leaks and broken toolchains on disk.
+
+// tag::ch-proofs-check[]
+[#p04-worked-check]
+.Worked Engineering Check: What Breaks Without Default-Deny Quarantine or Space-Free Gears
+====
+Consider two ordinary workstation mistakes made during a busy afternoon commit:
+
+1. *Missing Default-Deny Quarantine:* Suppose `.gitignore` omitted `+/omnicode/*+` and tried to
+   ignore individual staged tracks by hand. The first time a contributor runs `git add .` after
+   dropping an experimental `Track 3` scratch directory or forgetting `scripture/` exclusion, tens
+   of thousands of local corpus files or half-ported Track stubs flood Git history -- forcing
+   painful history rewrites. Default-deny `+/omnicode/*+` plus six explicit `!` apertures fails
+   closed: anything unapproved stays safely untracked by default.
+2. *Mounting a Submodule With Spaces in Its Path:* Suppose `Tenebris-and-Lux` were registered in
+   `.gitmodules` as `"Tenebris and Lux"`. Shell hooks, CMake depfiles, and recursive Git tooling
+   without exhaustive quoting split the path at whitespace, breaking automated cross-repo checks.
+   Enforcing space-free submodule paths (`FaithNet`, `Tenebris-and-Lux`) eliminates the bug at root.
+====
+// end::ch-proofs-check[]
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: OPERATIONAL HAZARDS ]-------------------------- tag::proofs-hazards-warnings-cautions[]
+
+[#p04-hazards]
+=== Operational Hazards Guarded by Clean-Room Topology
+
+// tag::ch-proofs-hazards[]
+[WARNING%unbreakable]
+====
+1. *Premature Aperture Unlocking:* Adding `!/omnicode/<TRACK N>/` to root `.gitignore` before that
+   Track passes `5-Block` contracts (`track.toml`, `track.frame`, `TRACK.adoc`) and `4-tier` tests
+   defeats Cleanroom entry discipline and leaks unfinished scaffolding into public history. +
+2. *Dual-Tree SSOT Drift:* Editing the same behavioral logic divergently inside both legacy root
+   `<TRACK 0..5>` and clean-room `omnicode/<TRACK 0..7>` creates split-brain bugs. Every migration
+   moves one tested cog cleanly forward without leaving silent duplicate authorities behind. +
+3. *Sanctuary & Secret Leakage:* Weakening `.gitignore` rules around `+.env*+`, `scripture/`,
+   `+*.scroll+`, `+*.weights+`, or `scripture.rs` risks exposing credentials or bloating the Git
+   index with `64,765` local files. Verify via `git check-ignore -v` before every commit wave.
+====
+// end::ch-proofs-hazards[]
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE WORKSPACE & DOC BENCH ]------------------ tag::proofs-reproducible-bench[]
+
+<<<
+
+// [PAGE 12: Audit 5.2..5.3 -- Reproducible 5-Gate Bench & Falsification Criteria]
+[#p04-bench]
+=== Reproducible Five-Gate Workspace and Document Verification Bench
+
+Any builder holding a local clone can verify the `.gitignore` aperture wall, `.gitmodules` gear
+registry, exact `100`-column formatting, and `ALGO-02 V2` seal offline using strictly native tools:
+
+// tag::ch-proofs-probe[]
+[source,bash]
+----
+# 1. Confirm Tracks 1..6 stay quarantined while all 6 apertures open cleanly
+git -C .. check-ignore -v \
+  "omnicode/<TRACK 1> : {Core Runtime, VM, Cognitive Kernel & DAR}" \
+  "omnicode/<TRACK 6> : {Engines, Studios & Applications}"
+! git -C .. check-ignore -q "omnicode/docs" "omnicode/cmake" \
+  "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}" \
+  "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}"
+
+# 2. Confirm space-free .gitmodules gears & clean <= 100-col / exact 100-col beams
+git -C .. config --file .gitmodules --list
+ifndef::omnicode-chapter-mode[]
+CH="docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture"
+C1="chapter_01_vision_and_baseline"
+DOC="$CH/$C1/page_043-057_clean_room_staging_tree_and_workspace_topology.adoc"
+awk 'length($0) > 100 { print NR ":" length($0) }' "$DOC"
+awk '/^\/\/ (===|---)/ && length($0) != 100 { print NR ":" length($0) }' "$DOC"
+
+# 3. Validate syntax, zero-warning PDF build, 5-Block structure & ALGO-02 V2 seal
+adocweave check --summary "$DOC" && \
+asciidoctor-pdf --failure-level=WARN -o /tmp/p004_check.pdf "$DOC" && \
+./target/release/omnicheck doc -v "$DOC" && \
+./target/release/omnicheck seal --verify "$DOC"
+endif::[]
+----
+// end::ch-proofs-probe[]
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION CRITERIA ]--------------------- tag::proofs-falsification-accessibility[]
+
+[#p04-falsification]
+=== Falsification Criteria
+
+// tag::ch-proofs-falsify[]
+* [*] *Aperture Honesty:* Running `git -C .. check-ignore -v` confirms `Tracks 1..6` and `omnicode/`
+  READMEs match `+.gitignore:210:/omnicode/*+`, while all six `!` apertures exit unignored (`1`).
+* [*] *Gitlink Sovereignty:* `git -C .. config --file .gitmodules --list` lists strictly `FaithNet`
+  (`master`) and `Tenebris-and-Lux` (`main`) at space-free root paths with zero external apps.
+* [*] *Primary Literature Traceability:* All three IEEE/ACM citations (`<<mills1987>>`,
+  `<<potvin2016>>`, `<<mokhov2018>>`) resolve to verified DOIs in `<<statement-references>>`.
+* [ ] *Active Falsification Trigger:* If any quarantined Track leaks into `git status`, if a local
+  sanctuary asset (`scripture/`, `.env`) tracks into Git, or if `omnicheck doc -v` reports `<
+  +1:STANDARD`, `+1:CLEAR` drops immediately to `-1:ROLLBACK` or `NULL:HALT`.
+// end::ch-proofs-falsify[]
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: QUAD-STATE T4 AUDIT MATRIX ]--------------------------- tag::proofs-t4-verdict-matrix[]
+
+<<<
+
+// [PAGE 13: Audit 5.4 & Closing 6.0 -- Quad-State T4 Matrix & Grounded Verdicts]
+[#p04-t4-matrix]
+=== Quad-State `T4` Workspace Topology Audit Matrix
+
+.Quad-State `T4` Verdict Gate Governing Logical Page 04
+[%unbreakable,cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| Audit Signal | Closing Position | Observable Workspace & Doc State | Mandatory Structural Action
+
+| *Clear (`+1`)*
+| `+1:PROCEED`
+| `6` apertures verified, space-free gears pinned, `+<= 70+`-col map, `0` warns, valid V2 seal.
+| *Publish & Wire:* Lock span, link `page_027-042` forward `xref:`, weave Movement IV live.
+
+| *Catch (`0`)*
+| `0:AWAIT`
+| Staged `Tracks 1..6` awaiting graduation or Chapter `01` compiled PDF held until Page `07`.
+| *Hold Patiently:* Preserve `+/omnicode/*+` quarantine until Wave B-E gates pass end to end.
+
+| *Throw (`-1`)*
+| `-1:ROLLBACK`
+| Premature aperture unlock, line `+> 100+` cols, split tree diagram, or broken `xref:` link.
+| *Rewind Cleanly:* Restore `.gitignore` wall or repair prose and re-run all five bench gates.
+
+| *Tripwire (`NULL`)*
+| `NULL:HALT`
+| Secret `.env` or `64,765`-file corpus tracked into Git, private path leak, or seal tampering.
+| *Hard Stop:* Freeze commits and publishing immediately until quarantine and ledger clear.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS CONTRACT ]----------------------------------------------- tag::proofs-contract[]
+
+Every concentric workspace ring, `.gitignore` negation aperture, and submodule invariant above now
+stands pinned to live Git probes and falsification gates, clearing our closing verdicts below.
+
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// WHY: Dual-audience closing -- summarizes clean-room staging plainly for everyday builders while
+// sealing workspace seams, sibling xrefs, T4 switch, and derived 3rd-key ledger reconciliation.
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Verdicts | C.2 Sibling Routing & T4 Closing Switch | C.3 Appendix & Refs | C.4 3rd Key
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICTS ]------------------------------------ tag::statement-premise-verdict[]
+
+[#p04-verdict]
+== Closing Statement: Measure the Inner House, Keep Both Whole
+
+Inspecting OmniCode's live workspace through Cleanroom entry gates, federated monorepo tradeoffs,
+and hermetic VCS apertures establishes three verified verdicts:
+
+// tag::ch-closing-verdicts[]
+1. *Federated Three-Ring Coexistence Beats Rewrites and Sprawl:* Keeping working legacy 6-Track
+   suites intact alongside commit-pinned `.gitmodules` gears (`FaithNet/`, `Tenebris-and-Lux/`) and
+   the clean-room `omnicode/` 8-Track house preserves daily continuity without cloud build farms
+   (cf. <<mills1987>>, <<potvin2016>>).
+2. *Live Disk Reality Guides Clean Expansion:* Recording `omnicode/cmake/`, Track `0` `include/` +
+   `track.frame`, and the `5`-Volume library beside `docs/archive/` keeps human stewards and compact
+   local models anchored to real folders rather than stale November notes.
+3. *Fail-Closed `.gitignore` Apertures Protect Hermeticity:* Default-deny `+/omnicode/*+` pierced
+   by six explicit `!` gates and local-only sanctuary shields keeps ungraduated Tracks `1..6`,
+   secrets, and `64,765` local Scripture files out of Git history (cf. <<mokhov2018>>).
+// end::ch-closing-verdicts[]
+
+With spatial workspace topology fixed, Logical Page `05` next unpacks the *Five Architectural
+Pillars and 4-Rung Substrate Router*.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONSUMERS & ACTIVE T4 CLOSING SWITCH ]--------------- tag::statement-switch-consumers[]
+
+<<<
+
+// [PAGE 14: Closing 6.1 -- Ecosystem Routing, Active T4 Switch & Derived 3rd Key]
+[#p04-handoff]
+=== Ecosystem Routing, Active `T4` Switch, and Derived Witness
+
+[horizontal,labelwidth=28,itemwidth=72]
+*Previous Sibling Page*::
+xref:page_027-042_boot_chronology_and_the_eight_track_baton.adoc#boot-ground-rules[Logical Page 03
+(pp. 027-042)]: Boot Chronology, Earned Layers, and the Eight-Track Baton.
+*Next Sibling Page*::
+xref:page_058-072_five_architectural_pillars_and_four_rung_router.adoc#pillars-ground-rules[Logical
+Page 05 (pp. 058-072)]: Five Architectural Pillars, 4-Rung Router, and Write-SSOT Books.
+*Archived Vision Seed*:: Inspect
+xref:../../../archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Archived Architecture &
+Vision Treatise] alongside root `.gitignore` and `.gitmodules` on disk.
+*Tagged Reuse*:: Exports `tag::federated-workspace-rings[]`, `tag::clean-room-directory-map[]`, and
+`tag::gitignore-aperture-firewall[]` into `chapter.adoc` (`0` duplicated prose).
+
+*Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** Print span balanced visually, `adocweave` `errors=0`, `asciidoctor-pdf` clean at
+  `--failure-level=WARN`, `omnicheck doc -v` `5/5 +1:STANDARD`, and `ALGO-02 V2` seal verified.
+* **`0:AWAIT`:** Logical Pages `06..07`, quarantined `Tracks 1..6`, and compiled Chapter `01` PDF
+  rendering remain explicitly held at `0:AWAIT` while `chapter.adoc` transcludes Movements `I..V`.
+* **`-1:ROLLBACK`:** Any line overflow (`+> 100+` cols), split `68`-col directory map, or drifted
+  aperture listing rewinds immediately into proof-stage repair before sealing.
+* **`NULL:HALT`:** Any non-ASCII/CR byte, private mount path inside `omnicode/docs/`, tracked `.env`
+  secret, or invalid `OMNI-SEAL-V2` signature locks publication immediately.
+
+// tag::ch-closing-witness[]
+[quote, "Psalms 109:4 (WEB) -- Derived Block 5 Third Key [C64.211[+0+00]]"]
+____
+In return for my love, they are my adversaries; but I am in prayer.
+____
+// end::ch-closing-witness[]
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: SCHOLARLY REFERENCES ]------------------------------------ tag::statement-back-matter[]
+
+<<<
+
+// [PAGE 15: Appendix A (Reader Verification Protocol) & References]
+[appendix]
+[#p04-appendix]
+== Independent Verification Protocol for Every Reader
+
+Everyday builders can audit every repository boundary, literature reference, and cryptographic seal
+in this treatise independently offline (`Acts 17:11`):
+
+. *Verify Academic Sources:* Look up <<mills1987>>, <<potvin2016>>, and <<mokhov2018>> via the DOIs
+  listed below to compare OmniCode's Cleanroom admission walls, federated gitlinks, and constructive
+  apertures directly against IEEE and ACM literature.
+. *Verify Live `.gitignore` & `.gitmodules` Truth:* Run `git -C .. check-ignore -v` and
+  `git -C .. config --file .gitmodules --list` from `omnicode/` to confirm all six open apertures,
+  quarantined Tracks `1..6`, and space-free submodule mounts directly on disk.
+. *Verify Cryptographic Ledger Parity:* Run `./target/release/omnicheck seal --verify` to confirm
+  verbatim `Ezekiel 42:15` and `Luke 5:38` witness text plus HMAC-SHA256-96 ledger parity.
+
+[bibliography]
+[#statement-references]
+== References
+
+* [[[mills1987,1]]] Harlan D. Mills, Michael Dyer, and Richard C. Linger. _Cleanroom Software
+  Engineering_. IEEE Software, 4(5):19-25, September 1987 (`doi:10.1109/MS.1987.231413`).
+* [[[potvin2016,2]]] Rachel Potvin and Josh Levenberg. _Why Google Stores Billions of Lines of Code
+  in a Single Repository_. Communications of the ACM, 59(7):78-87, July 2016
+  (`doi:10.1145/2854146`).
+* [[[mokhov2018,3]]] Andrey Mokhov, Neil Mitchell, and Simon Peyton Jones. _Build Systems a la
+  Carte_. Proceedings of the ACM on Programming Languages, 2(ICFP):Article 79, September 2018
+  (`doi:10.1145/3236774`).
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Ezekiel 42:15`, `Luke 5:38`, `OMNI-SEAL-V2`), anchors
+// the dual-audience WHY contract, and holds derived 3rd-key ledger fields for minting.
+// WHY: Plain workspace mapping meets verified Git apertures and Cleanroom entry invariants.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Psalms 109:4 (open:WEB) [C64.211[+0+00]]
+// :scripture-third-key-text: "In return for my love, they are my adversaries; but I am in prayer."
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

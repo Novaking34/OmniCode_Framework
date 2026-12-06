@@ -1,0 +1,698 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA):
+//   WHAT : Live AsciiDoc Document Header for Volume I, Book 1, Chapter 1, Logical Page 01.
+//   HOW  : Zero blank lines inside Block 1; 100-col tagged ceilings/floors; open sides.
+//   WHEN : Foundational dissertation page establishing sovereignty, seams, and reader literacy.
+//   WHERE: First document block ahead of Block 2 Preamble & Axioms; attributes flow downward.
+//   WHY  : Pins immutable logical identity, Scripture grounding, and build contracts before prose.
+// [PAGE 01: Cover -- Title, Author/Rev, Epigraph, Lead, Abstract, Toolkit Note & Print Status]
+= Why OmniCode Exists: Sovereign Computing and the Big House
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-12-05
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (no blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: Volume I - Genesis and Orientation (Book 1, Chapter 1, Logical Page 01)
+:v1: volume_01_genesis_and_orientation
+:b1: book_01_genesis_vision_and_architecture
+:c1: chapter_01_vision_and_baseline
+:doc-file: docs/{v1}/{b1}/{c1}/page_001-013_why_omnicode_exists_and_sovereignty.adoc
+:doc-page-order: 01
+:doc-print-span: 001-013
+:doc-id: omnicode.docs.v1.b1.c1.p001
+:doc-group: omnicode.docs.v1.b1.c1
+:doc-layer: Volume I, Book 1, Chapter 1 -- Vision, Sovereignty & Architectural Baseline
+:doc-archetype: dissertation-chapter-page | vision-and-sovereignty | bedframing-reference
+:doc-version: 0.1.3-dev
+:doc-coordinate: 13% of Cycle 0 toward 1.0.0 (V1.B1.C1.P01)
+:doc-interface-rev: Rev 5
+:doc-status: active-grounded
+:doc-created: 2026-12-05
+:doc-updated: 2026-12-05
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: volume-01-book-01-genesis-vision-and-architecture
+:doc-chapter: chapter-01-vision-and-baseline
+:doc-role: Logical Page 01 (001-013) -- Why OmniCode Exists, Sovereignty & Literacy
+:doc-audience: Everyday Builders (layman literacy) + Systems Engineers & CPI-SI (exact rigor)
+:doc-maturity: Grounded Active Page (100-Col Tagged Open-Border; Paired Print PDF)
+:doc-seams: in: ../../../archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc | \
+  out: Logical Page 02 + ../../../../README.adoc
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Proverbs 4:7
+:scripture-kjv-text: Wisdom is the principal thing; therefore get wisdom: and with all thy \
+  getting get understanding.
+:scripture-web: Colossians 3:23
+:scripture-web-text: And whatever you do, work heartily, as for the Lord, and not for men,
+:scripture-principle: Build sovereign systems heartily for understanding, not for cloud lock-in \
+  or trend-chasing.
+:seal-head: OMNI-SEAL-V2:O:2f14c366b086fb9e586ecd7e
+:seal-body: 3973c428807719634fa75e309bc62b472d6852e4f5546103
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Explains why independent software ownership matters, how our three repos stay \
+  cleanly separated, and how to read a serious research paper without cloud lock-in.
+:purpose-expert: Grounds silicon-down sovereignty across OmniCode, FaithNet, and Cornerstone, \
+  resolving Brooks conceptual integrity, Knuth WEB/TANGLE drift, and Kleppmann local-first gaps.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:stem: latexmath
+:reproducible:
+:docs-root: ../../../
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// DUAL-AUDIENCE CUE: Everyday builders (layman) learn why owning the software floor matters and
+// how to navigate serious papers; systems architects inspect decoupled seams and bedrock rules.
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Conditionals | O.4 Scope & Literacy Contract
+// O.5 Shared Vocabulary | O.6 Floor Conditions | O.7 Navigation Toolkit & :intake-posture:
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT, OPEN BLOCK & TOC ]----------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+*"You learn more when having fun."* -- *Compatibility with the modern world, without dependency on
+it.* Before a single register, grammar rule, or compiler flag enters the workshop, we settle *why*
+CreativeWorkzStudio LLC owns its own silicon floor instead of renting cloud ecosystems.
+
+[abstract]
+--
+icon:book[] *Purpose ({doc-version}, `{doc-status}`):* {purpose-layman}
+
+icon:compass[] *Systems Contract ({doc-id}):* {purpose-expert}
+
+*Why Scholarly Tools Belong to Everyone (Opening the Library Toolkit):* Serious papers often hide
+plain ideas behind academic machinery nobody explains. This opening sheet preserves every doctoral
+device -- primary citations (`cf. <<brooks1975>>`, `<<knuth1984>>`, `<<kleppmann2019>>`), frozen
+seam maps, and explicit *Falsification Criteria* -- while teaching everyday readers how to wield
+them cleanly across Logical Page 02 and every chapter that follows.
+--
+
+ifdef::backend-pdf[]
+_Print Edition:_ Logical Page `01` (`{doc-id}`) | Span `{doc-print-span}` +
+(offline `asciidoctor-pdf` + `rouge`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Logical Page `01` rendered from `{doc-file}` (`{doc-interface-rev}`,
+`{doc-coordinate}`).
+endif::[]
+
+<<<
+
+// [PAGE 02: Compiled Table of Contents (Full Section Hierarchy via toc::[])]
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & PRINT BOUNDARIES ]-------------------- tag::preamble-book-conditionals[]
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: SCOPE & LITERACY CONTRACT ]---------------------------- tag::axioms-scope-admonitions[]
+
+// [PAGE 03: Ground Rules, Compass Over Checklist, Two-Layer Literacy & Contrasting Matrix]
+// tag::ch-axioms-rules[]
+[#ground-rules]
+== Ground Rules Before Blueprints
+
+Every house needs chalk lines snapped on the slab before framing lumber gets cut. Software projects
+fail quietly when builders skip the founding terms -- mixing universal machine rules with custom
+architecture, or bolting short-term wrappers over platforms they do not control. The two invariants
+below hold steady across every Volume in this library before a single line of implementation begins.
+
+[NOTE%unbreakable]
+====
+*Compass Over Checklist:* Baseline invariants hold steady across hardware generations while exact
+folder tactics adapt as we build and measure. Treat every design choice in Volume I as a compass
+heading anchored to live proof rather than a brittle checklist carved ahead of contact with silicon.
+====
+
+[IMPORTANT%unbreakable]
+====
+*The Two-Layer Literacy Contract:* Every Volume in this library separates two distinct layers so
+newcomers and compact local models never mistake custom design for universal machine law:
+
+1. *`[STANDARD OS BEDROCK]`:* Universal computing reality -- CPU privilege, memory layout, POSIX
+   files, IPv4/IPv6 transport, C ABIs, and standard build toolchains.
+2. *`[OMNICODE ENHANCEMENT]`:* What we build deliberately on top -- balanced ternary `T4` states,
+   `5-Block Rev 5` geometry, `ALGO-02` triadic Scripture seals, `FNP/1`, and the `Cornerstone` ABI.
+====
+
+.What Rented Cloud Ecosystems Assume vs. What Sovereign Computing Enacts
+[%unbreakable,cols="2,4,4",options="header",stripes=even]
+|===
+| Founding Axis | Conventional Cloud-Wrapper Habit | OmniCode Sovereign Foundation
+
+| *Execution Floor*
+| Core tools depend on vendor servers, package registries, and paid cloud APIs.
+| Boots, compiles, and verifies offline on one ordinary workstation (`0` cloud lock-in).
+
+| *Standards Posture*
+| Either breaks open standards for lock-in or surrenders ownership to external stacks.
+| *Compatibility without dependency:* speaks POSIX, C ABIs, TCP/IP, and Git natively.
+
+| *Documentation Role*
+| Afterthought wiki pages drifting behind code or stripped-down marketing summaries.
+| Permanent `tag::[]` *bedframing* linked directly from code, configs, and ledgers.
+
+| *Verification Rule*
+| Happy-path demos and blind trust in opaque tool claims without falsification tests.
+| Native zero-dep `omnicheck` gates, `ALGO-02 V2` seals, and explicit failure criteria.
+|===
+// end::ch-axioms-rules[]
+// ----------------------------------------------------------------- end::axioms-scope-admonitions[]
+// ---[ O.5: SHARED VOCABULARY ]------------------------------------------- tag::axioms-vocabulary[]
+
+<<<
+
+// [PAGE 04: Shared Vocabulary & Verified Local Floor Conditions]
+[#shared-vocabulary]
+=== Key Terms on the Floor
+
+// tag::ch-axioms-vocab[]
+[horizontal,labelwidth=26,itemwidth=74]
+((Sovereignty)):: Owning source, toolchains, data contracts, and offline execution so vendor walls
+cannot strand real work.(((Architecture, Sovereignty)))
+((Compatibility)):: Speaking POSIX, TCP/IP, C ABIs, and Git fluently without surrendering core
+execution to external platforms.(((Principles, Compatibility)))
+((Compass Over Checklist)):: Holding invariants rigid while concrete implementation paths adapt to
+verified hardware findings.(((Principles, Compass)))
+((Big House)):: CreativeWorkzStudio's three-pillar ecosystem (`OmniCode`, `FaithNet`, *Tenebris
+and Lux*) joined by frozen seams.(((Big House, Ecosystem)))
+((Cartridge Boundary)):: Strict C ABI letting standalone games plug into the OS cleanly without
+leaking lore inward.(((Architecture, Cartridge)))
+((Bedframing)):: Library pages with `tag::[]` anchors cited by code and configs instead of
+duplicating stale prose.(((Architecture, Bedframing)))
+((Falsification Criteria)):: Measurable failure tests proving when an engineering claim stops
+holding true on disk.(((Methodology, Falsification Criteria)))
+// end::ch-axioms-vocab[]
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: FIXED BOUNDS CHECKLIST ]-------------------------------- tag::axioms-bounds-checklist[]
+
+[#page-bounds]
+=== Floor Conditions Verified Today
+
+// tag::ch-axioms-bounds[]
+* [*] Zero external dependencies inside Track 0 (`Floor 0..7`), `FaithNet` (Go `1.26.8`), and Track
+  7 (`omnicheck`, `284` passing Rust tests across 4-Tier verification).
+* [*] Sibling repositories remain separated (`omnicode/`, `FaithNet/`, `Tenebris-and-Lux/`), paired
+  with a 5-Volume, 13-Book, 55-Chapter library housing 19 archived legacy docs cleanly.
+* [*] Pure 7-bit printable ASCII, Unix LF, `+<= 100+`-col framing, and offline `ALGO-02 V2`
+  cryptographic seals run natively on one consumer laptop (`15,160 MiB` RAM, `1,387 MiB` VRAM).
+// end::ch-axioms-bounds[]
+// ------------------------------------------------------------------ end::axioms-bounds-checklist[]
+// ---[ O.7: TWO-CHAIR SIDEBAR & POSTURE ]------------------------------- tag::axioms-mental-model[]
+
+<<<
+
+// [PAGE 05: Everyday Navigation Toolkit & Owning the Floor]
+// tag::ch-axioms-model[]
+.How to Read This Paper: Your Navigation Toolkit (Two Chairs, One Floor)
+[%unbreakable]
+****
+[discrete]
+==== Handing Everyday Readers the Academic Steering Wheel
+
+Serious research papers use specialized tools that universities often leave unexplained. Rather than
+stripping those instruments out to look casual, this library keeps every scholarly tool intact and
+puts it straight into your hands:
+
+1. *Abstract & Table of Contents (`Pages 1-2`):* Scan the core thesis in 30 seconds, then jump
+   straight to the section you need -- serious books work like maps, not page-by-page novels.
+2. *Key Terms & Inline Handholds:* Use `<<shared-vocabulary,Key Terms on the Floor>>`, diagram
+   callouts (`<1>..`), and plain-English parentheticals whenever an unfamiliar term (`CRDT`, `ABI`,
+   `ALLOC_ZERO_HEAP`) appears.
+3. *Inline Citations (`cf. [N]`) & References:* Check primary papers listed at the end whenever you
+   test an author's claim at its source (*"to see whether these things were so"*, Acts 17:11).
+4. *Falsification Criteria (`<<falsification-criteria,Section 5.3>>`):* Look there first to see what
+   measurable defect would disprove this document -- the boundary between engineering and marketing.
+5. *Two Chairs Together:* If you came for understanding, follow plain human reasoning down the
+   center; if you build kernels, compilers, or compact local models, audit the seam contracts and
+   reproducible bash bench right beside the prose (`Data == Code == Docs`).
+****
+// end::ch-axioms-model[]
+
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// WHY (for everyday builders & systems architects): Plain prose explains why sovereign ownership
+// and decoupled seams protect real work, while systems architects verify ABIs and Knuth/Brooks law.
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// T.1 Owning the Floor (Kleppmann & Brooks) | T.2 Clean Sovereignty Across the Big House
+// T.3 Plain-English Literacy as an Engineering Filter (Knuth) | T.4 Body Contract Handoff
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: OWNING THE FLOOR INSTEAD OF WRAPPERS ]----------------- tag::theorem-owning-the-floor[]
+
+[#owning-the-floor]
+== Owning the Floor Instead of Renting Wrappers
+
+CreativeWorkzStudio LLC is not a software-as-a-service vendor hunting monthly subscriptions. We are
+an independent publishing house building games (*Tenebris and Lux*), stories, educational tools, and
+practical software meant to keep working for families, classrooms, and small teams years from now.
+Once you build for real people outside a corporate datacenter, dependency stops being an abstract
+architectural debate and turns into a practical survival question for every family or small team
+counting on the software years from now.
+
+When an ecosystem lives on someone else's servers, three quiet fractures hit everyday builders all
+at once: tools vanish behind shifting paywalls, offline machines stall whenever remote APIs blink,
+and cloud-wrapped assistants drift across conversations because they share no persistent ground
+with the hardware underneath. Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark
+McGranaghan formalized that structural loss of user agency in their landmark paper defining seven
+ideals of **local-first software**: instantaneous local responsiveness (*no spinners*), data free
+from single-device silos, optional network connectivity, seamless collaboration, archival longevity
+(*The Long Now*), security and privacy by default, and ultimate user ownership and control -- driven
+by CRDT (Conflict-free Replicated Data Type) math that merges offline edits cleanly without central
+locks (cf. <<kleppmann2019>>).
+
+// [PAGE 06: Owning the Floor -- Bare-Metal Local-First & Brooks Conceptual Integrity]
+Yet application-level CRDTs alone hit a hard ceiling: if the underlying OS, C/Rust build chain,
+packet transport, and persistent memory remain rented inside opaque vendor ecosystems, an app stays
+"local-first" only until a runtime deprecation or cloud dependency shifts beneath it. OmniCode
+pushes all seven local-first ideals downward to bare metal -- spanning `Floor 0..7` silicon probes
+(`Track 0`), deterministic language semantics (`Track 2`), offline `KJV/WEB` grounded memory
+(`Track 3`), `512`-byte zero-dependency `FaithNet` transport (`Track 4`), and `ALLOC_ZERO_HEAP`
+game cartridges (`Track 6`).
+
+Patching clever interface wrappers on top of fragile proprietary platforms only hides that crack for
+a season. The durable repair is owning the floor from silicon upward cleanly -- *MillenniumOS /
+OmniCode*, *FaithNet*, and *Cornerstone* -- verified completely offline on one ordinary consumer
+workstation (`Intel Core 7 150U`, `15,160 MiB` RAM, `MX570 A` `1,387 MiB` compute VRAM) while
+remaining fluent in the modern computing world around us:
+
+* *Dependency* says our work only runs if a vendor server answers, an external package registry
+  stays online, or a frontier API stays affordable.
+* *Compatibility without dependency* speaks standard POSIX, C ABIs, UDP/TCP packets, AsciiDoc, and
+  Git fluently whenever modern hardware is present, while keeping the core able to boot, build, and
+  verify itself completely offline on a single workstation.
+
+Fred Brooks argued in Chapter 4 (*"Aristocracy, Democracy, and System Design"*) of _The Mythical
+Man-Month_ that **conceptual integrity** is the central goal of system design: unified
+architectural ideas outlast feature committees by making software coherent to learn and audit (cf.
+<<brooks1975>>). Critics feared Brooks risked a brittle single-architect bottleneck; OmniCode
+answers that tension via machine-checked contracts (`Data == Code == Docs`), downward Track `.toml`
+locks, frozen C ABIs, and `284` automated `omnicheck` gates -- letting human stewards and compact
+local partners build together without splintering the foundation.
+// ----------------------------------------------------------------- end::theorem-owning-the-floor[]
+// ---[ T.2: CLEAN SOVEREIGNTY ACROSS THE BIG HOUSE ]--------------------- tag::vision-sovereignty[]
+
+<<<
+
+// [PAGE 07: Clean Sovereignty Across the Big House & 72-Col Seam Topology]
+[#big-house-sovereignty]
+== Clean Sovereignty Across the Big House
+
+Building everything on one shared floor does *not* mean mashing unrelated software into one tangled
+pile. Quite the opposite: strong houses stay peaceful because every room knows what belongs inside
+its walls and what stays strictly outside the doorway. Across our workspace, three independent
+efforts meet at thin, explicit *ABIs* (Application Binary Interfaces fixing byte layouts and
+function handshakes at compile time) and `ALLOC_ZERO_HEAP` fixed memory pools (zero runtime heap
+allocation surprises) so fast iteration in one never destabilizes the others.
+
+.Clean Sovereignty Seam Topology Across the Big House
+[source,text]
+----
++----------------------------------------------------------------------+
+|          OMNICODE CORE / MILLENNIUM OS  (Tracks 0 .. 7)              | <1>
+|  Silicon Bedrock, Cognitive Kernel, Language, Storage, Desktop, Ops  |
++------------------+----------------------------------+----------------+
+                   |                                  |
+     Track 4: bridges/faithnet_seam/      Track 6: cartridge_abi/
+     (FNP/1 0xFA17 512B | Local IPC)      (cornerstone_cartridge_v1)
+                   |                                  |
+                   v                                  v
++----------------------------------+  +--------------------------------+
+|  FAITHNET (Standalone Go 1.26)   |  | TENEBRIS & LUX (Standalone)    | <2>
+|  Zero-Dep Adaptive Networking    |  | Sacyra Lore, Combat, Campaign  |
+|  Port 7777, RF/SLIP, HomeRoom    |  | Cornerstone C11/C23 Runtime    | <3>
++----------------------------------+  +--------------------------------+
+----
+<1> `OmniCode` (`omnicode/`) owns the operating system chassis (`Floor 0..7` Include House),
+    balanced ternary language runtime, shared memory contracts, `284`-test `omnicheck` suite, and
+    the reusable `Cornerstone` engine track.
+<2> link:../../../../../FaithNet/README.md[FaithNet] iterates in its own standalone zero-dependency
+    Go `1.26.8` repository across `512`-byte floppy sectors, AFSK audio packets, and `HomeRoom`
+    discovery; `Track 4` connects as an out-of-process supervised neighbor to avoid OS halts.
+<3> link:../../../../../Tenebris-and-Lux/README.md[Tenebris & Lux] holds its own Sacyra TRPG world,
+    religions, tactical scripts, and art while leaving generic `ALLOC_ZERO_HEAP` timing, raster
+    surfaces, and audio mixing cleanly inside `Cornerstone`.
+
+If you are newer to systems diagrams, read those two downward arrows as **firewalls with clean
+doorways**: `FaithNet` and *Tenebris & Lux* speak to `OmniCode` only across those narrow labeled
+contracts, so an experimental radio packet or a game lore script can never corrupt kernel headers or
+display buffers. Rather than leaving documentation as an isolated afterthought, our 5-Volume,
+13-Book, 55-Chapter library serves as structural **bedframing** ahead of code polish: every `.adoc`
+span carries stable `tag::[]` anchors so future C, Rust, Go, and `.toml` headers point straight
+back to the deeper architectural "why" instead of duplicating stale paragraphs inline.
+
+// [PAGE 08: Sovereignty Ownership Matrix & Plain-English Literacy Filter]
+.Sovereignty Ownership Matrix Across the Three Repositories
+[%unbreakable,cols="<2,<3,<3,<3",options="header",stripes=even]
+|===
+| Pillar | What It Owns | Frozen Seam Contract | Why It Stays Separate
+
+| *OmniCode Core*
+| `Floor 0..7` probes, `T4` VM, storage, desktop, `omnicheck` (`284` tests), `Cornerstone` motor.
+| Track `.toml` downward-import locks & `.agents/` 6-mirror parity.
+| Keeps general OS bedrock clean and reusable across any application or machine.
+
+| *FaithNet*
+| Sovereign Go `1.26.8` transport (`FNP/1`), `512B` packets, RF/SLIP links, `HomeRoom`, *The Well*.
+| `Track 4/bridges/faithnet_seam/` IPC & `0xFA17` sector framing.
+| Radio/offline-mesh experiments evolve fast while OS networking drops cleanly to safe await.
+
+| *Tenebris & Lux*
+| Sacyra tactical RPG lore, campaign scripts, combat rules, music, and world assets.
+| `Track 6/cartridge_abi/` (`cornerstone_cartridge_v1` C ABI).
+| Zero game lore leaks inward into OS headers; games launch standalone or inside OS slots cleanly.
+|===
+// ----------------------------------------------------------------------- end::vision-sovereignty[]
+// ---[ T.3: PLAIN-ENGLISH LITERACY AS AN ENGINEERING FILTER ]-------- tag::dual-audience-contract[]
+
+[#literacy-as-filter]
+== Plain-English Literacy as an Engineering Filter
+
+Most technical documentation makes an unspoken bargain: it either talks down to beginners with
+fluffy metaphors that hide how the machine actually works, or it hides behind dense acronyms as if
+confusion proved depth. Both habits break down the moment an ordinary learner wants to understand a
+system honestly or an engineer needs to audit why a contract exists.
+
+Donald Knuth framed this divide in 1984 with *Literate Programming*, urging authors to focus on
+*"explaining to human beings what we want a computer to do"* in natural thought order (cf.
+<<knuth1984>>). Yet Knuth's `WEB` workflow -- mixing code and TeX in `.web` meta-sources split by
+external `TANGLE` and `WEAVE` passes -- stalled in production teams because divorcing source files
+from compiler line numbers, debuggers, and linters invited silent drift under pressure. OmniCode
+resolves that 40-year split by keeping every `.c`, `.rs`, `.go`, `.toml`, and `.adoc` file 100%
+natively compilable with **zero** `TANGLE` step, while binding code to **bedframes** via `tag::[]`:
+
+* *Teaching Vocabulary Matching Bare Metal:* Naming registers like pronouns, vaults as `[ ]`,
+  pipes as `-->`, and hardware poles (`+1 / 0 / -1 / NULL`) lets learners picture bare metal.
+* *Blunt Seam Detection for Architects:* When a boundary takes apologies or hand-waving to explain,
+  **the underlying seam is unfinished**. Fixing prose forces clarity (`Data == Code == Docs`).
+* *Handing Readers the Doctoral Toolkit:* Keeping abstracts, tables of contents, inline handholds,
+  callouts, citations, and falsification tests equips laymen to audit technical and civic claims.
+
+[TIP%unbreakable]
+====
+*Why Fun Matters Rigorously:* *"You learn more when having fun"* is no filler line. Curiosity dies
+when systems work feels like an adversarial riddle; plain names and crisp craft keep learners and
+maintainers sharp enough to spot real invariants instead of memorizing dead boilerplate.
+====
+
+// [PAGE 09: Literacy Q&A, Verification Bridge & Worked Engineering Counterexample]
+[qanda]
+Does sovereign computing mean rejecting Linux, POSIX, Git, or modern protocols?::
+No -- sovereignty opposes *forced dependency*, not interoperability. Our rule is *compatibility
+without dependency*: speak POSIX files, C ABIs, UDP/TCP sockets, AsciiDoc, and Git natively on
+modern hosts while ensuring core tracks still compile, test, and verify completely offline.
+
+Why keep academic citations and falsification rules in software docs instead of casual blog posts?::
+Stripping citations and failure criteria does not make hard ideas easier; it merely asks readers to
+trust authority blindly. Putting the Navigation Toolkit directly into an everyday reader's hands
+lifts real literacy while keeping every engineering claim auditable at its source.
+// ------------------------------------------------------------------- end::dual-audience-contract[]
+// ---[ T.4: THEOREM HANDOFF & CONTRACT ]----------------------------------- tag::theorem-contract[]
+
+With sovereignty grounded offline across decoupled repositories, frozen ABIs, and plain-English
+testability, every claim in this opening treatise now stands ready for explicit verification and
+falsification below.
+
+// Dual-audience WHY: Plain prose gives everyday builders true sight while frozen ABIs hold systems.
+// :body-contract: archetype=documentation.theorem|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// DUAL-AUDIENCE CUE: Everyday builders learn three visible warning signs of sovereignty drift;
+// systems architects verify zero-dependency manifests, seams, and cryptographic ledger seals.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// P.1 Validity vs. Soundness | P.2 Hazards | P.3 Proof Bench | P.4 Falsification
+// P.5 Quad-State T4 Matrix | P.6 Proofs Contract
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: BRIDGE, VALIDITY & SOUNDNESS ]----------------- tag::proofs-bridge-validity-soundness[]
+
+[#verifying-sovereignty]
+== Verifying Sovereignty and Boundary Honesty
+
+Claiming independence is cheap unless two distinct checks hold: **Structural Validity** (the 5-Block
+skeleton, anchors, citations, and `100`-col open borders parse cleanly) and **Semantic Soundness**
+(zero external dependencies inside Track `0`/`7` or `FaithNet`, cleanly separated sibling repos, and
+live deterministic tools verifying every published statement).
+
+// tag::ch-proofs-check[]
+[#sovereignty-counterexample]
+.Worked Engineering Check: Why App-Layer Local-First Still Breaks Under OS Lock-In
+====
+Suppose a desktop notes app stores user files locally using CRDTs (`<<kleppmann2019>>`), yet builds
+through a cloud-hosted package registry requiring 400 third-party dependencies and a vendor-signed
+runtime update service. When the host OS deprecates that runtime or the registry rate-limits
+downloads, the user still holds data files they can no longer rebuild or verify offline. *Rule:*
+true sovereignty anchors both data *and* the zero-dependency toolchain that compiles and checks it.
+====
+// end::ch-proofs-check[]
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: HAZARDS ]-------------------------------------- tag::proofs-hazards-warnings-cautions[]
+
+<<<
+
+// [PAGE 10: Known Failure Traps & Reproducible Five-Gate Verification Bench]
+[#sovereignty-hazards]
+=== Known Failure Traps: Dependency, Lore, and Simplification Creep
+
+// tag::ch-proofs-hazards[]
+[WARNING%unbreakable]
+====
+*Three Real Failure Modes Watched on Every Sovereign Build:* +
+1. *Zero-Dependency Boundary Erosion:* Adding a single convenience crate or external Go module into
+   Track `0`, Track `7`, or `FaithNet` silently breaks offline builds and invalidates sovereignty. +
+2. *Cartridge Lore Inward Bleed:* Hardcoding *Tenebris & Lux* story structs or game-specific flags
+   inside `Cornerstone` headers collapses reusable OS infrastructure back into a fragile monolith. +
+3. *Pedagogical Simplification Drift:* Removing citations, `[horizontal]` definitions, or testable
+   *Falsification Criteria* to "sound lighter" trains readers to consume claims without checking.
+====
+// end::ch-proofs-hazards[]
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE PROOF BENCH ]---------------------------- tag::proofs-reproducible-bench[]
+
+[#sovereignty-bench]
+=== Reproducible Five-Gate Verification Bench
+
+Run this five-gate bench from `omnicode/` to verify formatting, zero-warning PDF generation,
+workspace links, `ALGO-02 V2` Scripture seals, and rendered page pixels independently:
+
+.Reproducible Five-Gate Verification Bench (Logical Page 01)
+[source,bash,linenums]
+----
+V="volume_01_genesis_and_orientation"
+B="book_01_genesis_vision_and_architecture"
+C="chapter_01_vision_and_baseline"
+DOC="docs/$V/$B/$C/page_001-013_why_omnicode_exists_and_sovereignty.adoc"
+PDF="docs/$V/$B/$C/pdf/page_001-013_why_omnicode_exists_and_sovereignty.pdf"
+TMPD="$(mktemp -d)"
+
+adocweave check --summary "$DOC"                                    # <1>
+asciidoctor-pdf --failure-level=WARN -o "$PDF" "$DOC"               # <2>
+./target/release/omnicheck doc -v "$DOC"                            # <3>
+./target/release/omnicheck seal --verify "$DOC"                     # <4>
+pdftoppm -png -r 144 "$PDF" "$TMPD/page" && ls -1 "$TMPD"           # <5>
+rm -rf "$TMPD"
+----
+<1> Confirms `+<= 100+`-column compliance, zero anchor collisions, and valid syntax rules.
+<2> Compiles the companion print PDF strictly under `--failure-level=WARN` (`0` warnings).
+<3> Audits `5-Block Rev 5` geometry, pure 7-bit ASCII, live disk links, and Asciidoctor HTML5.
+<4> Verifies the `Proverbs 4:7` / `Colossians 3:23` / `ALGO-02 V2` dual-witness ledger entry.
+<5> Renders every PDF page to temporary PNGs for visual layout inspection before cleaning up.
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION & ACCESSIBILITY ]-------------- tag::proofs-falsification-accessibility[]
+
+<<<
+
+// [PAGE 11: Falsification Criteria & Quad-State T4 Sovereignty Matrix]
+[#falsification-criteria]
+=== Falsification Criteria (When This Foundation Holds at `0:AWAIT`)
+
+// tag::ch-proofs-falsify[]
+* [*] *5-Second Orientation:* Does the Cover Preamble answer *why* OmniCode exists before Section 1?
+* [*] *Real Disk Evidence:* Do all linked manifests (`README.adoc`, `FaithNet/README.md`,
+  `Tenebris-and-Lux/README.md`) resolve cleanly inside zero-internet workspace verification?
+* [*] *Literacy Toolkit Preservation:* Are `[abstract]`, 3-level `toc::[]`, `[horizontal]` terms,
+  inline handholds, diagram callouts, citations, and `[bibliography]` kept intact and taught openly?
+* [ ] *Active Falsification Trigger:* Any non-ASCII byte, line exceeding `100` columns, broken
+  `xref:` / `link:` target, compiler warning, stripped scholarly apparatus, or external cloud
+  mandate inside zero-dep tracks immediately falsifies `+1:CLEAR` into `-1:ROLLBACK`.
+// end::ch-proofs-falsify[]
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: QUAD-STATE T4 AUDIT MATRIX ]--------------------------- tag::proofs-t4-verdict-matrix[]
+
+[#sovereignty-t4-matrix]
+=== Quad-State `T4` Verdict Matrix for Sovereignty & Literacy
+
+.Quad-State `T4` Sovereignty & Documentation Matrix
+[%unbreakable,cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| Audit Signal | Closing Position | Observable System & Doc State | Required Engineering Action
+
+| *Clear (`+1`)*
+| `+1:PROCEED`
+| `100`-col rails pass, zero broken links, warn-free PDF, `ALGO-02 V2` verified.
+| *Advance Cleanly:* Proceed into Logical Page `02` (*The OS Is the Model*).
+
+| *Catch (`0`)*
+| `0:AWAIT`
+| Upstream `adocweave` `toc::[]` notice or downstream chapter pages still open.
+| *Hold & Name Plainly:* Keep open stages visible without padding status.
+
+| *Throw (`-1`)*
+| `-1:ROLLBACK`
+| Dead link, line `> 100` cols, awkward PDF orphan/runt page, or ungrounded claim.
+| *Rewind Cleanly:* Repair drifted section and re-run all five bench gates.
+
+| *Tripwire (`NULL`)*
+| `NULL:HALT`
+| Non-ASCII/CR corruption, tampered seal, or private host mount path inside docs.
+| *Hard Stop:* Freeze publishing immediately until integrity is restored.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS CONTRACT ]----------------------------------------------- tag::proofs-contract[]
+
+Every sovereignty claim, seam boundary, and pedagogical rule above has now been paired with
+observable checks and explicit falsification gates, clearing the final conclusions below.
+
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// WHY: Dual-audience closing -- lands clear verdicts and reader verification steps while routing
+// sibling cross-links, T4 switch positions, and derived 3rd-key ledger reconciliation.
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Premise Verdicts | C.2 Downstream Seams, T4 Switch & Witness | C.3 Appendix & Refs | C.4 Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICT STATEMENTS ]-------------------------- tag::statement-premise-verdict[]
+
+<<<
+
+// [PAGE 12: Closing Statement, Sibling Routing & Active Quad-State T4 Switch]
+[#closing-statement]
+== Closing Statement: Sovereign Ground, Clean Seams, Shared Light
+
+Our opening placed one clear premise on the bench: an independent software ecosystem can speak
+modern standards fluently without surrendering ownership, integrity, or clarity to cloud wrappers.
+Walking from ground rules through seam topology and verification gates supports three verdicts:
+
+// tag::ch-closing-verdicts[]
+1. *Silicon-Down Sovereignty Protects Integrity:* Extending local-first ownership down to bare-metal
+   Track `0..7` contracts keeps conceptual integrity machine-checked offline (cf. <<kleppmann2019>>,
+   <<brooks1975>>).
+2. *Decoupled Pillars and `tag::[]` Bedframes Scale Safely:* `OmniCode`, `FaithNet`, and *Tenebris
+   and Lux* share frozen ABIs (`faithnet_seam/`, `cornerstone_cartridge_v1`) while `55` chapters
+   anchor future code rationale without Knuthian `TANGLE`/`WEAVE` drift (cf. <<knuth1984>>).
+3. *Real Depth Plus Academic Tools Lifts Everyday Literacy:* Keeping abstracts, Key Terms, callouts,
+   citations, and falsification gates -- while teaching beginners how to steer with them -- turns
+   documentation into real education rather than passive consumption.
+// end::ch-closing-verdicts[]
+
+Owning the silicon and toolchain floor settles *where* our work stands, yet raises the immediate
+next question: how should an operating system organize memory, hardware probes, structural rails,
+and atomic rollbacks so human builders and compact local AI models think together on equal footing?
+Logical Page `02` answers that question directly by showing why the OS itself is the model.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: DOWNSTREAM SEAMS, T4 SWITCH & WITNESS ]-------------- tag::statement-switch-consumers[]
+
+[#handoff-and-seams]
+=== Ecosystem Routing, Active `T4` Switch, and Derived Witness
+
+[horizontal,labelwidth=28,itemwidth=72]
+*Next Sibling Page*::
+xref:page_014-026_the_os_is_the_model_and_equal_footing.adoc#axioms-scope[Logical Page 02
+(pp. 014-026)]: The OS Is the Model, Inverse Tier-Up/Down, and `1,387 MiB` Calibration.
+*Root Cover*:: xref:../../../../README.adoc[omnicode/README.adoc] (links Volume I front door once
+Chapter 1 closes cleanly).
+*Tagged Reuse*:: Exports `tag::theorem-owning-the-floor[]`, `tag::vision-sovereignty[]`, and
+`tag::dual-audience-contract[]` for Chapter assembly and Track specs (`0` duplicate prose).
+*Archive Provenance*:: Archived vision monolith (`OMNICODE_ARCHITECTURE_AND_VISION.adoc`) stays
+active in `docs/archive/` for Logical Page `03` (`Boot Chronology`) and downstream volumes.
+
+*Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** `100`-col rails, `0` link/compiler errors, warn-free PDF, `ALGO-02 V2` green.
+* **`0:AWAIT`:** Logical Pages `03..07` (starting with Boot Chronology) and Chapter `01` / Book `01`
+  Spine assembly remain explicitly paused at `0:AWAIT`.
+* **`-1:ROLLBACK`:** Broken links, `> 100`-col drift, or awkward PDF page split triggers rework.
+* **`NULL:HALT`:** Non-ASCII/CR corruption, tampered seal, or private host path locks publishing.
+
+// [PAGE 13: Derived Closing Witness (John 4:52), Appendix A & References]
+// tag::ch-closing-witness[]
+[quote, "John 4:52 (WEB) -- Derived Block 5 Third Key [C107.215[+0+++]]"]
+____
+So he inquired of them the hour when he began to get better. They said therefore to him,
+"Yesterday at the seventh hour, the fever left him."
+____
+// end::ch-closing-witness[]
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: SCHOLARLY BACK MATTER ]----------------------------------- tag::statement-back-matter[]
+
+[appendix]
+[#appendix-sovereignty-audit]
+== Independent Verification Protocol for Every Reader
+
+Everyday builders can verify every sovereignty and scholarly claim in this foundation independently
+without privileged access (`Acts 17:11`):
+
+. *Verify Zero-Dependency Manifests:* Inspect Track `0`/`7` `Cargo.toml` and `FaithNet/go.mod` on
+  disk to confirm zero external runtime crates or third-party modules.
+. *Verify Primary Literature:* Look up `<<brooks1975>>`, `<<knuth1984>>`, and `<<kleppmann2019>>`
+  (`doi:10.1145/3359591.3359737`) directly to compare OmniCode extensions against original sources.
+. *Verify Cryptographic Ledger Parity:* Run `./target/release/omnicheck seal --verify` to confirm
+  verbatim scripture text and HMAC-SHA256-96 seal matching `scripture_hash_ledger.toml`.
+
+[bibliography]
+[#statement-references]
+== References
+
+* [[[brooks1975,1]]] Frederick P. Brooks Jr. _The Mythical Man-Month: Essays on Software
+  Engineering_. Addison-Wesley, Reading, MA, 1975 (Ch. 4, "Aristocracy, Democracy, and System
+  Design", pp. 42-43).
+* [[[knuth1984,2]]] Donald E. Knuth. _Literate Programming_. The Computer Journal, 27(2):97-111,
+  1984.
+* [[[kleppmann2019,3]]] Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan.
+  _Local-First Software: You Own Your Data, in Spite of the Cloud_. Proceedings of the 2019 ACM
+  SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and
+  Software (Onward! '19), pp. 25-37, ACM, 2019 (`doi:10.1145/3359591.3359737`).
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Proverbs 4:7`, `Colossians 3:23`, `OMNI-SEAL-V2`),
+// preserves the ledger-registered Block 5 third key, and closes the Page 001 contract cleanly.
+// WHY: Plain closing status connects downstream consumers and systems architects to one switch.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: John 4:52 (open:WEB) [C107.215[+0+++]]
+// :scripture-third-key-text: "So he inquired of them the hour when he began to get better. \
+//   They said therefore to him, \"Yesterday at the seventh hour, the fever left him.\""
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

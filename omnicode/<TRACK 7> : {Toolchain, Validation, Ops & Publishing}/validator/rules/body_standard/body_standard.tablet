@@ -108,6 +108,11 @@
 || | body_archetypes_ext : quarantined_fallback | documentation | data_contract | protocol_prelude                      | || [B.2] ARCH_EXT  ||
 || | body_flow_markers   : PROTO | BODY | AUDIT                                                                         | || [B.2] FLOW_MK   ||
 || | body_toml_classes   : toml_body | cargo_body                                                                       | || [B.2] CLASSES   ||
+|| | body_cmake_classes  : cmake_orchestrator | cmake_module                                                            | || [B.2] CMK_CLS   ||
+|| | body_c_classes      : c_header | c_sub_orchestrator | c_unit | c_probe                                             | || [B.2] C_CLS     ||
+|| | body_cpp_classes    : cpp_header | cpp_sub_orchestrator | cpp_unit | cpp_probe                                     | || [B.2] CPP_CLS   ||
+|| | body_rust_classes   : rust_lib | rust_bin | rust_probe                                                             | || [B.2] RS_CLS    ||
+|| | body_go_classes     : go_pkg | go_cmd                                                                              | || [B.2] GO_CLS    ||
 || | body_contract_keys  : class | archetype | acyclic_dag | no_leak | strict_lints | strict_link                       | || [B.2] CONT_KEYS ||
 || | body_contract_more  : layers | surfaces | lib | tests | bins | records | tiers | subsystems                        | || [B.2] CONT_MORE ||
 || | body_contract_ext   : factory | zero_heap | no_inline | omni_null | no_std | zero_unsafe | cgo | zero_deps         | || [B.2] CONT_EXT  ||

@@ -1,109 +1,130 @@
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Pure Protocols Over Opening Context       | [Z:+1] BODY    || [Z:+1] BODY     ||
-// || Level 2 Cogs: [B.0] Order List | [B.1] Validate Cfg | [B.2] Fallback Floor | [B.3] Dispatch | [B.4] WHY & Contract  || [Z:0] BLUEPRINT ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Pure C99..C23 Protocols Over Static X     | [Z:+1] BODY    || [Z:+1] BODY     ||
+// || Level 2 Cogs: [B.0] Org Map | [B.1] Validate | [B.2] Fallback & Resolve | [B.3] Dispatch & Seam | [B.4] WHY/Gate    || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.N) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
-// || | - [B.1] [Square]   validate_cfg   : Structural guard validating Block 2 POD config against O.3/O.4 pins.        | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> normalize_cfg  : Elastic fallback normalizer applying O.4 IDEAL or MIN degradation rung.     | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   select_status  : Cohesive pure protocol selector translating state to 4-state T4 verdict.    | || [B.0] ITEM_3    ||
+// || +---[ B.0: Internal Order & Cognitive Cog Map (class=c_header | B.0 -> B.1..B.3 -> B.4) | Z=0 NAVIGATION ]--------+ || [B.0] ORG CHART ||
+// || | - [class]  c_header : Freestanding polyglot C99..C23 + C++17..C++23 header cogs + paired .c prototype seam.     | || [B.0] HOST_CLS  ||
+// || | - [B.1] [Square]   Validate Cfg       : Pure read-only ABI rev guard over Block 2 POD config (B.1.1).           | || [B.0] ITEM_1    ||
+// || | - [B.2] <Triangle> Normalize/Resolve  : Elastic MIN/IDEAL normalizer (B.2.1) & 3-param sink resolver (B.2.2).   | || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   Dispatch & TU Seam : Pure T4 status selector (B.3.1) & paired .c batch prototype (B.3.2).    | || [B.0] ITEM_3    ||
 // || | - [B.4] {Circle}   Dual WHY & Contract: Y=Body protocol boundary before Z=(Audit+Closing) verification/exec.    | || [B.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 // || +---[ B.1: [Square] Structural Config Validation Protocol | Z=0 INVARIANT GUARD ]---------------------------------+ || [B.1] VALIDATE  ||
-// ||   + - [ DOC: Non-Mutating Input & Floor Check ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||   : Everyday: Confirms any data-driven config matches our header version before using it.                         : ||                 ||
-// ||   : Systems : Pure read-only predicate using OMNI_NULL and O.3 pins; zero magic numbers, zero heap, zero exec.    : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-/// @brief Validate caller configuration against Block 2 ABI revision and bounds.                                    // | || [B.1] DOC_V1    ||
-/// @note Everyday: Rejects missing or outdated config pointers cleanly before any work proceeds.                    // | || [B.1] DOC_V2    ||
-/// @note Systems: Pure read-only predicate using OMNI_NULL and O.3 revision pin with zero I/O.                      // | || [B.1] DOC_V3    ||
-/// @param[in] cfg Caller-supplied configuration record pointer (must not be OMNI_NULL).                             // | || [B.1] DOC_V4    ||
-/// @return OMNI_TMPL_PROCEED (+1) on exact revision match, else OMNI_TMPL_ROLLBACK (-1).                            // | || [B.1] DOC_V5    ||
-/// @retval OMNI_TMPL_PROCEED (+1): Non-null record matches OMNI_TEMPLATE_INTERFACE_REV cleanly.                     // | || [B.1] DOC_V6    ||
-/// @retval OMNI_TMPL_ROLLBACK (-1): cfg is OMNI_NULL or carries an unsupported version_tag.                         // | || [B.1] DOC_V7    ||
-OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | ||                 ||
-omni_template_validate_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                       // | ||                 ||
-  /* Reject null or stale ABI tags upfront so uncalibrated overrides never propagate downstream. */                  // | || [B.1] WHY_NULL  ||
-  if (cfg == OMNI_NULL) {                                                                                            // | || [B.1] NULL_CHK  ||
-    return OMNI_TMPL_ROLLBACK;                                                                                       // | ||                 ||
-  }                                                                                                                  // | ||                 ||
-  if (cfg->version_tag != OMNI_TEMPLATE_INTERFACE_REV) {                                                           // ==| || [B.1] REV_PIN   ||
-    return OMNI_TMPL_ROLLBACK;                                                                                       // | ||                 ||
-  }                                                                                                                  // | ||                 ||
-  return OMNI_TMPL_PROCEED;                                                                                          // | ||                 ||
-}                                                                                                                    // | ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ B.2: <Triangle> Elastic Fallback Normalization Protocol | Z=0 FALLBACK FLOOR ]------------------------------+ || [B.2] NORMALIZE ||
-// ||   + - [ DOC: Data-Driven Override vs. Elastic MIN/IDEAL Rungs ] - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||   : Everyday: Fills missing settings using IDEAL capacity normally or degrades to safe MIN capacity on fallback.  : ||                 ||
-// ||   : Systems : Copies caller POD config or defaults to BUFFER_CAP (TIER>0) or FALLBACK_MIN_CAP (TIER<=0) safely.   : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-/// @brief Normalize data-driven template config using elastic MIN/IDEAL rungs cleanly.                              // | || [B.2] DOC_N1    ||
-/// @note Everyday: Supplies safe capacity defaults automatically when config fields are empty (0).                  // | || [B.2] DOC_N2    ||
-/// @note Systems: Preserves caller non-zero tags/flags while degrading cleanly via ELASTIC_TIER.                    // | || [B.2] DOC_N3    ||
-/// @param[in] cfg Optional borrowed configuration pointer (may be OMNI_NULL for full default).                      // | || [B.2] DOC_N4    ||
-/// @return Stack-owned omnicode_template_cfg_t holding caller overrides or safe defaults.                           // | || [B.2] DOC_N5    ||
-/// @retval omnicode_template_cfg_t Populated POD carrying active revision and target cap.                           // | || [B.2] DOC_N6    ||
-OMNI_NODISCARD static inline omnicode_template_cfg_t                                                                 // | ||                 ||
-omni_template_normalize_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                      // | ||                 ||
-  omnicode_template_cfg_t out;                                                                                       // | ||                 ||
-#if (OMNI_TEMPLATE_ELASTIC_TIER > 0)                                                                                 // | || [B.2] TIER_HI   ||
-  const uint32_t target_cap = (uint32_t)OMNI_TEMPLATE_BUFFER_CAP;                                                    // | || [B.2] IDEAL_DFL ||
-#else                                                                                                                // | || [B.2] TIER_LO   ||
-  const uint32_t target_cap = (uint32_t)OMNI_TEMPLATE_FALLBACK_MIN_CAP;                                              // | || [B.2] MIN_FLOOR ||
-#endif                                                                                                               // | ||                 ||
-  /* Zero version_tag or flags selects Block 2 O.3/O.4 defaults instead of guessing. */                              // | || [B.2] WHY_FALL  ||
-  out.version_tag = (cfg != OMNI_NULL && cfg->version_tag != OMNI_U_CONST(0))                                        // | ||                 ||
-      ? cfg->version_tag : (uint32_t)OMNI_TEMPLATE_INTERFACE_REV;                                                  // ==| || [B.2] REV_DFLT  ||
-  out.flags = (cfg != OMNI_NULL && cfg->flags != OMNI_U_CONST(0)) ? cfg->flags : target_cap;                         // | || [B.2] CAP_DFLT  ||
-  return out;                                                                                                        // | ||                 ||
-}                                                                                                                    // | ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ B.3: {Circle} Pure Protocol Dispatch Readiness | Z=0 PROTOCOL SURFACE ]-------------------------------------+ || [B.3] DISPATCH  ||
-// ||   + - [ DOC: Quad-State Protocol Selection Without Entrypoints ] - - - - - - - - - - - - - - - - - - - - - - - - -+ ||                 ||
-// ||   : Everyday: Returns PROCEED (+1), AWAIT (0 fallback/degrade), or ROLLBACK (-1) without platform syscalls.       : ||                 ||
-// ||   : Systems : Pure Y-Space protocol composition over O.4 MIN..MAX envelope; runtime defers to Z=(4+5).            : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-/// @brief Compute pure T4 validation verdict from caller config and O.4 capacity corridor.                          // | || [B.3] DOC_P1    ||
-/// @note Everyday: Reports PROCEED for explicit valid config, AWAIT on fallback, ROLLBACK on bad.                   // | || [B.3] DOC_P2    ||
-/// @note Systems: Composes validate_cfg + normalize_cfg over [FALLBACK_MIN_CAP .. MAX_CAP].                         // | || [B.3] DOC_P3    ||
-/// @param[in] cfg Optional borrowed configuration pointer to evaluate against O.3/O.4 bounds.                       // | || [B.3] DOC_P4    ||
-/// @return Enumerated quad-state omnicode_template_status verdict (+1, 0, or -1).                                   // | || [B.3] DOC_P5    ||
-/// @retval OMNI_TMPL_PROCEED (+1): Explicit revision/flags passed with ELASTIC_TIER > 0.                            // | || [B.3] DOC_P6    ||
-/// @retval OMNI_TMPL_AWAIT (0): Fallback defaults supplied or host running in degraded MIN tier.                    // | || [B.3] DOC_P7    ||
-/// @retval OMNI_TMPL_ROLLBACK (-1): Caller config violated O.3 revision or O.4 MIN..MAX bounds.                     // | || [B.3] DOC_P8    ||
-OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | ||                 ||
-omni_template_protocol_status(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                    // | ||                 ||
-  const bool explicit_cfg = (cfg != OMNI_NULL) && (cfg->version_tag != OMNI_U_CONST(0))                              // | || [B.3] EXPLICIT  ||
-      && (cfg->flags != OMNI_U_CONST(0));                                                                            // | || [B.3] EXP_FLAGS ||
-  const omnicode_template_cfg_t norm = omni_template_normalize_cfg(cfg);                                             // | || [B.3] COMPOSE   ||
-  if (omni_template_validate_cfg(&norm) != OMNI_TMPL_PROCEED) {                                                      // | ||                 ||
-    return OMNI_TMPL_ROLLBACK;                                                                                       // | ||                 ||
-  }                                                                                                                  // | ||                 ||
-  /* Reject out-of-corridor sizes cleanly before honoring explicit non-zero intent. */                               // | || [B.3] WHY_CORR  ||
-  if ((norm.flags < (uint32_t)OMNI_TEMPLATE_FALLBACK_MIN_CAP)                                                        // | || [B.3] MIN_CHK   ||
-      || (norm.flags > (uint32_t)OMNI_TEMPLATE_MAX_CAP)) {                                                           // | || [B.3] MAX_CHK   ||
-    return OMNI_TMPL_ROLLBACK;                                                                                       // | ||                 ||
-  }                                                                                                                  // | ||                 ||
-#if (OMNI_TEMPLATE_ELASTIC_TIER > 0)                                                                                 // | || [B.3] TIER_GATE ||
-  return explicit_cfg ? OMNI_TMPL_PROCEED : OMNI_TMPL_AWAIT;                                                       // ==| || [B.3] T4_SELECT ||
-#else                                                                                                                // | ||                 ||
-  (void)explicit_cfg;                                                                                                // | || [B.3] SILENCE   ||
-  return OMNI_TMPL_AWAIT;                                                                                          // ==| || [B.3] T4_DEG    ||
-#endif                                                                                                               // | ||                 ||
-}                                                                                                                    // | ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// || | DOC: WHAT - Confirms caller POD config matches immutable interface rev before downstream work proceeds.         | || [B.1] DOC_WHAT  ||
+// || | DOC: WHY  - Rejecting null or stale ABI tags upfront keeps uncalibrated overrides out of pure Y-Space cogs.     | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - B.1.1 defines pure OMNI_NODISCARD static inline guard using OMNI_NULL and Block 2 rev pin only.     | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: Non-Mutating Pointer & ABI Revision Guard ]-------------------------------------------------------- | || [B.1.1] GUARD   ||
+/** @brief Validate POD config rev. @param[in] cfg Config ptr. @return PROCEED or ROLLBACK. */                       // | || [B.1.1] DOC_VAL ||
+OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | || [B.1.1] RET_VAL ||
+omni_template_validate_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                       // | || [B.1.1] FN_VAL  ||
+  if (cfg == OMNI_NULL) {                                                                                            // | || [B.1.1] NULL_CK ||
+    return OMNI_TMPL_ROLLBACK;                                                                                       // | || [B.1.1] NULL_RT ||
+  }                                                                                                                  // | || [B.1.1] NULL_EN ||
+  if (cfg->version_tag != OMNI_TEMPLATE_INTERFACE_REV) {                                                           // ==| || [B.1.1] REV_PIN ||
+    return OMNI_TMPL_ROLLBACK;                                                                                       // | || [B.1.1] REV_RT  ||
+  }                                                                                                                  // | || [B.1.1] REV_EN  ||
+  return OMNI_TMPL_PROCEED;                                                                                          // | || [B.1.1] OK_RET  ||
+}                                                                                                                    // | || [B.1.1] FN_END  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+// || +---[ B.2: <Triangle> Elastic Fallback Normalization & Provenance Resolver | Z=0 FALLBACK FLOOR ]-----------------+ || [B.2] NORMALIZE ||
+// || | DOC: WHAT - Applies elastic MIN/IDEAL rungs (B.2.1) and resolves config + provenance into caller sinks (B.2.2). | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Zero-heap C uses caller-owned non-aliasing sinks so data, build config & fallback stay traceable.   | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - B.2.1 returns stack POD; B.2.2 takes 3 OMNI_RESTRICT params with a multi-line clangd doc window.    | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Stack-Owned Elastic Fallback Normalizer (MIN / IDEAL Tier) ]--------------------------------------- | || [B.2.1] NORM    ||
+/** @brief Normalize config with MIN/IDEAL rungs. @param[in] cfg Optional ptr. @return Stack POD. */                 // | || [B.2.1] DOC_NRM ||
+OMNI_NODISCARD static inline omnicode_template_cfg_t                                                                 // | || [B.2.1] RET_NRM ||
+omni_template_normalize_cfg(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                      // | || [B.2.1] FN_NRM  ||
+  omnicode_template_cfg_t out;                                                                                       // | || [B.2.1] OUT_DCL ||
+#if (OMNI_TEMPLATE_ELASTIC_TIER > 0)                                                                                 // | || [B.2.1] TIER_HI ||
+  const uint32_t target_cap = (uint32_t)OMNI_TEMPLATE_BUFFER_CAP;                                                    // | || [B.2.1] IDL_CAP ||
+#else                                                                                                                // | || [B.2.1] TIER_LO ||
+  const uint32_t target_cap = (uint32_t)OMNI_TEMPLATE_FALLBACK_MIN_CAP;                                              // | || [B.2.1] MIN_CAP ||
+#endif                                                                                                               // | || [B.2.1] TIER_EN ||
+  out.version_tag = (cfg != OMNI_NULL && cfg->version_tag != OMNI_U_CONST(0))                                        // | || [B.2.1] REV_EXP ||
+      ? cfg->version_tag : (uint32_t)OMNI_TEMPLATE_INTERFACE_REV;                                                  // ==| || [B.2.1] REV_DFL ||
+  out.flags = (cfg != OMNI_NULL && cfg->flags != OMNI_U_CONST(0)) ? cfg->flags : target_cap;                         // | || [B.2.1] CAP_DFL ||
+  return out;                                                                                                        // | || [B.2.1] RET_OUT ||
+}                                                                                                                    // | || [B.2.1] FN_END  ||
+// || | ---[ B.2.2: Three-Parameter Non-Aliasing Out-Sink Config & Provenance Resolver ]------------------------------- | || [B.2.2] RESOLVE ||
+/**
+ * @brief Resolve active POD config and provenance tag into caller-owned zero-heap stack sinks.
+ * @param[in] raw_cfg Optional caller config override pointer (OMNI_NULL selects fallback rung).
+ * @param[out] out_cfg Non-null, non-aliasing destination for normalized 8B POD config.
+ * @param[out] out_src Non-null, non-aliasing destination for fallback/config/data provenance.
+ * @return OMNI_TMPL_PROCEED (+1) for valid explicit data, AWAIT (0) on fallback, ROLLBACK (-1).
+ */                                                                                                                  // | || [B.2.2] DOC_RES ||
+OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | || [B.2.2] RET_RES ||
+omni_template_resolve_cfg(                                                                                           // | || [B.2.2] FN_RES  ||
+    const omnicode_template_cfg_t *raw_cfg,                                                                          // | || [B.2.2] P_RAW   ||
+    omnicode_template_cfg_t *OMNI_RESTRICT out_cfg,                                                                  // | || [B.2.2] P_OUT   ||
+    omnicode_template_source_t *OMNI_RESTRICT out_src                                                                // | || [B.2.2] P_SRC   ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_BODY ||
+  const bool explicit_cfg = (raw_cfg != OMNI_NULL) && (raw_cfg->version_tag != OMNI_U_CONST(0))                      // | || [B.2.2] EXP_CHK ||
+      && (raw_cfg->flags != OMNI_U_CONST(0));                                                                        // | || [B.2.2] EXP_FLG ||
+  omnicode_template_cfg_t norm;                                                                                      // | || [B.2.2] NRM_VAR ||
+  if ((out_cfg == OMNI_NULL) || (out_src == OMNI_NULL)) {                                                            // | || [B.2.2] SINK_CK ||
+    return OMNI_TMPL_ROLLBACK;                                                                                       // | || [B.2.2] SINK_RT ||
+  }                                                                                                                  // | || [B.2.2] SINK_EN ||
+  norm = omni_template_normalize_cfg(raw_cfg);                                                                       // | || [B.2.2] NRM_RUN ||
+  *out_cfg = norm;                                                                                                   // | || [B.2.2] WRT_CFG ||
+  if (explicit_cfg) {                                                                                                // | || [B.2.2] SRC_IF  ||
+    *out_src = OMNI_TMPL_SRC_DATA;                                                                                   // | || [B.2.2] SRC_DAT ||
+  } else {                                                                                                           // | || [B.2.2] SRC_EL  ||
+#if (OMNI_TEMPLATE_CFG_INJECTED > 0)                                                                                 // | || [B.2.2] INJ_IF  ||
+    *out_src = OMNI_TMPL_SRC_CONFIG;                                                                                 // | || [B.2.2] SRC_CFG ||
+#else                                                                                                                // | || [B.2.2] INJ_EL  ||
+    *out_src = OMNI_TMPL_SRC_FALLBACK;                                                                               // | || [B.2.2] SRC_FLB ||
+#endif                                                                                                               // | || [B.2.2] INJ_EN  ||
+  }                                                                                                                  // | || [B.2.2] SRC_EN  ||
+  if (omni_template_validate_cfg(&norm) != OMNI_TMPL_PROCEED) {                                                      // | || [B.2.2] VAL_CHK ||
+    return OMNI_TMPL_ROLLBACK;                                                                                       // | || [B.2.2] VAL_BAD ||
+  }                                                                                                                  // | || [B.2.2] VAL_EN  ||
+  if ((norm.flags < (uint32_t)OMNI_TEMPLATE_FALLBACK_MIN_CAP)                                                        // | || [B.2.2] MIN_CHK ||
+      || (norm.flags > (uint32_t)OMNI_TEMPLATE_MAX_CAP)) {                                                           // | || [B.2.2] MAX_CHK ||
+    return OMNI_TMPL_ROLLBACK;                                                                                       // | || [B.2.2] COR_BAD ||
+  }                                                                                                                  // | || [B.2.2] COR_EN  ||
+#if (OMNI_TEMPLATE_ELASTIC_TIER > 0)                                                                                 // | || [B.2.2] TIR_CHK ||
+  return explicit_cfg ? OMNI_TMPL_PROCEED : OMNI_TMPL_AWAIT;                                                       // ==| || [B.2.2] T4_OUT  ||
+#else                                                                                                                // | || [B.2.2] TIR_EL  ||
+  return OMNI_TMPL_AWAIT;                                                                                          // ==| || [B.2.2] T4_DEG  ||
+#endif                                                                                                               // | || [B.2.2] TIR_EN  ||
+}                                                                                                                    // | || [B.2.2] FN_END  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+// || +---[ B.3: {Circle} Pure Protocol Dispatch & Paired Translation-Unit Prototype | Z=0 PROTOCOL SURFACE ]-----------+ || [B.3] DISPATCH  ||
+// || | DOC: WHAT - Computes quad-state T4 status (B.3.1) and declares the paired .c batch contract prototype (B.3.2).  | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Separates O(1) header predicates from out-of-line .c implementations so .h and .c form a true pair. | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - B.3.1 composes B.2.2 cleanly; B.3.2 exposes an extern prototype defined in paired body_block.c.     | || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Quad-State T4 Protocol Selector ]------------------------------------------------------------------ | || [B.3.1] SELECT  ||
+/** @brief Evaluate T4 verdict over config. @param[in] cfg Optional ptr. @return T4 status. */                       // | || [B.3.1] DOC_PRO ||
+OMNI_NODISCARD static inline enum omnicode_template_status                                                           // | || [B.3.1] RET_PRO ||
+omni_template_protocol_status(const omnicode_template_cfg_t *cfg) OMNI_NOEXCEPT {                                    // | || [B.3.1] FN_PRO  ||
+  omnicode_template_cfg_t resolved;                                                                                  // | || [B.3.1] CFG_LOC ||
+  omnicode_template_source_t src;                                                                                    // | || [B.3.1] SRC_LOC ||
+  return omni_template_resolve_cfg(cfg, &resolved, &src);                                                          // ==| || [B.3.1] COMPOSE ||
+}                                                                                                                    // | || [B.3.1] FN_END  ||
+// || | ---[ B.3.2: External Paired Translation-Unit Batch Prototype (Implemented in .c) ]----------------------------- | || [B.3.2] TU_SEAM ||
+/**
+ * @brief Clamp a batch request against paired config and TU .rodata limits (defined in .c unit).
+ * @param[in] cfg Caller-validated configuration record pointer (must not be OMNI_NULL).
+ * @param[in] requested_items Caller work-item count (0 selects TU fallback ideal batch).
+ * @param[out] out_clamped Non-null, non-aliasing sink receiving the bounded item count.
+ * @return OMNI_TMPL_PROCEED (+1) on explicit match, AWAIT (0) on fallback, ROLLBACK (-1) on fault.
+ */                                                                                                                  // | || [B.3.2] DOC_STP ||
+OMNI_NODISCARD enum omnicode_template_status                                                                         // | || [B.3.2] RET_STP ||
+omni_template_step_batch(                                                                                            // | || [B.3.2] FN_STP  ||
+    const omnicode_template_cfg_t *cfg,                                                                              // | || [B.3.2] P_CFG   ||
+    uint32_t requested_items,                                                                                        // | || [B.3.2] P_REQ   ||
+    uint32_t *OMNI_RESTRICT out_clamped                                                                              // | || [B.3.2] P_OUT   ||
+) OMNI_NOEXCEPT;                                                                                                     // | || [B.3.2] END_STP ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_END     ||
-// ||                                                                                                                     ||                 ||
 // ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] B.4 WHY  ||
-// ||   : For Everyday Builders: Keeps pure reusable functions cleanly in Block 3 using Opening limits instead of raw   : || [B.4] HUMAN     ||
-// ||   :   numbers, while tests stay in Block 4 and startup execution stays in Block 5.                                : ||                 ||
-// ||   : For Systems Programmers & Architects: Establishes Y (Body) as pure protocol space consuming Static X          : || [B.4] ENGINE    ||
-// ||   :   (Meta+Open) fallback bounds without static_assert verification (Block 4) or execution entrypoints (Block 5).: ||                 ||
-// ||   : @body_contract archetype=operational|subsystems=4|zero_heap=true|omni_null=true|no_leak=true                  : || [B.4] CONTRACT  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   : For Everyday Builders: Keeps fast self-contained checks in the header, writes multi-output results directly   : || [B.4] HUMAN     ||
+// ||   :   into caller memory without heap allocation, and leaves heavy implementation code to the paired .c file.     : || [B.4] HUMAN+    ||
+// ||   : For Systems Programmers & Architects: Pure Y-Space over Static X using OMNI_RESTRICT sinks, multi-line /** */ : || [B.4] ENGINE    ||
+// ||   :   clangd windows, zero magic literals, and a clean .h -> .c prototype seam before Block 4/5 verification.     : || [B.4] ENGINE+   ||
+// ||   : @body_contract class=c_header | archetype=operational | subsystems=3 | zero_heap=true | omni_null=true        : || [B.4] CONTRACT  ||
+// ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
 // +======================================================================================================================+===================+

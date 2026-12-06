@@ -105,6 +105,11 @@
 || | audit_room_classes   : VERIFY | VALIDATE | ASSERT | TRIAD | EMERGE | PROOF | WHY                                   | || [B.2] CLASSES   ||
 || | audit_flow_markers   : AUDIT | CLOSING | T4                                                                        | || [B.2] FLOW_MK   ||
 || | audit_toml_classes   : toml_audit | cargo_audit                                                                    | || [B.2] TOML_CLS  ||
+|| | audit_cmake_classes  : cmake_orchestrator | cmake_module                                                           | || [B.2] CMK_CLS   ||
+|| | audit_c_classes      : c_header | c_sub_orchestrator | c_unit | c_probe                                            | || [B.2] C_CLS     ||
+|| | audit_cpp_classes    : cpp_header | cpp_sub_orchestrator | cpp_unit | cpp_probe                                    | || [B.2] CPP_CLS   ||
+|| | audit_rust_classes   : rust_lib | rust_mod | rust_bin                                                              | || [B.2] RUST_CLS  ||
+|| | audit_go_classes     : go_pkg | go_main                                                                            | || [B.2] GO_CLS    ||
 || | audit_proof_sections : always_pass | never_fail | assertions | emergence                                           | || [B.2] SECT_4    ||
 || | audit_signal_states  : CLEAR:+1 | CATCH:0 | THROW:-1 | TRIPWIRE:NULL                                               | || [B.2] SIGNALS   ||
 || | audit_contract_keys  : class | archetype | verify | validate | t4_tripwires | dev_deps_empty                       | || [B.2] CONT_KEYS ||

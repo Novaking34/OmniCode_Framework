@@ -175,6 +175,10 @@ pub struct BodyContractProfile {
     pub contradictions: Vec<String>,
     /// True when Block 3 uses modern `100`-col tagged open-border ceilings/floors.
     pub is_open_border_doc: bool,
+    /// True when Block 3 contains legacy floating `+ - [ DOC: ... ] - +` sub-boxes.
+    pub has_detached_doc_subbox: bool,
+    /// Count of non-trivial bare numeric magic literals detected inside C/C++ Block 3 code.
+    pub observed_c_magic_literals: usize,
 }
 
 /// Complete quad-state Block 3 assessment outcome for a single audited file.
@@ -278,6 +282,7 @@ fn extract_body_profile_inner(
     scan_block3_cogs_and_wiring(
         block3_lines,
         scan_start + 1,
+        path,
         kind,
         cargo_strict,
         rules,
@@ -285,6 +290,7 @@ fn extract_body_profile_inner(
     );
     verify_body_contract_consistency(
         &lines[..block3_idx],
+        path,
         kind,
         cargo_strict,
         cmake_module,
@@ -673,9 +679,11 @@ fn verify_b0_room_contract(scan_start_ln: usize, prof: &mut BodyContractProfile)
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn scan_block3_cogs_and_wiring(
     block3_lines: &[&str],
     scan_start_ln: usize,
+    path: Option<&Path>,
     kind: MetadataFileKind,
     cargo_strict: bool,
     rules: &RuleSet,
@@ -703,8 +711,10 @@ fn scan_block3_cogs_and_wiring(
             in_sanctuary_aside = false;
             continue;
         }
-        if kind == MetadataFileKind::Toml
-            && is_supported_vault_width(raw_line.len(), rules.vault_cols)
+        if matches!(
+            kind,
+            MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::C
+        ) && is_supported_vault_width(raw_line.len(), rules.vault_cols)
             && raw_line.ends_with("||                 ||")
         {
             prof.blank_gutter_lines.push(line_no);
@@ -718,6 +728,9 @@ fn scan_block3_cogs_and_wiring(
                         rules.md_ceiling_cols,
                     )));
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
+        if clean.starts_with("+ - [ DOC:") || clean.starts_with("+ - [DOC:") {
+            prof.has_detached_doc_subbox = true;
+        }
         if clean.contains("@body_skeleton")
             || clean.to_ascii_lowercase().contains("archetype=skeleton")
         {
@@ -932,6 +945,7 @@ fn scan_block3_cogs_and_wiring(
         inspect_block3_active_line(
             raw_line,
             line_no,
+            path,
             kind,
             cargo_strict,
             rules,
@@ -972,9 +986,11 @@ fn scan_block3_cogs_and_wiring(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn inspect_block3_active_line(
     raw_line: &str,
     line_no: usize,
+    path: Option<&Path>,
     kind: MetadataFileKind,
     cargo_strict: bool,
     rules: &RuleSet,
@@ -993,7 +1009,7 @@ fn inspect_block3_active_line(
         return;
     }
     if kind == MetadataFileKind::C {
-        inspect_c_block3_line(raw_line, line_no, rules, st, prof);
+        inspect_c_block3_line(raw_line, line_no, path, rules, st, prof);
         return;
     }
     if kind == MetadataFileKind::Rust {
@@ -1107,9 +1123,103 @@ fn check_c_include_and_alloc_leak(
     }
 }
 
+/// Counts bare non-trivial numeric magic literals (outside `{-2, -1, 0, 1}`) on one C/C++ line.
+fn count_c_magic_literals(code: &str) -> usize {
+    let trimmed = code.trim_start();
+    if trimmed.is_empty() || trimmed.starts_with('#') {
+        return 0;
+    }
+    let bytes = code.as_bytes();
+    let mut count = 0usize;
+    let mut in_str = false;
+    let mut in_chr = false;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if in_str {
+            if b == b'\\' {
+                i += 2;
+                continue;
+            }
+            if b == b'"' {
+                in_str = false;
+            }
+            i += 1;
+            continue;
+        }
+        if in_chr {
+            if b == b'\\' {
+                i += 2;
+                continue;
+            }
+            if b == b'\'' {
+                in_chr = false;
+            }
+            i += 1;
+            continue;
+        }
+        if b == b'"' {
+            in_str = true;
+            i += 1;
+            continue;
+        }
+        if b == b'\'' {
+            in_chr = true;
+            i += 1;
+            continue;
+        }
+        let prev_ident = i > 0
+            && (bytes[i - 1].is_ascii_alphanumeric()
+                || bytes[i - 1] == b'_'
+                || bytes[i - 1] == b'.');
+        if b.is_ascii_digit() && !prev_ident {
+            let start = i;
+            if b == b'0'
+                && i + 1 < bytes.len()
+                && matches!(bytes[i + 1], b'x' | b'X' | b'b' | b'B')
+            {
+                i += 2;
+                while i < bytes.len() && (bytes[i].is_ascii_hexdigit() || bytes[i] == b'\'') {
+                    i += 1;
+                }
+            } else {
+                while i < bytes.len() && (bytes[i].is_ascii_digit() || bytes[i] == b'\'') {
+                    i += 1;
+                }
+            }
+            let num_slice = &code[start..i];
+            while i < bytes.len() && matches!(bytes[i], b'u' | b'U' | b'l' | b'L') {
+                i += 1;
+            }
+            let val_opt = if let Some(hex) = num_slice
+                .strip_prefix("0x")
+                .or_else(|| num_slice.strip_prefix("0X"))
+            {
+                u64::from_str_radix(&hex.replace('\'', ""), 16).ok()
+            } else if let Some(bin) = num_slice
+                .strip_prefix("0b")
+                .or_else(|| num_slice.strip_prefix("0B"))
+            {
+                u64::from_str_radix(&bin.replace('\'', ""), 2).ok()
+            } else {
+                num_slice.replace('\'', "").parse::<u64>().ok()
+            };
+            let prev_minus = code[..start].trim_end().ends_with('-');
+            let is_trivial = matches!(val_opt, Some(0 | 1)) || (prev_minus && val_opt == Some(2));
+            if !is_trivial {
+                count += 1;
+            }
+            continue;
+        }
+        i += 1;
+    }
+    count
+}
+
 fn inspect_c_block3_line(
     raw_line: &str,
     line_no: usize,
+    path: Option<&Path>,
     rules: &RuleSet,
     st: &mut BodyScanState,
     prof: &mut BodyContractProfile,
@@ -1153,12 +1263,47 @@ fn inspect_c_block3_line(
             "Execution entrypoint `main` belongs in Block 5 (CLOSING), not Block 3 (BODY)".into(),
         ));
     }
-    if active.contains("static inline") {
+    let is_cpp_ext = path
+        .and_then(|p| p.extension())
+        .and_then(|s| s.to_str())
+        .is_some_and(|e| {
+            e.eq_ignore_ascii_case("hpp")
+                || e.eq_ignore_ascii_case("hh")
+                || e.eq_ignore_ascii_case("cpp")
+                || e.eq_ignore_ascii_case("cc")
+                || e.eq_ignore_ascii_case("cxx")
+        });
+    if active.contains("static inline")
+        || (is_cpp_ext
+            && (has_standalone_c_ident(active, "constexpr")
+                || has_standalone_c_ident(active, "inline"))
+            && active.contains('(')
+            && !active.trim_end().ends_with(';'))
+    {
         prof.observed_c_inline_fns += 1;
+    }
+    if is_cpp_ext {
+        for kw in ["throw", "try", "catch"] {
+            if has_standalone_c_ident(active, kw) {
+                prof.leakage_violations.push((
+                    line_no,
+                    format!("C++ exception keyword `{kw}` forbidden under -fno-exceptions Block 3"),
+                ));
+            }
+        }
+        for kw in ["dynamic_cast", "typeid"] {
+            if has_standalone_c_ident(active, kw) {
+                prof.leakage_violations.push((
+                    line_no,
+                    format!("C++ RTTI operator `{kw}` forbidden under -fno-rtti Block 3"),
+                ));
+            }
+        }
     }
     if has_standalone_c_ident(active, "NULL") {
         prof.observed_c_raw_null = true;
     }
+    prof.observed_c_magic_literals += count_c_magic_literals(active);
 }
 
 fn inspect_rust_block3_line(
@@ -1616,6 +1761,7 @@ fn parse_frame_layer_stmt(stmt: &str, prof: &mut BodyContractProfile) {
 
 fn verify_body_contract_consistency(
     pre_block3_lines: &[&str],
+    path: Option<&Path>,
     kind: MetadataFileKind,
     cargo_strict: bool,
     cmake_module: Option<bool>,
@@ -1630,10 +1776,12 @@ fn verify_body_contract_consistency(
     }
     if let Some(cls) = decl.get("class") {
         if kind == MetadataFileKind::Cmake {
-            if cls != "cmake_orchestrator" && cls != "cmake_module" {
+            if !rules.body_cmake_classes.is_empty()
+                && !rules.body_cmake_classes.iter().any(|c| c == cls)
+            {
                 prof.contradictions.push(format!(
-                    "@body_contract declares unknown CMake class '{cls}' \
-                     (allowed: [\"cmake_orchestrator\", \"cmake_module\"])"
+                    "@body_contract declares unknown CMake class '{cls}' (allowed: {:?})",
+                    rules.body_cmake_classes
                 ));
             } else if cmake_module == Some(true) && cls != "cmake_module" {
                 prof.contradictions.push(format!(
@@ -1644,6 +1792,64 @@ fn verify_body_contract_consistency(
                 prof.contradictions.push(format!(
                     "@body_contract declares class={cls} on CMakeLists.txt; expected \
                      class=cmake_orchestrator"
+                ));
+            }
+        } else if kind == MetadataFileKind::C {
+            let ext = path
+                .and_then(|p| p.extension())
+                .and_then(|s| s.to_str())
+                .unwrap_or("");
+            if !rules.body_c_classes.is_empty() && !rules.body_c_classes.iter().any(|c| c == cls) {
+                prof.contradictions.push(format!(
+                    "@body_contract declares unknown C/C++ class '{cls}' (allowed: {:?})",
+                    rules.body_c_classes
+                ));
+            } else if ext.eq_ignore_ascii_case("h")
+                && !matches!(cls.as_str(), "c_header" | "c_sub_orchestrator")
+            {
+                prof.contradictions.push(format!(
+                    "@body_contract class={cls} conflicts with C header (.h) \
+                     (expected class=c_header or class=c_sub_orchestrator)"
+                ));
+            } else if (ext.eq_ignore_ascii_case("hpp") || ext.eq_ignore_ascii_case("hh"))
+                && !matches!(cls.as_str(), "cpp_header" | "cpp_sub_orchestrator")
+            {
+                prof.contradictions.push(format!(
+                    "@body_contract class={cls} conflicts with C++ header (.hpp) \
+                     (expected class=cpp_header or class=cpp_sub_orchestrator)"
+                ));
+            } else if ext.eq_ignore_ascii_case("c")
+                && !matches!(cls.as_str(), "c_unit" | "c_probe")
+            {
+                prof.contradictions.push(format!(
+                    "@body_contract class={cls} conflicts with C unit (.c) \
+                     (expected class=c_unit or class=c_probe)"
+                ));
+            } else if (ext.eq_ignore_ascii_case("cpp")
+                || ext.eq_ignore_ascii_case("cc")
+                || ext.eq_ignore_ascii_case("cxx"))
+                && !matches!(cls.as_str(), "cpp_unit" | "cpp_probe")
+            {
+                prof.contradictions.push(format!(
+                    "@body_contract class={cls} conflicts with C++ unit (.cpp) \
+                     (expected class=cpp_unit or class=cpp_probe)"
+                ));
+            }
+        } else if kind == MetadataFileKind::Rust {
+            if !rules.body_rust_classes.is_empty()
+                && !rules.body_rust_classes.iter().any(|c| c == cls)
+            {
+                prof.contradictions.push(format!(
+                    "@body_contract declares unknown Rust class '{cls}' (allowed: {:?})",
+                    rules.body_rust_classes
+                ));
+            }
+        } else if kind == MetadataFileKind::Go {
+            if !rules.body_go_classes.is_empty() && !rules.body_go_classes.iter().any(|c| c == cls)
+            {
+                prof.contradictions.push(format!(
+                    "@body_contract declares unknown Go class '{cls}' (allowed: {:?})",
+                    rules.body_go_classes
                 ));
             }
         } else if !rules.body_toml_classes.iter().any(|c| c == cls) {
@@ -2078,11 +2284,12 @@ pub fn audit_body_with_rules(
                         .into(),
                 );
             }
-            if kind == MetadataFileKind::Toml {
+            if matches!(
+                kind,
+                MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::C
+            ) {
                 if !profile.declared_contract.contains_key("class") {
-                    gaps.push(
-                        "body-class (missing class=toml_body|cargo_body in @body_contract)".into(),
-                    );
+                    gaps.push("body-class (missing class=... in @body_contract)".into());
                 }
                 if rules.body_require_colocated_doc
                     && !profile.working_rooms_missing_doc.is_empty()
@@ -2092,7 +2299,19 @@ pub fn audit_body_with_rules(
                         profile.working_rooms_missing_doc
                     ));
                 }
+                if rules.body_require_colocated_doc && profile.has_detached_doc_subbox {
+                    gaps.push(
+                        "detached-doc (legacy floating `+ - [ DOC: ... ] - +` sub-box; weld \
+                         DOC: WHAT/WHY/HOW inside Z=0 room)"
+                            .into(),
+                    );
+                }
+                let skip_sub = matches!(
+                    profile.declared_contract.get("archetype").map(String::as_str),
+                    Some("pure_types" | "documentation")
+                );
                 if rules.body_require_subsections
+                    && !skip_sub
                     && !profile.working_rooms_missing_subsections.is_empty()
                 {
                     gaps.push(format!(
@@ -2107,6 +2326,13 @@ pub fn audit_body_with_rules(
                         profile.blank_gutter_lines.len()
                     ));
                 }
+            }
+            if kind == MetadataFileKind::C && profile.observed_c_magic_literals > 0 {
+                gaps.push(format!(
+                    "magic-literals ({} bare numeric literal(s) in Block 3; hoist hard constants \
+                     into Block 2)",
+                    profile.observed_c_magic_literals
+                ));
             }
         }
     } else if rules.body_require_contract && profile.declared_contract.is_empty() {
@@ -2277,6 +2503,13 @@ mod tests {
             row("| - [B.1] [Square] Header Contract", "[B.0] MAP"),
             box_floor("[B.0] END"),
             box_roof("B.1: [Square] Header Contract | Z=0 COGS", "[B.1] Z=0 BOX"),
+            row("| DOC: WHAT - Validates header contract invariants.", "[B.1] DOC_WHAT"),
+            row("| DOC: WHY  - Keeps Y-Space pure and verifiable.", "[B.1] DOC_WHY"),
+            row("| DOC: HOW  - Isolates B.1.1 inside the room.", "[B.1] DOC_HOW"),
+            row(
+                &format!("| ---[ B.1.1: Core Contract Surface ]{} |", "-".repeat(74)),
+                "[B.1.1] SUB",
+            ),
         ];
         if !code_line.is_empty() {
             out.push(code(code_line, "[B.1] CODE"));
@@ -2295,7 +2528,7 @@ mod tests {
             aside_roof("Contract & Block 4 Handoff | Z=-1 SANCTUARY", "[Z:-1] CONTRACT"),
             row(
                 &format!(
-                    "  : @body_contract archetype={archetype}|subsystems=1|\
+                    "  : @body_contract class=c_header|archetype={archetype}|subsystems=1|\
                      no_leak=true|zero_heap=true"
                 ),
                 "[Z:-1] PROMISE",
@@ -3022,6 +3255,7 @@ mod tests {
         assert_eq!(a_ts_bad.tier, BodyTier::Misaligned);
 
         let c_legacy = sample_standard_body_c("facade_umbrella", "")
+            .replacen("| ---[ B.1.1: Core Contract Surface ]", "| Legacy note:", 1)
             .replacen("Contract & Block 4 Handoff", "B.2: Contract & Block 4", 1)
             .replacen("subsystems=1", "subsystems=2", 1);
         let mut r_c_ok = CheckReport::default();
@@ -3219,6 +3453,127 @@ mod tests {
             );
             assert_eq!(res.tier, BodyTier::Misaligned, "{bad} should fail");
         }
+    }
+
+    #[test]
+    fn test_body_sec2_c_and_cpp_templates_standard_and_negative_gates() {
+        let rules = RuleSet::builtin_rev5();
+        for (fname, src) in [
+            ("body_block.h", include_str!("../../../templates/c/body_block.h")),
+            ("body_block.c", include_str!("../../../templates/c/body_block.c")),
+            ("body_block.hpp", include_str!("../../../templates/c/body_block.hpp")),
+            ("body_block.cpp", include_str!("../../../templates/c/body_block.cpp")),
+        ] {
+            let full = format!(
+                "// BLOCK 1: METADATA\n// BLOCK 2: OPENING\n\
+                 {src}// BLOCK 4: AUDIT\n// BLOCK 5: CLOSING\n"
+            );
+            let mut rep = CheckReport::default();
+            let assess = audit_body_with_rules(
+                Path::new(fname),
+                &full,
+                MetadataFileKind::C,
+                &rules,
+                &mut rep,
+            );
+            assert_eq!(rep.verdict(), T4Verdict::Proceed, "{fname} -> {:?}", rep.issues);
+            assert_eq!(
+                assess.tier,
+                BodyTier::Standard,
+                "{fname} expected Standard, gaps={:?}",
+                assess.gaps
+            );
+            assert_eq!(assess.profile.observed_c_magic_literals, 0, "{fname} magic literals");
+        }
+
+        // Class mismatch across .h / .c / .hpp / .cpp must fail with Misaligned.
+        let hdr_tmpl = format!(
+            "// BLOCK 1: METADATA\n// BLOCK 2: OPENING\n{}// BLOCK 4: AUDIT\n// BLOCK 5: CLOSING\n",
+            include_str!("../../../templates/c/body_block.h")
+        );
+        let mut r_cls = CheckReport::default();
+        let a_cls = audit_body_with_rules(
+            Path::new("wrong_unit.c"),
+            &hdr_tmpl,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_cls,
+        );
+        assert_eq!(a_cls.tier, BodyTier::Misaligned);
+        assert!(
+            r_cls.issues.iter().any(|i| i.message.contains("c_unit")),
+            "{:?}",
+            r_cls.issues
+        );
+
+        let hpp_tmpl = format!(
+            "// BLOCK 1: METADATA\n// BLOCK 2: OPENING\n{}// BLOCK 4: AUDIT\n// BLOCK 5: CLOSING\n",
+            include_str!("../../../templates/c/body_block.hpp")
+        );
+        let mut r_cpp_cls = CheckReport::default();
+        let a_cpp_cls = audit_body_with_rules(
+            Path::new("wrong_unit.cpp"),
+            &hpp_tmpl,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_cpp_cls,
+        );
+        assert_eq!(a_cpp_cls.tier, BodyTier::Misaligned);
+        assert!(
+            r_cpp_cls.issues.iter().any(|i| i.message.contains("cpp_unit")),
+            "{:?}",
+            r_cpp_cls.issues
+        );
+
+        // C++ -fno-exceptions and -fno-rtti rejection in Block 3.
+        let cpp_bad = concat!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n",
+            "// @body_contract class=cpp_header | archetype=operational \
+             | zero_heap=true | no_leak=true\n",
+            "inline int bad_exc(int x) { if (x < 0) { throw x; } return x; }\n",
+            "inline void* bad_rtti(void* p) { return dynamic_cast<void*>(p); }\n",
+            "// BLOCK 4:\n// BLOCK 5:\n",
+        );
+        let mut r_noexc = CheckReport::default();
+        let a_noexc = audit_body_with_rules(
+            Path::new("bad_cpp.hpp"),
+            cpp_bad,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_noexc,
+        );
+        assert_eq!(a_noexc.tier, BodyTier::Misaligned);
+        assert!(
+            r_noexc.issues.iter().any(|i| i.message.contains("-fno-exceptions")),
+            "{:?}",
+            r_noexc.issues
+        );
+        assert!(
+            r_noexc.issues.iter().any(|i| i.message.contains("-fno-rtti")),
+            "{:?}",
+            r_noexc.issues
+        );
+
+        // Non-trivial bare numeric literal in Block 3 triggers non-breaking magic-literals gap.
+        let magic_c = sample_standard_body_c(
+            "operational",
+            "static inline uint32_t bad_cap(uint32_t n) { return (n > 64U) ? 64U : n; }",
+        );
+        let mut r_mag = CheckReport::default();
+        let a_mag = audit_body_with_rules(
+            Path::new("magic.h"),
+            &magic_c,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_mag,
+        );
+        assert_eq!(r_mag.error_count(), 0, "{:?}", r_mag.issues);
+        assert_eq!(a_mag.tier, BodyTier::AlignedOutdated);
+        assert!(
+            a_mag.gaps.iter().any(|g| g.contains("magic-literals")),
+            "expected magic-literals gap, got {:?}",
+            a_mag.gaps
+        );
     }
 
     // -------------------------------------------------------------------------

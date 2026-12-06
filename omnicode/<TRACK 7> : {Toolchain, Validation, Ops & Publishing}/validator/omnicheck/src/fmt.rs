@@ -69,7 +69,7 @@ use std::path::{Path, PathBuf};
 
 use crate::auditors::metadata::{contains_z_compact, strip_metadata_line_decor};
 use crate::core::{
-    CheckReport, ColumnZone, ColumnZoneMetrics, LEGACY_VAULT_COLS, MAX_LINE_COLS,
+    BANNER_COLS, CheckReport, ColumnZone, ColumnZoneMetrics, LEGACY_VAULT_COLS, MAX_LINE_COLS,
     SOVEREIGN_VAULT_COLS, classify_framed_code_zone, detect_framed_code_rail,
     is_block_banner_line,
 };
@@ -785,9 +785,50 @@ impl FmtTemplateProfile {
                 ));
             }
             block_markers.push(tag);
+            let allow_doc_win =
+                matches!(family, TemplateFamily::C | TemplateFamily::Rust | TemplateFamily::Go);
+            let mut in_multiline_doc = false;
             for (lno, raw) in block_txt.lines().enumerate() {
                 let line = raw.strip_suffix('\r').unwrap_or(raw);
                 let trimmed = line.trim();
+                if allow_doc_win
+                    && !in_multiline_doc
+                    && crate::auditors::metadata::is_multiline_doc_window_open(line)
+                {
+                    if !line.is_ascii()
+                        || line.len() > MAX_LINE_COLS
+                        || line.len() != line.trim_end().len()
+                    {
+                        return Err(format!(
+                            "template ({}) invalid multi-line docstring open at {}:{}",
+                            family.as_str(),
+                            idx + 1,
+                            lno + 1
+                        ));
+                    }
+                    in_multiline_doc = true;
+                    continue;
+                }
+                if in_multiline_doc {
+                    if line.contains("*/") {
+                        in_multiline_doc = false;
+                    } else {
+                        if !line.is_ascii()
+                            || line.len() > MAX_LINE_COLS
+                            || !line.trim_start().starts_with('*')
+                            || line.contains("||")
+                            || line.len() != line.trim_end().len()
+                        {
+                            return Err(format!(
+                                "template ({}) invalid multi-line docstring line at {}:{}",
+                                family.as_str(),
+                                idx + 1,
+                                lno + 1
+                            ));
+                        }
+                        continue;
+                    }
+                }
                 if trimmed.is_empty() || (trimmed.starts_with("#endif") && !line.contains("||")) {
                     continue;
                 }
@@ -832,6 +873,13 @@ impl FmtTemplateProfile {
                         ));
                     }
                 }
+            }
+            if in_multiline_doc {
+                return Err(format!(
+                    "template ({}) block {} has unclosed multi-line docstring window",
+                    family.as_str(),
+                    idx + 1
+                ));
             }
         }
 
@@ -1895,6 +1943,11 @@ pub fn format_option_a_content_with_options(
     let mut framed_lines = 0usize;
     let mut zone_metrics = ColumnZoneMetrics::default();
     let mut in_tier3_multiline_principle = false;
+    let allow_doc_win = matches!(
+        profile.family,
+        TemplateFamily::C | TemplateFamily::Rust | TemplateFamily::Go
+    );
+    let mut in_multiline_doc = false;
 
     for (idx, &raw_line) in raw_lines.iter().enumerate() {
         let line_no = idx + 1;
@@ -1934,6 +1987,102 @@ pub fn format_option_a_content_with_options(
             });
             out_lines.push(line.to_string());
             continue;
+        }
+
+        if allow_doc_win
+            && !in_multiline_doc
+            && crate::auditors::metadata::is_multiline_doc_window_open(line)
+        {
+            in_multiline_doc = true;
+            let trimmed_end = line.trim_end();
+            if trimmed_end.len() > MAX_LINE_COLS {
+                res.diagnostics.push(FmtDiagnostic {
+                    line: line_no,
+                    tier: FmtTier::Tier2ReportOnly,
+                    message: format!(
+                        "Multi-line docstring open line is {}/{MAX_LINE_COLS} cols",
+                        trimmed_end.len()
+                    ),
+                });
+                out_lines.push(line.to_string());
+            } else if trimmed_end.len() < line.len() {
+                res.changed = true;
+                res.lines_fixed += 1;
+                res.diffs.push(FmtLineDiff {
+                    line: line_no,
+                    before: line.to_string(),
+                    after: trimmed_end.to_string(),
+                });
+                out_lines.push(trimmed_end.to_string());
+            } else {
+                if !had_cr {
+                    aligned_lines += 1;
+                }
+                zone_metrics.record(if line.len() <= BANNER_COLS {
+                    ColumnZone::Golden
+                } else {
+                    ColumnZone::RiskyValid
+                });
+                out_lines.push(line.to_string());
+            }
+            continue;
+        }
+
+        if in_multiline_doc {
+            if line.contains("*/") {
+                in_multiline_doc = false;
+            } else if line.contains("||") || line.trim_start().starts_with("//") {
+                res.diagnostics.push(FmtDiagnostic {
+                    line: line_no,
+                    tier: FmtTier::Tier2ReportOnly,
+                    message: "Unclosed multi-line docstring window collided with frame border"
+                        .to_string(),
+                });
+                in_multiline_doc = false;
+                out_lines.push(line.to_string());
+                continue;
+            } else {
+                let trimmed_end = line.trim_end();
+                if trimmed_end.len() > MAX_LINE_COLS {
+                    res.diagnostics.push(FmtDiagnostic {
+                        line: line_no,
+                        tier: FmtTier::Tier2ReportOnly,
+                        message: format!(
+                            "Multi-line docstring line is {}/{MAX_LINE_COLS} cols",
+                            trimmed_end.len()
+                        ),
+                    });
+                    out_lines.push(line.to_string());
+                } else if !trimmed_end.trim_start().starts_with('*') {
+                    res.diagnostics.push(FmtDiagnostic {
+                        line: line_no,
+                        tier: FmtTier::Tier2ReportOnly,
+                        message: "Multi-line docstring interior line must start with '*'"
+                            .to_string(),
+                    });
+                    out_lines.push(line.to_string());
+                } else if trimmed_end.len() < line.len() {
+                    res.changed = true;
+                    res.lines_fixed += 1;
+                    res.diffs.push(FmtLineDiff {
+                        line: line_no,
+                        before: line.to_string(),
+                        after: trimmed_end.to_string(),
+                    });
+                    out_lines.push(trimmed_end.to_string());
+                } else {
+                    if !had_cr {
+                        aligned_lines += 1;
+                    }
+                    zone_metrics.record(if line.len() <= BANNER_COLS {
+                        ColumnZone::Golden
+                    } else {
+                        ColumnZone::RiskyValid
+                    });
+                    out_lines.push(line.to_string());
+                }
+                continue;
+            }
         }
 
         if let Some((left, marker, _)) = detect_framed_code_rail(line) {
@@ -2050,6 +2199,13 @@ pub fn format_option_a_content_with_options(
                 out_lines.push(line.to_string());
             }
         }
+    }
+    if in_multiline_doc {
+        res.diagnostics.push(FmtDiagnostic {
+            line: raw_lines.len(),
+            tier: FmtTier::Tier2ReportOnly,
+            message: "Unclosed multi-line docstring window at EOF".to_string(),
+        });
     }
 
     res.formatted = out_lines.join("\n");
@@ -2326,7 +2482,8 @@ pub fn fmt_self_audit() -> Result<(), &'static str> {
     ] {
         let is_upgraded_7 = matches!(
             prof.family,
-            TemplateFamily::Toml
+            TemplateFamily::C
+                | TemplateFamily::Toml
                 | TemplateFamily::TomlCargo
                 | TemplateFamily::Cmake
                 | TemplateFamily::CmakeModule
@@ -2839,6 +2996,73 @@ mod tests {
             assert!(!blk.lines().any(|l| l.ends_with("||                 ||")));
             assert!(blk.ends_with('\n'), "CMake template must end with LF");
         }
+        assert!(emb.c.bedrock_chambers.iter().any(|c| c == "M.0"));
+        assert!(emb.c.bedrock_chambers.iter().any(|c| c == "M.9"));
+        assert!(emb.c.bedrock_chambers.iter().any(|c| c == "O.0"));
+        assert_eq!(emb.c.bedrock_chambers.len(), 20);
+        assert!(emb.c.contract_markers.iter().any(|c| c == "@metadata_contract"));
+        for (idx, blk) in EMBEDDED_C_BLOCKS.iter().enumerate() {
+            assert!(
+                !blk.lines().any(|l| l.ends_with("||                 ||")),
+                "EMBEDDED_C_BLOCKS[{idx}] must have 0 blank gutters"
+            );
+            assert!(
+                blk.ends_with('\n'),
+                "EMBEDDED_C_BLOCKS[{idx}] must end with LF"
+            );
+        }
+        let full_c_families: [(&str, [&str; 5]); 4] = [
+            ("tmpl.h", EMBEDDED_C_BLOCKS),
+            (
+                "tmpl.c",
+                [
+                    include_str!("../../templates/c/metadata_block.c"),
+                    include_str!("../../templates/c/opening_block.c"),
+                    include_str!("../../templates/c/body_block.c"),
+                    include_str!("../../templates/c/audit_block.c"),
+                    include_str!("../../templates/c/closing_block.c"),
+                ],
+            ),
+            (
+                "tmpl.hpp",
+                [
+                    include_str!("../../templates/c/metadata_block.hpp"),
+                    include_str!("../../templates/c/opening_block.hpp"),
+                    include_str!("../../templates/c/body_block.hpp"),
+                    include_str!("../../templates/c/audit_block.hpp"),
+                    include_str!("../../templates/c/closing_block.hpp"),
+                ],
+            ),
+            (
+                "tmpl.cpp",
+                [
+                    include_str!("../../templates/c/metadata_block.cpp"),
+                    include_str!("../../templates/c/opening_block.cpp"),
+                    include_str!("../../templates/c/body_block.cpp"),
+                    include_str!("../../templates/c/audit_block.cpp"),
+                    include_str!("../../templates/c/closing_block.cpp"),
+                ],
+            ),
+        ];
+        for (fname, blocks) in full_c_families {
+            let joined = blocks.join("\n");
+            let rep = format_option_a_content_with_profile(
+                &joined,
+                DEFAULT_FMT_TOLERANCE,
+                &set.c,
+            );
+            assert!(
+                !rep.changed && rep.diagnostics.is_empty(),
+                "{fname} must format clean: changed={} diags={:?}",
+                rep.changed,
+                rep.diagnostics
+            );
+            assert_eq!(
+                rep.alignment.posture,
+                TemplatePosture::OnTemplate,
+                "{fname} must achieve OnTemplate posture"
+            );
+        }
 
         let frame_gold = format!("+==[ track ]{}+{}+", "=".repeat(110), "=".repeat(19));
         assert_eq!(frame_gold.len(), SOVEREIGN_VAULT_COLS);
@@ -2988,8 +3212,8 @@ mod tests {
             .replacen(&status_cell, &drift_status_cell, 1)
             .replacen(&m10_drawer, &drift_m10, 1)
             .replacen(
+                "wx_safe=true | no_leak=true        :",
                 "wx_safe=true | no_leak=true      :",
-                "wx_safe=true | no_leak=true    :",
                 1,
             );
         let repaired =
@@ -3084,6 +3308,55 @@ mod tests {
             &set.toml,
         );
         assert!(!slate.changed && slate.diagnostics.is_empty());
+    }
+
+    #[test]
+    fn test_fmt_sec3_multiline_docstring_window_clean_trim_and_reject() {
+        let set = FmtTemplateSet::load_embedded().expect("embedded templates load");
+        let cap = EMBEDDED_C_BLOCKS[2].lines().next().unwrap();
+        let close = format!("{:<117}// | || {:<16}||", " */", "[B.2] DOC_FN");
+        let fn_ln = format!("{:<117}// | || {:<16}||", "int step(int a, int b);", "[B.2] FN_STP");
+
+        // Clean multi-line docstring window formats cleanly with 0 diagnostics.
+        let clean = format!(
+            "{cap}\n/**\n * @brief Step batch.\n * @param[in] a First.\n \
+             * @param[in] b Second.\n{close}\n{fn_ln}\n{cap}\n"
+        );
+        let r_clean = format_option_a_content_with_profile(&clean, DEFAULT_FMT_TOLERANCE, &set.c);
+        assert!(!r_clean.changed && r_clean.diagnostics.is_empty(), "{:?}", r_clean.diagnostics);
+        assert_eq!(r_clean.alignment.posture, TemplatePosture::OnTemplateFragment);
+
+        // Tier 1 trims trailing spaces inside multi-line docstring interior lines.
+        let trail = format!(
+            "{cap}\n/**\n * @brief Step batch.   \n{close}\n{fn_ln}\n{cap}\n"
+        );
+        let r_trail = format_option_a_content_with_profile(&trail, DEFAULT_FMT_TOLERANCE, &set.c);
+        assert!(r_trail.changed && r_trail.diagnostics.is_empty(), "{:?}", r_trail.diagnostics);
+        assert!(r_trail.formatted.contains("\n * @brief Step batch.\n"));
+
+        // Tier 2 reports >100-col interior line and unclosed docstring windows.
+        let wide_body = format!(" * {}", "x".repeat(100));
+        let too_wide = format!("{cap}\n/**\n{wide_body}\n{close}\n{cap}\n");
+        let r_wide = format_option_a_content_with_profile(&too_wide, DEFAULT_FMT_TOLERANCE, &set.c);
+        assert!(
+            r_wide
+                .diagnostics
+                .iter()
+                .any(|d| d.tier == FmtTier::Tier2ReportOnly && d.message.contains("100")),
+            "{:?}",
+            r_wide.diagnostics
+        );
+
+        let unclosed = format!("{cap}\n/**\n * @brief Never closed.\n{cap}\n");
+        let r_unc = format_option_a_content_with_profile(&unclosed, DEFAULT_FMT_TOLERANCE, &set.c);
+        assert!(
+            r_unc
+                .diagnostics
+                .iter()
+                .any(|d| d.tier == FmtTier::Tier2ReportOnly && d.message.contains("Unclosed")),
+            "{:?}",
+            r_unc.diagnostics
+        );
     }
 
     #[test]

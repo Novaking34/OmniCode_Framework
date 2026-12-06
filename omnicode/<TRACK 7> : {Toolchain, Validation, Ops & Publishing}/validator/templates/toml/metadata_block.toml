@@ -18,7 +18,7 @@
 # || | @id            omnicode.track<N>.<LAYER>.<MODULE>                                                                | || [M.2] ID        ||
 # || | @group         track<N>.<GROUP_CLUSTER>                                                                          | || [M.2] GROUP     ||
 # || | @layer         Track <N> Layer <K> - <ARCHITECTURAL STRATUM OR MANIFEST LAYER>                                   | || [M.2] LAYER     ||
-# || | @archetype     <data_contract | track_manifest | cargo_manifest | rule_contract | include_registry>              | || [M.2] KIND      ||
+# || | @archetype     <data_contract | track_manifest | cargo_manifest | cargo_config | toml_house>                     | || [M.2] KIND      ||
 # || | @ontology      <PASSIVE> <inert> [ toml_<KIND> ] | Option A 143+1 LF = 144 B                                     | || [M.2] ONTOLOGY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
 # || | @version       <X.Y.Z-dev>                                                                                       | || [M.3] VERSION   ||
@@ -38,12 +38,12 @@
 # || | @chassis       <clean-room | plain-ascii | pure_data_wx_safe | zero-deps | zero_shebang>                         | || [M.5] PROFILE   ||
 # || | @scale         <O(1) | O(N)> <COMPLEXITY & SCOPE BUDGET SUMMARY>                                                 | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
-# || | @format        <toml_data_contract | toml_track_policy | toml_cargo_manifest | toml_registry>                    | || [EXT] FORMAT    ||
+# || | @format        <toml_data_contract | toml_track_policy | toml_cargo_manifest | toml_cargo_config>                | || [EXT] FORMAT    ||
 # || | @schema_kind   <schema_tablet_pair | track_policy_frame | cargo_crate_slate | blueprint>                         | || [EXT] SCHEMA    ||
 # || | @envelope      <NULL:HALT | MIN=16 | IDEAL=64 | MAX=256>                                                         | || [EXT] ENVELOPE  ||
 # || | @tags          <domain:...> (open custom @tags & M.10+ exploratory drawers allowed)                              | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
-# || | @seams         pairs: <COMPANION .tablet | .frame | .slate> | out: <CONSUMERS> | audited_by: track_7             | || [M.6] WIRING    ||
+# || | @seams         pairs: <.tablet | .frame | .slate> | out: <CONSUMERS> | doc: <DOC>[<ROOM>] | check: track_7       | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active TOML; 80 banner).   | || [M.6] INVAR 1   ||
 # || |                2. Strictly W^X passive ASCII data: zero `#!` shebangs, zero external dependencies, zero CR.      | || [M.6] INVAR 2   ||
 # || |                3. X-Hemisphere Parity: Block 1 @id/@version/@coordinate/@interface_rev align with Block 2 tables.| || [M.6] INVAR 3   ||
@@ -66,7 +66,7 @@
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
-# ||   : @metadata_contract archetype=toml_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true      : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract archetype=toml_<kind> | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
 # ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+

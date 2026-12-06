@@ -43,7 +43,7 @@
 # || | @envelope      <NULL:HALT | MIN=C11 | IDEAL=C99..C23+C++20..23 | MAX=C+CXX+ASM>                                  | || [EXT] ENVELOPE  ||
 # || | @tags          <domain:build> <class:cmake_...> (open custom @tags & M.10+ exploratory drawers allowed)          | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
-# || | @seams         in: cmake/<SHARED>.cmake | out: track_<N>/*.cmake | pairs: cmake.slate                            | || [M.6] WIRING    ||
+# || | @seams         in: cmake/<SHARED>.cmake | out: track_<N>/*.cmake | pairs: cmake.slate | doc: <DOC>[<ROOM>]       | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active CMake; 80 banner).  | || [M.6] INVAR 1   ||
 # || |                2. Root CMakeLists.txt owns project(); `*.cmake` modules lock `include_guard(GLOBAL)` only.       | || [M.6] INVAR 2   ||
 # || |                3. Out-of-source Ninja only; zero FetchContent/Python/`file(REMOVE)`; strict `-Werror` / `/WX`.   | || [M.6] INVAR 3   ||
@@ -66,7 +66,7 @@
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
-# ||   : @metadata_contract archetype=cmake_<orch|mod> | floor=<K> | rank=<K> | seal=V2 | wx_safe=true | no_leak=true   : || [M.9] CONTRACT  ||
+# ||   : @metadata_contract archetype=cmake_<orch/mod> | floor=<K> | rank=<K> | seal=V2 | wx_safe=true | no_leak=true   : || [M.9] CONTRACT  ||
 # ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+

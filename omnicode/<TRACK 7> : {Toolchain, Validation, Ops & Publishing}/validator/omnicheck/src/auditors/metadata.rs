@@ -573,6 +573,9 @@ fn is_multiline_metadata_key(key: &str) -> bool {
             | "scripture_web"
             | "scripture_seal"
             | "wx_safe"
+            | "stratum"
+            | "schema_kind"
+            | "generator"
             | "format"
             | "width_ladder"
             | "envelope"
@@ -882,8 +885,17 @@ fn inspect_block1_vault_geometry(
     ));
 }
 
+/// Returns `true` when `line` opens an Option A Multi-Line Docstring Window (`/**`, `/*!`, `/*`)
+/// without closing `*/` on the same line or carrying a `||` right rail.
+pub(crate) fn is_multiline_doc_window_open(line: &str) -> bool {
+    let tr = line.trim_start();
+    (tr.starts_with("/**") || tr.starts_with("/*!") || tr == "/*")
+        && !line.contains("*/")
+        && !line.contains("||")
+}
+
 /// Validates exact `vault_cols` width (`143` or transitional `140`), `||` pillar
-/// continuity, and right `||` walls across any Sovereign Vellum frame span.
+/// continuity, right `||` walls, and Multi-Line Docstring Windows across a Sovereign span.
 pub(crate) fn inspect_sovereign_140_span(
     span: &[&str],
     start_line_no: usize,
@@ -893,8 +905,65 @@ pub(crate) fn inspect_sovereign_140_span(
     let mut errs = Vec::new();
     let p = vault_pillar_idx_for_width(vault_cols);
     let pillar_col_1b = p + 1;
+    let mut in_multiline_doc = false;
     for (rel_idx, raw_line) in span.iter().enumerate() {
         let line_no = start_line_no + rel_idx;
+        if !in_multiline_doc && is_multiline_doc_window_open(raw_line) {
+            if raw_line.len() > crate::core::MAX_LINE_COLS {
+                errs.push((
+                    line_no,
+                    format!(
+                        "{label} multi-line docstring open line {} cols exceeds {} cols",
+                        raw_line.len(),
+                        crate::core::MAX_LINE_COLS
+                    ),
+                ));
+            } else if raw_line.len() != raw_line.trim_end().len() {
+                errs.push((
+                    line_no,
+                    format!("{label} multi-line docstring line carries trailing whitespace"),
+                ));
+            }
+            in_multiline_doc = true;
+            continue;
+        }
+        if in_multiline_doc {
+            if raw_line.contains("*/") {
+                in_multiline_doc = false;
+                // Closing `*/ ... // | || [TAG] ||` falls through to normal 143-col rail check.
+            } else if raw_line.contains("||") || raw_line.trim_start().starts_with("//") {
+                errs.push((
+                    line_no,
+                    format!(
+                        "{label} unclosed multi-line docstring window collided with frame border"
+                    ),
+                ));
+                in_multiline_doc = false;
+                continue;
+            } else {
+                if raw_line.len() > crate::core::MAX_LINE_COLS {
+                    errs.push((
+                        line_no,
+                        format!(
+                            "{label} multi-line docstring line {} cols exceeds {} cols",
+                            raw_line.len(),
+                            crate::core::MAX_LINE_COLS
+                        ),
+                    ));
+                } else if !raw_line.trim_start().starts_with('*') {
+                    errs.push((
+                        line_no,
+                        format!("{label} multi-line docstring interior line must begin with '*'"),
+                    ));
+                } else if raw_line.len() != raw_line.trim_end().len() {
+                    errs.push((
+                        line_no,
+                        format!("{label} multi-line docstring line carries trailing whitespace"),
+                    ));
+                }
+                continue;
+            }
+        }
         if raw_line.len() != vault_cols {
             errs.push((
                 line_no,
@@ -939,6 +1008,12 @@ pub(crate) fn inspect_sovereign_140_span(
                 ));
             }
         }
+    }
+    if in_multiline_doc {
+        errs.push((
+            start_line_no + span.len().saturating_sub(1),
+            format!("{label} unclosed multi-line docstring window at end of Sovereign frame"),
+        ));
     }
     errs
 }
@@ -1607,8 +1682,12 @@ pub fn audit_metadata_with_rules(
                 gaps.push("block5-third-key".into());
             }
         }
-        if kind == MetadataFileKind::Toml || meta.is_open_border_doc {
-            let (target, prefix) = if kind == MetadataFileKind::Toml && meta.has_140_vault_hull {
+        let requires_m0_m9_vault = matches!(
+            kind,
+            MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::C
+        );
+        if requires_m0_m9_vault || meta.is_open_border_doc {
+            let (target, prefix) = if requires_m0_m9_vault && meta.has_140_vault_hull {
                 (&mut legacy_gaps, "legacy:")
             } else {
                 (&mut gaps, "")
@@ -1679,6 +1758,7 @@ pub fn audit_metadata_with_rules(
     )
 }
 
+#[allow(clippy::too_many_arguments)]
 fn finalize_assessment(
     path: &Path,
     extracted: ExtractedMetadata,
@@ -2534,6 +2614,154 @@ mod tests {
             r.issues,
             a.gaps
         );
+        assert_eq!(r.error_count(), 0);
+        assert_eq!(r.verdict(), T4Verdict::Proceed);
+        assert!(a.gaps.iter().any(|g| g == "legacy:m0-index"));
+        assert!(a.gaps.iter().any(|g| g == "legacy:flow-arrow"));
+        assert!(a.gaps.iter().any(|g| g == "legacy:m9-contract"));
+    }
+
+    #[test]
+    fn test_metadata_sec3_upgraded_toml_cmake_c_templates_and_legacy_c_vault() {
+        let rules = RuleSet::builtin_rev5();
+        let templates = [
+            (
+                include_str!("../../../templates/toml/metadata_block.toml"),
+                MetadataFileKind::Toml,
+                "toml/metadata_block.toml",
+            ),
+            (
+                include_str!("../../../templates/cmake/metadata_block.cmake"),
+                MetadataFileKind::Cmake,
+                "cmake/metadata_block.cmake",
+            ),
+            (
+                include_str!("../../../templates/c/metadata_block.h"),
+                MetadataFileKind::C,
+                "c/metadata_block.h",
+            ),
+            (
+                include_str!("../../../templates/c/metadata_block.c"),
+                MetadataFileKind::C,
+                "c/metadata_block.c",
+            ),
+            (
+                include_str!("../../../templates/c/metadata_block.hpp"),
+                MetadataFileKind::C,
+                "c/metadata_block.hpp",
+            ),
+            (
+                include_str!("../../../templates/c/metadata_block.cpp"),
+                MetadataFileKind::C,
+                "c/metadata_block.cpp",
+            ),
+        ];
+        for (txt, kind, label) in templates {
+            let meta = extract_metadata_with_rules(txt, kind, &rules);
+            assert!(
+                meta.vault_geometry_errors.is_empty(),
+                "{label} geometry errors: {:?}",
+                meta.vault_geometry_errors
+            );
+            assert!(meta.has_m0_index, "{label} missing M.0");
+            assert!(meta.has_flow_arrow, "{label} missing METADATA --> OPENING");
+            assert!(meta.has_m9_contract, "{label} missing M.9");
+            assert!(meta.has_metadata_contract_no_leak, "{label} missing no_leak=true");
+            let raw_c = meta
+                .metadata_contract_line
+                .as_deref()
+                .expect("metadata_contract line");
+            assert!(
+                parse_contract_kv_tokens(raw_c).is_some(),
+                "{label} malformed @metadata_contract: {raw_c}"
+            );
+            for tag in rules.all_standard_metadata_tags() {
+                assert!(meta.tags.contains_key(tag), "{label} missing @{tag}");
+            }
+            for m in &rules.meta_standard_modules {
+                assert!(meta.modules_found.contains(m), "{label} missing {m}");
+            }
+        }
+
+        let (kjv, web) = sample_witnesses();
+        let principle = "Truthful geometry holds";
+        let (third, third_text) =
+            sample_third_for(&kjv, &web, "omnicode.test.legacy_c", "test.group", principle);
+        let placeholder = "OMNI-SEAL-V2:O:000000000000000000000000:\
+                           000000000000000000000000000000000000000000000000";
+        let top = format!("// +{}+{}+", "=".repeat(118), "=".repeat(19));
+        let row = |left: &str, right: &str| format!("// || {left:<116}|| {right:<16}||");
+        let m1_hdr = "+---[ M.1: HEADER & LINEAGE | M.2: IDENTITY | M.3: LIFECYCLE ]---+";
+        let m4_hdr = "+---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS | M.6: SEAMS ]---+";
+        let draft = [
+            top.clone(),
+            row("BLOCK 1: METADATA VAULT | Z=+1 HULL | M.1..M.8", "[Z:+1] HULL"),
+            row(m1_hdr, "[M.1..M.3] Z=0"),
+            row("| @project       OmniCode", "[Z:0] SURFACE"),
+            row("| @file          legacy_143.h", "[M.1] ID"),
+            row("| @id            omnicode.test.legacy_c", "[M.2] GROUP"),
+            row("| @group         test.group", "[M.2] CLUSTER"),
+            row("| @layer         Track 0 Test", "[M.2] LAYER"),
+            row("| @archetype     bedrock_header", "[M.2] KIND"),
+            row("| @version       0.1.3-dev", "[M.3] VER"),
+            row("| @coordinate    13%", "[M.3] COORD"),
+            row("| @interface_rev Rev 5", "[M.3] REV5"),
+            row("| @created       2026-11-26", "[M.3] BIRTH"),
+            row("| @updated       2026-11-26", "[M.3] EDIT"),
+            row("| @author        CreativeWorkzStudio LLC", "[M.3] OWNER"),
+            row("| @repository    https://example.invalid/repo", "[M.3] REPO"),
+            row(m4_hdr, "[M.4..M.6] Z=0"),
+            row("| @system        Bedrock", "[M.4] SYS"),
+            row("| @role          Legacy 143 C Header", "[M.4] ROLE"),
+            row("| @maturity      Rev 5", "[M.4] STAGE"),
+            row("| @chassis       freestanding", "[M.5] FLOOR"),
+            row("| @scale         O(1)", "[M.5] BIG-O"),
+            row("| @seams         in: prelude.h | out: cli", "[M.6] SEAMS"),
+            row("| @invariants    1. Pure ASCII 143 cols.", "[M.6] RULES"),
+            row("+ - [ M.7: DUAL-WITNESS SEAL (Z=-1 RECESS) ] - +", "[M.7] Z=-1"),
+            row(": @scripture_kjv Proverbs 22:28", "[Z:-1] ANCHOR"),
+            row(": @scripture_web Proverbs 24:3", "[Z:-1] LIGHT"),
+            row(": @principle     Truthful geometry holds", "[M.7] BRIDGE"),
+            row(&format!(": @scripture_seal {placeholder}"), "[M.7] CIPHER"),
+            row("+ - [ M.8: PURPOSE & ARCHITECTURAL ROLE (Z=-1) ] - +", "[M.8] Z=-1"),
+            row(": PURPOSE & ARCHITECTURAL ROLE:", "[M.8] INTENT"),
+            row(": For Everyday Builders: Clear 143-col C Vault.", "[M.8] HUMAN"),
+            row(": For Systems Architects: Verified Z-relief.", "[M.8] ENGINE"),
+            top,
+            "// BLOCK 2: OPENING".to_string(),
+            "// BLOCK 3: BODY".to_string(),
+            "// BLOCK 4: AUDIT".to_string(),
+            "// BLOCK 5: CLOSING".to_string(),
+            format!(
+                "// @scripture_third_key {} (open:WEB) [{}]",
+                third.reference, third.coord.label
+            ),
+            format!("//   \"{third_text}\""),
+        ]
+        .join("\n");
+        let shape = compute_file_shape_digest("c", Some(&draft));
+        let tok = seal_metadata_payload_v2(
+            &kjv,
+            &web,
+            &third,
+            &third_text,
+            "omnicode.test.legacy_c",
+            "test.group",
+            principle,
+            &shape,
+        )
+        .unwrap();
+        let src = draft.replacen(placeholder, &tok.token, 1);
+
+        let mut r = CheckReport::default();
+        let a = audit_metadata_with_rules(
+            Path::new("legacy_143.h"),
+            &src,
+            MetadataFileKind::C,
+            &rules,
+            &mut r,
+        );
+        assert_eq!(a.tier, MetadataTier::AlignedOutdated, "issues: {:?}", r.issues);
         assert_eq!(r.error_count(), 0);
         assert_eq!(r.verdict(), T4Verdict::Proceed);
         assert!(a.gaps.iter().any(|g| g == "legacy:m0-index"));

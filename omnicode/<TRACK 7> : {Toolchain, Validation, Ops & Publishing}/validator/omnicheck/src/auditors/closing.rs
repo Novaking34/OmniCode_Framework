@@ -155,6 +155,24 @@ pub struct ClosingContractProfile {
     pub observed_c_guard_close: bool,
     /// True when active C Block 5 closes `extern "C"` (`#ifdef __cplusplus` + `}`).
     pub observed_c_extern_c_close: bool,
+    /// True when active C/C++ Block 5 exposes `is_ready()` / `*_is_ready()`.
+    pub observed_c_readiness_probe: bool,
+    /// True when active C++ Block 5 closes an outer Block 2 namespace (`}` > `{`).
+    pub observed_cpp_namespace_close: bool,
+    /// True when active C++ Block 5 defines a `constexpr` module/unit ID constant.
+    pub observed_cpp_module_id: bool,
+    /// True when active C Block 5 uses raw `NULL` instead of `OMNI_NULL`.
+    pub observed_c_raw_null: bool,
+    /// True when active C++ Block 5 uses forbidden exceptions or RTTI tokens.
+    pub observed_cpp_exception_or_rtti: bool,
+    /// Count of Option A `143`-col lines ending with an empty right-rail gutter.
+    pub blank_gutter_lines: usize,
+    /// True when Block 5 uses legacy detached `+ - [ DOC:` sub-boxes.
+    pub has_detached_doc_box: bool,
+    /// True when Block 5 working chambers carry welded `DOC: WHAT/WHY/HOW` lines.
+    pub has_room_doc: bool,
+    /// Count of `---[ C.x.y:` sub-room dividers observed inside Block 5.
+    pub subroom_count: usize,
     /// True when forbidden heap allocator calls appear in active Block 5 code.
     pub observed_has_heap_alloc: bool,
     /// True when active Rust Block 5 exposes `is_*_ready()` and `*_status()`.
@@ -343,6 +361,13 @@ fn extract_closing_profile_inner(
                 if !val.is_empty() {
                     prof.block4_t4_verdict = Some(val);
                 }
+            } else if prof.block4_t4_verdict.is_none() {
+                let clean_b4 = strip_metadata_line_decor(raw_b4, rules.vault_cols);
+                if clean_b4.contains("PROOF_SHEET")
+                    && let Some(val) = extract_comment_kv(&clean_b4, "T4_VERDICT")
+                {
+                    prof.block4_t4_verdict = Some(val);
+                }
             }
         }
     }
@@ -350,9 +375,18 @@ fn extract_closing_profile_inner(
     let cmake_module = (kind == MetadataFileKind::Cmake)
         .then(|| path.map(crate::auditors::opening::is_cmake_module_path))
         .flatten();
+    let is_cpp_file = path
+        .and_then(|p| p.extension())
+        .and_then(|e| e.to_str())
+        .is_some_and(|e| {
+            matches!(
+                e.to_ascii_lowercase().as_str(),
+                "hpp" | "hh" | "hxx" | "cpp" | "cc" | "cxx"
+            )
+        });
     let block_slice = &lines[b5_idx..];
-    scan_block5_slice(block_slice, b5_line, kind, rules, &mut prof);
-    verify_closing_contract_consistency(kind, cmake_module, &mut prof);
+    scan_block5_slice(block_slice, b5_line, kind, is_cpp_file, rules, &mut prof);
+    verify_closing_contract_consistency(kind, path, cmake_module, rules, &mut prof);
     prof
 }
 
@@ -361,6 +395,12 @@ struct CBlock5State {
     in_block_comment: bool,
     saw_cpp_guard: bool,
     saw_close_brace: bool,
+    brace_opens: usize,
+    brace_closes: usize,
+    saw_ready_fn: bool,
+    saw_cpp_module_id: bool,
+    saw_raw_null: bool,
+    saw_cpp_exception_or_rtti: bool,
 }
 
 #[derive(Default)]
@@ -386,6 +426,7 @@ fn scan_block5_slice(
     block_slice: &[&str],
     b5_line: usize,
     kind: MetadataFileKind,
+    is_cpp_file: bool,
     rules: &RuleSet,
     prof: &mut ClosingContractProfile,
 ) {
@@ -423,6 +464,30 @@ fn scan_block5_slice(
         }
         let clean = strip_metadata_line_decor(raw_line, rules.vault_cols);
         parse_closing_contract_directives(raw_line, &clean, &mut prof.declared_contract);
+
+        if prof.detected_vault_cols == rules.vault_cols
+            && raw_line.ends_with("||                 ||")
+        {
+            prof.blank_gutter_lines += 1;
+        }
+        if clean.starts_with("+ - [ DOC:") || clean.starts_with("+---[ DOC:") {
+            prof.has_detached_doc_box = true;
+        }
+        if clean.contains("DOC: WHAT")
+            || clean.contains("DOC: WHY")
+            || clean.contains("DOC: HOW")
+        {
+            prof.has_room_doc = true;
+        }
+        if clean.contains("---[ C.") {
+            prof.subroom_count += 1;
+        }
+        if prof.observed_t4_state.is_none()
+            && clean.contains("PROOF_CARD")
+            && let Some(val) = extract_comment_kv(&clean, "T4_STATE")
+        {
+            prof.observed_t4_state = Some(val);
+        }
 
         for z in ["Z=+1", "Z=0", "Z=-1"] {
             if contains_z_compact(raw_line, z) && !prof.z_markers_found.iter().any(|x| x == z) {
@@ -536,7 +601,7 @@ fn scan_block5_slice(
             prof.observed_witness_states.insert("halt");
         }
         if kind == MetadataFileKind::C {
-            inspect_c_block5_line(raw_line, rules, &mut c_state, prof);
+            inspect_c_block5_line(raw_line, is_cpp_file, rules, &mut c_state, prof);
         } else if kind == MetadataFileKind::Rust {
             inspect_rust_block5_line(raw_line, &mut rust_state, prof);
         } else if kind == MetadataFileKind::Go {
@@ -575,6 +640,11 @@ fn scan_block5_slice(
             .iter()
             .all(|m| flow_seen.contains(m));
     prof.observed_c_extern_c_close = c_state.saw_cpp_guard && c_state.saw_close_brace;
+    prof.observed_c_readiness_probe = c_state.saw_ready_fn;
+    prof.observed_cpp_namespace_close = c_state.brace_closes > c_state.brace_opens;
+    prof.observed_cpp_module_id = c_state.saw_cpp_module_id;
+    prof.observed_c_raw_null = c_state.saw_raw_null;
+    prof.observed_cpp_exception_or_rtti = c_state.saw_cpp_exception_or_rtti;
     prof.observed_rust_readiness_probe = rust_state.saw_ready_fn && rust_state.saw_status_fn;
     prof.observed_go_readiness_probe = go_state.saw_ready_fn && go_state.saw_status_fn;
     if kind == MetadataFileKind::Rust
@@ -596,10 +666,78 @@ fn scan_block5_slice(
     }
 }
 
+/// Strips C/C++ string and character literals so brace and keyword scans stay literal-safe.
+fn strip_c_string_and_char_literals(active: &str) -> String {
+    let bytes = active.as_bytes();
+    let mut out = String::with_capacity(bytes.len());
+    let mut i = 0usize;
+    let mut quote: Option<u8> = None;
+    while i < bytes.len() {
+        let b = bytes[i];
+        if let Some(q) = quote {
+            if b == b'\\' && i + 1 < bytes.len() {
+                i += 2;
+                continue;
+            }
+            if b == q {
+                quote = None;
+            }
+            out.push(' ');
+            i += 1;
+        } else if b == b'"' || b == b'\'' {
+            quote = Some(b);
+            out.push(' ');
+            i += 1;
+        } else {
+            out.push(b as char);
+            i += 1;
+        }
+    }
+    out
+}
+
+/// Returns `true` when `token` appears as a standalone C/C++ identifier inside `text`.
+fn has_c_ident_token(text: &str, token: &str) -> bool {
+    let bytes = text.as_bytes();
+    let tlen = token.len();
+    let mut start = 0usize;
+    while let Some(rel) = text[start..].find(token) {
+        let idx = start + rel;
+        let prev_ok =
+            idx == 0 || (!bytes[idx - 1].is_ascii_alphanumeric() && bytes[idx - 1] != b'_');
+        let end = idx + tlen;
+        let next_ok =
+            end == bytes.len() || (!bytes[end].is_ascii_alphanumeric() && bytes[end] != b'_');
+        if prev_ok && next_ok {
+            return true;
+        }
+        start = idx + tlen;
+    }
+    false
+}
+
+/// Extracts `KEY=VALUE` from a pipe-delimited comment-framed `PROOF_SHEET` or `PROOF_CARD`.
+fn extract_comment_kv(clean: &str, key_upper: &str) -> Option<String> {
+    let tail = clean.split_once(':').map_or(clean, |(_, rhs)| rhs);
+    for seg in tail.split('|') {
+        if let Some((lhs, rhs)) = seg.trim().split_once('=')
+            && lhs.trim().eq_ignore_ascii_case(key_upper)
+        {
+            let val = rhs.trim().trim_matches('"').to_string();
+            if !val.is_empty() {
+                return Some(val);
+            }
+        }
+    }
+    None
+}
+
 /// Inspects a C/C++ Block 5 line for leaked upstream items/DAR checks/allocs
-/// and captures seal macros, header guard closure (`#endif`), and `extern "C"`.
+/// and captures seal macros, header guard closure (`#endif`), `extern "C"`,
+/// C++ namespace closure, readiness probes, raw `NULL`, and exception/RTTI leaks.
 fn inspect_c_block5_line(
     raw_line: &str,
+    is_cpp_file: bool,
     rules: &RuleSet,
     st: &mut CBlock5State,
     prof: &mut ClosingContractProfile,
@@ -610,6 +748,9 @@ fn inspect_c_block5_line(
         return;
     }
     prof.has_content = true;
+    let unlit = strip_c_string_and_char_literals(active);
+    st.brace_opens += unlit.bytes().filter(|&b| b == b'{').count();
+    st.brace_closes += unlit.bytes().filter(|&b| b == b'}').count();
     if active.starts_with("#include")
         && rules
             .forbidden_includes
@@ -647,6 +788,29 @@ fn inspect_c_block5_line(
     }
     if active == "}" || active.starts_with('}') {
         st.saw_close_brace = true;
+    }
+    if unlit.contains("is_ready(") || unlit.contains("_is_ready(") {
+        st.saw_ready_fn = true;
+    }
+    if unlit.contains("constexpr")
+        && (unlit.contains("kModuleId")
+            || unlit.contains("kHeaderId")
+            || unlit.contains("kUnitId")
+            || unlit.contains("_ID"))
+    {
+        st.saw_cpp_module_id = true;
+    }
+    if has_c_ident_token(&unlit, "NULL") {
+        st.saw_raw_null = true;
+    }
+    if is_cpp_file
+        && (has_c_ident_token(&unlit, "throw")
+            || has_c_ident_token(&unlit, "try")
+            || has_c_ident_token(&unlit, "catch")
+            || has_c_ident_token(&unlit, "dynamic_cast")
+            || has_c_ident_token(&unlit, "typeid"))
+    {
+        st.saw_cpp_exception_or_rtti = true;
     }
 }
 
@@ -1121,12 +1285,24 @@ fn count_bracket_items(buf: &str) -> usize {
 /// Verifies every declared `@closing_contract` promise against live Block 5 state.
 fn verify_closing_contract_consistency(
     kind: MetadataFileKind,
+    path: Option<&Path>,
     cmake_module: Option<bool>,
+    rules: &RuleSet,
     prof: &mut ClosingContractProfile,
 ) {
+    if prof.observed_cpp_exception_or_rtti {
+        prof.contradictions.push(
+            "C++ Block 5 violates -fno-exceptions/-fno-rtti discipline (throw/try/catch/RTTI)"
+                .to_string(),
+        );
+    }
     if prof.declared_contract.is_empty() {
         return;
     }
+    let path_ext = path
+        .and_then(|p| p.extension())
+        .and_then(|e| e.to_str())
+        .map(str::to_ascii_lowercase);
     for (k, v) in &prof.declared_contract {
         if v.is_empty() {
             prof.contradictions
@@ -1146,10 +1322,10 @@ fn verify_closing_contract_consistency(
                 }
             }
             "class" if kind == MetadataFileKind::Cmake => {
-                if v != "cmake_orchestrator" && v != "cmake_module" {
+                if !rules.closing_cmake_classes.iter().any(|c| c == v) {
                     prof.contradictions.push(format!(
-                        "@closing_contract declares unknown CMake class '{v}' \
-                         (allowed: [\"cmake_orchestrator\", \"cmake_module\"])"
+                        "@closing_contract declares unknown CMake class '{v}' (allowed: {:?})",
+                        rules.closing_cmake_classes
                     ));
                 } else if cmake_module == Some(true) && v != "cmake_module" {
                     prof.contradictions.push(format!(
@@ -1166,7 +1342,11 @@ fn verify_closing_contract_consistency(
             "class"
                 if matches!(kind, MetadataFileKind::Toml | MetadataFileKind::Slate) =>
             {
-                if v == "toml_closing" && !prof.has_closing_table {
+                if !rules.closing_toml_classes.iter().any(|c| c == v) {
+                    prof.contradictions.push(format!(
+                        "@closing_contract key 'class={v}' unsupported for TOML/Slate Closing"
+                    ));
+                } else if v == "toml_closing" && !prof.has_closing_table {
                     prof.contradictions.push(
                         "@closing_contract claims class=toml_closing without [closing.*] tables"
                             .to_string(),
@@ -1180,9 +1360,43 @@ fn verify_closing_contract_consistency(
                          [package.metadata.closing*] or [term]"
                             .to_string(),
                     );
-                } else if v != "toml_closing" && v != "cargo_closing" {
+                }
+            }
+            "class" if kind == MetadataFileKind::C => {
+                if !rules.closing_c_classes.iter().any(|c| c == v) {
                     prof.contradictions.push(format!(
-                        "@closing_contract key 'class={v}' unsupported for TOML/Slate Closing"
+                        "@closing_contract declares unknown C/C++ class '{v}' (allowed: {:?})",
+                        rules.closing_c_classes
+                    ));
+                } else if let Some(ref ext) = path_ext {
+                    let allowed: &[&str] = match ext.as_str() {
+                        "h" => &["c_header", "c_sub_orchestrator"],
+                        "c" => &["c_unit", "c_probe"],
+                        "hpp" | "hh" | "hxx" => &["cpp_header", "cpp_sub_orchestrator"],
+                        "cpp" | "cc" | "cxx" => &["cpp_unit", "cpp_probe"],
+                        _ => &[],
+                    };
+                    if !allowed.is_empty() && !allowed.contains(&v.as_str()) {
+                        prof.contradictions.push(format!(
+                            "@closing_contract declares class={v} on .{ext} file \
+                             (expected one of {allowed:?})"
+                        ));
+                    }
+                }
+            }
+            "class" if kind == MetadataFileKind::Rust => {
+                if !rules.closing_rust_classes.iter().any(|c| c == v) {
+                    prof.contradictions.push(format!(
+                        "@closing_contract declares unknown Rust class '{v}' (allowed: {:?})",
+                        rules.closing_rust_classes
+                    ));
+                }
+            }
+            "class" if kind == MetadataFileKind::Go => {
+                if !rules.closing_go_classes.iter().any(|c| c == v) {
+                    prof.contradictions.push(format!(
+                        "@closing_contract declares unknown Go class '{v}' (allowed: {:?})",
+                        rules.closing_go_classes
                     ));
                 }
             }
@@ -1361,6 +1575,15 @@ fn verify_closing_contract_consistency(
                     ));
                 }
             }
+            "t4_state" if kind == MetadataFileKind::C => {
+                if let Some(ref obs) = prof.observed_t4_state
+                    && obs != v
+                {
+                    prof.contradictions.push(format!(
+                        "@closing_contract claims t4_state={v}, observed {obs}"
+                    ));
+                }
+            }
             "t4_positions" => match v.parse::<usize>() {
                 Ok(expected) if prof.observed_t4_positions.len() < expected => {
                     prof.contradictions.push(format!(
@@ -1398,6 +1621,24 @@ fn verify_closing_contract_consistency(
                         .to_string(),
                 );
             }
+            "namespace_close"
+                if v == "true"
+                    && kind == MetadataFileKind::C
+                    && !prof.observed_cpp_namespace_close =>
+            {
+                prof.contradictions.push(
+                    "@closing_contract claims namespace_close=true without unmatched closing `}`"
+                        .to_string(),
+                );
+            }
+            "omni_null"
+                if v == "true" && kind == MetadataFileKind::C && prof.observed_c_raw_null =>
+            {
+                prof.contradictions.push(
+                    "@closing_contract claims omni_null=true while raw `NULL` appeared in Block 5"
+                        .to_string(),
+                );
+            }
             "zero_heap" if v == "true" && prof.observed_has_heap_alloc => {
                 prof.contradictions.push(
                     "@closing_contract claims zero_heap=true while heap allocator appeared"
@@ -1406,7 +1647,8 @@ fn verify_closing_contract_consistency(
             }
             "readiness_probe"
                 if v == "true"
-                    && ((kind == MetadataFileKind::Rust && !prof.observed_rust_readiness_probe)
+                    && ((kind == MetadataFileKind::C && !prof.observed_c_readiness_probe)
+                        || (kind == MetadataFileKind::Rust && !prof.observed_rust_readiness_probe)
                         || (kind == MetadataFileKind::Go && !prof.observed_go_readiness_probe)) =>
             {
                 prof.contradictions.push(
@@ -1416,7 +1658,10 @@ fn verify_closing_contract_consistency(
             }
             "module_id"
                 if v == "true"
-                    && ((kind == MetadataFileKind::Rust && !prof.observed_rust_module_id)
+                    && ((kind == MetadataFileKind::C
+                        && !prof.observed_cpp_module_id
+                        && !prof.observed_c_seal_macro)
+                        || (kind == MetadataFileKind::Rust && !prof.observed_rust_module_id)
                         || (kind == MetadataFileKind::Go && !prof.observed_go_module_id)) =>
             {
                 prof.contradictions.push(
@@ -1529,6 +1774,29 @@ pub fn audit_closing_with_rules(
              @scripture_third_key + third_key=true)"
                 .to_string(),
         );
+    }
+    if profile.detected_vault_cols == rules.vault_cols && profile.blank_gutter_lines > 0 {
+        gaps.push(format!(
+            "blank-gutter ({} empty Option A right-rail lines inside Block 5)",
+            profile.blank_gutter_lines
+        ));
+    }
+    if profile.has_detached_doc_box {
+        gaps.push(
+            "detached-doc (upgrade standalone `+ - [ DOC:` box to room-welded `DOC:` lines)"
+                .to_string(),
+        );
+    }
+    if matches!(kind, MetadataFileKind::Cmake | MetadataFileKind::C)
+        && profile.detected_vault_cols == rules.vault_cols
+        && profile.declared_contract.contains_key("class")
+    {
+        if !profile.has_room_doc {
+            gaps.push("room-doc (missing room-welded DOC: WHAT/WHY/HOW lines)".to_string());
+        }
+        if profile.subroom_count == 0 {
+            gaps.push("closing-subrooms (missing C.x.y sub-room dividers)".to_string());
+        }
     }
 
     let is_transitional_140 = profile.has_140_frame
@@ -2313,6 +2581,158 @@ mod tests {
             a_lie.profile.contradictions.iter().any(|c| c.contains("triple_rail")),
             "{:?}",
             a_lie.profile.contradictions
+        );
+    }
+
+    #[test]
+    fn test_closing_sec1_c_cpp_templates_standard_and_sec2_faults() {
+        let rules = RuleSet::builtin_rev5();
+        let pairs: [(&str, &str, &str); 4] = [
+            (
+                "omni_template.h",
+                include_str!("../../../templates/c/audit_block.h"),
+                include_str!("../../../templates/c/closing_block.h"),
+            ),
+            (
+                "omni_template.c",
+                include_str!("../../../templates/c/audit_block.c"),
+                include_str!("../../../templates/c/closing_block.c"),
+            ),
+            (
+                "omni_template.hpp",
+                include_str!("../../../templates/c/audit_block.hpp"),
+                include_str!("../../../templates/c/closing_block.hpp"),
+            ),
+            (
+                "omni_template.cpp",
+                include_str!("../../../templates/c/audit_block.cpp"),
+                include_str!("../../../templates/c/closing_block.cpp"),
+            ),
+        ];
+        for (fname, b4, b5) in pairs {
+            let doc = format!(
+                "// BLOCK 1: METADATA\n// BLOCK 2: OPENING\n// BLOCK 3: BODY\n{b4}\n{b5}"
+            );
+            let mut rep = CheckReport::default();
+            let a = audit_closing_with_rules(
+                Path::new(fname),
+                &doc,
+                MetadataFileKind::C,
+                &rules,
+                &mut rep,
+            );
+            assert_eq!(
+                a.tier,
+                ClosingTier::Standard,
+                "{fname} gaps={:?} issues={:?}",
+                a.gaps,
+                rep.issues
+            );
+            assert_eq!(rep.error_count(), 0, "{fname} issues={:?}", rep.issues);
+            assert!(a.profile.observed_c_readiness_probe, "{fname} readiness probe");
+            assert!(a.profile.has_triple_rail_reverse_walk, "{fname} triple rail");
+            assert!(a.profile.has_proof_sheet_binding, "{fname} proof bound");
+            assert_eq!(a.profile.observed_witness_states.len(), 4, "{fname} witnesses");
+            assert_eq!(a.profile.blank_gutter_lines, 0, "{fname} blank gutters");
+        }
+
+        let bad_cls = format!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n{}",
+            include_str!("../../../templates/c/closing_block.h")
+                .replacen("@closing_contract class=c_header", "@closing_contract class=cpp_unit", 1)
+        );
+        let mut r_cls = CheckReport::default();
+        let a_cls = audit_closing_with_rules(
+            Path::new("wrong_cls.h"),
+            &bad_cls,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_cls,
+        );
+        assert_eq!(a_cls.tier, ClosingTier::Misaligned);
+        assert!(a_cls.profile.contradictions.iter().any(|c| c.contains("on .h file")));
+
+        let no_ns = format!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n{}",
+            include_str!("../../../templates/c/closing_block.hpp")
+                .replacen("} /* namespace omnicode::template_mod */", "// closed", 1)
+        );
+        let mut r_ns = CheckReport::default();
+        let a_ns = audit_closing_with_rules(
+            Path::new("no_ns.hpp"),
+            &no_ns,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_ns,
+        );
+        assert_eq!(a_ns.tier, ClosingTier::Misaligned);
+        assert!(
+            a_ns.profile
+                .contradictions
+                .iter()
+                .any(|c| c.contains("namespace_close"))
+        );
+
+        let raw_null = format!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n{}",
+            include_str!("../../../templates/c/closing_block.c")
+                .replacen("out_clamped == OMNI_NULL", "out_clamped == NULL", 1)
+        );
+        let mut r_nl = CheckReport::default();
+        let a_nl = audit_closing_with_rules(
+            Path::new("raw_null.c"),
+            &raw_null,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_nl,
+        );
+        assert_eq!(a_nl.tier, ClosingTier::Misaligned);
+        assert!(a_nl.profile.contradictions.iter().any(|c| c.contains("omni_null")));
+
+        let cpp_throw = format!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n{}",
+            include_str!("../../../templates/c/closing_block.cpp")
+                .replacen("return Status::kHalt;", "throw 1;", 1)
+        );
+        let mut r_th = CheckReport::default();
+        let a_th = audit_closing_with_rules(
+            Path::new("bad_throw.cpp"),
+            &cpp_throw,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_th,
+        );
+        assert_eq!(a_th.tier, ClosingTier::Misaligned);
+        assert!(
+            a_th.profile
+                .contradictions
+                .iter()
+                .any(|c| c.contains("-fno-exceptions"))
+        );
+
+        let b4_await = include_str!("../../../templates/c/audit_block.h").replacen(
+            "ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED",
+            "ESCALATIONS=NONE | T4_VERDICT=0:AWAIT   ",
+            1,
+        );
+        let mismatch_ps = format!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n{b4_await}\n{}",
+            include_str!("../../../templates/c/closing_block.h")
+        );
+        let mut r_ps = CheckReport::default();
+        let a_ps = audit_closing_with_rules(
+            Path::new("ps_drift.h"),
+            &mismatch_ps,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_ps,
+        );
+        assert_eq!(a_ps.tier, ClosingTier::Misaligned);
+        assert!(
+            a_ps.profile
+                .contradictions
+                .iter()
+                .any(|c| c.contains("Block 4 t4_verdict"))
         );
     }
 

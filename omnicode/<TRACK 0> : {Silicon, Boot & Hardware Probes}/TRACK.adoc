@@ -489,10 +489,10 @@ Block 5 controls live release emission once Block 4 verification clears:
   link:include/registry.toml[include/registry.toml] |
   link:../cmake/registry.toml[cmake/registry.toml]
 * *Reasoning & Architecture (`.adoc`):*
-  xref:../docs/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[Track 0 Skeleton Plan] |
-  xref:../docs/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Architecture & Vision] |
-  xref:../docs/architecture/TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc[Bridge] |
-  xref:../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc[Data Contracts]
+  xref:../docs/archive/plans/track_0/TRACK_0_SILICON_SKELETON_PLAN.adoc[Track 0 Skeleton Plan] |
+  xref:../docs/archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Architecture & Vision] |
+  xref:../docs/archive/architecture/TRACK_0_BEDROCK_DUAL_READER_AND_DOGFOOD_BRIDGE.adoc[Bridge] |
+  xref:../docs/archive/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc[Data Contracts]
 * *Root Doors & Sibling Repos:* xref:../README.adoc[omnicode/README.adoc] |
   link:../README.md[omnicode/README.md] |
   link:../.agents/host/host_pc_hardware_profile.md[host_pc_hardware_profile.md] |

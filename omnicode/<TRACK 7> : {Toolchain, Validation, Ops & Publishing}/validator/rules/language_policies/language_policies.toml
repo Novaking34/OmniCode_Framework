@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-05                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -151,13 +151,15 @@ keep_tier1_unfrozen = true                                                      
 # || | ---[ B.1.1: Standards Matrix & Freestanding Layer Boundaries ]-------------------------------------------------- | || [B.1.1] MATRIX  ||
 [c_policy]                                                                                                            # | || [B.1.1] C_TB    ||
 c_standards = ["c99", "c11", "c17", "c23"]                                                                            # | || [B.1.1] C_STDS  ||
-cpp_standards = ["c++20", "c++23"]                                                                                    # | || [B.1.1] CXX_STD ||
+cpp_standards = ["c++17", "c++20", "c++23"]                                                                           # | || [B.1.1] CXX_STD ||
 zero_heap_layers = ["bedrock"]                                                                                        # | || [B.1.1] ZERO_HP ||
 test_exempt_dirs = ["tests"]                                                                                          # | || [B.1.1] TEST_EX ||
 # || | ---[ B.1.2: Forbidden Stdlib Headers, Allocators & Documentation Markers ]-------------------------------------- | || [B.1.2] FIREWLL ||
 forbidden_includes = ["<stdio.h>", "<stdlib.h>", "<string.h>"]                                                        # | || [B.1.2] NO_INC  ||
 forbidden_allocs = ["malloc", "calloc", "realloc", "free"]                                                            # | || [B.1.2] NO_ALLC ||
-doc_markers = ["/**", "///", "@role", "PURPOSE & ARCHITECTURAL ROLE:"]                                                # | || [B.1.2] DOC_MK  ||
+doc_markers = ["/**", "/**<", "///", "@role", "PURPOSE & ARCHITECTURAL ROLE:"]                                        # | || [B.1.2] DOC_MK  ||
+ast_doc_markers = ["/**", "/*!", "/**<"]                                                                              # | || [B.1.2] AST_DOC ||
+forbid_framed_line_doc = true                                                                                         # | || [B.1.2] NO_SLSH ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> OmniCode .omni / .tape Spine & W^X Policy ([omni_policy]) | Z=0 COGS ]-----------------------+ || [B.2] OMNI_POL  ||
 # || | DOC: WHAT - Defines required `.omni`/`.tape` spine tokens, flow operators & shebang prohibition.                 | || [B.2] DOC_WHAT  ||
@@ -175,7 +177,7 @@ forbid_shebang = true                                                           
 # || | DOC: HOW  - Read by `rust_src.rs` and `toml.rs` (`[dependencies]` check honoring explicit root override).        | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Docstring Prefixes & Zero-Dependency Gate ([rust_policy]) ]----------------------------------------- | || [B.3.1] RUST_TB ||
 [rust_policy]                                                                                                         # | || [B.3.1] RUST_SC ||
-doc_prefixes = ["//!", "///"]                                                                                         # | || [B.3.1] DOC_PRE ||
+doc_prefixes = ["//!", "///", "/*!", "/**"]                                                                           # | || [B.3.1] DOC_PRE ||
 max_external_deps = 0                                                                                                 # | || [B.3.1] ZERODEP ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # || +---[ B.4: {Circle} Passive Config Shapes (.frame / .slate) Policy ([config_policy]) | Z=0 COGS ]------------------+ || [B.4] CFG_POL   ||
@@ -272,7 +274,7 @@ md_allow_80_col_legacy = true                                                   
 # || | ---[ A.1.1: Machine-Readable Policy Matrix Counts ([audit.parity]) ]-------------------------------------------- | || [A.1.1] PARITY  ||
 [audit.parity]                                                                                                        # | || [A.1.1] PAR_TB  ||
 c_std_count = 4                                                                                                       # | || [A.1.1] C_CNT   ||
-cpp_std_count = 2                                                                                                     # | || [A.1.1] CXX_CNT ||
+cpp_std_count = 3                                                                                                     # | || [A.1.1] CXX_CNT ||
 tape_spine_count = 5                                                                                                  # | || [A.1.1] TAPECNT ||
 flow_op_count = 5                                                                                                     # | || [A.1.1] FLOWCNT ||
 config_op_count = 2                                                                                                   # | || [A.1.1] CFG_CNT ||

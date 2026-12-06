@@ -603,7 +603,7 @@ pub fn md_auditor_status() -> &'static str {
 fn md_border_open(prefix: &str, fill_ch: char, tag: &str) -> String {
     let suffix = format!(" tag::{tag}[] -->");
     let fill_len = 100usize.saturating_sub(prefix.len() + suffix.len());
-    let fill: String = std::iter::repeat(fill_ch).take(fill_len).collect();
+    let fill: String = std::iter::repeat_n(fill_ch, fill_len).collect();
     format!("{prefix}{fill}{suffix}")
 }
 
@@ -611,7 +611,7 @@ fn md_border_close(fill_ch: char, tag: &str) -> String {
     let prefix = "<!-- ";
     let suffix = format!(" end::{tag}[] -->");
     let fill_len = 100usize.saturating_sub(prefix.len() + suffix.len());
-    let fill: String = std::iter::repeat(fill_ch).take(fill_len).collect();
+    let fill: String = std::iter::repeat_n(fill_ch, fill_len).collect();
     format!("{prefix}{fill}{suffix}")
 }
 
@@ -714,6 +714,7 @@ fn sample_clean_tagged_md() -> String {
 }
 
 #[cfg(test)]
+#[allow(clippy::items_after_test_module)]
 mod tests {
     use super::*;
 

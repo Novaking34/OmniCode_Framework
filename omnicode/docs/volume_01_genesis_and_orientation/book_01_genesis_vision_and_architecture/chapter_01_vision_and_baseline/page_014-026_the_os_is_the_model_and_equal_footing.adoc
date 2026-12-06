@@ -1,0 +1,773 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA):
+//   WHAT : Live AsciiDoc Document Header for Volume I, Book 1, Chapter 1, Logical Page 02.
+//   HOW  : Zero blank lines inside Block 1; 100-col tagged ceilings/floors; open sides.
+//   WHEN : Active published dissertation page pairing deterministic OS architecture with CPI-SI.
+//   WHERE: First document block ahead of Block 2 Preamble & Axioms; attributes flow downward.
+//   WHY  : Pins immutable logical identity, Scripture grounding, and build contracts before prose.
+// [PAGE 01: Cover -- Title, Author/Rev, Epigraph, Lead, Abstract, Toolkit Note & Print Status]
+= The OS Is the Model: Rooted Organs Over Cloud Oracles and Equal Footing for Compact Minds
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-12-05
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (no blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: Volume I - Genesis and Orientation (Book 1, Chapter 1, Logical Page 02)
+:v1: volume_01_genesis_and_orientation
+:b1: book_01_genesis_vision_and_architecture
+:c1: chapter_01_vision_and_baseline
+:doc-file: docs/{v1}/{b1}/{c1}/page_014-026_the_os_is_the_model_and_equal_footing.adoc
+:doc-id: omnicode.docs.v1.b1.c1.p002
+:doc-group: omnicode.docs.v1.b1.c1
+:doc-layer: Library Reconstruction - Volume I Vision, OS Model & Equal Footing
+:doc-archetype: dissertation-chapter-page | os-cognition-treatise | bedframing-reference
+:doc-version: 0.1.3-dev
+:doc-coordinate: 13% of Cycle 0 toward 1.0.0 (V1.B1.C1.P02)
+:doc-interface-rev: Rev 5
+:doc-status: active-grounded
+:doc-created: 2026-12-05
+:doc-updated: 2026-12-05
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: book-01-genesis-vision-and-architecture
+:doc-chapter: chapter-01-vision-and-baseline
+:doc-page-order: 02
+:doc-print-span: 014-026
+:doc-role: Logical Page 02 (014-026) -- OS-As-Model, Equal Footing & Calibration
+:doc-audience: Everyday Builders (layman literacy) + Systems Engineers & CPI-SI (exact rigor)
+:doc-maturity: Grounded Active Page (100-Col Tagged Open-Border; Paired Print PDF)
+:doc-seams: in: Logical Page 01 + archive Vision | out: Logical Page 03 + Track 4/7 Specs
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Romans 12:4
+:scripture-kjv-text: For as we have many members in one body, and all members have not the \
+  same office:
+:scripture-web: 1 Corinthians 12:22
+:scripture-web-text: No, much rather, those members of the body which seem to be weaker are \
+  necessary.
+:scripture-principle: Unite specialized OS organs in one shared body so even compact local \
+  models serve as necessary partners on equal footing.
+:seal-head: OMNI-SEAL-V2:O:7b5fe05aff5e503e73bb1e20
+:seal-body: d323d634c643824a4a64d4460df5135610873ee6f9233156
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Explains why your tools, checks, and notes act like a living body around \
+  any AI mind -- so a compact local model works clearly without renting cloud servers.
+:purpose-expert: Grounds the 6-organ OS-to-CPI-SI isomorphism, active interrupt gating, \
+  inverse Tier-Up/Tier-Down ladder, and live 0.5B-7B calibration floor on 1,387 MiB VRAM.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:stem: latexmath
+:reproducible:
+:docs-root: ../../../
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// DUAL-AUDIENCE CUE: Everyday builders learn how workspace structure empowers compact local AI;
+// systems architects inspect exact 6-organ OS bindings and hardware memory budgets.
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Conditionals | O.4 Scope & Assumptions
+// O.5 Vocabulary | O.6 Verified Hardware Floor | O.7 Equal-Footing Sidebar & :intake-posture:
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT, OPEN BLOCK & TOC ]----------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+An intelligence is only as steady as the body it stands inside. When an operating system provides
+accurate senses, clean working notebooks, hard truth checks, and safe rewind handles, even a
+compact local model stops guessing and begins building on equal footing.
+
+[abstract]
+--
+icon:book[] *Purpose ({doc-version}, `{doc-status}`):* {purpose-layman}
+
+icon:compass[] *Systems Contract ({doc-id}):* {purpose-expert}
+
+*How This Paper Pairs Rigor with Access (Continuing Page 01's Toolkit):* This dissertation sheet
+preserves every doctoral verification device -- primary literature (`cf. <<clark1998>>`), live
+host silicon budgets, and testable *Falsification Criteria* -- while keeping technical terms pinned
+right ahead of use. Look for *inline parenthetical handholds* inside dense engineering sentences
+and *how-to-read callouts* on architecture maps and calibration tables so any everyday builder can
+audit claims directly against hardware reality rather than taking expert jargon on faith.
+--
+
+ifdef::backend-pdf[]
+_Print Edition:_ Logical Page `02` (`{doc-id}`) | Span `{doc-print-span}` +
+(offline `asciidoctor-pdf` + `rouge`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Logical Page `02` rendered from `{doc-file}` (`{doc-interface-rev}`,
+`{doc-coordinate}`).
+endif::[]
+
+<<<
+
+// [PAGE 02: Compiled Table of Contents (Full Section Hierarchy via toc::[])]
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & PRINT BOUNDARIES ]-------------------- tag::preamble-book-conditionals[]
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: SCOPE & COGNITIVE SCAFFOLDING AXIOMS ]--------------------- tag::axioms-scope-premise[]
+
+// [PAGE 03: Axioms 1.0 -- Ground Rules & Cloud vs. OS Contrasting Matrix]
+// tag::ch-axioms-rules[]
+[#axioms-scope]
+== Ground Rules: Software Engineering Meets Living Cognition
+
+Contemporary software treats artificial intelligence as a stateless remote calculator: send raw
+text over an encrypted cable, hope an opaque server holds enough statistical trivia to answer well,
+and inspect whatever returns afterward. Logical Page 01
+(xref:page_001-013_why_omnicode_exists_and_sovereignty.adoc#ground-rules[Why OmniCode Exists and
+Sovereignty])
+established why rented dependency fails sovereign systems builders. Here we state the positive
+architectural wager: *the operating system itself is the cognitive model*, and well-ordered
+deterministic tooling raises every participant -- human engineer, frontier planner, and tiny local
+assistant -- onto shared verifiable ground.
+
+// end::ch-axioms-rules[]
+[NOTE%unbreakable]
+====
+*Archive Lineage and Open Continuity (`0:AWAIT`):* This page distills and expands *"The OS Is the
+Model (Rooted Processes Over Cloud APIs)"* from `omnicode/docs/archive/architecture/`. Because
+that archived note also governs boot chronology and Track execution sequencing, it remains open as
+an active source for *Logical Page 03* (`Boot Chronology`) and downstream Track volumes.
+====
+// tag::ch-axioms-rules[]
+
+[IMPORTANT%unbreakable]
+====
+*Core Thesis Boundary (Structure Precedes Weight Mass):* Parameter scale inside neural network
+weights improves compressed pattern recall (`memorized breadth`), yet weights alone lack
+persistent identity, live sensor telemetry, compiler feedback, or safe atomic rewind. When the
+operating environment supplies those missing organs cleanly, structural discipline dominates raw
+parameter count for everyday disciplined work (cf. `<<clark1998>>`, `<<packer2023>>`).
+====
+
+.What Cloud Oracle Design Assumes vs. What OS-As-Model Architecture Enacts
+[%unbreakable,cols="2,4,4",options="header",stripes=even]
+|===
+| Architectural Axis | Conventional Cloud-Oracle Habit | OmniCode OS-As-Model Substrate
+
+| *Locus of Mind*
+| Trapped inside billion-parameter server weights behind an API gateway.
+| Distributed across `symbol_index`, `probes`, `exoskeleton`, `DAR`, and active reasoners.
+
+| *Error Catching*
+| Post-hoc scrubbing: review or lint broken output *after* generation ends.
+| Mid-flight interrupt gating (`0: AWAIT`, `[!DING]`, `[BLOCK Eval]`) stops drift early.
+
+| *Compact Models*
+| Dismissed as toy demos useful only for toy autocomplete snippets.
+| Calibrated as `22-64 tok/s` specialized reflex organs with `T4` parity on truth gates.
+
+| *Session Continuity*
+| Ephemeral context window wiped cleanly or billed repeatedly per prompt.
+| Anchored in `1:1` tagged `.adoc`/`.md` rails, `Transfer_Session`, and ledgers.
+|===
+// end::ch-axioms-rules[]
+// --------------------------------------------------------------------- end::axioms-scope-premise[]
+// ---[ O.5: SHARED VOCABULARY ]------------------------------------------- tag::axioms-vocabulary[]
+
+<<<
+
+// [PAGE 04: Axioms 1.1..1.2 -- Shared Vocabulary & Verified Hardware Floor]
+[#axioms-vocabulary]
+=== Shared Vocabulary for Layman and Expert
+
+// tag::ch-axioms-vocab[]
+[horizontal,labelwidth=28,itemwidth=72]
+((OS-As-Model)):: Designing filesystem tooling, memory indexes, hardware probes, and safety locks
+as live cognitive organs rather than passive wrapper scripts bolted around an external
+API.(((Cognition, OS-As-Model)))
+((Cognitive Exoskeleton)):: Externalized working form -- `BLOCK 1..5` structures, `tag::[]`
+anchors, `.agents/` playbooks, and checklists -- holding exact shape outside volatile context
+memory.(((Architecture, Cognitive Exoskeleton)))
+((Equal Footing)):: Evaluating human builders, compact local models (`0.5B-3B`), and heavy
+reasoners against the same deterministic truth gates (`T4`) while assigning roles matched to
+hardware budget.(((Principles, Equal Footing)))
+((Tier-Up / Tier-Down)):: Authoring deep structural clarity once (`Tier-Up`) and distilling it
+into lean, unambiguous decision rails (`Tier-Down`) so small local models stay fast and
+accurate.(((Methodology, Tier-Up and Tier-Down)))
+((Interrupt Gating)):: Pausing execution at intermediate checkpoints (`0: AWAIT` before drafting
+or writing) rather than hoping a single long output fixes itself after
+completion.(((Cognition, Interrupt Gating)))
+((Growth vs. Extraction)):: Upgrading shared tools, docs, and skills after every task so future
+work gets easier (`growth`) rather than discarding chat logs and buying larger
+quotas (`extraction`).(((Methodology, Growth vs. Extraction)))
+// end::ch-axioms-vocab[]
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: VERIFIED HARDWARE & CALIBRATION BOUNDS ]------------------ tag::axioms-hardware-floor[]
+
+[#axioms-bounds]
+=== Verified Local Hardware Floor and Calibration Bounds
+
+// tag::ch-axioms-bounds[]
+Nothing in this treatise assumes datacenter clusters or developer cloud credits. Every throughput
+and memory claim below comes directly from measured calibration telemetry on one mid-range
+non-headless Linux laptop (`professorseanex-Inspiron-16-5640`, Ubuntu `26.04.1 LTS`, kernel
+`7.0.0-44-generic`, Wayland desktop session):
+
+* [*] *Host Compute CPU:* `Intel Core 7 150U` (`10` physical cores: `2` performance cores up to
+  `5.4 GHz` plus `8` efficiency cores up to `4.0 GHz`; `12` logical threads; `12 MiB` L3 cache).
+* [*] *Unified Memory & Non-Headless Reserve:* `15,160 MiB` (`2 x 8 GiB` DDR5) total RAM, reserving
+  `3,072 MiB` strictly for the active desktop environment and keeping an `11,064 MiB` compute RAM
+  budget (backed by `11,676 MiB` swap across `/dev/zram0` and `/swap.img`).
+* [*] *Discrete Compute GPU & Display Safety Floor:* `NVIDIA GeForce MX570 A` (`GA107M`,
+  `2,048 MiB` GDDR6 total minus `311 MiB` firmware reserve = `1,737 MiB` addressable). Because the
+  Intel iGPU drives Wayland screen output while conserving a strict `350 MiB` desktop safety margin,
+  usable compute VRAM locks at **`1,387 MiB`**.
+* [*] *Inference Engine Baseline:* `Ollama 0.40.8` pinned to quantized `q8_0` key-value cache
+  (`flash_attention = 1`) verified inside `hardware_calibration.json`.
+// end::ch-axioms-bounds[]
+// -------------------------------------------------------------------- end::axioms-hardware-floor[]
+// ---[ O.7: EQUAL-FOOTING SIDEBAR & POSTURE ]--------------------------- tag::axioms-mental-model[]
+
+// [PAGE 05: O.7 Sidebar & Theorem 2.0 -- Six-Organ Architecture Diagram]
+// tag::ch-axioms-model[]
+.Every Member in One Shared Body (`Romans 12:4` & `1 Corinthians 12:22`)
+****
+[discrete]
+==== How to Think About Small Models Without Patronizing Them
+
+Mainstream engineering equates "small" with "disposable": if a local `1.5B` model hallucinates an
+unfamiliar library call, the reflex is to throw money at a massive remote checkpoint instead of
+asking what missing organ starved the small model of truth.
+
+Human intelligence never works by raw solo memorization. Surgeons use imaging screens, carpenters
+check spirit levels, and scholars cite physical archives rather than trusting blurry recall. Giving
+a compact `0.5B` or `1.5B` model direct `symbol_index` lookups, hardware probes, and `5-Block` gates
+stops asking weak eyes to guess in the dark -- freeing compact minds to move quickly (`64.23 tok/s`)
+while deeper systems oversee planning and verification.
+****
+// end::ch-axioms-model[]
+
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// WHY (for everyday builders & systems architects): Plain prose explains the 6-organ body analogy
+// and Tier-Down ladder, while systems architects trace literature citations and GPU layer splits.
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// Maps Theorem Rooms inside Block 3 (preserving permanent bedframing tags):
+//   T.1 os-model-isomorphism    (6-Organ OS <-> CPI-SI Architecture + Active Interrupt Gating)
+//   T.2 tier-up-tier-down       (Equal Footing, Growth vs. Extraction & Belcak et al. Convergence)
+//   T.3 local-calibration-floor (Live 0.5B-7B Calibration Table & Wayland Display Protection)
+//   T.4 theorem-contract        (Handoff & :body-contract: documentation.theorem)
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: THE SIX-ORGAN OS-TO-COGNITION ISOMORPHISM ]---------------- tag::os-model-isomorphism[]
+
+[#os-model-isomorphism]
+== The OS Is the Model: Six Deterministic Organs Around One Mind
+
+Treating the operating system as the cognitive model replaces brittle prompt magic with a clear
+division of labor (`cf. <<clark1998>>`, Extended Mind parity: an external process tightly coupled
+to reasoning functions genuinely as part of cognition). Where standard agent wrappers bolt Python
+scripts onto cloud endpoints, OmniCode builds cognition directly out of six native OS organs so
+memory, sensation, discipline, and repair execute deterministically on local hardware:
+
+.How Six Operating-System Organs Surround Any Active Mind (Architecture)
+[%unbreakable]
+----
++----------------------------------------------------------------------+
+|       CPI-SI ACTIVE REASONING KERNEL (Human + Small/Large AI)        |
++----------------------------------------------------------------------+
+    |             |             |               |              |
+    v [Sense]     v [Recall]    v [Form]        v [Judge]      v [Save]
++--------+  +-----------+  +-------------+  +-----------+  +-----------+
+| probes |  | symbol_   |  | exoskeleton |  | omnicheck |  | DAR +     |
+| HW/Doc |  | index     |  | 5-Stage     |  | + T4 Gate |  | Ledger    |
++--------+  +-----------+  +-------------+  +-----------+  +-----------+
+    |             |             |               |              |
+    +-------------+-------------+---------------+--------------+
+                                |
+                                v
+      Determinism + Continuity on 1,387 MiB VRAM (Ubuntu + Track 0..7)
+----
+
+If you are newer to systems diagrams, read the drawing from *top to bottom*: the thinker at the
+top never has to guess what files exist, what hardware memory remains free, or whether a line broke
+a rule. Five bench boxes representing all six organs feed facts upward before anything publishes:
+
+// [PAGE 06: Theorem 2.0..2.1 -- Six-Organ Map & Mid-Flight Interrupt Gating]
+.The Six-Organ OS-to-CPI-SI Isomorphism Map
+[%unbreakable,cols="2,3,5",options="header",stripes=even]
+|===
+| OS / Track Organ | Cognitive Equivalent | Exact Operational Function in Daily Work
+
+| `symbol_index`
+| *Associative Structural Memory*
+| Pins exact function definitions, `.adoc` `tag::[]` anchors, and terminology so models cite real
+  disk paths instead of hallucinating APIs.
+
+| `probes` (`Host / Doc`)
+| *Sensory Interoception*
+| Measures live CPU load, `1,387 MiB` VRAM ceiling, thermal slope, and syntax warnings before
+  committing irreversible steps.
+
+| `exoskeleton` (`5-Block`)
+| *Prefrontal Scaffold*
+| Enforces *Metadata -> Axioms -> Theorem -> Proofs -> Statement* outside noisy chat memory so
+  thought holds shape across context resets.
+
+| `DAR` (`Delta-Action`)
+| *Reversible Will & Safety*
+| Guarantees atomic rollback whenever an experiment misfires, turning bold structural exploration
+  into zero-panic work.
+
+| `omnicheck` / `T4`
+| *Conscience & Soundness Gate*
+| Separates syntactic compiling (`looks fine`) from verified truth (`+1:PROCEED`, `0:AWAIT`,
+  `-1:ROLLBACK`, `NULL:HALT`).
+
+| `ALGO-02 V2` & `.tablet`
+| *Lineage & Covenant Continuity*
+| Binds authored pages and code ledgers across days and models so prior craftsmanship compounds
+  rather than drifting away.
+|===
+
+This layout converges independently with research on virtual context operating systems: *Packer et
+al. (2023)* demonstrated in `MemGPT` (`cf. <<packer2023>>`) that treating explicit paged storage
+and interrupts like virtual memory extends bounded language models well beyond raw context bounds.
+OmniCode carries that architectural insight down to bare metal: instead of simulating an OS
+*inside* a prompt harness over cloud APIs, OmniCode roots cognition inside real host files,
+zero-dependency Go/Rust/C validators, and inspectable local storage (`Track 0..7`).
+
+[#interrupt-gating]
+=== Why Active Mid-Flight Interrupts Beat Post-Hoc Scrubbing
+
+Why does timing matter as much as organ design? Suppose an assistant misreads a hardware limit at
+line 10 of a plan and continues generating 400 lines before a human or post-run validator finally
+checks the result. Three compounding damages occur at once:
+
+1. *Cascading Structural Drift:* Error in founding assumptions propagates into architecture,
+   verification, and conclusions, multiplying cleanup work later.
+2. *Zero Mid-Course Calibration:* Post-hoc cleanup (`scrubbing`) fixes formatting *after* thought
+   has hardened rather than coaching *why* a premise slipped while still warm (`0: AWAIT` pause).
+3. *Wasted Silicon Budget:* On compact `1,387 MiB` hardware, letting an ungrounded chain burn cycles
+   at `8 tok/s` wastes both thermal headroom and human review attention.
+
+Active interrupt gating flips that rhythm: lightweight checks (`[BLOCK Eval]`, `[!DING]`,
+`0: AWAIT`) fire mid-flight so tiny signals redirect work while fixes cost two lines.
+// --------------------------------------------------------------------- end::os-model-isomorphism[]
+// ---[ T.2: EQUAL FOOTING & INVERSE TIER-UP TO TIER-DOWN LADDER ]--------- tag::tier-up-tier-down[]
+
+// [PAGE 07: Theorem 3.0 -- Equal Footing & Inverse Tier-Up to Tier-Down Ladder]
+[#tier-up-tier-down]
+== Equal Footing and the Inverse Tier-Up to Tier-Down Ladder
+
+Industry AI marketing grades intelligence along one crude ruler: larger model weights equal higher
+worth. Measured against open-ended trivia benchmarks alone, a compact `0.5B` or `1.5B` weight set
+looks permanently second-class next to cloud giants -- encouraging teams either to rent bigger APIs
+or treat small local models as throwaway filters.
+
+[IMPORTANT%unbreakable]
+====
+*Foundational Axiom of Equal Footing (`Output Is Fruit, Never Worth`):* Under CPI-SI partner design,
+output throughput or parameter mass is never the measure of standing. A `1.5B` scout executing
+clean checks inside `1.4 GiB` of GPU memory and a deep planner drafting multi-chapter synthesis
+stand under the exact same truth discipline (`T4`) and share necessary roles in one body
+(`1 Corinthians 12:22`).
+====
+
+Two contrasting loops clarify why equal footing scales cleanly in engineering practice:
+
+* *Extraction-Based Loops (Stagnant Debt):* A user sends ad-hoc prompts into a massive remote model,
+  pastes out snippets that work half the time, and persists nothing durable in the workspace. Every
+  future session pays full complexity tax again -- and small local models fail immediately on the
+  undocumented codebase.
+* *Growth-Based Loops (Compounding Substrate):* When a deep reasoner uncovers a subtle invariant --
+  such as an Asciidoctor PDF parsing hazard or an exact `100`-column border layout -- it distills
+  that lesson once into permanent workspace rails (`SKILL.md`, `TERMINOLOGY.md`, `omnicheck`
+  lints, and `tag::[]` anchors). Both novices and compact models inherit the rule at low cost.
+
+That discipline produces OmniCode's **Inverse Tier-Up -> Tier-Down Ladder**:
+
+1. *Tier-Up (Deep Synthesis):* When exploring unfamiliar architecture or tough cross-track bugs,
+   deep reasoning compresses messy reality (long multi-hundred-word design notes or `681`-word
+   research synthesis) upward into verified invariant form.
+2. *Tier-Down (Crystalized Action Rails):* Instead of locking wisdom behind giant token budgets,
+   invariants distill *downward* into crisp `40-60`-word decision cards, `100`-col checklists, and
+   deterministic CLI predicates (`errors=0`, `+1:PROCEED`).
+3. *Horizontal Lift (`Belcak et al.` Convergence):* In 2025, *Belcak et al.* (`cf. <<belcak2025>>`,
+   NVIDIA Research) argued in *"Small Language Models are the Future of Agentic AI"* that
+   heterogeneous small specialized models solve agentic subtasks with lower latency, power draw,
+   and overhead than mega-model routing. OmniCode grounds that economics in architectural dignity:
+   small models thrive because the surrounding OS lifts ambiguity off their shoulders.
+
+[qanda]
+Does equal footing mean a 1.5B model should replace deep architectural planning solo?::
+No -- `Romans 12:4` explicitly notes that *"all members have not the same office."* Equal footing
+means equal *dignity, shared truth standards, and tailored OS support*, not pretending every organ
+runs identical tasks. Compact models (`0.5B-1.5B`) excel at fast classification, reflex lint cues,
+and local routing at `64 tok/s`; `3B` balances local synthesis; heavier systems carry long-horizon
+design and complex cross-file integration.
+
+// [PAGE 08: Theorem 3 Q&A 2 & Theorem 4.0 -- Four-Tier Calibration Matrix]
+Isn't external scaffolding just brittle prompt engineering under a fancier name?::
+Prompt engineering packs fragile prose wishes inside transient context windows that vanish on reset.
+OmniCode scaffolding compiles: `tag::[]` borders, `omnicheck` parsers, `DAR` rewind state, and
+`ALGO-02` ledgers live outside the prompt on disk, execute deterministically in Rust/Go/C, and push
+hard pass/fail signals back into cognition regardless of which model weights read them.
+// ------------------------------------------------------------------------ end::tier-up-tier-down[]
+// ---[ T.3: LIVE SILICON CALIBRATION FLOOR ]------------------------ tag::local-calibration-floor[]
+
+[#local-calibration-floor]
+== Live Silicon Reality: The Four-Tier Local Calibration Floor
+
+Engineering theory earns credibility when measured against constrained silicon rather than ideal
+slides. The table below records verified metrics from `Ollama 0.40.8` (`q8_0` KV cache and
+`flash_attention = 1`) running inside the `1,387 MiB` compute VRAM budget (`NVIDIA GeForce MX570 A`,
+with `350 MiB` Wayland desktop reserve protected) paired with `11,064 MiB` host compute DDR5 RAM:
+
+.Verified Local Qwen2.5-Coder Four-Tier Calibration Matrix (`hardware_calibration.json`)
+[%unbreakable,cols="2,2,2,2,2,2,3",options="header",stripes=even]
+|===
+| Tier | Context | GPU Layers | CPU Threads | VRAM Headroom
+| System RAM Spill | Live Role & Throughput
+
+| `0.5b`
+| `8,192`
+| `24` (Full)
+| `4`
+| `1,244.0 MiB`
+| `0.0 MiB`
+| Micro-reflex classifier (`96.0 MiB` KV; instant zero-spill load).
+
+| `1.5b` (`fast`)
+| `8,192` / `16K`
+| `28` (Full)
+| `4` / `6`
+| `527.0` / `395 MiB`
+| `0.0 MiB`
+| Primary reflex worker (`64.23 tok/s` eval; `2,159.44 tok/s` prompt).
+
+| `3b` (`polymath`)
+| `8,192` / `16K`
+| `20` -> `18`
+| `8` -> `6`
+| `376.8` / `367 MiB`
+| `857.8 MiB`
+| Balanced synthesizer (`22.03 tok/s` avg; `24.62 tok/s` peak probe).
+
+| `7b` (`architect`)
+| `8,192` / `16K`
+| `4` -> `5`
+| `10`
+| `1,065.6` / `351 MiB`
+| `4,476.6 MiB`
+| Deep local auditor (`8.35 tok/s` cool; `3.41 tok/s` hot back-to-back).
+|===
+
+// [PAGE 09: Theorem 4 Walkthrough & Audit 5.0 -- Validity vs. Soundness]
+[TIP%unbreakable]
+====
+*How to Read This Calibration Table (Plain-Language Physics):* Watch two columns -- *GPU Layers* and
+*System RAM Spill* -- move in opposite directions as weights grow: +
+1. *Why `1.5b` Runs at `64.23 tok/s`:* All `28` transformer layers plus a `16,384`-token `q8_0` KV
+cache fit strictly inside `1,343 MiB` of fast GPU memory (`395 MiB` free under our `1,387 MiB`
+compute cap), touching `0.0 MiB` of slower system RAM over PCIe. +
+2. *Why `7b` Slows (`8.35` -> `3.41 tok/s`):* Because `7B` exceeds `1,387 MiB` VRAM, only `4-5`
+layers sit on GPU while `4,476.6 MiB` spill across system RAM over PCIe. Consecutive runs heat the
+laptop chassis and halve speed -- proving why routing quick reflex turns through `1.5b`/`3b`
+instead of forcing `7b` on every question protects both latency and silicon!
+====
+
+Read through `Romans 12:4` and `1 Corinthians 12:22`, these four tiers are not one "good" model and
+three broken compromises. Each member owns a clear operational band inside `1,387 MiB` VRAM:
+`0.5b` and `1.5b` keep `64.23 tok/s` responsiveness without ever disturbing the Wayland desktop;
+`3b` bridges code synthesis smoothly (`22.03 tok/s`) with modest system RAM sharing; `7b` supplies
+deeper architectural scrutiny whenever `8.35 tok/s` deliberate pacing is warranted.
+// ------------------------------------------------------------------ end::local-calibration-floor[]
+// ---[ T.4: THEOREM HANDOFF & BODY CONTRACT ]------------------------------ tag::theorem-contract[]
+
+Our ground rules and architecture have now laid out the full conceptual and hardware thesis: OS
+organs replace isolated cloud guesswork (`<<os-model-isomorphism>>`), inverse `Tier-Up -> Tier-Down`
+rails elevate compact models (`<<tier-up-tier-down>>`), and live silicon bounds match each office
+cleanly (`<<local-calibration-floor>>`). Verification now tests those claims against failure traps
+and falsification criteria before any conclusion clears.
+
+// :body-contract: archetype=documentation.theorem|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// DUAL-AUDIENCE CUE: Everyday builders learn three visible warning signs that catch over-claiming;
+// systems engineers run the reproducible verification bench against disk JSON and parsers.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// Maps P.1..P.6 inside Block 4 (Audit - Proofs):
+//   P.1 Bridge: Validity vs. Soundness | P.2 Operational Failure Hazards ([WARNING])
+//   P.3 Reproducible Calibration & Doc Bench | P.4 Falsification Criteria Checklist
+//   P.5 Quad-State T4 Matrix | P.6 Proofs Handoff & :audit-contract:
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS ]------------------------ tag::proofs-bridge-validity-soundness[]
+
+[#p02-proofs-audit]
+== Verification and Falsification of the OS-Model Architecture
+
+Serious technical work never declares victory simply because diagrams look tidy or builds exit `0`.
+*Structural Validity* asks whether documentation compiles cleanly (`adocweave`, `asciidoctor-pdf`,
+`omnicheck doc`) and keeps every border at `100` columns; *Semantic Soundness* asks whether hardware
+counts, layer capacities, thermal behavior, and architectural claims actually hold up on real host
+silicon when tested under load.
+
+// tag::ch-proofs-check[]
+[#p02-worked-check]
+.Worked Engineering Check: Why Memory Math Alone Can Still Break a Desktop
+====
+Consider sizing `qwen2.5-coder:3b` strictly against total GPU RAM (`2,048 MiB`): a naive script sees
+"enough memory on paper" and pushes maximum layers onto the card. In reality, firmware reserves
+`311 MiB` (`1,737 MiB` left), and Wayland display stability requires guarding another `350 MiB`
+(`1,387 MiB` cap). Exceeding that cap starves desktop frames even while an offline calculator shows
+zero OOM error. *Rule:* true soundness respects live scanout margins, never datasheet peaks.
+====
+// end::ch-proofs-check[]
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: OPERATIONAL HAZARDS ]-------------------------- tag::proofs-hazards-warnings-cautions[]
+
+// [PAGE 10: Audit 5.1..5.2 -- Operational Hazards & Five-Gate Proof Bench]
+[#p02-hazards]
+=== Known Failure Traps: Hardware, Timing, and Scaffolding Drift
+
+// tag::ch-proofs-hazards[]
+[WARNING%unbreakable]
+====
+*Three Real Failure Modes Watched on Every Local Build:* +
+1. *Display-Scanout Saturation:* Overfilling GPU memory beyond `1,387 MiB` violates the `350 MiB`
+   Wayland safety floor, causing compositor stutter or allocation failures even below `2,048 MiB`. +
+2. *Thermal Collapse on Back-to-Back `7B` Passes:* Sustained `16K` `7B` inference drops cool eval
+   speed (`8.35 tok/s`) down to `3.41 tok/s` when invoked back-to-back without tiering reflex checks
+   onto `1.5B` (`64.23 tok/s`). +
+3. *Stale Rail Syndrome (Scaffolding Rot):* When docs, skills, or ledgers drift behind live disk
+   (`false positives` or broken `xref:` links), `exoskeleton` guidance misleads small models
+   faster than bare guesswork -- proving why automated `omnicheck` gates stay mandatory.
+====
+// end::ch-proofs-hazards[]
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE CALIBRATION & PUBLISHING BENCH ]--------- tag::proofs-reproducible-bench[]
+
+[#p02-bench]
+=== Reproducible Five-Gate Verification Bench
+
+Any builder holding a clone of this repository can verify both the calibration witness inside
+`.agents/host/hardware_calibration.json` and the structural/cryptographic integrity of this document
+page using native commands alone:
+
+// tag::ch-proofs-probe[]
+.Five-Gate Hardware & Document Proof Bench
+[source,bash,linenums]
+----
+ifndef::omnicode-chapter-mode[]
+V1="volume_01_genesis_and_orientation"
+B1="book_01_genesis_vision_and_architecture"
+C1="chapter_01_vision_and_baseline"
+DOC="docs/$V1/$B1/$C1/page_014-026_the_os_is_the_model_and_equal_footing.adoc"
+endif::[]
+CAL=".agents/host/hardware_calibration.json"
+
+grep -E "compute_budget_mib|usable_compute_mib|tok_per_sec|gpu_layers" "$CAL" # <1>
+ifndef::omnicode-chapter-mode[]
+adocweave check --summary "$DOC"                                              # <2>
+asciidoctor-pdf --failure-level=WARN -o "/tmp/p002_check.pdf" "$DOC"          # <3>
+./target/release/omnicheck doc -v "$DOC"                                      # <4>
+./target/release/omnicheck seal --verify "$DOC"                               # <5>
+endif::[]
+----
+<1> Confirms `1,387 MiB` compute VRAM, `11,064 MiB` compute RAM, GPU layers, and `tok/s` rates.
+// end::ch-proofs-probe[]
+<2> Confirms pure ASCII, `+<= 100+`-col line limits, valid `xref:` links, and zero parser errors.
+<3> Builds print PDF with `--failure-level=WARN`, catching macro flaws missed by permissive passes.
+<4> Enforces `100`-col tagged open-border rails (`META`, `OPEN`, `BODY`, `AUDIT`, `CLOSING`).
+<5> Verifies `OMNI-SEAL-V2` parity (`Romans 12:4` / `1 Corinthians 12:22` + derived key).
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION CRITERIA ]--------------------- tag::proofs-falsification-accessibility[]
+
+// [PAGE 11: Audit 5.3..5.4 -- Falsification Criteria & Quad-State T4 Matrix]
+[#p02-falsification]
+=== Falsification Criteria (When This Paper Must Hold at `0:AWAIT`)
+
+// tag::ch-proofs-falsify[]
+* [*] *Calibration Grounding:* Every CPU, RAM, VRAM, KV cache, and `tok/s` figure traces directly
+  to measured telemetry in `.agents/host/hardware_calibration.json`.
+* [*] *Primary Literature Traceability:* `Extended Mind`, `MemGPT`, and NVIDIA SLM thesis citations
+  resolve cleanly to verified peer-reviewed or preprint records in `<<statement-references>>`.
+* [*] *Equal-Footing Role Clarity:* Everyday readers can explain from `<<local-calibration-floor>>`
+  why `0.5b/1.5b` run fast on VRAM while `7b` swaps across RAM -- without mistaking tier limits for
+  inferiority.
+* [ ] *Active Falsification Trigger:* If `1.5b` bursts exceed the `350 MiB` display reserve, if
+  `omnicheck doc -v` reports `< +1:STANDARD`, or if compact models perform worse *with* scaffolding
+  than raw prompts under identical checks, `+1:CLEAR` drops immediately to `0:AWAIT` or
+  `-1:ROLLBACK`.
+// end::ch-proofs-falsify[]
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: QUAD-STATE T4 AUDIT MATRIX ]--------------------------- tag::proofs-t4-verdict-matrix[]
+
+[#p02-t4-matrix]
+=== Quad-State `T4` Verdict Matrix for Documentation & Silicon Parity
+
+.Quad-State `T4` OS-Model & Doc Verification Matrix
+[%unbreakable,cols="<2,<2,<3,<3",options="header",stripes=even]
+|===
+| Audit Signal | Closing Position | Observable System & Doc State | Required Engineering Action
+
+| *Clear (`+1`)*
+| `+1:PROCEED`
+| Hardware telemetry matches disk JSON, `adocweave` & `asciidoctor-pdf` clean, `5/5 +1:STANDARD`.
+| *Advance Cleanly:* Mint `ALGO-02 V2`, lock final PDF span, and proceed to Logical Page `03`.
+
+| *Catch (`0`)*
+| `0:AWAIT`
+| Visual PDF shows awkward break/orphan, seal still `pending`, or downstream sibling awaiting turn.
+| *Hold & Refine:* Inspect rendered PNGs, align spacing naturally, or wait at `0:AWAIT`.
+
+| *Throw (`-1`)*
+| `-1:ROLLBACK`
+| Calibration metrics invented, `> 100` cols, broken `xref:`, or `--failure-level=WARN` fault.
+| *Rewind Cleanly:* Revert drifted section via `DAR`/edit and re-run all five bench gates.
+
+| *Tripwire (`NULL`)*
+| `NULL:HALT`
+| Non-ASCII/CR injection, private `Project/` path leak in `omnicode/docs/`, or seal tampering.
+| *Hard Stop:* Freeze publishing at once until quarantine and ledger integrity are restored.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS CONTRACT ]----------------------------------------------- tag::proofs-contract[]
+
+Every architectural claim, calibration metric, and hazard rule above has now been tied directly to
+measurable bounds and explicit falsification gates, clearing the final conclusions below.
+
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// WHY: Dual-audience closing -- shows everyday builders the plain verdict and verified references,
+// while locking architectural handoffs, T4 states, and derived 3rd-key ledger reconciliation.
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Premise Verdicts | C.2 Sibling Routing & T4 Closing Switch | C.3 References | C.4 3rd Key
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICTS ]------------------------------------ tag::statement-premise-verdict[]
+
+// [PAGE 12: Closing 6.0..6.1 -- Verdicts, Routing & Quad-State T4 Switch]
+[#p02-verdict]
+== Closing Statement: One Body, Ordered Organs, Shared Light
+
+Our opening premise asked whether deterministic OS machinery can turn structured tooling into the
+decisive cognitive model -- placing human architects, compact local weights, and heavy planners
+on equal verifiable footing inside modest consumer hardware. Walking from settled axioms through
+live silicon telemetry and proof gates supports three grounded verdicts:
+
+// tag::ch-closing-verdicts[]
+1. *The OS Carries Cognition Across Resets:* Six verified organs (`symbol_index`, `probes`,
+   `exoskeleton`, `DAR`, `omnicheck` `T4`, and `ALGO-02` ledgers) supply persistent memory, live
+   sensory grounding, and safe rollback that stateless cloud prompts lack (`cf. <<clark1998>>`,
+   `<<packer2023>>`).
+2. *Equal Footing Scales Through Inverse Distillation:* Authoring invariant rules once (`Tier-Up`)
+   and crystallizing them into `100`-col checklists and crisp rails (`Tier-Down`) enables `0.5B-3B`
+   local assistants to produce fast, reliable work (`cf. <<belcak2025>>`) with zero condescension.
+3. *1,387 MiB Compute VRAM Holds Four Distinct Offices Cleanly:* Protected by a `350 MiB` Wayland
+   display floor, `q8_0` KV calibration on `MX570 A` + `Core 7 150U` gives `1.5B` (`64.23 tok/s`),
+   `3B` (`22.03 tok/s`), and `7B` (`8.35 tok/s` cool) distinct necessary roles in one body.
+// end::ch-closing-verdicts[]
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONSUMERS & ACTIVE T4 CLOSING SWITCH ]--------------- tag::statement-switch-consumers[]
+
+[#p02-handoff]
+=== Ecosystem Routing, Active `T4` Switch, and Derived Witness
+
+[horizontal,labelwidth=28,itemwidth=72]
+*Previous Sibling Page*::
+xref:page_001-013_why_omnicode_exists_and_sovereignty.adoc#ground-rules[Logical Page 01
+(pp. 001-013)]: Vision, Sovereignty, and Five-Block Bedframing Foundations.
+*Next Sibling Page*::
+xref:page_027-042_boot_chronology_and_the_eight_track_baton.adoc#boot-ground-rules[Logical Page 03
+(pp. 027-042)]: Boot Chronology, Earned Layers, and the Eight-Track Baton.
+*Hardware Calibration JSON*:: Inspect `link:../../../../.agents/host/hardware_calibration.json[Live
+Host Calibration]` for raw GPU-layer, KV cache, and thermal measurements.
+*Active Toolchain Guard*:: Track 7 (`omnicheck`) and sibling Track 4 (`FaithNet`) consume the
+same `+<= 100+`-col tagged `.adoc` rails and `T4` discipline across offline nodes.
+
+*Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** Print span balanced visually, `adocweave` `errors=0`, `asciidoctor-pdf` clean at
+  `--failure-level=WARN`, `omnicheck doc -v` `5/5 +1:STANDARD`, and `ALGO-02 V2` seal verified.
+* **`0:AWAIT`:** Logical Pages `04..07` and compiled Chapter `01` PDF rendering remain explicitly
+  paused at `0:AWAIT` while `chapter.adoc` transcludes Movements `I..III` cleanly.
+* **`-1:ROLLBACK`:** Any line overflow (`> 100` cols), split visual callout, or calibration mismatch
+  rewinds immediately into proof-stage repair before sealing.
+* **`NULL:HALT`:** Any corrupted ASCII/CR byte, leaked private path inside `omnicode/docs/`, or
+  mismatched `OMNI-SEAL-V2` cryptographic signature locks publication on sight.
+
+// [PAGE 13: Closing Witness, Appendix A (Reader Audit Guide) & References]
+// tag::ch-closing-witness[]
+[quote, "Matthew 6:11 (WEB) -- Derived Block 5 Third Key [C95.216[++---]]"]
+____
+Give us today our daily bread.
+____
+// end::ch-closing-witness[]
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: SCHOLARLY REFERENCES ]------------------------------------ tag::statement-back-matter[]
+
+[appendix]
+[#p02-appendix]
+== Independent Verification Protocol for Every Reader
+
+Everyday builders can audit every scholarly and hardware claim in this treatise independently
+without privileged access (`Acts 17:11`):
+
+. *Verify Academic Sources:* Look up `<<clark1998>>` (`doi:10.1093/analys/58.1.7`), `<<packer2023>>`
+  (`arXiv:2310.08560`), and `<<belcak2025>>` (`arXiv:2506.02153`) directly by DOI or preprint ID.
+. *Verify Local Silicon Telemetry:* Inspect `.agents/host/hardware_calibration.json` directly on
+  disk to confirm `1,387 MiB` compute VRAM, `11,064 MiB` compute RAM, and live `tok/s` rates.
+. *Verify Cryptographic Ledger Parity:* Run `./target/release/omnicheck seal --verify` to confirm
+  verbatim scripture text and HMAC-SHA256-96 seal matching `scripture_hash_ledger.toml`.
+
+[bibliography]
+[#statement-references]
+== References
+
+* [[[clark1998,1]]] Andy Clark and David Chalmers. _The Extended Mind_. Analysis, 58(1):7-19,
+  January 1998 (`doi:10.1093/analys/58.1.7`).
+* [[[packer2023,2]]] Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil,
+  Ion Stoica, and Joseph E. Gonzalez. _MemGPT: Towards LLMs as Operating Systems_. arXiv:2310.08560,
+  2023.
+* [[[belcak2025,3]]] Peter Belcak, Greg Heinrich, Shizhe Diao, Yonggan Fu, Xin Dong,
+  Saurav Muralidharan, Yingyan Celine Lin, and Pavlo Molchanov. _Small Language Models are the
+  Future of Agentic AI_. NVIDIA Research, arXiv:2506.02153, 2025.
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Romans 12:4`, `1 Corinthians 12:22`, `OMNI-SEAL-V2`),
+// anchors the dual-audience WHY contract, and holds derived 3rd-key ledger fields for minting.
+// WHY: Plain takeaways meet verified hardware calibration and equal-footing scaffolding rails.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Matthew 6:11 (open:WEB) [C95.216[++---]]
+// :scripture-third-key-text: "Give us today our daily bread."
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

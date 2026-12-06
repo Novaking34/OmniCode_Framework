@@ -1,0 +1,800 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA):
+//   WHAT : Live AsciiDoc Document Header for Volume I, Book 1, Chapter 1, Logical Page 05.
+//   HOW  : Zero blank lines inside Block 1; 100-col tagged ceilings/floors; open sides.
+//   WHEN : Active published dissertation page governing the Five Pillars and 4-Rung Router.
+//   WHERE: First document block ahead of Block 2 Preamble & Axioms; attributes flow downward.
+//   WHY  : Pins immutable logical identity, Scripture grounding, and build contracts before prose.
+// [PAGE 01: Cover -- Title, Author/Rev, Epigraph, Lead, Abstract, Toolkit Note & Print Status]
+= Five Architectural Pillars and the Four-Rung Router: Brass Sockets for Sovereign Computing
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-12-05
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (no blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: Volume I - Genesis and Orientation (Book 1, Chapter 1, Logical Page 05)
+:v1: volume_01_genesis_and_orientation
+:b1: book_01_genesis_vision_and_architecture
+:c1: chapter_01_vision_and_baseline
+:doc-file: docs/{v1}/{b1}/{c1}/page_058-072_five_architectural_pillars_and_four_rung_router.adoc
+:doc-id: omnicode.docs.v1.b1.c1.p005
+:doc-group: omnicode.docs.v1.b1.c1
+:doc-layer: Library Reconstruction - Volume I Five Pillars & 4-Rung Substrate Router
+:doc-archetype: dissertation-chapter-page | architecture-pillars-treatise | bedframing-reference
+:doc-version: 0.1.3-dev
+:doc-coordinate: 13% of Cycle 0 toward 1.0.0 (V1.B1.C1.P05)
+:doc-interface-rev: Rev 5
+:doc-status: active-grounded
+:doc-created: 2026-12-05
+:doc-updated: 2026-12-05
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: book-01-genesis-vision-and-architecture
+:doc-chapter: chapter-01-vision-and-baseline
+:doc-page-order: 05
+:doc-print-span: 058-072
+:doc-role: Logical Page 05 (058-072) -- Five Pillars, 4-Rung Router & Write-SSOT Books
+:doc-audience: Everyday Builders (layman literacy) + Systems Engineers & CPI-SI (exact rigor)
+:doc-maturity: Grounded Active Page (100-Col Tagged Open-Border; Paired Print PDF)
+:doc-seams: in: Logical Page 04 + FaithNet + Cornerstone | out: Page 06 + chapter.adoc Spine
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Exodus 26:37
+:scripture-kjv-text: And thou shalt make for the hanging five pillars of shittim wood, and \
+  overlay them with gold, and their hooks shall be of gold: and thou shalt cast five sockets of \
+  brass for them.
+:scripture-web: 1 Corinthians 6:12
+:scripture-web-text: "All things are lawful for me," but not all things are expedient. "All \
+  things are lawful for me," but I will not be brought under the power of anything.
+:scripture-principle: Set five grounded pillars in brass sockets so modern tools serve without \
+  holding mastery.
+:seal-head: OMNI-SEAL-V2:O:dc048e79ee8ba8a444d56540
+:seal-body: 96a5f1cae706003bd3d40c96b17ba8b195305ac31c18dc18
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Explains the five structural pillars holding OmniCode steady -- showing how \
+  games, offline mesh networks, AI routers, and living books plug together cleanly without lock-in.
+:purpose-expert: Grounds declarative .toml/.tablet contracts, ALLOC_ZERO_HEAP cartridge ABIs, \
+  out-of-process FaithNet IPC, the 4-Rung Substrate Router + Choice Plane, and Write-SSOT books.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:stem: latexmath
+:reproducible:
+:docs-root: ../../../
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// DUAL-AUDIENCE CUE: Everyday builders learn which five load-bearing pillars keep OmniCode fast
+// and independent; systems architects inspect C/Rust/Go ABIs, router rungs, and Write-SSOT rules.
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Conditionals | O.4 Five-Pillar Ground Rules
+// O.5 Vocabulary | O.6 Verified Five-Pillar Bounds | O.7 Brass-Sockets Sidebar & :intake-posture:
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT, OPEN BLOCK & TOC ]----------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+A sovereign house needs more than clean room walls; it needs load-bearing pillars seated deep in
+the floor. Five concrete engineering pillars -- data contracts, zero-heap cartridges, out-of-process
+networking, a four-rung adaptive router, and single-source living books -- keep modern tools useful
+without ever letting external frameworks take control.
+
+[abstract]
+--
+icon:book[] *Purpose ({doc-version}, `{doc-status}`):* {purpose-layman}
+
+icon:compass[] *Systems Contract ({doc-id}):* {purpose-expert}
+
+*How This Paper Pairs Rigor with Access (Continuing the Chapter Toolkit):* This sheet binds live
+multi-language verification telemetry (`C23/C11`, `Rust 2024`, `0-dep Go 1.26.8`) directly to
+foundational operating-system and model-routing literature (cf. <<lampson1983>>, <<herder2006>>,
+<<ong2025>>), while walking everyday readers through a single-page router map, plain-English
+definitions, and explicit falsification gates so every architectural trade-off stays inspectable.
+--
+
+ifdef::backend-pdf[]
+_Print Edition:_ Logical Page `05` (`{doc-id}`) | Span `{doc-print-span}` +
+(offline `asciidoctor-pdf` + `rouge`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Logical Page `05` rendered from `{doc-file}` (`{doc-interface-rev}`,
+`{doc-coordinate}`).
+endif::[]
+
+<<<
+
+// [PAGE 02: Compiled Table of Contents (Full Section Hierarchy via toc::[])]
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & PRINT BOUNDARIES ]-------------------- tag::preamble-book-conditionals[]
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: FIVE-PILLAR GROUND RULES ]--------------------------------- tag::axioms-scope-premise[]
+
+// [PAGE 03: Axioms 1.0 -- Five-Pillar Ground Rules & Glue-Stack vs. Sovereign-Pillar Matrix]
+// tag::ch-axioms-rules[]
+[#pillars-ground-rules]
+== Ground Rules: Load-Bearing Brass Sockets Over Fragile Glue
+
+Logical Page 04
+(xref:page_043-057_clean_room_staging_tree_and_workspace_topology.adoc#staging-ground-rules[The
+Clean-Room Staging Tree and Workspace Topology]) mapped *where* OmniCode's three concentric rings
+and six `.gitignore` apertures sit on disk. The next engineering question is mechanical: **what
+load-bearing pillars allow C engines, Go radios, Rust validators, local AI weights, and AsciiDoc
+books to cooperate at high speed without dissolving into fragile glue scripts or cloud lock-in?**
+
+// end::ch-axioms-rules[]
+[NOTE%unbreakable]
+====
+*Archive Lineage and Live Synthesis (`0:AWAIT`):* This treatise expands *"Five Architectural Pillars
+Holding the Baseline"* from `docs/archive/architecture/`, corroborated against live Track `0`/`7`
+manifests, `FaithNet` (`359` `-race` tests), `Cornerstone` (`ALLOC_ZERO_HEAP`), the `Phases 2-4`
+Rust port roadmap, and live Choice-Plane telemetry. The archived vision document stays open in
+`docs/archive/` strictly for Logical Page `06` (*Strangler-Fig Cutover & Six Baseline Guarantees*).
+====
+// tag::ch-axioms-rules[]
+
+[IMPORTANT%unbreakable]
+====
+*Sovereign Expediency Boundary (`1 Corinthians 6:12`):* Refusing forced dependency does not require
+refusing interoperability. OmniCode allows Python plug-ins on `Rung 3` and explicit opt-in cloud
+frontier models on `Rung 4` whenever expedient -- *provided* core execution, memory, networking,
+and verification remain anchored natively in `Pillars 1..5` so no external vendor ever holds
+mastery over the workshop (cf. <<lampson1983>>).
+====
+
+.Glue-Script & Cloud-Wrapper Stacks vs. OmniCode's Five-Pillar Sovereign Baseline
+[%unbreakable,cols="<2,<4,<4",options="header",stripes=even]
+|===
+| Structural Pillar | Fragile Glue & Cloud-Wrapper Habit | OmniCode Five-Pillar Sovereign Floor
+
+| *1. Config & Policy*
+| Hard-coded flags scattered across scripts and opaque build files.
+| Declarative `track.toml == track.frame` & `7` `.toml == .tablet` twins.
+
+| *2. App & Engine ABI*
+| Dynamic heap spikes (`malloc`) and game lore mixed into OS code.
+| `Cornerstone` `ALLOC_ZERO_HEAP` C23/C11 + `cornerstone_cartridge_v1`.
+
+| *3. Network Resilience*
+| In-kernel or blocking HTTP calls freezing apps when links drop.
+| Out-of-process Go `1.26.8` `FaithNet` (`512B` `0xFA17`) -> `0:AWAIT`.
+
+| *4. Intelligence Routing*
+| Python glue polling cloud APIs with zero local silicon awareness.
+| Native Rust Exoskeleton + `4-Rung Substrate Router` + `Choice Plane`.
+
+| *5. Documentation Truth*
+| Stale wikis copied manually out of sync with polyglot source code.
+| `Write-SSOT` manifests, golden vectors, and self-compiling Track Books.
+|===
+// end::ch-axioms-rules[]
+// --------------------------------------------------------------------- end::axioms-scope-premise[]
+// ---[ O.5: SHARED VOCABULARY ]------------------------------------------- tag::axioms-vocabulary[]
+
+<<<
+
+// [PAGE 04: Axioms 1.1 -- Shared Vocabulary (All Six Pillar Concepts Unbroken)]
+[#pillars-vocabulary]
+=== Shared Vocabulary: Plain Words for the Five Pillars
+
+Every structural term below ties directly to compiled headers, rule manifests, or live test suites
+on disk so everyday builders and systems engineers read the same specification:
+
+// tag::ch-axioms-vocab[]
+[horizontal,labelwidth=28,itemwidth=72]
+((Data-Driven Contract)):: (((Five Pillars, Data-Driven Contract))) Declaring allowed layers,
+tool ceilings, and structural rules first in machine-checked data files (`track.toml`,
+`track.frame`, `.tablet`, `cmake/registry.toml`) rather than burying invariants inside code.
+((Zero-Heap Cartridge)):: (((Five Pillars, Zero-Heap Cartridge))) A self-contained application or
+game module (`Tenebris & Lux`) executing behind a frozen C ABI (`cornerstone_cartridge_v1`) with
+zero dynamic `malloc`/`free` calls inside Layer `0`/`1` real-time loops (`ALLOC_ZERO_HEAP`).
+((Out-of-Process Seam)):: (((Five Pillars, Out-of-Process Seam))) Running a volatile subsystem such
+as `FaithNet` (`FNP/1` RF/SLIP/UDP mesh) as a supervised independent daemon across an explicit IPC
+bridge (`Track 4/bridges/faithnet_seam/`) so link faults never crash the OS kernel or desktop.
+((Four-Rung Substrate Router)):: (((Five Pillars, Four-Rung Substrate Router))) An ordered execution
+ladder (`Rung 1` Native Ternary Core -> `Rung 2` Local `0.5B..7B` GGUF -> `Rung 3` Isolated Python
+Plug-In -> `Rung 4` Explicit Opt-In Cloud) governed by deterministic Rust probes and memory floors.
+((Four-Rung Choice Plane)):: (((Five Pillars, Four-Rung Choice Plane))) A companion governance
+ladder (`1. MUST defer` -> `2. SHOULD defer` -> `3. CAN defer` -> `+4. SHOULDN'T defer+`) pairing
+compute routing with honest human/CPI-SI jurisdiction so partners stay decisive without
+overstepping.
+((Write-SSOT)):: (((Five Pillars, Write-SSOT))) *Write Single Source of Truth*: authoring each
+hardware metric, constant, or architectural section once (`.toml`, JSON, `Tryte5` golden vectors,
+`tag::[]` `.adoc`) so compilers, validators, and books consume one canonical origin.
+// end::ch-axioms-vocab[]
+
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: VERIFIED FIVE-PILLAR BOUNDS ]------------------------------ tag::axioms-pillars-floor[]
+
+<<<
+
+// [PAGE 05: Axioms 1.2..1.3 -- Verified Five-Pillar Bounds & Brass-Sockets Mental Model Sidebar]
+[#pillars-bounds]
+=== Verified Five-Pillar Baseline Bounds (`v0.1.3-dev` Live Telemetry)
+
+// tag::ch-axioms-bounds[]
+Each of the five pillars rests on concrete, reproducible engineering measurements rather than future
+promises:
+
+* [x] *Pillar 1 (`.toml == .tablet` Rule Parity):* `7` `1:1` structural rule twins in Track `7`
+  (`structural_rulers`, `language_policies`, `metadata`, `opening`, `body`, `audit`, `closing`)
+  matching `RuleSet::builtin_rev5()` verbatim, with `0` external crates in `Track 0` and `Track 7`.
+* [x] *Pillar 2 (`Cornerstone` Zero-Heap Floor):* `0` dynamic heap calls in Layer `0`/`1` C23/C11
+  engines (transparent `.rodata`/`.data`/`.bss`/stack layout), `ISO C23 -> C17 -> C11` fallback
+  ladder, `7`-bus audio ring, `FNV-1a` replay hashing, and `+*_fallback.h+` software raster backup.
+* [x] *Pillar 3 (`FaithNet` Zero-Dep Go `1.26.8`):* `359` passing `-race` tests, `27/27` live
+  Block `4` preflight gates, `30:30` `1:1` unit pairings, `512B` `0xFA17` floppy sector framing
+  (`32B` header + `+<= 480B+` payload, `0.00 allocs/op` hot paths), `RFC 1055` SLIP, and `9600 Hz`
+  Goertzel AFSK audio transport.
+* [x] *Pillar 4 (`Rust Exoskeleton & Router`):* Foundation `Phases 1-1.5` complete (`839` Rust tests
+  and `66/66` CTest); `Phases 2-4` mapped directly into `Tracks 0, 1, 3, 5`; live local `Rung 2`
+  calibration holds `1.5B` (`64.23 tok/s`), `3B` (`22.03 tok/s`), and `7B` (`8.35 tok/s`) inside
+  `1,387 MiB` compute VRAM (`>= 350 MiB` free).
+* [x] *Pillar 5 (`Write-SSOT & Track Books`):* Settled JSON/TOML SSOTs (`hardware_calibration.json`,
+  `operator_database.json`), lossless `Tryte5` (`5` trits = `243` states + `13` sentinels; `1` byte
+  `<->` `6` trits) ternary seams, and `5` Library Volumes separating `[STANDARD OS BEDROCK]` from
+  `[OMNICODE ENHANCEMENT]`.
+// end::ch-axioms-bounds[]
+// --------------------------------------------------------------------- end::axioms-pillars-floor[]
+// ---[ O.7: BRASS-SOCKETS SIDEBAR & POSTURE ]--------------------------- tag::axioms-mental-model[]
+
+// tag::ch-axioms-model[]
+.Mental Model: Five Brass Sockets Cast Into Bedrock Holding One Weatherproof Roof
+[%unbreakable]
+****
+In `Exodus 26:37`, five sturdy pillars do not rest bare in wet dirt where wood rots and shifts;
+each pillar seats inside a heavy cast brass socket, while gold hooks at the top hang the canopy
+cleanly without tearing fabric. OmniCode builds software the exact same way. Data contracts,
+zero-heap cartridges, supervised networking, the four-rung router, and single-source books are our
+five pillars. Frozen ABIs and `.toml` rules are the hooks and sockets -- letting games, radios,
+local AI models, and human tools plug in and swap out cleanly without shaking the roof.
+****
+// end::ch-axioms-model[]
+
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// WHY (for everyday builders & systems architects): Plain prose explains all five pillars and the
+// four-rung router clearly while pinning exact ABIs, daemon isolation, and Write-SSOT contracts.
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// Maps Block 3 logical theorem anchors exported into chapter.adoc (Movement V):
+//   T.1 pillars-data-cartridge-comms  (Pillars 1-3: .toml, Cornerstone ABI, FaithNet & Master Map)
+//   T.2 four-rung-substrate-router    (Pillar 4: 66-Col Router Diagram, RouteLLM Delta & Phases)
+//   T.3 write-ssot-and-track-books    (Pillar 5: Write-SSOT, Golden Vectors & Self-Compiling Books)
+//   T.4 theorem-contract              (Handoff & :body-contract: documentation.theorem)
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: PILLARS 1-3 - DATA, CARTRIDGE & COMMS ]------------ tag::pillars-data-cartridge-comms[]
+
+<<<
+
+// [PAGE 06: Theorem 2.0 -- Pillars 1-3: Lampson Design Hints & MINIX 3 Out-of-Process Isolation]
+[#pillars-data-cartridge-comms]
+== Pillars 1 Through 3: Data Contracts, Zero-Heap Cartridges, and Out-of-Process Comms
+
+In his classic SOSP treatise _Hints for Computer System Design_ (cf. <<lampson1983>>), Butler
+Lampson distilled decades of Xerox PARC systems engineering into three rules that govern OmniCode's
+first two pillars directly: *keep basic interfaces narrow and static*, *separate normal execution
+paths from worst-case fallback paths*, and *plan resource bounds upfront rather than recovering
+chaotically after allocation fails*.
+
+* *Pillar 1 -- Data-Driven Polyglot `.toml` Workspaces:* Every Track declares its ordered internal
+  layers, compiler ceilings (`C99..C23`, `C++20..C23`, `Rust 2024`, `Go 1.26.8`), test commands,
+  and Safe-Mode `.rodata` baseline inside `track.toml` paired `1:1` with `track.frame` before a
+  single runtime line compiles. Compile-time Cargo walls keep `Track 0` and `Track 7` strictly at
+  zero external crates and lock `Track 1` away from publishing bloat -- turning architecture policy
+  from tribal folklore into executable data audited by `omnicheck`.
+* *Pillar 2 -- The Cartridge Model (`Cornerstone` `<->` _Tenebris & Lux_):* Applying Lampson's
+  normal-vs-worst-case separation to real-time graphics and simulation, *Cornerstone* enforces
+  `ALLOC_ZERO_HEAP` across Layer `0` (Core/IO/Log/Debug/Audio) and Layer `1` (Simulation): every
+  frame pacer, double-buffered display surface, `7`-bus audio ring, and `FNV-1a` replay hash lives
+  in static `.rodata`/`.data`/`.bss` or stack space with `0` dynamic heap allocations. When GPU
+  acceleration is absent, `+*_fallback.h+` degrades cleanly down to software rasterization, while
+  _Tenebris & Lux_ snaps cleanly across `Track 6/cartridge_abi/` (`cornerstone_cartridge_v1`),
+  keeping Sacyra lore, relics, and tactical RPG scripts 100% decoupled from OS internals.
+* *Pillar 3 -- Zero-Downtime Standalone `FaithNet`:* In _MINIX 3: A Highly Reliable, Self-Repairing
+  Operating System_ (cf. <<herder2006>>), Jorrit Herder, Andrew Tanenbaum, and colleagues proved
+  that ejecting device drivers and network stacks out of kernel address space into isolated,
+  supervised user-space servers turns fatal system crashes into clean, restartable local faults.
+  OmniCode builds that microkernel resilience directly into `Track 4`: standalone zero-dependency
+  Go `1.26.8` `FaithNet` (`FNP/1` `0xFA17` `512B` floppy sector frames, `RFC 1055` SLIP serial,
+  `9600 Hz` Goertzel AFSK audio, `HomeRoom` beacons, and *The Well*) operates out-of-process behind
+  `Track 4/bridges/faithnet_seam/`. If a radio link, serial cable, or LAN uplink vanishes,
+  `FaithNet` yields to `0:AWAIT` / `island` mode while honoring Zero-Brick host safety laws (never
+  mutating host NetworkManager profiles or default firewall policies).
+
+<<<
+
+// [PAGE 07: Theorem 2.1 -- Five-Pillar Master Ownership, Socket & Seam Matrix]
+The table below unifies all five load-bearing pillars -- including Pillar `4` (Substrate Router)
+and Pillar `5` (`Write-SSOT` Track Books) unpacked next -- so readers can see every brass socket,
+frozen interface hook, and failure guarantee in one glance:
+
+.The Five Architectural Pillars: Sockets, Frozen Hooks, Language Lines, and Guarantees
+[%unbreakable,cols="<16,<28,<29,<27",options="header",stripes=even]
+|===
+| Pillar | Brass Socket (Disk) | Golden Hook (Frozen Seam) | Core Guarantee
+
+| *1. Data-Driven Workspaces*
+| `track.toml`, `track.frame`, `cmake/registry.toml`
+| `7` `.toml == .tablet` rule twins (`omnicheck rules -v`)
+| Zero hidden build deps; downward DAG enforced at compile time.
+
+| *2. Cartridge Model*
+| `Cornerstone` Layer `0/1` (`ALLOC_ZERO_HEAP`)
+| `Track 6/cartridge_abi/` (`cornerstone_cartridge_v1`)
+| `0` heap jitter, `C23 -> C11` ladder, `+*_fallback.h+` software backup.
+
+| *3. Standalone `FaithNet`*
+| `FaithNet/` (`0`-dep Go `1.26.8`, `359` `-race` tests)
+| `Track 4/bridges/faithnet_seam/` (`512B` `0xFA17` IPC)
+| Out-of-process daemon; drops cleanly to `0:AWAIT` / `island` mode.
+
+| *4. Rust Exoskeleton & Router*
+| `Track 0/1/3` native Rust + `hardware_calibration.json`
+| `4-Rung Substrate Router` paired with `4-Rung Choice Plane`
+| Offline `0.5B..7B` leverage today; Rung `3`/`4` opt-in, never master.
+
+| *5. `Write-SSOT` & Track Books*
+| `data/` schemas, `Tryte5` golden vectors, `.adoc` leaves
+| `tag::[]` bedframes + `[STANDARD]` / `[ENHANCEMENT]` tags
+| Single source across C/Rust/Go/docs; compiles offline into books.
+|===
+
+[TIP%unbreakable]
+====
+*How to Read This Five-Pillar Table:* Notice that **no pillar asks you to trust good intentions**.
+Every pillar binds its architectural promise to a physical disk socket and a frozen interface hook
+checked automatically by `omnicheck`, `ctest`, `cargo test`, or `go test -race` -- so drift fails
+loudly on the workbench before it ever reaches a user machine.
+====
+// ------------------------------------------------------------- end::pillars-data-cartridge-comms[]
+// ---[ T.2: PILLAR 4 - RUST EXOSKELETON & 4-RUNG ROUTER ]-------- tag::four-rung-substrate-router[]
+
+<<<
+
+// [PAGE 08: Theorem 3.0 -- 73-Col Four-Rung Substrate Router & Choice-Plane Diagram (Unbroken)]
+[#four-rung-substrate-router]
+== Pillar 4: Native Rust Exoskeleton, Four-Rung Router, and Choice Plane
+
+Modern AI engineering often treats model routing as a cloud billing trick: point a Python wrapper at
+a commercial API, then forward easy prompts to a cheaper endpoint and hard prompts to a pricier one.
+Isaac Ong et al. formalized that approach in _RouteLLM_ (cf. <<ong2025>>), proving that learned
+preference routers cut cloud inference cost by more than `2x` while holding benchmark quality
+steady.
+
+OmniCode absorbs that multi-tier routing insight and grounds it in **offline hardware sovereignty
+and covenant governance**. Rather than letting Python orchestration scripts own hardware probes,
+code indexes, and memory, Pillar `4` moves deterministic sensing into native Rust and places every
+intelligence tier on an explicit **Four-Rung Substrate Router** paired with a **Four-Rung Choice
+Plane** (`73`-column map below fits unbroken on one page):
+
+.The Four-Rung Substrate Router Paired With Choice-Plane Governance (Architecture)
+[source,text]
+----
++-----------------------------------------------------------------------+
+|     NATIVE RUST KERNEL SUBSTRATE (Zero-Python Deterministic Core)     |
+|      Track 0 Probes | Track 1 Exoskeleton & DAR | Track 3 Index       |
++-----------------------------------------------------------------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|                      [ 4-RUNG SUBSTRATE ROUTER ]                      |
++-----------------+-----------------+-----------------+-----------------+
+| RUNG 1 [Core]   | RUNG 2 [Local]  | RUNG 3 [Bridge] | RUNG 4 [Cloud]  |
+| Native CPI-SI   | Open Models     | Thin Py Plug-In | Explicit Opt-In |
+| Ternary Core    | 0.5B..7B GGUF   | (Py-Only Libs)  | Frontier Models |
+| 1.42 MB Arena   | 1,387 MiB VRAM  | Never Core OS!  | Never Master!   |
++--------+--------+--------+--------+--------+--------+--------+--------+
+         | [1]             | [2]             | [3]             | [4]
+         +-----------------+--------+--------+-----------------+
+                                    |
+                                    v
++-----------------------------------------------------------------------+
+|          [ 4-RUNG CHOICE PLANE: JURISDICTION & STEWARDSHIP ]          |
++-----------------------------------------------------------------------+
+| 1. MUST defer     : Hard sovereignty, Zero-Brick, canon seals         |
+| 2. SHOULD defer   : Shared host/repo mutation (1-wave declaration)    |
+| 3. CAN defer      : True architectural tie (state reasoned default)   |
+| 4. SHOULDN'T defer: Self-facing boot hygiene & read-only checks       |
++-----------------------------------------------------------------------+
+----
+
+<<<
+
+// [PAGE 09: Theorem 3.1 -- Router Rung Legend, Python-to-Rust Graduation Matrix & Q&A]
+1. *Rung 1 (`Native CPI-SI Ternary Core`):* Long-horizon sovereign destination executing natively
+   inside the `1.42 MB` safe arena over balanced ternary semantics (`Tracks 1..3`) with zero cloud.
+2. *Rung 2 (`Local Open Models`):* Live offline workhorse today (`0.5B..7B` GGUF/Ollama) grounded by
+   native probes inside `1,387 MiB` compute VRAM (`64.23` / `22.03` / `8.35 tok/s`).
+3. *Rung 3 (`Thin Python Plug-In Bridge`):* Quarantined adapter solely for external Python-only
+   libraries (`PyTorch`, third-party ML tools); strictly forbidden inside OS kernel or hot loops.
+4. *Rung 4 (`Explicit Opt-In Cloud Frontier`):* Heavy external synthesis invoked only on explicit
+   Operator consent (`1 Corinthians 6:12` -- lawful when expedient, never holding mastery).
+
+While *RouteLLM* (cf. <<ong2025>>) optimizes API dollars across remote servers, OmniCode's paired
+**Four-Rung Choice Plane** answers the deeper human question: *who decides when work stays local,
+when a partner self-stewards, and when Operator sovereignty must be invoked?* Pairing compute rungs
+with jurisdiction rungs eliminates passive waiter menus (`+SHOULDN'T defer+` self-facing checks)
+while preserving hard human command over canon, security, and irreversible state (`MUST defer`).
+
+To clear Python off the critical path cleanly, `Phases 1` and `1.5` (`839` Rust tests + `66/66`
+CTest) are already sealed, and `Phases 2-4` graduate the remaining legacy orchestrator into native
+Tracks:
+
+.Phases 2-4 Python-to-Native-Rust Graduation Map (`toolchain_rust_port_phases_2_to_4.md`)
+[%unbreakable,cols="<2,<3,<5",options="header",stripes=even]
+|===
+| Migration Phase | Legacy Python Source | Target Native OmniCode Track & Role
+
+| *Phase 2* (Next)
+| `+probes/*.py+`, `+exoskeleton/*.py+`
+| `Track 0 hal/probes/` (`/proc` & `sysfs` direct) + `Track 1 cognitive/exoskeleton/` & `immune/`.
+
+| *Phase 3* (Pending)
+| `+memory/*.py+`, `+calibration/*.py+`
+| `Track 3 cognitive_store/` (B-Tree symbol index & elastic window) + `Track 1 calibration/`.
+
+| *Phase 4* (Pending)
+| `+agent/*.py+`, `+cloud/*.py+`, `+gui/*.py+`
+| `Track 1` 4-Rung Router + thin Rung `3` bridge + `Track 5 desktop/cockpit_bus` HUD.
+|===
+
+[qanda]
+Why keep Rung 3 Python and Rung 4 Cloud if the core OS is zero-Python and offline-first?::
+Because *"compatibility without dependency"* works both ways (`1 Corinthians 6:12`). Isolating
+Python-only ecosystems on `Rung 3` and heavy frontier planners on `Rung 4` lets builders borrow the
+best external tools when useful -- while guaranteeing the OS still boots, compiles, tests, and runs
+local `Rung 2` assistants cleanly when disconnected.
+
+How does the 4-Rung Choice Plane stop an autonomous partner from either nagging or overstepping?::
+By splitting decisions by blast radius: read-only probes and boot hygiene (`+Rung 4: SHOULDN'T
+defer+`) execute cleanly without turning the human into a mechanic, shared repo/host edits (`Rung 2:
+SHOULD defer`) present one declarative reasoned wave, and hard sovereignty, Zero-Brick safety, or
+canon seals (`Rung 1: MUST defer`) pause strictly for Operator command.
+// --------------------------------------------------------------- end::four-rung-substrate-router[]
+// ---[ T.3: PILLAR 5 - WRITE-SSOT & TRACK BOOKS ]---------------- tag::write-ssot-and-track-books[]
+
+<<<
+
+// [PAGE 10: Theorem 4.0 -- Pillar 5: Write-SSOT, Golden Vectors & Self-Compiling Track Books]
+[#write-ssot-and-track-books]
+== Pillar 5: `Write-SSOT`, Golden Vectors, and Self-Compiling Track Books
+
+Polyglot systems (`C23/C11`, `Rust 2024`, `Go 1.26.8`, `.omni`/`.tape`) carry a notorious hidden
+tax: the moment a byte width, error code, or hardware ceiling gets copied by hand across four
+languages and three manuals, silent drift begins. Pillar `5` eliminates that decay through
+**Write-Single-Source-of-Truth (`Write-SSOT`)** contracts wired straight into the `Track 7` offline
+publishing pipeline:
+
+1. *Manifest & Telemetry Twins:* Track policies live once in `track.toml == track.frame`; validator
+   rules live once across `7` `.toml == .tablet == builtin-rev5` twins; live silicon measurements
+   live once in `.agents/host/hardware_calibration.json`; Operator identity anchors once in
+   `operator_database.json`. Upstream tools read those files instead of duplicating constants.
+2. *Cross-Language `Tryte5` Golden Vectors:* Shared fixtures planned under
+   `Track 1/primitives/golden_vectors/` pin bit-exact parity across Rust, Go (`FaithNet/engine/
+   trit.go`), and C23/C11 (`Track 0` headers) for lossless balanced-ternary codecs (`5` trits =
+   `243` states `0x00..0xF2`, `13` sentinels including `0xFF = NULL`, `1` byte `<->` `6` trits).
+3. *Self-Compiling Track Books (`[STANDARD OS BEDROCK]` vs. `[OMNICODE ENHANCEMENT]`):* Pure-ASCII
+   `.adoc` leaves (`page_<start>-<end>_*.adoc` and per-Track `TRACK.adoc`) transclude directly into
+   `chapter.adoc` and future `book.adoc` volumes via `tag::[]` anchors -- compiling offline via
+   `asciidoctor` / `asciidoctor-pdf` into books that explicitly label universal systems physics
+   separately from OmniCode-specific extensions.
+
+[TIP%unbreakable]
+====
+*How `[STANDARD OS BEDROCK]` vs. `[OMNICODE ENHANCEMENT]` Protects Honest Learning:* Any student or
+engineer reading an OmniCode book can tell immediately which concepts are universal computer-science
+bedrock (freestanding C ABIs, ELF segments, `RFC 1055` SLIP, fixed-timestep simulation, POSIX files)
+and which are CreativeWorkzStudio enhancements (`Tryte5`, `T4`, `5-Block` framing, `ALGO-02`). That
+transparency turns OmniCode manuals into honest educational instruments rather than walled-garden
+jargon.
+====
+// --------------------------------------------------------------- end::write-ssot-and-track-books[]
+// ---[ T.4: THEOREM HANDOFF & BODY CONTRACT ]------------------------------ tag::theorem-contract[]
+
+All five load-bearing pillars now stand pinned to live sockets, frozen hooks, and verified research
+(`<<pillars-data-cartridge-comms>>`, `<<four-rung-substrate-router>>`,
+`<<write-ssot-and-track-books>>`). Block 4 tests these pillars against concrete failure modes,
+operational hazards, reproducible `omnicheck` gates, and falsification criteria below.
+
+// :body-contract: archetype=documentation.theorem|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// WHY (Everyday builders + Systems engineers): Proves how glue-script creep or hidden cloud lock-in
+// collapses pillar guarantees, and pins five reproducible CLI gates verifying live pillar parity.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// Maps P.1..P.6 inside Block 4 (Audit - Proofs):
+//   P.1 Validity vs. Soundness + Worked Pillar Failure Check | P.2 Operational Hazards ([WARNING])
+//   P.3 Reproducible 5-Gate Pillar & Doc Bench | P.4 Falsification Criteria Checklist
+//   P.5 Quad-State T4 Matrix | P.6 Proofs Handoff & :audit-contract:
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS ]------------------------ tag::proofs-bridge-validity-soundness[]
+
+<<<
+
+// [PAGE 11: Audit 5.0..5.1 -- Validity vs. Soundness, Worked Failure Check & Hazards]
+[#p05-proofs-audit]
+== Verification and Proofs: Stress-Testing the Five Pillars
+
+For multi-pillar systems architecture, **validity** checks whether five pillars look complementary
+on a slide, while **soundness** verifies that real `.toml == .tablet` parity checks, zero-heap
+builds, `-race` network tests, and offline local inference actually hold under fault conditions.
+
+// tag::ch-proofs-check[]
+[#p05-worked-check]
+.Worked Engineering Check: What Breaks When Glue Owns State or Rung 4 Becomes Mandatory
+====
+Consider two quiet compromises that corrode sovereign architectures over time:
+
+1. *Letting Python Glue Own Hardware Probes or Hot Loops:* Suppose `Track 0` hardware checks or a
+   `Cornerstone` simulation step shells out to a Python helper script to inspect VRAM or parse a
+   config file. Subprocess startup and interpreter garbage collection inject multi-millisecond
+   latency jitter, break freestanding `ALLOC_ZERO_HEAP` guarantees, and fail outright on bare-metal
+   rescue targets lacking Python -- collapsing Pillars `1`, `2`, and `4` in one shortcut.
+2. *Allowing Rung 4 Cloud Routing to Drift Into Rung 1 Default:* Suppose a local workflow stops
+   maintaining `Rung 2` (`0.5B..7B`) prompts and `hardware_calibration.json` because a frontier
+   cloud API feels faster during a sprint. The first time Wi-Fi drops (`FaithNet` `0:AWAIT` island)
+   or an API rate limit hits, the entire workstation stalls -- violating `1 Corinthians 6:12`
+   because an optional outer rung silently gained mastery over the core house.
+====
+// end::ch-proofs-check[]
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: OPERATIONAL HAZARDS ]-------------------------- tag::proofs-hazards-warnings-cautions[]
+
+[#p05-hazards]
+=== Operational Hazards Guarded by Five-Pillar Discipline
+
+// tag::ch-proofs-hazards[]
+[WARNING%unbreakable]
+====
+1. *Violating `ALLOC_ZERO_HEAP` or `512B` Sector Ceilings:* Introducing `malloc`/`free` inside
+   `Cornerstone` Layer `0/1` or widening `FNP/1` frames past `512B` breaks deterministic replay and
+   floppy/RF transport parity, triggering immediate `-1:ROLLBACK` in Track `6`/`4` benches. +
+2. *Letting `Rung 3` Python Creep Back Into Core Tracks:* Writing new operational tools in Python
+   instead of native Rust or 0-dep Go violates the Four-Language Line in the Sand (`python_allowed =
+   false` in `Track 0`/`7` `.toml` contracts) and re-introduces dependency drag. +
+3. *Breaking `1:1` `.toml == .tablet` or `Write-SSOT` Parity:* Hand-editing a rule constant in Rust
+   without updating its `.toml` and `.tablet` twins causes `omnicheck rules -v` to reject exact
+   `builtin-rev5` parity and blocks downstream sealing until reconciled.
+====
+// end::ch-proofs-hazards[]
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE PILLAR & DOC BENCH ]--------------------- tag::proofs-reproducible-bench[]
+
+<<<
+
+// [PAGE 12: Audit 5.2..5.3 -- Reproducible 5-Gate Bench & Falsification Criteria]
+[#p05-bench]
+=== Reproducible Five-Gate Pillar and Document Verification Bench
+
+Any engineer holding this repository can audit `.toml == .tablet` rule parity, validator self-tests,
+`100`-column formatting, and `ALGO-02 V2` sealing completely offline from `omnicode/`:
+
+// tag::ch-proofs-probe[]
+[source,bash]
+----
+# 1. Verify Pillar 1 & 5: exact 7-twin .toml == .tablet == builtin-rev5 rule parity
+./target/release/omnicheck rules -v && \
+./target/release/omnicheck self-audit
+ifndef::omnicode-chapter-mode[]
+
+# 2. Confirm <= 100-col ceiling & exact 100-col open-border beams on this treatise
+CH="docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture"
+C1="chapter_01_vision_and_baseline"
+DOC="$CH/$C1/page_058-072_five_architectural_pillars_and_four_rung_router.adoc"
+awk 'length($0) > 100 { print NR ":" length($0) }' "$DOC"
+awk '/^\/\/ (===|---)/ && length($0) != 100 { print NR ":" length($0) }' "$DOC"
+
+# 3. Validate syntax, zero-warning PDF build, 5-Block structure & ALGO-02 V2 seal
+adocweave check --summary "$DOC" && \
+asciidoctor-pdf --failure-level=WARN -o /tmp/p005_check.pdf "$DOC" && \
+./target/release/omnicheck doc -v "$DOC" && \
+./target/release/omnicheck seal --verify "$DOC"
+endif::[]
+----
+// end::ch-proofs-probe[]
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION CRITERIA ]--------------------- tag::proofs-falsification-accessibility[]
+
+[#p05-falsification]
+=== Falsification Criteria
+
+// tag::ch-proofs-falsify[]
+* [*] *Zero-Bloat Rule Parity:* `./target/release/omnicheck rules -v` confirms exact `.toml ==
+  .tablet == builtin-rev5` parity across all `7` rule pairs with `0` third-party crates.
+* [*] *Isolated Companion Proof:* `FaithNet` (`go list -m all` stdlib-only, `359` `-race` tests)
+  and `Cornerstone` (`0` heap allocs in Layer `0/1`) verify independently without melting histories.
+* [*] *Primary Literature Traceability:* All three citations (`<<lampson1983>>`, `<<herder2006>>`,
+  `<<ong2025>>`) resolve to verified ACM/ICLR records in `<<statement-references>>`.
+* [ ] *Active Falsification Trigger:* If any core Track fails to build offline without `Rung 4`
+  cloud APIs, if `Track 0/7` imports Python or external crates, or if `omnicheck doc -v` reports
+  `< +1:STANDARD`, `+1:CLEAR` drops immediately to `-1:ROLLBACK` or `NULL:HALT`.
+// end::ch-proofs-falsify[]
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: QUAD-STATE T4 AUDIT MATRIX ]--------------------------- tag::proofs-t4-verdict-matrix[]
+
+<<<
+
+// [PAGE 13: Audit 5.4 & Closing 6.0 -- Quad-State T4 Matrix & Grounded Verdicts]
+[#p05-t4-matrix]
+=== Quad-State `T4` Five-Pillar Audit Matrix
+
+.Quad-State `T4` Verdict Gate Governing Logical Page 05
+[%unbreakable,cols="<17,<17,<33,<33",options="header",stripes=even]
+|===
+| Audit Signal | Closing Position | Observable Pillar & Doc State | Mandatory Structural Action
+
+| *Clear (`+1`)*
+| `+1:PROCEED`
+| `omnicheck rules/self-audit` green, `+<= 73+`-col map, `0` PDF warns, valid V2 seal.
+| *Publish & Wire:* Lock span, link `page_043-057` forward `xref:`, weave Movement V live.
+
+| *Catch (`0`)*
+| `0:AWAIT`
+| `Phases 2-4` Rust ports or Chapter `01` compiled PDF held ahead of Page `07`.
+| *Hold Cleanly:* Keep legacy Python on `Rung 3` until 4-tier Rust ports pass.
+
+| *Throw (`-1`)*
+| `-1:ROLLBACK`
+| Heap alloc in Layer `0/1`, `.toml/.tablet` drift, line `+> 100+` cols, or bad `xref:`.
+| *Rewind Cleanly:* Revert drifted module or prose via `DAR`/edit; re-run five gates.
+
+| *Tripwire (`NULL`)*
+| `NULL:HALT`
+| `Rung 4` cloud forced on boot, Zero-Brick host mutation, private leak, or bad seal.
+| *Hard Stop:* Lock commits and publishing until sovereignty and ledger clear.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS CONTRACT ]----------------------------------------------- tag::proofs-contract[]
+
+Every pillar socket, frozen seam, router rung, and `Write-SSOT` contract above stands pinned to
+reproducible checks and falsification gates, clearing our closing verdicts below.
+
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// WHY: Dual-audience closing -- summarizes the five brass-socket pillars plainly for everyday
+// builders while sealing sibling routing, T4 states, and derived 3rd-key ledger reconciliation.
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Verdicts | C.2 Sibling Routing & T4 Closing Switch | C.3 Appendix & Refs | C.4 3rd Key
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICTS ]------------------------------------ tag::statement-premise-verdict[]
+
+[#p05-verdict]
+== Closing Statement: Five Brass Sockets, Zero External Mastery
+
+Evaluating OmniCode's five baseline pillars across Lampson's hints, MINIX 3 isolation, and
+multi-tier model routing establishes three durable verdicts:
+
+// tag::ch-closing-verdicts[]
+1. *Sockets & Frozen Hooks Prevent Rot:* Declarative `.toml == .tablet` contracts, `Cornerstone`
+   `ALLOC_ZERO_HEAP` cartridges (`cornerstone_cartridge_v1`), and out-of-process `FaithNet` (`512B`
+   `0xFA17`) turn reliability from hopeful convention into enforced physics (<<lampson1983>>,
+   <<herder2006>>).
+2. *Four-Rung Routing Unites Silicon With Sovereignty:* Native Rust routing (`Phases 2-4`) paired
+   with the `4-Rung Choice Plane` captures dynamic routing gains (<<ong2025>>) without yielding
+   core mastery to `Rung 3` Python or `Rung 4` cloud vendors (`1 Corinthians 6:12`).
+3. *`Write-SSOT` Keeps Code and Books One Instrument:* Pinning constants once and tagging
+   `[STANDARD OS BEDROCK]` vs. `[OMNICODE ENHANCEMENT]` keeps offline books and binaries locked in
+   step.
+// end::ch-closing-verdicts[]
+
+With all five pillars seated cleanly, Logical Page `06` next charts the *Strangler-Fig Staging Path
+to `v1.0.0` and Six Baseline Guarantees*.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONSUMERS & ACTIVE T4 CLOSING SWITCH ]--------------- tag::statement-switch-consumers[]
+
+<<<
+
+// [PAGE 14: Closing 6.1 -- Ecosystem Routing, Active T4 Switch & Derived 3rd Key]
+[#p05-handoff]
+=== Ecosystem Routing, Active `T4` Switch, and Derived Witness
+
+[horizontal,labelwidth=28,itemwidth=72]
+*Previous Sibling Page*::
+xref:page_043-057_clean_room_staging_tree_and_workspace_topology.adoc#staging-ground-rules[Logical
+Page 04 (pp. 043-057)]: Clean-Room Staging Tree, Gitlink Gears, and Aperture Quarantine.
+*Next Sibling Page*::
+xref:page_073-087_strangler_fig_cutover_and_baseline_guarantees.adoc#cutover-ground-rules[Logical
+Page 06 (pp. 073-087)]: Strangler-Fig Runway, Root Fold-Over, and Six Baseline Guarantees.
+*Archived Vision Seed*:: Inspect
+xref:../../../archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Archived Architecture &
+Vision Treatise] alongside live Track `0`/`7` `.toml` contracts on disk.
+*Tagged Reuse*:: Exports `tag::pillars-data-cartridge-comms[]`, `tag::four-rung-substrate-router[]`,
+and `tag::write-ssot-and-track-books[]` into `chapter.adoc` (`0` duplicated prose).
+
+*Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** Print span balanced visually, `adocweave` `errors=0`, `asciidoctor-pdf` clean at
+  `--failure-level=WARN`, `omnicheck doc -v` `5/5 +1:STANDARD`, and `ALGO-02 V2` seal verified.
+* **`0:AWAIT`:** Logical Page `07`, `Phases 2-4` Rust ports, and compiled Chapter `01` PDF
+  rendering remain explicitly held at `0:AWAIT` while `chapter.adoc` transcludes Movements `I..VI`.
+* **`-1:ROLLBACK`:** Any line overflow (`+> 100+` cols), split `73`-col router map, or broken
+  `.toml == .tablet` claim rewinds immediately into proof-stage repair before sealing.
+* **`NULL:HALT`:** Any non-ASCII/CR byte, private mount path inside `omnicode/docs/`, mandatory
+  cloud dependency, or invalid `OMNI-SEAL-V2` signature locks publication immediately.
+
+// tag::ch-closing-witness[]
+[quote, "Psalms 144:6 (WEB) -- Derived Block 5 Third Key [C67.34[-0-+0]]"]
+____
+Throw out lightning, and scatter them. Send out your arrows, and rout them.
+____
+// end::ch-closing-witness[]
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: SCHOLARLY REFERENCES ]------------------------------------ tag::statement-back-matter[]
+
+<<<
+
+// [PAGE 15: Appendix A (Reader Verification Protocol) & References]
+[appendix]
+[#p05-appendix]
+== Independent Verification Protocol for Every Reader
+
+Everyday builders can verify every pillar contract, citation, and cryptographic seal in this
+treatise independently offline (`Acts 17:11`):
+
+. *Verify Academic Sources:* Look up <<lampson1983>>, <<herder2006>>, and <<ong2025>> via the DOIs
+  and preprint ID listed below to compare OmniCode's sockets, out-of-process comms, and 4-Rung
+  routing directly against ACM and ICLR research.
+. *Verify Rule Parity & Companion Repos:* Run `./target/release/omnicheck rules -v` from `omnicode/`
+  to confirm `7`-twin `.toml == .tablet == builtin-rev5` parity, and inspect `FaithNet/` and
+  `Tenebris-and-Lux/` test suites independently.
+. *Verify Cryptographic Ledger Parity:* Run `./target/release/omnicheck seal --verify` to confirm
+  verbatim `Exodus 26:37` and `1 Corinthians 6:12` witness text plus HMAC-SHA256-96 ledger parity.
+
+[bibliography]
+[#statement-references]
+== References
+
+* [[[lampson1983,1]]] Butler W. Lampson. _Hints for Computer System Design_. ACM Operating Systems
+  Review, 17(5):33-48, October 1983 (`doi:10.1145/800217.806614`).
+* [[[herder2006,2]]] Jorrit N. Herder, Herbert Bos, Ben Gras, Philip C. Homburg, and Andrew S.
+  Tanenbaum. _MINIX 3: A Highly Reliable, Self-Repairing Operating System_. ACM SIGOPS Operating
+  Systems Review, 40(3):80-89, July 2006 (`doi:10.1145/1151374.1151391`).
+* [[[ong2025,3]]] Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph E.
+  Gonzalez, M. Waleed Kadous, and Ion Stoica. _RouteLLM: Learning to Route LLMs with Preference
+  Data_. International Conference on Learning Representations (ICLR), 2025 (`arXiv:2406.18665`).
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Exodus 26:37`, `1 Corinthians 6:12`, `OMNI-SEAL-V2`),
+// anchors the dual-audience WHY contract, and holds derived 3rd-key ledger fields for minting.
+// WHY: Plain five-pillar clarity meets verified ABIs, 4-Rung routing, and Write-SSOT contracts.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Psalms 144:6 (open:WEB) [C67.34[-0-+0]]
+// :scripture-third-key-text: "Throw out lightning, and scatter them. Send out your arrows, and \
+//   rout them."
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

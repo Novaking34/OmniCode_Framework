@@ -1,0 +1,816 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA):
+//   WHAT : Live AsciiDoc Document Header for Volume I, Book 1, Chapter 1, Logical Page 06.
+//   HOW  : Zero blank lines inside Block 1; 100-col tagged ceilings/floors; open sides.
+//   WHEN : Active published dissertation page governing the Strangler-Fig runway & guarantees.
+//   WHERE: First document block ahead of Block 2 Preamble & Axioms; attributes flow downward.
+//   WHY  : Pins immutable logical identity, Scripture grounding, and build contracts before prose.
+// [PAGE 01: Cover -- Title, Author/Rev, Epigraph, Lead, Abstract, Toolkit Note & Print Status]
+= The Strangler-Fig Cutover and Six Baseline Guarantees: Wave-by-Wave Growth to v1.0.0
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-12-05
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (no blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Contract
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: Volume I - Genesis and Orientation (Book 1, Chapter 1, Logical Page 06)
+:v1: volume_01_genesis_and_orientation
+:b1: book_01_genesis_vision_and_architecture
+:c1: chapter_01_vision_and_baseline
+:doc-file: docs/{v1}/{b1}/{c1}/page_073-087_strangler_fig_cutover_and_baseline_guarantees.adoc
+:doc-id: omnicode.docs.v1.b1.c1.p006
+:doc-group: omnicode.docs.v1.b1.c1
+:doc-layer: Library Reconstruction - Volume I Strangler-Fig Cutover & Baseline Guarantees
+:doc-archetype: dissertation-chapter-page | cutover-runway-treatise | bedframing-reference
+:doc-version: 0.1.3-dev
+:doc-coordinate: 13% of Cycle 0 toward 1.0.0 (V1.B1.C1.P06)
+:doc-interface-rev: Rev 5
+:doc-status: active-grounded
+:doc-created: 2026-12-05
+:doc-updated: 2026-12-05
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: book-01-genesis-vision-and-architecture
+:doc-chapter: chapter-01-vision-and-baseline
+:doc-page-order: 06
+:doc-print-span: 073-087
+:doc-role: Logical Page 06 (073-087) -- Strangler-Fig Runway, Fold-Over & Six Guarantees
+:doc-audience: Everyday Builders (layman literacy) + Systems Engineers & CPI-SI (exact rigor)
+:doc-maturity: Grounded Active Page (100-Col Tagged Open-Border; Paired Print PDF)
+:doc-seams: in: Logical Page 05 + Clean-Room Runway | out: Page 07 + chapter.adoc Spine
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Exodus 23:30
+:scripture-kjv-text: By little and little I will drive them out from before thee, until thou \
+  be increased, and inherit the land.
+:scripture-web: Mark 4:28
+:scripture-web-text: For the earth bears fruit: first the blade, then the ear, then the full \
+  grain in the ear.
+:scripture-principle: Advance wave by wave until verified growth inherits the root without \
+  desolation.
+:seal-head: OMNI-SEAL-V2:O:0783701230879d7d364d6b5d
+:seal-body: 84ad24899bf4f751203877fe6aaf948d3f253175664a527b
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Explains how OmniCode upgrades from a working prototype into v1.0.0 wave by \
+  wave without breaking live tools, plus the six promises the finished system keeps forever.
+:purpose-expert: Grounds Waves A-E Strangler-Fig cutover gates, Goal 1/Goal 2 Wave E fold-over \
+  preconditions, Coordinate Law, and Six Baseline Guarantees mapped to dependable computing.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 3
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:stem: latexmath
+:reproducible:
+:docs-root: ../../../
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// DUAL-AUDIENCE CUE: Everyday builders learn why slow, verified wave upgrades beat risky full
+// rewrites; systems architects audit Waves A-E cutover preconditions and dependability guarantees.
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Conditionals | O.4 Cutover Ground Rules
+// O.5 Shared Vocabulary | O.6 Verified Runway Bounds | O.7 Mental Model Sidebar & Posture
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT, OPEN BLOCK & TOC ]----------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+Great software rarely survives a reckless demolition day. Instead of bulldozing working tools and
+praying a clean-room rewrite boots months later, OmniCode advances across five disciplined
+Strangler-Fig waves -- keeping live suites green until verified growth inherits the root and seals
+six permanent baseline guarantees.
+
+[abstract]
+--
+icon:book[] *Purpose ({doc-version}, `{doc-status}`):* {purpose-layman}
+
+icon:compass[] *Systems Contract ({doc-id}):* {purpose-expert}
+
+*How This Paper Pairs Rigor with Access (Continuing the Chapter Toolkit):* This final architectural
+treatise of Chapter 1 unites live clean-room runway receipts (`Waves A-E`, `839` Rust tests, `359`
+`-race` tests, `66/66` CTest) directly with foundational software evolution and dependability
+literature (cf. <<lehman1980>>, <<fowler2004>>, <<avizienis2004>>), while giving everyday builders
+one unbroken pipeline map, plain definitions, and explicit falsification gates.
+--
+
+ifdef::backend-pdf[]
+_Print Edition:_ Logical Page `06` (`{doc-id}`) | Span `{doc-print-span}` +
+(offline `asciidoctor-pdf` + `rouge`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Logical Page `06` rendered from `{doc-file}` (`{doc-interface-rev}`,
+`{doc-coordinate}`).
+endif::[]
+
+<<<
+
+// [PAGE 02: Compiled Table of Contents (Full Section Hierarchy via toc::[])]
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & PRINT BOUNDARIES ]-------------------- tag::preamble-book-conditionals[]
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: CUTOVER GROUND RULES ]------------------------------------- tag::axioms-scope-premise[]
+
+// [PAGE 03: Axioms 1.0 -- Cutover Ground Rules & Big-Bang vs. Strangler-Fig Matrix]
+// tag::ch-axioms-rules[]
+[#cutover-ground-rules]
+== Ground Rules: Wave-by-Wave Growth Over Big-Bang Desolation
+
+Logical Page 05
+(xref:page_058-072_five_architectural_pillars_and_four_rung_router.adoc#pillars-ground-rules[Five
+Architectural Pillars and the Four-Rung Router]) seated five brass sockets across OmniCode's
+clean-room floor. Now the final architectural question of Chapter 1 arrives: *how does a living,
+working multi-repository ecosystem cross from `v0.1.3-dev` (`13%`) into `v1.0.0` (`100%`) without
+ever snapping the tools people rely on today?*
+
+// end::ch-axioms-rules[]
+[NOTE%unbreakable]
+====
+*Archive Exhaustion Milestone (`6/6` Architectural Movements Complete):* This treatise absorbs the
+closing sections (*The Strangler Fig Staging Path to `v1.0.0`*, *Baseline Guarantee and Structural
+Audit*, and *Living Horizon*) from `docs/archive/architecture/`, paired with live runway receipts in
+`.agents/plans/active/` (`omnicode_v1_clean_room_runway.md`). With Logical Page `06` sealed, the
+archived Architecture & Vision monolith reaches **100% content exhaustion** across Logical Pages
+`01..06` and remains in `docs/archive/` strictly as a read-only provenance witness until `Wave E`
+(`v1.0.0`) retires the archive cleanly.
+====
+// tag::ch-axioms-rules[]
+
+[IMPORTANT%unbreakable]
+====
+*Why Premature Overwrite Creates Desolation (`Exodus 23:30` / `Mark 4:28`):* Clearing out a working
+territory before its replacement can actually hold the ground leaves a workshop paralyzed -- tests
+stop passing, edge cases disappear, and momentum dies under broken builds. OmniCode holds working
+root suites (`OmniCode`, `FaithNet`, `Tenebris-and-Lux`) green at every step, lifting the temporary
+`+/omnicode/*+` quarantine only when `Goal 1` and `Goal 2` stand proved end to end (cf.
+<<fowler2004>>).
+====
+
+.Big-Bang Rewrite Gambling vs. OmniCode's Strangler-Fig Clean-Room Runway
+[%unbreakable,cols="<2,<4,<4",options="header",stripes=even]
+|===
+| Migration Dimension | Big-Bang Rewrite Gamble | OmniCode Strangler-Fig Runway (`Waves A-E`)
+
+| *Working Root Suites*
+| Frozen or broken for months while a brand-new tree attempts feature parity.
+| Stay 100% green (`839` Rust, `359` `-race`, `66/66` CTest) across `Waves A-D`.
+
+| *Quarantine Boundary*
+| Experimental rewrites bleed directly into main branches and pollute history.
+| Root `.gitignore` walls off `+/omnicode/*+` cleanly until `Wave E` fold-over.
+
+| *Release Readiness*
+| Guessed on calendar dates or partial demos with hidden regressions.
+| Gated strictly by `Goal 1` (`Track 5` Login/Home) + `Goal 2` (Cartridge ABI).
+
+| *Version Coordinates*
+| Inflated arbitrarily to signal marketing progress before milestones clear.
+| Held strictly at `v0.1.3-dev` (`13%`) until verified milestone seals advance.
+
+| *Long-Term Guarantees*
+| Informal slide promises that erode under deadline pressure (cf. <<lehman1980>>).
+| Six Dependability Guarantees pinned to automated tests & `omnicheck` gates.
+|===
+// end::ch-axioms-rules[]
+// --------------------------------------------------------------------- end::axioms-scope-premise[]
+// ---[ O.5: SHARED VOCABULARY ]------------------------------------------- tag::axioms-vocabulary[]
+
+<<<
+
+// [PAGE 04: Axioms 1.1 -- Plain-English Cutover & Dependability Vocabulary]
+[#cutover-vocabulary]
+=== Shared Vocabulary: Plain Words for Cutover and Guarantees
+
+Every migration term below ties directly to live repository walls, test gates, and version rules so
+everyday builders and systems engineers read the exact same runway contract:
+
+// tag::ch-axioms-vocab[]
+[horizontal,labelwidth=28,itemwidth=72]
+((Strangler-Fig Cutover)):: (((Strangler-Fig Cutover, Strangler-Fig Cutover))) Growing a clean
+replacement architecture seam by seam beside a live system until every capability is verified and
+the legacy shell retires cleanly without downtime (cf. <<fowler2004>>).
+((Wave Gate)):: (((Strangler-Fig Cutover, Wave Gate))) An explicit pass/fail checkpoint separating
+`Waves A..E` (`+1:PROCEED` vs. `0:AWAIT` vs. `-1:ROLLBACK`) so incomplete work never leaks into
+downstream Tracks.
+((Root Fold-Over)):: (((Strangler-Fig Cutover, Root Fold-Over))) The `Wave E` mechanical promotion
+that removes `+/omnicode/*+` from root `.gitignore`, moves verified clean-room Tracks onto `/`, and
+moves retired legacy folders to offline archival cold storage.
+((Coordinate Law)):: (((Strangler-Fig Cutover, Coordinate Law))) Discipline keeping OmniCode at
+`v0.1.3-dev` (`13%` of Cycle `0`) across routine wave work; only sealed end-to-end milestones bump
+patch (`+0.0.1`), minor (`+0.1.0`), or major (`+1.0.0`) coordinates.
+((Dependability Taxonomy)):: (((Strangler-Fig Cutover, Dependability Taxonomy))) Formal engineering
+classification (*Fault Prevention*, *Fault Tolerance*, *Fault Removal*, *Fault Forecasting*)
+binding every architectural promise to verifiable mechanisms (cf. <<avizienis2004>>).
+((Archive Exhaustion)):: (((Strangler-Fig Cutover, Archive Exhaustion))) The audited point where
+100% of an archived monolith's durable technical content has been absorbed into sealed library
+leaves, turning the original file into a read-only provenance witness until `Wave E`.
+// end::ch-axioms-vocab[]
+
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: VERIFIED RUNWAY BOUNDS ]------------------------------------ tag::axioms-runway-floor[]
+
+<<<
+
+// [PAGE 05: Axioms 1.2 & Sidebar -- Live v0.1.3-dev Runway Receipts & Mental Model]
+[#cutover-bounds]
+=== Verified Runway Bounds (`v0.1.3-dev` Settled Ground vs. Active Horizon)
+
+// tag::ch-axioms-bounds[]
+Rather than hiding unfinished work behind optimistic percentages, OmniCode splits settled disk
+truth cleanly from staged runway waves:
+
+* [x] *Settled Foundation (`v0.1.3-dev`, `13%` of Cycle `0`):* Clean-room `omnicode/` `8`-Track
+  skeleton standing behind root `.gitignore` (`+/omnicode/*+`); constitutional `manifest.omni` &
+  `manifest.tape`; `Phases 1-1.5` modular toolchain (`839` Rust tests + `66/66` CTest); `FaithNet`
+  (`359` `-race` tests) & `Tenebris-and-Lux` (`Cornerstone` `ALLOC_ZERO_HEAP`) mounted cleanly.
+* [x] *Wave A Complete (`.agents/` BIOS & 6-Mirror Sync):* All `9` BIOS domains (`138` `.md` docs,
+  `14` JSON registries, `12` operational skills, `0`-dep Go `cpi-si` runner) pass `run.sh audit`
+  (`failures=0`) and hold verified `IN SYNC` parity across all six ecosystem mounts.
+* [x] *Wave B In Progress (`Tracks 0 & 7` Live; `Phases 2-3` Next):* `Track 0` C99..C23/C++20..C23
+  dual-reader bedrock + `Track 7` `7`-twin `.toml == .tablet == builtin-rev5` validator & `omnitool`
+  stand live while `Phases 2-3` Rust ports (`probes`, `exoskeleton`, `cognitive_store`) stage next.
+* [ ] *Waves C, D & E Explicitly Held (`0:AWAIT`):* `Goal 1` (`Track 5` Operator + CPI-SI Sanctuary
+  Login & Desktop Home), `Goal 2` (`Track 6` `Cornerstone` Cartridge Launch), and `Wave E`
+  (`v1.0.0` Root Fold-Over) remain gated strictly behind verified exit criteria.
+// end::ch-axioms-bounds[]
+
+// tag::ch-axioms-model[]
+.Mental Model: Blade, Ear, and Full Grain Before Harvesting the Field
+[%unbreakable]
+****
+In `Mark 4:28`, a farmer never swings a scythe at green sprouts in April hoping the harvest will
+finish faster -- first comes the blade (`Wave A` BIOS & `Track 0/7` bedrock), then the ear (`Waves
+B-D` native Tracks, login sanctuary, and cartridge ABI), and only then the full grain (`Wave E`
+`v1.0.0` cutover). Keeping the working legacy field alive while the clean-room crop matures ensures
+nobody starves while the new harvest grows strong.
+****
+// end::ch-axioms-model[]
+
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-runway-floor[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// WHY (for everyday builders & systems architects): Grounds Waves A-E in software-evolution laws
+// and maps OmniCode's six guarantees onto dependable-computing mechanisms with exact exit gates.
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// Maps Block 3 theorem anchors exported directly into chapter.adoc Movement VI:
+//   T.1 strangler-fig-five-waves   (Lehman & Fowler, 72-col Waves A-E diagram & gate matrix)
+//   T.2 v1-foldover-protocol       (Wave E preconditions, Goal 1/2, Coordinate Law & Q&A)
+//   T.3 six-baseline-guarantees    (Avizienis dependability taxonomy x 6 OmniCode guarantees)
+//   T.4 theorem-contract           (Handoff & :body-contract: documentation.theorem)
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: FIVE-WAVE STRANGLER-FIG RUNWAY ]----------------------- tag::strangler-fig-five-waves[]
+
+<<<
+
+// [PAGE 06: Theorem 2.0 -- Lehman & Fowler + 72-Col Five-Wave Strangler-Fig Pipeline Diagram]
+[#strangler-fig-five-waves]
+== The Five-Wave Strangler-Fig Runway From `v0.1.3-dev` to `v1.0.0`
+
+In _Programs, Life Cycles, and Laws of Software Evolution_ (cf. <<lehman1980>>), Meir Lehman
+established two empirical laws that govern every long-lived operating system: **Continuing Change**
+(real-world software must continually adapt or lose usefulness) and **Increasing Complexity** (as
+an evolving system changes, its structure decays unless active work simplifies and reorganizes it).
+Yet teams who respond to structural entropy with a sudden Big-Bang rewrite routinely lose years of
+battle-tested edge cases and stall production completely.
+
+Martin Fowler documented the disciplined engineering cure in _Strangler Fig Application_ (cf.
+<<fowler2004>>): grow the clean successor architecture incrementally around the living system's
+seams, verify each migrated capability against real tests while legacy suites keep running, and
+retire the old trunk only when the new roots can carry the entire canopy alone. OmniCode encodes
+that exact trajectory into **Five Clean-Room Waves (`Waves A-E`)** (`72`-column map below fits
+unbroken on one page):
+
+.The Five-Wave Strangler-Fig Runway Guarded by Live Working Root Suites (Architecture)
+[source,text]
+----
++----------------------------------------------------------------------+
+|   LIVE WORKING ROOT GUARD (Always Green Across Waves A Through D)    |
+|   OmniCode Cargo (839) | FaithNet -race (359) | Cornerstone CTest    |
++----------------------------------------------------------------------+
+                                   |
+          Quarantined Clean-Room Staging Inside /omnicode/
+          (Root .gitignore Holds /omnicode/* Until Wave E)
+                                   v
++----------------------------------------------------------------------+
+|              [ FIVE-WAVE STRANGLER-FIG RUNWAY A -> E ]               |
++----------------------------------------------------------------------+
+| WAVE A [DONE]   | .agents/ BIOS (138 md, 12 skills) & 6-Mirror Sync  |
++-----------------+----------------------------------------------------+
+| WAVE B [ACTIVE] | Tracks 0-4 Migration, Tryte5 Vectors, Rust Ph 2-3  |
++-----------------+----------------------------------------------------+
+| WAVE C [GOAL 1] | Track 5: Boot -> Operator/CPI-SI Login -> Desktop  |
++-----------------+----------------------------------------------------+
+| WAVE D [GOAL 2] | Track 6: Cornerstone ABI -> Tenebris & Lux Launch  |
++-----------------+----------------------------------------------------+
+| WAVE E [v1.0.0] | Lift /omnicode/* -> Fold Onto / -> Archive Legacy  |
++-----------------+----------------------------------------------------+
+                                   |
+                                   v
++----------------------------------------------------------------------+
+|   SEALED v1.0.0 ROOT (100% Cycle 0 | Six Baseline Guarantees Held)   |
++----------------------------------------------------------------------+
+----
+
+<<<
+
+// [PAGE 07: Theorem 2.1 -- Waves A-E Scope, Status & Exit-Gate Matrix]
+Each wave carries a hard mechanical exit contract so neither optimism nor sprint hurry can pull an
+unverified Track onto repository root prematurely:
+
+.Strangler-Fig Runway Waves A Through E: Scope, Live Status, and Mandatory Exit Gates
+[%unbreakable,cols="<18,<24,<30,<28",options="header",stripes=even]
+|===
+| Wave & State | Primary Target Tracks | Technical Scope & Key Deliverables | Mandatory Exit Gate
+
+| *Wave A* (`DONE`)
+| `.agents/` BIOS (`9` domains)
+| `138` `.md` docs, `14` JSON registries, `12` skills, `0`-dep Go `cpi-si` CLI, `6`-mirror sync.
+| `run.sh audit` (`0` fails) + `agy-bridge status` (`IN SYNC` across `6` mounts).
+
+| *Wave B* (`ACTIVE`)
+| `Tracks 0..4` + `Track 7`
+| `Track 0` C99..C23 & `Track 7` live; `Phases 2-3` Rust ports, `Tryte5` golden vectors, `FaithNet`
+  IPC seam.
+| `4`-tier tests green across `Tracks 0..4/7`; bit-exact C/Rust/Go `Tryte5` parity.
+
+| *Wave C* (`GOAL 1`)
+| `Track 5` (`login/`, `desktop/`)
+| Operator + Hardware + CPI-SI Login (`operator_database.json` Sanctuary) & `OmniStudio Home`.
+| Cold boot -> login -> Desktop Home within `3,072 MiB` RAM & `350 MiB` VRAM floors.
+
+| *Wave D* (`GOAL 2`)
+| `Track 6` (`cartridge_abi/`)
+| Freeze `cornerstone_cartridge_v1` C ABI; snap standalone _Tenebris & Lux_ behind
+  `Track 6/sandbox/`.
+| Launch zero-heap RPG cartridge cleanly from `OmniStudio Home` (`0` Layer `0/1` allocs).
+
+| *Wave E* (`v1.0.0`)
+| Repository Root `/`
+| Lift `+/omnicode/*+` from `.gitignore`, fold `omnicode/` onto `/`, archive retired 6-Track root.
+| Full cross-repo green suite + `100%` Cycle `0` coordinate seal (`v1.0.0`).
+|===
+
+[TIP%unbreakable]
+====
+*Why `Wave A` Had to Come Before `Wave B`:* Notice that `.agents/` governance, skills, and native Go
+auditors finished *first* (`Wave A`). Putting shared rules, mirrors, and zero-dependency verifiers
+on the workbench ahead of heavy code migration guarantees every Track moved during `Waves B-D` is
+measured on *One Just Scale* from line one rather than retrofitted afterward.
+====
+// ----------------------------------------------------------------- end::strangler-fig-five-waves[]
+// ---[ T.2: WAVE E FOLDOVER PROTOCOL ]--------------------------------- tag::v1-foldover-protocol[]
+
+<<<
+
+// [PAGE 08: Theorem 3.0 -- Wave E Cutover Mechanics, Goal 1/2, Coordinate Law & Q&A]
+[#v1-foldover-protocol]
+== Wave E Mechanics: Goal 1, Goal 2, and Clean Root Fold-Over
+
+Crossing from `Wave D` into `Wave E` is not an informal file drag; it is an audited architectural
+handoff governed by five mechanical preconditions (`omnicode_v1_clean_room_runway.md`):
+
+1. *`Goal 1` Verified End to End (`Boot -> Login -> Desktop Home`):* `Track 5/login/` consumes
+   `operator_database.json`, `seanje_lenox_wise/profile.json`, and `silas_oren/profile.json` under
+   Sanctuary Isolation (`005_operator_trust_model.adoc`), mounting the `Track 3` session vault into
+   `OmniStudio Home` while enforcing the `3,072 MiB` RAM and `350 MiB` VRAM non-headless ceilings.
+2. *`Goal 2` Verified End to End (`Cornerstone` Cartridge Launch):* `Track 6/cartridge_abi/` freezes
+   `cornerstone_cartridge_v1` cleanly so standalone _Tenebris & Lux_ launches through
+   `Track 6/sandbox/` from `OmniStudio Home` while honoring `ALLOC_ZERO_HEAP` in Layer `0/1`.
+3. *Cross-Repository Parity & Golden Vectors Green:* `OmniCode` (`Tracks 0..7`), `FaithNet` (`FNP/1`
+   `512B` `0xFA17` + dual-stack IPv4/IPv6 firewall guard), and `Tenebris-and-Lux` pass native
+   `Tryte5` golden-vector tests (`0x00..0xF2` + `13` sentinels) with zero regression on live tools.
+4. *Aperture Lift & Clean Promotion Onto Repository Root:* Root `.gitignore` drops its temporary
+   `+/omnicode/*+` quarantine rule, verified clean-room Tracks fold cleanly onto repository root
+   `/`, and legacy 6-Track folders plus exhausted `docs/archive/` monoliths retire neatly to offline
+   archival cold storage -- preserving complete Git provenance without carrying dead code.
+5. *Coordinate Law Enforcement (`v0.1.3-dev -> v1.0.0`):* Routine refactoring, library pages, and
+   internal Track ports advance *within* `v0.1.3-dev` (`13%` of Cycle `0`). Only verified sealed
+   milestones bump the Coordinate (`+0.0.1` patch, `+0.1.0` minor, `+1.0.0` Cycle `0` completion),
+   preventing vanity version inflation before hardware and tests actually back the claim.
+
+[qanda]
+Why hold `+/omnicode/*+` inside root `.gitignore` through Waves A-D instead of committing to root?::
+Because half-migrated directories sitting beside active legacy code create dual-truth confusion for
+compilers, scripts, and human readers alike. Holding `+/omnicode/*+` behind an explicit quarantine
+wall with six verified tracking apertures lets us build, compile, and seal the clean-room tree in
+plain daylight while guaranteeing the working root repository stays 100% clean and buildable.
+
+What happens to archived documents like `OMNICODE_ARCHITECTURE_AND_VISION.adoc` once exhausted?::
+Once 100% of an archived monolith's durable architecture has been rebuilt inside sealed `5-Block`
+library leaves (`Pages 01..06` for the Vision baseline), we **never** delete it abruptly while live
+`xref:` provenance pointers still reference it. Instead, we mark it `100%` content-exhausted and
+retain it read-only inside `docs/archive/` until `Wave E` (`v1.0.0`) retires the archive cleanly
+alongside legacy root folders into offline archival cold storage.
+// --------------------------------------------------------------------- end::v1-foldover-protocol[]
+// ---[ T.3: SIX BASELINE GUARANTEES ]------------------------------- tag::six-baseline-guarantees[]
+
+<<<
+
+// [PAGE 09: Theorem 4.0 -- Six Baseline Guarantees Mapped to Avizienis Dependability Taxonomy]
+[#six-baseline-guarantees]
+== Six Baseline Guarantees Mapped to Dependable Computing
+
+In _Basic Concepts and Taxonomy of Dependable and Secure Computing_ (cf. <<avizienis2004>>),
+Algirdas Avizienis, Jean-Claude Laprie, Brian Randell, and Carl Landwehr unified forty years of
+fault-tolerant systems research into four concrete engineering means: **Fault Prevention** (stopping
+defects from entering design), **Fault Tolerance** (delivering service even when faults occur),
+**Fault Removal** (verifying and eliminating defects before release), and **Fault Forecasting**
+(estimating and exposing failure risks openly).
+
+OmniCode's **Six Baseline Guarantees** are not marketing slogans; every guarantee maps directly onto
+those four dependability means and binds to an enforceable disk check:
+
+.OmniCode's Six Baseline Guarantees Mapped to Avizienis et al. Dependability Means
+[%unbreakable,cols="<22,<20,<29,<29",options="header",stripes=even]
+|===
+| Baseline Guarantee | Dependability Mean | Concrete OmniCode Mechanism | Verification Proof
+
+| *1. Zero Vendor, Cloud, or Model Lock-In*
+| Fault Prevention (cf. <<avizienis2004>>)
+| Native C/Rust/Go core + `4-Rung Substrate Router` keeping `Rung 3`/`4` strictly opt-in.
+| Full offline compile, `omnicheck`, and `Rung 2` (`0.5B..7B`) boot with Wi-Fi disabled.
+
+| *2. Bounded Silicon-to-Cartridge Execution*
+| Fault Prevention
+| Strict upward DAG (`Track 0 -> Track 6`), `1.42 MB` safe arena, `ALLOC_ZERO_HEAP` Layer `0/1`.
+| Compile-time Cargo walls + `Cornerstone` `0` heap alloc assertions in CTest.
+
+| *3. Zero-Brick Resilience (`Max -> Ideal -> Min`)*
+| Fault Tolerance
+| Reverse baton shedding, out-of-process `FaithNet` (`0:AWAIT`), transactional `DAR` rollback.
+| Network/GPU/edit fault injection drops cleanly one rung without crashing host OS.
+
+| *4. Clean Three-Repo Decoupling*
+| Fault Prevention & Tolerance
+| Independent Git histories for `OmniCode`, `FaithNet`, and `Tenebris-and-Lux` behind frozen ABIs.
+| Space-free `.gitmodules` gitlinks + standalone `go test -race` and CTest suites.
+
+| *5. Causal OS Literacy in Every Track Book*
+| Fault Removal & Forecasting
+| `Write-SSOT` `.adoc` leaves tagging `[STANDARD OS BEDROCK]` vs. `[OMNICODE ENHANCEMENT]`.
+| Zero-warning `asciidoctor-pdf` builds + `5/5 +1:STANDARD` `omnicheck doc` gates.
+
+| *6. Zero-Bloat Clean-Room `v1.0.0` Cutover*
+| Fault Removal
+| `Waves A-E` Strangler-Fig quarantine, `0` external crates in `Track 0/7`, `0` core Python.
+| `git check-ignore`, `Cargo.toml` zero-dep check, and full `Wave E` golden vectors.
+|===
+
+<<<
+
+// [PAGE 10: Theorem 4.1 -- Vision Archive Exhaustion Ledger & Long-Horizon Tip]
+[#archive-exhaustion-ledger]
+=== Archive Exhaustion Ledger: Closing the Vision Baseline Monolith
+
+With all six dependability guarantees sealed, `OMNICODE_ARCHITECTURE_AND_VISION.adoc` (`314` lines
+in `docs/archive/architecture/`) reaches `100%` content absorption across Movements `I..VI`. Every
+reader or auditor can trace each original monolith section straight to its sealed library leaf:
+
+.Forensic Absorption Ledger: Archived Vision Monolith (`L1..314`) -> Chapter 1 Leaves (`I..VI`)
+[%unbreakable,cols="<17,<27,<28,<28",options="header",stripes=even]
+|===
+| Movement | Archived Monolith Span | Rebuilt Sealed Library Leaf | Key Upgraded Receipts Added
+
+| *Movement I*
+| Why OmniCode Exists (`L1-75`)
+| Logical Page `01` (`001-013`)
+| Brooks/Knuth/Kleppmann, 3-repo ABIs, layman academic toolkit.
+
+| *Movement II*
+| OS-Is-Model & Equal Footing (`L76-130`)
+| Logical Page `02` (`014-026`)
+| Clark/Packer/Belcak, 6 OS organs, `1,387 MiB` VRAM benchmark.
+
+| *Movement III*
+| Boot Chronology & 8 Tracks (`L131-180`)
+| Logical Page `03` (`027-042`)
+| Dijkstra/Parnas/Saltzer, 4 upward batons, reverse recovery.
+
+| *Movement IV*
+| Clean-Room Staging Tree (`L181-218`)
+| Logical Page `04` (`043-057`)
+| Mills/Potvin/Mokhov, 3 rings, `.gitmodules`, 6 `.gitignore` seams.
+
+| *Movement V*
+| Five Pillars & 4-Rung Router (`L219-254`)
+| Logical Page `05` (`058-072`)
+| Lampson/Herder/Ong, `73`-col Router x Choice Plane, `Write-SSOT`.
+
+| *Movement VI*
+| Strangler-Fig & 6 Guarantees (`L255-314`)
+| Logical Page `06` (`073-087`)
+| Lehman/Fowler/Avizienis, `Waves A-E` map, dependability proof.
+|===
+
+[TIP%unbreakable]
+====
+*Why These Six Guarantees Protect Everyday Builders Over a Decade:* Hardware changes, cloud APIs
+sunset, and commercial software companies pivot -- yet a system anchored in native standards,
+explicit memory ceilings, offline recovery ladders, and readable books stays inspectable and
+repairable ten years from now by the person who owns the machine.
+====
+// ------------------------------------------------------------------ end::six-baseline-guarantees[]
+// ---[ T.4: THEOREM HANDOFF & BODY CONTRACT ]------------------------------ tag::theorem-contract[]
+
+With the five-wave Strangler-Fig runway, `Wave E` fold-over mechanics, and all six dependability
+guarantees pinned (`<<strangler-fig-five-waves>>`, `<<v1-foldover-protocol>>`,
+`<<six-baseline-guarantees>>`), Block 4 stress-tests cutover discipline against real failure modes,
+operational hazards, and a reproducible verification bench below.
+
+// :body-contract: archetype=documentation.theorem|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// WHY (Everyday builders + Systems engineers): Proves how premature fold-overs or stalled Big-Bang
+// rewrites shatter baseline guarantees, and pins five native gates verifying live runway health.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// Maps P.1..P.6 inside Block 4 (Audit - Proofs):
+//   P.1 Validity vs. Soundness + Worked Cutover Check | P.2 Hazards ([WARNING])
+//   P.3 Reproducible Native Runway & Doc Bench | P.4 Falsification Criteria
+//   P.5 Quad-State T4 Matrix | P.6 Proofs Handoff & :audit-contract:
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS ]------------------------ tag::proofs-bridge-validity-soundness[]
+
+<<<
+
+// [PAGE 11: Audit 5.0..5.1 -- Validity vs. Soundness, Worked Check & Operational Hazards]
+[#p06-proofs-audit]
+== Verification and Proofs: Stress-Testing the Cutover Runway
+
+For migration engineering, **validity** checks whether a roadmap diagram (`Waves A-E`) reads
+logically on paper, while **soundness** proves that live `.gitignore` walls, native audit runners,
+and working root test suites actually enforce those boundaries today without drifting.
+
+// tag::ch-proofs-check[]
+[#p06-worked-check]
+.Worked Engineering Check: Two Cutover Compromises That Break Dependability
+====
+Consider two opposite failure modes that ruin long-horizon clean-room migrations:
+
+1. *Premature `Wave E` Fold-Over Before `Goal 1` and `Goal 2` Pass:* Suppose an impatient sprint
+   deletes `+/omnicode/*+` from root `.gitignore` and overwrites legacy root folders during `Wave B`
+   while `Track 5` Sanctuary Login and `Track 6` `Cornerstone` cartridges are still unverified.
+   Working root suites vanish before their replacement can boot a desktop or launch a cartridge --
+   violating `Exodus 23:30` and Guarantees `2`, `3`, and `6` in one irreversible merge.
+2. *Big-Bang Freeze That Lets Working Suites Rot:* Suppose builders stop running `FaithNet` `-race`
+   tests or `OmniCode` Cargo tests for six months while sketching `omnicode/` in isolation. Hidden
+   protocol drift accumulates across `Tryte5` codecs and submodule boundaries (cf. <<lehman1980>>),
+   turning `Wave E` integration into an unsolvable merge conflict instead of a calm seam promotion.
+====
+// end::ch-proofs-check[]
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: OPERATIONAL HAZARDS ]-------------------------- tag::proofs-hazards-warnings-cautions[]
+
+[#p06-hazards]
+=== Operational Hazards Guarded by Strangler-Fig Discipline
+
+// tag::ch-proofs-hazards[]
+[WARNING%unbreakable]
+====
+1. *Lifting Clean-Room Quarantine Ahead of `Wave E`:* Dropping `+/omnicode/*+` and exposing
+   unverified Tracks `1..6` to root Git tracking before `Goal 1` and `Goal 2` pass triggers
+   `NULL:HALT` under runway policy.
+2. *Inflating Coordinates Without Milestone Seals:* Bumping `v0.1.3-dev` (`13%`) on documentation
+   volume or partial ports breaks Coordinate Law and misleads both operators and compact models.
+3. *Deleting Exhausted `docs/archive/` Monoliths Prematurely:* Removing archived source files while
+   live library leaves still carry provenance `xref:` links breaks `omnicheck doc` link validation;
+   retire `docs/archive/` cleanly as one audited step during `Wave E`.
+====
+// end::ch-proofs-hazards[]
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: REPRODUCIBLE RUNWAY & DOC BENCH ]--------------------- tag::proofs-reproducible-bench[]
+
+<<<
+
+// [PAGE 12: Audit 5.2..5.3 -- Reproducible 5-Gate Bench & Falsification Criteria]
+[#p06-bench]
+=== Reproducible Five-Gate Runway and Document Verification Bench
+
+Any engineer holding this repository can audit active `+/omnicode/*+` quarantine, native `.agents/`
+parity, `100`-column formatting, and `ALGO-02 V2` sealing completely offline with zero Python:
+
+// tag::ch-proofs-probe[]
+[source,bash]
+----
+# 1. Verify root .gitignore quarantine & Wave A native Go BIOS audit (0 Python)
+git -C .. check-ignore -v omnicode/ && \
+./.agents/tools/cpi-si/runners/run.sh audit
+ifndef::omnicode-chapter-mode[]
+
+# 2. Confirm <= 100-col ceiling & exact 100-col open-border beams on this treatise
+CH="docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture"
+C1="chapter_01_vision_and_baseline"
+DOC="$CH/$C1/page_073-087_strangler_fig_cutover_and_baseline_guarantees.adoc"
+awk 'length($0) > 100 { print NR ":" length($0) }' "$DOC"
+awk '/^\/\/ (===|---)/ && length($0) != 100 { print NR ":" length($0) }' "$DOC"
+
+# 3. Validate syntax, zero-warning PDF build, 5-Block structure & ALGO-02 V2 seal
+adocweave check --summary "$DOC" && \
+asciidoctor-pdf --failure-level=WARN -o /tmp/p006_check.pdf "$DOC" && \
+./target/release/omnicheck doc -v "$DOC" && \
+./target/release/omnicheck seal --verify "$DOC"
+endif::[]
+----
+// end::ch-proofs-probe[]
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: FALSIFICATION CRITERIA ]--------------------- tag::proofs-falsification-accessibility[]
+
+[#p06-falsification]
+=== Falsification Criteria
+
+// tag::ch-proofs-falsify[]
+* [*] *Active Quarantine Proof:* `git -C .. check-ignore -v omnicode/` confirms `+/omnicode/*+`
+  stays explicitly quarantined at repository root while tracked apertures pass cleanly.
+* [*] *Wave A Native BIOS Parity:* `./.agents/tools/cpi-si/runners/run.sh audit` exits `0`
+  (`failures=0`) using the zero-dependency Go runner with zero Python invocation.
+* [*] *Primary Literature Traceability:* All three citations (`<<lehman1980>>`, `<<fowler2004>>`,
+  `<<avizienis2004>>`) resolve cleanly to verified IEEE and architectural records in
+  `<<statement-references>>`.
+* [ ] *Active Falsification Trigger:* If any `Wave E` fold-over step runs before `Goal 1` and
+  `Goal 2` pass, if any guarantee loses its automated check, or if `omnicheck doc -v` reports
+  `< +1:STANDARD`, `+1:CLEAR` drops immediately to `-1:ROLLBACK` or `NULL:HALT`.
+// end::ch-proofs-falsify[]
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: QUAD-STATE T4 AUDIT MATRIX ]--------------------------- tag::proofs-t4-verdict-matrix[]
+
+<<<
+
+// [PAGE 13: Audit 5.4 & Closing 6.0 -- Quad-State T4 Matrix & Grounded Verdicts]
+[#p06-t4-matrix]
+=== Quad-State `T4` Cutover and Guarantee Audit Matrix
+
+.Quad-State `T4` Verdict Gate Governing Logical Page 06
+[%unbreakable,cols="<17,<17,<33,<33",options="header",stripes=even]
+|===
+| Audit Signal | Closing Position | Observable Runway & Doc State | Mandatory Structural Action
+
+| *Clear (`+1`)*
+| `+1:PROCEED`
+| Quarantine intact, `72`-col map unbroken, `0` PDF warns, valid V2 seal.
+| *Publish & Wire:* Lock span, link `page_058-072` forward `xref:`, weave Movement VI.
+
+| *Catch (`0`)*
+| `0:AWAIT`
+| `Waves B-E`, Logical Page `07`, and compiled Chapter `01` PDF held cleanly.
+| *Hold Patiently:* Keep `v0.1.3-dev` steady until verified exit gates clear.
+
+| *Throw (`-1`)*
+| `-1:ROLLBACK`
+| Duplicate SSOT during port, line `+> 100+` cols, or broken `xref:` seam.
+| *Rewind Cleanly:* Revert partial move inside `omnicode/` and keep root green.
+
+| *Tripwire (`NULL`)*
+| `NULL:HALT`
+| `Wave E` fold-over before `Goal 1`/`2`, premature coord bump, or bad seal.
+| *Hard Stop:* Lock cutover and publishing until sovereignty and ledger clear.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS CONTRACT ]----------------------------------------------- tag::proofs-contract[]
+
+Every Strangler-Fig wave gate, `Wave E` precondition, and dependability guarantee above stands
+pinned to reproducible native checks and falsification criteria, clearing our closing verdicts.
+
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// WHY: Dual-audience closing -- summarizes the wave-by-wave cutover and six guarantees plainly for
+// everyday builders while sealing sibling routing, T4 states, and derived 3rd-key reconciliation.
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 Verdicts | C.2 Sibling Routing & T4 Closing Switch | C.3 Appendix & Refs | C.4 3rd Key
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: PREMISE VERDICTS ]------------------------------------ tag::statement-premise-verdict[]
+
+[#p06-verdict]
+== Closing Statement: Wave-by-Wave Growth, Six Permanent Guarantees
+
+Evaluating OmniCode's clean-room cutover runway across Lehman's evolution laws, Fowler's
+Strangler-Fig pattern, and Avizienis's dependability taxonomy establishes three durable verdicts:
+
+// tag::ch-closing-verdicts[]
+1. *Incremental Growth Preserves Living Tools:* Holding working root suites green across `Waves A-D`
+   and staging behind `+/omnicode/*+` prevents Big-Bang desolation while retiring complexity cleanly
+   (cf. <<lehman1980>>, <<fowler2004>>).
+2. *`Wave E` Inherits Root Only on Proved Ground:* Lifting `+/omnicode/*+` and sealing `v1.0.0`
+   requires `Goal 1` (Sanctuary Login & Desktop Home), `Goal 2` (`Cornerstone` Cartridge Launch),
+   and cross-language `Tryte5` golden vectors green end to end.
+3. *Six Guarantees Anchor a Decade of Ownership:* Mapping zero lock-in, bounded execution,
+   zero-brick resilience, repo decoupling, causal books, and zero-bloat cutover onto dependability
+   means turns architectural promises into auditable physics (cf. <<avizienis2004>>).
+// end::ch-closing-verdicts[]
+
+With all six architectural movements absorbed from the Vision baseline, Logical Page `07` next
+closes Chapter 1 with *Creation Through Dictation: Expanding Thought Through CPI-SI*.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: CONSUMERS & ACTIVE T4 CLOSING SWITCH ]--------------- tag::statement-switch-consumers[]
+
+<<<
+
+// [PAGE 14: Closing 6.1 -- Ecosystem Routing, Active T4 Switch & Derived 3rd Key]
+[#p06-handoff]
+=== Ecosystem Routing, Active `T4` Switch, and Derived Witness
+
+[horizontal,labelwidth=28,itemwidth=72]
+*Previous Sibling Page*::
+xref:page_058-072_five_architectural_pillars_and_four_rung_router.adoc#pillars-ground-rules[Logical
+Page 05 (pp. 058-072)]: Five Architectural Pillars, 4-Rung Router, and Write-SSOT Books.
+*Next Sibling Page*::
+xref:page_088-101_creation_through_dictation_and_covenant_thought.adoc#dictation-ground-rules[Page
+07 (pp. 088-101)]: Creation Through Dictation and Anti-Gatekeeping Literacy.
+*Archived Vision Seed (Exhausted)*::
+xref:../../../archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Archived Architecture &
+Vision Treatise] is now `100%` content-exhausted (`6/6` sections absorbed across Pages `01..06`) and
+held read-only until `Wave E` retirement.
+*Tagged Reuse*:: Exports `tag::strangler-fig-five-waves[]`, `tag::v1-foldover-protocol[]`, and
+`tag::six-baseline-guarantees[]` into `chapter.adoc` (`0` duplicated prose).
+
+*Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** Print span balanced visually, `adocweave` `errors=0`, `asciidoctor-pdf` clean at
+  `--failure-level=WARN`, `omnicheck doc -v` `5/5 +1:STANDARD`, and `ALGO-02 V2` seal verified.
+* **`0:AWAIT`:** Chapter `2` authoring, `Waves B-E` code ports, and `Book 1` assembly hold cleanly
+  at `0:AWAIT` while Chapter `1` completes all seven movements (`I..VII`).
+* **`-1:ROLLBACK`:** Any line overflow (`+> 100+` cols), split `72`-col runway map, or drifted
+  wave exit claim rewinds immediately into proof-stage repair before sealing.
+* **`NULL:HALT`:** Any non-ASCII/CR byte, private mount path inside `omnicode/docs/`, premature
+  `Wave E` fold-over, or invalid `OMNI-SEAL-V2` signature locks publication immediately.
+
+// tag::ch-closing-witness[]
+[quote, "Proverbs 16:15 (WEB) -- Derived Block 5 Third Key [C69.92[0-0-+]]"]
+____
+In the light of the king's face is life. His favor is like a cloud of the spring rain.
+____
+// end::ch-closing-witness[]
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: SCHOLARLY REFERENCES ]------------------------------------ tag::statement-back-matter[]
+
+<<<
+
+// [PAGE 15: Appendix A (Reader Verification Protocol) & References]
+[appendix]
+[#p06-appendix]
+== Independent Verification Protocol for Every Reader
+
+Everyday builders can verify every runway boundary, guarantee citation, and cryptographic seal in
+this treatise independently offline (`Acts 17:11`):
+
+. *Verify Academic Sources:* Look up <<lehman1980>>, <<fowler2004>>, and <<avizienis2004>> via the
+  DOIs and publication records below to compare OmniCode's Strangler-Fig waves and dependability
+  guarantees directly against primary IEEE and architectural literature.
+. *Verify Live Runway Walls:* Run `git -C .. check-ignore -v omnicode/` and
+  `./.agents/tools/cpi-si/runners/run.sh audit` from `omnicode/` to confirm active quarantine and
+  zero-Python `Wave A` parity directly on disk.
+. *Verify Cryptographic Ledger Parity:* Run `./target/release/omnicheck seal --verify` to confirm
+  verbatim `Exodus 23:30` and `Mark 4:28` witness text plus HMAC-SHA256-96 ledger parity.
+
+[bibliography]
+[#statement-references]
+== References
+
+* [[[lehman1980,1]]] Meir M. Lehman. _Programs, Life Cycles, and Laws of Software Evolution_.
+  Proceedings of the IEEE, 68(9):1060-1076, September 1980 (`doi:10.1109/PROC.1980.11805`).
+* [[[fowler2004,2]]] Martin Fowler. _Strangler Fig Application_. MartinFowler.com Architectural
+  Bliki, June 2004 (rev. 2024).
+* [[[avizienis2004,3]]] Algirdas Avizienis, Jean-Claude Laprie, Brian Randell, and Carl Landwehr.
+  _Basic Concepts and Taxonomy of Dependable and Secure Computing_. IEEE Transactions on Dependable
+  and Secure Computing, 1(1):11-33, January-March 2004 (`doi:10.1109/TDSC.2004.2`).
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Exodus 23:30`, `Mark 4:28`, `OMNI-SEAL-V2`), anchors
+// the dual-audience WHY contract, and holds derived 3rd-key ledger fields for minting.
+// WHY: Plain wave-by-wave clarity meets verified Strangler-Fig gates and dependability guarantees.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Proverbs 16:15 (open:WEB) [C69.92[0-0-+]]
+// :scripture-third-key-text: "In the light of the king's face is life. His favor is like a \
+//   cloud of the spring rain."
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

@@ -164,15 +164,40 @@ pub fn audit_rust_content_with_rules(
             .rust_doc_prefixes
             .iter()
             .any(|pfx| t.starts_with(pfx.as_str()))
-            || t.starts_with("/**")
-            || t.starts_with("/*!")
     });
     if !has_docs {
         report.push_warn(
             path,
             None,
-            "Rust source contains no doc comments (`//!` or `///`)",
+            "Rust source contains no doc comments (`//!`, `///`, `/*!`, or `/**`)",
         );
+    }
+
+    let has_vault_hull = text.lines().any(|l| {
+        crate::core::is_sovereign_vault_line(l, rules.vault_cols)
+            && crate::core::strip_vault_comment_prefix(l).starts_with("+===")
+    });
+    if has_vault_hull && rules.c_forbid_framed_line_doc {
+        for (idx, raw) in text.lines().enumerate() {
+            if crate::core::inspect_framed_code_line(raw, rules.vault_cols).is_none() {
+                continue;
+            }
+            if let Some((left, _)) = raw
+                .split_once("// ==| ||")
+                .or_else(|| raw.split_once("// =| ||"))
+                .or_else(|| raw.split_once("// | ||"))
+            {
+                let lane = left.trim();
+                if lane.starts_with("///") || lane.starts_with("//!") {
+                    report.push_warn(
+                        path,
+                        Some(idx + 1),
+                        "Option A framed `///`/`//!` Rust docstring ingests trailing `// | ||` \
+                         rail into rustdoc; close `/*! ... */` or `/** ... */` before the rail",
+                    );
+                }
+            }
+        }
     }
 
     let is_bedrock = is_bedrock_rust_path(path, &rules.zero_heap_layers, &rules.test_exempt_dirs);

@@ -195,7 +195,9 @@ pub fn audit_c_content_with_rules(
     };
 
     let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
-    let is_header = ext == "h";
+    let is_c_header = ext.eq_ignore_ascii_case("h");
+    let is_cpp_header = ext.eq_ignore_ascii_case("hpp") || ext.eq_ignore_ascii_case("hh");
+    let is_any_header = is_c_header || is_cpp_header;
     let is_bedrock = is_bedrock_path_with(path, &rules.zero_heap_layers, &rules.test_exempt_dirs);
     let has_docs = rules
         .c_doc_markers
@@ -206,6 +208,7 @@ pub fn audit_c_content_with_rules(
     let mut saw_define = false;
     let mut saw_pragma_once = false;
     let mut saw_cpp_guard = false;
+    let mut using_ns_line: Option<usize> = None;
 
     for (line_no, code) in extract_code_lines(&text) {
         let trimmed = code.trim();
@@ -221,6 +224,9 @@ pub fn audit_c_content_with_rules(
         }
         if trimmed.contains("__cplusplus") {
             saw_cpp_guard = true;
+        }
+        if is_any_header && using_ns_line.is_none() && trimmed.starts_with("using namespace ") {
+            using_ns_line = Some(line_no);
         }
 
         if is_bedrock {
@@ -247,18 +253,25 @@ pub fn audit_c_content_with_rules(
         }
     }
 
-    if is_header && !((saw_ifndef && saw_define) || saw_pragma_once) {
+    if is_any_header && !((saw_ifndef && saw_define) || saw_pragma_once) {
         report.push_error(
             path,
             None,
             "Header missing include guard (#ifndef/#define or #pragma once)",
         );
     }
-    if is_header && !saw_cpp_guard {
+    if is_c_header && !saw_cpp_guard {
         report.push_warn(
             path,
             None,
             "Header missing #ifdef __cplusplus extern \"C\" polyglot guard",
+        );
+    }
+    if let Some(line_no) = using_ns_line {
+        report.push_warn(
+            path,
+            Some(line_no),
+            "C/C++ header pollutes consumer namespace via `using namespace`; use qualified names",
         );
     }
     if !has_docs {
@@ -268,6 +281,8 @@ pub fn audit_c_content_with_rules(
             "C/C++ source contains no doc markers (`/**`, `///`, or `@role`)",
         );
     }
+
+    audit_c_option_a_docstrings(path, &text, rules, report);
 
     crate::auditors::metadata::audit_metadata_with_rules(
         path,
@@ -314,6 +329,161 @@ pub fn audit_c_content_with_rules(
             rules.max_line_cols
         ),
     );
+}
+
+/// Strips trailing Option A framed C/C++ rail markers (`// | ||`, `// =| ||`, `// ==| ||`).
+fn strip_c_framed_rail(line: &str) -> Option<&str> {
+    line.split_once("// ==| ||")
+        .or_else(|| line.split_once("// =| ||"))
+        .or_else(|| line.split_once("// | ||"))
+        .map(|(left, _)| left)
+}
+
+/// Checks Option A (`143`-col) C/C++ files for clean, compiler-hoverable AST docstrings:
+/// warns on rail-polluted `///`/`//!`, consecutive `/** ... */` split by `// | ||` rails,
+/// `#ifndef`-detached macro docstrings, and Option A code lacking real AST doc markers.
+fn audit_c_option_a_docstrings(
+    path: &Path,
+    text: &str,
+    rules: &RuleSet,
+    report: &mut CheckReport,
+) {
+    let has_vault_hull = text.lines().any(|l| {
+        crate::core::is_sovereign_vault_line(l, rules.vault_cols)
+            && crate::core::strip_vault_comment_prefix(l).starts_with("+===")
+    });
+    if !has_vault_hull {
+        return;
+    }
+
+    let lines: Vec<&str> = text.lines().collect();
+    let mut prev_framed_javadoc = false;
+    let mut in_multiline_doc = false;
+    let mut multiline_is_file_doc = false;
+    for (idx, &raw) in lines.iter().enumerate() {
+        let line_no = idx + 1;
+        if !in_multiline_doc && crate::auditors::metadata::is_multiline_doc_window_open(raw) {
+            if prev_framed_javadoc {
+                report.push_warn(
+                    path,
+                    Some(line_no),
+                    "Consecutive Option A `/** ... */` blocks separated by `// | ||` rails drop \
+                     earlier lines in Clang/clangd hover; merge into one multi-line `/** ... */` \
+                     window per declaration",
+                );
+            }
+            in_multiline_doc = true;
+            multiline_is_file_doc = raw.contains("@file") || raw.contains("@defgroup");
+            prev_framed_javadoc = false;
+            continue;
+        }
+        if in_multiline_doc {
+            if raw.contains("@file") || raw.contains("@defgroup") {
+                multiline_is_file_doc = true;
+            }
+            if raw.contains("*/") {
+                in_multiline_doc = false;
+                if !multiline_is_file_doc
+                    && let (Some(&next1), Some(&next2)) = (lines.get(idx + 1), lines.get(idx + 2))
+                {
+                    let n1 = strip_c_framed_rail(next1).unwrap_or(next1).trim();
+                    let n2 = strip_c_framed_rail(next2).unwrap_or(next2).trim();
+                    if n1.starts_with("#ifndef ") && n2.starts_with("#define ") {
+                        report.push_warn(
+                            path,
+                            Some(line_no),
+                            "Docstring placed outside `#ifndef` detaches from `#define` in \
+                             Doxygen/clangd; place `/** ... */` inside `#ifndef` directly above \
+                             `#define`",
+                        );
+                    }
+                }
+                prev_framed_javadoc = true;
+            }
+            continue;
+        }
+        if crate::core::inspect_framed_code_line(raw, rules.vault_cols).is_none() {
+            prev_framed_javadoc = false;
+            continue;
+        }
+        let Some(left) = strip_c_framed_rail(raw) else {
+            prev_framed_javadoc = false;
+            continue;
+        };
+        let code_lane = left.trim();
+        if rules.c_forbid_framed_line_doc
+            && (code_lane.starts_with("///") || code_lane.starts_with("//!"))
+        {
+            report.push_warn(
+                path,
+                Some(line_no),
+                "Option A framed `///`/`//!` docstring ingests trailing `// | ||` rail into \
+                 Doxygen/clangd hover; close with `/** ... */` before the rail",
+            );
+            prev_framed_javadoc = false;
+            continue;
+        }
+        let is_leading_javadoc = code_lane.starts_with("/**")
+            && !code_lane.starts_with("/**<")
+            && code_lane.ends_with("*/");
+        if is_leading_javadoc {
+            if prev_framed_javadoc {
+                report.push_warn(
+                    path,
+                    Some(line_no),
+                    "Consecutive Option A `/** ... */` lines separated by `// | ||` rails drop \
+                     earlier lines in Clang/clangd hover; use room `DOC:` comments plus a single \
+                     closed `/** ... */` per declaration",
+                );
+            }
+            if !code_lane.contains("@file")
+                && !code_lane.contains("@defgroup")
+                && let (Some(&next1), Some(&next2)) = (lines.get(idx + 1), lines.get(idx + 2))
+            {
+                let n1 = strip_c_framed_rail(next1).unwrap_or(next1).trim();
+                let n2 = strip_c_framed_rail(next2).unwrap_or(next2).trim();
+                if n1.starts_with("#ifndef ") && n2.starts_with("#define ") {
+                    report.push_warn(
+                        path,
+                        Some(line_no),
+                        "Docstring placed outside `#ifndef` detaches from `#define` in \
+                         Doxygen/clangd; place `/** ... */` inside `#ifndef` directly above \
+                         `#define`",
+                    );
+                }
+            }
+            prev_framed_javadoc = true;
+        } else {
+            prev_framed_javadoc = false;
+        }
+    }
+
+    let has_substantive_code = extract_code_lines(text).into_iter().any(|(_, code)| {
+        let t = code.trim();
+        !t.is_empty()
+            && !t.starts_with("#ifndef")
+            && !t.starts_with("#ifdef")
+            && !t.starts_with("#endif")
+            && !t.starts_with("#else")
+            && !t.starts_with("#elif")
+            && !t.starts_with("#include")
+            && !t.starts_with("#pragma")
+            && !t.starts_with("extern \"C\"")
+            && t != "{"
+            && t != "}"
+    });
+    let has_real_ast_doc = rules
+        .c_ast_doc_markers
+        .iter()
+        .any(|m| text.contains(m.as_str()));
+    if has_substantive_code && !has_real_ast_doc {
+        report.push_warn(
+            path,
+            None,
+            "Option A C/C++ file has code declarations but no real AST docstrings (`/**`, `/*!`, \
+             or `/**<`); Block 1 `@role` is not hoverable code documentation",
+        );
+    }
 }
 
 /// Audits C/C++ files using compiled Rev 5 defaults.
@@ -431,6 +601,239 @@ mod tests {
         assert_eq!(r.verdict(), T4Verdict::Proceed);
         assert_eq!(r.issues.len(), 1);
         assert_eq!(r.issues[0].severity, Severity::Warn);
+    }
+
+    #[test]
+    fn test_c_src_sec3_invariants_option_a_docstring_advisories_and_clean_template() {
+        let rules = RuleSet::builtin_rev5();
+        let cap = format!("// +{}+{}+", "=".repeat(118), "=".repeat(19));
+        let framed = |src: &str, tag: &str| -> String {
+            format!("{src:<117}// | || {tag:<16}||")
+        };
+
+        for (fname, src) in [
+            ("opening_block.h", include_str!("../../../templates/c/opening_block.h")),
+            ("opening_block.c", include_str!("../../../templates/c/opening_block.c")),
+            ("opening_block.hpp", include_str!("../../../templates/c/opening_block.hpp")),
+            ("opening_block.cpp", include_str!("../../../templates/c/opening_block.cpp")),
+            ("body_block.h", include_str!("../../../templates/c/body_block.h")),
+            ("body_block.c", include_str!("../../../templates/c/body_block.c")),
+            ("body_block.hpp", include_str!("../../../templates/c/body_block.hpp")),
+            ("body_block.cpp", include_str!("../../../templates/c/body_block.cpp")),
+            ("audit_block.h", include_str!("../../../templates/c/audit_block.h")),
+            ("audit_block.c", include_str!("../../../templates/c/audit_block.c")),
+            ("audit_block.hpp", include_str!("../../../templates/c/audit_block.hpp")),
+            ("audit_block.cpp", include_str!("../../../templates/c/audit_block.cpp")),
+            ("closing_block.h", include_str!("../../../templates/c/closing_block.h")),
+            ("closing_block.c", include_str!("../../../templates/c/closing_block.c")),
+            ("closing_block.hpp", include_str!("../../../templates/c/closing_block.hpp")),
+            ("closing_block.cpp", include_str!("../../../templates/c/closing_block.cpp")),
+        ] {
+            let mut r_tmpl = CheckReport::default();
+            audit_c_option_a_docstrings(Path::new(fname), src, &rules, &mut r_tmpl);
+            assert_eq!(
+                r_tmpl.warning_count(),
+                0,
+                "c/{fname} must emit 0 docstring advisories: {:?}",
+                r_tmpl.issues
+            );
+        }
+
+        let valid_hpp = "/*\nBLOCK 1:\n@role Native C++ Header\nBLOCK 2:\n*/\n\
+                         #ifndef NATIVE_PROBE_HPP\n#define NATIVE_PROBE_HPP\n\
+                         namespace omnicode::probe {\n/** @brief Probe rev. */\n\
+                         inline constexpr unsigned kRev = 5U;\n/* BLOCK 3: */\n\
+                         /* BLOCK 4:\nBLOCK 5: */\n}\n#endif\n";
+        let mut r_hpp = CheckReport::default();
+        audit_c_content_with_rules(
+            Path::new("bedrock/probe.hpp"),
+            valid_hpp.as_bytes(),
+            &rules,
+            &mut r_hpp,
+        );
+        assert_eq!(r_hpp.verdict(), T4Verdict::Proceed, "{:?}", r_hpp.issues);
+        assert_eq!(
+            r_hpp.warning_count(),
+            0,
+            "native .hpp must not require extern C: {:?}",
+            r_hpp.issues
+        );
+
+        let bad_hpp = "/* BLOCK 1:\n@role Unguarded C++\nBLOCK 2:\n*/\n\
+                       using namespace std;\n/* BLOCK 3:\nBLOCK 4:\nBLOCK 5: */\n";
+        let mut r_bhpp = CheckReport::default();
+        audit_c_content_with_rules(
+            Path::new("noguard.hpp"),
+            bad_hpp.as_bytes(),
+            &rules,
+            &mut r_bhpp,
+        );
+        assert_eq!(r_bhpp.verdict(), T4Verdict::Rollback);
+        assert!(r_bhpp.issues.iter().any(|i| i.message.contains("using namespace")));
+
+        let polluted = format!(
+            "{cap}\n{}\n{}\n{cap}\n",
+            framed("/// @brief Polluted line doc.", "[O.4] DOC_1"),
+            framed("int x = 1;", "[O.4] X")
+        );
+        let mut r_poll = CheckReport::default();
+        audit_c_option_a_docstrings(Path::new("polluted.h"), &polluted, &rules, &mut r_poll);
+        assert!(
+            r_poll
+                .issues
+                .iter()
+                .any(|i| i.severity == Severity::Warn && i.message.contains("ingests trailing")),
+            "expected rail-pollution warning, got {:?}",
+            r_poll.issues
+        );
+
+        let stacked = format!(
+            "{cap}\n{}\n{}\n{}\n{cap}\n",
+            framed("/** @brief First line. */", "[B.1] DOC_1"),
+            framed("/** @param x Second line. */", "[B.1] DOC_2"),
+            framed("int f(int x);", "[B.1] FN")
+        );
+        let mut r_stack = CheckReport::default();
+        audit_c_option_a_docstrings(Path::new("stacked.h"), &stacked, &rules, &mut r_stack);
+        assert!(
+            r_stack.issues.iter().any(|i| {
+                i.severity == Severity::Warn && i.message.contains("Consecutive Option A")
+            }),
+            "expected consecutive-javadoc warning, got {:?}",
+            r_stack.issues
+        );
+
+        let detached = format!(
+            "{cap}\n{}\n{}\n{}\n{}\n{cap}\n",
+            framed("/** @brief Detached cap doc. */", "[O.4] DOC_CAP"),
+            framed("#ifndef DEMO_CAP", "[O.4] IF_CAP"),
+            framed("#define DEMO_CAP 64", "[O.4] DEF_CAP"),
+            framed("#endif", "[O.4] END_CAP")
+        );
+        let mut r_det = CheckReport::default();
+        audit_c_option_a_docstrings(Path::new("detached.h"), &detached, &rules, &mut r_det);
+        assert!(
+            r_det
+                .issues
+                .iter()
+                .any(|i| i.severity == Severity::Warn && i.message.contains("outside `#ifndef`")),
+            "expected detached-macro warning, got {:?}",
+            r_det.issues
+        );
+
+        let no_ast = format!(
+            "{cap}\n// || | @role Metadata only | || [M.4] ROLE        ||\n{}\n{cap}\n",
+            framed("#define DEMO_ONLY 1", "[O.3] DEF")
+        );
+        let mut r_noast = CheckReport::default();
+        audit_c_option_a_docstrings(Path::new("no_ast.h"), &no_ast, &rules, &mut r_noast);
+        assert!(
+            r_noast.issues.iter().any(|i| {
+                i.severity == Severity::Warn && i.message.contains("no real AST docstrings")
+            }),
+            "expected missing AST docstring warning, got {:?}",
+            r_noast.issues
+        );
+    }
+
+    #[test]
+    fn test_c_src_sec3_full_5block_templates_multiline_doc_span_zero_errors() {
+        let rules = RuleSet::builtin_rev5();
+        let placeholder_seal = concat!(
+            "OMNI-SEAL-V2:<O|C>:<24-HEX-HMAC96>:<48-HEX-CAPSULE>",
+            "                                     "
+        );
+        let synth_seal = concat!(
+            "OMNI-SEAL-V2:O:0123456789abcdef01234567:",
+            "0123456789abcdef0123456789abcdef0123456789abcdef"
+        );
+        assert_eq!(placeholder_seal.len(), synth_seal.len());
+
+        let families: [(&str, [&str; 5]); 4] = [
+            (
+                "bedrock/omni_template.h",
+                [
+                    include_str!("../../../templates/c/metadata_block.h"),
+                    include_str!("../../../templates/c/opening_block.h"),
+                    include_str!("../../../templates/c/body_block.h"),
+                    include_str!("../../../templates/c/audit_block.h"),
+                    include_str!("../../../templates/c/closing_block.h"),
+                ],
+            ),
+            (
+                "bedrock/omni_template.c",
+                [
+                    include_str!("../../../templates/c/metadata_block.c"),
+                    include_str!("../../../templates/c/opening_block.c"),
+                    include_str!("../../../templates/c/body_block.c"),
+                    include_str!("../../../templates/c/audit_block.c"),
+                    include_str!("../../../templates/c/closing_block.c"),
+                ],
+            ),
+            (
+                "bedrock/omni_template.hpp",
+                [
+                    include_str!("../../../templates/c/metadata_block.hpp"),
+                    include_str!("../../../templates/c/opening_block.hpp"),
+                    include_str!("../../../templates/c/body_block.hpp"),
+                    include_str!("../../../templates/c/audit_block.hpp"),
+                    include_str!("../../../templates/c/closing_block.hpp"),
+                ],
+            ),
+            (
+                "bedrock/omni_template.cpp",
+                [
+                    include_str!("../../../templates/c/metadata_block.cpp"),
+                    include_str!("../../../templates/c/opening_block.cpp"),
+                    include_str!("../../../templates/c/body_block.cpp"),
+                    include_str!("../../../templates/c/audit_block.cpp"),
+                    include_str!("../../../templates/c/closing_block.cpp"),
+                ],
+            ),
+        ];
+
+        for (fname, blocks) in families {
+            let full = blocks
+                .concat()
+                .replace("<YYYY-MM-DD>", "2026-12-05  ")
+                .replace(
+                    "@scripture_kjv <Book Chapter:Verse>",
+                    "@scripture_kjv Proverbs 22:28      ",
+                )
+                .replace(
+                    "@scripture_web <Book Chapter:Verse>",
+                    "@scripture_web Proverbs 24:3       ",
+                )
+                .replace(
+                    "<Book Chapter:Verse> (<open:WEB|close:KJV>) [<THIRD_COORD>]",
+                    "Matthew 20:13 (open:WEB) [C97.242]                         ",
+                )
+                .replace(placeholder_seal, synth_seal);
+            let mut rep = CheckReport::default();
+            audit_c_content_with_rules(Path::new(fname), full.as_bytes(), &rules, &mut rep);
+            let non_crypto_errs: Vec<_> = rep
+                .issues
+                .iter()
+                .filter(|i| {
+                    i.severity == Severity::Error && !i.message.contains("OMNI-SEAL-V2 HMAC-96")
+                })
+                .collect();
+            assert!(
+                non_crypto_errs.is_empty(),
+                "{fname} must emit 0 structural/geometry errors across all 5 blocks: {:?}",
+                non_crypto_errs
+            );
+            assert_eq!(
+                rep.warning_count(),
+                0,
+                "{fname} must emit 0 warnings across all 5 Option A blocks: {:?}",
+                rep.issues
+            );
+            assert_eq!(rep.opening_standard, 1, "{fname} Block 2 standard");
+            assert_eq!(rep.body_standard, 1, "{fname} Block 3 standard");
+            assert_eq!(rep.audit_standard, 1, "{fname} Block 4 standard");
+            assert_eq!(rep.closing_standard, 1, "{fname} Block 5 standard");
+        }
     }
 
     // -------------------------------------------------------------------------

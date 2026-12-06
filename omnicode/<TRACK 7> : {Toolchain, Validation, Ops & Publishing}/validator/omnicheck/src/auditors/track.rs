@@ -233,11 +233,69 @@ pub fn sweep_polyglot_header(header: &Path, report: &mut CheckReport) {
     sweep_polyglot_header_with_includes(header, &[], &c_stds, &cpp_stds, report);
 }
 
+/// Syntax-checks a native `.hpp` C++ header across `cpp_stds` under `-fno-exceptions -fno-rtti`.
+pub fn sweep_cpp_header_with_includes(
+    header: &Path,
+    include_dirs: &[PathBuf],
+    cpp_stds: &[String],
+    report: &mut CheckReport,
+) {
+    let before_errors = report.error_count();
+    let abs_header = fs::canonicalize(header).unwrap_or_else(|_| header.to_path_buf());
+    let mut probe_cpp = String::from("#include \"");
+    probe_cpp.push_str(&abs_header.display().to_string());
+    probe_cpp.push_str("\"\nint omnicheck_cpp_header_ok() noexcept { return 0; }\n");
+
+    for std in cpp_stds {
+        run_syntax_compiler_with_extra(
+            "g++",
+            "c++",
+            std,
+            &["-fno-exceptions", "-fno-rtti"],
+            include_dirs,
+            header,
+            probe_cpp.as_bytes(),
+            report,
+        );
+    }
+    if report.error_count() == before_errors {
+        report.push_trace(
+            "cpp-abi",
+            header,
+            format!("native C++ -fsyntax-only C++({}) OK", cpp_stds.join(",")),
+        );
+    }
+}
+
 /// Runs `compiler -std=<std_flag> -x <lang> -fsyntax-only` over an in-memory probe.
 fn run_syntax_compiler(
     compiler: &str,
     lang: &str,
     std_flag: &str,
+    include_dirs: &[PathBuf],
+    header: &Path,
+    source_bytes: &[u8],
+    report: &mut CheckReport,
+) {
+    run_syntax_compiler_with_extra(
+        compiler,
+        lang,
+        std_flag,
+        &[],
+        include_dirs,
+        header,
+        source_bytes,
+        report,
+    );
+}
+
+/// Runs `compiler` with optional extra dialect flags over an in-memory syntax probe.
+#[allow(clippy::too_many_arguments)]
+fn run_syntax_compiler_with_extra(
+    compiler: &str,
+    lang: &str,
+    std_flag: &str,
+    extra_flags: &[&str],
     include_dirs: &[PathBuf],
     header: &Path,
     source_bytes: &[u8],
@@ -252,6 +310,9 @@ fn run_syntax_compiler(
         .arg("-Wextra")
         .arg("-Wpedantic")
         .arg("-Werror");
+    for flag in extra_flags {
+        cmd.arg(flag);
+    }
     for inc in include_dirs {
         if inc.is_dir() {
             cmd.arg("-I").arg(inc);
@@ -350,6 +411,8 @@ fn sweep_track_layers_with(
     for dir in &scan_roots {
         collect_files_by_ext(dir, "rs", &mut rs_files);
         collect_files_by_ext(dir, "c", &mut c_files);
+        collect_files_by_ext(dir, "cpp", &mut c_files);
+        collect_files_by_ext(dir, "cc", &mut c_files);
         collect_files_by_ext(dir, "go", &mut go_files);
         collect_files_by_name(dir, "go.mod", &mut go_mod_files);
         collect_files_by_ext(dir, "omni", &mut omni_files);
@@ -478,13 +541,16 @@ fn sweep_track_layers_with(
     }
 
     let mut headers = Vec::new();
+    let mut cpp_headers = Vec::new();
     for dir in &header_roots {
         collect_files_by_ext(dir, "h", &mut headers);
+        collect_files_by_ext(dir, "hpp", &mut cpp_headers);
     }
     dedup_sorted(&mut headers);
-    if headers.is_empty() {
+    dedup_sorted(&mut cpp_headers);
+    if headers.is_empty() && cpp_headers.is_empty() {
         report.notes.push(
-            "No .h headers found under declared header_dirs (C/C++ polyglot sweep ready)"
+            "No .h/.hpp headers found under declared header_dirs (C/C++ polyglot sweep ready)"
                 .to_string(),
         );
     } else {
@@ -512,6 +578,26 @@ fn sweep_track_layers_with(
                     &rules.cpp_standards,
                     report,
                 );
+            }
+        }
+        for hpp in cpp_headers {
+            if fs::metadata(&hpp).is_ok_and(|m| m.len() == 0) {
+                report.push_trace(
+                    "track-stub",
+                    &hpp,
+                    "0:AWAIT staged 0-byte placeholder C++ header skipped",
+                );
+                continue;
+            }
+            read_track_item_with_rules(
+                &hpp,
+                rules,
+                collected_docs,
+                report,
+                audit_c_content_with_rules,
+            );
+            if run_external_tools {
+                sweep_cpp_header_with_includes(&hpp, &header_roots, &rules.cpp_standards, report);
             }
         }
     }

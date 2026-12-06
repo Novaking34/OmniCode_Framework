@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-22                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-05                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -63,7 +63,7 @@
 # ||   :   For Everyday Builders: Turns the top vestibule of every file into a welcoming doorway that states safety     : || [M.8] HUMAN     ||
 # ||   :     bounds clearly before any main logic or tables begin.                                                      : || [M.8] HUMAN+    ||
 # ||   :   For Systems Programmers & Architects: Defines Block 2's 4-tier verdict ladder, O.1..O.6 fractal chambers,    : || [M.8] ENGINE    ||
-# ||   :     flow gate (`V-SPACE`, `OPENING`, `BODY`), and 6 `@intake_posture` honesty keys for `auditors/opening.rs`.  : || [M.8] ENGINE+   ||
+# ||   :     flow gate (`V-SPACE`, `OPENING`, `BODY`), and 16 `@intake_posture` honesty keys for `auditors/opening.rs`. : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
@@ -143,7 +143,7 @@ open_allow_minimal_skeleton = true                                              
 # || | - [B.2] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `no_leak=true`).           | || [B.0] ROOM_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Full O.1..O.6 Chambers, Vestibule Markers & Posture Keys | Z=0 COGS ]--------------------------+ || [B.1] FULL_STD  ||
-# || | DOC: WHAT - Pins Block 2 booleans, O.1..O.6 chambers, TOML classes & 6 `@intake_posture` keys.                   | || [B.1] DOC_WHAT  ||
+# || | DOC: WHAT - Pins Block 2 booleans, O.1..O.6 chambers, intake classes & 16 `@intake_posture` keys.                | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Axioms govern file intake; subdividing flags vs schema lists clarifies what rules enforce cleanly.   | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Parsed by `rules.rs` and checked 1:1 against `opening_standard.tablet` Room 4.1 parity bounds.       | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Opening Enforcement Flags ([opening_full_standard]) ]----------------------------------------------- | || [B.1.1] FLAGS   ||
@@ -153,10 +153,23 @@ open_require_flow_gate = true                                                   
 open_require_dual_audience = true                                                                                     # | || [B.1.1] DUAL_RQ ||
 open_require_intake_posture = true                                                                                    # | || [B.1.1] POST_RQ ||
 open_require_posture_honesty = true                                                                                   # | || [B.1.1] HON_RQ  ||
+open_require_room_doc = true                                                                                          # | || [B.1.1] RDOC_RQ ||
+open_allow_subrooms = true                                                                                            # | || [B.1.1] SUB_OK  ||
 # || | ---[ B.1.2: Chambers, Vestibule Markers, Classes & Posture Keys ]----------------------------------------------- | || [B.1.2] LISTS   ||
 open_standard_chambers = ["O.1", "O.2", "O.3", "O.4", "O.5", "O.6"]                                                   # | || [B.1.2] CHMBRS  ||
 open_vestibule_markers = ["V-SPACE", "OPENING", "BODY"]                                                               # | || [B.1.2] V_MKS   ||
 open_toml_classes = ["toml_opening", "cargo_opening"]                                                                 # | || [B.1.2] CLASSES ||
+open_cmake_classes = ["cmake_orchestrator", "cmake_module"]                                                           # | || [B.1.2] CMK_CLS ||
+open_c_classes = [                                                                                                    # | || [B.1.2] C_STRT  ||
+  "c_header",                                                                                                         # | || [B.1.2] C_HDR   ||
+  "c_sub_orchestrator",                                                                                               # | || [B.1.2] C_SUB   ||
+  "c_unit",                                                                                                           # | || [B.1.2] C_UNIT  ||
+  "c_probe",                                                                                                          # | || [B.1.2] C_PRB   ||
+  "cpp_header",                                                                                                       # | || [B.1.2] CXX_HDR ||
+  "cpp_sub_orchestrator",                                                                                             # | || [B.1.2] CXX_SUB ||
+  "cpp_unit",                                                                                                         # | || [B.1.2] CXX_UNI ||
+  "cpp_probe",                                                                                                        # | || [B.1.2] CXX_PRB ||
+]                                                                                                                     # | || [B.1.2] C_END   ||
 open_posture_keys = [                                                                                                 # | || [B.1.2] P_STRT  ||
   "wx_safe",                                                                                                          # | || [B.1.2] P_WX    ||
   "zero_deps",                                                                                                        # | || [B.1.2] P_DEPS  ||
@@ -164,6 +177,16 @@ open_posture_keys = [                                                           
   "read_only",                                                                                                        # | || [B.1.2] P_RO    ||
   "egress",                                                                                                           # | || [B.1.2] P_EGR   ||
   "python",                                                                                                           # | || [B.1.2] P_PY    ||
+  "strict_warnings",                                                                                                  # | || [B.1.2] P_WARN  ||
+  "freestanding",                                                                                                     # | || [B.1.2] P_FREE  ||
+  "extern_c",                                                                                                         # | || [B.1.2] P_EXTC  ||
+  "asm_safe",                                                                                                         # | || [B.1.2] P_ASM   ||
+  "no_std",                                                                                                           # | || [B.1.2] P_NSTD  ||
+  "no_std_crate",                                                                                                     # | || [B.1.2] P_NCRT  ||
+  "repr_c",                                                                                                           # | || [B.1.2] P_REPR  ||
+  "zero_unsafe",                                                                                                      # | || [B.1.2] P_SAFE  ||
+  "cgo",                                                                                                              # | || [B.1.2] P_CGO   ||
+  "no_leak",                                                                                                          # | || [B.1.2] P_LEAK  ||
 ]                                                                                                                     # | || [B.1.2] P_END   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # ||   + - [ B.2: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.2] Z=-1 BOX  ||
@@ -188,7 +211,7 @@ open_posture_keys = [                                                           
 # || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Section 1 - Always Pass (Standalone Opening Parity) | Z=0 ALWAYS_PASS ]------------------------+ || [A.1] VERIFY    ||
-# || | DOC: WHAT - Proves `opening_standard.toml` locks 4 tiers, 6 chambers, 3 markers & 6 posture keys cleanly.        | || [A.1] DOC_WHAT  ||
+# || | DOC: WHAT - Proves `opening_standard.toml` locks 4 tiers, 6 chambers, 3 markers & 16 posture keys cleanly.       | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken or incomplete Block 2 intake rules. | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.parity]` binds exact doorway counts matching `opening_standard.tablet` Room 4.1.             | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Parity Bounds ([audit.parity]) ]--------------------------------------------------- | || [A.1.1] PARITY  ||
@@ -196,7 +219,7 @@ open_posture_keys = [                                                           
 expected_open_tier_count = 4                                                                                          # | || [A.1.1] TIERS   ||
 expected_chamber_count = 6                                                                                            # | || [A.1.1] CHAMBRS ||
 expected_vestibule_marker_count = 3                                                                                   # | || [A.1.1] VEST_MK ||
-expected_posture_key_count = 6                                                                                        # | || [A.1.1] POSTURE ||
+expected_posture_key_count = 16                                                                                       # | || [A.1.1] POSTURE ||
 require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
@@ -228,10 +251,10 @@ below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
 rung_layer = "Track 7 Layer 0 (opening schema -> auditors::opening & CLI 1 layer up)"                                 # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
-halting_gate = "NULL:TRIPWIRE if 6 chambers, 3 markers, or 6 posture keys diverge"                                    # | || [A.4.1] HALT_GT ||
+halting_gate = "NULL:TRIPWIRE if 6 chambers, 3 markers, or 16 posture keys diverge"                                   # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
-clear_pos1 = "+1:CLEAR -> all 4 tiers, 6 chambers, 3 markers & 6 posture keys match"                                  # | || [A.4.2] SIG_P1  ||
+clear_pos1 = "+1:CLEAR -> all 4 tiers, 6 chambers, 3 markers & 16 posture keys match"                                 # | || [A.4.2] SIG_P1  ||
 catch_0 = "0:CATCH -> clean skeleton 0:MINIMAL or held intake parked at VALID/UNSOUND"                                # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> orphan preamble, posture lie, or chamber drift via [audit.dar]"                             # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> missing opening_standard.tablet or W^X breach -> Operator"                          # | || [A.4.2] SIG_NL  ||
@@ -258,7 +281,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Confirms opening chamber counts match across rule books before checking code.           : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Non-destructive parity lock across 4 tiers, 6 chambers, 3 markers, 6 keys. : || [A.6] ENGINE    ||
+# ||   : For Verifiers & Systems Architects: Non-destructive parity lock across 4 tiers, 6 chambers, 3 markers, 16 keys.: || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
 # ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||

@@ -161,6 +161,10 @@ pub struct IntakeBehavioralProfile {
     pub has_flow_gate: bool,
     /// True when dual-audience Block 2 rationale (`Everyday` + `Systems`/`Architect`) appears.
     pub has_dual_audience: bool,
+    /// True when Block 2 contains room-welded `DOC:` rows inside `Z=0` chambers.
+    pub has_room_connected_doc: bool,
+    /// True when Block 2 contains a legacy detached floating `Z=-1` `[ DOC: ... ]` sub-box.
+    pub has_detached_doc_subbox: bool,
     /// Hard hull geometry errors on a declared `140`-col Opening Vestibule.
     pub vestibule_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between declared `@intake_posture` and live wiring.
@@ -739,6 +743,12 @@ fn scan_block2_chambers_and_wiring(
         }
         if raw_line.contains("-->") && raw_line.contains("OPENING") && raw_line.contains("BODY") {
             has_flow_arrow = true;
+        }
+        if clean.starts_with("DOC:") || clean.starts_with("| DOC:") {
+            prof.has_room_connected_doc = true;
+        }
+        if clean.starts_with("+ - [ DOC:") || clean.starts_with("+ - [DOC:") {
+            prof.has_detached_doc_subbox = true;
         }
         let raw_low = raw_line.to_ascii_lowercase();
         if raw_low.contains("for everyday")
@@ -1501,7 +1511,9 @@ pub fn audit_opening_with_rules(
     } else if kind == MetadataFileKind::Cmake {
         let cmake_module = is_cmake_module_path(path);
         if let Some(cls) = profile.declared_posture.get("class").map(String::as_str) {
-            if cls != "cmake_orchestrator" && cls != "cmake_module" {
+            if !rules.open_cmake_classes.is_empty()
+                && !rules.open_cmake_classes.iter().any(|c| c == cls)
+            {
                 hard_errors.push((
                     None,
                     format!("Unknown @intake_posture CMake Opening class '{cls}'"),
@@ -1521,6 +1533,54 @@ pub fn audit_opening_with_rules(
                         .into(),
                 ));
             }
+        }
+    } else if kind == MetadataFileKind::C
+        && let Some(cls) = profile.declared_posture.get("class").map(String::as_str)
+    {
+        let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
+        let is_c_header = ext.eq_ignore_ascii_case("h");
+        let is_cpp_header = ext.eq_ignore_ascii_case("hpp") || ext.eq_ignore_ascii_case("hh");
+        let is_c_unit = ext.eq_ignore_ascii_case("c");
+        let is_cpp_unit = ext.eq_ignore_ascii_case("cpp")
+            || ext.eq_ignore_ascii_case("cc")
+            || ext.eq_ignore_ascii_case("cxx");
+        if !rules.open_c_classes.is_empty() && !rules.open_c_classes.iter().any(|c| c == cls) {
+            hard_errors.push((
+                None,
+                format!("Unknown @intake_posture C/C++ Opening class '{cls}'"),
+            ));
+        } else if is_c_header && !matches!(cls, "c_header" | "c_sub_orchestrator") {
+            hard_errors.push((
+                None,
+                format!(
+                    "@intake_posture class={cls} conflicts with C header (.h) \
+                     (expected class=c_header or class=c_sub_orchestrator)"
+                ),
+            ));
+        } else if is_cpp_header && !matches!(cls, "cpp_header" | "cpp_sub_orchestrator") {
+            hard_errors.push((
+                None,
+                format!(
+                    "@intake_posture class={cls} conflicts with C++ header (.hpp) \
+                     (expected class=cpp_header or class=cpp_sub_orchestrator)"
+                ),
+            ));
+        } else if is_c_unit && !matches!(cls, "c_unit" | "c_probe") {
+            hard_errors.push((
+                None,
+                format!(
+                    "@intake_posture class={cls} conflicts with C unit (.c) \
+                     (expected class=c_unit or class=c_probe)"
+                ),
+            ));
+        } else if is_cpp_unit && !matches!(cls, "cpp_unit" | "cpp_probe") {
+            hard_errors.push((
+                None,
+                format!(
+                    "@intake_posture class={cls} conflicts with C++ unit (.cpp) \
+                     (expected class=cpp_unit or class=cpp_probe)"
+                ),
+            ));
         }
     }
 
@@ -1570,6 +1630,24 @@ pub fn audit_opening_with_rules(
         }
         if rules.open_require_index_o0 && !profile.has_opening_index {
             gaps.push("index:O.0 (upgrade Block 2 to include O.0 Opening Index)".into());
+        }
+        if rules.open_require_room_doc
+            && profile.has_140_vestibule
+            && matches!(
+                kind,
+                MetadataFileKind::Toml
+                    | MetadataFileKind::Cmake
+                    | MetadataFileKind::C
+                    | MetadataFileKind::Rust
+                    | MetadataFileKind::Go
+            )
+            && (!profile.has_room_connected_doc || profile.has_detached_doc_subbox)
+        {
+            gaps.push(
+                "room-doc (weld DOC: WHAT/WHY/HOW inside Z=0 chambers; avoid detached Z=-1 \
+                 [ DOC: ] sub-boxes)"
+                    .into(),
+            );
         }
         let open_ceiling_cols = if kind == MetadataFileKind::Md {
             rules.md_ceiling_cols
@@ -1783,6 +1861,10 @@ mod tests {
             ),
             box_floor("[O.0] END"),
             box_roof("O.1: Threshold & Toolchain", "[O.1] Z=0 BOX"),
+            row(
+                "  | DOC: WHAT - Locks sample intake identity before Body probes.",
+                "[O.1] DOC_WHAT",
+            ),
             code("[track]", "[O.1] TRACK"),
             code("id = \"sample\"", "[O.1] ID"),
             code("python_allowed = false", "[O.1] NO_PYTHON"),
@@ -2259,6 +2341,98 @@ mod tests {
             "{:?}",
             r2.issues
         );
+    }
+
+    #[test]
+    fn test_opening_sec2_c_opening_template_standard_and_class_guards() {
+        let rules = RuleSet::builtin_rev5();
+        for (fname, src) in [
+            ("opening_block.h", include_str!("../../../templates/c/opening_block.h")),
+            ("opening_block.c", include_str!("../../../templates/c/opening_block.c")),
+            ("opening_block.hpp", include_str!("../../../templates/c/opening_block.hpp")),
+            ("opening_block.cpp", include_str!("../../../templates/c/opening_block.cpp")),
+        ] {
+            let mut r_ok = CheckReport::default();
+            let a_ok = audit_opening_with_rules(
+                Path::new(fname),
+                src,
+                MetadataFileKind::C,
+                &rules,
+                &mut r_ok,
+            );
+            assert_eq!(r_ok.verdict(), T4Verdict::Proceed, "{fname}: {:?}", r_ok.issues);
+            assert_eq!(a_ok.tier, OpeningTier::Standard, "{fname} gaps: {:?}", a_ok.gaps);
+            assert!(a_ok.profile.has_opening_index, "{fname} missing O.0");
+            assert!(a_ok.profile.has_room_connected_doc, "{fname} missing DOC:");
+            assert!(!a_ok.profile.has_detached_doc_subbox, "{fname} detached DOC:");
+        }
+        let tmpl = include_str!("../../../templates/c/opening_block.h");
+
+        let header_claim_unit = concat!(
+            "/* BLOCK 1: */\n/* BLOCK 2: */\n",
+            "// @intake_posture class=c_unit | wx_safe=true | zero_deps=true\n",
+            "/* BLOCK 3: */\n",
+        );
+        for (fname, cls, needle) in [
+            ("bad_hdr.h", "c_unit", "conflicts with C header (.h)"),
+            ("bad_hdr_cpp.h", "cpp_header", "conflicts with C header (.h)"),
+            ("bad_unit.c", "c_header", "conflicts with C unit (.c)"),
+            ("bad_unit_cpp.c", "cpp_unit", "conflicts with C unit (.c)"),
+            ("bad_hpp.hpp", "c_header", "conflicts with C++ header (.hpp)"),
+            ("bad_hpp_u.hpp", "cpp_unit", "conflicts with C++ header (.hpp)"),
+            ("bad_cpp.cpp", "c_unit", "conflicts with C++ unit (.cpp)"),
+            ("bad_cpp_h.cpp", "cpp_header", "conflicts with C++ unit (.cpp)"),
+        ] {
+            let buf = header_claim_unit.replacen("class=c_unit", &format!("class={cls}"), 1);
+            let mut rep = CheckReport::default();
+            let res = audit_opening_with_rules(
+                Path::new(fname),
+                &buf,
+                MetadataFileKind::C,
+                &rules,
+                &mut rep,
+            );
+            assert_eq!(res.tier, OpeningTier::Misaligned, "{fname}/{cls}");
+            assert!(
+                rep.issues.iter().any(|i| i.message.contains(needle)),
+                "{fname}/{cls}: {:?}",
+                rep.issues
+            );
+        }
+
+        let bogus_cls = header_claim_unit.replacen("class=c_unit", "class=c_bogus", 1);
+        let mut r_bg = CheckReport::default();
+        let a_bg = audit_opening_with_rules(
+            Path::new("bogus.h"),
+            &bogus_cls,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_bg,
+        );
+        assert_eq!(a_bg.tier, OpeningTier::Misaligned);
+        assert!(r_bg.issues.iter().any(|i| i.message.contains("Unknown @intake_posture C/C++")));
+
+        let target_doc = tmpl
+            .lines()
+            .find(|l| l.contains("[O.1] DOC_WHAT"))
+            .expect("O.1 DOC_WHAT row must exist");
+        let det_top = format!(
+            "// ||   + - [ DOC: Detached ]{} + || [O.1] DOC_WHAT  ||",
+            " -".repeat(45)
+        );
+        let det_bot = format!("// ||   +{} + || [O.1] DOC_END   ||", " -".repeat(55));
+        let detached = tmpl.replacen(target_doc, &format!("{det_top}\n{det_bot}"), 1);
+        let mut r_det = CheckReport::default();
+        let a_det = audit_opening_with_rules(
+            Path::new("detached.h"),
+            &detached,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_det,
+        );
+        assert_eq!(r_det.error_count(), 0, "{:?}", r_det.issues);
+        assert_eq!(a_det.tier, OpeningTier::AlignedOutdated);
+        assert!(a_det.profile.has_detached_doc_subbox);
     }
 
     // -------------------------------------------------------------------------

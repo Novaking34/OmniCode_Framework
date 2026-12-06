@@ -192,6 +192,7 @@ Desktop.ini
 *.sublime-workspace
 .vscode/*.log
 .vscode/.browse.*
+.cache/
 
 # Machine-local host system cards & workstation update bench notes
 **/.agents/host/system_card*.local.*

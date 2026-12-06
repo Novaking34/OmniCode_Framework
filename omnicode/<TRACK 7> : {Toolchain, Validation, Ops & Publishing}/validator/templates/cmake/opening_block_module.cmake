@@ -4,7 +4,7 @@
 # +=======================================================================================================================+===================+
 # || +---[ O.0: Opening Index & Class B CMake Module Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------+ || [REQ] O.0 INDEX ||
 # || | - [class]  cmake_module : Reusable `.cmake` leaf (`include_guard(GLOBAL)` only; forbids `project()` calls).      | || [O.0] HOST_CLS  ||
-# || | - [O.1]    [REQ] Global Include Guard  : Idempotent `include_guard(GLOBAL)` preventing duplicate inclusion.      | || [O.0] ITEM_1    ||
+# || | - [O.1]    [REQ] Guard & Lower Floors  : `include_guard(GLOBAL)` + lower-floor `include(...)` for Floors 1..3.   | || [O.0] ITEM_1    ||
 # || | - [O.2]    Module Isolation Firewall   : Zero FetchContent, zero Python, and zero `project()` overrides.         | || [O.0] ITEM_2    ||
 # || | - [O.3]    [REQ] Strict Wall & T4 Pins : Defines `-Werror` wall + canonical `+1/0/-1/NULL` T4 axiom tokens.      | || [O.0] ITEM_3    ||
 # || | - [O.4]    Parent Orchestrator Seam    : Reads caller `${CMAKE_CURRENT_SOURCE_DIR}` cleanly across symlinks.     | || [O.0] ITEM_4    ||
@@ -13,8 +13,9 @@
 # || +---[ O.1: Global Idempotent Include Guard (Zero `project()`) | Z=0 THRESHOLD ]------------------------------------+ || [REQ] O.1 GUARD ||
 # || | DOC: WHAT - Locks single-inclusion semantics (`include_guard(GLOBAL)`) across multi-include DAG wiring.          | || [O.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero-orphan Block 2 folding ensures repeated `include(...)` stays harmless while root owns project().| || [O.1] DOC_WHY   ||
-# || | DOC: HOW  - Audited by Track 7 `omnicheck`: `*.cmake` requires `include_guard(...)` and forbids `project(...)`.  | || [O.1] DOC_HOW   ||
+# || | DOC: HOW  - Floor 0 stands at `include_guard(GLOBAL)`; Floors 1..3 add `include(toolchain)` below it.            | || [O.1] DOC_HOW   ||
 include_guard(GLOBAL)                                                                                                 # | || [O.1] INC_GUARD ||
+# || | NOTE (Floors 1..3): `include(toolchain)` (and any strictly lower Floor `< rank`) right below `include_guard`.    | || [O.1] FLOOR_INC ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 # || +---[ O.2: Zero-Dep Offline, Zero-Python & No-Project Firewall | Z=0 FIREWALL ]------------------------------------+ || [O.2] FIREWALL  ||
 # || | DOC: WHAT - Enforces passive zero-fetch module discipline without resetting parent Track toolchain caches.       | || [O.2] DOC_WHAT  ||
@@ -25,22 +26,26 @@ set(OMNI_TEMPLATE_MOD_ALLOW_FETCH FALSE)                                        
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: Strict Warning Wall & Canonical T4 Axiom Tokens | Z=0 STRICT_WALL ]-------------------------------------+ || [REQ] O.3 WALL  ||
 # || | DOC: WHAT - Pins baseline `-Werror`/`/WX` flags (`OMNI_BASE_STRICT_FLAGS`) and canonical T4 `+1/0/-1/NULL` tokens| || [O.3] DOC_WHAT  ||
-# || | DOC: WHY  - Anchoring strict warnings & T4 axioms at t = 0 lets Block 3..5 execute real 4-state decisions safely.| || [O.3] DOC_WHY   ||
-# || | DOC: HOW  - Sets `OMNI_BASE_STRICT_FLAGS` + `OMNI_BEDROCK_STRICT_FLAGS` compat alias and `OMNI_T4_*` scalars.    | || [O.3] DOC_HOW   ||
-if(MSVC)                                                                                                              # | || [O.3] IF_MSVC   ||
-    set(OMNI_BASE_STRICT_FLAGS /W4 /WX)                                                                               # | || [O.3] MSVC_WX   ||
-else()                                                                                                                # | || [O.3] ELSE_UNIX ||
-    set(OMNI_BASE_STRICT_FLAGS -Wall -Wextra -Wpedantic -Werror)                                                      # | || [O.3] GCC_WX    ||
-endif()                                                                                                               # | || [O.3] ENDIF_WX  ||
-set(OMNI_BEDROCK_STRICT_FLAGS ${OMNI_BASE_STRICT_FLAGS})                                                              # | || [O.3] COMPAT_WX ||
-set(OMNI_T4_CLEAR "+1:CLEAR")                                                                                         # | || [O.3] T4_CLR    ||
-set(OMNI_T4_CATCH "0:CATCH")                                                                                          # | || [O.3] T4_CAT    ||
-set(OMNI_T4_THROW "-1:THROW")                                                                                         # | || [O.3] T4_THW    ||
-set(OMNI_T4_TRIPWIRE "NULL:TRIPWIRE")                                                                                 # | || [O.3] T4_TRP    ||
-set(OMNI_T4_PROCEED "+1:PROCEED")                                                                                     # | || [O.3] T4_PRD    ||
-set(OMNI_T4_AWAIT "0:AWAIT")                                                                                          # | || [O.3] T4_AWT    ||
-set(OMNI_T4_ROLLBACK "-1:ROLLBACK")                                                                                   # | || [O.3] T4_RLB    ||
-set(OMNI_T4_HALT "NULL:HALT")                                                                                         # | || [O.3] T4_HLT    ||
+# || | DOC: WHY  - Floor 0 owns strict flags & T4 axioms once; `NOT DEFINED` guards let Floors 1..3 inherit cleanly.    | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Standalone/Floor 0 sets `OMNI_BASE_STRICT_FLAGS` + `OMNI_T4_*`; Floors 1..3 reuse Floor 0 via `O.1`. | || [O.3] DOC_HOW   ||
+if(NOT DEFINED OMNI_BASE_STRICT_FLAGS)                                                                                # | || [O.3] IF_FLAGS  ||
+    if(MSVC)                                                                                                          # | || [O.3] IF_MSVC   ||
+        set(OMNI_BASE_STRICT_FLAGS /W4 /WX)                                                                           # | || [O.3] MSVC_WX   ||
+    else()                                                                                                            # | || [O.3] ELSE_UNIX ||
+        set(OMNI_BASE_STRICT_FLAGS -Wall -Wextra -Wpedantic -Werror)                                                  # | || [O.3] GCC_WX    ||
+    endif()                                                                                                           # | || [O.3] ENDIF_WX  ||
+    set(OMNI_BEDROCK_STRICT_FLAGS ${OMNI_BASE_STRICT_FLAGS})                                                          # | || [O.3] COMPAT_WX ||
+endif()                                                                                                               # | || [O.3] END_FLGS  ||
+if(NOT DEFINED OMNI_T4_PROCEED)                                                                                       # | || [O.3] IF_T4     ||
+    set(OMNI_T4_CLEAR "+1:CLEAR")                                                                                     # | || [O.3] T4_CLR    ||
+    set(OMNI_T4_CATCH "0:CATCH")                                                                                      # | || [O.3] T4_CAT    ||
+    set(OMNI_T4_THROW "-1:THROW")                                                                                     # | || [O.3] T4_THW    ||
+    set(OMNI_T4_TRIPWIRE "NULL:TRIPWIRE")                                                                             # | || [O.3] T4_TRP    ||
+    set(OMNI_T4_PROCEED "+1:PROCEED")                                                                                 # | || [O.3] T4_PRD    ||
+    set(OMNI_T4_AWAIT "0:AWAIT")                                                                                      # | || [O.3] T4_AWT    ||
+    set(OMNI_T4_ROLLBACK "-1:ROLLBACK")                                                                               # | || [O.3] T4_RLB    ||
+    set(OMNI_T4_HALT "NULL:HALT")                                                                                     # | || [O.3] T4_HLT    ||
+endif()                                                                                                               # | || [O.3] END_T4    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Upstream Floor Baton Snapshot & Colon-Free Source Seam | Z=0 SEAM ]-------------------------------------+ || [O.4] SEAM      ||
 # || | DOC: WHAT - Captures caller root + upstream Floor baton while keeping elastic tool degradation distinct from 0.  | || [O.4] DOC_WHAT  ||

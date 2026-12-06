@@ -1,0 +1,973 @@
+// ===[ BLOCK 1: METADATA ]================================================= tag::block-1-metadata[]
+// WIREFRAME WHAT/HOW/WHEN/WHERE/WHY (BLOCK 1 - METADATA):
+//   WHAT : Live AsciiDoc Chapter Spine for Volume I, Book 1, Chapter 1 (Vision & Baseline).
+//   HOW  : Zero blank lines inside Block 1; 100-col tagged ceilings/floors; open sides.
+//   WHEN : Complete 5-Block piece-by-piece Include-House chapter consolidating all seven leaves.
+//   WHERE: First block ahead of Block 2 Preamble & Axioms; leaf path attributes flow downward.
+//   WHY  : Consolidates standalone wrappers once while transcluding 100% of leaf domain truth.
+= Chapter 1: Vision, Sovereign Baseline, and the Living Operating-System Floor
+CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+v0.1.3-dev, 2026-12-05
+// ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
+// Maps M.1..M.9 live AsciiDoc header attributes (no blank lines inside Block 1):
+//   M.1..M.3 Identity, Who & Lifecycle | M.4..M.6 Placement, Audience, Seams & Invariants
+//   M.7 Triadic Scripture Seal | M.8 Dual-Audience Purpose | M.9 Engine Settings & Leaf Paths
+// ------------------------------------------------------------------------------- end::meta-index[]
+// ---[ M.1..M.3: IDENTITY, WHO & LIFECYCLE ]---------------------------------- tag::meta-identity[]
+:doc-project: OmniCode Framework / MillenniumOS (Big House Ecosystem)
+:doc-track: Volume I - Genesis and Orientation (Book 1, Chapter 1 Spine)
+:v1: volume_01_genesis_and_orientation
+:b1: book_01_genesis_vision_and_architecture
+:c1: chapter_01_vision_and_baseline
+:doc-file: docs/{v1}/{b1}/{c1}/chapter.adoc
+:doc-id: omnicode.docs.v1.b1.c1.index
+:doc-group: omnicode.docs.v1.b1.c1
+:doc-layer: Library Reconstruction - Volume I Chapter 1 Live Include-House Spine
+:doc-archetype: dissertation-chapter-spine | five-block-aggregator | bedframing-index
+:doc-version: 0.1.3-dev
+:doc-coordinate: 13% of Cycle 0 toward 1.0.0 (V1.B1.C1.INDEX)
+:doc-interface-rev: Rev 5
+:doc-status: active-grounded
+:doc-created: 2026-12-05
+:doc-updated: 2026-12-05
+:doc-repository: https://github.com/Novaking34/OmniCode_Framework
+// ---------------------------------------------------------------------------- end::meta-identity[]
+// ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
+:doc-book: book-01-genesis-vision-and-architecture
+:doc-chapter: chapter-01-vision-and-baseline
+:doc-page-order: 00-chapter-spine
+:doc-print-span: 001-101 (All 5 Blocks Consolidated; 89 Live Tag Transclusions)
+:doc-role: Chapter 1 Complete 5-Block Spine -- Consolidates Wrappers & Transcludes Pages 01..07
+:doc-audience: Everyday Builders (layman literacy) + Systems Engineers & CPI-SI (exact rigor)
+:doc-maturity: Grounded Complete 5-Block Chapter Spine (100-Col Open-Border; Paired Chapter PDF)
+:doc-seams: in: Logical Pages 01..07 (pp. 001-101) | out: Book 1 Index + Chapter 2
+:doc-invariants: <=100 cols; zero side walls; 1:1 5-Block spine; pure 7-bit ASCII; Unix LF
+// --------------------------------------------------------------------------- end::meta-placement[]
+// ---[ M.7: TRIADIC SCRIPTURE GROUNDING & SEAL ]----------------------------- tag::meta-grounding[]
+:scripture-kjv: Luke 1:1
+:scripture-kjv-text: Forasmuch as many have taken in hand to set forth in order a declaration of \
+  those things which are most surely believed among us,
+:scripture-web: Ezra 5:16
+:scripture-web-text: Then came the same Sheshbazzar, and laid the foundations of the house of God \
+  which is in Jerusalem: and since that time even until now has it been in building, and yet it is \
+  not completed.
+:scripture-principle: Frame grounded chapter leaves in order while naming staged movements \
+  honestly until the house completes.
+:seal-head: OMNI-SEAL-V2:O:d79b32fe6af39f346c38f877
+:seal-body: cdfaf223effb2b88ab01a5640ec3166ae86db70b17a0e9c0
+:scripture-seal: {seal-head}:{seal-body}
+// --------------------------------------------------------------------------- end::meta-grounding[]
+// ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
+:purpose-layman: Unites all seven sealed Chapter 1 leaves into one complete book chapter without \
+  losing a single ground rule, glossary term, mental model, worked proof, hazard, or verdict.
+:purpose-expert: Full 5-Block Include-House spine consolidating standalone wrappers once while \
+  transcluding 89 live tag regions across pp. 001-101 with 21 unified primary citations.
+// ----------------------------------------------------------------------------- end::meta-purpose[]
+// ---[ M.9: ASCIIDOC ENGINE SETTINGS, PATHS & CONTRACT ]---------------------- tag::meta-asciidoc[]
+:doctype: article
+:toc: macro
+:toclevels: 2
+:sectnums:
+:icons: font
+:source-highlighter: rouge
+:experimental:
+:stem: latexmath
+:reproducible:
+:omnicode-chapter-mode:
+:docs-root: ../../../
+:p01: page_001-013_why_omnicode_exists_and_sovereignty.adoc
+:p02: page_014-026_the_os_is_the_model_and_equal_footing.adoc
+:p03: page_027-042_boot_chronology_and_the_eight_track_baton.adoc
+:p04: page_043-057_clean_room_staging_tree_and_workspace_topology.adoc
+:p05: page_058-072_five_architectural_pillars_and_four_rung_router.adoc
+:p06: page_073-087_strangler_fig_cutover_and_baseline_guarantees.adoc
+:p07: page_088-101_creation_through_dictation_and_covenant_thought.adoc
+:meta-contract: archetype=adoc_metadata|ceiling_cols=100|open_sides=true|tagged=true|no_leak=true
+// ---------------------------------------------------------------------------- end::meta-asciidoc[]
+// ========================================================================= end::block-1-metadata[]
+
+// ===[ BLOCK 2: OPENING - PREAMBLE & AXIOMS ]================================ tag::block-2-axioms[]
+// DUAL-AUDIENCE CUE: Consolidates standalone covers, toolkits, and TOCs once, then weaves all 7
+// leaves' Ground Rules, Mental Models, 43-term Vocabulary, and Verified Floors ahead of Block 3.
+// ---[ O.0: AXIOMS INDEX ]----------------------------------------------------- tag::axioms-index[]
+// O.1 Epigraph | O.2 Lead, Abstract & TOC | O.3 Conditionals | O.4 Provenance, Rules & Models
+// O.5 Consolidated 43-Term Vocabulary | O.6 Consolidated Floor Bounds | O.7 Spine Mental Model
+// ----------------------------------------------------------------------------- end::axioms-index[]
+// ---[ O.1: PREAMBLE EPIGRAPH ]------------------------------------------- tag::preamble-epigraph[]
+
+[quote, "{scripture-kjv} / {scripture-web}"]
+____
+{scripture-kjv-text} (KJV) +
+{scripture-web-text} (WEB)
+____
+// ------------------------------------------------------------------------ end::preamble-epigraph[]
+// ---[ O.2: LEAD, ABSTRACT, OPEN BLOCK & TOC ]----------------------- tag::preamble-lead-abstract[]
+
+[.lead]
+A complete chapter never amputates its foundations, proofs, or verdicts to fit a slimmer wrapper.
+This Chapter 1 spine consolidates repeated standalone framing once while weaving all five blocks of
+Pages `01..07` (`101` leaf pages, `89` live `tag::[]` regions, `21` citations) into one monograph.
+
+[abstract]
+--
+icon:book[] *Purpose ({doc-version}, `{doc-status}`):* {purpose-layman}
+
+icon:compass[] *Systems Contract ({doc-id}):* {purpose-expert}
+
+*Five-Block Piece-by-Piece Consolidation:* Each leaf ships standalone inside `pdf/`
+(`001-013`..`088-101`). Rather than repeating seven covers, TOCs, lint wrappers, and split
+bibliographies, `chapter.adoc` maps each block straight across: **Block 2** unites Ground Rules,
+Mental Models, `43` glossary terms, and floors; **Block 3** unfolds `21` theorems; **Block 4**
+gathers `8` proofs, `24` hazards, probes, and falsification gates; and **Block 5** seals `21`
+verdicts, `8` derived Scripture witnesses, and `21` references.
+--
+
+ifdef::backend-pdf[]
+_Print Edition:_ Chapter 1 Complete 5-Block Edition (`{doc-id}`) | `001-101` +
+(offline `asciidoctor-pdf` + `rouge`).
+endif::[]
+ifndef::backend-pdf[]
+_Reader Edition:_ Complete 5-Block Chapter 1 spine (`{doc-id}`, `{doc-print-span}`) verified via
+strict HTML5 transclusion (`asciidoctor --failure-level=WARN`).
+endif::[]
+
+<<<
+
+toc::[]
+// ------------------------------------------------------------------- end::preamble-lead-abstract[]
+// ---[ O.3: CONDITIONALS & PRINT BOUNDARIES ]-------------------- tag::preamble-book-conditionals[]
+
+'''
+
+<<<
+// --------------------------------------------------------------- end::preamble-book-conditionals[]
+// ---[ O.4: PROVENANCE, GROUND RULES & MENTAL MODELS ]------------------ tag::axioms-movement-map[]
+
+[#chapter-scope]
+== Chapter 1 Foundations: Provenance, Ground Rules, and Mental Models
+
+Chapter 1 (*Vision and Baseline*) lays the intellectual, architectural, hardware, and relational
+floor for the entire five-volume OmniCode Library. Each of the seven sealed leaves (`pp. 001-101`)
+contributes directly to all five blocks of this compiled chapter with zero copy-paste prose:
+
+.Chapter 1 Movement Provenance, Triadic Seal Ledger, and Direct Leaf Map (`7/7 +1:GROUNDED`)
+[%unbreakable,cols="<15,<16,<25,<44",options="header",stripes=even]
+|===
+| Movement | Leaf & Span | Triadic Scripture Seal | Focus & Direct Leaf Link
+
+| *Movement I*
+| Page `01` (`001-013`)
+| `Prov 4:7` / `Col 3:23` -> `John 4:52`
+| xref:page_001-013_why_omnicode_exists_and_sovereignty.adoc#ground-rules[Why OmniCode Exists and
+  Clean Sovereignty] (Kleppmann, Brooks, Knuth, 3-repo ABIs).
+
+| *Movement II*
+| Page `02` (`014-026`)
+| `Rom 12:4` / `1 Cor 12:22` -> `Matt 6:11`
+| xref:page_014-026_the_os_is_the_model_and_equal_footing.adoc#axioms-scope[The OS Is the Model and
+  Equal Footing] (6 organs, `Tier-Up -> Tier-Down`, `1,387 MiB` VRAM).
+
+| *Movement III*
+| Page `03` (`027-042`)
+| `1 Cor 3:10` / `1 Cor 14:40` -> `Exod 3:14`
+| xref:page_027-042_boot_chronology_and_the_eight_track_baton.adoc#boot-ground-rules[Boot
+  Chronology and the Eight-Track Baton] (Earned layers, 4 batons, recovery).
+
+| *Movement IV*
+| Page `04` (`043-057`)
+| `Luke 5:38` / `Prov 24:27` -> `Ps 109:4`
+| xref:page_043-057_clean_room_staging_tree_and_workspace_topology.adoc#staging-ground-rules[The
+  Clean-Room Staging Tree & Workspace Topology] (3 rings, `.gitmodules`, 6 apertures).
+
+| *Movement V*
+| Page `05` (`058-072`)
+| `Exod 26:37` / `1 Cor 6:12` -> `Ps 144:6`
+| xref:page_058-072_five_architectural_pillars_and_four_rung_router.adoc#pillars-ground-rules[Five
+  Architectural Pillars and the Four-Rung Router] (5 brass sockets, Choice Plane, `Write-SSOT`).
+
+| *Movement VI*
+| Page `06` (`073-087`)
+| `Exod 23:30` / `Mark 4:28` -> `Prov 16:15`
+| xref:page_073-087_strangler_fig_cutover_and_baseline_guarantees.adoc#cutover-ground-rules[The
+  Strangler-Fig Cutover & Six Baseline Guarantees] (`Waves A-E`, fold-over, dependability).
+
+| *Movement VII*
+| Page `07` (`088-101`)
+| `Ps 45:1` / `Jer 36:18` -> `Ezek 22:27`
+| xref:page_088-101_creation_through_dictation_and_covenant_thought.adoc#dictation-ground-rules[
+  Creation Through Dictation & Anti-Gatekeeping] (OS-Model Paradox, Vygotsky, open doors).
+|===
+
+[NOTE%unbreakable]
+====
+*Consolidated Archive Provenance (`100%` Vision Absorption):* Movements `I` through `VI`
+(`pp. 001-087`) absorb `100%` of the archived Architecture & Vision baseline monolith (`314` lines
+in `docs/archive/architecture/`, mapped line-for-line inside Movement VI's Archive Exhaustion
+Ledger) while recording live `2026-12-05` disk evolutions (`omnicode/cmake/`, `docs/volume_01..05`,
+six `.gitignore` apertures, and live hardware/test telemetry). The archived monolith remains
+read-only strictly as a provenance witness until `Wave E` (`v1.0.0`).
+====
+
+<<<
+
+include::{p01}[tag=ch-axioms-rules,leveloffset=+1]
+
+include::{p01}[tag=ch-axioms-model]
+
+include::{p02}[tag=ch-axioms-rules,leveloffset=+1]
+
+include::{p02}[tag=ch-axioms-model]
+
+include::{p03}[tag=ch-axioms-rules,leveloffset=+1]
+
+include::{p03}[tag=ch-axioms-model]
+
+include::{p04}[tag=ch-axioms-rules,leveloffset=+1]
+
+include::{p04}[tag=ch-axioms-model]
+
+include::{p05}[tag=ch-axioms-rules,leveloffset=+1]
+
+include::{p05}[tag=ch-axioms-model]
+
+include::{p06}[tag=ch-axioms-rules,leveloffset=+1]
+
+include::{p06}[tag=ch-axioms-model]
+
+include::{p07}[tag=ch-axioms-rules,leveloffset=+1]
+
+include::{p07}[tag=ch-axioms-model]
+// ---------------------------------------------------------------------- end::axioms-movement-map[]
+// ---[ O.5: CONSOLIDATED 43-TERM VOCABULARY ]----------------------------- tag::axioms-vocabulary[]
+
+<<<
+
+[#shared-vocabulary]
+== Consolidated Chapter 1 Domain Vocabulary (Forty-Three Core Terms)
+
+Rather than fragmenting definitions across seven disconnected pockets, every technical and
+pedagogical term across Movements `I` through `VII` stands united below in architectural order so
+everyday learners, systems engineers, and compact `0.5B-7B` local models share one exact glossary:
+
+*Movement I -- Clean Sovereignty and Bedframing (`pp. 001-013`):*
+
+include::{p01}[tag=ch-axioms-vocab]
+
+*Movement II -- The OS Is the Model and Equal Footing (`pp. 014-026`):*
+
+include::{p02}[tag=ch-axioms-vocab]
+
+*Movement III -- Boot Chronology and the Eight-Track Baton (`pp. 027-042`):*
+
+include::{p03}[tag=ch-axioms-vocab]
+
+*Movement IV -- Clean-Room Staging Tree and Workspace Topology (`pp. 043-057`):*
+
+include::{p04}[tag=ch-axioms-vocab]
+
+*Movement V -- Five Architectural Pillars and Four-Rung Router (`pp. 058-072`):*
+
+include::{p05}[tag=ch-axioms-vocab]
+
+*Movement VI -- Strangler-Fig Cutover and Six Baseline Guarantees (`pp. 073-087`):*
+
+include::{p06}[tag=ch-axioms-vocab]
+
+*Movement VII -- Creation Through Dictation and Open-Door Literacy (`pp. 088-101`):*
+
+include::{p07}[tag=ch-axioms-vocab]
+
+// ------------------------------------------------------------------------ end::axioms-vocabulary[]
+// ---[ O.6: CONSOLIDATED VERIFIED FLOOR BOUNDS ]---------------------- tag::axioms-chapter-bounds[]
+
+<<<
+
+[#chapter-bounds]
+== Consolidated Hardware, Workspace, and Runway Floor Bounds
+
+Every architectural claim in Chapter 1 rests on live measurements verified directly on disk across
+all seven movements (`v0.1.3-dev`, `13%` of Cycle `0`):
+
+*Movement I -- Sovereign Ecosystem Floor (`pp. 001-013`):*
+
+include::{p01}[tag=ch-axioms-bounds]
+
+*Movement II -- Local Silicon and VRAM Calibration Floor (`pp. 014-026`):*
+
+include::{p02}[tag=ch-axioms-bounds]
+
+*Movement III -- Track 0 Bedrock and Memory Corridor (`pp. 027-042`):*
+
+include::{p03}[tag=ch-axioms-bounds]
+
+*Movement IV -- Workspace Rings and Version-Control Apertures (`pp. 043-057`):*
+
+include::{p04}[tag=ch-axioms-bounds]
+
+*Movement V -- Five-Pillar Live Telemetry Floor (`pp. 058-072`):*
+
+include::{p05}[tag=ch-axioms-bounds]
+
+*Movement VI -- Strangler-Fig Runway Receipts (`pp. 073-087`):*
+
+include::{p06}[tag=ch-axioms-bounds]
+
+*Movement VII -- Chapter 1 Capstone Assembly Receipts (`pp. 088-101`):*
+
+include::{p07}[tag=ch-axioms-bounds]
+// -------------------------------------------------------------------- end::axioms-chapter-bounds[]
+// ---[ O.7: INCLUDE-HOUSE SIDEBAR & POSTURE ]--------------------------- tag::axioms-mental-model[]
+
+.Mental Model: Consolidating Wrappers While Framing All Five Blocks Together
+[%unbreakable]
+****
+Think of each standalone logical page (`001-013` through `088-101`) as a finished room packed for
+individual transport with its own crate lid (`Cover`), packing list (`TOC`), and shipping label
+(`mini-Bibliography`). When assembling all seven rooms into one roofed Chapter 1 house, we unscrew
+the duplicate shipping crates once and bolt every load-bearing piece -- **Foundations** (Block 2),
+**Theorems** (Block 3), **Proof Benches & Hazards** (Block 4), and **Verdicts & Witnesses**
+(Block 5) -- straight into one continuous structure with zero lost timber and zero copy-paste drift.
+****
+
+// :intake-posture: archetype=axioms|preamble=true|ceiling_cols=100|open_sides=true|no_leak=true
+// ---------------------------------------------------------------------- end::axioms-mental-model[]
+// =========================================================================== end::block-2-axioms[]
+
+// ===[ BLOCK 3: BODY - THEOREM ]============================================ tag::block-3-theorem[]
+// WHY (for everyday builders & systems architects): With all 7 Ground-Rule matrices, 43 vocabulary
+// terms, and hardware floors established in Block 2, all 21 core theorems march uninterrupted here.
+// ---[ T.0: THEOREM INDEX ]--------------------------------------------------- tag::theorem-index[]
+// Maps Chapter 1 Block 3 live transclusions across all seven completed movements (21 theorem tags):
+//   T.1 chapter-movement-01  (Includes 3 tags from Logical Page 01, pp. 001-013)
+//   T.2 chapter-movement-02  (Includes 3 tags from Logical Page 02, pp. 014-026)
+//   T.3 chapter-movement-03  (Includes 3 tags from Logical Page 03, pp. 027-042)
+//   T.4 chapter-movement-04  (Includes 3 tags from Logical Page 04, pp. 043-057)
+//   T.5 chapter-movement-05  (Includes 3 tags from Logical Page 05, pp. 058-072)
+//   T.6 chapter-movement-06  (Includes 3 tags from Logical Page 06, pp. 073-087)
+//   T.7 chapter-movement-07  (Includes 3 tags from Logical Page 07, pp. 088-101)
+//   T.8 theorem-contract     (Handoff & :body-contract: documentation.theorem)
+// ---------------------------------------------------------------------------- end::theorem-index[]
+// ---[ T.1: MOVEMENT I - SOVEREIGNTY TRANSCLUSION ]--------------------- tag::chapter-movement-01[]
+
+[#movement-01-sovereignty]
+== Movement I: Why OmniCode Exists and Clean Sovereignty
+
+Movement I lays the ethical and structural bedrock of the Big House -- establishing offline
+local-first ownership down to bare metal, clean three-repository ABI boundaries, and plain-English
+literacy as an engineering filter (standalone leaf:
+xref:page_001-013_why_omnicode_exists_and_sovereignty.adoc#ground-rules[Logical Page 01,
+pp. 001-013]).
+
+include::{p01}[tag=theorem-owning-the-floor,leveloffset=+1]
+
+include::{p01}[tag=vision-sovereignty,leveloffset=+1]
+
+include::{p01}[tag=dual-audience-contract,leveloffset=+1]
+// ---------------------------------------------------------------------- end::chapter-movement-01[]
+// ---[ T.2: MOVEMENT II - OS-AS-MODEL TRANSCLUSION ]-------------------- tag::chapter-movement-02[]
+
+[#movement-02-os-is-the-model]
+== Movement II: The OS Is the Model and Equal Footing
+
+With sovereignty grounded, Movement II reframes cognition itself: six deterministic operating-system
+organs surround human architects and compact local weights (`0.5B-7B` on `1,387 MiB` compute VRAM)
+so equal footing emerges through compiled rails instead of cloud dependency (standalone leaf:
+xref:page_014-026_the_os_is_the_model_and_equal_footing.adoc#axioms-scope[Logical Page 02,
+pp. 014-026]).
+
+include::{p02}[tag=os-model-isomorphism,leveloffset=+1]
+
+include::{p02}[tag=tier-up-tier-down,leveloffset=+1]
+
+include::{p02}[tag=local-calibration-floor,leveloffset=+1]
+// ---------------------------------------------------------------------- end::chapter-movement-02[]
+// ---[ T.3: MOVEMENT III - BOOT CHRONOLOGY TRANSCLUSION ]--------------- tag::chapter-movement-03[]
+
+[#movement-03-boot-chronology]
+== Movement III: Boot Chronology and the Eight-Track Baton
+
+Movement III puts those sovereign organs into chronological order from cold power-on (`t = 0`)
+through Goal 1 (`Desktop Home`) and Goal 2 (`Cornerstone` cartridges), showing why upward batons
+guarantee reverse-order recovery without panics (standalone leaf:
+xref:page_027-042_boot_chronology_and_the_eight_track_baton.adoc#boot-ground-rules[Logical Page 03,
+pp. 027-042]).
+
+include::{p03}[tag=earned-layers-over-prefixes,leveloffset=+1]
+
+include::{p03}[tag=eight-track-baton-pipeline,leveloffset=+1]
+
+include::{p03}[tag=graceful-recovery-ladder,leveloffset=+1]
+// ---------------------------------------------------------------------- end::chapter-movement-03[]
+// ---[ T.4: MOVEMENT IV - CLEAN-ROOM TREE TRANSCLUSION ]---------------- tag::chapter-movement-04[]
+
+[#movement-04-clean-room-tree]
+== Movement IV: The Clean-Room Staging Tree and Workspace Topology
+
+Movement IV places those eight chronological Tracks onto live disk geometry -- uniting working
+legacy suites, commit-pinned `.gitmodules` gears, and the six-aperture `.gitignore` quarantine
+wall (standalone leaf:
+xref:page_043-057_clean_room_staging_tree_and_workspace_topology.adoc#staging-ground-rules[Logical
+Page 04, pp. 043-057]).
+
+include::{p04}[tag=federated-workspace-rings,leveloffset=+1]
+
+include::{p04}[tag=clean-room-directory-map,leveloffset=+1]
+
+include::{p04}[tag=gitignore-aperture-firewall,leveloffset=+1]
+// ---------------------------------------------------------------------- end::chapter-movement-04[]
+// ---[ T.5: MOVEMENT V - FIVE PILLARS & ROUTER TRANSCLUSION ]----------- tag::chapter-movement-05[]
+
+[#movement-05-five-pillars]
+== Movement V: Five Architectural Pillars and the Four-Rung Router
+
+Movement V seats five brass sockets: `.toml` contracts, zero-heap cartridges, `FaithNet` IPC, the
+`4-Rung Router`, and `Write-SSOT` Books (standalone leaf:
+xref:page_058-072_five_architectural_pillars_and_four_rung_router.adoc#pillars-ground-rules[Logical
+Page 05, pp. 058-072]).
+
+include::{p05}[tag=pillars-data-cartridge-comms,leveloffset=+1]
+
+include::{p05}[tag=four-rung-substrate-router,leveloffset=+1]
+
+include::{p05}[tag=write-ssot-and-track-books,leveloffset=+1]
+// ---------------------------------------------------------------------- end::chapter-movement-05[]
+// ---[ T.6: MOVEMENT VI - STRANGLER-FIG CUTOVER TRANSCLUSION ]---------- tag::chapter-movement-06[]
+
+[#movement-06-strangler-fig]
+== Movement VI: The Strangler-Fig Cutover and Six Baseline Guarantees
+
+Movement VI closes the architectural baseline absorbed from `OMNICODE_ARCHITECTURE_AND_VISION.adoc`
+-- charting `Waves A-E` from `v0.1.3-dev` to `v1.0.0`, pinning `Goal 1` and `Goal 2` fold-over
+preconditions, and binding six permanent dependability guarantees (standalone leaf:
+xref:page_073-087_strangler_fig_cutover_and_baseline_guarantees.adoc#cutover-ground-rules[Logical
+Page 06, pp. 073-087]).
+
+include::{p06}[tag=strangler-fig-five-waves,leveloffset=+1]
+
+include::{p06}[tag=v1-foldover-protocol,leveloffset=+1]
+
+include::{p06}[tag=six-baseline-guarantees,leveloffset=+1]
+// ---------------------------------------------------------------------- end::chapter-movement-06[]
+// ---[ T.7: MOVEMENT VII - CREATION THROUGH DICTATION ]----------------- tag::chapter-movement-07[]
+
+[#movement-07-creation-through-dictation]
+== Movement VII: Creation Through Dictation and Open-Door Literacy
+
+Movement VII closes Chapter 1 by uniting silicon architecture with living human partnership --
+grounding the `OS-Model Paradox`, Four-Stage Dictation Loop, Licklider/Engelbart/Vygotsky intellect
+augmentation, and anti-gatekeeping book pedagogy (standalone leaf:
+xref:page_088-101_creation_through_dictation_and_covenant_thought.adoc#dictation-ground-rules[
+Logical Page 07, pp. 088-101]).
+
+include::{p07}[tag=creation-through-dictation,leveloffset=+1]
+
+include::{p07}[tag=augmenting-thought-without-crutches,leveloffset=+1]
+
+include::{p07}[tag=tearing-down-gatekeeping-walls,leveloffset=+1]
+// ---------------------------------------------------------------------- end::chapter-movement-07[]
+// ---[ T.8: THEOREM HANDOFF & BODY CONTRACT ]------------------------------ tag::theorem-contract[]
+
+All twenty-one core theorem sections across Movements I through VII (`pp. 001-101`) now stand woven
+directly from their seven sealed leaf files with zero duplicated prose. Block 4 now subjects every
+single movement -- plus the compiled spine itself -- to worked counterexamples, operational hazards,
+live-system probes, and falsification gates before Block 5 releases a single closing verdict.
+
+// :body-contract: archetype=documentation.theorem|ceiling_cols=100|open_sides=true|no_leak=true
+// ------------------------------------------------------------------------- end::theorem-contract[]
+// ========================================================================== end::block-3-theorem[]
+
+// ===[ BLOCK 4: AUDIT - PROOFS ]============================================= tag::block-4-proofs[]
+// WHY (Everyday builders + Systems engineers): Unites all 7 worked counterexamples, 24 operational
+// hazards, live domain probes, 28 falsification triggers, and 1 consolidated T4 Chapter Matrix.
+// ---[ P.0: PROOFS INDEX ]----------------------------------------------------- tag::proofs-index[]
+// Maps P.1..P.6 inside Block 4 (Audit - Proofs):
+//   P.1 Consolidated Validity vs. Soundness + 8 Worked Engineering Proofs (Leaves I-VII + Spine)
+//   P.2 Consolidated Operational Hazards Catalog (21 Leaf Hazards + 3 Spine Hazards)
+//   P.3 Consolidated Live-System Probes (Leaves II-VI) + One 8-File/8-PDF Gate
+//   P.4 Consolidated Falsification Criteria (28 Leaf Triggers + Spine Trigger)
+//   P.5 Consolidated Quad-State T4 Matrix | P.6 Proofs Handoff & :audit-contract:
+// ----------------------------------------------------------------------------- end::proofs-index[]
+// ---[ P.1: VALIDITY VS SOUNDNESS & WORKED PROOFS ]-------- tag::proofs-bridge-validity-soundness[]
+
+<<<
+
+[#proofs-audit]
+== Chapter 1 Verification Laboratory: Validity, Soundness, and Worked Proofs
+
+Across every engineering, silicon, version-control, migration, and authorship plane in Chapter 1,
+**Structural Validity** confirms that our `5-Block` wireframes, `100`-column open borders, `89` live
+`tag::[]` transclusions, and `21` consolidated citations compile with zero warnings under strict
+`asciidoctor --failure-level=WARN` and `asciidoctor-pdf --failure-level=WARN`. **Semantic
+Soundness** proves that live hardware telemetry, Track `0` freestanding tests, `.gitignore`
+apertures, `.toml == .tablet` parity, Strangler-Fig guards, and plain-English human-machine voice
+actually hold on real silicon under fault conditions.
+
+The eight worked engineering checks below test every movement in Chapter 1 plus the chapter spine
+itself against concrete failure scenarios:
+
+*Movement I -- App-Layer Lock-In Counterexample (`pp. 001-013`):*
+
+include::{p01}[tag=ch-proofs-check]
+
+*Movement II -- Display-Scanout VRAM Counterexample (`pp. 014-026`):*
+
+include::{p02}[tag=ch-proofs-check]
+
+*Movement III -- Reversed Boot-Order Counterexample (`pp. 027-042`):*
+
+include::{p03}[tag=ch-proofs-check]
+
+*Movement IV -- Quarantine & Submodule Whitespace Counterexample (`pp. 043-057`):*
+
+include::{p04}[tag=ch-proofs-check]
+
+*Movement V -- Glue-State & Rung-4 Drift Counterexample (`pp. 058-072`):*
+
+include::{p05}[tag=ch-proofs-check]
+
+*Movement VI -- Premature Cutover & Big-Bang Freeze Counterexample (`pp. 073-087`):*
+
+include::{p06}[tag=ch-proofs-check]
+
+*Movement VII -- AI Ghostwriting & Smoothness Bias Counterexample (`pp. 088-101`):*
+
+include::{p07}[tag=ch-proofs-check]
+
+*Chapter Spine -- Consolidated Citation & Multi-Block Transclusion Check:*
+
+[#proofs-worked-check]
+.Worked Engineering Check: Why Consolidated Citations & Unique Anchors Must Match Every Leaf
+====
+Suppose Logical Page `03` cites `+<<dijkstra1968>>+` inside `tag::eight-track-baton-pipeline[]`.
+That key resolves inside Page `03` standalone because Page `03` Block 5 `+[bibliography]+` defines
+`+[[[dijkstra1968,1]]]+`. When `chapter.adoc` pulls domain payload across Blocks `2`, `3`, `4`, and
+`5` while consolidating repeated wrappers once, omitting `dijkstra1968` from the consolidated
+chapter bibliography -- or reusing colliding `[#proofs-hazards]` IDs across leaves -- causes strict
+`asciidoctor --failure-level=WARN` to fail immediately. Domain-prefixed leaf anchors paired with
+globally unique `1..21` keys in `chapter.adoc` `C.3` keep all eight files 100% warning-free.
+====
+// --------------------------------------------------------- end::proofs-bridge-validity-soundness[]
+// ---[ P.2: CONSOLIDATED OPERATIONAL HAZARDS ]------------- tag::proofs-hazards-warnings-cautions[]
+
+<<<
+
+[#proofs-hazards]
+=== Consolidated Operational Failure Traps (Twenty-Four Hazards Across Chapter 1)
+
+Every `[WARNING]` trap guarded across Movements `I` through `VII` stands assembled below as one
+diagnostic catalog alongside the chapter spine's own transclusion guards:
+
+*Movement I -- Sovereignty, Lore, and Simplification Hazards (`pp. 001-013`):*
+
+include::{p01}[tag=ch-proofs-hazards]
+
+*Movement II -- VRAM Scanout, Thermal Collapse, and Scaffolding Rot Hazards (`pp. 014-026`):*
+
+include::{p02}[tag=ch-proofs-hazards]
+
+*Movement III -- Boot-Order, Honest Staging, and Framing Hazards (`pp. 027-042`):*
+
+include::{p03}[tag=ch-proofs-hazards]
+
+*Movement IV -- Aperture Unlock, Dual-Tree Drift, and Secret Leakage Hazards (`pp. 043-057`):*
+
+include::{p04}[tag=ch-proofs-hazards]
+
+*Movement V -- Zero-Heap, Python Creep, and Rule-Twin Hazards (`pp. 058-072`):*
+
+include::{p05}[tag=ch-proofs-hazards]
+
+*Movement VI -- Premature Cutover, Coordinate Inflation, and Archive Hazards (`pp. 073-087`):*
+
+include::{p06}[tag=ch-proofs-hazards]
+
+*Movement VII -- Sovereignty Abdication, Gatekeeping, and Calcification Hazards (`pp. 088-101`):*
+
+include::{p07}[tag=ch-proofs-hazards]
+
+*Chapter Spine -- Include-House Assembly Hazards (`chapter.adoc`):*
+
+[WARNING%unbreakable]
+====
+1. *Block-3-Only Amputation Bias:* Transcluding only Block `3` theorems while dropping leaf Axioms,
+   Worked Proofs, Hazards, and Verdicts strips over half the chapter's real engineering substance.
+   Always consolidate standalone packet wrappers once and transclude all five blocks piece by piece.
+2. *Unverified Chapter PDF Binding:* Publishing the compiled Chapter `1` PDF in `pdf/` without
+   visual PNG inspection risks silent Cover spillovers, orphan movement headers, or macro glitches.
+3. *Copy-Paste Duplication or Unescaped Listing Includes:* Pasting leaf prose directly breaks SSOT
+   parity, while unescaped `include::` inside illustrative listings runs during preprocessing. Use
+   `\include::` for examples and live `include::{p0N}[tag=...]` strictly for real transclusions.
+====
+// --------------------------------------------------------- end::proofs-hazards-warnings-cautions[]
+// ---[ P.3: CONSOLIDATED VERIFICATION SUITE ]--------------------- tag::proofs-reproducible-bench[]
+
+<<<
+
+[#proofs-bench]
+=== Consolidated Live-System and Eight-File Verification Suite
+
+Rather than repeating generic documentation lint commands seven times across seven leaves, the
+suite below transcludes each movement's live-system probe (`Movements II..VI`, stripped of local
+wrapper boilerplate via `:omnicode-chapter-mode:`) followed by one unified eight-file and eight-PDF
+publication gate run directly from `omnicode/`:
+
+*Movement II -- Local Silicon & VRAM Telemetry Probe (`hardware_calibration.json`):*
+
+include::{p02}[tag=ch-proofs-probe]
+
+*Movement III -- Track 0 Freestanding Cargo (`350` Tests) & CTest (`43` Probes):*
+
+include::{p03}[tag=ch-proofs-probe]
+
+*Movement IV -- Clean-Room `.gitignore` Apertures & Space-Free `.gitmodules` Gears:*
+
+include::{p04}[tag=ch-proofs-probe]
+
+*Movement V -- Pillar 1 & 5 Seven-Twin `.toml == .tablet == builtin-rev5` Parity:*
+
+include::{p05}[tag=ch-proofs-probe]
+
+<<<
+
+*Movement VI -- Root Quarantine & Wave A Native Go `.agents/` BIOS Audit (`0` Python):*
+
+include::{p06}[tag=ch-proofs-probe]
+
+*Consolidated Eight-File & Eight-PDF Publication Gate (Replaces Seven Local Lint Wrappers):*
+
+[source,bash]
+----
+CH="docs/volume_01_genesis_and_orientation/book_01_genesis_vision_and_architecture"
+DIR="$CH/chapter_01_vision_and_baseline"
+
+# 1. Enforce <= 100-col ceiling & exact 100-col beams across all 8 files
+awk 'length($0) > 100 { print FILENAME ":" FNR ":" length($0) }' "$DIR"/*.adoc
+awk '/^\/\/ (===|---)\[|^\/\/ (===|---).*end::/ && length($0) != 100 {
+  print FILENAME ":" FNR
+}' "$DIR"/*.adoc
+
+# 2. Verify all 89 live tag::[] transclusions & 21 citations via strict HTML5 & PDF
+asciidoctor --failure-level=WARN -o /tmp/ch01_verify.html "$DIR/chapter.adoc" && \
+rm -f /tmp/ch01_verify.html && \
+asciidoctor-pdf --failure-level=WARN \
+  -o "$DIR/pdf/chapter_01_vision_and_baseline.pdf" "$DIR/chapter.adoc"
+
+# 3. Verify syntax, 5-Block wireframe & cryptographic seals across all 8 chapter files
+adocweave check --summary "$DIR"/page_*.adoc "$DIR/chapter.adoc" && \
+./target/release/omnicheck doc "$DIR"/page_*.adoc "$DIR/chapter.adoc" && \
+./target/release/omnicheck seal --verify "$DIR"/page_*.adoc "$DIR/chapter.adoc"
+----
+// ---------------------------------------------------------------- end::proofs-reproducible-bench[]
+// ---[ P.4: CONSOLIDATED FALSIFICATION CRITERIA ]-------- tag::proofs-falsification-accessibility[]
+
+<<<
+
+[#falsification-criteria]
+=== Consolidated Falsification Criteria Across Movements I-VII
+
+Any engineer or everyday reader can disprove Chapter 1's standing claims by demonstrating any
+concrete failure trigger across Movements `I` through `VII` or the chapter spine:
+
+*Movement I -- Sovereignty & Literacy Triggers (`pp. 001-013`):*
+
+include::{p01}[tag=ch-proofs-falsify]
+
+*Movement II -- Silicon Calibration & Equal-Footing Triggers (`pp. 014-026`):*
+
+include::{p02}[tag=ch-proofs-falsify]
+
+*Movement III -- Boot-Order & Recovery Triggers (`pp. 027-042`):*
+
+include::{p03}[tag=ch-proofs-falsify]
+
+<<<
+
+*Movement IV -- Clean-Room Aperture & Gitlink Triggers (`pp. 043-057`):*
+
+include::{p04}[tag=ch-proofs-falsify]
+
+*Movement V -- Five-Pillar & Router Triggers (`pp. 058-072`):*
+
+include::{p05}[tag=ch-proofs-falsify]
+
+*Movement VI -- Strangler-Fig Runway & Guarantee Triggers (`pp. 073-087`):*
+
+include::{p06}[tag=ch-proofs-falsify]
+
+*Movement VII -- Covenant Authorship & Capstone Triggers (`pp. 088-101`):*
+
+include::{p07}[tag=ch-proofs-falsify]
+
+*Chapter Spine -- Five-Block Transclusion Trigger (`chapter.adoc`):*
+
+* [*] *Zero-Warning 5-Block Assembly:* `asciidoctor --failure-level=WARN` and `asciidoctor-pdf`
+  exit `0` across all `89` live `tag::[]` regions, `43` glossary terms, and `21` citations.
+* [*] *Full Eight-File & Eight-PDF Parity:* `omnicheck doc` and `omnicheck seal --verify` report
+  `checked=8 errors=0 VERDICT: +1:PROCEED` with `7` locked leaf PDFs (`001-101`) plus compiled PDF.
+* [ ] *Active Spine Falsification Trigger:* If any leaf payload edit fails to propagate into the
+  compiled Chapter `1` PDF, if any standalone leaf shifts away from its `001-101` span, or if any
+  line exceeds `+<= 100+` columns, `+1:CLEAR` drops immediately to `-1:ROLLBACK`.
+// ------------------------------------------------------- end::proofs-falsification-accessibility[]
+// ---[ P.5: CONSOLIDATED QUAD-STATE T4 AUDIT MATRIX ]-------------- tag::proofs-t4-verdict-matrix[]
+
+<<<
+
+[#proofs-t4-matrix]
+=== Consolidated Quad-State `T4` Chapter Audit Matrix
+
+Consolidating all seven leaf verification matrices into one master gate governs Chapter 1 across
+silicon telemetry, workspace walls, five pillars, cutover runway, covenant authorship, and sealing:
+
+.Consolidated Quad-State `T4` Verification Gate Governing Complete Chapter 1 (`pp. 001-101`)
+[%unbreakable,cols="<17,<17,<33,<33",options="header",stripes=even]
+|===
+| Audit Signal | Closing Position | Observed Chapter & System State | Mandatory Structural Action
+
+| *Clear (`+1`)*
+| `+1:PROCEED`
+| Silicon/Track 0/Git/Rule probes green, `89` live tags + `0` warns, `8/8` `+1:STANDARD` & V2 seals.
+| *Seal Chapter 1:* Pair compiled Chapter `1` PDF beside `001-101` leaf PDFs and open Q&A.
+
+| *Catch (`0`)*
+| `0:AWAIT`
+| Chapter `2` (*Eight-Track Map*), `Waves B-E` code ports, `Phases 2-4` Rust, and `Book 1` held.
+| *Hold Patiently:* Keep `v0.1.3-dev` (`13%`) honest while awaiting Operator review.
+
+| *Throw (`-1`)*
+| `-1:ROLLBACK`
+| Upward `.toml` import, heap alloc in Layer `0/1`, broken `tag::[]`/ref, or line `+> 100+` cols.
+| *Rewind Cleanly:* Repair drifted cog or prose via `DAR`/edit and re-run the suite above.
+
+| *Tripwire (`NULL`)*
+| `NULL:HALT`
+| Non-ASCII/CR byte, secret/corpus tracked in Git, premature `Wave E` fold-over, or bad V2 seal.
+| *Hard Stop:* Lock commits and publication immediately until quarantine and ledger clear.
+|===
+// ----------------------------------------------------------------- end::proofs-t4-verdict-matrix[]
+// ---[ P.6: PROOFS CONTRACT ]----------------------------------------------- tag::proofs-contract[]
+
+All eight worked engineering proofs, twenty-four operational hazards, live-system domain probes,
+consolidated falsification triggers, and eight-file seal gates stand verified below strict ceilings,
+clearing our closing verdicts below.
+
+// :audit-contract: archetype=proofs|lenses=4|t4=4|ceiling_cols=100|open_sides=true|no_leak=true
+// -------------------------------------------------------------------------- end::proofs-contract[]
+// =========================================================================== end::block-4-proofs[]
+
+// ===[ BLOCK 5: CLOSING - STATEMENT ]===================================== tag::block-5-statement[]
+// WHY: Consolidates closing wrappers once while uniting all 21 movement premise verdicts, the full
+// 8-stone derived Scripture witness chain, ecosystem routing, Appendix A, and 21 citations.
+// ---[ C.0: STATEMENT INDEX ]----------------------------------------------- tag::statement-index[]
+// C.1 21 Earned Verdicts | C.2 Routing, T4 Switch & 8 Witnesses | C.3 Appendix & 21 Refs | C.4 Seal
+// -------------------------------------------------------------------------- end::statement-index[]
+// ---[ C.1: TWENTY-ONE EARNED VERDICTS ]-------------------------- tag::statement-premise-verdict[]
+
+<<<
+
+[#statement-verdict]
+== Closing Statement: Twenty-One Earned Verdicts Across Movements I-VII
+
+Walking end to end through Chapter 1's consolidated Foundations (Block 2), twenty-one Core Theorems
+(Block 3), and Verification Laboratory (Block 4) earns twenty-one grounded verdicts across all
+seven movements without dropping a single proof:
+
+*Movement I -- Clean Sovereignty & Dual-Audience Literacy (`pp. 001-013`):*
+
+include::{p01}[tag=ch-closing-verdicts]
+
+*Movement II -- The OS Is the Model & Equal Footing (`pp. 014-026`):*
+
+include::{p02}[tag=ch-closing-verdicts]
+
+*Movement III -- Boot Chronology & Eight-Track Baton (`pp. 027-042`):*
+
+include::{p03}[tag=ch-closing-verdicts]
+
+*Movement IV -- Clean-Room Staging Tree & Apertures (`pp. 043-057`):*
+
+include::{p04}[tag=ch-closing-verdicts]
+
+*Movement V -- Five Architectural Pillars & Four-Rung Router (`pp. 058-072`):*
+
+include::{p05}[tag=ch-closing-verdicts]
+
+*Movement VI -- Strangler-Fig Cutover & Six Baseline Guarantees (`pp. 073-087`):*
+
+include::{p06}[tag=ch-closing-verdicts]
+
+*Movement VII -- Creation Through Dictation & Open Doors (`pp. 088-101`):*
+
+include::{p07}[tag=ch-closing-verdicts]
+
+*Chapter 1 Include-House Synthesis:* By consolidating repeated standalone covers, mini-TOCs,
+doc-lint wrappers, and split bibliographies once -- while transcluding all five blocks piece by
+piece across `89` live `tag::[]` regions -- `chapter_01_vision_and_baseline.pdf` preserves `100%` of
+the domain substance inside `pp. 001-101` with zero copy-paste drift.
+// ---------------------------------------------------------------- end::statement-premise-verdict[]
+// ---[ C.2: ROUTING, T4 SWITCH & EIGHT-STONE WITNESS CHAIN ]----- tag::statement-switch-consumers[]
+
+<<<
+
+[#statement-handoff]
+=== Consolidated Ecosystem Routing, Active `T4` Switch, and Eight-Stone Witness Chain
+
+[horizontal,labelwidth=28,itemwidth=72]
+*Movement I Leaf (`001-013`)*::
+xref:page_001-013_why_omnicode_exists_and_sovereignty.adoc#ground-rules[Logical Page 01]: Why
+OmniCode Exists, Clean Sovereignty, and Plain-English Literacy.
+*Movement II Leaf (`014-026`)*::
+xref:page_014-026_the_os_is_the_model_and_equal_footing.adoc#axioms-scope[Logical Page 02]: The OS
+Is the Model, Equal Footing, and Live Silicon Calibration.
+*Movement III Leaf (`027-042`)*::
+xref:page_027-042_boot_chronology_and_the_eight_track_baton.adoc#boot-ground-rules[Logical Page
+03]: Boot Chronology, Earned Layers, and the Eight-Track Baton.
+*Movement IV Leaf (`043-057`)*::
+xref:page_043-057_clean_room_staging_tree_and_workspace_topology.adoc#staging-ground-rules[Logical
+Page 04]: Clean-Room Staging Tree, Gitlink Gears, and Aperture Quarantine.
+*Movement V Leaf (`058-072`)*::
+xref:page_058-072_five_architectural_pillars_and_four_rung_router.adoc#pillars-ground-rules[Logical
+Page 05]: Five Architectural Pillars, 4-Rung Router, and Write-SSOT Books.
+*Movement VI Leaf (`073-087`)*::
+xref:page_073-087_strangler_fig_cutover_and_baseline_guarantees.adoc#cutover-ground-rules[Logical
+Page 06]: Strangler-Fig Runway (`Waves A-E`), Fold-Over, and Six Baseline Guarantees.
+*Movement VII Leaf (`088-101`)*::
+xref:page_088-101_creation_through_dictation_and_covenant_thought.adoc#dictation-ground-rules[
+Logical Page 07]: Creation Through Dictation, Intellect Augmentation, and Anti-Gatekeeping Literacy.
+*Archived Vision Seed (Exhausted)*::
+xref:../../../archive/architecture/OMNICODE_ARCHITECTURE_AND_VISION.adoc[Archived Architecture &
+Vision Treatise] is `100%` content-exhausted across Movements `I..VI` (retained read-only until
+`Wave E` retirement).
+*Next Chapter Horizon (`0:AWAIT`)*:: Chapter `2` (*The Eight-Track Map and Staged Skeleton*) and
+`Book 1` assembly hold cleanly at `0:AWAIT` pending Operator Chapter `1` review and questioning.
+
+*Consolidated Active Quad-State `T4` Closing Switch:*
+
+* **`+1:PROCEED`:** Strict HTML5 and Chapter PDF builds exit `0` (`0` warnings across `89` live
+  transclusions), `adocweave` `errors=0`, `omnicheck doc` `8/8 +1:STANDARD`, and `omnicheck seal`
+  `8/8 +1:PROCEED`.
+* **`0:AWAIT`:** Chapter `2` (*Eight-Track Map*), `Book 1` compilation, and `Waves B-E` code ports
+  hold cleanly at `0:AWAIT` for Operator review and questioning.
+* **`-1:ROLLBACK`:** Any broken `tag::[]` include, unresolved `+<<citation>>+`, standalone leaf page
+  shift away from `001-101`, or line `+> 100+` cols rewinds into proof-stage repair before sealing.
+* **`NULL:HALT`:** Non-ASCII/CR byte, leaked private path in `omnicode/docs/`, premature `Wave E`
+  fold-over, or tampered `OMNI-SEAL-V2` signature locks chapter publication immediately.
+
+<<<
+
+*Eight-Stone Derived `ALGO-02` Scripture Witness Chain (Movements `I..VII` + Chapter Spine):*
+
+include::{p01}[tag=ch-closing-witness]
+
+include::{p02}[tag=ch-closing-witness]
+
+include::{p03}[tag=ch-closing-witness]
+
+include::{p04}[tag=ch-closing-witness]
+
+include::{p05}[tag=ch-closing-witness]
+
+include::{p06}[tag=ch-closing-witness]
+
+include::{p07}[tag=ch-closing-witness]
+
+[quote, "Proverbs 23:31 (WEB) -- Derived Block 5 Third Key [C70.69[-+0+-]]"]
+____
+Don't look at the wine when it is red, when it sparkles in the cup, when it goes down smoothly.
+____
+// --------------------------------------------------------------- end::statement-switch-consumers[]
+// ---[ C.3: SCHOLARLY REFERENCES ]------------------------------------ tag::statement-back-matter[]
+
+<<<
+
+[appendix]
+[#appendix-reader-audit]
+== Independent Chapter Verification Protocol
+
+Consolidating all seven standalone reader audit guides into one offline checklist, every builder,
+student, or systems engineer can verify Chapter 1 independently without privileged access
+(`Acts 17:11`):
+
+. *Verify All Twenty-One Academic Sources:* Inspect every DOI, arXiv identifier, and print page
+  range in `<<statement-references>>` below (`[1]..[21]`) to test every systems, cognitive-science,
+  and pedagogy citation directly against primary literature.
+. *Verify Live Silicon, Track 0, Git, and Rule Parity:* Run the consolidated live-system probes in
+  <<proofs-bench,Section 11.2>> from `omnicode/` to confirm `1,387 MiB` compute VRAM calibration,
+  Track `0` Cargo/CTest suites, six `.gitignore` apertures, `.gitmodules` pins, `7`-twin `.toml ==
+  .tablet` parity, and native Go `.agents/` audit health (`0` Python).
+. *Verify Eight-File Structure, Transclusion, and Visual PDFs:* Run the eight-file publication gate
+  in <<proofs-bench,Section 11.2>> and compare all seven standalone leaf PDFs (`001-101`) alongside
+  the compiled Chapter `1` PDF in `pdf/`.
+. *Verify All Eight Cryptographic Seals:* Run `./target/release/omnicheck seal --verify` across all
+  seven leaf `.adoc` files and `chapter.adoc` to confirm verbatim Scripture witnesses and
+  `OMNI-SEAL-V2` HMAC-SHA256-96 ledger parity offline.
+
+[bibliography]
+[#statement-references]
+== Consolidated Chapter 1 References (Movements I-VII)
+
+* [[[brooks1975,1]]] Frederick P. Brooks Jr. _The Mythical Man-Month: Essays on Software
+  Engineering_. Addison-Wesley, Reading, MA, 1975 (Ch. 4, "Aristocracy, Democracy, and System
+  Design", pp. 42-43).
+* [[[knuth1984,2]]] Donald E. Knuth. _Literate Programming_. The Computer Journal, 27(2):97-111,
+  1984.
+* [[[kleppmann2019,3]]] Martin Kleppmann, Adam Wiggins, Peter van Hardenberg, and Mark McGranaghan.
+  _Local-First Software: You Own Your Data, in Spite of the Cloud_. Proceedings of the 2019 ACM
+  SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and
+  Software (Onward! '19), pp. 25-37, ACM, 2019 (`doi:10.1145/3359591.3359737`).
+* [[[clark1998,4]]] Andy Clark and David Chalmers. _The Extended Mind_. Analysis, 58(1):7-19,
+  January 1998 (`doi:10.1093/analys/58.1.7`).
+* [[[packer2023,5]]] Charles Packer, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G. Patil,
+  Ion Stoica, and Joseph E. Gonzalez. _MemGPT: Towards LLMs as Operating Systems_. arXiv:2310.08560,
+  2023.
+* [[[belcak2025,6]]] Peter Belcak, Greg Heinrich, Shizhe Diao, Yonggan Fu, Xin Dong,
+  Saurav Muralidharan, Yingyan Celine Lin, and Pavlo Molchanov. _Small Language Models are the
+  Future of Agentic AI_. NVIDIA Research, arXiv:2506.02153, 2025.
+* [[[dijkstra1968,7]]] Edsger W. Dijkstra. _The Structure of the "THE"-Multiprogramming System_.
+  Communications of the ACM, 11(5):341-346, May 1968 (`doi:10.1145/363095.363143`).
+* [[[parnas1972,8]]] David L. Parnas. _On the Criteria To Be Used in Decomposing Systems into
+  Modules_. Communications of the ACM, 15(12):1053-1058, December 1972
+  (`doi:10.1145/361598.361623`).
+* [[[saltzer1984,9]]] Jerome H. Saltzer, David P. Reed, and David D. Clark. _End-to-End Arguments
+  in System Design_. ACM Transactions on Computer Systems, 2(4):277-288, November 1984
+  (`doi:10.1145/357401.357402`).
+* [[[mills1987,10]]] Harlan D. Mills, Michael Dyer, and Richard C. Linger. _Cleanroom Software
+  Engineering_. IEEE Software, 4(5):19-25, September 1987 (`doi:10.1109/MS.1987.231413`).
+* [[[potvin2016,11]]] Rachel Potvin and Josh Levenberg. _Why Google Stores Billions of Lines of Code
+  in a Single Repository_. Communications of the ACM, 59(7):78-87, July 2016
+  (`doi:10.1145/2854146`).
+* [[[mokhov2018,12]]] Andrey Mokhov, Neil Mitchell, and Simon Peyton Jones. _Build Systems a la
+  Carte_. Proceedings of the ACM on Programming Languages, 2(ICFP):Article 79, September 2018
+  (`doi:10.1145/3236774`).
+* [[[lampson1983,13]]] Butler W. Lampson. _Hints for Computer System Design_. ACM Operating Systems
+  Review, 17(5):33-48, October 1983 (`doi:10.1145/800217.806614`).
+* [[[herder2006,14]]] Jorrit N. Herder, Herbert Bos, Ben Gras, Philip C. Homburg, and Andrew S.
+  Tanenbaum. _MINIX 3: A Highly Reliable, Self-Repairing Operating System_. ACM SIGOPS Operating
+  Systems Review, 40(3):80-89, July 2006 (`doi:10.1145/1151374.1151391`).
+* [[[ong2025,15]]] Isaac Ong, Amjad Almahairi, Vincent Wu, Wei-Lin Chiang, Tianhao Wu, Joseph E.
+  Gonzalez, M. Waleed Kadous, and Ion Stoica. _RouteLLM: Learning to Route LLMs with Preference
+  Data_. International Conference on Learning Representations (ICLR), 2025 (`arXiv:2406.18665`).
+* [[[lehman1980,16]]] Meir M. Lehman. _Programs, Life Cycles, and Laws of Software Evolution_.
+  Proceedings of the IEEE, 68(9):1060-1076, September 1980 (`doi:10.1109/PROC.1980.11805`).
+* [[[fowler2004,17]]] Martin Fowler. _Strangler Fig Application_. MartinFowler.com Architectural
+  Bliki, June 2004 (rev. 2024).
+* [[[avizienis2004,18]]] Algirdas Avizienis, Jean-Claude Laprie, Brian Randell, and Carl Landwehr.
+  _Basic Concepts and Taxonomy of Dependable and Secure Computing_. IEEE Transactions on Dependable
+  and Secure Computing, 1(1):11-33, January-March 2004 (`doi:10.1109/TDSC.2004.2`).
+* [[[licklider1960,19]]] J. C. R. Licklider. _Man-Computer Symbiosis_. IRE Transactions on Human
+  Factors in Electronics, HFE-1(1):4-11, March 1960 (`doi:10.1109/THFE2.1960.4503259`).
+* [[[engelbart1962,20]]] Douglas C. Engelbart. _Augmenting Human Intellect: A Conceptual Framework_.
+  SRI Summary Report AFOSR-3223, Stanford Research Institute, Menlo Park, CA, October 1962.
+* [[[vygotsky1978,21]]] Lev S. Vygotsky. _Mind in Society: The Development of Higher Psychological
+  Processes_ (ed. M. Cole, V. John-Steiner, S. Scribner, and E. Souberman). Harvard University
+  Press, Cambridge, MA, 1978 (Ch. 6, pp. 79-91).
+// -------------------------------------------------------------------- end::statement-back-matter[]
+// ---[ C.4: RECONCILIATION & 3RD KEY SEAL ]------------------------ tag::statement-seal-third-key[]
+// Reconciles Block 5 directly with Block 1 (`Luke 1:1`, `Ezra 5:16`, `OMNI-SEAL-V2`), anchors the
+// dual-audience WHY contract, and holds derived 3rd-key ledger fields for minting.
+// WHY: Consolidates standalone wrappers once while weaving all 5 blocks across 89 live tag seams.
+// :closing-contract: archetype=statement|t4_state=+1:PROCEED|t4=4|third_key=true|no_leak=true
+// :scripture-third-key: Proverbs 23:31 (open:WEB) [C70.69[-+0+-]]
+// :scripture-third-key-text: "Don't look at the wine when it is red, when it sparkles in the \
+//   cup, when it goes down smoothly."
+// ----------------------------------------------------------------- end::statement-seal-third-key[]
+// ======================================================================== end::block-5-statement[]

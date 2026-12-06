@@ -174,12 +174,16 @@ pub struct AuditContractProfile {
     pub subsections_found: Vec<(usize, usize)>,
     /// Working rooms `A.1..A.5` (excluding `A.0` and `[WHY]`) missing `DOC: WHAT/WHY/HOW`.
     pub working_rooms_missing_doc: Vec<usize>,
+    /// True when a working room carries a detached `+ - [ DOC:` sub-box instead of welded `DOC:`.
+    pub has_detached_doc_subbox: bool,
     /// Proof rooms `A.1..A.4` missing any `A.x.y:` subsection divider.
     pub working_rooms_missing_subsections: Vec<usize>,
     /// Block 4 lines carrying empty `||                 ||` right gutters.
     pub blank_gutter_lines: Vec<usize>,
     /// Uncommented root `[audit.*]` tables found inside a Cargo-strict manifest.
     pub cargo_audit_forbidden_tables: Vec<(usize, String)>,
+    /// C++ `-fno-exceptions` or `-fno-rtti` violations detected in active Block 4 code.
+    pub cpp_forbidden_errors: Vec<(usize, String)>,
     /// Hard geometry or monotonic/class errors observed inside Block 4.
     pub frame_geometry_errors: Vec<(usize, String)>,
     /// Direct contradictions between declared `@audit_contract` and live Block 4 QA.
@@ -361,9 +365,18 @@ fn extract_audit_profile_inner(
         .then(|| path.map(crate::auditors::opening::is_cmake_module_path))
         .flatten();
     let block_slice = &lines[b4_idx..block5_idx.min(lines.len())];
-    scan_block4_slice(block_slice, b4_line, kind, cargo_strict, rules, &mut prof);
+    scan_block4_slice(
+        block_slice,
+        b4_line,
+        path,
+        kind,
+        cargo_strict,
+        rules,
+        &mut prof,
+    );
     verify_audit_contract_consistency(
         block_slice,
+        path,
         kind,
         cargo_strict,
         cmake_module,
@@ -464,6 +477,7 @@ fn strip_frame_chrome_for_t4(upper: &str) -> String {
 fn scan_block4_slice(
     block_slice: &[&str],
     scan_start_ln: usize,
+    path: Option<&Path>,
     kind: MetadataFileKind,
     cargo_strict: bool,
     rules: &RuleSet,
@@ -598,6 +612,12 @@ fn scan_block4_slice(
             } else if clean.trim_start().starts_with("+ - [")
                 || clean.to_ascii_uppercase().contains("Z=-1 SANCTUARY")
             {
+                if last_room > 0
+                    && !sanctuary_rooms.contains(&last_room)
+                    && clean.trim_start().starts_with("+ - [ DOC:")
+                {
+                    prof.has_detached_doc_subbox = true;
+                }
                 in_sanctuary_aside = true;
             }
 
@@ -764,6 +784,8 @@ fn scan_block4_slice(
         if kind == MetadataFileKind::C {
             inspect_c_block4_line(
                 raw_line,
+                line_no,
+                path,
                 rules,
                 &mut in_c_block_comment,
                 &mut has_bounds_line,
@@ -965,8 +987,11 @@ struct CTriadFlags {
 
 /// Inspects a C/C++ Block 4 line for Block 5 leakage (`main`, echo), heap/includes,
 /// static pins, bounds checks, `_self_audit` / `PREFLIGHT_OK`, and Catch/Throw/Tripwire.
+#[allow(clippy::too_many_arguments)]
 fn inspect_c_block4_line(
     raw_line: &str,
+    line_no: usize,
+    path: Option<&Path>,
     rules: &RuleSet,
     in_c_block_comment: &mut bool,
     has_bounds_line: &mut bool,
@@ -1004,6 +1029,36 @@ fn inspect_c_block4_line(
         prof.observed_has_heap_alloc = true;
         prof.has_block_leakage = true;
     }
+    let is_cpp_ext = path
+        .and_then(|p| p.extension())
+        .and_then(|s| s.to_str())
+        .is_some_and(|e| {
+            e.eq_ignore_ascii_case("hpp")
+                || e.eq_ignore_ascii_case("hh")
+                || e.eq_ignore_ascii_case("cpp")
+                || e.eq_ignore_ascii_case("cc")
+                || e.eq_ignore_ascii_case("cxx")
+        });
+    if is_cpp_ext {
+        for kw in ["throw", "try", "catch"] {
+            if has_standalone_c_ident(active, kw) {
+                prof.cpp_forbidden_errors.push((
+                    line_no,
+                    format!(
+                        "C++ exception keyword `{kw}` forbidden under -fno-exceptions Block 4"
+                    ),
+                ));
+            }
+        }
+        for kw in ["dynamic_cast", "typeid"] {
+            if has_standalone_c_ident(active, kw) {
+                prof.cpp_forbidden_errors.push((
+                    line_no,
+                    format!("C++ RTTI operator `{kw}` forbidden under -fno-rtti Block 4"),
+                ));
+            }
+        }
+    }
     if has_c_call_token(active, "OMNI_STATIC_ASSERT")
         || has_c_call_token(active, "OMNI_TRIPWIRE")
         || has_c_call_token(active, "static_assert")
@@ -1011,18 +1066,29 @@ fn inspect_c_block4_line(
     {
         prof.observed_c_static_asserts += 1;
     }
-    if has_c_call_token(active, "OMNI_CATCH_OR") || has_c_call_token(active, "OMNI_CATCH") {
+    if has_c_call_token(active, "OMNI_CATCH_OR")
+        || has_c_call_token(active, "OMNI_CATCH")
+        || (is_cpp_ext
+            && (active.contains("Status::kAwait") || active.contains("Status::kProceed")))
+    {
         c_triad.has_catch = true;
     }
-    if has_c_call_token(active, "OMNI_THROW_IF") || has_c_call_token(active, "OMNI_THROW") {
+    if has_c_call_token(active, "OMNI_THROW_IF")
+        || has_c_call_token(active, "OMNI_THROW")
+        || (is_cpp_ext && active.contains("Status::kRollback"))
+    {
         c_triad.has_throw = true;
     }
     if has_c_call_token(active, "OMNI_TRIPWIRE")
         || has_c_call_token(active, "OMNI_TRIPWIRE_GATE")
+        || (is_cpp_ext && active.contains("Status::kHalt"))
     {
         c_triad.has_tripwire = true;
     }
-    if active.contains("_self_audit") || active.contains("PREFLIGHT_OK") {
+    if active.contains("_self_audit")
+        || has_c_call_token(active, "self_audit")
+        || active.contains("PREFLIGHT_OK")
+    {
         prof.observed_c_self_audit = true;
     }
     if has_standalone_c_ident(active, "NULL") {
@@ -1565,6 +1631,7 @@ fn scan_dev_deps_and_ctest(
 /// so fabricated contracts fail deterministically with clear diagnostics.
 fn verify_audit_contract_consistency(
     block_slice: &[&str],
+    path: Option<&Path>,
     kind: MetadataFileKind,
     cargo_strict: bool,
     cmake_module: Option<bool>,
@@ -1594,10 +1661,10 @@ fn verify_audit_contract_consistency(
         match k.as_str() {
             "class" => {
                 if kind == MetadataFileKind::Cmake {
-                    if v != "cmake_orchestrator" && v != "cmake_module" {
+                    if !rules.audit_cmake_classes.iter().any(|c| c == v) {
                         prof.contradictions.push(format!(
-                            "@audit_contract declares unknown CMake class '{v}' \
-                             (allowed: [\"cmake_orchestrator\", \"cmake_module\"])"
+                            "@audit_contract declares unknown CMake class '{v}' (allowed: {:?})",
+                            rules.audit_cmake_classes
                         ));
                     } else if cmake_module == Some(true) && v != "cmake_module" {
                         prof.contradictions.push(format!(
@@ -1608,6 +1675,48 @@ fn verify_audit_contract_consistency(
                         prof.contradictions.push(format!(
                             "@audit_contract declares class={v} on CMakeLists.txt; \
                              expected class=cmake_orchestrator"
+                        ));
+                    }
+                } else if kind == MetadataFileKind::C {
+                    if !rules.audit_c_classes.iter().any(|c| c == v) {
+                        prof.contradictions.push(format!(
+                            "@audit_contract declares unknown C/C++ class '{v}' (allowed: {:?})",
+                            rules.audit_c_classes
+                        ));
+                    } else if let Some(ext) =
+                        path.and_then(|p| p.extension()).and_then(|s| s.to_str())
+                    {
+                        let ext_low = ext.to_ascii_lowercase();
+                        let expected_ok = match ext_low.as_str() {
+                            "h" => matches!(v.as_str(), "c_header" | "c_sub_orchestrator"),
+                            "c" => matches!(v.as_str(), "c_unit" | "c_probe"),
+                            "hpp" | "hh" => {
+                                matches!(v.as_str(), "cpp_header" | "cpp_sub_orchestrator")
+                            }
+                            "cpp" | "cc" | "cxx" => {
+                                matches!(v.as_str(), "cpp_unit" | "cpp_probe")
+                            }
+                            _ => true,
+                        };
+                        if !expected_ok {
+                            prof.contradictions.push(format!(
+                                "@audit_contract declares class={v} on .{ext_low} file; \
+                                 expected matching {ext_low} audit class"
+                            ));
+                        }
+                    }
+                } else if kind == MetadataFileKind::Rust {
+                    if !rules.audit_rust_classes.iter().any(|c| c == v) {
+                        prof.contradictions.push(format!(
+                            "@audit_contract declares unknown Rust class '{v}' (allowed: {:?})",
+                            rules.audit_rust_classes
+                        ));
+                    }
+                } else if kind == MetadataFileKind::Go {
+                    if !rules.audit_go_classes.iter().any(|c| c == v) {
+                        prof.contradictions.push(format!(
+                            "@audit_contract declares unknown Go class '{v}' (allowed: {:?})",
+                            rules.audit_go_classes
                         ));
                     }
                 } else if !rules.audit_toml_classes.iter().any(|c| c == v) {
@@ -1871,6 +1980,10 @@ pub fn audit_audit_with_rules(
         hard_failed = true;
         report.push_error(path, Some(ln), msg.clone());
     }
+    for &(ln, ref msg) in &profile.cpp_forbidden_errors {
+        hard_failed = true;
+        report.push_error(path, Some(ln), msg.clone());
+    }
 
     let enforce_guard = !matches!(kind, MetadataFileKind::Adoc | MetadataFileKind::Md);
     if rules.audit_forbid_block_leakage && enforce_guard && profile.has_block_leakage {
@@ -1966,17 +2079,25 @@ pub fn audit_audit_with_rules(
                 .to_string(),
         );
     }
-    if kind == MetadataFileKind::Toml && profile.has_140_frame {
+    if matches!(
+        kind,
+        MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::C
+    ) && profile.has_140_frame
+    {
         if !profile.declared_contract.contains_key("class") {
-            gaps.push(
-                "audit-class (missing class=toml_audit|cargo_audit in @audit_contract)".to_string(),
-            );
+            gaps.push("audit-class (missing class=... in @audit_contract)".to_string());
         }
         if !profile.working_rooms_missing_doc.is_empty() {
             gaps.push(format!(
                 "colocated-doc (rooms {:?} missing DOC: WHAT/WHY/HOW)",
                 profile.working_rooms_missing_doc
             ));
+        }
+        if profile.has_detached_doc_subbox {
+            gaps.push(
+                "detached-doc (replace `+ - [ DOC:` sub-box with welded room DOC: WHAT/WHY/HOW)"
+                    .to_string(),
+            );
         }
         if !profile.working_rooms_missing_subsections.is_empty() {
             gaps.push(format!(
@@ -2134,6 +2255,9 @@ mod tests {
         fn row_code(code: &str, right: &str) -> String {
             format!("{code:<117}// | || {right:<16}||")
         }
+        fn doc_ln(txt: &str, right: &str) -> String {
+            row_hull(&format!("| {txt:<112}|"), right)
+        }
         let cap = format!("// +{}+{}+", "=".repeat(118), "=".repeat(19));
         let box_bot = format!("+{}+", "-".repeat(113));
         [
@@ -2166,43 +2290,50 @@ mod tests {
             row_hull(
                 &format!(
                     "| {:<112}|",
-                    "@audit_contract archetype=c_header|verify=true|validate=true|static_asserts=2"
+                    "[A.4] [EMERGE] Edge | [A.5] [PROOF] Proof Sheet | [A.6] [WHY] Contract"
                 ),
-                "Z=-1 | CONTRACT",
-            ),
-            row_hull(
-                &format!(
-                    "| {:<112}|",
-                    concat!(
-                        "@audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|",
-                        "bounds_checked=true"
-                    )
-                ),
-                "Z=-1 | CONTRACT+",
-            ),
-            row_hull(
-                &format!(
-                    "| {:<112}|",
-                    "@audit_contract+ dar_cell=true|zero_heap=true|no_leak=true"
-                ),
-                "Z=-1 | DAR_CELL",
+                "Z=-1 | MAP2",
             ),
             row_hull(&box_bot, "Z=0 | [/A.0]"),
             row_hull(
-                &format!("+---[ A.1: [VERIFY] STATIC PINS ] {}+", "-".repeat(81)),
+                &format!("+---[ A.1: [VERIFY] ALWAYS PASS STATIC PINS ] {}+", "-".repeat(69)),
                 "Z=0 | A.1: PINS",
+            ),
+            doc_ln("DOC: WHAT - Pins ABI size at compile time.", "[A.1] DOC_WHAT"),
+            doc_ln("DOC: WHY  - Stops layout drift at t=0.", "[A.1] DOC_WHY"),
+            doc_ln("DOC: HOW  - Runs OMNI_STATIC_ASSERT.", "[A.1] DOC_HOW"),
+            row_hull(
+                &format!("| ---[ A.1.1: Static ABI Pins ]{} |", "-".repeat(81)),
+                "[A.1.1] PINS",
             ),
             row_code("OMNI_STATIC_ASSERT(sizeof(int) >= 4U, pin_ok, \"pin\");", "Z=+1 | PIN"),
             row_hull(&box_bot, "Z=0 | [/A.1]"),
             row_hull(
-                &format!("+---[ A.2: [VALIDATE] SELF AUDIT ] {}+", "-".repeat(80)),
+                &format!("+---[ A.2: [VALIDATE] SELF AUDIT NEVER FAIL ] {}+", "-".repeat(69)),
                 "Z=0 | A.2: AUDIT",
+            ),
+            doc_ln("DOC: WHAT - Checks pass and fault paths.", "[A.2] DOC_WHAT"),
+            doc_ln("DOC: WHY  - Proves non-destructive rollback.", "[A.2] DOC_WHY"),
+            doc_ln("DOC: HOW  - Stack-only self-audit probe.", "[A.2] DOC_HOW"),
+            row_hull(
+                &format!("| ---[ A.2.1: Non-Destructive Self-Audit ]{} |", "-".repeat(70)),
+                "[A.2.1] SELF",
             ),
             row_code("static inline int omni_hdr_self_audit(void) { return 1; }", "Z=0 | SELF"),
             row_hull(&box_bot, "Z=0 | [/A.2]"),
             row_hull(
-                &format!("+---[ A.3: [TRIAD] CATCH / THROW / TRIPWIRE TRIAD ] {}+", "-".repeat(63)),
+                &format!(
+                    "+---[ A.3: [TRIAD] LIVE ASSERTIONS & CATCH / THROW / TRIPWIRE ] {}+",
+                    "-".repeat(51)
+                ),
                 "Z=0 | A.3: T4",
+            ),
+            doc_ln("DOC: WHAT - Runs live relational triad gate.", "[A.3] DOC_WHAT"),
+            doc_ln("DOC: WHY  - Gates +1/0/-1/-2 honestly.", "[A.3] DOC_WHY"),
+            doc_ln("DOC: HOW  - Runs live triad gate order.", "[A.3] DOC_HOW"),
+            row_hull(
+                &format!("| ---[ A.3.1: Live Signal Triad Gate ]{} |", "-".repeat(74)),
+                "[A.3.1] GATE",
             ),
             row_code("OMNI_TRIPWIRE(sizeof(int) >= 4U, t_pin, \"triad_wire\");", "Z=0 | WIRE"),
             row_code("static inline int omni_hdr_triad_gate(int ok) {", "Z=0 | GATE"),
@@ -2216,6 +2347,72 @@ mod tests {
                 "Z=-1 | TRIAD",
             ),
             row_hull(&box_bot, "Z=0 | [/A.3]"),
+            row_hull(
+                &format!("+---[ A.4: [EMERGE] EMERGENCE & DAR_MAP ] {}+", "-".repeat(73)),
+                "Z=0 | A.4: EMR",
+            ),
+            doc_ln("DOC: WHAT - Maps emergence and DAR targets.", "[A.4] DOC_WHAT"),
+            doc_ln("DOC: WHY  - Localizes faults cleanly.", "[A.4] DOC_WHY"),
+            doc_ln("DOC: HOW  - Lists DAR_MAP pointers.", "[A.4] DOC_HOW"),
+            row_hull(
+                &format!("| ---[ A.4.1: DAR Fault Map ]{} |", "-".repeat(83)),
+                "[A.4.1] DAR",
+            ),
+            row_hull(
+                &format!("| {:<112}|", "DAR_MAP 1: sec=A.1 | target=abi_pins | res=R20"),
+                "[A.4.1] DAR1",
+            ),
+            row_hull(&box_bot, "Z=0 | [/A.4]"),
+            row_hull(
+                &format!("+---[ A.5: [PROOF] PROOF SHEET ] {}+", "-".repeat(82)),
+                "Z=0 | A.5: PRF",
+            ),
+            doc_ln("DOC: WHAT - Summarizes Proof Sheet verdict.", "[A.5] DOC_WHAT"),
+            doc_ln("DOC: WHY  - Separates Valid from Sound.", "[A.5] DOC_WHY"),
+            doc_ln("DOC: HOW  - Emits VALIDITY/SOUNDNESS/T4.", "[A.5] DOC_HOW"),
+            row_hull(
+                &format!(
+                    "| {:<112}|",
+                    "PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | T4_VERDICT=+1:PROCEED"
+                ),
+                "[A.5] PS",
+            ),
+            row_hull(&box_bot, "Z=0 | [/A.5]"),
+            row_hull(
+                &format!(
+                    "  + - [ A.6: [WHY] DUAL WHY & CONTRACT | Z=-1 SANCTUARY ] {}+",
+                    "-".repeat(55)
+                ),
+                "Z=-1 | A.6",
+            ),
+            row_hull(
+                &format!(
+                    "  : {:<110}:",
+                    concat!(
+                        "@audit_contract class=c_header|archetype=c_header|",
+                        "verify=true|validate=true|static_asserts=2"
+                    )
+                ),
+                "Z=-1 | CONTRACT",
+            ),
+            row_hull(
+                &format!(
+                    "  : {:<110}:",
+                    concat!(
+                        "@audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|",
+                        "bounds_checked=true"
+                    )
+                ),
+                "Z=-1 | CONTRACT+",
+            ),
+            row_hull(
+                &format!(
+                    "  : {:<110}:",
+                    "@audit_contract+ dar_cell=true|zero_heap=true|no_leak=true"
+                ),
+                "Z=-1 | DAR_CELL",
+            ),
+            row_hull(&format!("  +{} +", " -".repeat(55)), "Z=-1 | FLOOR"),
             cap,
             "// BLOCK 5: CLOSING BLOCK".to_string(),
         ]
@@ -2553,7 +2750,7 @@ mod tests {
 
         let c_missing_room = sample_standard_c_audit_header().replacen(
             "[A.3] [TRIAD] T4",
-            "[A.3] [TRIAD] [A.4] [EMERGE]",
+            "[A.3] [TRIAD] [A.9] [EMERGE]",
             1,
         );
         let mut r_mr = CheckReport::default();
@@ -2972,6 +3169,126 @@ mod tests {
         );
         assert!(a_root.profile.cmake_delegates_probe_include);
         assert_eq!(r_root.error_count(), 0, "{:?}", r_root.issues);
+    }
+
+    #[test]
+    fn test_audit_sec3_all_aligned_templates_standard_and_cpp_negative_gates() {
+        let rules = RuleSet::builtin_rev5();
+        let cases: &[(&str, MetadataFileKind, &str, &str)] = &[
+            (
+                "audit_block.toml",
+                MetadataFileKind::Toml,
+                "#",
+                include_str!("../../../templates/toml/audit_block.toml"),
+            ),
+            (
+                "Cargo.toml",
+                MetadataFileKind::Toml,
+                "#",
+                include_str!("../../../templates/toml/audit_block_cargo.toml"),
+            ),
+            (
+                "CMakeLists.txt",
+                MetadataFileKind::Cmake,
+                "#",
+                include_str!("../../../templates/cmake/audit_block.cmake"),
+            ),
+            (
+                "cmake/audit_block_module.cmake",
+                MetadataFileKind::Cmake,
+                "#",
+                include_str!("../../../templates/cmake/audit_block_module.cmake"),
+            ),
+            (
+                "audit_block.h",
+                MetadataFileKind::C,
+                "//",
+                include_str!("../../../templates/c/audit_block.h"),
+            ),
+            (
+                "audit_block.c",
+                MetadataFileKind::C,
+                "//",
+                include_str!("../../../templates/c/audit_block.c"),
+            ),
+            (
+                "audit_block.hpp",
+                MetadataFileKind::C,
+                "//",
+                include_str!("../../../templates/c/audit_block.hpp"),
+            ),
+            (
+                "audit_block.cpp",
+                MetadataFileKind::C,
+                "//",
+                include_str!("../../../templates/c/audit_block.cpp"),
+            ),
+        ];
+        for &(fname, kind, pfx, src) in cases {
+            let full = format!(
+                "{pfx} BLOCK 1:\n{pfx} BLOCK 2:\n{pfx} BLOCK 3:\n{src}{pfx} BLOCK 5:\n"
+            );
+            let mut rep = CheckReport::default();
+            let assess = audit_audit_with_rules(Path::new(fname), &full, kind, &rules, &mut rep);
+            assert_eq!(rep.error_count(), 0, "{fname} -> {:?}", rep.issues);
+            assert_eq!(
+                assess.tier,
+                AuditTier::Standard,
+                "{fname} expected Standard, gaps={:?}",
+                assess.gaps
+            );
+        }
+
+        // Extension/class mismatch across .h / .c / .hpp / .cpp must fail.
+        let h_tmpl = format!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n{}// BLOCK 5:\n",
+            include_str!("../../../templates/c/audit_block.h")
+        );
+        let mut r_hc = CheckReport::default();
+        let a_hc = audit_audit_with_rules(
+            Path::new("wrong_unit.c"),
+            &h_tmpl,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_hc,
+        );
+        assert_eq!(a_hc.tier, AuditTier::Misaligned);
+        assert!(r_hc.issues.iter().any(|i| i.message.contains("matching c audit class")));
+
+        let hpp_tmpl = format!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n{}// BLOCK 5:\n",
+            include_str!("../../../templates/c/audit_block.hpp")
+        );
+        let mut r_cpp = CheckReport::default();
+        let a_cpp = audit_audit_with_rules(
+            Path::new("wrong_unit.cpp"),
+            &hpp_tmpl,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_cpp,
+        );
+        assert_eq!(a_cpp.tier, AuditTier::Misaligned);
+        assert!(r_cpp.issues.iter().any(|i| i.message.contains("matching cpp audit class")));
+
+        // C++ -fno-exceptions and -fno-rtti rejection in Block 4.
+        let cpp_bad = concat!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n",
+            "// @audit_contract class=cpp_header | archetype=cpp_header_abi | no_leak=true\n",
+            "inline int bad_exc(int x) { if (x < 0) { throw x; } return x; }\n",
+            "inline void* bad_rtti(void* p) { return dynamic_cast<void*>(p); }\n",
+            "// BLOCK 5:\n",
+        );
+        let mut r_bad = CheckReport::default();
+        let a_bad = audit_audit_with_rules(
+            Path::new("bad_audit.hpp"),
+            cpp_bad,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_bad,
+        );
+        assert_eq!(a_bad.tier, AuditTier::Misaligned);
+        assert!(r_bad.issues.iter().any(|i| i.message.contains("-fno-exceptions")));
+        assert!(r_bad.issues.iter().any(|i| i.message.contains("-fno-rtti")));
     }
 
     // -------------------------------------------------------------------------

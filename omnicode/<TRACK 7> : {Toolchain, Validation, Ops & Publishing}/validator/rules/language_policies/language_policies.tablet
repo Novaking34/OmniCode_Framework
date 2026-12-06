@@ -13,7 +13,7 @@
 || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                         | || [M.3] COORD     ||
 || | @interface_rev Rev 5                                                                                               | || [M.3] REV5 LOCK ||
 || | @created       2026-11-21                                                                                          | || [M.3] CREATED   ||
-|| | @updated       2026-11-29                                                                                          | || [M.3] UPDATED   ||
+|| | @updated       2026-12-05                                                                                          | || [M.3] UPDATED   ||
 || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                            | || [M.3] AUTHORS   ||
 || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                    | || [M.3] ORIGIN    ||
 || | @wx_safe       true                                                                                                | || [M.1] WX_SAFE   ||
@@ -96,12 +96,14 @@
 || +---[ B.1: C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY | Z=0 COGS ]----------------------------------------+ || [B.1] C_POLICY  ||
 || | ROOM 3.1: C / C++ POLYGLOT MATRIX & FREESTANDING BEDROCK POLICY                                                    | || [ROOM 3.1] HDR  ||
 || | c_standards        : c99 | c11 | c17 | c23                                                                         | || [B.1] C_STDS    ||
-|| | cpp_standards      : c++20 | c++23                                                                                 | || [B.1] CXX_STDS  ||
+|| | cpp_standards      : c++17 | c++20 | c++23                                                                         | || [B.1] CXX_STDS  ||
 || | zero_heap_layers   : bedrock                                                                                       | || [B.1] ZERO_HEAP ||
 || | test_exempt_dirs   : tests                                                                                         | || [B.1] TEST_EX   ||
 || | forbidden_includes : <stdio.h> | <stdlib.h> | <string.h>                                                           | || [B.1] NO_INC    ||
 || | forbidden_allocs   : malloc | calloc | realloc | free                                                              | || [B.1] NO_ALLOC  ||
-|| | doc_markers        : /** | /// | @role | PURPOSE & ARCHITECTURAL ROLE:                                             | || [B.1] DOC_MK    ||
+|| | doc_markers        : /** | /**< | /// | @role | PURPOSE & ARCHITECTURAL ROLE:                                      | || [B.1] DOC_MK    ||
+|| | ast_doc_markers    : /** | /*! | /**<                                                                              | || [B.1] AST_DOC   ||
+|| | forbid_framed_line_doc : true                                                                                      | || [B.1] NO_SLSH   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 || +---[ B.2: OMNICODE .OMNI / .TAPE SPINE & W^X POLICY | Z=0 COGS ]----------------------------------------------------+ || [B.2] OMNI_POL  ||
 || | ROOM 3.2: OMNICODE .OMNI / .TAPE SPINE & W^X POLICY                                                                | || [ROOM 3.2] HDR  ||
@@ -111,7 +113,7 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 || +---[ B.3: RUST HYGIENE & DEPENDENCY FIREWALL POLICY | Z=0 COGS ]----------------------------------------------------+ || [B.3] RUST_POL  ||
 || | ROOM 3.3: RUST HYGIENE & DEPENDENCY FIREWALL POLICY                                                                | || [ROOM 3.3] HDR  ||
-|| | doc_prefixes      : //!  | ///                                                                                     | || [B.3] DOC_PRE   ||
+|| | doc_prefixes      : //! | /// | /*! | /**                                                                          | || [B.3] DOC_PRE   ||
 || | max_external_deps : 0                                                                                              | || [B.3] ZERO_DEP  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 || +---[ B.4: PASSIVE CONFIG SHAPES (.FRAME / .SLATE INVARIANTS) | Z=0 COGS ]-------------------------------------------+ || [B.4] CFG_POL   ||
@@ -173,7 +175,7 @@
 || +---[ A.1: MACHINE-READABLE POLICY BOUNDS | Z=0 PARITY ]-------------------------------------------------------------+ || [A.1] PARITY    ||
 || | ROOM 4.1: MACHINE-READABLE POLICY BOUNDS                                                                           | || [ROOM 4.1] HDR  ||
 || | c_std_count         : 4                                                                                            | || [A.1] C_CNT     ||
-|| | cpp_std_count       : 2                                                                                            | || [A.1] CXX_CNT   ||
+|| | cpp_std_count       : 3                                                                                            | || [A.1] CXX_CNT   ||
 || | tape_spine_count    : 5                                                                                            | || [A.1] TAPE_CNT  ||
 || | flow_op_count       : 5                                                                                            | || [A.1] FLOW_CNT  ||
 || | config_op_count     : 2                                                                                            | || [A.1] CFG_CNT   ||

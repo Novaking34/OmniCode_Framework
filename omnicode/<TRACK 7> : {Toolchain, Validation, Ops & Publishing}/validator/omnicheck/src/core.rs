@@ -999,15 +999,36 @@ fn scan_sovereign_card_close(
     vault_cols: usize,
 ) -> Option<(usize, usize)> {
     let mut close_idx = open_idx;
+    let mut in_multiline_doc = false;
     for (idx, line) in lines.iter().enumerate().take(max_scan).skip(open_idx + 1) {
+        if !in_multiline_doc && crate::auditors::metadata::is_multiline_doc_window_open(line) {
+            if line.len() > max_cols {
+                break;
+            }
+            in_multiline_doc = true;
+            continue;
+        }
         let b = strip_vault_comment_prefix(line);
-        if is_sovereign_wide_cap(line, max_cols, vault_cols) {
+        if !in_multiline_doc && is_sovereign_wide_cap(line, max_cols, vault_cols) {
             close_idx = idx;
             continue;
         }
         let framed_row =
             (line.contains("# | ||") || line.contains("// | ||") || line.contains("| ||"))
                 && line.ends_with("||");
+        if in_multiline_doc {
+            if line.contains("*/") {
+                in_multiline_doc = false;
+                if framed_row {
+                    continue;
+                }
+                break;
+            }
+            if line.trim_start().starts_with('*') && line.len() <= max_cols {
+                continue;
+            }
+            break;
+        }
         let keeps_span = (b.starts_with("+==[") && line.len() <= vault_cols && b.ends_with('+'))
             || b.starts_with("||")
             || b.starts_with('|')

@@ -62,6 +62,7 @@ use std::process::ExitCode;
 use crate::auditors::adoc::audit_adoc_content_with_rules;
 use crate::auditors::md::audit_md_content_with_rules;
 use crate::auditors::c_src::audit_c_content_with_rules;
+use crate::auditors::cmake::audit_cmake_content_with_rules;
 use crate::auditors::frame::audit_frame_with_pair_with_rules;
 use crate::auditors::go_src::audit_go_content_with_rules;
 use crate::auditors::omni_tape::audit_omni_tape_content_with_rules;
@@ -201,6 +202,11 @@ pub enum CheckCmd {
     },
     /// Audit one or more TOML manifests or data contracts.
     Toml {
+        /// File paths to audit.
+        paths: Vec<PathBuf>,
+    },
+    /// Audit one or more CMake orchestrators or module scripts.
+    Cmake {
         /// File paths to audit.
         paths: Vec<PathBuf>,
     },
@@ -671,6 +677,9 @@ pub fn parse_check_args(args: &[String]) -> Result<CheckInvocation, CliError> {
         },
         "toml" => CheckCmd::Toml {
             paths: require_paths("toml", rest)?,
+        },
+        "cmake" => CheckCmd::Cmake {
+            paths: require_paths("cmake", rest)?,
         },
         "tablet" => CheckCmd::Tablet {
             paths: require_paths("tablet", rest)?,
@@ -1308,6 +1317,7 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
             "doc" => "omnicheck doc <file.adoc...>: Audit AsciiDoc 5-Block, ASCII, links & CLI",
             "md" => "omnicheck md <file.md...>: Audit Markdown 5-Block, fences & links",
             "toml" => "omnicheck toml <file.toml...>: Audit TOML 5-Block, Block 4/5 & zero-deps",
+            "cmake" => "omnicheck cmake <file.cmake...>: Audit CMake 5-Block, parens & live T4",
             "tablet" => "omnicheck tablet <file.tablet...>: Audit 100-col vault & pillars",
             "frame" => "omnicheck frame <file.frame...>: Audit 80-col beam frame & W^X",
             "slate" => "omnicheck slate <file.slate...>: Audit .slate roster & zero-deps",
@@ -1370,6 +1380,7 @@ pub fn write_check_help(topic: Option<&str>, out: &mut impl Write) {
     let _ = writeln!(out, "  doc <file.adoc...>    Audit AsciiDoc docs & local links");
     let _ = writeln!(out, "  md <file.md...>       Audit Markdown 5-Block, fences & links");
     let _ = writeln!(out, "  toml <file.toml...>   Audit TOML 5-Block & zero-deps");
+    let _ = writeln!(out, "  cmake <file.cmake...> Audit CMake orchestrators & modules");
     let _ = writeln!(out, "  tablet <file.tablet.> Audit 100-col vault & pillars");
     let _ = writeln!(out, "  frame <file.frame...> Audit 80-col beam frames & Track parity");
     let _ = writeln!(out, "  slate <file.slate...> Audit .slate rosters & zero-deps");
@@ -1755,6 +1766,11 @@ pub fn run_check_invocation(
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
             audit_file_list(paths, &rules, &mut report, audit_toml_content_with_rules);
             label = "toml";
+        }
+        CheckCmd::Cmake { paths } => {
+            let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
+            audit_file_list(paths, &rules, &mut report, audit_cmake_content_with_rules);
+            label = "cmake";
         }
         CheckCmd::Tablet { paths } => {
             let rules = resolve_active_rules(inv.opts.rules_dir.as_deref(), &mut report);
@@ -3279,6 +3295,54 @@ mod tests {
         assert_eq!(out_line.len(), 143);
         assert!(out_line.contains(new_seal));
         assert!(updated.ends_with('\n'));
+    }
+
+    #[test]
+    fn test_cli_sec3_cmake_subcommand_parse_help_and_exec() {
+        let parsed = parse_check_args(&vec_args(&["cmake", "CMakeLists.txt", "mod.cmake"]))
+            .expect("valid cmake args");
+        assert!(matches!(
+            parsed.cmd,
+            CheckCmd::Cmake { ref paths } if paths.len() == 2
+        ));
+        assert!(parse_check_args(&vec_args(&["cmake"])).is_err());
+
+        let mut help_out = Vec::new();
+        let mut help_err = Vec::new();
+        let hc = run_standalone_cli(&vec_args(&["cmake", "--help"]), &mut help_out, &mut help_err);
+        assert_eq!(hc, ExitCode::from(EXIT_PROCEED));
+        assert!(String::from_utf8_lossy(&help_out).contains("omnicheck cmake"));
+
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map_or(0, |d| d.as_nanos());
+        let tmp = std::env::temp_dir().join(format!("omni_cli_cmake_{stamp}"));
+        let _ = fs::remove_dir_all(&tmp);
+        fs::create_dir_all(&tmp).unwrap();
+        let mod_p = tmp.join("sample_mod.cmake");
+        fs::write(
+            &mod_p,
+            "# BLOCK 1:\n# BLOCK 2:\ninclude_guard(GLOBAL)\n\
+             # BLOCK 3:\n# BLOCK 4:\n# BLOCK 5:\n",
+        )
+        .unwrap();
+
+        let mut out = Vec::new();
+        let mut err = Vec::new();
+        let code = run_standalone_cli(
+            &vec_args(&["cmake", "-q", &mod_p.display().to_string()]),
+            &mut out,
+            &mut err,
+        );
+        assert_eq!(
+            code,
+            ExitCode::from(EXIT_PROCEED),
+            "out={} err={}",
+            String::from_utf8_lossy(&out),
+            String::from_utf8_lossy(&err)
+        );
+        assert!(String::from_utf8_lossy(&out).contains("OMNICHECK [cmake]"));
+        let _ = fs::remove_dir_all(&tmp);
     }
 
     // -------------------------------------------------------------------------
