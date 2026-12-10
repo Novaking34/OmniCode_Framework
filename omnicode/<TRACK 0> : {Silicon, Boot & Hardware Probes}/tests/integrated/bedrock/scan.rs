@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-27                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -68,6 +68,7 @@ use omnicode_track0::scan::{                                                    
 const INT_SCAN_TYPES_HDR: &str = "include/bedrock/scan/types.h";                                                     // | || [O.3] HDR_TYP   ||
 const INT_SCAN_PARSE_HDR: &str = "include/bedrock/scan/parse.h";                                                     // | || [O.3] HDR_PRS   ||
 const INT_SCAN_VAULT_HDR: &str = "include/bedrock/scan/vault.h";                                                     // | || [O.3] HDR_VLT   ||
+const INT_SCAN_IDENT_HDR: &str = "include/bedrock/scan/identity.h";                                                  // | || [O.3] HDR_IDN   ||
 const INT_SCAN_HUB_HDR: &str = "include/bedrock/scan/scan.h";                                                        // | || [O.3] HDR_HUB   ||
 const INT_SCAN_TAPE_REL: &str = "bedrock/omni/scan/scan.tape";                                                       // | || [O.3] OMN_TAP   ||
 const INT_SCAN_OMNI_REL: &str = "bedrock/omni/scan/scan.omni";                                                       // | || [O.3] OMN_OMN   ||
@@ -183,11 +184,12 @@ fn test_int_scan_sec3_invariants_c_headers_and_143_walls() {                    
     let typ_h = core::str::from_utf8(&common::track0_file(INT_SCAN_TYPES_HDR)).unwrap().to_owned();                  // | || [A.3] T3_HT     ||
     let prs_h = core::str::from_utf8(&common::track0_file(INT_SCAN_PARSE_HDR)).unwrap().to_owned();                  // | || [A.3] T3_HP     ||
     let vlt_h = core::str::from_utf8(&common::track0_file(INT_SCAN_VAULT_HDR)).unwrap().to_owned();                  // | || [A.3] T3_HV     ||
+    let idn_h = core::str::from_utf8(&common::track0_file(INT_SCAN_IDENT_HDR)).unwrap().to_owned();                  // | || [A.3] T3_HI     ||
     let hub_h = core::str::from_utf8(&common::track0_file(INT_SCAN_HUB_HDR)).unwrap().to_owned();                    // | || [A.3] T3_HH     ||
     assert!(typ_h.contains("OMNI_TABLET_VAULT_COLS") && typ_h.contains("OMNI_SCAN_ERR_WX_HALT"));                    // | || [A.3] T3_AT     ||
     assert!(prs_h.contains("omni_validate_ascii_span") && prs_h.contains("omni_parse_u8_slice"));                    // | || [A.3] T3_AP     ||
     assert!(vlt_h.contains("omni_validate_tablet_row"));                                                             // | || [A.3] T3_AV1    ||
-    assert!(vlt_h.contains("omni_parse_schema_identity_toml"));                                                      // | || [A.3] T3_AV2    ||
+    assert!(idn_h.contains("omni_parse_schema_identity_toml"));                                                      // | || [A.3] T3_AV2    ||
     assert!(hub_h.contains("OMNI_SCAN_NEED_TYPES") && hub_h.contains("OMNI_SCAN_NEED_VAULT"));                       // | || [A.3] T3_AH     ||
     assert!(hub_h.contains("OMNI_SCAN_INTERFACE_REV") && hub_h.contains("OMNI_SCAN_MASK_ALL"));                      // | || [A.3] T3_AR     ||
 }                                                                                                                    // | || [A.3] T3_END    ||

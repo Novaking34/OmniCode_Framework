@@ -1,456 +1,710 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | TRACK 0 STANDALONE C/C++ CHASSIS PROBE (Option A 143+1 LF = 144 B)    | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Floor 1 Chassis Probe (C99..C++23) | [Z:+1] META || [Z:+1] METADATA ||
+// || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +===[ FILE:IDENTITY | TRACK 0 FLOOR 1 STANDALONE STAGED C99..C23 & C++20..23 CHASSIS ABI TEST DRIVER ]============+ || [Z:+1] IDENTITY ||
-// ||                                                                                                                     ||                 ||
-// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [REQ] M.1..M.3  ||
-// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | ||                 ||
-// || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/chassis/c_chassis_test.c        | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.2 ID    ||
-// || | @id            omnicode.track0.tests.unit.bedrock.c_chassis                                                     | ||                 ||
-// || | @group         track0.tests.unit                                                                                | ||                 ||
-// || | @layer         Track 0 Floor 1 Verification - Standalone C/C++ Staged Hardware Chassis Gate                     | ||                 ||
-// || | @archetype     operational | c_test_driver                                                                      | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.3 VER   ||
-// || | @version       0.1.3-dev                                                                                        | ||                 ||
-// || | @coordinate    16% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
-// || | @interface_rev Rev 5                                                                                            | ||                 ||
-// || | @created       2026-11-26                                                                                       | ||                 ||
-// || | @updated       2026-11-27                                                                                       | ||                 ||
-// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
-// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
+// || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [M.0] INDEX     ||
+// || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.| || [M.0] ITEM_1    ||
+// || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, 6-stage DAG, 4 leaves, Hub PODs & laws.  | || [M.0] ITEM_2    ||
+// || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.        | || [M.0] ITEM_3    ||
+// || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Floor 1 probe brief.    | || [M.0] ITEM_4    ||
+// || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).     | || [M.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+// || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]----------------+ || [REQ] M.1..M.3  ||
+// || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
+// || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/tests/unit/bedrock/chassis/c_chassis_test.c        | || [M.1] FILE      ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.2] IDENTITY  ||
+// || | @id            omnicode.track0.tests.unit.bedrock.c_chassis                                                     | || [M.2] ID        ||
+// || | @group         track0.tests.unit                                                                                | || [M.2] GROUP     ||
+// || | @layer         Track 0 Verification Layer - Floor 1 Standalone Polyglot C/C++ Chassis Probe                     | || [M.2] LAYER     ||
+// || | @archetype     standalone_c_driver | c_probe | floor1_chassis_verification                                      | || [M.2] KIND      ||
+// || | @ontology      <ACTIVE> <hosted_probe> [ c_probe ] | Option A 143+1 LF = 144 B | Floor 1 Standalone Driver      | || [M.2] ONTOLOGY  ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
+// || | @version       0.1.4-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
+// || | @created       2026-11-26                                                                                       | || [M.3] CREATED   ||
+// || | @updated       2026-12-07                                                                                       | || [M.3] UPDATED   ||
+// || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
+// || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [REQ] M.4..M.6  ||
-// || | @system        OmniCode Track 0 Bedrock Chassis ABI Probe                                                       | ||                 ||
-// || | @role          Verify Floor 0 prelude.h + Staged Floor 1 chassis.h (0x00..0x0F) standalone without bedrock.h    | ||                 ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; 6-Standard C/C++ CTest Matrix Verified)                       | ||                 ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
-// || | @chassis       zero-deps | c99..c23 + c++20..23 | zero_heap | standalone_floor1_probe                           | ||                 ||
-// || | @scale         O(1) stack-only verification across 5 staged inclusions & 4 ontological sections (B.1..B.4)      | ||                 ||
-// || | @format        c_test_driver                                                                                    | || [EXT] FORMAT    ||
-// || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> 16-bit..64-bit                                            | || [EXT] LADDER    ||
-// || | @envelope      NULL:HALT | RESCUE=80 | COMPACT=100 | CONTENT=121 | SOVEREIGN=143                                | || [EXT] ENVELOPE  ||
-// || | @tags          track0 bedrock chassis staged standalone c99 c11 c17 c23 cxx20 cxx23                             | || [EXT] CUSTOM    ||
-// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: bedrock/prelude.h, bedrock/chassis/chassis.h | out: CMake CTest + tests/common/mod.rs        | ||                 ||
-// || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; 80 banner).    | ||                 ||
-// || |                2. Standalone Floor 1 Boundary: NEVER includes bedrock.h (proves Floor 0 -> Floor 1 autonomy).   | ||                 ||
-// || |                3. Stages 0x00 -> 0x01 -> 0x03 -> 0x07 -> 0x0F monotonically before running B.1..B.4 audits.     | ||                 ||
+// || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
+// || | @system        OmniCode Track 0 Verification & Hardware Parity Matrix                                           | || [M.4] SYSTEM    ||
+// || | @role          Verify Floor 1 chassis.h Staging (0x00..0x0F), 4 Leaves & 20B Hub Flight Card Without bedrock.h  | || [M.4] ROLE      ||
+// || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; 6-Standard C/C++ Standalone Chassis Driver)     | || [M.4] MATURITY  ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
+// || | @chassis       zero-deps | C99, C11, C17, C23, C++20, C++23 Standalone Binaries (-Werror -Wpedantic)            | || [M.5] PROFILE   ||
+// || | @scale         O(6) stages (0x00->0x01->0x05->0x07->0x0F->0x0F) + O(16) sweep + 4 leaves + 20B Hub Flight Card  | || [M.5] SCALE     ||
+// || | @wx_safe       false                                                                                            | || [M.5] WX_SAFE   ||
+// || | @format        c_probe | reentrant_dag_stage_probe | 4x4_dar_audit                                              | || [EXT] FORMAT    ||
+// || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> 16-bit..64-bit across host and synthetic probes           | || [EXT] LADDER    ||
+// || | @envelope      NULL:HALT (-2) | ROLLBACK (-1) | AWAIT (0) | PROCEED (+1)                                        | || [EXT] ENVELOPE  ||
+// || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
+// || | @seams         in: bedrock/prelude.h, bedrock/chassis/chassis.h | out: CTest + tests/system/bedrock/chassis.rs  | || [M.6] WIRING    ||
+// || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).               | || [M.6] INVAR 1   ||
+// || |                2. Standalone Floor 1 Boundary: NEVER includes bedrock.h (proves Floor 0 -> Floor 1 autonomy).   | || [M.6] INVAR 2   ||
+// || |                3. Stages 0x00->0x01->0x05->0x07->0x0F->0x0F & SEALED 0->1 before Block 3 Hub execution.         | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+// ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
 // ||   : @scripture_kjv Exodus 26:28                                                                                   : || [KJV 0] ANCHOR  ||
-// ||   :   "And the middle bar in the midst of the boards shall reach from end to end." [C9.76[-++00]]                 : ||                 ||
+// ||   :   "And the middle bar in the midst of the boards shall reach from end to end." [C9.76[-++00]]                 : || [Z:-1] ANCHOR+  ||
 // ||   : @scripture_web Exodus 36:33                                                                                   : || [WEB +1] LIGHT  ||
-// ||   :   "He made the middle bar to pass through in the midst of the boards from the one end to the other." [C10.169]: ||                 ||
-// ||   :   Coordinates: [C9.76[-++00]] (Exodus 26:28) | [C10.169[+--+0]] (Exodus 36:33) dual-witness anchor            : ||                 ||
-// ||   : @principle     Staged Floor 1 leaves lock together end-to-end across C99, C11, C17, C23, and C++20..23 gates  : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:3311a430899f620801e3974a:73f171ab14fdd667391ab848fd0459b0e0d57310252216aa      : || [SEAL] V2:OPEN  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
+// ||   :   "He made the middle bar to pass through in the midst of the boards from the one end to the other." [C10.169]: || [Z:-1] LIGHT+   ||
+// ||   :   Coordinates: [C9.76[-++00]] (Exodus 26:28) | [C10.169[+--+0]] (Exodus 36:33) dual-witness anchor            : || [Z:-1] COORDS   ||
+// ||   : @principle     Staged Floor 1 leaves lock together end-to-end across C99, C11, C17, C23, and C++20..23 gates  : || [M.7] BRIDGE    ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:48d1a647300ebfa7ab5fe7d3:c7e56fea8fcf78cd195e165b60b48a90c1fce74c240dbdca      : || [SEAL] V2:OPEN  ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
-// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : ||                 ||
-// ||   :   For Everyday Builders: Proves each hardware chassis piece (CPU/OS, viewports, cache cells, and 12B probe)   : || [M.8] HUMAN     ||
-// ||   :     loads cleanly step by step and works together without needing the full bedrock hub first.                 : ||                 ||
-// ||   :   For Systems Programmers & Architects: Walks re-entrant chassis.h staging 0x00 -> 0x01 -> 0x03 -> 0x07 ->    : || [M.8] ENGINE    ||
-// ||   :     0x0F across C99..C23 & C++20..23 and verifies surface routing, silicon cells, 12B POD & triad gates.      : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+// ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
+// ||   :   For Everyday Builders: Confirms all 4 Floor 1 hardware pieces and the chassis hub load cleanly step-by-step : || [M.8] HUMAN     ||
+// ||   :     or all at once across every C and C++ standard without needing the full bedrock hub yet.                  : || [M.8] HUMAN+    ||
+// ||   :   For Systems Programmers & Architects: Standalone driver stepping chassis.h through 0x00..0x05..0x07..0x0F,  : || [M.8] ENGINE    ||
+// ||   :     verifying OMNI_CHASSIS_SEALED 0->1, all 4 leaves & 20B Hub Flight Card non-mutation across 6 compilers.   : || [M.8] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
+// ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
+// ||   : @metadata_contract archetype=c_probe | modules=10 | tags=25 | seal=V2 | wx_safe=false | no_leak=true          : || [M.9] CONTRACT  ||
+// ||   : Identity, standalone Floor 1 posture & ALGO-02 V2 witness locked cleanly; yielding Static Hemisphere X.       : || [M.9] HANDOFF   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | STAGED FLOOR 1 INTAKE           | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-// || Level 2 Chambers: O.1 Guard | O.2 Firewall | O.3 Pins | O.4 Envelope | O.5 Host | O.6 Domain | O.7 Model | O.8 Gate || [Z:0] BLUEPRINT ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | 6-Stage Floor 1 Chassis Intake | [Z:+1] THRESHOLD  || [Z:+1] OPENING  ||
+// || Level 2 Chambers: [O.0] Index | [O.1] 6-Stage DAG | [O.2] Firewall | [O.3] Pins | [O.4] Bounds | [O.5..O.6] Gate    || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ O.1: Header Once-Guard [OMITTED on .c Test Driver] | Z=0 THRESHOLD ]----------------------------------------+ || [O.1] GUARD     ||
-// ||   + - [ DOC: Standalone Translation Unit Guard Policy ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||   : Everyday: Because this is a runnable C test program and not a shared header, it needs no include guard macro. : ||                 ||
-// ||   : Systems : Translation unit entrypoints omit #ifndef guards cleanly (C.3 guard_close=omitted matches O.1).     : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.2: Staged Floor 0 + Floor 1 Inclusion Firewall (NO bedrock.h!) | Z=0 FIREWALL ]---------------------------+ || [O.2] FIREWALL  ||
-#include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
-#define OMNI_CHASSIS_NEED_NONE 1                                                                                     // | || [O.2] STG0_REQ  ||
-#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.2] STG0_INC  ||
-enum omnicode_cchs_stage0 { OMNI_CCHS_S0_MASK = (int)OMNI_CHASSIS_ACTIVE_MASK };                                     // | || [O.2] STG0_PIN  ||
-#define OMNI_CHASSIS_NEED_TARGET 1                                                                                   // | || [O.2] STG1_REQ  ||
-#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.2] STG1_INC  ||
-enum omnicode_cchs_stage1 { OMNI_CCHS_S1_MASK = (int)OMNI_CHASSIS_ACTIVE_MASK };                                     // | || [O.2] STG1_PIN  ||
-#define OMNI_CHASSIS_NEED_VIEW 1                                                                                     // | || [O.2] STG2_REQ  ||
-#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.2] STG2_INC  ||
-enum omnicode_cchs_stage2 { OMNI_CCHS_S2_MASK = (int)OMNI_CHASSIS_ACTIVE_MASK };                                     // | || [O.2] STG2_PIN  ||
-#define OMNI_CHASSIS_NEED_CELLS 1                                                                                    // | || [O.2] STG3_REQ  ||
-#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.2] STG3_INC  ||
-enum omnicode_cchs_stage3 { OMNI_CCHS_S3_MASK = (int)OMNI_CHASSIS_ACTIVE_MASK };                                     // | || [O.2] STG3_PIN  ||
-#define OMNI_CHASSIS_NEED_PROBE 1                                                                                    // | || [O.2] STG4_REQ  ||
-#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.2] STG4_INC  ||
-enum omnicode_cchs_stage4 { OMNI_CCHS_S4_MASK = (int)OMNI_CHASSIS_ACTIVE_MASK };                                     // | || [O.2] STG4_PIN  ||
+// || +---[ O.0: Opening Index & Floor 1 Probe Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [REQ] O.0 INDEX ||
+// || | - [class]  c_probe : Standalone C99..C++23 Floor 1 probe (prelude.h + chassis.h + <stdio.h>; zero bedrock.h).   | || [O.0] HOST_CLS  ||
+// || | - [O.1]    6-Stage Floor 1 Staging : Steps 0x00->0x01->0x05->0x07->0x0F->0x0F & captures SEALED 0 -> 1 latch.   | || [O.0] ITEM_1    ||
+// || | - [O.2]    Hosted Test Firewall    : Mounts <stdio.h> strictly inside test driver; never touches bedrock.h.     | || [O.0] ITEM_2    ||
+// || | - [O.3]    Driver Rev 5 & T4 Pins  : Locks OMNI_C_CHASSIS_TEST_REV=5, T4 codes & hoisted Block 3 test vectors.  | || [O.0] ITEM_3    ||
+// || | - [O.4]    Corridor & Dialect Scope: Documents 16-mask coherence bounds & 6-standard (-Werror -Wpedantic) tiers.| || [O.0] ITEM_4    ||
+// || | - [O.5..6] Dual Model & Intake Gate: Everyday/Systems lens & @intake_posture contract yielding to Block 3.      | || [O.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+// || +---[ O.1: Staged Re-Entrant Floor 1 Chassis Activation (0x00 -> 0x01 -> 0x05 -> 0x07 -> 0x0F) | Z=0 THRESHOLD ]--+ || [O.1] STAGING   ||
+// || | DOC: WHAT - Steps chassis.h through 6 monotonic stages including out-of-order base fork 0x05 (cells before view)| || [O.1] DOC_WHAT  ||
+// || | DOC: WHY  - Proves base leaves are orthogonal and OMNI_CHASSIS_SEALED latches 0 -> 1 strictly at 0x0F.          | || [O.1] DOC_WHY   ||
+// || | DOC: HOW  - Mounts prelude.h, captures ACTIVE_MASK & SEALED per pass, then clears NEED_* for bare 0x0F + repeat.| || [O.1] DOC_HOW   ||
+#include "bedrock/prelude.h"                                                                                         // | || [O.1] PRELUDE   ||
+#define OMNI_CHASSIS_NEED_NONE 1                                                                                     // | || [O.1] STG0_REQ  ||
+#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.1] STG0_INC  ||
+enum {                                                                                                               // | || [O.1] CAP_S0A   ||
+  OMNI_CCHS_MASK_STG0 = (unsigned)OMNI_CHASSIS_ACTIVE_MASK,                                                          // | || [O.1] CAP_S0M   ||
+  OMNI_CCHS_SEAL_STG0 = (unsigned)OMNI_CHASSIS_SEALED                                                                // | || [O.1] CAP_S0S   ||
+};                                                                                                                   // | || [O.1] CAP_S0E   ||
+#define OMNI_CHASSIS_NEED_TARGET 1                                                                                   // | || [O.1] STG1_REQ  ||
+#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.1] STG1_INC  ||
+enum {                                                                                                               // | || [O.1] CAP_S1A   ||
+  OMNI_CCHS_MASK_STG1 = (unsigned)OMNI_CHASSIS_ACTIVE_MASK,                                                          // | || [O.1] CAP_S1M   ||
+  OMNI_CCHS_SEAL_STG1 = (unsigned)OMNI_CHASSIS_SEALED                                                                // | || [O.1] CAP_S1S   ||
+};                                                                                                                   // | || [O.1] CAP_S1E   ||
+#define OMNI_CHASSIS_NEED_CELLS 1                                                                                    // | || [O.1] STG2_REQ  ||
+#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.1] STG2_INC  ||
+enum {                                                                                                               // | || [O.1] CAP_S2A   ||
+  OMNI_CCHS_MASK_STG2 = (unsigned)OMNI_CHASSIS_ACTIVE_MASK,                                                          // | || [O.1] CAP_S2M   ||
+  OMNI_CCHS_SEAL_STG2 = (unsigned)OMNI_CHASSIS_SEALED                                                                // | || [O.1] CAP_S2S   ||
+};                                                                                                                   // | || [O.1] CAP_S2E   ||
+#define OMNI_CHASSIS_NEED_VIEW 1                                                                                     // | || [O.1] STG3_REQ  ||
+#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.1] STG3_INC  ||
+enum {                                                                                                               // | || [O.1] CAP_S3A   ||
+  OMNI_CCHS_MASK_STG3 = (unsigned)OMNI_CHASSIS_ACTIVE_MASK,                                                          // | || [O.1] CAP_S3M   ||
+  OMNI_CCHS_SEAL_STG3 = (unsigned)OMNI_CHASSIS_SEALED                                                                // | || [O.1] CAP_S3S   ||
+};                                                                                                                   // | || [O.1] CAP_S3E   ||
+#undef OMNI_CHASSIS_NEED_TARGET                                                                                      // | || [O.1] CLR_TGT   ||
+#undef OMNI_CHASSIS_NEED_CELLS                                                                                       // | || [O.1] CLR_CL    ||
+#undef OMNI_CHASSIS_NEED_VIEW                                                                                        // | || [O.1] CLR_VW    ||
+#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.1] STG4_AUTO ||
+enum {                                                                                                               // | || [O.1] CAP_S4A   ||
+  OMNI_CCHS_MASK_STG4 = (unsigned)OMNI_CHASSIS_ACTIVE_MASK,                                                          // | || [O.1] CAP_S4M   ||
+  OMNI_CCHS_SEAL_STG4 = (unsigned)OMNI_CHASSIS_SEALED                                                                // | || [O.1] CAP_S4S   ||
+};                                                                                                                   // | || [O.1] CAP_S4E   ||
+#include "bedrock/chassis/chassis.h"                                                                                 // | || [O.1] STG5_IDEM ||
+enum {                                                                                                               // | || [O.1] CAP_S5A   ||
+  OMNI_CCHS_MASK_STG5 = (unsigned)OMNI_CHASSIS_ACTIVE_MASK,                                                          // | || [O.1] CAP_S5M   ||
+  OMNI_CCHS_SEAL_STG5 = (unsigned)OMNI_CHASSIS_SEALED                                                                // | || [O.1] CAP_S5S   ||
+};                                                                                                                   // | || [O.1] CAP_S5E   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+// || +---[ O.2: Standalone Verification Firewall & Console Output Header | Z=0 FIREWALL ]------------------------------+ || [O.2] FIREWALL  ||
+// || | DOC: WHAT - Includes hosted <stdio.h> strictly for CTest PASS/FAIL reporting without touching bedrock.h.        | || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Test-exempt hosted driver prints diagnostic tokens while Floor 0..1 headers stay 100% freestanding. | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Imports <stdio.h> after 0x0F bare chassis activation so header freestanding discipline stays proven.| || [O.2] DOC_HOW   ||
 #include <stdio.h>                                                                                                   // | || [O.2] STDIO     ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.3: Immutable C Chassis Test ABI & Section Pins | Z=0 PINS ]-----------------------------------------------+ || [REQ] O.3 PINS  ||
-/** @brief Expected Chassis ABI revision pinned at Rev 5. */                                                         // | || [O.3] DOC_REV   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+// || +---[ O.3: Driver Revision, Quad-State T4 Switch & Hoisted Test Vector Pins | Z=0 AXIOMS ]------------------------+ || [REQ] O.3 PINS  ||
+// || | DOC: WHAT - Pins Rev 5 driver contract, +1/0/-1/-2 T4 verdicts, POD sizes & hoisted Block 3 test vectors.       | || [O.3] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps Block 3 completely free of bare magic numbers across C99..C23 and C++20..23 strict builds.    | || [O.3] DOC_WHY   ||
+// || | DOC: HOW  - Defines OMNI_C_CHASSIS_* pins matching target.h, view.h, cells.h, probe.h & chassis.h ABI axioms.   | || [O.3] DOC_HOW   ||
+/** @brief Standalone Floor 1 chassis probe interface revision pin (Rev 5). */                                       // | || [O.3] DOC_REV   ||
 #define OMNI_C_CHASSIS_TEST_REV OMNI_U_CONST(5)                                                                    // ==| || [PIN] REV=5     ||
-/** @brief Expected sizeof(omnicode_chassis_probe_t) byte layout (12B). */                                           // | || [O.3] DOC_PRB   ||
+/** @brief Driver T4 verdict +1:PROCEED when all Floor 1 stages, leaves & Hub Flight Cards pass. */                  // | || [O.3] DOC_P1    ||
+#define OMNI_C_CHASSIS_T4_PROCEED 1                                                                                  // | || [PIN] PROCEED   ||
+/** @brief Driver T4 verdict 0:AWAIT when staged/fallback hold applies cleanly. */                                   // | || [O.3] DOC_P0    ||
+#define OMNI_C_CHASSIS_T4_AWAIT 0                                                                                    // | || [PIN] AWAIT     ||
+/** @brief Driver T4 verdict -1:ROLLBACK when a stage, leaf, or Hub card assertion fails. */                         // | || [O.3] DOC_N1    ||
+#define OMNI_C_CHASSIS_T4_ROLLBACK (-1)                                                                              // | || [PIN] ROLLBACK  ||
+/** @brief Driver T4 verdict NULL:HALT (-2) when a critical DAR tripwire aborts execution. */                        // | || [O.3] DOC_NL    ||
+#define OMNI_C_CHASSIS_T4_HALT (-2)                                                                                  // | || [PIN] HALT      ||
+/** @brief Expected stack POD sizes & silicon geometry pins (8B cfg, 12B probe, 20B card, 576B). */                  // | || [O.3] DOC_ABI   ||
+#define OMNI_C_CHASSIS_CFG_BYTES OMNI_U_CONST(8)                                                                     // | || [PIN] CFG=8     ||
 #define OMNI_C_CHASSIS_PROBE_BYTES OMNI_U_CONST(12)                                                                  // | || [PIN] PROBE=12  ||
-/** @brief Expected slab byte invariant (9 * 64B = 4 * 144B = 576B). */                                              // | || [O.3] DOC_SLB   ||
+#define OMNI_C_CHASSIS_FC_BYTES OMNI_U_CONST(20)                                                                     // | || [PIN] FC=20     ||
 #define OMNI_C_CHASSIS_SLAB_IDEAL OMNI_U_CONST(576)                                                                  // | || [PIN] SLAB=576  ||
-/** @brief Expected register-bank stride alignment invariant (256B = 4 * 64B). */                                    // | || [O.3] DOC_REG   ||
 #define OMNI_C_CHASSIS_REGBANK_IDEAL OMNI_U_CONST(256)                                                               // | || [PIN] REG=256   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.4: Elastic Fallback Corridor (MIN / IDEAL / MAX) | Z=0 ENVELOPE ]-----------------------------------------+ || [O.4] ENVELOPE  ||
-#define OMNI_C_CHASSIS_MIN_COLS OMNI_VIEW_COLS_RESCUE                                                                // | || [O.4] MIN=80    ||
-#define OMNI_C_CHASSIS_IDEAL_COLS OMNI_VIEW_COLS_CONTENT                                                             // | || [O.4] IDEAL=121 ||
-#define OMNI_C_CHASSIS_MAX_COLS OMNI_VIEW_COLS_SOVEREIGN                                                             // | || [O.4] MAX=143   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.5: Static Host Bit Width, Endianness & Elastic Tier | Z=0 HOST ]------------------------------------------+ || [O.5] HOST      ||
-#ifndef OMNI_C_CHASSIS_ELASTIC_TIER                                                                                  // | || [O.5] CHK_ET    ||
-#define OMNI_C_CHASSIS_ELASTIC_TIER 1                                                                                // | || [DFLT] TIER=1   ||
-#endif /* OMNI_C_CHASSIS_ELASTIC_TIER */                                                                             // | || [O.5] END_ET    ||
-#define OMNI_C_CHASSIS_HOST_BITS OMNI_PTR_BITS                                                                       // | || [HOST] PTR_BITS ||
-#define OMNI_C_CHASSIS_HOST_TRITS OMNI_HOST_TRIT_LANES                                                               // | || [HOST] TRITS    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ O.6: Standalone Chassis Test Verdict Enum | Z=0 ONTOLOGY ]--------------------------------------------------+ || [O.6] ONTOLOGY  ||
-/// @brief Quad-state T4 outcome for standalone C/C++ chassis probes.                                                // | || [O.6] DOC_ST1   ||
-/// @note Everyday: Emits PROCEED, AWAIT, ROLLBACK, or HALT per section.                                             // | || [O.6] DOC_ST2   ||
-/// @note Systems: Signed enum matching C99..C23 and C++20..23 chassis gates.                                        // | || [O.6] DOC_ST3   ||
-enum omnicode_c_chassis_verdict {                                                                                    // | || [O.6] EN_OPEN   ||
-  OMNI_CCHS_PROCEED = 1,                                                                                           // ==| || [+1] PROCEED    ||
-  OMNI_CCHS_AWAIT = 0,                                                                                               // | || [0] AWAIT       ||
-  OMNI_CCHS_ROLLBACK = -1,                                                                                           // | || [-1] ROLLBACK   ||
-  OMNI_CCHS_HALT = -2                                                                                                // | || [NULL] HALT     ||
-};                                                                                                                   // | || [O.6] EN_CLOSE  ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ O.7: Dual-Audience Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] O.7 MODEL||
-// ||   : For Everyday Builders: Walks Floor 1 leaves on stage after stage before running Body B.1..B.4 verification.   : || [O.7] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Pulls only prelude.h + staged chassis.h without bedrock.h across all    : || [O.7] ENGINE    ||
-// ||   :   C99..C23 & C++20..23 dialect targets to prove split-guard autonomy and viewport/silicon/probe parity.       : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ O.8: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] O.8 GATE ||
-// ||   : @intake_posture wx_safe=true|hosted_stdio=true|zero_heap=true|read_only=true                                  : || [O.8] POSTURE1  ||
-// ||   : @intake_posture+ freestanding_headers=false|bedrock_umbrella=omitted|chambers=O.1..O.8|omit=O.1_guard         : || [O.8] POSTURE2  ||
-// ||   : Static Hemisphere X settled across stages 0x00..0x0F; yielding context cleanly across OPENING --> BODY.       : ||                 ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
+#define OMNI_C_CHASSIS_SRAM_6T OMNI_U_CONST(6)                                                                       // | || [PIN] SRAM=6    ||
+#define OMNI_C_CHASSIS_PAGE_4K OMNI_U_CONST(4096)                                                                    // | || [PIN] PAGE=4096 ||
+#define OMNI_C_CHASSIS_HUGE_MULT OMNI_U_CONST(512)                                                                   // | || [PIN] HUGE=512  ||
+#define OMNI_C_CHASSIS_SLAB_FACTOR OMNI_U_CONST(2)                                                                   // | || [PIN] FAC=2     ||
+/** @brief Hoisted Block 3 viewport & silicon edge test vectors (zero bare literals in Block 3). */                  // | || [O.3] DOC_VEC   ||
+#define OMNI_CCHS_VW_SUB79 ((uint16_t)OMNI_U_CONST(79))                                                              // | || [O.3] VW_79     ||
+#define OMNI_CCHS_VW_RES80 ((uint16_t)OMNI_U_CONST(80))                                                              // | || [O.3] VW_80     ||
+#define OMNI_CCHS_VW_CMP100 ((uint16_t)OMNI_U_CONST(100))                                                            // | || [O.3] VW_100    ||
+#define OMNI_CCHS_VW_CNT121 ((uint16_t)OMNI_U_CONST(121))                                                            // | || [O.3] VW_121    ||
+#define OMNI_CCHS_VW_SUB142 ((uint16_t)OMNI_U_CONST(142))                                                            // | || [O.3] VW_142    ||
+#define OMNI_CCHS_VW_SOV143 ((uint16_t)OMNI_U_CONST(143))                                                            // | || [O.3] VW_143    ||
+#define OMNI_CCHS_RW_MIN24 ((uint16_t)OMNI_U_CONST(24))                                                              // | || [O.3] RW_24     ||
+#define OMNI_CCHS_RW_VGA25 ((uint16_t)OMNI_U_CONST(25))                                                              // | || [O.3] RW_25     ||
+#define OMNI_CCHS_RW_IDL40 ((uint16_t)OMNI_U_CONST(40))                                                              // | || [O.3] RW_40     ||
+#define OMNI_CCHS_CL_BAD17 ((uint16_t)OMNI_U_CONST(17))                                                              // | || [O.3] CL_17     ||
+#define OMNI_CCHS_CL_BAD256 ((uint16_t)OMNI_U_CONST(256))                                                            // | || [O.3] CL_256    ||
+#define OMNI_CCHS_SM_BAD4 ((uint16_t)OMNI_U_CONST(4))                                                                // | || [O.3] SM_4      ||
+#define OMNI_CCHS_SM_BAD128 ((uint16_t)OMNI_U_CONST(128))                                                            // | || [O.3] SM_128    ||
+#define OMNI_CCHS_MOD_BAD99 ((uint8_t)OMNI_U_CONST(99))                                                              // | || [O.3] MOD_99    ||
+#define OMNI_CCHS_CANARY_U8 ((uint8_t)OMNI_U_CONST(0xA5))                                                            // | || [O.3] CAN_U8    ||
+#define OMNI_CCHS_CANARY_U16 ((uint16_t)OMNI_U_CONST(0x5A5A))                                                        // | || [O.3] CAN_U16   ||
+#define OMNI_CCHS_RC_S2 2                                                                                            // | || [O.3] RC_S2     ||
+#define OMNI_CCHS_RC_S3 3                                                                                            // | || [O.3] RC_S3     ||
+#define OMNI_CCHS_RC_S4 4                                                                                            // | || [O.3] RC_S4     ||
+#define OMNI_CCHS_RC_S5 5                                                                                            // | || [O.3] RC_S5     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+// || +---[ O.4: Standalone Driver Bounds Envelope & Polyglot Compiler Matrix | Z=0 ENVELOPE ]--------------------------+ || [O.4] ENVELOPE  ||
+// || | DOC: WHAT - Locks 16-mask coherence sweep (9 valid subsets) & 6-standard (-Wall -Wextra -Wpedantic -Werror).    | || [O.4] DOC_WHAT  ||
+// || | DOC: WHY  - Verifies out-of-order base fork 0x05 in live preprocessing & Hub Flight Cards across C99..C++23.    | || [O.4] DOC_WHY   ||
+// || | DOC: HOW  - Runs standalone atop prelude.h + chassis.h with zero bedrock.h and zero heap allocations.           | || [O.4] DOC_HOW   ||
+// || | BOUNDS: masks=0x00..0x0F (9/16 coherent) | stds=C99/C11/C17/C23/C++20/C++23 | heap=0 | bedrock_umbrella=0       | || [O.4] CORRIDOR  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+// ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [O.5] MODEL     ||
+// ||   : For Everyday Builders: Climbs Floor 1 piece by piece including loading cells before view, then verifies bare  : || [O.5] HUMAN     ||
+// ||   :   auto-load flips the Floor 1 hub seal on cleanly without needing the full bedrock hub yet.                   : || [O.5] HUMAN+    ||
+// ||   : For Systems Programmers & Architects: Proves monotonic 0x00->0x01->0x05->0x07->0x0F->0x0F staging and         : || [O.5] ENGINE    ||
+// ||   :   OMNI_CHASSIS_SEALED 0->1 latching across 6 ISO standards with zero bedrock.h umbrella mounted.              : || [O.5] ENGINE+   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
+// ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] GATE      ||
+// ||   : @intake_posture class=c_probe | wx_safe=false | zero_deps=false | zero_heap=true | freestanding=false         : || [O.6] POSTURE1  ||
+// ||   : @intake_posture+ polyglot=true | extern_c=false | asm_safe=false | width_ceiling=143 | record_bytes=144       : || [O.6] POSTURE2  ||
+// ||   : @intake_posture+ no_leak=true                                                                                 : || [O.6] POSTURE3  ||
+// ||   : All 6 Floor 1 stage & SEALED snapshots locked; yielding cleanly to Block 3 Standalone Floor 1 Suites.         : || [O.6] READY     ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 4 AUDIT SECTIONS ON TEST SCALE             | [Z:+1] BODY   || [Z:+1] BODY     ||
-// || Level 2 Cogs: [B.0] Order | [B.1] Always Pass | [B.2] Never Fail | [B.3] Invariants | [B.4] Emergence & Dual WHY    || [Z:0] BLUEPRINT ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Floor 1 Leaves & Hub Flight Card Suites   | [Z:+1] BODY    || [Z:+1] BODY     ||
+// || Level 2 Cogs: [B.0] Org Map | [B.1] DAG & Target | [B.2] View & Cells | [B.3] Probe & Hub | [B.4] WHY & Contract    || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4 = Audit Sections 1..4) | Z=0 NAVIGATION MAP ]----+ || [B.0] ORG CHART ||
-// || | - [B.1] [Square]   c_chassis_sec1_always_pass : Section 1 nominal probe, view surface modes & silicon path.     | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> c_chassis_sec2_never_fail  : Section 2 fault/boundary clamp checks across leaves 0..3.       | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   c_chassis_sec3_invariants  : Section 3 stage mask, bit/trit, slab, row & POD parity laws.    | || [B.0] ITEM_3    ||
-// || | - [B.4] {Circle}   c_chassis_sec4_emergence   : Section 4 leaf audits, execute_probe, triad/seal emergence.     | || [B.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ B.1: [Square] Section 1 Always Pass - Nominal Chassis Probe, Viewports & Silicon | Z=0 GUARD ]--------------+ || [B.1] ALWAYS_PS ||
-/// @brief Verify nominal probe, viewports, row/surface modes, silicon & page metrics.                               // | || [B.1] DOC_S1A   ||
-/// @note Everyday: Confirms hardware probes, screen modes, and safe defaults return clean +1.                       // | || [B.1] DOC_S1B   ||
-/// @note Systems: Checks compile-time ChassisProbe, expanded view.h modes, and cells.h helpers.                     // | || [B.1] DOC_S1C   ||
-/// @return OMNI_CCHS_PROCEED (+1) on clean nominal behavior, else -1.                                               // | || [B.1] DOC_S1D   ||
-OMNI_NODISCARD static inline enum omnicode_c_chassis_verdict                                                         // | || [B.1] FN_S1_RET ||
-c_chassis_sec1_always_pass(void) OMNI_NOEXCEPT {                                                                     // | || [B.1] FN_S1     ||
-  const omnicode_chassis_probe_t prb = omni_chassis_probe_compile_time();                                            // | || [B.1] S1_PRB    ||
-  const uint16_t cl_b = (uint16_t)OMNI_CACHELINE_BYTES;                                                              // | || [B.1] S1_CLB    ||
-  if (prb.ptr_bits != (uint8_t)OMNI_PTR_BITS || prb.endian_little != (uint8_t)OMNI_ENDIAN_LITTLE) {                  // | || [B.1] S1_HOST   ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.1] S1_RH     ||
-  }                                                                                                                  // | || [B.1] S1_EH     ||
-  if (prb.view_cols_min != (uint16_t)OMNI_VIEW_COLS_RESCUE                                                           // | || [B.1] S1_VMIN   ||
-      || prb.view_cols_max != (uint16_t)OMNI_VIEW_COLS_SOVEREIGN) {                                                  // | || [B.1] S1_VMAX   ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.1] S1_RV     ||
-  }                                                                                                                  // | || [B.1] S1_EV     ||
-  if (omni_chassis_select_view_cols((uint16_t)80U) != (uint16_t)OMNI_VIEW_COLS_RESCUE                                // | || [B.1] S1_R80    ||
-      || omni_chassis_select_view_cols((uint16_t)100U) != (uint16_t)OMNI_VIEW_COLS_COMPACT                           // | || [B.1] S1_C100   ||
-      || omni_chassis_select_view_cols((uint16_t)121U) != (uint16_t)OMNI_VIEW_COLS_CONTENT                           // | || [B.1] S1_C121   ||
-      || omni_chassis_select_view_cols((uint16_t)143U) != (uint16_t)OMNI_VIEW_COLS_SOVEREIGN) {                      // | || [B.1] S1_S143   ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.1] S1_RSEL   ||
-  }                                                                                                                  // | || [B.1] S1_ESEL   ||
-  if (omni_chassis_select_view_rows((uint16_t)25U) != (uint16_t)OMNI_VIEW_ROWS_VGA                                   // | || [B.1] S1_RW25   ||
-      || omni_chassis_classify_view_tier((uint16_t)143U) != (uint8_t)OMNI_VIEW_TIER_SOVEREIGN                        // | || [B.1] S1_VT3    ||
-      || !omni_chassis_view_fits_vault((uint16_t)143U, (uint16_t)24U)                                                // | || [B.1] S1_FIT    ||
-      || omni_chassis_select_view_mode(143U, 40U, 1U, 0U)                                                            // | || [B.1] S1_MOD_A  ||
-             != (uint8_t)OMNI_VIEW_MODE_ANSI_SOVEREIGN) {                                                            // | || [B.1] S1_MOD_B  ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.1] S1_RVW    ||
-  }                                                                                                                  // | || [B.1] S1_EVW    ||
-  if (omni_silicon_classify_cacheline(cl_b) != (uint8_t)OMNI_TIER_IDEAL                                              // | || [B.1] S1_CACHE  ||
-      || omni_silicon_classify_simd((uint16_t)OMNI_SIMD_BYTES_IDEAL) != (uint8_t)OMNI_TIER_IDEAL                     // | || [B.1] S1_SIMD   ||
-      || omni_silicon_slab_bytes(cl_b) != (uint16_t)OMNI_VAULT_SLAB_BYTES_IDEAL                                      // | || [B.1] S1_SLAB   ||
-      || omni_silicon_regbank_stride(cl_b) != (uint16_t)OMNI_REGBANK_STRIDE_BYTES) {                                 // | || [B.1] S1_REGB   ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.1] S1_RSIL   ||
-  }                                                                                                                  // | || [B.1] S1_ESR    ||
-  return OMNI_CCHS_PROCEED;                                                                                          // | || [B.1] S1_OK     ||
+// || +---[ B.0: Test Suite Order Index (class=c_probe | B.0 -> B.1..B.3 -> B.4) | Z=0 NAVIGATION MAP ]-----------------+ || [B.0] ORG CHART ||
+// || | - [class]  c_probe   : Standalone Floor 1 exercise suites (zero bedrock.h; zero heap allocs; 6 standards).      | || [B.0] HOST_CLS  ||
+// || | - [B.1]    [Square]  : 6-stage DAG, SEALED 0->1 latch, 16-mask sweep & Leaf 0 target.h Flight Card suite.       | || [B.0] ITEM_1    ||
+// || | - [B.2]    <Triangle>: Leaf 1 view.h modes/clamps & Leaf 2 cells.h slabs/tiers + 20B Flight Card suites.        | || [B.0] ITEM_2    ||
+// || | - [B.3]    {Circle}  : Leaf 3 probe.h 12B/20B suite, Floor 1 Hub 20B Flight Card & 4-section driver runner.     | || [B.0] ITEM_3    ||
+// || | - [B.4]    {Circle}  : Dual-Audience WHY & @body_contract Sanctuary yielding cleanly to Block 4 QA bench.       | || [B.0] ITEM_4    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+// || +---[ B.1: [Square] 6-Stage Floor 1 DAG, 16-State Coherence Sweep & Leaf 0 Target Suite | Z=0 COGS ]--------------+ || [B.1] DAG_TGT   ||
+// || | DOC: WHAT - Verifies 0x00..0x05..0x07..0x0F staging, SEALED 0->1, 9/16 coherence & target.h execute() canary.   | || [B.1] DOC_WHAT  ||
+// || | DOC: WHY  - Proves base leaves are orthogonal, 7 incoherent masks fail closed & Leaf 0 locks 0x01 baton.        | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - Checks O.1 captures, sweeps 0..15, then runs target.h nominal + OMNI_NULL sink rollback canary.     | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: 6-Stage Progression, 16-Mask Coherence Sweep & Leaf 0 Target 20B Flight Card ]--------------------- | || [B.1.1] SEC1    ||
+/** @brief Verifies 6-stage DAG, SEALED 0->1 latch, 9/16 coherence & Leaf 0 target.h Flight Card. */                 // | || [B.1.1] DOC_S1  ||
+static int omni_cchs_section1_stage_dag_and_target(void) OMNI_NOEXCEPT {                                             // | || [B.1] FN_SEC1   ||
+  unsigned int mask = 0U;                                                                                            // | || [B.1] S1_M      ||
+  unsigned int coherent_count = 0U;                                                                                  // | || [B.1] S1_CNT    ||
+  const unsigned m0 = (unsigned)OMNI_CCHS_MASK_STG0;                                                                 // | || [B.1] S1_M0     ||
+  const unsigned m1 = (unsigned)OMNI_CCHS_MASK_STG1;                                                                 // | || [B.1] S1_M1     ||
+  const unsigned m2 = (unsigned)OMNI_CCHS_MASK_STG2;                                                                 // | || [B.1] S1_M2     ||
+  const unsigned m3 = (unsigned)OMNI_CCHS_MASK_STG3;                                                                 // | || [B.1] S1_M3     ||
+  const unsigned m4 = (unsigned)OMNI_CCHS_MASK_STG4;                                                                 // | || [B.1] S1_M4     ||
+  const unsigned m5 = (unsigned)OMNI_CCHS_MASK_STG5;                                                                 // | || [B.1] S1_M5     ||
+  const unsigned am = (unsigned)OMNI_CHASSIS_ACTIVE_MASK;                                                            // | || [B.1] S1_AM     ||
+  const bool stg_lo = (m0 == (unsigned)OMNI_CHASSIS_MASK_NONE)                                                       // | || [B.1] S1_LO1    ||
+      && (m1 == (unsigned)OMNI_CHASSIS_MASK_TGT_ONLY)                                                                // | || [B.1] S1_LO2    ||
+      && (m2 == (unsigned)OMNI_CHASSIS_MASK_TGT_CL);                                                                 // | || [B.1] S1_LO3    ||
+  const bool stg_hi = (m3 == (unsigned)OMNI_CHASSIS_BASE_LEAVES_MASK)                                                // | || [B.1] S1_HI1    ||
+      && (m4 == (unsigned)OMNI_CHASSIS_MASK_ALL)                                                                     // | || [B.1] S1_HI2    ||
+      && (m5 == (unsigned)OMNI_CHASSIS_MASK_ALL) && (am == (unsigned)OMNI_CHASSIS_MASK_ALL);                         // | || [B.1] S1_HI3    ||
+  const bool s_lo = ((unsigned)OMNI_CCHS_SEAL_STG0 == 0U) && ((unsigned)OMNI_CCHS_SEAL_STG1 == 0U)                   // | || [B.1] S1_SL1    ||
+      && ((unsigned)OMNI_CCHS_SEAL_STG2 == 0U) && ((unsigned)OMNI_CCHS_SEAL_STG3 == 0U);                             // | || [B.1] S1_SL2    ||
+  const bool s_hi = ((unsigned)OMNI_CCHS_SEAL_STG4 == 1U) && ((unsigned)OMNI_CCHS_SEAL_STG5 == 1U)                   // | || [B.1] S1_SL3    ||
+      && ((unsigned)OMNI_CHASSIS_SEALED == 1U);                                                                      // | || [B.1] S1_SL4    ||
+  const omnicode_target_cfg_t act_tcfg = OMNI_TARGET_DEFAULT_CFG;                                                    // | || [B.1] S1_TCFG   ||
+  omnicode_target_cfg_t out_tcfg;                                                                                    // | || [B.1] S1_OTCF   ||
+  omnicode_target_source_t out_tsrc = OMNI_TARGET_SRC_FALLBACK;                                                      // | || [B.1] S1_OTSR   ||
+  omnicode_target_flight_card_t tcard;                                                                               // | || [B.1] S1_TCRD   ||
+  if (!stg_lo || !stg_hi || !s_lo || !s_hi) {                                                                        // | || [B.1] S1_CHK1   ||
+    return 1;                                                                                                        // | || [B.1] S1_F1     ||
+  }                                                                                                                  // | || [B.1] S1_EC1    ||
+  for (mask = 0U; mask < (unsigned int)OMNI_CHASSIS_AXIOM_SPACE; ++mask) {                                           // | || [B.1] S1_LOOP   ||
+    if (omni_chassis_mask_is_coherent(mask)) {                                                                       // | || [B.1] S1_COH    ||
+      coherent_count += 1U;                                                                                          // | || [B.1] S1_INC    ||
+    }                                                                                                                // | || [B.1] S1_ECOH   ||
+  }                                                                                                                  // | || [B.1] S1_ELP    ||
+  if ((coherent_count != (unsigned int)OMNI_CHASSIS_AXIOM_COH_ST)                                                    // | || [B.1] S1_C9A    ||
+      || !omni_chassis_mask_is_coherent((unsigned int)OMNI_CHASSIS_MASK_TGT_CL)                                      // | || [B.1] S1_C9B    ||
+      || !omni_chassis_mask_is_coherent((unsigned int)OMNI_CHASSIS_MASK_ALL)                                         // | || [B.1] S1_C9C    ||
+      || omni_chassis_mask_is_coherent((unsigned int)OMNI_CHASSIS_BAD_MASK_PRB_ONLY)                                 // | || [B.1] S1_C9D    ||
+      || omni_chassis_mask_is_coherent((unsigned int)OMNI_CHASSIS_BAD_MASK_NO_CELLS)                                 // | || [B.1] S1_C9E    ||
+      || omni_chassis_mask_is_coherent((unsigned int)OMNI_CHASSIS_BAD_MASK_NO_TARGET)                                // | || [B.1] S1_C9F    ||
+      || omni_chassis_mask_is_coherent((unsigned int)OMNI_CHASSIS_BAD_MASK_OOB)) {                                   // | || [B.1] S1_C9G    ||
+    return 1;                                                                                                        // | || [B.1] S1_F2     ||
+  }                                                                                                                  // | || [B.1] S1_EC9    ||
+  if ((OMNI_CHASSIS_TARGET_SEALED != OMNI_U_CONST(1)) || !omni_target_is_ready()                                     // | || [B.1] S1_TG1    ||
+      || (omni_target_execute(&act_tcfg, &out_tcfg, &out_tsrc, &tcard) < OMNI_TARGET_AWAIT)                          // | || [B.1] S1_TG2    ||
+      || (tcard.commit_ok != 1U) || (tcard.baton_mask != (uint8_t)OMNI_TARGET_BATON_BIT)                             // | || [B.1] S1_TG3    ||
+      || (out_tcfg.ideal_ptr_bits != act_tcfg.ideal_ptr_bits)                                                        // | || [B.1] S1_TG4A   ||
+      || (out_tsrc != OMNI_TARGET_SRC_DATA)) {                                                                       // | || [B.1] S1_TG4B   ||
+    return 1;                                                                                                        // | || [B.1] S1_F3     ||
+  }                                                                                                                  // | || [B.1] S1_ETG    ||
+  if ((omni_target_execute(&act_tcfg, (omnicode_target_cfg_t *)OMNI_NULL, &out_tsrc, &tcard)                         // | || [B.1] S1_TN1    ||
+          != OMNI_TARGET_ROLLBACK)                                                                                   // | || [B.1] S1_TN2    ||
+      || (tcard.commit_ok != 0U) || (tcard.baton_mask != 0U)                                                         // | || [B.1] S1_TN3A   ||
+      || (out_tsrc != OMNI_TARGET_SRC_DATA)) {                                                                       // | || [B.1] S1_TN3B   ||
+    return 1;                                                                                                        // | || [B.1] S1_F4     ||
+  }                                                                                                                  // | || [B.1] S1_ETN    ||
+  return 0;                                                                                                          // | || [B.1] S1_OK     ||
 }                                                                                                                    // | || [B.1] END_S1    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ B.2: <Triangle> Section 2 Never Fail - Fault Tiers, Out-of-Bounds & Clamp | Z=0 FALLBACK ]------------------+ || [B.2] NEVER_FL  ||
-/// @brief Verify invalid chassis, view & silicon inputs degrade cleanly without overflows.                          // | || [B.2] DOC_S2A   ||
-/// @note Everyday: Feeds bad and extreme sizes so nothing overflows, wraps, or guesses.                             // | || [B.2] DOC_S2B   ||
-/// @note Systems: Checks 0xFF/0 traps, narrow-tier rejection, headless routing & NULL probe gate.                   // | || [B.2] DOC_S2C   ||
-/// @return OMNI_CCHS_PROCEED (+1) when all negative & extreme cases fail closed cleanly.                            // | || [B.2] DOC_S2D   ||
-OMNI_NODISCARD static inline enum omnicode_c_chassis_verdict                                                         // | || [B.2] FN_S2_RET ||
-c_chassis_sec2_never_fail(void) OMNI_NOEXCEPT {                                                                      // | || [B.2] FN_S2     ||
-  if (omni_silicon_classify_cacheline((uint16_t)0U) != (uint8_t)OMNI_TIER_NULL                                       // | || [B.2] S2_CL0    ||
-      || omni_silicon_classify_cacheline((uint16_t)17U) != (uint8_t)OMNI_TIER_NULL                                   // | || [B.2] S2_CL17   ||
-      || omni_silicon_classify_cacheline((uint16_t)256U) != (uint8_t)OMNI_TIER_NULL) {                               // | || [B.2] S2_CL256  ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.2] S2_RCL    ||
-  }                                                                                                                  // | || [B.2] S2_ECL    ||
-  if (omni_silicon_classify_simd((uint16_t)0U) != (uint8_t)OMNI_TIER_NULL                                            // | || [B.2] S2_SM0    ||
-      || omni_silicon_classify_simd((uint16_t)4U) != (uint8_t)OMNI_TIER_NULL                                         // | || [B.2] S2_SM4    ||
-      || omni_silicon_classify_simd((uint16_t)128U) != (uint8_t)OMNI_TIER_NULL) {                                    // | || [B.2] S2_SM128  ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.2] S2_RSM    ||
-  }                                                                                                                  // | || [B.2] S2_ESM    ||
-  if (omni_chassis_classify_view_tier((uint16_t)79U) != (uint8_t)OMNI_VIEW_TIER_NULL                                 // | || [B.2] S2_VT79   ||
-      || omni_chassis_view_fits_vault((uint16_t)142U, (uint16_t)24U)                                                 // | || [B.2] S2_FV142  ||
-      || omni_chassis_select_view_mode(0U, 24U, 1U, 0U) != (uint8_t)OMNI_VIEW_MODE_HEADLESS                          // | || [B.2] S2_HD     ||
-      || omni_chassis_view_mode_name(99U)[0] != 'u') {                                                               // | || [B.2] S2_MNM    ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.2] S2_RVT    ||
-  }                                                                                                                  // | || [B.2] S2_EVT    ||
-  if (omni_silicon_slab_bytes((uint16_t)0U) != (uint16_t)0U                                                          // | || [B.2] S2_SB0    ||
-      || omni_silicon_slab_bytes((uint16_t)17U) != (uint16_t)0U                                                      // | || [B.2] S2_SB17   ||
-      || omni_silicon_regbank_stride((uint16_t)0U) != (uint16_t)0U                                                   // | || [B.2] S2_RB0    ||
-      || omni_chassis_execute_probe((omnicode_chassis_probe_t *)OMNI_NULL) != OMNI_CHAS_ROLLBACK) {                  // | || [B.2] S2_EXNUL  ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.2] S2_RZR    ||
-  }                                                                                                                  // | || [B.2] S2_EZR    ||
-  return OMNI_CCHS_PROCEED;                                                                                          // | || [B.2] S2_OK     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+// || +---[ B.2: <Triangle> Leaf 1 View Modes/Clamps & Leaf 2 Silicon Cells Flight Card Suites | Z=0 COGS ]-------------+ || [B.2] VW_CELLS  ||
+// || | DOC: WHAT - Verifies view.h modes/tiers/vault-fit & cells.h cache/SIMD/slab/6T/page invariants + 20B cards.     | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Confirms Leaf 1 (0x02) & Leaf 2 (0x04) reject bad sizes without overflow & guard null sinks.        | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - Tests nominal/fault ladders, then executes view.h & cells.h Flight Cards with rollback canaries.    | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Leaf 1 View Surface & Leaf 2 Silicon Cell Invariant + 20B Flight Card Suite ]---------------------- | || [B.2.1] SEC2    ||
+/** @brief Exercises Leaf 1 view.h and Leaf 2 cells.h clamps, invariants & 20B Flight Cards. */                      // | || [B.2.1] DOC_S2  ||
+static int omni_cchs_section2_view_and_cells(void) OMNI_NOEXCEPT {                                                   // | || [B.2] FN_SEC2   ||
+  const uint16_t cl_b = (uint16_t)OMNI_CACHELINE_BYTES;                                                              // | || [B.2] S2_CLB    ||
+  const omnicode_view_cfg_t act_vcfg = OMNI_VIEW_DEFAULT_CFG;                                                        // | || [B.2] S2_VCFG   ||
+  omnicode_view_cfg_t out_vcfg;                                                                                      // | || [B.2] S2_OVCF   ||
+  omnicode_view_source_t out_vsrc = OMNI_VIEW_SRC_FALLBACK;                                                          // | || [B.2] S2_OVSR   ||
+  omnicode_view_flight_card_t vcard;                                                                                 // | || [B.2] S2_VCRD   ||
+  const omnicode_cells_cfg_t act_ccfg = OMNI_CELLS_DEFAULT_CFG;                                                      // | || [B.2] S2_CCFG   ||
+  omnicode_cells_cfg_t out_ccfg;                                                                                     // | || [B.2] S2_OCCF   ||
+  omnicode_cells_source_t out_csrc = OMNI_CELLS_SRC_FALLBACK;                                                        // | || [B.2] S2_OCSR   ||
+  omnicode_cells_flight_card_t ccard;                                                                                // | || [B.2] S2_CCRD   ||
+  if ((omni_chassis_select_view_cols(OMNI_CCHS_VW_RES80) != (uint16_t)OMNI_VIEW_COLS_RESCUE)                         // | || [B.2] S2_R80    ||
+      || (omni_chassis_select_view_cols(OMNI_CCHS_VW_CMP100) != (uint16_t)OMNI_VIEW_COLS_COMPACT)                    // | || [B.2] S2_C100   ||
+      || (omni_chassis_select_view_cols(OMNI_CCHS_VW_CNT121) != (uint16_t)OMNI_VIEW_COLS_CONTENT)                    // | || [B.2] S2_C121   ||
+      || (omni_chassis_select_view_cols(OMNI_CCHS_VW_SOV143)                                                         // | || [B.2] S2_S143A  ||
+          != (uint16_t)OMNI_VIEW_COLS_SOVEREIGN)) {                                                                  // | || [B.2] S2_S143B  ||
+    return 1;                                                                                                        // | || [B.2] S2_F1     ||
+  }                                                                                                                  // | || [B.2] S2_EF1    ||
+  if ((omni_chassis_select_view_rows(OMNI_CCHS_RW_VGA25) != (uint16_t)OMNI_VIEW_ROWS_VGA)                            // | || [B.2] S2_RW25   ||
+      || (omni_chassis_classify_view_tier(OMNI_CCHS_VW_SOV143) != (uint8_t)OMNI_VIEW_TIER_SOVEREIGN)                 // | || [B.2] S2_VT3    ||
+      || !omni_chassis_view_fits_vault(OMNI_CCHS_VW_SOV143, OMNI_CCHS_RW_MIN24)                                      // | || [B.2] S2_FIT    ||
+      || (omni_chassis_select_view_mode(OMNI_CCHS_VW_SOV143, OMNI_CCHS_RW_IDL40, 1U, 0U)                             // | || [B.2] S2_MOD1   ||
+          != (uint8_t)OMNI_VIEW_MODE_ANSI_SOVEREIGN)) {                                                              // | || [B.2] S2_MOD2   ||
+    return 1;                                                                                                        // | || [B.2] S2_F2     ||
+  }                                                                                                                  // | || [B.2] S2_EF2    ||
+  if ((omni_chassis_classify_view_tier(OMNI_CCHS_VW_SUB79) != (uint8_t)OMNI_VIEW_TIER_NULL)                          // | || [B.2] S2_VT79   ||
+      || omni_chassis_view_fits_vault(OMNI_CCHS_VW_SUB142, OMNI_CCHS_RW_MIN24)                                       // | || [B.2] S2_FV142  ||
+      || (omni_chassis_select_view_mode(0U, OMNI_CCHS_RW_MIN24, 1U, 0U)                                              // | || [B.2] S2_HD1    ||
+          != (uint8_t)OMNI_VIEW_MODE_HEADLESS)                                                                       // | || [B.2] S2_HD2    ||
+      || (omni_chassis_view_mode_name(OMNI_CCHS_MOD_BAD99)[0] != 'u')                                                // | || [B.2] S2_MNM    ||
+      || !((OMNI_VIEW_COLS_RESCUE < OMNI_VIEW_COLS_COMPACT)                                                          // | || [B.2] S2_MN1    ||
+          && (OMNI_VIEW_COLS_COMPACT < OMNI_VIEW_COLS_CONTENT)                                                       // | || [B.2] S2_MN2    ||
+          && (OMNI_VIEW_COLS_CONTENT < OMNI_VIEW_COLS_SOVEREIGN))) {                                                 // | || [B.2] S2_MN3    ||
+    return 1;                                                                                                        // | || [B.2] S2_F3     ||
+  }                                                                                                                  // | || [B.2] S2_EF3    ||
+  if ((OMNI_CHASSIS_VIEW_SEALED != OMNI_U_CONST(1)) || !omni_view_is_ready()                                         // | || [B.2] S2_VW1    ||
+      || (omni_view_execute(&act_vcfg, &out_vcfg, &out_vsrc, &vcard) != OMNI_VIEW_PROCEED)                           // | || [B.2] S2_VW2    ||
+      || (vcard.commit_ok != 1U) || (vcard.baton_mask != (uint8_t)OMNI_VIEW_BATON_BIT)                               // | || [B.2] S2_VW3    ||
+      || (out_vcfg.ideal_cols != act_vcfg.ideal_cols) || (out_vsrc != OMNI_VIEW_SRC_DATA)                            // | || [B.2] S2_VW4    ||
+      || (omni_view_execute(&act_vcfg, (omnicode_view_cfg_t *)OMNI_NULL, &out_vsrc, &vcard)                          // | || [B.2] S2_VN1    ||
+          != OMNI_VIEW_ROLLBACK)                                                                                     // | || [B.2] S2_VN2    ||
+      || (vcard.commit_ok != 0U) || (vcard.baton_mask != 0U) || (out_vsrc != OMNI_VIEW_SRC_DATA)) {                  // | || [B.2] S2_VN3    ||
+    return 1;                                                                                                        // | || [B.2] S2_F4     ||
+  }                                                                                                                  // | || [B.2] S2_EF4    ||
+  if ((omni_silicon_classify_cacheline(cl_b) != (uint8_t)OMNI_TIER_IDEAL)                                            // | || [B.2] S2_CL1    ||
+      || (omni_silicon_classify_simd((uint16_t)OMNI_SIMD_BYTES_IDEAL) != (uint8_t)OMNI_TIER_IDEAL)                   // | || [B.2] S2_SM1    ||
+      || (omni_silicon_slab_bytes(cl_b) != (uint16_t)OMNI_VAULT_SLAB_BYTES_IDEAL)                                    // | || [B.2] S2_SL1    ||
+      || (omni_silicon_regbank_stride(cl_b) != (uint16_t)OMNI_REGBANK_STRIDE_BYTES)) {                               // | || [B.2] S2_RB1    ||
+    return 1;                                                                                                        // | || [B.2] S2_F5     ||
+  }                                                                                                                  // | || [B.2] S2_EF5    ||
+  if ((omni_silicon_classify_cacheline((uint16_t)0U) != (uint8_t)OMNI_TIER_NULL)                                     // | || [B.2] S2_CL0    ||
+      || (omni_silicon_classify_cacheline(OMNI_CCHS_CL_BAD17) != (uint8_t)OMNI_TIER_NULL)                            // | || [B.2] S2_CL17   ||
+      || (omni_silicon_classify_cacheline(OMNI_CCHS_CL_BAD256) != (uint8_t)OMNI_TIER_NULL)                           // | || [B.2] S2_CL256  ||
+      || (omni_silicon_classify_simd((uint16_t)0U) != (uint8_t)OMNI_TIER_NULL)                                       // | || [B.2] S2_SM0    ||
+      || (omni_silicon_classify_simd(OMNI_CCHS_SM_BAD4) != (uint8_t)OMNI_TIER_NULL)                                  // | || [B.2] S2_SM4    ||
+      || (omni_silicon_classify_simd(OMNI_CCHS_SM_BAD128) != (uint8_t)OMNI_TIER_NULL)                                // | || [B.2] S2_SM128  ||
+      || (omni_silicon_slab_bytes((uint16_t)0U) != (uint16_t)0U)                                                     // | || [B.2] S2_SB0    ||
+      || (omni_silicon_slab_bytes(OMNI_CCHS_CL_BAD17) != (uint16_t)0U)                                               // | || [B.2] S2_SB17   ||
+      || (omni_silicon_regbank_stride((uint16_t)0U) != (uint16_t)0U)) {                                              // | || [B.2] S2_RB0    ||
+    return 1;                                                                                                        // | || [B.2] S2_F6     ||
+  }                                                                                                                  // | || [B.2] S2_EF6    ||
+  if (((OMNI_VAULT_SLAB_CACHELINES * OMNI_CACHELINE_BYTES) != OMNI_VAULT_SLAB_BYTES_IDEAL)                           // | || [B.2] S2_IN1    ||
+      || ((OMNI_VAULT_SLAB_BYTES_MIN * OMNI_C_CHASSIS_SLAB_FACTOR) != OMNI_VAULT_SLAB_BYTES_IDEAL)                   // | || [B.2] S2_IN2    ||
+      || ((OMNI_VAULT_SLAB_BYTES_IDEAL * OMNI_C_CHASSIS_SLAB_FACTOR) != OMNI_VAULT_SLAB_BYTES_MAX)                   // | || [B.2] S2_IN3    ||
+      || (OMNI_SRAM_6T_TRANSISTORS_PER_BIT != OMNI_C_CHASSIS_SRAM_6T)                                                // | || [B.2] S2_IN4    ||
+      || (OMNI_PAGE_SIZE_BYTES != OMNI_C_CHASSIS_PAGE_4K)                                                            // | || [B.2] S2_IN5    ||
+      || (OMNI_PAGE_HUGE_BYTES != (OMNI_C_CHASSIS_HUGE_MULT * OMNI_PAGE_SIZE_BYTES))) {                              // | || [B.2] S2_IN6    ||
+    return 1;                                                                                                        // | || [B.2] S2_F7     ||
+  }                                                                                                                  // | || [B.2] S2_EF7    ||
+  if ((OMNI_CHASSIS_CELLS_SEALED != OMNI_U_CONST(1)) || !omni_cells_is_ready()                                       // | || [B.2] S2_CE1    ||
+      || (omni_cells_execute(&act_ccfg, &out_ccfg, &out_csrc, &ccard) != OMNI_CELLS_PROCEED)                         // | || [B.2] S2_CE2    ||
+      || (ccard.commit_ok != 1U) || (ccard.baton_mask != (uint8_t)OMNI_CELLS_BATON_BIT)                              // | || [B.2] S2_CE3    ||
+      || (out_ccfg.cacheline_bytes != act_ccfg.cacheline_bytes) || (out_csrc != OMNI_CELLS_SRC_DATA)                 // | || [B.2] S2_CE4    ||
+      || (omni_cells_execute(&act_ccfg, (omnicode_cells_cfg_t *)OMNI_NULL, &out_csrc, &ccard)                        // | || [B.2] S2_CN1    ||
+          != OMNI_CELLS_ROLLBACK)                                                                                    // | || [B.2] S2_CN2    ||
+      || (ccard.commit_ok != 0U) || (ccard.baton_mask != 0U) || (out_csrc != OMNI_CELLS_SRC_DATA)) {                 // | || [B.2] S2_CN3    ||
+    return 1;                                                                                                        // | || [B.2] S2_F8     ||
+  }                                                                                                                  // | || [B.2] S2_EF8    ||
+  return 0;                                                                                                          // | || [B.2] S2_OK     ||
 }                                                                                                                    // | || [B.2] END_S2    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ B.3: {Circle} Section 3 Invariants - Stage Masks, Width Ladder, Page, Slab & Cache Parity | Z=0 SURFACE ]---+ || [B.3] INVARS    ||
-/// @brief Verify monotonic stage mask progression and exact silicon/POD invariants.                                 // | || [B.3] DOC_S3A   ||
-/// @note Everyday: Proves staged loads 0x00 -> 0x0F and size ladders align cleanly.                                 // | || [B.3] DOC_S3B   ||
-/// @note Systems: Checks 5 staged bitmasks, mask coherence laws, slab = 9 * 64B, and POD = 12B.                     // | || [B.3] DOC_S3C   ||
-/// @return OMNI_CCHS_PROCEED (+1) when every mathematical invariant holds.                                          // | || [B.3] DOC_S3D   ||
-OMNI_NODISCARD static inline enum omnicode_c_chassis_verdict                                                         // | || [B.3] FN_S3_RET ||
-c_chassis_sec3_invariants(void) OMNI_NOEXCEPT {                                                                      // | || [B.3] FN_S3     ||
-  if (OMNI_CCHS_S0_MASK != 0x00 || OMNI_CCHS_S1_MASK != 0x01 || OMNI_CCHS_S2_MASK != 0x03                            // | || [B.3] S3_MSK_A  ||
-      || OMNI_CCHS_S3_MASK != 0x07 || OMNI_CCHS_S4_MASK != 0x0F                                                      // | || [B.3] S3_MSK_B  ||
-      || omni_chassis_mask_is_coherent(0x08U) || !omni_chassis_mask_is_coherent(0x0FU)) {                            // | || [B.3] S3_COH    ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.3] S3_RM     ||
-  }                                                                                                                  // | || [B.3] S3_EMK    ||
-  if (!((OMNI_VIEW_COLS_RESCUE < OMNI_VIEW_COLS_COMPACT)                                                             // | || [B.3] S3_MONO1  ||
-        && (OMNI_VIEW_COLS_COMPACT < OMNI_VIEW_COLS_CONTENT)                                                         // | || [B.3] S3_MONO2  ||
-        && (OMNI_VIEW_COLS_CONTENT < OMNI_VIEW_COLS_SOVEREIGN))) {                                                   // | || [B.3] S3_MONO3  ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.3] S3_RV     ||
-  }                                                                                                                  // | || [B.3] S3_EM     ||
-  if (((OMNI_VAULT_SLAB_CACHELINES * OMNI_CACHELINE_BYTES) != OMNI_VAULT_SLAB_BYTES_IDEAL)                           // | || [B.3] S3_SLAB1  ||
-      || ((OMNI_VAULT_SLAB_BYTES_MIN * OMNI_U_CONST(2)) != OMNI_VAULT_SLAB_BYTES_IDEAL)                              // | || [B.3] S3_SLAB2  ||
-      || ((OMNI_VAULT_SLAB_BYTES_IDEAL * OMNI_U_CONST(2)) != OMNI_VAULT_SLAB_BYTES_MAX)) {                           // | || [B.3] S3_SLAB3  ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.3] S3_RS     ||
-  }                                                                                                                  // | || [B.3] S3_ES     ||
-  if ((OMNI_SRAM_6T_TRANSISTORS_PER_BIT != OMNI_U_CONST(6))                                                          // | || [B.3] S3_SRAM   ||
-      || (OMNI_PAGE_SIZE_BYTES != OMNI_U_CONST(4096))                                                                // | || [B.3] S3_PG4K   ||
-      || (OMNI_PAGE_HUGE_BYTES != (OMNI_U_CONST(512) * OMNI_PAGE_SIZE_BYTES))                                        // | || [B.3] S3_PG2M   ||
-      || (sizeof(omnicode_chassis_probe_t) != (size_t)OMNI_C_CHASSIS_PROBE_BYTES)) {                                 // | || [B.3] S3_PSZ    ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.3] S3_RPG    ||
-  }                                                                                                                  // | || [B.3] S3_EPG    ||
-  return OMNI_CCHS_PROCEED;                                                                                          // | || [B.3] S3_OK     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+// || +---[ B.3: {Circle} Leaf 3 Probe, Floor 1 Hub 20B Flight Card & 4-Section Runner | Z=0 COGS ]---------------------+ || [B.3] PRB_HUB   ||
+// || | DOC: WHAT - Verifies Leaf 3 probe.h 12B/20B execution, Floor 1 Hub 4-state T4 cards & runs sections 1..4.       | || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Confirms Floor 1 Hub enforces strict zero-mutation on every -1:ROLLBACK and NULL:HALT (-2) path.    | || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - Runs probe suite, Hub +1/0/-1/-2 canary matrix, then chains all 4 sections into one runner.         | || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Leaf 3 Probe 12B/20B Suite & Polyglot Dialect Verification ]--------------------------------------- | || [B.3.1] SEC3    ||
+/** @brief Exercises Leaf 3 probe.h 12B descriptor, legacy execute_probe & 20B Flight Card. */                       // | || [B.3.1] DOC_S3  ||
+static int omni_cchs_section3_probe(void) OMNI_NOEXCEPT {                                                            // | || [B.3] FN_SEC3   ||
+  const omnicode_chassis_probe_t prb = omni_chassis_probe_compile_time();                                            // | || [B.3] S3_PRB    ||
+  const omnicode_probe_cfg_t act_pcfg = OMNI_PROBE_DEFAULT_CFG;                                                      // | || [B.3] S3_PCFG   ||
+  omnicode_chassis_probe_t out_prb;                                                                                  // | || [B.3] S3_OPRB   ||
+  omnicode_probe_source_t out_psrc = OMNI_PROBE_SRC_FALLBACK;                                                        // | || [B.3] S3_OPSR   ||
+  omnicode_probe_flight_card_t pcard;                                                                                // | || [B.3] S3_PCRD   ||
+  if ((sizeof(omnicode_chassis_probe_t) != (size_t)OMNI_C_CHASSIS_PROBE_BYTES)                                       // | || [B.3] S3_PSZ    ||
+      || (prb.ptr_bits != (uint8_t)OMNI_PTR_BITS)                                                                    // | || [B.3] S3_HST1   ||
+      || (prb.endian_little != (uint8_t)OMNI_ENDIAN_LITTLE)                                                          // | || [B.3] S3_HST2   ||
+      || (prb.view_cols_min != (uint16_t)OMNI_VIEW_COLS_RESCUE)                                                      // | || [B.3] S3_VMN    ||
+      || (prb.view_cols_max != (uint16_t)OMNI_VIEW_COLS_SOVEREIGN)) {                                                // | || [B.3] S3_VMX    ||
+    return 1;                                                                                                        // | || [B.3] S3_F1     ||
+  }                                                                                                                  // | || [B.3] S3_EF1    ||
+  if ((OMNI_CHASSIS_PROBE_SEALED != OMNI_U_CONST(1)) || !omni_probe_is_ready()                                       // | || [B.3] S3_RD1    ||
+      || !omni_chassis_self_audit() || ((int)omni_chassis_edge_probe() <= 0)) {                                      // | || [B.3] S3_RD2    ||
+    return 1;                                                                                                        // | || [B.3] S3_F2     ||
+  }                                                                                                                  // | || [B.3] S3_EF2    ||
+  if ((omni_chassis_execute_probe(&out_prb) < OMNI_CHAS_AWAIT)                                                       // | || [B.3] S3_EX1    ||
+      || ((out_prb.c_std_tier == 0U) && (out_prb.cxx_std_tier == 0U))                                                // | || [B.3] S3_STD    ||
+      || (omni_chassis_execute_probe((omnicode_chassis_probe_t *)OMNI_NULL)                                          // | || [B.3] S3_EXN1   ||
+          != OMNI_CHAS_ROLLBACK)) {                                                                                  // | || [B.3] S3_EXN2   ||
+    return 1;                                                                                                        // | || [B.3] S3_F3     ||
+  }                                                                                                                  // | || [B.3] S3_EF3    ||
+  if ((omni_probe_execute(&act_pcfg, &out_prb, &out_psrc, &pcard) < OMNI_CHAS_AWAIT)                                 // | || [B.3] S3_PE1    ||
+      || (pcard.commit_ok != 1U) || (pcard.baton_mask != (uint8_t)OMNI_PROBE_BATON_BIT)                              // | || [B.3] S3_PE2    ||
+      || (out_psrc != OMNI_PROBE_SRC_DATA)                                                                           // | || [B.3] S3_PE3    ||
+      || (omni_probe_execute(&act_pcfg, (omnicode_chassis_probe_t *)OMNI_NULL, &out_psrc, &pcard)                    // | || [B.3] S3_PN1    ||
+          != OMNI_CHAS_ROLLBACK)                                                                                     // | || [B.3] S3_PN2    ||
+      || (pcard.commit_ok != 0U) || (pcard.baton_mask != 0U) || (out_psrc != OMNI_PROBE_SRC_DATA)) {                 // | || [B.3] S3_PN3    ||
+    return 1;                                                                                                        // | || [B.3] S3_F4     ||
+  }                                                                                                                  // | || [B.3] S3_EF4    ||
+  return 0;                                                                                                          // | || [B.3] S3_OK     ||
 }                                                                                                                    // | || [B.3] END_S3    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ B.4: {Circle} Section 4 Emergence & Contract - Polyglot Standards, Self-Audit & WHY | Z=0 EMERGE ]----------+ || [B.4] EMERGENCE ||
-/// @brief Verify emergent leaf self-audits, execute_probe, stage seals & polyglot tiers.                            // | || [B.4] DOC_S4A   ||
-/// @note Everyday: Confirms all four Floor 1 pieces, dialects, and seals align together cleanly.                    // | || [B.4] DOC_S4B   ||
-/// @note Systems: Composes self_audit, execute_probe, edge_probe, all_stages_ready & HEADER_IDs.                    // | || [B.4] DOC_S4C   ||
-/// @return OMNI_CCHS_PROCEED (+1) when cross-section emergent guarantees hold cleanly.                              // | || [B.4] DOC_S4D   ||
-OMNI_NODISCARD static inline enum omnicode_c_chassis_verdict                                                         // | || [B.4] FN_S4_RET ||
-c_chassis_sec4_emergence(void) OMNI_NOEXCEPT {                                                                       // | || [B.4] FN_S4     ||
-  omnicode_chassis_probe_t out_probe;                                                                                // | || [B.4] S4_OUT    ||
-  const char *hdr_id = OMNI_CHASSIS_HEADER_ID;                                                                       // | || [B.4] S4_HID    ||
-  if (!omni_chassis_all_stages_ready() || !omni_chassis_self_audit()                                                 // | || [B.4] S4_AUD_A  ||
-      || (int)omni_chassis_edge_probe() <= 0) {                                                                      // | || [B.4] S4_AUD_B  ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.4] S4_RA     ||
-  }                                                                                                                  // | || [B.4] S4_EA     ||
-  if (omni_chassis_execute_probe(&out_probe) != OMNI_CHAS_PROCEED) {                                                 // | || [B.4] S4_EX     ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.4] S4_REX    ||
-  }                                                                                                                  // | || [B.4] S4_EEX    ||
-  if (out_probe.c_std_tier == (uint8_t)0U && out_probe.cxx_std_tier == (uint8_t)0U) {                                // | || [B.4] S4_STD    ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.4] S4_RS     ||
-  }                                                                                                                  // | || [B.4] S4_ES     ||
-  if (OMNI_CHASSIS_SEALED != OMNI_U_CONST(1) || hdr_id == OMNI_NULL || hdr_id[0] == '\0') {                          // | || [B.4] S4_SEAL   ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [B.4] S4_RO     ||
-  }                                                                                                                  // | || [B.4] S4_EO     ||
-  return OMNI_CCHS_PROCEED;                                                                                          // | || [B.4] S4_OK     ||
-}                                                                                                                    // | || [B.4] END_S4    ||
-// ||   + - [ Dual WHY & @body_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] WHY      ||
-// ||   : For Everyday Builders: Groups hardware tests into Always Pass, Never Fail, Invariants, and Emergence rooms.   : || [B.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Pure Y-Space protocol composition encoding all 4 Audit Sections without : || [B.4] ENGINE    ||
-// ||   :   main(), heap, raw NULL, static_asserts, or tripwires prior to the Block 4/5 Z-hemisphere boundary.          : ||                 ||
-// ||   : @body_contract archetype=operational|subsystems=4|pure_y_space=true|zero_heap=true|no_leak=true               : || [B.4] CONTRACT  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// || | ---[ B.3.2: Floor 1 Hub 20B Flight Card (+1/0/-1/-2 Canary Matrix) & 4-Section Runner ]------------------------ | || [B.3.2] SEC4    ||
+/** @brief Verifies Floor 1 Hub 20B Flight Card across +1/0/-1/-2 with canary non-mutation. */                       // | || [B.3.2] DOC_S4  ||
+static int omni_cchs_section4_hub_flight_card(void) OMNI_NOEXCEPT {                                                  // | || [B.3] FN_SEC4   ||
+  const char *hdr_id = OMNI_CHASSIS_HEADER_ID;                                                                       // | || [B.3] S4_HID    ||
+  const omnicode_chassis_cfg_t act_hcfg = OMNI_CHASSIS_DEFAULT_CFG;                                                  // | || [B.3] S4_ACFG   ||
+  omnicode_chassis_cfg_t part_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                        // | || [B.3] S4_PCFG   ||
+  omnicode_chassis_cfg_t bad_msk = OMNI_CHASSIS_DEFAULT_CFG;                                                         // | || [B.3] S4_BMK    ||
+  omnicode_chassis_cfg_t stale_rv = OMNI_CHASSIS_DEFAULT_CFG;                                                        // | || [B.3] S4_SRV    ||
+  omnicode_chassis_cfg_t bad_flg = OMNI_CHASSIS_DEFAULT_CFG;                                                         // | || [B.3] S4_BFL    ||
+  omnicode_chassis_cfg_t void_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                        // | || [B.3] S4_VDF    ||
+  omnicode_chassis_cfg_t pois_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                        // | || [B.3] S4_PSF    ||
+  omnicode_chassis_cfg_t out_hcfg = OMNI_CHASSIS_DEFAULT_CFG;                                                        // | || [B.3] S4_OCFG   ||
+  omnicode_chassis_hub_source_t out_hsrc = OMNI_CHASSIS_SRC_FALLBACK;                                                // | || [B.3] S4_OSRC   ||
+  omnicode_chassis_flight_card_t hcard;                                                                              // | || [B.3] S4_HCRD   ||
+  part_cfg.def_mask = (uint8_t)OMNI_CHASSIS_BASE_LEAVES_MASK;                                                        // | || [B.3] S4_PM     ||
+  part_cfg.require_all = (uint8_t)OMNI_CHASSIS_FLAG_OFF;                                                             // | || [B.3] S4_PR     ||
+  bad_msk.def_mask = (uint8_t)OMNI_CHASSIS_BAD_MASK_PRB_ONLY;                                                        // | || [B.3] S4_BM     ||
+  stale_rv.interface_rev = (uint16_t)OMNI_CHASSIS_STALE_REV_LO;                                                      // | || [B.3] S4_SR     ||
+  bad_flg.require_all = (uint8_t)OMNI_CHASSIS_BAD_FLAG;                                                              // | || [B.3] S4_BF     ||
+  void_cfg.interface_rev = (uint16_t)OMNI_CHASSIS_VOID_REV;                                                          // | || [B.3] S4_VD     ||
+  pois_cfg.interface_rev = OMNI_CHASSIS_POISON_REV;                                                                  // | || [B.3] S4_PS     ||
+  if ((sizeof(omnicode_chassis_cfg_t) != (size_t)OMNI_C_CHASSIS_CFG_BYTES)                                           // | || [B.3] S4_SZ1    ||
+      || (sizeof(omnicode_chassis_flight_card_t) != (size_t)OMNI_C_CHASSIS_FC_BYTES)                                 // | || [B.3] S4_SZ2    ||
+      || (hdr_id == OMNI_NULL) || (hdr_id[0] == '\0')                                                                // | || [B.3] S4_IDCK   ||
+      || (OMNI_BEDROCK_HAS_GEN_CONFIG != 0)                                                                          // | || [B.3] S4_BDK    ||
+      || (omni_chassis_validate_cfg((const omnicode_chassis_cfg_t *)OMNI_NULL)                                       // | || [B.3] S4_VLN1   ||
+          != OMNI_CHASSIS_HUB_ROLLBACK)                                                                              // | || [B.3] S4_VLN2   ||
+      || (omni_chassis_si_to_cpi(OMNI_CHASSIS_HUB_HALT) != OMNI_CHASSIS_CPI_TRIP)                                    // | || [B.3] S4_TRP    ||
+      || !omni_chassis_is_ready() || !omni_chassis_all_stages_ready()                                                // | || [B.3] S4_RDY    ||
+      || (omni_chassis_hub_edge_probe() != OMNI_CHASSIS_HUB_PROCEED)) {                                              // | || [B.3] S4_HEP    ||
+    return 1;                                                                                                        // | || [B.3] S4_F1     ||
+  }                                                                                                                  // | || [B.3] S4_EF1    ||
+  if ((omni_chassis_execute(&act_hcfg, &out_hcfg, &out_hsrc, &hcard) != OMNI_CHASSIS_HUB_PROCEED)                    // | || [B.3] S4_EX1    ||
+      || (hcard.commit_ok != 1U) || (hcard.active_mask != (uint8_t)OMNI_CHASSIS_MASK_ALL)                            // | || [B.3] S4_FC1    ||
+      || (hcard.tip_mask != (uint8_t)OMNI_CHASSIS_BIT_PROBE)                                                         // | || [B.3] S4_FC2    ||
+      || (hcard.baton_mask != (uint8_t)OMNI_CHASSIS_MASK_ALL)                                                        // | || [B.3] S4_FC3    ||
+      || (out_hcfg.def_mask != (uint8_t)OMNI_CHASSIS_MASK_ALL)                                                       // | || [B.3] S4_FC4    ||
+      || (out_hsrc != OMNI_CHASSIS_SRC_DATA)) {                                                                      // | || [B.3] S4_FC5    ||
+    return 1;                                                                                                        // | || [B.3] S4_F2     ||
+  }                                                                                                                  // | || [B.3] S4_EF2    ||
+  if ((omni_chassis_execute(&part_cfg, &out_hcfg, &out_hsrc, &hcard) != OMNI_CHASSIS_HUB_AWAIT)                      // | || [B.3] S4_AW1    ||
+      || (hcard.commit_ok != 1U) || (out_hcfg.def_mask != (uint8_t)OMNI_CHASSIS_BASE_LEAVES_MASK)                    // | || [B.3] S4_AW2    ||
+      || (omni_chassis_execute(                                                                                      // | || [B.3] S4_AW3A   ||
+              (const omnicode_chassis_cfg_t *)OMNI_NULL, &out_hcfg, &out_hsrc, &hcard)                               // | || [B.3] S4_AW3B   ||
+          != OMNI_CHASSIS_HUB_AWAIT)                                                                                 // | || [B.3] S4_AW4    ||
+      || (hcard.commit_ok != 1U) || (out_hsrc != OMNI_CHASSIS_SRC_FALLBACK)) {                                       // | || [B.3] S4_AW5    ||
+    return 1;                                                                                                        // | || [B.3] S4_F3     ||
+  }                                                                                                                  // | || [B.3] S4_EF3    ||
+  out_hcfg.interface_rev = OMNI_CCHS_CANARY_U16;                                                                     // | || [B.3] S4_CN1    ||
+  out_hcfg.def_mask = OMNI_CCHS_CANARY_U8;                                                                           // | || [B.3] S4_CN2    ||
+  out_hsrc = OMNI_CHASSIS_SRC_DATA;                                                                                  // | || [B.3] S4_CN3    ||
+  if ((omni_chassis_execute(&act_hcfg, (omnicode_chassis_cfg_t *)OMNI_NULL, &out_hsrc, &hcard)                       // | || [B.3] S4_RB1    ||
+          != OMNI_CHASSIS_HUB_ROLLBACK)                                                                              // | || [B.3] S4_RB2    ||
+      || (hcard.commit_ok != 0U) || (hcard.baton_mask != 0U)                                                         // | || [B.3] S4_RB3A   ||
+      || (out_hsrc != OMNI_CHASSIS_SRC_DATA)                                                                         // | || [B.3] S4_RB3B   ||
+      || (omni_chassis_execute(&bad_msk, &out_hcfg, &out_hsrc, &hcard) != OMNI_CHASSIS_HUB_ROLLBACK)                 // | || [B.3] S4_RB4    ||
+      || (omni_chassis_execute(&stale_rv, &out_hcfg, &out_hsrc, &hcard)                                              // | || [B.3] S4_RB5A   ||
+          != OMNI_CHASSIS_HUB_ROLLBACK)                                                                              // | || [B.3] S4_RB5B   ||
+      || (omni_chassis_execute(&bad_flg, &out_hcfg, &out_hsrc, &hcard) != OMNI_CHASSIS_HUB_ROLLBACK)                 // | || [B.3] S4_RB6    ||
+      || (hcard.commit_ok != 0U) || (hcard.baton_mask != 0U)                                                         // | || [B.3] S4_RB7    ||
+      || (out_hcfg.interface_rev != OMNI_CCHS_CANARY_U16)                                                            // | || [B.3] S4_RB8    ||
+      || (out_hcfg.def_mask != OMNI_CCHS_CANARY_U8) || (out_hsrc != OMNI_CHASSIS_SRC_DATA)) {                        // | || [B.3] S4_RB9    ||
+    return 1;                                                                                                        // | || [B.3] S4_F4     ||
+  }                                                                                                                  // | || [B.3] S4_EF4    ||
+  if ((omni_chassis_execute(&void_cfg, &out_hcfg, &out_hsrc, &hcard) != OMNI_CHASSIS_HUB_HALT)                       // | || [B.3] S4_HL1    ||
+      || (hcard.commit_ok != 0U) || (hcard.baton_mask != 0U)                                                         // | || [B.3] S4_HL2    ||
+      || (omni_chassis_execute(&pois_cfg, &out_hcfg, &out_hsrc, &hcard) != OMNI_CHASSIS_HUB_HALT)                    // | || [B.3] S4_HL3    ||
+      || (hcard.commit_ok != 0U) || (hcard.baton_mask != 0U)                                                         // | || [B.3] S4_HL4    ||
+      || (out_hcfg.interface_rev != OMNI_CCHS_CANARY_U16)                                                            // | || [B.3] S4_HL5    ||
+      || (out_hcfg.def_mask != OMNI_CCHS_CANARY_U8) || (out_hsrc != OMNI_CHASSIS_SRC_DATA)) {                        // | || [B.3] S4_HL6    ||
+    return 1;                                                                                                        // | || [B.3] S4_F5     ||
+  }                                                                                                                  // | || [B.3] S4_EF5    ||
+  return 0;                                                                                                          // | || [B.3] S4_OK     ||
+}                                                                                                                    // | || [B.3] END_S4    ||
+/** @brief Orchestrates all 4 standalone Floor 1 exercise suites returning 0 pass or 1..5 fail. */                   // | || [B.3] DOC_RUN4  ||
+static int omni_c_chassis_run_four_sections(void) OMNI_NOEXCEPT {                                                    // | || [B.3] FN_RUN4   ||
+  if (omni_cchs_section1_stage_dag_and_target() != 0) {                                                              // | || [B.3] R_S1      ||
+    return 1;                                                                                                        // | || [B.3] F_S1      ||
+  }                                                                                                                  // | || [B.3] E_S1      ||
+  if (omni_cchs_section2_view_and_cells() != 0) {                                                                    // | || [B.3] R_S2      ||
+    return OMNI_CCHS_RC_S2;                                                                                          // | || [B.3] F_S2      ||
+  }                                                                                                                  // | || [B.3] E_S2      ||
+  if (omni_cchs_section3_probe() != 0) {                                                                             // | || [B.3] R_S3      ||
+    return OMNI_CCHS_RC_S3;                                                                                          // | || [B.3] F_S3      ||
+  }                                                                                                                  // | || [B.3] E_S3      ||
+  if (omni_cchs_section4_hub_flight_card() != 0) {                                                                   // | || [B.3] R_S4      ||
+    return OMNI_CCHS_RC_S4;                                                                                          // | || [B.3] F_S4      ||
+  }                                                                                                                  // | || [B.3] E_S4      ||
+  return ((OMNI_CHASSIS_ACTIVE_MASK == OMNI_CHASSIS_MASK_ALL)                                                        // | || [B.3] R_OK1A    ||
+          && (OMNI_CHASSIS_SEALED == OMNI_U_CONST(1)))                                                               // | || [B.3] R_OK1B    ||
+      ? 0                                                                                                            // | || [B.3] R_OK2     ||
+      : OMNI_CCHS_RC_S5;                                                                                             // | || [B.3] R_OK3     ||
+}                                                                                                                    // | || [B.3] END_RUN4  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+// ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.4] WHY       ||
+// ||   : For Everyday Builders: Exercises progressive Floor 1 loading, all 4 hardware leaves & safe Hub refusal paths. : || [B.4] HUMAN     ||
+// ||   : For Systems Programmers & Architects: Standalone Floor 1 driver exercising all 4 leaves & 20B Hub Flight Card : || [B.4] ENGINE    ||
+// ||   :   strictly without importing bedrock.h across C99..C23 & C++20..23 strict compiler tiers.                     : || [B.4] ENGINE+   ||
+// ||   : @body_contract class=c_probe | archetype=operational | subsystems=3 | zero_heap=true | omni_null=true         : || [B.4] CONTRACT  ||
+// ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Cell-Level DAR Bench    | [Z:+1] AUDIT   || [Z:+1] AUDIT    ||
-// || Level 2 Rooms: [A.0] QA Index | [A.1] Static Pins | [A.2] Self-Audit | [A.3] Signal Triad | [A.4] Emergence & Edge  || [Z:0] BLUEPRINT ||
+// || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Floor 1 Probe 4x4 Bench   | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
+// || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ A.0: QA INDEX & Cell-Level DAR Map (A.0 -> A.1..A.4) | Z=0 BENCH ]------------------------------------------+ || [A.0] QA_INDEX  ||
-// || | - [A.1] [VERIFY]   Static ABI Calipers   : 7 OMNI_STATIC_ASSERT pins lock Rev5, 0x0F mask, POD=12B & slabs.     | || [A.0] ITEM_1    ||
-// || | - [A.2] [VALIDATE] Non-Destructive Audit : c_chassis_self_audit invokes all 4 Body sections cleanly.            | || [A.0] ITEM_2    ||
-// || | - [A.3] [TRIAD]    Catch/Throw/Tripwire  : Live OMNI_TRIPWIRE & c_chassis_triad_gate (+1/0/-1/-2 T4 status).    | || [A.0] ITEM_3    ||
-// || | - [A.4] [EMERGE]   Edge Probe & Contract : View/cell edge rungs & @audit_contract truth before Block 5.         | || [A.0] ITEM_4    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.1: [VERIFY] Seven Compile-Time Chassis ABI, Stage Mask & Geometry Pins | Z=0 CALIBERS ]-------------------+ || [A.1] PINS      ||
-OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] REV_OPN   ||
-    OMNI_CHASSIS_INTERFACE_REV == OMNI_C_CHASSIS_TEST_REV, cchs_rev_pin, "Rev 5 chassis ABI pin"                     // | || [A.1] REV_PIN   ||
-);                                                                                                                 // ==| || [A.1] REV_END   ||
-OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] MSK_OPN   ||
-    OMNI_CHASSIS_ACTIVE_MASK == OMNI_CHASSIS_MASK_ALL, cchs_mask_pin, "All 4 leaves active 0x0F"                     // | || [A.1] MSK_PIN   ||
-);                                                                                                                 // ==| || [A.1] MSK_END   ||
-OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] SZ_OPN    ||
-    sizeof(omnicode_chassis_probe_t) == OMNI_C_CHASSIS_PROBE_BYTES, cchs_sz_pin, "Probe POD = 12B"                   // | || [A.1] SZ_PIN    ||
-);                                                                                                                 // ==| || [A.1] SZ_END    ||
-OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] SL_OPN    ||
-    OMNI_VAULT_SLAB_BYTES_IDEAL == OMNI_C_CHASSIS_SLAB_IDEAL, cchs_slab_pin, "Ideal slab = 576B"                     // | || [A.1] SLAB_PIN  ||
-);                                                                                                                 // ==| || [A.1] SL_END    ||
-OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] RB_OPN    ||
-    OMNI_REGBANK_STRIDE_BYTES == OMNI_C_CHASSIS_REGBANK_IDEAL, cchs_rb_pin, "Regbank = 256B"                         // | || [A.1] RB_PIN    ||
-);                                                                                                                 // ==| || [A.1] RB_END    ||
-OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] 6T_OPN    ||
-    OMNI_SRAM_6T_TRANSISTORS_PER_BIT == OMNI_U_CONST(6), cchs_6t_pin, "6T SRAM cell pinned at 6"                     // | || [A.1] 6T_PIN    ||
-);                                                                                                                 // ==| || [A.1] 6T_END    ||
-OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PG_OPN    ||
-    OMNI_PAGE_SIZE_BYTES == OMNI_U_CONST(4096), cchs_pg_pin, "Base page pinned at 4096B"                             // | || [A.1] PG_PIN    ||
-);                                                                                                                 // ==| || [A.1] PG_END    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.2: [VALIDATE] Non-Destructive Four-Section Self-Audit | Z=0 RUNTIME PROBE ]-------------------------------+ || [A.2] AUDIT     ||
-/// @brief Execute Block 3 sections B.1..B.4 cleanly inside non-destructive self-audit.                              // | || [A.2] DOC_SA1   ||
-/// @note Everyday: Runs all four verification sections together before main prints anything.                        // | || [A.2] DOC_SA2   ||
-/// @note Systems: Zero-heap stack audit returning OMNI_CCHS_PROCEED iff B.1..B.4 all pass.                          // | || [A.2] DOC_SA3   ||
-/// @return OMNI_CCHS_PROCEED (+1) if every section passes, else OMNI_CCHS_ROLLBACK (-1).                            // | || [A.2] DOC_SA4   ||
-OMNI_NODISCARD static inline enum omnicode_c_chassis_verdict                                                         // | || [A.2] SELF_RET  ||
-c_chassis_self_audit(void) OMNI_NOEXCEPT {                                                                           // | || [A.2] SELF      ||
-  if (c_chassis_sec1_always_pass() != OMNI_CCHS_PROCEED) {                                                           // | || [A.2] CHK_S1    ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [A.2] R_S1      ||
-  }                                                                                                                  // | || [A.2] END_S1    ||
-  if (c_chassis_sec2_never_fail() != OMNI_CCHS_PROCEED) {                                                            // | || [A.2] CHK_S2    ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [A.2] R_S2      ||
-  }                                                                                                                  // | || [A.2] END_S2    ||
-  if (c_chassis_sec3_invariants() != OMNI_CCHS_PROCEED) {                                                            // | || [A.2] CHK_S3    ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [A.2] R_S3      ||
-  }                                                                                                                  // | || [A.2] END_S3    ||
-  if (c_chassis_sec4_emergence() != OMNI_CCHS_PROCEED) {                                                             // | || [A.2] CHK_S4    ||
-    return OMNI_CCHS_ROLLBACK;                                                                                       // | || [A.2] R_S4      ||
-  }                                                                                                                  // | || [A.2] END_S4    ||
-  return OMNI_CCHS_PROCEED;                                                                                          // | || [A.2] SELF_OK   ||
-}                                                                                                                    // | || [A.2] END_SELF  ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.3: [TRIAD] Catch / Throw / Tripwire Signal Triad & T4 Interlock | AUDIT --> CLOSING ]---------------------+ || [A.3] TRIAD     ||
+// || +---[ A.0: QA INDEX & Floor 1 Probe 4x4 Proof Bench (class=c_probe | A.0 -> A.1..A.6 | AUDIT --> CLOSING) ]-------+ || [A.0] QA_INDEX  ||
+// || | - [class]  c_probe    : Standalone Floor 1 DAR cell (9 static pins + 1 tripwire + 4-Signal Quad + Proof Sheet). | || [A.0] HOST_CLS  ||
+// || | - [A.1]    [VERIFY]   : 9 OMNI_STATIC_ASSERT pins locking 0x00..0x05..0x0F, SEAL 0->1, 8/12/20B PODs & Rev 5.   | || [A.0] ITEM_1    ||
+// || | - [A.2]    [VALIDATE] : Pure non-destructive omni_c_chassis_self_audit() covering all 4 suites + Hub readiness. | || [A.0] ITEM_2    ||
+// || | - [A.3]    [ASSERT]   : OMNI_TRIPWIRE + 4-Signal Quad omni_c_chassis_triad_gate() (+1/0/-1/-2 T4).              | || [A.0] ITEM_3    ||
+// || | - [A.4]    [EMERGE]   : 1-Layer-Up Floor 1 -> Floor 2..7 edge probe, signals & DAR_MAP 1..4 fault ledger cards. | || [A.0] ITEM_4    ||
+// || | - [A.5]    [PROOF]    : Proof Sheet summary (VALID + SOUND -> +1:PROCEED) prior to Block 5 main() execution.    | || [A.0] ITEM_5    ||
+// || | - [A.6]    [WHY]      : Dual-Audience WHY & honest @audit_contract yielding across AUDIT --> CLOSING cleanly.   | || [A.0] ITEM_6    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (9 Static Stage, Seal & Hub POD Calipers) | Z=0 ALWAYS_PASS ]---------+ || [A.1] PINS      ||
+// || | DOC: WHAT - Locks all 6 stage masks, SEALED 0->1 transition, 8B/12B/20B PODs, 576B slab & Rev 5 at compile time.| || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Any Floor 1 staging regression or POD drift breaks compilation immediately across all 6 standards.  | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - Emits 9 OMNI_STATIC_ASSERT calipers checked directly against O.1 captures and chassis.h ABI types.  | || [A.1] DOC_HOW   ||
+// || | T4_COND A.1: +1=PROCEED (all 9 compile-time pins hold) | 0=AWAIT (N/A) | -1=ROLLBACK/NULL=HALT (compile error)  | || [A.1] T4_COND   ||
+// || | ---[ A.1.1: 9 Compile-Time Stage Mask, SEALED 0->1 Latch, 8B/12B/20B POD & Rev 5 Calipers ]-------------------- | || [A.1.1] CALIPER ||
+OMNI_STATIC_ASSERT(OMNI_CCHS_MASK_STG0 == 0x00U, cchs_s0, "Stage 0 NONE must yield 0x00");                           // | || [A.1] PIN_S0    ||
+OMNI_STATIC_ASSERT(OMNI_CCHS_MASK_STG1 == 0x01U, cchs_s1, "Stage 1 TGT must yield 0x01");                            // | || [A.1] PIN_S1    ||
+OMNI_STATIC_ASSERT(OMNI_CCHS_MASK_STG2 == 0x05U, cchs_s2, "Stage 2 TGT|CL fork must yield 0x05");                    // | || [A.1] PIN_S2    ||
+OMNI_STATIC_ASSERT(OMNI_CCHS_MASK_STG3 == 0x07U, cchs_s3, "Stage 3 base triad must yield 0x07");                     // | || [A.1] PIN_S3    ||
+OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_S45A  ||
+    (OMNI_CCHS_MASK_STG4 == 0x0FU) && (OMNI_CCHS_MASK_STG5 == 0x0FU),                                                // | || [A.1] PIN_S45B  ||
+    cchs_stg45_pin,                                                                                                  // | || [A.1] PIN_S45C  ||
+    "Stage 4 bare auto-all and Stage 5 idempotent repeat must yield 0x0F"                                            // | || [A.1] PIN_S45D  ||
+);                                                                                                                 // ==| || [A.1] PIN_S45E  ||
+OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_SL1   ||
+    (OMNI_CCHS_SEAL_STG0 == 0U) && (OMNI_CCHS_SEAL_STG1 == 0U) && (OMNI_CCHS_SEAL_STG2 == 0U)                        // | || [A.1] PIN_SL2   ||
+        && (OMNI_CCHS_SEAL_STG3 == 0U)                                                                               // | || [A.1] PIN_SL3A  ||
+        && (OMNI_CCHS_SEAL_STG4 == 1U) && (OMNI_CCHS_SEAL_STG5 == 1U),                                               // | || [A.1] PIN_SL3B  ||
+    cchs_seal_latch_pin,                                                                                             // | || [A.1] PIN_SL4   ||
+    "OMNI_CHASSIS_SEALED must hold 0 across 0x00..0x07 and latch 1 at 0x0F"                                          // | || [A.1] PIN_SL5   ||
+);                                                                                                                 // ==| || [A.1] PIN_SL6   ||
+OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_PS1   ||
+    (sizeof(omnicode_chassis_probe_t) == OMNI_C_CHASSIS_PROBE_BYTES)                                                 // | || [A.1] PIN_PS2   ||
+        && (OMNI_VAULT_SLAB_BYTES_IDEAL == OMNI_C_CHASSIS_SLAB_IDEAL),                                               // | || [A.1] PIN_PS3   ||
+    cchs_probe_slab_pin,                                                                                             // | || [A.1] PIN_PS4   ||
+    "Probe POD must remain 12B and ideal vault slab must remain 576B"                                                // | || [A.1] PIN_PS5   ||
+);                                                                                                                 // ==| || [A.1] PIN_PS6   ||
+OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_PD1   ||
+    (sizeof(omnicode_chassis_cfg_t) == OMNI_C_CHASSIS_CFG_BYTES)                                                     // | || [A.1] PIN_PD2   ||
+        && (sizeof(omnicode_chassis_flight_card_t) == OMNI_C_CHASSIS_FC_BYTES),                                      // | || [A.1] PIN_PD3   ||
+    cchs_hub_pod_pin,                                                                                                // | || [A.1] PIN_PD4   ||
+    "Hub PODs must remain exact 8B cfg and 20B Flight Card"                                                          // | || [A.1] PIN_PD5   ||
+);                                                                                                                 // ==| || [A.1] PIN_PD6   ||
+OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_R5A   ||
+    (OMNI_CHASSIS_INTERFACE_REV == OMNI_C_CHASSIS_TEST_REV) && (OMNI_C_CHASSIS_TEST_REV == 5U),                      // | || [A.1] PIN_R5B   ||
+    cchs_rev5_pin,                                                                                                   // | || [A.1] PIN_R5C   ||
+    "Floor 1 chassis interface and test driver must stay pinned at Rev 5"                                            // | || [A.1] PIN_R5D   ||
+);                                                                                                                 // ==| || [A.1] PIN_R5E   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Non-Destructive 4-Suite Self-Audit) | Z=0 NEVER_FAIL ]--------------+ || [A.2] AUDIT     ||
+// || | DOC: WHAT - Runs all 4 Block 3 suites (including fault-inversion canaries) + Hub audit, edge & readiness.       | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures negative fault tests (bad masks, stale rev, void/poison/null sinks) pass before exit 0.     | || [A.2] DOC_WHY   ||
+// || | DOC: HOW  - Invokes omni_c_chassis_run_four_sections() and Floor 1 Hub readiness predicates with zero heap.     | || [A.2] DOC_HOW   ||
+// || | T4_COND A.2: +1=PROCEED (4 suites & Hub ready) | 0=AWAIT (partial hold) | -1=ROLLBACK (fault) | NULL=HALT (trip)| || [A.2] T4_COND   ||
+// || | ---[ A.2.1: Non-Destructive 4-Suite Self-Audit & Hub Readiness Verdict ]--------------------------------------- | || [A.2.1] SELF_AU ||
+/** @brief Non-destructive self-audit verifying all 4 suites + Floor 1 Hub readiness cleanly. */                     // | || [A.2] DOC_SA    ||
+static int omni_c_chassis_self_audit(void) OMNI_NOEXCEPT {                                                           // | || [A.2] FN_SA     ||
+  const int sec_rc = omni_c_chassis_run_four_sections();                                                             // | || [A.2] SA_RC     ||
+  const bool ok = (sec_rc == 0) && (omni_chassis_hub_self_audit() == OMNI_CHASSIS_HUB_PROCEED);                      // | || [A.2] SA_OK1    ||
+  return ok ? OMNI_C_CHASSIS_T4_PROCEED : OMNI_C_CHASSIS_T4_ROLLBACK;                                                // | || [A.2] END_SA    ||
+}                                                                                                                    // | || [A.2] CL_SA     ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+// || +---[ A.3: [ASSERT] Section 3 - Live 4-Signal Quad Catch/Throw/Tripwire Gate | AUDIT --> CLOSING ]----------------+ || [A.3] TRIAD     ||
+// || | DOC: WHAT - Locks compile-time OMNI_TRIPWIRE and live 4-Signal Quad gate for Block 5 main() verdict.            | || [A.3] DOC_WHAT  ||
+// || | DOC: WHY  - Maps Floor 1 driver audit failures cleanly onto +1/0/-1/-2 so CTest sees exact failure causes.      | || [A.3] DOC_WHY   ||
+// || | DOC: HOW  - Chains OMNI_TRIPWIRE_GATE, OMNI_THROW_IF, OMNI_CLEAR_IF & OMNI_CATCH_OR over live Hub status.       | || [A.3] DOC_HOW   ||
+// || | T4_COND A.3: +1=PROCEED (4 suites & Hub ready) | 0=AWAIT (edge hold) | -1=ROLLBACK (orch!=+1) | NULL=HALT (sa)  | || [A.3] T4_COND   ||
+// || | ---[ A.3.1: Compile-Time Rev 5/0x0F Tripwire & Live 4-Signal Quad Driver Gate ]-------------------------------- | || [A.3.1] QUAD_GT ||
 OMNI_TRIPWIRE(                                                                                                       // | || [A.3] WIRE_1    ||
-    (OMNI_C_CHASSIS_MIN_COLS < OMNI_C_CHASSIS_IDEAL_COLS)                                                            // | || [A.3] WIRE_2    ||
-        && (OMNI_C_CHASSIS_IDEAL_COLS < OMNI_C_CHASSIS_MAX_COLS),                                                    // | || [A.3] WIRE_3    ||
-    cchs_view_cols_corridor_wire,                                                                                    // | || [A.3] WIRE_4    ||
-    "Tripwire: RESCUE < CONTENT < SOVEREIGN viewport corridor must hold"                                             // | || [A.3] WIRE_5    ||
-);                                                                                                                 // ==| || [A.3] WIRE_6    ||
-/// @brief Run standalone Signal Triad gate before Block 5 main entrypoint runs.                                     // | || [A.3] DOC_TG1   ||
-/// @return OMNI_CCHS_PROCEED (+1), OMNI_CCHS_ROLLBACK (-1), or OMNI_CCHS_HALT (-2).                                 // | || [A.3] DOC_TG2   ||
-OMNI_NODISCARD static inline enum omnicode_c_chassis_verdict                                                         // | || [A.3] TRIAD_RET ||
-c_chassis_triad_gate(void) OMNI_NOEXCEPT {                                                                           // | || [A.3] TRIAD_FN  ||
-  OMNI_TRIPWIRE_GATE(c_chassis_self_audit() == OMNI_CCHS_PROCEED, OMNI_CCHS_HALT);                                   // | || [A.3] GATE_WIRE ||
-  OMNI_THROW_IF(!omni_chassis_self_audit(), OMNI_CCHS_ROLLBACK);                                                     // | || [A.3] THROW_SA  ||
-  return OMNI_CATCH_OR(omni_chassis_edge_probe() > 0, OMNI_CCHS_PROCEED, OMNI_CCHS_AWAIT);                           // | || [A.3] CATCH_OR  ||
-}                                                                                                                    // | || [A.3] END_TRIAD ||
-// ||   + - [ Signal Triad & DAR Interlock | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] TRIAD    ||
-// ||   : Catch  (+1 / 0 adapt)     : OMNI_CATCH_OR clears PROCEED (+1) on verified edge probe convergence.             : || [A.3] CATCH     ||
-// ||   : Throw  (-1:ROLLBACK)      : OMNI_THROW_IF rejects stale Floor 1 chassis self-audit cleanly (-1).              : || [A.3] THROW     ||
-// ||   : Tripwire (NULL:HALT)      : OMNI_TRIPWIRE + OMNI_TRIPWIRE_GATE abort -2 if 4-section self_audit fails.        : || [A.3] TRIPWIRE  ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ A.4: [EMERGE] Edge Corridor Probe, Dual WHY & @audit_contract | Z=0 EMERGENCE ]-----------------------------+ || [A.4] EMERGE    ||
-/// @brief Verify exact view/silicon MIN/IDEAL/MAX and off-by-one edge rungs cleanly.                                // | || [A.4] DOC_EG1   ||
-/// @return OMNI_CCHS_PROCEED (+1) when edge bounds match, else ROLLBACK (-1).                                       // | || [A.4] DOC_EG2   ||
-OMNI_NODISCARD static inline enum omnicode_c_chassis_verdict                                                         // | || [A.4] EDGE_RET  ||
-c_chassis_edge_probe(void) OMNI_NOEXCEPT {                                                                           // | || [A.4] EDGE_FN   ||
-  const uint8_t min_cl = omni_silicon_classify_cacheline((uint16_t)OMNI_CACHELINE_BYTES_MIN);                        // | || [A.4] EG_CL_MIN ||
-  const uint8_t max_cl = omni_silicon_classify_cacheline((uint16_t)OMNI_CACHELINE_BYTES_MAX);                        // | || [A.4] EG_CL_MAX ||
-  const uint8_t min_sm = omni_silicon_classify_simd((uint16_t)OMNI_SIMD_BYTES_MIN);                                  // | || [A.4] EG_SM_MIN ||
-  const uint8_t max_sm = omni_silicon_classify_simd((uint16_t)OMNI_SIMD_BYTES_MAX);                                  // | || [A.4] EG_SM_MAX ||
+    (OMNI_CHASSIS_INTERFACE_REV == OMNI_U_CONST(5))                                                                  // | || [A.3] WIRE_2A   ||
+        && (OMNI_CHASSIS_MASK_ALL == OMNI_U_CONST(0x0F))                                                             // | || [A.3] WIRE_2B   ||
+        && (OMNI_CHASSIS_COHERENT_STATES == OMNI_U_CONST(9)),                                                        // | || [A.3] WIRE_2C   ||
+    c_chassis_test_wire,                                                                                             // | || [A.3] WIRE_3    ||
+    "Tripwire: c_chassis_test requires Rev 5, 0x0F full mask & 9 coherent Floor 1 states"                            // | || [A.3] WIRE_4    ||
+);                                                                                                                 // ==| || [A.3] WIRE_5    ||
+/** @brief 4-Signal Quad gate returning +1 proceed, 0 await, -1 rollback, or -2 halt for main(). */                  // | || [A.3] DOC_TG    ||
+static int omni_c_chassis_triad_gate(void) OMNI_NOEXCEPT {                                                           // | || [A.3] FN_TG     ||
+  const int sa = omni_c_chassis_self_audit();                                                                        // | || [A.3] TG_SA     ||
+  const int orch = omni_chassis_orch_triad_gate(OMNI_CHASSIS_ACTIVE_MASK);                                           // | || [A.3] TG_ORCH   ||
+  const bool ep = (omni_chassis_hub_edge_probe() == OMNI_CHASSIS_HUB_PROCEED);                                       // | || [A.3] TG_EP1    ||
+  OMNI_TRIPWIRE_GATE(sa == OMNI_C_CHASSIS_T4_PROCEED, OMNI_C_CHASSIS_T4_HALT);                                       // | || [A.3] GATE_WIRE ||
+  OMNI_THROW_IF(orch != 1, OMNI_C_CHASSIS_T4_ROLLBACK);                                                              // | || [A.3] THROW_IF  ||
+  OMNI_CLEAR_IF(ep, OMNI_C_CHASSIS_T4_PROCEED);                                                                      // | || [A.3] CLEAR_IF  ||
+  return OMNI_CATCH_OR(ep, OMNI_C_CHASSIS_T4_PROCEED, OMNI_C_CHASSIS_T4_AWAIT);                                      // | || [A.3] CATCH_OR  ||
+}                                                                                                                    // | || [A.3] END_TG    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+// || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Edge Corridor, Signals & DAR_MAP | Z=0 EMERGENCE ]---------------------+ || [A.4] EMERGE    ||
+// || | DOC: WHAT - Probes silicon MIN/MAX edge rungs, maps Floor 1 -> Floor 2..7 signals & publishes DAR_MAP 1..4.     | || [A.4] DOC_WHAT  ||
+// || | DOC: WHY  - Localizes Floor 1 stage, leaf, or Hub Flight Card regressions directly to error_codes.toml trunks.  | || [A.4] DOC_WHY   ||
+// || | DOC: HOW  - Evaluates edge rungs, binds 4-Signal Quad (0xF6..0xF3) & maps DAR coordinates covering A.1..A.4.    | || [A.4] DOC_HOW   ||
+// || | T4_COND A.4: +1=PROCEED (Floor 1->2..7 clean) | 0=AWAIT (hold) | -1=ROLLBACK (0xF4) | NULL=HALT (0xF3 breach)   | || [A.4] T4_COND   ||
+// || | ---[ A.4.1: Silicon Corridor Edge Probe & 4-Signal Quad Mapping (0xF6 CLEAR .. 0xF3 TRIPWIRE) ]---------------- | || [A.4.1] SIGNALS ||
+/** @brief Verify exact silicon MIN/MAX cacheline & SIMD edge rungs for Floor 1 -> Floor 2..7. */                    // | || [A.4] DOC_EG    ||
+static int omni_c_chassis_edge_probe(void) OMNI_NOEXCEPT {                                                           // | || [A.4] FN_EG     ||
+  const uint8_t min_cl = omni_silicon_classify_cacheline((uint16_t)OMNI_CACHELINE_BYTES_MIN);                        // | || [A.4] EG_CL_MN  ||
+  const uint8_t max_cl = omni_silicon_classify_cacheline((uint16_t)OMNI_CACHELINE_BYTES_MAX);                        // | || [A.4] EG_CL_MX  ||
+  const uint8_t min_sm = omni_silicon_classify_simd((uint16_t)OMNI_SIMD_BYTES_MIN);                                  // | || [A.4] EG_SM_MN  ||
+  const uint8_t max_sm = omni_silicon_classify_simd((uint16_t)OMNI_SIMD_BYTES_MAX);                                  // | || [A.4] EG_SM_MX  ||
   const bool cl_ok = (min_cl == (uint8_t)OMNI_TIER_MIN) && (max_cl == (uint8_t)OMNI_TIER_MAX);                       // | || [A.4] EG_CL_OK  ||
   const bool sm_ok = (min_sm == (uint8_t)OMNI_TIER_MIN) && (max_sm == (uint8_t)OMNI_TIER_MAX);                       // | || [A.4] EG_SM_OK  ||
-  return (cl_ok && sm_ok) ? OMNI_CCHS_PROCEED : OMNI_CCHS_ROLLBACK;                                                  // | || [A.4] EDGE_RET2 ||
-}                                                                                                                    // | || [A.4] END_EDGE  ||
-// ||   + - [ Dual WHY & @audit_contract Handshake | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] WHY      ||
-// ||   : For Everyday Builders: Runs 7 static ABI checks, 4-section self-audit, triad gate & edge rungs before main(). : || [A.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Standalone C/C++ DAR cell validating prelude.h + staged chassis.h       : || [A.4] ENGINE    ||
-// ||   :   0x00..0x0F without any bedrock.h umbrella before AUDIT --> CLOSING clears Block 5 driver execution.         : ||                 ||
-// ||   : @audit_contract archetype=c_test_driver|verify=static_asserts|validate=self_audit|static_asserts=8            : || [A.4] CONTRACT  ||
-// ||   : @audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|bounds_checked=true|dar_cell=true        : || [A.4] CONTRACT+ ||
-// ||   : @audit_contract+ zero_heap=true|non_destructive=true|no_leak=true|omni_null=true                              : || [A.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+  return (cl_ok && sm_ok) ? OMNI_C_CHASSIS_T4_PROCEED : OMNI_C_CHASSIS_T4_ROLLBACK;                                  // | || [A.4] EG_RET    ||
+}                                                                                                                    // | || [A.4] END_EG    ||
+// || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF4/0xF9 RBK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4] SIG_QUD   ||
+// || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (include/error_codes.toml T0.F1.CHASSIS) ]------------------ | || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 | target=c_chassis_test:O.1 | res=R20 | code=T0.F1.CHASSIS.ERR_SEAL_BREACH_OR_VOID_HUB       | || [A.4] DAR_VFY   ||
+// || | DAR_MAP 2: sec=A.2 | target=c_chassis_test:B.3 | res=R10 | code=T0.F1.CHASSIS.ERR_SEAL_BREACH_OR_VOID_HUB       | || [A.4] DAR_VAL   ||
+// || | DAR_MAP 3: sec=A.3 | target=chassis.h:dag_gate | res=R15 | code=T0.F1.CHASSIS.ERR_INCOHERENT_STAGE_MASK (0xF4)  | || [A.4] DAR_ASR   ||
+// || | DAR_MAP 4: sec=A.4 | target=bedrock+floors2..7 | res=R5  | code=T0.F1.CHASSIS.ERR_INCOHERENT_STAGE_MASK (0xF4)  | || [A.4] DAR_EMR   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+// || +---[ A.5: [PROOF] Proof Sheet Summary (Valid vs Sound Verdict) | Z=0 PROOF ]-------------------------------------+ || [A.5] PROOF     ||
+// || | DOC: WHAT - Synthesizes A.1..A.4 driver verification into a single VALID + SOUND Proof Sheet for Block 5.       | || [A.5] DOC_WHAT  ||
+// || | DOC: WHY  - Confirms static pins, self-audit, quad gate & DAR map converge before Block 5 main() emits PASS.    | || [A.5] DOC_WHY   ||
+// || | DOC: HOW  - Publishes live PROOF_SHEET verdict bound to C.3 PROOF_CARD and C.1 omni_c_chassis_test_is_ready().  | || [A.5] DOC_HOW   ||
+// || | ---[ A.5.1: Valid + Sound Convergence Proof Sheet ]------------------------------------------------------------ | || [A.5.1] SHEET   ||
+// || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
+// || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                        | || [A.5] PS_STATE  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+// ||   + - [ A.6: [WHY] Dual WHY & @audit_contract Handshake (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [A.6] WHY       ||
+// ||   : For Everyday Builders: Confirms Floor 1 progressive loading, all 4 leaves & Hub cards pass before exit 0.     : || [A.6] HUMAN     ||
+// ||   : For Systems Programmers & Architects: Standalone Floor 1 DAR cell locking 9 static pins, 1 tripwire,          : || [A.6] ENGINE    ||
+// ||   :   4-Signal Quad gating & DAR_MAP across all 6 strict C99..C23 & C++20..23 compiler tiers (zero bedrock.h).    : || [A.6] ENGINE+   ||
+// ||   : @audit_contract class=c_probe | domain=tests | subsystems=3 | archetype=c_test_driver                         : || [A.6] CONTRACT  ||
+// ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=10 | self_audit=true            : || [A.6] CONTRACT+ ||
+// ||   : @audit_contract+ signal_triad=true | signal_quad=true | t4_tripwires=true | t4_conditions=true                : || [A.6] CONTR_3   ||
+// ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                : || [A.6] CONTR_4   ||
+// ||   : @audit_contract+ bounds_checked=true | dar_cell=true | zero_heap=true | non_destructive=true                  : || [A.6] CONTR_5   ||
+// ||   : @audit_contract+ no_leak=true | omni_null=true                                                                : || [A.6] CONTR_6   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [A.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 5: CLOSING BLOCK | [Z:+1] EXEC PORT, T4 SWITCH & WEB ECHO | AUDIT --> CLOSING         | [Z:+1] CLOSE          || [Z:+1] CLOSING  ||
-// || Level 2 Rooms: [C.0] Index | [C.1] Exec | [C.2] Seal & T4 | [C.3] Close [OMIT] | [C.4] WHY | [C.5] WEB              || [Z:0] BLUEPRINT ||
+// || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING         | [Z:+1] CLOSE   || [Z:+1] CLOSING  ||
+// || Level 2 Rooms: [C.0] Index | [C.1] PLAY+EXEC | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS          || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
-// ||                                                                                                                     ||                 ||
-// || +---[ C.0: CLOSING INDEX & Form-Aware Output Map (C.0 -> C.1..C.5) | Z=0 BENCH ]----------------------------------+ || [C.0] INDEX     ||
-// || | - [C.1] [EXEC] Exec Procedure & main()     : int main(void) executes Triad Gate + B.1..B.4 + edge probe cleanly.| || [C.0] ITEM_1    ||
-// || | - [C.2] Driver Seal & Quad-State T4 Switch : OMNI_C_CHASSIS_TEST_ID & 4 T4 outcomes across C99..C23 & C++20..23.| || [C.0] ITEM_2    ||
-// || | - [C.3] Polyglot Close [OMITTED on .c]     : guard_close=omitted | extern_c_close=omitted (pure .c test driver).| || [C.0] ITEM_3    ||
-// || | - [C.4] Dual WHY & @closing_contract       : Readable sign-off & @closing_contract without Block 1..4 leakage.  | || [C.0] ITEM_4    ||
-// || | - [C.5] Triadic 3rd Key & Epilogue         : Seals standalone staged C99..C++23 Floor 1 test driver cleanly.    | || [C.0] ITEM_5    ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.1: [EXEC] Standalone C/C++ Chassis Driver Entrypoint | Z=0 EXEC ]-----------------------------------------+ || [C.1] EXEC      ||
-/// @brief Execute Block 4 triad gate and edge probe, print verified summary, and exit 0 on pass.                    // | || [C.1] DOC_MN1   ||
-/// @note Everyday: Runs standalone staged Floor 1 hardware checks and prints green status.                          // | || [C.1] DOC_MN2   ||
-/// @note Systems: Block 5 [EXEC] entrypoint across C99..C23 and C++20..23 CTest gates.                              // | || [C.1] DOC_MN3   ||
-/// @return 0 when Triad Gate and edge probe clear (+1:PROCEED), else non-zero failure status.                       // | || [C.1] DOC_MN4   ||
-int main(void) {                                                                                                     // | || [C.1] FN_MAIN   ||
+// || +---[ C.0: CLOSING INDEX (class=c_probe | role=test_driver | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------------+ || [C.0] INDEX     ||
+// || | - [class]   c_probe      : Standalone Floor 1 polyglot probe closing (PLAY->PROJECT->RECORD->COMMIT->WITNESS).  | || [C.0] CLASS     ||
+// || | - [C.1]     [PLAY] [EXEC]: omni_c_chassis_test_is_ready() & main() emitting TRACK0_C_CHASSIS_OK rev=5 slab=576. | || [C.0] ITEM_1    ||
+// || | - [C.2]     [PROJECT]    : 4 Safe-Stop T4 exits (Macro CPI- : Micro -SI) & Double/Triple-Rail reverse walk.     | || [C.0] ITEM_2    ||
+// || | - [C.3]     [RECORD]     : PROOF_CARD, OMNI_C_CHASSIS_TEST_ID & OMNI_C_CHASSIS_TEST_SEALED completion latch.    | || [C.0] ITEM_3    ||
+// || | - [C.4]     [COMMIT]     : Commit Gate Law (pass_on/rest; non-zero exit on fault) & @closing_contract.          | || [C.0] ITEM_4    ||
+// || | - [C.5]     [WITNESS]    : Dual-Audience WHY, 4 twin-rail witnesses & Exodus 9:13 Triadic 3rd Key.              | || [C.0] ITEM_5    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+// || +---[ C.1: [PLAY] [EXEC] Readiness Probe & Standalone Polyglot Entrypoint | Z=+1 EXECUTION ]----------------------+ || [C.1] EXEC      ||
+// || | DOC: WHAT - Exports omni_c_chassis_test_is_ready() and main() gating all 4 suites + Floor 1 Hub Flight Card.    | || [C.1] DOC_WHAT  ||
+// || | DOC: WHY  - Gives CTest and tests/system/bedrock/chassis.rs one deterministic PASS/FAIL stdout witness token.   | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - Calls triad_gate(), edge_probe() & readiness probe, returning 0 on +1:PROCEED else 1.               | || [C.1] DOC_HOW   ||
+/** @brief Live Block 5 probe proving Floor 1 0x0F mask, SEALED=1 & Hub Flight Card are ready. */                    // | || [C.1] DOC_RDY   ||
+OMNI_NODISCARD static inline bool omni_c_chassis_test_is_ready(void) OMNI_NOEXCEPT {                                 // | || [C.1] FN_RDY    ||
+  return (OMNI_CHASSIS_ACTIVE_MASK == OMNI_CHASSIS_MASK_ALL)                                                         // | || [C.1] RDY_1     ||
+      && (OMNI_CHASSIS_SEALED == OMNI_U_CONST(1)) && omni_chassis_is_ready();                                        // | || [C.1] RDY_2     ||
+}                                                                                                                    // | || [C.1] END_RDY   ||
+/** @brief Execute standalone C99..C23 & C++20..23 Floor 1 chassis verification probe. */                            // | || [C.1] DOC_MAIN  ||
+int main(void) {                                                                                                     // | || [C.1] MAIN_OPN  ||
   const omnicode_chassis_probe_t probe = omni_chassis_probe_compile_time();                                          // | || [C.1] MN_PRB    ||
-  const enum omnicode_c_chassis_verdict gate = c_chassis_triad_gate();                                               // | || [C.1] MN_GATE   ||
-  const enum omnicode_c_chassis_verdict edge = c_chassis_edge_probe();                                               // | || [C.1] MN_EDGE   ||
-  if (gate != OMNI_CCHS_PROCEED || edge != OMNI_CCHS_PROCEED) {                                                      // | || [C.1] MN_CHK    ||
-    (void)printf("TRACK0_C_CHASSIS_FAIL gate=%d edge=%d\n", (int)gate, (int)edge);                                   // | || [C.1] MN_FAIL   ||
-    return 1;                                                                                                        // | || [C.1] MN_ERR    ||
-  }                                                                                                                  // | || [C.1] MN_ENDCHK ||
-  (void)printf("TRACK0_C_CHASSIS_OK rev=%u mask=0x%02X ptr=%u slab=%u c=%u cxx=%u\n",                                // | || [C.1] MN_OKPR   ||
-               (unsigned)OMNI_CHASSIS_INTERFACE_REV, (unsigned)OMNI_CHASSIS_ACTIVE_MASK,                             // | || [C.1] MN_ARG1   ||
-               (unsigned)probe.ptr_bits, (unsigned)OMNI_VAULT_SLAB_BYTES_IDEAL,                                      // | || [C.1] MN_ARG2   ||
-               (unsigned)probe.c_std_tier, (unsigned)probe.cxx_std_tier);                                            // | || [C.1] MN_ARG3   ||
-  return 0;                                                                                                          // | || [C.1] MN_RET0   ||
-}                                                                                                                    // | || [C.1] FN_MAINE  ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.2: Test Driver Identity Seal & Quad-State T4 Switch | Z=0 PORT ]------------------------------------------+ || [C.2] PORT      ||
-#define OMNI_C_CHASSIS_TEST_ID "omnicode.track0.tests.unit.bedrock.c_chassis"                                        // | || [C.2] SEAL_ID   ||
-#define OMNI_C_CHASSIS_TEST_SEALED OMNI_U_CONST(1)                                                                   // | || [C.2] SEAL_FLAG ||
-// || | - proceed  : +1:PROCEED   ( All 6 C99..C23 & C++20..23 staged 0x00..0x0F Floor 1 chassis probes green )         | || [C.2] POS_1     ||
-// || | - await    : 0:AWAIT      ( Degraded non-ideal host rung or pending optional ISA probe calibration )            | || [C.2] POS_2     ||
-// || | - rollback : -1:ROLLBACK  ( Any Section B.1..B.4 invariant, stage mask, or edge rung returned rollback )        | || [C.2] POS_3     ||
-// || | - halt     : NULL:HALT    ( Static ABI pin mismatch or self-audit tripwire aborted execution (-2) )             | || [C.2] POS_4     ||
-// || | - batons   : bedrock/prelude.h | bedrock/chassis/chassis.h | tests/common/mod.rs | CMakeLists.txt | cmake.slate | || [C.2] CONSUMERS ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ C.3: Polyglot Closure [OMITTED on .c Test Driver] | Z=0 CLOSURE ]-------------------------------------------+ || [C.3] OMITTED   ||
-// || | NOTE ([OMITTED]): Pure .c test unit without header #ifndef guard or extern "C" wrapper (guard_close=omitted).   | || [C.3] OMIT_NOTE ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ C.4: Dual-Audience Closing WHY & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - + || [C.4] WHY_SEAL  ||
-// ||   : For Everyday Builders: Runs all four Floor 1 test rooms cleanly and confirms chassis.h stages 0x00..0x0F.     : || [C.4] HUMAN     ||
-// ||   : For Systems Programmers & Consumers: Hosts C.1 main() over standalone prelude.h+chassis.h with zero bedrock.h.: || [C.4] ENGINE    ||
-// ||   : @closing_contract archetype=c_test_driver|seal_macro=true|guard_close=omitted|extern_c_close=omitted          : || [C.4] CONTRACT  ||
-// ||   : @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                  : || [C.4] CONTRACT+ ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
-// ||   + - [ C.5: TRIADIC 3RD KEY WITNESS (OPEN:WEB)    | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - --+ || [C.5] 3RD_KEY   ||
+  const int t4 = omni_c_chassis_triad_gate();                                                                        // | || [C.1] CALL_TG   ||
+  const int edge = omni_c_chassis_edge_probe();                                                                      // | || [C.1] CALL_EG   ||
+  if ((t4 != OMNI_C_CHASSIS_T4_PROCEED) || (edge != OMNI_C_CHASSIS_T4_PROCEED)                                       // | || [C.1] CHK_T4A   ||
+      || !omni_c_chassis_test_is_ready()) {                                                                          // | || [C.1] CHK_T4B   ||
+    (void)printf("TRACK0_C_CHASSIS_FAIL t4=%d edge=%d mask=0x%02X\n",                                                // | || [C.1] FAIL_L1   ||
+        t4, edge, (unsigned)OMNI_CHASSIS_ACTIVE_MASK);                                                               // | || [C.1] FAIL_L2   ||
+    return 1;                                                                                                        // | || [C.1] RET_1     ||
+  }                                                                                                                  // | || [C.1] ECHK      ||
+  (void)printf("TRACK0_C_CHASSIS_OK rev=%u mask=0x%02X sealed=%u ptr=%u slab=%u c=%u cxx=%u\n",                      // | || [C.1] PASS_L1   ||
+      (unsigned)OMNI_CHASSIS_INTERFACE_REV, (unsigned)OMNI_CHASSIS_ACTIVE_MASK,                                      // | || [C.1] PASS_L2   ||
+      (unsigned)OMNI_CHASSIS_SEALED, (unsigned)probe.ptr_bits,                                                       // | || [C.1] PASS_L3   ||
+      (unsigned)OMNI_VAULT_SLAB_BYTES_IDEAL, (unsigned)probe.c_std_tier,                                             // | || [C.1] PASS_L4   ||
+      (unsigned)probe.cxx_std_tier);                                                                                 // | || [C.1] PASS_L5   ||
+  return 0;                                                                                                          // | || [C.1] RET_0     ||
+}                                                                                                                    // | || [C.1] MAIN_END  ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+// || +---[ C.2: [PROJECT] Safe-Stop 4-Position T4 Switch & Twin/Triple-Rail Projection | Z=0 SAFE_STOP ]---------------+ || [C.2] PROJECT   ||
+// || | DOC: WHAT - Projects all 4 safe-stop T4 outcomes and couples Macro CPI- clarity with Micro -SI driver control.  | || [C.2] DOC_WHAT  ||
+// || | DOC: WHY  - Ensures CTest distinguishes partial 0:AWAIT holds from -1:ROLLBACK failures or NULL:HALT aborts.    | || [C.2] DOC_WHY   ||
+// || | DOC: HOW  - C.2.1 maps every T4 exit; C.2.2 documents Double-Rail CPI-<->-SI & Triple-Rail reverse walk.        | || [C.2] DOC_HOW   ||
+// || | - proceed_pos1  : +1:PROCEED  ( All 6 C99..C23 & C++20..23 Floor 1 stage, leaf & Hub card probes exit 0 )       | || [C.2] POS_1     ||
+// || | - await_0       : 0:AWAIT     ( Partial/fallback hold reported cleanly before full 0x0F convergence )           | || [C.2] POS_2     ||
+// || | - rollback_neg1 : -1:ROLLBACK ( Stage mask, canary mutation, or self-audit mismatch exits 1 with diagnostic )   | || [C.2] POS_3     ||
+// || | - halt_null     : NULL:HALT   ( Critical chassis DAR tripwire aborts cleanly via OMNI_TRIPWIRE_GATE )           | || [C.2] POS_4     ||
+// || | - double_rail   : Macro CPI- (+1:CLEAR..NULL:TRIP) <-> Micro -SI (+1:PROCEED..NULL:HALT) across Hub Flight Card.| || [C.2] DBL_RL    ||
+// || | - triple_rail   : Closing <-- Audit <-- Body reverse-walk halts at Block 1/2 Static Hemisphere X ruler.         | || [C.2] TRP_RL    ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+// || +---[ C.3: [RECORD] Proof Card, Driver Identity & Completion Latch | Z=0 RECORD ]---------------------------------+ || [C.3] RECORD    ||
+// || | PROOF_CARD: SUBSYSTEMS=[B.1, B.2, B.3] | PROOF_SHEET_REF=Block 4 A.5 (VALID+SOUND)                              | || [C.3] PC_REF    ||
+// || | PROOF_CARD: T4_STATE=+1:PROCEED | FLIGHT_CARD=20B | BATONS=[ctest:floor1_chassis, tests/system/bedrock/chassis] | || [C.3] PC_BAT    ||
+/** @brief Canonical Track 0 Floor 1 standalone chassis probe identity matching Block 1 @id. */                      // | || [C.3] DOC_ID    ||
+#define OMNI_C_CHASSIS_TEST_ID "omnicode.track0.tests.unit.bedrock.c_chassis"                                        // | || [C.3] SEAL_ID   ||
+/** @brief Compile-time standalone Floor 1 driver Block 5 completion latch (1 = sealed). */                          // | || [C.3] DOC_SL    ||
+#define OMNI_C_CHASSIS_TEST_SEALED OMNI_U_CONST(1)                                                                   // | || [C.3] SEAL_FLAG ||
+// || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+// ||   + - [ C.4: [COMMIT] Commit Gate Law & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+// ||   : Commit Law: Exits 0 strictly on +1:PROCEED (0x0F sealed & 4 suites clear); exits 1 on -1:ROLLBACK/NULL:HALT.  : || [C.4] LAW_1     ||
+// ||   : @closing_contract class=c_probe | archetype=c_test_driver | role=test_driver | seal_macro=true                : || [C.4] CONTRACT  ||
+// ||   : @closing_contract+ readiness_probe=true | module_id=true | guard_close=false | extern_c_close=false           : || [C.4] CONTRACT+ ||
+// ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | triple_rail=true                 : || [C.4] CONTR_3   ||
+// ||   : @closing_contract+ proof_bound=true | lifecycle=main_exec | commit_mode=pass_on | witness_states=4            : || [C.4] CONTR_4   ||
+// ||   : @closing_contract+ third_key=true | zero_heap=true | omni_null=true | no_leak=true                            : || [C.4] CONTR_5   ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
+// ||   + - [ C.5: [WITNESS] Dual WHY, 4 Twin-Rail Witnesses & Triadic 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [C.5] WITNESS   ||
+// ||   : WHY Everyday Builders: Confirms all 4 Floor 1 hardware pieces and the chassis hub work cleanly step-by-step   : || [C.5] HUMAN     ||
+// ||   :   or all at once across every C and C++ standard without needing the full bedrock hub yet.                    : || [C.5] HUMAN+    ||
+// ||   : WHY Systems Programmers & Consumers: Hosts C.1 main() over standalone prelude.h + chassis.h (0x00..0x05..0x0F : || [C.5] ENGINE    ||
+// ||   :   staging, SEALED 0->1, 4 leaf & 20B Hub Flight Card non-mutation) with zero bedrock.h umbrella mounted.      : || [C.5] ENGINE+   ||
+// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 6 standards, 6 stages & Hub Flight Card clear, exit 0.       : || [C.5] WIT_PRD   ||
+// ||   : witness_await    : 0:AWAIT     -- CLEAR/CATCH:AWAIT; partial or fallback stage held calmly before 0x0F seal.  : || [C.5] WIT_AWT   ||
+// ||   : witness_rollback : -1:ROLLBACK -- THROW:ROLLBACK; stage mask, canary, or leaf audit failed, exit 1 cleanly.   : || [C.5] WIT_RBK   ||
+// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; critical DAR tripwire aborted driver prior to PASS token.        : || [C.5] WIT_HLT   ||
 // ||   : @scripture_third_key Exodus 9:13 (open:WEB) [C7.54[-+---]]                                                    : || [C.5] 3RD_KEY   ||
-// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
-// ||                                                                                                                     ||                 ||
+// ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
 // +======================================================================================================================+===================+

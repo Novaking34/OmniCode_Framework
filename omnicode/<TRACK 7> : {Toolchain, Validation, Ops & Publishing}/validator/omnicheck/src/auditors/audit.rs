@@ -145,6 +145,10 @@ pub struct AuditContractProfile {
     pub observed_signal_triad: bool,
     /// True when active C Block 4 executes `OMNI_CATCH_OR`/`OMNI_THROW_IF`/`OMNI_TRIPWIRE`.
     pub observed_c_triad_code: bool,
+    /// True when Block 4 labels distinguish all 4 Quad states (Clear/Catch/Throw/Tripwire).
+    pub observed_signal_quad: bool,
+    /// True when active C Block 4 executes Clear + Catch + Throw + Tripwire macros.
+    pub observed_c_quad_code: bool,
     /// True when forbidden heap allocator calls appear in active Block 4 C code.
     pub observed_has_heap_alloc: bool,
     /// True when active Block 4 C code uses raw `NULL` instead of `OMNI_NULL`.
@@ -190,6 +194,12 @@ pub struct AuditContractProfile {
     pub contradictions: Vec<String>,
     /// True when Block 4 uses modern `100`-col tagged open-border ceilings/floors.
     pub is_open_border_doc: bool,
+    /// Optional `domain:<tag>` extracted from Block 1 `@tags` when present.
+    pub observed_block1_domain: Option<String>,
+    /// Optional `subsystems=<N>` extracted from Block 3 `@body_contract` when present.
+    pub observed_body_subsystems: Option<usize>,
+    /// Proof rooms (`1..=4`) carrying complete 4-state `T4_COND` discernment rules.
+    pub rooms_with_t4_conditions: Vec<usize>,
 }
 
 /// Complete quad-state Block 4 assessment outcome for a single audited file.
@@ -351,12 +361,38 @@ fn extract_audit_profile_inner(
         }
     }
 
-    if lines[..b4_idx].iter().any(|l| {
+    for l in &lines[..b4_idx] {
         let lower = l.to_ascii_lowercase();
-        (lower.contains("@archetype") && lower.contains("skeleton"))
+        if (lower.contains("@archetype") && lower.contains("skeleton"))
             || lower.contains("@audit_skeleton")
-    }) {
-        prof.has_skeleton_marker = true;
+        {
+            prof.has_skeleton_marker = true;
+        }
+        let clean_pre = strip_metadata_line_decor(l, rules.vault_cols);
+        if prof.observed_block1_domain.is_none() && clean_pre.contains("@tags") {
+            for tok in clean_pre.split_whitespace() {
+                if let Some(rest) = tok.strip_prefix("domain:") {
+                    let dom = rest
+                        .trim_matches(|c: char| !c.is_ascii_alphanumeric() && c != '_')
+                        .to_ascii_lowercase();
+                    if !dom.is_empty() {
+                        prof.observed_block1_domain = Some(dom);
+                        break;
+                    }
+                }
+            }
+        }
+        if prof.observed_body_subsystems.is_none() && clean_pre.contains("@body_contract") {
+            for part in clean_pre.split(['|', ' ', '\t']) {
+                if let Some(raw_n) = part.trim().strip_prefix("subsystems=") {
+                    let digits = raw_n.trim_matches(|c: char| !c.is_ascii_digit());
+                    if let Ok(n) = digits.parse::<usize>() {
+                        prof.observed_body_subsystems = Some(n);
+                        break;
+                    }
+                }
+            }
+        }
     }
 
     let cargo_strict =
@@ -490,6 +526,7 @@ fn scan_block4_slice(
     let mut flow_seen: BTreeSet<String> = BTreeSet::new();
     let mut has_verify_signal = false;
     let mut has_validate_signal = false;
+    let mut has_clear = false;
     let mut has_catch = false;
     let mut has_throw = false;
     let mut has_tripwire = false;
@@ -522,6 +559,7 @@ fn scan_block4_slice(
     let mut room_doc_flags: BTreeMap<usize, (bool, bool, bool)> = BTreeMap::new();
     let mut room_last_sub: BTreeMap<usize, usize> = BTreeMap::new();
     let mut room_sub_count: BTreeMap<usize, usize> = BTreeMap::new();
+    let mut room_t4_cond: BTreeMap<usize, (bool, bool, bool, bool)> = BTreeMap::new();
 
     for (rel_idx, &raw_line) in block_slice.iter().enumerate() {
         let line_no = scan_start_ln + rel_idx;
@@ -650,6 +688,27 @@ fn scan_block4_slice(
         }
 
         let upper = clean.to_ascii_uppercase();
+        if !in_a0_box
+            && !in_sanctuary_aside
+            && (1..=4).contains(&last_room)
+            && upper.contains("T4_COND")
+        {
+            let cond = room_t4_cond
+                .entry(last_room)
+                .or_insert((false, false, false, false));
+            if upper.contains("PROCEED") || upper.contains("+1") {
+                cond.0 = true;
+            }
+            if upper.contains("AWAIT") || upper.contains("0=") || upper.contains("0:") {
+                cond.1 = true;
+            }
+            if upper.contains("ROLLBACK") || upper.contains("-1") {
+                cond.2 = true;
+            }
+            if upper.contains("HALT") || upper.contains("NULL") {
+                cond.3 = true;
+            }
+        }
         let is_contract_directive = clean
             .trim_start_matches('|')
             .trim_start()
@@ -727,6 +786,9 @@ fn scan_block4_slice(
                 has_ps_verdict = true;
             }
             if !clean.starts_with("+---") {
+                if upper.contains("CLEAR") {
+                    has_clear = true;
+                }
                 if upper.contains("CATCH") {
                     has_catch = true;
                 }
@@ -910,6 +972,11 @@ fn scan_block4_slice(
             prof.working_rooms_missing_subsections.push(r);
         }
     }
+    for r in 1usize..=4 {
+        if room_t4_cond.get(&r).copied() == Some((true, true, true, true)) {
+            prof.rooms_with_t4_conditions.push(r);
+        }
+    }
 
     if cmake_add_tests > 0 {
         prof.observed_ctest_targets = Some(cmake_add_tests);
@@ -935,6 +1002,8 @@ fn scan_block4_slice(
     prof.has_v_and_v_separation = has_verify_signal && has_validate_signal;
     prof.observed_signal_triad = has_catch && has_throw && has_tripwire;
     prof.observed_c_triad_code = c_triad.has_catch && c_triad.has_throw && c_triad.has_tripwire;
+    prof.observed_signal_quad = has_clear && prof.observed_signal_triad;
+    prof.observed_c_quad_code = c_triad.has_clear && prof.observed_c_triad_code;
     prof.observed_bounds_checked = prof.observed_c_static_asserts > 0
         || prof.observed_rust_const_asserts > 0
         || prof.cmake_expected_total.is_some()
@@ -980,6 +1049,7 @@ fn line_has_bounds_signal(active_low: &str) -> bool {
 
 #[derive(Default)]
 struct CTriadFlags {
+    has_clear: bool,
     has_catch: bool,
     has_throw: bool,
     has_tripwire: bool,
@@ -1065,6 +1135,12 @@ fn inspect_c_block4_line(
         || has_c_call_token(active, "_Static_assert")
     {
         prof.observed_c_static_asserts += 1;
+    }
+    if has_c_call_token(active, "OMNI_CLEAR_IF")
+        || has_c_call_token(active, "OMNI_CLEAR")
+        || (is_cpp_ext && active.contains("Status::kProceed"))
+    {
+        c_triad.has_clear = true;
     }
     if has_c_call_token(active, "OMNI_CATCH_OR")
         || has_c_call_token(active, "OMNI_CATCH")
@@ -1902,6 +1978,24 @@ fn verify_audit_contract_consistency(
                         .to_string(),
                 );
             }
+            "signal_quad" if v == "true" => {
+                if !prof.observed_signal_quad {
+                    prof.contradictions.push(
+                        "@audit_contract claims signal_quad=true without \
+                         Clear/Catch/Throw/Tripwire"
+                            .to_string(),
+                    );
+                } else if kind == MetadataFileKind::C
+                    && prof.has_140_frame
+                    && !prof.observed_c_quad_code
+                {
+                    prof.contradictions.push(
+                        "@audit_contract claims signal_quad=true without active \
+                         OMNI_CLEAR_IF / OMNI_CATCH_OR / OMNI_THROW_IF / OMNI_TRIPWIRE code"
+                            .to_string(),
+                    );
+                }
+            }
             "bounds_checked" if v == "true" && !prof.observed_bounds_checked => {
                 prof.contradictions.push(
                     "@audit_contract claims bounds_checked=true without min/max/parity checks"
@@ -1944,6 +2038,48 @@ fn verify_audit_contract_consistency(
                     "@audit_contract claims omni_null=true while raw NULL appeared in Block 4"
                         .to_string(),
                 );
+            }
+            "domain" => {
+                let dom = v.strip_prefix("domain:").unwrap_or(v).trim().to_ascii_lowercase();
+                if !rules.audit_domain_tags.iter().any(|d| d == &dom) {
+                    prof.contradictions.push(format!(
+                        "@audit_contract declares unknown domain '{dom}' (allowed: {:?})",
+                        rules.audit_domain_tags
+                    ));
+                } else if let Some(ref b1_dom) = prof.observed_block1_domain
+                    && b1_dom != &dom
+                {
+                    prof.contradictions.push(format!(
+                        "@audit_contract declares domain={dom} while Block 1 @tags \
+                         declares domain:{b1_dom}"
+                    ));
+                }
+            }
+            "subsystems" => match v.parse::<usize>() {
+                Ok(expected) => {
+                    if let Some(body_subs) = prof.observed_body_subsystems
+                        && body_subs != expected
+                    {
+                        prof.contradictions.push(format!(
+                            "@audit_contract claims subsystems={expected} while Block 3 \
+                             body contract declares subsystems={body_subs}"
+                        ));
+                    }
+                }
+                Err(_) => prof.contradictions.push(format!(
+                    "@audit_contract key 'subsystems={v}' is not a valid uint"
+                )),
+            },
+            "t4_conditions" if v == "true" => {
+                let missing: Vec<usize> = (1usize..=4)
+                    .filter(|r| !prof.rooms_with_t4_conditions.contains(r))
+                    .collect();
+                if !missing.is_empty() {
+                    prof.contradictions.push(format!(
+                        "@audit_contract claims t4_conditions=true while proof rooms {missing:?} \
+                         lack 4-state T4_COND (+1/0/-1/NULL) rules"
+                    ));
+                }
             }
             _ => {}
         }
@@ -2081,7 +2217,11 @@ pub fn audit_audit_with_rules(
     }
     if matches!(
         kind,
-        MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::C
+        MetadataFileKind::Toml
+            | MetadataFileKind::Cmake
+            | MetadataFileKind::C
+            | MetadataFileKind::Rust
+            | MetadataFileKind::Go
     ) && profile.has_140_frame
     {
         if !profile.declared_contract.contains_key("class") {
@@ -2101,7 +2241,7 @@ pub fn audit_audit_with_rules(
         }
         if !profile.working_rooms_missing_subsections.is_empty() {
             gaps.push(format!(
-                "subsections (proof rooms {:?} missing A.x.y subsections)",
+                "minimal:subsections (proof rooms {:?} missing A.x.y subsections)",
                 profile.working_rooms_missing_subsections
             ));
         }
@@ -2127,6 +2267,35 @@ pub fn audit_audit_with_rules(
             ));
         }
     }
+    if kind == MetadataFileKind::C && profile.has_140_frame {
+        let is_pure_types = matches!(
+            profile.declared_contract.get("archetype").map(String::as_str),
+            Some("pure_types" | "documentation")
+        );
+        if !is_pure_types {
+            if !profile.declared_contract.contains_key("domain") {
+                gaps.push(
+                    "minimal:domain-tag (declare domain=<domain> in @audit_contract for \
+                     +1:STANDARD)"
+                        .to_string(),
+                );
+            }
+            if !profile.declared_contract.contains_key("subsystems") {
+                gaps.push(
+                    "minimal:subsystems-count (declare subsystems=<N> in @audit_contract for \
+                     +1:STANDARD)"
+                        .to_string(),
+                );
+            }
+            if profile.declared_contract.get("t4_conditions").map(String::as_str) != Some("true") {
+                gaps.push(
+                    "minimal:t4-conditions (declare t4_conditions=true + per-room T4_COND \
+                     A.1..A.4 for +1:STANDARD)"
+                        .to_string(),
+                );
+            }
+        }
+    }
     if kind == MetadataFileKind::C
         && profile.has_140_frame
         && profile.declared_contract.get("signal_triad").map(String::as_str) == Some("true")
@@ -2143,10 +2312,11 @@ pub fn audit_audit_with_rules(
         && !is_matched_open_border
         && profile.detected_vault_cols != 0
         && profile.detected_vault_cols != rules.vault_cols;
+    let has_non_minimal_gap = gaps.iter().any(|g| !g.starts_with("minimal:"));
     let is_legacy_rev5 = !profile.has_skeleton_marker
         && (profile.has_legacy_split_directives
             || profile.has_legacy_active_code
-            || (profile.has_140_frame && !gaps.is_empty()));
+            || (profile.has_140_frame && has_non_minimal_gap));
 
     let tier = if hard_failed {
         AuditTier::Misaligned
@@ -2262,8 +2432,10 @@ mod tests {
         let box_bot = format!("+{}+", "-".repeat(113));
         [
             "// BLOCK 1: METADATA BLOCK".to_string(),
+            "// @tags domain:prelude class:c_header".to_string(),
             "// BLOCK 2: OPENING BLOCK".to_string(),
             "// BLOCK 3: BODY BLOCK".to_string(),
+            "// @body_contract class=c_header | subsystems=1".to_string(),
             cap.clone(),
             row_hull(
                 "BLOCK 4: AUDIT PROCEDURES BLOCK (Verification, Self-Audit & Triad)",
@@ -2302,6 +2474,10 @@ mod tests {
             doc_ln("DOC: WHAT - Pins ABI size at compile time.", "[A.1] DOC_WHAT"),
             doc_ln("DOC: WHY  - Stops layout drift at t=0.", "[A.1] DOC_WHY"),
             doc_ln("DOC: HOW  - Runs OMNI_STATIC_ASSERT.", "[A.1] DOC_HOW"),
+            doc_ln(
+                "T4_COND A.1: +1=PROCEED | 0=AWAIT | -1=ROLLBACK | NULL=HALT",
+                "[A.1] T4_COND",
+            ),
             row_hull(
                 &format!("| ---[ A.1.1: Static ABI Pins ]{} |", "-".repeat(81)),
                 "[A.1.1] PINS",
@@ -2315,6 +2491,10 @@ mod tests {
             doc_ln("DOC: WHAT - Checks pass and fault paths.", "[A.2] DOC_WHAT"),
             doc_ln("DOC: WHY  - Proves non-destructive rollback.", "[A.2] DOC_WHY"),
             doc_ln("DOC: HOW  - Stack-only self-audit probe.", "[A.2] DOC_HOW"),
+            doc_ln(
+                "T4_COND A.2: +1=PROCEED | 0=AWAIT | -1=ROLLBACK | NULL=HALT",
+                "[A.2] T4_COND",
+            ),
             row_hull(
                 &format!("| ---[ A.2.1: Non-Destructive Self-Audit ]{} |", "-".repeat(70)),
                 "[A.2.1] SELF",
@@ -2331,6 +2511,10 @@ mod tests {
             doc_ln("DOC: WHAT - Runs live relational triad gate.", "[A.3] DOC_WHAT"),
             doc_ln("DOC: WHY  - Gates +1/0/-1/-2 honestly.", "[A.3] DOC_WHY"),
             doc_ln("DOC: HOW  - Runs live triad gate order.", "[A.3] DOC_HOW"),
+            doc_ln(
+                "T4_COND A.3: +1=PROCEED | 0=AWAIT | -1=ROLLBACK | NULL=HALT",
+                "[A.3] T4_COND",
+            ),
             row_hull(
                 &format!("| ---[ A.3.1: Live Signal Triad Gate ]{} |", "-".repeat(74)),
                 "[A.3.1] GATE",
@@ -2354,6 +2538,10 @@ mod tests {
             doc_ln("DOC: WHAT - Maps emergence and DAR targets.", "[A.4] DOC_WHAT"),
             doc_ln("DOC: WHY  - Localizes faults cleanly.", "[A.4] DOC_WHY"),
             doc_ln("DOC: HOW  - Lists DAR_MAP pointers.", "[A.4] DOC_HOW"),
+            doc_ln(
+                "T4_COND A.4: +1=PROCEED | 0=AWAIT | -1=ROLLBACK | NULL=HALT",
+                "[A.4] T4_COND",
+            ),
             row_hull(
                 &format!("| ---[ A.4.1: DAR Fault Map ]{} |", "-".repeat(83)),
                 "[A.4.1] DAR",
@@ -2389,8 +2577,8 @@ mod tests {
                 &format!(
                     "  : {:<110}:",
                     concat!(
-                        "@audit_contract class=c_header|archetype=c_header|",
-                        "verify=true|validate=true|static_asserts=2"
+                        "@audit_contract class=c_header|domain=prelude|subsystems=1|",
+                        "archetype=c_header|verify=true|validate=true"
                     )
                 ),
                 "Z=-1 | CONTRACT",
@@ -2399,8 +2587,8 @@ mod tests {
                 &format!(
                     "  : {:<110}:",
                     concat!(
-                        "@audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|",
-                        "bounds_checked=true"
+                        "@audit_contract+ static_asserts=2|self_audit=true|signal_triad=true|",
+                        "t4_tripwires=true|t4_conditions=true"
                     )
                 ),
                 "Z=-1 | CONTRACT+",
@@ -2408,7 +2596,7 @@ mod tests {
             row_hull(
                 &format!(
                     "  : {:<110}:",
-                    "@audit_contract+ dar_cell=true|zero_heap=true|no_leak=true"
+                    "@audit_contract+ bounds_checked=true|dar_cell=true|zero_heap=true|no_leak=true"
                 ),
                 "Z=-1 | DAR_CELL",
             ),
@@ -3231,12 +3419,25 @@ mod tests {
             let mut rep = CheckReport::default();
             let assess = audit_audit_with_rules(Path::new(fname), &full, kind, &rules, &mut rep);
             assert_eq!(rep.error_count(), 0, "{fname} -> {:?}", rep.issues);
+            let expected = if kind == MetadataFileKind::C {
+                AuditTier::Minimal
+            } else {
+                AuditTier::Standard
+            };
             assert_eq!(
                 assess.tier,
-                AuditTier::Standard,
-                "{fname} expected Standard, gaps={:?}",
+                expected,
+                "{fname} expected {:?}, gaps={:?}",
+                expected,
                 assess.gaps
             );
+            if kind == MetadataFileKind::C {
+                assert!(
+                    assess.gaps.iter().all(|g| g.starts_with("minimal:")),
+                    "{fname} bare-minimum C template had non-minimal gaps={:?}",
+                    assess.gaps
+                );
+            }
         }
 
         // Extension/class mismatch across .h / .c / .hpp / .cpp must fail.
@@ -3289,6 +3490,162 @@ mod tests {
         assert_eq!(a_bad.tier, AuditTier::Misaligned);
         assert!(r_bad.issues.iter().any(|i| i.message.contains("-fno-exceptions")));
         assert!(r_bad.issues.iter().any(|i| i.message.contains("-fno-rtti")));
+
+        // Opt-in domain, subsystems & per-room T4_COND honesty checks.
+        let t4_ok = concat!(
+            "// BLOCK 1:\n// @tags domain:prelude class:c_header\n",
+            "// BLOCK 2:\n// BLOCK 3:\n// @body_contract class=c_header | subsystems=3\n",
+            "// BLOCK 4:\n",
+            "// A.1: [VERIFY] Always Pass\n",
+            "// T4_COND A.1: +1=PROCEED | 0=AWAIT | -1=ROLLBACK | NULL=HALT\n",
+            "// A.2: [VALIDATE] Never Fail\n",
+            "// T4_COND A.2: +1=PROCEED | 0=AWAIT | -1=ROLLBACK | NULL=HALT\n",
+            "// A.3: [ASSERT] Live Relations\n",
+            "// T4_COND A.3: +1=PROCEED | 0=AWAIT | -1=ROLLBACK | NULL=HALT\n",
+            "// A.4: [EMERGE] 1-Layer Up\n",
+            "// T4_COND A.4: +1=PROCEED | 0=AWAIT | -1=ROLLBACK | NULL=HALT\n",
+            "// @audit_contract class=c_header | domain=prelude | subsystems=3 | ",
+            "t4_conditions=true\n",
+            "// BLOCK 5:\n",
+        );
+        let mut r_t4_ok = CheckReport::default();
+        let a_t4_ok = audit_audit_with_rules(
+            Path::new("dialect.h"),
+            t4_ok,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_t4_ok,
+        );
+        assert_ne!(a_t4_ok.tier, AuditTier::Misaligned);
+        assert_eq!(r_t4_ok.error_count(), 0);
+        assert_eq!(a_t4_ok.profile.rooms_with_t4_conditions, vec![1, 2, 3, 4]);
+
+        let t4_bad = t4_ok
+            .replace("domain=prelude", "domain=scan")
+            .replace("subsystems=3 | t4_conditions", "subsystems=2 | t4_conditions")
+            .replace("T4_COND A.4:", "NOTE A.4:");
+        let mut r_t4_bad = CheckReport::default();
+        let a_t4_bad = audit_audit_with_rules(
+            Path::new("dialect.h"),
+            &t4_bad,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_t4_bad,
+        );
+        assert_eq!(a_t4_bad.tier, AuditTier::Misaligned);
+        assert!(r_t4_bad.issues.iter().any(|i| i.message.contains("domain:prelude")));
+        assert!(r_t4_bad.issues.iter().any(|i| i.message.contains("subsystems=3")));
+        assert!(r_t4_bad.issues.iter().any(|i| i.message.contains("proof rooms [4]")));
+
+        // Opt-in 4-Signal Quad (`signal_quad=true`) honesty verification.
+        let old_c5 = concat!(
+            ": @audit_contract+ no_leak=true | omni_null=true",
+            "                                                                :",
+        );
+        let new_c5 = concat!(
+            ": @audit_contract+ no_leak=true | omni_null=true | signal_quad=true",
+            "                                             :",
+        );
+        let quad_missing_clear = format!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n{}\n// BLOCK 5:\n",
+            include_str!("../../../templates/c/audit_block.h").replacen(old_c5, new_c5, 1)
+        );
+        let mut r_qm = CheckReport::default();
+        let a_qm = audit_audit_with_rules(
+            Path::new("quad_bad.h"),
+            &quad_missing_clear,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_qm,
+        );
+        assert_eq!(a_qm.tier, AuditTier::Misaligned);
+        assert!(r_qm.issues.iter().any(|i| i.message.contains("OMNI_CLEAR_IF")));
+
+        let catch_row = concat!(
+            "  return OMNI_CATCH_OR(nominal_ok, OMNI_TMPL_PROCEED, OMNI_TMPL_AWAIT);",
+            "                                            // ==| || [A.3.1] CAT_RET ||",
+        );
+        let clear_and_catch = format!(
+            "{:<117}// | || [A.3.1] CLR_RET ||\n{}",
+            "  OMNI_CLEAR_IF(nominal_ok, OMNI_TMPL_PROCEED);",
+            catch_row,
+        );
+        let t4_row = |sec: u8| -> String {
+            format!(
+                "// || | {:<111} | || [A.{sec}] T4_COND   ||",
+                format!("T4_COND A.{sec}: +1=PROCEED | 0=AWAIT | -1=ROLLBACK | NULL=HALT"),
+            )
+        };
+        let quad_ok = quad_missing_clear
+            .replacen("// BLOCK 1:", "// BLOCK 1:\n// @tags domain:prelude class:c_header", 1)
+            .replacen(
+                "// BLOCK 3:",
+                "// BLOCK 3:\n// @body_contract class=c_header | subsystems=3",
+                1,
+            )
+            .replacen(catch_row, &clear_and_catch, 1)
+            .replacen(
+                "[A.1] DOC_HOW   ||",
+                &format!("[A.1] DOC_HOW   ||\n{}", t4_row(1)),
+                1,
+            )
+            .replacen(
+                "[A.2] DOC_HOW   ||",
+                &format!("[A.2] DOC_HOW   ||\n{}", t4_row(2)),
+                1,
+            )
+            .replacen(
+                "[A.3] DOC_HOW   ||",
+                &format!("[A.3] DOC_HOW   ||\n{}", t4_row(3)),
+                1,
+            )
+            .replacen(
+                "[A.4] DOC_HOW   ||",
+                &format!("[A.4] DOC_HOW   ||\n{}", t4_row(4)),
+                1,
+            )
+            .replacen(
+                "signal_quad=true                                             :",
+                "signal_quad=true | domain=prelude | subsystems=3             :",
+                1,
+            )
+            .replacen(
+                ": @audit_contract+ no_leak=true | omni_null=true | signal_quad=true",
+                ": @audit_contract+ t4_conditions=true | no_leak=true | omni_null=true\n\
+                 // ||   : @audit_contract+ signal_quad=true",
+                1,
+            );
+        // Keep exact 143-col geometry on the split contract continuation lines.
+        let quad_ok = quad_ok
+            .lines()
+            .map(|l| {
+                if l.starts_with("// ||   : @audit_contract+ t4_conditions=true") {
+                    format!(
+                        "// ||   : {:<110}: || [A.6] CONTR_5   ||",
+                        "@audit_contract+ t4_conditions=true | no_leak=true | omni_null=true"
+                    )
+                } else if l.starts_with("// ||   : @audit_contract+ signal_quad=true") {
+                    format!(
+                        "// ||   : {:<110}: || [A.6] CONTR_6   ||",
+                        "@audit_contract+ signal_quad=true | domain=prelude | subsystems=3"
+                    )
+                } else {
+                    l.to_string()
+                }
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let mut r_qo = CheckReport::default();
+        let a_qo = audit_audit_with_rules(
+            Path::new("quad_ok.h"),
+            &quad_ok,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_qo,
+        );
+        assert_eq!(a_qo.tier, AuditTier::Standard, "gaps={:?} issues={:?}", a_qo.gaps, r_qo.issues);
+        assert!(a_qo.profile.observed_signal_quad);
+        assert!(a_qo.profile.observed_c_quad_code);
     }
 
     // -------------------------------------------------------------------------

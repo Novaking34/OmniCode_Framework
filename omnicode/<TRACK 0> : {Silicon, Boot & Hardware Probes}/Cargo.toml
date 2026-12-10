@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-20                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-06                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -51,7 +51,7 @@
 # ||   : @scripture_web 1 Thessalonians 5:21                                                                            : || [Z:-1] WEB (+1) ||
 # ||   :   "Test all things, and hold firmly that which is good." [C121.239]                                            : || [Z:-1] LIGHT    ||
 # ||   : @principle     Honest zero-dependency weights prove every crate target cleanly                                 : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:505cb3715b06d37dadf445fa:4a499eb51b6aa914a74eac957ceb62a754078e65ef910f85       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:5e683dc9a9a0ee29e10865b6:a2c3baa52250f5982c21d5cd5dc9623071a5cb9bbd0db030       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
@@ -155,7 +155,7 @@ bare_metal = []                                                                 
 # || +---[ B.0: Internal Org Chart (class=cargo_body | B.0->B.1..B.5 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]-----------+ || [B.0] Z=0 BOX   ||
 # || | - [B.1] [Square]   `[lib]` Core   : `omnicode_track0` (`bedrock/lib.rs`) freestanding hardware library.          | || [B.0] COG_1     ||
 # || | - [B.2] <Triangle> `[[test]]` 4-T : Stratified suite (`functional`/`unit`/`integrated`/`system`).                | || [B.0] COG_2     ||
-# || | - [B.3] {Circle}   `[[bin]]` Play : Host CLI witness (`track0_playtest`, `required-features = ["std"]`).         | || [B.0] COG_3     ||
+# || | - [B.3] {Circle}   `[[bin]]` CLI  : Host verify binaries (`playtest`, `watchman`, `verify_vm`, `["std"]`).       | || [B.0] COG_3     ||
 # || | - [B.4] <Triangle> `[lints.*]` Wall: Enforces `unsafe_op_in_unsafe_fn`, `missing_docs`, and clippy `all`.        | || [B.0] COG_4     ||
 # || | - [B.5] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=cargo_body`, `lib=1`, `tests=4`).      | || [B.0] COG_5     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
@@ -187,15 +187,25 @@ path = "tests/integrated/main.rs"                                               
 name = "system_tests"                                                                                                 # | || [B.2.2] T4_NAME ||
 path = "tests/system/main.rs"                                                                                         # | || [B.2.2] T4_PATH ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-# || +---[ B.3: {Circle} Live Host ABI Witness CLI Binary ([[bin]] x 1) | Z=0 HOST SURFACE ]----------------------------+ || [B.3] Z=0 BOX   ||
-# || | DOC: WHAT - Exposes the `track0_playtest` binary at `verify/tripwires/playtest_abi.rs` under `std`.              | || [B.3] DOC_WHAT  ||
-# || | DOC: WHY  - Surfaces live host probes and silicon ABI checks to operators without polluting bare-metal builds.   | || [B.3] DOC_WHY   ||
-# || | DOC: HOW  - Gated by `required-features = ["std"]` and accounted for as `bins=1` under `class=cargo_body`.       | || [B.3] DOC_HOW   ||
+# || +---[ B.3: {Circle} Live Host Verify & VM CLI Binaries ([[bin]] x 3) | Z=0 HOST SURFACE ]--------------------------+ || [B.3] Z=0 BOX   ||
+# || | DOC: WHAT - Exposes `track0_playtest`, `track0_watchman` & `track0_verify_vm` under `verify/` with `std`.        | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Surfaces live ABI witness, outside CPI-SI watchman & dual-mode QEMU/VM runner without no_std leaks.  | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Gated by `required-features = ["std"]` and accounted for as `bins=3` under `class=cargo_body`.       | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Host ABI Witness CLI Binary Target (track0_playtest) ]---------------------------------------------- | || [B.3.1] BIN_1   ||
 [[bin]]                                                                                                               # | || [B.3.1] BIN_SEC ||
 name = "track0_playtest"                                                                                              # | || [B.3.1] BIN_NM  ||
 path = "verify/tripwires/playtest_abi.rs"                                                                             # | || [B.3.1] BIN_PTH ||
 required-features = ["std"]                                                                                           # | || [B.3.1] BIN_FT  ||
+# || | ---[ B.3.2: Outside CPI-SI Watchman Tripwire Binary Target (track0_watchman) ]---------------------------------- | || [B.3.2] BIN_2   ||
+[[bin]]                                                                                                               # | || [B.3.2] BIN2_SC ||
+name = "track0_watchman"                                                                                              # | || [B.3.2] BIN2_NM ||
+path = "verify/tripwires/watchman.rs"                                                                                 # | || [B.3.2] BIN2_PT ||
+required-features = ["std"]                                                                                           # | || [B.3.2] BIN2_FT ||
+# || | ---[ B.3.3: Dual-Mode QEMU & Libvirt VM Runner Binary Target (track0_verify_vm) ]------------------------------- | || [B.3.3] BIN_3   ||
+[[bin]]                                                                                                               # | || [B.3.3] BIN3_SC ||
+name = "track0_verify_vm"                                                                                             # | || [B.3.3] BIN3_NM ||
+path = "verify/qemu/runner.rs"                                                                                        # | || [B.3.3] BIN3_PT ||
+required-features = ["std"]                                                                                           # | || [B.3.3] BIN3_FT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # || +---[ B.4: <Triangle> Strict Safety & Documentation Compiler Lints ([lints.*]) | Z=0 LINT WALL ]-------------------+ || [B.4] Z=0 BOX   ||
 # || | DOC: WHAT - Enforces `unsafe_op_in_unsafe_fn`, `undocumented_unsafe_blocks`, `missing_docs` & `clippy.all`.      | || [B.4] DOC_WHAT  ||
@@ -215,7 +225,7 @@ undocumented_unsafe_blocks = "warn"                                             
 # ||   :   and safety rules into labeled bins so no piece secretly breaks another.                                      : || [B.5] HUMAN     ||
 # ||   : For Systems Programmers & Engine Architects: Keeps `[lib] -> [[test]] -> [[bin]]` bottom-up so                 : || [B.5] ENGINE    ||
 # ||   :   `no_std` compiles cleanly with `--no-default-features --features bare_metal` while gating `std` CLI.         : || [B.5] ENGINE+   ||
-# ||   : @body_contract class=cargo_body | archetype=operational | lib=1 | tests=4 | bins=1                             : || [B.5] CONTRACT  ||
+# ||   : @body_contract class=cargo_body | archetype=operational | lib=1 | tests=4 | bins=3                             : || [B.5] CONTRACT  ||
 # ||   : @body_contract+ strict_lints=true | no_leak=true                                                               : || [B.5] CONTRACT+ ||
 # ||   : Four composable Cargo target/lint rooms sealed under `cargo_body`; yielding to Block 4 dev/audit wall.         : || [B.5] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
@@ -286,7 +296,7 @@ verify_cmd = "cargo test -- --test-threads=1"                                   
 bare_metal_cmd = "cargo check --no-default-features --features bare_metal"                                            # | || [A.3.1] NO_STD  ||
 clippy_cmd = "cargo clippy --all-targets -- -D warnings"                                                              # | || [A.3.1] CLP_CMD ||
 playtest_cmd = "cargo run --bin track0_playtest"                                                                      # | || [A.3.1] PLY_CMD ||
-relational_invariant = "Cargo.toml (lib=1, tests=4, bin=1) == Track 0 disk files & bare_metal lane"                   # | || [A.3.1] REL_INV ||
+relational_invariant = "Cargo.toml (lib=1, tests=4, bins=3) == Track 0 disk files & bare_metal lane"                  # | || [A.3.1] REL_INV ||
 below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||

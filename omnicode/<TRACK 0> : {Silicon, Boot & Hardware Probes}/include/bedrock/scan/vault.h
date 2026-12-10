@@ -1,8 +1,8 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Floor 2B Leaf 2 143/140/100 Vault Collider & Schema Identity       | OUTER HULL   || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | Track 0 Floor 2B Leaf 2 Strict 143-Col Vault Collider & Tablet Cursor      | OUTER HULL   || [Z:+1] SOVEREIGN||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     ||                 ||
-// || +===[ FILE:IDENTITY | Track 0 Floor 2B Leaf 2 Vault Collider, TOML/Room Framing & Schema Identity (vault.h) ]=====+ || [Z:+1] IDENTITY ||
+// || +===[ FILE:IDENTITY | Track 0 Floor 2B Leaf 2 Strict 143-Col Vault Collider, TOML/Room & Cursor (vault.h) ]=======+ || [Z:+1] IDENTITY ||
 // ||                                                                                                                     ||                 ||
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [REQ] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | ||                 ||
@@ -10,32 +10,32 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.2 ID    ||
 // || | @id            omnicode.track0.bedrock.scan.vault.h                                                             | ||                 ||
 // || | @group         track0.bedrock.headers                                                                           | ||                 ||
-// || | @layer         Track 0 Layer 1 - Floor 2B Leaf 2 (Vault Collider, TOML/Room Framing & Schema Identity Parser)   | ||                 ||
+// || | @layer         Track 0 Layer 1 - Floor 2B Leaf 2 (Strict 143-Col Vault Collider, TOML/Room & Tablet Cursor)     | ||                 ||
 // || | @archetype     bedrock_header | operational                                                                     | ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.3 VER   ||
 // || | @version       0.1.3-dev                                                                                        | ||                 ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
 // || | @interface_rev Rev 5                                                                                            | ||                 ||
 // || | @created       2026-11-27                                                                                       | ||                 ||
-// || | @updated       2026-11-27                                                                                       | ||                 ||
+// || | @updated       2026-12-06                                                                                       | ||                 ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                   | ||                 ||
-// || | @role          Own 143/140/100 Vault Wall Collider, Quote-Aware TOML, BLOCK/ROOM Match & DataIdentity Extractors| ||                 ||
+// || | @role          Own Strict 143-Col Vault Wall Collider, Config Valves, Quote-Aware TOML, ROOM Match & Cursor     | ||                 ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Floor 2B Leaf 2)                              | ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
 // || | @chassis       zero-deps | ASM-safe C99..C23 + C++20..23 Freestanding (#ifndef __ASSEMBLER__ over scan/parse.h) | ||                 ||
-// || | @scale         O(N) zero-heap vault wall collider & dual .toml/.tablet DataIdentity verification                | ||                 ||
+// || | @scale         O(N) zero-heap strict 143-col vault collider, TOML stripping & streaming 5-block tablet cursor   | ||                 ||
 // || | @format        c_header_leaf | freestanding_vault_collider | asm_safe                                           | || [EXT] FORMAT    ||
-// || | @width_ladder  143-col Option A / 140-col transitional / 100-col legacy collider tiers                          | || [EXT] LADDER    ||
-// || | @envelope      WX_HALT (shebang #!) | WALL/PILLAR BOUNDS (0xF9) | SCHEMA PARITY (0xFB)                          | || [EXT] ENVELOPE  ||
+// || | @width_ladder  Strict 143-col Option A default (OMNI_SCAN_ALLOW_LEGACY_VAULT=0 gates 140/100-col fallback off)  | || [EXT] LADDER    ||
+// || | @envelope      WX_HALT (shebang #!) | WALL/PILLAR BOUNDS (0xF9) | CONFIG VALVES (STRICT_143=1)                  | || [EXT] ENVELOPE  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
-// || | @seams         in: prelude.h, scan/types.h, scan/parse.h | out: bedrock/scan/scan.h, readers, scan/vault.rs     | ||                 ||
+// || | @seams         in: prelude.h, scan/{types,parse}.h | out: scan/identity.h, scan/scan.h, readers, scan/vault.rs  | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).               | ||                 ||
 // || |                2. Guards C/C++ scan/parse.h include with !__ASSEMBLER__ so .S probes mount vault.h cleanly.     | ||                 ||
-// || |                3. Enforces ROOM X.Y in BLOCK X, pipe counts, and cross-format TOML <-> .tablet schema parity.   | ||                 ||
+// || |                3. Enforces strict 143-col Option A default, ROOM X.Y in BLOCK X, pipe counts & 5-block cursor.  | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
@@ -46,21 +46,21 @@
 // ||   :   "The spirit of man is Yahweh's lamp, searching all his innermost parts."                                    : ||                 ||
 // ||   :   Coordinates: [C10.186[+-++-]] (Exodus 37:12) | [C69.214[+0++0]] (Proverbs 20:27) dual-witness anchor        : ||                 ||
 // ||   : @principle     Vault borders and room coordinates must lock cleanly before reading a single inner data field  : ||                 ||
-// ||   : @scripture_seal OMNI-SEAL-V2:O:85444f3110abf4fd7f4dd47f:67bc953bc767114ad8951fde1142fc933f4c4902a697e72d      : || [SEAL] ALGO-02  ||
+// ||   : @scripture_seal OMNI-SEAL-V2:O:9d5a2df42bdba2f9227ffc07:ccc02ed9184fd43687848f4c677fd2464e8cf8f7dbcc5894      : || [SEAL] ALGO-02  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : ||                 ||
-// ||   :   For Everyday Builders: Checks outer frames, middle pillars, room corners, and twin schema cards so .toml    : || [M.8] HUMAN     ||
-// ||   :     and .tablet sheets stay 100% honest without heap memory.                                                  : ||                 ||
-// ||   :   For Systems Programmers & Architects: Atomic Floor 2B Leaf 2 owning 11 collider/TOML/room helpers and 5     : || [M.8] ENGINE    ||
-// ||   :     DataIdentity extractors atop scan/{types,parse}.h while preserving __ASSEMBLER__ inclusion safety.        : ||                 ||
+// ||   :   For Everyday Builders: Checks outer frames, middle pillars, room corners, and 5-block tablet order so       : || [M.8] HUMAN     ||
+// ||   :     Option A 143-col sheets stay 100% honest without heap memory.                                             : ||                 ||
+// ||   :   For Systems Programmers & Architects: Atomic Floor 2B Leaf 2 owning 11 collider/TOML/room/cursor helpers    : || [M.8] ENGINE    ||
+// ||   :     and optional bedrock_config valves atop scan/{types,parse}.h ahead of Leaf 3 scan/identity.h.             : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
 // || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Vault Intake & Guarded Parse    | [Z:+1] THRESHOLD || [Z:+1] OPENING  ||
-// || Level 2 Chambers: O.1 Guard | O.2 Firewall | O.3 Pins | O.4 OMIT | O.5 OMIT | O.6 OMIT | O.7 Model | O.8 Gate       || [Z:0] BLUEPRINT ||
+// || Level 2 Chambers: O.1 Guard | O.2 Firewall | O.3 Pins | O.4 Cfg  | O.5 OMIT | O.6 OMIT | O.7 Model | O.8 Gate       || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     ||                 ||
 // || +---[ O.1: Header Once-Guard & ASM/C Threshold | Z=0 THRESHOLD ]--------------------------------------------------+ || [O.1] GUARD     ||
@@ -86,31 +86,53 @@ extern "C" {                                                                    
 #define OMNI_SCAN_VAULT_MAX_BLOCK OMNI_U_CONST(5)                                                                    // | || [O.3] BLK_MAX   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ O.4..O.6: [OMITTED] Owned by Leaf 0 scan/types.h & Leaf 1 scan/parse.h | Z=0 OMITTED ]----------------------+ || [O.4] OMITTED   ||
-// || | NOTE: Bounds, host ladder & POD types live cleanly in scan/types.h below without Leaf 2 duplication.            | || [O.4] NOTE      ||
+// || +---[ O.4: Optional bedrock_config.gen.h Discovery & Strict 143-Col Policy Valves | Z=0 CONFIG ]------------------+ || [O.4] CONFIG    ||
+#if defined(__has_include)                                                                                           // | || [O.4] HAS_INC   ||
+#if __has_include("bedrock/bedrock_config.gen.h")                                                                    // | || [O.4] CHK_GEN   ||
+#include "bedrock/bedrock_config.gen.h"                                                                              // | || [O.4] INC_GEN   ||
+#ifndef OMNI_BEDROCK_HAS_GEN_CONFIG                                                                                  // | || [O.4] IF_GEN1   ||
+#define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_U_CONST(1)                                                                  // | || [O.4] SET_GEN1  ||
+#endif /* OMNI_BEDROCK_HAS_GEN_CONFIG */                                                                             // | || [O.4] END_GEN1  ||
+#endif /* __has_include("bedrock/bedrock_config.gen.h") */                                                           // | || [O.4] END_CHK   ||
+#endif /* defined(__has_include) */                                                                                  // | || [O.4] END_HAS   ||
+#ifndef OMNI_BEDROCK_HAS_GEN_CONFIG                                                                                  // | || [O.4] IF_GEN0   ||
+/** @brief 1 when generated bedrock_config.gen.h was mounted, 0 when compile-time defaults hold. */                  // | || [O.4] DOC_GEN0  ||
+#define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_U_CONST(0)                                                                  // | || [O.4] SET_GEN0  ||
+#endif /* OMNI_BEDROCK_HAS_GEN_CONFIG */                                                                             // | || [O.4] END_GEN0  ||
+#ifndef OMNI_SCAN_VAULT_STRICT_143                                                                                   // | || [O.4] IF_S143   ||
+/** @brief Default 1: enforce strict Option A 143-col vault geometry across all Track 0 tablets. */                  // | || [O.4] DOC_S143  ||
+#define OMNI_SCAN_VAULT_STRICT_143 1                                                                                 // | || [O.4] SET_S143  ||
+#endif /* OMNI_SCAN_VAULT_STRICT_143 */                                                                              // | || [O.4] END_S143  ||
+#ifndef OMNI_SCAN_ALLOW_LEGACY_VAULT                                                                                 // | || [O.4] IF_LEG    ||
+/** @brief Default 0: gate transitional 140-col and legacy 100-col vault widths off cleanly. */                      // | || [O.4] DOC_LEG   ||
+#define OMNI_SCAN_ALLOW_LEGACY_VAULT 0                                                                               // | || [O.4] SET_LEG   ||
+#endif /* OMNI_SCAN_ALLOW_LEGACY_VAULT */                                                                            // | || [O.4] END_LEG   ||
+// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
+// ||                                                                                                                     ||                 ||
+// || +---[ O.5..O.6: [OMITTED] Owned by Leaf 0 scan/types.h & Leaf 1 scan/parse.h | Z=0 OMITTED ]----------------------+ || [O.5] OMITTED   ||
+// || | NOTE: Bounds, host ladder & POD types live cleanly in scan/types.h below without Leaf 2 duplication.            | || [O.5] NOTE      ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ O.7: Dual-Audience Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] O.7 MODEL||
-// ||   : For Everyday Builders: Confirms box frames and schema identity readers sit together cleanly atop lower pieces.: || [O.7] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Exposes __ASSEMBLER__ constants cleanly while guarding parse.h PODs.    : || [O.7] ENGINE    ||
+// ||   : For Everyday Builders: Locks strict 143-col box rules with an explicit config switch before any line scans.   : || [O.7] HUMAN     ||
+// ||   : For Systems Programmers & Architects: Discovers optional bedrock_config.gen.h cleanly across ASM, C & C++.    : || [O.7] ENGINE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ O.8: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] O.8 GATE ||
 // ||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|freestanding=true                                  : || [O.8] POSTURE1  ||
-// ||   : @intake_posture+ polyglot=true|extern_c=true|asm_safe=true|chambers=O.1..O.8|omit=O.4..O.6                    : || [O.8] POSTURE2  ||
+// ||   : @intake_posture+ polyglot=true|extern_c=true|asm_safe=true|chambers=O.1..O.8|omit=O.5..O.6                    : || [O.8] POSTURE2  ||
 // ||   : Vault Rev 5 pin & guarded parse intake settled cleanly; yielding across OPENING --> BODY to collider cogs.    : || [O.8] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 11 Collider & 5 Identity Cogs             | [Z:+1] BODY    || [Z:+1] BODY     ||
-// || Level 2 Cogs: [B.0] Order List | [B.1] TOML/Collider (11) | [B.2] DataIdentity (5) | [B.3] WHY & Contract           || [Z:0] BLUEPRINT ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 11 Vault Collider & Cursor Cogs           | [Z:+1] BODY    || [Z:+1] BODY     ||
+// || Level 2 Cogs: [B.0] Order List | [B.1] TOML, Strict 143-Col Collider & Cursor (11) | [B.2] Dual WHY & Contract      || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     ||                 ||
-// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.3) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
-// || | - [B.1] [Square]   TOML & Collider (11)   : strip_toml_comment, unquote, 143/140/100 collider, pipes & markers. | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> DataIdentity (5)       : zero, identities_equal, toml & tablet extractors + schema cell pair.| || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   Dual WHY & Contract    : Pure Y-space vault colliders yielding cleanly to Block 4 DAR checks.| || [B.0] ITEM_3    ||
+// || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.2) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
+// || | - [B.1] [Square]   TOML, Collider & Cursor: strip_toml_comment, unquote, strict 143 collider, pipes & cursor.   | || [B.0] ITEM_1    ||
+// || | - [B.2] {Circle}   Dual WHY & Contract    : Pure Y-space vault colliders yielding cleanly to Block 4 DAR checks.| || [B.0] ITEM_2    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
@@ -217,6 +239,7 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_validate_tablet_row(
     return omni_collide_wide_tablet_row(line, OMNI_TABLET_VAULT_COLS, OMNI_TABLET_PILLAR_IDX,                        // | || [B.1] ROW_C143A ||
                                         inner, gutter, is_body);                                                     // | || [B.1] ROW_C143B ||
   }                                                                                                                  // | || [B.1] ROW_EV143 ||
+#if (OMNI_SCAN_ALLOW_LEGACY_VAULT != 0)                                                                              // | || [B.1] LEG_IF1   ||
   if (line.len == OMNI_TABLET_TRANSITIONAL_COLS) {                                                                   // | || [B.1] ROW_V140  ||
     return omni_collide_wide_tablet_row(line, OMNI_TABLET_TRANSITIONAL_COLS,                                         // | || [B.1] ROW_C140A ||
                                         OMNI_TABLET_TRANSITIONAL_PILLAR_IDX,                                         // | || [B.1] ROW_C140B ||
@@ -239,16 +262,23 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_validate_tablet_row(
     *is_body = true;                                                                                                 // | || [B.1] ROW_LBODY ||
     return OMNI_SCAN_OK;                                                                                             // | || [B.1] ROW_LOK   ||
   }                                                                                                                  // | || [B.1] ROW_EV100 ||
+#endif /* OMNI_SCAN_ALLOW_LEGACY_VAULT != 0 */                                                                       // | || [B.1] LEG_END1  ||
   return OMNI_SCAN_ERR_BOUNDS;                                                                                       // | || [B.1] RET_ROWB  ||
 }                                                                                                                    // | || [B.1] END_ROW   ||
-/** @brief Verify inner-court 1-char breathing gutter and room walls (143/140/100-col). */                           // | || [B.1] DOC_RROW  ||
+/** @brief Verify inner-court 1-char breathing gutter and room walls (strict 143 default). */                        // | || [B.1] DOC_RROW  ||
 OMNI_NODISCARD static inline bool omni_validate_tablet_room_row(omni_slice_t inner) OMNI_NOEXCEPT {                  // | || [B.1] FN_RROW   ||
   size_t right_wall = 0U;                                                                                            // | || [B.1] RR_WALL   ||
+#if (OMNI_SCAN_ALLOW_LEGACY_VAULT != 0)                                                                              // | || [B.1] LEG_IF2   ||
   if (inner.ptr == OMNI_NULL || (inner.len != OMNI_TABLET_PILLAR_IDX - 2U &&                                         // | || [B.1] RR_CHK1   ||
                                  inner.len != OMNI_TABLET_TRANSITIONAL_PILLAR_IDX - 2U &&                            // | || [B.1] RR_CHK1B  ||
                                  inner.len != OMNI_TABLET_LEGACY_PILLAR_IDX - 1U)) {                                 // | || [B.1] RR_CHK2   ||
     return false;                                                                                                    // | || [B.1] RR_F1     ||
   }                                                                                                                  // | || [B.1] RR_E1     ||
+#else                                                                                                                // | || [B.1] LEG_EL2   ||
+  if (inner.ptr == OMNI_NULL || inner.len != OMNI_TABLET_PILLAR_IDX - 2U) {                                          // | || [B.1] RR_CHK1S  ||
+    return false;                                                                                                    // | || [B.1] RR_F1S    ||
+  }                                                                                                                  // | || [B.1] RR_E1S    ||
+#endif /* OMNI_SCAN_ALLOW_LEGACY_VAULT != 0 */                                                                       // | || [B.1] LEG_END2  ||
   if (inner.ptr[0] != ' ' || inner.ptr[inner.len - 1U] != ' ') {                                                     // | || [B.1] RR_SPACE  ||
     return false;                                                                                                    // | || [B.1] RR_F2     ||
   }                                                                                                                  // | || [B.1] RR_E2     ||
@@ -448,236 +478,12 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_tablet_vault_cursor_
   return OMNI_SCAN_OK;                                                                                               // | || [B.1] CFIN_OK   ||
 }                                                                                                                    // | || [B.1] END_CFIN  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
-// ||                                                                                                                     ||                 ||
-// || +---[ B.2: <Triangle> Freestanding Data Identity Extractor & Dual Comparator (5 Helpers) | Z=0 IDENTITY ]---------+ || [B.2] IDENTITY  ||
-/** @brief Clear omnicode_data_identity_t storage and reset rank sentinel to 255. */                                 // | || [B.2] DOC_ZERO  ||
-static inline void omni_data_identity_zero(omnicode_data_identity_t *id) OMNI_NOEXCEPT {                             // | || [B.2] FN_ZERO   ||
-  size_t i = 0U;                                                                                                     // | || [B.2] ZR_IDX    ||
-  if (id == OMNI_NULL) {                                                                                             // | || [B.2] ZR_NULL   ||
-    return;                                                                                                          // | || [B.2] ZR_RET    ||
-  }                                                                                                                  // | || [B.2] ZR_E1     ||
-  id->rank = (uint8_t)OMNI_SCHEMA_RANK_UNSET;                                                                        // | || [B.2] ZR_RANK   ||
-  for (i = 0U; i < sizeof(id->id); ++i) {                                                                            // | || [B.2] ZR_L1     ||
-    id->id[i] = '\0';                                                                                                // | || [B.2] ZR_ID     ||
-  }                                                                                                                  // | || [B.2] ZR_EL1    ||
-  for (i = 0U; i < sizeof(id->name); ++i) {                                                                          // | || [B.2] ZR_L2     ||
-    id->name[i] = '\0';                                                                                              // | || [B.2] ZR_NM     ||
-  }                                                                                                                  // | || [B.2] ZR_EL2    ||
-  for (i = 0U; i < sizeof(id->layer); ++i) {                                                                         // | || [B.2] ZR_L3     ||
-    id->layer[i] = '\0';                                                                                             // | || [B.2] ZR_LYR    ||
-  }                                                                                                                  // | || [B.2] ZR_EL3    ||
-  for (i = 0U; i < sizeof(id->version); ++i) {                                                                       // | || [B.2] ZR_L4     ||
-    id->version[i] = '\0';                                                                                           // | || [B.2] ZR_VER    ||
-  }                                                                                                                  // | || [B.2] ZR_EL4    ||
-  id->origin = omni_origin_empty((uint8_t)OMNI_FMT_COMPILED);                                                        // | || [B.2] ZR_ORIG   ||
-}                                                                                                                    // | || [B.2] END_ZERO  ||
-/** @brief Return true when a and b match on rank, id, name, layer, and version. */                                  // | || [B.2] DOC_IEQ   ||
-OMNI_NODISCARD static inline bool omni_data_identities_equal(                                                        // | || [B.2] FN_IEQA   ||
-    const omnicode_data_identity_t *a, const omnicode_data_identity_t *b) OMNI_NOEXCEPT {                            // | || [B.2] FN_IEQB   ||
-  if (a == OMNI_NULL || b == OMNI_NULL) {                                                                            // | || [B.2] IEQ_NULL  ||
-    return false;                                                                                                    // | || [B.2] IEQ_F1    ||
-  }                                                                                                                  // | || [B.2] IEQ_E1    ||
-  return a->rank == b->rank &&                                                                                       // | || [B.2] IEQ_RNK   ||
-         omni_fixed_bytes_equal(a->id, b->id, sizeof(a->id)) &&                                                      // | || [B.2] IEQ_ID    ||
-         omni_fixed_bytes_equal(a->name, b->name, sizeof(a->name)) &&                                                // | || [B.2] IEQ_NM    ||
-         omni_fixed_bytes_equal(a->layer, b->layer, sizeof(a->layer)) &&                                             // | || [B.2] IEQ_LYR   ||
-         omni_fixed_bytes_equal(a->version, b->version, sizeof(a->version));                                         // | || [B.2] RET_IEQ   ||
-}                                                                                                                    // | || [B.2] END_IEQ   ||
-/** @brief Parse [schema] identity (id, name, layer, rank, version) from Track 0 .toml. */                           // | || [B.2] DOC_TOML  ||
-OMNI_NODISCARD static inline enum omnicode_scan_status omni_parse_schema_identity_toml(                              // | || [B.2] FN_TOMLA  ||
-    const char *buf, size_t len, omnicode_data_identity_t *out) OMNI_NOEXCEPT {                                      // | || [B.2] FN_TOMLB  ||
-  size_t cursor = 0U;                                                                                                // | || [B.2] TM_CUR    ||
-  size_t line_no = 0U;                                                                                               // | || [B.2] TM_LN     ||
-  omni_slice_t raw;                                                                                                  // | || [B.2] TM_RAW    ||
-  bool in_schema = false;                                                                                            // | || [B.2] TM_INSC   ||
-  if (buf == OMNI_NULL || out == OMNI_NULL || !omni_validate_ascii_span(buf, len)) {                                 // | || [B.2] TM_CHK    ||
-    return OMNI_SCAN_ERR_BOUNDS;                                                                                     // | || [B.2] TM_EB1    ||
-  }                                                                                                                  // | || [B.2] TM_E1     ||
-  omni_data_identity_zero(out);                                                                                      // | || [B.2] TM_ZERO   ||
-  out->origin = omni_origin_empty((uint8_t)OMNI_FMT_TOML);                                                           // | || [B.2] TM_ORIG1  ||
-  out->origin.zone = (uint8_t)OMNI_ZONE_TOML_SECTION;                                                                // | || [B.2] TM_ORIG2  ||
-  while (omni_next_line(buf, len, &cursor, &raw)) {                                                                  // | || [B.2] TM_LOOP   ||
-    omni_slice_t line = omni_strip_toml_comment(raw);                                                                // | || [B.2] TM_LINE   ||
-    omni_slice_t k;                                                                                                  // | || [B.2] TM_KEY    ||
-    omni_slice_t v;                                                                                                  // | || [B.2] TM_VAL    ||
-    omni_slice_t uq;                                                                                                 // | || [B.2] TM_UQ     ||
-    uint8_t cpy = 0U;                                                                                                // | || [B.2] TM_CPY    ||
-    line_no += 1U;                                                                                                   // | || [B.2] TM_LINC   ||
-    if (line_no == 1U && omni_slice_starts_with(raw, "#!")) {                                                        // | || [B.2] TM_WX     ||
-      return OMNI_SCAN_ERR_WX_HALT;                                                                                  // | || [B.2] TM_HALT   ||
-    }                                                                                                                // | || [B.2] TM_E2     ||
-    if (line.len == 0U) {                                                                                            // | || [B.2] TM_EMP    ||
-      continue;                                                                                                      // | || [B.2] TM_CONT1  ||
-    }                                                                                                                // | || [B.2] TM_E3     ||
-    if (line.ptr[0] == '[') {                                                                                        // | || [B.2] TM_SEC    ||
-      in_schema = omni_slice_eq(line, "[schema]");                                                                   // | || [B.2] TM_EQSC   ||
-      if (in_schema) {                                                                                               // | || [B.2] TM_REC1   ||
-        omni_origin_record_line(&out->origin, line_no);                                                              // | || [B.2] TM_OREC1  ||
-      }                                                                                                              // | || [B.2] TM_E4     ||
-      continue;                                                                                                      // | || [B.2] TM_CONT2  ||
-    }                                                                                                                // | || [B.2] TM_E5     ||
-    if (!in_schema || !omni_split_once_char(line, '=', &k, &v)) {                                                    // | || [B.2] TM_KVCHK  ||
-      continue;                                                                                                      // | || [B.2] TM_CONT3  ||
-    }                                                                                                                // | || [B.2] TM_E6     ||
-    k = omni_slice_trim(k);                                                                                          // | || [B.2] TM_KTRM   ||
-    v = omni_slice_trim(v);                                                                                          // | || [B.2] TM_VTRM   ||
-    omni_origin_record_line(&out->origin, line_no);                                                                  // | || [B.2] TM_OREC2  ||
-    if (omni_slice_eq(k, "id") && omni_unquote_toml(v, &uq)) {                                                       // | || [B.2] TM_IFID   ||
-      cpy = omni_copy_slice_fixed(out->id, sizeof(out->id), uq);                                                     // | || [B.2] TM_CPID   ||
-    } else if (omni_slice_eq(k, "name") && omni_unquote_toml(v, &uq)) {                                              // | || [B.2] TM_IFNM   ||
-      cpy = omni_copy_slice_fixed(out->name, sizeof(out->name), uq);                                                 // | || [B.2] TM_CPNM   ||
-    } else if (omni_slice_eq(k, "layer") && omni_unquote_toml(v, &uq)) {                                             // | || [B.2] TM_IFLYR  ||
-      cpy = omni_copy_slice_fixed(out->layer, sizeof(out->layer), uq);                                               // | || [B.2] TM_CPLYR  ||
-    } else if (omni_slice_eq(k, "version") && omni_unquote_toml(v, &uq)) {                                           // | || [B.2] TM_IFVER  ||
-      cpy = omni_copy_slice_fixed(out->version, sizeof(out->version), uq);                                           // | || [B.2] TM_CPVER  ||
-    } else if (omni_slice_eq(k, "rank")) {                                                                           // | || [B.2] TM_IFRNK  ||
-      uint8_t r = 0U;                                                                                                // | || [B.2] TM_RNKVAR ||
-      if (!omni_parse_u8_slice(v, &r)) {                                                                             // | || [B.2] TM_PRSRNK ||
-        return OMNI_SCAN_ERR_PARITY;                                                                                 // | || [B.2] TM_ERRRNK ||
-      }                                                                                                              // | || [B.2] TM_E7     ||
-      out->rank = r;                                                                                                 // | || [B.2] TM_SETRNK ||
-    }                                                                                                                // | || [B.2] TM_E8     ||
-    (void)cpy;                                                                                                       // | || [B.2] TM_VCPY   ||
-  }                                                                                                                  // | || [B.2] TM_ELOOP  ||
-  if (out->id[0] == '\0' || out->name[0] == '\0' || out->layer[0] == '\0' ||                                         // | || [B.2] TM_REQ1   ||
-      out->version[0] == '\0' || out->rank == (uint8_t)OMNI_SCHEMA_RANK_UNSET) {                                     // | || [B.2] TM_REQ2   ||
-    return OMNI_SCAN_ERR_PARITY;                                                                                     // | || [B.2] TM_EPAR   ||
-  }                                                                                                                  // | || [B.2] TM_E9     ||
-  return OMNI_SCAN_OK;                                                                                               // | || [B.2] RET_TOML  ||
-}                                                                                                                    // | || [B.2] END_TOML  ||
-/** @brief Apply one key: value tablet cell to schema identity out with provenance trace. */                         // | || [B.2] DOC_TPAIR ||
-OMNI_NODISCARD static inline enum omnicode_scan_status omni_apply_tablet_schema_pair(                                // | || [B.2] FN_TPAIR1 ||
-    omni_slice_t seg, size_t line_no, omnicode_data_identity_t *out) OMNI_NOEXCEPT {                                 // | || [B.2] FN_TPAIR2 ||
-  omni_slice_t k;                                                                                                    // | || [B.2] TP_KEY    ||
-  omni_slice_t v;                                                                                                    // | || [B.2] TP_VAL    ||
-  uint8_t cpy = 0U;                                                                                                  // | || [B.2] TP_CPY    ||
-  if (out == OMNI_NULL) {                                                                                            // | || [B.2] TP_NULL   ||
-    return OMNI_SCAN_ERR_BOUNDS;                                                                                     // | || [B.2] TP_RNUL   ||
-  }                                                                                                                  // | || [B.2] TP_ENUL   ||
-  if (!omni_split_once_char(seg, ':', &k, &v)) {                                                                     // | || [B.2] TP_SPL    ||
-    return OMNI_SCAN_OK;                                                                                             // | || [B.2] TP_SKIP   ||
-  }                                                                                                                  // | || [B.2] TP_E1     ||
-  k = omni_slice_trim(k);                                                                                            // | || [B.2] TP_KTRM   ||
-  v = omni_leading_token(v);                                                                                         // | || [B.2] TP_VTOK   ||
-  omni_origin_record_line(&out->origin, line_no);                                                                    // | || [B.2] TP_OREC   ||
-  if (omni_slice_eq(k, "id")) {                                                                                      // | || [B.2] TP_IFID   ||
-    cpy = omni_copy_slice_fixed(out->id, sizeof(out->id), v);                                                        // | || [B.2] TP_CPID   ||
-  } else if (omni_slice_eq(k, "name")) {                                                                             // | || [B.2] TP_IFNM   ||
-    cpy = omni_copy_slice_fixed(out->name, sizeof(out->name), v);                                                    // | || [B.2] TP_CPNM   ||
-  } else if (omni_slice_eq(k, "layer")) {                                                                            // | || [B.2] TP_IFLYR  ||
-    cpy = omni_copy_slice_fixed(out->layer, sizeof(out->layer), v);                                                  // | || [B.2] TP_CPLYR  ||
-  } else if (omni_slice_eq(k, "version")) {                                                                          // | || [B.2] TP_IFVER  ||
-    cpy = omni_copy_slice_fixed(out->version, sizeof(out->version), v);                                              // | || [B.2] TP_CPVER  ||
-  } else if (omni_slice_eq(k, "rank")) {                                                                             // | || [B.2] TP_IFRNK  ||
-    uint8_t r = 0U;                                                                                                  // | || [B.2] TP_RNKVAR ||
-    if (!omni_parse_u8_slice(v, &r)) {                                                                               // | || [B.2] TP_PRSRNK ||
-      return OMNI_SCAN_ERR_PARITY;                                                                                   // | || [B.2] TP_ERRRNK ||
-    }                                                                                                                // | || [B.2] TP_E2     ||
-    out->rank = r;                                                                                                   // | || [B.2] TP_SETRNK ||
-  }                                                                                                                  // | || [B.2] TP_E3     ||
-  (void)cpy;                                                                                                         // | || [B.2] TP_VCPY   ||
-  return OMNI_SCAN_OK;                                                                                               // | || [B.2] RET_TPAIR ||
-}                                                                                                                    // | || [B.2] END_TPAIR ||
-/** @brief Validate 143/140/100 .tablet and extract [schema] identity (ROOM 2.1/1.1). */                             // | || [B.2] DOC_TAB   ||
-OMNI_NODISCARD static inline enum omnicode_scan_status omni_parse_schema_identity_tablet(                            // | || [B.2] FN_TABA   ||
-    const char *buf, size_t len, omnicode_data_identity_t *out) OMNI_NOEXCEPT {                                      // | || [B.2] FN_TABB   ||
-  size_t cursor = 0U;                                                                                                // | || [B.2] TB_CUR    ||
-  size_t line_no = 0U;                                                                                               // | || [B.2] TB_LN     ||
-  omni_slice_t raw;                                                                                                  // | || [B.2] TB_RAW    ||
-  uint8_t block = 0U;                                                                                                // | || [B.2] TB_BLK    ||
-  uint8_t rmaj = 0U;                                                                                                 // | || [B.2] TB_MAJ    ||
-  uint8_t rmin = 0U;                                                                                                 // | || [B.2] TB_MIN    ||
-  bool seen_r21 = false;                                                                                             // | || [B.2] TB_R21    ||
-  if (buf == OMNI_NULL || out == OMNI_NULL || !omni_validate_ascii_span(buf, len)) {                                 // | || [B.2] TB_CHK    ||
-    return OMNI_SCAN_ERR_BOUNDS;                                                                                     // | || [B.2] TB_EB1    ||
-  }                                                                                                                  // | || [B.2] TB_E1     ||
-  omni_data_identity_zero(out);                                                                                      // | || [B.2] TB_ZERO   ||
-  out->origin = omni_origin_tablet((uint8_t)OMNI_ZONE_TABLET_INNER, 1U, 1U, 1U, 0U);                                 // | || [B.2] TB_ORIG   ||
-  while (omni_next_line(buf, len, &cursor, &raw)) {                                                                  // | || [B.2] TB_LOOP   ||
-    omni_slice_t inner;                                                                                              // | || [B.2] TB_INN    ||
-    omni_slice_t gutter;                                                                                             // | || [B.2] TB_GUT    ||
-    bool is_body = false;                                                                                            // | || [B.2] TB_ISBD   ||
-    enum omnicode_scan_status st;                                                                                    // | || [B.2] TB_ST     ||
-    uint8_t nb = 0U;                                                                                                 // | || [B.2] TB_NB     ||
-    uint8_t nmaj = 0U;                                                                                               // | || [B.2] TB_NMAJ   ||
-    uint8_t nmin = 0U;                                                                                               // | || [B.2] TB_NMIN   ||
-    line_no += 1U;                                                                                                   // | || [B.2] TB_LINC   ||
-    if (raw.len == 0U && cursor > len) {                                                                             // | || [B.2] TB_EOF    ||
-      break;                                                                                                         // | || [B.2] TB_BRK    ||
-    }                                                                                                                // | || [B.2] TB_E2     ||
-    st = omni_validate_tablet_row(raw, line_no, &inner, &gutter, &is_body);                                          // | || [B.2] TB_VROW   ||
-    if (st != OMNI_SCAN_OK) {                                                                                        // | || [B.2] TB_CHK1   ||
-      return st;                                                                                                     // | || [B.2] TB_EST1   ||
-    }                                                                                                                // | || [B.2] TB_E3     ||
-    if (!is_body) {                                                                                                  // | || [B.2] TB_NONBD  ||
-      continue;                                                                                                      // | || [B.2] TB_CONT1  ||
-    }                                                                                                                // | || [B.2] TB_E4     ||
-    if (!omni_validate_tablet_room_row(inner)) {                                                                     // | || [B.2] TB_VRROW  ||
-      return OMNI_SCAN_ERR_BOUNDS;                                                                                   // | || [B.2] TB_EB2    ||
-    }                                                                                                                // | || [B.2] TB_E5     ||
-    if (omni_parse_block_marker(inner, &nb)) {                                                                       // | || [B.2] TB_PBLK   ||
-      block = nb;                                                                                                    // | || [B.2] TB_SETB   ||
-      rmaj = 0U;                                                                                                     // | || [B.2] TB_RSTMAJ ||
-      rmin = 0U;                                                                                                     // | || [B.2] TB_RSTMIN ||
-      continue;                                                                                                      // | || [B.2] TB_CONT2  ||
-    }                                                                                                                // | || [B.2] TB_E6     ||
-    if (omni_parse_room_marker(inner, &nmaj, &nmin)) {                                                               // | || [B.2] TB_PRM    ||
-      if (!omni_room_matches_block(block, nmaj)) {                                                                   // | || [B.2] TB_MRM    ||
-        return OMNI_SCAN_ERR_BOUNDS;                                                                                 // | || [B.2] TB_EB3    ||
-      }                                                                                                              // | || [B.2] TB_E7     ||
-      rmaj = nmaj;                                                                                                   // | || [B.2] TB_SETMJ  ||
-      rmin = nmin;                                                                                                   // | || [B.2] TB_SETMN  ||
-      if (block == 2U && rmaj == 2U && rmin == 1U && !seen_r21) {                                                    // | || [B.2] TB_R21IF  ||
-        seen_r21 = true;                                                                                             // | || [B.2] TB_SETR21 ||
-        omni_data_identity_zero(out);                                                                                // | || [B.2] TB_RSTOUT ||
-        out->origin = omni_origin_tablet(                                                                            // | || [B.2] TB_RORIG1 ||
-            (uint8_t)OMNI_ZONE_TABLET_INNER, 2U, 2U, 1U, line_no);                                                   // | || [B.2] TB_RORIG2 ||
-      }                                                                                                              // | || [B.2] TB_E8     ||
-      continue;                                                                                                      // | || [B.2] TB_CONT3  ||
-    }                                                                                                                // | || [B.2] TB_E9     ||
-    if ((block == 2U && rmaj == 2U && rmin == 1U) ||                                                                 // | || [B.2] TB_DATA1  ||
-        (!seen_r21 && block == 1U && rmaj == 1U && rmin == 1U)) {                                                    // | || [B.2] TB_DATA2  ||
-      omni_slice_t trimmed = omni_slice_trim(inner);                                                                 // | || [B.2] TB_TRM    ||
-      if (trimmed.len >= 2U && trimmed.ptr[0] == '|' &&                                                              // | || [B.2] TB_PIP1   ||
-          trimmed.ptr[trimmed.len - 1U] == '|') {                                                                    // | || [B.2] TB_PIP2   ||
-        omni_slice_t rest;                                                                                           // | || [B.2] TB_REST   ||
-        omni_slice_t seg;                                                                                            // | || [B.2] TB_SEG    ||
-        omni_slice_t next;                                                                                           // | || [B.2] TB_NEXT   ||
-        rest.ptr = trimmed.ptr + 1U;                                                                                 // | || [B.2] TB_RPTR   ||
-        rest.len = trimmed.len - 2U;                                                                                 // | || [B.2] TB_RLEN   ||
-        while (omni_split_once_char(rest, '|', &seg, &next)) {                                                       // | || [B.2] TB_SPLLP  ||
-          st = omni_apply_tablet_schema_pair(seg, line_no, out);                                                     // | || [B.2] TB_AP1    ||
-          if (st != OMNI_SCAN_OK) {                                                                                  // | || [B.2] TB_AP1CHK ||
-            return st;                                                                                               // | || [B.2] TB_AP1ERR ||
-          }                                                                                                          // | || [B.2] TB_E10    ||
-          rest = next;                                                                                               // | || [B.2] TB_ADV    ||
-        }                                                                                                            // | || [B.2] TB_ESPL   ||
-        st = omni_apply_tablet_schema_pair(rest, line_no, out);                                                      // | || [B.2] TB_AP2    ||
-        if (st != OMNI_SCAN_OK) {                                                                                    // | || [B.2] TB_AP2CHK ||
-          return st;                                                                                                 // | || [B.2] TB_AP2ERR ||
-        }                                                                                                            // | || [B.2] TB_E11    ||
-      }                                                                                                              // | || [B.2] TB_E12    ||
-      if (!seen_r21) {                                                                                               // | || [B.2] TB_GUTIF  ||
-        st = omni_apply_tablet_schema_pair(omni_slice_trim(gutter), line_no, out);                                   // | || [B.2] TB_GUTAP  ||
-        if (st != OMNI_SCAN_OK) {                                                                                    // | || [B.2] TB_GUTCHK ||
-          return st;                                                                                                 // | || [B.2] TB_GUTERR ||
-        }                                                                                                            // | || [B.2] TB_E13    ||
-      }                                                                                                              // | || [B.2] TB_E14    ||
-    }                                                                                                                // | || [B.2] TB_E15    ||
-  }                                                                                                                  // | || [B.2] TB_ELOOP  ||
-  if (out->id[0] == '\0' || out->name[0] == '\0' || out->layer[0] == '\0' ||                                         // | || [B.2] TB_REQ1   ||
-      out->version[0] == '\0' || out->rank == (uint8_t)OMNI_SCHEMA_RANK_UNSET) {                                     // | || [B.2] TB_REQ2   ||
-    return OMNI_SCAN_ERR_PARITY;                                                                                     // | || [B.2] TB_EPAR   ||
-  }                                                                                                                  // | || [B.2] TB_E16    ||
-  return OMNI_SCAN_OK;                                                                                               // | || [B.2] RET_TAB   ||
-}                                                                                                                    // | || [B.2] END_TAB   ||
-// || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_END     ||
 // ||                                                                                                                     ||                 ||
-// ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] B.3 WHY  ||
-// ||   : For Everyday Builders: Confirms vault walls, TOML lines & twin schema sheets stay clean before readers open.  : || [B.3] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Pure Y-space freestanding collider & identity engine over scan/parse.h. : || [B.3] ENGINE    ||
-// ||   : @body_contract archetype=operational|subsystems=3|zero_heap=true|omni_null=true|no_leak=true                  : || [B.3] CONTRACT  ||
+// ||   + - [ B.2: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [Z:-1] B.2 WHY  ||
+// ||   : For Everyday Builders: Confirms strict 143-col vault walls, TOML lines & 5-block cursor ahead of Leaf 3.      : || [B.2] HUMAN     ||
+// ||   : For Systems Programmers & Architects: Pure Y-space freestanding collider & cursor engine over scan/parse.h.   : || [B.2] ENGINE    ||
+// ||   : @body_contract archetype=operational|subsystems=2|zero_heap=true|omni_null=true|no_leak=true                  : || [B.2] CONTRACT  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // +======================================================================================================================+===================+
 
@@ -687,14 +493,14 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_parse_schema_identit
 // +======================================================================================================================+===================+
 // ||                                                                                                                     ||                 ||
 // || +---[ A.0: QA INDEX & Cell-Level DAR Map (A.0 -> A.1..A.4) | Z=0 BENCH ]------------------------------------------+ || [A.0] QA_INDEX  ||
-// || | - [A.1] [VERIFY]   Static ABI Calipers   : 2 OMNI_STATIC_ASSERT pins locking Rev5 & MAX_BLOCK == 5.             | || [A.0] ITEM_1    ||
-// || | - [A.2] [VALIDATE] Non-Destructive Audit : omni_scan_vault_self_audit checks 143 collider, TOML & schema pairs. | || [A.0] ITEM_2    ||
+// || | - [A.1] [VERIFY]   Static ABI Calipers   : 3 OMNI_STATIC_ASSERT pins locking Rev5, MAX_BLOCK & policy mutex.    | || [A.0] ITEM_1    ||
+// || | - [A.2] [VALIDATE] Non-Destructive Audit : omni_scan_vault_self_audit checks strict 143 collider, TOML & cursor.| || [A.0] ITEM_2    ||
 // || | - [A.3] [TRIAD]    Catch/Throw/Tripwire  : Live OMNI_TRIPWIRE & omni_scan_vault_triad_gate (+1/0/-1/NULL).      | || [A.0] ITEM_3    ||
 // || | - [A.4] [EMERGE]   Dual WHY & Contract   : Boundary closure & @audit_contract cleanly before Block 5 epilogue.  | || [A.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
-// || +---[ A.1: [VERIFY] Two Compile-Time Vault Collider Calipers | Z=0 CALIBERS ]-------------------------------------+ || [A.1] PINS      ||
+// || +---[ A.1: [VERIFY] Three Compile-Time Vault Collider Calipers | Z=0 CALIBERS ]-----------------------------------+ || [A.1] PINS      ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_R5_A  ||
     OMNI_SCAN_VAULT_INTERFACE_REV == OMNI_U_CONST(5),                                                                // | || [A.1] PIN_R5_B  ||
     scan_vault_rev5_pin, "Floor 2B scan vault ABI must stay pinned to Rev 5"                                         // | || [A.1] PIN_REV5  ||
@@ -703,24 +509,26 @@ OMNI_STATIC_ASSERT(                                                             
     (OMNI_SCAN_VAULT_MAX_BLOCK == OMNI_U_CONST(5)) && (OMNI_TABLET_VAULT_COLS == 143U),                              // | || [A.1] PIN_BM_2  ||
     scan_vault_block_pin, "Vault blocks 1..5 & 143-col Option A width must hold"                                     // | || [A.1] PIN_BM_3  ||
 );                                                                                                                 // ==| || [A.1] PIN_BM_E  ||
+OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1] PIN_PL_1  ||
+    (OMNI_SCAN_VAULT_STRICT_143 == 0 || OMNI_SCAN_VAULT_STRICT_143 == 1) &&                                          // | || [A.1] PIN_PL_2  ||
+        (OMNI_SCAN_ALLOW_LEGACY_VAULT == 0 || OMNI_SCAN_ALLOW_LEGACY_VAULT == 1) &&                                  // | || [A.1] PIN_PL_3  ||
+        !(OMNI_SCAN_VAULT_STRICT_143 == 1 && OMNI_SCAN_ALLOW_LEGACY_VAULT == 1),                                     // | || [A.1] PIN_PL_4  ||
+    scan_vault_policy_pin, "Strict 143-col mode & legacy vault fallback are mutually exclusive"                      // | || [A.1] PIN_PL_5  ||
+);                                                                                                                 // ==| || [A.1] PIN_PL_E  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ A.2: [VALIDATE] Non-Destructive Vault Collider & Identity Self-Audit | Z=0 RUNTIME PROBE ]------------------+ || [A.2] AUDIT     ||
-/// @brief Verify Leaf 2 TOML stripping, 143-col wall collision, room alignment & schema parity.                     // | || [A.2] DOC_SA1   ||
-/// @note Everyday: Confirms good borders/schemas pass and broken walls or room mismatches fail.                     // | || [A.2] DOC_SA2   ||
-/// @note Systems: Tests strip_toml_comment, 143-col row, room_matches_block, #! & TOML identity.                    // | || [A.2] DOC_SA3   ||
-/// @return True when all collider, room & DataIdentity checks hold cleanly.                                         // | || [A.2] DOC_SA4   ||
+// || +---[ A.2: [VALIDATE] Non-Destructive Vault Collider & Cursor Self-Audit | Z=0 RUNTIME PROBE ]--------------------+ || [A.2] AUDIT     ||
+/// @brief Verify Leaf 2 TOML stripping, strict 143-col wall collision, room match & cursor.                         // | || [A.2] DOC_SA1   ||
+/// @note Everyday: Confirms good 143-col borders pass and legacy 100-col or bad walls fail.                         // | || [A.2] DOC_SA2   ||
+/// @note Systems: Tests strip_toml_comment, 143-col row, legacy 100-col rejection & cursor.                         // | || [A.2] DOC_SA3   ||
+/// @return True when all collider, policy, room & streaming cursor checks hold cleanly.                             // | || [A.2] DOC_SA4   ||
 OMNI_NODISCARD static inline bool omni_scan_vault_self_audit(void) OMNI_NOEXCEPT {                                   // | || [A.2] FN_SA     ||
   static const char toml_kv[] = "key = \"a#b\" # drop";                                                              // | || [A.2] VAR_KV    ||
-  static const char id_toml[] =                                                                                      // | || [A.2] VAR_ID1   ||
-      "[schema]\nid = \"omnicode.t0\"\nname = \"n\"\nlayer = \"L0\"\n"                                               // | || [A.2] VAR_ID2   ||
-      "version = \"0.1.3-dev\"\nrank = 0\n";                                                                         // | || [A.2] VAR_ID3   ||
   char cap[OMNI_TABLET_VAULT_COLS];                                                                                  // | || [A.2] VAR_CAP   ||
   omni_slice_t skv;                                                                                                  // | || [A.2] SLC_KV    ||
   omni_slice_t sc;                                                                                                   // | || [A.2] SLC_CAP   ||
   omni_slice_t inn;                                                                                                  // | || [A.2] SLC_INN   ||
   omni_slice_t gut;                                                                                                  // | || [A.2] SLC_GUT   ||
-  omnicode_data_identity_t tid;                                                                                      // | || [A.2] ID_REC    ||
   bool is_body = true;                                                                                               // | || [A.2] FLG_BDY   ||
   size_t i = 0U;                                                                                                     // | || [A.2] IDX_I     ||
   for (i = 0U; i < OMNI_TABLET_VAULT_COLS; ++i) {                                                                    // | || [A.2] CAP_LP    ||
@@ -741,10 +549,20 @@ OMNI_NODISCARD static inline bool omni_scan_vault_self_audit(void) OMNI_NOEXCEPT
   if (!omni_room_matches_block(3U, 3U) || omni_room_matches_block(2U, 3U)) {                                         // | || [A.2] CHK_RM    ||
     return false;                                                                                                    // | || [A.2] RET_F3    ||
   }                                                                                                                  // | || [A.2] END_F3    ||
-  if (omni_parse_schema_identity_toml(id_toml, sizeof(id_toml) - 1U, &tid) != OMNI_SCAN_OK ||                        // | || [A.2] CHK_ID1   ||
-      tid.rank != 0U || !omni_data_identities_equal(&tid, &tid)) {                                                   // | || [A.2] CHK_ID2   ||
-    return false;                                                                                                    // | || [A.2] RET_F4    ||
-  }                                                                                                                  // | || [A.2] END_F4    ||
+#if (OMNI_SCAN_ALLOW_LEGACY_VAULT == 0)                                                                              // | || [A.2] LEG_IF    ||
+  {                                                                                                                  // | || [A.2] LEG_SC1   ||
+    char leg[OMNI_TABLET_LEGACY_COLS];                                                                               // | || [A.2] LEG_BUF   ||
+    omni_slice_t sleg;                                                                                               // | || [A.2] LEG_SLC   ||
+    for (i = 0U; i < OMNI_TABLET_LEGACY_COLS; ++i) { leg[i] = '='; }                                                 // | || [A.2] LEG_LP    ||
+    leg[0] = '+';                                                                                                    // | || [A.2] LEG_L     ||
+    leg[OMNI_TABLET_LEGACY_COLS - 1U] = '+';                                                                         // | || [A.2] LEG_R     ||
+    sleg.ptr = leg;                                                                                                  // | || [A.2] LEG_PTR   ||
+    sleg.len = sizeof(leg);                                                                                          // | || [A.2] LEG_LEN   ||
+    if (omni_validate_tablet_row(sleg, 1U, &inn, &gut, &is_body) != OMNI_SCAN_ERR_BOUNDS) {                          // | || [A.2] LEG_CHK   ||
+      return false;                                                                                                  // | || [A.2] RET_F4    ||
+    }                                                                                                                // | || [A.2] END_F4    ||
+  }                                                                                                                  // | || [A.2] LEG_SC2   ||
+#endif /* OMNI_SCAN_ALLOW_LEGACY_VAULT == 0 */                                                                       // | || [A.2] LEG_END   ||
   {                                                                                                                  // | || [A.2] CUR_SC1   ||
     omnicode_tablet_vault_cursor_t cur;                                                                              // | || [A.2] CUR_VAR   ||
     omni_slice_t srb;                                                                                                // | || [A.2] CUR_SLC   ||
@@ -816,9 +634,9 @@ omni_scan_vault_triad_gate(omni_slice_t line) OMNI_NOEXCEPT {                   
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_END     ||
 // ||                                                                                                                     ||                 ||
 // || +---[ A.4: [EMERGE] Dual WHY & @audit_contract Handshake | Z=0 EMERGENCE ]----------------------------------------+ || [A.4] EMERGE    ||
-// ||   : For Everyday Builders: Confirms vault frame checks, room rules & schema extractors agree cleanly.             : || [A.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Locks 3 compile checks (2 asserts + 1 wire) & Leaf 2 self-audit cleanly.: || [A.4] ENGINE    ||
-// ||   : @audit_contract archetype=c_header_abi|verify=static_asserts|validate=self_audit|static_asserts=3             : || [A.4] CONTRACT  ||
+// ||   : For Everyday Builders: Confirms strict 143-col frame checks, room rules & streaming cursor agree cleanly.     : || [A.4] HUMAN     ||
+// ||   : For Systems Programmers & Architects: Locks 4 compile checks (3 asserts + 1 wire) & Leaf 2 self-audit cleanly.: || [A.4] ENGINE    ||
+// ||   : @audit_contract archetype=c_header_abi|verify=static_asserts|validate=self_audit|static_asserts=4             : || [A.4] CONTRACT  ||
 // ||   : @audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|bounds_checked=true|dar_cell=true        : || [A.4] CONTRACT+ ||
 // ||   : @audit_contract+ zero_heap=true|non_destructive=true|no_leak=true|omni_null=true                              : || [A.4] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
@@ -830,7 +648,7 @@ omni_scan_vault_triad_gate(omni_slice_t line) OMNI_NOEXCEPT {                   
 // +======================================================================================================================+===================+
 // ||                                                                                                                     ||                 ||
 // || +---[ C.0: CLOSING INDEX & Form-Aware Output Map (C.0 -> C.1..C.5) | Z=0 BENCH ]----------------------------------+ || [C.0] INDEX     ||
-// || | - [C.1] [EXEC] [OMITTED] Pure Atomic Leaf  : Leaf exports inline vault collider & identity checks (no main()).  | || [C.0] ITEM_1    ||
+// || | - [C.1] [EXEC] [OMITTED] Pure Atomic Leaf  : Leaf exports inline strict 143-col collider & cursor (no main()).  | || [C.0] ITEM_1    ||
 // || | - [C.2] Header Seal & Quad-State T4 Switch : OMNI_SCAN_VAULT_HEADER_ID & +1/0/-1/NULL switch states.            | || [C.0] ITEM_2    ||
 // || | - [C.3] Polyglot Extern-C & ASM Guard Pop  : Closes O.2 !__ASSEMBLER__ & extern "C" cleanly before scan.h hub.  | || [C.0] ITEM_3    ||
 // || | - [C.4] Dual WHY & @closing_contract       : Readable sign-off & zero Block 1..4 leakage.                       | || [C.0] ITEM_4    ||
@@ -844,11 +662,11 @@ omni_scan_vault_triad_gate(omni_slice_t line) OMNI_NOEXCEPT {                   
 // || +---[ C.2: Header Identity Seal, Quad-State T4 Switch & Batons | Z=0 PORT ]---------------------------------------+ || [C.2] PORT      ||
 /** @brief Canonical Track 0 Floor 2B Leaf 2 identity seal matching Block 1 @id. */                                  // | || [C.2] DOC_ID    ||
 #define OMNI_SCAN_VAULT_HEADER_ID "omnicode.track0.bedrock.scan.vault.h"                                             // | || [C.2] SEAL_ID   ||
-// || | - proceed  : +1:PROCEED   ( Verified 143/140/100 collider, TOML stripping, ROOM matching & schema extraction )  | || [C.2] POS_1     ||
+// || | - proceed  : +1:PROCEED   ( Verified strict 143-col collider, TOML stripping, ROOM matching & 5-block cursor )  | || [C.2] POS_1     ||
 // || | - await    : 0:AWAIT      ( Solid border row cleanly verified prior to body/room scanning )                     | || [C.2] POS_2     ||
-// || | - rollback : -1:ROLLBACK  ( Wall/pillar fracture, room mismatch, or missing schema key rejected cleanly )       | || [C.2] POS_3     ||
+// || | - rollback : -1:ROLLBACK  ( Wall/pillar fracture, room mismatch, or blocked legacy 100/140 width rejected )     | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( W^X shebang #! on line 1 or vault self-audit drift locks reader execution )         | || [C.2] POS_4     ||
-// || | - batons   : bedrock/scan/scan.h | readers/readers.h | readers/{sentinels,registers,tablet}.h | vault.rs        | || [C.2] CONSUMERS ||
+// || | - batons   : scan/identity.h | bedrock/scan/scan.h | readers/{sentinels,registers,tablet,readers}.h | vault.rs  | || [C.2] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.3: Polyglot Extern-C & Assembler Firewall Closure | Z=0 CLOSURE ]-----------------------------------------+ || [C.3] CPP_ASM   ||

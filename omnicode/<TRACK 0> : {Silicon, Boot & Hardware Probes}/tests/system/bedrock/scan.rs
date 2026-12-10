@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-27                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -153,7 +153,7 @@ fn test_sys_scan_sec1_always_pass_c_scan_six_standards() {                      
         let (sc, sout, serr) = common::compile_and_run_c_scan(cc, std_flag);                                         // | || [A.3] T1_RUN    ||
         assert_eq!(sc, 0, "{cc} -std={std_flag} c_scan_test failed: {serr}");                                        // | || [A.3] T1_SC     ||
         assert!(                                                                                                     // | || [A.3] T1_AS1    ||
-            sout.contains("TRACK0_C_SCAN_OK rev=5 mask=0x07 cols=143 traps=3"),                                      // | || [A.3] T1_AS2    ||
+            sout.contains("TRACK0_C_SCAN_OK rev=5 mask=0x0f cols=143 traps=3"),                                      // | || [A.3] T1_AS2    ||
             "{cc} -std={std_flag} missing TRACK0_C_SCAN_OK: {sout}"                                                  // | || [A.3] T1_AS3    ||
         );                                                                                                           // | || [A.3] T1_ASE    ||
     }                                                                                                                // | || [A.3] T1_LPE    ||

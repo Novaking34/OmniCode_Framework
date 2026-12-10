@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-26                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -440,7 +440,7 @@ OMNI_STATIC_ASSERT(                                                             
 #ifdef OMNI_BEDROCK_ACT_SENTINEL_READER                                                                              // | || [A.2] UNA_SRDR  ||
 #undef OMNI_BEDROCK_ACT_SENTINEL_READER                                                                              // | || [A.2] UDA_SRDR  ||
 #endif                                                                                                               // | || [A.2] EIA_SRDR  ||
-#ifdef OMNICODE_TRACK0_BEDROCK_SENTINELS_READER_H                                                                    // | || [A.2] IF_SRDR   ||
+#ifdef OMNICODE_TRACK0_BEDROCK_READERS_SENTINELS_H                                                                   // | || [A.2] IF_SRDR   ||
 #define OMNI_BEDROCK_HAS_SENTINEL_READER OMNI_U_CONST(1)                                                             // | || [A.2] HAS_SRDR1 ||
 #define OMNI_BEDROCK_ACT_SENTINEL_READER OMNI_BEDROCK_BIT_SENTINEL_READER                                            // | || [A.2] ACT_SRDR1 ||
 #else                                                                                                                // | || [A.2] EL_SRDR   ||
@@ -453,7 +453,7 @@ OMNI_STATIC_ASSERT(                                                             
 #ifdef OMNI_BEDROCK_ACT_REG_READER                                                                                   // | || [A.2] UNA_RRDR  ||
 #undef OMNI_BEDROCK_ACT_REG_READER                                                                                   // | || [A.2] UDA_RRDR  ||
 #endif                                                                                                               // | || [A.2] EIA_RRDR  ||
-#ifdef OMNICODE_TRACK0_BEDROCK_REGISTERS_READER_H                                                                    // | || [A.2] IF_RRDR   ||
+#ifdef OMNICODE_TRACK0_BEDROCK_READERS_REGISTERS_H                                                                   // | || [A.2] IF_RRDR   ||
 #define OMNI_BEDROCK_HAS_REG_READER OMNI_U_CONST(1)                                                                  // | || [A.2] HAS_RRDR1 ||
 #define OMNI_BEDROCK_ACT_REG_READER OMNI_BEDROCK_BIT_REG_READER                                                      // | || [A.2] ACT_RRDR1 ||
 #else                                                                                                                // | || [A.2] EL_RRDR   ||
@@ -559,7 +559,7 @@ OMNI_STATIC_ASSERT(                                                             
 #ifdef OMNI_BEDROCK_AUDIT_RRDR                                                                                       // | || [A.2] UN_ARRDR  ||
 #undef OMNI_BEDROCK_AUDIT_RRDR                                                                                       // | || [A.2] UD_ARRDR  ||
 #endif                                                                                                               // | || [A.2] EI_ARRDR  ||
-#ifdef OMNICODE_TRACK0_BEDROCK_REGISTERS_READER_H                                                                    // | || [A.2] IF_RRDR_P ||
+#ifdef OMNICODE_TRACK0_BEDROCK_READERS_REGISTERS_H                                                                   // | || [A.2] IF_RRDR_P ||
 /** @brief Runs register dual-reader self-audit when bedrock/readers/registers.h is loaded. */                       // | || [A.2] DOC_ARR1  ||
 #define OMNI_BEDROCK_AUDIT_RRDR() omni_registers_reader_self_audit()                                                 // | || [A.2] DEF_ARR1  ||
 #else                                                                                                                // | || [A.2] EL_RRDR_P ||
@@ -579,7 +579,7 @@ OMNI_STATIC_ASSERT(                                                             
 #ifdef OMNI_BEDROCK_AUDIT_SRDR                                                                                       // | || [A.2] UN_ASRDR  ||
 #undef OMNI_BEDROCK_AUDIT_SRDR                                                                                       // | || [A.2] UD_ASRDR  ||
 #endif                                                                                                               // | || [A.2] EI_ASRDR  ||
-#ifdef OMNICODE_TRACK0_BEDROCK_SENTINELS_READER_H                                                                    // | || [A.2] IF_SRDR_P ||
+#ifdef OMNICODE_TRACK0_BEDROCK_READERS_SENTINELS_H                                                                   // | || [A.2] IF_SRDR_P ||
 /** @brief Runs sentinels dual-reader self-audit when bedrock/readers/sentinels.h is loaded. */                      // | || [A.2] DOC_ASR1  ||
 #define OMNI_BEDROCK_AUDIT_SRDR() omni_sentinels_reader_self_audit()                                                 // | || [A.2] DEF_ASR1  ||
 #else                                                                                                                // | || [A.2] EL_SRDR_P ||

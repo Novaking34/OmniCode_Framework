@@ -32,11 +32,11 @@
 # ||                                                                                                                      || [M.4] OPEN      ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
 # || | @system        OmniCode Track 7 Data-Driven Validator (`omnicheck`)                                              | || [M.4] SYSTEM    ||
-# || | @role          Define PLAY->PROJECT->RECORD->COMMIT->WITNESS, Rails & 23 Contract Keys                           | || [M.4] ROLE      ||
+# || | @role          Define PLAY->PROJECT->RECORD->COMMIT->WITNESS, Rails & 24 Contract Keys                           | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD | 1:1 Twin of closing_standard.tablet)             | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       plain-ascii | W^X pure data | zero-deps TOML contract                                             | || [M.5] PROFILE   ||
-# || | @scale         O(1) Block 5 output-port rule contract governing C.0..C.5, Double Rails & 23 contract keys        | || [M.5] SCALE     ||
+# || | @scale         O(1) Block 5 output-port rule contract governing C.0..C.5, Double Rails & 24 contract keys        | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        toml_data_contract                                                                                | || [EXT] FORMAT    ||
 # || | @schema_kind   schema_tablet_pair                                                                                | || [EXT] SCHEMA    ||
@@ -45,7 +45,7 @@
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         pairs: closing_standard.tablet | out: omnicheck::rules, closing | audited_by: track_7             | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A 143+1 LF = 144 B hull; max_line_cols=100; banner=80).     | || [M.6] INVAR 1   ||
-# || |                2. Enforces C.0..C.5, 4 exits, Double Rails, zero leakage & @scripture_third_key (23 keys).       | || [M.6] INVAR 2   ||
+# || |                2. Enforces C.0..C.5, 4 exits, Double Rails, zero leakage & @scripture_third_key (24 keys).       | || [M.6] INVAR 2   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.7] OPEN      ||
 # ||   + - [ M.7: TRIADIC WITNESS SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
@@ -55,7 +55,7 @@
 # ||   :    with shouts of 'Grace, grace, to it!'"                                                                      : || [Z:-1] LIGHT+   ||
 # ||   :   Coordinates: [C72.40] (Ecclesiastes 12:13) | [C94.87] (Zechariah 4:7) dual-witness port coordinates          : || [Z:-1] ANCHOR   ||
 # ||   : @principle     Complete closing ports proclaim four T4 positions cleanly                                       : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:7abbacbe6c467f63b3390205:853a635b676506ce404dd43e011601648a670ff81a7d0d8f       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:4bd1942480071c046fdbf1f7:ed986817b0f0ce2b76d0275b64e6d9072fc805a5fd004316       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
@@ -63,7 +63,7 @@
 # ||   :   For Everyday Builders: Closes every file with a clear flight-log sign-off, 4 exit outcomes, Double-Rail      : || [M.8] HUMAN     ||
 # ||   :     reverse checks, commit check, 4 witness voices & matching V2 outward scripture seal.                       : || [M.8] HUMAN+    ||
 # ||   :   For Systems Programmers & Architects: Specifies Block 5's 4 tiers, C.0..C.5 PLAY..WITNESS rooms, Double/     : || [M.8] ENGINE    ||
-# ||   :     Triple Rail rules, `AUDIT | CLOSING | T4` markers & 23 `@closing_contract` keys for `auditors/closing.rs`. : || [M.8] ENGINE+   ||
+# ||   :     Triple Rail rules, `AUDIT | CLOSING | T4` markers & 24 `@closing_contract` keys for `auditors/closing.rs`. : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
@@ -100,7 +100,7 @@ tablet_pair = "closing_standard.tablet"                                         
 # || +---[ O.2: Closing Jurisdiction & Integrity Firewall | Z=0 FIREWALL ]----------------------------------------------+ || [O.2] FIREWALL  ||
 # || | DOC: WHAT - Keeps Block 5 scoped cleanly to handoff, 4 exits, Double Rails, Proof Card, Commit & 3rd Key Witness.| || [O.2] DOC_WHAT  ||
 # || | DOC: WHY  - Closing port must certify output state without repeating upstream Metadata, Opening, or Audit duties.| || [O.2] DOC_WHY   ||
-# || | DOC: HOW  - Enforced across `auditors/closing.rs` & `@closing_contract` (`23` keys, `no_leak=true`).             | || [O.2] DOC_HOW   ||
+# || | DOC: HOW  - Enforced across `auditors/closing.rs` & `@closing_contract` (`24` keys, `no_leak=true`).             | || [O.2] DOC_HOW   ||
 # || | Keeps Block 5 strictly scoped to C.0..C.5 action, Proof Card & 3rd Key without repeating Block 1..4 work.        | || [O.2] GUARD     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: Quad-State Closing Conformance Tiers | Z=0 TIERS ]------------------------------------------------------+ || [REQ] O.3 TIERS ||
@@ -140,11 +140,11 @@ closing_allow_minimal_skeleton = true                                           
 # || Level 2 Rooms: [B.0] Org Chart | [B.1] Full Closing Standard (Flags & Keys) | [B.2] WHY & Contract                   || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.2 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]------------+ || [B.0] ORG_CHART ||
-# || | - [B.1] [Square]   Full Standard (`[closing_full_standard]`): Gate booleans, flow markers, 23 keys & classes.    | || [B.0] ROOM_1    ||
+# || | - [B.1] [Square]   Full Standard (`[closing_full_standard]`): Gate booleans, flow markers, 24 keys & classes.    | || [B.0] ROOM_1    ||
 # || | - [B.2] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `no_leak=true`).           | || [B.0] ROOM_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Full C.0..C.5 Output Port Gates, Rails & Keys | Z=0 COGS ]-------------------------------------+ || [B.1] FULL_STD  ||
-# || | DOC: WHAT - Locks Block 5 gate flags, `AUDIT/CLOSING/T4` markers, 23 `@closing_contract` keys & host classes.    | || [B.1] DOC_WHAT  ||
+# || | DOC: WHAT - Locks Block 5 gate flags, `AUDIT/CLOSING/T4` markers, 24 `@closing_contract` keys & host classes.    | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Clarifies boolean gate invariants separately from output contract keys before handoff.               | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Loaded into `RuleSet` for `omnicheck closing` and verified against `closing_standard.tablet`.        | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Closing Gate & T4 Switch Discipline Flags ([closing_full_standard]) ]------------------------------- | || [B.1.1] FLAGS   ||
@@ -180,6 +180,7 @@ closing_contract_keys = [                                                       
   "omni_null",                                                                                                        # | || [B.1.2] K_ONULL ||
   "readiness_probe",                                                                                                  # | || [B.1.2] K_READY ||
   "module_id",                                                                                                        # | || [B.1.2] K_MODID ||
+  "flight_card",                                                                                                      # | || [B.1.2] K_FCARD ||
   "no_leak",                                                                                                          # | || [B.1.2] K_NOLK  ||
 ]                                                                                                                     # | || [B.1.2] K_END   ||
 # || | ---[ B.1.3: Host-Language Closing Class Rosters ]--------------------------------------------------------------- | || [B.1.3] CLASSES ||
@@ -200,7 +201,7 @@ closing_go_classes = ["go_pkg", "go_cmd"]                                       
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # ||   + - [ B.2: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.2] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Requires files to end cleanly with commit disposition, 4 witness voices & 3rd key seal. : || [B.2] HUMAN     ||
-# ||   : For Systems Programmers & Architects: Enforces Block 5 boundary, T4 coverage & 23-key closing contract parity. : || [B.2] ENGINE    ||
+# ||   : For Systems Programmers & Architects: Enforces Block 5 boundary, T4 coverage & 24-key closing contract parity. : || [B.2] ENGINE    ||
 # ||   : @body_contract class=toml_body | archetype=data_contract | no_leak=true                                        : || [B.2] CONTRACT  ||
 # ||   : Closing standard rule table sealed cleanly with DOC & subsections; yielding cleanly to Block 4 QA bench.       : || [B.2] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.2] FLOOR     ||
@@ -222,12 +223,12 @@ closing_go_classes = ["go_pkg", "go_cmd"]                                       
 # || +---[ A.1: [VERIFY] Section 1 - Always Pass (Standalone Viability & Parity) | Z=0 ALWAYS_PASS ]--------------------+ || [A.1] VERIFY    ||
 # || | DOC: WHAT - Proves `closing_standard.toml` binds exact Block 5 taxonomy counts matching its tablet twin.         | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken or missing closing rules.           | || [A.1] DOC_WHY   ||
-# || | DOC: HOW  - `[audit.parity]` locks 4 closing tiers, 3 flow markers & 23 `@closing_contract` keys.                | || [A.1] DOC_HOW   ||
+# || | DOC: HOW  - `[audit.parity]` locks 4 closing tiers, 3 flow markers & 24 `@closing_contract` keys.                | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Readable Parity Bounds ([audit.parity]) ]--------------------------------------------------- | || [A.1.1] PARITY  ||
 [audit.parity]                                                                                                        # | || [A.1.1] PAR_TB  ||
 expected_closing_tier_count = 4                                                                                       # | || [A.1.1] TIERS   ||
 expected_closing_flow_marker_count = 3                                                                                # | || [A.1.1] FLOW    ||
-expected_closing_contract_key_count = 23                                                                              # | || [A.1.1] KEYS    ||
+expected_closing_contract_key_count = 24                                                                              # | || [A.1.1] KEYS    ||
 require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
@@ -259,10 +260,10 @@ below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
 rung_layer = "Track 7 Layer 0 (closing schema -> auditors::closing & CLI 1 layer up)"                                 # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
-halting_gate = "NULL:TRIPWIRE if 4 tiers, 3 flow markers, or 23 keys diverge"                                         # | || [A.4.1] HALT_GT ||
+halting_gate = "NULL:TRIPWIRE if 4 tiers, 3 flow markers, or 24 keys diverge"                                         # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
-clear_pos1 = "+1:CLEAR -> all 4 closing tiers, 3 flow markers & 23 keys match 1:1"                                    # | || [A.4.2] SIG_P1  ||
+clear_pos1 = "+1:CLEAR -> all 4 closing tiers, 3 flow markers & 24 keys match 1:1"                                    # | || [A.4.2] SIG_P1  ||
 catch_0 = "0:CATCH -> minimal 0:MINIMAL or held premise parked cleanly as VALID/UNSOUND"                              # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> missing T4 position, third_key drift, or skew via [audit.dar]"                              # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> missing closing_standard.tablet or W^X tamper -> Operator"                          # | || [A.4.2] SIG_NL  ||
@@ -289,7 +290,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Confirms closing port counts match across rule docs cleanly before checking closures.   : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Non-destructive parity gate locking 4 tiers, 3 flow markers & 23 keys.     : || [A.6] ENGINE    ||
+# ||   : For Verifiers & Systems Architects: Non-destructive parity gate locking 4 tiers, 3 flow markers & 24 keys.     : || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
 # ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
@@ -325,7 +326,7 @@ baton_consumers = ["omnicheck_rules", "auditors_closing", "closing_standard_tabl
 # || | DOC: HOW  - `[closing.positions]` & `[closing.rails]` guide recovery before any autonomous Double HALT lock.     | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Quad-State Safe-Stop Exit Positions ([closing.positions]) ]----------------------------------------- | || [C.2.1] POS_HDR ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
-proceed_pos1 = "+1:PROCEED -> 23 contract keys, 4 tiers, 3 flow markers & tablet pair match 1:1"                      # | || [C.2.1] POS_1   ||
+proceed_pos1 = "+1:PROCEED -> 24 contract keys, 4 tiers, 3 flow markers & tablet pair match 1:1"                      # | || [C.2.1] POS_1   ||
 await_0 = "0:AWAIT -> Minimal holds 0:MINIMAL; legacy 140-col or V1 web_echo holds -1:OUTDATED"                       # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk catches T4, 3rd key, or skew"                          # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks auditor"                                # | || [C.2.1] POS_4   ||
@@ -344,7 +345,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks rule release for Ope
 # || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
-body_ref = "Block 3 B.1..B.2 ([closing_full_standard] | 23 contract keys)"                                            # | || [C.3.1] BODY    ||
+body_ref = "Block 3 B.1..B.2 ([closing_full_standard] | 24 contract keys)"                                            # | || [C.3.1] BODY    ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
@@ -359,7 +360,7 @@ status = "TRACK7_CLOSING_STANDARD_SEALED"                                       
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Confirms all 4 safety exits, reverse checks & commit state agree across rule twins.     : || [C.5] HUMAN     ||
-# ||   : For Systems Programmers & Consumers: Releases 23-key Block 5 schema (`t4_state=+1:PROCEED`) to `closing.rs`.   : || [C.5] ENGINE    ||
+# ||   : For Systems Programmers & Consumers: Releases 24-key Block 5 schema (`t4_state=+1:PROCEED`) to `closing.rs`.   : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Closing schema synced 1:1 with tablet & RuleSet; passing baton forward.     : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Rule contract rests ready at standby whenever skeletons or upgrades pause.  : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags mismatched counts or leaks cleanly for DAR restoration.  : || [C.5] WIT_N1    ||

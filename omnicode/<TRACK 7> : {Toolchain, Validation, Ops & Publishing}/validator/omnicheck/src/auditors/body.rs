@@ -2286,7 +2286,11 @@ pub fn audit_body_with_rules(
             }
             if matches!(
                 kind,
-                MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::C
+                MetadataFileKind::Toml
+                    | MetadataFileKind::Cmake
+                    | MetadataFileKind::C
+                    | MetadataFileKind::Rust
+                    | MetadataFileKind::Go
             ) {
                 if !profile.declared_contract.contains_key("class") {
                     gaps.push("body-class (missing class=... in @body_contract)".into());
@@ -2315,7 +2319,7 @@ pub fn audit_body_with_rules(
                     && !profile.working_rooms_missing_subsections.is_empty()
                 {
                     gaps.push(format!(
-                        "subsections (working rooms {:?} missing B.x.y subsections)",
+                        "minimal:subsections (working rooms {:?} missing B.x.y subsections)",
                         profile.working_rooms_missing_subsections
                     ));
                 }
@@ -2350,10 +2354,11 @@ pub fn audit_body_with_rules(
         && !is_matched_open_border
         && profile.detected_vault_cols != 0
         && profile.detected_vault_cols != rules.vault_cols;
+    let has_non_minimal_gap = gaps.iter().any(|g| !g.starts_with("minimal:"));
     let is_legacy_rev5 = !profile.has_skeleton_marker
         && (profile.has_legacy_exec_flow
             || profile.has_legacy_active_code
-            || (profile.has_140_frame && !gaps.is_empty()));
+            || (profile.has_140_frame && has_non_minimal_gap));
 
     let tier = if !hard_errors.is_empty() {
         for (line_no, msg) in hard_errors {

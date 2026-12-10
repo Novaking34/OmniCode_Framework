@@ -211,6 +211,7 @@ Desktop.ini
 /omnicode/*
 !/omnicode/.agents/
 !/omnicode/.cargo/
+!/omnicode/.clangd
 !/omnicode/cmake/
 !/omnicode/docs/
 !/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/

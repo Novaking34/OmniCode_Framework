@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-08                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -127,6 +127,26 @@ sentinel_count = 13                                                             
 binary_bridge_trits_per_byte = 6                                                                                      # | || [O.3] BRIDGE=6  ||
 binary_bridge_states = 729                                                                                            # | || [O.3] 3^6=729   ||
 faithnet_parity_ref = "FaithNet/engine/trit.go"                                                                       # | || [O.3] FAITHNET  ||
+sentinels_interface_rev = 5                                                                                           # | || [O.3] REV=5     ||
+leaf_count = 3                                                                                                        # | || [O.3] LEAVES=3  ||
+coherent_dag_states = 4                                                                                               # | || [O.3] COH_DAG=4 ||
+stage_mask_all_hex = "0x07"                                                                                           # | || [O.3] MASK=07   ||
+codes_baton_bit_hex = "0x01"                                                                                          # | || [O.3] BATON=01  ||
+upstream_prelude_mask_hex = "0x3F"                                                                                    # | || [O.3] UP=0x3F   ||
+pod_cfg_bytes = 8                                                                                                     # | || [O.3] POD_CFG=8 ||
+pod_flight_card_bytes = 20                                                                                            # | || [O.3] POD_FC=20 ||
+band_count = 4                                                                                                        # | || [O.3] BANDS=4   ||
+band_spec_bytes = 4                                                                                                   # | || [O.3] BSPEC=4B  ||
+recoverable_sentinel_count = 10                                                                                       # | || [O.3] REC=10    ||
+fatal_halt_sentinel_count = 3                                                                                         # | || [O.3] FATAL=3   ||
+dispatch_baton_bit_hex = "0x02"                                                                                       # | || [O.3] BATON=02  ||
+dispatch_cumulative_mask_hex = "0x03"                                                                                 # | || [O.3] MASK=0x03 ||
+sentinel_symbol_cap = 24                                                                                              # | || [O.3] SYM=24B   ||
+sentinel_macro_cap = 32                                                                                               # | || [O.3] MAC=32B   ||
+sentinel_spec_bytes = 62                                                                                              # | || [O.3] SPEC=62B  ||
+sentinel_table_bytes = 834                                                                                            # | || [O.3] TBL=834B  ||
+table_baton_bit_hex = "0x04"                                                                                          # | || [O.3] BATON=04  ||
+table_cumulative_mask_hex = "0x07"                                                                                    # | || [O.3] MASK=0x07 ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: CONTIGUOUS SENTINEL SUB-BAND PARTITION ([[bands]]) | Z=0 CHAMBER ]--------------------------------------+ || [O.4] BANDS     ||
 # || | DOC: WHAT - Partitions bytes `243..255` into T4 verdicts, domain escape, hardware traps & universal NULL `0xFF`. | || [O.4] DOC_WHAT  ||
@@ -399,7 +419,7 @@ reject_active_shebang = "triggers NULL:HALT on #! injection, non-ASCII, or corru
 # || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
 # || | DOC: WHAT - Captures live 1:1 parity across `sentinels.toml`, `tablet`, Rust, C99, Omni/Tape & FaithNet `0xFF`.  | || [A.3] DOC_WHAT  ||
 # || | DOC: WHY  - Live catches prevent cross-track byte skew; `< +1:CLEAR` flags Data Load, Axiom, or Theorem drift.   | || [A.3] DOC_WHY   ||
-# || | DOC: HOW  - `[audit.assertions]` runs `omnicheck`, CTest & `track0_playtest` over all 8 pinned control targets.  | || [A.3] DOC_HOW   ||
+# || | DOC: HOW  - `[audit.assertions]` runs `omnicheck`, CTest & `track0_playtest` over all 11 pinned control targets. | || [A.3] DOC_HOW   ||
 # || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
 [audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
 omnicheck_toml = "omnicheck toml data/abi/sentinels/sentinels.toml"                                                   # | || [A.3.1] TOMLCHK ||
@@ -414,6 +434,9 @@ parity_targets = [                                                              
     "data/abi/sentinels/sentinels.tablet",                                                                            # | || [A.3.1] PAIRTAB ||
     "bedrock/sentinels/mod.rs",                                                                                       # | || [A.3.1] RST_MOD ||
     "bedrock/readers/sentinels.rs",                                                                                   # | || [A.3.1] RST_RD  ||
+    "include/bedrock/sentinels/codes.h",                                                                              # | || [A.3.1] C_CODES ||
+    "include/bedrock/sentinels/dispatch.h",                                                                           # | || [A.3.1] C_DISP  ||
+    "include/bedrock/sentinels/table.h",                                                                              # | || [A.3.1] C_TABLE ||
     "include/bedrock/sentinels/sentinels.h",                                                                          # | || [A.3.1] C_HDR   ||
     "include/bedrock/readers/sentinels.h",                                                                            # | || [A.3.1] C_READ  ||
     "bedrock/omni/tablet_reader/tablet_reader.omni",                                                                  # | || [A.3.1] OMNI    ||

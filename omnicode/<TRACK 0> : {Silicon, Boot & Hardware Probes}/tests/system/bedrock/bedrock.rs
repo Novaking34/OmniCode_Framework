@@ -171,7 +171,7 @@ fn test_sys_bedrock_sec1_always_pass_six_std_c_cpp_parity_and_playtest() {      
         assert!(out.status.success());                                                                               // | || [A.3] T1_PT5    ||
         let txt = String::from_utf8_lossy(&out.stdout);                                                              // | || [A.3] T1_PT6    ||
         assert!(txt.contains("[0] HOST CHASSIS, SILICON-CELL RESONANCE & 8-BIT LIMB DAG"));                          // | || [A.3] T1_PT7    ||
-        assert!(txt.contains("[3] SEVEN-SCHEMA DATA IDENTITY PARITY"));                                              // | || [A.3] T1_PT7B   ||
+        assert!(txt.contains("[3] TEN-SCHEMA DATA IDENTITY PARITY"));                                                // | || [A.3] T1_PT7B   ||
         assert!(txt.contains("10/10 traps | 6 omni"));                                                               // | || [A.3] T1_PT8    ||
         assert!(txt.contains("TRACK0_PLAYTEST checked=10 parity=exact VERDICT: +1:PROCEED"));                        // | || [A.3] T1_PT9    ||
     }                                                                                                                // | || [A.3] T1_PTE    ||

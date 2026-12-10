@@ -23,22 +23,22 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-10                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | @system        OmniCode Track 0 Silicon & Hardware Foundation (Floor 2 Include House Leaf)                       | || [M.4] SYSTEM    ||
-# || | @role          Pin Include House Floors 0..4+6 (33 Headers), Guard Pass-2 Floor 5 & Publish INTERFACE Target     | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (143+1 LF = 144 B; 7+5+12+4+4+1 = 33 Headers Sealed)                              | || [M.4] MATURITY  ||
+# || | @role          Pin Include House Floors 0..4+6 (34 Headers), Guard Pass-2 Floor 5 & Publish INTERFACE Target     | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; 7+5+13+4+4+1 = 34 Headers Sealed)                              | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       zero-deps | CMake >=3.20 + Ninja out-of-source | Floor 0 baton | Include House | wx_safe          | || [M.5] PROFILE   ||
-# || | @scale         O(H) H=33 active headers across Include Floors 0..4+6 + 2 Pass-2 fenced paths checked at configure| || [M.5] SCALE     ||
+# || | @scale         O(H) H=34 active headers across Include Floors 0..4+6 + 2 Pass-2 fenced paths checked at configure| || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        cmake_module | track0_headers_interface                                                           | || [EXT] FORMAT    ||
 # || | @generator     Ninja out-of-source (`../target/cmake_track0`) via `<TRACK 0>/CMakeLists.txt`                     | || [EXT] GENERATOR ||
-# || | @envelope      NULL:HALT | MIN=C99+ASM | IDEAL=33_PUB+33_ASM | MAX=C+CXX+ASM_INTERFACE_TARGET                    | || [EXT] ENVELOPE  ||
-# || | @tags          domain:build class:cmake_module floor:2 rank:2 track:0 headers:33 t4:triple_rail                  | || [EXT] CUSTOM    ||
+# || | @envelope      NULL:HALT | MIN=C99+ASM | IDEAL=34_PUB+34_ASM | MAX=C+CXX+ASM_INTERFACE_TARGET                    | || [EXT] ENVELOPE  ||
+# || | @tags          domain:build class:cmake_module floor:2 rank:2 track:0 headers:34 t4:triple_rail                  | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         in: cmake/toolchain.cmake | out: cmake/track_0/probe_matrix.cmake | orch: CMakeLists.txt          | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active CMake; 80 banner).  | || [M.6] INVAR 1   ||
@@ -51,14 +51,14 @@
 # ||   : @scripture_web Psalms 5:12                                                                                     : || [Z:-1] WEB (+1) ||
 # ||   :   "For you will bless the righteous. Yahweh, you will surround him with favor as with a shield." [C57.137]     : || [Z:-1] LIGHT    ||
 # ||   : @principle     Explicit header preservation and guarded inclusion shield every public and ASM ABI surface      : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:3b8d9a304701c27152c54ca2:aba1376f40216923828e6a9bc16fc43245ec1426619b15cb       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:73336745d9ef312a621cd715:9db38527a880ae8f52425a7e37af356513f27c4aa6ceec6e       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
-# ||   :   For Everyday Builders: Organizes all 33 Bedrock C/ASM header files by Include House Floor (0..4 + 6), checks : || [M.8] HUMAN     ||
+# ||   :   For Everyday Builders: Organizes all 34 Bedrock C/ASM header files by Include House Floor (0..4 + 6), checks : || [M.8] HUMAN     ||
 # ||   :     they exist on disk once cleanly, ensures future Pass-2 folders stay absent, and exports the include path.  : || [M.8] HUMAN+    ||
 # ||   :   For Systems Programmers & Architects: Imports Floor 0 `toolchain`, defines `OMNI_T0_HDR_FLOOR0..6` matching  : || [M.8] ENGINE    ||
-# ||   :     `include/registry.toml` (Floors 0..4+6=33, derived ASM), exports `omnicode_track0_bedrock` target          : || [M.8] ENGINE+   ||
+# ||   :     `include/registry.toml` (Floors 0..4+6=34, derived ASM), exports `omnicode_track0_bedrock` target          : || [M.8] ENGINE+   ||
 # ||   :     INTERFACE target, and runs non-aborting Airlock `A.1..A.5` synthesis via `omnicode_t4_reduce()`.           : || [M.8] ENGINE2   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [M.9] OPEN      ||
@@ -73,7 +73,7 @@
 # || +---[ O.0: Opening Index & Class B Floor 2 Header Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------+ || [REQ] O.0 INDEX ||
 # || | - [O.1] Guard+Flr0 : Locks `include_guard(GLOBAL)` and climbs strictly from Floor 0 `include(toolchain)` (0 < 2).| || [O.0] ITEM_1    ||
 # || | - [O.2] Firewall   : Zero-Python / Zero-Fetch read-only header inspection guarantee.                             | || [O.0] ITEM_2    ||
-# || | - [O.3] Counts     : Sets `OMNI_TRACK0_EXPECTED_PUBLIC_HDRS` = 33 and `OMNI_TRACK0_EXPECTED_ASM_HDRS` = 33.      | || [O.0] ITEM_3    ||
+# || | - [O.3] Counts     : Sets `OMNI_TRACK0_EXPECTED_PUBLIC_HDRS` = 34 and `OMNI_TRACK0_EXPECTED_ASM_HDRS` = 34.      | || [O.0] ITEM_3    ||
 # || | - [O.4] Seam+Baton : Pins `OMNI_TRACK0_INCLUDE_DIR` and captures Floor 0 readiness baton upfront.                | || [O.0] ITEM_4    ||
 # || | - [O.5] Projection : Everyday Builder + Systems Architect intake lens for Floor 2 Include House leaf.            | || [O.0] ITEM_5    ||
 # || | - [O.6] Intake Gate: Exports `@intake_posture` contract and hands baton cleanly into Block 3 Body.               | || [O.0] ITEM_6    ||
@@ -92,15 +92,15 @@ include(toolchain)                                                              
 set(OMNI_T0_HEADERS_PYTHON_ALLOWED FALSE)                                                                             # | || [O.2] NO_PYTHON ||
 set(OMNI_T0_HEADERS_ALLOW_FETCH FALSE)                                                                                # | || [O.2] NO_FETCH  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-# || +---[ O.3: Canonical Include House Parity Constants (33 Active + 2 Pass-2 Fenced) | Z=0 COUNTS ]-------------------+ || [O.3] COUNTS    ||
-# || | DOC: WHAT - Locks `33` active public/ASM header expectation and per-floor counts (`7+5+12+4+4+1`).               | || [O.3] DOC_WHAT  ||
+# || +---[ O.3: Canonical Include House Parity Constants (34 Active + 2 Pass-2 Fenced) | Z=0 COUNTS ]-------------------+ || [O.3] COUNTS    ||
+# || | DOC: WHAT - Locks `34` active public/ASM header expectation and per-floor counts (`7+5+13+4+4+1`).               | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps manifest count assertions tied 1:1 to Track 0 `include/registry.toml` Floors 0..6.             | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Defines `OMNI_TRACK0_EXPECTED_PUBLIC_HDRS`, `_ASM_HDRS` and Floor quota constants in Block 2.        | || [O.3] DOC_HOW   ||
-set(OMNI_TRACK0_EXPECTED_PUBLIC_HDRS 33)                                                                              # | || [O.3] EXP_PUB   ||
-set(OMNI_TRACK0_EXPECTED_ASM_HDRS 33)                                                                                 # | || [O.3] EXP_ASM   ||
+set(OMNI_TRACK0_EXPECTED_PUBLIC_HDRS 34)                                                                              # | || [O.3] EXP_PUB   ||
+set(OMNI_TRACK0_EXPECTED_ASM_HDRS 34)                                                                                 # | || [O.3] EXP_ASM   ||
 set(OMNI_T0_HDR_FLR0_EXP 7)                                                                                           # | || [O.3] EXP_F0    ||
 set(OMNI_T0_HDR_FLR1_EXP 5)                                                                                           # | || [O.3] EXP_F1    ||
-set(OMNI_T0_HDR_FLR2_EXP 12)                                                                                          # | || [O.3] EXP_F2    ||
+set(OMNI_T0_HDR_FLR2_EXP 13)                                                                                          # | || [O.3] EXP_F2    ||
 set(OMNI_T0_HDR_FLR3_EXP 4)                                                                                           # | || [O.3] EXP_F3    ||
 set(OMNI_T0_HDR_FLR4_EXP 4)                                                                                           # | || [O.3] EXP_F4    ||
 set(OMNI_T0_HDR_FLR6_EXP 1)                                                                                           # | || [O.3] EXP_F6    ||
@@ -119,7 +119,7 @@ set(_h_flr0_state "${OMNI_CMAKE_TOOLCHAIN_CLOSING_STATE}")                      
 # ||   :   boundaries matching `include/registry.toml` Floors 0..6 ahead of Body list construction and target binding.  : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture deps=1 | floor=2 | rank=2 | expected_hdrs=33 | pass2_fenced=2 | wx_safe=true | t4_rails=3      : || [O.6] POSTURE   ||
+# ||   : @intake_posture deps=1 | floor=2 | rank=2 | expected_hdrs=34 | pass2_fenced=2 | wx_safe=true | t4_rails=3      : || [O.6] POSTURE   ||
 # ||   : Floor 0 baton snapped; yielding cleanly from Block 2 Opening into Block 3 Body.                                : || [O.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
@@ -130,12 +130,12 @@ set(_h_flr0_state "${OMNI_CMAKE_TOOLCHAIN_CLOSING_STATE}")                      
 # || +---[ B.0: Internal Order & Floor 2 Header Cog Map (class=cmake_module | B.1..B.2 -> B.3) | Z=0 NAVIGATION ]-------+ || [B.0] ORG CHART ||
 # || | B.0 Internal Flow (Y-Space):                                                                                     | || [B.0] FLOW      ||
 # || |   [O.6] -> [B.1] Floor 0..6 Lists -> [B.2] omnicode_track0_bedrock + omnicode_t0_verify_header_floor() -> [B.3]  | || [B.0] PIPELINE  ||
-# || | - [B.1] [Square] Include House Lists : Floor 0..4+6 derived 33 PUBLIC/ASM headers + Pass-2 Floor 5 reserved (2). | || [B.0] ITEM_1    ||
+# || | - [B.1] [Square] Include House Lists : Floor 0..4+6 derived 34 PUBLIC/ASM headers + Pass-2 Floor 5 reserved (2). | || [B.0] ITEM_1    ||
 # || | - [B.2] <Triangle> Target & Verifier : Publishes `omnicode_track0_bedrock` (`B.2.1`) & T4 floor check (`B.2.2`). | || [B.0] ITEM_2    ||
-# || | - [B.3] {Circle} Dual WHY            : Locks single-source 33-header derivation & Body guard before Block 4.     | || [B.0] ITEM_3    ||
+# || | - [B.3] {Circle} Dual WHY            : Locks single-source 34-header derivation & Body guard before Block 4.     | || [B.0] ITEM_3    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] 7-Floor Include House Manifest (Bottom-Up Floors 0..4+6 + Floor 5 Fence) | Z=0 HDR_LISTS ]-----+ || [B.1] HDR_LISTS ||
-# || | DOC: WHAT - Declares `OMNI_T0_HDR_FLOOR0..6` and derives `OMNI_BEDROCK_PUBLIC_HEADERS` & `_ASM_HEADERS` (33/33). | || [B.1] DOC_WHAT  ||
+# || | DOC: WHAT - Declares `OMNI_T0_HDR_FLOOR0..6` and derives `OMNI_BEDROCK_PUBLIC_HEADERS` & `_ASM_HEADERS` (34/34). | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Eliminates flat 66-line duplication while tracking Pass-2 `capabilities`/`landmarks` absence cleanly.| || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Defines relative sub-floor rosters (`B.1.1`) and expands absolute include paths cleanly (`B.1.2`).   | || [B.1] DOC_HOW   ||
 # || | ---[ B.1.1: Include House Floors 0..6 (Matching `include/registry.toml`) ]---------------------------------------| || [B.1.1] FLOORS  ||
@@ -149,7 +149,8 @@ set(OMNI_T0_HDR_FLOOR1                                                          
 set(OMNI_T0_HDR_FLOOR2                                                                                                # | || [B.1.1] F2_BEG  ||
     "bedrock/sentinels/codes.h" "bedrock/sentinels/dispatch.h"                                                        # | || [B.1.1] F2_1    ||
     "bedrock/sentinels/table.h" "bedrock/sentinels/sentinels.h"                                                       # | || [B.1.1] F2_2    ||
-    "bedrock/scan/types.h" "bedrock/scan/parse.h" "bedrock/scan/vault.h" "bedrock/scan/scan.h"                        # | || [B.1.1] F2_3    ||
+    "bedrock/scan/types.h" "bedrock/scan/parse.h" "bedrock/scan/vault.h"                                              # | || [B.1.1] F2_3    ||
+    "bedrock/scan/identity.h" "bedrock/scan/scan.h"                                                                   # | || [B.1.1] F2_3B   ||
     "bedrock/trit/types.h" "bedrock/trit/codec.h" "bedrock/trit/arith.h" "bedrock/trit/trit.h")                       # | || [B.1.1] F2_END  ||
 set(OMNI_T0_HDR_FLOOR3                                                                                                # | || [B.1.1] F3_BEG  ||
     "bedrock/registers/types.h" "bedrock/registers/bank.h"                                                            # | || [B.1.1] F3_1    ||
@@ -205,7 +206,7 @@ endfunction()                                                                   
 set(OMNI_T0_HEADERS_BODY_T4 "+1:CLEAR")                                                                               # | || [B.2.2] BDY_ST  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.3] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Groups all 33 headers cleanly by Include Floor instead of repeating 66 lines, exports   : || [B.3] HUMAN     ||
+# ||   : For Everyday Builders: Groups all 34 headers cleanly by Include Floor instead of repeating 68 lines, exports   : || [B.3] HUMAN     ||
 # ||   :   the include library, and provides one clear checker to catch missing files immediately.                      : || [B.3] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Aligns `OMNI_T0_HDR_FLOOR0..6` 1:1 with `include/registry.toml`, derives : || [B.3] ENGINE    ||
 # ||   :   `ASM_HEADERS` from `PUBLIC_HEADERS`, and exposes `omnicode_t0_verify_header_floor` for Block 4 testing.      : || [B.3] ENGINE+   ||
@@ -219,15 +220,15 @@ set(OMNI_T0_HEADERS_BODY_T4 "+1:CLEAR")                                         
 # || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY              || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ A.0: QA INDEX & Floor 2 Headers Proof Bench (class=cmake_module | A.0 -> A.1..A.6 | AUDIT --> CLOSING) ]-----+ || [A.0] QA_INDEX  ||
-# || | - [A.1] [VERIFY]     : Verifies Floor 0 baton, `omnicode_track0_bedrock` target & single 33-header `EXISTS` sweep| || [A.0] ITEM_1    ||
+# || | - [A.1] [VERIFY]     : Verifies Floor 0 baton, `omnicode_track0_bedrock` target & single 34-header `EXISTS` sweep| || [A.0] ITEM_1    ||
 # || | - [A.2] [VALIDATE]   : Pass-2 Floor 5 absence fence + adversarial `omnicode_t0_verify_header_floor` probes.      | || [A.0] ITEM_2    ||
-# || | - [A.3] [ASSERT]     : Verifies per-floor counts (7+5+12+4+4+1) + `33/33` derived totals + `1/1` exported cog.   | || [A.0] ITEM_3    ||
+# || | - [A.3] [ASSERT]     : Verifies per-floor counts (7+5+13+4+4+1) + `34/34` derived totals + `1/1` exported cog.   | || [A.0] ITEM_3    ||
 # || | - [A.4] [EMERGE]     : Confirms Floor 0..6 hierarchy consistency & records `DAR_MAP 1..4` recovery coordinates.  | || [A.0] ITEM_4    ||
 # || | - [A.5] [PROOF]      : Synthesizes `SEC1..SEC4` via Floor 0 `omnicode_t4_reduce` -> `OMNI_TRACK0_HEADERS_T4_*`.  | || [A.0] ITEM_5    ||
 # || | - [A.6] [WHY]        : Everyday + Verifier contract sealing Pass-1 Include House bounds cleanly ahead of Block 5.| || [A.0] ITEM_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
-# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Floor 0 Baton, Target & 33-Header Sweep) | Z=0 ALWAYS_PASS ]----------+ || [A.1] VERIFY    ||
-# || | DOC: WHAT - Checks Floor 0 baton, `omnicode_track0_bedrock` target, and runs one 33-file `EXISTS` sweep.         | || [A.1] DOC_WHAT  ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Floor 0 Baton, Target & 34-Header Sweep) | Z=0 ALWAYS_PASS ]----------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Checks Floor 0 baton, `omnicode_track0_bedrock` target, and runs one 34-file `EXISTS` sweep.         | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Halves disk stat overhead vs duplicate 66-file loops and catches missing bedrock headers immediately.| || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - Records `_h_sec1 = -1:THROW` on missing baton, target, or any header path cleanly into Airlock.      | || [A.1] DOC_HOW   ||
 set(_h_sec1 "+1:CLEAR")                                                                                               # | || [A.1] S1_INIT   ||
@@ -265,18 +266,21 @@ else()                                                                          
 endif()                                                                                                               # | || [A.1] END_S1    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Pass-2 Floor 5 Fence & Adversarial Probes) | Z=0 NEVER_FAIL ]--------+ || [A.2] VALIDATE  ||
-# || | DOC: WHAT - Verifies reserved Pass-2 headers stay absent & probes `omnicode_t0_verify_header_floor` domain.      | || [A.2] DOC_WHAT  ||
+# || | DOC: WHAT - Verifies reserved Pass-2 headers stay 0-byte/absent & probes `omnicode_t0_verify_header_floor`.      | || [A.2] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps Pass-1 Floor 5 cleanly unpopulated and verifies Body checker trips on bogus len/missing file.  | || [A.2] DOC_WHY   ||
-# || | DOC: HOW  - Loops `OMNI_T0_HDR_FLOOR5_RESERVED` for non-existence and runs 2 negative calls against `B.2.2`.     | || [A.2] DOC_HOW   ||
+# || | DOC: HOW  - Loops `OMNI_T0_HDR_FLOOR5_RESERVED` (allowing 0-byte 0:AWAIT stubs) & runs 2 negative `B.2.2` calls. | || [A.2] DOC_HOW   ||
 if(_h_sec1 STREQUAL "+1:CLEAR" OR _h_sec1 STREQUAL "0:CATCH")                                                         # | || [A.2] GATE_S1   ||
     foreach(_h_p2 IN LISTS OMNI_T0_HDR_FLOOR5_RESERVED)                                                               # | || [A.2] LP_P2     ||
         if(EXISTS "${OMNI_TRACK0_INCLUDE_DIR}/${_h_p2}")                                                              # | || [A.2] CHK_P2    ||
-            set(_h_sec2 "-1:THROW")                                                                                   # | || [A.2] S2_P2     ||
-            set(_h_dar_sec "A.2")                                                                                     # | || [A.2] DS_P2     ||
-            set(_h_dar_target "pass2_floor5_leak")                                                                    # | || [A.2] DT_P2     ||
-            set(_h_dar_restore "remove unscheduled Pass-2 header or advance Floor 5 manifest")                        # | || [A.2] DR_P2     ||
-            set(_h_fault_msg "Pass-2 Floor 5 header present prematurely: ${_h_p2}")                                   # | || [A.2] MSG_P2    ||
-            break()                                                                                                   # | || [A.2] BRK_P2    ||
+            file(SIZE "${OMNI_TRACK0_INCLUDE_DIR}/${_h_p2}" _h_p2_sz)                                                 # | || [A.2] SZ_P2     ||
+            if(_h_p2_sz GREATER 0)                                                                                    # | || [A.2] NONZERO   ||
+                set(_h_sec2 "-1:THROW")                                                                               # | || [A.2] S2_P2     ||
+                set(_h_dar_sec "A.2")                                                                                 # | || [A.2] DS_P2     ||
+                set(_h_dar_target "pass2_floor5_leak")                                                                # | || [A.2] DT_P2     ||
+                set(_h_dar_restore "keep Pass-2 header 0-byte in Pass 1 or advance Floor 5")                          # | || [A.2] DR_P2     ||
+                set(_h_fault_msg "Non-empty Pass-2 Floor 5 header premature: ${_h_p2}")                               # | || [A.2] MSG_P2    ||
+                break()                                                                                               # | || [A.2] BRK_P2    ||
+            endif()                                                                                                   # | || [A.2] END_NZ    ||
         endif()                                                                                                       # | || [A.2] END_CHK2  ||
     endforeach()                                                                                                      # | || [A.2] END_P2    ||
     if(_h_sec2 STREQUAL "+1:CLEAR" AND COMMAND omnicode_t0_verify_header_floor)                                       # | || [A.2] ADV_DO    ||
@@ -300,10 +304,10 @@ if(_h_sec1 STREQUAL "+1:CLEAR" OR _h_sec1 STREQUAL "0:CATCH")                   
     endif()                                                                                                           # | || [A.2] END_ADV   ||
 endif()                                                                                                               # | || [A.2] END_S2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
-# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Per-Floor Counts 7+5+12+4+4+1 = 33/33) | Z=0 ASSERTIONS ]---------+ || [A.3] ASSERT    ||
-# || | DOC: WHAT - Verifies each Include House Floor count via `omnicode_t0_verify_header_floor` & 33/33 total parity.  | || [A.3] DOC_WHAT  ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Per-Floor Counts 7+5+13+4+4+1 = 34/34) | Z=0 ASSERTIONS ]---------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Verifies each Include House Floor count via `omnicode_t0_verify_header_floor` & 34/34 total parity.  | || [A.3] DOC_WHAT  ||
 # || | DOC: WHY  - Proves `OMNI_BEDROCK_PUBLIC_HEADERS` & `_ASM_HEADERS` derive identically across Floors 0..4+6.       | || [A.3] DOC_WHY   ||
-# || | DOC: HOW  - Evaluates all 6 active floors + compares list lengths against `33` (`pub` == `asm` == `33`).         | || [A.3] DOC_HOW   ||
+# || | DOC: HOW  - Evaluates all 6 active floors + compares list lengths against `34` (`pub` == `asm` == `34`).         | || [A.3] DOC_HOW   ||
 omnicode_t0_verify_header_floor("${OMNI_T0_HDR_FLOOR0}" "${OMNI_T0_HDR_FLR0_EXP}" _h_f0_st)                           # | || [A.3] V_F0      ||
 omnicode_t0_verify_header_floor("${OMNI_T0_HDR_FLOOR1}" "${OMNI_T0_HDR_FLR1_EXP}" _h_f1_st)                           # | || [A.3] V_F1      ||
 omnicode_t0_verify_header_floor("${OMNI_T0_HDR_FLOOR2}" "${OMNI_T0_HDR_FLR2_EXP}" _h_f2_st)                           # | || [A.3] V_F2      ||
@@ -321,7 +325,7 @@ if(NOT _t0_pub_cnt EQUAL OMNI_TRACK0_EXPECTED_PUBLIC_HDRS                       
         set(_h_dar_sec "A.3")                                                                                         # | || [A.3] DS_CNT    ||
         set(_h_dar_target "header_counts")                                                                            # | || [A.3] DT_CNT    ||
         set(_h_dar_restore "reconcile Floor 0..6 lists with O.3 header counts")                                       # | || [A.3] DR_CNT    ||
-        set(_h_fault_msg "Header parity skew: pub=${_t0_pub_cnt}/33 asm=${_t0_asm_cnt}/33")                           # | || [A.3] MSG_CNT   ||
+        set(_h_fault_msg "Header parity skew: pub=${_t0_pub_cnt}/34 asm=${_t0_asm_cnt}/34")                           # | || [A.3] MSG_CNT   ||
     endif()                                                                                                           # | || [A.3] END_D3    ||
 endif()                                                                                                               # | || [A.3] END_S3    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
@@ -341,7 +345,7 @@ if(NOT _h_f5_cnt EQUAL 2)                                                       
 endif()                                                                                                               # | || [A.4] END_S4    ||
 # || | DAR_MAP 1: sec=A.1 -> target=floor0_baton+hdr | fix=repair Floor 0 baton, target, or missing disk header         | || [A.4] DAR_1     ||
 # || | DAR_MAP 2: sec=A.2 -> target=pass2_fence+guard | fix=keep Pass-2 Floor 5 absent in Pass 1 & check B.2.2 guard    | || [A.4] DAR_2     ||
-# || | DAR_MAP 3: sec=A.3 -> target=header_counts | fix=sync B.1.1 Include House floors to 7+5+12+4+4+1 = 33            | || [A.4] DAR_3     ||
+# || | DAR_MAP 3: sec=A.3 -> target=header_counts | fix=sync B.1.1 Include House floors to 7+5+13+4+4+1 = 34            | || [A.4] DAR_3     ||
 # || | DAR_MAP 4: sec=A.4 -> target=pass2_reserved_list | fix=keep capabilities.h & landmarks.h in FLOOR5_RESERVED      | || [A.4] DAR_4     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-------------+ || [A.5] PROOF     ||
@@ -366,10 +370,10 @@ set(OMNI_TRACK0_HEADERS_FAULT_MSG "${_h_fault_msg}")                            
 # || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                         | || [A.5] PS_STATE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Confirms all 33 headers exist on disk once cleanly, Pass-2 paths stay absent, and floor : || [A.6] HUMAN     ||
+# ||   : For Everyday Builders: Confirms all 34 headers exist on disk once cleanly, Pass-2 paths stay absent, and floor : || [A.6] HUMAN     ||
 # ||   :   checkers reject malformed lengths before any probe builds.                                                   : || [A.6] HUMAN+    ||
-# ||   : For Verifiers & Systems Architects: Non-aborting Floor 2 Airlock verifying Floor 0 baton, single 33-stat sweep,: || [A.6] ENGINE    ||
-# ||   :   Floor 5 Pass-2 absence fence, adversarial B.2.2 check, and per-floor 7+5+12+4+4+1 parity into A.5 synthesis. : || [A.6] ENGINE+   ||
+# ||   : For Verifiers & Systems Architects: Non-aborting Floor 2 Airlock verifying Floor 0 baton, single 34-stat sweep,: || [A.6] ENGINE    ||
+# ||   :   Floor 5 Pass-2 absence fence, adversarial B.2.2 check, and per-floor 7+5+13+4+4+1 parity into A.5 synthesis. : || [A.6] ENGINE+   ||
 # ||   : @audit_contract class=cmake_module | floor=2 | rank=2 | verify=true | validate=true | t4_tripwires=true        : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | never_fail_asserted=true | airlock_only=true | no_leak=true              : || [A.6] CONTR_2   ||
 # ||   : Floor 2 Include House Airlock locked; handing verdict baton cleanly across Audit --> Closing seam.             : || [A.6] HANDOFF   ||
@@ -397,8 +401,8 @@ if(OMNI_TRACK0_HEADERS_T4_VERDICT STREQUAL "+1:PROCEED")                        
     set(OMNI_TRACK0_HEADERS_READY TRUE)                                                                               # | || [C.1.1] RDY_P1  ||
     set(OMNI_TRACK0_HEADERS_STATUS "FLOOR2_TRACK0_HEADERS_SEALED")                                                    # | || [C.1.1] STAT_P1 ||
     message(STATUS                                                                                                    # | || [C.1.1] LOG_P1A ||
-        "[omni-cmake:t0-hdrs] +1:PROCEED pub=${_t0_pub_cnt}/33 "                                                      # | || [C.1.1] LOG_P1B ||
-        "asm=${_t0_asm_cnt}/33 p2_fenced=${_h_f5_cnt}")                                                               # | || [C.1.1] LOG_P1C ||
+        "[omni-cmake:t0-hdrs] +1:PROCEED pub=${_t0_pub_cnt}/34 "                                                      # | || [C.1.1] LOG_P1B ||
+        "asm=${_t0_asm_cnt}/34 p2_fenced=${_h_f5_cnt}")                                                               # | || [C.1.1] LOG_P1C ||
 elseif(OMNI_TRACK0_HEADERS_T4_VERDICT STREQUAL "0:AWAIT")                                                             # | || [C.1.1] SW_0    ||
     set(OMNI_TRACK0_HEADERS_COMMIT_MODE "rest")                                                                       # | || [C.1.1] CMT_0   ||
     set(OMNI_TRACK0_HEADERS_CLOSING_STATE "0:AWAIT")                                                                  # | || [C.1.1] ST_0    ||
@@ -428,7 +432,7 @@ endif()                                                                         
 # || | DOC: WHY  - Halts downstream Track 0 probes cleanly via DAR if any header, Pass-2 fence, or floor count skews.   | || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Publishes `OMNI_T0_HDRS_T4_*` variables bound 1:1 to `Closing <-- Audit <-- Body` reverse walk.      | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Header Manifest Exit Positions (OMNI_T0_HDRS_T4_*) ]------------------------------ | || [C.2.1] EXITS   ||
-set(OMNI_T0_HDRS_T4_PROCEED "+1:PROCEED -> 33/33 Floors 0..4+6 + 2/2 Pass-2 fenced & target clear")                   # | || [C.2.1] POS_1   ||
+set(OMNI_T0_HDRS_T4_PROCEED "+1:PROCEED -> 34/34 Floors 0..4+6 + 2/2 Pass-2 fenced & target clear")                   # | || [C.2.1] POS_1   ||
 set(OMNI_T0_HDRS_T4_AWAIT "0:AWAIT -> deferred Pass-2 headers remain unmounted cleanly")                              # | || [C.2.1] POS_2   ||
 set(OMNI_T0_HDRS_T4_ROLLBACK "-1:ROLLBACK -> Closing<--Audit<--Body catches missing or leaked hdr")                   # | || [C.2.1] POS_3   ||
 set(OMNI_T0_HDRS_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks parent build")                       # | || [C.2.1] POS_4   ||
@@ -449,9 +453,9 @@ set(OMNI_T0_HDRS_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks
 # ||   : @closing_contract+ witness_states=4 | third_key=true | no_leak=true                                            : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
-# ||   : For Everyday Builders: Confirms live 4-way routing, 33/33 headers, Proof Card & 2 Kings 18:8 witness key.      : || [C.5] HUMAN     ||
+# ||   : For Everyday Builders: Confirms live 4-way routing, 34/34 headers, Proof Card & 2 Kings 18:8 witness key.      : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Hosts C.1 [EXEC] router, Triple-Rail walk, 4 T4 vars & Pass-2 fence.      : || [C.5] ENGINE    ||
-# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing 33/33 Floor 2 header baton cleanly.    : || [C.5] WIT_P1    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing 34/34 Floor 2 header baton cleanly.    : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Reserved Pass-2 headers remain unmounted cleanly without halting Pass 1.    : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Triple-Rail reverse walk pinpoints Floor 0 baton, count or Pass-2 leak.     : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Leaked project(), file(REMOVE), or bogus domain locks module inclusion.     : || [C.5] WIT_NULL  ||

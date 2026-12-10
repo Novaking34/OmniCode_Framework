@@ -14,7 +14,7 @@
 || | @coordinate    := "13% of Cycle 0 toward 1.0.0"                                                                    | || [M.3] COORD     ||
 || | @interface_rev := "Rev 5"                                                                                          | || [M.3] REV5 LOCK ||
 || | @created       := "2026-11-21"                                                                                     | || [M.3] CREATED   ||
-|| | @updated       := "2026-11-26"                                                                                     | || [M.3] UPDATED   ||
+|| | @updated       := "2026-12-05"                                                                                     | || [M.3] UPDATED   ||
 || | @author        := "CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren"                                       | || [M.3] AUTHORS   ||
 || | @repository    := "https://github.com/Novaking34/OmniCode_Framework"                                               | || [M.3] ORIGIN    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -24,7 +24,7 @@
 || | @role          := "Enforce Architectural Layer DAG, Hardware Floors & W^X Safety"                                  | || [M.4] ROLE      ||
 || | @maturity      := "Option A Active (+1:STANDARD = 143+1 LF = 144 B; 1:1 Twin of track.toml)"                       | || [M.4] MATURITY  ||
 || | @chassis       := "clean-room | Rust 2024 | C99..23 + C++20..23 | <PASSIVE> <stone> wx_safe"                       | || [M.5] CHASSIS   ||
-|| | @scale         := "O(L) downward layer DAG over 7 ranks + 3 elastic tiers (min/ideal/max)"                         | || [M.5] SCALE     ||
+|| | @scale         := "O(L) downward layer DAG over 8 layers (ranks 0..5) + 3 elastic tiers (min/ideal/max)"           | || [M.5] SCALE     ||
 || | @seams         := "pairs: track.toml | slate: cargo.slate, cmake.slate | doc: TRACK.adoc"                          | || [M.6] SEAMS     ||
 || | @invariants    := "1. Option A 5-Block Protocol (143+1 LF = 144 B = 2^4*3^2; L(10)=121 rail; TrackPolicy parity)." | || [M.6] INVAR 1   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -34,7 +34,7 @@
 ||   : @scripture_web := "Ephesians 2:21"                                                                               : || [Z:-1] WEB (+1) ||
 ||   :   "in whom the whole building, fitted together, grows into a holy temple in the Lord;" [C120.90]                 : || [Z:-1] LIGHT    ||
 ||   : @principle     := "Exact beam measurement joins every layer into one coherent frame"                             : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:aac33df816f77ff93178aa21:358b0c0e3e2b8b9cd5f607c6a595745e4870fe7097c31f76         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:caa88939730f789ceacd3dc1:5b8ca3d8214c45c2ccc73183cf133d4590cf7d0670a0ebc7         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [M.8] PURPOSE   ||
@@ -128,7 +128,7 @@
 ||                                                                                                                        || [O.4] OPEN      ||
 || +---[ O.4: Canonical Extension Family & W^X Boundary | Z=0 W^X MAP ]-------------------------------------------------+ || [O.4] Z=0 BOX   ||
 +==[ filesystem ]=========================================================================================================+===================+
-|   data_dirs             := [ "data" ]                                                                                 | || [O.4] DATA_DIRS ||
+|   data_dirs             := [ "data", "config" ]                                                                       | || [O.4] DATA_DIRS ||
 |   data_ext              := ".tablet"          ( immutable W^X <stone> data vaults )                                   | || [O.4] DATA_EXT  ||
 |   frame_ext             := ".frame"                                                                                   | || [O.4] FRAME_EXT ||
 |   slate_ext             := ".slate"                                                                                   | || [O.4] SLATE_EXT ||
@@ -157,7 +157,7 @@
 +=========================================================================================================================+===================+
 ||                                                                                                                        || [B.0] OPEN      ||
 || +---[ B.0: Internal Org Chart & Composable [frame] Cogs | Z=0 NAVIGATION MAP ]---------------------------------------+ || [B.0] Z=0 BOX   ||
-|| | - [B.1] [Square]   layers    : 7 rank-ordered directories (0..5 acyclic downward dependency graph inside <FRAME>). | || [B.0] COG_1     ||
+|| | - [B.1] [Square]   layers    : 8 rank-ordered directories (0..5 acyclic downward dependency graph inside <FRAME>). | || [B.0] COG_1     ||
 || | - [B.2] <Triangle> surfaces  : 7 elastic hardware contracts paired with a mandatory `min` fallback tier.           | || [B.0] COG_2     ||
 || | - [B.3] {Circle}   seams     : Full 1:1 inbound (host/FaithNet/Cornerstone) and outbound Track wiring.             | || [B.0] COG_3     ||
 || | - [B.4] Z=-1 WHY   Rationale : Dual-audience explanation (Everyday Builders + Engine Architects).                  | || [B.0] COG_4     ||
@@ -166,13 +166,14 @@
 ||                                                                                                                        || [B.1] OPEN      ||
 || +---[ B.1: Downward Organic Layer Hierarchy (Rank 0..5 Acyclic DAG) | Z=0 LAYER DAG ]--------------------------------+ || [B.1] Z=0 BOX   ||
 +==[ layers ]=============================================================================================================+===================+
-|   [0] data     <-- []                                      ( path: "data" )                                           | || [B.1] RANK_0    ||
-|   [1] include  <-- [ "data" ]                              ( path: "include" )                                        | || [B.1] RANK_1A   ||
-|   [1] bedrock  <-- [ "data" ]                              ( path: "bedrock" )                                        | || [B.1] RANK_1B   ||
-|   [2] hal      <-- [ "data", "include", "bedrock" ]        ( path: "hal" )                                            | || [B.1] RANK_2    ||
-|   [3] boot     <-- [ "include", "bedrock", "hal" ]         ( path: "boot" )                                           | || [B.1] RANK_3    ||
-|   [4] verify   <-- [ "include", "bedrock", "hal", "boot" ] ( path: "verify" )                                         | || [B.1] RANK_4    ||
-|   [5] tests    <-- [ "data", "include", "bedrock", "hal", "boot", "verify" ] ( path: "tests" )                        | || [B.1] RANK_5    ||
+|   [0] data     <-- []                                                ( path: "data" )                                 | || [B.1] RANK_0    ||
+|   [0] config   <-- []                                                ( path: "config" )                               | || [B.1] RANK_0B   ||
+|   [1] include  <-- [ "data", "config" ]                              ( path: "include" )                              | || [B.1] RANK_1A   ||
+|   [1] bedrock  <-- [ "data", "config" ]                              ( path: "bedrock" )                              | || [B.1] RANK_1B   ||
+|   [2] hal      <-- [ "data", "config", "include", "bedrock" ]        ( path: "hal" )                                  | || [B.1] RANK_2    ||
+|   [3] boot     <-- [ "config", "include", "bedrock", "hal" ]         ( path: "boot" )                                 | || [B.1] RANK_3    ||
+|   [4] verify   <-- [ "config", "include", "bedrock", "hal", "boot" ] ( path: "verify" )                               | || [B.1] RANK_4    ||
+|   [5] tests <-- ["data","config","include","bedrock","hal","boot","verify"] (path: "tests")                           | || [B.1] RANK_5    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 ||                                                                                                                        || [B.2] OPEN      ||
 || +---[ B.2: Elastic Hardware Surfaces & Safe Min Fallback | Z=0 ELASTICITY ]------------------------------------------+ || [B.2] Z=0 BOX   ||
@@ -202,8 +203,8 @@
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 ||                                                                                                                        || [B.5] OPEN      ||
 ||   + - [ B.5: Body-to-Audit Contract & Handoff (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
-||   : @body_contract archetype=operational|layers=7|surfaces=7|acyclic_dag=true|no_leak=true                           : || [B.5] CONTRACT  ||
-||   : Shared Block 2/3 joint sealed; 7-layer DAG, surfaces, and 1:1 seams ready for Block 4 audit.                     : || [B.5] HANDOFF   ||
+||   : @body_contract archetype=operational|layers=8|surfaces=7|acyclic_dag=true|no_leak=true                           : || [B.5] CONTRACT  ||
+||   : Shared Block 2/3 joint sealed; 8-layer DAG, surfaces, and 1:1 seams ready for Block 4 audit.                     : || [B.5] HANDOFF   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
 +=========================================================================================================================+===================+
 || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Invariants & Suite           | [Z:+1] AUDIT || [Z:+1] AUDIT    ||
@@ -284,10 +285,10 @@
 |  halt_null     := "NULL:HALT -> corrupt contract/seal or foreign dep locks inspect"                                   | || [C.1] POS_4     ||
 +==[ closing.handoff ]====================================================================================================+===================+
 |  baton_consumers   => [ "track_1", "track_3", "track_4", "track_5", "track_6" ]                                       | || [C.1] CONSUMERS ||
-|  active_artifacts  => [ "data/abi", "data/profiles", "include/bedrock",                                               | || [C.1] LIVE 1..3 ||
-|                         "bedrock/scan", "bedrock/registers", "bedrock/sentinels",                                     | || [C.1] LIVE 4..6 ||
-|                         "bedrock/chassis", "bedrock/tablet_reader",                                                   | || [C.1] LIVE 7..8 ||
-|                         "verify/tripwires/playtest_abi.rs", "tests" ]                                                 | || [C.1] LIVE 9..10||
+|  active_artifacts  => [ "data/abi", "data/profiles", "config/bedrock_config",                                         | || [C.1] LIVE 1..3 ||
+|                         "include/bedrock", "bedrock/scan", "bedrock/registers",                                       | || [C.1] LIVE 4..6 ||
+|                         "bedrock/sentinels", "bedrock/chassis", "bedrock/tablet_reader",                              | || [C.1] LIVE 7..9 ||
+|                         "verify/tripwires/playtest_abi.rs", "tests" ]                                                 | || [C.1] LIVE 10-11||
 |  planned_artifacts => [ "bedrock/capabilities", "bedrock/landmarks",                                                  | || [C.1] PLAN 1..2 ||
 |                         "hal/surfaces", "hal/probes", "boot" ]                                                        | || [C.1] PLAN 3..5 ||
 +==[ closing.seal ]=======================================================================================================+===================+
@@ -298,7 +299,7 @@
 ||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY & BATON HANDOFF | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] WHY       ||
 ||   : For Everyday Builders: Displays Track 0's live output switchboard, all four safety switch positions, and every   : || [C.2] HUMAN     ||
 ||   :   active or planned module inside one Option A `143+1` blueprint frame read directly by builders and tools.      : || [C.2] HUMAN     ||
-||   : For Systems Programmers & Consumers: Pairs 1:1 with `track.toml` (`parse_track_policy_frame`); exposes all 10    : || [C.2] ENGINE    ||
+||   : For Systems Programmers & Consumers: Pairs 1:1 with `track.toml` (`parse_track_policy_frame`); exposes all 11    : || [C.2] ENGINE    ||
 ||   :   active and 5 planned artifacts across 5 baton consumers under quad-state T4 gate control.                      : || [C.2] ENGINE    ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.2] FLOOR     ||
 ||                                                                                                                        || [C.3] OPEN      ||

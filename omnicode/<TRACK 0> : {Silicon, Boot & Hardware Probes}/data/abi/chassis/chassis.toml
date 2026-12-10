@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-27                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-07                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || | @status        active_leg_0_pass_1                                                                               | || [M.3] STATUS    ||
@@ -37,10 +37,10 @@
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Pass-1 Active Twin)                       | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
-# || | @scale         4 arches, 5 platforms, 4 view tiers, 6 view modes, 4 SIMD grades, 9-line slabs, 12B probe POD     | || [M.5] SCALE     ||
+# || | @scale         4 arches, 5 platforms, 4 view tiers, 6 view modes, 4 SIMD grades, 9/16 DAG, 8B/20B/12B PODs       | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
-# || | @seams         pairs: ./chassis.tablet | mirrors: include/bedrock/chassis/{target,view,cells,probe}.h            | || [M.6] WIRING    ||
+# || | @seams         pairs: ./chassis.tablet | mirrors: include/bedrock/chassis/{target,view,cells,probe,chassis}.h    | || [M.6] WIRING    ||
 # || | @invariants    1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, <=100-col TOML code).       | || [M.6] INVAR 1   ||
 # || |                2. Every constant mirrors `chassis/{target,view,cells,probe}.{h,rs}` and `chassis.tablet` 1:1.    | || [M.6] INVAR 2   ||
 # || |                3. 100% pure 7-bit printable ASCII; zero executable code (`W^X` passive data).                    | || [M.6] INVAR 3   ||
@@ -102,9 +102,12 @@ passivity = "pure_data_wx_safe"                                                 
 # || | DOC: WHY  - Hardware chassis definitions stay passive so hardware probes cannot trigger side effects at intake.  | || [O.2] DOC_WHY   ||
 # || | DOC: HOW  - `[opening.policy]` booleans cross-check `@intake_posture` (`wx_safe=true | read_only=true`).         | || [O.2] DOC_HOW   ||
 [opening.policy]                                                                                                      # | || [O.2] POLICY    ||
+wx_safe = true                                                                                                        # | || [O.2] WX_SAFE   ||
+zero_deps = true                                                                                                      # | || [O.2] ZERO_DEPS ||
 python_allowed = false                                                                                                # | || [O.2] NO PYTHON ||
 allow_global_egress = false                                                                                           # | || [O.2] EGRESS=NO ||
 zero_brick_probes = true                                                                                              # | || [O.2] READ-ONLY ||
+consumed_by_chassis = true                                                                                            # | || [O.2] CHASSIS   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: CHASSIS FLOOR 1 SUMMARY BOUNDS ([chassis_bounds]) | Z=0 CHAMBER ]---------------------------------------+ || [REQ] O.3 BOUNDS||
 # || | DOC: WHAT - Locks Floor 1 Rev 5, `12B` ChassisProbe POD size, `0x0F` leaf mask & `143+1 LF` vault constants.     | || [O.3] DOC_WHAT  ||
@@ -112,8 +115,17 @@ zero_brick_probes = true                                                        
 # || | DOC: HOW  - `[chassis_bounds]` fixes all ABI limits upfront ahead of Block 3 `[target]`, `[view]`, and `[probe]`.| || [O.3] DOC_HOW   ||
 [chassis_bounds]                                                                                                      # | || [O.3] BOUNDS    ||
 chassis_interface_rev = 5                                                                                             # | || [O.3] REV=5     ||
-chassis_probe_bytes = 12                                                                                              # | || [O.3] PROBE=12B ||
+leaf_count = 4                                                                                                        # | || [O.3] LEAVES=4  ||
+coherent_dag_states = 9                                                                                               # | || [O.3] COH_DAG=9 ||
 leaf_mask_all = 15                                                                                                    # | || [O.3] 0x0F MASK ||
+leaf_mask_all_hex = "0x0F"                                                                                            # | || [O.3] MASK=0F   ||
+base_leaves_mask_hex = "0x07"                                                                                         # | || [O.3] BASE=07   ||
+coherent_masks_hex = ["0x00", "0x01", "0x02", "0x03", "0x04", "0x05", "0x06", "0x07", "0x0F"]                         # | || [O.3] COH_MSK   ||
+hub_header = "include/bedrock/chassis/chassis.h"                                                                      # | || [O.3] HUB_HDR   ||
+hub_seal_macro = "OMNI_CHASSIS_SEALED"                                                                                # | || [O.3] HUB_SL    ||
+chassis_probe_bytes = 12                                                                                              # | || [O.3] PROBE=12B ||
+pod_cfg_bytes = 8                                                                                                     # | || [O.3] POD_CFG=8 ||
+pod_flight_card_bytes = 20                                                                                            # | || [O.3] POD_FC=20 ||
 vault_record_bytes = 144                                                                                              # | || [O.3] 144B REC  ||
 view_cols_sovereign = 143                                                                                             # | || [O.3] 143 COLS  ||
 sram_6t_per_bit = 6                                                                                                   # | || [O.3] 6T SRAM   ||
@@ -170,8 +182,10 @@ plat_windows = 2                                                                
 plat_macos = 3                                                                                                        # | || Z=0 | MAC=3     ||
 plat_uefi = 4                                                                                                         # | || Z=0 | UEFI=4    ||
 valid_ptr_bits = [32, 64]                                                                                             # | || Z=0 | 32/64 PTR ||
+host_trit_ratio = 2                                                                                                   # | || Z=0 | 2:1 TRIT  ||
 endian_little_flag = 1                                                                                                # | || Z=0 | LE=1      ||
 endian_big_flag = 0                                                                                                   # | || Z=0 | BE=0      ||
+isa_flags = ["OMNI_ISA_HAS_AVX2", "OMNI_ISA_HAS_AES", "OMNI_ISA_HAS_SHA"]                                             # | || Z=0 | ISA_FLGS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> Operator View Columns, Rows, Tiers & Modes ([view]) | Z=0 CHAMBER ]--------------------------+ || [B.2] VIEW      ||
 # || | DOC: WHAT - Declares console column steps (`80/100/121/143`), row floors, view tiers & render modes.             | || [B.2] DOC_WHAT  ||
@@ -183,11 +197,14 @@ cols_rescue = 80                                                                
 cols_compact = 100                                                                                                    # | || Z=0 | 100 COLS  ||
 cols_content = 121                                                                                                    # | || Z=0 | 121 COLS  ||
 cols_sovereign = 143                                                                                                  # | || Z=0 | 143 COLS  ||
+cols_abs_max = 512                                                                                                    # | || Z=0 | MAX 512C  ||
 vault_lf_bytes = 1                                                                                                    # | || Z=0 | +1 LF     ||
+vault_record_bytes = 144                                                                                              # | || Z=0 | 144B REC  ||
 rows_min = 24                                                                                                         # | || Z=0 | 24 ROWS   ||
 rows_vga = 25                                                                                                         # | || Z=0 | 25 ROWS   ||
 rows_ideal = 40                                                                                                       # | || Z=0 | 40 ROWS   ||
 rows_tall = 60                                                                                                        # | || Z=0 | 60 ROWS   ||
+rows_abs_max = 200                                                                                                    # | || Z=0 | MAX 200R  ||
 tier_rescue = 0                                                                                                       # | || Z=0 | TIER 0    ||
 tier_compact = 1                                                                                                      # | || Z=0 | TIER 1    ||
 tier_content = 2                                                                                                      # | || Z=0 | TIER 2    ||
@@ -199,6 +216,8 @@ mode_vga_text = 2                                                               
 mode_ansi_compact = 3                                                                                                 # | || Z=0 | MODE 3    ||
 mode_ansi_sovereign = 4                                                                                               # | || Z=0 | MODE 4    ||
 mode_framebuffer = 5                                                                                                  # | || Z=0 | MODE 5    ||
+mode_null = 255                                                                                                       # | || Z=0 | 0xFF NULL ||
+baton_bit = 2                                                                                                         # | || Z=0 | BIT 0x02  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # || +---[ B.3: <Triangle> Silicon Cells, Cachelines, SIMD & Vault Slabs ([cells]) | Z=0 CHAMBER ]----------------------+ || [B.3] CELLS     ||
 # || | DOC: WHAT - Specifies `min/ideal/max` cell tiers, page sizes, cachelines, SIMD widths & 9-line vault slabs.      | || [B.3] DOC_WHAT  ||
@@ -222,8 +241,17 @@ simd_bytes_max = 64                                                             
 vault_slab_cachelines = 9                                                                                             # | || Z=0 | SLAB 9 CL ||
 vault_slab_records = [2, 4, 8]                                                                                        # | || Z=0 | 2/4/8 REC ||
 vault_slab_bytes = [288, 576, 1152]                                                                                   # | || Z=0 | 288..1152 ||
+vault_record_bytes = 144                                                                                              # | || Z=0 | 144B REC  ||
+regbank_raw_bytes = 208                                                                                               # | || Z=0 | 208B RAW  ||
+regbank_cachelines_min = 7                                                                                            # | || Z=0 | RB 7 CL   ||
+regbank_stride_bytes_min = 224                                                                                        # | || Z=0 | 224B STRD ||
 regbank_cachelines_ideal = 4                                                                                          # | || Z=0 | RB 4 CL   ||
+regbank_cachelines_max = 2                                                                                            # | || Z=0 | RB 2 CL   ||
 regbank_stride_bytes = 256                                                                                            # | || Z=0 | 256B STRD ||
+sram_6t_per_bit = 6                                                                                                   # | || Z=0 | 6T/BIT    ||
+sram_6t_per_byte = 48                                                                                                 # | || Z=0 | 48T/BYTE  ||
+sram_6t_per_line = [1536, 3072, 6144]                                                                                 # | || Z=0 | 6T LINES  ||
+baton_bit = 4                                                                                                         # | || Z=0 | BIT 0x04  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # || +---[ B.4: {Circle} 12-Byte repr(C) ChassisProbe ABI Wire Layout ([probe_abi]) | Z=0 CHAMBER ]---------------------+ || [B.4] PROBE ABI ||
 # || | DOC: WHAT - Locks the exact byte offsets (`0..11`) and field widths of the 12-byte `ChassisProbe` struct.        | || [B.4] DOC_WHAT  ||
@@ -232,16 +260,23 @@ regbank_stride_bytes = 256                                                      
 # || | ---[ B.4.1: Packed 12-Byte ChassisProbe Wire Field Map ([probe_abi]) ]------------------------------------------ | || [B.4.1] PROBE   ||
 [probe_abi]                                                                                                           # | || Z=+1 | PROBE 12B||
 struct_bytes = 12                                                                                                     # | || Z=0 | SIZE 12B  ||
+pod_cfg_struct_bytes = 8                                                                                              # | || Z=0 | CFG 8B    ||
+pod_flight_card_struct_bytes = 20                                                                                     # | || Z=0 | FC 20B    ||
 off_0_arch_id = "u8 (byte 0: ARCH_0..3)"                                                                              # | || Z=0 | OFF 0     ||
 off_1_plat_id = "u8 (byte 1: PLAT_0..4)"                                                                              # | || Z=0 | OFF 1     ||
 off_2_ptr_bits = "u8 (byte 2: 32 or 64)"                                                                              # | || Z=0 | OFF 2     ||
 off_3_endian_little = "u8 (byte 3: 1=LE, 0=BE)"                                                                       # | || Z=0 | OFF 3     ||
 off_4_c_std_tier = "u8 (byte 4: 9/11/17/23 or 0)"                                                                     # | || Z=0 | OFF 4     ||
-off_5_cxx_std_tier = "u8 (byte 5: 11/17/20/23 or 0)"                                                                  # | || Z=0 | OFF 5     ||
+off_5_cxx_std_tier = "u8 (byte 5: 11/14/17/20/23 or 0)"                                                               # | || Z=0 | OFF 5     ||
 off_6_hosted_env = "u8 (byte 6: 0 or 1)"                                                                              # | || Z=0 | OFF 6     ||
 off_7_default_tier = "u8 (byte 7: TIER_MIN=0)"                                                                        # | || Z=0 | OFF 7     ||
 off_8_view_cols_min = "u16 (bytes 8..9: 80)"                                                                          # | || Z=0 | OFF 8..9  ||
 off_10_view_cols_max = "u16 (bytes 10..11: 143)"                                                                      # | || Z=0 | OFF 10..11||
+boot_tier_default = 0                                                                                                 # | || Z=0 | BOOT_T0   ||
+require_64bit_default = 0                                                                                             # | || Z=0 | REQ64=0   ||
+upstream_leaves_mask = 7                                                                                              # | || Z=0 | UP_LVS=07 ||
+upstream_prelude_mask = 63                                                                                            # | || Z=0 | UP_PRE=3F ||
+baton_bit = 8                                                                                                         # | || Z=0 | BIT 0x08  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
 # ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Organizes CPU targets, terminal widths, cache slabs & the 12B probe card cleanly.       : || [B.5] HUMAN     ||
@@ -275,8 +310,11 @@ slab_min_math = "9 * 32 == 288"                                                 
 slab_ideal_math = "9 * 64 == 576"                                                                                     # | || [A.1.1] SLB_IDL ||
 slab_max_math = "9 * 128 == 1152"                                                                                     # | || [A.1.1] SLB_MAX ||
 sram_6t_line_math = "6 * 8 * 64 == 3072"                                                                              # | || [A.1.1] TR_3072 ||
-regbank_stride_math = "4 * 64 == 256 (208 <= 256)"                                                                    # | || [A.1.1] STR_256 ||
+regbank_stride_math = "7 * 32 == 224 | 4 * 64 == 256 | 2 * 128 == 256"                                                # | || [A.1.1] STR_256 ||
 probe_struct_math = "8 * 1 + 2 * 2 == 12"                                                                             # | || [A.1.1] PRB_12B ||
+pod_cfg_math = "4 + 4 * 1 == 8 | 4 + 2 + 2 * 1 == 8"                                                                  # | || [A.1.1] POD_CFG ||
+flight_card_math = "4 * 4 + 4 * 1 == 20 | 4 + 2 + 14 * 1 == 20"                                                       # | || [A.1.1] POD_FC  ||
+coherent_dag_math = "8 + 1 == 9 (of 16)"                                                                              # | || [A.1.1] COH_DAG ||
 require_zero_external_deps = true                                                                                     # | || [A.1.1] ZERODEP ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
@@ -299,7 +337,7 @@ omnicheck_toml = "omnicheck toml data/abi/chassis/chassis.toml"                 
 omnicheck_tablet = "omnicheck tablet data/abi/chassis/chassis.tablet"                                                 # | || [A.3.1] TAB_CHK ||
 omnicheck_seal = "omnicheck seal --verify data/abi/chassis/chassis.toml"                                              # | || [A.3.1] SEALCHK ||
 omnicheck_track = "omnicheck track -v ."                                                                              # | || [A.3.1] TRK_CHK ||
-ctest_cmd = "ctest --test-dir ../target/cmake_track0 -R chassis --output-on-failure"                                  # | || [A.3.1] CTEST   ||
+ctest_cmd = "ctest --test-dir ../target/cmake_track0 -L floor1_chassis --output-on-failure"                           # | || [A.3.1] CTEST   ||
 cargo_test = "cargo test chassis"                                                                                     # | || [A.3.1] CARGTST ||
 relational_invariant = "chassis.toml (143+1, 576, 12B probe) == tablet == chassis.h == mod.rs"                        # | || [A.3.1] REL_INV ||
 below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||

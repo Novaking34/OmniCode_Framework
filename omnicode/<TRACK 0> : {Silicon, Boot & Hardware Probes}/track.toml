@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-20                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-05                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -51,7 +51,7 @@
 # ||   : @scripture_web Proverbs 24:3                                                                                   : || [Z:-1] WEB (+1) ||
 # ||   :   "Through wisdom a house is built; by understanding it is established;" [C70.72]                              : || [Z:-1] LIGHT    ||
 # ||   : @principle     Ancient layer boundaries establish living silicon architecture                                  : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:8c7293dd0fee7e709692b7e8:128c88131aae3857414a4ade35e418c9034cf54550302fa1       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:cabd5e5788373d0fa107e585:a1f84c5cb131058249237831f0beed8dc0f52fa637c9a75a       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
@@ -119,7 +119,7 @@ qemu_verified = "10.2.1"                                                        
 # || | DOC: HOW  - Enforced across `[track].python_allowed=false` and `[elasticity]` read-only/no-egress flags below.   | || [O.2] DOC_HOW   ||
 # || |   - Tier 1 (Compiler Builtins): Rust core/std (std gated), freestanding C99..C23 & C++20..23 headers.            | || [O.2] TIER_1    ||
 # || |   - Tier 2 (External Third-Party): NONE (strictly empty supply-chain surface; python_allowed = false).           | || [O.2] TIER_2    ||
-# || |   - Tier 3 (Upstream Anchors): Passive `data/*.toml` & `.tablet` twins only.                                     | || [O.2] TIER_3    ||
+# || |   - Tier 3 (Upstream Anchors): Passive `data/*.toml`, `config/*.toml` & `.tablet` twins only.                    | || [O.2] TIER_3    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: Physical Silicon Constants & Vertical Elasticity Bounds | Z=0 BOUNDS ]----------------------------------+ || [REQ] O.3 BOUNDS||
 # || | DOC: WHAT - Fixes Track 0 hardware invariants (208B RegBank, Tryte5 243, 512B sector) and `min/ideal/max` tiers. | || [O.3] DOC_WHAT  ||
@@ -174,7 +174,7 @@ allow_global_egress_default = false                                             
 # || | DOC: WHY  - Dynamic Structure Principle: changing or extending Track 0 file formats leaves Block 3 DAG untouched.| || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - Enforced via `[filesystem]` extension suffixes ahead of Block 3 layer dependency declarations.       | || [O.4] DOC_HOW   ||
 [filesystem]                                                                                                          # | || [O.4] FS_MAP    ||
-data_dirs = ["data"]                                                                                                  # | || [O.4] DATA_DIRS ||
+data_dirs = ["data", "config"]                                                                                        # | || [O.4] DATA_DIRS ||
 data_ext = ".tablet"                                                                                                  # | || [O.4] DATA_EXT  ||
 frame_ext = ".frame"                                                                                                  # | || [O.4] FRAME_EXT ||
 slate_ext = ".slate"                                                                                                  # | || [O.4] SLATE_EXT ||
@@ -203,52 +203,57 @@ audit_ext = ".witness"                                                          
 # || Level 2 Rooms: [B.0] Org | [B.1] Layer DAG | [B.2] Surfaces | [B.3] Seams | [B.4] WHY & Contract                     || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]------------+ || [B.0] Z=0 BOX   ||
-# || | - [B.1] [Square]   Layer DAG  : 7 directory ranks (0..5) guaranteeing strictly downward dependencies.            | || [B.0] COG_1     ||
+# || | - [B.1] [Square]   Layer DAG  : 8 directory layers (ranks 0..5) guaranteeing strictly downward dependencies.     | || [B.0] COG_1     ||
 # || | - [B.2] <Triangle> Surfaces   : 7 elastic hardware contracts anchored to a `min` headless fallback tier.         | || [B.0] COG_2     ||
 # || | - [B.3] {Circle}   Seam Wiring: Inbound host/FaithNet/Cornerstone anchors and outbound Track seams.              | || [B.0] COG_3     ||
-# || | - [B.4] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `layers=7`, `surfaces=7`). | || [B.0] COG_4     ||
+# || | - [B.4] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `layers=8`, `surfaces=7`). | || [B.0] COG_4     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Downward Organic Layer Topology (Rank 0..5 Acyclic DAG) | Z=0 LAYER DAG ]----------------------+ || [B.1] Z=0 BOX   ||
-# || | DOC: WHAT - Maps Track 0's 7 architectural directories (`data..tests`) onto ranks `0..5`.                        | || [B.1] DOC_WHAT  ||
+# || | DOC: WHAT - Maps Track 0's 8 architectural directories (`data`, `config`, `include..tests`) onto ranks `0..5`.   | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Enforces an acyclic downward dependency graph across Rust, C headers, and assembly.                  | || [B.1] DOC_WHY   ||
-# || | DOC: HOW  - Audited for `layers=7` and `acyclic_dag=true` across foundation, HAL/boot, and verify rings.         | || [B.1] DOC_HOW   ||
-# || | ---[ B.1.1: Rank 0..1 Foundation Layers (data, include, bedrock) ]---------------------------------------------- | || [B.1.1] SUB_0_1 ||
+# || | DOC: HOW  - Audited for `layers=8` and `acyclic_dag=true` across foundation, HAL/boot, and verify rings.         | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Rank 0..1 Foundation Layers (data, config, include, bedrock) ]-------------------------------------- | || [B.1.1] SUB_0_1 ||
 [[layers]]                                                                                                            # | || [B.1.1] RANK_0  ||
 name = "data"                                                                                                         # | || [B.1.1] R0_NAME ||
 rank = 0                                                                                                              # | || [B.1.1] R0_RANK ||
 allowed_dependencies = []                                                                                             # | || [B.1.1] R0_DEPS ||
 path = "data"                                                                                                         # | || [B.1.1] R0_PATH ||
+[[layers]]                                                                                                            # | || [B.1.1] RANK_0B ||
+name = "config"                                                                                                       # | || [B.1.1] R0B_NM  ||
+rank = 0                                                                                                              # | || [B.1.1] R0B_RNK ||
+allowed_dependencies = []                                                                                             # | || [B.1.1] R0B_DEP ||
+path = "config"                                                                                                       # | || [B.1.1] R0B_PTH ||
 [[layers]]                                                                                                            # | || [B.1.1] RANK_1A ||
 name = "include"                                                                                                      # | || [B.1.1] R1A_NM  ||
 rank = 1                                                                                                              # | || [B.1.1] R1A_RNK ||
-allowed_dependencies = ["data"]                                                                                       # | || [B.1.1] R1A_DEP ||
+allowed_dependencies = ["data", "config"]                                                                             # | || [B.1.1] R1A_DEP ||
 path = "include"                                                                                                      # | || [B.1.1] R1A_PTH ||
 [[layers]]                                                                                                            # | || [B.1.1] RANK_1B ||
 name = "bedrock"                                                                                                      # | || [B.1.1] R1B_NM  ||
 rank = 1                                                                                                              # | || [B.1.1] R1B_RNK ||
-allowed_dependencies = ["data"]                                                                                       # | || [B.1.1] R1B_DEP ||
+allowed_dependencies = ["data", "config"]                                                                             # | || [B.1.1] R1B_DEP ||
 path = "bedrock"                                                                                                      # | || [B.1.1] R1B_PTH ||
 # || | ---[ B.1.2: Rank 2..3 HAL & Boot Layers (hal, boot) ]----------------------------------------------------------- | || [B.1.2] SUB_2_3 ||
 [[layers]]                                                                                                            # | || [B.1.2] RANK_2  ||
 name = "hal"                                                                                                          # | || [B.1.2] R2_NAME ||
 rank = 2                                                                                                              # | || [B.1.2] R2_RANK ||
-allowed_dependencies = ["data", "include", "bedrock"]                                                                 # | || [B.1.2] R2_DEPS ||
+allowed_dependencies = ["data", "config", "include", "bedrock"]                                                       # | || [B.1.2] R2_DEPS ||
 path = "hal"                                                                                                          # | || [B.1.2] R2_PATH ||
 [[layers]]                                                                                                            # | || [B.1.2] RANK_3  ||
 name = "boot"                                                                                                         # | || [B.1.2] R3_NAME ||
 rank = 3                                                                                                              # | || [B.1.2] R3_RANK ||
-allowed_dependencies = ["include", "bedrock", "hal"]                                                                  # | || [B.1.2] R3_DEPS ||
+allowed_dependencies = ["config", "include", "bedrock", "hal"]                                                        # | || [B.1.2] R3_DEPS ||
 path = "boot"                                                                                                         # | || [B.1.2] R3_PATH ||
 # || | ---[ B.1.3: Rank 4..5 Verify & External Test Layers (verify, tests) ]------------------------------------------- | || [B.1.3] SUB_4_5 ||
 [[layers]]                                                                                                            # | || [B.1.3] RANK_4  ||
 name = "verify"                                                                                                       # | || [B.1.3] R4_NAME ||
 rank = 4                                                                                                              # | || [B.1.3] R4_RANK ||
-allowed_dependencies = ["include", "bedrock", "hal", "boot"]                                                          # | || [B.1.3] R4_DEPS ||
+allowed_dependencies = ["config", "include", "bedrock", "hal", "boot"]                                                # | || [B.1.3] R4_DEPS ||
 path = "verify"                                                                                                       # | || [B.1.3] R4_PATH ||
 [[layers]]                                                                                                            # | || [B.1.3] RANK_5  ||
 name = "tests"                                                                                                        # | || [B.1.3] R5_NAME ||
 rank = 5                                                                                                              # | || [B.1.3] R5_RANK ||
-allowed_dependencies = ["data", "include", "bedrock", "hal", "boot", "verify"]                                        # | || [B.1.3] R5_DEPS ||
+allowed_dependencies = ["data", "config", "include", "bedrock", "hal", "boot", "verify"]                              # | || [B.1.3] R5_DEPS ||
 path = "tests"                                                                                                        # | || [B.1.3] R5_PATH ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> Elastic Hardware Surface Manifold (hal/surfaces/) | Z=0 ELASTICITY ]-------------------------+ || [B.2] Z=0 BOX   ||
@@ -292,7 +297,7 @@ audited_by = ["track_7:validator/omnicheck"]                                    
 # ||   :   sit underneath headers (`include/`), hardware drivers (`hal/`), bootloaders (`boot/`), and tests.            : || [B.4] HUMAN     ||
 # ||   : For Systems Programmers & Architects: Ranks 0..5 guarantee an acyclic DAG across Rust/C/ASM, isolate           : || [B.4] ENGINE    ||
 # ||   :   `min` hardware fallbacks in `[surfaces]`, and seal every cross-track contract inside `[seams]`.              : || [B.4] ENGINE+   ||
-# ||   : @body_contract class=toml_body | archetype=operational | layers=7 | surfaces=7                                 : || [B.4] CONTRACT  ||
+# ||   : @body_contract class=toml_body | archetype=operational | layers=8 | surfaces=7                                 : || [B.4] CONTRACT  ||
 # ||   : @body_contract+ acyclic_dag=true | no_leak=true                                                                : || [B.4] CONTRACT+ ||
 # ||   : Body DAG, 7 elastic surfaces, and cross-track seams sealed cleanly; yielding to Block 4 gates.                 : || [B.4] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
@@ -363,7 +368,7 @@ c_header_matrix = [                                                             
 ]                                                                                                                     # | || [A.3.1] C_END   ||
 cpp_header_matrix = ["g++ -std=c++20", "g++ -std=c++23"]                                                              # | || [A.3.1] CXXSTDS ||
 c_common_flags = ["-I", "include", "-fsyntax-only", "-Wall", "-Wextra", "-Wpedantic", "-Werror"]                      # | || [A.3.1] CFLAGS  ||
-relational_invariant = "track.toml (layers=7, surfaces=7) == TrackPolicy & live Track 0 builds"                       # | || [A.3.1] REL_INV ||
+relational_invariant = "track.toml (layers=8, surfaces=7) == TrackPolicy & live Track 0 builds"                       # | || [A.3.1] REL_INV ||
 below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
@@ -424,7 +429,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key`.             | || [C.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
-# || | DOC: WHAT - Separates 12 live Pass 1 Track 0 deliverables from 5 planned Pass 2+ targets for 5 Tracks.           | || [C.1] DOC_WHAT  ||
+# || | DOC: WHAT - Separates 13 live Pass 1 Track 0 deliverables from 5 planned Pass 2+ targets for 5 Tracks.           | || [C.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero hidden startup: paired `track.frame` & orchestrator probes consume live Pass 1 modules safely.  | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Consumers verify Block 4 `A.5` Proof Sheet before ingesting Baton 1 deliverables via `[handoff]`.    | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Downstream Baton Consumers & Artifact Roster ([closing.handoff]) ]---------------------------------  | || [C.1.1] HANDOFF ||
@@ -436,6 +441,7 @@ baton_consumers = ["track_1", "track_3", "track_4", "track_5", "track_6"]       
 active_artifacts = [                                                                                                  # | || [C.1.1] LIVE    ||
   "data/abi",                                                                                                         # | || [C.1.1] ABI     ||
   "data/profiles",                                                                                                    # | || [C.1.1] PROFS   ||
+  "config/bedrock_config",                                                                                            # | || [C.1.1] CONFIG  ||
   "include/bedrock",                                                                                                  # | || [C.1.1] CHDR    ||
   "bedrock/chassis",                                                                                                  # | || [C.1.1] CHAS    ||
   "bedrock/scan",                                                                                                     # | || [C.1.1] SCAN    ||
@@ -480,7 +486,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Track 0 charter for 
 # || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
-body_ref = "Block 3 B.1..B.3 (7 ranks | 7 surfaces | cross-track seams)"                                              # | || [C.3.1] BODY    ||
+body_ref = "Block 3 B.1..B.3 (8 layers | 7 surfaces | cross-track seams)"                                             # | || [C.3.1] BODY    ||
 active_leg = "leg_0_pass_1"                                                                                           # | || [C.3.1] LEG     ||
 next_gate = "leg_0_capabilities_and_landmarks"                                                                        # | || [C.3.1] NEXT    ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||

@@ -17,7 +17,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
 // || | @interface_rev Rev 5                                                                                            | ||                 ||
 // || | @created       2026-11-27                                                                                       | ||                 ||
-// || | @updated       2026-11-29                                                                                       | ||                 ||
+// || | @updated       2026-12-06                                                                                       | ||                 ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -296,19 +296,10 @@ OMNI_NODISCARD static inline bool omni_split_two_tokens(                        
   }                                                                                                                  // | || [B.1] SP2_ELP2  ||
   return true;                                                                                                       // | || [B.1] RET_SP2   ||
 }                                                                                                                    // | || [B.1] END_SP2   ||
-/** @brief Constant-length `n`-byte buffer equality check without `<string.h>` dependency. */                        // | || [B.1] DOC_FXEQ  ||
+/** @brief Constant-length `n`-byte equality delegating cleanly to Floor 0 omni_span_bytes_eq. */                    // | || [B.1] DOC_FXEQ  ||
 OMNI_NODISCARD static inline bool omni_fixed_bytes_equal(                                                            // | || [B.1] FN_FXEQA  ||
     const char *a, const char *b, size_t n) OMNI_NOEXCEPT {                                                          // | || [B.1] FN_FXEQB  ||
-  size_t i = 0U;                                                                                                     // | || [B.1] FXEQ_IDX  ||
-  if (a == OMNI_NULL || b == OMNI_NULL) {                                                                            // | || [B.1] FXEQ_NULL ||
-    return false;                                                                                                    // | || [B.1] FXEQ_F1   ||
-  }                                                                                                                  // | || [B.1] FXEQ_E1   ||
-  for (i = 0U; i < n; ++i) {                                                                                         // | || [B.1] FXEQ_LOOP ||
-    if (a[i] != b[i]) {                                                                                              // | || [B.1] FXEQ_DIFF ||
-      return false;                                                                                                  // | || [B.1] FXEQ_F2   ||
-    }                                                                                                                // | || [B.1] FXEQ_E2   ||
-  }                                                                                                                  // | || [B.1] FXEQ_EL   ||
-  return true;                                                                                                       // | || [B.1] RET_FXEQ  ||
+  return omni_span_bytes_eq(a, b, n);                                                                              // ==| || [B.1] RET_FXEQ  ||
 }                                                                                                                    // | || [B.1] END_FXEQ  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||

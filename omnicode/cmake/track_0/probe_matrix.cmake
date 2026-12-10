@@ -23,7 +23,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-06                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -153,6 +153,13 @@ set(OMNI_T0_SUITE_SRC_trit "tests/unit/bedrock/trit/c_trit_test.c")             
 set(OMNI_T0_SUITE_SRC_parity "tests/unit/bedrock/readers/c_dual_reader_parity.c")                                     # | || [B.1.2] S_PAR   ||
 set(OMNI_T0_SUITE_SRC_orchestrator "tests/unit/bedrock/orchestrator/c_bedrock_orchestrator_test.c")                   # | || [B.1.2] S_ORCH  ||
 set(OMNI_T0_SUITE_ARGS_parity "${OMNI_T0_PARITY_SOURCE_ROOT}")                                                        # | || [B.1.2] ARGS_P  ||
+set(OMNI_T0_SUITE_FLR_prelude "floor0_prelude")                                                                       # | || [B.1.2] FLR_PRE ||
+set(OMNI_T0_SUITE_FLR_chassis "floor1_chassis")                                                                       # | || [B.1.2] FLR_CHS ||
+set(OMNI_T0_SUITE_FLR_sentinels "floor2;floor2_sentinels")                                                            # | || [B.1.2] FLR_SNT ||
+set(OMNI_T0_SUITE_FLR_scan "floor2;floor2_scan")                                                                      # | || [B.1.2] FLR_SCN ||
+set(OMNI_T0_SUITE_FLR_trit "floor2;floor2_trit")                                                                      # | || [B.1.2] FLR_TRT ||
+set(OMNI_T0_SUITE_FLR_parity "floor4_readers")                                                                        # | || [B.1.2] FLR_PAR ||
+set(OMNI_T0_SUITE_FLR_orchestrator "floor6_orchestrator")                                                             # | || [B.1.2] FLR_ORC ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> Track 0 Bedrock ASM Stager & Probe Builder (4-State) | Z=0 T0_PROBES ]-----------------------+ || [B.2] T0_PROBES ||
 # || | DOC: WHAT - Houses Track 0's 20-const `.S` generator (`B.2.1`) and `omnicode_add_track0_probe` wrapper (`B.2.2`).| || [B.2] DOC_WHAT  ||
@@ -173,7 +180,7 @@ function(omnicode_stage_track0_asm_probe target_name hdr_rel out_asm_var out_drv
     endif()                                                                                                           # | || [B.2.1] END_HDR ||
     set(_pm_asm_src "${OMNI_FACTORY_BINARY_STAGE}/${target_name}.S")                                                  # | || [B.2.1] ASM_PTH ||
     set(_pm_drv_src "${OMNI_FACTORY_BINARY_STAGE}/${target_name}_main.c")                                             # | || [B.2.1] DRV_PTH ||
-    file(WRITE "${_pm_asm_src}"                                                                                       # | || [B.2.1] ASM_WR  ||
+    string(CONCAT _pm_asm_txt                                                                                         # | || [B.2.1] ASM_CAT ||
         "#define OMNI_BEDROCK_NEED_SENTINELS 1\n"                                                                     # | || [B.2.1] ASM_D1  ||
         "#define OMNI_BEDROCK_NEED_SCAN 1\n"                                                                          # | || [B.2.1] ASM_D2  ||
         "#define OMNI_BEDROCK_NEED_REGISTERS 1\n"                                                                     # | || [B.2.1] ASM_D3  ||
@@ -206,7 +213,14 @@ function(omnicode_stage_track0_asm_probe target_name hdr_rel out_asm_var out_drv
         "  .long OMNI_TRIT_MASK_ALL\n"                                                                                # | || [B.2.1] ASM_C18 ||
         "  .long OMNI_TRIBBLE3_STATES\n"                                                                              # | || [B.2.1] ASM_C19 ||
         ".section .note.GNU-stack,\"\",@progbits\n")                                                                  # | || [B.2.1] ASM_STK ||
-    file(WRITE "${_pm_drv_src}"                                                                                       # | || [B.2.1] DRV_WR  ||
+    set(_pm_asm_old "")                                                                                               # | || [B.2.1] ASM_OLD ||
+    if(EXISTS "${_pm_asm_src}")                                                                                       # | || [B.2.1] ASM_EX  ||
+        file(READ "${_pm_asm_src}" _pm_asm_old)                                                                       # | || [B.2.1] ASM_RD  ||
+    endif()                                                                                                           # | || [B.2.1] ASM_EEX ||
+    if(NOT EXISTS "${_pm_asm_src}" OR NOT "${_pm_asm_old}" STREQUAL "${_pm_asm_txt}")                                 # | || [B.2.1] ASM_DIF ||
+        file(WRITE "${_pm_asm_src}" "${_pm_asm_txt}")                                                                 # | || [B.2.1] ASM_WR  ||
+    endif()                                                                                                           # | || [B.2.1] ASM_EWR ||
+    string(CONCAT _pm_drv_txt                                                                                         # | || [B.2.1] DRV_CAT ||
         "extern const unsigned int omni_asm_bedrock_consts[20];\n"                                                    # | || [B.2.1] DRV_EX  ||
         "int main(void) {\n"                                                                                          # | || [B.2.1] DRV_MN  ||
         "  if (omni_asm_bedrock_consts[0] != 27U) { return 1; }\n"                                                    # | || [B.2.1] DRV_C00 ||
@@ -231,6 +245,13 @@ function(omnicode_stage_track0_asm_probe target_name hdr_rel out_asm_var out_drv
         "  if (omni_asm_bedrock_consts[19] != 27U) { return 20; }\n"                                                  # | || [B.2.1] DRV_C19 ||
         "  return 0;\n"                                                                                               # | || [B.2.1] DRV_RET ||
         "}\n")                                                                                                        # | || [B.2.1] DRV_END ||
+    set(_pm_drv_old "")                                                                                               # | || [B.2.1] DRV_OLD ||
+    if(EXISTS "${_pm_drv_src}")                                                                                       # | || [B.2.1] DRV_EXF ||
+        file(READ "${_pm_drv_src}" _pm_drv_old)                                                                       # | || [B.2.1] DRV_RD  ||
+    endif()                                                                                                           # | || [B.2.1] DRV_EEX ||
+    if(NOT EXISTS "${_pm_drv_src}" OR NOT "${_pm_drv_old}" STREQUAL "${_pm_drv_txt}")                                 # | || [B.2.1] DRV_DIF ||
+        file(WRITE "${_pm_drv_src}" "${_pm_drv_txt}")                                                                 # | || [B.2.1] DRV_WR  ||
+    endif()                                                                                                           # | || [B.2.1] DRV_EWR ||
     set("${out_asm_var}" "${_pm_asm_src}" PARENT_SCOPE)                                                               # | || [B.2.1] OUT_ASM ||
     set("${out_drv_var}" "${_pm_drv_src}" PARENT_SCOPE)                                                               # | || [B.2.1] OUT_DRV ||
     set(OMNI_T0_MATRIX_LAST_T4 "+1:CLEAR" PARENT_SCOPE)                                                               # | || [B.2.1] CLR_T4  ||
@@ -374,7 +395,7 @@ if(BUILD_TESTING AND _pm_sec1 STREQUAL "+1:CLEAR")                              
                 "${c_std}"                                                                                            # | || [A.3] STD_C     ||
                 ${OMNI_T0_SUITE_ARGS_${suite}})                                                                       # | || [A.3] ARG_C     ||
             set_tests_properties("omnicode_${suite}_c${c_std}" PROPERTIES                                             # | || [A.3] PROP_C    ||
-                LABELS "verification;${suite};c_abi;c${c_std}")                                                       # | || [A.3] LBL_C     ||
+                LABELS "verification;${suite};c_abi;c${c_std};${OMNI_T0_SUITE_FLR_${suite}}")                         # | || [A.3] LBL_C     ||
             math(EXPR OMNI_TRACK0_PROBE_TOTAL "${OMNI_TRACK0_PROBE_TOTAL} + 1")                                       # | || [A.3] INC_C     ||
         endforeach()                                                                                                  # | || [A.3] END_CS    ||
     endforeach()                                                                                                      # | || [A.3] END_C     ||
@@ -383,7 +404,8 @@ if(BUILD_TESTING AND _pm_sec1 STREQUAL "+1:CLEAR")                              
         "include/bedrock/bedrock.h"                                                                                   # | || [A.3] SRC_ASM   ||
         "ASM"                                                                                                         # | || [A.3] LNG_ASM   ||
         "99")                                                                                                         # | || [A.3] STD_ASM   ||
-    set_tests_properties("omnicode_asm_bedrock" PROPERTIES LABELS "verification;asm_abi;asm")                         # | || [A.3] PROP_ASM  ||
+    set_tests_properties("omnicode_asm_bedrock" PROPERTIES                                                            # | || [A.3] PROP_ASM  ||
+        LABELS "verification;asm_abi;asm;floor6_orchestrator")                                                        # | || [A.3] LBL_ASM   ||
     math(EXPR OMNI_TRACK0_PROBE_TOTAL "${OMNI_TRACK0_PROBE_TOTAL} + 1")                                               # | || [A.3] INC_ASM   ||
     foreach(cxx_std IN ITEMS 20 23)                                                                                   # | || [A.3] LP_X      ||
         foreach(suite IN ITEMS prelude chassis sentinels scan trit parity orchestrator)                               # | || [A.3] LP_XS     ||
@@ -394,7 +416,7 @@ if(BUILD_TESTING AND _pm_sec1 STREQUAL "+1:CLEAR")                              
                 "${cxx_std}"                                                                                          # | || [A.3] STD_X     ||
                 ${OMNI_T0_SUITE_ARGS_${suite}})                                                                       # | || [A.3] ARG_X     ||
             set_tests_properties("omnicode_${suite}_cxx${cxx_std}" PROPERTIES                                         # | || [A.3] PROP_X    ||
-                LABELS "validation;${suite};cxx_abi;cxx${cxx_std}")                                                   # | || [A.3] LBL_X     ||
+                LABELS "validation;${suite};cxx_abi;cxx${cxx_std};${OMNI_T0_SUITE_FLR_${suite}}")                     # | || [A.3] LBL_X     ||
             math(EXPR OMNI_TRACK0_PROBE_TOTAL "${OMNI_TRACK0_PROBE_TOTAL} + 1")                                       # | || [A.3] INC_X     ||
         endforeach()                                                                                                  # | || [A.3] END_XS    ||
     endforeach()                                                                                                      # | || [A.3] END_X     ||

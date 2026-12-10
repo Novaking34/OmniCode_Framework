@@ -14,7 +14,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-26                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-06                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -35,7 +35,7 @@
 # ||   : @scripture_web 1 Corinthians 14:40                                                                             : || [Z:-1] WEB (+1) ||
 # ||   :   "Let all things be done decently and in order." [C118.44]                                                    : || [Z:-1] LIGHT    ||
 # ||   : @principle     Plainly inscribed working rosters keep builds ordered and passive                               : || [Z:-1] BRIDGE   ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:9c1ecc99c891840b90e1504a:98cf5fd0860e7313e7dc72e84aaa15f92837f332c69ccb8c       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:13f84af7a56e944cfed281ff:cb37a4e6bacdcb0012115feb0cd8608580ce9a86bb874da3       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
@@ -99,7 +99,7 @@
 # || +---[ B.0: Internal Org Chart & 1:1 Cargo [ slate ] Cogs | Z=0 NAVIGATION MAP ]------------------------------------+ || [B.0] Z=0 BOX   ||
 # || | - [B.1] [Square]   [ [lib] ]     : `omnicode_track0` freestanding core (`bedrock/lib.rs`).                       | || [B.0] COG_1     ||
 # || | - [B.2] <Triangle> [ [[test]] ]  : 4-tier external suite (`functional`, `unit`, `integrated`, `system`).         | || [B.0] COG_2     ||
-# || | - [B.3] {Circle}   [ [[bin]] ]   : `track0_playtest` host CLI witness gated cleanly on `{ std }`.                | || [B.0] COG_3     ||
+# || | - [B.3] {Circle}   [ [[bin]] ]   : `track0_{playtest,watchman,verify_vm}` CLI bins gated on `{ std }`.           | || [B.0] COG_3     ||
 # || | - [B.4] <Triangle> [ [lints.*] ] : Compiler warnings (`unsafe_op_in_unsafe_fn`, `missing_docs`, clippy).         | || [B.0] COG_4     ||
 # || | - [B.5] Z=-1 WHY   Dual Logic    : Plain-English & architectural rationale mirroring Cargo.toml 1:1.             | || [B.0] COG_5     ||
 # || | - [B.6] Z=-1 Contract & Audit    : `@body_contract` honesty declaration yielding cleanly to Block 4.             | || [B.0] COG_6     ||
@@ -119,9 +119,11 @@
   . system_tests     => "tests/system/main.rs"                                                                        # | || [B.2] T4_TEST   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # ||                                                                                                                      || [B.3] OPEN      ||
-# || +---[ B.3: Live Host ABI Witness Binary ([ [[bin]] ]) | Z=0 HOST SURFACE ]-----------------------------------------+ || [B.3] Z=0 BOX   ||
+# || +---[ B.3: Live Host Verify & VM CLI Binaries ([ [[bin]] ]) | Z=0 HOST SURFACE ]-----------------------------------+ || [B.3] Z=0 BOX   ||
 [ [[bin]] ]                                                                                                           # | || [B.3] BIN_SEC   ||
   . track0_playtest  => "verify/tripwires/playtest_abi.rs"   { std }                                                  # | || [B.3] BIN_ROW   ||
+  . track0_watchman  => "verify/tripwires/watchman.rs"       { std }                                                  # | || [B.3] BIN_ROW2  ||
+  . track0_verify_vm => "verify/qemu/runner.rs"              { std }                                                  # | || [B.3] BIN_ROW3  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # ||                                                                                                                      || [B.4] OPEN      ||
 # || +---[ B.4: Compiler Safety & Documentation Lints ([ [lints.*] ]) | Z=0 LINT WALL ]---------------------------------+ || [B.4] Z=0 BOX   ||
@@ -140,7 +142,7 @@
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.5] FLOOR     ||
 # ||                                                                                                                      || [B.6] OPEN      ||
 # ||   + - [ B.6: Body-to-Audit Contract & Handoff (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - -+ || [B.6] Z=-1 BOX  ||
-# ||   : @body_contract archetype=operational|lib=1|tests=4|bins=1|strict_lints=true|no_leak=true                       : || [B.6] CONTRACT  ||
+# ||   : @body_contract archetype=operational|lib=1|tests=4|bins=3|strict_lints=true|no_leak=true                       : || [B.6] CONTRACT  ||
 # ||   : Cargo [ slate ] cogs aligned 1:1 with Cargo.toml inside 143+1 cols; yielding to Block 4 verification bounds.   : || [B.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.6] FLOOR     ||
 # +=======================================================================================================================+===================+

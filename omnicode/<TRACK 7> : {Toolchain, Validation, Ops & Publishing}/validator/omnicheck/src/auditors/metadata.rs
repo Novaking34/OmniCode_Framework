@@ -1684,7 +1684,11 @@ pub fn audit_metadata_with_rules(
         }
         let requires_m0_m9_vault = matches!(
             kind,
-            MetadataFileKind::Toml | MetadataFileKind::Cmake | MetadataFileKind::C
+            MetadataFileKind::Toml
+                | MetadataFileKind::Cmake
+                | MetadataFileKind::C
+                | MetadataFileKind::Rust
+                | MetadataFileKind::Go
         );
         if requires_m0_m9_vault || meta.is_open_border_doc {
             let (target, prefix) = if requires_m0_m9_vault && meta.has_140_vault_hull {

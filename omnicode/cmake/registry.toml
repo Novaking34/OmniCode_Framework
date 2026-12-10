@@ -23,7 +23,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-06                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -150,7 +150,7 @@ realpath_module_lookup = true                                                   
 # || | - [B.3] {Circle}   Dual WHY & Body Contract       : Y=Body contract & Block 4 handoff (BODY --> AUDIT).          | || [B.0] ITEM_3    ||
 # || |    Floor 4 (rank=4): <TRACK 0>/CMakeLists.txt           (deps=[0,1,2,3] | project() + CTest + 4-baton reduce)    | || [B.0] MAP_F4    ||
 # || |    Floor 3 (rank=3): cmake/track_0/probe_matrix.cmake   (deps=[0,1,2]   | .S stager + 43 probes + 0:AWAIT)       | || [B.0] MAP_F3    ||
-# || |    Floor 2 (rank=2): cmake/track_0/headers.cmake        (deps=[0]       | 7-Floor Include House 33/33 + Pass-2)  | || [B.0] MAP_F2    ||
+# || |    Floor 2 (rank=2): cmake/track_0/headers.cmake        (deps=[0]       | 7-Floor Include House 34/34 + Pass-2)  | || [B.0] MAP_F2    ||
 # || |    Floor 1 (rank=1): cmake/probe_factory.cmake          (deps=[0]       | track-agnostic C/CXX/ASM factory)      | || [B.0] MAP_F1    ||
 # || |    Floor 0 (rank=0): cmake/toolchain.cmake              (deps=[]        | T4 axioms + t4_reduce + strict binder) | || [B.0] MAP_F0    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
@@ -179,7 +179,7 @@ rank = 2                                                                        
 class = "cmake_module"                                                                                                # | || [B.1.1] F2_CLS  ||
 depends_on_floors = [0]                                                                                               # | || [B.1.1] F2_DEPS ||
 modules = ["cmake/track_0/headers.cmake"]                                                                             # | || [B.1.1] F2_MODS ||
-role = "Track 0 Floor 2: Include House 33/33 manifest, Pass-2 fence & INTERFACE library"                              # | || [B.1.1] F2_ROLE ||
+role = "Track 0 Floor 2: Include House 34/34 manifest, Pass-2 fence & INTERFACE library"                              # | || [B.1.1] F2_ROLE ||
 [[floors]]                                                                                                            # | || [B.1.1] F3_TBL  ||
 name = "floor_3_track0_probe_matrix"                                                                                  # | || [B.1.1] F3_NAME ||
 rank = 3                                                                                                              # | || [B.1.1] F3_RANK ||
@@ -241,7 +241,7 @@ exports = [                                                                     
     "omnicode_t0_verify_header_floor",                                                                                # | || [B.2.1] M2_EX2  ||
 ]                                                                                                                     # | || [B.2.1] M2_EXE  ||
 t4_rails = 3                                                                                                          # | || [B.2.1] M2_RAIL ||
-role = "7-Floor Include House 33/33 manifest, Pass-2 fence & omnicode_track0_bedrock INTERFACE"                       # | || [B.2.1] M2_ROLE ||
+role = "7-Floor Include House 34/34 manifest, Pass-2 fence & omnicode_track0_bedrock INTERFACE"                       # | || [B.2.1] M2_ROLE ||
 [[modules]]                                                                                                           # | || [B.2.1] M3_TBL  ||
 path = "cmake/track_0/probe_matrix.cmake"                                                                             # | || [B.2.1] M3_PATH ||
 floor = "floor_3_track0_probe_matrix"                                                                                 # | || [B.2.1] M3_FLR  ||
@@ -319,8 +319,8 @@ floor_count = 5                                                                 
 module_count = 4                                                                                                      # | || [A.1] MODULES   ||
 orchestrator_count = 1                                                                                                # | || [A.1] ORCH      ||
 registry_entries = 5                                                                                                  # | || [A.1] ENTRIES   ||
-track0_public_headers = 33                                                                                            # | || [A.1] T0_PUB    ||
-track0_asm_headers = 33                                                                                               # | || [A.1] T0_ASM    ||
+track0_public_headers = 34                                                                                            # | || [A.1] T0_PUB    ||
+track0_asm_headers = 34                                                                                               # | || [A.1] T0_ASM    ||
 track0_probe_total = 43                                                                                               # | || [A.1] T0_PROBE  ||
 option_a_vault_cols = 143                                                                                             # | || [A.1] VAULT_W   ||
 max_line_cols = 100                                                                                                   # | || [A.1] MAX_COLS  ||
@@ -369,7 +369,7 @@ rung_layer = "Workspace CMake House -> Track Ninja configure, CTest & Track 7 om
 dag_direction = "forward_only_floor0_to_floor4_strict_monotonic_rank"                                                 # | || [A.4] DAG_DIR   ||
 halting_gate = "NULL:TRIPWIRE if rank_dep >= rank_mod, module leaks project(), or CTest != 43"                        # | || [A.4] HALT_GT   ||
 [audit.signals]                                                                                                       # | || [A.4] S_TABLE   ||
-clear_pos1 = "+1:CLEAR -> all 5 floors, 4 *.cmake, 1 orch, 33/33 hdrs & 43/43 CTest green"                            # | || [A.4] SIG_P1    ||
+clear_pos1 = "+1:CLEAR -> all 5 floors, 4 *.cmake, 1 orch, 34/34 hdrs & 43/43 CTest green"                            # | || [A.4] SIG_P1    ||
 catch_0 = "0:CATCH -> BUILD_TESTING=OFF holds factory/matrix/orch calmly in 0:AWAIT (probes=0)"                       # | || [A.4] SIG_0     ||
 throw_neg1 = "-1:THROW -> missing header, baton drift, or rank skew routed via [audit.dar]"                           # | || [A.4] SIG_N1    ||
 tripwire_null = "NULL:TRIPWIRE -> module project() leak, missing guard, or invalid domain halts"                      # | || [A.4] SIG_NL    ||

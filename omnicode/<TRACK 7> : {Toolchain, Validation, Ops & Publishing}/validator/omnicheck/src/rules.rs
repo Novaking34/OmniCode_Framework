@@ -406,6 +406,8 @@ pub struct RuleSet {
     pub audit_rust_classes: Vec<String>,
     /// Canonical Go Block 4 host classes (`go_pkg`, `go_main`).
     pub audit_go_classes: Vec<String>,
+    /// Canonical main architectural domain tags verified when `@audit_contract` declares `domain=`.
+    pub audit_domain_tags: Vec<String>,
     /// Canonical 4x4 epistemic proof sections
     /// (`always_pass`, `never_fail`, `assertions`, `emergence`).
     pub audit_proof_sections: Vec<String>,
@@ -726,6 +728,27 @@ impl RuleSet {
             ]),
             audit_rust_classes: svec(&["rust_lib", "rust_mod", "rust_bin"]),
             audit_go_classes: svec(&["go_pkg", "go_main"]),
+            audit_domain_tags: svec(&[
+                "prelude",
+                "chassis",
+                "sentinels",
+                "scan",
+                "trit",
+                "registers",
+                "readers",
+                "capabilities",
+                "landmarks",
+                "bedrock",
+                "verify",
+                "tests",
+                "data",
+                "rules",
+                "toolchain",
+                "ledger",
+                "docs",
+                "build",
+                "workspace",
+            ]),
             audit_proof_sections: svec(&[
                 "always_pass",
                 "never_fail",
@@ -755,6 +778,10 @@ impl RuleSet {
                 "signal_triad",
                 "zero_heap",
                 "omni_null",
+                "domain",
+                "subsystems",
+                "t4_conditions",
+                "signal_quad",
             ]),
             closing_tier_failed: "NULL:ERROR".to_string(),
             closing_tier_outdated: "-1:OUTDATED".to_string(),
@@ -795,6 +822,7 @@ impl RuleSet {
                 "omni_null",
                 "readiness_probe",
                 "module_id",
+                "flight_card",
                 "no_leak",
             ]),
             closing_toml_classes: svec(&["toml_closing", "cargo_closing"]),
@@ -2045,6 +2073,9 @@ pub fn parse_audit_standard_toml(raw: &[u8], out: &mut RuleSet) -> Result<(), St
             ("audit_full_standard", "audit_go_classes") => {
                 out.audit_go_classes = expect_list(&entry.val, key)?;
             }
+            ("audit_full_standard", "audit_domain_tags") => {
+                out.audit_domain_tags = expect_list(&entry.val, key)?;
+            }
             ("audit_full_standard", "audit_proof_sections") => {
                 out.audit_proof_sections = expect_list(&entry.val, key)?;
             }
@@ -2099,10 +2130,17 @@ pub fn parse_audit_standard_tablet(raw: &[u8], out: &mut RuleSet) -> Result<(), 
             "audit_cpp_classes" => out.audit_c_classes.extend(split_pipe_list(&v)),
             "audit_rust_classes" => out.audit_rust_classes = split_pipe_list(&v),
             "audit_go_classes" => out.audit_go_classes = split_pipe_list(&v),
+            "audit_domain_tags" => out.audit_domain_tags = split_pipe_list(&v),
+            "audit_domain_more" | "audit_domain_tail" => {
+                out.audit_domain_tags.extend(split_pipe_list(&v));
+            }
             "audit_proof_sections" => out.audit_proof_sections = split_pipe_list(&v),
             "audit_signal_states" => out.audit_signal_states = split_pipe_list(&v),
             "audit_contract_keys" => out.audit_contract_keys = split_pipe_list(&v),
-            "audit_contract_more" | "audit_contract_tail" | "audit_contract_ext" => {
+            "audit_contract_more"
+            | "audit_contract_tail"
+            | "audit_contract_ext"
+            | "audit_contract_sys" => {
                 out.audit_contract_keys.extend(split_pipe_list(&v));
             }
             _ => {}
@@ -2943,6 +2981,7 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         "\"cpp_header\", \"cpp_sub_orchestrator\", \"cpp_unit\", \"cpp_probe\"]\n",
         "audit_rust_classes = [\"rust_lib\", \"rust_mod\", \"rust_bin\"]\n",
         "audit_go_classes = [\"go_pkg\", \"go_main\"]\n",
+        "audit_domain_tags = [\"prelude\", \"scan\"]\n",
         "audit_proof_sections = [\"always_pass\", \"never_fail\", \"assertions\", \"emergence\"]\n",
         "audit_signal_states = [\"CLEAR:+1\", \"CATCH:0\", \"THROW:-1\", \"TRIPWIRE:NULL\"]\n",
         "audit_contract_keys = [\"class\", \"archetype\", \"dar_table\", \"proof_sheet\"]\n"
@@ -2959,6 +2998,7 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
     audit_out.audit_c_classes.clear();
     audit_out.audit_rust_classes.clear();
     audit_out.audit_go_classes.clear();
+    audit_out.audit_domain_tags.clear();
     audit_out.audit_proof_sections.clear();
     audit_out.audit_signal_states.clear();
     audit_out.audit_contract_keys.clear();
@@ -2974,6 +3014,7 @@ pub fn rules_self_audit() -> Result<(), &'static str> {
         || audit_out.audit_c_classes.len() != 8
         || audit_out.audit_rust_classes.len() != 3
         || audit_out.audit_go_classes.len() != 2
+        || audit_out.audit_domain_tags.len() != 2
         || audit_out.audit_proof_sections.len() != 4
         || audit_out.audit_signal_states.len() != 4
         || audit_out.audit_contract_keys.len() != 4

@@ -11,7 +11,7 @@
 // @coordinate    13% of Cycle 0 toward 1.0.0
 // @interface_rev Rev 5
 // @created       2026-11-21
-// @updated       2026-11-21
+// @updated       2026-12-10
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        OmniCode Track 7 Structural Validator (`omnicheck`)
@@ -190,14 +190,22 @@ pub fn audit_c_content_with_rules(
     report: &mut CheckReport,
 ) {
     report.items_checked += 1;
-    let Some(text) = audit_common_hygiene_with_rules(path, raw, true, rules, report) else {
-        return;
-    };
-
     let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
     let is_c_header = ext.eq_ignore_ascii_case("h");
     let is_cpp_header = ext.eq_ignore_ascii_case("hpp") || ext.eq_ignore_ascii_case("hh");
     let is_any_header = is_c_header || is_cpp_header;
+    if raw.is_empty() && is_any_header {
+        report.push_trace(
+            "c-stub",
+            path,
+            "0:AWAIT staged 0-byte placeholder header skipped",
+        );
+        return;
+    }
+    let Some(text) = audit_common_hygiene_with_rules(path, raw, true, rules, report) else {
+        return;
+    };
+
     let is_bedrock = is_bedrock_path_with(path, &rules.zero_heap_layers, &rules.test_exempt_dirs);
     let has_docs = rules
         .c_doc_markers
@@ -588,6 +596,27 @@ mod tests {
         assert_eq!(r2.verdict(), T4Verdict::Rollback);
     }
 
+    #[test]
+    fn test_c_src_sec2_skips_zero_byte_placeholder_headers_only() {
+        let rules = RuleSet::builtin_rev5();
+        for stub in ["bedrock/prelude/bits.h", "bedrock/prelude/order.hpp"] {
+            let mut r = CheckReport::default();
+            audit_c_content_with_rules(Path::new(stub), b"", &rules, &mut r);
+            assert_eq!(r.verdict(), T4Verdict::Proceed, "{stub}: {:?}", r.issues);
+            assert!(r.issues.is_empty(), "{stub}: {:?}", r.issues);
+            assert!(
+                r.traces
+                    .iter()
+                    .any(|t| t.contains("0:AWAIT staged 0-byte placeholder header skipped")),
+                "{stub}: expected c-stub trace, got {:?}",
+                r.traces
+            );
+        }
+        let mut r_c = CheckReport::default();
+        audit_c_content_with_rules(Path::new("bedrock/empty.c"), b"", &rules, &mut r_c);
+        assert_eq!(r_c.verdict(), T4Verdict::Rollback);
+    }
+
     // -------------------------------------------------------------------------
     // Section 3: Invariants (Comment Immunity & Missing-Doc Advisory)
     // -------------------------------------------------------------------------
@@ -831,8 +860,8 @@ mod tests {
             );
             assert_eq!(rep.opening_standard, 1, "{fname} Block 2 standard");
             assert_eq!(rep.body_standard, 1, "{fname} Block 3 standard");
-            assert_eq!(rep.audit_standard, 1, "{fname} Block 4 standard");
-            assert_eq!(rep.closing_standard, 1, "{fname} Block 5 standard");
+            assert_eq!(rep.audit_minimal, 1, "{fname} Block 4 bare-minimum template minimal");
+            assert_eq!(rep.closing_minimal, 1, "{fname} Block 5 bare-minimum template minimal");
         }
     }
 

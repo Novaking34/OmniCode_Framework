@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-28                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Floor 4 Dual Reader)                          | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | ASM (masks) + C99/C11/C17/C23 + C++20/C++23 Freestanding                             | || [M.5] CHASSIS   ||
 // || | @scale         O(N) single-pass TOML & .tablet scan across 4 bands & 13 sentinel slots                          | || [M.5] SCALE     ||
-// || | @seams         mirrors: bedrock/readers/sentinels.rs | deps: scan/scan.h, sentinels.h | out: readers/readers.h  | || [M.6] SEAMS     ||
+// || | @seams         mirrors: bedrock/readers/sentinels.rs | deps: prelude, scan, sentinels | out: readers/readers.h  | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100-col C/ASM active).              | || [M.6] INVAR 1   ||
 // || |                2. Zero <stdio.h>/<stdlib.h>/<string.h>; ALLOC_ZERO_HEAP; OMNI_NULL pointer guards.              | || [M.6] INVAR 2   ||
 // || |                3. Produces byte-identical SentinelTable across .toml, .tablet & table.h comparators.            | || [M.6] INVAR 3   ||
@@ -48,47 +48,15 @@
 // || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Masks, Dependencies & Trace POD Surface            || [Z:+1] OPENING  ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [O.1] OPEN      ||
-// || +---[ O.1: Header Guard, Compat Alias & Polyglot Macro Fallbacks | Z=0 MACHINE SURFACE ]--------------------------+ || [O.1] Z=0 BOX   ||
+// || +---[ O.1: Canonical Header Guard (Zero-Dup Prelude Delegate) | Z=0 MACHINE SURFACE ]-----------------------------+ || [O.1] Z=0 BOX   ||
 // || | Safe standalone or via readers/readers.h / bedrock.h; __ASSEMBLER__ exposes parser masks cleanly.               | || [O.1] INTENT    ||
 #ifndef OMNICODE_TRACK0_BEDROCK_READERS_SENTINELS_H                                                                  // | || [O.1] GUARD     ||
 #define OMNICODE_TRACK0_BEDROCK_READERS_SENTINELS_H                                                                  // | || [O.1] DEFINE    ||
-#ifndef OMNICODE_TRACK0_BEDROCK_SENTINELS_READER_H                                                                   // | || [O.1] LEGACY_C  ||
-#define OMNICODE_TRACK0_BEDROCK_SENTINELS_READER_H 1                                                                 // | || [O.1] LEGACY_D  ||
-#endif /* OMNICODE_TRACK0_BEDROCK_SENTINELS_READER_H */                                                              // | || [O.1] LEGACY_E  ||
-#ifndef OMNI_U_CONST                                                                                                 // | || [O.1] CHK_LIT   ||
-#ifdef __ASSEMBLER__                                                                                                 // | || [O.1] ASM_MODE  ||
-#define OMNI_U_CONST(v) (v)                                                                                          // | || [O.1] ASM_LIT   ||
-#else                                                                                                                // | || [O.1] C_MODE    ||
-#define OMNI_U_CONST(v) (v##U)                                                                                       // | || [O.1] C_LIT     ||
-#endif                                                                                                               // | || [O.1] END_MODE  ||
-#endif /* OMNI_U_CONST */                                                                                            // | || [O.1] END_LIT   ||
-#ifndef OMNI_NOEXCEPT                                                                                                // | || [O.1] CHK_NOEX  ||
-#if defined(__cplusplus)                                                                                             // | || [O.1] CXX_NOEX  ||
-#define OMNI_NOEXCEPT noexcept                                                                                       // | || [O.1] NOEX_ON   ||
-#else                                                                                                                // | || [O.1] C_NOEX    ||
-#define OMNI_NOEXCEPT                                                                                                // | || [O.1] NOEX_OFF  ||
-#endif                                                                                                               // | || [O.1] END_CNOEX ||
-#endif /* OMNI_NOEXCEPT */                                                                                           // | || [O.1] END_NOEX  ||
-#ifndef OMNI_NODISCARD                                                                                               // | || [O.1] CHK_ND    ||
-#if defined(__cplusplus) || (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L))                             // | || [O.1] ND_STD    ||
-#define OMNI_NODISCARD [[nodiscard]]                                                                                 // | || [O.1] ND_23     ||
-#elif defined(__GNUC__) || defined(__clang__)                                                                        // | || [O.1] ND_GNUIF  ||
-#define OMNI_NODISCARD __attribute__((warn_unused_result))                                                           // | || [O.1] ND_GNU    ||
-#else                                                                                                                // | || [O.1] ND_ELSE   ||
-#define OMNI_NODISCARD                                                                                               // | || [O.1] ND_OFF    ||
-#endif                                                                                                               // | || [O.1] ND_END    ||
-#endif /* OMNI_NODISCARD */                                                                                          // | || [O.1] END_ND    ||
-#ifndef OMNI_NULL                                                                                                    // | || [O.1] CHK_NULL  ||
-#if defined(__cplusplus) || (defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 202311L))                             // | || [O.1] NULL_STD  ||
-#define OMNI_NULL nullptr                                                                                            // | || [O.1] NULL_23   ||
-#else                                                                                                                // | || [O.1] NULL_OLD  ||
-#define OMNI_NULL ((void *)0)                                                                                        // | || [O.1] NULL_C99  ||
-#endif                                                                                                               // | || [O.1] NULL_END  ||
-#endif /* OMNI_NULL */                                                                                               // | || [O.1] END_NULL  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Intake Dependencies, Zero-Libc Firewall & Leaf Anchors | Z=0 FIREWALL ]--------------------------------+ || [O.2] Z=0 BOX   ||
-// || | Tier 1/2 External: NONE (0 stdio/stdlib/string/malloc); Tier 3: scan/scan.h + sentinels.h (C/C++ mode only).    | || [O.2] FIREWALL  ||
+// || | Tier 1/2 External: NONE (0 stdio/stdlib/string); Tier 3: prelude.h (all modes) + scan/scan.h + sentinels.h (C). | || [O.2] FIREWALL  ||
+#include "bedrock/prelude.h"                                                                                         // | || [O.2] TIER3_PRE ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.2] C_GUARD   ||
 #include "bedrock/scan/scan.h"                                                                                       // | || [O.2] TIER3_SCN ||
 #include "bedrock/sentinels/sentinels.h"                                                                             // | || [O.2] TIER3_SNT ||

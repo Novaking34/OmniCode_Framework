@@ -26,7 +26,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-05                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -162,12 +162,12 @@ inotify_max_user_watches = 524288                                               
 # || Level 2 Rooms: [B.0] Bus Map | [B.1] CPU | [B.2] RAM/Swap | [B.3] GPUs | [B.4] I/O & Wi-Fi | [B.5] AI | [B.6] WHY    || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: VISUAL INSPIRON-16-5640 CHASSIS BUS, DISPLAY & ORG CHART (class=toml_body) | Z=0 DIAGRAM ]--------------+ || [B.0] VISUAL    ||
-# || |  [Core 7 150U: 2P+8E / 12T / 12M L3] ===> [RAM 15160 MiB: 3072M OS + 11064M Compute] + [/dev/zram0 p=100]        | || [B.0] CPU->RAM  ||
+# || |  [Core 7 150U: 2P+8E / 12T / 12M L3] ===> [RAM 15672 MiB: 3072M OS + 11064M Compute] + [/dev/zram0 p=100]        | || [B.0] CPU->RAM  ||
 # || |    +---> PCIe 00:02.0 [Raptor Lake iGPU] ---> eDP-1 (2560x1600@120Hz | 4/3=1920x1200 | 143 cols @ 13px)          | || [B.0] DISPLAY   ||
 # || |    +---> PCIe 01:00.0 [MX570 A 2048M]    ---> [311M HW] + [350M Floor] + [1387M AI Compute]                      | || [B.0] VRAM      ||
 # || |    +---> PCIe 02:00/03:00 [Micron 2550 1T DRAM-less] + [RTL8852CE STA+AP] + [cAVS 48k/9.6k]                      | || [B.0] PERIPHS   ||
 # || | - [B.1] [Square]   CPU Topology (`Intel Core 7 150U`, 2P+8E = 10 cores / 12 threads, 400..5400 MHz).             | || [B.0] COG_1     ||
-# || | - [B.2] [Square]   RAM & Swap (`15160 MiB` RAM, `3072 MiB` reserve, `/dev/zram0` p=100, `/swap.img` p=-1).       | || [B.0] COG_2     ||
+# || | - [B.2] [Square]   RAM & Swap (`15672 MiB` RAM, `3072 MiB` reserve, `/dev/zram0` p=100, `/swap.img` p=-1).       | || [B.0] COG_2     ||
 # || | - [B.3] <Triangle> Dual GPUs + `eDP-1` (`Intel` scanout + `NVIDIA MX570 A` `1387 MiB` compute ceiling).          | || [B.0] COG_3     ||
 # || | - [B.4] <Triangle> I/O & Wi-Fi (`Micron 2550 DRAM-less NVMe`, `cAVS` 48k/9.6k, `RTL8852CE` STA+AP radio).        | || [B.0] COG_4     ||
 # || | - [B.5] {Circle}   AI Calibration Envelope (`continue_min_ctx=4096`, `jobs<=8`, `0.5b..7b` model tiers).         | || [B.0] COG_5     ||
@@ -218,12 +218,13 @@ avx512_supported = false                                                        
 aside = "2P+8E hybrid silicon lets interactive UI stay responsive during builds."                                     # | || Z=-1 | ASIDE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: [Square] System RAM Reserve & Priority-Ordered Swap ([memory]) | Z=0 CHAMBER ]--------------------------+ || [B.2] RAM/SWAP  ||
-# || | DOC: WHAT - Pins `15160 MiB` RAM partitioning and priority-ordered swap tiers (`/dev/zram0`, `/swap.img`).       | || [B.2] DOC_WHAT  ||
+# || | DOC: WHAT - Pins `15672 MiB` RAM partitioning (`kdump=0`) & priority-ordered swap (`/dev/zram0`, `/swap.img`).   | || [B.2] DOC_WHAT  ||
 # || | DOC: WHY  - Shields desktop responsiveness (`>=3072 MiB` reserve) and absorbs spikes in RAM swap before flash.   | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Separates `[memory]` budget scalars (`B.2.1`) from `[[memory.swap_devices]]` tiers (`B.2.2`).        | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Physical Memory Reserve & Compute Budget ([memory]) ]----------------------------------------------- | || [B.2.1] MEM_BUD ||
 [memory]                                                                                                              # | || Z=+1 | TABLE    ||
-ram_total_mib = 15160                                                                                                 # | || Z=0 | 15160 MiB ||
+ram_total_mib = 15672                                                                                                 # | || Z=0 | 15672 MiB ||
+crashkernel_reserved_mib = 0                                                                                          # | || Z=0 | KDUMP=0   ||
 non_headless_reserve_mib = 3072                                                                                       # | || Z=0 | RESV 3072 ||
 compute_budget_mib = 11064                                                                                            # | || Z=0 | CMP 11064 ||
 swap_total_mib = 11676                                                                                                # | || Z=0 | SWAP11676 ||

@@ -10,33 +10,33 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.2 ID    ||
 // || | @id            omnicode.track0.tests.unit.bedrock.c_scan                                                        | ||                 ||
 // || | @group         track0.tests.unit                                                                                | ||                 ||
-// || | @layer         Track 0 Floor 2B Verification - Standalone C/C++ Staged 3-Leaf Scanner Gate                      | ||                 ||
+// || | @layer         Track 0 Floor 2B Verification - Standalone C/C++ Staged 4-Leaf Scanner Gate                      | ||                 ||
 // || | @archetype     operational | c_test_driver                                                                      | ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.3 VER   ||
 // || | @version       0.1.3-dev                                                                                        | ||                 ||
 // || | @coordinate    16% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
 // || | @interface_rev Rev 5                                                                                            | ||                 ||
 // || | @created       2026-11-27                                                                                       | ||                 ||
-// || | @updated       2026-11-27                                                                                       | ||                 ||
+// || | @updated       2026-12-06                                                                                       | ||                 ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Bedrock Scanner ABI Probe                                                       | ||                 ||
-// || | @role          Verify Floor 0 prelude.h + Staged Floor 2B scan.h (0x00..0x07) without bedrock.h or readers      | ||                 ||
+// || | @role          Verify Floor 0 prelude.h + Staged Floor 2B scan.h (0x00..0x0F) without bedrock.h or readers      | ||                 ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; 6-Standard C/C++ CTest Matrix Verified)                       | ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
 // || | @chassis       zero-deps | c99..c23 + c++20..23 | zero_heap | standalone_floor2b_probe                          | ||                 ||
-// || | @scale         O(N) stack-only verification across 4 staged inclusions & 4 ontological sections (B.1..B.4)      | ||                 ||
+// || | @scale         O(N) stack-only verification across 5 staged inclusions & 4 ontological sections (B.1..B.4)      | ||                 ||
 // || | @format        c_test_driver                                                                                    | || [EXT] FORMAT    ||
-// || | @width_ladder  143-col Option A / 140-col transitional / 100-col legacy vault widths                            | || [EXT] LADDER    ||
-// || | @envelope      NULL:HALT=0xF3 | TRAP_BOUNDS=0xF9 | TRAP_PARITY=0xFB | 0x00..0x07 leaves                         | || [EXT] ENVELOPE  ||
+// || | @width_ladder  Strict 143-col Option A default (legacy 100-col width rejected with OMNI_SCAN_ERR_BOUNDS)        | || [EXT] LADDER    ||
+// || | @envelope      NULL:HALT=0xF3 | TRAP_BOUNDS=0xF9 | TRAP_PARITY=0xFB | 0x00..0x0F leaves                         | || [EXT] ENVELOPE  ||
 // || | @tags          track0 bedrock scan staged standalone c99 c11 c17 c23 cxx20 cxx23                                | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.6 SEAMS ||
 // || | @seams         in: bedrock/prelude.h, bedrock/scan/scan.h | out: CMake CTest + tests/common/mod.rs              | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; 80 banner).    | ||                 ||
 // || |                2. Standalone Floor 2B Boundary: NEVER includes bedrock.h or any reader header.                  | ||                 ||
-// || |                3. Stages 0x00 -> 0x01 -> 0x03 -> 0x07 monotonically before running B.1..B.4 audits.             | ||                 ||
+// || |                3. Stages 0x00 -> 0x01 -> 0x03 -> 0x07 -> 0x0F monotonically before running B.1..B.4 audits.     | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
@@ -54,13 +54,13 @@
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : ||                 ||
 // ||   :   For Everyday Builders: Proves each scanner piece (bounds, number decoders, and vault box checkers) loads    : || [M.8] HUMAN     ||
 // ||   :     step by step and agrees cleanly across six C and C++ compilers without pulling higher modules.            : ||                 ||
-// ||   :   For Systems Programmers & Architects: Executes standalone staged scan.h loading (0x00..0x07) plus all four  : || [M.8] ENGINE    ||
-// ||   :     DAR unit sections over slice/radix bounds, W^X #! halts, 143/140/100 colliders, and TOML/tablet parity.   : ||                 ||
+// ||   :   For Systems Programmers & Architects: Executes standalone staged scan.h loading (0x00..0x0F) plus all four  : || [M.8] ENGINE    ||
+// ||   :     DAR unit sections over slice/radix bounds, W^X #! halts, strict 143-col collider, and TOML/tablet parity. : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Staged Floor 2B Intakes 0x00..0x07| [Z:+1] THRESH  || [Z:+1] OPENING  ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Staged Floor 2B Intakes 0x00..0x0F| [Z:+1] THRESH  || [Z:+1] OPENING  ||
 // || Level 2 Chambers: O.1 Guard | O.2 Staged Intakes | O.3 Pins | O.4 Verdict | O.5 Model | O.6 Posture                 || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     ||                 ||
@@ -69,7 +69,7 @@
 #include "bedrock/prelude.h"                                                                                         // | || [O.1] PRELUDE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ O.2: Staged Monotonic Scanner Inclusion Sequence (0x00 -> 0x01 -> 0x03 -> 0x07) | Z=0 FIREWALL ]------------+ || [O.2] STAGES    ||
+// || +---[ O.2: Staged Monotonic Scanner Inclusion Sequence (0x00 -> 0x01 -> 0x03 -> 0x07 -> 0x0F) | Z=0 FIREWALL ]----+ || [O.2] STAGES    ||
 #define OMNI_SCAN_NEED_NONE 1                                                                                        // | || [O.2] NEED_NONE ||
 #include "bedrock/scan/scan.h"                                                                                       // | || [O.2] PASS_00   ||
 enum { OMNI_CSCN_S0_MASK = (unsigned)OMNI_SCAN_ACTIVE_MASK };                                                        // | || [O.2] CAPT_00   ||
@@ -82,9 +82,13 @@ enum { OMNI_CSCN_S1_SEALED = (unsigned)OMNI_SCAN_SEALED };                      
 #include "bedrock/scan/scan.h"                                                                                       // | || [O.2] PASS_03   ||
 enum { OMNI_CSCN_S2_MASK = (unsigned)OMNI_SCAN_ACTIVE_MASK };                                                        // | || [O.2] CAPT_03   ||
 enum { OMNI_CSCN_S2_SEALED = (unsigned)OMNI_SCAN_SEALED };                                                           // | || [O.2] SEAL_03   ||
+#define OMNI_SCAN_NEED_VAULT 1                                                                                       // | || [O.2] NEED_VLT  ||
 #include "bedrock/scan/scan.h"                                                                                       // | || [O.2] PASS_07   ||
 enum { OMNI_CSCN_S3_MASK = (unsigned)OMNI_SCAN_ACTIVE_MASK };                                                        // | || [O.2] CAPT_07   ||
 enum { OMNI_CSCN_S3_SEALED = (unsigned)OMNI_SCAN_SEALED };                                                           // | || [O.2] SEAL_07   ||
+#include "bedrock/scan/scan.h"                                                                                       // | || [O.2] PASS_0F   ||
+enum { OMNI_CSCN_S4_MASK = (unsigned)OMNI_SCAN_ACTIVE_MASK };                                                        // | || [O.2] CAPT_0F   ||
+enum { OMNI_CSCN_S4_SEALED = (unsigned)OMNI_SCAN_SEALED };                                                           // | || [O.2] SEAL_0F   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ O.3: Standalone Floor 2B Expected Bounds & Constants | Z=0 BOUNDS ]-----------------------------------------+ || [O.3] PINS      ||
@@ -105,12 +109,12 @@ enum omnicode_c_scan_verdict {                                                  
 // ||                                                                                                                     ||                 ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] O.5 MODEL||
 // ||   : For Everyday Builders: Loads each scanner leaf header one step at a time cleanly before full inspection.      : || [O.5] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Proves scan.h Core-guard re-entrancy across 0x00 -> 0x07 cleanly.       : || [O.5] ENGINE    ||
+// ||   : For Systems Programmers & Architects: Proves scan.h Core-guard re-entrancy across 0x00 -> 0x0F cleanly.       : || [O.5] ENGINE    ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] O.6 GATE ||
 // ||   : @intake_posture wx_safe=true|hosted_stdio=true|zero_heap=true|standalone_floor2b=true|no_leak=true            : || [O.6] POSTURE   ||
-// ||   : Floor 2B leaves staged 0x00 -> 0x01 -> 0x03 -> 0x07 cleanly; entering Body sections B.1..B.4.                 : ||                 ||
+// ||   : Floor 2B leaves staged 0x00 -> 0x01 -> 0x03 -> 0x07 -> 0x0F cleanly; entering Body sections B.1..B.4.         : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 // +======================================================================================================================+===================+
 
@@ -120,35 +124,38 @@ enum omnicode_c_scan_verdict {                                                  
 // +======================================================================================================================+===================+
 // ||                                                                                                                     ||                 ||
 // || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
-// || | - [B.1] [Square]   Section 1 Always Pass : Slice, radix, 143/140/100 collider & TOML/tablet schema identity.    | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Section 2 Never Fail  : Rejects OMNI_NULL, non-ASCII, radix overflow, W^X #! & room splits.  | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   Section 3 Invariants  : Verifies 0x00->0x07 progression, 4-of-8 mask law & seal completion.  | || [B.0] ITEM_3    ||
-// || | - [B.4] {Circle}   Section 4 Emergence   : Proves leaf self-audits, orch/status triads & @body_contract cleanly.| || [B.0] ITEM_4    ||
+// || | - [B.1] [Square]   Section 1 Always Pass : Slice, radix, strict 143-col collider & TOML/tablet schema identity. | || [B.0] ITEM_1    ||
+// || | - [B.2] <Triangle> Section 2 Never Fail  : Rejects OMNI_NULL, non-ASCII, radix OVF, W^X #! & legacy 100-col row.| || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   Section 3 Invariants  : Verifies 0x00->0x0F progression, 5-of-16 mask law & seal completion. | || [B.0] ITEM_3    ||
+// || | - [B.4] {Circle}   Section 4 Emergence   : Proves 4 leaf self-audits, orch/status triads & @body_contract.      | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.1: [Square] Section 1 Always Pass - Nominal Scanner, Collider & Schema Parity | Z=0 NOMINAL ]-------------+ || [B.1] ALWYS_PS  ||
-/// @brief Fill one 100-col framed `.tablet` row + newline (`101` bytes) into `dst`.                                 // | || [B.1] DOC_R100  ||
-static inline void                                                                                                   // | || [B.1] RET_R100  ||
-c_scan_append_row100(char *dst, size_t *pos, const char *text, bool with_walls) OMNI_NOEXCEPT {                      // | || [B.1] FN_R100   ||
-  size_t i = 0U;                                                                                                     // | || [B.1] R100_I    ||
-  size_t off = *pos;                                                                                                 // | || [B.1] R100_OFF  ||
-  for (i = 0U; i < 100U; ++i) {                                                                                      // | || [B.1] R100_LP   ||
-    dst[off + i] = ' ';                                                                                              // | || [B.1] R100_SP   ||
-  }                                                                                                                  // | || [B.1] R100_ELP  ||
-  dst[off] = '|';                                                                                                    // | || [B.1] R100_L0   ||
-  dst[off + 76U] = '|';                                                                                              // | || [B.1] R100_PIL  ||
-  dst[off + 99U] = '|';                                                                                              // | || [B.1] R100_R99  ||
-  if (with_walls) {                                                                                                  // | || [B.1] R100_WIF  ||
-    dst[off + 2U] = '|';                                                                                             // | || [B.1] R100_WL   ||
-    dst[off + 74U] = '|';                                                                                            // | || [B.1] R100_WR   ||
-  }                                                                                                                  // | || [B.1] R100_EW   ||
-  for (i = 0U; text[i] != '\0' && i < 68U; ++i) {                                                                    // | || [B.1] R100_CP   ||
-    dst[off + 4U + i] = text[i];                                                                                     // | || [B.1] R100_CH   ||
-  }                                                                                                                  // | || [B.1] R100_ECP  ||
-  dst[off + 100U] = '\n';                                                                                            // | || [B.1] R100_NL   ||
-  *pos = off + 101U;                                                                                                 // | || [B.1] R100_ADV  ||
-}                                                                                                                    // | || [B.1] END_R100  ||
-/// @brief Verify nominal slice, radix, 143/140/100 collider & dual schema extraction pass cleanly.                  // | || [B.1] DOC_S1A   ||
+/// @brief Fill one Option A 143-col framed `.tablet` row + newline (`144` bytes) into `dst`.                        // | || [B.1] DOC_R143  ||
+static inline void                                                                                                   // | || [B.1] RET_R143  ||
+c_scan_append_row143(char *dst, size_t *pos, const char *text, bool with_walls) OMNI_NOEXCEPT {                      // | || [B.1] FN_R143   ||
+  size_t i = 0U;                                                                                                     // | || [B.1] R143_I    ||
+  size_t off = *pos;                                                                                                 // | || [B.1] R143_OFF  ||
+  for (i = 0U; i < OMNI_TABLET_VAULT_COLS; ++i) {                                                                    // | || [B.1] R143_LP   ||
+    dst[off + i] = ' ';                                                                                              // | || [B.1] R143_SP   ||
+  }                                                                                                                  // | || [B.1] R143_ELP  ||
+  dst[off] = '|';                                                                                                    // | || [B.1] R143_L0   ||
+  dst[off + 1U] = '|';                                                                                               // | || [B.1] R143_L1   ||
+  dst[off + OMNI_TABLET_PILLAR_IDX] = '|';                                                                           // | || [B.1] R143_PL0  ||
+  dst[off + OMNI_TABLET_PILLAR_IDX + 1U] = '|';                                                                      // | || [B.1] R143_PL1  ||
+  dst[off + OMNI_TABLET_VAULT_COLS - 2U] = '|';                                                                      // | || [B.1] R143_R0   ||
+  dst[off + OMNI_TABLET_VAULT_COLS - 1U] = '|';                                                                      // | || [B.1] R143_R1   ||
+  if (with_walls) {                                                                                                  // | || [B.1] R143_WIF  ||
+    dst[off + 3U] = '|';                                                                                             // | || [B.1] R143_WL   ||
+    dst[off + 120U] = '|';                                                                                           // | || [B.1] R143_WR   ||
+  }                                                                                                                  // | || [B.1] R143_EW   ||
+  for (i = 0U; text[i] != '\0' && i < 114U; ++i) {                                                                   // | || [B.1] R143_CP   ||
+    dst[off + 5U + i] = text[i];                                                                                     // | || [B.1] R143_CH   ||
+  }                                                                                                                  // | || [B.1] R143_ECP  ||
+  dst[off + OMNI_TABLET_VAULT_COLS] = '\n';                                                                          // | || [B.1] R143_NL   ||
+  *pos = off + OMNI_TABLET_VAULT_COLS + 1U;                                                                          // | || [B.1] R143_ADV  ||
+}                                                                                                                    // | || [B.1] END_R143  ||
+/// @brief Verify nominal slice, radix, 143-col collider & dual schema extraction cleanly.                           // | || [B.1] DOC_S1A   ||
 /// @note Everyday: Confirms good numbers, bordered vault rows & TOML/tablet schemas match 1:1.                      // | || [B.1] DOC_S1B   ||
 /// @note Systems: Exercises parse_{u8..u64,i8,i16,hex,bool}, validate_tablet_row & identity parity.                 // | || [B.1] DOC_S1C   ||
 /// @return OMNI_CSCN_PROCEED (+1) when all nominal Floor 2B checks hold cleanly.                                    // | || [B.1] DOC_S1D   ||
@@ -157,7 +164,7 @@ c_scan_sec1_always_pass(void) OMNI_NOEXCEPT {                                   
   static const char id_toml[] =                                                                                      // | || [B.1] S1_T1     ||
       "[schema]\nid = \"omnicode.t0.demo\"\nname = \"scan\"\nlayer = \"Floor2B\"\n"                                  // | || [B.1] S1_T2     ||
       "version = \"0.1.3-dev\"\nrank = 2\n";                                                                         // | || [B.1] S1_T3     ||
-  char id_tab[404];                                                                                                  // | || [B.1] S1_TB1    ||
+  char id_tab[576];                                                                                                  // | || [B.1] S1_TB1    ||
   size_t tab_len = 0U;                                                                                               // | || [B.1] S1_TBLEN  ||
   char body_row[OMNI_TABLET_VAULT_COLS];                                                                             // | || [B.1] S1_ROW    ||
   omni_slice_t sr;                                                                                                   // | || [B.1] S1_SR     ||
@@ -183,11 +190,11 @@ c_scan_sec1_always_pass(void) OMNI_NOEXCEPT {                                   
   shex.len = 6U;                                                                                                     // | || [B.1] S1_P3B    ||
   strue.ptr = "true";                                                                                                // | || [B.1] S1_P4A    ||
   strue.len = 4U;                                                                                                    // | || [B.1] S1_P4B    ||
-  c_scan_append_row100(id_tab, &tab_len, "BLOCK 2: SCHEMA", false);                                                  // | || [B.1] S1_TR1    ||
-  c_scan_append_row100(id_tab, &tab_len, "ROOM 2.1: SCHEMA", true);                                                  // | || [B.1] S1_TR2    ||
-  c_scan_append_row100(                                                                                              // | || [B.1] S1_TR3A   ||
+  c_scan_append_row143(id_tab, &tab_len, "BLOCK 2: SCHEMA", false);                                                  // | || [B.1] S1_TR1    ||
+  c_scan_append_row143(id_tab, &tab_len, "ROOM 2.1: SCHEMA", true);                                                  // | || [B.1] S1_TR2    ||
+  c_scan_append_row143(                                                                                              // | || [B.1] S1_TR3A   ||
       id_tab, &tab_len, "id: omnicode.t0.demo | name: scan | layer: Floor2B", true);                                 // | || [B.1] S1_TR3B   ||
-  c_scan_append_row100(id_tab, &tab_len, "version: 0.1.3-dev | rank: 2", true);                                      // | || [B.1] S1_TR4    ||
+  c_scan_append_row143(id_tab, &tab_len, "version: 0.1.3-dev | rank: 2", true);                                      // | || [B.1] S1_TR4    ||
   if (!omni_parse_u8_slice(s255, &u8v) || u8v != 255U ||                                                             // | || [B.1] S1_C1     ||
       !omni_parse_i16_slice(sneg, &i16v) || i16v != -32768 ||                                                        // | || [B.1] S1_C2     ||
       !omni_parse_hex_u16_slice(shex, &h16v) || h16v != 0xABCDU ||                                                   // | || [B.1] S1_C3     ||
@@ -257,14 +264,28 @@ c_scan_sec2_never_fail(void) OMNI_NOEXCEPT {                                    
       omni_parse_schema_identity_toml(OMNI_NULL, 4U, &dummy) != OMNI_SCAN_ERR_BOUNDS) {                              // | || [B.2] S2_NUL    ||
     return OMNI_CSCN_HALT;                                                                                           // | || [B.2] S2_R3     ||
   }                                                                                                                  // | || [B.2] S2_E3     ||
+  {                                                                                                                  // | || [B.2] S2_LG_B   ||
+    char leg_row[OMNI_TABLET_LEGACY_COLS];                                                                           // | || [B.2] S2_LGBF   ||
+    omni_slice_t sleg;                                                                                               // | || [B.2] S2_LGSL   ||
+    size_t li = 0U;                                                                                                  // | || [B.2] S2_LGI    ||
+    for (li = 0U; li < OMNI_TABLET_LEGACY_COLS; ++li) { leg_row[li] = ' '; }                                         // | || [B.2] S2_LGLP   ||
+    leg_row[0] = '|';                                                                                                // | || [B.2] S2_LGL0   ||
+    leg_row[OMNI_TABLET_LEGACY_PILLAR_IDX] = '|';                                                                    // | || [B.2] S2_LGPL   ||
+    leg_row[OMNI_TABLET_LEGACY_COLS - 1U] = '|';                                                                     // | || [B.2] S2_LGR    ||
+    sleg.ptr = leg_row;                                                                                              // | || [B.2] S2_LGP    ||
+    sleg.len = sizeof(leg_row);                                                                                      // | || [B.2] S2_LGL    ||
+    if (omni_validate_tablet_row(sleg, 2U, &inn, &gut, &is_body) != OMNI_SCAN_ERR_BOUNDS) {                          // | || [B.2] S2_LGCK   ||
+      return OMNI_CSCN_ROLLBACK;                                                                                     // | || [B.2] S2_LGRB   ||
+    }                                                                                                                // | || [B.2] S2_LGE1   ||
+  }                                                                                                                  // | || [B.2] S2_LG_E   ||
   return OMNI_CSCN_PROCEED;                                                                                          // | || [B.2] S2_OK     ||
 }                                                                                                                    // | || [B.2] END_S2    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ B.3: {Circle} Section 3 Invariants - Staged Masks (0x00..0x07), 4/8 Law & Traps | Z=0 INVARIANTS ]----------+ || [B.3] INVAR     ||
-/// @brief Verify monotonic 0x00->0x01->0x03->0x07 staged progression and 4-of-8 mask coherence.                     // | || [B.3] DOC_S3A   ||
+// || +---[ B.3: {Circle} Section 3 Invariants - Staged Masks (0x00..0x0F), 5/16 Law & Traps | Z=0 INVARIANTS ]---------+ || [B.3] INVAR     ||
+/// @brief Verify monotonic 0x00->0x01->0x03->0x07->0x0F staged progression & 5-of-16 coherence.                     // | || [B.3] DOC_S3A   ||
 /// @note Everyday: Confirms each piece loaded in strict order without skipping a lower layer.                       // | || [B.3] DOC_S3B   ||
-/// @note Systems: Tests captured masks S0..S3, OMNI_SCAN_SEALED transitions & 0..7 mask bits.                       // | || [B.3] DOC_S3C   ||
+/// @note Systems: Tests captured masks S0..S4, OMNI_SCAN_SEALED transitions & 0..15 mask bits.                      // | || [B.3] DOC_S3C   ||
 /// @return OMNI_CSCN_PROCEED (+1) when staged DAG, mask coherence & trap invariants hold cleanly.                   // | || [B.3] DOC_S3D   ||
 OMNI_NODISCARD static inline enum omnicode_c_scan_verdict                                                            // | || [B.3] FN_S3_RET ||
 c_scan_sec3_invariants(void) OMNI_NOEXCEPT {                                                                         // | || [B.3] FN_S3     ||
@@ -273,21 +294,23 @@ c_scan_sec3_invariants(void) OMNI_NOEXCEPT {                                    
   if (OMNI_CSCN_S0_MASK != (unsigned)OMNI_SCAN_MASK_NONE ||                                                          // | || [B.3] S3_S0     ||
       OMNI_CSCN_S1_MASK != (unsigned)OMNI_SCAN_MASK_TYPES ||                                                         // | || [B.3] S3_S1     ||
       OMNI_CSCN_S2_MASK != (unsigned)OMNI_SCAN_MASK_PARSE ||                                                         // | || [B.3] S3_S2     ||
-      OMNI_CSCN_S3_MASK != (unsigned)OMNI_SCAN_MASK_ALL) {                                                           // | || [B.3] S3_S3     ||
+      OMNI_CSCN_S3_MASK != (unsigned)OMNI_SCAN_MASK_VAULT ||                                                         // | || [B.3] S3_S3     ||
+      OMNI_CSCN_S4_MASK != (unsigned)OMNI_SCAN_MASK_ALL) {                                                           // | || [B.3] S3_S4     ||
     return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.3] S3_R1     ||
   }                                                                                                                  // | || [B.3] S3_E1     ||
   if (OMNI_CSCN_S0_SEALED != 0U || OMNI_CSCN_S1_SEALED != 0U ||                                                      // | || [B.3] S3_SL01   ||
-      OMNI_CSCN_S2_SEALED != 0U || OMNI_CSCN_S3_SEALED != 1U ||                                                      // | || [B.3] S3_SL23   ||
-      OMNI_SCAN_SEALED != OMNI_U_CONST(1)) {                                                                         // | || [B.3] S3_SLF    ||
+      OMNI_CSCN_S2_SEALED != 0U || OMNI_CSCN_S3_SEALED != 0U ||                                                      // | || [B.3] S3_SL23   ||
+      OMNI_CSCN_S4_SEALED != 1U || OMNI_SCAN_SEALED != OMNI_U_CONST(1)) {                                            // | || [B.3] S3_SLF    ||
     return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.3] S3_R2     ||
   }                                                                                                                  // | || [B.3] S3_E2     ||
-  for (m = 0U; m < 8U; ++m) {                                                                                        // | || [B.3] S3_LP     ||
+  for (m = 0U; m < 16U; ++m) {                                                                                       // | || [B.3] S3_LP     ||
     if (omni_scan_mask_is_coherent(m)) {                                                                             // | || [B.3] S3_IF     ||
       ++coherent;                                                                                                    // | || [B.3] S3_INC    ||
     }                                                                                                                // | || [B.3] S3_EI     ||
   }                                                                                                                  // | || [B.3] S3_ELP    ||
-  if (coherent != 4U || omni_scan_mask_is_coherent(0x02U) || omni_scan_mask_is_coherent(0x04U) ||                    // | || [B.3] S3_C4     ||
-      omni_scan_mask_is_coherent(0x05U) || omni_scan_mask_is_coherent(0x08U)) {                                      // | || [B.3] S3_C5     ||
+  if (coherent != 5U || omni_scan_mask_is_coherent(0x02U) || omni_scan_mask_is_coherent(0x04U) ||                    // | || [B.3] S3_C4     ||
+      omni_scan_mask_is_coherent(0x05U) || omni_scan_mask_is_coherent(0x08U) ||                                      // | || [B.3] S3_C5     ||
+      omni_scan_mask_is_coherent(0x0BU) || omni_scan_mask_is_coherent(0x10U)) {                                      // | || [B.3] S3_C6     ||
     return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.3] S3_R3     ||
   }                                                                                                                  // | || [B.3] S3_E3     ||
   return OMNI_CSCN_PROCEED;                                                                                          // | || [B.3] S3_OK     ||
@@ -295,19 +318,21 @@ c_scan_sec3_invariants(void) OMNI_NOEXCEPT {                                    
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.4: {Circle} Section 4 Emergence - Composite Audit, Leaf Triads & Body Contract | Z=0 EMERGENCE ]----------+ || [B.4] EMERGENCE ||
-/// @brief Verify 3 leaf self-audits, orch/status triads & body contract handshakes.                                 // | || [B.4] DOC_S4A   ||
+/// @brief Verify 4 leaf self-audits, orch/status triads & body contract handshakes.                                 // | || [B.4] DOC_S4A   ||
 /// @note Everyday: Confirms all scanner parts work together as one honest sealed doorway.                           // | || [B.4] DOC_S4B   ||
-/// @note Systems: Probes leaf self_audits, scan_self_audit & triad gates (+1/0/-1/-2).                              // | || [B.4] DOC_S4C   ||
+/// @note Systems: Probes 4 leaf self_audits, scan_self_audit & triad gates (+1/0/-1/-2).                            // | || [B.4] DOC_S4C   ||
 /// @return OMNI_CSCN_PROCEED (+1) when Floor 2B composite emergence checks hold cleanly.                            // | || [B.4] DOC_S4D   ||
 OMNI_NODISCARD static inline enum omnicode_c_scan_verdict                                                            // | || [B.4] FN_S4_RET ||
 c_scan_sec4_emergence(void) OMNI_NOEXCEPT {                                                                          // | || [B.4] FN_S4     ||
-  if (!omni_scan_types_self_audit() || !omni_scan_parse_self_audit() ||                                              // | || [B.4] S4_LF     ||
-      !omni_scan_vault_self_audit() || !omni_scan_self_audit()) {                                                    // | || [B.4] S4_SA     ||
+  if (!omni_scan_types_self_audit() || !omni_scan_parse_self_audit() ||                                              // | || [B.4] S4_LF1    ||
+      !omni_scan_vault_self_audit() || !omni_scan_identity_self_audit() ||                                           // | || [B.4] S4_LF2    ||
+      !omni_scan_self_audit()) {                                                                                     // | || [B.4] S4_SA     ||
     return OMNI_CSCN_HALT;                                                                                           // | || [B.4] S4_R1     ||
   }                                                                                                                  // | || [B.4] S4_E1     ||
   if (omni_scan_orch_triad_gate(OMNI_SCAN_MASK_ALL) != 1 ||                                                          // | || [B.4] S4_TG1    ||
-      omni_scan_orch_triad_gate(OMNI_SCAN_MASK_PARSE) != 0 ||                                                        // | || [B.4] S4_TG0    ||
+      omni_scan_orch_triad_gate(OMNI_SCAN_MASK_VAULT) != 0 ||                                                        // | || [B.4] S4_TG0    ||
       omni_scan_orch_triad_gate(0x05U) != -1 ||                                                                      // | || [B.4] S4_TGM1   ||
+      omni_scan_identity_triad_gate(OMNI_NULL, 4U) != -1 ||                                                          // | || [B.4] S4_IDT    ||
       omni_scan_triad_gate(OMNI_SCAN_OK) != 1 ||                                                                     // | || [B.4] S4_ST1    ||
       omni_scan_triad_gate(OMNI_SCAN_ERR_BOUNDS) != -1 ||                                                            // | || [B.4] S4_STM1   ||
       omni_scan_triad_gate(OMNI_SCAN_ERR_WX_HALT) != -2) {                                                           // | || [B.4] S4_STH    ||
@@ -346,7 +371,7 @@ OMNI_STATIC_ASSERT(                                                             
     (OMNI_SCAN_INTERFACE_REV == OMNI_C_SCAN_TEST_REV) &&                                                             // | || [A.1] PIN_1B    ||
         (OMNI_SCAN_ACTIVE_MASK == OMNI_SCAN_MASK_ALL),                                                               // | || [A.1] PIN_1BA   ||
     c_scan_driver_pin,                                                                                               // | || [A.1] PIN_1U    ||
-    "Standalone C scanner driver requires Rev 5 and full 0x07 Floor 2B leaf mount");                                 // | || [A.1] PIN_1C    ||
+    "Standalone C scanner driver requires Rev 5 and full 0x0F Floor 2B leaf mount");                                 // | || [A.1] PIN_1C    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ A.2: [VALIDATE] Non-Destructive Driver Self-Audit | Z=0 RUNTIME PROBE ]-------------------------------------+ || [A.2] AUDIT     ||
@@ -368,9 +393,9 @@ OMNI_NODISCARD static inline bool c_scan_driver_self_audit(void) OMNI_NOEXCEPT {
 // ||   : Catch: PROCEED (+1) | Await: 0 | Throw: ROLLBACK (-1) | Tripwire: self_audit / HALT (-2)                      : || [A.3] SIGNALS   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + ||                 ||
 OMNI_TRIPWIRE(                                                                                                       // | || [A.3] WIRE_1    ||
-    (OMNI_TABLET_VAULT_COLS == OMNI_C_SCAN_EXP_VAULT_COLS) && (OMNI_SCAN_MASK_ALL == 0x07U),                         // | || [A.3] WIRE_2    ||
+    (OMNI_TABLET_VAULT_COLS == OMNI_C_SCAN_EXP_VAULT_COLS) && (OMNI_SCAN_MASK_ALL == 0x0FU),                         // | || [A.3] WIRE_2    ||
     c_scan_driver_vault_wire,                                                                                        // | || [A.3] WIRE_3    ||
-    "Tripwire: Standalone C scanner driver must verify Option A 143-col width & 0x07 leaf mask"                      // | || [A.3] WIRE_4    ||
+    "Tripwire: Standalone C scanner driver must verify Option A 143-col width & 0x0F leaf mask"                      // | || [A.3] WIRE_4    ||
 );                                                                                                                 // ==| || [A.3] WIRE_5    ||
 /// @brief Evaluate C scanner verdict through Catch / Throw / Tripwire (+1, 0, -1, -2).                              // | || [A.3] DOC_TG1   ||
 /// @param[in] v Candidate enum omnicode_c_scan_verdict to inspect.                                                  // | || [A.3] DOC_TG2   ||
@@ -385,7 +410,7 @@ OMNI_NODISCARD static inline int c_scan_triad_gate(enum omnicode_c_scan_verdict 
 // ||                                                                                                                     ||                 ||
 // || +---[ A.4: [EMERGE] Dual WHY & @audit_contract Handshake | Z=0 EMERGENCE ]----------------------------------------+ || [A.4] EMERGE    ||
 // ||   : For Everyday Builders: Confirms standalone scanner checks pass cleanly across C99..C23 and C++20..23 builds.  : || [A.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Locks Rev 5, 0x07 mask, B.1..B.4 DAR suites & OMNI_TRIPWIRE safely.     : || [A.4] ENGINE    ||
+// ||   : For Systems Programmers & Architects: Locks Rev 5, 0x0F mask, B.1..B.4 DAR suites & OMNI_TRIPWIRE safely.     : || [A.4] ENGINE    ||
 // ||   : @audit_contract archetype=c_driver_qa|verify=static_pins|validate=4_sections|static_asserts=2                 : || [A.4] CONTRACT  ||
 // ||   : @audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|zero_heap=true|no_leak=true              : || [A.4] CONTRACT+ ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
@@ -423,8 +448,8 @@ int main(void) {                                                                
 // ||                                                                                                                     ||                 ||
 // || +---[ C.2: Driver Identity Seal, Quad-State T4 Switch & Consumers | Z=0 PORT ]------------------------------------+ || [C.2] PORT      ||
 #define OMNI_C_SCAN_DRIVER_ID "omnicode.track0.tests.unit.bedrock.c_scan"                                            // | || [C.2] SEAL_ID   ||
-// || | - proceed  : +1:PROCEED   ( Staged 0x00..0x07 leaves, B.1..B.4 DAR suites & C/C++ matrix pass with zero errors )| || [C.2] POS_1     ||
-// || | - await    : 0:AWAIT      ( Partial stage {0x00, 0x01, 0x03} active ahead of final bare scan/scan.h mount )     | || [C.2] POS_2     ||
+// || | - proceed  : +1:PROCEED   ( Staged 0x00..0x0F leaves, B.1..B.4 DAR suites & C/C++ matrix pass with zero errors )| || [C.2] POS_1     ||
+// || | - await    : 0:AWAIT      ( Partial stage {0x00,0x01,0x03,0x07} active ahead of final bare scan/scan.h mount )  | || [C.2] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Any radix trap, collider mismatch, or incoherent bitmask halts test safely )        | || [C.2] POS_3     ||
 // || | - halt     : NULL:HALT    ( Static ABI pin, tripwire, or W^X self-audit drift locks CTest exit non-zero )       | || [C.2] POS_4     ||
 // || | - batons   : CMakeLists.txt (6 CTest probes) | tests/common/mod.rs | tests/system/bedrock/scan.rs               | || [C.2] CONSUMERS ||

@@ -1,0 +1,490 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Floor 2 Scan ABI Data Contract  | [Z:+1] METADATA || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Floor 2 scanner summary. | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/scan/scan.toml                             | || [M.1] FILE      ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track0.data.abi.scan                                                                     | || [M.2] ID        ||
+# || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Floor 2 Vault Scanner & Dual-Schema ABI Data Contract                           | || [M.2] LAYER     ||
+# || | @archetype     data_contract | pure_data_wx_safe                                                                 | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data_contract ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-12-05                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-05                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Bedrock Floor 2 (Vault Scanner & Dual-Schema Parity ABI)                         | || [M.4] SYSTEM    ||
+# || | @role          Authoritative Pure-Data SSOT for Vault Wall Geometry, W^X ASCII Gates, Formats & Scan Leaves      | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (Leg 0 Pass 1 Stage 0 Data Creation; 1:1 Paired With scan.tablet)                 | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Vault                      | || [M.5] PROFILE   ||
+# || | @scale         3 vault geometries + 3 formats + 4 zones + 3 record kinds + 6 identity fields + 4 scan leaves     | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         pairs: ./scan.tablet | consumed_by: include/bedrock/scan/{types,parse,vault}.h, bedrock/scan/     | || [M.6] WIRING    ||
+# || | @invariants    1. Option A 143+1 LF = 144 B vault geometry (`pillar=122`, `room=3..120`, wall `||`).             | || [M.6] INVAR 1   ||
+# || |                2. Strict 7-bit printable ASCII (`32..126`) + shebang `#!` W^X halt (`0xF3`) on every scan pass.  | || [M.6] INVAR 2   ||
+# || |                3. Immutable data-only SSOT: runtime strictness valves belong in `config/bedrock_config/`.        | || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Ezekiel 40:8                                                                                    : || [Z:-1] KJV (0)  ||
+# ||   :   "He measured also the porch of the gate within, one reed." [C88.101[0-+-+]]                                  : || [Z:-1] ANCHOR   ||
+# ||   : @scripture_web Ezekiel 41:13                                                                                   : || [Z:-1] WEB (+1) ||
+# ||   :   "So he measured the house, one hundred cubits long; and the separate place, and the building, with the walls : || [Z:-1] LIGHT    ||
+# ||   :    of it, one hundred cubits long;" [C88.160[0+++0]]                                                           : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Exact vault wall geometry and W^X ASCII gates guard every scanned byte                          : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:e30d8023f3ed3b66c60b31ca:6c14ed638ff658985c87a19bd45413b8ed09dc268a56bf57       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Lists the exact column widths, wall markers, allowed text bytes, and identity fields  : || [M.8] HUMAN     ||
+# ||   :     the scanner checks when reading `.toml` and `.tablet` files so nothing is guessed inside parser code.      : || [M.8] HUMAN+    ||
+# ||   :   For Systems Programmers & Architects: Canonical Floor 2 ABI backing `include/bedrock/scan/` (`types`,        : || [M.8] ENGINE    ||
+# ||   :     `parse`, `vault`, plus Stage 1 `identity.h`) and Rust `bedrock/scan/` paired 1:1 with `scan.tablet`.       : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 2 Scanner Axioms & Walls    | [Z:+1] THRESH   || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Scan Axioms | O.4 Geometries | O.5 Model | O.6 Gate  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Floor 2 Scan ABI Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----------------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : Floor 2 Vault Scanner ABI (`[schema]`, `[scan_axioms]`, `[[vault_geometries]]`).       | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Schema Identity Anchor      : Folded `[schema]` paired 1:1 with `scan.tablet` ROOM 2.1.         | || [O.0] ITEM_1    ||
+# || | - [O.2]    Zero-Bloat & W^X Safety Firewall  : Tier 1..3 read-only wall forbidding exec lines, Python & deps.    | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Scanner & W^X ASCII Axioms  : `[scan_axioms]` ASCII 32..126, `#!` halt, clamps & status traps.  | || [O.0] ITEM_3    ||
+# || | - [O.4]    Vault Wall Geometry Ladder        : `[[vault_geometries]]` 143 sovereign vs 140/100 quarantined.      | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual-Audience Model & Intake Gate : Plain human + systems model + verified `class=toml_opening` seal. | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: Schema Identity Anchor ([schema]) | Z=0 MACHINE SURFACE ]-----------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Locks schema id, name, layer, rank 0, version, coordinate, Rev 5 & `scan.tablet` twin pointer.       | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures both `omnicheck` and Floor 2 dual-readers share one identity.    | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched 1:1 against `scan.tablet` ROOM 2.1 by `omnicheck track` and Track 0 `parse_tablet_identity`. | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] SCHEMA    ||
+id = "omnicode.track0.data.abi.scan"                                                                                  # | || [O.1] ID        ||
+name = "bedrock_vault_scanner_abi"                                                                                    # | || [O.1] NAME      ||
+layer = "data/abi"                                                                                                    # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK      ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV       ||
+status = "active_leg_0_pass_1"                                                                                        # | || [O.1] STATUS    ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+tablet_pair = "scan.tablet"                                                                                           # | || [O.1] PAIR      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: Intake Dependencies & W^X Passivity Firewall | Z=0 FIREWALL ]-------------------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Enforces passive pure-data W^X isolation, zero external deps, zero heap, and zero operational Python.| || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - The scanner parses untrusted text before boot; its own law table must remain 100% inert stone data.  | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Enforced by Track 7 `omnicheck` and Track 0 `scan/parse.h` ASCII/shebang W^X rejection tripwires.    | || [O.2] DOC_HOW   ||
+# || |   - Tier 1 (Compiler Builtins): Freestanding C99..C23, C++20..23 & Rust `core` parsers (no heap, no libc).       | || [O.2] TIER_1    ||
+# || |   - Tier 2 (External Third-Party): NONE (strictly empty supply-chain surface; python_allowed = false).           | || [O.2] TIER_2    ||
+# || |   - Tier 3 (Upstream Anchors): Paired `scan.tablet` + `data/abi/sentinels/sentinels.toml` trap codes.            | || [O.2] TIER_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: Scanner & W^X ASCII Invariant Axioms ([scan_axioms]) | Z=0 BOUNDS ]-------------------------------------+ || [REQ] O.3 AXIOMS||
+# || | DOC: WHAT - Fixes printable ASCII bounds (`32..126`), `#!` shebang ban, unset/clamp sentinels & Tryte5 errors.   | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Eliminates magic numbers across `scan/types.h`, `scan/parse.h`, `scan/vault.h`, and Rust scanners.   | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Expressed as flat scalar integers and ASCII tokens so C/Rust codegen consumes them verbatim.         | || [O.3] DOC_HOW   ||
+[scan_axioms]                                                                                                         # | || [O.3] AXIOMS    ||
+interface_rev = 5                                                                                                     # | || [O.3] REV       ||
+ascii_min_dec = 32                                                                                                    # | || [O.3] ASC_MIN   ||
+ascii_max_dec = 126                                                                                                   # | || [O.3] ASC_MAX   ||
+forbid_shebang = "#!"                                                                                                 # | || [O.3] SHEBANG   ||
+schema_rank_unset = 255                                                                                               # | || [O.3] RNK_UNSET ||
+origin_line_clamp = 65535                                                                                             # | || [O.3] LN_CLAMP  ||
+status_ok = 0                                                                                                         # | || [O.3] ST_OK     ||
+status_err_wx_halt = 243                                                                                              # | || [O.3] ST_WX_F3  ||
+status_err_bounds = 249                                                                                               # | || [O.3] ST_BND_F9 ||
+status_err_parity = 251                                                                                               # | || [O.3] ST_PAR_FB ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: Vault Wall Geometry Ladder ([[vault_geometries]]) | Z=0 WALL GEOMETRY ]---------------------------------+ || [O.4] WALLS     ||
+# || | DOC: WHAT - Declares exact Option A 143-col sovereign walls plus quarantined 140-col and 100-col legacy widths.  | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Separates immutable historical geometry facts here from strict-143 runtime policy switches in config.| || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Ordered from canonical Option A (`143+1=144 B`) down to quarantined legacy (`140`, `100`).           | || [O.4] DOC_HOW   ||
+[[vault_geometries]]                                                                                                  # | || [O.4] GEO_143   ||
+name = "sovereign_143"                                                                                                # | || [O.4] G143_NM   ||
+line_cols = 143                                                                                                       # | || [O.4] G143_COL  ||
+record_bytes = 144                                                                                                    # | || [O.4] G143_REC  ||
+pillar_col = 122                                                                                                      # | || [O.4] G143_PIL  ||
+room_start = 3                                                                                                        # | || [O.4] G143_RS   ||
+room_end = 120                                                                                                        # | || [O.4] G143_RE   ||
+wall = "||"                                                                                                           # | || [O.4] G143_WALL ||
+status = "+1:STANDARD"                                                                                                # | || [O.4] G143_ST   ||
+                                                                                                                      # | || [O.4] GAP_1     ||
+[[vault_geometries]]                                                                                                  # | || [O.4] GEO_140   ||
+name = "transitional_140"                                                                                             # | || [O.4] G140_NM   ||
+line_cols = 140                                                                                                       # | || [O.4] G140_COL  ||
+record_bytes = 141                                                                                                    # | || [O.4] G140_REC  ||
+pillar_col = 119                                                                                                      # | || [O.4] G140_PIL  ||
+room_start = 3                                                                                                        # | || [O.4] G140_RS   ||
+room_end = 117                                                                                                        # | || [O.4] G140_RE   ||
+wall = "||"                                                                                                           # | || [O.4] G140_WALL ||
+status = "0:PASSED_OUTDATED_QUARANTINED"                                                                              # | || [O.4] G140_ST   ||
+                                                                                                                      # | || [O.4] GAP_2     ||
+[[vault_geometries]]                                                                                                  # | || [O.4] GEO_100   ||
+name = "legacy_100"                                                                                                   # | || [O.4] G100_NM   ||
+line_cols = 100                                                                                                       # | || [O.4] G100_COL  ||
+record_bytes = 101                                                                                                    # | || [O.4] G100_REC  ||
+pillar_col = 76                                                                                                       # | || [O.4] G100_PIL  ||
+room_start = 2                                                                                                        # | || [O.4] G100_RS   ||
+room_end = 74                                                                                                         # | || [O.4] G100_RE   ||
+wall = "|"                                                                                                            # | || [O.4] G100_WALL ||
+status = "0:PASSED_OUTDATED_QUARANTINED"                                                                              # | || [O.4] G100_ST   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Think of this sheet like a stone doorway gauge: it sets the exact wall width (143),     : || [O.5] HUMAN     ||
+# ||   :   checks that every character is safe printable text, and blocks executable script headers at the door.        : || [O.5] HUMAN+    ||
+# ||   : For Systems Programmers & Architects: Pins Floor 2 `scan/{types,parse,vault,identity}.h` invariants in Rank 0  : || [O.5] ENGINE    ||
+# ||   :   pure data while leaving strict-143 enforcement and stack buffer caps cleanly in `config/bedrock_config/`.    : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true           : || [O.6] PROMISE+  ||
+# ||   : All O.0..O.5 scanner axioms and vault geometries anchored cleanly; yielding custody to Block 3 tables.         : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Formats, Identity & Floor 2 Leaves     | [Z:+1] BODY        || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1] Formats/Zones/Records | [B.2] Identity Fields | [B.3] Scan Leaves | [B.4] Contract  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]------------+ || [B.0] Z=0 BOX   ||
+# || | - [B.1] [Square]   Scan Taxonomy  : 3 source formats, 4 vault zones & 3 generic record kinds (`scan/types.h`).   | || [B.0] COG_1     ||
+# || | - [B.2] <Triangle> Identity Fields: 6 paired schema fields bridging `[schema]` TOML and `ROOM 2.1` tablet locks. | || [B.0] COG_2     ||
+# || | - [B.3] {Circle}   Scan Leaf Map  : 3 active Floor 2 headers (`0x07`) + Stage 1 `identity.h` split (`0x0F`).     | || [B.0] COG_3     ||
+# || | - [B.4] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `leaves=4`, `no_leak`).    | || [B.0] COG_4     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Source Formats, Zones & Generic Record Kinds | Z=0 TAXONOMY ]----------------------------------+ || [B.1] TAXONOMY  ||
+# || | DOC: WHAT - Enumerates `OmniSourceFormat` (0..2), `OmniSourceZone` (0..3) & `OmniGenericRecordKind` (1..3).      | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps C and Rust provenance discriminants bit-identical across compiled, TOML, and tablet readers.   | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Grouped cleanly into formats (`B.1.1`), zones (`B.1.2`), and generic record kinds (`B.1.3`).         | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Source Formats (`[[source_formats]]`, 0..2) ]------------------------------------------------------- | || [B.1.1] FORMATS ||
+[[source_formats]]                                                                                                    # | || [B.1.1] FMT_0   ||
+code = 0                                                                                                              # | || [B.1.1] F0_CODE ||
+name = "OMNI_SRC_COMPILED"                                                                                            # | || [B.1.1] F0_NAME ||
+role = "Built-in fallback table compiled directly into freestanding binary."                                          # | || [B.1.1] F0_ROLE ||
+                                                                                                                      # | || [B.1.1] GAP_F01 ||
+[[source_formats]]                                                                                                    # | || [B.1.1] FMT_1   ||
+code = 1                                                                                                              # | || [B.1.1] F1_CODE ||
+name = "OMNI_SRC_TOML"                                                                                                # | || [B.1.1] F1_NAME ||
+role = "Passive Option A 143-col TOML data or configuration contract."                                                # | || [B.1.1] F1_ROLE ||
+                                                                                                                      # | || [B.1.1] GAP_F12 ||
+[[source_formats]]                                                                                                    # | || [B.1.1] FMT_2   ||
+code = 2                                                                                                              # | || [B.1.1] F2_CODE ||
+name = "OMNI_SRC_TABLET"                                                                                              # | || [B.1.1] F2_NAME ||
+role = "Passive Option A 143-col stone .tablet visual schematic twin."                                                # | || [B.1.1] F2_ROLE ||
+# || | ---[ B.1.2: Source Zones (`[[source_zones]]`, 0..3) ]----------------------------------------------------------- | || [B.1.2] ZONES   ||
+[[source_zones]]                                                                                                      # | || [B.1.2] ZN_0    ||
+code = 0                                                                                                              # | || [B.1.2] Z0_CODE ||
+name = "OMNI_ZONE_WHOLE_FILE"                                                                                         # | || [B.1.2] Z0_NAME ||
+role = "Full-buffer byte scan spanning Block 1 through Block 5."                                                      # | || [B.1.2] Z0_ROLE ||
+                                                                                                                      # | || [B.1.2] GAP_Z01 ||
+[[source_zones]]                                                                                                      # | || [B.1.2] ZN_1    ||
+code = 1                                                                                                              # | || [B.1.2] Z1_CODE ||
+name = "OMNI_ZONE_TOML_SECTION"                                                                                       # | || [B.1.2] Z1_NAME ||
+role = "Bounded `[table]` or `[[array]]` TOML section span."                                                          # | || [B.1.2] Z1_ROLE ||
+                                                                                                                      # | || [B.1.2] GAP_Z12 ||
+[[source_zones]]                                                                                                      # | || [B.1.2] ZN_2    ||
+code = 2                                                                                                              # | || [B.1.2] Z2_CODE ||
+name = "OMNI_ZONE_TABLET_INNER"                                                                                       # | || [B.1.2] Z2_NAME ||
+role = "Tablet inner room payload inside left wall to right wall (cols 3..120)."                                      # | || [B.1.2] Z2_ROLE ||
+                                                                                                                      # | || [B.1.2] GAP_Z23 ||
+[[source_zones]]                                                                                                      # | || [B.1.2] ZN_3    ||
+code = 3                                                                                                              # | || [B.1.2] Z3_CODE ||
+name = "OMNI_ZONE_TABLET_INNER_GUTTER"                                                                                # | || [B.1.2] Z3_NAME ||
+role = "Tablet inner room plus right-hand gutter tag span (cols 123..141)."                                           # | || [B.1.2] Z3_ROLE ||
+# || | ---[ B.1.3: Generic Record Kinds (`[[generic_record_kinds]]`, 1..3) ]------------------------------------------- | || [B.1.3] RECORDS ||
+[[generic_record_kinds]]                                                                                              # | || [B.1.3] RK_1    ||
+code = 1                                                                                                              # | || [B.1.3] R1_CODE ||
+name = "OMNI_GEN_TOML_KV"                                                                                             # | || [B.1.3] R1_NAME ||
+role = "Key-value record parsed from an active TOML table line."                                                      # | || [B.1.3] R1_ROLE ||
+                                                                                                                      # | || [B.1.3] GAP_R12 ||
+[[generic_record_kinds]]                                                                                              # | || [B.1.3] RK_2    ||
+code = 2                                                                                                              # | || [B.1.3] R2_CODE ||
+name = "OMNI_GEN_TABLET_CELL"                                                                                         # | || [B.1.3] R2_NAME ||
+role = "Key-colon-value cell extracted from a ROOM header line."                                                      # | || [B.1.3] R2_ROLE ||
+                                                                                                                      # | || [B.1.3] GAP_R23 ||
+[[generic_record_kinds]]                                                                                              # | || [B.1.3] RK_3    ||
+code = 3                                                                                                              # | || [B.1.3] R3_CODE ||
+name = "OMNI_GEN_TABLET_ROW"                                                                                          # | || [B.1.3] R3_NAME ||
+role = "Pipe-delimited tabular data row inside a tablet chamber."                                                     # | || [B.1.3] R3_ROLE ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Dual-Schema Identity Fields ([[identity_fields]]) | Z=0 IDENTITY ]---------------------------+ || [B.2] IDENTITY  ||
+# || | DOC: WHAT - Maps the 6 paired identity fields verified between `[schema]` TOML and `ROOM 2.1` tablet headers.    | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Prevents drift between `.toml` and `.tablet` twins and prepares the Stage 1 `scan/identity.h` split. | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Core identity fields (`B.2.1`) separated from lifecycle version, rank, and twin pointers (`B.2.2`).  | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Core Namespace & Layer Identity Fields ]------------------------------------------------------------ | || [B.2.1] CORE_ID ||
+[[identity_fields]]                                                                                                   # | || [B.2.1] ID_0    ||
+field = "id"                                                                                                          # | || [B.2.1] F_ID    ||
+toml_key = "id"                                                                                                       # | || [B.2.1] T_ID    ||
+tablet_key = "id"                                                                                                     # | || [B.2.1] B_ID    ||
+required = true                                                                                                       # | || [B.2.1] R_ID    ||
+                                                                                                                      # | || [B.2.1] GAP_01  ||
+[[identity_fields]]                                                                                                   # | || [B.2.1] ID_1    ||
+field = "name"                                                                                                        # | || [B.2.1] F_NM    ||
+toml_key = "name"                                                                                                     # | || [B.2.1] T_NM    ||
+tablet_key = "name"                                                                                                   # | || [B.2.1] B_NM    ||
+required = true                                                                                                       # | || [B.2.1] R_NM    ||
+                                                                                                                      # | || [B.2.1] GAP_12  ||
+[[identity_fields]]                                                                                                   # | || [B.2.1] ID_2    ||
+field = "layer"                                                                                                       # | || [B.2.1] F_LYR   ||
+toml_key = "layer"                                                                                                    # | || [B.2.1] T_LYR   ||
+tablet_key = "layer"                                                                                                  # | || [B.2.1] B_LYR   ||
+required = true                                                                                                       # | || [B.2.1] R_LYR   ||
+# || | ---[ B.2.2: Version, Rank & Cross-Twin Pointer Fields ]--------------------------------------------------------- | || [B.2.2] VER_RNK ||
+[[identity_fields]]                                                                                                   # | || [B.2.2] ID_3    ||
+field = "version"                                                                                                     # | || [B.2.2] F_VER   ||
+toml_key = "version"                                                                                                  # | || [B.2.2] T_VER   ||
+tablet_key = "version"                                                                                                # | || [B.2.2] B_VER   ||
+required = true                                                                                                       # | || [B.2.2] R_VER   ||
+                                                                                                                      # | || [B.2.2] GAP_34  ||
+[[identity_fields]]                                                                                                   # | || [B.2.2] ID_4    ||
+field = "rank"                                                                                                        # | || [B.2.2] F_RNK   ||
+toml_key = "rank"                                                                                                     # | || [B.2.2] T_RNK   ||
+tablet_key = "rank"                                                                                                   # | || [B.2.2] B_RNK   ||
+required = true                                                                                                       # | || [B.2.2] R_RNK   ||
+                                                                                                                      # | || [B.2.2] GAP_45  ||
+[[identity_fields]]                                                                                                   # | || [B.2.2] ID_5    ||
+field = "pair_pointer"                                                                                                # | || [B.2.2] F_PAIR  ||
+toml_key = "tablet_pair"                                                                                              # | || [B.2.2] T_PAIR  ||
+tablet_key = "toml_pair"                                                                                              # | || [B.2.2] B_PAIR  ||
+required = true                                                                                                       # | || [B.2.2] R_PAIR  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: {Circle} Floor 2 Scan Leaf Topology ([[scan_leaves]]) | Z=0 LEAF MAP ]----------------------------------+ || [B.3] LEAVES    ||
+# || | DOC: WHAT - Tracks Floor 2's 3 active scanner headers (`0x07`) & Stage 1 target `identity.h` (`0x08` -> `0x0F`). | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps `scan/vault.h` strictly focused on wall geometry while isolating ROOM 2.1 identity in Stage 1. | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Active leaves (`B.3.1`) paired with the planned Stage 1 modular split (`B.3.2`).                     | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Active Floor 2 Leaves (`0x01..0x04`, Mask `0x07`) ]------------------------------------------------- | || [B.3.1] ACT_LF  ||
+[[scan_leaves]]                                                                                                       # | || [B.3.1] LF_0    ||
+index = 0                                                                                                             # | || [B.3.1] L0_IDX  ||
+name = "types"                                                                                                        # | || [B.3.1] L0_NAME ||
+mask_hex = "0x01"                                                                                                     # | || [B.3.1] L0_MASK ||
+header = "include/bedrock/scan/types.h"                                                                               # | || [B.3.1] L0_HDR  ||
+status = "active"                                                                                                     # | || [B.3.1] L0_ST   ||
+                                                                                                                      # | || [B.3.1] GAP_01  ||
+[[scan_leaves]]                                                                                                       # | || [B.3.1] LF_1    ||
+index = 1                                                                                                             # | || [B.3.1] L1_IDX  ||
+name = "parse"                                                                                                        # | || [B.3.1] L1_NAME ||
+mask_hex = "0x02"                                                                                                     # | || [B.3.1] L1_MASK ||
+header = "include/bedrock/scan/parse.h"                                                                               # | || [B.3.1] L1_HDR  ||
+status = "active"                                                                                                     # | || [B.3.1] L1_ST   ||
+                                                                                                                      # | || [B.3.1] GAP_12  ||
+[[scan_leaves]]                                                                                                       # | || [B.3.1] LF_2    ||
+index = 2                                                                                                             # | || [B.3.1] L2_IDX  ||
+name = "vault"                                                                                                        # | || [B.3.1] L2_NAME ||
+mask_hex = "0x04"                                                                                                     # | || [B.3.1] L2_MASK ||
+header = "include/bedrock/scan/vault.h"                                                                               # | || [B.3.1] L2_HDR  ||
+status = "active"                                                                                                     # | || [B.3.1] L2_ST   ||
+# || | ---[ B.3.2: Stage 1 Modular Split Target (`0x08`, Complete Mask `0x0F`) ]--------------------------------------- | || [B.3.2] STG1_LF ||
+[[scan_leaves]]                                                                                                       # | || [B.3.2] LF_3    ||
+index = 3                                                                                                             # | || [B.3.2] L3_IDX  ||
+name = "identity"                                                                                                     # | || [B.3.2] L3_NAME ||
+mask_hex = "0x08"                                                                                                     # | || [B.3.2] L3_MASK ||
+header = "include/bedrock/scan/identity.h"                                                                            # | || [B.3.2] L3_HDR  ||
+status = "planned_stage_1"                                                                                            # | || [B.3.2] L3_ST   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Names every scanner format, room zone, identity field, and Floor 2 file in plain view.  : || [B.4] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Locks 3 formats, 4 zones, 3 records, 6 identity keys & 4 Floor 2 leaves  : || [B.4] ENGINE    ||
+# ||   :   1:1 with `scan.tablet`, setting up the Stage 1 `identity.h` extraction without changing existing C ABI yet.  : || [B.4] ENGINE+   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | leaves=4 | geometries=3 | no_leak=true              : || [B.4] CONTRACT  ||
+# ||   : Floor 2 scanner taxonomy, identity map, and leaf table sealed cleanly; yielding custody to Block 4 gates.      : || [B.4] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Floor 2 Scan 4x4 Proofs     | [Z:+1] AUDIT|| [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Floor 2 Scan 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]-----------------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Floor 2 Vault Scanner ABI (`[audit.invariants]` + 4x4 proofs + DAR + Proof Sheet).      | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` counts, 143+1 wall math & Tryte5 error trap codes.   | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` rejects `#!` shebang, control bytes & config mix.    | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` `omnicheck` TOML/tablet/seal/track parity checks.    | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Scanner Structural Calipers) | Z=0 ALWAYS_PASS ]----------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Locks geometry counts (3), formats (3), zones (4), records (3), identity fields (6) & leaves (4).    | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken scanner wall or enum parity.        | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` binds exact machine-checked counts cross-verified against `scan.tablet`.        | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] INV_SEC ||
+expected_geometries = 3                                                                                               # | || [A.1.1] GEOS    ||
+expected_formats = 3                                                                                                  # | || [A.1.1] FMTS    ||
+expected_zones = 4                                                                                                    # | || [A.1.1] ZONES   ||
+expected_record_kinds = 3                                                                                             # | || [A.1.1] RECS    ||
+expected_identity_fields = 6                                                                                          # | || [A.1.1] IDS     ||
+expected_scan_leaves = 4                                                                                              # | || [A.1.1] LEAVES  ||
+active_leaf_mask_hex = "0x07"                                                                                         # | || [A.1.1] ACT_MSK ||
+target_leaf_mask_hex = "0x0F"                                                                                         # | || [A.1.1] TGT_MSK ||
+require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR_RQ ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` on `#!` shebangs, non-ASCII, or policy leakage.   | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves W^X scanner defenses fail closed before any untrusted byte reaches parser or reader structs.  | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares expected negative tripwires without mutating disk files.               | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_shebang_wx = "triggers NULL:HALT (0xF3) on '#!' executable script header inside data"                          # | || [A.2.1] NO_EXEC ||
+reject_non_ascii = "returns -1:ROLLBACK when any byte falls outside printable 32..126 ASCII"                          # | || [A.2.1] NO_CTRL ||
+reject_policy_leak = "returns -1:ROLLBACK if mutable strict_143 valve leaks into pure data"                           # | || [A.2.1] NO_CFG  ||
+reject_unpaired_twin = "triggers NULL:HALT if scan.tablet twin or ROOM 2.1 identity drifts"                           # | || [A.2.1] NO_DRFT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures proportionate non-code `omnicheck` validation commands and live 1:1 twin invariants.        | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps verification proportionate: data edits trigger `omnicheck`, reserving C/Rust tests for code.   | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` checks TOML, tablet, V2 seal, and `--no-tools` Track 0 parity read-only.        | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml -v data/abi/scan/scan.toml"                                                          # | || [A.3.1] TOML    ||
+omnicheck_tablet = "omnicheck tablet -v data/abi/scan/scan.tablet"                                                    # | || [A.3.1] TABLET  ||
+omnicheck_seal = "omnicheck seal --verify data/abi/scan/scan.toml data/abi/scan/scan.tablet"                          # | || [A.3.1] SEAL    ||
+omnicheck_track = "omnicheck track --no-tools -v ."                                                                   # | || [A.3.1] TRACK   ||
+relational_invariant = "scan.toml (3 geos, 6 id fields, 4 leaves) == scan.tablet 1:1"                                 # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Data Load / Wall Geometry / Identity Parity drift (< +1:CLEAR)"                            # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up Floor 2 C/Rust scanner consumption, 4-Signal Quad & DAR repair pointers.           | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Every Floor 4 reader depends on Floor 2 wall parsing; forward DAG blocks cyclic config/data loops.   | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every geometry or twin fault cleanly.| || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Rank 0 Data -> Floor 2 include/bedrock/scan/* & bedrock/scan/ 1 layer up"                       # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if Option A 143+1 wall math or W^X shebang ban breaks"                                  # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> all 3 vault walls, 6 identity keys & 4 scan leaves match scan.tablet"                       # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> Floor 2 ABI locked while Stage 1 identity.h split advances cleanly"                             # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> wall column, zone code, or identity key skew routed via [audit.dar]"                        # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> missing scan.tablet, corrupt seal, or W^X breach -> Operator"                       # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync geometry/enum sums"                      # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=include/bedrock/scan/ | res=R10 | restore=enforce W^X/ASCII"                       # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=scan.tablet | res=R15 | restore=align ROOM 2.1 1:1"                              # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=scan/vault.h | res=R5 | restore=split identity | halt=NULL"                       # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict, escalations & Block 4 -> Block 5 handoff state. | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Distinguishes Valid-but-Unsound `0:AWAIT` holds from Sound `+1:PROCEED` reality handoff.             | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` locks final readiness before Block 5 executes.                | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms wall measurements, text safety bounds, and identity fields match stone 1:1.    : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Non-destructive Class A `toml_audit` locking Floor 2 wall & taxonomy ABI.  : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=data_contract | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Floor 2 scanner data closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).              | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` Floor 2/4 reader consumers & `stateless_exempt` delegation.       | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail reverse walk. | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.3` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `@closing_contract`.               | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key` seal.        | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Declares `data_contract` role, `stateless_exempt` delegation & downstream Floor 2/4/Track 7 batons.  | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden startup: Floor 2 scanners & Floor 4 dual-readers consume verified wall bounds read-only. | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before accepting the baton emitted by `[closing.handoff]`. | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Consumer Routing & Lifecycle Delegation ([closing.handoff]) ]--------------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "data_contract"                                                                                                # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_0:include/bedrock/scan/vault.h"                                                                 # | || [C.1.1] ORCHEST ||
+source_of_truth_pair = "data/abi/scan/scan.tablet"                                                                    # | || [C.1.1] PAIR    ||
+baton_consumers = ["track_0:scan", "track_0:readers", "track_0:bedrock_rs", "track_7:omnicheck"]                      # | || [C.1.1] BATONS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> 3 vault geometries, 6 identity keys & 4 scan leaves match tablet"                       # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Healthy standby held cleanly while Stage 1 identity.h split advances"                           # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes wall or zone skew"                           # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks Floor 2 gate"                    # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 scan ABI proof bench)"                                # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates Floor 2 fault; stays awake & shifts to 0:AWAIT cleanly"                  # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operator lock"                              # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Formalizes Body + Audit Proof Sheet into one authoritative Proof Card (`[closing.seal]`).            | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates duplicated status fields & forbids promotion over non-PROCEED Proofs.   | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict` & Block 1 coordinate (`proof_bound=true`).                  | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.3 (3 geos | 3 fmts | 4 zones | 6 id fields | 4 scan leaves)"                               # | || [C.3.1] BODY    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_DATA_SCAN_TOML_SEALED"                                                                              # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits ONLY when pass_on (+1:PROCEED) or settled at rest (0:AWAIT); refuses -1/NULL back to B1.   : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract | role=data_contract | baton_consumers=4        : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms every vault wall width, text check, and identity field matches stone cleanly.  : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.   : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 2 scan baton to headers cleanly. : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby without drift awaiting Stage 1 `identity.h` split.  : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints wall geometry, zone code, or identity key drift.     : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, W^X shebang breach, or Double HALT locks promotion.    : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Exodus 7:21 (open:WEB) [C7.5[---0+]]                                                      : || [C.5] 3RD_KEY   ||
+# ||   :   "The fish that were in the river died; and the river became foul, and the Egyptians couldn't drink water     : || [C.5] 3RD_TXT   ||
+# ||   :    from the river; and the blood was throughout all the land of Egypt."                                        : || [C.5] 3RD_TXT+  ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

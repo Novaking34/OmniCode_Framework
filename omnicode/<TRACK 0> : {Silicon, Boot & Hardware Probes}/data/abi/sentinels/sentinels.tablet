@@ -1,6 +1,12 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Tryte5 Sentinels 243..255 [Option A]  | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
@@ -14,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-11-28                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-09                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -37,17 +43,23 @@
 ||   : @scripture_web Psalms 119:89                                                                                     : || [Z:-1] WEB (+1) ||
 ||   :   "Yahweh, your word is settled in heaven forever." [C65.192]                                                    : || [Z:-1] LIGHT    ||
 ||   : @principle     Fixed sentinel boundaries keep data bytes and trap signals disjoint                               : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:946a658fc223e65e40723b0d:08955e37616b154a108aefca912b0af57f9ff8de133dff87         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:9174afab9ac65891ab208ba4:40bf91bdf93876214608234c4d593712ffa5585f31526025         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Sculpted <stone> control vault keeping error lights strictly above text bytes `0..242`. : || [Z:-1] HUMAN    ||
 ||   :   For Systems Programmers & Architects: Canonical Option A W^X truth parsed 1:1 with `sentinels.toml` in zero-C. : || [Z:-1] ENGINE   ||
+||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Tryte5 & Bands             | [Z:+1] OPENING  || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Tryte5 Bounds | O.4 Sub-Bands | O.5 Model | O.6 Gate                 || [Z:0] BLUEPRINT ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Tryte5 & Bands             | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Tryte5 Bounds | O.4 Sub-Bands | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & TRYTE5 SENTINEL AXIOM MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------+ || [O.0] INDEX     ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `sentinels.toml`.          | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2 Tryte5 Radix/POD Pins + ROOM 2.3 Four Contiguous Sentinel Sub-Bands (`243..255`).            | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Dual-audience mental model (`243 + 13 = 256`) & `@intake_posture` equilibrium lock before Block 3.    | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
 || | id : omnicode.track0.data.abi.sentinels | name : tryte5_sentinel_table | toml_pair : sentinels.toml                | || [O.1] SCHEMA    ||
@@ -59,6 +71,16 @@
 || | trits_per_tryte : 5                          | radix_states : 243                                                  | || [3^5 = 243]     ||
 || | data_byte_range : 0..242                     | sentinel_byte_range : 243..255                                      | || [DISJOINT=13]   ||
 || | binary_bridge_trits : 6                      | binary_bridge_states : 729                                          | || [3^6 = 729]     ||
+|| | sentinels_interface_rev : 5                  | pod_cfg_bytes : 8                                                   | || [REV5 / CFG=8B] ||
+|| | leaf_count : 3                               | coherent_dag_states : 4                                             | || [3 LVS / 4 DAG] ||
+|| | pod_flight_card_bytes : 20                   | codes_baton_bit_hex : 0x01                                          | || [FC=20B / 0x01] ||
+|| | upstream_prelude_mask_hex : 0x3F             | stage_mask_all_hex : 0x07                                           | || [0x3F -> 0x07]  ||
+|| | band_count : 4                               | band_spec_bytes : 4                                                 | || [BANDS=4 / 4B]  ||
+|| | recoverable_sentinel_count : 10              | fatal_halt_sentinel_count : 3                                       | || [REC=10, FAT=3] ||
+|| | dispatch_baton_bit_hex : 0x02                | dispatch_cumulative_mask_hex : 0x03                                 | || [0x02 -> 0x03]  ||
+|| | sentinel_symbol_cap : 24                     | sentinel_macro_cap : 32                                             | || [CAP=24B / 32B] ||
+|| | sentinel_spec_bytes : 62                     | sentinel_table_bytes : 834                                          | || [62B / 834B]    ||
+|| | table_baton_bit_hex : 0x04                   | table_cumulative_mask_hex : 0x07                                    | || [0x04 -> 0x07]  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.4: CONTIGUOUS SENTINEL SUB-BAND PARTITION | Z=0 PARTITION ]--------------------------------------------------+ || [O.4] BANDS     ||
 || | ROOM 2.3: CONTIGUOUS SENTINEL SUB-BAND PARTITION                                                                   | || [O.4] HEADER    ||
@@ -85,7 +107,7 @@
 || |  +-------------------------------------------------------------+--------------+-----+------------------+--------+  | || [VIS] FLOOR     ||
 || |  BALANCED TERNARY VOLTAGE GATE (`-100..+100` ANALOG -> `{-1, 0, +1, NULL}` DISCRETE T4 SENTINEL):                  | || [VIS] T4 GATE   ||
 || |  [-100..-50 -> 0xF4 -1:ROLLBACK] === [-50..+50 -> 0xF5 0:AWAIT] === [+50..+100 -> 0xF6 +1:PROCEED] | [0xF3 NULL]   | || [VIS] VOLTAGES  ||
-|| |  B.0 Org: [B.1] T4 Verdicts (243..246) | [B.2] Escape (247) | [B.3] HW Traps (248..254) | [B.4] NULL Anchor (255)  | || [B.0] COGS      ||
+|| |  B.0 Org: [B.1] [Square] T4 (243..246) | [B.2] <Triangle> Esc (247) | [B.3] <Triangle> Traps | [B.4] {Circle} NULL | || [B.0] COGS      ||
 || |  For Everyday Builders: Dedicated top byte values act like non-spoofable highway warning lights above all data.    | || [B.0] HUMAN WHY ||
 || |  For Systems Architects: Fixed 6-col table parsed O(1) (`byte - 243`) directly into C/Rust `SentinelTable`.        | || [B.0] SYS WHY   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||

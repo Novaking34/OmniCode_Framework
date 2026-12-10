@@ -1,6 +1,11 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Host Inspiron-16-5640 [Option A]      | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+|| | - [M.7..M.9] V2 Seal & Stewardship : Track 3 KJV+WEB witness pair, dual-audience brief & `@metadata_contract`.     | || [M.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
@@ -15,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-11-28                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-05                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -38,17 +43,23 @@
 ||   :   "Every good gift and every perfect gift is from above, coming down from the Father of lights, with whom        : || [Z:-1] LIGHT    ||
 ||   :    can be no variation, nor turning shadow." [C124.151]                                                          : || [Z:-1] LIGHT+   ||
 ||   : @principle     Exact silicon baselines protect desktop headroom without hidden drift                             : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:e9fd1204117eb80a52f6415f:b404ebe0dfff84b005c9a6391e759f20e7bdb62dfad96012         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:769972cbbeb60ce235d5a631:0ece22fa7564db519849721872ff505a5895bebf8fc65769         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Visual laptop scorecard showing CPU, RAM, screen, and Wi-Fi limits cleanly in stone.    : || [Z:-1] HUMAN    ||
 ||   :   For Systems Programmers & Architects: Immutable Option A `{ ]` baseline paired 1:1 with its `.toml` twin.      : || [Z:-1] ENGINE   ||
+||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Host & Safety Guards       | [Z:+1] OPENING  || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Reference Host Identity | O.4 Guards | O.5 Model | O.6 Gate          || [Z:0] BLUEPRINT ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Host & Safety Guards       | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Reference Host | O.4 Guards | O.5 Model | O.6 Gate     || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & REFERENCE HOST SAFETY MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------+ || [O.0] INDEX     ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity & W^X Passivity Lock paired 1:1 with `host_inspiron_16_5640.toml`.           | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2 Inspiron-16-5640 identity, Ubuntu 26.04/kernel 7.0 & desktop RAM/VRAM/Wi-Fi guardrails.      | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 subsystems.            | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
 || | id : omnicode.track0.data.profiles.host_inspiron_16_5640 | name : reference_host_inspiron_16_5640                  | || [O.1] SCHEMA    ||
@@ -77,7 +88,7 @@
 || +---[ B.0: INTERNAL ORG CHART, VISUAL SILICON CHASSIS BLOCK DIAGRAM & WHY | Z=0 CHAMBER ]----------------------------+ || [B.0] ORG CHART ||
 || | ROOM 3.0: VISUAL INSPIRON 16 5640 PHYSICAL SILICON & BUS SCHEMATIC                                                 | || [B.0] MAP       ||
 || |  +---------------------------------------------------+     +----------------------------------------------------+  | || [VIS] TOP_SIL   ||
-|| |  | CPU: Core 7 150U (2P@5.4G + 8E@4.0G = 10C / 12T)  |---->| RAM 15160 MiB: [3072 Reserve | 11064 Compute]      |  | || [VIS] CPU_RAM   ||
+|| |  | CPU: Core 7 150U (2P@5.4G + 8E@4.0G = 10C / 12T)  |---->| RAM 15672 MiB: [3072 Reserve | 11064 Compute]      |  | || [VIS] CPU_RAM   ||
 || |  | L1d=352K | L1i=576K | L2=6656K | L3=12288K | VT-x |     | Swap 11676M: [zram0 7.4G p=100 -> swap.img 4G p=-1]|  | || [VIS] CACHE_SWP ||
 || |  +---------------------------------------------------+     +----------------------------------------------------+  | || [VIS] MID_BUS   ||
 || |           | [00:02.0]                         | [01:00.0]                  | [02:00 / 00:1f.3 / 03:00]             | || [VIS] PCI_LANES ||
@@ -87,7 +98,8 @@
 || |  | 2560x1600@120Hz (340x220mm)  |  | [311 HW | 350 Disp | 1387 Cmp]   |  | cAVS 48k/9.6k | RTL8852CE STA+AP     |  | || [VIS] BOT_L2    ||
 || |  | Scale 4/3 -> 1920x1200 logical| | AI Clamp: jobs<=8 | 0.5b..7b     |  | Zero-Brick radio + low-churn flash   |  | || [VIS] BOT_L3    ||
 || |  +------------------------------+  +----------------------------------+  +--------------------------------------+  | || [VIS] BOT_FLOOR ||
-|| |  B.0 Org: [B.1] CPU 2P+8E | [B.2] RAM/Swap | [B.3] Dual GPUs+eDP-1 | [B.4] NVMe/cAVS/Wi-Fi | [B.5] AI Clamp        | || [B.0] COGS      ||
+|| |  - [B.1] [Square]   CPU 2P+8E | [B.2] [Square] RAM/Swap | [B.3] <Triangle> GPUs+eDP-1                              | || [B.0] COGS_1    ||
+|| |  - [B.4] <Triangle> NVMe/cAVS/Wi-Fi | [B.5] {Circle} Local AI Threshing-Floor Clamp (`jobs<=8`, `0.5b..7b`)        | || [B.0] COGS_2    ||
 || |  For Everyday Builders: Five subsystems pinning exact cores, memory, graphics, panel, flash, and AI headroom.      | || [B.0] HUMAN WHY ||
 || |  For Systems Architects: `subsystems=5` golden hardware fixture for `hal/probes/` without JSON dependencies.       | || [B.0] SYS WHY   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -102,8 +114,8 @@
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.2: SYSTEM RAM RESERVE & PRIORITY-ORDERED SWAP | Z=0 CHAMBER ]------------------------------------------------+ || [B.2] RAM/SWAP  ||
 || | ROOM 3.2: SYSTEM RAM RESERVE & PRIORITY-ORDERED SWAP                                                               | || [B.2] HEADER    ||
-|| | ram_total_mib : 15160 | non_headless_reserve_mib : 3072 | compute_budget_mib : 11064 | swap_total_mib : 11676      | || [RAM BUDGET]    ||
-|| | /dev/zram0 (partition, size=7.4G, priority=100) shields flash; /swap.img (file, size=4G, priority=-1) backup       | || [SWAP PRIO]     ||
+|| | ram_total_mib : 15672 | crashkernel_reserved_mib : 0 | non_headless_reserve_mib : 3072 | compute_budget_mib : 11064| || [RAM BUDGET]    ||
+|| | swap_total_mib : 11676 | /dev/zram0 (partition, 7.4G, p=100) shields flash | /swap.img (file, 4G, p=-1) backup     | || [SWAP PRIO]     ||
 || | zram_algorithm : lz4 | vm_swappiness : 15 | vm_vfs_cache_pressure : 50                                             | || [ZRAM/VM]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.3: HYBRID DISPLAY iGPU + eDP-1 PANEL + BOUNDED COMPUTE dGPU | Z=0 CHAMBER ]----------------------------------+ || [B.3] DUAL GPU  ||

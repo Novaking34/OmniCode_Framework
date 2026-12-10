@@ -1687,7 +1687,8 @@ pub fn audit_opening_with_rules(
         && profile.detected_vault_cols != rules.vault_cols;
     let is_legacy_rev5 = !profile.has_skeleton_marker
         && (profile.orphan_preamble_lines > 0 || profile.has_legacy_subassembly);
-    let has_framed_upgrade_debt = profile.has_140_vestibule && !gaps.is_empty();
+    let has_non_minimal_gap = gaps.iter().any(|g| !g.starts_with("minimal:"));
+    let has_framed_upgrade_debt = profile.has_140_vestibule && has_non_minimal_gap;
 
     let tier = if !hard_errors.is_empty() {
         for (line_no, msg) in hard_errors {

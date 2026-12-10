@@ -17,7 +17,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
 // || | @interface_rev Rev 5                                                                                            | ||                 ||
 // || | @created       2026-11-28                                                                                       | ||                 ||
-// || | @updated       2026-11-28                                                                                       | ||                 ||
+// || | @updated       2026-12-06                                                                                       | ||                 ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -244,17 +244,12 @@ static inline void omni_tribble_negate(const char tri[3], char out[4]) OMNI_NOEX
   }                                                                                                                  // | || [B.2] TN_ENDLP  ||
   out[3] = '\0';                                                                                                     // | || [B.2] TN_NUL    ||
 }                                                                                                                    // | || [B.2] END_TNEG  ||
-/** @brief Compares two fixed char spans of length n without libc memcmp. */                                         // | || [B.2] DOC_BEQ   ||
+/** @brief Compares two fixed char spans of length n via Floor 0 omni_span_bytes_eq. */                              // | || [B.2] DOC_BEQ   ||
 OMNI_NODISCARD static inline bool omni_reg_bytes_eq(                                                                 // | || [B.2] FN_BEQ    ||
     const char *a,                                                                                                   // | || [B.2] BEQ_A     ||
     const char *b,                                                                                                   // | || [B.2] BEQ_B     ||
     size_t n) OMNI_NOEXCEPT {                                                                                        // | || [B.2] BEQ_N     ||
-  size_t i = 0U;                                                                                                     // | || [B.2] BEQ_I     ||
-  if (a == OMNI_NULL || b == OMNI_NULL) { return false; }                                                            // | || [B.2] BEQ_NULL  ||
-  for (i = 0U; i < n; ++i) {                                                                                         // | || [B.2] BEQ_LOOP  ||
-    if (a[i] != b[i]) { return false; }                                                                              // | || [B.2] BEQ_DIFF  ||
-  }                                                                                                                  // | || [B.2] BEQ_ENDLP ||
-  return true;                                                                                                       // | || [B.2] BEQ_RET1  ||
+  return omni_span_bytes_eq(a, b, n);                                                                              // ==| || [B.2] BEQ_RET1  ||
 }                                                                                                                    // | || [B.2] END_BEQ   ||
 /** @brief Parses trimmed raw ASCII byte span into omnicode_reg_plane enum without scan/ headers. */                 // | || [B.2] DOC_PID   ||
 OMNI_NODISCARD static inline bool omni_parse_plane_id_bytes(                                                         // | || [B.2] FN_PID    ||

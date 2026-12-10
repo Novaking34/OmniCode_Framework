@@ -157,6 +157,8 @@ pub struct ClosingContractProfile {
     pub observed_c_extern_c_close: bool,
     /// True when active C/C++ Block 5 exposes `is_ready()` / `*_is_ready()`.
     pub observed_c_readiness_probe: bool,
+    /// True when Block 5 synthesizes or declares a live Flight Card (`*_flight_card`).
+    pub observed_flight_card: bool,
     /// True when active C++ Block 5 closes an outer Block 2 namespace (`}` > `{`).
     pub observed_cpp_namespace_close: bool,
     /// True when active C++ Block 5 defines a `constexpr` module/unit ID constant.
@@ -398,6 +400,7 @@ struct CBlock5State {
     brace_opens: usize,
     brace_closes: usize,
     saw_ready_fn: bool,
+    saw_flight_card: bool,
     saw_cpp_module_id: bool,
     saw_raw_null: bool,
     saw_cpp_exception_or_rtti: bool,
@@ -408,6 +411,7 @@ struct RustBlock5State {
     block_depth: usize,
     saw_ready_fn: bool,
     saw_status_fn: bool,
+    saw_flight_card: bool,
     saw_rust_leak: bool,
 }
 
@@ -416,6 +420,7 @@ struct GoBlock5State {
     in_block_comment: bool,
     saw_ready_fn: bool,
     saw_status_fn: bool,
+    saw_flight_card: bool,
     saw_go_leak: bool,
 }
 
@@ -587,6 +592,16 @@ fn scan_block5_slice(
             {
                 prof.has_proof_sheet_binding = true;
             }
+            if matches!(
+                kind,
+                MetadataFileKind::Toml
+                    | MetadataFileKind::Slate
+                    | MetadataFileKind::Frame
+                    | MetadataFileKind::Tablet
+            ) && clean_low.contains("flight_card")
+            {
+                prof.observed_flight_card = true;
+            }
         }
         if clean_low.contains("witness_proceed") {
             prof.observed_witness_states.insert("proceed");
@@ -647,6 +662,13 @@ fn scan_block5_slice(
     prof.observed_cpp_exception_or_rtti = c_state.saw_cpp_exception_or_rtti;
     prof.observed_rust_readiness_probe = rust_state.saw_ready_fn && rust_state.saw_status_fn;
     prof.observed_go_readiness_probe = go_state.saw_ready_fn && go_state.saw_status_fn;
+    if kind == MetadataFileKind::C {
+        prof.observed_flight_card = c_state.saw_flight_card;
+    } else if kind == MetadataFileKind::Rust {
+        prof.observed_flight_card = rust_state.saw_flight_card;
+    } else if kind == MetadataFileKind::Go {
+        prof.observed_flight_card = go_state.saw_flight_card;
+    }
     if kind == MetadataFileKind::Rust
         && rust_state.saw_rust_leak
         && (prof.has_140_frame
@@ -769,9 +791,6 @@ fn inspect_c_block5_line(
     }
     if has_c_call_token(active, "OMNI_STATIC_ASSERT")
         || has_c_call_token(active, "OMNI_TRIPWIRE")
-        || has_c_call_token(active, "OMNI_TRIPWIRE_GATE")
-        || has_c_call_token(active, "OMNI_THROW_IF")
-        || has_c_call_token(active, "OMNI_CATCH_OR")
         || has_c_call_token(active, "static_assert")
         || has_c_call_token(active, "_Static_assert")
     {
@@ -791,6 +810,12 @@ fn inspect_c_block5_line(
     }
     if unlit.contains("is_ready(") || unlit.contains("_is_ready(") {
         st.saw_ready_fn = true;
+    }
+    if unlit.contains("flight_card(")
+        || unlit.contains("_flight_card(")
+        || unlit.contains("FlightCard")
+    {
+        st.saw_flight_card = true;
     }
     if unlit.contains("constexpr")
         && (unlit.contains("kModuleId")
@@ -842,6 +867,9 @@ fn inspect_rust_block5_line(
     if active.contains("fn ") && active.contains("_status(") {
         st.saw_status_fn = true;
     }
+    if active.contains("flight_card(") || active.contains("FlightCard") {
+        st.saw_flight_card = true;
+    }
     if active.contains("pub const ") && (active.contains("_MODULE_ID:") || active.contains("_ID:"))
     {
         prof.observed_rust_module_id = true;
@@ -871,6 +899,9 @@ fn inspect_go_block5_line(
     }
     if active.starts_with("func ") && active.contains("Status") && active.contains('(') {
         st.saw_status_fn = true;
+    }
+    if active.contains("FlightCard") || active.contains("flightCard(") {
+        st.saw_flight_card = true;
     }
     if active.starts_with("const ")
         && (active.contains("ModuleID") || active.contains("_ID"))
@@ -1656,6 +1687,13 @@ fn verify_closing_contract_consistency(
                         .to_string(),
                 );
             }
+            "flight_card" if v == "true" && !prof.observed_flight_card => {
+                prof.contradictions.push(
+                    "@closing_contract claims flight_card=true without active Block 5 \
+                     flight_card synthesis"
+                        .to_string(),
+                );
+            }
             "module_id"
                 if v == "true"
                     && ((kind == MetadataFileKind::C
@@ -1787,15 +1825,77 @@ pub fn audit_closing_with_rules(
                 .to_string(),
         );
     }
-    if matches!(kind, MetadataFileKind::Cmake | MetadataFileKind::C)
-        && profile.detected_vault_cols == rules.vault_cols
-        && profile.declared_contract.contains_key("class")
+    if matches!(
+        kind,
+        MetadataFileKind::Toml
+            | MetadataFileKind::Cmake
+            | MetadataFileKind::C
+            | MetadataFileKind::Rust
+            | MetadataFileKind::Go
+    ) && profile.detected_vault_cols == rules.vault_cols
     {
-        if !profile.has_room_doc {
-            gaps.push("room-doc (missing room-welded DOC: WHAT/WHY/HOW lines)".to_string());
+        if !profile.declared_contract.contains_key("class") {
+            gaps.push("closing-class (missing class=... in @closing_contract)".to_string());
         }
-        if profile.subroom_count == 0 {
-            gaps.push("closing-subrooms (missing C.x.y sub-room dividers)".to_string());
+        if !profile.has_proof_sheet_binding {
+            gaps.push(
+                "proof-card (missing PROOF_CARD / proof_sheet_ref binding in Block 5)".to_string(),
+            );
+        }
+        if profile.observed_witness_states.len() < 4 {
+            gaps.push(format!(
+                "witness-states (missing 4 witness_proceed..witness_halt statements, found {})",
+                profile.observed_witness_states.len()
+            ));
+        }
+        if matches!(
+            kind,
+            MetadataFileKind::Cmake
+                | MetadataFileKind::C
+                | MetadataFileKind::Rust
+                | MetadataFileKind::Go
+        ) {
+            if !profile.has_room_doc {
+                gaps.push("room-doc (missing room-welded DOC: WHAT/WHY/HOW lines)".to_string());
+            }
+            if profile.subroom_count == 0 {
+                gaps.push(
+                    "minimal:closing-subrooms (missing C.x.y sub-room dividers)".to_string(),
+                );
+            }
+        }
+        if kind == MetadataFileKind::C {
+            let is_pure_types = matches!(
+                profile.declared_contract.get("archetype").map(String::as_str),
+                Some("pure_types" | "documentation")
+            );
+            let cls = profile
+                .declared_contract
+                .get("class")
+                .map(String::as_str)
+                .unwrap_or("");
+            if !is_pure_types {
+                if profile.declared_contract.get("double_rail").map(String::as_str) != Some("true")
+                {
+                    gaps.push(
+                        "minimal:double-rail (declare double_rail=true Macro CPI- <-> Micro -SI \
+                         for +1:STANDARD)"
+                            .to_string(),
+                    );
+                }
+                if matches!(
+                    cls,
+                    "c_header" | "c_sub_orchestrator" | "cpp_header" | "cpp_sub_orchestrator"
+                ) && profile.declared_contract.get("flight_card").map(String::as_str)
+                    != Some("true")
+                {
+                    gaps.push(
+                        "minimal:flight-card (declare flight_card=true + stack POD Flight Card \
+                         in C.1 for +1:STANDARD)"
+                            .to_string(),
+                    );
+                }
+            }
         }
     }
 
@@ -1804,10 +1904,11 @@ pub fn audit_closing_with_rules(
         && profile.detected_vault_cols != 0
         && profile.detected_vault_cols != rules.vault_cols;
     let has_legacy_gap = gaps.iter().any(|g| g.starts_with("legacy:"));
+    let has_non_minimal_gap = gaps.iter().any(|g| !g.starts_with("minimal:"));
     let is_legacy_rev5 = !profile.has_skeleton_marker
         && (profile.has_legacy_active_code
             || has_legacy_gap
-            || (profile.has_140_frame && !gaps.is_empty()));
+            || (profile.has_140_frame && has_non_minimal_gap));
 
     let tier = if hard_failed {
         ClosingTier::Misaligned
@@ -1949,6 +2050,13 @@ mod tests {
                 ),
                 "Z=-1 | CONTRACT+",
             ),
+            row_hull(
+                &format!(
+                    "| {:<113}|",
+                    "@closing_contract+ class=toml_closing | proof_bound=true | witness_states=4"
+                ),
+                "Z=-1 | CONTRACT2",
+            ),
             row_hull(&box_bot, "Z=0 | [/C.0]"),
             row_hull(
                 &format!("+---[ C.1: COMPILER OUTPUT PROFILES ] {}+", "-".repeat(75)),
@@ -1985,9 +2093,17 @@ mod tests {
             ),
             row_code("[closing.handoff]", "Z=0 | HANDOFF"),
             row_code("t4_state = \"0:AWAIT\"", "Z=0 | STATE"),
+            row_code("proof_sheet_ref = \"Block 4 A.5\"", "Z=0 | PROOF"),
             row_code(
                 "baton_consumers = [\"track_1\", \"track_4\"]",
                 "Z=0 | BATON",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<113}|",
+                    "- witness_proceed | - witness_await | - witness_rollback | - witness_halt"
+                ),
+                "Z=-1 | WITNESS",
             ),
             row_hull(
                 &format!(
@@ -2049,7 +2165,7 @@ mod tests {
                 &format!(
                     "| {:<112}|",
                     concat!(
-                        "@closing_contract archetype=c_header|seal_macro=true|",
+                        "@closing_contract class=c_header|archetype=c_header|seal_macro=true|",
                         "guard_close=true|extern_c_close=true"
                     )
                 ),
@@ -2058,15 +2174,42 @@ mod tests {
             row_hull(
                 &format!(
                     "| {:<112}|",
-                    "@closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true"
+                    concat!(
+                        "@closing_contract+ t4_positions=4|double_rail=true|triple_rail=true|",
+                        "proof_bound=true|flight_card=true"
+                    )
                 ),
                 "Z=-1 | CONTRACT+",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<112}|",
+                    "@closing_contract+ witness_states=4|third_key=true|zero_heap=true|no_leak=true"
+                ),
+                "Z=-1 | CONTRACT2",
             ),
             row_hull(&box_bot, "Z=0 | [/C.0]"),
             row_hull(
                 &format!("+---[ C.1: SEAL MACRO ] {}+", "-".repeat(89)),
                 "Z=0 | C.1: SEAL",
             ),
+            row_hull(
+                &format!("| {:<112}|", "DOC: WHAT - Emits Flight Card & canonical seal macro."),
+                "Z=0 | DOC_WHAT",
+            ),
+            row_hull(
+                &format!("| {:<112}|", "DOC: WHY  - Gates header readiness cleanly on stack."),
+                "Z=0 | DOC_WHY",
+            ),
+            row_hull(
+                &format!("| {:<112}|", "DOC: HOW  - Declares flight_card & OMNI_TEST_HEADER_ID."),
+                "Z=0 | DOC_HOW",
+            ),
+            row_hull(
+                &format!("| ---[ C.1.1: Flight Card & Seal Macro ]{} |", "-".repeat(72)),
+                "[C.1.1] EXEC",
+            ),
+            row_code("int omni_test_flight_card(void);", "Z=0 | FC"),
             row_code(
                 "#define OMNI_TEST_HEADER_ID \"omnicode.track0.test.h\"",
                 "Z=+1 | ID",
@@ -2079,9 +2222,19 @@ mod tests {
             row_hull(
                 &format!(
                     "| {:<112}|",
-                    "+1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT"
+                    concat!(
+                        "+1:PROCEED | 0:AWAIT | -1:ROLLBACK | NULL:HALT ",
+                        "(double_rail | Closing<--Audit<--Body)"
+                    )
                 ),
                 "Z=-1 | SWITCH",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<112}|",
+                    "PROOF_CARD: PROOF_SHEET_REF=Block 4 A.5 | T4_STATE=+1:PROCEED"
+                ),
+                "Z=0 | PROOF",
             ),
             row_hull(&box_bot, "Z=0 | [/C.2]"),
             row_hull(
@@ -2095,6 +2248,13 @@ mod tests {
             row_hull(
                 &format!("+---[ C.4: SCRIPTURE 3RD KEY ] {}+", "-".repeat(82)),
                 "Z=0 | C.4: 3RD",
+            ),
+            row_hull(
+                &format!(
+                    "| {:<112}|",
+                    "- witness_proceed | - witness_await | - witness_rollback | - witness_halt"
+                ),
+                "Z=-1 | WITNESS",
             ),
             row_hull(
                 &format!(
@@ -2623,10 +2783,15 @@ mod tests {
             );
             assert_eq!(
                 a.tier,
-                ClosingTier::Standard,
-                "{fname} gaps={:?} issues={:?}",
+                ClosingTier::Minimal,
+                "{fname} bare-minimum template expected Minimal, gaps={:?} issues={:?}",
                 a.gaps,
                 rep.issues
+            );
+            assert!(
+                a.gaps.iter().all(|g| g.starts_with("minimal:")),
+                "{fname} had non-minimal gaps={:?}",
+                a.gaps
             );
             assert_eq!(rep.error_count(), 0, "{fname} issues={:?}", rep.issues);
             assert!(a.profile.observed_c_readiness_probe, "{fname} readiness probe");
@@ -2635,6 +2800,91 @@ mod tests {
             assert_eq!(a.profile.observed_witness_states.len(), 4, "{fname} witnesses");
             assert_eq!(a.profile.blank_gutter_lines, 0, "{fname} blank gutters");
         }
+
+        // Legacy Stage-1 143-col C header missing class/DOC/PROOF_CARD/witnesses => -1:OUTDATED.
+        let legacy_c = sample_standard_c_closing_header()
+            .replacen("class=c_header|", "               ", 1)
+            .replacen("|proof_bound=true", "                 ", 1)
+            .replacen("witness_states=4|", "                 ", 1)
+            .replacen("DOC: WHAT", "NOTE: WHT", 1)
+            .replacen("PROOF_CARD:", "NOTE_CARD: ", 1)
+            .replacen("witness_proceed", "note_proceed_p1", 1);
+        let mut r_leg_c = CheckReport::default();
+        let a_leg_c = audit_closing_with_rules(
+            Path::new("legacy_hdr.h"),
+            &legacy_c,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_leg_c,
+        );
+        assert_eq!(
+            a_leg_c.tier,
+            ClosingTier::AlignedOutdated,
+            "gaps={:?} issues={:?}",
+            a_leg_c.gaps,
+            r_leg_c.issues
+        );
+        assert!(a_leg_c.gaps.iter().any(|g| g.starts_with("closing-class")));
+
+        // Upgrading closing_block.h with double_rail=true + flight_card=true yields +1:STANDARD.
+        let up_b5 = include_str!("../../../templates/c/closing_block.h")
+            .replacen(
+                "OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline bool omni_template_is_ready",
+                "static inline int omni_template_flight_card(void) { return 1; }\n\
+                 OMNI_MAYBE_UNUSED OMNI_NODISCARD static inline bool omni_template_is_ready",
+                1,
+            )
+            .replacen(
+                "t4_positions=4 | triple_rail=true",
+                "t4_positions=4 | double_rail=true | triple_rail=true",
+                1,
+            )
+            .replacen(
+                "omni_null=true | no_leak=true",
+                "omni_null=true | flight_card=true | no_leak=true",
+                1,
+            )
+            .lines()
+            .map(|l| {
+                if l.starts_with("static inline int omni_template_flight_card") {
+                    format!("{l:<117}// | || [C.1.1] FC      ||")
+                } else if l.contains("double_rail=true | triple_rail=true") {
+                    format!(
+                        "// ||   : {:<110}: || [C.4] CONTR_3   ||",
+                        "@closing_contract+ t4_positions=4 | double_rail=true | triple_rail=true \
+                         | proof_bound=true"
+                    )
+                } else if l.contains("flight_card=true | no_leak=true") {
+                    format!(
+                        "// ||   : {:<110}: || [C.4] CONTR_5   ||",
+                        "@closing_contract+ lifecycle=inline_exec | omni_null=true | \
+                         flight_card=true | no_leak=true"
+                    )
+                } else {
+                    l.to_string()
+                }
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        let up_doc = format!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n{}\n{up_b5}",
+            include_str!("../../../templates/c/audit_block.h")
+        );
+        let mut r_up = CheckReport::default();
+        let a_up = audit_closing_with_rules(
+            Path::new("upgraded.h"),
+            &up_doc,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_up,
+        );
+        assert_eq!(
+            a_up.tier,
+            ClosingTier::Standard,
+            "gaps={:?} issues={:?}",
+            a_up.gaps,
+            r_up.issues
+        );
 
         let bad_cls = format!(
             "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n{}",
@@ -2734,6 +2984,41 @@ mod tests {
                 .iter()
                 .any(|c| c.contains("Block 4 t4_verdict"))
         );
+
+        // Runtime 4-Signal Quad macros allowed in C.1 [EXEC]; flight_card=true enforced.
+        let quad_c1 = concat!(
+            "// BLOCK 1:\n// BLOCK 2:\n// BLOCK 3:\n// BLOCK 4:\n// BLOCK 5:\n",
+            "static inline int omni_demo_flight_card(int ok) {\n",
+            "  OMNI_TRIPWIRE_GATE(ok >= -1, -2);\n",
+            "  OMNI_THROW_IF(ok < 0, -1);\n",
+            "  OMNI_CLEAR_IF(ok > 0, 1);\n",
+            "  return OMNI_CATCH_OR(ok > 0, 1, 0);\n",
+            "}\n",
+            "// @closing_contract class=c_header | flight_card=true | no_leak=true\n",
+        );
+        let mut r_qc = CheckReport::default();
+        let a_qc = audit_closing_with_rules(
+            Path::new("quad_exec.h"),
+            quad_c1,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_qc,
+        );
+        assert!(!a_qc.profile.has_block_leakage);
+        assert!(a_qc.profile.observed_flight_card);
+        assert_eq!(r_qc.error_count(), 0, "issues={:?}", r_qc.issues);
+
+        let no_fc = quad_c1.replace("omni_demo_flight_card", "omni_demo_run");
+        let mut r_nf = CheckReport::default();
+        let a_nf = audit_closing_with_rules(
+            Path::new("no_fc.h"),
+            &no_fc,
+            MetadataFileKind::C,
+            &rules,
+            &mut r_nf,
+        );
+        assert_eq!(a_nf.tier, ClosingTier::Misaligned);
+        assert!(a_nf.profile.contradictions.iter().any(|c| c.contains("flight_card")));
     }
 
     // -------------------------------------------------------------------------
