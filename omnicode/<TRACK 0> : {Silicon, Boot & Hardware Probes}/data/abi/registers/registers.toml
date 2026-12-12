@@ -25,18 +25,18 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.4] OPEN      ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
 # || | @system        OmniCode Track 0 Silicon ABI (`RegBank` / `omnicode_regbank_t`)                                   | || [M.4] SYSTEM    ||
-# || | @role          Authoritative 27-Slot Register Table & Multi-ISA Mapping                                          | || [M.4] ROLE      ||
+# || | @role          Authoritative 27-Slot Register Table (54-Token Pronoun + Alias) & Multi-ISA Mapping               | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Dual Rust/C99 Parity)                            | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
-# || | @scale         O(1) 27 signed slots (-13..0..+13); 26 stored x 8B = 208B (half 512B sector)                      | || [M.5] SCALE     ||
+# || | @scale         O(1) 27 signed slots (-13..0..+13) x 54 tokens (pronoun+alias); 26x8B = 208B (half 512B sector)   | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         pairs: ./registers.tablet | out: include/bedrock/registers/, bedrock/registers/, Track 1          | || [M.6] WIRING    ||
@@ -57,10 +57,10 @@
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
-# ||   :   For Everyday Builders: Defines the 27 named storage pockets inside every CPU core (-13 to +13) in            : || [M.8] HUMAN     ||
-# ||   :     plain words so pronouns (`self`, `caller`, `other`, `it`) and status flags map identically anywhere.       : || [M.8] HUMAN+    ||
-# ||   :   For Systems Programmers & Architects: Pins the 208-byte packed `RegBank` / `omnicode_regbank_t` ABI          : || [M.8] ENGINE    ||
-# ||   :     across x86_64, ARM64, and RISC-V with zero stack spill and exact 1:1 parity against `registers.tablet`.    : || [M.8] ENGINE+   ||
+# ||   :   For Everyday Builders: Defines the 27 named storage pockets inside every CPU core (-13 to +13) using 27      : || [M.8] HUMAN     ||
+# ||   :     primary pronouns (`none`, `it`, `i`, `you`, `they`...) paired 1:1 with 27 functional aliases (`sink`..).   : || [M.8] HUMAN+    ||
+# ||   :   For Systems Programmers & Architects: Pins the 208B packed `RegBank` ABI, Option 4 `@-8`/`@-7` split,        : || [M.8] ENGINE    ||
+# ||   :     Zero-Upper `4..32b` sub-register write default & 1:1 parity against 9-column `registers.tablet`.           : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
@@ -128,9 +128,51 @@ sector_size_bytes = 512                                                         
 fits_half_sector = true                                                                                               # | || [O.3] 512B/2=OK ||
 address_prefix = "@"                                                                                                  # | || [O.3] PREFIX @  ||
 retired_prefix = "%"                                                                                                  # | || [O.3] RATIO %   ||
+subword_write_default = "zero_upper"                                                                                  # | || [O.3] ZUP_DEF   ||
+cap_rights_bits = 48                                                                                                  # | || [O.3] CAP_48B   ||
+registers_interface_rev = 5                                                                                           # | || [O.3] REV=5     ||
+leaf_count = 3                                                                                                        # | || [O.3] LEAVES=3  ||
+coherent_dag_states = 4                                                                                               # | || [O.3] DAG=4     ||
+pod_cfg_bytes = 8                                                                                                     # | || [O.3] CFG=8B    ||
+pod_flight_card_bytes = 20                                                                                            # | || [O.3] CARD=20B  ||
+upstream_prelude_mask_hex = "0xFF"                                                                                    # | || [O.3] UP_PRE    ||
+upstream_codes_bit_hex = "0x01"                                                                                       # | || [O.3] UP_COD    ||
+upstream_trit_mask_hex = "0x07"                                                                                       # | || [O.3] UP_TRI    ||
+types_baton_bit_hex = "0x01"                                                                                          # | || [O.3] BIT_TYP   ||
+bank_baton_bit_hex = "0x02"                                                                                           # | || [O.3] BIT_BNK   ||
+table_baton_bit_hex = "0x04"                                                                                          # | || [O.3] BIT_TBL   ||
+stage_mask_all_hex = "0x07"                                                                                           # | || [O.3] MSK_ALL   ||
+privilege_mode_count = 2                                                                                              # | || [O.3] PRIV=2    ||
+subword_mode_count = 2                                                                                                # | || [O.3] SUBW=2    ||
+hal_bus_ptr_slot = -7                                                                                                 # | || [O.3] BUS=-7    ||
+cap_rights_slot = -8                                                                                                  # | || [O.3] CAP=-8    ||
+lane_rungs_bits = [4, 8, 16, 32, 64, 128]                                                                             # | || [O.3] LANES     ||
+aligned_regbank_bytes = 256                                                                                           # | || [O.3] ALN_256   ||
+aligned_regbank_align_bytes = 64                                                                                      # | || [O.3] ALN_64    ||
+regbank_pad_ideal_bytes = 48                                                                                          # | || [O.3] PAD_48    ||
+regbank_stride_min_bytes = 224                                                                                        # | || [O.3] STR_224   ||
+regbank_cachelines_32_64_128 = [7, 4, 2]                                                                              # | || [O.3] CL_742    ||
+regbank_sram_6t_transistors = 9984                                                                                    # | || [O.3] SRAM_6T   ||
+bus_ptr_align_bytes = 8                                                                                               # | || [O.3] BUS_ALN8  ||
 heap_allocations_allowed = false                                                                                      # | || [O.3] ZERO HEAP ||
 rust_struct = "RegBank"                                                                                               # | || [O.3] RUST ABI  ||
 c_struct = "omnicode_regbank_t"                                                                                       # | || [O.3] C ABI     ||
+rust_aligned_struct = "AlignedRegBank"                                                                                # | || [O.3] RUST ALN  ||
+c_aligned_struct = "omnicode_aligned_regbank_t"                                                                       # | || [O.3] C ALN ABI ||
+reg_tribble_cap_bytes = 4                                                                                             # | || [O.3] TCAP_4B   ||
+reg_code_cap_bytes = 8                                                                                                # | || [O.3] CCAP_8B   ||
+reg_label_cap_bytes = 16                                                                                              # | || [O.3] LCAP_16B  ||
+c_plane_spec_bytes = 4                                                                                                # | || [O.3] PSPEC_4B  ||
+c_reg_spec_bytes = 120                                                                                                # | || [O.3] RSPEC_120 ||
+c_reg_table_bytes = 3264                                                                                              # | || [O.3] RTBL_3264 ||
+token_roster_count = 54                                                                                               # | || [O.3] TOKENS_54 ||
+tribble_symmetry_pairs = 13                                                                                           # | || [O.3] PAIRS_13  ||
+rust_table_struct = "RegisterTable"                                                                                   # | || [O.3] RUST TBL  ||
+c_table_struct = "omnicode_reg_table_t"                                                                               # | || [O.3] C TBL ABI ||
+reg_mask_space = 8                                                                                                    # | || [O.3] SPACE=8   ||
+reg_tip_table_bit_hex = "0x04"                                                                                        # | || [O.3] TIP_TBL   ||
+c_hub_cfg_struct = "omnicode_registers_cfg_t"                                                                         # | || [O.3] HUB_CFG   ||
+c_hub_card_struct = "omnicode_registers_flight_card_t"                                                                # | || [O.3] HUB_CARD  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: SYMMETRIC POLARITY PLANE TAXONOMY ([[planes]]) | Z=0 CHAMBER ]------------------------------------------+ || [O.4] PLANES    ||
 # || | DOC: WHAT - Partitions all 27 register slots across `center_equilibrium`, `exec_positive`, `csr_negative` & ext. | || [O.4] DOC_WHAT  ||
@@ -205,19 +247,20 @@ role = "Reserved extension lanes for IRQ, DMA, SIMD, GPU/VRAM, and power."      
 # || | - [B.4] <Triangle> Reserved Extension Lanes (-9..-13, 5 slots): IRQ, DMA, SIMD, display VRAM cap, power lane.    | || [B.0] COG_4     ||
 # || | - [B.5] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `records=27`).             | || [B.0] COG_5     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-# || +---[ B.1: [Square] Center Equilibrium Sink (Index 0, Z0 discard) | Z=0 CHAMBER ]----------------------------------+ || [B.1] CENTER 0  ||
-# || | DOC: WHAT - Pins Register `0` (`Z0` `discard`) as the non-aliasing zero read / silent write sink.                | || [B.1] DOC_WHAT  ||
+# || +---[ B.1: [Square] Center Equilibrium Sink (Index 0, Z0 none / sink) | Z=0 CHAMBER ]------------------------------+ || [B.1] CENTER 0  ||
+# || | DOC: WHAT - Pins Register `0` (`Z0` `@none` / `@sink`) as the non-aliasing zero read / silent write sink.        | || [B.1] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps balanced zero neutral at `storage_offset_bytes = -1` with zero RAM backup or write hazard.     | || [B.1] DOC_WHY   ||
 # || | DOC: HOW  - Defines the unbacked `zero_sink` slot matching `ARM64 XZR` and `RISC-V x0` cleanly.                  | || [B.1] DOC_HOW   ||
-# || | ---[ B.1.1: Unbacked Center Equilibrium Sink (`Z0 discard`, Offset `-1`) ]-------------------------------------- | || [B.1.1] SINK_0  ||
+# || | ---[ B.1.1: Unbacked Center Equilibrium Sink (`Z0 none / sink`, Offset `-1`) ]---------------------------------- | || [B.1.1] SINK_0  ||
 [[registers]]                                                                                                         # | || [Z0 zero_sink]  ||
 index = 0                                                                                                             # | || Z=0 | IDX=0     ||
 tribble = "000"                                                                                                       # | || Z=0 | TRI=000   ||
 code = "Z0"                                                                                                           # | || Z=0 | CODE=Z0   ||
-name = "discard"                                                                                                      # | || Z=0 | DISCARD   ||
+name = "none"                                                                                                         # | || Z=0 | NONE      ||
+alias = "sink"                                                                                                        # | || Z=0 | SINK_AL   ||
 plane = "center_equilibrium"                                                                                          # | || Z=0 | CENTER    ||
 group = "zero_sink"                                                                                                   # | || Z=0 | SINK      ||
-role = "Reads 0, writes drop silently"                                                                                # | || Z=0 | ROLE      ||
+role = "Reads 0; writes drop silently"                                                                                # | || Z=0 | ROLE      ||
 x86_64 = "xor/drop"                                                                                                   # | || Z=0 | X86       ||
 arm64 = "XZR"                                                                                                         # | || Z=0 | ARM64     ||
 riscv64 = "x0"                                                                                                        # | || Z=0 | RISCV     ||
@@ -225,7 +268,7 @@ storage_offset_bytes = -1                                                       
 aside = "Neutral center equilibrium; maps natively onto ARM64 XZR and RISC-V x0."                                     # | || Z=-1 | ASIDE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: [Square] Positive Execution & Pronoun Plane (+1..+13, Bytes 0..103) | Z=0 CHAMBER ]---------------------+ || [B.2] EXEC +13  ||
-# || | DOC: WHAT - Maps mutable execution lanes `+1..+13` (navigation, `it`, pronouns, `state`, bounds, flow & `link`). | || [B.2] DOC_WHAT  ||
+# || | DOC: WHAT - Maps mutable lanes `+1..+13` (`this..we` / `cursor..link`), Zero-Upper `4..32b` sub-write default.   | || [B.2] DOC_WHAT  ||
 # || | DOC: WHY  - Separates read/write runtime cursor & pronoun registers cleanly from immutable CSR slots `-1..-8`.   | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Splits nav/pronouns (`+1..+7` in `B.2.1`) from control/flow/link (`+8..+13` in `B.2.2`).             | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Navigation, Value & Pronoun Lanes (`X+1..X+7`, Offsets `0..48`) ]----------------------------------- | || [B.2.1] EXEC_A  ||
@@ -233,7 +276,8 @@ aside = "Neutral center equilibrium; maps natively onto ARM64 XZR and RISC-V x0.
 index = 1                                                                                                             # | || Z=0 | IDX=+1    ||
 tribble = "00+"                                                                                                       # | || Z=0 | TRI=00+   ||
 code = "X+1"                                                                                                          # | || Z=0 | X+1       ||
-name = "head"                                                                                                         # | || Z=0 | HEAD      ||
+name = "this"                                                                                                         # | || Z=0 | THIS      ||
+alias = "cursor"                                                                                                      # | || Z=0 | CURSOR_AL ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "nav"                                                                                                         # | || Z=0 | NAV       ||
 role = "Active tape or instruction cursor"                                                                            # | || Z=0 | ROLE      ||
@@ -247,7 +291,8 @@ aside = "Points to what the tape head is reading right now (distinct from value 
 index = 2                                                                                                             # | || Z=0 | IDX=+2    ||
 tribble = "0+-"                                                                                                       # | || Z=0 | TRI=0+-   ||
 code = "X+2"                                                                                                          # | || Z=0 | X+2       ||
-name = "home"                                                                                                         # | || Z=0 | HOME      ||
+name = "mine"                                                                                                         # | || Z=0 | MINE      ||
+alias = "home"                                                                                                        # | || Z=0 | HOME_AL   ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "nav"                                                                                                         # | || Z=0 | NAV       ||
 role = "Current scope frame base ('here')"                                                                            # | || Z=0 | ROLE      ||
@@ -261,7 +306,8 @@ aside = "Anchors the active scope base so local offsets resolve cleanly."       
 index = 3                                                                                                             # | || Z=0 | IDX=+3    ||
 tribble = "0+0"                                                                                                       # | || Z=0 | TRI=0+0   ||
 code = "X+3"                                                                                                          # | || Z=0 | X+3       ||
-name = "spool"                                                                                                        # | || Z=0 | SPOOL     ||
+name = "ours"                                                                                                         # | || Z=0 | OURS      ||
+alias = "spool"                                                                                                       # | || Z=0 | SPOOL_AL  ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "nav"                                                                                                         # | || Z=0 | NAV       ||
 role = "Active ribbon or execution stack pointer"                                                                     # | || Z=0 | ROLE      ||
@@ -276,6 +322,7 @@ index = 4                                                                       
 tribble = "0++"                                                                                                       # | || Z=0 | TRI=0++   ||
 code = "X+4"                                                                                                          # | || Z=0 | X+4       ||
 name = "it"                                                                                                           # | || Z=0 | IT        ||
+alias = "value"                                                                                                       # | || Z=0 | VALUE_AL  ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "value"                                                                                                       # | || Z=0 | VALUE     ||
 role = "Primary accumulator and active working value"                                                                 # | || Z=0 | ROLE      ||
@@ -289,7 +336,8 @@ aside = "Owns the accumulator slot; answers 'what value am I holding right now?'
 index = 5                                                                                                             # | || Z=0 | IDX=+5    ||
 tribble = "+--"                                                                                                       # | || Z=0 | TRI=+--   ||
 code = "X+5"                                                                                                          # | || Z=0 | X+5       ||
-name = "self"                                                                                                         # | || Z=0 | SELF      ||
+name = "i"                                                                                                            # | || Z=0 | I_SELF    ||
+alias = "self"                                                                                                        # | || Z=0 | SELF_AL   ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "pronoun"                                                                                                     # | || Z=0 | PRONOUN   ||
 role = "Active actor handle (fixed Word64 ID)"                                                                        # | || Z=0 | ROLE      ||
@@ -303,7 +351,8 @@ aside = "Identifies the current actor by bounded 64-bit ID with zero heap string
 index = 6                                                                                                             # | || Z=0 | IDX=+6    ||
 tribble = "+-0"                                                                                                       # | || Z=0 | TRI=+-0   ||
 code = "X+6"                                                                                                          # | || Z=0 | X+6       ||
-name = "caller"                                                                                                       # | || Z=0 | CALLER    ||
+name = "you"                                                                                                          # | || Z=0 | YOU       ||
+alias = "caller"                                                                                                      # | || Z=0 | CALLER_AL ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "pronoun"                                                                                                     # | || Z=0 | PRONOUN   ||
 role = "Invoker or parent handle (fixed Word64 ID)"                                                                   # | || Z=0 | ROLE      ||
@@ -317,7 +366,8 @@ aside = "Remembers who invoked this step for accountability and clean handbacks.
 index = 7                                                                                                             # | || Z=0 | IDX=+7    ||
 tribble = "+-+"                                                                                                       # | || Z=0 | TRI=+-+   ||
 code = "X+7"                                                                                                          # | || Z=0 | X+7       ||
-name = "other"                                                                                                        # | || Z=0 | OTHER     ||
+name = "they"                                                                                                         # | || Z=0 | THEY      ||
+alias = "other"                                                                                                       # | || Z=0 | OTHER_AL  ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "pronoun"                                                                                                     # | || Z=0 | PRONOUN   ||
 role = "Peer or target entity handle (fixed Word64 ID)"                                                               # | || Z=0 | ROLE      ||
@@ -331,7 +381,8 @@ aside = "Holds the destination peer or partner object in subject-verb-object flo
 index = 8                                                                                                             # | || Z=0 | IDX=+8    ||
 tribble = "+0-"                                                                                                       # | || Z=0 | TRI=+0-   ||
 code = "X+8"                                                                                                          # | || Z=0 | X+8       ||
-name = "state"                                                                                                        # | || Z=0 | STATE     ||
+name = "myself"                                                                                                       # | || Z=0 | MYSELF    ||
+alias = "state"                                                                                                       # | || Z=0 | STATE_AL  ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "state"                                                                                                       # | || Z=0 | STATE     ||
 role = "Live T4 quad-state latch (-1/0/+1/NULL)"                                                                      # | || Z=0 | ROLE      ||
@@ -345,7 +396,8 @@ aside = "Mirrors the active judgment state without converting nuance into a bool
 index = 9                                                                                                             # | || Z=0 | IDX=+9    ||
 tribble = "+00"                                                                                                       # | || Z=0 | TRI=+00   ||
 code = "X+9"                                                                                                          # | || Z=0 | X+9       ||
-name = "turn"                                                                                                         # | || Z=0 | TURN      ||
+name = "each"                                                                                                         # | || Z=0 | EACH      ||
+alias = "turn"                                                                                                        # | || Z=0 | TURN_AL   ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "state"                                                                                                       # | || Z=0 | STATE     ||
 role = "Step and beat iteration counter"                                                                              # | || Z=0 | ROLE      ||
@@ -359,7 +411,8 @@ aside = "Counts deterministic steps inside a bounded frame or simulation turn." 
 index = 10                                                                                                            # | || Z=0 | IDX=+10   ||
 tribble = "+0+"                                                                                                       # | || Z=0 | TRI=+0+   ||
 code = "X+10"                                                                                                         # | || Z=0 | X+10      ||
-name = "bound"                                                                                                        # | || Z=0 | BOUND     ||
+name = "all"                                                                                                          # | || Z=0 | ALL       ||
+alias = "limit"                                                                                                       # | || Z=0 | LIMIT_AL  ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "state"                                                                                                       # | || Z=0 | STATE     ||
 role = "Active loop ceiling or capacity guardrail"                                                                    # | || Z=0 | ROLE      ||
@@ -373,7 +426,8 @@ aside = "Stops runaway loops cold when turn approaches the hardware or data ceil
 index = 11                                                                                                            # | || Z=0 | IDX=+11   ||
 tribble = "++-"                                                                                                       # | || Z=0 | TRI=++-   ||
 code = "X+11"                                                                                                         # | || Z=0 | X+11      ||
-name = "from"                                                                                                         # | || Z=0 | FROM      ||
+name = "whom"                                                                                                         # | || Z=0 | WHOM      ||
+alias = "source"                                                                                                      # | || Z=0 | SOURCE_AL ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "flow"                                                                                                        # | || Z=0 | FLOW      ||
 role = "Source stream handle or origin descriptor"                                                                    # | || Z=0 | ROLE      ||
@@ -387,7 +441,8 @@ aside = "Binds the upstream origin in directional copy and transducer pipelines.
 index = 12                                                                                                            # | || Z=0 | IDX=+12   ||
 tribble = "++0"                                                                                                       # | || Z=0 | TRI=++0   ||
 code = "X+12"                                                                                                         # | || Z=0 | X+12      ||
-name = "into"                                                                                                         # | || Z=0 | INTO      ||
+name = "which"                                                                                                        # | || Z=0 | WHICH     ||
+alias = "target"                                                                                                      # | || Z=0 | TARGET_AL ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "flow"                                                                                                        # | || Z=0 | FLOW      ||
 role = "Destination handle or sink descriptor"                                                                        # | || Z=0 | ROLE      ||
@@ -401,7 +456,8 @@ aside = "Binds the receiving vessel or peripheral destination cleanly."         
 index = 13                                                                                                            # | || Z=0 | IDX=+13   ||
 tribble = "+++"                                                                                                       # | || Z=0 | TRI=+++   ||
 code = "X+13"                                                                                                         # | || Z=0 | X+13      ||
-name = "link"                                                                                                         # | || Z=0 | LINK      ||
+name = "we"                                                                                                           # | || Z=0 | WE        ||
+alias = "link"                                                                                                        # | || Z=0 | LINK_AL   ||
 plane = "exec_positive"                                                                                               # | || Z=0 | EXEC      ||
 group = "link"                                                                                                        # | || Z=0 | LINK      ||
 role = "Return cursor; spill-free scratch kept in R14/R15 ABI"                                                        # | || Z=0 | ROLE      ||
@@ -412,15 +468,16 @@ storage_offset_bytes = 96                                                       
 aside = "Holds return flow while ABI rules reserve host scratch free of stack spill."                                 # | || Z=-1 | ASIDE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # || +---[ B.3: <Triangle> Negative Silicon CSR Plane (-1..-8, Bytes 104..167) | Z=0 CHAMBER ]--------------------------+ || [B.3] CSR -1..-8||
-# || | DOC: WHAT - Pins the 8 read-only silicon control/status registers (`S-1..S-8`: root..cap) at bytes `104..167`.   | || [B.3] DOC_WHAT  ||
-# || | DOC: WHY  - Mirrors `{ ]` read-only machine status & capability truth without allowing guest mutations.          | || [B.3] DOC_WHY   ||
+# || | DOC: WHAT - Pins 8 read-only silicon CSRs (`S-1..S-8`: `that..whose` / `ground..rights`) with Option 4 -7/-8.    | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Mirrors `{ ]` read-only machine status & Option 4 `@-8` CPU rights vs `@-7` SRAM HAL bus cleanly.    | || [B.3] DOC_WHY   ||
 # || | DOC: HOW  - Orders negative indices `-1..-8` monotonically across `[[registers]]` at contiguous 8-byte strides.  | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Read-Only Silicon CSR Slots (`S-1..S-8`, Offsets `104..160`) ]-------------------------------------- | || [B.3.1] CSR_8   ||
 [[registers]]                                                                                                         # | || [S-1 csr]       ||
 index = -1                                                                                                            # | || Z=0 | IDX=-1    ||
 tribble = "00-"                                                                                                       # | || Z=0 | TRI=00-   ||
 code = "S-1"                                                                                                          # | || Z=0 | S-1       ||
-name = "root"                                                                                                         # | || Z=0 | ROOT      ||
+name = "that"                                                                                                         # | || Z=0 | THAT      ||
+alias = "ground"                                                                                                      # | || Z=0 | GROUND_AL ||
 plane = "csr_negative"                                                                                                # | || Z=0 | CSR       ||
 group = "csr"                                                                                                         # | || Z=0 | CSR       ||
 role = "Root page-table or Safe-Mode arena anchor"                                                                    # | || Z=0 | ROLE      ||
@@ -434,35 +491,38 @@ aside = "Points to the root address space map at bare metal or hosted arena base
 index = -2                                                                                                            # | || Z=0 | IDX=-2    ||
 tribble = "0-+"                                                                                                       # | || Z=0 | TRI=0-+   ||
 code = "S-2"                                                                                                          # | || Z=0 | S-2       ||
-name = "part"                                                                                                         # | || Z=0 | PART      ||
+name = "theirs"                                                                                                       # | || Z=0 | THEIRS    ||
+alias = "domain"                                                                                                      # | || Z=0 | DOMAIN_AL ||
 plane = "csr_negative"                                                                                                # | || Z=0 | CSR       ||
 group = "csr"                                                                                                         # | || Z=0 | CSR       ||
-role = "Descriptor table or active memory partition base"                                                             # | || Z=0 | ROLE      ||
-x86_64 = "GDT/ptr"                                                                                                    # | || Z=0 | X86       ||
-arm64 = "VBAR/ptr"                                                                                                    # | || Z=0 | ARM64     ||
-riscv64 = "region_base"                                                                                               # | || Z=0 | RISCV     ||
+role = "Domain fault address or descriptor table base"                                                                # | || Z=0 | ROLE      ||
+x86_64 = "CR2/GDT"                                                                                                    # | || Z=0 | X86       ||
+arm64 = "FAR/VBAR"                                                                                                    # | || Z=0 | ARM64     ||
+riscv64 = "stval/pmp"                                                                                                 # | || Z=0 | RISCV     ||
 storage_offset_bytes = 112                                                                                            # | || Z=0 | OFF=112   ||
-aside = "Pins segment, vector, or bounded arena partition tables at startup."                                         # | || Z=-1 | ASIDE    ||
+aside = "Pins domain fault address, segment, vector, or PMP partition tables."                                        # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT -3   ||
 [[registers]]                                                                                                         # | || [S-3 csr]       ||
 index = -3                                                                                                            # | || Z=0 | IDX=-3    ||
 tribble = "0-0"                                                                                                       # | || Z=0 | TRI=0-0   ||
 code = "S-3"                                                                                                          # | || Z=0 | S-3       ||
-name = "trans"                                                                                                        # | || Z=0 | TRANS     ||
+name = "its"                                                                                                          # | || Z=0 | ITS       ||
+alias = "local"                                                                                                       # | || Z=0 | LOCAL_AL  ||
 plane = "csr_negative"                                                                                                # | || Z=0 | CSR       ||
 group = "csr"                                                                                                         # | || Z=0 | CSR       ||
-role = "Active codec transducer mode (bin/tryte/utf8)"                                                                # | || Z=0 | ROLE      ||
-x86_64 = "csr_slot"                                                                                                   # | || Z=0 | X86       ||
-arm64 = "csr_slot"                                                                                                    # | || Z=0 | ARM64     ||
-riscv64 = "csr_slot"                                                                                                  # | || Z=0 | RISCV     ||
+role = "Per-core TLS, local arena, or codec mode base"                                                                # | || Z=0 | ROLE      ||
+x86_64 = "FS_BASE"                                                                                                    # | || Z=0 | X86       ||
+arm64 = "TPIDR_EL1"                                                                                                   # | || Z=0 | ARM64     ||
+riscv64 = "tp/x4"                                                                                                     # | || Z=0 | RISCV     ||
 storage_offset_bytes = 120                                                                                            # | || Z=0 | OFF=120   ||
-aside = "Records how bytes and balanced trits translate along the active bus."                                        # | || Z=-1 | ASIDE    ||
+aside = "Anchors per-core thread-local storage and active codec transducer state."                                    # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT -4   ||
 [[registers]]                                                                                                         # | || [S-4 csr]       ||
 index = -4                                                                                                            # | || Z=0 | IDX=-4    ||
 tribble = "0--"                                                                                                       # | || Z=0 | TRI=0--   ||
 code = "S-4"                                                                                                          # | || Z=0 | S-4       ||
-name = "truth"                                                                                                        # | || Z=0 | TRUTH     ||
+name = "itself"                                                                                                       # | || Z=0 | ITSELF    ||
+alias = "truth"                                                                                                       # | || Z=0 | TRUTH_AL  ||
 plane = "csr_negative"                                                                                                # | || Z=0 | CSR       ||
 group = "csr"                                                                                                         # | || Z=0 | CSR       ||
 role = "Hardware condition flags and last fault syndrome"                                                             # | || Z=0 | ROLE      ||
@@ -476,10 +536,11 @@ aside = "Captures CPU flags or trap codes verbatim before diagnostic unwinding."
 index = -5                                                                                                            # | || Z=0 | IDX=-5    ||
 tribble = "-++"                                                                                                       # | || Z=0 | TRI=-++   ||
 code = "S-5"                                                                                                          # | || Z=0 | S-5       ||
-name = "guard"                                                                                                        # | || Z=0 | GUARD     ||
+name = "me"                                                                                                           # | || Z=0 | ME        ||
+alias = "shield"                                                                                                      # | || Z=0 | SHIELD_AL ||
 plane = "csr_negative"                                                                                                # | || Z=0 | CSR       ||
 group = "csr"                                                                                                         # | || Z=0 | CSR       ||
-role = "Watchdog, safety fence, and protection mask"                                                                  # | || Z=0 | ROLE      ||
+role = "Watchdog, W^X safety fence, and protection shield"                                                            # | || Z=0 | ROLE      ||
 x86_64 = "CR0/CR4"                                                                                                    # | || Z=0 | X86       ||
 arm64 = "SCTLR_EL1"                                                                                                   # | || Z=0 | ARM64     ||
 riscv64 = "mstatus"                                                                                                   # | || Z=0 | RISCV     ||
@@ -490,7 +551,8 @@ aside = "Tracks write-protection and watchdog fences shielding host hardware."  
 index = -6                                                                                                            # | || Z=0 | IDX=-6    ||
 tribble = "-+0"                                                                                                       # | || Z=0 | TRI=-+0   ||
 code = "S-6"                                                                                                          # | || Z=0 | S-6       ||
-name = "clock"                                                                                                        # | || Z=0 | CLOCK     ||
+name = "yourself"                                                                                                     # | || Z=0 | YOURSELF  ||
+alias = "clock"                                                                                                       # | || Z=0 | CLOCK_AL  ||
 plane = "csr_negative"                                                                                                # | || Z=0 | CSR       ||
 group = "csr"                                                                                                         # | || Z=0 | CSR       ||
 role = "Monotonic hardware cycle or tick counter"                                                                     # | || Z=0 | ROLE      ||
@@ -504,32 +566,34 @@ aside = "Guarantees strictly non-decreasing hardware ticks across rollback recov
 index = -7                                                                                                            # | || Z=0 | IDX=-7    ||
 tribble = "-+-"                                                                                                       # | || Z=0 | TRI=-+-   ||
 code = "S-7"                                                                                                          # | || Z=0 | S-7       ||
-name = "bus"                                                                                                          # | || Z=0 | BUS       ||
+name = "them"                                                                                                         # | || Z=0 | THEM      ||
+alias = "bus"                                                                                                         # | || Z=0 | BUS_AL    ||
 plane = "csr_negative"                                                                                                # | || Z=0 | CSR       ||
 group = "csr"                                                                                                         # | || Z=0 | CSR       ||
-role = "Active HAL surface dispatch or peripheral bus handle"                                                         # | || Z=0 | ROLE      ||
+role = "Option 4 SRAM HalBusDescriptor / ElasticityProfile ptr"                                                       # | || Z=0 | ROLE      ||
 x86_64 = "hal_ptr"                                                                                                    # | || Z=0 | X86       ||
 arm64 = "hal_ptr"                                                                                                     # | || Z=0 | ARM64     ||
 riscv64 = "hal_ptr"                                                                                                   # | || Z=0 | RISCV     ||
 storage_offset_bytes = 152                                                                                            # | || Z=0 | OFF=152   ||
-aside = "Identifies the selected HAL bus descriptor routing min/ideal/max I/O."                                       # | || Z=-1 | ASIDE    ||
+aside = "Option 4: clean pointer to zero-heap SRAM HalBusDescriptor (16..64b HAL ready)."                             # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT -8   ||
 [[registers]]                                                                                                         # | || [S-8 csr]       ||
 index = -8                                                                                                            # | || Z=0 | IDX=-8    ||
 tribble = "-0+"                                                                                                       # | || Z=0 | TRI=-0+   ||
 code = "S-8"                                                                                                          # | || Z=0 | S-8       ||
-name = "cap"                                                                                                          # | || Z=0 | CAP       ||
+name = "whose"                                                                                                        # | || Z=0 | WHOSE     ||
+alias = "rights"                                                                                                      # | || Z=0 | RIGHTS_AL ||
 plane = "csr_negative"                                                                                                # | || Z=0 | CSR       ||
 group = "csr"                                                                                                         # | || Z=0 | CSR       ||
-role = "Latched 64-bit BodyProbe Min/Ideal/Max capability mask"                                                       # | || Z=0 | ROLE      ||
-x86_64 = "u64_flags"                                                                                                  # | || Z=0 | X86       ||
-arm64 = "u64_flags"                                                                                                   # | || Z=0 | ARM64     ||
-riscv64 = "u64_flags"                                                                                                 # | || Z=0 | RISCV     ||
+role = "Option 4 48b CPU/sandbox rights mask (bits 48..63==0)"                                                        # | || Z=0 | ROLE      ||
+x86_64 = "cap48_u64"                                                                                                  # | || Z=0 | X86       ||
+arm64 = "cap48_u64"                                                                                                   # | || Z=0 | ARM64     ||
+riscv64 = "cap48_u64"                                                                                                 # | || Z=0 | RISCV     ||
 storage_offset_bytes = 160                                                                                            # | || Z=0 | OFF=160   ||
-aside = "Latched dynamically-static `{ ]` at t=0; pins live machine capabilities."                                    # | || Z=-1 | ASIDE    ||
+aside = "Option 4: 6x8b CPU rights (0..47, 48..63==0); HAL bus flags live via @-7 them."                              # | || Z=-1 | ASIDE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # || +---[ B.4: <Triangle> Reserved Extension Lanes (-9..-13, Bytes 168..207) | Z=0 CHAMBER ]---------------------------+ || [B.4] EXT LANES ||
-# || | DOC: WHAT - Reserves extension slots `E-9..E-13` (IRQ, DMA, SIMD, VRAM cap, power telemetry) inside 208B ABI.    | || [B.4] DOC_WHAT  ||
+# || | DOC: WHAT - Reserves extension slots `E-9..E-13` (`any..us` / `irq..power`) inside 208B ABI.                     | || [B.4] DOC_WHAT  ||
 # || | DOC: WHY  - Prevents struct-size ABI churn when adding peripheral vector, VRAM & power headroom descriptors.     | || [B.4] DOC_WHY   ||
 # || | DOC: HOW  - Separates core IRQ/DMA/SIMD lanes (`B.4.1`) from GPU VRAM & thermal power lanes (`B.4.2`).           | || [B.4] DOC_HOW   ||
 # || | ---[ B.4.1: Interrupt, DMA & Vector Extension Lanes (`E-9..E-11`, Offsets `168..184`) ]------------------------- | || [B.4.1] EXT_A   ||
@@ -537,27 +601,29 @@ aside = "Latched dynamically-static `{ ]` at t=0; pins live machine capabilities
 index = -9                                                                                                            # | || Z=0 | IDX=-9    ||
 tribble = "-00"                                                                                                       # | || Z=0 | TRI=-00   ||
 code = "E-9"                                                                                                          # | || Z=0 | E-9       ||
-name = "ext1"                                                                                                         # | || Z=0 | EXT1      ||
+name = "any"                                                                                                          # | || Z=0 | ANY       ||
+alias = "irq"                                                                                                         # | || Z=0 | IRQ_AL    ||
 plane = "ext_reserved"                                                                                                # | || Z=0 | EXT       ||
 group = "ext"                                                                                                         # | || Z=0 | EXT       ||
-role = "Reserved lane for interrupt request (IRQ) vectoring"                                                          # | || Z=0 | ROLE      ||
-x86_64 = "XMM/IRQ"                                                                                                    # | || Z=0 | X86       ||
-arm64 = "NEON/IRQ"                                                                                                    # | || Z=0 | ARM64     ||
-riscv64 = "RVV/IRQ"                                                                                                   # | || Z=0 | RISCV     ||
+role = "Reserved lane for interrupt trap-frame vectoring"                                                             # | || Z=0 | ROLE      ||
+x86_64 = "IDT/tf_ptr"                                                                                                 # | || Z=0 | X86       ||
+arm64 = "ELR/tf_ptr"                                                                                                  # | || Z=0 | ARM64     ||
+riscv64 = "sepc/tf_ptr"                                                                                               # | || Z=0 | RISCV     ||
 storage_offset_bytes = 168                                                                                            # | || Z=0 | OFF=168   ||
-aside = "Receives interrupt vector summary words across Track 0 HAL handlers."                                        # | || Z=-1 | ASIDE    ||
+aside = "Receives interrupt vector summary and trap-frame pointers across HAL handlers."                              # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT-10   ||
 [[registers]]                                                                                                         # | || [E-10 ext]      ||
 index = -10                                                                                                           # | || Z=0 | IDX=-10   ||
 tribble = "-0-"                                                                                                       # | || Z=0 | TRI=-0-   ||
 code = "E-10"                                                                                                         # | || Z=0 | E-10      ||
-name = "ext2"                                                                                                         # | || Z=0 | EXT2      ||
+name = "some"                                                                                                         # | || Z=0 | SOME      ||
+alias = "dma"                                                                                                         # | || Z=0 | DMA_AL    ||
 plane = "ext_reserved"                                                                                                # | || Z=0 | EXT       ||
 group = "ext"                                                                                                         # | || Z=0 | EXT       ||
 role = "Reserved lane for bounded DMA ring transfer descriptors"                                                      # | || Z=0 | ROLE      ||
-x86_64 = "XMM/DMA"                                                                                                    # | || Z=0 | X86       ||
-arm64 = "NEON/DMA"                                                                                                    # | || Z=0 | ARM64     ||
-riscv64 = "RVV/DMA"                                                                                                   # | || Z=0 | RISCV     ||
+x86_64 = "dma_ring"                                                                                                   # | || Z=0 | X86       ||
+arm64 = "dma_ring"                                                                                                    # | || Z=0 | ARM64     ||
+riscv64 = "dma_ring"                                                                                                  # | || Z=0 | RISCV     ||
 storage_offset_bytes = 176                                                                                            # | || Z=0 | OFF=176   ||
 aside = "Holds bounded DMA descriptor pointers without dynamic allocation."                                           # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT-11   ||
@@ -565,27 +631,29 @@ aside = "Holds bounded DMA descriptor pointers without dynamic allocation."     
 index = -11                                                                                                           # | || Z=0 | IDX=-11   ||
 tribble = "--+"                                                                                                       # | || Z=0 | TRI=--+   ||
 code = "E-11"                                                                                                         # | || Z=0 | E-11      ||
-name = "ext3"                                                                                                         # | || Z=0 | EXT3      ||
+name = "those"                                                                                                        # | || Z=0 | THOSE     ||
+alias = "vector"                                                                                                      # | || Z=0 | VEC_AL    ||
 plane = "ext_reserved"                                                                                                # | || Z=0 | EXT       ||
 group = "ext"                                                                                                         # | || Z=0 | EXT       ||
-role = "Reserved lane for SIMD/vector capability flags"                                                               # | || Z=0 | ROLE      ||
-x86_64 = "XMM/AVX"                                                                                                    # | || Z=0 | X86       ||
-arm64 = "NEON/SVE"                                                                                                    # | || Z=0 | ARM64     ||
-riscv64 = "RVV"                                                                                                       # | || Z=0 | RISCV     ||
+role = "Reserved lane for SIMD/vector and FP status flags"                                                            # | || Z=0 | ROLE      ||
+x86_64 = "XMM/MXCSR"                                                                                                  # | || Z=0 | X86       ||
+arm64 = "NEON/FPCR"                                                                                                   # | || Z=0 | ARM64     ||
+riscv64 = "RVV/fcsr"                                                                                                  # | || Z=0 | RISCV     ||
 storage_offset_bytes = 184                                                                                            # | || Z=0 | OFF=184   ||
-aside = "Tracks CPU vector width so batch codecs scale safely when supported."                                        # | || Z=-1 | ASIDE    ||
+aside = "Tracks CPU vector width and FP status so batch codecs scale safely."                                         # | || Z=-1 | ASIDE    ||
 # || | ---[ B.4.2: GPU Display VRAM Cap & Thermal Power Lanes (`E-12..E-13`, Offsets `192..200`) ]--------------------- | || [B.4.2] EXT_B   ||
 [[registers]]                                                                                                         # | || [E-12 ext]      ||
 index = -12                                                                                                           # | || Z=0 | IDX=-12   ||
 tribble = "--0"                                                                                                       # | || Z=0 | TRI=--0   ||
 code = "E-12"                                                                                                         # | || Z=0 | E-12      ||
-name = "ext4"                                                                                                         # | || Z=0 | EXT4      ||
+name = "these"                                                                                                        # | || Z=0 | THESE     ||
+alias = "surface"                                                                                                     # | || Z=0 | SURF_AL   ||
 plane = "ext_reserved"                                                                                                # | || Z=0 | EXT       ||
 group = "ext"                                                                                                         # | || Z=0 | EXT       ||
 role = "Reserved lane for GPU display vs compute VRAM cap"                                                            # | || Z=0 | ROLE      ||
-x86_64 = "gpu_cap"                                                                                                    # | || Z=0 | X86       ||
-arm64 = "gpu_cap"                                                                                                     # | || Z=0 | ARM64     ||
-riscv64 = "gpu_cap"                                                                                                   # | || Z=0 | RISCV     ||
+x86_64 = "gpu_vram"                                                                                                   # | || Z=0 | X86       ||
+arm64 = "gpu_vram"                                                                                                    # | || Z=0 | ARM64     ||
+riscv64 = "gpu_vram"                                                                                                  # | || Z=0 | RISCV     ||
 storage_offset_bytes = 192                                                                                            # | || Z=0 | OFF=192   ||
 aside = "Protects non-headless desktop display VRAM before AI compute claims space."                                  # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT-13   ||
@@ -593,13 +661,14 @@ aside = "Protects non-headless desktop display VRAM before AI compute claims spa
 index = -13                                                                                                           # | || Z=0 | IDX=-13   ||
 tribble = "---"                                                                                                       # | || Z=0 | TRI=---   ||
 code = "E-13"                                                                                                         # | || Z=0 | E-13      ||
-name = "ext5"                                                                                                         # | || Z=0 | EXT5      ||
+name = "us"                                                                                                           # | || Z=0 | US_PWR    ||
+alias = "power"                                                                                                       # | || Z=0 | PWR_AL    ||
 plane = "ext_reserved"                                                                                                # | || Z=0 | EXT       ||
 group = "ext"                                                                                                         # | || Z=0 | EXT       ||
 role = "Reserved lane for AC/battery power and thermal headroom"                                                      # | || Z=0 | ROLE      ||
-x86_64 = "pwr_csr"                                                                                                    # | || Z=0 | X86       ||
-arm64 = "pwr_csr"                                                                                                     # | || Z=0 | ARM64     ||
-riscv64 = "pwr_csr"                                                                                                   # | || Z=0 | RISCV     ||
+x86_64 = "pwr_therm"                                                                                                  # | || Z=0 | X86       ||
+arm64 = "pwr_therm"                                                                                                   # | || Z=0 | ARM64     ||
+riscv64 = "pwr_therm"                                                                                                 # | || Z=0 | RISCV     ||
 storage_offset_bytes = 200                                                                                            # | || Z=0 | OFF=200   ||
 aside = "Reports thermal or battery throttling early so schedulers ease load."                                        # | || Z=-1 | ASIDE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||

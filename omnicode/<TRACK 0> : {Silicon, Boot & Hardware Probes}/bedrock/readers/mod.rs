@@ -1,31 +1,31 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Floor 4 Dual Readers Sub-Orchestrator Hub (Rust)              | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | Track 0 Floor 5 Readers Sub-Orchestrator Hub (Rust)                   | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
 // +======================================================================================================================+===================+
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
 // || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/bedrock/readers/mod.rs                             | || [M.1] FILE      ||
 // || | @id            omnicode.track0.bedrock.readers                                                                  | || [M.2] IDENTITY  ||
 // || | @group         track0.bedrock.rust                                                                              | || [M.2] GROUP     ||
-// || | @layer         Track 0 Layer 1 - Floor 4 Dual Sentinels & Registers Reader Hub (`sentinels`, `registers`)       | || [M.2] LAYER     ||
+// || | @layer         Track 0 Layer 1 - Floor 5 Readers Hub (Leaf 0 `tablet`, `sentinels`, `registers`)                | || [M.2] LAYER     ||
 // || | @archetype     bedrock_module | facade_sub_orchestrator                                                         | || [M.2] KIND      ||
 // || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-28                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-28                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-11                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
-// || | @system        OmniCode Track 0 Silicon ABI Dual Schema & Generic Fallback Readers (`SentinelTable`/`RegTable`) | || [M.4] SYSTEM    ||
-// || | @role          1:1 Rust no_std Mirror of readers.h (Mounts sentinels/registers/tablet & Locks 0x07 Coherence)   | || [M.4] ROLE      ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; no_std pure core Floor 4 Sub-Orchestrator)                    | || [M.4] MATURITY  ||
+// || | @system        OmniCode Track 0 Silicon ABI Dual Schema & Pre-Seed Surface Readers (`Sentinel`/`Reg`/`Tablet`)  | || [M.4] SYSTEM    ||
+// || | @role          1:1 Rust no_std Mirror of readers.h (Leaf 0 tablet -> sentinels -> registers; 0x07 Pass-1)       | || [M.4] ROLE      ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; no_std pure core Floor 5 Sub-Orchestrator)                    | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 #![no_std] pure core | zero_unsafe | ALLOC_ZERO_HEAP                       | || [M.5] CHASSIS   ||
-// || | @scale         O(1) 3-bit Floor 4 limb coherence (`0x00..=0x07`, 8 of 8) & composite self-audit                 | || [M.5] SCALE     ||
-// || | @seams         in: readers/{sentinels,registers,tablet}.rs | out: lib.rs, include/bedrock/readers/readers.h     | || [M.6] SEAMS     ||
+// || | @scale         O(1) 3-bit Pass-1 Floor 5 limb coherence (`0x00..=0x07`, 8 of 8) & composite self-audit          | || [M.5] SCALE     ||
+// || | @seams         in: readers/{tablet,sentinels,registers}.rs | out: lib.rs, include/bedrock/readers/readers.h     | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Strictly pure core:: only (#![no_std], zero std, zero unsafe, zero heap allocations).         | || [M.6] INVAR 2   ||
-// || |                3. Enforces 8-of-8 independent 3-limb coherence (`sentinels | registers | tablet`).              | || [M.6] INVAR 3   ||
+// || |                3. Enforces 8-of-8 independent 3-limb coherence (`tablet | sentinels | registers`).              | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv Amos 7:13                                                                                      : || [Z:-1] KJV (0)  ||
@@ -38,19 +38,19 @@
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --+ || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
-// ||   :   For Everyday Builders: One clean Floor 4 doorway uniting sentinel and register file readers in Rust.        : || [Z:-1] HUMAN    ||
-// ||   :   For Systems Programmers & Architects: Pure facade_umbrella mirror of readers.h mounting sentinels &         : || [M.8] ENGINE    ||
-// ||   :     registers, re-exporting public parsers cleanly with 0x00..=0x03 coherence and readers_self_audit().       : || [M.8] ENGINE2   ||
+// ||   :   For Everyday Builders: One clean Floor 5 doorway uniting pre-seed tablet, sentinel & register readers.      : || [Z:-1] HUMAN    ||
+// ||   :   For Systems Programmers & Architects: Pure facade_umbrella mirror of readers.h mounting Leaf 0 tablet ->    : || [M.8] ENGINE    ||
+// ||   :     sentinels -> registers, re-exporting public parsers with 0x00..=0x07 coherence and readers_self_audit().  : || [M.8] ENGINE2   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --+ || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 4 Mounts, Exports & Bits   | [Z:+1] OPN      || [Z:+1] OPENING  ||
-// || Chambers: O.1 Docs/Mods | O.2 Firewall/Exports | O.3 2-Bit Stage Pins | O.4 OMIT | O.5 Model | O.6 Gate             || [Z:0] BLUEPRINT ||
+// || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 5 Mounts, Exports & Bits   | [Z:+1] OPN      || [Z:+1] OPENING  ||
+// || Chambers: O.1 Docs/Mods | O.2 Firewall/Exports | O.3 3-Bit Stage Pins | O.4 OMIT | O.5 Model | O.6 Gate             || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [O.1] OPEN      ||
 // || +---[ O.1: Module Documentation & Submodule Mounts | Z=0 MACHINE SURFACE ]----------------------------------------+ || [O.1] Z=0 BOX   ||
-/*! Floor 4 dual `.toml`/`.tablet` readers (`sentinels`, `registers`, and generic `tablet`). */                      // | || [O.1] DOC_M1    ||
+/*! Floor 5 `.toml`/`.tablet` readers (Leaf 0 `tablet`, `sentinels`, and `registers`). */                            // | || [O.1] DOC_M1    ||
 /*! */                                                                                                               // | || [O.1] DOC_M2    ||
 /*! # Examples */                                                                                                    // | || [O.1] DOC_M3    ||
 /*! */                                                                                                               // | || [O.1] DOC_M4    ||
@@ -59,25 +59,15 @@
 /*! assert!(readers_mask_is_coherent(0x07)); */                                                                      // | || [O.1] DOC_M7    ||
 /*! assert!(readers_self_audit().is_ok()); */                                                                        // | || [O.1] DOC_M8    ||
 /*! ``` */                                                                                                           // | || [O.1] DOC_M9    ||
-/** Floor 4 Limb 0 dual `.toml` and `.tablet` [`crate::sentinels::SentinelTable`] reader. */                         // | || [O.1] DOC_SNT   ||
-pub mod sentinels;                                                                                                   // | || [O.1] MOD_SNT   ||
-/** Floor 4 Limb 1 dual `.toml` and `.tablet` [`crate::registers::RegisterTable`] reader. */                         // | || [O.1] DOC_REG   ||
-pub mod registers;                                                                                                   // | || [O.1] MOD_REG   ||
-/** Floor 4 Limb 2 generic `.toml` and `.tablet` fallback reader when specialists decline. */                        // | || [O.1] DOC_TAB   ||
+/** Floor 5 Leaf 0 Stage-0 `.toml` and pre-seed `.tablet` surface stream (not a catch-all). */                       // | || [O.1] DOC_TAB   ||
 pub mod tablet;                                                                                                      // | || [O.1] MOD_TAB   ||
+/** Floor 5 Leaf 1 dual `.toml` and `.tablet` [`crate::sentinels::SentinelTable`] reader. */                         // | || [O.1] DOC_SNT   ||
+pub mod sentinels;                                                                                                   // | || [O.1] MOD_SNT   ||
+/** Floor 5 Leaf 2 dual `.toml` and `.tablet` [`crate::registers::RegisterTable`] reader. */                         // | || [O.1] DOC_REG   ||
+pub mod registers;                                                                                                   // | || [O.1] MOD_REG   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Zero-Std Firewall & Clean Flat Re-Exports | Z=0 FIREWALL ]---------------------------------------------+ || [O.2] Z=0 BOX   ||
-pub use registers::{                                                                                                 // | || [O.2] EXP_RG1   ||
-    REGISTER_READER_MODULE_ID, is_register_reader_ready, parse_registers_tablet,                                     // | || [O.2] EXP_RG2   ||
-    parse_registers_tablet_with_trace, parse_registers_toml, parse_registers_toml_with_trace,                        // | || [O.2] EXP_RG3   ||
-    register_reader_self_audit, register_reader_status,                                                              // | || [O.2] EXP_RG4   ||
-};                                                                                                                   // | || [O.2] EXP_RGE   ||
-pub use sentinels::{                                                                                                 // | || [O.2] EXP_SN1   ||
-    SENTINEL_READER_MODULE_ID, is_sentinel_reader_ready, parse_sentinels_tablet,                                     // | || [O.2] EXP_SN2   ||
-    parse_sentinels_tablet_with_trace, parse_sentinels_toml, parse_sentinels_toml_with_trace,                        // | || [O.2] EXP_SN3   ||
-    sentinel_reader_self_audit, sentinel_reader_status,                                                              // | || [O.2] EXP_SN4   ||
-};                                                                                                                   // | || [O.2] EXP_SNE   ||
 pub use tablet::{                                                                                                    // | || [O.2] EXP_TB1   ||
     GenericRecord, GenericRecordKind, GenericTabletDoc, TABLET_READER_MODULE_ID,                                     // | || [O.2] EXP_TB2   ||
     detect_document_format, is_tablet_reader_ready, parse_any_document,                                              // | || [O.2] EXP_TB3   ||
@@ -85,45 +75,55 @@ pub use tablet::{                                                               
     parse_generic_toml, parse_generic_toml_with_visitor, tablet_reader_self_audit,                                   // | || [O.2] EXP_TB5   ||
     tablet_reader_status,                                                                                            // | || [O.2] EXP_TB6   ||
 };                                                                                                                   // | || [O.2] EXP_TBE   ||
+pub use sentinels::{                                                                                                 // | || [O.2] EXP_SN1   ||
+    SENTINEL_READER_MODULE_ID, is_sentinel_reader_ready, parse_sentinels_tablet,                                     // | || [O.2] EXP_SN2   ||
+    parse_sentinels_tablet_with_trace, parse_sentinels_toml, parse_sentinels_toml_with_trace,                        // | || [O.2] EXP_SN3   ||
+    sentinel_reader_self_audit, sentinel_reader_status,                                                              // | || [O.2] EXP_SN4   ||
+};                                                                                                                   // | || [O.2] EXP_SNE   ||
+pub use registers::{                                                                                                 // | || [O.2] EXP_RG1   ||
+    REGISTER_READER_MODULE_ID, is_register_reader_ready, parse_registers_tablet,                                     // | || [O.2] EXP_RG2   ||
+    parse_registers_tablet_with_trace, parse_registers_toml, parse_registers_toml_with_trace,                        // | || [O.2] EXP_RG3   ||
+    register_reader_self_audit, register_reader_status,                                                              // | || [O.2] EXP_RG4   ||
+};                                                                                                                   // | || [O.2] EXP_RGE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
-// || +---[ O.3: Orthogonal 3-Bit Stage Pins & 0x07 Ceiling | Z=0 PINS ]------------------------------------------------+ || [O.3] Z=0 BOX   ||
-/** Track 0 Floor 4 readers orchestrator interface revision pinned to `Rev 5`. */                                    // | || [O.3] DOC_REV   ||
+// || +---[ O.3: Orthogonal 3-Bit Pass-1 Stage Pins & 0x07 Ceiling (Pass-2 0x08..0x80) | Z=0 PINS ]---------------------+ || [O.3] Z=0 BOX   ||
+/** Track 0 Floor 5 readers orchestrator interface revision pinned to `Rev 5`. */                                    // | || [O.3] DOC_REV   ||
 pub const READERS_INTERFACE_REV: u32 = 5;                                                                            // | || [O.3] IF_REV    ||
-/** Number of discrete Floor 4 reader limbs under `bedrock::readers` (`3`). */                                       // | || [O.3] DOC_SC    ||
+/** Number of active Pass-1 Floor 5 reader limbs under `bedrock::readers` (`3`). */                                  // | || [O.3] DOC_SC    ||
 pub const READERS_SUBMODULE_COUNT: usize = 3;                                                                        // | || [O.3] SUB_CNT   ||
 /** Stage bit `0x01`: `sentinels` dual reader (`readers/sentinels.h`). */                                            // | || [O.3] DOC_BS    ||
 pub const READERS_BIT_SENTINELS: u8 = 0x01;                                                                          // | || [O.3] BIT_S     ||
 /** Stage bit `0x02`: `registers` dual reader (`readers/registers.h`). */                                            // | || [O.3] DOC_BR    ||
 pub const READERS_BIT_REGISTERS: u8 = 0x02;                                                                          // | || [O.3] BIT_R     ||
-/** Stage bit `0x04`: `tablet` generic fallback reader (`readers/tablet.h`). */                                      // | || [O.3] DOC_BT    ||
+/** Stage bit `0x04`: Leaf 0 `tablet` Stage-0 pre-seed surface stream (`readers/tablet.h`). */                       // | || [O.3] DOC_BT    ||
 pub const READERS_BIT_TABLET: u8 = 0x04;                                                                             // | || [O.3] BIT_T     ||
-/** Empty Floor 4 readers mask (`0x00`). */                                                                          // | || [O.3] DOC_M0    ||
+/** Empty Floor 5 readers mask (`0x00`). */                                                                          // | || [O.3] DOC_M0    ||
 pub const READERS_MASK_NONE: u8 = 0x00;                                                                              // | || [O.3] MSK_0     ||
-/** Sentinels-only Floor 4 limb mask (`0x01`). */                                                                    // | || [O.3] DOC_M1    ||
+/** Sentinels-only Floor 5 limb mask (`0x01`). */                                                                    // | || [O.3] DOC_M1    ||
 pub const READERS_MASK_SENTINELS: u8 = 0x01;                                                                         // | || [O.3] MSK_1     ||
-/** Registers-only Floor 4 limb mask (`0x02`). */                                                                    // | || [O.3] DOC_M2    ||
+/** Registers-only Floor 5 limb mask (`0x02`). */                                                                    // | || [O.3] DOC_M2    ||
 pub const READERS_MASK_REGISTERS: u8 = 0x02;                                                                         // | || [O.3] MSK_2     ||
-/** Tablet fallback-only Floor 4 limb mask (`0x04`). */                                                              // | || [O.3] DOC_M4    ||
+/** Leaf 0 tablet-only Floor 5 limb mask (`0x04`). */                                                                // | || [O.3] DOC_M4    ||
 pub const READERS_MASK_TABLET: u8 = 0x04;                                                                            // | || [O.3] MSK_4     ||
-/** Full 3-limb Floor 4 readers mask (`sentinels | registers | tablet = 0x07`). */                                   // | || [O.3] DOC_M7    ||
+/** Full Pass-1 3-limb Floor 5 readers mask (`tablet | sentinels | registers = 0x07`). */                            // | || [O.3] DOC_M7    ||
 pub const READERS_MASK_ALL: u8 = 0x07;                                                                               // | || [O.3] MSK_7     ||
-/** Compiled Floor 4 mask in safe pure Rust (`0x07`). */                                                             // | || [O.3] DOC_ACT   ||
+/** Compiled Pass-1 Floor 5 mask in safe pure Rust (`0x07`). */                                                      // | || [O.3] DOC_ACT   ||
 pub const READERS_ACTIVE_MASK_RUST: u8 = READERS_MASK_ALL;                                                           // | || [O.3] ACT_MSK   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
 // || +---[ O.4: [OMITTED] Parser PODs Owned by Submodules | Z=0 OMITTED ]----------------------------------------------+ || [O.4] Z=0 BOX   ||
-// || | NOTE: Sentinel readers live in sentinels.rs, register in registers.rs, generic fallback in tablet.rs.           | || [O.4] NOTE      ||
+// || | NOTE: Leaf 0 surface stream lives in tablet.rs, sentinels in sentinels.rs, registers in registers.rs.           | || [O.4] NOTE      ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 RECESSED SANCTUARY ] ----------------------------------------------+ || [O.5] Z=-1 BOX  ||
-// ||   : For Everyday Builders: Groups both TOML/tablet readers cleanly on Floor 4 matching C readers.h 1:1.           : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Pure core hub pinning 0x00..=0x03 independent limbs with 0 unsafe.      : || [Z:-1] ENGINE   ||
+// ||   : For Everyday Builders: Groups Floor 5 TOML/tablet readers cleanly matching C readers.h 1:1.                   : || [Z:-1] HUMAN    ||
+// ||   : For Systems Programmers & Architects: Pure core hub pinning 0x00..=0x07 Pass-1 limbs with 0 unsafe.           : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --+ || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture no_std=true|zero_deps=true|zero_heap=true|zero_unsafe=true                                    : || [O.6] PROMISE   ||
-// ||   : Both Floor 4 Rust reader limbs mounted and re-exported cleanly; entering Block 3 coherence gate.              : || [O.6] READY     ||
+// ||   : Pass-1 Floor 5 Rust reader limbs mounted Leaf 0 -> Leaf 2; entering Block 3 coherence gate.                   : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --+ || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
@@ -134,12 +134,12 @@ pub const READERS_ACTIVE_MASK_RUST: u8 = READERS_MASK_ALL;                      
 // ||                                                                                                                     || [B.0] OPEN      ||
 // || +---[ B.0: Internal Org Chart & Readers Hub Cogs | Z=0 NAVIGATION MAP ]-------------------------------------------+ || [B.0] Z=0 BOX   ||
 // || | - [B.1] [Square]   Mask Coherence : `readers_mask_is_coherent` mirroring C `omni_readers_mask_is_coherent`.     | || [B.0] COG_1     ||
-// || | - [B.2] {Circle}   Hub Health     : `readers_all_leaves_ready` verifying both Floor 4 limbs end-to-end.         | || [B.0] COG_2     ||
-// || |  For Everyday Builders: Rejects unknown stage bits and checks both schema readers together before boot.         | || [B.0] HUMAN     ||
+// || | - [B.2] {Circle}   Hub Health     : `readers_all_leaves_ready` verifying Pass-1 Floor 5 limbs end-to-end.       | || [B.0] COG_2     ||
+// || |  For Everyday Builders: Rejects unknown stage bits and checks all active readers together before boot.          | || [B.0] HUMAN     ||
 // || |  For Systems Programmers: Zero-heap pure core facade_umbrella mirror of readers.h 0x00..=0x07 limb rules.       | || [B.0] SYSTEMS   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
-// || +---[ B.1: [Square] Pure 3-Bit Floor 4 Independent Limb Coherence Rule | Z=0 COGS ]-------------------------------+ || [B.1] Z=0 BOX   ||
+// || +---[ B.1: [Square] Pure 3-Bit Floor 5 Independent Limb Coherence Rule | Z=0 COGS ]-------------------------------+ || [B.1] Z=0 BOX   ||
 /** Mirrors C `omni_readers_mask_is_coherent()` across 3 limbs (`0x00..=0x07`, `8` of `8`). */                       // | || [B.1] D_MK      ||
 /** */                                                                                                               // | || [B.1] D_MK2     ||
 /** # Examples */                                                                                                    // | || [B.1] D_MKEX    ||
@@ -155,7 +155,7 @@ pub const fn readers_mask_is_coherent(mask: u8) -> bool {                       
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||                                                                                                                     || [B.2] OPEN      ||
 // || +---[ B.2: {Circle} Three-Limb Readers Orchestrator Health Helper | Z=0 COGS ]------------------------------------+ || [B.2] Z=0 BOX   ||
-/** Returns `true` when `sentinels`, `registers` and `tablet` readers all report ready cleanly. */                   // | || [B.2] D_SR      ||
+/** Returns `true` when `tablet`, `sentinels` and `registers` readers all report ready cleanly. */                   // | || [B.2] D_SR      ||
 /** */                                                                                                               // | || [B.2] D_SR2     ||
 /** # Examples */                                                                                                    // | || [B.2] D_SREX    ||
 /** ``` */                                                                                                           // | || [B.2] D_SR3     ||
@@ -163,14 +163,14 @@ pub const fn readers_mask_is_coherent(mask: u8) -> bool {                       
 /** ``` */                                                                                                           // | || [B.2] D_SR5     ||
 #[must_use]                                                                                                          // | || [B.2] SR_AT     ||
 pub fn readers_all_leaves_ready() -> bool {                                                                          // | || [B.2] FN_SR     ||
-    sentinels::is_sentinel_reader_ready()                                                                            // | || [B.2] SR_B1     ||
+    tablet::is_tablet_reader_ready()                                                                                 // | || [B.2] SR_B3     ||
+        && sentinels::is_sentinel_reader_ready()                                                                     // | || [B.2] SR_B1     ||
         && registers::is_register_reader_ready()                                                                     // | || [B.2] SR_B2     ||
-        && tablet::is_tablet_reader_ready()                                                                          // | || [B.2] SR_B3     ||
 }                                                                                                                    // | || [B.2] FN_SRE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // ||   + - [ WHY: Dual-Audience Operational Rationale | Z=-1 SANCTUARY ] ----------------------------------------------+ || [Z:-1] WHY      ||
-// ||   : For Everyday Builders: Confirms sentinel, register & fallback parsers compose inside Track 0 bedrock.         : || [Z:-1] HUMAN    ||
-// ||   : For Systems Programmers & Architects: Zero heap allocations, zero unsafe code, pure hub over 3 Floor 4 limbs. : || [Z:-1] ENGINE   ||
+// ||   : For Everyday Builders: Confirms tablet, sentinel & register parsers compose inside Track 0 bedrock.           : || [Z:-1] HUMAN    ||
+// ||   : For Systems Programmers & Architects: Zero heap allocations, zero unsafe code, pure hub over Floor 5 limbs.   : || [Z:-1] ENGINE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --+ || [Z:-1] FLOOR    ||
 // ||   + - [ BODY CONTRACT | Z=-1 SANCTUARY ] -------------------------------------------------------------------------+ || [Z:-1] CONTRACT ||
 // ||   : @body_contract archetype=operational|subsystems=2|no_std=true|zero_heap=true                                  : || [Z:-1] PROMISE  ||
@@ -195,7 +195,7 @@ pub fn readers_all_leaves_ready() -> bool {                                     
 // || |   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - +   | || [A.0] Z=-1 END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
-// || +---[ A.1: [VERIFY] Compile-Time Floor 4 Hub Bitmask & Submodule Pins | Z=0 PINS ]--------------------------------+ || [A.1] Z=0 BOX   ||
+// || +---[ A.1: [VERIFY] Compile-Time Floor 5 Hub Bitmask & Submodule Pins | Z=0 PINS ]--------------------------------+ || [A.1] Z=0 BOX   ||
 const _: () = assert!(READERS_SUBMODULE_COUNT == 3 && READERS_INTERFACE_REV == 5);                                   // | || [A.1] PIN_CNT   ||
 const _: () = assert!(                                                                                               // | || [A.1] PIN_MSKA  ||
     (READERS_BIT_SENTINELS | READERS_BIT_REGISTERS | READERS_BIT_TABLET) == READERS_MASK_ALL                         // | || [A.1] PIN_MSKB1 ||
@@ -203,11 +203,11 @@ const _: () = assert!(                                                          
 );                                                                                                                   // | || [A.1] PIN_MSK   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
-// || +---[ A.2: [VALIDATE] Composite Floor 4 Readers Orchestrator Self-Audit | Z=0 AUDIT ]-----------------------------+ || [A.2] Z=0 BOX   ||
-/** Audits `sentinels`, `registers`, `tablet` & `0x00..=0x07` limb coherence cleanly. */                             // | || [A.2] DOC_SA1   ||
+// || +---[ A.2: [VALIDATE] Composite Floor 5 Readers Orchestrator Self-Audit | Z=0 AUDIT ]-----------------------------+ || [A.2] Z=0 BOX   ||
+/** Audits `tablet`, `sentinels`, `registers` & `0x00..=0x07` limb coherence cleanly. */                             // | || [A.2] DOC_SA1   ||
 /** */                                                                                                               // | || [A.2] DOC_SA2   ||
 /** # Errors */                                                                                                      // | || [A.2] DOC_SAE   ||
-/** Returns static diagnostic if any Floor 4 limb or `0x00..=0x07` invariant drifts. */                              // | || [A.2] DOC_SA3   ||
+/** Returns static diagnostic if any Floor 5 limb or `0x00..=0x07` invariant drifts. */                              // | || [A.2] DOC_SA3   ||
 /** */                                                                                                               // | || [A.2] DOC_SA4   ||
 /** # Examples */                                                                                                    // | || [A.2] DOC_SA5   ||
 /** ``` */                                                                                                           // | || [A.2] DOC_SA6   ||
@@ -220,12 +220,12 @@ pub fn readers_self_audit() -> Result<(), &'static str> {                       
     {                                                                                                                // | || [A.2] SA_MB     ||
         return Err("readers self-audit failed: limb coherence gate drifted");                                        // | || [A.2] SA_MERR   ||
     }                                                                                                                // | || [A.2] SA_ME     ||
+    tablet::tablet_reader_self_audit()?;                                                                             // | || [A.2] SA_TAB    ||
     sentinels::sentinel_reader_self_audit()?;                                                                        // | || [A.2] SA_SNT    ||
     registers::register_reader_self_audit()?;                                                                        // | || [A.2] SA_REG    ||
-    tablet::tablet_reader_self_audit()?;                                                                             // | || [A.2] SA_TAB    ||
-    if sentinels::SENTINEL_READER_MODULE_ID.is_empty()                                                               // | || [A.2] SA_ID1    ||
+    if tablet::TABLET_READER_MODULE_ID.is_empty()                                                                    // | || [A.2] SA_ID3    ||
+        || sentinels::SENTINEL_READER_MODULE_ID.is_empty()                                                           // | || [A.2] SA_ID1    ||
         || registers::REGISTER_READER_MODULE_ID.is_empty()                                                           // | || [A.2] SA_ID2    ||
-        || tablet::TABLET_READER_MODULE_ID.is_empty()                                                                // | || [A.2] SA_ID3    ||
     {                                                                                                                // | || [A.2] SA_IDB    ||
         return Err("readers self-audit failed: limb module ID empty");                                               // | || [A.2] SA_IDE    ||
     }                                                                                                                // | || [A.2] SA_IDE2   ||
@@ -233,7 +233,7 @@ pub fn readers_self_audit() -> Result<(), &'static str> {                       
 }                                                                                                                    // | || [A.2] FN_SAE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // ||                                                                                                                     || [A.3] OPEN      ||
-// || +---[ A.3: Four-Section Ontological Floor 4 Hub Test Suite | Z=0 SUITE ]------------------------------------------+ || [A.3] Z=0 BOX   ||
+// || +---[ A.3: Four-Section Ontological Floor 5 Hub Test Suite | Z=0 SUITE ]------------------------------------------+ || [A.3] Z=0 BOX   ||
 #[cfg(test)]                                                                                                         // | || [A.3] CFG_TEST  ||
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.3] ALLOW     ||
 mod tests {                                                                                                          // | || [A.3] MOD_T     ||
@@ -292,10 +292,10 @@ mod tests {                                                                     
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
 // || +---[ C.1: Epilogue Readiness Probe & Status Handshake | Z=0 PORT ]-----------------------------------------------+ || [C.1] Z=0 BOX   ||
-/** Returns `true` when all 3 Floor 4 readers pass [`readers_self_audit`]. */                                        // | || [C.1] DOC_RDY   ||
+/** Returns `true` when all 3 Pass-1 Floor 5 readers pass [`readers_self_audit`]. */                                 // | || [C.1] DOC_RDY   ||
 #[must_use]                                                                                                          // | || [C.1] MU_RDY    ||
 pub fn is_readers_ready() -> bool { readers_self_audit().is_ok() }                                                   // | || [C.1] FN_RDY    ||
-/** Returns `"READY"` or `"UNAVAILABLE"` for Track 0 Floor 4 readers queries. */                                     // | || [C.1] DOC_STS   ||
+/** Returns `"READY"` or `"UNAVAILABLE"` for Track 0 Floor 5 readers queries. */                                     // | || [C.1] DOC_STS   ||
 #[must_use]                                                                                                          // | || [C.1] MU_STS    ||
 pub fn readers_status() -> &'static str {                                                                            // | || [C.1] FN_STS1   ||
     if is_readers_ready() { "READY" } else { "UNAVAILABLE" }                                                         // | || [C.1] FN_STS2   ||
@@ -303,14 +303,14 @@ pub fn readers_status() -> &'static str {                                       
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 2 hub pins + composite self_audit + 4 test sections green; 3 Floor 4 readers live.               | || [C.2] +1 OK     ||
-// || |  0:AWAIT    -> Partial limb staged cleanly awaiting companion `.toml`, `.tablet`, or fallback mount.            | || [C.2]  0 AWAIT  ||
+// || | +1:PROCEED  -> 2 hub pins + composite self_audit + 4 test sections green; 3 Pass-1 Floor 5 readers live.        | || [C.2] +1 OK     ||
+// || |  0:AWAIT    -> Partial limb staged cleanly awaiting companion `.toml`, `.tablet`, or Pass-2 reader mount.       | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Out-of-range limb bits, wall fracture, or TOML/tablet mismatch snaps transaction back.           | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Submodule ID drift or W^X shebang halts reader intake ahead of Track 1 dispatch.                 | || [C.2] NULL HALT ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // ||                                                                                                                     || [C.3] OPEN      ||
 // || +---[ C.3: Canonical Track 0 Readers Module Identity Seal | Z=0 SEAL ]--------------------------------------------+ || [C.3] Z=0 BOX   ||
-/** Canonical identifier for the Track 0 Floor 4 readers orchestrator module. */                                     // | || [C.3] DOC_ID    ||
+/** Canonical identifier for the Track 0 Floor 5 readers orchestrator module. */                                     // | || [C.3] DOC_ID    ||
 pub const READERS_MODULE_ID: &str = "omnicode.track0.bedrock.readers";                                               // | || [C.3] MOD_ID    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||                                                                                                                     || [C.4] OPEN      ||

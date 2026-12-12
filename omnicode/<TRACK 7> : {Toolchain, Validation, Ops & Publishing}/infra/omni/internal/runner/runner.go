@@ -127,12 +127,14 @@ type Options struct {                                                           
     Target      string                                                                                               // | || [O.5] OPT_TGT   ||
     SubArg      string                                                                                               // | || [O.5] OPT_SUB   ||
     Preset      string                                                                                               // | || [O.5] OPT_PRE   ||
+    Label       string                                                                                               // | || [O.5] OPT_LBL   ||
     StartDir    string                                                                                               // | || [O.5] OPT_DIR   ||
     DryRun      bool                                                                                                 // | || [O.5] OPT_DRY   ||
     Verbose     bool                                                                                                 // | || [O.5] OPT_VRB   ||
     Reconfigure bool                                                                                                 // | || [O.5] OPT_REC   ||
     WriteFmt    bool                                                                                                 // | || [O.5] OPT_WRT   ||
     Release     bool                                                                                                 // | || [O.5] OPT_REL   ||
+    NoTools     bool                                                                                                 // | || [O.5] OPT_NOTL  ||
 }                                                                                                                    // | || [O.5] OPT_END   ||
                                                                                                                      // | || [O.5] SP_5A     ||
 // Context bundles discovered workspace state, manifest, stdout/stderr, and CLI options.                             // | || [O.5] DOC_CTX   ||
@@ -184,8 +186,14 @@ func writeHelp(out io.Writer) {                                                 
     _, _ = fmt.Fprintln(out, "  seal [t0|t7|all]      Verify ALGO-02 V2 seals across files")                         // | || [B.1] HLP_11    ||
     _, _ = fmt.Fprintln(out, "  track [t0|t7|all]     Run full omnicheck track directory audit")                     // | || [B.1] HLP_12    ||
     _, _ = fmt.Fprintln(out, "  playtest [t0]         Run Track 0 track0_playtest live harness")                     // | || [B.1] HLP_13    ||
+    _, _ = fmt.Fprintln(out, "  watchman              Run Track 0 track0_watchman sentinel")                         // | || [B.1] HLP_13A   ||
+    _, _ = fmt.Fprintln(out, "  bare-metal            Check Track 0 no_std bare_metal target")                       // | || [B.1] HLP_13B   ||
+    _, _ = fmt.Fprintln(out, "  ctest [label]         Build & run Track 0 CTest (optional label)")                   // | || [B.1] HLP_13C   ||
+    _, _ = fmt.Fprintln(out, "  cmake [audit|gcc|clang|release] Audit CMake House or run preset")                    // | || [B.1] HLP_13D   ||
+    _, _ = fmt.Fprintln(out, "  bios [audit|sync]     Audit CPI-SI BIOS or sync ![.agents] mirror")                  // | || [B.1] HLP_13E   ||
     _, _ = fmt.Fprintln(out, "  gate [t0|t7|all]      Run full build+test+lint+track+fmt+seal")                      // | || [B.1] HLP_14    ||
-    _, _ = fmt.Fprintln(out, "Flags: --dry-run --release -v --preset <name> --reconfigure --write")                  // | || [B.1] HLP_15    ||
+    _, _ = fmt.Fprintln(out, "Flags: --dry-run --release -v --preset <n> --reconfigure --write")                     // | || [B.1] HLP_15    ||
+    _, _ = fmt.Fprintln(out, "       --no-tools -L|--label <label>")                                                 // | || [B.1] HLP_16    ||
 }                                                                                                                    // | || [B.1] HLP_END   ||
                                                                                                                      // | || [B.1] SP_B1A    ||
 // ParseArgs validates POSIX flags and subcommand arguments deterministically.                                       // | || [B.1] DOC_PA    ||
@@ -211,6 +219,14 @@ func ParseArgs(args []string) (Options, error) {                                
             opts.WriteFmt = true                                                                                     // | || [B.1] SET_WRT   ||
         case "--release", "-r", "--opt":                                                                             // | || [B.1] FL_REL    ||
             opts.Release = true                                                                                      // | || [B.1] SET_REL   ||
+        case "--no-tools":                                                                                           // | || [B.1] FL_NOTL   ||
+            opts.NoTools = true                                                                                      // | || [B.1] SET_NOTL  ||
+        case "-L", "--label":                                                                                        // | || [B.1] FL_LBL    ||
+            if i+1 >= len(args) {                                                                                    // | || [B.1] CHK_LV    ||
+                return opts, errors.New("--label requires a value")                                                  // | || [B.1] ERR_LV    ||
+            }                                                                                                        // | || [B.1] END_LV    ||
+            i++                                                                                                      // | || [B.1] INC_LBL   ||
+            opts.Label = args[i]                                                                                     // | || [B.1] SET_LBL   ||
         case "--preset":                                                                                             // | || [B.1] FL_PRE    ||
             if i+1 >= len(args) {                                                                                    // | || [B.1] CHK_PV    ||
                 return opts, errors.New("--preset requires a value")                                                 // | || [B.1] ERR_PV    ||
@@ -222,6 +238,10 @@ func ParseArgs(args []string) (Options, error) {                                
                 opts.Preset = strings.TrimPrefix(a, "--preset=")                                                     // | || [B.1] SET_EQP   ||
                 continue                                                                                             // | || [B.1] CONT_EQP  ||
             }                                                                                                        // | || [B.1] END_EQP   ||
+            if strings.HasPrefix(a, "--label=") {                                                                    // | || [B.1] EQ_LBL    ||
+                opts.Label = strings.TrimPrefix(a, "--label=")                                                       // | || [B.1] SET_EQL   ||
+                continue                                                                                             // | || [B.1] CONT_EQL  ||
+            }                                                                                                        // | || [B.1] END_EQL   ||
             if strings.HasPrefix(a, "-") {                                                                           // | || [B.1] UNK_FLG   ||
                 return opts, fmt.Errorf("unknown flag: %s", a)                                                       // | || [B.1] ERR_FLG   ||
             }                                                                                                        // | || [B.1] END_UNK   ||
@@ -756,7 +776,12 @@ func (c *Context) trackAudit(tid string) error {                                
     if !ok {                                                                                                         // | || [B.3] CHK_TTD   ||
         return fmt.Errorf("track %q unavailable", tid)                                                               // | || [B.3] ERR_TTD   ||
     }                                                                                                                // | || [B.3] END_TTD   ||
-    return c.runCmd(c.Root, nil, c.omnicheckPath(), "track", td.AbsPath)                                             // | || [B.3] RUN_TRK   ||
+    args := []string{"track"}                                                                                        // | || [B.3] TRK_A0    ||
+    if c.Opts.NoTools {                                                                                              // | || [B.3] TRK_NT    ||
+        args = append(args, "--no-tools")                                                                            // | || [B.3] TRK_NTA   ||
+    }                                                                                                                // | || [B.3] TRK_NTE   ||
+    args = append(args, td.AbsPath)                                                                                  // | || [B.3] TRK_AP    ||
+    return c.runCmd(c.Root, nil, c.omnicheckPath(), args...)                                                         // | || [B.3] RUN_TRK   ||
 }                                                                                                                    // | || [B.3] TRKA_END  ||
                                                                                                                      // | || [B.3] SP_B3M    ||
 func (c *Context) cmdPlaytest() error {                                                                              // | || [B.3] FN_PLY    ||
@@ -966,6 +991,16 @@ func dispatchContext(ctx *Context) error {                                      
         return ctx.cmdEnv()                                                                                          // | || [C.1] D_ENV     ||
     case "playtest":                                                                                                 // | || [C.1] C_PLY     ||
         return ctx.cmdPlaytest()                                                                                     // | || [C.1] D_PLY     ||
+    case "ctest":                                                                                                    // | || [C.1] C_CTST    ||
+        return ctx.cmdCTest()                                                                                        // | || [C.1] D_CTST    ||
+    case "watchman":                                                                                                 // | || [C.1] C_WTCH    ||
+        return ctx.cmdWatchman()                                                                                     // | || [C.1] D_WTCH    ||
+    case "bare-metal", "bare_metal":                                                                                 // | || [C.1] C_BARE    ||
+        return ctx.cmdBareMetal()                                                                                    // | || [C.1] D_BARE    ||
+    case "cmake":                                                                                                    // | || [C.1] C_CMK     ||
+        return ctx.cmdCMake()                                                                                        // | || [C.1] D_CMK     ||
+    case "bios":                                                                                                     // | || [C.1] C_BIOS    ||
+        return ctx.cmdBios()                                                                                         // | || [C.1] D_BIOS    ||
     case "build", "test", "lint", "fmt", "seal", "track", "gate":                                                    // | || [C.1] C_BATCH   ||
         targets, err := resolveTargets(ctx.Opts.Target)                                                              // | || [C.1] RES_TGTS  ||
         if err != nil {                                                                                              // | || [C.1] CHK_RERR  ||

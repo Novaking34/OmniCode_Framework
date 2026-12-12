@@ -1,0 +1,454 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Floor 4A Capabilities ABI Contract| [Z:+1] META   || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Floor 4A capability ABI. | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/capabilities/capabilities.toml             | || [M.1] FILE      ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track0.data.abi.capabilities                                                             | || [M.2] ID        ||
+# || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Floor 4A Hardware Capabilities & Thermal Envelope ABI Data Contract             | || [M.2] LAYER     ||
+# || | @archetype     data_contract | pure_data_wx_safe                                                                 | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data_contract ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-12-11                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Bedrock Floor 4A (Hardware Capabilities & Operating Envelope ABI, Limb 0x40)     | || [M.4] SYSTEM    ||
+# || | @role          Authoritative Pure-Data SSOT for 6 Feature-Mask Domains, 4 Thermal Envelopes & Floor 4A Leaves    | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (Staged Leg 0 Pass 2 Data Contract; 1:1 Paired With capabilities.tablet)          | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Vault                      | || [M.5] PROFILE   ||
+# || | @scale         6 feature domains (bits 0..47 in @-8 whose/rights, 48..63 zero) + 4 envelopes + 3 Floor 4A headers| || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         pairs: ./capabilities.tablet | consumed_by: include/bedrock/capabilities/{types,envelope,*.h}     | || [M.6] WIRING    ||
+# || | @invariants    1. Limb 0x40 sub-hub mask `0x03` (`types 0x01`, `envelope 0x02`); Pass 2 `.h` remain 0B in Pass 1.| || [M.6] INVAR 1   ||
+# || |                2. Option 4: CSR @-8 whose/rights owns bits 0..47 (48..63==0); HAL bus lives via @-7 them/bus.    | || [M.6] INVAR 2   ||
+# || |                3. Immutable data-only SSOT: runtime thermal floors & strictness live in `config/bedrock_config/`.| || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv Exodus 31:3                                                                                     : || [Z:-1] KJV (0)  ||
+# ||   :   "And I have filled him with the spirit of God, in wisdom, and in understanding, and in knowledge, and in     : || [Z:-1] ANCHOR   ||
+# ||   :    all manner of workmanship," [C9.236[+++-+]]                                                                 : || [Z:-1] ANCHOR+  ||
+# ||   : @scripture_web Proverbs 2:7                                                                                    : || [Z:-1] WEB (+1) ||
+# ||   :   "He lays up sound wisdom for the upright. He is a shield to those who walk in integrity;" [C67.163[+---0]]   : || [Z:-1] LIGHT    ||
+# ||   : @principle     Hardware capability masks and bounded thermal envelopes shield silicon work                     : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:7619a1eb4e7bcf979dfb302f:05c913cfb1816c7c431294fab6edd4cb81d8ebcf6d64063a       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Lists what hardware abilities a machine can safely report (vector math, bit ops,      : || [M.8] HUMAN     ||
+# ||   :     crypto, atomics, memory guards, boot I/O) and the 4 safe power/heat levels before Floor 4A code is built.  : || [M.8] HUMAN+    ||
+# ||   :   For Systems Programmers & Architects: Canonical Rank-0 ABI for Floor 4A (`include/bedrock/capabilities/`,    : || [M.8] ENGINE    ||
+# ||   :     limb `0x40`, mask `0x03`, CSR `@-8 whose/rights` 48b + `48..63==0` guard) paired 1:1 with stone twin.      : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 4A Capabilities Axioms       | [Z:+1] THRESH  || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Cap Axioms | O.4 Leaf Bits | O.5 Model | O.6 Gate    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Floor 4A Capabilities Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : Floor 4A Capabilities ABI (`[schema]`, `[capabilities_axioms]`, `[capabilities_bits]`).| || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Schema Identity Anchor      : Folded `[schema]` paired 1:1 with `capabilities.tablet` ROOM 2.1. | || [O.0] ITEM_1    ||
+# || | - [O.2]    Zero-Bloat & W^X Safety Firewall  : Tier 1..3 read-only wall forbidding exec lines, Python & deps.    | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Capability & Envelope Bounds: `[capabilities_axioms]` limb `0x40`, masks, traps & POD sizes.    | || [O.0] ITEM_3    ||
+# || | - [O.4]    Sub-Hub Leaf Bit Table            : `[capabilities_bits]` (`types=1`, `envelope=2`, `all=3`).         | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual-Audience Model & Intake Gate : Plain human + systems model + verified `class=toml_opening` seal. | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: Schema Identity Anchor ([schema]) | Z=0 MACHINE SURFACE ]-----------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Locks schema id, name, layer, rank 0, version, coordinate, Rev 5 & `capabilities.tablet` twin ref.   | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures `omnicheck` and Floor 5 generic readers parse one identity.      | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched 1:1 against `capabilities.tablet` ROOM 2.1 by `omnicheck track` & `c_dual_reader_parity.c`.  | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] SCHEMA    ||
+id = "omnicode.track0.data.abi.capabilities"                                                                          # | || [O.1] ID        ||
+name = "bedrock_hardware_capabilities_abi"                                                                            # | || [O.1] NAME      ||
+layer = "data/abi"                                                                                                    # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK      ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV       ||
+status = "staged_leg_0_pass_2"                                                                                        # | || [O.1] STATUS    ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+tablet_pair = "capabilities.tablet"                                                                                   # | || [O.1] PAIR      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: Intake Dependencies & W^X Passivity Firewall | Z=0 FIREWALL ]-------------------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Enforces passive pure-data W^X isolation, zero external deps, zero heap, and zero operational Python.| || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Hardware capability laws stay 100% inert stone data so Floor 4A probes never run untrusted inputs.   | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Audited by Track 7 `omnicheck` and verified by Floor 5 `readers/tablet.h` generic streaming visitor. | || [O.2] DOC_HOW   ||
+# || |   - Tier 1 (Compiler Builtins): Freestanding C99..C23, C++20..23 & Rust `core` (no heap, no libc, zero brick).   | || [O.2] TIER_1    ||
+# || |   - Tier 2 (External Third-Party): NONE (strictly empty supply-chain surface; python_allowed = false).           | || [O.2] TIER_2    ||
+# || |   - Tier 3 (Upstream Anchors): `capabilities.tablet` + `chassis.toml` + `sentinels.toml` trap codes.             | || [O.2] TIER_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: Floor 4A Capabilities Axioms ([capabilities_axioms]) | Z=0 BOUNDS ]-------------------------------------+ || [REQ] O.3 AXIOMS||
+# || | DOC: WHAT - Pins limb `0x40`, sub-hub mask `0x03`, upstream masks, 6 domains, 4 envelopes, traps & POD sizes.    | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Eliminates magic numbers before Pass 2 `capabilities/{types,envelope,*.h}` authoring opens.          | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Flat scalar values and hex pins so C/Rust codegen & verification suites consume them verbatim.       | || [O.3] DOC_HOW   ||
+[capabilities_axioms]                                                                                                 # | || [O.3] AXIOMS    ||
+interface_rev = 5                                                                                                     # | || [O.3] REV       ||
+bedrock_limb_bit_hex = "0x40"                                                                                         # | || [O.3] LIMB_BIT  ||
+leaf_count = 2                                                                                                        # | || [O.3] LEAVES    ||
+sub_hub_mask_hex = "0x03"                                                                                             # | || [O.3] HUB_MSK   ||
+coherent_masks_hex = ["0x00", "0x01", "0x03"]                                                                         # | || [O.3] COH_MSK   ||
+upstream_prelude_mask_hex = "0xFF"                                                                                    # | || [O.3] UP_PRE    ||
+upstream_chassis_mask_hex = "0x0F"                                                                                    # | || [O.3] UP_CHS    ||
+upstream_sentinels_mask_hex = "0x07"                                                                                  # | || [O.3] UP_SNT    ||
+feature_domain_count = 6                                                                                              # | || [O.3] DOM_CNT   ||
+envelope_tier_count = 4                                                                                               # | || [O.3] ENV_CNT   ||
+reserved_upper_bit_start = 48                                                                                         # | || [O.3] RSV_BIT   ||
+trap_thermal_throttle_dec = 253                                                                                       # | || [O.3] TRP_FD    ||
+trap_unsupported_dec = 254                                                                                            # | || [O.3] TRP_FE    ||
+trap_wx_halt_dec = 243                                                                                                # | || [O.3] TRP_F3    ||
+trap_null_halt_dec = 255                                                                                              # | || [O.3] TRP_FF    ||
+cap_set_pod_bytes = 24                                                                                                # | || [O.3] POD_SET   ||
+envelope_pod_bytes = 8                                                                                                # | || [O.3] POD_ENV   ||
+result_card_pod_bytes = 20                                                                                            # | || [O.3] POD_CRD   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: Floor 4A Sub-Hub Leaf Bits ([capabilities_bits]) | Z=0 LEAF BITS ]--------------------------------------+ || [O.4] BITS      ||
+# || | DOC: WHAT - Locks bit positions `1`, `2`, and full mask `3` for Floor 4A `capabilities/` include staging.        | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps coherent Floor 4A DAG ordering (`types.h` -> `envelope.h` -> `capabilities.h`) deterministic.  | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Integer power-of-two pins mirrored 1:1 in `capabilities.tablet` ROOM 2.2.                            | || [O.4] DOC_HOW   ||
+[capabilities_bits]                                                                                                   # | || [O.4] BITS_TB   ||
+bit_types = 1                                                                                                         # | || [O.4] B_TYPES   ||
+bit_envelope = 2                                                                                                      # | || [O.4] B_ENV     ||
+mask_all = 3                                                                                                          # | || [O.4] M_ALL     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Think of this sheet like a machine's nameplate and temperature gauge: it defines every  : || [O.5] HUMAN     ||
+# ||   :   silicon skill bit and safe operating envelope before any probe runs on live hardware.                        : || [O.5] HUMAN+    ||
+# ||   : For Systems Programmers & Architects: Rank-0 `{ ]` SSOT for Pass 2 Floor 4A `capabilities/` (`0x40`) in CSR    : || [O.5] ENGINE    ||
+# ||   :   `@-8 whose/rights` (`48b`, `48..63==0`); Floor 5 `readers/tablet.h` reads downward (`Floor 4A < Floor 5`).   : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true           : || [O.6] PROMISE+  ||
+# ||   : All O.0..O.5 Floor 4A capability axioms and leaf bits locked cleanly; yielding custody to Block 3 tables.      : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Domains, Envelopes & Floor 4A Leaves       | [Z:+1] BODY    || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1] Capability Domains | [B.2] Operating Envelopes | [B.3] Leaves | [B.4] Contract      || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]------------+ || [B.0] Z=0 BOX   ||
+# || | - [B.1] [Square]   Capability Domains  : 6 8-bit feature bands (`0..47`) across SIMD, ALU, Crypto, Atom, Mem, IO.| || [B.0] COG_1     ||
+# || | - [B.2] <Triangle> Operating Envelopes : 4 bounded power/thermal tiers (`0..2` + `255` fail-closed fault tier).  | || [B.0] COG_2     ||
+# || | - [B.3] {Circle}   Floor 4A Leaf Map   : 3 staged Pass 2 headers (`types.h`, `envelope.h`, `capabilities.h`).    | || [B.0] COG_3     ||
+# || | - [B.4] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `domains=6`, `no_leak`).   | || [B.0] COG_4     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Six 8-Bit Hardware Capability Domains ([[capability_domains]]) | Z=0 DOMAINS ]-----------------+ || [B.1] DOMAINS   ||
+# || | DOC: WHAT - Partitions bits `0..47` of the 64-bit capability mask into 6 orthogonal 8-bit hardware domains.      | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Reserving `48..63` as mandatory zero traps forged/corrupt masks cleanly across C and Rust probes.    | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Compute domains (`B.1.1`) separated cleanly from ordering, memory security, and boot I/O (`B.1.2`).  | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Vector SIMD, Bit-Manip ALU & Hardware Crypto Domains (`0..23`) ]------------------------------------ | || [B.1.1] COMP_D  ||
+[[capability_domains]]                                                                                                # | || [B.1.1] DOM_0   ||
+index = 0                                                                                                             # | || [B.1.1] D0_IDX  ||
+name = "CAP_DOM_VECTOR_SIMD"                                                                                          # | || [B.1.1] D0_NAME ||
+bit_range = "0..7"                                                                                                    # | || [B.1.1] D0_RNG  ||
+shift = 0                                                                                                             # | || [B.1.1] D0_SHF  ||
+mask_hex = "0x00000000000000FF"                                                                                       # | || [B.1.1] D0_MSK  ||
+role = "Vector SIMD width probes (SSE2, AVX2, AVX-512, NEON, SVE, RVV)."                                              # | || [B.1.1] D0_ROLE ||
+                                                                                                                      # | || [B.1.1] GAP_01  ||
+[[capability_domains]]                                                                                                # | || [B.1.1] DOM_1   ||
+index = 1                                                                                                             # | || [B.1.1] D1_IDX  ||
+name = "CAP_DOM_BITMANIP_ALU"                                                                                         # | || [B.1.1] D1_NAME ||
+bit_range = "8..15"                                                                                                   # | || [B.1.1] D1_RNG  ||
+shift = 8                                                                                                             # | || [B.1.1] D1_SHF  ||
+mask_hex = "0x000000000000FF00"                                                                                       # | || [B.1.1] D1_MSK  ||
+role = "Scalar bit-manipulation ALU ops (POPCNT, BMI1/2, CLZ, RV Zbb/Zbc)."                                           # | || [B.1.1] D1_ROLE ||
+                                                                                                                      # | || [B.1.1] GAP_12  ||
+[[capability_domains]]                                                                                                # | || [B.1.1] DOM_2   ||
+index = 2                                                                                                             # | || [B.1.1] D2_IDX  ||
+name = "CAP_DOM_CRYPTO_HASH"                                                                                          # | || [B.1.1] D2_NAME ||
+bit_range = "16..23"                                                                                                  # | || [B.1.1] D2_RNG  ||
+shift = 16                                                                                                            # | || [B.1.1] D2_SHF  ||
+mask_hex = "0x0000000000FF0000"                                                                                       # | || [B.1.1] D2_MSK  ||
+role = "Hardware hash and cipher assists (CRC32, AES-NI, SHA2, PMULL, Zkn)."                                          # | || [B.1.1] D2_ROLE ||
+# || | ---[ B.1.2: Atomics/Ordering, Memory Security & Boot I/O Domains (`24..47`) ]----------------------------------- | || [B.1.2] SYS_D   ||
+[[capability_domains]]                                                                                                # | || [B.1.2] DOM_3   ||
+index = 3                                                                                                             # | || [B.1.2] D3_IDX  ||
+name = "CAP_DOM_ATOMICS_ORDER"                                                                                        # | || [B.1.2] D3_NAME ||
+bit_range = "24..31"                                                                                                  # | || [B.1.2] D3_RNG  ||
+shift = 24                                                                                                            # | || [B.1.2] D3_SHF  ||
+mask_hex = "0x00000000FF000000"                                                                                       # | || [B.1.2] D3_MSK  ||
+role = "Atomic ordering & pause probes (CAS16, ARM LSE, LR/SC, Zihintpause)."                                         # | || [B.1.2] D3_ROLE ||
+                                                                                                                      # | || [B.1.2] GAP_34  ||
+[[capability_domains]]                                                                                                # | || [B.1.2] DOM_4   ||
+index = 4                                                                                                             # | || [B.1.2] D4_IDX  ||
+name = "CAP_DOM_MEMORY_SECURITY"                                                                                      # | || [B.1.2] D4_NAME ||
+bit_range = "32..39"                                                                                                  # | || [B.1.2] D4_RNG  ||
+shift = 32                                                                                                            # | || [B.1.2] D4_SHF  ||
+mask_hex = "0x000000FF00000000"                                                                                       # | || [B.1.2] D4_MSK  ||
+role = "W^X and memory security hardware (NX/XD, SMEP/SMAP, PAC/BTI, PMP)."                                           # | || [B.1.2] D4_ROLE ||
+                                                                                                                      # | || [B.1.2] GAP_45  ||
+[[capability_domains]]                                                                                                # | || [B.1.2] DOM_5   ||
+index = 5                                                                                                             # | || [B.1.2] D5_IDX  ||
+name = "CAP_DOM_BOOT_IO_SURFACE"                                                                                      # | || [B.1.2] D5_NAME ||
+bit_range = "40..47"                                                                                                  # | || [B.1.2] D5_RNG  ||
+shift = 40                                                                                                            # | || [B.1.2] D5_SHF  ||
+mask_hex = "0x0000FF0000000000"                                                                                       # | || [B.1.2] D5_MSK  ||
+role = "CPU-core boot counters, RNG & early debug probes (RDTSC, CNTVCT, RDRAND)."                                    # | || [B.1.2] D5_ROLE ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Four Bounded Operating Envelopes ([[operating_envelopes]]) | Z=0 ENVELOPES ]-----------------+ || [B.2] ENVELOPES ||
+# || | DOC: WHAT - Defines 3 active elasticity envelopes (`0..2`) plus fail-closed `ENV_THERMAL_FAULT_NULL` (`255`).    | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Clamps active SIMD & feature lanes safely under thermal/power headroom before throttling or halting. | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Active tiers (`B.2.1`) separated cleanly from fail-closed `0xFD`/`0xFF` thermal fault (`B.2.2`).     | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: Active Survival, Balanced & Workstation Envelopes (`0..2`) ]---------------------------------------- | || [B.2.1] ENV_ACT ||
+[[operating_envelopes]]                                                                                               # | || [B.2.1] ENV_0   ||
+code = 0                                                                                                              # | || [B.2.1] E0_CODE ||
+name = "ENV_SURVIVAL_MIN"                                                                                             # | || [B.2.1] E0_NAME ||
+thermal_floor_pct = 5                                                                                                 # | || [B.2.1] E0_THRM ||
+simd_max_bytes = 8                                                                                                    # | || [B.2.1] E0_SIMD ||
+policy = "Minimal survival boot envelope; scalar ALU and base W^X guards only."                                       # | || [B.2.1] E0_POL  ||
+                                                                                                                      # | || [B.2.1] GAP_01  ||
+[[operating_envelopes]]                                                                                               # | || [B.2.1] ENV_1   ||
+code = 1                                                                                                              # | || [B.2.1] E1_CODE ||
+name = "ENV_BALANCED_IDEAL"                                                                                           # | || [B.2.1] E1_NAME ||
+thermal_floor_pct = 15                                                                                                # | || [B.2.1] E1_THRM ||
+simd_max_bytes = 32                                                                                                   # | || [B.2.1] E1_SIMD ||
+policy = "Sustained balanced envelope; 256-bit SIMD, bitmanip & crypto active."                                       # | || [B.2.1] E1_POL  ||
+                                                                                                                      # | || [B.2.1] GAP_12  ||
+[[operating_envelopes]]                                                                                               # | || [B.2.1] ENV_2   ||
+code = 2                                                                                                              # | || [B.2.1] E2_CODE ||
+name = "ENV_WORKSTATION_MAX"                                                                                          # | || [B.2.1] E2_NAME ||
+thermal_floor_pct = 30                                                                                                # | || [B.2.1] E2_THRM ||
+simd_max_bytes = 64                                                                                                   # | || [B.2.1] E2_SIMD ||
+policy = "Peak workstation envelope; 512-bit wide SIMD & burst lanes permitted."                                      # | || [B.2.1] E2_POL  ||
+# || | ---[ B.2.2: Fail-Closed Thermal Fault Envelope (`255`, `0xFD`/`0xFF`) ]----------------------------------------- | || [B.2.2] ENV_FLT ||
+[[operating_envelopes]]                                                                                               # | || [B.2.2] ENV_255 ||
+code = 255                                                                                                            # | || [B.2.2] EF_CODE ||
+name = "ENV_THERMAL_FAULT_NULL"                                                                                       # | || [B.2.2] EF_NAME ||
+thermal_floor_pct = 0                                                                                                 # | || [B.2.2] EF_THRM ||
+simd_max_bytes = 0                                                                                                    # | || [B.2.2] EF_SIMD ||
+policy = "Fail-closed thermal breach; sheds burst lanes and raises 0xFD/0xFF."                                        # | || [B.2.2] EF_POL  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: {Circle} Floor 4A Capabilities Leaf Topology ([[capabilities_leaves]]) | Z=0 LEAF MAP ]-----------------+ || [B.3] LEAVES    ||
+# || | DOC: WHAT - Tracks Floor 4A's 2 staged leaves (`0x01`, `0x02`) and sub-hub (`0x03`), all resting at 0B in Pass 1.| || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps Pass 2 Floor 4A header topology explicit and verifiable before Pass 2 C/Rust authoring opens.  | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Leaf entries (`B.3.1`) paired with the Floor 4A sub-hub (`B.3.2`) under `status = "staged_0_await"`. | || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Staged Floor 4A Leaves (`0x01..0x02`) ]------------------------------------------------------------- | || [B.3.1] STG_LF  ||
+[[capabilities_leaves]]                                                                                               # | || [B.3.1] LF_0    ||
+index = 0                                                                                                             # | || [B.3.1] L0_IDX  ||
+name = "types"                                                                                                        # | || [B.3.1] L0_NAME ||
+mask_hex = "0x01"                                                                                                     # | || [B.3.1] L0_MASK ||
+header = "include/bedrock/capabilities/types.h"                                                                       # | || [B.3.1] L0_HDR  ||
+status = "staged_0_await"                                                                                             # | || [B.3.1] L0_ST   ||
+                                                                                                                      # | || [B.3.1] GAP_01  ||
+[[capabilities_leaves]]                                                                                               # | || [B.3.1] LF_1    ||
+index = 1                                                                                                             # | || [B.3.1] L1_IDX  ||
+name = "envelope"                                                                                                     # | || [B.3.1] L1_NAME ||
+mask_hex = "0x02"                                                                                                     # | || [B.3.1] L1_MASK ||
+header = "include/bedrock/capabilities/envelope.h"                                                                    # | || [B.3.1] L1_HDR  ||
+status = "staged_0_await"                                                                                             # | || [B.3.1] L1_ST   ||
+# || | ---[ B.3.2: Staged Floor 4A Sub-Hub (`0x03`, Limb `0x40`) ]----------------------------------------------------- | || [B.3.2] STG_HUB ||
+[[capabilities_leaves]]                                                                                               # | || [B.3.2] LF_2    ||
+index = 2                                                                                                             # | || [B.3.2] L2_IDX  ||
+name = "capabilities"                                                                                                 # | || [B.3.2] L2_NAME ||
+mask_hex = "0x03"                                                                                                     # | || [B.3.2] L2_MASK ||
+header = "include/bedrock/capabilities/capabilities.h"                                                                # | || [B.3.2] L2_HDR  ||
+status = "staged_0_await"                                                                                             # | || [B.3.2] L2_ST   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Maps every silicon feature band, thermal tier, and Floor 4A placeholder in plain sight. : || [B.4] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Locks 6 domains (`0..47`), 4 envelopes & 3 staged headers 1:1 with stone : || [B.4] ENGINE    ||
+# ||   :   twin while preserving `0B` Pass-1 header holds (`0:AWAIT`) and strict `Floor 4A < Floor 5` downward DAG.     : || [B.4] ENGINE+   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | domains=6 | envelopes=4 | leaves=3 | no_leak=true   : || [B.4] CONTRACT  ||
+# ||   : Floor 4A capability domains, operating envelopes, and staged leaf roster sealed cleanly; yielding to Block 4.  : || [B.4] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Floor 4A Cap 4x4 Proofs     | [Z:+1] AUDIT|| [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Floor 4A Capabilities 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]--------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Floor 4A Capabilities ABI (`[audit.invariants]` + 4x4 proofs + DAR + Proof Sheet).      | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 6 domains, 4 envelopes, 3 headers & reserved zero.   | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` rejects bits 48..63 set, thermal breach & cfg mix.   | || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` `omnicheck` TOML/tablet/seal/track parity checks.    | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Capabilities Structural Calipers) | Z=0 ALWAYS_PASS ]-----------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Locks domain count (6), envelope tiers (4), staged header count (3), limb `0x40` & sub-hub `0x03`.   | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken bit-band or envelope math.          | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` binds exact machine-checked counts cross-verified against `capabilities.tablet`.| || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] INV_SEC ||
+expected_domains = 6                                                                                                  # | || [A.1.1] DOMS    ||
+expected_envelopes = 4                                                                                                # | || [A.1.1] ENVS    ||
+expected_header_entries = 3                                                                                           # | || [A.1.1] HDRS    ||
+bedrock_limb_bit_hex = "0x40"                                                                                         # | || [A.1.1] LIMB    ||
+sub_hub_mask_hex = "0x03"                                                                                             # | || [A.1.1] HUB_MSK ||
+reserved_upper_bits_zero = true                                                                                       # | || [A.1.1] RSV_ZR  ||
+pass1_headers_zero_bytes = true                                                                                       # | || [A.1.1] P1_0B   ||
+require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR_RQ ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` on reserved bits, thermal breach, or policy leak. | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves hardware capability gates fail closed before unverified silicon features execute.             | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares expected negative tripwires without mutating disk files.               | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_reserved_upper_bits = "returns -1:ROLLBACK (0xFE) if any cap bit in 48..63 is non-zero"                        # | || [A.2.1] NO_RSV  ||
+reject_thermal_breach = "triggers NULL:HALT (0xFD/0xFF) if envelope drops below thermal floor"                        # | || [A.2.1] NO_THRM ||
+reject_policy_leak = "returns -1:ROLLBACK if mutable thermal floor valve leaks into pure data"                        # | || [A.2.1] NO_CFG  ||
+reject_unpaired_twin = "triggers NULL:HALT if capabilities.tablet twin or ROOM 2.1 drifts"                            # | || [A.2.1] NO_DRFT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures proportionate `omnicheck` validation commands and live 1:1 twin & generic-reader parity.    | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Proves `capabilities.toml` and `.tablet` parse cleanly through Floor 5 `readers/tablet.h` today.     | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` checks TOML, tablet, V2 seal, Track 0 parity & dual-reader identity read-only.  | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml -v data/abi/capabilities/capabilities.toml"                                          # | || [A.3.1] TOML    ||
+omnicheck_tablet = "omnicheck tablet -v data/abi/capabilities/capabilities.tablet"                                    # | || [A.3.1] TABLET  ||
+omnicheck_seal = "omnicheck seal --verify data/abi/capabilities/capabilities.*"                                       # | || [A.3.1] SEAL    ||
+omnicheck_track = "omnicheck track --no-tools -v ."                                                                   # | || [A.3.1] TRACK   ||
+relational_invariant = "capabilities.toml (6 domains, 4 envelopes, 3 entries) == tablet 1:1"                          # | || [A.3.1] REL_INV ||
+below_clear_action = "flag Capability Mask / Thermal Envelope / Twin Desync (< +1:CLEAR)"                             # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up Pass 2 Floor 4A `capabilities/` consumption, 4-Signal Quad & DAR repair pointers.  | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Preserves strict downward DAG (`Floor 5 readers/ -> Floor 4A/3/2/1/0`; `Floor 4A` never goes up).    | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every domain or envelope fault.      | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Rank 0 Data -> Floor 4A include/bedrock/capabilities/* (Pass 2) 1 layer up"                     # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_floor4a_below_floor5_readers"                                              # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if reserved bits 48..63 unlock or thermal fault 0xFD bypasses lock"                     # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> 6 capability domains, 4 envelopes & 3 staged headers match tablet 1:1"                      # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> Pass-2 Floor 4A headers held at 0B standby while Pass 1 Floor 2..3 completes"                   # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> domain mask overlap, bit >= 48, or tier skew routed via [audit.dar]"                        # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> missing capabilities.tablet, corrupt seal, or W^X breach -> Op"                     # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync domain/envelope sums"                    # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=[capabilities_axioms] | res=R10 | restore=zero bits 48..63"                        # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=capabilities.tablet | res=R15 | restore=align ROOM 2.1 1:1"                      # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=capabilities/ | res=R5 | restore=sync 0x40 hub | halt=NULL"                       # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict, escalations & Block 4 -> Block 5 handoff state. | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Distinguishes staged Pass-2 data soundness (`+1:PROCEED`) from Pass-2 C header holds (`0:AWAIT`).    | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` locks final readiness before Block 5 executes.                | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms all 6 capability bands and 4 heat/power tiers match the stone twin cleanly.    : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Non-destructive Class A `toml_audit` locking Floor 4A capability ABI.      : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=data_contract | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Floor 4A capabilities data closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).        | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` Floor 4A/5/Track 7 consumers & `stateless_exempt` delegation.     | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail reverse walk. | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.3` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `@closing_contract`.               | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key` seal.        | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Declares `data_contract` role, `stateless_exempt` delegation & downstream Floor 4A/5/Track 7 batons. | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden startup: Pass 2 probes & Floor 5 generic readers inspect verified mask bounds read-only. | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before accepting the baton emitted by `[closing.handoff]`. | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Consumer Routing & Lifecycle Delegation ([closing.handoff]) ]--------------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "data_contract"                                                                                                # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_0:include/bedrock/capabilities/capabilities.h"                                                  # | || [C.1.1] ORCHEST ||
+source_of_truth_pair = "data/abi/capabilities/capabilities.tablet"                                                    # | || [C.1.1] PAIR    ||
+baton_consumers = ["track_0:capabilities", "track_0:readers", "track_0:playtest", "track_7:check"]                    # | || [C.1.1] BATONS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> 6 capability domains, 4 envelopes & 3 staged headers match stone"                       # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Pass-2 Floor 4A headers held cleanly at 0B while Pass 1 Floor 2..3 seals"                       # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes bit-band or tier skew"                       # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks Floor 4A ABI"                    # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 capabilities ABI proof bench)"                        # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates Floor 4A fault; stays awake & shifts to 0:AWAIT"                         # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operator lock"                              # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Formalizes Body + Audit Proof Sheet into one authoritative Proof Card (`[closing.seal]`).            | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates duplicated status fields & forbids promotion over non-PROCEED Proofs.   | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict` & Block 1 coordinate (`proof_bound=true`).                  | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.3 (6 domains | 4 envelopes | 3 staged headers | limb 0x40)"                                # | || [C.3.1] BODY    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_DATA_CAPABILITIES_TOML_SEALED"                                                                      # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits ONLY when pass_on (+1:PROCEED) or settled at rest (0:AWAIT); refuses -1/NULL back to B1.   : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract | role=data_contract | baton_consumers=4        : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms every silicon feature domain and thermal tier stands ready for Pass 2 probes.  : || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.   : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 4A capabilities ABI baton.       : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Pass-2 `.h` placeholders rest cleanly at 0B until Pass 2 gates open.        : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints domain bit overlap, reserved bit, or tier drift.     : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, thermal bypass, or Double HALT locks promotion.        : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Proverbs 28:18 (open:WEB) [C70.208[+0+-0]]                                                : || [C.5] 3RD_KEY   ||
+# ||   :   "Whoever walks blamelessly is kept safe; but one with perverse ways will fall suddenly."                     : || [C.5] 3RD_TXT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

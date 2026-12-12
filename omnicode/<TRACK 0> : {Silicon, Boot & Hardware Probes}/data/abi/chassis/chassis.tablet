@@ -31,7 +31,7 @@
 || | @role           Stone Reference Table for Target ISA/OS, Elastic Console Viewports, Silicon Cells & 12B Probe ABI  | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Twin)                                      | || [M.4] MATURITY  ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
-|| | @scale          4 arches, 5 platforms, 4 view tiers, 6 view modes, 4 SIMD grades, 9/16 DAG, 8B/20B/12B PODs        | || [M.5] SCALE     ||
+|| | @scale          7 arch codes (0..6), 5 plats, 4 view tiers, 6 modes, 4 SIMD grades, 9/16 DAG, 8B/20B/12B PODs      | || [M.5] SCALE     ||
 || | @seams          pairs: ./chassis.toml | mirrors: include/bedrock/chassis/{target,view,cells,probe,chassis}.h       | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. Every constant & offset matches `chassis.toml` and Floor 1 C/Rust headers byte-for-byte.        | || [M.6] INVAR 2   ||
@@ -73,12 +73,13 @@
 || | chassis_interface_rev : 5 | leaf_mask_all : 0x0F (4 leaves) | coherent_dag_states : 9/16 | heap : 0 (ZERO)         | || [REV 5 / 0x0F]  ||
 || | coherent_masks_hex : [0x00..0x07, 0x0F] | hub : chassis.h (OMNI_CHASSIS_SEALED) | sram_6t_line : 3072 (6*8*64)     | || [DAG 9/16]      ||
 || | probe_bytes : 12B POD | pod_cfg : 8B | pod_flight_card : 20B | view_cols_sovereign : 143 (+1 LF = 144 B)           | || [SIZE: 8/20/12] ||
+|| | mask_space : 16 | tip_probe : 0x08 | hub_cfg : omnicode_chassis_cfg_t | card : omnicode_chassis_flight_card_t      | || [HUB: CFG/CARD] ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.4: FOUR FLOOR 1 CHASSIS LEAVES & DAG DEPENDENCIES | Z=0 PARTITION ]------------------------------------------+ || [O.4] LEAVES    ||
 || | ROOM 2.3: FOUR FLOOR 1 CHASSIS LEAVES (0x01..0x08)                                                                 | || [O.4] HEADER    ||
 || | LEAF         | BIT  | DEPS            | ARCHITECTURAL ROLE                                                         | || [HDR] LEAVES    ||
 || +--------------+------+-----------------+----------------------------------------------------------------------------+ || [DIV] TABLE     ||
-|| | target.{h,rs}| 0x01 | prelude only    | CPU ISA (0..3), OS/firmware (0..4), pointer bits (32/64) & byte order      | || [BIT 0x01] TGT  ||
+|| | target.{h,rs}| 0x01 | prelude only    | CPU ISA (0..6), OS/firmware (0..4), pointer bits (32/64) & byte order      | || [BIT 0x01] TGT  ||
 || | view.{h,rs}  | 0x02 | prelude only    | Elastic viewport cols (80/100/121/143), rows (24/25/40/60) & modes (0..5)  | || [BIT 0x02] VW   ||
 || | cells.{h,rs} | 0x04 | prelude only    | Elasticity tiers (0..2/FF), cacheline (32/64/128), SIMD (8..64) & 9-cl slab| || [BIT 0x04] CELL ||
 || | probe.{h,rs} | 0x08 | target+view+cell| Fixed 12-byte POD chassis descriptor & coherent host validation bridge     | || [BIT 0x08] PRB  ||
@@ -105,6 +106,9 @@
 || | ARCH     |    1 | OMNI_ARCH_X86_64     | 64-bit x86_64 AMD/Intel target                                            | || [ARCH 1]        ||
 || | ARCH     |    2 | OMNI_ARCH_AARCH64    | 64-bit ARM AArch64 target                                                 | || [ARCH 2]        ||
 || | ARCH     |    3 | OMNI_ARCH_RISCV64    | 64-bit RISC-V RV64 target                                                 | || [ARCH 3]        ||
+|| | ARCH     |    4 | OMNI_ARCH_X86_32     | 32-bit x86 / i386 legacy & embedded target                                | || [ARCH 4]        ||
+|| | ARCH     |    5 | OMNI_ARCH_ARM32      | 32-bit ARM / ARMv7 embedded target                                        | || [ARCH 5]        ||
+|| | ARCH     |    6 | OMNI_ARCH_RISCV32    | 32-bit RISC-V RV32I / RV32E embedded target                               | || [ARCH 6]        ||
 || | PLAT     |    0 | OMNI_PLAT_BARE_METAL | Freestanding bare-metal / QEMU ring-0                                     | || [PLAT 0]        ||
 || | PLAT     |    1 | OMNI_PLAT_LINUX      | Hosted Linux target                                                       | || [PLAT 1]        ||
 || | PLAT     |    2 | OMNI_PLAT_WINDOWS    | Hosted Windows target                                                     | || [PLAT 2]        ||
@@ -136,7 +140,7 @@
 || | ROOM 3.4: 12-BYTE OMNICODE_CHASSIS_PROBE_T BYTE MAP                                                                | || [B.4] HEADER    ||
 || | OFF  | SIZE | TYPE | FIELD          | ALLOWED VALUES / CORRIDOR                                                    | || [HDR]           ||
 || +------+------+------+----------------+------------------------------------------------------------------------------+ || [DIV]           ||
-|| |    0 |    1 | u8   | arch_id        | 0..3 (`ARCH_UNKNOWN` .. `ARCH_RISCV64`)                                      | || [PROBE 0]       ||
+|| |    0 |    1 | u8   | arch_id        | 0..6 (`ARCH_UNKNOWN` .. `ARCH_RISCV32`)                                      | || [PROBE 0]       ||
 || |    1 |    1 | u8   | plat_id        | 0..4 (`PLAT_BARE_METAL` .. `PLAT_UEFI`)                                      | || [PROBE 1]       ||
 || |    2 |    1 | u8   | ptr_bits       | 32 or 64 (`OMNI_PTR_BITS`)                                                   | || [PROBE 2]       ||
 || |    3 |    1 | u8   | endian_little  | 0 or 1 (`1` on x86_64 little-endian)                                         | || [PROBE 3]       ||

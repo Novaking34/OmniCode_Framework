@@ -164,6 +164,8 @@ extern "C" {                                                                    
 #define OMNI_DIR_REV OMNI_U_CONST(1)                                                                                 // | || [WT] DIR_REV    ||
 /** @brief [Working Tier] 1-bit mask selecting normalized direction bit d in 0..1 (0x01). */                         // | || [O.3.1] DOC_DMK ||
 #define OMNI_DIR_MASK OMNI_U_CONST(1)                                                                                // | || [WT] DIR_MSK=1  ||
+/** @brief [Working Tier] 1-bit field width of direction flag d inside 3-bit [d | b1 b0] (1). */                     // | || [O.3.1] DOC_DBT ||
+#define OMNI_DIR_BITS OMNI_U_CONST(1)                                                                                // | || [WT] DIR_BIT=1  ||
 /** @brief [Working Tier] Bit position of direction flag d inside 3-bit [d | b1 b0] (bit 2). */                      // | || [O.3.1] DOC_DSH ||
 #define OMNI_DIR_SHIFT OMNI_U_CONST(2)                                                                               // | || [WT] DIR_SHF    ||
 /** @brief [Working Tier] XOR bitmask toggling direction flag d (1 << 2 = 4) inside [d | b1 b0]. */                  // | || [O.3.1] DOC_DBM ||
@@ -421,11 +423,11 @@ typedef struct omnicode_trit_lift_flight_card {                                 
 #endif /* OMNI_T3_RAIL */                                                                                            // | || [B.1.1] END_RL  ||
 #ifndef OMNI_T3_MAKE                                                                                                 // | || [B.1.1] IF_MK   ||
 /** @brief Pack 1-bit direction d and 2-bit dual rail [b1 b0] via bits.h zero-UB bitfield insert. */                 // | || [B.1.1] DOC_MK  ||
-#define OMNI_T3_MAKE(d, r) OMNI_TL_INS8_(OMNI_T3_RAIL(r), (d), OMNI_DIR_SHIFT, OMNI_DIR_MASK)                        // | || [WT] T3_MAKE    ||
+#define OMNI_T3_MAKE(d, r) OMNI_TL_INS8_(OMNI_T3_RAIL(r), (d), OMNI_DIR_SHIFT, OMNI_DIR_BITS)                        // | || [WT] T3_MAKE    ||
 #endif /* OMNI_T3_MAKE */                                                                                            // | || [B.1.1] END_MK  ||
 #ifndef OMNI_T3_DIR                                                                                                  // | || [B.1.1] IF_DR   ||
 /** @brief Extract direction bit d (0=FWD, 1=REV) via bits.h zero-UB bitfield extract. */                            // | || [B.1.1] DOC_DR  ||
-#define OMNI_T3_DIR(t3) OMNI_TL_EXT8_((t3), OMNI_DIR_SHIFT, OMNI_DIR_MASK)                                           // | || [WT] T3_DIR     ||
+#define OMNI_T3_DIR(t3) OMNI_TL_EXT8_((t3), OMNI_DIR_SHIFT, OMNI_DIR_BITS)                                           // | || [WT] T3_DIR     ||
 #endif /* OMNI_T3_DIR */                                                                                             // | || [B.1.1] END_DR  ||
 #ifndef OMNI_T3_FLIP_DIR                                                                                             // | || [B.1.1] IF_FL   ||
 /** @brief Flip direction flag d while keeping 2-bit rail intact (involution on 0..7). */                            // | || [B.1.1] DOC_FL  ||
@@ -675,7 +677,8 @@ OMNI_STATIC_ASSERT(                                                             
     (OMNI_T3_MAKE(OMNI_DIR_FWD, OMNI_RAIL_ZERO) == OMNI_T3_ZERO_FWD)                                                 // | || [A.1.1] T3_A    ||
         && (OMNI_T3_MAKE(OMNI_DIR_REV, OMNI_RAIL_ZERO) == OMNI_T3_ZERO_REV)                                          // | || [A.1.1] T3_B    ||
         && (OMNI_T3_MAKE(OMNI_DIR_FWD, OMNI_RAIL_NULL) == OMNI_T3_NULL_FWD)                                          // | || [A.1.1] T3_C    ||
-        && (OMNI_T3_MAKE(OMNI_DIR_REV, OMNI_RAIL_NULL) == OMNI_T3_NULL_REV),                                         // | || [A.1.1] T3_D    ||
+        && (OMNI_T3_MAKE(OMNI_DIR_REV, OMNI_RAIL_NULL) == OMNI_T3_NULL_REV)                                          // | || [A.1.1] T3_D    ||
+        && (OMNI_DIR_BITS == OMNI_U_CONST(1)),                                                                       // | || [A.1.1] T3_E    ||
     prelude_trit_t3_dir_pin, "Working-Tier [d|b1 b0] 000/100=0 & 011/111=NULL identities must hold"                  // | || [A.1.1] T3_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] T3_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] MOD_OPN ||
@@ -1082,16 +1085,26 @@ omni_trit_lift_macro_clarity(void) OMNI_NOEXCEPT {                              
   s_ground = omni_trit_lift_t4_meet(omni_trit_lift_sec1_always_pass(true), s24);                                     // | || [A.5.1] MAC_CGN ||
   return omni_trit_lift_macro_from_ground(s_ground);                                                               // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 trit-lift proof sections via T4 meet-lattice (single-pass sec2). */                         // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 trit-lift proof sections via Twin-Rail T4 meet-lattice (1x sec2). */                        // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [A.5.1] RET_VRD ||
 omni_trit_lift_audit_verdict(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEPT {                                    // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_trit_lift_status s1 = omni_trit_lift_sec1_always_pass(true);                                   // | || [A.5.1] VRD_S1  ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_DIALECT_SEALED != 0U)                                                   // | || [A.5.1] VRD_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ATTRS_SEALED != 0U) && ((uint32_t)OMNI_PRELUDE_TRIAD_SEALED != 0U)                  // | || [A.5.1] VRD_UP2 ||
+      && ((uint32_t)OMNI_PRELUDE_WIDTH_SEALED != 0U) && ((uint32_t)OMNI_PRELUDE_BITS_SEALED != 0U)                   // | || [A.5.1] VRD_UP3 ||
+      && omni_bits_is_ready();                                                                                       // | || [A.5.1] VRD_UP4 ||
+  const enum omnicode_trit_lift_status s1 =                                                                          // | || [A.5.1] VRD_S1A ||
+      OMNI_CATCH_OR(up_ok, omni_trit_lift_sec1_always_pass(true), OMNI_TRIT_LIFT_HALT);                              // | || [A.5.1] VRD_S1B ||
   const enum omnicode_trit_lift_status s2 = omni_trit_lift_sec2_never_fail();                                        // | || [A.5.1] VRD_S2  ||
-  const enum omnicode_trit_lift_status s3 = omni_trit_lift_triad_gate_core_(cfg,                                     // | || [A.5.1] VRD_S3A ||
-      s2 == OMNI_TRIT_LIFT_PROCEED, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                                           // | || [A.5.1] VRD_S3B ||
-      (omnicode_trit_lift_source_t *)OMNI_NULL);                                                                     // | || [A.5.1] VRD_S3C ||
+  const bool sa_ok = (omni_trit_lift_t4_meet(s1, s2) >= OMNI_TRIT_LIFT_AWAIT);                                       // | || [A.5.1] VRD_SA  ||
+  const enum omnicode_trit_lift_status s3 = omni_trit_lift_triad_gate_core_(cfg, sa_ok,                              // | || [A.5.1] VRD_S3A ||
+      (omnicode_trit_lift_cfg_t *)OMNI_NULL, (omnicode_trit_lift_source_t *)OMNI_NULL);                              // | || [A.5.1] VRD_S3B ||
   const enum omnicode_trit_lift_status s4 = omni_trit_lift_edge_probe();                                             // | || [A.5.1] VRD_S4  ||
-  return omni_trit_lift_t4_meet(omni_trit_lift_t4_meet(s1, s2), omni_trit_lift_t4_meet(s3, s4));                   // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_trit_lift_status gnd =                                                                         // | || [A.5.1] VRD_GN1 ||
+      omni_trit_lift_t4_meet(s1, omni_trit_lift_t4_meet(s2, s4));                                                    // | || [A.5.1] VRD_GN2 ||
+  const enum omnicode_trit_lift_cpi_signal mc =                                                                      // | || [A.5.1] VRD_MC1 ||
+      OMNI_CATCH_OR(up_ok, omni_trit_lift_macro_from_ground(gnd), OMNI_TRIT_LIFT_CPI_TRIP);                          // | || [A.5.1] VRD_MC2 ||
+  return OMNI_CATCH_OR(                                                                                              // | || [A.5.1] VRD_RT1 ||
+      up_ok, omni_trit_lift_t4_meet(omni_trit_lift_cpi_to_si(mc), s3), OMNI_TRIT_LIFT_HALT);                       // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||

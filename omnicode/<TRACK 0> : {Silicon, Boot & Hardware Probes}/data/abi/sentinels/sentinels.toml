@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-10                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -147,6 +147,10 @@ sentinel_spec_bytes = 62                                                        
 sentinel_table_bytes = 834                                                                                            # | || [O.3] TBL=834B  ||
 table_baton_bit_hex = "0x04"                                                                                          # | || [O.3] BATON=04  ||
 table_cumulative_mask_hex = "0x07"                                                                                    # | || [O.3] MASK=0x07 ||
+sentinels_mask_space = 8                                                                                              # | || [O.3] SPACE=8   ||
+sentinels_tip_table_bit_hex = "0x04"                                                                                  # | || [O.3] TIP_TBL   ||
+c_hub_cfg_struct = "omnicode_sentinels_cfg_t"                                                                         # | || [O.3] HUB_CFG   ||
+c_hub_card_struct = "omnicode_sentinels_flight_card_t"                                                                # | || [O.3] HUB_CARD  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: CONTIGUOUS SENTINEL SUB-BAND PARTITION ([[bands]]) | Z=0 CHAMBER ]--------------------------------------+ || [O.4] BANDS     ||
 # || | DOC: WHAT - Partitions bytes `243..255` into T4 verdicts, domain escape, hardware traps & universal NULL `0xFF`. | || [O.4] DOC_WHAT  ||
@@ -205,7 +209,7 @@ role = "Universal sentinel matching FaithNet `TritNullSentinel = 0xFF`."        
 # || |  SUB-GATES: [-100..0] & [0..+100] (half), [-100..+50] & [-50..+100] (2/3 bias), NULL = offline/floating voltage. | || [B.0] BIAS      ||
 # || | - [B.1] [Square]   T4 Verdict Signals (243..246 / 0xF3..0xF6): HALT, ROLLBACK, AWAIT, PROCEED tokens.            | || [B.0] COG_1     ||
 # || | - [B.2] <Triangle> Cross-Domain Escape (247 / 0xF7): Separates VX02/scripture/UTF-8 headers from raw Tryte5.     | || [B.0] COG_2     ||
-# || | - [B.3] <Triangle> Silicon Hardware Traps (248..254 / 0xF8..0xFE): 7 contiguous traps in CSR `@[-4]` (`truth`).  | || [B.0] COG_3     ||
+# || | - [B.3] <Triangle> Silicon Hardware Traps (248..254 / 0xF8..0xFE): 7 traps in CSR `@-4` (`itself` / `truth`).    | || [B.0] COG_3     ||
 # || | - [B.4] {Circle}   Universal NULL Anchor (255 / 0xFF): Matches FaithNet `TritNullSentinel` across transports.    | || [B.0] COG_4     ||
 # || | - [B.5] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `records=13`).             | || [B.0] COG_5     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
@@ -275,7 +279,7 @@ summary = "Marks boundary entry into Track 3 Scripture or multi-byte wire header
 aside = "Keeps raw `VX02` scripture blocks or UTF-8 spans from mimicking raw Tryte5."                                 # | || Z=-1 | ASIDE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # || +---[ B.3: <Triangle> Seven Silicon Hardware & Fault Traps (248..254 / 0xF8..0xFE) | Z=0 CHAMBER ]-----------------+ || [B.3] 7 TRAPS   ||
-# || | DOC: WHAT - Reserves the 7 contiguous hardware traps (`0xF8..0xFE`) captured straight into CSR `@[-4]` (`truth`).| || [B.3] DOC_WHAT  ||
+# || | DOC: WHAT - Reserves the 7 contiguous hardware traps (`0xF8..0xFE`) captured into CSR `@-4` (`itself` / `truth`).| || [B.3] DOC_WHAT  ||
 # || | DOC: WHY  - Eliminates ad-hoc magic trap integers across peripheral buses, bounds, IRQ, CRC, watchdog & thermal. | || [B.3] DOC_WHY   ||
 # || | DOC: HOW  - Splits bus/bounds/IRQ/CRC (`B.3.1`) and watchdog/thermal/reserved (`B.3.2`) cleanly.                 | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Peripheral Bus, Bounds, IRQ & CRC Traps (`0xF8..0xFB`) ]-------------------------------------------- | || [B.3.1] TRAPS_A ||
@@ -288,7 +292,7 @@ c_macro = "OMNI_TRAP_BUS"                                                       
 t4_state = "-1:ROLLBACK"                                                                                              # | || Z=0 | -1 BRAKE  ||
 recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
 summary = "MMIO, PCI, UART, or peripheral bus alignment/ack fault."                                                   # | || Z=0 | SUMMARY   ||
-aside = "Signals a hardware bus mismatch before stale peripheral state corrupts RAM."                                 # | || Z=-1 | ASIDE    ||
+aside = "Latches Option 4 `@-7 them` (`bus`) HAL or peripheral bus faults before corrupting RAM."                     # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT 249  ||
 [[sentinels]]                                                                                                         # | || [-1:ROLLBACK]   ||
 byte_dec = 249                                                                                                        # | || Z=0 | 0xF9      ||
@@ -299,7 +303,7 @@ c_macro = "OMNI_TRAP_BOUNDS"                                                    
 t4_state = "-1:ROLLBACK"                                                                                              # | || Z=0 | -1 BRAKE  ||
 recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
 summary = "Arena, buffer, ring-queue, or register bounds ceiling exceeded."                                           # | || Z=0 | SUMMARY   ||
-aside = "Enforces `bound` (`@+10`) and `ALLOC_ZERO_HEAP` size limits without leaks."                                  # | || Z=-1 | ASIDE    ||
+aside = "Enforces `@+10 all` (`limit`) and `ALLOC_ZERO_HEAP` size limits without leaks."                              # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT 250  ||
 [[sentinels]]                                                                                                         # | || [0:AWAIT]       ||
 byte_dec = 250                                                                                                        # | || Z=0 | 0xFA      ||
@@ -310,7 +314,7 @@ c_macro = "OMNI_TRAP_IRQ_PREEMPT"                                               
 t4_state = "0:AWAIT"                                                                                                  # | || Z=0 | 0 AWAIT   ||
 recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
 summary = "Asynchronous hardware interrupt or cooperative yield request."                                             # | || Z=0 | SUMMARY   ||
-aside = "Pauses active work cleanly so timers or peripherals receive immediate service."                              # | || Z=-1 | ASIDE    ||
+aside = "Yields via `@-9 any` (`irq`) TrapFrame vector so timers and peripherals receive service."                    # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT 251  ||
 [[sentinels]]                                                                                                         # | || [-1:ROLLBACK]   ||
 byte_dec = 251                                                                                                        # | || Z=0 | 0xFB      ||
@@ -321,7 +325,7 @@ c_macro = "OMNI_TRAP_PARITY_CRC"                                                
 t4_state = "-1:ROLLBACK"                                                                                              # | || Z=0 | -1 BRAKE  ||
 recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
 summary = "FNV-1a checksum, ECC, or wire-sector integrity verification failure."                                      # | || Z=0 | SUMMARY   ||
-aside = "Matches FaithNet's strict corruption rejection (zero leaking bad sectors)."                                  # | || Z=-1 | ASIDE    ||
+aside = "Latches `@-5 me` (`shield`) integrity guard on corrupt frames (zero leaking bad sectors)."                   # | || Z=-1 | ASIDE    ||
 # || | ---[ B.3.2: Watchdog, Thermal-Power & Reserved Fault Slots (`0xFC..0xFE`) ]------------------------------------- | || [B.3.2] TRAPS_B ||
 [[sentinels]]                                                                                                         # | || [NULL:HALT]     ||
 byte_dec = 252                                                                                                        # | || Z=0 | 0xFC      ||
@@ -331,7 +335,7 @@ symbol = "TRAP_WATCHDOG"                                                        
 c_macro = "OMNI_TRAP_WATCHDOG"                                                                                        # | || Z=0 | C MACRO   ||
 t4_state = "NULL:HALT"                                                                                                # | || Z=0 | NULL      ||
 recoverable = false                                                                                                   # | || Z=0 | FATAL     ||
-summary = "Monotonic `clock` (`@-6`) stall or unyielding infinite-loop watchdog trip."                                # | || Z=0 | SUMMARY   ||
+summary = "Monotonic `@-6 yourself` (`clock`) stall or unyielding infinite-loop watchdog trip."                       # | || Z=0 | SUMMARY   ||
 aside = "Trips when time stops progressing or a locked task refuses to yield."                                        # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT 253  ||
 [[sentinels]]                                                                                                         # | || [0:AWAIT]       ||
@@ -343,7 +347,7 @@ c_macro = "OMNI_TRAP_THERMAL_POWER"                                             
 t4_state = "0:AWAIT"                                                                                                  # | || Z=0 | 0 AWAIT   ||
 recoverable = true                                                                                                    # | || Z=0 | RECOVER   ||
 summary = "Battery critical, thermal ceiling, or non-headless power throttle event."                                  # | || Z=0 | SUMMARY   ||
-aside = "Lets schedulers drop cleanly from `max` toward `min` before silicon throttles."                              # | || Z=-1 | ASIDE    ||
+aside = "Signals `@-13 us` (`power`) headroom ceiling so schedulers step down before throttling."                     # | || Z=-1 | ASIDE    ||
                                                                                                                       # | || Z=0 | SLOT 254  ||
 [[sentinels]]                                                                                                         # | || [0:AWAIT]       ||
 byte_dec = 254                                                                                                        # | || Z=0 | 0xFE      ||

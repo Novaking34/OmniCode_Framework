@@ -23,7 +23,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -37,7 +37,7 @@
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        cmake_module | floor0_shared_toolchain                                                            | || [EXT] FORMAT    ||
 # || | @generator     Ninja out-of-source (`../target/cmake_trackN`) via parent `CMakeLists.txt`                        | || [EXT] GENERATOR ||
-# || | @envelope      NULL:HALT | MIN=C99+ASM | IDEAL=C99..C23+C++20..23 | MAX=C+CXX+ASM+mold+sccache                   | || [EXT] ENVELOPE  ||
+# || | @envelope      NULL:HALT | MIN=C99+ASM | IDEAL=C99..C23+C++11..23 | MAX=C+CXX+ASM+mold+sccache                   | || [EXT] ENVELOPE  ||
 # || | @tags          domain:build class:cmake_module floor:0 rank:0 strict:werror t4:triple_rail                       | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         in: CheckLinkerFlag | out: cmake/probe_factory.cmake | orch: <TRACK N>/CMakeLists.txt             | || [M.6] WIRING    ||
@@ -146,6 +146,9 @@ set(OMNI_T4_HALT "NULL:HALT")                                                   
 # || | DOC: WHY  - Keeps missing `sccache`/`mold` strictly elastic (`+1:CLEAR`) so builds only enter `0:AWAIT` calmly.  | || [O.4] DOC_WHY   ||
 # || | DOC: HOW  - Evaluates `OMNI_SCCACHE_ACTIVE` + mold availability into `OMNI_TOOLCHAIN_ACCEL_MODE`.                | || [O.4] DOC_HOW   ||
 set(OMNI_TOOLCHAIN_CALLER_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}")                                                   # | || [O.4] SRC_ROOT  ||
+if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)                                                            # | || [O.4] CHK_BTYP  ||
+    set(CMAKE_BUILD_TYPE "Debug" CACHE STRING "Default single-config build type" FORCE)                               # | || [O.4] DEF_DBG   ||
+endif()                                                                                                               # | || [O.4] END_BTYP  ||
 if(OMNI_SCCACHE_ACTIVE AND (OMNI_HAS_C_LD_MOLD OR OMNI_HAS_CXX_LD_MOLD))                                              # | || [O.4] ACC_IF    ||
     set(OMNI_TOOLCHAIN_ACCEL_MODE "IDEAL:sccache+mold")                                                               # | || [O.4] ACC_BOTH  ||
 elseif(OMNI_SCCACHE_ACTIVE)                                                                                           # | || [O.4] ACC_SC    ||
@@ -190,7 +193,7 @@ if(MSVC)                                                                        
 else()                                                                                                                # | || [B.1.1] UNX_EL  ||
     set(OMNI_STRICT_WARNING_FLAGS                                                                                     # | || [B.1.1] UNX_W_B ||
         ${OMNI_BASE_STRICT_FLAGS} -Wshadow -Wconversion -Wsign-conversion -Wundef)                                    # | || [B.1.1] UNX_W_E ||
-    set(OMNI_STRICT_C_FLAGS -Wstrict-prototypes)                                                                      # | || [B.1.1] UNX_C   ||
+    set(OMNI_STRICT_C_FLAGS -Wstrict-prototypes -fno-common)                                                          # | || [B.1.1] UNX_C   ||
     set(OMNI_STRICT_CXX_FLAGS -fno-exceptions -fno-rtti)                                                              # | || [B.1.1] UNX_X   ||
 endif()                                                                                                               # | || [B.1.1] END_FLG ||
 # || | ---[ B.1.2: Authoritative 4-State Lattice Reducer (`omnicode_t4_reduce`) ]-------------------------------------- | || [B.1.2] REDUCE  ||
@@ -235,7 +238,7 @@ function(omnicode_bind_polyglot_std target_name lang_kind std_ver)              
         return()                                                                                                      # | || [B.2.1] RET_LNG ||
     endif()                                                                                                           # | || [B.2.1] END_LNG ||
     if(lang_kind STREQUAL "CXX")                                                                                      # | || [B.2.1] IF_CXX  ||
-        if(NOT std_ver MATCHES "^(17|20|23)$")                                                                        # | || [B.2.1] CHK_XST ||
+        if(NOT std_ver MATCHES "^(11|14|17|20|23)$")                                                                  # | || [B.2.1] CHK_XST ||
             set(OMNI_TOOLCHAIN_LAST_T4 "-1:THROW" PARENT_SCOPE)                                                       # | || [B.2.1] THW_XST ||
             set(OMNI_TOOLCHAIN_LAST_DAR "B.2.1:invalid_std:CXX:${std_ver}" PARENT_SCOPE)                              # | || [B.2.1] DAR_XST ||
             return()                                                                                                  # | || [B.2.1] RET_XST ||
@@ -308,7 +311,8 @@ set(OMNI_TOOLCHAIN_BODY_T4 "+1:CLEAR")                                          
 # || | DOC: WHAT - Validates warning wall variables, T4 axioms, and zero-Python / zero-Fetch intake invariants.         | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Stops downstream Audit checks cleanly if Floor 0 foundation constants were altered or unset.         | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - Evaluates non-aborting Airlock `_tc_sec1` with DAR localization ahead of `A.2..A.5`.                 | || [A.1] DOC_HOW   ||
-set(_tc_sec1 "+1:CLEAR")                                                                                              # | || [A.1] S1_INIT   ||
+# || | ---[ A.1.1: Strict Warning Wall, T4 Axiom & Firewall Calipers ]------------------------------------------------- | || [A.1.1] WALL_CK ||
+set(_tc_sec1 "+1:CLEAR")                                                                                              # | || [A.1.1] S1_INIT ||
 set(_tc_sec2 "+1:CLEAR")                                                                                              # | || [A.1] S2_INIT   ||
 set(_tc_sec3 "+1:CLEAR")                                                                                              # | || [A.1] S3_INIT   ||
 set(_tc_sec4 "+1:CLEAR")                                                                                              # | || [A.1] S4_INIT   ||
@@ -332,10 +336,11 @@ elseif(OMNI_TOOLCHAIN_PYTHON_ALLOWED OR OMNI_TOOLCHAIN_ALLOW_FETCH OR NOT OMNI_T
 endif()                                                                                                               # | || [A.1] END_S1    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Live Adversarial Binder & Reducer Probes) | Z=0 NEVER_FAIL ]---------+ || [A.2] VALIDATE  ||
-# || | DOC: WHAT - Checks `CMAKE_C_COMPILER_ID` and executes 4 live negative domain probes against Body helpers.        | || [A.2] DOC_WHAT  ||
+# || | DOC: WHAT - Checks `CMAKE_C_COMPILER_ID` and executes 5 live negative domain probes against Body helpers.        | || [A.2] DOC_WHAT  ||
 # || | DOC: WHY  - Domain guards that silently accept bogus dialects/targets violate T4 `NULL:TRIPWIRE` soundness.      | || [A.2] DOC_WHY   ||
 # || | DOC: HOW  - Calls `omnicode_bind_polyglot_std` & `omnicode_t4_reduce` with malformed inputs and asserts rejects. | || [A.2] DOC_HOW   ||
-if(_tc_sec1 STREQUAL "+1:CLEAR" OR _tc_sec1 STREQUAL "0:CATCH")                                                       # | || [A.2] GATE_S1   ||
+# || | ---[ A.2.1: Compiler ID & Live Adversarial Binder/Reducer Probes ]---------------------------------------------- | || [A.2.1] ADV_RUN ||
+if(_tc_sec1 STREQUAL "+1:CLEAR" OR _tc_sec1 STREQUAL "0:CATCH")                                                       # | || [A.2.1] GATE_S1 ||
     if(NOT CMAKE_C_COMPILER_ID)                                                                                       # | || [A.2] CHK_CC    ||
         set(_tc_sec2 "-1:THROW")                                                                                      # | || [A.2] S2_CC     ||
         set(_tc_dar_sec "A.2")                                                                                        # | || [A.2] DS_CC     ||
@@ -359,6 +364,14 @@ if(_tc_sec1 STREQUAL "+1:CLEAR" OR _tc_sec1 STREQUAL "0:CATCH")                 
             set(_tc_dar_restore "enforce B.2.1 C std domain check")                                                   # | || [A.2] DR_A2     ||
             set(_tc_fault_msg "Adversarial std=999 probe did not return -1:THROW")                                    # | || [A.2] MSG_A2    ||
         endif()                                                                                                       # | || [A.2] END_A2    ||
+        omnicode_bind_polyglot_std("_omni_tc_absent" "CXX" "98")                                                      # | || [A.2.1] ADV_2X  ||
+        if(_tc_sec2 STREQUAL "+1:CLEAR" AND NOT OMNI_TOOLCHAIN_LAST_T4 STREQUAL "-1:THROW")                           # | || [A.2.1] ADV_2XC ||
+            set(_tc_sec2 "-1:THROW")                                                                                  # | || [A.2.1] ADV_2XF ||
+            set(_tc_dar_sec "A.2")                                                                                    # | || [A.2.1] DS_A2X  ||
+            set(_tc_dar_target "binder_cxx_std_guard")                                                                # | || [A.2.1] DT_A2X  ||
+            set(_tc_dar_restore "enforce B.2.1 CXX 11..23 std check")                                                 # | || [A.2.1] DR_A2X  ||
+            set(_tc_fault_msg "Adversarial CXX std=98 probe did not return -1:THROW")                                 # | || [A.2.1] MSG_A2X ||
+        endif()                                                                                                       # | || [A.2.1] END_A2X ||
         omnicode_bind_polyglot_std("_omni_tc_absent" "C" "11")                                                        # | || [A.2] ADV_3     ||
         if(_tc_sec2 STREQUAL "+1:CLEAR" AND NOT OMNI_TOOLCHAIN_LAST_T4 STREQUAL "NULL:TRIPWIRE")                      # | || [A.2] ADV_3C    ||
             set(_tc_sec2 "-1:THROW")                                                                                  # | || [A.2] ADV_3F    ||
@@ -384,7 +397,8 @@ endif()                                                                         
 # || | DOC: WHAT - Verifies both exported Floor 0 cogs (`omnicode_t4_reduce`, `omnicode_bind_polyglot_std`) exist.      | || [A.3] DOC_WHAT  ||
 # || | DOC: WHY  - Downstream Floors 1..4 invoke both helpers unconditionally once `OMNI_CMAKE_TOOLCHAIN_READY` clears. | || [A.3] DOC_WHY   ||
 # || | DOC: HOW  - Loops over canonical cog names counting live `COMMAND` symbols against `OMNI_TOOLCHAIN_EXPECTED`.    | || [A.3] DOC_HOW   ||
-set(OMNI_TOOLCHAIN_EXPECTED_COGS 2)                                                                                   # | || [A.3] EXP_N     ||
+# || | ---[ A.3.1: Live Exported Floor 0 Command Count Loop (EQUAL 2 Cogs) ]------------------------------------------- | || [A.3.1] LIVE_R  ||
+set(OMNI_TOOLCHAIN_EXPECTED_COGS 2)                                                                                   # | || [A.3.1] EXP_N   ||
 set(_tc_observed_cogs 0)                                                                                              # | || [A.3] OBS_0     ||
 foreach(_tc_fn IN ITEMS omnicode_t4_reduce omnicode_bind_polyglot_std)                                                # | || [A.3] LP_FN     ||
     if(COMMAND "${_tc_fn}")                                                                                           # | || [A.3] IF_FN     ||
@@ -405,19 +419,21 @@ endif()                                                                         
 # || | DOC: WHAT - Verifies `ENABLED_LANGUAGES` contains `C` cleanly while keeping optional accelerators elastic.       | || [A.4] DOC_WHAT  ||
 # || | DOC: WHY  - Ensures upstream caller activated `C` dialect via `project(...)` without forcing host `sccache`.     | || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - Checks `"C" IN_LIST _omni_tc_langs`, logs `DAR_MAP 1..4` recovery coordinates for Block 5 walk.      | || [A.4] DOC_HOW   ||
-if(NOT "C" IN_LIST _omni_tc_langs)                                                                                    # | || [A.4] CHK_CLNG  ||
-    set(_tc_sec4 "-1:THROW")                                                                                          # | || [A.4] S4_CLNG   ||
-    if(NOT _tc_dar_sec)                                                                                               # | || [A.4] DAR_G4    ||
-        set(_tc_dar_sec "A.4")                                                                                        # | || [A.4] DS_CLNG   ||
-        set(_tc_dar_target "enabled_languages")                                                                       # | || [A.4] DT_CLNG   ||
-        set(_tc_dar_restore "ensure parent project() enables C language")                                             # | || [A.4] DR_CLNG   ||
-        set(_tc_fault_msg "Parent project did not enable C language before toolchain include")                        # | || [A.4] MSG_CLNG  ||
-    endif()                                                                                                           # | || [A.4] END_D4    ||
-endif()                                                                                                               # | || [A.4] END_S4    ||
-# || | DAR_MAP 1: sec=A.1 -> target=strict_flags | fix=restore O.3/B.1.1 flags and T4 axioms in Block 2/3               | || [A.4] DAR_1     ||
-# || | DAR_MAP 2: sec=A.2 -> target=binder_guards | fix=repair B.2.1 domain guards or B.1.2 reducer lattice             | || [A.4] DAR_2     ||
-# || | DAR_MAP 3: sec=A.3 -> target=exported_cogs | fix=sync B.1.2 + B.2.1 function exports (`2/2`)                     | || [A.4] DAR_3     ||
-# || | DAR_MAP 4: sec=A.4 -> target=enabled_languages | fix=ensure parent root calls project(... C ...) first           | || [A.4] DAR_4     ||
+# || | ---[ A.4.1: One-Layer-Up Enabled-Languages Check & Four-Signal Quad ]------------------------------------------- | || [A.4.1] SIG_MAP ||
+if(NOT "C" IN_LIST _omni_tc_langs)                                                                                    # | || [A.4.1] CHK_CLN ||
+    set(_tc_sec4 "-1:THROW")                                                                                          # | || [A.4.1] S4_CLNG ||
+    if(NOT _tc_dar_sec)                                                                                               # | || [A.4.1] DAR_G4  ||
+        set(_tc_dar_sec "A.4")                                                                                        # | || [A.4.1] DS_CLNG ||
+        set(_tc_dar_target "enabled_languages")                                                                       # | || [A.4.1] DT_CLNG ||
+        set(_tc_dar_restore "ensure parent project() enables C language")                                             # | || [A.4.1] DR_CLNG ||
+        set(_tc_fault_msg "Parent project did not enable C language before toolchain include")                        # | || [A.4.1] MSG_CLN ||
+    endif()                                                                                                           # | || [A.4.1] END_D4  ||
+endif()                                                                                                               # | || [A.4.1] END_S4  ||
+# || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------- | || [A.4.2] DAR_MAP ||
+# || | DAR_MAP 1: sec=A.1 -> target=strict_flags | fix=restore O.3/B.1.1 flags and T4 axioms in Block 2/3               | || [A.4.2] DAR_1   ||
+# || | DAR_MAP 2: sec=A.2 -> target=binder_guards | fix=repair B.2.1 domain guards or B.1.2 reducer lattice             | || [A.4.2] DAR_2   ||
+# || | DAR_MAP 3: sec=A.3 -> target=exported_cogs | fix=sync B.1.2 + B.2.1 function exports (`2/2`)                     | || [A.4.2] DAR_3   ||
+# || | DAR_MAP 4: sec=A.4 -> target=enabled_languages | fix=ensure parent root calls project(... C ...) first           | || [A.4.2] DAR_4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet Synthesis (Live VALID / SOUND -> AUDIT --> CLOSING) | Z=0 PROOF_SHEET ]-------------+ || [A.5] PROOF     ||
 # || | DOC: WHAT - Synthesizes `A.1..A.4` into `OMNI_CMAKE_TOOLCHAIN_VALIDITY`, `_SOUNDNESS` & `_T4_VERDICT`.           | || [A.5] DOC_WHAT  ||

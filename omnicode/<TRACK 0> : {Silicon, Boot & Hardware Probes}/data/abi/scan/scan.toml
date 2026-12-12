@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-05                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-10                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -111,6 +111,14 @@ tablet_pair = "scan.tablet"                                                     
 # || | DOC: HOW  - Expressed as flat scalar integers and ASCII tokens so C/Rust codegen consumes them verbatim.         | || [O.3] DOC_HOW   ||
 [scan_axioms]                                                                                                         # | || [O.3] AXIOMS    ||
 interface_rev = 5                                                                                                     # | || [O.3] REV       ||
+leaf_count = 4                                                                                                        # | || [O.3] LEAVES=4  ||
+scan_mask_space = 16                                                                                                  # | || [O.3] SPACE=16  ||
+coherent_dag_states = 5                                                                                               # | || [O.3] COH_DAG=5 ||
+scan_tip_identity_bit_hex = "0x08"                                                                                    # | || [O.3] TIP_ID    ||
+pod_cfg_bytes = 8                                                                                                     # | || [O.3] POD_CFG=8 ||
+pod_flight_card_bytes = 20                                                                                            # | || [O.3] POD_FC=20 ||
+c_hub_cfg_struct = "omnicode_scan_cfg_t"                                                                              # | || [O.3] HUB_CFG   ||
+c_hub_card_struct = "omnicode_scan_flight_card_t"                                                                     # | || [O.3] HUB_CARD  ||
 ascii_min_dec = 32                                                                                                    # | || [O.3] ASC_MIN   ||
 ascii_max_dec = 126                                                                                                   # | || [O.3] ASC_MAX   ||
 forbid_shebang = "#!"                                                                                                 # | || [O.3] SHEBANG   ||
@@ -383,7 +391,7 @@ below_clear_action = "flag Data Load / Wall Geometry / Identity Parity drift (< 
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
 # || | DOC: WHAT - Models 1-layer-up Floor 2 C/Rust scanner consumption, 4-Signal Quad & DAR repair pointers.           | || [A.4] DOC_WHAT  ||
-# || | DOC: WHY  - Every Floor 4 reader depends on Floor 2 wall parsing; forward DAG blocks cyclic config/data loops.   | || [A.4] DOC_WHY   ||
+# || | DOC: WHY  - Every Floor 5 reader depends on Floor 2 wall parsing; forward DAG blocks cyclic config/data loops.   | || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every geometry or twin fault cleanly.| || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
@@ -432,15 +440,15 @@ t4_verdict = "+1:PROCEED"                                                       
 # +=======================================================================================================================+===================+
 # || +---[ C.0: CLOSING INDEX (class=toml_closing | role=data_contract | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
 # || | - [class]   toml_closing : Floor 2 scanner data closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).              | || [C.0] CLASS     ||
-# || | - [C.1]     [PLAY]       : `[closing.handoff]` Floor 2/4 reader consumers & `stateless_exempt` delegation.       | || [C.0] ITEM_1    ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` Floor 2/5 reader consumers & `stateless_exempt` delegation.       | || [C.0] ITEM_1    ||
 # || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail reverse walk. | || [C.0] ITEM_2    ||
 # || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.3` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
 # || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `@closing_contract`.               | || [C.0] ITEM_4    ||
 # || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key` seal.        | || [C.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
-# || | DOC: WHAT - Declares `data_contract` role, `stateless_exempt` delegation & downstream Floor 2/4/Track 7 batons.  | || [C.1] DOC_WHAT  ||
-# || | DOC: WHY  - Zero hidden startup: Floor 2 scanners & Floor 4 dual-readers consume verified wall bounds read-only. | || [C.1] DOC_WHY   ||
+# || | DOC: WHAT - Declares `data_contract` role, `stateless_exempt` delegation & downstream Floor 2/5/Track 7 batons.  | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden startup: Floor 2 scanners & Floor 5 dual-readers consume verified wall bounds read-only. | || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before accepting the baton emitted by `[closing.handoff]`. | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Consumer Routing & Lifecycle Delegation ([closing.handoff]) ]--------------------------------------- | || [C.1.1] HANDOFF ||
 [closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||

@@ -35,7 +35,7 @@
 // || | @role          Floor 1 Re-Entrant Hub Routing 4 Chassis Leaves, Frontier Tips & 8B/20B Hub PODs                 | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; 4-Bit DAG Split-Guard Sub-Orchestrator)                       | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
-// || | @chassis       zero-deps | freestanding | alloc_zero_heap | c99..c23 + c++20..23 | asm_safe                     | || [M.5] PROFILE   ||
+// || | @chassis       zero-deps | freestanding | alloc_zero_heap | c99..c23 + c++11..23 | asm_safe                     | || [M.5] PROFILE   ||
 // || | @scale         O(1) 4-bit re-entrant leaf router (9/16 coherent DAG states; frontier-tip audit pruning)         | || [M.5] SCALE     ||
 // || | @wx_safe       true                                                                                             | || [M.5] WX_SAFE   ||
 // || | @stratum       BASE_BEDROCK                                                                                     | || [EXT] STRATUM   ||
@@ -79,7 +79,7 @@
 // || Level 2 Chambers: [O.0] Index | O.1 Guard | O.2 Firewall | O.3 Axioms | O.4 Corridor & POD | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ O.0: Opening Index & Floor 1 Hub Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------------+ || [REQ] O.0 INDEX ||
-// || | - [class]  c_sub_orchestrator           : Re-entrant freestanding C99..C23 + C++20..23 + ASM Floor 1 Hub.       | || [O.0] HOST_CLS  ||
+// || | - [class]  c_sub_orchestrator           : Re-entrant freestanding C99..C23 + C++11..23 + ASM Floor 1 Hub.       | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] File Doc & Core Guard  : Hoverable @file docstring + CORE_H once-guard (closed before B3).     | || [O.0] ITEM_1    ||
 // || | - [O.2]    Floor 0 Prelude Firewall     : Mounts bedrock/prelude.h outside !__ASSEMBLER__ (zero libc/heap).     | || [O.0] ITEM_2    ||
 // || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, 4-leaf bits, base 0x07, 9/16 DAG, POD sizes & fault probes.    | || [O.0] ITEM_3    ||
@@ -960,6 +960,8 @@ omni_chassis_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                          
     }                                                                                                                // | || [A.2.2] SWP_EI  ||
   }                                                                                                                  // | || [A.2.2] SWP_EN  ||
   halt_ok = (omni_chassis_resolve_cfg(&void_cfg, &sink, &src) == OMNI_CHASSIS_HUB_HALT)                              // | || [A.2.2] HLT_1   ||
+      && (omni_chassis_resolve_cfg(&void_cfg, (omnicode_chassis_cfg_t *)OMNI_NULL, &src)                             // | || [A.2.2] HLT_1NA ||
+          == OMNI_CHASSIS_HUB_HALT)                                                                                  // | || [A.2.2] HLT_1NB ||
       && (omni_chassis_resolve_cfg(&pois_cfg, &sink, &src) == OMNI_CHASSIS_HUB_HALT)                                 // | || [A.2.2] HLT_2   ||
       && (sink.interface_rev == can_rev) && (src == OMNI_CHASSIS_SRC_DATA);                                          // | || [A.2.2] HLT_3   ||
   rbk_ok = (omni_chassis_validate_cfg((const omnicode_chassis_cfg_t *)OMNI_NULL)                                     // | || [A.2.2] RBK_0A  ||
@@ -1240,17 +1242,22 @@ omni_chassis_macro_clarity(void) OMNI_NOEXCEPT {                                
   s_ground = omni_chassis_hub_t4_meet(omni_chassis_hub_sec1_always_pass(true), s24);                                 // | || [A.5.1] MAC_CGN ||
   return omni_chassis_macro_from_ground(s_ground);                                                                 // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 Hub proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                        // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 Hub proof sections via Twin-Rail T4 meet-lattice (1x sec2). */                              // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [A.5.1] RET_VRD ||
 omni_chassis_hub_audit_verdict(const omnicode_chassis_cfg_t *cfg) OMNI_NOEXCEPT {                                    // | || [A.5.1] FN_VRD  ||
+  const bool prb_ok = ((unsigned int)OMNI_CHASSIS_PROBE_SEALED != 0U) && omni_probe_is_ready();                      // | || [A.5.1] VRD_PRB ||
+  const enum omnicode_chassis_hub_status s1 =                                                                        // | || [A.5.1] RUN_S1A ||
+      OMNI_CATCH_OR(prb_ok, omni_chassis_hub_sec1_always_pass(true), OMNI_CHASSIS_HUB_HALT);                         // | || [A.5.1] RUN_S1B ||
   const enum omnicode_chassis_hub_status s2 = omni_chassis_hub_sec2_never_fail();                                    // | || [A.5.1] RUN_S2  ||
-  const enum omnicode_chassis_hub_status s12 = omni_chassis_hub_t4_meet(                                             // | || [A.5.1] MEET_12 ||
-      omni_chassis_hub_sec1_always_pass(true), s2);                                                                  // | || [A.5.1] CALL_12 ||
-  const enum omnicode_chassis_hub_status s34 = omni_chassis_hub_t4_meet(                                             // | || [A.5.1] MEET_34 ||
-      omni_chassis_hub_triad_gate_core_(cfg, s2 == OMNI_CHASSIS_HUB_PROCEED,                                         // | || [A.5.1] CALL_3A ||
-          (omnicode_chassis_cfg_t *)OMNI_NULL, (omnicode_chassis_hub_source_t *)OMNI_NULL),                          // | || [A.5.1] CALL_3B ||
-      omni_chassis_hub_edge_probe());                                                                                // | || [A.5.1] CALL_3C ||
-  return omni_chassis_hub_t4_meet(s12, s34);                                                                       // ==| || [A.5.1] MEET_OK ||
+  const bool sa_ok = (omni_chassis_hub_t4_meet(s1, s2) >= OMNI_CHASSIS_HUB_AWAIT);                                   // | || [A.5.1] RUN_SA  ||
+  const enum omnicode_chassis_hub_status s3 = omni_chassis_hub_triad_gate_core_(                                     // | || [A.5.1] CALL_3A ||
+      cfg, sa_ok, (omnicode_chassis_cfg_t *)OMNI_NULL, (omnicode_chassis_hub_source_t *)OMNI_NULL);                  // | || [A.5.1] CALL_3B ||
+  const enum omnicode_chassis_hub_status s4 = omni_chassis_hub_edge_probe();                                         // | || [A.5.1] CALL_4  ||
+  const enum omnicode_chassis_hub_status gnd =                                                                       // | || [A.5.1] RUN_GN1 ||
+      omni_chassis_hub_t4_meet(s1, omni_chassis_hub_t4_meet(s2, s4));                                                // | || [A.5.1] RUN_GN2 ||
+  const enum omnicode_chassis_hub_cpi_signal mc =                                                                    // | || [A.5.1] RUN_MC1 ||
+      OMNI_CATCH_OR(prb_ok, omni_chassis_macro_from_ground(gnd), OMNI_CHASSIS_CPI_TRIP);                             // | || [A.5.1] RUN_MC2 ||
+  return omni_chassis_hub_t4_meet(omni_chassis_hub_t4_meet(omni_chassis_cpi_to_si(mc), s3), gnd);                  // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #ifdef __cplusplus                                                                                                   // | || [C++] CLS_S5    ||
 }                                                                                                                    // | || [C++] E_EXT_S5  ||
@@ -1311,23 +1318,21 @@ omni_chassis_flight_card_resolved_(                                             
   omnicode_chassis_cfg_t res_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                         // | || [C.1.1] RES_CF  ||
   omnicode_chassis_hub_source_t res_src = OMNI_CHASSIS_SRC_FALLBACK;                                                 // | || [C.1.1] RES_SR  ||
   const bool prb_ok = ((unsigned int)OMNI_CHASSIS_PROBE_SEALED != 0U) && omni_probe_is_ready();                      // | || [C.1.1] PRB_OK  ||
-  enum omnicode_chassis_hub_status s1 = omni_chassis_hub_sec1_always_pass(true);                                     // | || [C.1.1] RUN_S1  ||
+  const enum omnicode_chassis_hub_status s1 =                                                                        // | || [C.1.1] RUN_S1A ||
+      OMNI_CATCH_OR(prb_ok, omni_chassis_hub_sec1_always_pass(true), OMNI_CHASSIS_HUB_HALT);                         // | || [C.1.1] RUN_S1B ||
   const enum omnicode_chassis_hub_status s2 = omni_chassis_hub_sec2_never_fail();                                    // | || [C.1.1] RUN_S2  ||
-  const enum omnicode_chassis_hub_status s3 =                                                                        // | || [C.1.1] RUN_S3A ||
-      omni_chassis_hub_triad_gate_core_(cfg, s2 == OMNI_CHASSIS_HUB_PROCEED, &res_cfg, &res_src);                    // | || [C.1.1] RUN_S3B ||
+  const enum omnicode_chassis_hub_status s3 = omni_chassis_hub_triad_gate_core_(                                     // | || [C.1.1] RUN_S3A ||
+      cfg, omni_chassis_hub_t4_meet(s1, s2) >= OMNI_CHASSIS_HUB_AWAIT, &res_cfg, &res_src);                          // | || [C.1.1] RUN_S3B ||
   const enum omnicode_chassis_hub_status s4 = omni_chassis_hub_edge_probe();                                         // | || [C.1.1] RUN_S4  ||
-  enum omnicode_chassis_hub_cpi_signal macro_cpi = omni_chassis_macro_from_ground(                                   // | || [C.1.1] RUN_MC1 ||
-      omni_chassis_hub_t4_meet(s1, omni_chassis_hub_t4_meet(s2, s4)));                                               // | || [C.1.1] RUN_MC2 ||
+  const enum omnicode_chassis_hub_status gnd =                                                                       // | || [C.1.1] RUN_GN1 ||
+      omni_chassis_hub_t4_meet(s1, omni_chassis_hub_t4_meet(s2, s4));                                                // | || [C.1.1] RUN_GN2 ||
+  const enum omnicode_chassis_hub_cpi_signal macro_cpi =                                                             // | || [C.1.1] RUN_MC1 ||
+      OMNI_CATCH_OR(prb_ok, omni_chassis_macro_from_ground(gnd), OMNI_CHASSIS_CPI_TRIP);                             // | || [C.1.1] RUN_MC2 ||
   enum omnicode_chassis_hub_status final_st;                                                                         // | || [C.1.1] FIN_ST  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] CMT_OK  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] BTN_MK  ||
-  if (!prb_ok) {                                                                                                     // | || [C.1.1] PRB_CK  ||
-    s1 = OMNI_CHASSIS_HUB_HALT;                                                                                      // | || [C.1.1] PRB_HL  ||
-    macro_cpi = OMNI_CHASSIS_CPI_TRIP;                                                                               // | || [C.1.1] PRB_TR  ||
-  }                                                                                                                  // | || [C.1.1] PRB_EN  ||
   final_st = omni_chassis_hub_t4_meet(                                                                               // | || [C.1.1] MT_A1   ||
-      omni_chassis_hub_t4_meet(omni_chassis_cpi_to_si(macro_cpi), s3),                                               // | || [C.1.1] MT_A2   ||
-      omni_chassis_hub_t4_meet(s1, omni_chassis_hub_t4_meet(s2, s4)));                                               // | || [C.1.1] MT_A3   ||
+      omni_chassis_hub_t4_meet(omni_chassis_cpi_to_si(macro_cpi), s3), gnd);                                         // | || [C.1.1] MT_A2   ||
   if (final_st >= OMNI_CHASSIS_HUB_AWAIT) {                                                                          // | || [C.1.1] CM_IF   ||
     commit_ok = 1U;                                                                                                  // | || [C.1.1] SET_CM  ||
     baton_mask = (uint8_t)OMNI_CHASSIS_MASK_ALL;                                                                     // | || [C.1.1] SET_BT  ||

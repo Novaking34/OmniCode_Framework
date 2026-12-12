@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; 4-Section Cross-Language System Suite)                        | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 + GCC/G++ live compiled C parity matrix                                    | || [M.5] CHASSIS   ||
 // || | @scale         O(27) live slot trace cross-check across C23, C17, C++20 & Rust                                  | || [M.5] SCALE     ||
-// || | @seams         compiles: c_dual_reader_parity.c | pairs: registers.{h,rs,tablet,toml}                           | || [M.6] SEAMS     ||
+// || | @seams         compiles: c_dual_reader_parity.c, c_registers_test.c | pairs: registers.{h,rs,tablet,toml}       | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 4-Section Micro Protocol & isolates #[test] strictly inside Block 4.                 | || [M.6] INVAR 2   ||
 // || |                3. Proves C23/C++20 trace lines, 208B RegBank & 256B cache stride match Rust 1:1.                | || [M.6] INVAR 3   ||
@@ -158,19 +158,28 @@ fn test_sys_registers_sec2_never_fail_regbank_bytes_reported() {                
     assert!(out.contains("27 regs | 208B RegBank | 256B stride"));                                                   // | || [A.3] T2_A2     ||
     assert_eq!(usize::from(RegBank::aligned_stride(64)), SYS_REG_EXPECTED_STRIDE);                                   // | || [A.3] T2_A3     ||
 }                                                                                                                    // | || [A.3] T2_END    ||
-// Section 3: Invariants (C++20 Zero-Sink, Ext5 Offsets & AlignedRegBank Parity)                                     // | || [A.3] SEC3      ||
+// Section 3: Invariants (C++20 Zero-Sink, Us/Power Offsets & AlignedRegBank Parity)                                 // | || [A.3] SEC3      ||
 #[test]                                                                                                              // | || [A.3] T3_ATT    ||
-fn test_sys_registers_sec3_invariants_zero_sink_and_ext5_offsets() {                                                 // | || [A.3] T3_FN     ||
+fn test_sys_registers_sec3_invariants_zero_sink_and_us_power_offsets() {                                             // | || [A.3] T3_FN     ||
     let t0 = common::track0_root().display().to_string();                                                            // | || [A.3] T3_T0     ||
     let (code, out, _) = common::compile_and_run_c_parity("g++", "c++20", &["-v", &t0]);                             // | || [A.3] T3_RUN    ||
     assert_eq!(code, 0);                                                                                             // | || [A.3] T3_A1     ||
-    assert!(out.contains("discard off= -1"));                                                                        // | || [A.3] T3_A2     ||
-    assert!(out.contains("ext5    off=200"));                                                                        // | || [A.3] T3_A3     ||
+    assert!(out.contains("none     [sink   ] off= -1"));                                                             // | || [A.3] T3_A2     ||
+    assert!(out.contains("us       [power  ] off=200"));                                                             // | || [A.3] T3_A3     ||
     assert_eq!(core::mem::size_of::<AlignedRegBank>(), SYS_REG_EXPECTED_STRIDE);                                     // | || [A.3] T3_A4     ||
 }                                                                                                                    // | || [A.3] T3_END    ||
-// Section 4: Emergence (System Self-Audit & Readiness Handshake)                                                    // | || [A.3] SEC4      ||
+// Section 4: Emergence (System Self-Audit, 6-Standard c_registers_test.c & Readiness Handshake)                     // | || [A.3] SEC4      ||
 #[test]                                                                                                              // | || [A.3] T4_ATT    ||
 fn test_sys_registers_sec4_emergence_readiness() {                                                                   // | || [A.3] T4_FN     ||
+    for flag in ["c99", "c11", "c17", "c23", "c++20", "c++23"] {                                                     // | || [A.3] T4_LP     ||
+        let comp = if flag.contains("++") { "g++" } else { "gcc" };                                                  // | || [A.3] T4_CMP    ||
+        let (code, out, err) = common::compile_and_run_c_registers(comp, flag);                                      // | || [A.3] T4_RUN    ||
+        assert_eq!(code, 0, "{comp} -std={flag} c_registers_test failed: {err}");                                    // | || [A.3] T4_OK1    ||
+        assert!(                                                                                                     // | || [A.3] T4_OK2A   ||
+            out.contains("TRACK0_C_REGISTERS_OK rev=5 mask=0x07 slots=27 tokens=54"),                                // | || [A.3] T4_OK2B   ||
+            "unexpected c_registers_test banner: {out}"                                                              // | || [A.3] T4_OK2C   ||
+        );                                                                                                           // | || [A.3] T4_OK2D   ||
+    }                                                                                                                // | || [A.3] T4_ELP    ||
     assert!(sys_registers_self_audit().is_ok());                                                                     // | || [A.3] T4_A1     ||
     assert!(is_sys_registers_ready());                                                                               // | || [A.3] T4_A2     ||
     assert_eq!(sys_registers_status(), "READY");                                                                     // | || [A.3] T4_A3     ||

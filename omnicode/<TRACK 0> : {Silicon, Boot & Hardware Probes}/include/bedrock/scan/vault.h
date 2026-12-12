@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -473,8 +473,8 @@ OMNI_NODISCARD static inline enum omnicode_scan_status omni_collide_wide_tablet_
     omni_slice_t *gutter, bool *is_body) OMNI_NOEXCEPT {                                                             // | || [B.1.2] FN_WCL3 ||
   const size_t w = (size_t)OMNI_SCAN_VAULT_WIDE_WALL_BYTES;                                                          // | || [B.1.2] WCL_W   ||
   if ((line.ptr == OMNI_NULL) || (inner == OMNI_NULL) || (gutter == OMNI_NULL)                                       // | || [B.1.2] WCL_N1  ||
-      || (is_body == OMNI_NULL) || (pillar < w) || (cols < (pillar + w + w))                                         // | || [B.1.2] WCL_N2  ||
-      || (line.len < cols)) {                                                                                        // | || [B.1.2] WCL_N3  ||
+      || (is_body == OMNI_NULL) || (cols < (w + w + w)) || (pillar < w)                                              // | || [B.1.2] WCL_N2A ||
+      || (pillar > (cols - w - w)) || (line.len < cols)) {                                                           // | || [B.1.2] WCL_N2B ||
     return OMNI_SCAN_ERR_BOUNDS;                                                                                     // | || [B.1.2] WCL_RN  ||
   }                                                                                                                  // | || [B.1.2] WCL_EN  ||
   if ((line.ptr[0] == OMNI_SCAN_VAULT_BORDER_CORNER_CH)                                                              // | || [B.1.2] WCL_BD1 ||
@@ -1007,8 +1007,12 @@ omni_scan_vault_sec1_always_pass(bool allow_proceed) OMNI_NOEXCEPT {            
   size_t i = 0U;                                                                                                     // | || [A.1.2] S1_I    ||
   size_t bi = 0U;                                                                                                    // | || [A.1.2] S1_BI   ||
   bool cur_ok = true;                                                                                                // | || [A.1.2] S1_COK  ||
+  const enum omnicode_scan_vault_status d_st = omni_scan_vault_validate_cfg(&dcfg);                                  // | || [A.1.2] S1_DST  ||
+  OMNI_TRIPWIRE_GATE(                                                                                                // | || [A.1.2] S1_TP1  ||
+      ((uint32_t)OMNI_SCAN_PARSE_SEALED != 0U) && (d_st != OMNI_SCAN_VAULT_HALT),                                    // | || [A.1.2] S1_TP2  ||
+      OMNI_SCAN_VAULT_HALT);                                                                                         // | || [A.1.2] S1_TP3  ||
   if ((omni_popcount32((uint32_t)OMNI_SCAN_VAULT_CUMULATIVE_MASK) != 3U)                                             // | || [A.1.2] S1_PC   ||
-      || (omni_scan_vault_validate_cfg(&dcfg) < OMNI_SCAN_VAULT_AWAIT)                                               // | || [A.1.2] S1_DC   ||
+      || (d_st < OMNI_SCAN_VAULT_AWAIT)                                                                              // | || [A.1.2] S1_DC   ||
       || (omni_scan_vault_validate_cfg(&fcfg) != OMNI_SCAN_VAULT_PROCEED)) {                                         // | || [A.1.2] S1_FC   ||
     return OMNI_SCAN_VAULT_ROLLBACK;                                                                                 // | || [A.1.2] S1_R0   ||
   }                                                                                                                  // | || [A.1.2] S1_E0   ||
@@ -1062,7 +1066,9 @@ omni_scan_vault_sec1_always_pass(bool allow_proceed) OMNI_NOEXCEPT {            
   if (!cur_ok || (omni_tablet_vault_cursor_finish(&cur) != OMNI_SCAN_OK)) {                                          // | || [A.1.2] S1_FIN  ||
     return OMNI_SCAN_VAULT_ROLLBACK;                                                                                 // | || [A.1.2] S1_R5   ||
   }                                                                                                                  // | || [A.1.2] S1_E5   ||
-  return OMNI_CATCH_OR(allow_proceed, OMNI_SCAN_VAULT_PROCEED, OMNI_SCAN_VAULT_AWAIT);                             // ==| || [A.1.2] S1_OK   ||
+  return OMNI_CATCH_OR(                                                                                              // | || [A.1.2] S1_OK1  ||
+      allow_proceed || (OMNI_SCAN_VAULT_CFG_INJECTED == 0),                                                          // | || [A.1.2] S1_OK2  ||
+      OMNI_SCAN_VAULT_PROCEED, OMNI_SCAN_VAULT_AWAIT);                                                             // ==| || [A.1.2] S1_OK   ||
 }                                                                                                                    // | || [A.1.2] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Fault Inversion & Atomic Sink Canaries) | Z=0 NEVER_FAIL ]----------+ || [A.2] VALIDATE  ||
@@ -1116,6 +1122,8 @@ omni_scan_vault_sec2_never_fail(void) OMNI_NOEXCEPT {                           
   rbk_ok = (omni_scan_vault_validate_cfg((const omnicode_scan_vault_cfg_t *)OMNI_NULL)                               // | || [A.2.1] RB_0A   ||
             == OMNI_SCAN_VAULT_ROLLBACK)                                                                             // | || [A.2.1] RB_0B   ||
       && (omni_scan_vault_validate_cfg(&bad_vs) == OMNI_SCAN_VAULT_HALT)                                             // | || [A.2.1] RB_VS   ||
+      && (omni_scan_vault_resolve_cfg(&bad_wx, (omnicode_scan_vault_cfg_t *)OMNI_NULL, &cny_src)                     // | || [A.2.1] RB_HN1  ||
+          == OMNI_SCAN_VAULT_HALT)                                                                                   // | || [A.2.1] RB_HN2  ||
       && (omni_scan_vault_resolve_cfg(&bad_rev, &cny_cfg, &cny_src) == OMNI_SCAN_VAULT_ROLLBACK)                     // | || [A.2.1] RB_1    ||
       && (omni_scan_vault_resolve_cfg(&bad_hi, &cny_cfg, &cny_src) == OMNI_SCAN_VAULT_ROLLBACK)                      // | || [A.2.1] RB_2    ||
       && (omni_scan_vault_resolve_cfg(&bad_mtx, &cny_cfg, &cny_src) == OMNI_SCAN_VAULT_ROLLBACK)                     // | || [A.2.1] RB_3    ||
@@ -1390,17 +1398,25 @@ omni_scan_vault_macro_clarity(void) OMNI_NOEXCEPT {                             
   s_ground = omni_scan_vault_t4_meet(omni_scan_vault_sec1_always_pass(true), s24);                                   // | || [A.5.1] MAC_CGN ||
   return omni_scan_vault_macro_from_ground(s_ground);                                                              // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 scan vault proof sections via T4 meet-lattice. @return +1, 0, -1, -2. */                    // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 scan vault proof sections & Twin-Rail ground via T4 meet-lattice. */                        // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status                                                         // | || [A.5.1] RET_VRD ||
 omni_scan_vault_audit_verdict(const omnicode_scan_vault_cfg_t *cfg) OMNI_NOEXCEPT {                                  // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_scan_vault_status s1 = omni_scan_vault_sec1_always_pass(true);                                 // | || [A.5.1] RUN_S1  ||
-  const enum omnicode_scan_vault_status s2 = omni_scan_vault_sec2_never_fail();                                      // | || [A.5.1] RUN_S2  ||
-  const enum omnicode_scan_vault_status s3 = omni_scan_vault_triad_gate_core_(                                       // | || [A.5.1] RUN_S3A ||
+  const bool up_ok = ((uint32_t)OMNI_SCAN_PARSE_SEALED != 0U) && omni_scan_parse_is_ready();                         // | || [A.5.1] VRD_UP  ||
+  enum omnicode_scan_vault_status s1;                                                                                // | || [A.5.1] VAR_S1  ||
+  enum omnicode_scan_vault_status s2;                                                                                // | || [A.5.1] VAR_S2  ||
+  enum omnicode_scan_vault_status s3;                                                                                // | || [A.5.1] VAR_S3  ||
+  enum omnicode_scan_vault_status s4;                                                                                // | || [A.5.1] VAR_S4  ||
+  enum omnicode_scan_vault_cpi_signal macro_cpi;                                                                     // | || [A.5.1] VAR_MC  ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_SCAN_VAULT_HALT);                                                                   // | || [A.5.1] VRD_TRP ||
+  s1 = omni_scan_vault_sec1_always_pass(true);                                                                       // | || [A.5.1] RUN_S1  ||
+  s2 = omni_scan_vault_sec2_never_fail();                                                                            // | || [A.5.1] RUN_S2  ||
+  s3 = omni_scan_vault_triad_gate_core_(                                                                             // | || [A.5.1] RUN_S3A ||
       cfg, s2 == OMNI_SCAN_VAULT_PROCEED,                                                                            // | || [A.5.1] RUN_S3B ||
       (omnicode_scan_vault_cfg_t *)OMNI_NULL, (omnicode_scan_vault_source_t *)OMNI_NULL);                            // | || [A.5.1] RUN_S3C ||
-  const enum omnicode_scan_vault_status s4 = omni_scan_vault_edge_probe();                                           // | || [A.5.1] RUN_S4  ||
-  return omni_scan_vault_t4_meet(                                                                                    // | || [A.5.1] MEET_1  ||
-      omni_scan_vault_t4_meet(s1, s2), omni_scan_vault_t4_meet(s3, s4));                                           // ==| || [A.5.1] MEET_2  ||
+  s4 = omni_scan_vault_edge_probe();                                                                                 // | || [A.5.1] RUN_S4  ||
+  macro_cpi = omni_scan_vault_macro_from_ground(                                                                     // | || [A.5.1] RUN_MC1 ||
+      omni_scan_vault_t4_meet(s1, omni_scan_vault_t4_meet(s2, s4)));                                                 // | || [A.5.1] RUN_MC2 ||
+  return omni_scan_vault_t4_meet(omni_scan_vault_cpi_to_si(macro_cpi), s3);                                        // ==| || [A.5.1] MEET_2  ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||

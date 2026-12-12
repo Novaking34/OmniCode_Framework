@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -21,7 +21,7 @@
 // || | @role          Verify 6-Standard `c_scan_test.c` Probes, Split Header Hygiene & Monolith Removal                | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; 4-Section Cross-Language System Suite)                        | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 + GCC/G++ live compiled C/C++ scan matrix                                  | || [M.5] CHASSIS   ||
-// || | @scale         O(6) ISO standards (c99..c23, c++20..c++23) + O(4) scan headers + 4-module Rust split            | || [M.5] SCALE     ||
+// || | @scale         O(6) ISO standards (c99..c23, c++20..c++23) + O(5) scan headers + 4-module Rust split            | || [M.5] SCALE     ||
 // || | @seams         compiles: tests/unit/bedrock/scan/c_scan_test.c | pairs: include/bedrock/scan* & bedrock/scan/*  | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | || [M.6] INVAR 1   ||
 // || |                2. Enforces 4-Section Micro Protocol & isolates #[test] strictly inside Block 4.                 | || [M.6] INVAR 2   ||
@@ -62,10 +62,11 @@ use omnicode_track0::scan::{SCAN_SUBMODULE_COUNT, scan_mask_is_coherent, scan_se
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Canonical Floor 2B Scan C/C++ Headers | Z=0 BOUNDS ]---------------------------------------------------+ || [O.3] Z=0 BOX   ||
-const SYS_SCAN_HEADERS: [&str; 4] = [                                                                                // | || [O.3] HDR_ARR   ||
+const SYS_SCAN_HEADERS: [&str; 5] = [                                                                                // | || [O.3] HDR_ARR   ||
     "scan/types.h",                                                                                                  // | || [O.3] HDR_TYP   ||
     "scan/parse.h",                                                                                                  // | || [O.3] HDR_PRS   ||
     "scan/vault.h",                                                                                                  // | || [O.3] HDR_VLT   ||
+    "scan/identity.h",                                                                                               // | || [O.3] HDR_IDN   ||
     "scan/scan.h",                                                                                                   // | || [O.3] HDR_HUB   ||
 ];                                                                                                                   // | || [O.3] HDR_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -88,7 +89,7 @@ const SYS_SCAN_STDS: [(&str, &str); 6] = [                                      
 // ||                                                                                                                     || [O.6] OPEN      ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] -------------------------+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture hosted_std=true|zero_deps=true                                                                : || [O.6] PROMISE   ||
-// ||   : Common C scan compiler harness, 4 header paths & 6 ISO standards staged; yielding to Block 3 suite anchor.    : || [O.6] READY     ||
+// ||   : Common C scan compiler harness, 5 header paths & 6 ISO standards staged; yielding to Block 3 suite anchor.    : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
@@ -122,7 +123,7 @@ const SYS_SCAN_ID: &str = "omnicode.track0.tests.system.scan";                  
 // || |   + - [ Dual-Audience WHY, QA Map & Audit Contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - +   | || [A.0] Z=-1 BOX  ||
 // || |   : [A.1] [VERIFY] Header/Std Pins | [A.2] [VALIDATE] sys_scan_self_audit | [A.3] 4 DAR System Tests        :   | || [A.0] Z=-1 MAP  ||
 // || |   : WHY Everyday: Proves C99..C23 & C++20..23 scan tests and modular layouts stay cleanly aligned.          :   | || [A.0] Z=-1 WHY  ||
-// || |   : WHY Systems: Verification locks 4 headers & 6 stds; Validation runs c_scan_test & filesystem hygiene.   :   | || [A.0] Z=-1 ENG  ||
+// || |   : WHY Systems: Verification locks 5 headers & 6 stds; Validation runs c_scan_test & filesystem hygiene.   :   | || [A.0] Z=-1 ENG  ||
 // || |   : Signal Triad: Catch=exit 0/OK | Throw=compiler/path fail | Tripwire=mask/header pin (+1/0/-1/NULL T4)   :   | || [A.0] Z=-1 TRID ||
 // || |   : @audit_contract archetype=rust_qa_bench|verify=static_pins|validate=4_sections                          :   | || [A.0] CONTRACT  ||
 // || |   : @audit_contract+ static_asserts=2|self_audit=true|unit_tests=4|four_sections=true                       :   | || [A.0] CONTRACT+ ||
@@ -131,7 +132,7 @@ const SYS_SCAN_ID: &str = "omnicode.track0.tests.system.scan";                  
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: [VERIFY] Compile-Time Scan Header & Compiler Matrix Pins | Z=0 PINS ]----------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(SYS_SCAN_HEADERS.len() == 4 && SCAN_SUBMODULE_COUNT == 3);                                     // | || [A.1] PIN_HD4   ||
+const _: () = assert!(SYS_SCAN_HEADERS.len() == 5 && SCAN_SUBMODULE_COUNT == 3);                                     // | || [A.1] PIN_HD4   ||
 const _: () = assert!(SYS_SCAN_STDS.len() == 6);                                                                     // | || [A.1] PIN_ST6   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||
@@ -214,7 +215,7 @@ fn sys_scan_status() -> &'static str {                                          
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Quad-State T4 Switch Positions (+1 / 0 / -1 / NULL) | Z=0 T4 ]-----------------------------------------+ || [C.2] Z=0 BOX   ||
-// || | +1:PROCEED  -> 2 static pins + 4 system tests green; C99..C23/C++20..23 scan, 4 headers & 4 Rust mods verified. | || [C.2] +1 OK     ||
+// || | +1:PROCEED  -> 2 static pins + 4 system tests green; C99..C23/C++20..23 scan, 5 headers & 4 Rust mods verified. | || [C.2] +1 OK     ||
 // || |  0:AWAIT    -> Cross-language scan bench idle awaiting Track 1/4 ABI consumers.                                 | || [C.2]  0 AWAIT  ||
 // || | -1:ROLLBACK -> Compiler fail, missing TRACK0_C_SCAN_OK, stale header, or incoherent mask aborts test cleanly.   | || [C.2] -1 BRAKE  ||
 // || | NULL:HALT   -> Static header/std pin failure or self-audit breach locks system scan gate.                       | || [C.2] NULL HALT ||

@@ -1,25 +1,25 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Floor 4 Dual .toml & .tablet Sentinels Reader                 | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | Track 0 Floor 5 Dual .toml & .tablet Sentinels Reader                 | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
 // +======================================================================================================================+===================+
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
 // || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/readers/sentinels.h                | || [M.1] FILE      ||
 // || | @id            omnicode.track0.bedrock.sentinels.reader.h                                                       | || [M.2] IDENTITY  ||
 // || | @group         track0.bedrock.headers                                                                           | || [M.2] GROUP     ||
-// || | @layer         Track 0 Layer 1 - Floor 4 Polyglot C/C++ Dual Sentinels Parser                                   | || [M.2] LAYER     ||
+// || | @layer         Track 0 Layer 1 - Floor 5 Polyglot C/C++ Dual Sentinels Parser                                   | || [M.2] LAYER     ||
 // || | @archetype     bedrock_header | zero_heap_dual_reader                                                           | || [M.2] KIND      ||
 // || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-11                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Tryte5 Control Plane (`243..255` / `0xF3..0xFF`)                                        | || [M.4] SYSTEM    ||
 // || | @role          Parse Both sentinels.toml & sentinels.tablet Into C/C++ SentinelTable                            | || [M.4] ROLE      ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Floor 4 Dual Reader)                          | || [M.4] MATURITY  ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Floor 5 Dual Reader)                          | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | ASM (masks) + C99/C11/C17/C23 + C++20/C++23 Freestanding                             | || [M.5] CHASSIS   ||
 // || | @scale         O(N) single-pass TOML & .tablet scan across 4 bands & 13 sentinel slots                          | || [M.5] SCALE     ||
 // || | @seams         mirrors: bedrock/readers/sentinels.rs | deps: prelude, scan, sentinels | out: readers/readers.h  | || [M.6] SEAMS     ||
@@ -736,7 +736,7 @@ OMNI_NODISCARD static inline bool omni_sentinels_reader_self_audit(void) OMNI_NO
 OMNI_TRIPWIRE(                                                                                                       // | || [A.3] WIRE_1    ||
     OMNI_TRYTE5_SENTINEL_COUNT == 13U && OMNI_TRYTE5_BAND_COUNT == 4U,                                               // | || [A.3] WIRE_2    ||
     sentinels_reader_bounds_wire,                                                                                    // | || [A.3] WIRE_3    ||
-    "Tripwire: Floor 4 sentinels reader requires 13 sentinels across 4 bands"                                        // | || [A.3] WIRE_4    ||
+    "Tripwire: Floor 5 sentinels reader requires 13 sentinels across 4 bands"                                        // | || [A.3] WIRE_4    ||
 );                                                                                                                 // ==| || [A.3] WIRE_5    ||
 /** @brief Evaluates sentinel @ref omnicode_scan_status cleanly (+1, -1, -2). */                                     // | || [A.3] DOC_TRD   ||
 OMNI_NODISCARD static inline int                                                                                     // | || [A.3] FN_TRD_A  ||
@@ -749,7 +749,7 @@ omni_sentinels_reader_triad_gate(enum omnicode_scan_status st) OMNI_NOEXCEPT {  
 // ||                                                                                                                     || [A.4] OPEN      ||
 // || +---[ A.4: [EMERGE] Dual WHY & @audit_contract Handshake | Z=0 EMERGENCE ]----------------------------------------+ || [A.4] EMERGE    ||
 // ||   : For Everyday Builders: Locks 13-slot sentinel rules and dual TOML/tablet parsing together cleanly.            : || [A.4] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Floor 4 leaf guarantees zero heap, OMNI_NULL safety & parity closure.   : || [A.4] ENGINE    ||
+// ||   : For Systems Programmers & Architects: Floor 5 leaf guarantees zero heap, OMNI_NULL safety & parity closure.   : || [A.4] ENGINE    ||
 // ||   : @audit_contract+ self_audit=true|signal_triad=true|t4_tripwires=true|dar_cell=true|zero_heap=true             : || [A.4] CONTRACT  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // +======================================================================================================================+===================+
@@ -771,7 +771,7 @@ omni_sentinels_reader_triad_gate(enum omnicode_scan_status st) OMNI_NOEXCEPT {  
 // ||                                                                                                                     || [C.2] OPEN      ||
 // ||   + - [ C.2: T4 Switch Positions & Dual-Audience WHY | Z=-1 SANCTUARY ] ------------------------------------------+ || [C.2] Z=-1 BOX  ||
 // ||   : T4 +1:PROCEED  : Dual readers, masks & self-audit hold clean under standalone, readers.h & bedrock.h builds.  : || [C.2] T4_POS1   ||
-// ||   : T4 0:AWAIT     : Holds compilation baton paused cleanly while Floor 4 hub/consumers bind readers/sentinels.h. : || [C.2] T4_AWAIT  ||
+// ||   : T4 0:AWAIT     : Holds compilation baton paused cleanly while Floor 5 hub/consumers bind readers/sentinels.h. : || [C.2] T4_AWAIT  ||
 // ||   : T4 -1:ROLLBACK : Rejects W^X shebangs, incomplete TOML masks (0x0F/0x7F), & ceiling wraps cleanly.            : || [C.2] T4_ROLL   ||
 // ||   : T4 NULL:HALT   : Traps null buffers and outputs cleanly via OMNI_NULL guards before any memory access.        : || [C.2] T4_HALT   ||
 // ||   : - batons   : readers/readers.h | bedrock.h | readers/tablet.h | readers/sentinels.rs                          : || [C.2] CONSUMERS ||

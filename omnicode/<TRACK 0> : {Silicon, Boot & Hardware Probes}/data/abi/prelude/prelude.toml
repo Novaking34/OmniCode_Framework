@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-05                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-10                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -133,6 +133,8 @@ coherent_masks_hex = [                                                          
 ]                                                                                                                     # | || [O.3] COH_END   ||
 hub_header = "include/bedrock/prelude.h"                                                                              # | || [O.3] HUB_HDR   ||
 hub_seal_macro = "OMNI_PRELUDE_SEALED"                                                                                # | || [O.3] HUB_SL    ||
+c_hub_cfg_struct = "omnicode_prelude_cfg_t"                                                                           # | || [O.3] HUB_CFG   ||
+c_hub_card_struct = "omnicode_prelude_flight_card_t"                                                                  # | || [O.3] HUB_CARD  ||
 byte_bits = 8                                                                                                         # | || [O.3] BYTE=8b   ||
 trit_bits = 2                                                                                                         # | || [O.3] TRIT=2b   ||
 word_min_bits = 16                                                                                                    # | || [O.3] W_MIN=16  ||
@@ -143,6 +145,10 @@ trit_min_lanes = 8                                                              
 trit_mid_lanes = 16                                                                                                   # | || [O.3] T_MID=16  ||
 trit_ideal_lanes = 32                                                                                                 # | || [O.3] T_IDL=32  ||
 trit_max_lanes = 32                                                                                                   # | || [O.3] T_MAX=32  ||
+lane_min_bits = 4                                                                                                     # | || [O.3] L_MIN=4   ||
+lane_max_bits = 128                                                                                                   # | || [O.3] L_MAX=128 ||
+trit_lane_abs_min = 2                                                                                                 # | || [O.3] TL_MIN=2  ||
+trit_lane_abs_max = 64                                                                                                # | || [O.3] TL_MAX=64 ||
 ptr_min_bytes = 2                                                                                                     # | || [O.3] PTR_MIN=2 ||
 ptr_ideal_bytes = 8                                                                                                   # | || [O.3] PTR_IDL=8 ||
 ptr_max_bytes = 16                                                                                                    # | || [O.3] PTR_MAX16 ||
@@ -269,8 +275,9 @@ upstream_mask_hex = "0x0F"                                                      
 cumulative_mask_hex = "0x2F"                                                                                          # | || [B.1.2] L5_CUM  ||
 header = "include/bedrock/prelude/bits.h"                                                                             # | || [B.1.2] L5_HDR  ||
 symbols = [                                                                                                           # | || [B.1.2] L5_SYMS ||
-  "omni_bswap32", "omni_clz32", "omni_ctz32", "omni_popcount32",                                                      # | || [B.1.2] L5_S1   ||
-  "OMNI_BITS_EXTRACT_U8", "OMNI_BITS_INSERT_U8", "omni_align_up_size",                                                # | || [B.1.2] L5_S2   ||
+  "omni_bswap32", "omni_clz32", "omni_ctz32", "omni_popcount32", "omni_parity32",                                     # | || [B.1.2] L5_S1   ||
+  "omni_rotl32", "omni_rotl64", "omni_bits_shr64_checked", "OMNI_BITS_EXTRACT_U8",                                    # | || [B.1.2] L5_S2   ||
+  "OMNI_BITS_EXTRACT_U16", "OMNI_BITS_INSERT_U8", "OMNI_BITS_INSERT_U64", "omni_align_up_size",                       # | || [B.1.2] L5_S3   ||
 ]                                                                                                                     # | || [B.1.2] L5_END  ||
                                                                                                                       # | || [B.1.2] GAP_56  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_6  ||
@@ -435,7 +442,7 @@ halting_gate = "NULL:TRIPWIRE if 8-leaf mask 0xFF or 2:1 bit-to-trit axiom break
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
 clear_pos1 = "+1:CLEAR -> all 8 leaves, 4 triad exits & 4 width rungs match prelude.tablet 1:1"                       # | || [A.4.2] SIG_P1  ||
-catch_0 = "0:CATCH -> Floor 0 catalog held cleanly while Stage 1/2 header alignment proceeds"                         # | || [A.4.2] SIG_0   ||
+catch_0 = "0:CATCH -> Floor 0 catalog held cleanly at rest awaiting Stage-3 Rust mirror sync"                         # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> leaf count, mask, or dialect tier mismatch routed via [audit.dar]"                          # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> missing prelude.tablet, corrupt seal, or W^X breach -> Operator"                    # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
@@ -499,7 +506,7 @@ baton_consumers = ["track_0:prelude", "track_0:chassis", "track_0:readers", "tra
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> 8 Floor 0 leaves, 4 triad exits & 4 width rungs sealed with tablet"                     # | || [C.2.1] POS_1   ||
-await_0 = "0:AWAIT -> Healthy standby held cleanly while Stage 1/2 header alignment advances"                         # | || [C.2.1] POS_2   ||
+await_0 = "0:AWAIT -> Healthy standby held cleanly while Floor 0..3 headers stay aligned"                             # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes leaf mask or width skew"                     # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks Floor 0 gate"                    # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
@@ -534,7 +541,7 @@ status = "TRACK_0_DATA_PRELUDE_TOML_SEALED"                                     
 # ||   : For Everyday Builders: Confirms Floor 0's eight building blocks, four safety exits & width rungs match stone.  : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.   : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 0 data baton to headers cleanly. : || [C.5] WIT_P1    ||
-# ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby without drift awaiting Stage 1/2 header alignment.  : || [C.5] WIT_0     ||
+# ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby with all 8 Floor 0 leaves + hub aligned cleanly.    : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints leaf mask, dialect tier, or width skew into DAR map. : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, W^X breach, or Double HALT locks downstream promotion. : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key Exodus 34:21 (open:WEB) [C10.87[0--+-]]                                                   : || [C.5] 3RD_KEY   ||

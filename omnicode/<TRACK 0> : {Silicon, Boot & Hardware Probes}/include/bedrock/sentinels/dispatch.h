@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -1264,17 +1264,19 @@ omni_dispatch_macro_clarity(void) OMNI_NOEXCEPT {                               
   const enum omnicode_dispatch_status s4 = omni_dispatch_edge_probe();                                               // | || [A.5.1] MAC_S4  ||
   return omni_dispatch_macro_from_ground(s1, s2, s4, up_ok);                                                       // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 dispatch proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                   // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 dispatch proof sections & Twin-Rail ground via T4 meet-lattice. */                          // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_dispatch_status                                                           // | || [A.5.1] RET_VRD ||
 omni_dispatch_audit_verdict(const omnicode_dispatch_cfg_t *cfg) OMNI_NOEXCEPT {                                      // | || [A.5.1] FN_VRD  ||
+  const bool up_ok = ((uint32_t)OMNI_SENTINELS_CODES_SEALED != 0U) && omni_codes_is_ready();                         // | || [A.5.1] VRD_UP  ||
   const enum omnicode_dispatch_status s1 = omni_dispatch_sec1_always_pass(true);                                     // | || [A.5.1] RUN_S1  ||
   const enum omnicode_dispatch_status s2 = omni_dispatch_sec2_never_fail();                                          // | || [A.5.1] RUN_S2  ||
   const enum omnicode_dispatch_status s3 = omni_dispatch_triad_gate_core_(                                           // | || [A.5.1] RUN_S3A ||
       cfg, s2 == OMNI_DISPATCH_PROCEED,                                                                              // | || [A.5.1] RUN_S3B ||
       (omnicode_dispatch_cfg_t *)OMNI_NULL, (omnicode_dispatch_source_t *)OMNI_NULL);                                // | || [A.5.1] RUN_S3C ||
   const enum omnicode_dispatch_status s4 = omni_dispatch_edge_probe();                                               // | || [A.5.1] RUN_S4  ||
-  return omni_dispatch_t4_meet(                                                                                      // | || [A.5.1] MT_A    ||
-      omni_dispatch_t4_meet(s1, s2), omni_dispatch_t4_meet(s3, s4));                                               // ==| || [A.5.1] MT_B    ||
+  const enum omnicode_dispatch_cpi_signal macro_cpi =                                                                // | || [A.5.1] RUN_MC1 ||
+      omni_dispatch_macro_from_ground(s1, s2, s4, up_ok);                                                            // | || [A.5.1] RUN_MC2 ||
+  return omni_dispatch_t4_meet(omni_dispatch_cpi_to_si(macro_cpi), s3);                                            // ==| || [A.5.1] MT_B    ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||

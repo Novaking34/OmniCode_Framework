@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -197,6 +197,22 @@ enum {                                                                          
 #define OMNI_CPRE_RC_S3 3                                                                                            // | || [O.3] RC_S3     ||
 #define OMNI_CPRE_RC_S4 4                                                                                            // | || [O.3] RC_S4     ||
 #define OMNI_CPRE_RC_S5 5                                                                                            // | || [O.3] RC_S5     ||
+#define OMNI_CPRE_ROT32_SH8 ((uint8_t)OMNI_U_CONST(8))                                                               // | || [O.3] R32_S8    ||
+#define OMNI_CPRE_ROT64_SH64 ((uint8_t)OMNI_U_CONST(64))                                                             // | || [O.3] R64_S64   ||
+#define OMNI_CPRE_ROT64_SH16 ((uint8_t)OMNI_U_CONST(16))                                                             // | || [O.3] R64_S16   ||
+#define OMNI_CPRE_U16_BASE ((uint16_t)OMNI_U_CONST(0x1234))                                                          // | || [O.3] U16_BAS   ||
+#define OMNI_CPRE_U16_SH4 OMNI_U_CONST(4)                                                                            // | || [O.3] U16_SH4   ||
+#define OMNI_CPRE_U16_W8 OMNI_U_CONST(8)                                                                             // | || [O.3] U16_W8    ||
+#define OMNI_CPRE_U16_EXP23 ((uint16_t)OMNI_U_CONST(0x23))                                                           // | || [O.3] U16_E23   ||
+#define OMNI_CPRE_U16_INSAB ((uint16_t)OMNI_U_CONST(0xAB))                                                           // | || [O.3] U16_IAB   ||
+#define OMNI_CPRE_U16_EXP1AB4 ((uint16_t)OMNI_U_CONST(0x1AB4))                                                       // | || [O.3] U16_EAB   ||
+#define OMNI_CPRE_U32_SH8 OMNI_U_CONST(8)                                                                            // | || [O.3] U32_SH8   ||
+#define OMNI_CPRE_U32_EXP56 ((uint32_t)OMNI_U_CONST(0x56))                                                           // | || [O.3] U32_E56   ||
+#define OMNI_CPRE_U32_INSAA ((uint32_t)OMNI_U_CONST(0xAA))                                                           // | || [O.3] U32_IAA   ||
+#define OMNI_CPRE_U32_EXPAA ((uint32_t)OMNI_U_CONST(0x1234AA78))                                                     // | || [O.3] U32_EAA   ||
+#define OMNI_CPRE_U64_INS5A ((uint64_t)0x5AULL)                                                                      // | || [O.3] U64_I5A   ||
+#define OMNI_CPRE_U64_SH40 OMNI_U_CONST(40)                                                                          // | || [O.3] U64_S40   ||
+#define OMNI_CPRE_SHL64_EXP ((uint64_t)0x100ULL)                                                                     // | || [O.3] SHL_EXP   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Standalone Driver Bounds Envelope & Polyglot Compiler Matrix | Z=0 ENVELOPE ]--------------------------+ || [O.4] ENVELOPE  ||
 // || | DOC: WHAT - Locks 256-mask coherence sweep (15 valid subsets) & 6-standard (-Wall -Wextra -Wpedantic -Werror).  | || [O.4] DOC_WHAT  ||
@@ -368,7 +384,10 @@ static int omni_cpre_section2_bytes_and_attrs(void) OMNI_NOEXCEPT {             
     return 1;                                                                                                        // | || [B.2] S2_F4     ||
   }                                                                                                                  // | || [B.2] S2_EV     ||
   if (!omni_span_bytes_eq(id_buf, "BEDROCK", (size_t)copied)                                                         // | || [B.2] S2_SEQ1   ||
-      || omni_span_bytes_eq(OMNI_NULL, id_buf, (size_t)copied)) {                                                    // | || [B.2] S2_SEQ2   ||
+      || omni_span_bytes_eq(OMNI_NULL, id_buf, (size_t)copied)                                                       // | || [B.2] S2_SEQ2   ||
+      || !omni_fixed_bytes_eq(id_buf, copied, "BEDROCK", (uint8_t)OMNI_CPRE_BEDROCK_LEN)                             // | || [B.2] S2_FEQ1   ||
+      || omni_fixed_bytes_eq(id_buf, copied, "BED", (uint8_t)OMNI_CPRE_NLEN_CAP)                                     // | || [B.2] S2_FEQ2   ||
+      || omni_fixed_bytes_eq(OMNI_NULL, copied, id_buf, copied)) {                                                   // | || [B.2] S2_FEQ3   ||
     return 1;                                                                                                        // | || [B.2] S2_F5     ||
   }                                                                                                                  // | || [B.2] S2_ESEQ   ||
   {                                                                                                                  // | || [B.2] S2_EX_OPN ||
@@ -481,9 +500,43 @@ static int omni_cpre_section3_width_and_lift(void) OMNI_NOEXCEPT {              
   const uint8_t lt64 = (uint8_t)OMNI_TRIT_LANE_ABS_MAX;                                                              // | || [B.3] S3_LT64   ||
   uint8_t out_tb = 0U;                                                                                               // | || [B.3] S3_TB     ||
   int8_t dec_i8 = 0;                                                                                                 // | || [B.3] S3_DI8    ||
+  uint64_t shr_out = 0U;                                                                                             // | || [B.3] S3_SHRO   ||
+  uint64_t shl_out = 0U;                                                                                             // | || [B.3] S3_SHLO   ||
+  const uint64_t rot64_in = ((uint64_t)OMNI_CPRE_BSWAP_IN << OMNI_BITS_SH_32)                                        // | || [B.3] S3_R64I   ||
+      | (uint64_t)OMNI_CPRE_BSWAP_OUT;                                                                               // | || [B.3] S3_R64I2  ||
   if ((omni_bswap32(OMNI_CPRE_BSWAP_IN) != OMNI_CPRE_BSWAP_OUT)                                                      // | || [B.3] S3_BT1    ||
       || (omni_clz32(0U) != OMNI_CPRE_CLZ32_ZERO)                                                                    // | || [B.3] S3_BT2    ||
       || (omni_popcount32(OMNI_CPRE_POP_VAL) != OMNI_CPRE_POP_EXP)                                                   // | || [B.3] S3_BT3    ||
+      || (omni_parity32(OMNI_CPRE_POP_VAL) != (uint8_t)(OMNI_CPRE_POP_EXP & 1U))                                     // | || [B.3] S3_BT3P   ||
+      || (omni_parity64(rot64_in) != (uint8_t)(omni_popcount64(rot64_in) & 1U))                                      // | || [B.3] S3_BT3Q   ||
+      || (omni_bits_shr64_checked(rot64_in, (uint8_t)OMNI_BITS_SH_32, &shr_out)                                      // | || [B.3] S3_BT3S   ||
+          != OMNI_BITS_PROCEED)                                                                                      // | || [B.3] S3_BT3S2  ||
+      || (shr_out != (uint64_t)OMNI_CPRE_BSWAP_IN)                                                                   // | || [B.3] S3_BT3SV  ||
+      || (omni_bits_shr64_checked(1U, (uint8_t)OMNI_BITS_MAX_SHIFT64, &shr_out)                                      // | || [B.3] S3_BT3SR  ||
+          != OMNI_BITS_ROLLBACK)                                                                                     // | || [B.3] S3_BT3SR2 ||
+      || (omni_bits_shl64_checked(1ULL, (uint8_t)OMNI_BITS_SH_8, &shl_out)                                           // | || [B.3] S3_BTL1   ||
+          != OMNI_BITS_PROCEED)                                                                                      // | || [B.3] S3_BTL2   ||
+      || (shl_out != OMNI_CPRE_SHL64_EXP)                                                                            // | || [B.3] S3_BTL3   ||
+      || (omni_bits_shl64_checked(1ULL, (uint8_t)OMNI_BITS_MAX_SHIFT64, &shl_out)                                    // | || [B.3] S3_BTL4   ||
+          != OMNI_BITS_ROLLBACK)                                                                                     // | || [B.3] S3_BTL5   ||
+      || (omni_bits_shl64_checked(1ULL, 1U, (uint64_t *)OMNI_NULL) != OMNI_BITS_ROLLBACK)                            // | || [B.3] S3_BTL6   ||
+      || (omni_rotl32(OMNI_CPRE_BSWAP_IN, 0U) != OMNI_CPRE_BSWAP_IN)                                                 // | || [B.3] S3_BTR30  ||
+      || (omni_rotr32(omni_rotl32(OMNI_CPRE_BSWAP_IN, OMNI_CPRE_ROT32_SH8), OMNI_CPRE_ROT32_SH8)                     // | || [B.3] S3_BTR38A ||
+          != OMNI_CPRE_BSWAP_IN)                                                                                     // | || [B.3] S3_BTR38B ||
+      || (omni_rotl64(rot64_in, OMNI_CPRE_ROT64_SH64) != rot64_in)                                                   // | || [B.3] S3_BTR64  ||
+      || (omni_rotr64(omni_rotl64(rot64_in, OMNI_CPRE_ROT64_SH16), OMNI_CPRE_ROT64_SH16)                             // | || [B.3] S3_BTR66A ||
+          != rot64_in)                                                                                               // | || [B.3] S3_BTR66B ||
+      || (OMNI_BITS_EXTRACT_U16(OMNI_CPRE_U16_BASE, OMNI_CPRE_U16_SH4, OMNI_CPRE_U16_W8)                             // | || [B.3] S3_BTE16A ||
+          != OMNI_CPRE_U16_EXP23)                                                                                    // | || [B.3] S3_BTE16B ||
+      || (OMNI_BITS_INSERT_U16(OMNI_CPRE_U16_BASE, OMNI_CPRE_U16_INSAB,                                              // | || [B.3] S3_BTI16A ||
+              OMNI_CPRE_U16_SH4, OMNI_CPRE_U16_W8) != OMNI_CPRE_U16_EXP1AB4)                                         // | || [B.3] S3_BTI16B ||
+      || (OMNI_BITS_EXTRACT_U32(OMNI_CPRE_BSWAP_IN, OMNI_CPRE_U32_SH8, OMNI_CPRE_U16_W8)                             // | || [B.3] S3_BTE32A ||
+          != OMNI_CPRE_U32_EXP56)                                                                                    // | || [B.3] S3_BTE32B ||
+      || (OMNI_BITS_INSERT_U32(OMNI_CPRE_BSWAP_IN, OMNI_CPRE_U32_INSAA,                                              // | || [B.3] S3_BTI32A ||
+              OMNI_CPRE_U32_SH8, OMNI_CPRE_U16_W8) != OMNI_CPRE_U32_EXPAA)                                           // | || [B.3] S3_BTI32B ||
+      || (OMNI_BITS_EXTRACT_U64(                                                                                     // | || [B.3] S3_BTI64A ||
+              OMNI_BITS_INSERT_U64(rot64_in, OMNI_CPRE_U64_INS5A, OMNI_CPRE_U64_SH40,                                // | || [B.3] S3_BTI64B ||
+                  OMNI_CPRE_U16_W8), OMNI_CPRE_U64_SH40, OMNI_CPRE_U16_W8) != OMNI_CPRE_U64_INS5A)                   // | || [B.3] S3_BTI64C ||
       || (omni_align_up_size(OMNI_CPRE_ALN_IN, OMNI_CPRE_ALN_STEP, &aln_out) != OMNI_BITS_PROCEED)                   // | || [B.3] S3_BT4    ||
       || (aln_out != OMNI_CPRE_ALN_EXP) || (OMNI_PRELUDE_BITS_SEALED != OMNI_U_CONST(1))                             // | || [B.3] S3_BT5    ||
       || (omni_bits_execute(&act_btcfg, &out_btcfg, &out_btsrc, &btcard) < OMNI_BITS_AWAIT)                          // | || [B.3] S3_BT6    ||
@@ -624,6 +677,16 @@ static int omni_cpre_section4_hub_flight_card(void) OMNI_NOEXCEPT {             
   if ((omni_prelude_execute(&void_cfg, &out_hcfg, &out_hsrc, &hcard) != OMNI_PRELUDE_HALT)                           // | || [B.3] S4_HL1    ||
       || (hcard.commit_ok != 0U) || (hcard.baton_mask != 0U)                                                         // | || [B.3] S4_HL2    ||
       || (out_hcfg.target_mask != act_hcfg.target_mask) || (out_hsrc != OMNI_PRELUDE_SRC_DATA)                       // | || [B.3] S4_HL3    ||
+      || (omni_prelude_resolve_cfg(&void_cfg, (omnicode_prelude_cfg_t *)OMNI_NULL, &out_hsrc)                        // | || [B.3] S4_HL3A   ||
+          != OMNI_PRELUDE_HALT)                                                                                      // | || [B.3] S4_HL3B   ||
+      || (omni_prelude_execute(&void_cfg, (omnicode_prelude_cfg_t *)OMNI_NULL, &out_hsrc, &hcard)                    // | || [B.3] S4_HL3C   ||
+          != OMNI_PRELUDE_HALT)                                                                                      // | || [B.3] S4_HL3D   ||
+      || (hcard.commit_ok != 0U) || (hcard.baton_mask != 0U) || (out_hsrc != OMNI_PRELUDE_SRC_DATA)                  // | || [B.3] S4_HL3E   ||
+      || (omni_prelude_hub_audit_verdict(&act_hcfg) != OMNI_PRELUDE_PROCEED)                                         // | || [B.3] S4_AV1    ||
+      || (omni_prelude_hub_audit_verdict((const omnicode_prelude_cfg_t *)OMNI_NULL)                                  // | || [B.3] S4_AV2A   ||
+          != OMNI_PRELUDE_AWAIT)                                                                                     // | || [B.3] S4_AV2B   ||
+      || (omni_prelude_hub_audit_verdict(&void_cfg) != OMNI_PRELUDE_HALT)                                            // | || [B.3] S4_AV3    ||
+      || (omni_prelude_macro_clarity() != OMNI_PRELUDE_CPI_CLEAR)                                                    // | || [B.3] S4_MC1    ||
       || (omni_dialect_flight_card(&void_dcfg, (omnicode_dialect_flight_card_t *)OMNI_NULL)                          // | || [B.3] S4_HL4A   ||
           != OMNI_DIALECT_HALT)                                                                                      // | || [B.3] S4_HL4B   ||
       || (omni_prelude_flight_card(&void_cfg, (omnicode_prelude_flight_card_t *)OMNI_NULL)                           // | || [B.3] S4_HL5A   ||

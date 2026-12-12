@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-28                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -120,6 +120,7 @@ struct PendingRegister {                                                        
     tribble: Option<[u8; 3]>,                                                                                        // | || [O.4] PR_TR     ||
     code: Option<FixedStr<8>>,                                                                                       // | || [O.4] PR_CD     ||
     name: Option<FixedStr<16>>,                                                                                      // | || [O.4] PR_NM     ||
+    alias: Option<FixedStr<16>>,                                                                                     // | || [O.4] PR_AL     ||
     plane: Option<RegisterPlane>,                                                                                    // | || [O.4] PR_PL     ||
     group: Option<FixedStr<16>>,                                                                                     // | || [O.4] PR_GR     ||
     storage_offset_bytes: Option<i16>,                                                                               // | || [O.4] PR_OF     ||
@@ -131,8 +132,8 @@ struct PendingRegister {                                                        
 impl PendingRegister {                                                                                               // | || [O.4] IMPL_PR   ||
     const fn empty() -> Self {                                                                                       // | || [O.4] PR_EM     ||
         Self {                                                                                                       // | || [O.4] PR_EM1    ||
-            index: None, tribble: None, code: None, name: None, plane: None, group: None,                            // | || [O.4] PR_EM2    ||
-            storage_offset_bytes: None, x86_64: None, arm64: None, riscv64: None,                                    // | || [O.4] PR_EM3    ||
+            index: None, tribble: None, code: None, name: None, alias: None, plane: None,                            // | || [O.4] PR_EM2    ||
+            group: None, storage_offset_bytes: None, x86_64: None, arm64: None, riscv64: None,                       // | || [O.4] PR_EM3    ||
             origin: SourceOrigin::empty(SourceFormat::Toml),                                                         // | || [O.4] PR_EM4    ||
         }                                                                                                            // | || [O.4] PR_EM5    ||
     }                                                                                                                // | || [O.4] PR_EME    ||
@@ -149,6 +150,7 @@ impl PendingRegister {                                                          
             index, tribble: self.tribble.ok_or(ScanError::InvalidField(ln))?,                                        // | || [O.4] PR_FLT1   ||
             code: self.code.ok_or(ScanError::InvalidField(ln))?,                                                     // | || [O.4] PR_FLT2   ||
             name: self.name.ok_or(ScanError::InvalidField(ln))?,                                                     // | || [O.4] PR_FLT3   ||
+            alias: self.alias.ok_or(ScanError::InvalidField(ln))?,                                                   // | || [O.4] PR_FLT3B  ||
             plane: self.plane.ok_or(ScanError::InvalidField(ln))?,                                                   // | || [O.4] PR_FLT4   ||
             group: self.group.ok_or(ScanError::InvalidField(ln))?,                                                   // | || [O.4] PR_FLT5   ||
             storage_offset_bytes: self.storage_offset_bytes.ok_or(ScanError::InvalidField(ln))?,                     // | || [O.4] PR_FLT6   ||
@@ -289,6 +291,7 @@ fn apply_toml_reg(k: &str, v: &str, ln: usize, cur: &mut PendingRegister) -> Res
         }                                                                                                            // | || [B.1] ARG_TRE   ||
         "code" => cur.code = Some(toml_fixed(v, ln)?),                                                               // | || [B.1] ARG_CD    ||
         "name" => cur.name = Some(toml_fixed(v, ln)?),                                                               // | || [B.1] ARG_NM    ||
+        "alias" => cur.alias = Some(toml_fixed(v, ln)?),                                                             // | || [B.1] ARG_AL    ||
         "plane" => {                                                                                                 // | || [B.1] ARG_PL    ||
             let s = unquote_toml_str(v).ok_or(ScanError::InvalidField(ln))?;                                         // | || [B.1] ARG_PLS   ||
             cur.plane = Some(RegisterPlane::from_id(s).ok_or(ScanError::InvalidField(ln))?);                         // | || [B.1] ARG_PLP   ||
@@ -431,10 +434,9 @@ fn parse_tablet_r3(                                                             
     table: &mut RegisterTable, trace: &mut RegisterTrace, seen: &mut [bool; REGISTER_SLOTS_TOTAL],                   // | || [B.2] PR3_P2    ||
 ) -> Result<(), ScanError> {                                                                                         // | || [B.2] PR3_R     ||
     let Some(plane) = RegisterPlane::from_body_room(minor) else { return Ok(()); };                                  // | || [B.2] PR3_PL    ||
-    let row7 = if let Some(c8) = split_pipes::<8>(inner) {                                                           // | || [B.2] PR3_R7A1  ||
-        Some([c8[0], c8[1], c8[2], c8[3], c8[4], c8[5], c8[6]])                                                      // | || [B.2] PR3_R7A2  ||
-    } else { split_pipes::<7>(inner) };                                                                              // | || [B.2] PR3_R7B   ||
-    if let Some([idx_s, tri_s, name_s, off_s, x86_s, arm_s, rv_s]) = row7 {                                          // | || [B.2] PR3_M     ||
+    if let Some([idx_s, tri_s, name_s, alias_s, off_s, x86_s, arm_s, rv_s, _role]) =                                 // | || [B.2] PR3_M1    ||
+        split_pipes::<9>(inner)                                                                                      // | || [B.2] PR3_M2    ||
+    {                                                                                                                // | || [B.2] PR3_M     ||
         if idx_s == "IDX" { return Ok(()); }                                                                         // | || [B.2] PR3_HDR   ||
         let reg_idx = parse_i8_dec(idx_s, ln)?;                                                                      // | || [B.2] PR3_IX    ||
         let tribble = parse_tribble(tri_s).ok_or(ScanError::InvalidField(ln))?;                                      // | || [B.2] PR3_TRB   ||
@@ -447,6 +449,7 @@ fn parse_tablet_r3(                                                             
         table.entries[slot] = RegisterSpec {                                                                         // | || [B.2] PR3_ENT   ||
             index: reg_idx, tribble, code, plane, group, storage_offset_bytes: offset,                               // | || [B.2] PR3_EN1   ||
             name: FixedStr::from_checked_str(name_s, ln)?,                                                           // | || [B.2] PR3_EN2A  ||
+            alias: FixedStr::from_checked_str(alias_s, ln)?,                                                         // | || [B.2] PR3_EN2AL ||
             x86_64: FixedStr::from_checked_str(x86_s, ln)?,                                                          // | || [B.2] PR3_EN2B  ||
             arm64: FixedStr::from_checked_str(arm_s, ln)?,                                                           // | || [B.2] PR3_EN3A  ||
             riscv64: FixedStr::from_checked_str(rv_s, ln)?,                                                          // | || [B.2] PR3_EN3B  ||

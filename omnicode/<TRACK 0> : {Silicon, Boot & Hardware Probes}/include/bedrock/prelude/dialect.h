@@ -893,15 +893,19 @@ static inline enum omnicode_dialect_cpi_signal omni_dialect_macro_clarity(void) 
       omni_dialect_sec1_always_pass(true), s24);                                                                     // | || [A.5.1] MAC_CGN ||
   return omni_dialect_macro_from_ground(s_ground);                                                                 // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 dialect proof sections via T4 meet-lattice (single-pass sec2). */                           // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 dialect proof sections via Twin-Rail T4 meet-lattice (1x sec2). */                          // | || [A.5.1] DOC_VRD ||
 static inline enum omnicode_dialect_status                                                                           // | || [A.5.1] RET_VRD ||
 omni_dialect_audit_verdict(const omnicode_dialect_cfg_t *cfg) OMNI_NOEXCEPT {                                        // | || [A.5.1] FN_VRD  ||
   const enum omnicode_dialect_status s1 = omni_dialect_sec1_always_pass(true);                                       // | || [A.5.1] VRD_S1  ||
   const enum omnicode_dialect_status s2 = omni_dialect_sec2_never_fail();                                            // | || [A.5.1] VRD_S2  ||
-  const enum omnicode_dialect_status s3 = omni_dialect_sec3_core_(cfg, s2 == OMNI_DIALECT_PROCEED,                   // | || [A.5.1] VRD_S3A ||
+  const bool sa_ok = (omni_dialect_t4_meet(s1, s2) >= OMNI_DIALECT_AWAIT);                                           // | || [A.5.1] VRD_SA  ||
+  const enum omnicode_dialect_status s3 = omni_dialect_sec3_core_(cfg, sa_ok,                                        // | || [A.5.1] VRD_S3A ||
       (omnicode_dialect_cfg_t *)OMNI_NULL, (omnicode_dialect_source_t *)OMNI_NULL);                                  // | || [A.5.1] VRD_S3B ||
   const enum omnicode_dialect_status s4 = omni_dialect_edge_probe();                                                 // | || [A.5.1] VRD_S4  ||
-  return omni_dialect_t4_meet(omni_dialect_t4_meet(s1, s2), omni_dialect_t4_meet(s3, s4));                         // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_dialect_status gnd =                                                                           // | || [A.5.1] VRD_GN1 ||
+      omni_dialect_t4_meet(s1, omni_dialect_t4_meet(s2, s4));                                                        // | || [A.5.1] VRD_GN2 ||
+  const enum omnicode_dialect_cpi_signal mc = omni_dialect_macro_from_ground(gnd);                                   // | || [A.5.1] VRD_MC  ||
+  return omni_dialect_t4_meet(omni_dialect_cpi_to_si(mc), s3);                                                     // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||

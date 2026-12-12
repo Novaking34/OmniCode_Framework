@@ -2,7 +2,7 @@
 // Track 0 Master Specification -- Volume 0 Seed (Silicon, Boot, HAL & Probes)
 = Track 0: Silicon, Boot, and Hardware Probes
 CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
-v0.1.3-dev, 2026-11-30
+v0.1.3-dev, 2026-12-12
 // ---[ M.0: METADATA INDEX ]----------------------------------------------------- tag::meta-index[]
 // Maps M.1..M.9 live AsciiDoc header attributes (zero blank lines inside Block 1):
 //   M.1..M.3 Identity & Lifecycle | M.4..M.6 Role, Seams & Invariants
@@ -21,7 +21,7 @@ v0.1.3-dev, 2026-11-30
 :doc-interface-rev: Rev 5
 :doc-status: leg_0_pass_1_bedrock_active
 :doc-created: 2026-11-20
-:doc-updated: 2026-11-30
+:doc-updated: 2026-12-12
 :doc-repository: https://github.com/Novaking34/OmniCode_Framework
 // ---------------------------------------------------------------------------- end::meta-identity[]
 // ---[ M.4..M.6: PLACEMENT, AUDIENCE, SEAMS & INVARIANTS ]------------------- tag::meta-placement[]
@@ -29,7 +29,7 @@ v0.1.3-dev, 2026-11-30
 :doc-chapter: root
 :doc-role: Canonical Specification of Track 0 Surfaces, Register ABI & Downward Layer Order
 :doc-audience: Builders (clear hardware model) + Systems Engineers & CPI-SI (exact silicon spec)
-:doc-maturity: Leg 0 Pass 1 Bedrock, 33 Freestanding Headers, 43 CTest Probes & 350 Cargo Tests
+:doc-maturity: Leg 0 Pass 1 Bedrock, 36 Freestanding Headers, 51 CTest Probes & 358+ Cargo Tests
 :doc-seams: in: track.toml, track.frame, Cargo.toml, cmake/registry.toml | out: Track 1..7
 :doc-invariants: 100-col open ADOC; 0 external crates; 0 Python; std bedrock vs enhancement split
 // --------------------------------------------------------------------------- end::meta-placement[]
@@ -46,7 +46,7 @@ v0.1.3-dev, 2026-11-30
 // --------------------------------------------------------------------------- end::meta-grounding[]
 // ---[ M.8: DUAL-AUDIENCE PURPOSE ]-------------------------------------------- tag::meta-purpose[]
 :purpose-layman: Explains Track 0 silicon bounds, rescue tiers, and seven surfaces before OS boot.
-:purpose-expert: Pins 208B RegBank, Tryte5 sentinels, Rank 0..5 DAG, 5-Floor CMake & 4-tier tests.
+:purpose-expert: Pins 208B RegBank, Tryte5 sentinels, Rank 0..5 DAG, 7-Floor CMake & 4-tier tests.
 // ----------------------------------------------------------------------------- end::meta-purpose[]
 // ---[ M.9: ASCIIDOC ENGINE SETTINGS, CONSTANTS & CONTRACT ]------------------ tag::meta-asciidoc[]
 :doctype: article
@@ -107,10 +107,10 @@ toc::[]
 Before any bootloader jumps or driver probes hardware, Track 0 sets hard boundaries around what
 enters this directory and what physical limits it honors:
 
-* *Included in Track 0 (`Rank 0..5`):* Pure `[schema]` ABI contracts (`data/`), `33` freestanding
-  C99..C23 / C++20..C23 headers plus `include/registry.toml` (`include/`), zero-heap Rust
-  `bedrock/` modules, seven elastic `hal/surfaces/`, read-only `BodyProbe` telemetry, clean-room
-  firmware entry (`boot/`), and QEMU / 4-tier verification (`verify/` + `tests/`).
+* *Included in Track 0 (`Rank 0..5`):* Pure `[schema]` ABI contracts (`data/` + `config/`), `36`
+  freestanding C99..C23 / C++20..C23 headers plus `include/registry.toml` (`include/`), zero-heap
+  Rust `bedrock/` modules, seven elastic `hal/surfaces/`, read-only `BodyProbe` telemetry,
+  clean-room firmware entry (`boot/`), and QEMU / 4-tier verification (`verify/` + `tests/`).
 * *Excluded by Contract:* Zero external Rust crates (`[dependencies]` and `[dev-dependencies]`
   empty), zero operational Python helpers, zero automatic network egress, and zero non-ASCII bytes
   in any Track 0 source or doc.
@@ -161,9 +161,10 @@ to headless rescue media (`64 MiB` / `{arena-size}` Stage 2 arena) or up to work
 [discrete]
 ==== Plain Silicon Mental Model
 
-Track 0 names CPU register lanes after everyday pronouns (`it`, `self`, `caller`, `other`, `home`,
-`head`, `from`, `into`, `discard`) so assembly and low-level dumps read like sentences instead of
-unexplained hex numbers. Putting raw measurement tables (`data/`) underneath freestanding headers
+Track 0 names CPU register lanes after everyday pronouns (`it`/`value`, `i`/`self`,
+`you`/`caller`, `they`/`other`, `mine`/`home`, `this`/`cursor`, `whom`/`source`, `which`/`target`,
+`none`/`sink`) so assembly and low-level dumps read like sentences instead of unexplained hex
+numbers. Putting raw measurement tables (`data/` + `config/`) underneath freestanding headers
 (`include/`), `no_std` Rust logic (`bedrock/`), capability traits (`hal/`), boot entry (`boot/`),
 and probes (`verify/` + `tests/`) means any bug stops at the lowest floor instead of tangling the
 whole stack together.
@@ -203,33 +204,40 @@ Track 0 carries six core jobs from cold reset (`t = 0`) up to handoff:
 // --------------------------------------------------------------------------- end::track0-custody[]
 // ---[ T.2: SIGNED TRIBBLE REGISTERS ]--------------------------------------- tag::track0-regbank[]
 [#track0-regbank]
-=== Signed Tribble Register Plane (`@`-Addressed)
+=== Signed Tribble Register Plane (`@`-Addressed, `54`-Token Pronoun + Alias Roster)
 
 [source,text]
 ----
-[-13..-9]  [-8..-7] [-6..-2]                  [-1]   [0]  [+1..+13]
-ext5..1  | cap|bus | clock|guard|truth|trans|part|root| Z0 | head .. link
-   |          |         |                          |     |     |
-   |          |         |                          |     |     +-- +1..+13 Pronouns & Flow <6>
-   |          |         |                          |     +--------   0: discard sink (Z0)  <5>
-   |          |         |                          +--------------  -1: root arena anchor  <4>
-   |          |         +----------------------------------------- -6..-2 Silicon CSRs     <3>
-   |          +--------------------------------------------------- -8..-7 Latched cap & bus <2>
-   +-------------------------------------------------------------- -13..-9 Reserved lanes  <1>
+[-13..-9]  [-8..-7]    [-6..-2]                     [-1]   [0]  [+1..+13]
+us..any  | whose|them | yourself|me|itself|its|thrs | that |none| this .. we
+   |          |     |       |                          |      |       |
+   |          |     |       |                          |      |       +-- +1..+13 Exec Pronouns <6>
+   |          |     |       |                          |      +----------   0: none (sink / Z0) <5>
+   |          |     |       |                          +-----------------  -1: that (ground)    <4>
+   |          |     |       +-------------------------------------------- -6..-2 Core CSRs      <3>
+   |          |     +---------------------------------------------------- -7: them (bus)        <2>
+   |          +---------------------------------------------------------- -8: whose (rights)    <2>
+   +--------------------------------------------------------------------- -13..-9 Ext CSRs      <1>
 ----
-<1> `ext1..ext5` (`-9..-13`): Reserved lanes for IRQ, DMA, vector/SIMD, GPU VRAM, and power.
-<2> `cap` (`-8`) and `bus` (`-7`): Dynamically-static `{ ]` (`CAPTURE`) capability mask latched
-    by `BodyProbe` at `t = 0`, paired with the active HAL bus pointer.
-<3> `clock`, `guard`, `truth`, `trans`, `part` (`-6..-2`): Monotonic tick counter, hardware fence/
-    watchdog mask, fault syndrome, codec mode, and active partition base.
-<4> `root` (`-1`): Root page-table or memory arena anchor (`CR3` / `TTBR0_EL1` / `satp`).
-<5> `discard` (`0` / `Z0`): Equilibrium zero sink tied straight to `ARM64` `XZR` / `RISC-V` `x0`.
-<6> `+1..+13`: Pronouns (`self`, `caller`, `other`, `it`=`RAX`), spatial anchors (`head`, `home`,
-    `spool`), rhythm/bounds (`state`, `turn`, `bound`), and data flow (`from`, `into`, `link`).
+<1> `any` (`irq`, `-9`), `some` (`dma`, `-10`), `those` (`vector`, `-11`), `these` (`surface`,
+    `-12`), and `us` (`power`, `-13`): Dedicated lanes for IRQ, DMA, vector/SIMD, VRAM, and power.
+<2> *Option 4 Split:* `whose` (`rights`, `-8`) holds `capabilities.toml`'s `48`-bit CPU/core &
+    sandbox execution rights (`bits 0..47`, `bits 48..63 == 0`), while `them` (`bus`, `-7`) holds
+    the clean pointer to the zero-heap SRAM `HalBusDescriptor` / `ElasticityProfile` table.
+<3> `yourself` (`clock`, `-6`), `me` (`shield`, `-5`), `itself` (`truth`, `-4`), `its` (`local`,
+    `-3`), and `theirs` (`domain`, `-2`): Monotonic tick counter, hardware fence/W^X shield, fault
+    syndrome, per-core local/TLS base, and active domain/partition base.
+<4> `that` (`ground`, `-1`): Root page-table or memory arena anchor (`CR3` / `TTBR0_EL1` / `satp`).
+<5> `none` (`sink`, `0` / `Z0`): Equilibrium zero sink tied straight to `ARM64` `XZR` /
+    `RISC-V` `x0`.
+<6> `+1..+13`: Spatial anchors (`this`/`cursor`, `mine`/`home`, `ours`/`spool`), primary value
+    (`it`/`value`=`RAX`), dialogue triad (`i`/`self`, `you`/`caller`, `they`/`other`), rhythm and
+    bounds (`myself`/`state`, `each`/`turn`, `all`/`limit`), and data flow (`whom`/`source`,
+    `which`/`target`, `we`/`link`). Sub-register writes (`4..32b`) zero upper bits by default.
 // --------------------------------------------------------------------------- end::track0-regbank[]
-// ---[ T.3: DOWNWARD DAG & 5-FLOOR CMAKE ]------------------------------ tag::track0-layers-cmake[]
+// ---[ T.3: DOWNWARD DAG & 7-FLOOR CMAKE ]------------------------------ tag::track0-layers-cmake[]
 [#track0-layers]
-=== Downward Layer Architecture and the 5-Floor CMake House
+=== Downward Layer Architecture and the 7-Floor CMake House
 
 Nothing inside Track 0 may reach upward: rank `0..5` dependencies point strictly downward toward
 data tables and freestanding headers.
@@ -239,14 +247,15 @@ data tables and freestanding headers.
 | Rank | Layer | Allowed Dependencies | Structural Role
 
 | `0`
-| `data/`
+| `data/`, `config/`
 | *(none)*
-| Pure `[schema]` `.tablet` twins (`abi/*`, `profiles/*`) paired 1:1 with `.toml` specs.
+| Pure `[schema]` `.tablet` twins (`abi/*`, `profiles/*`, `config/bedrock_config/*`) paired 1:1
+with `.toml` specs.
 
 | `1`
 | `include/`
 | `data`
-| `33` freestanding C99..C23 / C++20..C23 headers (`bedrock.h`, `prelude/`, `chassis/`, `readers/`,
+| `36` freestanding C99..C23 / C++20..C23 headers (`bedrock.h`, `prelude/`, `chassis/`, `readers/`,
 `registers/`, `scan/`, `sentinels/`, `trit/`) + `include/registry.toml`.
 
 | `1`
@@ -273,11 +282,11 @@ data tables and freestanding headers.
 | `5`
 | `tests/`
 | `data..verify`
-| Stratified 4-tier Rust suites (`unit`, `functional`, `integrated`, `system`) + `43` CTest probes.
+| Stratified 4-tier Rust suites (`unit`, `functional`, `integrated`, `system`) + `51` CTest probes.
 |===
 
 Because `<TRACK 0> : {...}` contains spaces and a colon (`:`), GNU Make splits variables on `:` if
-built naively. Track 0 uses the shared **5-Floor CMake House** (`cmake/registry.toml`) with Ninja
+built naively. Track 0 uses the shared **7-Floor CMake House** (`cmake/registry.toml`) with Ninja
 out-of-source builds (`target/cmake_track0`) and `file(REAL_PATH)` resolution:
 
 [cols="1,2,4",options="header"]
@@ -286,24 +295,31 @@ out-of-source builds (`target/cmake_track0`) and `file(REAL_PATH)` resolution:
 
 | `0`
 | `../cmake/toolchain.cmake`
-| Locks ISO C99..C23 & C++20..C23 (`EXTENSIONS OFF`) and strict `-Wall -Wextra -Wpedantic -Werror`.
+| Locks ISO C99..C23 & C++11..23 (`EXTENSIONS OFF`), `-fno-common` & strict `-Wall ... -Werror`.
 
 | `1`
 | `../cmake/probe_factory.cmake`
-| Stages native C or `.cpp` probe targets and registers labeled CTest targets (`43` total).
+| Provides OOS `omnicode_write_if_changed`, C/CXX/ASM probe builders & CTest `TIMEOUT` (`30s`).
 
 | `2`
 | `../cmake/track_0/headers.cmake`
-| Validates header inventory (`33` headers) and freestanding `include/` include paths.
+| Validates header inventory (`36` active + `12` Pass-2 `0` B stubs) & `omnicode_track0_bedrock`.
 
 | `3`
-| `../cmake/track_0/probe_matrix.cmake`
-| Instantiates `29` `-L verification` (C99..C23 + `omnicode_asm_bedrock`) and
-`14` `-L validation` (C++20/23) probes.
+| `../cmake/track_0/config_seam.cmake`
+| Parses `bedrock_config.toml` (`10` tables, `126` valves) into OOS `bedrock_config.gen.h`.
 
 | `4`
+| `../cmake/track_0/asm_probes.cmake`
+| Stages `.S` + C99 driver witness verifying `28` active Floor `0..6` assembly constants cleanly.
+
+| `5`
+| `../cmake/track_0/probe_matrix.cmake`
+| Registers `34` `-L verification` (`32` C + `1` ASM + `1` C11 cfg) & `17` `-L validation` probes.
+
+| `6`
 | `CMakeLists.txt`
-| Top-level Track 0 CMake orchestrator consuming Floors `0..3` and enforcing `43`-probe parity.
+| Root Track 0 orchestrator consuming Floors `0..5`, locking `51` probes & exposing Ninja shortcuts.
 |===
 // ---------------------------------------------------------------------- end::track0-layers-cmake[]
 // ---[ T.4: SEVEN ELASTIC SURFACES ]---------------------------------------- tag::track0-surfaces[]
@@ -375,15 +391,14 @@ parity, and hardware probing across host kernels:
 | Static (`A.1`)
 | Structure, widths, deps & compiler walls
 | `omnicheck rules -v`, `omnicheck seal --verify`, `cargo check --no-default-features --features
-bare_metal`, `clippy -D warnings`, `cargo doc -D warnings`, `29` C99..C23 + ASM CTest probes
+bare_metal`, `clippy -D warnings`, `cargo doc -D warnings`, `34` C99..C23 + ASM + C11 config probes
 (`-L verification`)
 | Structural `+1`
 
 | Runtime (`A.2`)
 | Live tests, FFI & hardware probes
-| `cargo test -- --test-threads=1` (`350` passing tests: `104` lib + `4` playtest + `44` unit +
-`28` functional + `28` integrated + `28` system + `114` doc-tests), `track0_playtest`, `14` C++20/23
-CTest probes (`-L validation`, total `43/43` CTest)
+| `cargo test -- --test-threads=1`, `track0_playtest`, `17` C++20/23 + cfg probes (`-L validation`,
+total `51/51` CTest)
 | Runtime `+1`
 
 | `T4` Gate
@@ -398,7 +413,7 @@ cd /home/professorseanex/OmniCode/omnicode
 T0="<TRACK 0> : {Silicon, Boot & Hardware Probes}"
 ./target/debug/omnicheck rules -v
 ./target/debug/omnicheck track -v "$T0"
-cmake -G Ninja -S "$T0" -B target/cmake_track0
+cmake -G Ninja -S target/.aliases/track0 -B target/cmake_track0
 cmake --build target/cmake_track0
 ctest --test-dir target/cmake_track0 --output-on-failure
 ctest --test-dir target/cmake_track0 -L verification --output-on-failure
@@ -429,7 +444,7 @@ unescaped track paths into QEMU `fat:rw:` arguments. Keep CMake on Ninja out-of-
 
 | *Proceed*
 | `+1:PROCEED`
-| All `350` Cargo tests, `43/43` CTest probes, `bare_metal` check, `clippy`, `doc`, and
+| All Cargo tests, `51/51` CTest probes, `bare_metal` check, `clippy`, `doc`, and
 `omnicheck seal` pass at `0` warnings.
 
 | *Awaiting*
@@ -439,7 +454,7 @@ or `BUILD_TESTING=OFF`.
 
 | *Rollback*
 | `-1:ROLLBACK`
-| Reversible stop on compiler warning, probe count != `43`, test failure, or width/border drift.
+| Reversible stop on compiler warning, probe count != `51`, test failure, or width/border drift.
 
 | *Halted*
 | `NULL:HALT`
@@ -466,7 +481,7 @@ Block 5 controls live release emission once Block 4 verification clears:
   `[profile.dev]` (`overflow-checks = true`), `[profile.release]` (`opt-level = 3`, `lto = true`,
   `panic = "abort"`), or `[profile.release-bare]` for size-tuned boot images.
 * *CMake Staging (`CMakeLists.txt` / `cmake.slate`):* Emits `OMNI_TRACK0_*` status summaries into
-  `target/cmake_track0` after Floors `0..3` pass `EQUAL 43` probe parity.
+  `target/cmake_track0` after Floors `0..5` pass `EQUAL 51` probe parity.
 * *Lifecycle Equilibrium (`track.toml` / `track.frame`):* Locks `coordinate = "v0.1.3-dev"`,
   `status = "leg_0_pass_1_bedrock_active"`, and `t4_state = "0:AWAIT"` while releasing Baton 1
   surfaces downstream.
@@ -474,8 +489,8 @@ Block 5 controls live release emission once Block 4 verification clears:
 // ---[ C.2: CONSUMERS & T4 CLOSING SWITCH ]---------------------- tag::statement-switch-consumers[]
 === Active Quad-State T4 Closing Switch & Connected Framework Anchors
 
-* **`+1:PROCEED` (`Pass 1` floor verified):** `33` freestanding C/C++ headers, `350` Cargo tests,
-  `43/43` CTest probes, `bare_metal` compile, and `track0_playtest` all stand green.
+* **`+1:PROCEED` (`Pass 1` floor verified):** `36` freestanding C/C++ headers, Cargo tests,
+  `51/51` CTest probes, `bare_metal` compile, and `track0_playtest` all stand green.
 * **`0:AWAIT` (Active Equilibrium):** Track 0 holds responsibly at `0:AWAIT` (`leg_0_pass_1`) while
   Pass 2 `capabilities/` and `landmarks/` expand.
 * **`-1:ROLLBACK` / `NULL:HALT`:** Compiler warning, probe count skew, external crate leak, or

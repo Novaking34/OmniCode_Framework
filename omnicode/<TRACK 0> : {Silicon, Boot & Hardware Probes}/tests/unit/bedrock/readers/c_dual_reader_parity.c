@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-11                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -158,12 +158,14 @@ static int verify_sentinels_triangle(const char *base, bool verbose) {          
     omnicode_sentinel_trace_t tab_tr;                                                                                // | || [B.1] ST_BT     ||
     size_t i = 0U;                                                                                                   // | || [B.1] ST_I      ||
     if (toml_len == 0U || tab_len == 0U) { return 1; }                                                               // | || [B.1] ST_LEN    ||
-    int rc_tm = omni_parse_sentinels_toml_with_trace(toml_buf, toml_len, &from_toml, &toml_tr);                      // | || [B.1] ST_PTM0   ||
+    enum omnicode_scan_status rc_tm =                                                                                // | || [B.1] ST_PTM0   ||
+        omni_parse_sentinels_toml_with_trace(toml_buf, toml_len, &from_toml, &toml_tr);                              // | || [B.1] ST_PTM0B  ||
     if (rc_tm != OMNI_SCAN_OK) {                                                                                     // | || [B.1] ST_PTM    ||
         fprintf(stderr, "[ERR ] omni_parse_sentinels_toml_with_trace failed\n");                                     // | || [B.1] ST_PTME   ||
         return 1;                                                                                                    // | || [B.1] ST_PTMR   ||
     }                                                                                                                // | || [B.1] ST_PTMC   ||
-    int rc_tb = omni_parse_sentinels_tablet_with_trace(tab_buf, tab_len, &from_tab, &tab_tr);                        // | || [B.1] ST_PTB0   ||
+    enum omnicode_scan_status rc_tb =                                                                                // | || [B.1] ST_PTB0   ||
+        omni_parse_sentinels_tablet_with_trace(tab_buf, tab_len, &from_tab, &tab_tr);                                // | || [B.1] ST_PTB0B  ||
     if (rc_tb != OMNI_SCAN_OK) {                                                                                     // | || [B.1] ST_PTB    ||
         fprintf(stderr, "[ERR ] omni_parse_sentinels_tablet_with_trace failed\n");                                   // | || [B.1] ST_PTBE   ||
         return 1;                                                                                                    // | || [B.1] ST_PTBR   ||
@@ -223,12 +225,14 @@ static int verify_registers_triangle(const char *base, bool verbose) {          
     omnicode_reg_trace_t tab_tr;                                                                                     // | || [B.1] RT_BT     ||
     size_t i = 0U;                                                                                                   // | || [B.1] RT_I      ||
     if (toml_len == 0U || tab_len == 0U) { return 1; }                                                               // | || [B.1] RT_LEN    ||
-    int rc_tm = omni_parse_registers_toml_with_trace(toml_buf, toml_len, &from_toml, &toml_tr);                      // | || [B.1] RT_PTM0   ||
+    enum omnicode_scan_status rc_tm =                                                                                // | || [B.1] RT_PTM0   ||
+        omni_parse_registers_toml_with_trace(toml_buf, toml_len, &from_toml, &toml_tr);                              // | || [B.1] RT_PTM0B  ||
     if (rc_tm != OMNI_SCAN_OK) {                                                                                     // | || [B.1] RT_PTM    ||
         fprintf(stderr, "[ERR ] omni_parse_registers_toml_with_trace failed\n");                                     // | || [B.1] RT_PTME   ||
         return 1;                                                                                                    // | || [B.1] RT_PTMR   ||
     }                                                                                                                // | || [B.1] RT_PTMC   ||
-    int rc_tb = omni_parse_registers_tablet_with_trace(tab_buf, tab_len, &from_tab, &tab_tr);                        // | || [B.1] RT_PTB0   ||
+    enum omnicode_scan_status rc_tb =                                                                                // | || [B.1] RT_PTB0   ||
+        omni_parse_registers_tablet_with_trace(tab_buf, tab_len, &from_tab, &tab_tr);                                // | || [B.1] RT_PTB0B  ||
     if (rc_tb != OMNI_SCAN_OK) {                                                                                     // | || [B.1] RT_PTB    ||
         fprintf(stderr, "[ERR ] omni_parse_registers_tablet_with_trace failed\n");                                   // | || [B.1] RT_PTBE   ||
         return 1;                                                                                                    // | || [B.1] RT_PTBR   ||
@@ -240,6 +244,17 @@ static int verify_registers_triangle(const char *base, bool verbose) {          
         fprintf(stderr, "[ERR ] Register triangle mismatch (toml/tablet/compiled)\n");                               // | || [B.1] RT_EQE    ||
         return 1;                                                                                                    // | || [B.1] RT_EQR    ||
     }                                                                                                                // | || [B.1] RT_EQC    ||
+    {                                                                                                                // | || [B.1] RT_LKP0   ||
+        const omnicode_reg_spec_t *w_pr = omni_reg_lookup_by_token(&from_tab, "whose", 5U);                          // | || [B.1] RT_LKP1   ||
+        const omnicode_reg_spec_t *w_al = omni_reg_lookup_by_token(&from_tab, "rights", 6U);                         // | || [B.1] RT_LKP2   ||
+        const omnicode_reg_spec_t *b_pr = omni_reg_lookup_by_token(&from_tab, "them", 4U);                           // | || [B.1] RT_LKP3   ||
+        const omnicode_reg_spec_t *b_al = omni_reg_lookup_by_token(&from_tab, "bus", 3U);                            // | || [B.1] RT_LKP4   ||
+        if (w_pr == OMNI_NULL || w_pr != w_al || w_pr->index != -8 ||                                                // | || [B.1] RT_LKP5   ||
+            b_pr == OMNI_NULL || b_pr != b_al || b_pr->index != -7) {                                                // | || [B.1] RT_LKP6   ||
+            fprintf(stderr, "[ERR ] Option 4 token lookup (-8 rights, -7 bus) drifted\n");                           // | || [B.1] RT_LKPE   ||
+            return 1;                                                                                                // | || [B.1] RT_LKPR   ||
+        }                                                                                                            // | || [B.1] RT_LKPC   ||
+    }                                                                                                                // | || [B.1] RT_LKPE2  ||
     if (tab_tr.entry_origins[0].block != 3U || tab_tr.entry_origins[0].room_major != 3U ||                           // | || [B.1] RT_PV1    ||
         tab_tr.entry_origins[0].room_minor != 1U || tab_tr.entry_origins[4].room_minor != 2U ||                      // | || [B.1] RT_PV2    ||
         tab_tr.entry_origins[26].room_minor != 4U ||                                                                 // | || [B.1] RT_PV3    ||
@@ -266,8 +281,9 @@ static int verify_registers_triangle(const char *base, bool verbose) {          
             const omnicode_source_origin_t *to = &tab_tr.entry_origins[i];                                           // | || [B.1] RT_VTO    ||
             const omnicode_source_origin_t *mo = &toml_tr.entry_origins[i];                                          // | || [B.1] RT_VMO    ||
             printf(                                                                                                  // | || [B.1] RT_VP1    ||
-                "  %+3d %s %-7s off=%3d %-10s | tablet B%u/R%u.%u:L%u | toml L%u..L%u [OK]\n",                       // | || [B.1] RT_VP2    ||
-                (int)sp->index, sp->tribble, sp->name, (int)sp->storage_offset_bytes,                                // | || [B.1] RT_VP3    ||
+                "  %+3d %s %-8s [%-7s] off=%3d %-10s | "                                                             // | || [B.1] RT_VP2    ||
+                "tablet B%u/R%u.%u:L%u | toml L%u..L%u [OK]\n",                                                      // | || [B.1] RT_VP2B   ||
+                (int)sp->index, sp->tribble, sp->name, sp->alias, (int)sp->storage_offset_bytes,                     // | || [B.1] RT_VP3    ||
                 sp->x86_64, (unsigned)to->block, (unsigned)to->room_major,                                           // | || [B.1] RT_VP4    ||
                 (unsigned)to->room_minor, (unsigned)to->line_start,                                                  // | || [B.1] RT_VP5    ||
                 (unsigned)mo->line_start, (unsigned)mo->line_end                                                     // | || [B.1] RT_VP6    ||
@@ -307,27 +323,35 @@ static int verify_one_schema_pair(                                              
     }                                                                                                                // | || [B.2] SP_VBE    ||
     return 0;                                                                                                        // | || [B.2] SP_OK     ||
 }                                                                                                                    // | || [B.2] FN_SPE    ||
+typedef struct c_parity_pair {                                                                                       // | || [B.2] ST_PP     ||
+    const char *tm;                                                                                                  // | || [B.2] PP_TM     ||
+    const char *tb;                                                                                                  // | || [B.2] PP_TB     ||
+} c_parity_pair_t;                                                                                                   // | || [B.2] ST_PPE    ||
 static int verify_schema_identity_pairs(const char *base, bool verbose) {                                            // | || [B.2] FN_SIP    ||
-    if (verify_one_schema_pair(base, "data/abi/sentinels/sentinels.toml",                                            // | || [B.2] SI_1      ||
-                               "data/abi/sentinels/sentinels.tablet", verbose) != 0 ||                               // | || [B.2] SI_2      ||
-        verify_one_schema_pair(base, "data/abi/registers/registers.toml",                                            // | || [B.2] SI_3      ||
-                               "data/abi/registers/registers.tablet", verbose) != 0 ||                               // | || [B.2] SI_4      ||
-        verify_one_schema_pair(base, "data/abi/trit/trit.toml",                                                      // | || [B.2] SI_4B1    ||
-                               "data/abi/trit/trit.tablet", verbose) != 0 ||                                         // | || [B.2] SI_4B2    ||
-        verify_one_schema_pair(base, "data/abi/chassis/chassis.toml",                                                // | || [B.2] SI_4C1    ||
-                               "data/abi/chassis/chassis.tablet", verbose) != 0 ||                                   // | || [B.2] SI_4C2    ||
-        verify_one_schema_pair(base, "data/abi/asm_codes/asm_codes.toml",                                            // | || [B.2] SI_4D1    ||
-                               "data/abi/asm_codes/asm_codes.tablet", verbose) != 0 ||                               // | || [B.2] SI_4D2    ||
-        verify_one_schema_pair(base, "data/profiles/elasticity_tiers/elasticity_tiers.toml",                         // | || [B.2] SI_5      ||
-                               "data/profiles/elasticity_tiers/elasticity_tiers.tablet",                             // | || [B.2] SI_6      ||
-                               verbose) != 0 ||                                                                      // | || [B.2] SI_6B     ||
-        verify_one_schema_pair(                                                                                      // | || [B.2] SI_7      ||
-            base,                                                                                                    // | || [B.2] SI_7A     ||
-            "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml",                                        // | || [B.2] SI_7B     ||
-            "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet",                                      // | || [B.2] SI_8      ||
-            verbose) != 0) {                                                                                         // | || [B.2] SI_8B     ||
-        return 1;                                                                                                    // | || [B.2] SI_ERR    ||
-    }                                                                                                                // | || [B.2] SI_END    ||
+    static const c_parity_pair_t k_pairs[12] = {                                                                     // | || [B.2] SI_TBL    ||
+        { "data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet" },                              // | || [B.2] SI_1      ||
+        { "data/abi/registers/registers.toml", "data/abi/registers/registers.tablet" },                              // | || [B.2] SI_2      ||
+        { "data/abi/trit/trit.toml", "data/abi/trit/trit.tablet" },                                                  // | || [B.2] SI_3      ||
+        { "data/abi/chassis/chassis.toml", "data/abi/chassis/chassis.tablet" },                                      // | || [B.2] SI_4      ||
+        { "data/abi/asm_codes/asm_codes.toml", "data/abi/asm_codes/asm_codes.tablet" },                              // | || [B.2] SI_5      ||
+        { "data/abi/prelude/prelude.toml", "data/abi/prelude/prelude.tablet" },                                      // | || [B.2] SI_6      ||
+        { "data/abi/scan/scan.toml", "data/abi/scan/scan.tablet" },                                                  // | || [B.2] SI_7      ||
+        { "data/abi/capabilities/capabilities.toml",                                                                 // | || [B.2] SI_8A     ||
+          "data/abi/capabilities/capabilities.tablet" },                                                             // | || [B.2] SI_8B     ||
+        { "data/abi/landmarks/landmarks.toml", "data/abi/landmarks/landmarks.tablet" },                              // | || [B.2] SI_9      ||
+        { "data/profiles/elasticity_tiers/elasticity_tiers.toml",                                                    // | || [B.2] SI_10A    ||
+          "data/profiles/elasticity_tiers/elasticity_tiers.tablet" },                                                // | || [B.2] SI_10B    ||
+        { "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml",                                          // | || [B.2] SI_11A    ||
+          "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet" },                                      // | || [B.2] SI_11B    ||
+        { "config/bedrock_config/bedrock_config.toml",                                                               // | || [B.2] SI_12A    ||
+          "config/bedrock_config/bedrock_config.tablet" }                                                            // | || [B.2] SI_12B    ||
+    };                                                                                                               // | || [B.2] SI_TBLE   ||
+    size_t i = 0U;                                                                                                   // | || [B.2] SI_IDX    ||
+    for (i = 0U; i < 12U; ++i) {                                                                                     // | || [B.2] SI_LP     ||
+        if (verify_one_schema_pair(base, k_pairs[i].tm, k_pairs[i].tb, verbose) != 0) {                              // | || [B.2] SI_CHK    ||
+            return 1;                                                                                                // | || [B.2] SI_ERR    ||
+        }                                                                                                            // | || [B.2] SI_END    ||
+    }                                                                                                                // | || [B.2] SI_LPE    ||
     return 0;                                                                                                        // | || [B.2] SI_OK     ||
 }                                                                                                                    // | || [B.2] FN_SIPE   ||
 static int verify_fault_inversion_and_regbank(void) {                                                                // | || [B.2] FN_FI     ||
@@ -357,8 +381,8 @@ static int verify_fault_inversion_and_regbank(void) {                           
         fprintf(stderr, "[ERR ] OMNI_CACHELINE_ALIGNED RegBank not 64B aligned\n");                                  // | || [B.2] FI_ALNE   ||
         return 1;                                                                                                    // | || [B.2] FI_ALNR   ||
     }                                                                                                                // | || [B.2] FI_ALNC   ||
-    if (!omni_regbank_write(&bank, OMNI_REG_DISCARD, 0x1234U) ||                                                     // | || [B.2] FI_Z01    ||
-        !omni_regbank_read(&bank, OMNI_REG_DISCARD, &val) || val != 0U) {                                            // | || [B.2] FI_Z02    ||
+    if (!omni_regbank_write(&bank, OMNI_REG_NONE, 0x1234U) ||                                                        // | || [B.2] FI_Z01    ||
+        !omni_regbank_read(&bank, OMNI_REG_NONE, &val) || val != 0U) {                                               // | || [B.2] FI_Z02    ||
         fprintf(stderr, "[ERR ] Z0 zero-sink failed\n");                                                             // | || [B.2] FI_Z0E    ||
         return 1;                                                                                                    // | || [B.2] FI_Z0R    ||
     }                                                                                                                // | || [B.2] FI_Z0C    ||
@@ -399,6 +423,61 @@ static int verify_fault_inversion_and_regbank(void) {                           
     }                                                                                                                // | || [B.2] FI_SC     ||
     return 0;                                                                                                        // | || [B.2] FI_OK     ||
 }                                                                                                                    // | || [B.2] FN_FIE    ||
+#ifdef __cplusplus                                                                                                   // | || [B.2] CPP_O     ||
+extern "C" {                                                                                                         // | || [B.2] CPP_EX    ||
+#endif                                                                                                               // | || [B.2] CPP_OE    ||
+typedef struct c_parity_key_probe {                                                                                  // | || [B.2] ST_KP     ||
+    const char *section;                                                                                             // | || [B.2] KP_SEC    ||
+    const char *key;                                                                                                 // | || [B.2] KP_KEY    ||
+    const char *expected_val;                                                                                        // | || [B.2] KP_VAL    ||
+    bool found;                                                                                                      // | || [B.2] KP_FND    ||
+    bool matched;                                                                                                    // | || [B.2] KP_MAT    ||
+} c_parity_key_probe_t;                                                                                              // | || [B.2] ST_KPE    ||
+static bool c_parity_find_key_cb(                                                                                    // | || [B.2] FN_CB1    ||
+    const omnicode_generic_record_t *rec, void *raw_ctx                                                              // | || [B.2] FN_CB2    ||
+) {                                                                                                                  // | || [B.2] FN_CB3    ||
+    c_parity_key_probe_t *probe = (c_parity_key_probe_t *)raw_ctx;                                                   // | || [B.2] CB_PRB    ||
+    if (rec == OMNI_NULL || probe == OMNI_NULL) { return false; }                                                    // | || [B.2] CB_NL     ||
+    if (str_eq_c(rec->section, probe->section) && str_eq_c(rec->key, probe->key)) {                                  // | || [B.2] CB_HIT    ||
+        probe->found = true;                                                                                         // | || [B.2] CB_FND    ||
+        probe->matched = str_eq_c(rec->value, probe->expected_val);                                                  // | || [B.2] CB_MAT    ||
+        return false;                                                                                                // | || [B.2] CB_STP    ||
+    }                                                                                                                // | || [B.2] CB_EHIT   ||
+    return true;                                                                                                     // | || [B.2] CB_CONT   ||
+}                                                                                                                    // | || [B.2] FN_CBE    ||
+#ifdef __cplusplus                                                                                                   // | || [B.2] CPP_C     ||
+}                                                                                                                    // | || [B.2] CPP_CL    ||
+#endif                                                                                                               // | || [B.2] CPP_CE    ||
+static bool doc_matches_section_key(                                                                                 // | || [B.2] FN_DMK1   ||
+    const omnicode_generic_doc_t *doc,                                                                               // | || [B.2] DMK_P1    ||
+    const char *buf,                                                                                                 // | || [B.2] DMK_P2    ||
+    size_t len,                                                                                                      // | || [B.2] DMK_P3    ||
+    const char *section,                                                                                             // | || [B.2] DMK_P4    ||
+    const char *key,                                                                                                 // | || [B.2] DMK_P5    ||
+    const char *expected_val                                                                                         // | || [B.2] DMK_P6    ||
+) {                                                                                                                  // | || [B.2] DMK_OP    ||
+    const omnicode_generic_record_t *rec = OMNI_NULL;                                                                // | || [B.2] DMK_REC   ||
+    c_parity_key_probe_t probe;                                                                                      // | || [B.2] DMK_PRB   ||
+    enum omnicode_scan_status st;                                                                                    // | || [B.2] DMK_ST    ||
+    if (doc == OMNI_NULL || buf == OMNI_NULL || section == OMNI_NULL ||                                              // | || [B.2] DMK_NL1   ||
+        key == OMNI_NULL || expected_val == OMNI_NULL) {                                                             // | || [B.2] DMK_NL2   ||
+        return false;                                                                                                // | || [B.2] DMK_NLR   ||
+    }                                                                                                                // | || [B.2] DMK_NLE   ||
+    rec = omni_generic_doc_find_key(doc, section, key);                                                              // | || [B.2] DMK_FND   ||
+    if (rec != OMNI_NULL) {                                                                                          // | || [B.2] DMK_IF    ||
+        return str_eq_c(rec->value, expected_val);                                                                   // | || [B.2] DMK_EQ    ||
+    }                                                                                                                // | || [B.2] DMK_EIF   ||
+    if (doc->truncated == 0U) {                                                                                      // | || [B.2] DMK_TR    ||
+        return false;                                                                                                // | || [B.2] DMK_TRR   ||
+    }                                                                                                                // | || [B.2] DMK_TRE   ||
+    probe.section = section;                                                                                         // | || [B.2] DMK_PS    ||
+    probe.key = key;                                                                                                 // | || [B.2] DMK_PK    ||
+    probe.expected_val = expected_val;                                                                               // | || [B.2] DMK_PV    ||
+    probe.found = false;                                                                                             // | || [B.2] DMK_PF    ||
+    probe.matched = false;                                                                                           // | || [B.2] DMK_PM    ||
+    st = omni_parse_any_document_stream(buf, len, OMNI_NULL, c_parity_find_key_cb, &probe);                          // | || [B.2] DMK_STR   ||
+    return (st == OMNI_SCAN_OK && probe.found && probe.matched);                                                     // | || [B.2] DMK_RET   ||
+}                                                                                                                    // | || [B.2] FN_DMKE   ||
 static int check_fallback_pair(                                                                                      // | || [B.2] FN_CFP    ||
     const char *base,                                                                                                // | || [B.2] CFP_P1    ||
     const char *toml_rel,                                                                                            // | || [B.2] CFP_P2    ||
@@ -415,9 +494,6 @@ static int check_fallback_pair(                                                 
     omnicode_reg_table_t rt;                                                                                         // | || [B.2] CFP_RT    ||
     omnicode_generic_doc_t tm_doc;                                                                                   // | || [B.2] CFP_TMD   ||
     omnicode_generic_doc_t tb_doc;                                                                                   // | || [B.2] CFP_TBD   ||
-    const omnicode_generic_record_t *tm_id = OMNI_NULL;                                                              // | || [B.2] CFP_TMID  ||
-    const omnicode_generic_record_t *tb_id = OMNI_NULL;                                                              // | || [B.2] CFP_TBID  ||
-    const omnicode_generic_record_t *np_rec = OMNI_NULL;                                                             // | || [B.2] CFP_NPREC ||
     if (toml_len == 0U || tab_len == 0U) { return 1; }                                                               // | || [B.2] CFP_LEN   ||
     if (omni_parse_sentinels_toml(toml_buf, toml_len, &st) == OMNI_SCAN_OK ||                                        // | || [B.2] CFP_SP1   ||
         omni_parse_registers_toml(toml_buf, toml_len, &rt) == OMNI_SCAN_OK ||                                        // | || [B.2] CFP_SP2   ||
@@ -441,16 +517,14 @@ static int check_fallback_pair(                                                 
         fprintf(stderr, "[ERR ] Generic fallback identity pair mismatch: %s\n", toml_rel);                           // | || [B.2] CFP_IDE   ||
         return 1;                                                                                                    // | || [B.2] CFP_IDR   ||
     }                                                                                                                // | || [B.2] CFP_IDC   ||
-    tm_id = omni_generic_doc_find_key(&tm_doc, "schema", "id");                                                      // | || [B.2] CFP_FK1   ||
-    tb_id = omni_generic_doc_find_key(&tb_doc, "ROOM 2.1", "id");                                                    // | || [B.2] CFP_FK2   ||
-    if (tm_id == OMNI_NULL || tb_id == OMNI_NULL ||                                                                  // | || [B.2] CFP_FKN   ||
-        !str_eq_c(tm_id->value, expected_id) || !str_eq_c(tb_id->value, expected_id)) {                              // | || [B.2] CFP_FKV   ||
+    if (!doc_matches_section_key(&tm_doc, toml_buf, toml_len, "schema", "id", expected_id) ||                        // | || [B.2] CFP_FK1   ||
+        !doc_matches_section_key(&tb_doc, tab_buf, tab_len, "ROOM 2.1", "id", expected_id)) {                        // | || [B.2] CFP_FK2   ||
         fprintf(stderr, "[ERR ] Generic fallback find_key id mismatch: %s\n", toml_rel);                             // | || [B.2] CFP_FKE   ||
         return 1;                                                                                                    // | || [B.2] CFP_FKR   ||
     }                                                                                                                // | || [B.2] CFP_FKC   ||
     if (check_no_prelude) {                                                                                          // | || [B.2] CFP_NPIF  ||
-        np_rec = omni_generic_doc_find_key(&tm_doc, "opening.policy", "consumed_by_prelude");                        // | || [B.2] CFP_NPK   ||
-        if (np_rec == OMNI_NULL || !str_eq_c(np_rec->value, "false")) {                                              // | || [B.2] CFP_NPV   ||
+        if (!doc_matches_section_key(                                                                                // | || [B.2] CFP_NPK   ||
+                &tm_doc, toml_buf, toml_len, "opening.policy", "consumed_by_prelude", "false")) {                    // | || [B.2] CFP_NPV   ||
             fprintf(stderr, "[ERR ] asm_codes consumed_by_prelude drifted\n");                                       // | || [B.2] CFP_NPE   ||
             return 1;                                                                                                // | || [B.2] CFP_NPR   ||
         }                                                                                                            // | || [B.2] CFP_NPC   ||
@@ -477,6 +551,23 @@ static int verify_generic_fallback_reader(const char *base, bool verbose) {     
             "omnicode.track0.data.abi.asm_codes", true, verbose) != 0) {                                             // | || [B.2] GFR_P2C   ||
         return 1;                                                                                                    // | || [B.2] GFR_P2R   ||
     }                                                                                                                // | || [B.2] GFR_P2E   ||
+    if (check_fallback_pair(                                                                                         // | || [B.2] GFR_P3    ||
+            base, "data/abi/capabilities/capabilities.toml",                                                         // | || [B.2] GFR_P3A   ||
+            "data/abi/capabilities/capabilities.tablet",                                                             // | || [B.2] GFR_P3B   ||
+            "omnicode.track0.data.abi.capabilities", false, verbose) != 0) {                                         // | || [B.2] GFR_P3C   ||
+        return 1;                                                                                                    // | || [B.2] GFR_P3R   ||
+    }                                                                                                                // | || [B.2] GFR_P3E   ||
+    if (check_fallback_pair(                                                                                         // | || [B.2] GFR_P4    ||
+            base, "data/abi/landmarks/landmarks.toml", "data/abi/landmarks/landmarks.tablet",                        // | || [B.2] GFR_P4B   ||
+            "omnicode.track0.data.abi.landmarks", false, verbose) != 0) {                                            // | || [B.2] GFR_P4C   ||
+        return 1;                                                                                                    // | || [B.2] GFR_P4R   ||
+    }                                                                                                                // | || [B.2] GFR_P4E   ||
+    if (check_fallback_pair(                                                                                         // | || [B.2] GFR_P5    ||
+            base, "config/bedrock_config/bedrock_config.toml",                                                       // | || [B.2] GFR_P5A   ||
+            "config/bedrock_config/bedrock_config.tablet",                                                           // | || [B.2] GFR_P5B   ||
+            "omnicode.track0.config.bedrock_config", false, verbose) != 0) {                                         // | || [B.2] GFR_P5C   ||
+        return 1;                                                                                                    // | || [B.2] GFR_P5R   ||
+    }                                                                                                                // | || [B.2] GFR_P5E   ||
     if (omni_parse_any_document(k_shb, sizeof(k_shb) - 1U, &trap_doc) !=                                             // | || [B.2] GFR_SH1   ||
             OMNI_SCAN_ERR_WX_HALT ||                                                                                 // | || [B.2] GFR_SH2   ||
         omni_parse_any_document(k_wall, sizeof(k_wall) - 1U, &trap_doc) !=                                           // | || [B.2] GFR_WL1   ||

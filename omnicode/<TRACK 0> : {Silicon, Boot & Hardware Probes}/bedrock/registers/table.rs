@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-28                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-28                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -95,8 +95,10 @@ pub struct RegisterSpec {                                                       
     pub tribble: [u8; 3],                                                                                            // | || [O.4] RS_TRI    ||
     /** Short register code (`"Z0"`, `"X+1"`, `"S-1"`, `"E-9"`, etc.). */                                            // | || [O.4] RS_CDD    ||
     pub code: FixedStr<8>,                                                                                           // | || [O.4] RS_CODE   ||
-    /** Canonical human/speech name (`"discard"`, `"head"`, `"it"`, `"root"`, ...). */                               // | || [O.4] RS_NMD    ||
+    /** Canonical pronoun name (`"none"`, `"this"`, `"it"`, `"that"`, `"whose"`, ...). */                            // | || [O.4] RS_NMD    ||
     pub name: FixedStr<16>,                                                                                          // | || [O.4] RS_NAME   ||
+    /** Functional hardware/systems alias (`"sink"`, `"cursor"`, `"value"`, `"rights"`, ...). */                     // | || [O.4] RS_ALD    ||
+    pub alias: FixedStr<16>,                                                                                         // | || [O.4] RS_ALIAS  ||
     /** Owning polarity plane. */                                                                                    // | || [O.4] RS_PLD    ||
     pub plane: RegisterPlane,                                                                                        // | || [O.4] RS_PLN    ||
     /** Functional group tag (`"nav"`, `"pronoun"`, `"csr"`, `"ext"`, etc.). */                                      // | || [O.4] RS_GRD    ||
@@ -186,13 +188,13 @@ impl RegisterTrace {                                                            
 }                                                                                                                    // | || [B.1] END_TRC   ||
 #[allow(clippy::too_many_arguments)]                                                                                 // | || [B.1] REG_ALLW  ||
 const fn reg(                                                                                                        // | || [B.1] FN_REG    ||
-    index: i8, tri: [u8; 3], code: &str, name: &str, plane: RegisterPlane, group: &str,                              // | || [B.1] REG_P1    ||
-    storage_offset_bytes: i16, x86_64: &str, arm64: &str, riscv64: &str,                                             // | || [B.1] REG_P2    ||
+    index: i8, tri: [u8; 3], code: &str, name: &str, alias: &str, plane: RegisterPlane,                              // | || [B.1] REG_P1    ||
+    group: &str, storage_offset_bytes: i16, x86_64: &str, arm64: &str, riscv64: &str,                                // | || [B.1] REG_P2    ||
 ) -> RegisterSpec {                                                                                                  // | || [B.1] REG_RET   ||
     RegisterSpec {                                                                                                   // | || [B.1] REG_ST    ||
         index, tribble: tri, code: FixedStr::from_str_trunc(code),                                                   // | || [B.1] REG_F1A   ||
-        name: FixedStr::from_str_trunc(name), plane, group: FixedStr::from_str_trunc(group),                         // | || [B.1] REG_F1B   ||
-        storage_offset_bytes,                                                                                        // | || [B.1] REG_F2    ||
+        name: FixedStr::from_str_trunc(name), alias: FixedStr::from_str_trunc(alias),                                // | || [B.1] REG_F1B   ||
+        plane, group: FixedStr::from_str_trunc(group), storage_offset_bytes,                                         // | || [B.1] REG_F2    ||
         x86_64: FixedStr::from_str_trunc(x86_64), arm64: FixedStr::from_str_trunc(arm64),                            // | || [B.1] REG_F3    ||
         riscv64: FixedStr::from_str_trunc(riscv64),                                                                  // | || [B.1] REG_F4    ||
     }                                                                                                                // | || [B.1] REG_SE    ||
@@ -206,8 +208,8 @@ impl RegisterTable {                                                            
         };                                                                                                           // | || [B.1] RT_ZP3    ||
         let zr = RegisterSpec {                                                                                      // | || [B.1] RT_ZR     ||
             index: 0, tribble: *b"000", code: FixedStr::empty(), name: FixedStr::empty(),                            // | || [B.1] RT_ZR1    ||
-            plane: RegisterPlane::CenterEquilibrium, group: FixedStr::empty(),                                       // | || [B.1] RT_ZR2A   ||
-            storage_offset_bytes: -1,                                                                                // | || [B.1] RT_ZR2B   ||
+            alias: FixedStr::empty(), plane: RegisterPlane::CenterEquilibrium,                                       // | || [B.1] RT_ZR2A   ||
+            group: FixedStr::empty(), storage_offset_bytes: -1,                                                      // | || [B.1] RT_ZR2B   ||
             x86_64: FixedStr::empty(), arm64: FixedStr::empty(), riscv64: FixedStr::empty(),                         // | || [B.1] RT_ZR3    ||
         };                                                                                                           // | || [B.1] RT_ZRE    ||
         Self {                                                                                                       // | || [B.1] RT_ZS     ||
@@ -233,60 +235,60 @@ impl RegisterTable {                                                            
                     index_min: -13, index_max: -9 },                                                                 // | || [B.1] RT_CP3B   ||
             ],                                                                                                       // | || [B.1] RT_CPLE   ||
             entries: [                                                                                               // | || [B.1] RT_CEN    ||
-                reg(0, *b"000", "Z0", "discard", RegisterPlane::CenterEquilibrium, "zero_sink", -1,                  // | || [B.1] RE_0A     ||
-                    "xor/drop", "XZR", "x0"),                                                                        // | || [B.1] RE_0B     ||
-                reg(1, *b"00+", "X+1", "head", RegisterPlane::ExecPositive, "nav", 0,                                // | || [B.1] RE_P1A    ||
+                reg(0, *b"000", "Z0", "none", "sink", RegisterPlane::CenterEquilibrium, "zero_sink",                 // | || [B.1] RE_0A     ||
+                    -1, "xor/drop", "XZR", "x0"),                                                                    // | || [B.1] RE_0B     ||
+                reg(1, *b"00+", "X+1", "this", "cursor", RegisterPlane::ExecPositive, "nav", 0,                      // | || [B.1] RE_P1A    ||
                     "RBX/RIP", "X19", "s1"),                                                                         // | || [B.1] RE_P1B    ||
-                reg(2, *b"0+-", "X+2", "home", RegisterPlane::ExecPositive, "nav", 8,                                // | || [B.1] RE_P2A    ||
+                reg(2, *b"0+-", "X+2", "mine", "home", RegisterPlane::ExecPositive, "nav", 8,                        // | || [B.1] RE_P2A    ||
                     "RBP", "X29/FP", "s0/fp"),                                                                       // | || [B.1] RE_P2B    ||
-                reg(3, *b"0+0", "X+3", "spool", RegisterPlane::ExecPositive, "nav", 16,                              // | || [B.1] RE_P3A    ||
+                reg(3, *b"0+0", "X+3", "ours", "spool", RegisterPlane::ExecPositive, "nav", 16,                      // | || [B.1] RE_P3A    ||
                     "R12", "X20", "s2"),                                                                             // | || [B.1] RE_P3B    ||
-                reg(4, *b"0++", "X+4", "it", RegisterPlane::ExecPositive, "value", 24,                               // | || [B.1] RE_P4A    ||
+                reg(4, *b"0++", "X+4", "it", "value", RegisterPlane::ExecPositive, "value", 24,                      // | || [B.1] RE_P4A    ||
                     "RAX", "X0/X21", "a0/s3"),                                                                       // | || [B.1] RE_P4B    ||
-                reg(5, *b"+--", "X+5", "self", RegisterPlane::ExecPositive, "pronoun", 32,                           // | || [B.1] RE_P5A    ||
+                reg(5, *b"+--", "X+5", "i", "self", RegisterPlane::ExecPositive, "pronoun", 32,                      // | || [B.1] RE_P5A    ||
                     "RDI", "X22", "s4"),                                                                             // | || [B.1] RE_P5B    ||
-                reg(6, *b"+-0", "X+6", "caller", RegisterPlane::ExecPositive, "pronoun", 40,                         // | || [B.1] RE_P6A    ||
+                reg(6, *b"+-0", "X+6", "you", "caller", RegisterPlane::ExecPositive, "pronoun", 40,                  // | || [B.1] RE_P6A    ||
                     "RSI", "X23", "s5"),                                                                             // | || [B.1] RE_P6B    ||
-                reg(7, *b"+-+", "X+7", "other", RegisterPlane::ExecPositive, "pronoun", 48,                          // | || [B.1] RE_P7A    ||
+                reg(7, *b"+-+", "X+7", "they", "other", RegisterPlane::ExecPositive, "pronoun", 48,                  // | || [B.1] RE_P7A    ||
                     "RDX", "X24", "s6"),                                                                             // | || [B.1] RE_P7B    ||
-                reg(8, *b"+0-", "X+8", "state", RegisterPlane::ExecPositive, "state", 56,                            // | || [B.1] RE_P8A    ||
+                reg(8, *b"+0-", "X+8", "myself", "state", RegisterPlane::ExecPositive, "state", 56,                  // | || [B.1] RE_P8A    ||
                     "RCX", "X25", "s7"),                                                                             // | || [B.1] RE_P8B    ||
-                reg(9, *b"+00", "X+9", "turn", RegisterPlane::ExecPositive, "state", 64,                             // | || [B.1] RE_P9A    ||
+                reg(9, *b"+00", "X+9", "each", "turn", RegisterPlane::ExecPositive, "state", 64,                     // | || [B.1] RE_P9A    ||
                     "R8", "X26", "s8"),                                                                              // | || [B.1] RE_P9B    ||
-                reg(10, *b"+0+", "X+10", "bound", RegisterPlane::ExecPositive, "state", 72,                          // | || [B.1] RE_P10A   ||
+                reg(10, *b"+0+", "X+10", "all", "limit", RegisterPlane::ExecPositive, "state", 72,                   // | || [B.1] RE_P10A   ||
                     "R9", "X27", "s9"),                                                                              // | || [B.1] RE_P10B   ||
-                reg(11, *b"++-", "X+11", "from", RegisterPlane::ExecPositive, "flow", 80,                            // | || [B.1] RE_P11A   ||
+                reg(11, *b"++-", "X+11", "whom", "source", RegisterPlane::ExecPositive, "flow", 80,                  // | || [B.1] RE_P11A   ||
                     "R10", "X28", "s10"),                                                                            // | || [B.1] RE_P11B   ||
-                reg(12, *b"++0", "X+12", "into", RegisterPlane::ExecPositive, "flow", 88,                            // | || [B.1] RE_P12A   ||
+                reg(12, *b"++0", "X+12", "which", "target", RegisterPlane::ExecPositive, "flow", 88,                 // | || [B.1] RE_P12A   ||
                     "R11", "X9", "s11"),                                                                             // | || [B.1] RE_P12B   ||
-                reg(13, *b"+++", "X+13", "link", RegisterPlane::ExecPositive, "link", 96,                            // | || [B.1] RE_P13A   ||
+                reg(13, *b"+++", "X+13", "we", "link", RegisterPlane::ExecPositive, "link", 96,                      // | || [B.1] RE_P13A   ||
                     "R13", "X30/LR", "ra/x1"),                                                                       // | || [B.1] RE_P13B   ||
-                reg(-1, *b"00-", "S-1", "root", RegisterPlane::CsrNegative, "csr", 104,                              // | || [B.1] RE_N1A    ||
+                reg(-1, *b"00-", "S-1", "that", "ground", RegisterPlane::CsrNegative, "csr", 104,                    // | || [B.1] RE_N1A    ||
                     "CR3/ptr", "TTBR0_EL1", "satp"),                                                                 // | || [B.1] RE_N1B    ||
-                reg(-2, *b"0-+", "S-2", "part", RegisterPlane::CsrNegative, "csr", 112,                              // | || [B.1] RE_N2A    ||
-                    "GDT/ptr", "VBAR/ptr", "region_base"),                                                           // | || [B.1] RE_N2B    ||
-                reg(-3, *b"0-0", "S-3", "trans", RegisterPlane::CsrNegative, "csr", 120,                             // | || [B.1] RE_N3A    ||
-                    "csr_slot", "csr_slot", "csr_slot"),                                                             // | || [B.1] RE_N3B    ||
-                reg(-4, *b"0--", "S-4", "truth", RegisterPlane::CsrNegative, "csr", 128,                             // | || [B.1] RE_N4A    ||
+                reg(-2, *b"0-+", "S-2", "theirs", "domain", RegisterPlane::CsrNegative, "csr", 112,                  // | || [B.1] RE_N2A    ||
+                    "CR2/GDT", "FAR/VBAR", "stval/pmp"),                                                             // | || [B.1] RE_N2B    ||
+                reg(-3, *b"0-0", "S-3", "its", "local", RegisterPlane::CsrNegative, "csr", 120,                      // | || [B.1] RE_N3A    ||
+                    "FS_BASE", "TPIDR_EL1", "tp/x4"),                                                                // | || [B.1] RE_N3B    ||
+                reg(-4, *b"0--", "S-4", "itself", "truth", RegisterPlane::CsrNegative, "csr", 128,                   // | || [B.1] RE_N4A    ||
                     "RFLAGS/err", "NZCV/ESR", "scause"),                                                             // | || [B.1] RE_N4B    ||
-                reg(-5, *b"-++", "S-5", "guard", RegisterPlane::CsrNegative, "csr", 136,                             // | || [B.1] RE_N5A    ||
+                reg(-5, *b"-++", "S-5", "me", "shield", RegisterPlane::CsrNegative, "csr", 136,                      // | || [B.1] RE_N5A    ||
                     "CR0/CR4", "SCTLR_EL1", "mstatus"),                                                              // | || [B.1] RE_N5B    ||
-                reg(-6, *b"-+0", "S-6", "clock", RegisterPlane::CsrNegative, "csr", 144,                             // | || [B.1] RE_N6A    ||
+                reg(-6, *b"-+0", "S-6", "yourself", "clock", RegisterPlane::CsrNegative, "csr", 144,                 // | || [B.1] RE_N6A    ||
                     "RDTSC", "CNTVCT_EL0", "rdcycle"),                                                               // | || [B.1] RE_N6B    ||
-                reg(-7, *b"-+-", "S-7", "bus", RegisterPlane::CsrNegative, "csr", 152,                               // | || [B.1] RE_N7A    ||
+                reg(-7, *b"-+-", "S-7", "them", "bus", RegisterPlane::CsrNegative, "csr", 152,                       // | || [B.1] RE_N7A    ||
                     "hal_ptr", "hal_ptr", "hal_ptr"),                                                                // | || [B.1] RE_N7B    ||
-                reg(-8, *b"-0+", "S-8", "cap", RegisterPlane::CsrNegative, "csr", 160,                               // | || [B.1] RE_N8A    ||
-                    "u64_flags", "u64_flags", "u64_flags"),                                                          // | || [B.1] RE_N8B    ||
-                reg(-9, *b"-00", "E-9", "ext1", RegisterPlane::ExtReserved, "ext", 168,                              // | || [B.1] RE_N9A    ||
-                    "XMM/IRQ", "NEON/IRQ", "RVV/IRQ"),                                                               // | || [B.1] RE_N9B    ||
-                reg(-10, *b"-0-", "E-10", "ext2", RegisterPlane::ExtReserved, "ext", 176,                            // | || [B.1] RE_N10A   ||
-                    "XMM/DMA", "NEON/DMA", "RVV/DMA"),                                                               // | || [B.1] RE_N10B   ||
-                reg(-11, *b"--+", "E-11", "ext3", RegisterPlane::ExtReserved, "ext", 184,                            // | || [B.1] RE_N11A   ||
-                    "XMM/AVX", "NEON/SVE", "RVV"),                                                                   // | || [B.1] RE_N11B   ||
-                reg(-12, *b"--0", "E-12", "ext4", RegisterPlane::ExtReserved, "ext", 192,                            // | || [B.1] RE_N12A   ||
-                    "gpu_cap", "gpu_cap", "gpu_cap"),                                                                // | || [B.1] RE_N12B   ||
-                reg(-13, *b"---", "E-13", "ext5", RegisterPlane::ExtReserved, "ext", 200,                            // | || [B.1] RE_N13A   ||
-                    "pwr_csr", "pwr_csr", "pwr_csr"),                                                                // | || [B.1] RE_N13B   ||
+                reg(-8, *b"-0+", "S-8", "whose", "rights", RegisterPlane::CsrNegative, "csr", 160,                   // | || [B.1] RE_N8A    ||
+                    "cap48_u64", "cap48_u64", "cap48_u64"),                                                          // | || [B.1] RE_N8B    ||
+                reg(-9, *b"-00", "E-9", "any", "irq", RegisterPlane::ExtReserved, "ext", 168,                        // | || [B.1] RE_N9A    ||
+                    "IDT/tf_ptr", "ELR/tf_ptr", "sepc/tf_ptr"),                                                      // | || [B.1] RE_N9B    ||
+                reg(-10, *b"-0-", "E-10", "some", "dma", RegisterPlane::ExtReserved, "ext", 176,                     // | || [B.1] RE_N10A   ||
+                    "dma_ring", "dma_ring", "dma_ring"),                                                             // | || [B.1] RE_N10B   ||
+                reg(-11, *b"--+", "E-11", "those", "vector", RegisterPlane::ExtReserved, "ext", 184,                 // | || [B.1] RE_N11A   ||
+                    "XMM/MXCSR", "NEON/FPCR", "RVV/fcsr"),                                                           // | || [B.1] RE_N11B   ||
+                reg(-12, *b"--0", "E-12", "these", "surface", RegisterPlane::ExtReserved, "ext",                     // | || [B.1] RE_N12A   ||
+                    192, "gpu_vram", "gpu_vram", "gpu_vram"),                                                        // | || [B.1] RE_N12B   ||
+                reg(-13, *b"---", "E-13", "us", "power", RegisterPlane::ExtReserved, "ext", 200,                     // | || [B.1] RE_N13A   ||
+                    "pwr_therm", "pwr_therm", "pwr_therm"),                                                          // | || [B.1] RE_N13B   ||
             ],                                                                                                       // | || [B.1] RT_CENE   ||
         }                                                                                                            // | || [B.1] RT_CSE    ||
     }                                                                                                                // | || [B.1] RT_CE     ||
@@ -338,19 +340,32 @@ impl RegisterTable {                                                            
         for i in 0..REGISTER_SLOTS_TOTAL {                                                                           // | || [B.2] VL_ULP    ||
             let e = &self.entries[i];                                                                                // | || [B.2] VL_EP     ||
             if RegisterPlane::for_index(e.index) != Some(e.plane)                                                    // | || [B.2] VL_U0     ||
-                || e.code.len == 0 || e.name.len == 0 || e.group.len == 0                                            // | || [B.2] VL_U1     ||
-                || e.x86_64.len == 0 || e.arm64.len == 0 || e.riscv64.len == 0                                       // | || [B.2] VL_U2     ||
+                || e.code.len == 0 || e.name.len == 0 || e.alias.len == 0 || e.group.len == 0                        // | || [B.2] VL_U1     ||
+                || e.x86_64.len == 0 || e.arm64.len == 0 || e.riscv64.len == 0 || e.name == e.alias                  // | || [B.2] VL_U2     ||
             {                                                                                                        // | || [B.2] VL_UB     ||
                 return Err(ScanError::ParityMismatch);                                                               // | || [B.2] VL_UERR   ||
             }                                                                                                        // | || [B.2] VL_UE     ||
             for other in self.entries.iter().skip(i + 1) {                                                           // | || [B.2] VL_U2LP   ||
-                if e.name == other.name || e.code == other.code {                                                    // | || [B.2] VL_UNQ1   ||
+                if e.name == other.name                                                                              // | || [B.2] VL_UNQ1   ||
+                    || e.alias == other.alias                                                                        // | || [B.2] VL_UNQ1B  ||
+                    || e.name == other.alias                                                                         // | || [B.2] VL_UNQ1C  ||
+                    || e.alias == other.name                                                                         // | || [B.2] VL_UNQ1D  ||
+                    || e.code == other.code                                                                          // | || [B.2] VL_UNQ1E  ||
+                {                                                                                                    // | || [B.2] VL_UNQ2B  ||
                     return Err(ScanError::ParityMismatch);                                                           // | || [B.2] VL_UNQ2   ||
                 }                                                                                                    // | || [B.2] VL_UNQ3   ||
             }                                                                                                        // | || [B.2] VL_U2E    ||
         }                                                                                                            // | || [B.2] VL_ULPE   ||
         Ok(())                                                                                                       // | || [B.2] VL_OK     ||
     }                                                                                                                // | || [B.2] FN_VALE   ||
+    /** Looks up a register descriptor by canonical pronoun name or functional alias token. */                       // | || [B.2] LKP_DOC   ||
+    #[must_use]                                                                                                      // | || [B.2] LKP_MU    ||
+    pub fn lookup_by_token(&self, token: &[u8]) -> Option<&RegisterSpec> {                                           // | || [B.2] FN_LKP    ||
+        if token.is_empty() { return None; }                                                                         // | || [B.2] LKP_EMP   ||
+        self.entries.iter().find(|e| {                                                                               // | || [B.2] LKP_FND   ||
+            e.name.as_str().as_bytes() == token || e.alias.as_str().as_bytes() == token                              // | || [B.2] LKP_CMP   ||
+        })                                                                                                           // | || [B.2] LKP_END   ||
+    }                                                                                                                // | || [B.2] FN_LKPE   ||
     #[inline]                                                                                                        // | || [B.2] OM_INL    ||
     const fn offset_mismatch(index: i8, offset: i16) -> bool {                                                       // | || [B.2] FN_OM     ||
         match RegBank::storage_offset_for_index(index) {                                                             // | || [B.2] OM_BD1    ||
@@ -428,7 +443,10 @@ mod tests {                                                                     
     fn test_reg_table_sec1_always_pass_canonical_and_trace() {                                                       // | || [A.3] T1_FN     ||
         let tbl = RegisterTable::canonical();                                                                        // | || [A.3] T1_TBL    ||
         assert!(tbl.validate_invariants().is_ok());                                                                  // | || [A.3] T1_A1     ||
-        assert_eq!(tbl.entries[0].name.as_str(), "discard");                                                         // | || [A.3] T1_A2     ||
+        assert_eq!(tbl.entries[0].name.as_str(), "none");                                                            // | || [A.3] T1_A2     ||
+        assert_eq!(tbl.entries[0].alias.as_str(), "sink");                                                           // | || [A.3] T1_A2B    ||
+        assert_eq!(tbl.lookup_by_token(b"rights").map(|e| e.index), Some(-8));                                       // | || [A.3] T1_A2C    ||
+        assert_eq!(tbl.lookup_by_token(b"bus").map(|e| e.index), Some(-7));                                          // | || [A.3] T1_A2D    ||
         let trace = RegisterTrace::empty(SourceFormat::Tablet);                                                      // | || [A.3] T1_TRC    ||
         assert_eq!(trace.format, SourceFormat::Tablet);                                                              // | || [A.3] T1_A3     ||
     }                                                                                                                // | || [A.3] T1_END    ||

@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-11                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -1348,19 +1348,29 @@ omni_scan_macro_clarity(void) OMNI_NOEXCEPT {                                   
   OMNI_TRIPWIRE_GATE(idn_ok, OMNI_SCAN_CPI_TRIP);                                                                    // | || [A.5.1] MAC_TRP ||
   return omni_scan_macro_from_ground(s_ground);                                                                    // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 Hub proof sections via T4 meet-lattice in 1 pass. @return +1.. -2. */                       // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 Hub proof sections & Twin-Rail ground via T4 meet-lattice. */                               // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_scan_hub_status                                                           // | || [A.5.1] RET_VRD ||
 omni_scan_hub_audit_verdict(const omnicode_scan_cfg_t *cfg) OMNI_NOEXCEPT {                                          // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_scan_hub_status s1 = omni_scan_hub_sec1_always_pass(true);                                     // | || [A.5.1] RUN_S1  ||
-  const enum omnicode_scan_hub_status s2 = omni_scan_hub_sec2_never_fail();                                          // | || [A.5.1] RUN_S2  ||
-  const enum omnicode_scan_hub_status s12 = omni_scan_hub_t4_meet(s1, s2);                                           // | || [A.5.1] MEET_12 ||
-  const bool sa_ok = (s12 >= OMNI_SCAN_HUB_AWAIT);                                                                   // | || [A.5.1] SA_OK   ||
-  const enum omnicode_scan_hub_status s34 = omni_scan_hub_t4_meet(                                                   // | || [A.5.1] MEET_34 ||
-      omni_scan_hub_triad_gate_core_(                                                                                // | || [A.5.1] CALL_3A ||
-          cfg, sa_ok, (omnicode_scan_cfg_t *)OMNI_NULL,                                                              // | || [A.5.1] CALL_3B ||
-          (omnicode_scan_hub_source_t *)OMNI_NULL),                                                                  // | || [A.5.1] CALL_3C ||
-      omni_scan_hub_edge_probe_core_(sa_ok));                                                                        // | || [A.5.1] CALL_4  ||
-  return omni_scan_hub_t4_meet(s12, s34);                                                                          // ==| || [A.5.1] MEET_OK ||
+  const bool idn_ok = ((unsigned int)OMNI_SCAN_IDENTITY_SEALED != 0U)                                                // | || [A.5.1] VRD_ID1 ||
+      && omni_scan_identity_is_ready();                                                                              // | || [A.5.1] VRD_ID2 ||
+  enum omnicode_scan_hub_status s1;                                                                                  // | || [A.5.1] VAR_S1  ||
+  enum omnicode_scan_hub_status s2;                                                                                  // | || [A.5.1] VAR_S2  ||
+  enum omnicode_scan_hub_status s12;                                                                                 // | || [A.5.1] VAR_S12 ||
+  bool sa_ok;                                                                                                        // | || [A.5.1] VAR_SA  ||
+  enum omnicode_scan_hub_status s3;                                                                                  // | || [A.5.1] VAR_S3  ||
+  enum omnicode_scan_hub_status s4;                                                                                  // | || [A.5.1] VAR_S4  ||
+  enum omnicode_scan_hub_cpi_signal macro_cpi;                                                                       // | || [A.5.1] VAR_MC  ||
+  OMNI_TRIPWIRE_GATE(idn_ok, OMNI_SCAN_HUB_HALT);                                                                    // | || [A.5.1] VRD_TRP ||
+  s1 = omni_scan_hub_sec1_always_pass(true);                                                                         // | || [A.5.1] RUN_S1  ||
+  s2 = omni_scan_hub_sec2_never_fail();                                                                              // | || [A.5.1] RUN_S2  ||
+  s12 = omni_scan_hub_t4_meet(s1, s2);                                                                               // | || [A.5.1] MEET_12 ||
+  sa_ok = (s12 >= OMNI_SCAN_HUB_AWAIT);                                                                              // | || [A.5.1] SA_OK   ||
+  s3 = omni_scan_hub_triad_gate_core_(                                                                               // | || [A.5.1] CALL_3A ||
+      cfg, sa_ok, (omnicode_scan_cfg_t *)OMNI_NULL,                                                                  // | || [A.5.1] CALL_3B ||
+      (omnicode_scan_hub_source_t *)OMNI_NULL);                                                                      // | || [A.5.1] CALL_3C ||
+  s4 = omni_scan_hub_edge_probe_core_(sa_ok);                                                                        // | || [A.5.1] CALL_4  ||
+  macro_cpi = omni_scan_macro_from_ground(omni_scan_hub_t4_meet(s12, s4));                                           // | || [A.5.1] RUN_MC  ||
+  return omni_scan_hub_t4_meet(omni_scan_cpi_to_si(macro_cpi), s3);                                                // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #ifdef __cplusplus                                                                                                   // | || [C++] CLS_S5    ||
 }                                                                                                                    // | || [C++] E_EXT_S5  ||

@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-11                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -22,7 +22,7 @@
 // || | @maturity      Option A Active (143+1 LF = 144 B; Silicon-Cell Split-Guard ABI)                                 | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | C99..C23 + C++20..23 + Rust #[repr(C)] + Go CGO + GAS/NASM Freestanding              | || [M.5] CHASSIS   ||
 // || | @scale         O(1) compile-time limb bitmask dispatch + exact 12-byte host chassis probe                       | || [M.5] SCALE     ||
-// || | @seams         peers: bedrock/omni/bedrock/bedrock.{omni,tape}, lib.rs | out: {sentinels,scan,trit,registers}   | || [M.6] SEAMS     ||
+// || | @seams         peers: bedrock/omni/bedrock/bedrock.{omni,tape}, lib.rs | out: Floors 2..5 (cap/lmk -> readers)  | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body).               | || [M.6] INVAR 1   ||
 // || |                2. Zero <stdio.h>, <stdlib.h>, or <string.h>; ALLOC_ZERO_HEAP; 7-bit printable ASCII.            | || [M.6] INVAR 2   ||
 // || |                3. Split-Guard Law: core types & chassis probe once-guarded; OMNI_BEDROCK_NEED_* re-entrant.     | || [M.6] INVAR 3   ||
@@ -235,15 +235,15 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
 #endif                                                                                                               // | || [B.1] END_LND   ||
 #endif                                                                                                               // | || [B.1] ALL_END   ||
 #if defined(OMNI_BEDROCK_NEED_READERS) && (OMNI_BEDROCK_NEED_READERS)                                                // | || [B.1] RDRS_IF   ||
+#ifndef OMNI_BEDROCK_NEED_TABLET_READER                                                                              // | || [B.1] NEED_TR   ||
+#define OMNI_BEDROCK_NEED_TABLET_READER 1                                                                            // | || [B.1] SET_TR    ||
+#endif                                                                                                               // | || [B.1] END_TR    ||
 #ifndef OMNI_BEDROCK_NEED_SENTINEL_READER                                                                            // | || [B.1] NEED_SR   ||
 #define OMNI_BEDROCK_NEED_SENTINEL_READER 1                                                                          // | || [B.1] SET_SR    ||
 #endif                                                                                                               // | || [B.1] END_SR    ||
 #ifndef OMNI_BEDROCK_NEED_REG_READER                                                                                 // | || [B.1] NEED_RR   ||
 #define OMNI_BEDROCK_NEED_REG_READER 1                                                                               // | || [B.1] SET_RR    ||
 #endif                                                                                                               // | || [B.1] END_RR    ||
-#ifndef OMNI_BEDROCK_NEED_TABLET_READER                                                                              // | || [B.1] NEED_TR   ||
-#define OMNI_BEDROCK_NEED_TABLET_READER 1                                                                            // | || [B.1] SET_TR    ||
-#endif                                                                                                               // | || [B.1] END_TR    ||
 #endif                                                                                                               // | || [B.1] RDRS_END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // ||                                                                                                                     || [B.2] OPEN      ||
@@ -308,15 +308,6 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
 #include "bedrock/registers/registers.h"                                                                             // | || [B.3] INC_REG   ||
 #endif                                                                                                               // | || [B.3] END_REG   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [B.3] NOASM_2   ||
-#if defined(OMNI_BEDROCK_NEED_SENTINEL_READER) && (OMNI_BEDROCK_NEED_SENTINEL_READER)                                // | || [B.3] NEED_SR   ||
-#include "bedrock/readers/sentinels.h"                                                                               // | || [B.3] INC_SR    ||
-#endif                                                                                                               // | || [B.3] END_SR    ||
-#if defined(OMNI_BEDROCK_NEED_REG_READER) && (OMNI_BEDROCK_NEED_REG_READER)                                          // | || [B.3] NEED_RR   ||
-#include "bedrock/readers/registers.h"                                                                               // | || [B.3] INC_RR    ||
-#endif                                                                                                               // | || [B.3] END_RR    ||
-#if defined(OMNI_BEDROCK_NEED_TABLET_READER) && (OMNI_BEDROCK_NEED_TABLET_READER)                                    // | || [B.3] NEED_TR   ||
-#include "bedrock/readers/tablet.h"                                                                                  // | || [B.3] INC_TR    ||
-#endif                                                                                                               // | || [B.3] END_TR    ||
 #if defined(OMNI_BEDROCK_NEED_CAPABILITIES) && (OMNI_BEDROCK_NEED_CAPABILITIES)                                      // | || [B.3] NEED_CAP  ||
 #if OMNI_BEDROCK_AVAIL_CAPABILITIES                                                                                  // | || [B.3] AVAIL_CP  ||
 #include "bedrock/capabilities/capabilities.h"                                                                       // | || [B.3] INC_CAP   ||
@@ -327,6 +318,15 @@ OMNI_NODISCARD static inline bool omni_bedrock_mask_is_coherent(unsigned mask) O
 #include "bedrock/landmarks/landmarks.h"                                                                             // | || [B.3] INC_LND   ||
 #endif                                                                                                               // | || [B.3] END_ALN   ||
 #endif                                                                                                               // | || [B.3] END_LND   ||
+#if defined(OMNI_BEDROCK_NEED_TABLET_READER) && (OMNI_BEDROCK_NEED_TABLET_READER)                                    // | || [B.3] NEED_TR   ||
+#include "bedrock/readers/tablet.h"                                                                                  // | || [B.3] INC_TR    ||
+#endif                                                                                                               // | || [B.3] END_TR    ||
+#if defined(OMNI_BEDROCK_NEED_SENTINEL_READER) && (OMNI_BEDROCK_NEED_SENTINEL_READER)                                // | || [B.3] NEED_SR   ||
+#include "bedrock/readers/sentinels.h"                                                                               // | || [B.3] INC_SR    ||
+#endif                                                                                                               // | || [B.3] END_SR    ||
+#if defined(OMNI_BEDROCK_NEED_REG_READER) && (OMNI_BEDROCK_NEED_REG_READER)                                          // | || [B.3] NEED_RR   ||
+#include "bedrock/readers/registers.h"                                                                               // | || [B.3] INC_RR    ||
+#endif                                                                                                               // | || [B.3] END_RR    ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [B.3] NOASM_E2  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||                                                                                                                     || [Z:-1] OPEN     ||
@@ -545,7 +545,7 @@ OMNI_STATIC_ASSERT(                                                             
 #define OMNI_BEDROCK_MASK_L3 (OMNI_BEDROCK_ACT_CAPABILITIES | OMNI_BEDROCK_ACT_LANDMARKS)                            // | || [A.2] DEF_ML3   ||
 /** @brief Lower 4-bit Floor 2..3 limb submask (SENTINELS | SCAN | TRIT | REGISTERS). */                             // | || [A.2] DOC_MLO   ||
 #define OMNI_BEDROCK_MASK_LO (OMNI_BEDROCK_MASK_L0 | OMNI_BEDROCK_MASK_L1)                                           // | || [A.2] DEF_MLO   ||
-/** @brief Upper 4-bit Floor 4..5 limb submask (READERS | CAPABILITIES | LANDMARKS). */                              // | || [A.2] DOC_MHI   ||
+/** @brief Upper 4-bit Floor 4..5 limb submask (CAPABILITIES | LANDMARKS | READERS). */                              // | || [A.2] DOC_MHI   ||
 #define OMNI_BEDROCK_MASK_HI (OMNI_BEDROCK_MASK_L2 | OMNI_BEDROCK_MASK_L3)                                           // | || [A.2] DEF_MHI   ||
 /** @brief Re-entrant bitmask of active Track 0 bedrock limbs (GAS/C/C++/Rust/Go safe). */                           // | || [A.2] DOC_AMSK  ||
 #define OMNI_BEDROCK_ACTIVE_MASK (OMNI_BEDROCK_MASK_LO | OMNI_BEDROCK_MASK_HI)                                       // | || [A.2] DEF_AMSK  ||

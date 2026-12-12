@@ -17,17 +17,17 @@
 // || | @layer         Track 0 Layer 4 - Outside CPI-SI Observer, Diff-to-Ring Watchman & Stale-Check Guard             | || [M.2] LAYER     ||
 // || | @archetype     verification | cpi_si_tripwire_watchman                                                          | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <executable> [ rust_bin_verifier ] | Option A 143+1 LF = 144 B                          | || [M.2] ONTOLOGY  ||
-// || | @version       0.1.4-dev                                                                                        | || [M.3] VERSION   ||
-// || | @coordinate    14% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-06                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-07                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Verification Floor (Rank 4 Tripwires)                                           | || [M.4] SYSTEM    ||
-// || | @role          Classify Diff-to-Ring Scope (All 7 Floor Hubs = Ring 2), Track Stale Skips & Alert Drift         | || [M.4] ROLE      ||
+// || | @role          Classify Diff-to-Ring Scope (All 9 Floor Hubs = Ring 2), Track Stale Skips & Alert Drift         | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Outside CPI-SI Watchman Binary)                   | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 Edition (std hosted binary over omnicode_track0)                           | || [M.5] CHASSIS   ||
 // || | @scale         O(F) over touched Track 0 git paths + O(1) stale-ledger check & 62-col card                      | || [M.5] SCALE     ||
@@ -36,7 +36,7 @@
 // || | @seams         in: error_codes.toml, verify/registry.toml, git | out: stdout, target/tripwires_state.toml       | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body; zero blank gutters). | || [M.6] INVAR 1   ||
 // || |                2. Zero external crates; state writes stay strictly outside Track 0 in ../target/.               | || [M.6] INVAR 2   ||
-// || |                3. Escalates all 7 Floor Sub-Orchestrator C hubs to Ring 2 & alerts over/under-test or stale.    | || [M.6] INVAR 3   ||
+// || |                3. Escalates all 9 Floor Sub-Orchestrator C hubs to Ring 2 & alerts over/under-test or stale.    | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv 2 Kings 9:17                                                                                   : || [Z:-1] KJV (0)  ||
@@ -188,16 +188,16 @@ enum TripwireAlert {                                                            
 // || Level 2 Cogs: [B.0] Org Map | [B.1] Pure Ring Classifier & Card | [B.2] Live Policy, Ledger & CLI | [B.3] Contract  || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Org Chart & Watchman Subsystems (class=rust_bin | B.0 -> B.1..B.3) | Z=0 MAP ]----------------+ || [B.0] Z=0 BOX   ||
-// || | - [class]  rust_bin  : Hosted CPI-SI outside watchman (all 7 Floor C hubs -> Ring 2; colon-free target ledger). | || [B.0] HOST_CLS  ||
+// || | - [class]  rust_bin  : Hosted CPI-SI outside watchman (all 9 Floor C hubs -> Ring 2; colon-free target ledger). | || [B.0] HOST_CLS  ||
 // || | - [B.1]    [Square]  : Pure Ring Classifier (classify_path_ring, evaluate_tripwire & 62-Col Watchman Card).     | || [B.0] COG_1     ||
 // || | - [B.2]    <Triangle>: Live Git Porcelain Reader, error_codes.toml Parser, Target Stale Ledger & CLI Driver.    | || [B.0] COG_2     ||
 // || | - [B.3]    {Circle}  : Dual-Audience WHY & @body_contract Sanctuary yielding cleanly to Block 4 QA bench.       | || [B.0] COG_3     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Pure Diff-to-Ring Classifier, Evaluation & 62-Col Card | Z=0 COGS ]---------------------------+ || [B.1] Z=0 BOX   ||
-// || | DOC: WHAT - Classifies touched paths into Ring 0..4 (all 7 Floor C hubs -> Ring 2) & renders 62-col alerts.     | || [B.1] DOC_WHAT  ||
+// || | DOC: WHAT - Classifies touched paths into Ring 0..4 (all 9 Floor C hubs -> Ring 2) & renders 62-col alerts.     | || [B.1] DOC_WHAT  ||
 // || | DOC: WHY  - Gives Track 0 deterministic pure-Rust ring math that catches both over-testing and under-testing.   | || [B.1] DOC_WHY   ||
 // || | DOC: HOW  - B.1.1 maps paths & stale ceilings into TripwireAlert; B.1.2 formats fixed 62-col ASCII cards.       | || [B.1] DOC_HOW   ||
-// || | ---[ B.1.1: Proportional Diff-to-Ring Classifier (All 7 Floor C Hubs -> Ring 2) & Tripwire Evaluator ]--------- | || [B.1.1] CLASS   ||
+// || | ---[ B.1.1: Proportional Diff-to-Ring Classifier (All 9 Floor C Hubs -> Ring 2) & Tripwire Evaluator ]--------- | || [B.1.1] CLASS   ||
 /** Returns the human-readable label for a Track 0 verification ring (`0..=4`). */                                   // | || [B.1] DOC_RNM   ||
 #[must_use]                                                                                                          // | || [B.1] MU_RNM    ||
 pub const fn ring_name(ring: u8) -> &'static str {                                                                   // | || [B.1] FN_RNM    ||
@@ -233,6 +233,7 @@ pub fn classify_path_ring(rel_path: &str) -> u8 {                               
     if p == "include/bedrock/bedrock.h"                                                                              // | || [B.1] CPR_J1    ||
         || p == "bedrock/lib.rs"                                                                                     // | || [B.1] CPR_J2    ||
         || p.starts_with("data/abi/")                                                                                // | || [B.1] CPR_J3    ||
+        || p.starts_with("data/profiles/")                                                                           // | || [B.1] CPR_J3P   ||
         || p.starts_with("config/")                                                                                  // | || [B.1] CPR_J3B   ||
     {                                                                                                                // | || [B.1] CPR_J4    ||
         return RING_MAJOR;                                                                                           // | || [B.1] CPR_R3    ||
@@ -242,13 +243,15 @@ pub fn classify_path_ring(rel_path: &str) -> u8 {                               
         || p == "CMakeLists.txt"                                                                                     // | || [B.1] CPR_N3    ||
         || p == "cmake.slate"                                                                                        // | || [B.1] CPR_N4    ||
         || p.starts_with("cmake/")                                                                                   // | || [B.1] CPR_N5    ||
-        || p.ends_with("/prelude.h")                                                                                 // | || [B.1] CPR_N6A   ||
-        || p.ends_with("/chassis.h")                                                                                 // | || [B.1] CPR_N6B   ||
-        || p.ends_with("/sentinels.h")                                                                               // | || [B.1] CPR_N6C   ||
-        || p.ends_with("/scan.h")                                                                                    // | || [B.1] CPR_N6D   ||
-        || p.ends_with("/trit.h")                                                                                    // | || [B.1] CPR_N6E   ||
-        || p.ends_with("/registers.h")                                                                               // | || [B.1] CPR_N6F   ||
-        || p.ends_with("/readers.h")                                                                                 // | || [B.1] CPR_N7    ||
+        || p == "include/bedrock/prelude.h"                                                                          // | || [B.1] CPR_N6A   ||
+        || p == "include/bedrock/chassis/chassis.h"                                                                  // | || [B.1] CPR_N6B   ||
+        || p == "include/bedrock/sentinels/sentinels.h"                                                              // | || [B.1] CPR_N6C   ||
+        || p == "include/bedrock/scan/scan.h"                                                                        // | || [B.1] CPR_N6D   ||
+        || p == "include/bedrock/trit/trit.h"                                                                        // | || [B.1] CPR_N6E   ||
+        || p == "include/bedrock/registers/registers.h"                                                              // | || [B.1] CPR_N6F   ||
+        || p == "include/bedrock/capabilities/capabilities.h"                                                        // | || [B.1] CPR_N6G   ||
+        || p == "include/bedrock/landmarks/landmarks.h"                                                              // | || [B.1] CPR_N6H   ||
+        || p == "include/bedrock/readers/readers.h"                                                                  // | || [B.1] CPR_N7    ||
         || p.starts_with("tests/")                                                                                   // | || [B.1] CPR_N8    ||
     {                                                                                                                // | || [B.1] CPR_N9    ||
         return RING_MINOR;                                                                                           // | || [B.1] CPR_R2    ||
@@ -594,6 +597,21 @@ pub fn watchman_self_audit() -> Result<(), &'static str> {                      
     if classify_path_ring("include/bedrock/chassis/chassis.h") != RING_MINOR {                                       // | || [A.2] SA_R2B    ||
         return Err("watchman self-audit: chassis.h hub must be Ring 2");                                             // | || [A.2] SA_R2BE   ||
     }                                                                                                                // | || [A.2] SA_R2BX   ||
+    if classify_path_ring("include/bedrock/readers/sentinels.h") != RING_MICRO {                                     // | || [A.2] SA_R1C    ||
+        return Err("watchman self-audit: readers/sentinels.h must be Ring 1");                                       // | || [A.2] SA_R1CE   ||
+    }                                                                                                                // | || [A.2] SA_R1CX   ||
+    if classify_path_ring("include/bedrock/registers/registers.h") != RING_MINOR {                                   // | || [A.2] SA_R2C    ||
+        return Err("watchman self-audit: registers.h hub must be Ring 2");                                           // | || [A.2] SA_R2CE   ||
+    }                                                                                                                // | || [A.2] SA_R2CX   ||
+    if classify_path_ring("include/bedrock/capabilities/capabilities.h") != RING_MINOR {                             // | || [A.2] SA_R2D    ||
+        return Err("watchman self-audit: capabilities.h hub must be Ring 2");                                        // | || [A.2] SA_R2DE   ||
+    }                                                                                                                // | || [A.2] SA_R2DX   ||
+    if classify_path_ring("include/bedrock/landmarks/landmarks.h") != RING_MINOR {                                   // | || [A.2] SA_R2E2   ||
+        return Err("watchman self-audit: landmarks.h hub must be Ring 2");                                           // | || [A.2] SA_R2EE   ||
+    }                                                                                                                // | || [A.2] SA_R2EX   ||
+    if classify_path_ring("data/profiles/host_profile.toml") != RING_MAJOR {                                         // | || [A.2] SA_R3P    ||
+        return Err("watchman self-audit: data/profiles/ must be Ring 3");                                            // | || [A.2] SA_R3PE   ||
+    }                                                                                                                // | || [A.2] SA_R3PX   ||
     if classify_path_ring("include/bedrock/bedrock.h") != RING_MAJOR {                                               // | || [A.2] SA_R3     ||
         return Err("watchman self-audit: bedrock.h must be Ring 3");                                                 // | || [A.2] SA_R3E    ||
     }                                                                                                                // | || [A.2] SA_R3X    ||
@@ -615,7 +633,7 @@ pub fn watchman_self_audit() -> Result<(), &'static str> {                      
 }                                                                                                                    // | || [A.2] FN_SAE    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [ASSERT] Section 3 - Four-Section Ontological Unit Tests | AUDIT --> CLOSING ]-------------------------+ || [A.3] Z=0 BOX   ||
-// || | DOC: WHAT - Runs all 4 ontological unit sections covering Ring 0..4, 7 Floor C hubs, traps & readiness.         | || [A.3] DOC_WHAT  ||
+// || | DOC: WHAT - Runs all 4 ontological unit sections covering Ring 0..4, 9 Floor C hubs, traps & readiness.         | || [A.3] DOC_WHAT  ||
 // || | DOC: WHY  - Confirms single-leaf Ring 1 vs hub Ring 2 vs umbrella Ring 3 escalation never drifts silently.      | || [A.3] DOC_WHY   ||
 // || | DOC: HOW  - Executes 4 #[test] functions inside #[cfg(test)] mod tests without mutating ../target/ state.       | || [A.3] DOC_HOW   ||
 // || | T4_COND A.3: +1=PROCEED (4/4 tests pass) | 0=AWAIT (filtered run) | -1=ROLLBACK (assert fail) | NULL=HALT (Wire)| || [A.3] T4_COND   ||
@@ -633,6 +651,11 @@ mod tests {                                                                     
         assert_eq!(classify_path_ring("verify/tripwires/watchman.rs"), RING_MICRO);                                  // | || [A.3] T1_A2     ||
         assert_eq!(classify_path_ring("include/bedrock/prelude.h"), RING_MINOR);                                     // | || [A.3] T1_A2B    ||
         assert_eq!(classify_path_ring("include/bedrock/chassis/chassis.h"), RING_MINOR);                             // | || [A.3] T1_A2C    ||
+        assert_eq!(classify_path_ring("include/bedrock/readers/sentinels.h"), RING_MICRO);                           // | || [A.3] T1_A2D    ||
+        assert_eq!(classify_path_ring("include/bedrock/registers/registers.h"), RING_MINOR);                         // | || [A.3] T1_A2E    ||
+        assert_eq!(classify_path_ring("include/bedrock/capabilities/capabilities.h"), RING_MINOR);                   // | || [A.3] T1_A2F    ||
+        assert_eq!(classify_path_ring("include/bedrock/landmarks/landmarks.h"), RING_MINOR);                         // | || [A.3] T1_A2G    ||
+        assert_eq!(classify_path_ring("data/profiles/host_profile.toml"), RING_MAJOR);                               // | || [A.3] T1_A4D    ||
         assert_eq!(classify_path_ring("Cargo.toml"), RING_MINOR);                                                    // | || [A.3] T1_A3     ||
         assert_eq!(classify_path_ring("include/bedrock/bedrock.h"), RING_MAJOR);                                     // | || [A.3] T1_A4     ||
         assert_eq!(classify_path_ring("config/bedrock_config/bedrock_config.toml"), RING_MAJOR);                     // | || [A.3] T1_A4B    ||

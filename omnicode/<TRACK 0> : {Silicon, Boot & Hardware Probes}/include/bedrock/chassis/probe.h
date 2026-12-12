@@ -161,8 +161,8 @@ enum omnicode_chassis_probe_axioms {                                            
 #define OMNI_PROBE_VOID_U8 ((uint8_t)OMNI_U_CONST(0xFF))                                                             // | || [PIN] VOID_U8   ||
 /** @brief Stale Rev 4 tag probe constant for -1:ROLLBACK version skew verification. */                              // | || [O.3.2] DOC_ST4 ||
 #define OMNI_PROBE_STALE_REV4 ((uint32_t)OMNI_U_CONST(4))                                                            // | || [PIN] STALE_R4  ||
-/** @brief Out-of-corridor architecture ID probe constant (4 > OMNI_ARCH_RISCV64). */                                // | || [O.3.2] DOC_BA4 ||
-#define OMNI_PROBE_BAD_ARCH4 ((uint8_t)OMNI_U_CONST(4))                                                              // | || [PIN] BAD_ARC4  ||
+/** @brief Out-of-corridor architecture ID probe constant (7 > OMNI_ARCH_RISCV32). */                                // | || [O.3.2] DOC_BA7 ||
+#define OMNI_PROBE_BAD_ARCH7 ((uint8_t)OMNI_U_CONST(7))                                                              // | || [PIN] BAD_ARC7  ||
 /** @brief Out-of-corridor platform ID probe constant (5 > OMNI_PLAT_UEFI). */                                       // | || [O.3.2] DOC_BP5 ||
 #define OMNI_PROBE_BAD_PLAT5 ((uint8_t)OMNI_U_CONST(5))                                                              // | || [PIN] BAD_PLT5  ||
 /** @brief Non-rung pointer width probe constant (48b not in {32, 64}) for fault tests. */                           // | || [O.3.2] DOC_B48 ||
@@ -296,7 +296,7 @@ typedef struct omnicode_probe_cfg {                                             
 typedef struct omnicode_probe_flight_card {                                                                          // | || [O.4.3] FC_OPN  ||
   uint32_t interface_rev;  /**< Active Leaf 3 probe ABI revision (5; bytes 0..3). */                                 // | || [O.4.3] FC_REV  ||
   uint16_t active_cols_max;/**< Active Sovereign column ceiling (143; bytes 4..5). */                                // | || [O.4.3] FC_COLS ||
-  uint8_t arch_id;         /**< Verified host CPU ISA ID (0..3; byte 6). */                                          // | || [O.4.3] FC_ARC  ||
+  uint8_t arch_id;         /**< Verified host CPU ISA ID (0..6; byte 6). */                                          // | || [O.4.3] FC_ARC  ||
   uint8_t plat_id;         /**< Verified host OS/firmware ID (0..4; byte 7). */                                      // | || [O.4.3] FC_PLT  ||
   uint8_t ptr_bits;        /**< Verified host pointer width (32 or 64; byte 8). */                                   // | || [O.4.3] FC_PTR  ||
   uint8_t boot_tier;       /**< Resolved cold-boot elasticity tier (0..2; byte 9). */                                // | || [O.4.3] FC_BT   ||
@@ -440,10 +440,9 @@ OMNI_NODISCARD static inline bool omni_chassis_leaves_ok(void) OMNI_NOEXCEPT {  
   const bool seals_ok = (pre_seal != 0U)                                                                             // | || [B.1.2] SL_OK1  ||
       && (pre_mask == (uint32_t)OMNI_PROBE_UPSTREAM_PRELUDE_MASK)                                                    // | || [B.1.2] SL_OK2  ||
       && (lvs_mask == (uint8_t)OMNI_PROBE_UPSTREAM_LEAVES_MASK);                                                     // | || [B.1.2] SL_OK3  ||
-  return seals_ok && omni_prelude_self_audit()                                                                       // | || [B.1.2] LV_RT1  ||
-      && (omni_target_self_audit() >= OMNI_TARGET_AWAIT)                                                             // | || [B.1.2] LV_RT2  ||
-      && (omni_view_self_audit() >= OMNI_VIEW_AWAIT)                                                                 // | || [B.1.2] LV_RT3  ||
-      && (omni_cells_self_audit() >= OMNI_CELLS_AWAIT);                                                            // ==| || [B.1.2] LV_RT4  ||
+  return seals_ok && omni_target_is_ready()                                                                          // | || [B.1.2] LV_RT1  ||
+      && omni_view_is_ready()                                                                                        // | || [B.1.2] LV_RT2  ||
+      && omni_cells_is_ready();                                                                                    // ==| || [B.1.2] LV_RT3  ||
 }                                                                                                                    // | || [B.1.2] END_LV  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> 8B Probe Policy Guard & Atomic Validate-Before-Write Resolver | Z=0 POLICY ]----------------+ || [B.2] POLICY    ||
@@ -741,7 +740,7 @@ omni_probe_sec2_never_fail(void) OMNI_NOEXCEPT {                                
   rbk_cfg = rbk_cfg && (omni_probe_validate_cfg(&c_bad) == OMNI_CHAS_ROLLBACK);                                      // | || [A.2.1] RC_M8   ||
   c_bad = seed; c_bad.reserved_zero = (uint8_t)OMNI_PROBE_HOSTED_MAX;                                                // | || [A.2.1] CB_RS   ||
   rbk_cfg = rbk_cfg && (omni_probe_validate_cfg(&c_bad) == OMNI_CHAS_ROLLBACK);                                      // | || [A.2.1] RC_RS   ||
-  p_mut = good_p; p_mut.arch_id = OMNI_PROBE_BAD_ARCH4;                                                              // | || [A.2.1] PB_A4   ||
+  p_mut = good_p; p_mut.arch_id = OMNI_PROBE_BAD_ARCH7;                                                              // | || [A.2.1] PB_A7   ||
   rbk_prb_a = (omni_probe_eval_descriptor(OMNI_NULL) == OMNI_CHAS_ROLLBACK)                                          // | || [A.2.1] RP_NUL  ||
       && (omni_probe_eval_descriptor(&p_mut) == OMNI_CHAS_ROLLBACK);                                                 // | || [A.2.1] RP_A4   ||
   p_mut = good_p; p_mut.plat_id = OMNI_PROBE_BAD_PLAT5;                                                              // | || [A.2.1] PB_P5   ||
@@ -1043,17 +1042,21 @@ omni_probe_macro_clarity(void) OMNI_NOEXCEPT {                                  
   return OMNI_CATCH_OR(                                                                                              // | || [A.5.1] MAC_RT1 ||
       up_ok, omni_probe_macro_from_ground(s_ground), OMNI_PROBE_CPI_TRIP);                                         // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 probe proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                      // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 probe proof sections via Twin-Rail T4 meet-lattice (1x sec2). */                            // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_chassis_status                                                            // | || [A.5.1] RET_VRD ||
 omni_probe_audit_verdict(const omnicode_probe_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
+  const bool up_ok = omni_chassis_leaves_ok();                                                                       // | || [A.5.1] VRD_UP  ||
+  const enum omnicode_chassis_status s1 =                                                                            // | || [A.5.1] RUN_S1A ||
+      OMNI_CATCH_OR(up_ok, omni_probe_sec1_always_pass(true), OMNI_CHAS_HALT);                                       // | || [A.5.1] RUN_S1B ||
   const enum omnicode_chassis_status s2 = omni_probe_sec2_never_fail();                                              // | || [A.5.1] RUN_S2  ||
-  const enum omnicode_chassis_status s12 = omni_probe_t4_meet(                                                       // | || [A.5.1] MEET_12 ||
-      omni_probe_sec1_always_pass(true), s2);                                                                        // | || [A.5.1] CALL_12 ||
-  const enum omnicode_chassis_status s34 = omni_probe_t4_meet(                                                       // | || [A.5.1] MEET_34 ||
-      omni_probe_triad_gate_core_(cfg, s2 == OMNI_CHAS_PROCEED,                                                      // | || [A.5.1] CALL_3A ||
-          (omnicode_probe_cfg_t *)OMNI_NULL, (omnicode_probe_source_t *)OMNI_NULL),                                  // | || [A.5.1] CALL_3B ||
-      omni_probe_edge_probe());                                                                                      // | || [A.5.1] CALL_3C ||
-  return omni_probe_t4_meet(s12, s34);                                                                             // ==| || [A.5.1] MEET_OK ||
+  const bool sa_ok = (omni_probe_t4_meet(s1, s2) >= OMNI_CHAS_AWAIT);                                                // | || [A.5.1] RUN_SA  ||
+  const enum omnicode_chassis_status s3 = omni_probe_triad_gate_core_(                                               // | || [A.5.1] CALL_3A ||
+      cfg, sa_ok, (omnicode_probe_cfg_t *)OMNI_NULL, (omnicode_probe_source_t *)OMNI_NULL);                          // | || [A.5.1] CALL_3B ||
+  const enum omnicode_chassis_status s4 = omni_probe_edge_probe();                                                   // | || [A.5.1] CALL_4  ||
+  const enum omnicode_chassis_status gnd = omni_probe_t4_meet(s1, omni_probe_t4_meet(s2, s4));                       // | || [A.5.1] RUN_GN  ||
+  const omnicode_probe_cpi_signal_t mc =                                                                             // | || [A.5.1] RUN_MC1 ||
+      OMNI_CATCH_OR(up_ok, omni_probe_macro_from_ground(gnd), OMNI_PROBE_CPI_TRIP);                                  // | || [A.5.1] RUN_MC2 ||
+  return OMNI_CATCH_OR(up_ok, omni_probe_t4_meet(omni_probe_cpi_to_si(mc), s3), OMNI_CHAS_HALT);                   // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
@@ -1125,10 +1128,11 @@ omni_probe_flight_card_resolved_(                                               
   omnicode_probe_source_t res_src = OMNI_PROBE_SRC_FALLBACK;                                                         // | || [C.1.1] RES_SR  ||
   omnicode_chassis_probe_t host_p = omni_chassis_probe_compile_time();                                               // | || [C.1.1] HST_P   ||
   const bool up_ok = omni_chassis_leaves_ok();                                                                       // | || [C.1.1] UP_OK   ||
-  const enum omnicode_chassis_status s1 = omni_probe_sec1_always_pass(true);                                         // | || [C.1.1] RUN_S1  ||
+  const enum omnicode_chassis_status s1 =                                                                            // | || [C.1.1] RUN_S1A ||
+      OMNI_CATCH_OR(up_ok, omni_probe_sec1_always_pass(true), OMNI_CHAS_HALT);                                       // | || [C.1.1] RUN_S1B ||
   const enum omnicode_chassis_status s2 = omni_probe_sec2_never_fail();                                              // | || [C.1.1] RUN_S2  ||
-  const enum omnicode_chassis_status s3 =                                                                            // | || [C.1.1] RUN_S3A ||
-      omni_probe_triad_gate_core_(cfg, s2 == OMNI_CHAS_PROCEED, &res_cfg, &res_src);                                 // | || [C.1.1] RUN_S3B ||
+  const enum omnicode_chassis_status s3 = omni_probe_triad_gate_core_(                                               // | || [C.1.1] RUN_S3A ||
+      cfg, omni_probe_t4_meet(s1, s2) >= OMNI_CHAS_AWAIT, &res_cfg, &res_src);                                       // | || [C.1.1] RUN_S3B ||
   const enum omnicode_chassis_status s4 = omni_probe_edge_probe();                                                   // | || [C.1.1] RUN_S4  ||
   const omnicode_probe_cpi_signal_t macro_cpi = OMNI_CATCH_OR(                                                       // | || [C.1.1] RUN_MC1 ||
       up_ok, omni_probe_macro_from_ground(omni_probe_t4_meet(s1, omni_probe_t4_meet(s2, s4))),                       // | || [C.1.1] RUN_MC2 ||

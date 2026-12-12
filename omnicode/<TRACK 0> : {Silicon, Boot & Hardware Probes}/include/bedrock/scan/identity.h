@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-06                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -83,7 +83,7 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Header Once-Guard | Z=0 THRESHOLD ]-----------------------------------------+ || [REQ] O.1 GUARD ||
 // || | DOC: WHAT - Binds a real @file docstring and canonical Floor 2B Leaf 3 once-guard matched at EOF in Block 5.    | || [O.1] DOC_WHAT  ||
-// || | DOC: WHY  - Prevents re-entry loops across scan.h & Floor 4 readers while giving clangd one top-level doc pin.  | || [O.1] DOC_WHY   ||
+// || | DOC: WHY  - Prevents re-entry loops across scan.h & Floor 5 readers while giving clangd one top-level doc pin.  | || [O.1] DOC_WHY   ||
 // || | DOC: HOW  - Locks OMNICODE_TRACK0_BEDROCK_SCAN_IDENTITY_H outside !__ASSEMBLER__ for GAS .S assembly parity.    | || [O.1] DOC_HOW   ||
 /** @file @brief Track 0 Floor 2B Leaf 3 freestanding TOML & Option A .tablet identity parser. */                    // | || [O.1] FILE_DOC  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_SCAN_IDENTITY_H                                                                      // | || [O.1] GUARD_IF  ||
@@ -736,7 +736,7 @@ OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identi
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Policy-Aware TOML, Tablet & Atomic Twin-Witness Evaluators | Z=0 EVALUATORS ]-----------------+ || [B.3] EVALS     ||
 // || | DOC: WHAT - Exposes protocol_status (B.3.1) and policy-aware eval_{toml,tablet,pair} T4 evaluators (B.3.2).     | || [B.3] DOC_WHAT  ||
-// || | DOC: WHY  - Lets Floor 4 readers verify TOML <-> .tablet schema identity parity atomically under policy valves. | || [B.3] DOC_WHY   ||
+// || | DOC: WHY  - Lets Floor 5 readers verify TOML <-> .tablet schema identity parity atomically under policy valves. | || [B.3] DOC_WHY   ||
 // || | DOC: HOW  - Validates policy card first, respects lane bits & commits caller outputs ONLY when twin checks pass.| || [B.3] DOC_HOW   ||
 // || | ---[ B.3.1: Protocol Selector & Single-Register TOML / Tablet Policy Evaluators ]------------------------------ | || [B.3.1] EVAL_1  ||
 /** @brief Evaluate quad-state T4 scan identity status (+1/0/-1/-2) over optional policy cfg. */                     // | || [B.3.1] DOC_PRO ||
@@ -797,15 +797,25 @@ OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identi
   if ((cfg->mode_mask & (uint8_t)OMNI_SCAN_IDENTITY_MODE_COMPARE) == 0U) {                                           // | || [B.3.2] EPR_OFF ||
     return OMNI_SCAN_IDENTITY_AWAIT;                                                                                 // | || [B.3.2] EPR_AW  ||
   }                                                                                                                  // | || [B.3.2] EPR_EOF ||
+  omni_data_identity_zero(&st_toml);                                                                                 // | || [B.3.2] EPR_Z1  ||
+  omni_data_identity_zero(&st_tab);                                                                                  // | || [B.3.2] EPR_Z2  ||
   st1 = omni_scan_identity_eval_toml(cfg, toml_buf, toml_len, &st_toml);                                             // | || [B.3.2] EPR_TML ||
   st2 = omni_scan_identity_eval_tablet(cfg, tab_buf, tab_len, &st_tab);                                              // | || [B.3.2] EPR_TAB ||
   st = omni_scan_identity_t4_meet(st1, st2);                                                                         // | || [B.3.2] EPR_MT  ||
-  if (st < OMNI_SCAN_IDENTITY_AWAIT) { return st; }                                                                  // | || [B.3.2] EPR_ERR ||
+  if (st < OMNI_SCAN_IDENTITY_AWAIT) {                                                                               // | || [B.3.2] EPR_ER1 ||
+    omni_memzero_fixed(&st_toml, sizeof(st_toml));                                                                   // | || [B.3.2] EPR_ER2 ||
+    omni_memzero_fixed(&st_tab, sizeof(st_tab));                                                                     // | || [B.3.2] EPR_ER3 ||
+    return st;                                                                                                       // | || [B.3.2] EPR_ERR ||
+  }                                                                                                                  // | || [B.3.2] EPR_ERE ||
   if (!omni_data_identities_equal(&st_toml, &st_tab)) {                                                              // | || [B.3.2] EPR_EQ  ||
+    omni_memzero_fixed(&st_toml, sizeof(st_toml));                                                                   // | || [B.3.2] EPR_DR1 ||
+    omni_memzero_fixed(&st_tab, sizeof(st_tab));                                                                     // | || [B.3.2] EPR_DR2 ||
     return OMNI_SCAN_IDENTITY_ROLLBACK;                                                                              // | || [B.3.2] EPR_DRF ||
   }                                                                                                                  // | || [B.3.2] EPR_EEQ ||
   if (out_toml != OMNI_NULL) { *out_toml = st_toml; }                                                                // | || [B.3.2] EPR_W1  ||
   if (out_tab != OMNI_NULL) { *out_tab = st_tab; }                                                                   // | || [B.3.2] EPR_W2  ||
+  omni_memzero_fixed(&st_toml, sizeof(st_toml));                                                                     // | || [B.3.2] EPR_SC1 ||
+  omni_memzero_fixed(&st_tab, sizeof(st_tab));                                                                       // | || [B.3.2] EPR_SC2 ||
   return st;                                                                                                       // ==| || [B.3.2] EPR_OK  ||
 }                                                                                                                    // | || [B.3.2] END_EPR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
@@ -951,8 +961,12 @@ omni_scan_identity_sec1_always_pass(bool allow_proceed) OMNI_NOEXCEPT {         
       tbuf, false, id_cells, sizeof(id_cells) - 1U);                                                                 // | || [A.1.2] S1_BL2  ||
   omnicode_data_identity_t tid;                                                                                      // | || [A.1.2] S1_TID  ||
   omnicode_data_identity_t bid;                                                                                      // | || [A.1.2] S1_BID  ||
+  const enum omnicode_scan_identity_status d_st = omni_scan_identity_validate_cfg(&dcfg);                            // | || [A.1.2] S1_DST  ||
+  OMNI_TRIPWIRE_GATE(                                                                                                // | || [A.1.2] S1_TP1  ||
+      ((uint32_t)OMNI_SCAN_VAULT_SEALED != 0U) && (d_st != OMNI_SCAN_IDENTITY_HALT),                                 // | || [A.1.2] S1_TP2  ||
+      OMNI_SCAN_IDENTITY_HALT);                                                                                      // | || [A.1.2] S1_TP3  ||
   if ((omni_popcount32((uint32_t)OMNI_SCAN_IDENTITY_CUMULATIVE_MASK) != 4U)                                          // | || [A.1.2] S1_PC   ||
-      || (omni_scan_identity_validate_cfg(&dcfg) < OMNI_SCAN_IDENTITY_AWAIT)                                         // | || [A.1.2] S1_DC   ||
+      || (d_st < OMNI_SCAN_IDENTITY_AWAIT)                                                                           // | || [A.1.2] S1_DC   ||
       || (omni_scan_identity_validate_cfg(&fcfg) != OMNI_SCAN_IDENTITY_PROCEED)) {                                   // | || [A.1.2] S1_FC   ||
     return OMNI_SCAN_IDENTITY_ROLLBACK;                                                                              // | || [A.1.2] S1_R0   ||
   }                                                                                                                  // | || [A.1.2] S1_E0   ||
@@ -962,7 +976,9 @@ omni_scan_identity_sec1_always_pass(bool allow_proceed) OMNI_NOEXCEPT {         
       || (tid.rank != 0U) || !omni_data_identities_equal(&tid, &bid)) {                                              // | || [A.1.2] S1_EQ   ||
     return OMNI_SCAN_IDENTITY_ROLLBACK;                                                                              // | || [A.1.2] S1_R1   ||
   }                                                                                                                  // | || [A.1.2] S1_E1   ||
-  return OMNI_CATCH_OR(allow_proceed, OMNI_SCAN_IDENTITY_PROCEED, OMNI_SCAN_IDENTITY_AWAIT);                       // ==| || [A.1.2] S1_OK   ||
+  return OMNI_CATCH_OR(                                                                                              // | || [A.1.2] S1_OK1  ||
+      allow_proceed || (OMNI_SCAN_IDENTITY_CFG_INJECTED == 0),                                                       // | || [A.1.2] S1_OK2  ||
+      OMNI_SCAN_IDENTITY_PROCEED, OMNI_SCAN_IDENTITY_AWAIT);                                                       // ==| || [A.1.2] S1_OK   ||
 }                                                                                                                    // | || [A.1.2] END_S1  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Fault Inversion & Atomic Sink Canaries) | Z=0 NEVER_FAIL ]----------+ || [A.2] VALIDATE  ||
@@ -1028,6 +1044,9 @@ omni_scan_identity_sec2_never_fail(void) OMNI_NOEXCEPT {                        
             == OMNI_SCAN_IDENTITY_ROLLBACK)                                                                          // | || [A.2.1] RB_0B   ||
       && (omni_scan_identity_validate_cfg(&bad_vrq) == OMNI_SCAN_IDENTITY_HALT)                                      // | || [A.2.1] RB_VQ   ||
       && (omni_scan_identity_validate_cfg(&bad_vr1) == OMNI_SCAN_IDENTITY_HALT)                                      // | || [A.2.1] RB_VR   ||
+      && (omni_scan_identity_resolve_cfg(                                                                            // | || [A.2.1] RB_HN1A ||
+              &bad_wx, (omnicode_scan_identity_cfg_t *)OMNI_NULL, &cny_src)                                          // | || [A.2.1] RB_HN1B ||
+          == OMNI_SCAN_IDENTITY_HALT)                                                                                // | || [A.2.1] RB_HN2  ||
       && (omni_scan_identity_resolve_cfg(&bad_rev, &cny_cfg, &cny_src)                                               // | || [A.2.1] RB_1A   ||
           == OMNI_SCAN_IDENTITY_ROLLBACK)                                                                            // | || [A.2.1] RB_1B   ||
       && (omni_scan_identity_resolve_cfg(&bad_hi, &cny_cfg, &cny_src)                                                // | || [A.2.1] RB_2A   ||
@@ -1185,7 +1204,7 @@ omni_scan_identity_triad_gate(const char *buf, size_t len) OMNI_NOEXCEPT {      
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Edge Probes & DAR_MAP | Z=0 EMERGENCE ]---------------------+ || [A.4] EMERGE    ||
 // || | DOC: WHAT - Probes eval_{toml,tablet,pair} (+1/0/-1/-2), ROOM 1.1 & partial valves + publishes DAR_MAP 1..4.    | || [A.4] DOC_WHAT  ||
-// || | DOC: WHY  - Verifies downstream scan.h & Floor 4 readers see exact T4 boundaries without mutating sinks.        | || [A.4] DOC_WHY   ||
+// || | DOC: WHY  - Verifies downstream scan.h & Floor 5 readers see exact T4 boundaries without mutating sinks.        | || [A.4] DOC_WHY   ||
 // || | DOC: HOW  - A.4.1 exercises ROOM 2.1/1.1, partial, narrow & W^X edges; A.4.2 binds EC_51..EC_52 in DAR_MAP.     | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (all eval & gate edges clear) | 0=AWAIT (N/A) | -1=ROLLBACK (edge fail) | NULL=HALT     | || [A.4] T4_COND   ||
 // || | ---[ A.4.1: Runtime eval_pair, ROOM 1.1 Fallback, Partial-Schema & Gate Emergence Probe ]---------------------- | || [A.4.1] EDGE    ||
@@ -1261,8 +1280,8 @@ omni_scan_identity_edge_probe(void) OMNI_NOEXCEPT {                             
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xFB ROLLBACK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4.2] SIG_QUD ||
 // || | DAR_MAP 1: sec=A.1 | target=identity.h:O.3..4 | res=R20 | code=T0.F2B.IDENTITY.ERR_VOID_OR_WX_SCHEMA_BREACH     | || [A.4.2] DAR_VFY ||
 // || | DAR_MAP 2: sec=A.2 | target=identity.h:B.1+B2 | res=R10 | code=T0.F2B.IDENTITY.ERR_VOID_OR_WX_SCHEMA_BREACH     | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=identity.h:B.1..3 | res=R15 | code=T0.F2B.IDENTITY.ERR_INCOMPLETE_OR_TWIN_PARITY_DR | || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=scan.h+readers    | res=R5  | code=T0.F2B.IDENTITY.ERR_INCOMPLETE_OR_TWIN_PARITY_DR | || [A.4.2] DAR_EMR ||
+// || | DAR_MAP 3: sec=A.3 | target=id.h:B.1..3 | res=R15 | code=T0.F2B.IDENTITY.ERR_INCOMPLETE_OR_TWIN_PARITY_DRIFT    | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=scan+readers | res=R5 | code=T0.F2B.IDENTITY.ERR_INCOMPLETE_OR_TWIN_PARITY_DRIFT    | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Arbiter (AUDIT --> CLOSING) | Z=0 PROOF ]-+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes sec1..sec4 via t4_meet(), Frontier-Tip Macro clarity (0x07) & live VALID/SOUND sheet.   | || [A.5] DOC_WHAT  ||
@@ -1306,17 +1325,25 @@ omni_scan_identity_macro_clarity(void) OMNI_NOEXCEPT {                          
   s_ground = omni_scan_identity_t4_meet(omni_scan_identity_sec1_always_pass(true), s24);                             // | || [A.5.1] MAC_CGN ||
   return omni_scan_identity_macro_from_ground(s_ground);                                                           // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 scan identity proof sections via T4 meet-lattice. @return +1, 0, -1, -2. */                 // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 scan identity proof sections & Twin-Rail ground via T4 meet-lattice. */                     // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_scan_identity_status                                                      // | || [A.5.1] RET_VRD ||
 omni_scan_identity_audit_verdict(const omnicode_scan_identity_cfg_t *cfg) OMNI_NOEXCEPT {                            // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_scan_identity_status s1 = omni_scan_identity_sec1_always_pass(true);                           // | || [A.5.1] RUN_S1  ||
-  const enum omnicode_scan_identity_status s2 = omni_scan_identity_sec2_never_fail();                                // | || [A.5.1] RUN_S2  ||
-  const enum omnicode_scan_identity_status s3 = omni_scan_identity_triad_gate_core_(                                 // | || [A.5.1] RUN_S3A ||
+  const bool up_ok = ((uint32_t)OMNI_SCAN_VAULT_SEALED != 0U) && omni_scan_vault_is_ready();                         // | || [A.5.1] VRD_UP  ||
+  enum omnicode_scan_identity_status s1;                                                                             // | || [A.5.1] VAR_S1  ||
+  enum omnicode_scan_identity_status s2;                                                                             // | || [A.5.1] VAR_S2  ||
+  enum omnicode_scan_identity_status s3;                                                                             // | || [A.5.1] VAR_S3  ||
+  enum omnicode_scan_identity_status s4;                                                                             // | || [A.5.1] VAR_S4  ||
+  enum omnicode_scan_identity_cpi_signal macro_cpi;                                                                  // | || [A.5.1] VAR_MC  ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_SCAN_IDENTITY_HALT);                                                                // | || [A.5.1] VRD_TRP ||
+  s1 = omni_scan_identity_sec1_always_pass(true);                                                                    // | || [A.5.1] RUN_S1  ||
+  s2 = omni_scan_identity_sec2_never_fail();                                                                         // | || [A.5.1] RUN_S2  ||
+  s3 = omni_scan_identity_triad_gate_core_(                                                                          // | || [A.5.1] RUN_S3A ||
       cfg, s2 == OMNI_SCAN_IDENTITY_PROCEED,                                                                         // | || [A.5.1] RUN_S3B ||
       (omnicode_scan_identity_cfg_t *)OMNI_NULL, (omnicode_scan_identity_source_t *)OMNI_NULL);                      // | || [A.5.1] RUN_S3C ||
-  const enum omnicode_scan_identity_status s4 = omni_scan_identity_edge_probe();                                     // | || [A.5.1] RUN_S4  ||
-  return omni_scan_identity_t4_meet(                                                                                 // | || [A.5.1] MEET_1  ||
-      omni_scan_identity_t4_meet(s1, s2), omni_scan_identity_t4_meet(s3, s4));                                     // ==| || [A.5.1] MEET_2  ||
+  s4 = omni_scan_identity_edge_probe();                                                                              // | || [A.5.1] RUN_S4  ||
+  macro_cpi = omni_scan_identity_macro_from_ground(                                                                  // | || [A.5.1] RUN_MC1 ||
+      omni_scan_identity_t4_meet(s1, omni_scan_identity_t4_meet(s2, s4)));                                           // | || [A.5.1] RUN_MC2 ||
+  return omni_scan_identity_t4_meet(omni_scan_identity_cpi_to_si(macro_cpi), s3);                                  // ==| || [A.5.1] MEET_2  ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
@@ -1486,7 +1513,7 @@ OMNI_NODISCARD static inline bool omni_scan_identity_is_ready(void) OMNI_NOEXCEP
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // || +---[ C.3: [RECORD] Proof Card, Identity & Seal Latches, and Polyglot Closure | Z=0 RECORD ]----------------------+ || [C.3] RECORD    ||
 // || | DOC: WHAT - Binds Block 4 A.5 Proof Sheet into PROOF_CARD, exports Leaf 3 seal macros, and closes extern "C".   | || [C.3] DOC_WHAT  ||
-// || | DOC: WHY  - Gives scan.h, Floor 4 readers & ASM TUs verifiable identity and clean C++ linkage closure.          | || [C.3] DOC_WHY   ||
+// || | DOC: WHY  - Gives scan.h, Floor 5 readers & ASM TUs verifiable identity and clean C++ linkage closure.          | || [C.3] DOC_WHY   ||
 // || | DOC: HOW  - C.3.1 pins PROOF_CARD + ASM-safe HEADER_ID/SEALED macros; C.3.2 closes O.2 extern "C" under !ASM.   | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Bound Proof Card, Header Identity Macro & Completion Latch ]--------------------------------------- | || [C.3.1] CARD    ||
 // || | PROOF_CARD: SUBSYSTEMS=[B.1, B.2, B.3] | PROOF_SHEET_REF=Block 4 A.5 (VALID+SOUND)                              | || [C.3.1] PC_REF  ||

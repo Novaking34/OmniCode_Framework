@@ -1,0 +1,470 @@
+# +=======================================================================================================================+===================+
+# || BLOCK 1: METADATA VAULT | [X-SPACE] METADATA --> OPENING | Track 0 Floor 4B Landmarks ABI Contract   | [Z:+1] META   || [Z:+1] METADATA ||
+# || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# ||                                                                                                                      || [M.0] OPEN      ||
+# || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]------------------+ || [M.0] INDEX     ||
+# || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates. | || [M.0] ITEM_1    ||
+# || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.    | || [M.0] ITEM_2    ||
+# || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.         | || [M.0] ITEM_3    ||
+# || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect Floor 4B landmarks ABI.  | || [M.0] ITEM_4    ||
+# || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).      | || [M.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
+# ||                                                                                                                      || [M.1] OPEN      ||
+# || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & ONTOLOGY | M.3: VERSION & LIFECYCLE | Z=0 IDENTITY ]-----------------+ || [REQ] M.1..M.3  ||
+# || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                           | || [M.1] PROJECT   ||
+# || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/data/abi/landmarks/landmarks.toml                   | || [M.1] FILE      ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
+# || | @id            omnicode.track0.data.abi.landmarks                                                                | || [M.2] ID        ||
+# || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
+# || | @layer         Track 0 Layer 0 - Floor 4B Memory Landmarks, Flight Recorder & Boot Handoff ABI Data Contract     | || [M.2] LAYER     ||
+# || | @archetype     data_contract | pure_data_wx_safe                                                                 | || [M.2] KIND      ||
+# || | @ontology      <PASSIVE> <inert> [ toml_data_contract ] | Option A 143+1 LF = 144 B                              | || [M.2] ONTOLOGY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
+# || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
+# || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
+# || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
+# || | @created       2026-12-11                                                                                        | || [M.3] CREATED   ||
+# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
+# || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.4] OPEN      ||
+# || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
+# || | @system        OmniCode Track 0 Bedrock Floor 4B (Memory Landmarks, Flight Recorder & Handoff ABI, Limb 0x80)    | || [M.4] SYSTEM    ||
+# || | @role          Authoritative Pure-Data SSOT for 6 W^X Memory Regions, 32B Flight Ring, 64B Handoff & 4B Leaves   | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (Staged Leg 0 Pass 2 Data Contract; 1:1 Paired With landmarks.tablet)             | || [M.4] MATURITY  ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
+# || | @chassis       pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Vault                      | || [M.5] PROFILE   ||
+# || | @scale         6 W^X memory regions + 32B Flight-Recorder slot (16/sector) + 64B handoff + 4 Floor 4B entries    | || [M.5] SCALE     ||
+# || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
+# || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
+# || | @seams         pairs: ./landmarks.tablet | consumed_by: include/bedrock/landmarks/{addresses,flight_*,*.h}       | || [M.6] WIRING    ||
+# || | @invariants    1. Limb `0x80` sub-hub mask `0x07` (`addresses`, `flight_recorder`, `handoff`); Pass 1 `.h` = 0B. | || [M.6] INVAR 1   ||
+# || |                2. Strict W^X (`perm <= 0x05`, NEVER W+X), `512B` sector align & `64B` `"OMNI05LM"` FNV-1a seal.  | || [M.6] INVAR 2   ||
+# || |                3. Immutable data-only SSOT: runtime slot count & scrub switches live in `config/bedrock_config/`.| || [M.6] INVAR 3   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
+# ||                                                                                                                      || [M.7] OPEN      ||
+# ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
+# ||   : @scripture_kjv 2 Chronicles 23:5                                                                               : || [Z:-1] KJV (0)  ||
+# ||   :   "And a third part shall be at the king's house; and a third part at the gate of the foundation: and all the  : || [Z:-1] ANCHOR   ||
+# ||   :    people shall be in the courts of the house of the LORD." [C47.240[++++-]]                                   : || [Z:-1] ANCHOR+  ||
+# ||   : @scripture_web Ezekiel 48:31                                                                                   : || [Z:-1] WEB (+1) ||
+# ||   :   "and the gates of the city shall be after the names of the tribes of Israel, three gates northward: the gate : || [Z:-1] LIGHT    ||
+# ||   :    of Reuben, one; the gate of Judah, one; the gate of Levi, one." [C89.111[00-0-]]                            : || [Z:-1] LIGHT+   ||
+# ||   : @principle     Named memory landmarks and flight records guard every foundation gate                           : || [M.7] BRIDGE    ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:6e078d9062a71e5404780bf2:07cc04ea2bbb490f92cfdbe71f9046e3fe8673b47557dd42       : || [Z:-1] CIPHER   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.8] OPEN      ||
+# ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
+# ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
+# ||   :   For Everyday Builders: Names the 6 memory zones of the boot house, the black-box flight-recorder ring slots, : || [M.8] HUMAN     ||
+# ||   :     and the 64-byte sealed baton passed from bootloader to kernel so every crash leaves a clear trail.         : || [M.8] HUMAN+    ||
+# ||   :   For Systems Programmers & Architects: Canonical Rank-0 ABI for Floor 4B (`include/bedrock/landmarks/`,       : || [M.8] ENGINE    ||
+# ||   :     limb `0x80`, mask `0x07`), paired 1:1 with `landmarks.tablet` while Pass 2 headers rest at `0:AWAIT`.      : || [M.8] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# ||                                                                                                                      || [M.9] OPEN      ||
+# ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
+# ||   : @metadata_contract archetype=toml_data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true : || [M.9] CONTRACT  ||
+# ||   : Identity, provenance, W^X passivity & ALGO-02 V2 witness locked; yielding Static Hemisphere X to Block 2.      : || [M.9] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | Floor 4B Landmarks & Flight Axioms | [Z:+1] THRESH  || [Z:+1] OPENING  ||
+# || Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Landmarks | O.4 Leaf Bits | O.5 Model | O.6 Gate     || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ O.0: Opening Index & Floor 4B Landmarks Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]---------------+ || [REQ] O.0 INDEX ||
+# || | - [class]  toml_opening : Floor 4B Landmarks ABI (`[schema]`, `[landmarks_axioms]`, `[landmarks_bits]`).         | || [O.0] HOST_CLS  ||
+# || | - [O.1]    [REQ] Schema Identity Anchor      : Folded `[schema]` paired 1:1 with `landmarks.tablet` ROOM 2.1.    | || [O.0] ITEM_1    ||
+# || | - [O.2]    Zero-Bloat & W^X Safety Firewall  : Tier 1..3 read-only wall forbidding exec lines, Python & deps.    | || [O.0] ITEM_2    ||
+# || | - [O.3]    [REQ] Memory & Flight Axioms      : `[landmarks_axioms]` `512B/4KB/64B`, `1488896B` arena, `OMNI05LM` | || [O.0] ITEM_3    ||
+# || | - [O.4]    Sub-Hub Leaf Bit Table            : `[landmarks_bits]` (`addresses=1`, `recorder=2`, `handoff=4`).    | || [O.0] ITEM_4    ||
+# || | - [O.5..6] Dual-Audience Model & Intake Gate : Plain human + systems model + verified `class=toml_opening` seal. | || [O.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
+# || +---[ O.1: Schema Identity Anchor ([schema]) | Z=0 MACHINE SURFACE ]-----------------------------------------------+ || [REQ] O.1 SCHEMA||
+# || | DOC: WHAT - Locks schema id, name, layer, rank 0, version, coordinate, Rev 5 & `landmarks.tablet` twin ref.      | || [O.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero-orphan Block 2 folding ensures `omnicheck` and Floor 5 generic readers parse one identity.      | || [O.1] DOC_WHY   ||
+# || | DOC: HOW  - Matched 1:1 against `landmarks.tablet` ROOM 2.1 by `omnicheck track` & `c_dual_reader_parity.c`.     | || [O.1] DOC_HOW   ||
+[schema]                                                                                                              # | || [O.1] SCHEMA    ||
+id = "omnicode.track0.data.abi.landmarks"                                                                             # | || [O.1] ID        ||
+name = "bedrock_landmarks_and_flight_recorder_abi"                                                                    # | || [O.1] NAME      ||
+layer = "data/abi"                                                                                                    # | || [O.1] LAYER     ||
+rank = 0                                                                                                              # | || [O.1] RANK      ||
+version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
+coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
+interface_rev = "Rev 5"                                                                                               # | || [O.1] REV       ||
+status = "staged_leg_0_pass_2"                                                                                        # | || [O.1] STATUS    ||
+passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
+tablet_pair = "landmarks.tablet"                                                                                      # | || [O.1] PAIR      ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
+# || +---[ O.2: Intake Dependencies & W^X Passivity Firewall | Z=0 FIREWALL ]-------------------------------------------+ || [O.2] FIREWALL  ||
+# || | DOC: WHAT - Enforces passive pure-data W^X isolation, zero external deps, zero heap, and zero operational Python.| || [O.2] DOC_WHAT  ||
+# || | DOC: WHY  - Boot memory layouts and Flight Recorder schemas must remain 100% inert stone data before boot.       | || [O.2] DOC_WHY   ||
+# || | DOC: HOW  - Audited by Track 7 `omnicheck` and verified by Floor 5 `readers/tablet.h` generic streaming visitor. | || [O.2] DOC_HOW   ||
+# || |   - Tier 1 (Compiler Builtins): Freestanding C99..C23, C++20..23 & Rust `core` (no heap, no libc, zero brick).   | || [O.2] TIER_1    ||
+# || |   - Tier 2 (External Third-Party): NONE (strictly empty supply-chain surface; python_allowed = false).           | || [O.2] TIER_2    ||
+# || |   - Tier 3 (Upstream Anchors): `landmarks.tablet` + `chassis.toml` + `sentinels.toml` + `readers/tablet.h`.      | || [O.2] TIER_3    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
+# || +---[ O.3: Floor 4B Landmarks & Flight Axioms ([landmarks_axioms]) | Z=0 BOUNDS ]----------------------------------+ || [REQ] O.3 AXIOMS||
+# || | DOC: WHAT - Pins limb `0x80`, sub-hub `0x07`, 512B/4KB/64B aligns, 1488896B arena, 32B slot & 64B handoff magic. | || [O.3] DOC_WHAT  ||
+# || | DOC: WHY  - Eliminates magic numbers before Pass 2 `landmarks/{addresses,flight_recorder,handoff,landmarks}.h`.  | || [O.3] DOC_WHY   ||
+# || | DOC: HOW  - Flat scalar integers & ASCII constants mirrored 1:1 in `landmarks.tablet` ROOM 2.2.                  | || [O.3] DOC_HOW   ||
+[landmarks_axioms]                                                                                                    # | || [O.3] AXIOMS    ||
+interface_rev = 5                                                                                                     # | || [O.3] REV       ||
+bedrock_limb_bit_hex = "0x80"                                                                                         # | || [O.3] LIMB_BIT  ||
+leaf_count = 3                                                                                                        # | || [O.3] LEAVES    ||
+sub_hub_mask_hex = "0x07"                                                                                             # | || [O.3] HUB_MSK   ||
+coherent_masks_hex = ["0x00", "0x01", "0x03", "0x07"]                                                                 # | || [O.3] COH_MSK   ||
+upstream_prelude_mask_hex = "0xFF"                                                                                    # | || [O.3] UP_PRE    ||
+upstream_sentinels_mask_hex = "0x07"                                                                                  # | || [O.3] UP_SNT    ||
+upstream_chassis_mask_hex = "0x0F"                                                                                    # | || [O.3] UP_CHS    ||
+region_kind_count = 6                                                                                                 # | || [O.3] REG_CNT   ||
+sector_align_bytes = 512                                                                                              # | || [O.3] SEC_ALN   ||
+page_align_bytes = 4096                                                                                               # | || [O.3] PAG_ALN   ||
+cacheline_align_bytes = 64                                                                                            # | || [O.3] CL_ALN    ||
+stage2_arena_bytes = 1488896                                                                                          # | || [O.3] STG2_ARN  ||
+wx_perm_max_hex = "0x05"                                                                                              # | || [O.3] WX_MAX    ||
+flight_card_bytes = 20                                                                                                # | || [O.3] FL_CRD    ||
+flight_slot_bytes = 32                                                                                                # | || [O.3] FL_SLT    ||
+slots_per_sector = 16                                                                                                 # | || [O.3] SLT_SEC   ||
+flight_slots_min = 8                                                                                                  # | || [O.3] FL_MIN    ||
+flight_slots_default = 32                                                                                             # | || [O.3] FL_DEF    ||
+flight_slots_max = 256                                                                                                # | || [O.3] FL_MAX    ||
+handoff_block_bytes = 64                                                                                              # | || [O.3] HO_BYTES  ||
+handoff_magic_ascii = "OMNI05LM"                                                                                      # | || [O.3] HO_MAGIC  ||
+trap_wx_halt_dec = 243                                                                                                # | || [O.3] TRP_F3    ||
+trap_bus_dec = 248                                                                                                    # | || [O.3] TRP_F8    ||
+trap_bounds_dec = 249                                                                                                 # | || [O.3] TRP_F9    ||
+trap_parity_dec = 251                                                                                                 # | || [O.3] TRP_FB    ||
+trap_null_halt_dec = 255                                                                                              # | || [O.3] TRP_FF    ||
+landmark_handle_pod_bytes = 8                                                                                         # | || [O.3] POD_HDL   ||
+flight_card_pod_bytes = 20                                                                                            # | || [O.3] POD_CRD   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
+# || +---[ O.4: Floor 4B Sub-Hub Leaf Bits ([landmarks_bits]) | Z=0 LEAF BITS ]-----------------------------------------+ || [O.4] BITS      ||
+# || | DOC: WHAT - Locks bit positions `1`, `2`, `4`, and full mask `7` for Floor 4B `landmarks/` include staging.      | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps coherent Floor 4B DAG ordering (`addresses` -> `flight_recorder` -> `handoff` -> `landmarks`). | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Integer power-of-two pins mirrored 1:1 in `landmarks.tablet` ROOM 2.2.                               | || [O.4] DOC_HOW   ||
+[landmarks_bits]                                                                                                      # | || [O.4] BITS_TB   ||
+bit_addresses = 1                                                                                                     # | || [O.4] B_ADDR    ||
+bit_flight_recorder = 2                                                                                               # | || [O.4] B_FLIGHT  ||
+bit_handoff = 4                                                                                                       # | || [O.4] B_HANDOFF ||
+mask_all = 7                                                                                                          # | || [O.4] M_ALL     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
+# ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Think of this sheet like a house floorplan plus an aircraft black-box recorder: every   : || [O.5] HUMAN     ||
+# ||   :   room has strict read/write/run signs (`W^X`), and every fault lands in a 32-byte sealed flight-record slot.  : || [O.5] HUMAN+    ||
+# ||   : For Systems Programmers & Architects: Rank-0 `{ ]` SSOT for Pass 2 Floor 4B `landmarks/` (`0x80`); Floor 5     : || [O.5] ENGINE    ||
+# ||   :   `readers/tablet.h` reads downward cleanly (`Floor 4B < Floor 5` acyclic DAG, zero upward includes).          : || [O.5] ENGINE+   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
+# ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
+# ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
+# ||   : @intake_posture+ egress=false | read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true           : || [O.6] PROMISE+  ||
+# ||   : All O.0..O.5 Floor 4B memory, flight-recorder & handoff axioms locked; yielding custody to Block 3 tables.     : || [O.6] READY     ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Regions, Flight Ring, Handoff & Leaves     | [Z:+1] BODY    || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org | [B.1] 6 Regions | [B.2] Flight Ring & Handoff | [B.3] Floor 4B Leaves | [B.4] Contract    || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]------------+ || [B.0] Z=0 BOX   ||
+# || | - [B.1] [Square]   Landmark Regions    : 6 W^X memory regions (`ROM`, `TEXT`, `REGBANK`, `ARENA`, `RING`, `MMIO`)| || [B.0] COG_1     ||
+# || | - [B.2] <Triangle> Recorder & Handoff  : 32B Flight-Recorder slot (16/512B sector) + 64B cacheline boot handoff. | || [B.0] COG_2     ||
+# || | - [B.3] {Circle}   Floor 4B Leaf Map   : 4 staged Pass 2 headers (`addresses`, `flight_recorder`, `handoff`, hub)| || [B.0] COG_3     ||
+# || | - [B.4] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `regions=6`, `no_leak`).   | || [B.0] COG_4     ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
+# || +---[ B.1: [Square] Six W^X Memory Landmark Regions ([[landmark_regions]]) | Z=0 REGIONS ]-------------------------+ || [B.1] REGIONS   ||
+# || | DOC: WHAT - Enumerates the 6 physical/virtual landmark region kinds with strict W^X permission masks (`<= 0x05`).| || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - No region may ever combine Write (`0x02`) and Execute (`0x04`); `0x06`/`0x07` traps `0xF3` W^X HALT. | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Read/exec vault spans (`B.1.1`) separated cleanly from writable SRAM, ring & MMIO spans (`B.1.2`).   | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Read-Only Vault, Executable Text & RegBank SRAM (`0..2`) ]------------------------------------------ | || [B.1.1] REG_A   ||
+[[landmark_regions]]                                                                                                  # | || [B.1.1] REG_0   ||
+code = 0                                                                                                              # | || [B.1.1] R0_CODE ||
+name = "LMK_ROM_VAULT"                                                                                                # | || [B.1.1] R0_NAME ||
+perm_hex = "0x01"                                                                                                     # | || [B.1.1] R0_PERM ||
+wx_class = "R"                                                                                                        # | || [B.1.1] R0_WX   ||
+align_bytes = 512                                                                                                     # | || [B.1.1] R0_ALN  ||
+role = "Immutable Option A ROM, data/abi, and tablet vault spans (read-only)."                                        # | || [B.1.1] R0_ROLE ||
+                                                                                                                      # | || [B.1.1] GAP_01  ||
+[[landmark_regions]]                                                                                                  # | || [B.1.1] REG_1   ||
+code = 1                                                                                                              # | || [B.1.1] R1_CODE ||
+name = "LMK_TEXT_CODE"                                                                                                # | || [B.1.1] R1_NAME ||
+perm_hex = "0x05"                                                                                                     # | || [B.1.1] R1_PERM ||
+wx_class = "RX"                                                                                                       # | || [B.1.1] R1_WX   ||
+align_bytes = 4096                                                                                                    # | || [B.1.1] R1_ALN  ||
+role = "Verified kernel and bedrock instruction text (read-execute, non-writable)."                                   # | || [B.1.1] R1_ROLE ||
+                                                                                                                      # | || [B.1.1] GAP_12  ||
+[[landmark_regions]]                                                                                                  # | || [B.1.1] REG_2   ||
+code = 2                                                                                                              # | || [B.1.1] R2_CODE ||
+name = "LMK_REGBANK_SRAM"                                                                                             # | || [B.1.1] R2_NAME ||
+perm_hex = "0x03"                                                                                                     # | || [B.1.1] R2_PERM ||
+wx_class = "RW"                                                                                                       # | || [B.1.1] R2_WX   ||
+align_bytes = 64                                                                                                      # | || [B.1.1] R2_ALN  ||
+role = "208B RegBank and cacheline-aligned scratch SRAM (read-write, non-exec)."                                      # | || [B.1.1] R2_ROLE ||
+# || | ---[ B.1.2: Stack Arena, Flight-Recorder Ring & MMIO Surface (`3..5`) ]----------------------------------------- | || [B.1.2] REG_B   ||
+[[landmark_regions]]                                                                                                  # | || [B.1.2] REG_3   ||
+code = 3                                                                                                              # | || [B.1.2] R3_CODE ||
+name = "LMK_STACK_ARENA"                                                                                              # | || [B.1.2] R3_NAME ||
+perm_hex = "0x03"                                                                                                     # | || [B.1.2] R3_PERM ||
+wx_class = "RW"                                                                                                       # | || [B.1.2] R3_WX   ||
+align_bytes = 4096                                                                                                    # | || [B.1.2] R3_ALN  ||
+role = "Fixed zero-heap boot stack and 1488896B Stage-2 arena (RW, non-exec)."                                        # | || [B.1.2] R3_ROLE ||
+                                                                                                                      # | || [B.1.2] GAP_34  ||
+[[landmark_regions]]                                                                                                  # | || [B.1.2] REG_4   ||
+code = 4                                                                                                              # | || [B.1.2] R4_CODE ||
+name = "LMK_FLIGHT_RING"                                                                                              # | || [B.1.2] R4_NAME ||
+perm_hex = "0x03"                                                                                                     # | || [B.1.2] R4_PERM ||
+wx_class = "RW"                                                                                                       # | || [B.1.2] R4_WX   ||
+align_bytes = 512                                                                                                     # | || [B.1.2] R4_ALN  ||
+role = "Sector-aligned circular Flight Recorder ring buffer (32B sealed slots)."                                      # | || [B.1.2] R4_ROLE ||
+                                                                                                                      # | || [B.1.2] GAP_45  ||
+[[landmark_regions]]                                                                                                  # | || [B.1.2] REG_5   ||
+code = 5                                                                                                              # | || [B.1.2] R5_CODE ||
+name = "LMK_MMIO_SURFACE"                                                                                             # | || [B.1.2] R5_NAME ||
+perm_hex = "0x03"                                                                                                     # | || [B.1.2] R5_PERM ||
+wx_class = "RW_UC"                                                                                                    # | || [B.1.2] R5_WX   ||
+align_bytes = 4096                                                                                                    # | || [B.1.2] R5_ALN  ||
+role = "Uncached MMIO register banks and boot console surfaces (RW, non-exec)."                                       # | || [B.1.2] R5_ROLE ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
+# || +---[ B.2: <Triangle> Flight-Recorder Slot & 64B Boot Handoff Layouts | Z=0 LAYOUTS ]------------------------------+ || [B.2] LAYOUTS   ||
+# || | DOC: WHAT - Locks the exact 32-byte Flight-Recorder slot (`16/sector`) and 64-byte cacheline handoff baton.      | || [B.2] DOC_WHAT  ||
+# || | DOC: WHY  - Zero implicit padding across 32/64-bit ABIs; `freeze_on_halt` preserves root faults across crashes.  | || [B.2] DOC_WHY   ||
+# || | DOC: HOW  - Splits `[flight_recorder_layout]` (`B.2.1`) from `[handoff_layout]` (`B.2.2`) with exact byte sums.  | || [B.2] DOC_HOW   ||
+# || | ---[ B.2.1: 32-Byte Flight-Recorder Ring Slot Layout (`[flight_recorder_layout]`) ]----------------------------- | || [B.2.1] FLIGHT  ||
+[flight_recorder_layout]                                                                                              # | || [B.2.1] TABLE   ||
+slot_bytes = 32                                                                                                       # | || [B.2.1] SLOT_B  ||
+card_bytes = 20                                                                                                       # | || [B.2.1] CARD_B  ||
+seq_bytes = 4                                                                                                         # | || [B.2.1] SEQ_B   ||
+trunk_mod_bytes = 4                                                                                                   # | || [B.2.1] TRNK_B  ||
+fnv1a32_bytes = 4                                                                                                     # | || [B.2.1] FNV_B   ||
+slots_per_sector = 16                                                                                                 # | || [B.2.1] PER_SEC ||
+default_slots = 32                                                                                                    # | || [B.2.1] DEF_SLT ||
+default_ring_bytes = 1024                                                                                             # | || [B.2.1] DEF_B   ||
+ring_mode = "ring_wrap_and_freeze_on_halt"                                                                            # | || [B.2.1] MODE    ||
+# || | ---[ B.2.2: 64-Byte Cacheline Boot Handoff Block (`[handoff_layout]`) ]----------------------------------------- | || [B.2.2] HANDOFF ||
+[handoff_layout]                                                                                                      # | || [B.2.2] TABLE   ||
+block_bytes = 64                                                                                                      # | || [B.2.2] BLK_B   ||
+magic_ascii = "OMNI05LM"                                                                                              # | || [B.2.2] MAGIC   ||
+magic_bytes = 8                                                                                                       # | || [B.2.2] MAG_B   ||
+chassis_probe_bytes = 12                                                                                              # | || [B.2.2] PRB_B   ||
+flags_rev_bytes = 4                                                                                                   # | || [B.2.2] FLG_B   ||
+capability_mask_bytes = 8                                                                                             # | || [B.2.2] CAP_B   ||
+flight_ring_base_bytes = 8                                                                                            # | || [B.2.2] FLR_B   ||
+arena_base_bytes = 8                                                                                                  # | || [B.2.2] ARN_B   ||
+arena_len_bytes = 8                                                                                                   # | || [B.2.2] LEN_B   ||
+fnv1a64_seal_bytes = 8                                                                                                # | || [B.2.2] FNV64_B ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
+# || +---[ B.3: {Circle} Floor 4B Landmarks Leaf Topology ([[landmarks_leaves]]) | Z=0 LEAF MAP ]-----------------------+ || [B.3] LEAVES    ||
+# || | DOC: WHAT - Tracks Floor 4B's 3 staged leaves (`0x01..0x04`) and sub-hub (`0x07`), all resting at 0B in Pass 1.  | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps Pass 2 Floor 4B header order deterministic before Pass 2 C/Rust implementation opens.          | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Staged leaves (`B.3.1`) paired with the Floor 4B sub-hub (`B.3.2`) under `status = "staged_0_await"`.| || [B.3] DOC_HOW   ||
+# || | ---[ B.3.1: Staged Floor 4B Leaves (`0x01..0x04`) ]------------------------------------------------------------- | || [B.3.1] STG_LF  ||
+[[landmarks_leaves]]                                                                                                  # | || [B.3.1] LF_0    ||
+index = 0                                                                                                             # | || [B.3.1] L0_IDX  ||
+name = "addresses"                                                                                                    # | || [B.3.1] L0_NAME ||
+mask_hex = "0x01"                                                                                                     # | || [B.3.1] L0_MASK ||
+header = "include/bedrock/landmarks/addresses.h"                                                                      # | || [B.3.1] L0_HDR  ||
+status = "staged_0_await"                                                                                             # | || [B.3.1] L0_ST   ||
+                                                                                                                      # | || [B.3.1] GAP_01  ||
+[[landmarks_leaves]]                                                                                                  # | || [B.3.1] LF_1    ||
+index = 1                                                                                                             # | || [B.3.1] L1_IDX  ||
+name = "flight_recorder"                                                                                              # | || [B.3.1] L1_NAME ||
+mask_hex = "0x02"                                                                                                     # | || [B.3.1] L1_MASK ||
+header = "include/bedrock/landmarks/flight_recorder.h"                                                                # | || [B.3.1] L1_HDR  ||
+status = "staged_0_await"                                                                                             # | || [B.3.1] L1_ST   ||
+                                                                                                                      # | || [B.3.1] GAP_12  ||
+[[landmarks_leaves]]                                                                                                  # | || [B.3.1] LF_2    ||
+index = 2                                                                                                             # | || [B.3.1] L2_IDX  ||
+name = "handoff"                                                                                                      # | || [B.3.1] L2_NAME ||
+mask_hex = "0x04"                                                                                                     # | || [B.3.1] L2_MASK ||
+header = "include/bedrock/landmarks/handoff.h"                                                                        # | || [B.3.1] L2_HDR  ||
+status = "staged_0_await"                                                                                             # | || [B.3.1] L2_ST   ||
+# || | ---[ B.3.2: Staged Floor 4B Sub-Hub (`0x07`, Limb `0x80`) ]----------------------------------------------------- | || [B.3.2] STG_HUB ||
+[[landmarks_leaves]]                                                                                                  # | || [B.3.2] LF_3    ||
+index = 3                                                                                                             # | || [B.3.2] L3_IDX  ||
+name = "landmarks"                                                                                                    # | || [B.3.2] L3_NAME ||
+mask_hex = "0x07"                                                                                                     # | || [B.3.2] L3_MASK ||
+header = "include/bedrock/landmarks/landmarks.h"                                                                      # | || [B.3.2] L3_HDR  ||
+status = "staged_0_await"                                                                                             # | || [B.3.2] L3_ST   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
+# ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
+# ||   : For Everyday Builders: Maps every memory room's W^X sign, the 32B black-box ring, and the 64B boot baton.      : || [B.4] HUMAN     ||
+# ||   : For Systems Programmers & Architects: Locks 6 W^X regions, `32B` ring slot (`20+4+4+4`), `64B` handoff         : || [B.4] ENGINE    ||
+# ||   :   (`8+12+4+8+8+8+8+8`) & 4 staged headers 1:1 with `landmarks.tablet`, keeping Pass 1 `.h` files at 0 bytes.   : || [B.4] ENGINE+   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | regions=6 | leaves=4 | slot_b=32 | no_leak=true     : || [B.4] CONTRACT  ||
+# ||   : Floor 4B landmark regions, Flight Recorder, handoff block, and leaf map sealed; yielding to Block 4 gates.     : || [B.4] HANDOFF   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 4: AUDIT PROCEDURES BLOCK | [V&V] T4 INTERLOCK | AUDIT --> CLOSING | Floor 4B Landmarks Proofs   | [Z:+1] AUDIT|| [Z:+1] AUDIT    ||
+# || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Assert | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ A.0: Floor 4B Landmarks 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]-----------+ || [A.0] QA_INDEX  ||
+# || | - [class]   toml_audit : Floor 4B Landmarks ABI (`[audit.invariants]` + 4x4 proofs + DAR + Proof Sheet).         | || [A.0] HOST_CLS  ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 6 regions, 32B slot, 64B handoff & 4 staged headers. | || [A.0] STEP_1    ||
+# || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` rejects W+X (`0x06/07`), bad FNV-1a & unaligned base.| || [A.0] STEP_2    ||
+# || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` `omnicheck` TOML/tablet/seal/track parity checks.    | || [A.0] STEP_3    ||
+# || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
+# || | - [A.5]     [PROOF]    Proof Sheet   : `[audit.proof_sheet]` Valid/Sound summary pre-Closing.                    | || [A.0] STEP_5    ||
+# || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Landmarks & Flight Calipers) | Z=0 ALWAYS_PASS ]----------------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Locks 6 regions, `20+4+4+4=32B` slot, `16*32=512B`, `64B` handoff, limb `0x80` & sub-hub `0x07`.     | || [A.1] DOC_WHAT  ||
+# || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken W^X mask or struct byte arithmetic. | || [A.1] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.invariants]` binds exact machine-checked counts cross-verified against `landmarks.tablet`.   | || [A.1] DOC_HOW   ||
+# || | ---[ A.1.1: Machine-Readable Structural Invariants ([audit.invariants]) ]--------------------------------------- | || [A.1.1] INVAR   ||
+[audit.invariants]                                                                                                    # | || [A.1.1] INV_SEC ||
+expected_regions = 6                                                                                                  # | || [A.1.1] REGS    ||
+expected_header_entries = 4                                                                                           # | || [A.1.1] HDRS    ||
+flight_slot_byte_sum = "20 + 4 + 4 + 4 == 32"                                                                         # | || [A.1.1] SLT_SUM ||
+sector_slot_product = "16 * 32 == 512"                                                                                # | || [A.1.1] SEC_PRD ||
+handoff_byte_sum = "8 + 12 + 4 + 8 + 8 + 8 + 8 + 8 == 64"                                                             # | || [A.1.1] HO_SUM  ||
+bedrock_limb_bit_hex = "0x80"                                                                                         # | || [A.1.1] LIMB    ||
+sub_hub_mask_hex = "0x07"                                                                                             # | || [A.1.1] HUB_MSK ||
+pass1_headers_zero_bytes = true                                                                                       # | || [A.1.1] P1_0B   ||
+require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR_RQ ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
+# || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
+# || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` on W+X perms, bad handoff magic, or policy mix.   | || [A.2] DOC_WHAT  ||
+# || | DOC: WHY  - Proves boot handoff and Flight-Recorder rings fail closed against memory corruption or W^X bypass.   | || [A.2] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.never_fail]` declares expected negative tripwires without mutating disk files.               | || [A.2] DOC_HOW   ||
+# || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
+[audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
+reject_wx_writable_exec = "triggers NULL:HALT (0xF3) if any landmark region requests 0x06 or 0x07"                    # | || [A.2.1] NO_WX   ||
+reject_bad_handoff_seal = "returns -1:ROLLBACK (0xFB) if OMNI05LM magic or FNV-1a64 seal fails"                       # | || [A.2.1] NO_FNV  ||
+reject_policy_leak = "returns -1:ROLLBACK if mutable flight slot count leaks into pure data"                          # | || [A.2.1] NO_CFG  ||
+reject_unpaired_twin = "triggers NULL:HALT if landmarks.tablet twin or ROOM 2.1 identity drifts"                      # | || [A.2.1] NO_DRFT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
+# || +---[ A.3: [ASSERT] Section 3 - Live Assertions (Dynamic Relations) | Z=0 ASSERTIONS ]-----------------------------+ || [A.3] ASSERT    ||
+# || | DOC: WHAT - Captures proportionate `omnicheck` validation commands and live 1:1 twin & generic-reader parity.    | || [A.3] DOC_WHAT  ||
+# || | DOC: WHY  - Proves `landmarks.toml` and `.tablet` parse cleanly through Floor 5 `readers/tablet.h` today.        | || [A.3] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.assertions]` checks TOML, tablet, V2 seal, Track 0 parity & dual-reader identity read-only.  | || [A.3] DOC_HOW   ||
+# || | ---[ A.3.1: Live Relational Catches ([audit.assertions]) ]------------------------------------------------------ | || [A.3.1] LIVE    ||
+[audit.assertions]                                                                                                    # | || [A.3.1] AS_TB   ||
+omnicheck_toml = "omnicheck toml -v data/abi/landmarks/landmarks.toml"                                                # | || [A.3.1] TOML    ||
+omnicheck_tablet = "omnicheck tablet -v data/abi/landmarks/landmarks.tablet"                                          # | || [A.3.1] TABLET  ||
+omnicheck_seal = "omnicheck seal --verify data/abi/landmarks/landmarks.*"                                             # | || [A.3.1] SEAL    ||
+omnicheck_track = "omnicheck track --no-tools -v ."                                                                   # | || [A.3.1] TRACK   ||
+relational_invariant = "landmarks.toml (6 regions, 32B slot, 64B handoff, 4 entries) == tablet"                       # | || [A.3.1] REL_INV ||
+below_clear_action = "flag W^X Region / Flight-Slot / Handoff / Twin Desync (< +1:CLEAR)"                             # | || [A.3.1] FLAG    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
+# || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
+# || | DOC: WHAT - Models 1-layer-up Pass 2 Floor 4B `landmarks/` consumption, 4-Signal Quad & DAR repair pointers.     | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Preserves strict downward DAG (`Floor 5 readers/ -> Floor 4B/3/2/1/0`; `Floor 4B` never goes up).    | || [A.4] DOC_WHY   ||
+# || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every W^X or layout fault cleanly.   | || [A.4] DOC_HOW   ||
+# || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
+[audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
+rung_layer = "Track 0 Rank 0 Data -> Floor 4B include/bedrock/landmarks/* (Pass 2) 1 layer up"                        # | || [A.4.1] RUNG    ||
+dag_direction = "forward_only_one_layer_up_floor4b_below_floor5_readers"                                              # | || [A.4.1] DAG     ||
+halting_gate = "NULL:TRIPWIRE if W+X permission slips in or 64B handoff padding drifts"                               # | || [A.4.1] HALT_GT ||
+# || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
+[audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
+clear_pos1 = "+1:CLEAR -> 6 W^X regions, 32B flight slot, 64B handoff & 4 entries match stone"                        # | || [A.4.2] SIG_P1  ||
+catch_0 = "0:CATCH -> Pass-2 Floor 4B headers held at 0B standby while Pass 1 Floor 2..3 completes"                   # | || [A.4.2] SIG_0   ||
+throw_neg1 = "-1:THROW -> alignment, slot count, or byte-sum skew routed via [audit.dar]"                             # | || [A.4.2] SIG_N1  ||
+tripwire_null = "NULL:TRIPWIRE -> W+X perm, missing landmarks.tablet, or corrupt seal -> Operator"                    # | || [A.4.2] SIG_NL  ||
+# || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
+[audit.dar]                                                                                                           # | || [A.4.3] DAR_TB  ||
+check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync 32B/64B byte sums"                       # | || [A.4.3] DAR_VFY ||
+check_validate = "sec=A.2 | target=[[landmark_regions]] | res=R10 | restore=clamp perm <= 0x05"                       # | || [A.4.3] DAR_VAL ||
+check_assertions = "sec=A.3 | target=landmarks.tablet | res=R15 | restore=align ROOM 2.1 1:1"                         # | || [A.4.3] DAR_ASR ||
+check_emergence = "sec=A.4 | target=landmarks/ | res=R5 | restore=sync 0x80 hub | halt=NULL"                          # | || [A.4.3] DAR_EMR ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
+# || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
+# || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict, escalations & Block 4 -> Block 5 handoff state. | || [A.5] DOC_WHAT  ||
+# || | DOC: WHY  - Distinguishes staged Pass-2 data soundness (`+1:PROCEED`) from Pass-2 C header holds (`0:AWAIT`).    | || [A.5] DOC_WHY   ||
+# || | DOC: HOW  - Machine-readable `[audit.proof_sheet]` locks final readiness before Block 5 executes.                | || [A.5] DOC_HOW   ||
+[audit.proof_sheet]                                                                                                   # | || [A.5] PS_TB     ||
+sec1_always_pass = "+1:CLEAR"                                                                                         # | || [A.5] SEC1      ||
+sec2_never_fail = "+1:CLEAR"                                                                                          # | || [A.5] SEC2      ||
+sec3_assertions = "+1:CLEAR"                                                                                          # | || [A.5] SEC3      ||
+sec4_emergence = "+1:CLEAR"                                                                                           # | || [A.5] SEC4      ||
+validity = "VALID"                                                                                                    # | || [A.5] VALID     ||
+soundness = "SOUND"                                                                                                   # | || [A.5] SOUND     ||
+escalations = "NONE"                                                                                                  # | || [A.5] ESCAL     ||
+t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
+# ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
+# ||   : For Everyday Builders: Confirms every memory zone, flight-recorder slot, and boot baton matches stone cleanly. : || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Non-destructive Class A `toml_audit` locking Floor 4B landmarks ABI.       : || [A.6] ENGINE    ||
+# ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
+# ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
+# ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [A.6] FLOOR     ||
+# +=======================================================================================================================+===================+
+
+# +=======================================================================================================================+===================+
+# || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING            | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
+# || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
+# +=======================================================================================================================+===================+
+# || +---[ C.0: CLOSING INDEX (class=toml_closing | role=data_contract | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
+# || | - [class]   toml_closing : Floor 4B landmarks data closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).           | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` Floor 4B/5/Track 7 consumers & `stateless_exempt` delegation.     | || [C.0] ITEM_1    ||
+# || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail reverse walk. | || [C.0] ITEM_2    ||
+# || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.3` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
+# || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `@closing_contract`.               | || [C.0] ITEM_4    ||
+# || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key` seal.        | || [C.0] ITEM_5    ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
+# || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
+# || | DOC: WHAT - Declares `data_contract` role, `stateless_exempt` delegation & downstream Floor 4B/5/Track 7 batons. | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden startup: Pass 2 landmarks & Floor 5 generic readers inspect W^X layout bounds read-only. | || [C.1] DOC_WHY   ||
+# || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before accepting the baton emitted by `[closing.handoff]`. | || [C.1] DOC_HOW   ||
+# || | ---[ C.1.1: Consumer Routing & Lifecycle Delegation ([closing.handoff]) ]--------------------------------------- | || [C.1.1] HANDOFF ||
+[closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
+role = "data_contract"                                                                                                # | || [C.1.1] ROLE    ||
+lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
+orchestrator = "track_0:include/bedrock/landmarks/landmarks.h"                                                        # | || [C.1.1] ORCHEST ||
+source_of_truth_pair = "data/abi/landmarks/landmarks.tablet"                                                          # | || [C.1.1] PAIR    ||
+baton_consumers = ["track_0:landmarks", "track_0:readers", "track_0:playtest", "track_7:omnicheck"]                   # | || [C.1.1] BATONS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
+# || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Double-Rail Diagnostics ([closing.positions] / [.rails]) | Z=0 PROJECT ]--+ || [C.2] PROJECT   ||
+# || | DOC: WHAT - Projects Block 4 proof onto 4 safe-stop exits & top-down/bottom-up Double-Rail diagnostics.          | || [C.2] DOC_WHAT  ||
+# || | DOC: WHY  - Designs around safe stopping first; Single HALT recovers via 0:AWAIT, Double HALT locks autonomously.| || [C.2] DOC_WHY   ||
+# || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
+# || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
+[closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
+proceed_pos1 = "+1:PROCEED -> 6 W^X regions, 32B flight slot & 64B handoff match stone twin"                          # | || [C.2.1] POS_1   ||
+await_0 = "0:AWAIT -> Pass-2 Floor 4B headers held cleanly at 0B while Pass 1 Floor 2..3 seals"                       # | || [C.2.1] POS_2   ||
+rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk catches byte-sum or align skew"                        # | || [C.2.1] POS_3   ||
+halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks Floor 4B ABI"                    # | || [C.2.1] POS_4   ||
+# || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
+[closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
+rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
+forward_path = "Audit --> Closing (top-down intent from Block 4 landmarks ABI proof bench)"                           # | || [C.2.2] R_FWD   ||
+reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
+single_halt_recovery = "Single HALT isolates Floor 4B fault; stays awake & shifts to 0:AWAIT"                         # | || [C.2.2] R_1HALT ||
+double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operator lock"                              # | || [C.2.2] R_2HALT ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
+# || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
+# || | DOC: WHAT - Formalizes Body + Audit Proof Sheet into one authoritative Proof Card (`[closing.seal]`).            | || [C.3] DOC_WHAT  ||
+# || | DOC: WHY  - Single `t4_state` eliminates duplicated status fields & forbids promotion over non-PROCEED Proofs.   | || [C.3] DOC_WHY   ||
+# || | DOC: HOW  - Audited 1:1 against Block 4 `t4_verdict` & Block 1 coordinate (`proof_bound=true`).                  | || [C.3] DOC_HOW   ||
+# || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
+[closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
+proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
+body_ref = "Block 3 B.1..B.3 (6 W^X regions | 32B slot | 64B handoff | 4 staged headers)"                             # | || [C.3.1] BODY    ||
+coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
+t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
+reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
+status = "TRACK_0_DATA_LANDMARKS_TOML_SEALED"                                                                         # | || [C.3.1] STATUS  ||
+# || +------------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
+# ||   + - [ C.4: [COMMIT] Final Commit Check & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
+# ||   : Commit Law: Commits ONLY when pass_on (+1:PROCEED) or settled at rest (0:AWAIT); refuses -1/NULL back to B1.   : || [C.4] CMT_LAW   ||
+# ||   : @closing_contract class=toml_closing | archetype=data_contract | role=data_contract | baton_consumers=4        : || [C.4] CONTRACT  ||
+# ||   : @closing_contract+ t4_state=+1:PROCEED | t4_positions=4 | double_rail=true | proof_bound=true                  : || [C.4] CONTRACT+ ||
+# ||   : @closing_contract+ lifecycle=stateless_exempt | commit_mode=pass_on | witness_states=4 | third_key=true        : || [C.4] CONTRACT++||
+# ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
+# ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
+# ||   : For Everyday Builders: Confirms every memory landmark, flight-recorder slot & boot baton stands ready for boot.: || [C.5] HUMAN     ||
+# ||   : For Systems Programmers & Consumers: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.   : || [C.5] ENGINE    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 4B landmarks ABI baton cleanly.  : || [C.5] WIT_P1    ||
+# ||   : - witness_await    (0:AWAIT)     : Pass-2 `.h` placeholders rest cleanly at 0B until Pass 2 gates open.        : || [C.5] WIT_0     ||
+# ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints alignment, 32B/64B byte-sum, or pair mismatch.       : || [C.5] WIT_N1    ||
+# ||   : - witness_halt     (NULL:HALT)   : W+X perm breach, broken ALGO-02 seal, or Double HALT locks promotion.       : || [C.5] WIT_NULL  ||
+# ||   : @scripture_third_key Matthew 18:22 (open:WEB) [C97.186[+-++-]]                                                 : || [C.5] 3RD_KEY   ||
+# ||   :   "Jesus said to him, I don't tell you until seven times, but, until seventy times seven."                     : || [C.5] 3RD_TXT   ||
+# ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.5] FLOOR     ||
+# +=======================================================================================================================+===================+

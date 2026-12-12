@@ -75,6 +75,12 @@ pub const ARCH_X86_64: u8 = 1;                                                  
 pub const ARCH_AARCH64: u8 = 2;                                                                                      // | || [O.3] ARCH_2    ||
 /** Architecture identifier for 64-bit RISC-V RV64 targets (`3`, `OMNI_ARCH_RISCV64`). */                            // | || [O.3] DOC_A3    ||
 pub const ARCH_RISCV64: u8 = 3;                                                                                      // | || [O.3] ARCH_3    ||
+/** Architecture identifier for 32-bit x86 / i386 targets (`4`, `OMNI_ARCH_X86_32`). */                              // | || [O.3] DOC_A4    ||
+pub const ARCH_X86_32: u8 = 4;                                                                                       // | || [O.3] ARCH_4    ||
+/** Architecture identifier for 32-bit ARM / ARMv7 targets (`5`, `OMNI_ARCH_ARM32`). */                              // | || [O.3] DOC_A5    ||
+pub const ARCH_ARM32: u8 = 5;                                                                                        // | || [O.3] ARCH_5    ||
+/** Architecture identifier for 32-bit RISC-V RV32 targets (`6`, `OMNI_ARCH_RISCV32`). */                            // | || [O.3] DOC_A6    ||
+pub const ARCH_RISCV32: u8 = 6;                                                                                      // | || [O.3] ARCH_6    ||
 /** Platform identifier for freestanding bare-metal targets (`0`, `OMNI_PLAT_BARE_METAL`). */                        // | || [O.3] DOC_P0    ||
 pub const PLAT_BARE_METAL: u8 = 0;                                                                                   // | || [O.3] PLAT_0    ||
 /** Platform identifier for hosted Linux targets (`1`, `OMNI_PLAT_LINUX`). */                                        // | || [O.3] DOC_P1    ||
@@ -160,6 +166,12 @@ pub const fn host_arch_id() -> u8 {                                             
         ARCH_AARCH64                                                                                                 // | || [B.1] HA_AA64V  ||
     } else if cfg!(target_arch = "riscv64") {                                                                        // | || [B.1] HA_RV64   ||
         ARCH_RISCV64                                                                                                 // | || [B.1] HA_RV64V  ||
+    } else if cfg!(target_arch = "x86") {                                                                            // | || [B.1] HA_X32    ||
+        ARCH_X86_32                                                                                                  // | || [B.1] HA_X32V   ||
+    } else if cfg!(target_arch = "arm") {                                                                            // | || [B.1] HA_A32    ||
+        ARCH_ARM32                                                                                                   // | || [B.1] HA_A32V   ||
+    } else if cfg!(target_arch = "riscv32") {                                                                        // | || [B.1] HA_RV32   ||
+        ARCH_RISCV32                                                                                                 // | || [B.1] HA_RV32V  ||
     } else {                                                                                                         // | || [B.1] HA_ELS    ||
         ARCH_UNKNOWN                                                                                                 // | || [B.1] HA_UNK    ||
     }                                                                                                                // | || [B.1] HA_END    ||
@@ -227,6 +239,9 @@ pub const fn arch_name(arch_id: u8) -> &'static str {                           
         ARCH_X86_64 => "x86_64",                                                                                     // | || [B.2] AN_X64    ||
         ARCH_AARCH64 => "aarch64",                                                                                   // | || [B.2] AN_A64    ||
         ARCH_RISCV64 => "riscv64",                                                                                   // | || [B.2] AN_RV64   ||
+        ARCH_X86_32 => "x86_32",                                                                                     // | || [B.2] AN_X32    ||
+        ARCH_ARM32 => "arm32",                                                                                       // | || [B.2] AN_A32    ||
+        ARCH_RISCV32 => "riscv32",                                                                                   // | || [B.2] AN_RV32   ||
         _ => "unknown",                                                                                              // | || [B.2] AN_UNK    ||
     }                                                                                                                // | || [B.2] AN_ME     ||
 }                                                                                                                    // | || [B.2] FN_ANE    ||
@@ -356,7 +371,7 @@ const _: () = assert!(ARCH_UNKNOWN < ARCH_RISCV64 && PLAT_BARE_METAL < PLAT_UEFI
 pub fn target_self_audit() -> Result<(), &'static str> {                                                             // | || [A.2] FN_SA     ||
     let arch = host_arch_id();                                                                                       // | || [A.2] SA_AR     ||
     let (plat, hosted) = host_platform_mode();                                                                       // | || [A.2] SA_PL     ||
-    if arch > ARCH_RISCV64 || plat > PLAT_UEFI || hosted > 1 {                                                       // | || [A.2] SA_BND    ||
+    if arch > ARCH_RISCV32 || plat > PLAT_UEFI || hosted > 1 {                                                       // | || [A.2] SA_BND    ||
         return Err("target self-audit failed: arch or platform out of bounds");                                      // | || [A.2] SA_E1     ||
     }                                                                                                                // | || [A.2] SA_END1   ||
     if arch_name(arch).is_empty()                                                                                    // | || [A.2] SA_NM1    ||
@@ -382,6 +397,9 @@ mod tests {                                                                     
     #[test]                                                                                                          // | || [A.4] T1_ATT    ||
     fn test_target_sec1_always_pass_host_and_labels() {                                                              // | || [A.4] T1_FN     ||
         assert_eq!(CHASSIS_INTERFACE_REV, 5);                                                                        // | || [A.4] T1_A1     ||
+        assert_eq!(arch_name(ARCH_X86_32), "x86_32");                                                                // | || [A.4] T1_X32    ||
+        assert_eq!(arch_name(ARCH_ARM32), "arm32");                                                                  // | || [A.4] T1_A32    ||
+        assert_eq!(arch_name(ARCH_RISCV32), "riscv32");                                                              // | || [A.4] T1_RV32   ||
         assert!(!arch_name(host_arch_id()).is_empty());                                                              // | || [A.4] T1_A2     ||
         assert!(!plat_name(host_platform_mode().0).is_empty());                                                      // | || [A.4] T1_A3     ||
     }                                                                                                                // | || [A.4] T1_END    ||

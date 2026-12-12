@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-25                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -66,13 +66,20 @@ use omnicode_track0::scan::validate_ascii;                                      
 // || +---[ O.3: Canonical Four Data Schema Pairs, Six Omni Envelopes & Probe Counter | Z=0 BOUNDS ]--------------------+ || [O.3] Z=0 BOX   ||
 /** Monotonic sequence suffix preventing temporary C binary collisions. */                                           // | || [O.3] DOC_SEQ   ||
 static PROBE_SEQ: AtomicUsize = AtomicUsize::new(1);                                                                 // | || [O.3] STAT_SEQ  ||
-/** All four Track 0 `.toml` and `.tablet` schema pairs (`data/abi/` and `data/profiles/`). */                       // | || [O.3] DOC_PAIRS ||
-pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 7] = [                                                            // | || [O.3] PAIRS_1   ||
+/** All twelve Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                                // | || [O.3] DOC_PAIRS ||
+pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 12] = [                                                           // | || [O.3] PAIRS_1   ||
     ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] PAIRS_2   ||
     ("data/abi/registers/registers.toml", "data/abi/registers/registers.tablet"),                                    // | || [O.3] PAIRS_3   ||
     ("data/abi/trit/trit.toml", "data/abi/trit/trit.tablet"),                                                        // | || [O.3] PAIRS_3B  ||
     ("data/abi/chassis/chassis.toml", "data/abi/chassis/chassis.tablet"),                                            // | || [O.3] PAIRS_3C  ||
     ("data/abi/asm_codes/asm_codes.toml", "data/abi/asm_codes/asm_codes.tablet"),                                    // | || [O.3] PAIRS_3D  ||
+    ("data/abi/prelude/prelude.toml", "data/abi/prelude/prelude.tablet"),                                            // | || [O.3] PAIRS_3E  ||
+    ("data/abi/scan/scan.toml", "data/abi/scan/scan.tablet"),                                                        // | || [O.3] PAIRS_3F  ||
+    (                                                                                                                // | || [O.3] PAIRS_3G1 ||
+        "data/abi/capabilities/capabilities.toml",                                                                   // | || [O.3] PAIRS_3G2 ||
+        "data/abi/capabilities/capabilities.tablet",                                                                 // | || [O.3] PAIRS_3G3 ||
+    ),                                                                                                               // | || [O.3] PAIRS_3G4 ||
+    ("data/abi/landmarks/landmarks.toml", "data/abi/landmarks/landmarks.tablet"),                                    // | || [O.3] PAIRS_3H  ||
     (                                                                                                                // | || [O.3] PAIRS_4A  ||
         "data/profiles/elasticity_tiers/elasticity_tiers.toml",                                                      // | || [O.3] PAIRS_4B  ||
         "data/profiles/elasticity_tiers/elasticity_tiers.tablet",                                                    // | || [O.3] PAIRS_4C  ||
@@ -81,6 +88,10 @@ pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 7] = [                       
         "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.toml",                                            // | || [O.3] PAIRS_5B  ||
         "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet",                                          // | || [O.3] PAIRS_5C  ||
     ),                                                                                                               // | || [O.3] PAIRS_5D  ||
+    (                                                                                                                // | || [O.3] PAIRS_6A  ||
+        "config/bedrock_config/bedrock_config.toml",                                                                 // | || [O.3] PAIRS_6B  ||
+        "config/bedrock_config/bedrock_config.tablet",                                                               // | || [O.3] PAIRS_6C  ||
+    ),                                                                                                               // | || [O.3] PAIRS_6D  ||
 ];                                                                                                                   // | || [O.3] PAIRS_END ||
 /** All six paired Option A `.tape` and `.omni` bedrock specifications under `bedrock/omni/`. */                     // | || [O.3] DOC_OMNI  ||
 pub const TRACK0_BEDROCK_OMNI_FILES: [&str; 6] = [                                                                   // | || [O.3] OMNI_1    ||
@@ -302,6 +313,12 @@ pub fn compile_and_run_c_scan(compiler: &str, std_flag: &str) -> (i32, String, S
         "tests/unit/bedrock/scan/c_scan_test.c", compiler, std_flag, &[],                                            // | || [B.3] FN_CSCN3  ||
     )                                                                                                                // | || [B.3] FN_CSCN4  ||
 }                                                                                                                    // | || [B.3] FN_CSCNE  ||
+/** Compiles and executes `tests/unit/bedrock/registers/c_registers_test.c` cleanly. */                              // | || [B.3] DOC_CREG  ||
+pub fn compile_and_run_c_registers(compiler: &str, std_flag: &str) -> (i32, String, String) {                        // | || [B.3] FN_CREG1  ||
+    compile_and_run_c_source(                                                                                        // | || [B.3] FN_CREG2  ||
+        "tests/unit/bedrock/registers/c_registers_test.c", compiler, std_flag, &[],                                  // | || [B.3] FN_CREG3  ||
+    )                                                                                                                // | || [B.3] FN_CREG4  ||
+}                                                                                                                    // | || [B.3] FN_CREGE  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 // ||   + - [ WHY: Dual-Audience Shared Harness Rationale | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] WHY      ||
 // ||   : For Everyday Builders: Keeps test fixture reading, 143-col checking, and C/C++ compiler runs in one helper.   : || [Z:-1] HUMAN    ||
@@ -326,7 +343,7 @@ pub fn compile_and_run_c_scan(compiler: &str, std_flag: &str) -> (i32, String, S
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Schema Pair & Omni File Count Pins | Z=0 PINS ]-------------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 7);                                                          // | || [A.1] PIN_SCH7  ||
+const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 12);                                                         // | || [A.1] PIN_SCH12 ||
 const _: () = assert!(TRACK0_BEDROCK_OMNI_FILES.len() == 6);                                                         // | || [A.1] PIN_OMN6  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||

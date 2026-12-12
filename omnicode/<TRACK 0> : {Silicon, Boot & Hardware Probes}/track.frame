@@ -234,7 +234,7 @@
 |  omnitool          => "omnitool --omnicheck track -v ."                                                               | || [A.2] CHAIN     ||
 |  omnicheck_rules   => "omnicheck rules -v"                                                                            | || [A.2] RULES     ||
 |  omnicheck_seal    => "omnicheck seal --verify track.toml Cargo.toml CMakeLists.txt TRACK.adoc"                       | || [A.2] SEAL      ||
-|  cmake_configure   => "cmake -G Ninja -S . -B ../target/cmake_track0"                                                 | || [A.2] CMAKE CFG ||
+|  cmake_configure   => "cmake -G Ninja -S ../target/.aliases/track0 -B ../target/cmake_track0"                         | || [A.2] CMAKE CFG ||
 |  cmake_test        => "ctest --test-dir ../target/cmake_track0 --output-on-failure"                                   | || [A.2] CTEST     ||
 |  doc_check         => "asciidoctor --failure-level=WARN -o /dev/null TRACK.adoc"                                      | || [A.2] ADOC      ||
 |  rust_check        => "cargo check --all-targets"                                                                     | || [A.2] RUST CHK  ||

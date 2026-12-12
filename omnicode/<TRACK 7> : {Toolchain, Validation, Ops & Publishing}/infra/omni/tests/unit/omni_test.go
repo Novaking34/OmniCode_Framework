@@ -281,6 +281,12 @@ func TestSec2NeverFailGuardsAndZeroDeps(t *testing.T) {                         
     if badFlag.Code != runner.ExitUsage {                                                                            // | || [A.4] S2_FLGC   ||
         t.Fatalf("expected usage exit 2, got %d (%s)", badFlag.Code, badFlag.Stderr)                                 // | || [A.4] S2_FLGF   ||
     }                                                                                                                // | || [A.4] S2_FLGE   ||
+    if _, err := runner.ParseArgs([]string{"--label"}); err == nil {                                                 // | || [A.4] S2_LBL    ||
+        t.Fatal("expected missing --label value error")                                                              // | || [A.4] S2_LBLF   ||
+    }                                                                                                                // | || [A.4] S2_LBLE   ||
+    if err := runner.ProbeBiosSkipFilter(); err != nil {                                                             // | || [A.4] S2_BSKP   ||
+        t.Fatalf("ProbeBiosSkipFilter failed: %v", err)                                                              // | || [A.4] S2_BSKF   ||
+    }                                                                                                                // | || [A.4] S2_BSKE   ||
     rawMod, err := os.ReadFile(moduleRootFile("go.mod"))                                                             // | || [A.4] S2_MOD    ||
     if err != nil {                                                                                                  // | || [A.4] S2_MODE   ||
         t.Fatalf("read go.mod failed: %v", err)                                                                      // | || [A.4] S2_MODF   ||
@@ -356,6 +362,52 @@ func TestSec3InvariantsAliasCacheAndDryRun(t *testing.T) {                      
     if relPlay.Code != runner.ExitProceed || !strings.Contains(relPlay.Stdout, "--release") {                        // | || [A.4] S3_RPLYC  ||
         t.Fatalf("dry-run --release playtest bad: %s %s", relPlay.Stdout, relPlay.Stderr)                            // | || [A.4] S3_RPLYF  ||
     }                                                                                                                // | || [A.4] S3_RPLYE  ||
+    pa, paErr := runner.ParseArgs([]string{"--no-tools", "-L", "verification", "ctest"})                             // | || [A.4] S3_PAX    ||
+    if paErr != nil || !pa.NoTools || pa.Label != "verification" || pa.Command != "ctest" {                          // | || [A.4] S3_PAXC   ||
+        t.Fatalf("ParseArgs --no-tools/-L failed: %+v err=%v", pa, paErr)                                            // | || [A.4] S3_PAXF   ||
+    }                                                                                                                // | || [A.4] S3_PAXE   ||
+    peq, peqErr := runner.ParseArgs([]string{"--label=gen_config", "ctest"})                                         // | || [A.4] S3_PEQ    ||
+    if peqErr != nil || peq.Label != "gen_config" {                                                                  // | || [A.4] S3_PEQC   ||
+        t.Fatalf("ParseArgs --label= failed: %+v err=%v", peq, peqErr)                                               // | || [A.4] S3_PEQF   ||
+    }                                                                                                                // | || [A.4] S3_PEQE   ||
+    ct := captureExecute("--dry-run", "-L", "gen_config", "ctest")                                                   // | || [A.4] S3_CT     ||
+    if ct.Code != runner.ExitProceed || !strings.Contains(ct.Stdout, "ctest") ||                                     // | || [A.4] S3_CTC1   ||
+        !strings.Contains(ct.Stdout, "-L gen_config") {                                                              // | || [A.4] S3_CTC2   ||
+        t.Fatalf("dry-run ctest -L gen_config bad: %s %s", ct.Stdout, ct.Stderr)                                     // | || [A.4] S3_CTF    ||
+    }                                                                                                                // | || [A.4] S3_CTE    ||
+    wm := captureExecute("--dry-run", "watchman")                                                                    // | || [A.4] S3_WM     ||
+    if wm.Code != runner.ExitProceed || !strings.Contains(wm.Stdout, "track0_watchman") {                            // | || [A.4] S3_WMC    ||
+        t.Fatalf("dry-run watchman bad: %s %s", wm.Stdout, wm.Stderr)                                                // | || [A.4] S3_WMF    ||
+    }                                                                                                                // | || [A.4] S3_WME    ||
+    bm := captureExecute("--dry-run", "bare-metal")                                                                  // | || [A.4] S3_BM     ||
+    if bm.Code != runner.ExitProceed || !strings.Contains(bm.Stdout, "bare_metal") {                                 // | || [A.4] S3_BMC    ||
+        t.Fatalf("dry-run bare-metal bad: %s %s", bm.Stdout, bm.Stderr)                                              // | || [A.4] S3_BMF    ||
+    }                                                                                                                // | || [A.4] S3_BME    ||
+    ca := captureExecute("--dry-run", "cmake", "audit")                                                              // | || [A.4] S3_CA     ||
+    if ca.Code != runner.ExitProceed || !strings.Contains(ca.Stdout, "omnicheck cmake") ||                           // | || [A.4] S3_CAC1   ||
+        !strings.Contains(ca.Stdout, "cmake.slate") {                                                                // | || [A.4] S3_CAC2   ||
+        t.Fatalf("dry-run cmake audit bad: %s %s", ca.Stdout, ca.Stderr)                                             // | || [A.4] S3_CAF    ||
+    }                                                                                                                // | || [A.4] S3_CAE    ||
+    cc := captureExecute("--dry-run", "cmake", "clang")                                                              // | || [A.4] S3_CC     ||
+    if cc.Code != runner.ExitProceed || !strings.Contains(cc.Stdout, "cmake_track0_clang") {                         // | || [A.4] S3_CCC    ||
+        t.Fatalf("dry-run cmake clang bad: %s %s", cc.Stdout, cc.Stderr)                                             // | || [A.4] S3_CCF    ||
+    }                                                                                                                // | || [A.4] S3_CCE    ||
+    cr := captureExecute("--dry-run", "cmake", "release")                                                            // | || [A.4] S3_CR     ||
+    if cr.Code != runner.ExitProceed || !strings.Contains(cr.Stdout, "cmake_track0_release") {                       // | || [A.4] S3_CRC    ||
+        t.Fatalf("dry-run cmake release bad: %s %s", cr.Stdout, cr.Stderr)                                           // | || [A.4] S3_CRF    ||
+    }                                                                                                                // | || [A.4] S3_CRE    ||
+    ba := captureExecute("--dry-run", "bios", "audit")                                                               // | || [A.4] S3_BA     ||
+    if ba.Code != runner.ExitProceed || !strings.Contains(ba.Stdout, "run.sh audit") {                               // | || [A.4] S3_BAC    ||
+        t.Fatalf("dry-run bios audit bad: %s %s", ba.Stdout, ba.Stderr)                                              // | || [A.4] S3_BAF    ||
+    }                                                                                                                // | || [A.4] S3_BAE    ||
+    bs := captureExecute("--dry-run", "bios", "sync")                                                                // | || [A.4] S3_BS     ||
+    if bs.Code != runner.ExitProceed || !strings.Contains(bs.Stdout, "![.agents]") {                                 // | || [A.4] S3_BSC    ||
+        t.Fatalf("dry-run bios sync bad: %s %s", bs.Stdout, bs.Stderr)                                               // | || [A.4] S3_BSF    ||
+    }                                                                                                                // | || [A.4] S3_BSE    ||
+    nt := captureExecute("--dry-run", "--no-tools", "track", "t0")                                                   // | || [A.4] S3_NT     ||
+    if nt.Code != runner.ExitProceed || !strings.Contains(nt.Stdout, "track --no-tools") {                           // | || [A.4] S3_NTC    ||
+        t.Fatalf("dry-run --no-tools track t0 bad: %s %s", nt.Stdout, nt.Stderr)                                     // | || [A.4] S3_NTF    ||
+    }                                                                                                                // | || [A.4] S3_NTE    ||
 }                                                                                                                    // | || [A.4] S3_END    ||
                                                                                                                      // | || [A.4] SP_S34    ||
 // TestSec4EmergenceReadinessAndGatePlans checks package readiness and gate plans.                                   // | || [A.4] DOC_S4    ||
@@ -369,6 +421,9 @@ func TestSec4EmergenceReadinessAndGatePlans(t *testing.T) {                     
     if !runner.IsRunnerReady() || runner.RunnerStatus() != "READY" {                                                 // | || [A.4] S4_RUN    ||
         t.Fatal("runner package not READY")                                                                          // | || [A.4] S4_RUNF   ||
     }                                                                                                                // | || [A.4] S4_RUNE   ||
+    if !runner.IsCommandsExtReady() || runner.CommandsExtStatus() != "READY" {                                       // | || [A.4] S4_EXT    ||
+        t.Fatal("commands_ext not READY")                                                                            // | || [A.4] S4_EXTF   ||
+    }                                                                                                                // | || [A.4] S4_EXTE   ||
     if !IsBenchReady() || BenchStatusLabel() != "READY" {                                                            // | || [A.4] S4_TB     ||
         t.Fatal("test bench not READY")                                                                              // | || [A.4] S4_TBF    ||
     }                                                                                                                // | || [A.4] S4_TBE    ||

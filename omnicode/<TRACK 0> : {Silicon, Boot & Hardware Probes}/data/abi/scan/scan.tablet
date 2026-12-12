@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-12-05                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-10                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-12                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -73,6 +73,7 @@
 || | status_codes  : OK=0 | ERR_WX_HALT=243 (0xF3) | ERR_BOUNDS=249 (0xF9) | ERR_PARITY=251 (0xFB)                      | || [O.3] TRAPS     ||
 || | upstream_masks: prelude=0xFF (8 Floor 0 leaves) | sentinels=0x07 (3 Floor 2A leaves)                               | || [O.3] UP_MASKS  ||
 || | schema_anchors: core=5 | toml=[schema] | primary=B2/R2.1 | fallback=B1/R1.1                                        | || [O.3] SCH_ANCH  ||
+|| | scan_hub      : leaves=4 | mask_space=16 | dag=5 | tip=0x08 | cfg=8B | fc=20B | omnicode_scan_{cfg,flight_card}_t  | || [HUB: CFG/CARD] ||
 || | GEOMETRY         | COLS | REC_B | PILLAR | ROOM     | WALL | STATUS                                                | || [O.4] HDR       ||
 || +------------------+------+-------+--------+----------+------+-------------------------------------------------------+ || [O.4] DIV       ||
 || | sovereign_143    |  143 |   144 |    122 |  3..120  | ||   | +1:STANDARD                                           | || [O.4] GEO_143   ||
@@ -93,7 +94,7 @@
 || |  - [B.2] <Triangle> Identity Fields: 6 paired keys bridging TOML `[schema]` and tablet `ROOM 2.1` parity checks.   | || [B.0] COG_2     ||
 || |  - [B.3] {Circle}   Scan Leaf Map  : 4 active C headers (`0x0F`) paired with Rust Stage-3 (`0x07` -> `0x0F`).      | || [B.0] COG_3     ||
 || |  +--------------------------------------------------------------------------------------------------------------+  | || [VIS] PIPE_TOP  ||
-|| |  | Raw Bytes -> [parse.h W^X 32..126 / no #!] -> [vault.h 143+1 Wall] -> [identity.h ROOM 2.1] -> Floor 4 Read  |  | || [VIS] PIPELINE  ||
+|| |  | Raw Bytes -> [parse.h W^X 32..126 / no #!] -> [vault.h 143+1 Wall] -> [identity.h ROOM 2.1] -> Floor 5 Read  |  | || [VIS] PIPELINE  ||
 || |  +--------------------------------------------------------------------------------------------------------------+  | || [VIS] PIPE_BOT  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.1: [Square] SOURCE FORMATS, VAULT ZONES & GENERIC RECORD KINDS | Z=0 CHAMBER ]-------------------------------+ || [B.1] TAXONOMY  ||

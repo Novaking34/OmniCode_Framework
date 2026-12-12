@@ -12,7 +12,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-26                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-11                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -74,39 +74,39 @@
 #![cfg_attr(not(feature = "std"), no_std)]                                                                           // | || [O.1] NO_STD    ||
 /** Floor 1 host chassis constants, 12B [`ChassisProbe`], viewport steps & cell bounds. */                           // | || [O.1] DOC_CHS   ||
 pub mod chassis;                                                                                                     // | || [O.1] MOD_CHS   ||
-/** Zero-heap 7-bit ASCII scanner, radix decoders, 140/100 vault collider, and identity parser. */                   // | || [O.1] DOC_SCN   ||
-pub mod scan;                                                                                                        // | || [O.1] MOD_SCN   ||
-/** Out-of-band `Tryte5` sentinel control codes (`243..=255`) and tables. */                                         // | || [O.1] DOC_SNT   ||
+/** Floor 2A out-of-band `Tryte5` sentinel control codes (`243..=255`) and tables. */                                // | || [O.1] DOC_SNT   ||
 pub mod sentinels;                                                                                                   // | || [O.1] MOD_SNT   ||
-/** Signed tribble registers (`-13..0..+13`), `208`-byte [`RegBank`], and dual-format readers. */                    // | || [O.1] MOD_REG_D ||
-pub mod registers;                                                                                                   // | || [O.1] MOD_REG   ||
+/** Floor 2B zero-heap 7-bit ASCII scanner, radix decoders, vault collider & identity parser. */                     // | || [O.1] DOC_SCN   ||
+pub mod scan;                                                                                                        // | || [O.1] MOD_SCN   ||
 /** Floor 2C balanced ternary silicon ABI (`T4Trit`, 8 byte packs, `3^0..3^26` & 4 walls). */                        // | || [O.1] DOC_TRT   ||
 pub mod trit;                                                                                                        // | || [O.1] MOD_TRT   ||
-/** Floor 4 dual-format + generic fallback readers (`sentinels`, `registers`, `tablet`). */                          // | || [O.1] DOC_RDR   ||
+/** Floor 3 signed tribble registers (`-13..0..+13`), `208`-byte [`RegBank`], and tables. */                         // | || [O.1] MOD_REG_D ||
+pub mod registers;                                                                                                   // | || [O.1] MOD_REG   ||
+/** Floor 5 dual-format + Leaf 0 pre-seed readers (`tablet`, `sentinels`, `registers`). */                           // | || [O.1] DOC_RDR   ||
 pub mod readers;                                                                                                     // | || [O.1] MOD_RDR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
 // || +---[ O.2: Canonical Crate Re-Exports & Internal Self-Audit Bridge | Z=0 FIREWALL ]-------------------------------+ || [O.2] Z=0 BOX   ||
 pub use crate::chassis::*;                                                                                           // | || [O.2] EXP_CHS   ||
-pub use crate::registers::{                                                                                          // | || [O.2] EXP_REG1  ||
-    RegBank, RegError, RegisterPlane, RegisterSpec, RegisterTable, RegisterTrace,                                    // | || [O.2] EXP_REG2  ||
-};                                                                                                                   // | || [O.2] EXP_REG3  ||
-pub use crate::scan::{                                                                                               // | || [O.2] EXP_SCN1  ||
-    DataIdentity, FixedStr, ScanError, SourceFormat, SourceOrigin, SourceZone,                                       // | || [O.2] EXP_SCN2  ||
-};                                                                                                                   // | || [O.2] EXP_SCN3  ||
 pub use crate::sentinels::{                                                                                          // | || [O.2] EXP_SNT1  ||
     SentinelBand, SentinelCode, SentinelSpec, SentinelTable, SentinelTrace, T4State,                                 // | || [O.2] EXP_SNT2  ||
 };                                                                                                                   // | || [O.2] EXP_SNT3  ||
+pub use crate::scan::{                                                                                               // | || [O.2] EXP_SCN1  ||
+    DataIdentity, FixedStr, ScanError, SourceFormat, SourceOrigin, SourceZone,                                       // | || [O.2] EXP_SCN2  ||
+};                                                                                                                   // | || [O.2] EXP_SCN3  ||
 pub use crate::trit::{                                                                                               // | || [O.2] EXP_TRT1  ||
     DualRail8, DualRail16, DualRail32, DualRail64, PackMode, T4Trit, TritError, WallPolicy,                          // | || [O.2] EXP_TRT2  ||
     trit_mask_is_coherent,                                                                                           // | || [O.2] EXP_TRT3  ||
 };                                                                                                                   // | || [O.2] EXP_TRT4  ||
+pub use crate::registers::{                                                                                          // | || [O.2] EXP_REG1  ||
+    RegBank, RegError, RegisterPlane, RegisterSpec, RegisterTable, RegisterTrace,                                    // | || [O.2] EXP_REG2  ||
+};                                                                                                                   // | || [O.2] EXP_REG3  ||
 // Keep leaf audit symbols private to the hub so downstream crates call `bedrock_self_audit()`.                      // | || [O.2] AUD_WHY   ||
-use crate::readers::readers_self_audit;                                                                              // | || [O.2] AUD_RDR   ||
-use crate::registers::registers_self_audit;                                                                          // | || [O.2] AUD_REG   ||
-use crate::scan::scan_self_audit;                                                                                    // | || [O.2] AUD_SCN   ||
 use crate::sentinels::sentinels_self_audit;                                                                          // | || [O.2] AUD_SNT   ||
+use crate::scan::scan_self_audit;                                                                                    // | || [O.2] AUD_SCN   ||
 use crate::trit::trit_self_audit;                                                                                    // | || [O.2] AUD_TRT   ||
+use crate::registers::registers_self_audit;                                                                          // | || [O.2] AUD_REG   ||
+use crate::readers::readers_self_audit;                                                                              // | || [O.2] AUD_RDR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // ||                                                                                                                     || [O.3] OPEN      ||
 // || +---[ O.3: Polyglot Version, Rev 5 Lock & Track 0 ABI Coordinates | Z=0 BOUNDS ]----------------------------------+ || [O.3] Z=0 BOX   ||
@@ -278,9 +278,9 @@ pub fn bedrock_self_audit() -> Result<(), &'static str> {                       
     {                                                                                                                // | || [A.2] SA_DG3    ||
         return Err("bedrock self-audit failed: limb DAG coherence check drifted");                                   // | || [A.2] SA_DERR   ||
     }                                                                                                                // | || [A.2] SA_DEND   ||
+    sentinels_self_audit()?;                                                                                         // | || [A.2] SA_SNT    ||
     scan_self_audit()?;                                                                                              // | || [A.2] SA_SCN    ||
     trit_self_audit()?;                                                                                              // | || [A.2] SA_TRT    ||
-    sentinels_self_audit()?;                                                                                         // | || [A.2] SA_SNT    ||
     registers_self_audit()?;                                                                                         // | || [A.2] SA_REG    ||
     readers_self_audit()?;                                                                                           // | || [A.2] SA_RDR    ||
     Ok(())                                                                                                           // | || [A.2] SA_OK     ||
@@ -346,14 +346,14 @@ mod tests {                                                                     
         assert_eq!(regbank_stride_bytes(128), 256);                                                                  // | || [A.3] T3_RB128  ||
         assert_eq!(regbank_stride_bytes(96), 0);                                                                     // | || [A.3] T3_RBNUL  ||
         assert!(crate::chassis::is_chassis_ready());                                                                 // | || [A.3] T3_A5B    ||
+        assert!(crate::sentinels::is_sentinels_ready());                                                             // | || [A.3] T3_A7     ||
         assert!(crate::scan::is_scan_ready());                                                                       // | || [A.3] T3_A6     ||
         assert!(crate::trit::is_trit_ready());                                                                       // | || [A.3] T3_A6T    ||
-        assert!(crate::sentinels::is_sentinels_ready());                                                             // | || [A.3] T3_A7     ||
         assert!(crate::registers::is_registers_ready());                                                             // | || [A.3] T3_A9     ||
         assert!(crate::readers::is_readers_ready());                                                                 // | || [A.3] T3_A11    ||
+        assert!(crate::readers::tablet::is_tablet_reader_ready());                                                   // | || [A.3] T3_A12    ||
         assert!(crate::readers::sentinels::is_sentinel_reader_ready());                                              // | || [A.3] T3_A8     ||
         assert!(crate::readers::registers::is_register_reader_ready());                                              // | || [A.3] T3_A10    ||
-        assert!(crate::readers::tablet::is_tablet_reader_ready());                                                   // | || [A.3] T3_A12    ||
     }                                                                                                                // | || [A.3] T3_END    ||
     // Section 4: Emergence (Cascading Self-Audit & Epilogue Readiness)                                              // | || [A.3] SEC4      ||
     #[test]                                                                                                          // | || [A.3] T4_ATT    ||

@@ -81,6 +81,7 @@
 || | sentinel_symbol_cap : 24                     | sentinel_macro_cap : 32                                             | || [CAP=24B / 32B] ||
 || | sentinel_spec_bytes : 62                     | sentinel_table_bytes : 834                                          | || [62B / 834B]    ||
 || | table_baton_bit_hex : 0x04                   | table_cumulative_mask_hex : 0x07                                    | || [0x04 -> 0x07]  ||
+|| | sentinels_mask_space : 8 | tip_table : 0x04  | hub : omnicode_sentinels_{cfg,flight_card}_t                        | || [HUB: CFG/CARD] ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.4: CONTIGUOUS SENTINEL SUB-BAND PARTITION | Z=0 PARTITION ]--------------------------------------------------+ || [O.4] BANDS     ||
 || | ROOM 2.3: CONTIGUOUS SENTINEL SUB-BAND PARTITION                                                                   | || [O.4] HEADER    ||

@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -369,6 +369,7 @@ c_sentinels_sec2_never_fail(void) OMNI_NOEXCEPT {                               
       || omni_codes_execute(&disarm_m, &guard_cfg, &guard_src, &card) != OMNI_CODES_HALT                             // | || [B.2.1] S2_CH1  ||
       || card.commit_ok != 0U || card.baton_mask != 0U                                                               // | || [B.2.1] S2_CH2  ||
       || omni_codes_execute(&psn_rev, OMNI_NULL, &guard_src, &card) != OMNI_CODES_HALT                               // | || [B.2.1] S2_CH2B ||
+      || card.commit_ok != 0U || card.baton_mask != 0U                                                               // | || [B.2.1] S2_CH2C ||
       || omni_codes_execute(&psn_rev, &guard_cfg, &guard_src, &card) != OMNI_CODES_HALT) {                           // | || [B.2.1] S2_CH3  ||
     return OMNI_CSNT_ROLLBACK;                                                                                       // | || [B.2.1] S2_RC1  ||
   }                                                                                                                  // | || [B.2.1] S2_EC1  ||
@@ -493,6 +494,8 @@ c_sentinels_sec2_never_fail(void) OMNI_NOEXCEPT {                               
         || h_card.commit_ok != 0U || h_card.baton_mask != 0U                                                         // | || [B.2.1] S2_HH2  ||
         || omni_sentinels_execute(&h_void, (omnicode_sentinels_cfg_t *)OMNI_NULL, &h_gsrc, &h_card)                  // | || [B.2.1] S2_HH3A ||
                != OMNI_SENTINELS_HUB_HALT                                                                            // | || [B.2.1] S2_HH3B ||
+        || omni_sentinels_resolve_cfg(&h_void, (omnicode_sentinels_cfg_t *)OMNI_NULL, &h_gsrc)                       // | || [B.2.1] S2_HRSA ||
+               != OMNI_SENTINELS_HUB_HALT                                                                            // | || [B.2.1] S2_HRSB ||
         || omni_sentinels_execute(&h_pois, &h_guard, &h_gsrc, &h_card) != OMNI_SENTINELS_HUB_HALT                    // | || [B.2.1] S2_HH4  ||
         || omni_sentinels_execute(&h_pois, (omnicode_sentinels_cfg_t *)OMNI_NULL, &h_gsrc, &h_card)                  // | || [B.2.1] S2_HH5A ||
                != OMNI_SENTINELS_HUB_HALT                                                                            // | || [B.2.1] S2_HH5B ||
@@ -919,15 +922,19 @@ c_sentinels_triad_gate(void) OMNI_NOEXCEPT {                                    
 /** @brief Verify exact 242/243 boundary and sub-band edge transitions hold cleanly. */                              // | || [A.4.1] DOC_EG  ||
 OMNI_NODISCARD static inline enum omnicode_c_sentinels_verdict                                                       // | || [A.4.1] RET_EG  ||
 c_sentinels_edge_probe(void) OMNI_NOEXCEPT {                                                                         // | || [A.4.1] FN_EG   ||
-  if (omni_sentinels_codes_triad_gate(242U) != -1 || omni_sentinels_codes_triad_gate(246U) != 1                      // | || [A.4.1] EG_CD1  ||
-      || omni_sentinels_codes_triad_gate(243U) != 0) {                                                               // | || [A.4.1] EG_CD2  ||
+  if (omni_sentinels_codes_triad_gate((uint8_t)OMNI_TRYTE5_DATA_MAX) != -1                                           // | || [A.4.1] EG_CD1  ||
+      || omni_sentinels_codes_triad_gate((uint8_t)OMNI_SENTINEL_PROCEED) != 1                                        // | || [A.4.1] EG_CD1B ||
+      || omni_sentinels_codes_triad_gate((uint8_t)OMNI_SENTINEL_HALT) != 0) {                                        // | || [A.4.1] EG_CD2  ||
     return OMNI_CSNT_ROLLBACK;                                                                                       // | || [A.4.1] EG_R1   ||
   }                                                                                                                  // | || [A.4.1] EG_E1   ||
-  if (omni_sentinel_band_for_byte(246U) != (uint8_t)OMNI_BAND_T4_VERDICTS                                            // | || [A.4.1] EG_B1   ||
-      || omni_sentinel_band_for_byte(247U) != (uint8_t)OMNI_BAND_DOMAIN_ESCAPE                                       // | || [A.4.1] EG_B2   ||
-      || omni_sentinel_band_for_byte(248U) != (uint8_t)OMNI_BAND_HARDWARE_TRAPS                                      // | || [A.4.1] EG_B3   ||
-      || omni_sentinel_band_for_byte(254U) != (uint8_t)OMNI_BAND_HARDWARE_TRAPS                                      // | || [A.4.1] EG_B4   ||
-      || omni_sentinel_band_for_byte(255U) != (uint8_t)OMNI_BAND_NULL_ANCHOR) {                                      // | || [A.4.1] EG_B5   ||
+  if (omni_sentinel_band_for_byte((uint8_t)OMNI_SENTINEL_PROCEED) != (uint8_t)OMNI_BAND_T4_VERDICTS                  // | || [A.4.1] EG_B1   ||
+      || omni_sentinel_band_for_byte((uint8_t)OMNI_SENTINEL_ESCAPE_DOMAIN)                                           // | || [A.4.1] EG_B2A  ||
+             != (uint8_t)OMNI_BAND_DOMAIN_ESCAPE                                                                     // | || [A.4.1] EG_B2B  ||
+      || omni_sentinel_band_for_byte((uint8_t)OMNI_TRAP_BUS) != (uint8_t)OMNI_BAND_HARDWARE_TRAPS                    // | || [A.4.1] EG_B3   ||
+      || omni_sentinel_band_for_byte((uint8_t)OMNI_TRAP_RESERVED)                                                    // | || [A.4.1] EG_B4A  ||
+             != (uint8_t)OMNI_BAND_HARDWARE_TRAPS                                                                    // | || [A.4.1] EG_B4B  ||
+      || omni_sentinel_band_for_byte((uint8_t)OMNI_SENTINEL_NULL)                                                    // | || [A.4.1] EG_B5A  ||
+             != (uint8_t)OMNI_BAND_NULL_ANCHOR) {                                                                    // | || [A.4.1] EG_B5B  ||
     return OMNI_CSNT_ROLLBACK;                                                                                       // | || [A.4.1] EG_R2   ||
   }                                                                                                                  // | || [A.4.1] EG_E2   ||
   return OMNI_CSNT_PROCEED;                                                                                        // ==| || [A.4.1] EG_OK   ||

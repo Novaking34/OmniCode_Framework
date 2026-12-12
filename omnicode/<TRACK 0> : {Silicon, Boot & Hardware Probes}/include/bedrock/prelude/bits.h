@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-10                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -206,6 +206,7 @@ enum omnicode_prelude_bits_axioms {                                             
 /** @brief Named shift-width constants (zero bare literals in Block 3 bswap & bitscan logic). */                     // | || [O.3.2] DOC_SHC ||
 enum omnicode_bits_shift_consts {                                                                                    // | || [O.3.2] SH_ENUM ||
   OMNI_BITS_SH_MASK7 = 7,   /**< Safe 8-bit shift clamp mask (0..7). */                                              // | || [O.3.2] SH_M7   ||
+  OMNI_BITS_SH_MASK15 = 15, /**< Safe 16-bit shift clamp mask (0..15). */                                            // | || [O.3.2] SH_M15  ||
   OMNI_BITS_SH_MASK31 = 31, /**< Safe 32-bit shift clamp mask (0..31). */                                            // | || [O.3.2] SH_M31  ||
   OMNI_BITS_SH_MASK63 = 63, /**< Safe 64-bit shift clamp mask (0..63). */                                            // | || [O.3.2] SH_M63  ||
   OMNI_BITS_SH_8 = 8,       /**< 1-byte shift width (8 bits). */                                                     // | || [O.3.2] SH_8    ||
@@ -218,6 +219,8 @@ enum omnicode_bits_shift_consts {                                               
 };                                                                                                                   // | || [O.3.2] SH_END  ||
 /** @brief Full 8-bit all-ones mask (0xFF). */                                                                       // | || [O.3.2] DOC_FF  ||
 #define OMNI_B_FF_ OMNI_U_CONST(0xFF)                                                                                // | || [PIN] B_FF      ||
+/** @brief Full 16-bit all-ones mask (0xFFFF). */                                                                    // | || [O.3.2] DOC_F16 ||
+#define OMNI_B_F16_ OMNI_U_CONST(0xFFFF)                                                                             // | || [PIN] B_F16     ||
 /** @brief Lower-byte mask for 16-bit byte swap (0x00FF). */                                                         // | || [O.3.2] DOC_16L ||
 #define OMNI_B_16LO_ OMNI_U_CONST(0x00FF)                                                                            // | || [PIN] B_16LO    ||
 /** @brief Upper-byte mask for 16-bit byte swap (0xFF00). */                                                         // | || [O.3.2] DOC_16H ||
@@ -238,44 +241,70 @@ enum omnicode_bits_shift_consts {                                               
 #define OMNI_B_SIZE_MAX_ (~((size_t)0U))                                                                             // | || [PIN] SIZE_MAX  ||
 /** @brief Internal helper: true when bit width w >= 8. */                                                           // | || [O.3.2] DOC_G8  ||
 #define OMNI_B_GE8_(w) (((unsigned int)(w)) >= OMNI_BITS_MAX_SHIFT8)                                                 // | || [O.3.2] H_GE8   ||
+/** @brief Internal helper: true when bit width w >= 16. */                                                          // | || [O.3.2] DOC_G16 ||
+#define OMNI_B_GE16_(w) (((unsigned int)(w)) >= OMNI_BITS_MAX_SHIFT16)                                               // | || [O.3.2] H_GE16  ||
 /** @brief Internal helper: true when bit width w >= 32. */                                                          // | || [O.3.2] DOC_G32 ||
 #define OMNI_B_GE32_(w) (((unsigned int)(w)) >= OMNI_BITS_MAX_SHIFT32)                                               // | || [O.3.2] H_GE32  ||
 /** @brief Internal helper: true when bit width w >= 64. */                                                          // | || [O.3.2] DOC_G64 ||
 #define OMNI_B_GE64_(w) (((unsigned int)(w)) >= OMNI_BITS_MAX_SHIFT64)                                               // | || [O.3.2] H_GE64  ||
 /** @brief Internal helper: safe masked 8-bit shift count (s & 7). */                                                // | || [O.3.2] DOC_K7  ||
 #define OMNI_B_S7_(s) (((unsigned int)(s)) & OMNI_BITS_SH_MASK7)                                                     // | || [O.3.2] H_S7    ||
+/** @brief Internal helper: safe masked 16-bit shift count (s & 15). */                                              // | || [O.3.2] DOC_K15 ||
+#define OMNI_B_S15_(s) (((unsigned int)(s)) & OMNI_BITS_SH_MASK15)                                                   // | || [O.3.2] H_S15   ||
 /** @brief Internal helper: safe masked 32-bit shift count (s & 31). */                                              // | || [O.3.2] DOC_K31 ||
 #define OMNI_B_S31_(s) (((unsigned int)(s)) & OMNI_BITS_SH_MASK31)                                                   // | || [O.3.2] H_S31   ||
 /** @brief Internal helper: safe masked 64-bit shift count (s & 63). */                                              // | || [O.3.2] DOC_K63 ||
 #define OMNI_B_S63_(s) (((unsigned int)(s)) & OMNI_BITS_SH_MASK63)                                                   // | || [O.3.2] H_S63   ||
 /** @brief Internal helper: masked raw 8-bit low-bit mask ((1U << (w & 7)) - 1U). */                                 // | || [O.3.2] DOC_R8  ||
 #define OMNI_B_M8_(w) ((1U << OMNI_B_S7_(w)) - 1U)                                                                   // | || [O.3.2] H_M8    ||
+/** @brief Internal helper: masked raw 16-bit low-bit mask ((1U << (w & 15)) - 1U). */                               // | || [O.3.2] DOC_R16 ||
+#define OMNI_B_M16_(w) ((1U << OMNI_B_S15_(w)) - 1U)                                                                 // | || [O.3.2] H_M16   ||
 /** @brief Internal helper: masked raw 32-bit low-bit mask. */                                                       // | || [O.3.2] DOC_R32 ||
 #define OMNI_B_M32_(w) ((((uint32_t)1U) << OMNI_B_S31_(w)) - 1U)                                                     // | || [O.3.2] H_M32   ||
 /** @brief Internal helper: masked raw 64-bit low-bit mask. */                                                       // | || [O.3.2] DOC_R64 ||
 #define OMNI_B_M64_(w) ((((uint64_t)1U) << OMNI_B_S63_(w)) - 1U)                                                     // | || [O.3.2] H_M64   ||
-/** @brief Internal helper: zero-UB right-shift for 8-bit extract. */                                                // | || [O.3.2] DOC_SR8 ||
-#define OMNI_B_SR8_(v, s) (OMNI_B_GE8_(s) ? 0U : (((unsigned int)(uint8_t)(v)) >> OMNI_B_S7_(s)))                    // | || [O.3.2] H_SR8   ||
-/** @brief Internal helper: zero-UB right-shift for 32-bit extract. */                                               // | || [O.3.2] DOC_S32 ||
-#define OMNI_B_SR32_(v, s) (OMNI_B_GE32_(s) ? 0U : (((uint32_t)(v)) >> OMNI_B_S31_(s)))                              // | || [O.3.2] H_SR32  ||
-/** @brief Internal helper: zero-UB right-shift for 64-bit extract. */                                               // | || [O.3.2] DOC_S64 ||
-#define OMNI_B_SR64_(v, s) (OMNI_B_GE64_(s) ? ((uint64_t)0U) : (((uint64_t)(v)) >> OMNI_B_S63_(s)))                  // | || [O.3.2] H_SR64  ||
 /** @brief Internal helper: cast expression cleanly to unsigned int. */                                              // | || [O.3.2] DOC_UI  ||
 #define OMNI_B_U_(x) ((unsigned int)(x))                                                                             // | || [O.3.2] H_UI    ||
 /** @brief Internal helper: cast expression cleanly to uint64_t. */                                                  // | || [O.3.2] DOC_U64 ||
 #define OMNI_B_U64_(x) ((uint64_t)(x))                                                                               // | || [O.3.2] H_U64   ||
+/** @brief Internal helper: zero 64-bit unsigned sentinel. */                                                        // | || [O.3.2] DOC_Z64 ||
+#define OMNI_B_Z64_ OMNI_B_U64_(0U)                                                                                  // | || [O.3.2] H_Z64   ||
+/** @brief Internal helper: zero-UB right-shift for 8-bit extract. */                                                // | || [O.3.2] DOC_SR8 ||
+#define OMNI_B_SR8_(v, s) (OMNI_B_GE8_(s) ? 0U : (OMNI_B_U_((uint8_t)(v)) >> OMNI_B_S7_(s)))                         // | || [O.3.2] H_SR8   ||
+/** @brief Internal helper: zero-UB right-shift for 16-bit extract. */                                               // | || [O.3.2] DOC_SR6 ||
+#define OMNI_B_SR16_(v, s) (OMNI_B_GE16_(s) ? 0U : (OMNI_B_U_((uint16_t)(v)) >> OMNI_B_S15_(s)))                     // | || [O.3.2] H_SR16  ||
+/** @brief Internal helper: zero-UB right-shift for 32-bit extract. */                                               // | || [O.3.2] DOC_S32 ||
+#define OMNI_B_SR32_(v, s) (OMNI_B_GE32_(s) ? 0U : (((uint32_t)(v)) >> OMNI_B_S31_(s)))                              // | || [O.3.2] H_SR32  ||
+/** @brief Internal helper: zero-UB right-shift for 64-bit extract. */                                               // | || [O.3.2] DOC_S64 ||
+#define OMNI_B_SR64_(v, s) (OMNI_B_GE64_(s) ? OMNI_B_Z64_ : (OMNI_B_U64_(v) >> OMNI_B_S63_(s)))                      // | || [O.3.2] H_SR64  ||
 /** @brief Internal helper: shifted field mask for 8-bit insert clear/set. */                                        // | || [O.3.2] DOC_SM8 ||
 #define OMNI_B_SM8_(s, w) (OMNI_B_GE8_(s) ? 0U : (OMNI_B_U_(OMNI_BITS_MASK_U8(w)) << OMNI_B_S7_(s)))                 // | || [O.3.2] H_SM8   ||
 /** @brief Internal helper: cleared 8-bit destination outside target field. */                                       // | || [O.3.2] DOC_C8  ||
-#define OMNI_B_C8_(d, s, w) (((unsigned int)(uint8_t)(d)) & (~OMNI_B_SM8_(s, w)))                                    // | || [O.3.2] H_C8    ||
+#define OMNI_B_C8_(d, s, w) (OMNI_B_U_((uint8_t)(d)) & (~OMNI_B_SM8_(s, w)))                                         // | || [O.3.2] H_C8    ||
 /** @brief Internal helper: shifted 8-bit payload masked into target field. */                                       // | || [O.3.2] DOC_L8  ||
-#define OMNI_B_L8_(v, s, w) ((((unsigned int)(v)) << OMNI_B_S7_(s)) & OMNI_B_SM8_(s, w))                             // | || [O.3.2] H_L8    ||
+#define OMNI_B_L8_(v, s, w) ((OMNI_B_U_(v) << OMNI_B_S7_(s)) & OMNI_B_SM8_(s, w))                                    // | || [O.3.2] H_L8    ||
+/** @brief Internal helper: promoted 16-bit low-bit mask for field insert. */                                        // | || [O.3.2] DOC_KM6 ||
+#define OMNI_B_KM16_(w) OMNI_B_U_(OMNI_BITS_MASK_U16(w))                                                             // | || [O.3.2] H_KM16  ||
+/** @brief Internal helper: shifted field mask for 16-bit insert clear/set. */                                       // | || [O.3.2] DOC_SM6 ||
+#define OMNI_B_SM16_(s, w) (OMNI_B_GE16_(s) ? 0U : (OMNI_B_KM16_(w) << OMNI_B_S15_(s)))                              // | || [O.3.2] H_SM16  ||
+/** @brief Internal helper: cleared 16-bit destination outside target field. */                                      // | || [O.3.2] DOC_C16 ||
+#define OMNI_B_C16_(d, s, w) (OMNI_B_U_((uint16_t)(d)) & (~OMNI_B_SM16_(s, w)))                                      // | || [O.3.2] H_C16   ||
+/** @brief Internal helper: shifted 16-bit payload masked into target field. */                                      // | || [O.3.2] DOC_L16 ||
+#define OMNI_B_L16_(v, s, w) ((OMNI_B_U_(v) << OMNI_B_S15_(s)) & OMNI_B_SM16_(s, w))                                 // | || [O.3.2] H_L16   ||
 /** @brief Internal helper: shifted field mask for 32-bit insert clear/set. */                                       // | || [O.3.2] DOC_SM3 ||
 #define OMNI_B_SM32_(s, w) (OMNI_B_GE32_(s) ? 0U : (OMNI_BITS_MASK_U32(w) << OMNI_B_S31_(s)))                        // | || [O.3.2] H_SM32  ||
 /** @brief Internal helper: cleared 32-bit destination outside target field. */                                      // | || [O.3.2] DOC_C32 ||
 #define OMNI_B_C32_(d, s, w) (((uint32_t)(d)) & (~OMNI_B_SM32_(s, w)))                                               // | || [O.3.2] H_C32   ||
 /** @brief Internal helper: shifted 32-bit payload masked into target field. */                                      // | || [O.3.2] DOC_L32 ||
 #define OMNI_B_L32_(v, s, w) ((((uint32_t)(v)) << OMNI_B_S31_(s)) & OMNI_B_SM32_(s, w))                              // | || [O.3.2] H_L32   ||
+/** @brief Internal helper: 64-bit low-bit mask alias for field insert. */                                           // | || [O.3.2] DOC_K64 ||
+#define OMNI_B_KM64_(w) OMNI_BITS_MASK_U64(w)                                                                        // | || [O.3.2] H_KM64  ||
+/** @brief Internal helper: shifted field mask for 64-bit insert clear/set. */                                       // | || [O.3.2] DOC_S64 ||
+#define OMNI_B_SM64_(s, w) (OMNI_B_GE64_(s) ? OMNI_B_Z64_ : (OMNI_B_KM64_(w) << OMNI_B_S63_(s)))                     // | || [O.3.2] H_SM64  ||
+/** @brief Internal helper: cleared 64-bit destination outside target field. */                                      // | || [O.3.2] DOC_C64 ||
+#define OMNI_B_C64_(d, s, w) (OMNI_B_U64_(d) & (~OMNI_B_SM64_(s, w)))                                                // | || [O.3.2] H_C64   ||
+/** @brief Internal helper: shifted 64-bit payload masked into target field. */                                      // | || [O.3.2] DOC_L64 ||
+#define OMNI_B_L64_(v, s, w) ((OMNI_B_U64_(v) << OMNI_B_S63_(s)) & OMNI_B_SM64_(s, w))                               // | || [O.3.2] H_L64   ||
 /** @brief 16-bit void/poison sentinel (0xFFFF = paired 0xFF TRIT_NULL_SENTINEL). */                                 // | || [O.3.2] DOC_V16 ||
 #define OMNI_BITS_VOID_U16 ((uint16_t)OMNI_U_CONST(0xFFFF))                                                          // | || [PIN] VOID16    ||
 /** @brief 32-bit void/poison ABI revision tag sentinel (0xFFFFFFFF). */                                             // | || [O.3.2] DOC_V32 ||
@@ -631,22 +660,38 @@ OMNI_NODISCARD static inline uint8_t omni_popcount64(uint64_t v) OMNI_NOEXCEPT {
   return n;                                                                                                        // ==| || [B.1.2] PC6_FR  ||
 #endif                                                                                                               // | || [B.1.2] PC6_EN  ||
 }                                                                                                                    // | || [B.1.2] END_PC6 ||
+/** @brief Return odd parity (popcount mod 2: 0 or 1) of uint32_t in O(1). */                                        // | || [B.1.2] DOC_PR3 ||
+OMNI_NODISCARD static inline uint8_t omni_parity32(uint32_t v) OMNI_NOEXCEPT {                                       // | || [B.1.2] FN_PR3  ||
+  return (uint8_t)(omni_popcount32(v) & 1U);                                                                       // ==| || [B.1.2] RT_PR3  ||
+}                                                                                                                    // | || [B.1.2] END_PR3 ||
+/** @brief Return odd parity (popcount mod 2: 0 or 1) of uint64_t in O(1). */                                        // | || [B.1.2] DOC_PR6 ||
+OMNI_NODISCARD static inline uint8_t omni_parity64(uint64_t v) OMNI_NOEXCEPT {                                       // | || [B.1.2] FN_PR6  ||
+  return (uint8_t)(omni_popcount64(v) & 1U);                                                                       // ==| || [B.1.2] RT_PR6  ||
+}                                                                                                                    // | || [B.1.2] END_PR6 ||
 /** @brief Zero-UB constant-expression 8-bit low-bit mask of width w (w >= 8 yields 0xFF). */                        // | || [B.1.2] DOC_MU8 ||
 #define OMNI_BITS_MASK_U8(w) ((uint8_t)(OMNI_B_GE8_(w) ? OMNI_B_FF_ : OMNI_B_M8_(w)))                                // | || [B.1.2] MAC_M8  ||
+/** @brief Zero-UB constant-expression 16-bit low-bit mask of width w (w >= 16 yields 0xFFFF). */                    // | || [B.1.2] DOC_M16 ||
+#define OMNI_BITS_MASK_U16(w) ((uint16_t)(OMNI_B_GE16_(w) ? OMNI_B_F16_ : OMNI_B_M16_(w)))                           // | || [B.1.2] MAC_M16 ||
 /** @brief Zero-UB constant-expression 32-bit low-bit mask of width w (w >= 32 -> 0xFFFFFFFF). */                    // | || [B.1.2] DOC_M32 ||
 #define OMNI_BITS_MASK_U32(w) ((uint32_t)(OMNI_B_GE32_(w) ? OMNI_B_F32_ : OMNI_B_M32_(w)))                           // | || [B.1.2] MAC_M32 ||
 /** @brief Zero-UB constant-expression 64-bit low-bit mask of width w (w >= 64 yields ~0ULL). */                     // | || [B.1.2] DOC_M64 ||
 #define OMNI_BITS_MASK_U64(w) ((uint64_t)(OMNI_B_GE64_(w) ? OMNI_B_F64_ : OMNI_B_M64_(w)))                           // | || [B.1.2] MAC_M64 ||
 /** @brief Zero-UB constant-expression 8-bit bitfield extract (shift >= 8 yields 0). */                              // | || [B.1.2] DOC_EX8 ||
 #define OMNI_BITS_EXTRACT_U8(v, s, w) ((uint8_t)(OMNI_B_SR8_(v, s) & OMNI_BITS_MASK_U8(w)))                          // | || [B.1.2] MAC_E8  ||
+/** @brief Zero-UB constant-expression 16-bit bitfield extract (shift >= 16 yields 0). */                            // | || [B.1.2] DOC_E16 ||
+#define OMNI_BITS_EXTRACT_U16(v, s, w) ((uint16_t)(OMNI_B_SR16_(v, s) & OMNI_BITS_MASK_U16(w)))                      // | || [B.1.2] MAC_E16 ||
 /** @brief Zero-UB constant-expression 32-bit bitfield extract (shift >= 32 yields 0). */                            // | || [B.1.2] DOC_E32 ||
 #define OMNI_BITS_EXTRACT_U32(v, s, w) ((uint32_t)(OMNI_B_SR32_(v, s) & OMNI_BITS_MASK_U32(w)))                      // | || [B.1.2] MAC_E32 ||
 /** @brief Zero-UB constant-expression 64-bit bitfield extract (shift >= 64 yields 0). */                            // | || [B.1.2] DOC_E64 ||
 #define OMNI_BITS_EXTRACT_U64(v, s, w) ((uint64_t)(OMNI_B_SR64_(v, s) & OMNI_BITS_MASK_U64(w)))                      // | || [B.1.2] MAC_E64 ||
 /** @brief Zero-UB constant-expression 8-bit bitfield insert preserving untouched bits. */                           // | || [B.1.2] DOC_IN8 ||
 #define OMNI_BITS_INSERT_U8(d, v, s, w) ((uint8_t)(OMNI_B_C8_(d, s, w) | OMNI_B_L8_(v, s, w)))                       // | || [B.1.2] MAC_I8  ||
+/** @brief Zero-UB constant-expression 16-bit bitfield insert preserving untouched bits. */                          // | || [B.1.2] DOC_I16 ||
+#define OMNI_BITS_INSERT_U16(d, v, s, w) ((uint16_t)(OMNI_B_C16_(d, s, w) | OMNI_B_L16_(v, s, w)))                   // | || [B.1.2] MAC_I16 ||
 /** @brief Zero-UB constant-expression 32-bit bitfield insert preserving untouched bits. */                          // | || [B.1.2] DOC_I32 ||
 #define OMNI_BITS_INSERT_U32(d, v, s, w) ((uint32_t)(OMNI_B_C32_(d, s, w) | OMNI_B_L32_(v, s, w)))                   // | || [B.1.2] MAC_I32 ||
+/** @brief Zero-UB constant-expression 64-bit bitfield insert preserving untouched bits. */                          // | || [B.1.2] DOC_I64 ||
+#define OMNI_BITS_INSERT_U64(d, v, s, w) ((uint64_t)(OMNI_B_C64_(d, s, w) | OMNI_B_L64_(v, s, w)))                   // | || [B.1.2] MAC_I64 ||
 /** @brief Checked 64-bit left shift trapping shift >= 64 or OMNI_NULL sink as -1:ROLLBACK. */                       // | || [B.1.2] DOC_SHL ||
 OMNI_NODISCARD static inline enum omnicode_bits_status omni_bits_shl64_checked(                                      // | || [B.1.2] FN_SHL  ||
     uint64_t val,                                                                                                    // | || [B.1.2] SHL_P1  ||
@@ -658,6 +703,41 @@ OMNI_NODISCARD static inline enum omnicode_bits_status omni_bits_shl64_checked( 
   *out_val = val << shift;                                                                                           // | || [B.1.2] SHL_WR  ||
   return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] SHL_OK  ||
 }                                                                                                                    // | || [B.1.2] END_SHL ||
+/** @brief Checked 64-bit right shift trapping shift >= 64 or OMNI_NULL sink as -1:ROLLBACK. */                      // | || [B.1.2] DOC_SHR ||
+OMNI_NODISCARD static inline enum omnicode_bits_status omni_bits_shr64_checked(                                      // | || [B.1.2] FN_SHR  ||
+    uint64_t val,                                                                                                    // | || [B.1.2] SHR_P1  ||
+    uint8_t shift,                                                                                                   // | || [B.1.2] SHR_P2  ||
+    uint64_t *OMNI_RESTRICT out_val                                                                                  // | || [B.1.2] SHR_P3  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] SHR_OPN ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.1.2] SHR_TH1 ||
+      (out_val == OMNI_NULL) || ((unsigned int)shift >= OMNI_BITS_MAX_SHIFT64), OMNI_BITS_ROLLBACK);                 // | || [B.1.2] SHR_TH2 ||
+  *out_val = val >> shift;                                                                                           // | || [B.1.2] SHR_WR  ||
+  return OMNI_BITS_PROCEED;                                                                                        // ==| || [B.1.2] SHR_OK  ||
+}                                                                                                                    // | || [B.1.2] END_SHR ||
+/** @brief Zero-UB branchless 32-bit rotate-left (mod 32; safe at shift == 0 and >= 32). */                          // | || [B.1.2] DOC_RL3 ||
+OMNI_NODISCARD static inline uint32_t omni_rotl32(uint32_t v, uint8_t shift) OMNI_NOEXCEPT {                         // | || [B.1.2] FN_RL3  ||
+  const unsigned int k = OMNI_B_S31_(shift);                                                                         // | || [B.1.2] RL3_K   ||
+  const unsigned int rk = OMNI_B_S31_(OMNI_BITS_MAX_SHIFT32 - k);                                                    // | || [B.1.2] RL3_RK  ||
+  return (v << k) | (v >> rk);                                                                                     // ==| || [B.1.2] RL3_RET ||
+}                                                                                                                    // | || [B.1.2] END_RL3 ||
+/** @brief Zero-UB branchless 32-bit rotate-right (mod 32; safe at shift == 0 and >= 32). */                         // | || [B.1.2] DOC_RR3 ||
+OMNI_NODISCARD static inline uint32_t omni_rotr32(uint32_t v, uint8_t shift) OMNI_NOEXCEPT {                         // | || [B.1.2] FN_RR3  ||
+  const unsigned int k = OMNI_B_S31_(shift);                                                                         // | || [B.1.2] RR3_K   ||
+  const unsigned int lk = OMNI_B_S31_(OMNI_BITS_MAX_SHIFT32 - k);                                                    // | || [B.1.2] RR3_LK  ||
+  return (v >> k) | (v << lk);                                                                                     // ==| || [B.1.2] RR3_RET ||
+}                                                                                                                    // | || [B.1.2] END_RR3 ||
+/** @brief Zero-UB branchless 64-bit rotate-left (mod 64; safe at shift == 0 and >= 64). */                          // | || [B.1.2] DOC_RL6 ||
+OMNI_NODISCARD static inline uint64_t omni_rotl64(uint64_t v, uint8_t shift) OMNI_NOEXCEPT {                         // | || [B.1.2] FN_RL6  ||
+  const unsigned int k = OMNI_B_S63_(shift);                                                                         // | || [B.1.2] RL6_K   ||
+  const unsigned int rk = OMNI_B_S63_(OMNI_BITS_MAX_SHIFT64 - k);                                                    // | || [B.1.2] RL6_RK  ||
+  return (v << k) | (v >> rk);                                                                                     // ==| || [B.1.2] RL6_RET ||
+}                                                                                                                    // | || [B.1.2] END_RL6 ||
+/** @brief Zero-UB branchless 64-bit rotate-right (mod 64; safe at shift == 0 and >= 64). */                         // | || [B.1.2] DOC_RR6 ||
+OMNI_NODISCARD static inline uint64_t omni_rotr64(uint64_t v, uint8_t shift) OMNI_NOEXCEPT {                         // | || [B.1.2] FN_RR6  ||
+  const unsigned int k = OMNI_B_S63_(shift);                                                                         // | || [B.1.2] RR6_K   ||
+  const unsigned int lk = OMNI_B_S63_(OMNI_BITS_MAX_SHIFT64 - k);                                                    // | || [B.1.2] RR6_LK  ||
+  return (v >> k) | (v << lk);                                                                                     // ==| || [B.1.2] RR6_RET ||
+}                                                                                                                    // | || [B.1.2] END_RR6 ||
 /** @brief Constant-expression power-of-two predicate for unsigned 64-bit values (0 -> false). */                    // | || [B.1.2] DOC_PW2 ||
 #define OMNI_IS_POW2_U64(x) (OMNI_B_U64_(x) != 0U && (OMNI_B_U64_(x) & (OMNI_B_U64_(x) - 1U)) == 0U)                 // | || [B.1.2] MAC_P2  ||
 /** @brief Return true iff 32-bit unsigned integer x is a strict power of two (x > 0). */                            // | || [B.1.2] DOC_P32 ||
@@ -864,8 +944,10 @@ OMNI_STATIC_ASSERT(                                                             
         && (OMNI_BITS_MAX_ALIGN_POW2 >= OMNI_BITS_ALIGN_ABS_MIN)                                                     // | || [A.1.1] ALN_B   ||
         && (OMNI_BITS_MAX_ALIGN_POW2 <= OMNI_BITS_ALIGN_ABS_MAX)                                                     // | || [A.1.1] ALN_C   ||
         && (OMNI_BITS_EXTRACT_U8(0xD5U, 3U, 3U) == 2U)                                                               // | || [A.1.1] ALN_D   ||
-        && (OMNI_BITS_INSERT_U8(0x00U, 5U, 5U, 3U) == 0xA0U),                                                        // | || [A.1.1] ALN_E   ||
-    prelude_bits_align_ce_pin, "MAX_ALIGN_POW2 and constant-expr U8 bitfield macros must hold"                       // | || [A.1.1] ALN_MSG ||
+        && (OMNI_BITS_INSERT_U8(0x00U, 5U, 5U, 3U) == 0xA0U)                                                         // | || [A.1.1] ALN_E   ||
+        && (OMNI_BITS_EXTRACT_U16(0x1234U, 4U, 8U) == 0x23U)                                                         // | || [A.1.1] ALN_F   ||
+        && (OMNI_BITS_INSERT_U16(0x1234U, 0xABU, 4U, 8U) == 0x1AB4U),                                                // | || [A.1.1] ALN_G   ||
+    prelude_bits_align_ce_pin, "MAX_ALIGN_POW2 and constant-expr U8/U16 bitfield macros must hold"                   // | || [A.1.1] ALN_MSG ||
 );                                                                                                                 // ==| || [A.1.1] ALN_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] POD_OPN ||
     (OMNI_BITS_BATON_BIT == OMNI_U_CONST(32)) && (OMNI_BITS_UPSTREAM_MASK == OMNI_U_CONST(15))                       // | || [A.1.1] POD_A   ||
@@ -970,6 +1052,9 @@ omni_bits_sec2_never_fail(void) OMNI_NOEXCEPT {                                 
       && (omni_bits_shl64_checked(1U, (uint8_t)OMNI_BITS_MAX_SHIFT64, &sh_out)                                       // | || [A.2.1] RBK_7A  ||
           == OMNI_BITS_ROLLBACK)                                                                                     // | || [A.2.1] RBK_7B  ||
       && (omni_bits_shl64_checked(1U, 1U, (uint64_t *)OMNI_NULL) == OMNI_BITS_ROLLBACK)                              // | || [A.2.1] RBK_8   ||
+      && (omni_bits_shr64_checked(1U, (uint8_t)OMNI_BITS_MAX_SHIFT64, &sh_out)                                       // | || [A.2.1] RBK_8A  ||
+          == OMNI_BITS_ROLLBACK)                                                                                     // | || [A.2.1] RBK_8B  ||
+      && (omni_bits_shr64_checked(1U, 1U, (uint64_t *)OMNI_NULL) == OMNI_BITS_ROLLBACK)                              // | || [A.2.1] RBK_8C  ||
       && (omni_align_up_size(OMNI_B_SIZE_MAX_, (size_t)OMNI_BITS_SH_8, &aln_out)                                     // | || [A.2.1] RBK_9A  ||
           == OMNI_BITS_ROLLBACK)                                                                                     // | || [A.2.1] RBK_9B  ||
       && (omni_bits_eval_align(1U, (size_t)OMNI_BITS_NON_POW2_3) == OMNI_BITS_ROLLBACK)                              // | || [A.2.1] RBK_10  ||
@@ -993,9 +1078,25 @@ omni_bits_sec2_never_fail(void) OMNI_NOEXCEPT {                                 
       && (omni_popcount32(OMNI_B_F32_) == (uint8_t)OMNI_BITS_MAX_SHIFT32)                                            // | || [A.2.1] SC_P32  ||
       && (omni_popcount64(OMNI_B_F64_) == (uint8_t)OMNI_BITS_MAX_SHIFT64)                                            // | || [A.2.1] SC_P64  ||
       && (omni_bits_shl64_checked(1U, (uint8_t)OMNI_BITS_SH_8, &sh_out) == OMNI_BITS_PROCEED)                        // | || [A.2.1] SC_SHL  ||
-      && (sh_out == (uint64_t)256U) && (OMNI_BITS_EXTRACT_U8(0xFFU, 8U, 3U) == 0U)                                   // | || [A.2.1] SC_EX8  ||
+      && (sh_out == (uint64_t)256U)                                                                                  // | || [A.2.1] SC_SHLV ||
+      && (omni_bits_shr64_checked(sh_out, (uint8_t)OMNI_BITS_SH_8, &sh_out) == OMNI_BITS_PROCEED)                    // | || [A.2.1] SC_SHR  ||
+      && (sh_out == (uint64_t)1U)                                                                                    // | || [A.2.1] SC_SHRV ||
+      && (omni_rotl32(OMNI_BITS_VEC_SW32, 0U) == OMNI_BITS_VEC_SW32)                                                 // | || [A.2.1] SC_RL30 ||
+      && (omni_rotr32(omni_rotl32(OMNI_BITS_VEC_SW32, (uint8_t)OMNI_BITS_SH_8),                                      // | || [A.2.1] SC_RR3A ||
+              (uint8_t)OMNI_BITS_SH_8)                                                                               // | || [A.2.1] SC_RR3B ||
+          == OMNI_BITS_VEC_SW32)                                                                                     // | || [A.2.1] SC_RR3C ||
+      && (omni_rotl64(vec64, 0U) == vec64)                                                                           // | || [A.2.1] SC_RL60 ||
+      && (omni_rotr64(omni_rotl64(vec64, (uint8_t)OMNI_BITS_SH_8),                                                   // | || [A.2.1] SC_RR6A ||
+              (uint8_t)OMNI_BITS_SH_8)                                                                               // | || [A.2.1] SC_RR6B ||
+          == vec64)                                                                                                  // | || [A.2.1] SC_RR6C ||
+      && (omni_parity32(0U) == 0U) && (omni_parity32(1U) == 1U) && (omni_parity32(3U) == 0U)                         // | || [A.2.1] SC_PR3  ||
+      && (omni_parity64(0U) == 0U) && (omni_parity64(OMNI_B_MSB64_) == 1U)                                           // | || [A.2.1] SC_PR6  ||
+      && (OMNI_BITS_EXTRACT_U8(0xFFU, 8U, 3U) == 0U)                                                                 // | || [A.2.1] SC_EX8  ||
+      && (OMNI_BITS_EXTRACT_U16(OMNI_BITS_VEC_SW16, 4U, 8U) == 0x23U)                                                // | || [A.2.1] SC_EX16 ||
+      && (OMNI_BITS_INSERT_U16(OMNI_BITS_VEC_SW16, 0xAAU, 4U, 8U) == 0x1AA4U)                                        // | || [A.2.1] SC_IN16 ||
       && (OMNI_BITS_EXTRACT_U32(OMNI_BITS_VEC_SW32, 8U, 8U) == 0x56U)                                                // | || [A.2.1] SC_EX32 ||
-      && (OMNI_BITS_INSERT_U32(OMNI_BITS_VEC_SW32, 0xAAU, 8U, 8U) == 0x1234AA78U);                                   // | || [A.2.1] SC_IN32 ||
+      && (OMNI_BITS_INSERT_U32(OMNI_BITS_VEC_SW32, 0xAAU, 8U, 8U) == 0x1234AA78U)                                    // | || [A.2.1] SC_IN32 ||
+      && (OMNI_BITS_EXTRACT_U64(OMNI_BITS_INSERT_U64(vec64, 0xAAU, 40U, 8U), 40U, 8U) == 0xAAU);                     // | || [A.2.1] SC_IN64 ||
   aln_ok = !omni_is_pow2_u32(0U) && !omni_is_pow2_u64(0U) && !omni_is_pow2_size(3U)                                  // | || [A.2.1] AL_NP2  ||
       && (omni_align_down_size(13U, 8U) == 8U) && (omni_align_down_size(13U, 3U) == 0U)                              // | || [A.2.1] AL_DN   ||
       && (omni_align_up_size(13U, 8U, &aln_out) == OMNI_BITS_PROCEED) && (aln_out == 16U)                            // | || [A.2.1] AL_UP   ||
@@ -1206,15 +1307,23 @@ omni_bits_macro_clarity(void) OMNI_NOEXCEPT {                                   
   s_ground = omni_bits_t4_meet(omni_bits_sec1_always_pass(true), s24);                                               // | || [A.5.1] MAC_CGN ||
   return omni_bits_macro_from_ground(s_ground);                                                                    // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 bit proof sections via T4 meet-lattice (single-pass sec2). */                               // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 bit proof sections via Twin-Rail T4 meet-lattice (1x sec2). */                              // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_bits_status                                                               // | || [A.5.1] RET_VRD ||
 omni_bits_audit_verdict(const omnicode_bits_cfg_t *cfg) OMNI_NOEXCEPT {                                              // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_bits_status s1 = omni_bits_sec1_always_pass(true);                                             // | || [A.5.1] VRD_S1  ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_DIALECT_SEALED != 0U)                                                   // | || [A.5.1] VRD_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ATTRS_SEALED != 0U) && ((uint32_t)OMNI_PRELUDE_TRIAD_SEALED != 0U)                  // | || [A.5.1] VRD_UP2 ||
+      && ((uint32_t)OMNI_PRELUDE_WIDTH_SEALED != 0U) && omni_width_is_ready();                                       // | || [A.5.1] VRD_UP3 ||
+  const enum omnicode_bits_status s1 =                                                                               // | || [A.5.1] VRD_S1A ||
+      OMNI_CATCH_OR(up_ok, omni_bits_sec1_always_pass(true), OMNI_BITS_HALT);                                        // | || [A.5.1] VRD_S1B ||
   const enum omnicode_bits_status s2 = omni_bits_sec2_never_fail();                                                  // | || [A.5.1] VRD_S2  ||
-  const enum omnicode_bits_status s3 = omni_bits_triad_gate_core_(cfg, s2 == OMNI_BITS_PROCEED,                      // | || [A.5.1] VRD_S3A ||
+  const bool sa_ok = (omni_bits_t4_meet(s1, s2) >= OMNI_BITS_AWAIT);                                                 // | || [A.5.1] VRD_SA  ||
+  const enum omnicode_bits_status s3 = omni_bits_triad_gate_core_(cfg, sa_ok,                                        // | || [A.5.1] VRD_S3A ||
       (omnicode_bits_cfg_t *)OMNI_NULL, (omnicode_bits_source_t *)OMNI_NULL);                                        // | || [A.5.1] VRD_S3B ||
   const enum omnicode_bits_status s4 = omni_bits_edge_probe();                                                       // | || [A.5.1] VRD_S4  ||
-  return omni_bits_t4_meet(omni_bits_t4_meet(s1, s2), omni_bits_t4_meet(s3, s4));                                  // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_bits_status gnd = omni_bits_t4_meet(s1, omni_bits_t4_meet(s2, s4));                            // | || [A.5.1] VRD_GN  ||
+  const enum omnicode_bits_cpi_signal mc =                                                                           // | || [A.5.1] VRD_MC1 ||
+      OMNI_CATCH_OR(up_ok, omni_bits_macro_from_ground(gnd), OMNI_BITS_CPI_TRIP);                                    // | || [A.5.1] VRD_MC2 ||
+  return OMNI_CATCH_OR(up_ok, omni_bits_t4_meet(omni_bits_cpi_to_si(mc), s3), OMNI_BITS_HALT);                     // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||

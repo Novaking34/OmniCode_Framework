@@ -26,7 +26,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-11-29                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -37,7 +37,7 @@
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Cornerstone + FaithNet Ready)                    | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
-# || | @scale         3 monotonic tiers (min -> ideal -> max) x 7 HAL surfaces x 16 CSR @[-8] latch bits                | || [M.5] SCALE     ||
+# || | @scale         3 monotonic tiers (min -> ideal -> max) x 7 HAL surfaces x 16 HalBusDescriptor bits (@-7 them/bus)| || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         pairs: ./elasticity_tiers.tablet | out: hal/surfaces/, bedrock/capabilities/, Track 4/5/6         | || [M.6] WIRING    ||
@@ -60,8 +60,8 @@
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Sets software like a car transmission so `min` keeps humble machines safe while       : || [M.8] HUMAN     ||
 # ||   :     `ideal` and `max` unlock desktop smoothness or workstation power cleanly with zero code changes.           : || [M.8] HUMAN+    ||
-# ||   :   For Systems Programmers & Architects: Binds 7 HAL surfaces (`clock_entropy..power_thermal`) and all 16       : || [M.8] ENGINE    ||
-# ||   :     CSR `@[-8]` (`cap`) hardware bits into static zero-heap limits (`min <= ideal <= max`).                    : || [M.8] ENGINE+   ||
+# ||   :   For Systems Programmers & Architects: Binds 7 HAL surfaces (`clock_entropy..power_thermal`) and 16           : || [M.8] ENGINE    ||
+# ||   :     `HalBusDescriptor` ready bits (via `@-7 them/bus`) into static zero-heap limits (`min<=ideal<=max`).       : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
@@ -79,7 +79,7 @@
 # || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` linking `elasticity_tiers.tablet` ROOM 2.1.             | || [O.0] ITEM_1    ||
 # || | - [O.2]    Passivity & Probe Wall    : `[opening.policy]` locking W^X passivity, no Python & read-only probes.   | || [O.0] ITEM_2    ||
 # || | - [O.3]    [REQ] Global Hardware Min : `[bounds]` fixing 512B sector, 64/3072M RAM, 350M VRAM & clock ranges.    | || [O.0] ITEM_3    ||
-# || | - [O.4]    Capability Latch Bits     : `[[capability_bits]]` bits `0..15` dynamically latching CSR `@[-8]`.      | || [O.0] ITEM_4    ||
+# || | - [O.4]    HAL Readiness Latch Bits  : `[[capability_bits]]` bits `0..15` in SRAM `HalBusDescriptor` (`@-7`).    | || [O.0] ITEM_4    ||
 # || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 # || +---[ O.1: MACHINE-READABLE SCHEMA IDENTITY ([schema]) | Z=0 CHAMBER ]---------------------------------------------+ || [REQ] O.1 SCHEMA||
@@ -136,10 +136,10 @@ vault_slab_cachelines = 9                                                       
 zero_brick_read_only_probes = true                                                                                    # | || [O.3] READ-ONLY ||
 allow_global_egress_default = false                                                                                   # | || [O.3] EGRESS=NO ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
-# || +---[ O.4: SIXTEEN DETERMINISTIC CAPABILITY LATCH BITS FOR CSR `@[-8]` (`cap`) | Z=0 CHAMBER ]---------------------+ || [O.4] CAP       ||
-# || | DOC: WHAT - Latches 16 hardware capability bits (`0..15`) into CSR `@[-8]` (`cap`) leaving upper bits zeroed.    | || [O.4] DOC_WHAT  ||
-# || | DOC: WHY  - Dynamic Structure Principle: runtime feature latches stay data-driven `{ ]` switches at t = 0.       | || [O.4] DOC_WHY   ||
-# || | DOC: HOW  - Sixteen `[[capability_bits]]` records map probe bits (`0x0001..0x8000`) to the 7 hardware surfaces.  | || [O.4] DOC_HOW   ||
+# || +---[ O.4: SIXTEEN HAL PERIPHERAL READINESS BITS IN SRAM HalBusDescriptor (`@-7 them/bus`) | Z=0 CHAMBER ]---------+ || [O.4] CAP       ||
+# || | DOC: WHAT - Latches 16 HAL readiness bits (`0..15`, expandable `64+`) in `HalBusDescriptor` (`@-7 them/bus`).    | || [O.4] DOC_WHAT  ||
+# || | DOC: WHY  - Option 4 keeps `@-8 whose/rights` purely 48b CPU rights (`48..63==0`) while `@-7` points to HAL bus. | || [O.4] DOC_WHY   ||
+# || | DOC: HOW  - Sixteen `[[capability_bits]]` records map `hal_ready_mask64` bits (`0x0001..0x8000`) to 7 surfaces.  | || [O.4] DOC_HOW   ||
 [[capability_bits]]                                                                                                   # | || Z=0 | CAP BIT 0 ||
 bit = 0                                                                                                               # | || Z=0 | BIT 0     ||
 mask_hex = "0x0001"                                                                                                   # | || Z=0 | MASK 0x1  ||
@@ -256,21 +256,21 @@ aside = "Set when running hosted atop Linux/Windows/macOS before native metal." 
 # ||   : For Everyday Builders: Think of `Min <-> Ideal <-> Max` like gears on one truck: crawl on minimal parts or     : || [O.5] HUMAN     ||
 # ||   :   cruise at full multi-GPU speed without rewriting any code below.                                             : || [O.5] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Unconditional `Min` fallback contracts (POSIX/metal clocks, DRM/linear,  : || [O.5] ENGINE    ||
-# ||   :   ALSA/HID/512B/NIC) and read-only `-8` probes pair with `DOC:` lines for lossless `Data/Code/Docs` parity.    : || [O.5] ENGINE+   ||
+# ||   :   ALSA/HID/512B/NIC) and `@-7 them/bus` `HalBusDescriptor` flags pair with `DOC:` lines for 1:1 parity.        : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
 # ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | python=false | egress=false               : || [O.6] PROMISE   ||
 # ||   : @intake_posture+ read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true                          : || [O.6] PROMISE+  ||
-# ||   : All global bounds and 16 CSR `@[-8]` cap bits latched cleanly; yielding custody to Block 3 tiers.              : || [O.6] READY     ||
+# ||   : Global bounds & 16 `HalBusDescriptor` bits (`@-7 them/bus`) latched cleanly; yielding to Block 3 tiers.        : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual `@[-8]` Cap Bits, 3 Tiers & 7 HAL Surfaces           || [Z:+1] BODY     ||
-# || Level 2 Rooms: [B.0] Cap Map | [B.1] 3 Vertical Tiers | [B.2] 7 HAL Surfaces | [B.3] WHY & Contract                  || [Z:0] BLUEPRINT ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual `@-7` HAL Bus Bits, 3 Tiers & 7 HAL Surfaces         || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] HAL Map | [B.1] 3 Vertical Tiers | [B.2] 7 HAL Surfaces | [B.3] WHY & Contract                  || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
-# || +---[ B.0: VISUAL @[-8] CAP REGISTER, DEGRADE WATERFALL & ORG CHART (class=toml_body) | Z=0 DIAGRAM ]--------------+ || [B.0] VISUAL    ||
-# || |  CSR @[-8] CAP BITS [15..0]: [15:HOST][14:AI][13:KVM][12:PWR][11:WIFI][10:UART][9:NVME][8:512B][7..0:IO/DSP/CLK] | || [B.0] CAP MAP   ||
+# || +---[ B.0: VISUAL @-7 HAL BUS MASK, DEGRADE WATERFALL & ORG CHART (class=toml_body) | Z=0 DIAGRAM ]----------------+ || [B.0] VISUAL    ||
+# || |  @-7 HalBusDescriptor [15..0]: [15:HOST][14:AI][13:KVM][12:PWR][11:WIFI][10:UART][9:NVME][8:512B][7..0:IO/DSP/C] | || [B.0] CAP MAP   ||
 # || |  DEGRADE WATERFALL: MAX (65536M/240Hz/192k) ==thermal/vram==> IDEAL (3072M/60Hz/48k) ==rescue==> MIN (64M/1/9.6k)| || [B.0] WATERFALL ||
 # || | - [B.1] [Square]   Tiers (`[[tiers]]`, 3 ranks 0..2): `min` (64M), `ideal` (3072M), `max` (65536M).              | || [B.0] COG_1     ||
 # || | - [B.2] <Triangle> 7 HAL Surfaces (`[[surfaces]]`, 7 ranks 0..6): clock..power_thermal with safe degrade.        | || [B.0] COG_2     ||
@@ -534,14 +534,14 @@ t4_verdict = "+1:PROCEED"                                                       
 # || +---[ C.1: [PLAY] Tablet Pairing & Baton Handoff ([closing.handoff]) | Z=0 PLAY ]----------------------------------+ || [C.1] PLAY      ||
 # || | DOC: WHAT - Pairs 1:1 with `elasticity_tiers.tablet`, locking 4 Track 0/4/5 consumers cleanly.                   | || [C.1] DOC_WHAT  ||
 # || | DOC: WHY  - Zero hidden startup: HAL surfaces, FaithNet & Cornerstone ingest Min<->Ideal<->Max bounds post-A.5.  | || [C.1] DOC_WHY   ||
-# || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before syncing `@[-8]` cap mask envelopes from `[handoff]`.| || [C.1] DOC_HOW   ||
+# || | DOC: HOW  - Consumers check `A.5` Proof Sheet before syncing `@-7` `HalBusDescriptor` masks via `[handoff]`.     | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Tablet Pairing & Downstream Consumers ([closing.handoff]) ]----------------------------------------- | || [C.1.1] HANDOFF ||
 [closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
 role = "elastic_profile"                                                                                              # | || [C.1.1] ROLE    ||
 lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
 orchestrator = "track_0:bedrock/capabilities"                                                                         # | || [C.1.1] ORCHEST ||
 source_of_truth_pair = "data/profiles/elasticity_tiers/elasticity_tiers.tablet"                                       # | || [C.1.1] PAIR    ||
-contract_role = "Pin vertical Min<->Ideal<->Max bounds and @[-8] cap mask before Leg 0 Pass 2"                        # | || [C.1.1] DROLE   ||
+contract_role = "Pin vertical Min<->Ideal<->Max bounds & @-7 HalBusDescriptor mask pre-Pass 2"                        # | || [C.1.1] DROLE   ||
 doc_ref = "../docs/architecture/TRACK_0_DATA_CONTRACTS_AND_SCHEMA_STANDARD.adoc"                                      # | || [C.1.1] DOC     ||
 downstream_consumers = [                                                                                              # | || [C.1.1] BATONS  ||
     "track_0:bedrock/capabilities",                                                                                   # | || [C.1.1] CAPS_0  ||

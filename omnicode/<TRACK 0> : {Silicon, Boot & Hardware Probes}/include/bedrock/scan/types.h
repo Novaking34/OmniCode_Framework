@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -1272,17 +1272,29 @@ omni_scan_types_macro_clarity(void) OMNI_NOEXCEPT {                             
   s_ground = omni_scan_types_t4_meet(omni_scan_types_sec1_always_pass(true), s24);                                   // | || [A.5.1] MAC_CGN ||
   return omni_scan_types_macro_from_ground(s_ground);                                                              // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 scan types proof sections via T4 meet-lattice. @return +1, 0, -1, -2. */                    // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 scan types proof sections & Twin-Rail ground via T4 meet-lattice. */                        // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_scan_types_status                                                         // | || [A.5.1] RET_VRD ||
 omni_scan_types_audit_verdict(const omnicode_scan_types_cfg_t *cfg) OMNI_NOEXCEPT {                                  // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_scan_types_status s1 = omni_scan_types_sec1_always_pass(true);                                 // | || [A.5.1] RUN_S1  ||
-  const enum omnicode_scan_types_status s2 = omni_scan_types_sec2_never_fail();                                      // | || [A.5.1] RUN_S2  ||
-  const enum omnicode_scan_types_status s3 = omni_scan_types_triad_gate_core_(                                       // | || [A.5.1] RUN_S3A ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] VRD_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_PRELUDE_MASK)                     // | || [A.5.1] VRD_UP2 ||
+      && ((uint32_t)OMNI_SENTINELS_SEALED != 0U)                                                                     // | || [A.5.1] VRD_UP3 ||
+      && ((uint32_t)OMNI_SENTINELS_ACTIVE_MASK == (uint32_t)OMNI_SCAN_TYPES_UPSTREAM_SENTINELS_MASK)                 // | || [A.5.1] VRD_UP4 ||
+      && omni_sentinels_is_ready();                                                                                  // | || [A.5.1] VRD_UP5 ||
+  enum omnicode_scan_types_status s1;                                                                                // | || [A.5.1] VAR_S1  ||
+  enum omnicode_scan_types_status s2;                                                                                // | || [A.5.1] VAR_S2  ||
+  enum omnicode_scan_types_status s3;                                                                                // | || [A.5.1] VAR_S3  ||
+  enum omnicode_scan_types_status s4;                                                                                // | || [A.5.1] VAR_S4  ||
+  enum omnicode_scan_types_cpi_signal macro_cpi;                                                                     // | || [A.5.1] VAR_MC  ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_SCAN_TYPES_HALT);                                                                   // | || [A.5.1] VRD_TRP ||
+  s1 = omni_scan_types_sec1_always_pass(true);                                                                       // | || [A.5.1] RUN_S1  ||
+  s2 = omni_scan_types_sec2_never_fail();                                                                            // | || [A.5.1] RUN_S2  ||
+  s3 = omni_scan_types_triad_gate_core_(                                                                             // | || [A.5.1] RUN_S3A ||
       cfg, s2 == OMNI_SCAN_TYPES_PROCEED,                                                                            // | || [A.5.1] RUN_S3B ||
       (omnicode_scan_types_cfg_t *)OMNI_NULL, (omnicode_scan_types_source_t *)OMNI_NULL);                            // | || [A.5.1] RUN_S3C ||
-  const enum omnicode_scan_types_status s4 = omni_scan_types_edge_probe();                                           // | || [A.5.1] RUN_S4  ||
-  return omni_scan_types_t4_meet(                                                                                    // | || [A.5.1] MEET_1  ||
-      omni_scan_types_t4_meet(s1, s2), omni_scan_types_t4_meet(s3, s4));                                           // ==| || [A.5.1] MEET_2  ||
+  s4 = omni_scan_types_edge_probe();                                                                                 // | || [A.5.1] RUN_S4  ||
+  macro_cpi = omni_scan_types_macro_from_ground(                                                                     // | || [A.5.1] RUN_MC1 ||
+      omni_scan_types_t4_meet(s1, omni_scan_types_t4_meet(s2, s4)));                                                 // | || [A.5.1] RUN_MC2 ||
+  return omni_scan_types_t4_meet(omni_scan_types_cpi_to_si(macro_cpi), s3);                                        // ==| || [A.5.1] MEET_2  ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||

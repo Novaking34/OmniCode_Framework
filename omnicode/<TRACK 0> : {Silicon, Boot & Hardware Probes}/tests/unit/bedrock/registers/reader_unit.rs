@@ -178,14 +178,20 @@ fn test_unit_reg_reader_sec3_invariants_exact_slot_line_provenance() {          
         assert!(tr_tab.entry_origins[i].line_start > tr_tab.entry_origins[i - 1].line_start);                        // | || [A.3] T3_A4     ||
         assert!(tr_toml.entry_origins[i].line_start > tr_toml.entry_origins[i - 1].line_start);                      // | || [A.3] T3_A5     ||
     }                                                                                                                // | || [A.3] T3_LPE    ||
-    assert!(tab_lines[(tr_tab.entry_origins[0].line_start - 1) as usize].contains("discard"));                       // | || [A.3] T3_A6     ||
-    assert!(tab_lines[(tr_tab.entry_origins[26].line_start - 1) as usize].contains("ext5"));                         // | || [A.3] T3_A7     ||
-    let (z0, ext5) = (&tr_toml.entry_origins[0], &tr_toml.entry_origins[26]);                                        // | || [A.3] T3_OR     ||
+    assert!(tab_lines[(tr_tab.entry_origins[0].line_start - 1) as usize].contains("none"));                          // | || [A.3] T3_A6     ||
+    assert!(tab_lines[(tr_tab.entry_origins[0].line_start - 1) as usize].contains("sink"));                          // | || [A.3] T3_A6B    ||
+    assert!(tab_lines[(tr_tab.entry_origins[26].line_start - 1) as usize].contains("power"));                        // | || [A.3] T3_A7     ||
+    let (z0, pwr) = (&tr_toml.entry_origins[0], &tr_toml.entry_origins[26]);                                         // | || [A.3] T3_OR     ||
     let z0_hdr = strip_toml_comment(toml_lines[(z0.line_start - 1) as usize]);                                       // | || [A.3] T3_Z0H    ||
     assert_eq!(trim_ascii(z0_hdr), "[[registers]]");                                                                 // | || [A.3] T3_A8     ||
-    let ext5_slice = &toml_lines[(ext5.line_start - 1) as usize..=(ext5.line_end - 1) as usize];                     // | || [A.3] T3_SP0    ||
-    let ext5_span = ext5_slice.join("\n");                                                                           // | || [A.3] T3_SPN    ||
-    assert!(ext5_span.contains("name = \"ext5\""));                                                                  // | || [A.3] T3_A9     ||
+    let pwr_slice = &toml_lines[(pwr.line_start - 1) as usize..=(pwr.line_end - 1) as usize];                        // | || [A.3] T3_SP0    ||
+    let pwr_span = pwr_slice.join("\n");                                                                             // | || [A.3] T3_SPN    ||
+    assert!(pwr_span.contains("name = \"us\"") && pwr_span.contains("alias = \"power\""));                           // | || [A.3] T3_A9     ||
+    let (rtbl, _) = parse_registers_tablet_with_trace(&tab_bytes).unwrap();                                          // | || [A.3] T3_LKP0   ||
+    assert_eq!(rtbl.lookup_by_token(b"whose").map(|e| e.index), Some(-8));                                           // | || [A.3] T3_LKP1   ||
+    assert_eq!(rtbl.lookup_by_token(b"rights").map(|e| e.index), Some(-8));                                          // | || [A.3] T3_LKP2   ||
+    assert_eq!(rtbl.lookup_by_token(b"them").map(|e| e.index), Some(-7));                                            // | || [A.3] T3_LKP3   ||
+    assert_eq!(rtbl.lookup_by_token(b"bus").map(|e| e.index), Some(-7));                                             // | || [A.3] T3_LKP4   ||
 }                                                                                                                    // | || [A.3] T3_END    ||
 // Section 4: Emergence (Self-Audit & Epilogue Flag Readiness)                                                       // | || [A.3] SEC4      ||
 #[test]                                                                                                              // | || [A.3] T4_ATT    ||

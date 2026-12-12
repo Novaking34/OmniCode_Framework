@@ -1037,15 +1037,21 @@ omni_attrs_macro_clarity(void) OMNI_NOEXCEPT {                                  
   s_ground = omni_attrs_t4_meet(omni_attrs_sec1_always_pass(true), s24);                                             // | || [A.5.1] MAC_CGN ||
   return omni_attrs_macro_from_ground(s_ground);                                                                   // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 attrs proof sections via T4 meet-lattice (single-pass sec2). */                             // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 attrs proof sections via Twin-Rail T4 meet-lattice (1x sec2). */                            // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_attrs_status                                                              // | || [A.5.1] RET_VRD ||
 omni_attrs_audit_verdict(const omnicode_attrs_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_attrs_status s1 = omni_attrs_sec1_always_pass(true);                                           // | || [A.5.1] VRD_S1  ||
+  const bool dia_ok = ((uint32_t)OMNI_PRELUDE_DIALECT_SEALED != 0U) && omni_dialect_is_ready();                      // | || [A.5.1] VRD_UP  ||
+  const enum omnicode_attrs_status s1 =                                                                              // | || [A.5.1] VRD_S1A ||
+      dia_ok ? omni_attrs_sec1_always_pass(true) : OMNI_ATTRS_HALT;                                                  // | || [A.5.1] VRD_S1B ||
   const enum omnicode_attrs_status s2 = omni_attrs_sec2_never_fail();                                                // | || [A.5.1] VRD_S2  ||
-  const enum omnicode_attrs_status s3 = omni_attrs_sec3_core_(cfg, s2 == OMNI_ATTRS_PROCEED,                         // | || [A.5.1] VRD_S3A ||
+  const bool sa_ok = (omni_attrs_t4_meet(s1, s2) >= OMNI_ATTRS_AWAIT);                                               // | || [A.5.1] VRD_SA  ||
+  const enum omnicode_attrs_status s3 = omni_attrs_sec3_core_(cfg, sa_ok,                                            // | || [A.5.1] VRD_S3A ||
       (omnicode_attrs_cfg_t *)OMNI_NULL, (omnicode_attrs_source_t *)OMNI_NULL);                                      // | || [A.5.1] VRD_S3B ||
   const enum omnicode_attrs_status s4 = omni_attrs_edge_probe();                                                     // | || [A.5.1] VRD_S4  ||
-  return omni_attrs_t4_meet(omni_attrs_t4_meet(s1, s2), omni_attrs_t4_meet(s3, s4));                               // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_attrs_status gnd = omni_attrs_t4_meet(s1, omni_attrs_t4_meet(s2, s4));                         // | || [A.5.1] VRD_GN  ||
+  const enum omnicode_attrs_cpi_signal mc =                                                                          // | || [A.5.1] VRD_MC1 ||
+      dia_ok ? omni_attrs_macro_from_ground(gnd) : OMNI_ATTRS_CPI_TRIP;                                              // | || [A.5.1] VRD_MC2 ||
+  return dia_ok ? omni_attrs_t4_meet(omni_attrs_cpi_to_si(mc), s3) : OMNI_ATTRS_HALT;                              // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||

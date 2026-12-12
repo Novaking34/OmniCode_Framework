@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -686,13 +686,15 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_eval_table_va
     for (i = 0U; i < (size_t)OMNI_TRYTE5_SENTINEL_COUNT; ++i) {                                                      // | || [B.3.1] EVV_ELP ||
       const omnicode_sentinel_spec_t *e = &t->entries[i];                                                            // | || [B.3.1] EVV_EPT ||
       const uint8_t exp_b = (uint8_t)((unsigned int)OMNI_TRYTE5_SENTINEL_MIN + (unsigned int)i);                     // | || [B.3.1] EVV_EXP ||
+      size_t b_idx;                                                                                                  // | || [B.3.1] EVV_BID ||
       OMNI_THROW_IF((e->byte_dec != exp_b) || (e->band >= (uint8_t)OMNI_TRYTE5_BAND_COUNT)                           // | || [B.3.1] EVV_EC1 ||
                         || (e->t4_state > (uint8_t)OMNI_T4_PROCEED) || (e->symbol_len == 0U)                         // | || [B.3.1] EVV_EC2 ||
                         || (e->symbol_len > (uint8_t)OMNI_SENTINEL_SYMBOL_CAP)                                       // | || [B.3.1] EVV_EC3 ||
                         || (e->c_macro_len == 0U)                                                                    // | || [B.3.1] EVV_EC4 ||
                         || (e->c_macro_len > (uint8_t)OMNI_SENTINEL_MACRO_CAP),                                      // | || [B.3.1] EVV_EC5 ||
                     OMNI_TABLE_ROLLBACK);                                                                            // | || [B.3.1] EVV_ET1 ||
-      OMNI_THROW_IF((exp_b < t->bands[e->band].byte_min) || (exp_b > t->bands[e->band].byte_max),                    // | || [B.3.1] EVV_EC5 ||
+      b_idx = omni_index_nospec((size_t)e->band, (size_t)OMNI_TRYTE5_BAND_COUNT);                                    // | || [B.3.1] EVV_NSP ||
+      OMNI_THROW_IF((exp_b < t->bands[b_idx].byte_min) || (exp_b > t->bands[b_idx].byte_max),                        // | || [B.3.1] EVV_EC6 ||
                     OMNI_TABLE_ROLLBACK);                                                                            // | || [B.3.1] EVV_ET2 ||
     }                                                                                                                // | || [B.3.1] EVV_EEL ||
   }                                                                                                                  // | || [B.3.1] EVV_BE  ||
@@ -1323,16 +1325,22 @@ omni_table_macro_clarity(void) OMNI_NOEXCEPT {                                  
   const enum omnicode_table_status s4 = omni_table_edge_probe();                                                     // | || [A.5.1] MAC_S4  ||
   return omni_table_macro_from_ground(s1, s2, s4, up_ok);                                                          // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 table proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                      // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 table proof sections & Twin-Rail ground via T4 meet-lattice. */                             // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_table_status                                                              // | || [A.5.1] RET_VRD ||
 omni_table_audit_verdict(const omnicode_table_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
+  const bool up_ok = ((uint32_t)OMNI_SENTINELS_CODES_SEALED != 0U)                                                   // | || [A.5.1] VRD_UP1 ||
+      && ((uint32_t)OMNI_SENTINELS_DISPATCH_SEALED != 0U)                                                            // | || [A.5.1] VRD_UP2 ||
+      && ((uint32_t)OMNI_PRELUDE_BYTES_SEALED != 0U) && ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                        // | || [A.5.1] VRD_UP3 ||
+      && omni_dispatch_is_ready();                                                                                   // | || [A.5.1] VRD_UP4 ||
   const enum omnicode_table_status s1 = omni_table_sec1_always_pass(true);                                           // | || [A.5.1] RUN_S1  ||
   const enum omnicode_table_status s2 = omni_table_sec2_never_fail();                                                // | || [A.5.1] RUN_S2  ||
   const enum omnicode_table_status s3 = omni_table_triad_gate_core_(                                                 // | || [A.5.1] RUN_S3A ||
       cfg, s2 == OMNI_TABLE_PROCEED,                                                                                 // | || [A.5.1] RUN_S3B ||
       (omnicode_table_cfg_t *)OMNI_NULL, (omnicode_table_source_t *)OMNI_NULL);                                      // | || [A.5.1] RUN_S3C ||
   const enum omnicode_table_status s4 = omni_table_edge_probe();                                                     // | || [A.5.1] RUN_S4  ||
-  return omni_table_t4_meet(omni_table_t4_meet(s1, s2), omni_table_t4_meet(s3, s4));                               // ==| || [A.5.1] MT_RET  ||
+  const enum omnicode_table_cpi_signal macro_cpi =                                                                   // | || [A.5.1] RUN_MC1 ||
+      omni_table_macro_from_ground(s1, s2, s4, up_ok);                                                               // | || [A.5.1] RUN_MC2 ||
+  return omni_table_t4_meet(omni_table_cpi_to_si(macro_cpi), s3);                                                  // ==| || [A.5.1] MT_RET  ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||

@@ -1271,16 +1271,23 @@ omni_cells_macro_clarity(void) OMNI_NOEXCEPT {                                  
   s_ground = omni_cells_t4_meet(omni_cells_sec1_always_pass(true), s24);                                             // | || [A.5.1] MAC_CGN ||
   return omni_cells_macro_from_ground(s_ground);                                                                   // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 cells proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                      // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 cells proof sections via Twin-Rail T4 meet-lattice (1x sec2). */                            // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [A.5.1] RET_VRD ||
 omni_cells_audit_verdict(const omnicode_cells_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_cells_status s1 = omni_cells_sec1_always_pass(true);                                           // | || [A.5.1] RUN_S1  ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] VRD_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK)                          // | || [A.5.1] VRD_UP2 ||
+      && omni_prelude_is_ready();                                                                                    // | || [A.5.1] VRD_UP3 ||
+  const enum omnicode_cells_status s1 =                                                                              // | || [A.5.1] RUN_S1A ||
+      OMNI_CATCH_OR(up_ok, omni_cells_sec1_always_pass(true), OMNI_CELLS_HALT);                                      // | || [A.5.1] RUN_S1B ||
   const enum omnicode_cells_status s2 = omni_cells_sec2_never_fail();                                                // | || [A.5.1] RUN_S2  ||
+  const bool sa_ok = (omni_cells_t4_meet(s1, s2) >= OMNI_CELLS_AWAIT);                                               // | || [A.5.1] RUN_SA  ||
   const enum omnicode_cells_status s3 = omni_cells_triad_gate_core_(                                                 // | || [A.5.1] RUN_S3A ||
-      cfg, s2 == OMNI_CELLS_PROCEED,                                                                                 // | || [A.5.1] RUN_S3B ||
-      (omnicode_cells_cfg_t *)OMNI_NULL, (omnicode_cells_source_t *)OMNI_NULL);                                      // | || [A.5.1] RUN_S3C ||
+      cfg, sa_ok, (omnicode_cells_cfg_t *)OMNI_NULL, (omnicode_cells_source_t *)OMNI_NULL);                          // | || [A.5.1] RUN_S3B ||
   const enum omnicode_cells_status s4 = omni_cells_edge_probe();                                                     // | || [A.5.1] RUN_S4  ||
-  return omni_cells_t4_meet(omni_cells_t4_meet(s1, s2), omni_cells_t4_meet(s3, s4));                               // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_cells_status gnd = omni_cells_t4_meet(s1, omni_cells_t4_meet(s2, s4));                         // | || [A.5.1] RUN_GN  ||
+  const enum omnicode_cells_cpi_signal mc =                                                                          // | || [A.5.1] RUN_MC1 ||
+      OMNI_CATCH_OR(up_ok, omni_cells_macro_from_ground(gnd), OMNI_CELLS_CPI_TRIP);                                  // | || [A.5.1] RUN_MC2 ||
+  return OMNI_CATCH_OR(up_ok, omni_cells_t4_meet(omni_cells_cpi_to_si(mc), s3), OMNI_CELLS_HALT);                  // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
@@ -1341,9 +1348,10 @@ OMNI_NODISCARD static inline enum omnicode_cells_status omni_cells_flight_card_r
   enum omnicode_cells_status final_st;                                                                               // | || [C.1.1] VAR_FN  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] VAR_CM  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
-  s1 = omni_cells_sec1_always_pass(true);                                                                            // | || [C.1.1] RUN_S1  ||
+  s1 = OMNI_CATCH_OR(up_ok, omni_cells_sec1_always_pass(true), OMNI_CELLS_HALT);                                     // | || [C.1.1] RUN_S1  ||
   s2 = omni_cells_sec2_never_fail();                                                                                 // | || [C.1.1] RUN_S2  ||
-  s3 = omni_cells_triad_gate_core_(cfg, s2 == OMNI_CELLS_PROCEED, &res_cfg, &res_src);                               // | || [C.1.1] RUN_S3  ||
+  s3 = omni_cells_triad_gate_core_(                                                                                  // | || [C.1.1] RUN_S3A ||
+      cfg, omni_cells_t4_meet(s1, s2) >= OMNI_CELLS_AWAIT, &res_cfg, &res_src);                                      // | || [C.1.1] RUN_S3B ||
   s4 = omni_cells_edge_probe();                                                                                      // | || [C.1.1] RUN_S4  ||
   macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
       up_ok, omni_cells_macro_from_ground(omni_cells_t4_meet(s1, omni_cells_t4_meet(s2, s4))),                       // | || [C.1.1] RUN_MC2 ||

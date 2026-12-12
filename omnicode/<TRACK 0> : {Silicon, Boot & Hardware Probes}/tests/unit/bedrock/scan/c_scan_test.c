@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-11                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -112,7 +112,7 @@ enum { OMNI_CSCN_S4_SEALED = (unsigned)OMNI_SCAN_SEALED };                      
 // || +---[ O.2: Hosted Verification Firewall & Console Output Header | Z=0 FIREWALL ]----------------------------------+ || [O.2] FIREWALL  ||
 // || | DOC: WHAT - Includes hosted <stdio.h> strictly after 0x0F bare scan.h finishes mounting freestanding headers.   | || [O.2] DOC_WHAT  ||
 // || | DOC: WHY  - Keeps Floor 2B headers 100% freestanding while letting CTest read TRACK0_C_SCAN_OK cleanly.         | || [O.2] DOC_WHY   ||
-// || | DOC: HOW  - Imports <stdio.h> inside test driver only; never includes bedrock.h or any Floor 4 reader header.   | || [O.2] DOC_HOW   ||
+// || | DOC: HOW  - Imports <stdio.h> inside test driver only; never includes bedrock.h or any Floor 5 reader header.   | || [O.2] DOC_HOW   ||
 #include <stdio.h>                                                                                                   // | || [O.2] STDIO_H   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Standalone Floor 2B Expected Bounds, Canaries & Test Vectors | Z=0 AXIOMS ]----------------------------+ || [REQ] O.3 PINS  ||
@@ -461,8 +461,14 @@ c_scan_sec2_never_fail(void) OMNI_NOEXCEPT {                                    
     omnicode_scan_vault_cfg_t v_vr = v_strict;                                                                       // | || [B.2] S2_VVR    ||
     omnicode_scan_identity_cfg_t i_vr = i_def;                                                                       // | || [B.2] S2_IVR    ||
     char fz_buf[OMNI_SCHEMA_VER_CAP];                                                                                // | || [B.2] S2_FZB    ||
+    char w_row[OMNI_TABLET_VAULT_COLS];                                                                              // | || [B.2] S2_WROW   ||
+    omni_slice_t w_sl;                                                                                               // | || [B.2] S2_WSL    ||
     omni_slice_t fz_sl = cny_sl;                                                                                     // | || [B.2] S2_FZS    ||
     size_t wrap_cur = 0U;                                                                                            // | || [B.2] S2_WRP    ||
+    const size_t wrap_pil = (~((size_t)0U)) - 1U;                                                                    // | || [B.2] S2_WPIL   ||
+    c_scan_fill_body143(w_row);                                                                                      // | || [B.2] S2_WFIL   ||
+    w_sl.ptr = w_row;                                                                                                // | || [B.2] S2_WSP    ||
+    w_sl.len = sizeof(w_row);                                                                                        // | || [B.2] S2_WSLN   ||
     t_vr.version_tag = OMNI_SCAN_VOID_REV32;                                                                         // | || [B.2] S2_STV    ||
     p_vr.version_tag = OMNI_SCAN_VOID_REV32;                                                                         // | || [B.2] S2_SPV    ||
     v_vr.version_tag = OMNI_SCAN_VOID_REV32;                                                                         // | || [B.2] S2_SVV    ||
@@ -482,7 +488,14 @@ c_scan_sec2_never_fail(void) OMNI_NOEXCEPT {                                    
         || (fz_buf[0] != '\0') || (fz_sl.ptr != cny_sl.ptr)                                                          // | || [B.2] S2_FA2C   ||
         || (omni_freeze_ascii_slice(fz_buf, sizeof(fz_buf), "SCAN", (size_t)OMNI_CSCN_RM_4, &fz_sl)                  // | || [B.2] S2_FA3A   ||
             != OMNI_SCAN_PARSE_PROCEED)                                                                              // | || [B.2] S2_FA3B   ||
-        || !omni_slice_eq(fz_sl, "SCAN") || (fz_buf[OMNI_CSCN_RM_4] != '\0')) {                                      // | || [B.2] S2_FA3C   ||
+        || !omni_slice_eq(fz_sl, "SCAN") || (fz_buf[OMNI_CSCN_RM_4] != '\0')                                         // | || [B.2] S2_FA3C   ||
+        || (omni_collide_wide_tablet_row(                                                                            // | || [B.2] S2_WR1A   ||
+                w_sl, (size_t)OMNI_TABLET_VAULT_COLS, wrap_pil, &inn, &gut, &is_body)                                // | || [B.2] S2_WR1B   ||
+            != OMNI_SCAN_ERR_BOUNDS)                                                                                 // | || [B.2] S2_WR1C   ||
+        || (omni_collide_wide_tablet_row(                                                                            // | || [B.2] S2_WR2A   ||
+                w_sl, (size_t)OMNI_TABLET_VAULT_COLS, ~((size_t)0U), &inn, &gut, &is_body)                           // | || [B.2] S2_WR2B   ||
+            != OMNI_SCAN_ERR_BOUNDS)                                                                                 // | || [B.2] S2_WR2C   ||
+        || (inn.ptr != cny_sl.ptr) || (gut.ptr != cny_sl.ptr) || !is_body) {                                         // | || [B.2] S2_WRCN   ||
       return OMNI_CSCN_ROLLBACK;                                                                                     // | || [B.2] S2_FA_R   ||
     }                                                                                                                // | || [B.2] S2_FA_E   ||
   }                                                                                                                  // | || [B.2] S2_SEC_E  ||
@@ -550,7 +563,11 @@ c_scan_verify_leaves0123_flight_cards_(void) OMNI_NOEXCEPT {                    
       || (omni_scan_types_execute(&t_bad, &t_out, &t_src, &t_card) != OMNI_SCAN_TYPES_ROLLBACK)                      // | || [B.3] L0_E4     ||
       || (t_card.baton_mask != 0U) || (t_out.schema_str_cap != t_ok.schema_str_cap)                                  // | || [B.3] L0_E5     ||
       || (omni_scan_types_execute(&t_hlt, &t_out, &t_src, &t_card) != OMNI_SCAN_TYPES_HALT)                          // | || [B.3] L0_E6     ||
-      || (t_card.commit_ok != 0U)) {                                                                                 // | || [B.3] L0_E7     ||
+      || (t_card.commit_ok != 0U)                                                                                    // | || [B.3] L0_E7     ||
+      || (omni_scan_types_execute(                                                                                   // | || [B.3] L0_E8A    ||
+              &t_hlt, (omnicode_scan_types_cfg_t *)OMNI_NULL, &t_src, &t_card)                                       // | || [B.3] L0_E8B    ||
+          != OMNI_SCAN_TYPES_HALT)                                                                                   // | || [B.3] L0_E8C    ||
+      || (t_card.commit_ok != 0U) || (t_card.baton_mask != 0U)) {                                                    // | || [B.3] L0_E8D    ||
     return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.3] L0_FL     ||
   }                                                                                                                  // | || [B.3] L0_EN     ||
   if ((omni_scan_parse_execute(&p_ok, &p_out, &p_src, &p_card) < OMNI_SCAN_PARSE_AWAIT)                              // | || [B.3] L1_E1     ||
@@ -564,7 +581,11 @@ c_scan_verify_leaves0123_flight_cards_(void) OMNI_NOEXCEPT {                    
       || (omni_scan_parse_execute(&p_bad, &p_out, &p_src, &p_card) != OMNI_SCAN_PARSE_ROLLBACK)                      // | || [B.3] L1_E4     ||
       || (p_card.baton_mask != 0U) || (p_out.version_tag != p_ok.version_tag)                                        // | || [B.3] L1_E5     ||
       || (omni_scan_parse_execute(&p_hlt, &p_out, &p_src, &p_card) != OMNI_SCAN_PARSE_HALT)                          // | || [B.3] L1_E6     ||
-      || (p_card.commit_ok != 0U)) {                                                                                 // | || [B.3] L1_E7     ||
+      || (p_card.commit_ok != 0U)                                                                                    // | || [B.3] L1_E7     ||
+      || (omni_scan_parse_execute(                                                                                   // | || [B.3] L1_E8A    ||
+              &p_hlt, (omnicode_scan_parse_cfg_t *)OMNI_NULL, &p_src, &p_card)                                       // | || [B.3] L1_E8B    ||
+          != OMNI_SCAN_PARSE_HALT)                                                                                   // | || [B.3] L1_E8C    ||
+      || (p_card.commit_ok != 0U) || (p_card.baton_mask != 0U)) {                                                    // | || [B.3] L1_E8D    ||
     return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.3] L1_FL     ||
   }                                                                                                                  // | || [B.3] L1_EN     ||
   if ((omni_scan_vault_execute(&v_ok, &v_out, &v_src, &v_card) < OMNI_SCAN_VAULT_AWAIT)                              // | || [B.3] L2_E1     ||
@@ -578,7 +599,11 @@ c_scan_verify_leaves0123_flight_cards_(void) OMNI_NOEXCEPT {                    
       || (omni_scan_vault_execute(&v_bad, &v_out, &v_src, &v_card) != OMNI_SCAN_VAULT_ROLLBACK)                      // | || [B.3] L2_E4     ||
       || (v_card.baton_mask != 0U) || (v_out.allow_legacy_vault != 0U)                                               // | || [B.3] L2_E5     ||
       || (omni_scan_vault_execute(&v_hlt, &v_out, &v_src, &v_card) != OMNI_SCAN_VAULT_HALT)                          // | || [B.3] L2_E6     ||
-      || (v_card.commit_ok != 0U)) {                                                                                 // | || [B.3] L2_E7     ||
+      || (v_card.commit_ok != 0U)                                                                                    // | || [B.3] L2_E7     ||
+      || (omni_scan_vault_execute(                                                                                   // | || [B.3] L2_E8A    ||
+              &v_hlt, (omnicode_scan_vault_cfg_t *)OMNI_NULL, &v_src, &v_card)                                       // | || [B.3] L2_E8B    ||
+          != OMNI_SCAN_VAULT_HALT)                                                                                   // | || [B.3] L2_E8C    ||
+      || (v_card.commit_ok != 0U) || (v_card.baton_mask != 0U)) {                                                    // | || [B.3] L2_E8D    ||
     return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.3] L2_FL     ||
   }                                                                                                                  // | || [B.3] L2_EN     ||
   if ((omni_scan_identity_execute(&i_ok, &i_out, &i_src, &i_card) < OMNI_SCAN_IDENTITY_AWAIT)                        // | || [B.3] L3_E1     ||
@@ -594,7 +619,11 @@ c_scan_verify_leaves0123_flight_cards_(void) OMNI_NOEXCEPT {                    
           != OMNI_SCAN_IDENTITY_ROLLBACK)                                                                            // | || [B.3] L3_E4B    ||
       || (i_card.baton_mask != 0U) || (i_out.require_complete != i_ok.require_complete)                              // | || [B.3] L3_E5     ||
       || (omni_scan_identity_execute(&i_hlt, &i_out, &i_src, &i_card) != OMNI_SCAN_IDENTITY_HALT)                    // | || [B.3] L3_E6     ||
-      || (i_card.commit_ok != 0U)) {                                                                                 // | || [B.3] L3_E7     ||
+      || (i_card.commit_ok != 0U)                                                                                    // | || [B.3] L3_E7     ||
+      || (omni_scan_identity_execute(                                                                                // | || [B.3] L3_E8A    ||
+              &i_hlt, (omnicode_scan_identity_cfg_t *)OMNI_NULL, &i_src, &i_card)                                    // | || [B.3] L3_E8B    ||
+          != OMNI_SCAN_IDENTITY_HALT)                                                                                // | || [B.3] L3_E8C    ||
+      || (i_card.commit_ok != 0U) || (i_card.baton_mask != 0U)) {                                                    // | || [B.3] L3_E8D    ||
     return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.3] L3_FL     ||
   }                                                                                                                  // | || [B.3] L3_EN     ||
   return OMNI_CSCN_PROCEED;                                                                                          // | || [B.3] LFC_OK    ||
@@ -669,7 +698,9 @@ c_scan_verify_hub_flight_card_(void) OMNI_NOEXCEPT {                            
   stale_hcfg.interface_rev = (uint16_t)OMNI_SCAN_STALE_REV_LO;                                                       // | || [B.4] HB_SRV    ||
   void_hcfg.interface_rev = (uint16_t)OMNI_SCAN_VOID_REV;                                                            // | || [B.4] HB_VRV    ||
   pois_hcfg.interface_rev = OMNI_SCAN_POISON_REV;                                                                    // | || [B.4] HB_PRV    ||
-  if ((omni_scan_hub_audit_verdict(&act_hcfg) < OMNI_SCAN_HUB_AWAIT)                                                 // | || [B.4] HB_AV1    ||
+  if ((omni_scan_hub_audit_verdict(&act_hcfg) != exp_ok)                                                             // | || [B.4] HB_AV1    ||
+      || (omni_scan_hub_audit_verdict((const omnicode_scan_cfg_t *)OMNI_NULL)                                        // | || [B.4] HB_AV2A   ||
+          != OMNI_SCAN_HUB_AWAIT)                                                                                    // | || [B.4] HB_AV2B   ||
       || (omni_scan_macro_clarity() < OMNI_SCAN_CPI_CATCH)                                                           // | || [B.4] HB_MC1    ||
       || (omni_scan_execute(&act_hcfg, &out_hcfg, &out_hsrc, &hcard) != exp_ok)                                      // | || [B.4] HB_P1     ||
       || (hcard.commit_ok != on_u8) || (hcard.active_mask != (uint8_t)OMNI_SCAN_MASK_ALL)                            // | || [B.4] HB_P2     ||
@@ -706,6 +737,8 @@ c_scan_verify_hub_flight_card_(void) OMNI_NOEXCEPT {                            
   if ((omni_scan_execute(&void_hcfg, &out_hcfg, &out_hsrc, &hcard) != OMNI_SCAN_HUB_HALT)                            // | || [B.4] HB_H1     ||
       || (hcard.commit_ok != off_u8) || (hcard.baton_mask != off_u8)                                                 // | || [B.4] HB_H2     ||
       || (out_hcfg.interface_rev != act_hcfg.interface_rev)                                                          // | || [B.4] HB_H3     ||
+      || (omni_scan_resolve_cfg(&void_hcfg, (omnicode_scan_cfg_t *)OMNI_NULL, &out_hsrc)                             // | || [B.4] HB_HR1    ||
+          != OMNI_SCAN_HUB_HALT)                                                                                     // | || [B.4] HB_HR2    ||
       || (omni_scan_execute(&pois_hcfg, &out_hcfg, &out_hsrc, &hcard) != OMNI_SCAN_HUB_HALT)                         // | || [B.4] HB_H4     ||
       || (hcard.commit_ok != off_u8) || (hcard.baton_mask != off_u8)                                                 // | || [B.4] HB_H5     ||
       || (omni_scan_execute(                                                                                         // | || [B.4] HB_H6A    ||
@@ -720,6 +753,10 @@ c_scan_verify_hub_flight_card_(void) OMNI_NOEXCEPT {                            
 /** @brief Verify Leaves 0..3 + Hub readiness, self-audits, triads & Hub Flight Card bench. */                       // | || [B.4] DOC_S4    ||
 OMNI_NODISCARD static inline enum omnicode_c_scan_verdict                                                            // | || [B.4] RET_S4    ||
 c_scan_sec4_emergence(void) OMNI_NOEXCEPT {                                                                          // | || [B.4] FN_S4     ||
+  const omnicode_scan_types_cfg_t t_cfg = OMNI_SCAN_TYPES_DEFAULT_CFG;                                               // | || [B.4] S4_TCFG   ||
+  const omnicode_scan_parse_cfg_t p_cfg = OMNI_SCAN_PARSE_DEFAULT_CFG;                                               // | || [B.4] S4_PCFG   ||
+  const omnicode_scan_vault_cfg_t v_cfg = OMNI_SCAN_VAULT_DEFAULT_CFG;                                               // | || [B.4] S4_VCFG   ||
+  const omnicode_scan_identity_cfg_t i_cfg = OMNI_SCAN_IDENTITY_DEFAULT_CFG;                                         // | || [B.4] S4_ICFG   ||
   if (!omni_scan_types_is_ready() || !omni_scan_parse_is_ready()                                                     // | || [B.4] S4_RDY1   ||
       || !omni_scan_vault_is_ready() || !omni_scan_identity_is_ready()                                               // | || [B.4] S4_RDY2   ||
       || !omni_scan_is_ready()                                                                                       // | || [B.4] S4_RDY3   ||
@@ -728,6 +765,21 @@ c_scan_sec4_emergence(void) OMNI_NOEXCEPT {                                     
       || !omni_scan_self_audit()) {                                                                                  // | || [B.4] S4_SA     ||
     return OMNI_CSCN_HALT;                                                                                           // | || [B.4] S4_R1     ||
   }                                                                                                                  // | || [B.4] S4_E1     ||
+  if ((omni_scan_types_audit_verdict(&t_cfg) < OMNI_SCAN_TYPES_AWAIT)                                                // | || [B.4] S4_AV0    ||
+      || (omni_scan_types_audit_verdict(                                                                             // | || [B.4] S4_AV0A   ||
+              (const omnicode_scan_types_cfg_t *)OMNI_NULL) != OMNI_SCAN_TYPES_AWAIT)                                // | || [B.4] S4_AV0B   ||
+      || (omni_scan_parse_audit_verdict(&p_cfg) < OMNI_SCAN_PARSE_AWAIT)                                             // | || [B.4] S4_AV1    ||
+      || (omni_scan_parse_audit_verdict(                                                                             // | || [B.4] S4_AV1A   ||
+              (const omnicode_scan_parse_cfg_t *)OMNI_NULL) != OMNI_SCAN_PARSE_AWAIT)                                // | || [B.4] S4_AV1B   ||
+      || (omni_scan_vault_audit_verdict(&v_cfg) < OMNI_SCAN_VAULT_AWAIT)                                             // | || [B.4] S4_AV2    ||
+      || (omni_scan_vault_audit_verdict(                                                                             // | || [B.4] S4_AV2A   ||
+              (const omnicode_scan_vault_cfg_t *)OMNI_NULL) != OMNI_SCAN_VAULT_AWAIT)                                // | || [B.4] S4_AV2B   ||
+      || (omni_scan_identity_audit_verdict(&i_cfg) < OMNI_SCAN_IDENTITY_AWAIT)                                       // | || [B.4] S4_AV3    ||
+      || (omni_scan_identity_audit_verdict(                                                                          // | || [B.4] S4_AV3A   ||
+              (const omnicode_scan_identity_cfg_t *)OMNI_NULL)                                                       // | || [B.4] S4_AV3B   ||
+          != OMNI_SCAN_IDENTITY_AWAIT)) {                                                                            // | || [B.4] S4_AV3C   ||
+    return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.4] S4_RAV    ||
+  }                                                                                                                  // | || [B.4] S4_EAV    ||
   if ((omni_scan_orch_triad_gate(OMNI_SCAN_MASK_ALL) != 1)                                                           // | || [B.4] S4_TG1    ||
       || (omni_scan_orch_triad_gate(OMNI_SCAN_MASK_VAULT) != 0)                                                      // | || [B.4] S4_TG0    ||
       || (omni_scan_orch_triad_gate(OMNI_CSCN_BAD_M05) != -1)                                                        // | || [B.4] S4_TGM1   ||
@@ -760,7 +812,7 @@ c_scan_sec4_emergence(void) OMNI_NOEXCEPT {                                     
 // || | - [A.1]    [VERIFY]   : 11 OMNI_STATIC_ASSERT pins locking 0x00..0x0F, TIP 0..8, SEAL 0->1 & 8B/20B PODs.       | || [A.0] ITEM_1    ||
 // || | - [A.2]    [VALIDATE] : Pure non-destructive c_scan_driver_self_audit() covering B.1..B.4 & OMNI_SCAN_HEADER_ID.| || [A.0] ITEM_2    ||
 // || | - [A.3]    [ASSERT]   : OMNI_TRIPWIRE + 4-Signal Quad c_scan_triad_gate() (+1/0/-1/-2 T4).                      | || [A.0] ITEM_3    ||
-// || | - [A.4]    [EMERGE]   : 1-Layer-Up Floor 2B -> Floor 4 boundary signals & DAR_MAP 1..4 error ledger links.      | || [A.0] ITEM_4    ||
+// || | - [A.4]    [EMERGE]   : 1-Layer-Up Floor 2B -> Floor 5 boundary signals & DAR_MAP 1..4 error ledger links.      | || [A.0] ITEM_4    ||
 // || | - [A.5]    [PROOF]    : Proof Sheet summary (VALID + SOUND -> +1:PROCEED) prior to Block 5 main() execution.    | || [A.0] ITEM_5    ||
 // || | - [A.6]    [WHY]      : Dual-Audience WHY & honest @audit_contract yielding across AUDIT --> CLOSING cleanly.   | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
@@ -879,7 +931,7 @@ OMNI_NODISCARD static inline int c_scan_triad_gate(enum omnicode_c_scan_verdict 
 }                                                                                                                    // | || [A.3] END_TG    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR_MAP | Z=0 EMERGENCE ]-------------------------+ || [A.4] EMERGE    ||
-// || | DOC: WHAT - Maps Floor 2B probe verdicts 1-layer-up to Floor 4 readers/ & publishes DAR_MAP 1..4 pointers.      | || [A.4] DOC_WHAT  ||
+// || | DOC: WHAT - Maps Floor 2B probe verdicts 1-layer-up to Floor 5 readers/ & publishes DAR_MAP 1..4 pointers.      | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Localizes Leaf 0..3 Flight Card, ASCII/radix, or identity regressions directly to error_codes.toml. | || [A.4] DOC_WHY   ||
 // || | DOC: HOW  - Binds 4-Signal Quad (0xF6/0xF5/0xF4/0xF3) and 4 DAR_MAP entries covering A.1..A.4 cleanly.          | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (Floor 2B->4 clean) | 0=AWAIT (hold) | -1=ROLLBACK (0xF9) | NULL=HALT (0xF3 W^X breach) | || [A.4] T4_COND   ||

@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-10                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -544,11 +544,13 @@ omni_memory_fence(uint8_t ord) OMNI_NOEXCEPT {                                  
   return OMNI_ORDER_AWAIT;                                                                                         // ==| || [B.1.2] FNC_AWT ||
 #endif                                                                                                               // | || [B.1.2] FNC_EN  ||
 }                                                                                                                    // | || [B.1.2] END_FNC ||
-/** @brief Emit low-power spin-wait hint (pause on x86, yield on ARM, barrier elsewhere). */                         // | || [B.1.2] DOC_RLX ||
+/** @brief Emit low-power spin-wait hint (pause x86, yield ARMv6+/A64, barrier elsewhere). */                        // | || [B.1.2] DOC_RLX ||
 static inline void omni_cpu_relax(void) OMNI_NOEXCEPT {                                                              // | || [B.1.2] FN_RLX  ||
 #if (OMNI_ORDER_HAS_GNU_ASM > 0) && (defined(__x86_64__) || defined(__i386__))                                       // | || [B.1.2] RLX_X86 ||
   __asm__ __volatile__("pause" : : : "memory");                                                                      // | || [B.1.2] RLX_PAU ||
-#elif (OMNI_ORDER_HAS_GNU_ASM > 0) && (defined(__aarch64__) || defined(__arm__))                                     // | || [B.1.2] RLX_ARM ||
+#elif (OMNI_ORDER_HAS_GNU_ASM > 0) && defined(__aarch64__)                                                           // | || [B.1.2] RLX_A64 ||
+  __asm__ __volatile__("yield" : : : "memory");                                                                      // | || [B.1.2] RLX_YA6 ||
+#elif (OMNI_ORDER_HAS_GNU_ASM > 0) && defined(__ARM_ARCH) && (__ARM_ARCH >= 6)                                       // | || [B.1.2] RLX_ARM ||
   __asm__ __volatile__("yield" : : : "memory");                                                                      // | || [B.1.2] RLX_YLD ||
 #else                                                                                                                // | || [B.1.2] RLX_EL  ||
   omni_compiler_barrier();                                                                                           // | || [B.1.2] RLX_CB  ||
@@ -1062,15 +1064,23 @@ omni_order_macro_clarity(void) OMNI_NOEXCEPT {                                  
   s_ground = omni_order_t4_meet(omni_order_sec1_always_pass(true), s24);                                             // | || [A.5.1] MAC_CGN ||
   return omni_order_macro_from_ground(s_ground);                                                                   // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 ordering proof sections via T4 meet-lattice (single-pass sec2). */                          // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 ordering proof sections via Twin-Rail T4 meet-lattice (1x sec2). */                         // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_order_status                                                              // | || [A.5.1] RET_VRD ||
 omni_order_audit_verdict(const omnicode_order_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_order_status s1 = omni_order_sec1_always_pass(true);                                           // | || [A.5.1] VRD_S1  ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_DIALECT_SEALED != 0U)                                                   // | || [A.5.1] VRD_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ATTRS_SEALED != 0U) && ((uint32_t)OMNI_PRELUDE_TRIAD_SEALED != 0U)                  // | || [A.5.1] VRD_UP2 ||
+      && omni_triad_is_ready();                                                                                      // | || [A.5.1] VRD_UP3 ||
+  const enum omnicode_order_status s1 =                                                                              // | || [A.5.1] VRD_S1A ||
+      OMNI_CATCH_OR(up_ok, omni_order_sec1_always_pass(true), OMNI_ORDER_HALT);                                      // | || [A.5.1] VRD_S1B ||
   const enum omnicode_order_status s2 = omni_order_sec2_never_fail();                                                // | || [A.5.1] VRD_S2  ||
-  const enum omnicode_order_status s3 = omni_order_triad_gate_core_(cfg, s2 == OMNI_ORDER_PROCEED,                   // | || [A.5.1] VRD_S3A ||
+  const bool sa_ok = (omni_order_t4_meet(s1, s2) >= OMNI_ORDER_AWAIT);                                               // | || [A.5.1] VRD_SA  ||
+  const enum omnicode_order_status s3 = omni_order_triad_gate_core_(cfg, sa_ok,                                      // | || [A.5.1] VRD_S3A ||
       (omnicode_order_cfg_t *)OMNI_NULL, (omnicode_order_source_t *)OMNI_NULL);                                      // | || [A.5.1] VRD_S3B ||
   const enum omnicode_order_status s4 = omni_order_edge_probe();                                                     // | || [A.5.1] VRD_S4  ||
-  return omni_order_t4_meet(omni_order_t4_meet(s1, s2), omni_order_t4_meet(s3, s4));                               // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_order_status gnd = omni_order_t4_meet(s1, omni_order_t4_meet(s2, s4));                         // | || [A.5.1] VRD_GN  ||
+  const enum omnicode_order_cpi_signal mc =                                                                          // | || [A.5.1] VRD_MC1 ||
+      OMNI_CATCH_OR(up_ok, omni_order_macro_from_ground(gnd), OMNI_ORDER_CPI_TRIP);                                  // | || [A.5.1] VRD_MC2 ||
+  return OMNI_CATCH_OR(up_ok, omni_order_t4_meet(omni_order_cpi_to_si(mc), s3), OMNI_ORDER_HALT);                  // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||

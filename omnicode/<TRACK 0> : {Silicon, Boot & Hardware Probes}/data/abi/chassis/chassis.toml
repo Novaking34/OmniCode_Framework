@@ -37,7 +37,7 @@
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rank 0 Pass-1 Active Twin)                       | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       clean-room | pure_data_wx_safe | zero_heap | zero_exec                                            | || [M.5] PROFILE   ||
-# || | @scale         4 arches, 5 platforms, 4 view tiers, 6 view modes, 4 SIMD grades, 9/16 DAG, 8B/20B/12B PODs       | || [M.5] SCALE     ||
+# || | @scale         7 arch codes (0..6), 5 plats, 4 view tiers, 6 modes, 4 SIMD grades, 9/16 DAG, 8B/20B/12B PODs     | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         pairs: ./chassis.tablet | mirrors: include/bedrock/chassis/{target,view,cells,probe,chassis}.h    | || [M.6] WIRING    ||
@@ -116,13 +116,17 @@ consumed_by_chassis = true                                                      
 [chassis_bounds]                                                                                                      # | || [O.3] BOUNDS    ||
 chassis_interface_rev = 5                                                                                             # | || [O.3] REV=5     ||
 leaf_count = 4                                                                                                        # | || [O.3] LEAVES=4  ||
+chassis_mask_space = 16                                                                                               # | || [O.3] SPACE=16  ||
 coherent_dag_states = 9                                                                                               # | || [O.3] COH_DAG=9 ||
 leaf_mask_all = 15                                                                                                    # | || [O.3] 0x0F MASK ||
 leaf_mask_all_hex = "0x0F"                                                                                            # | || [O.3] MASK=0F   ||
 base_leaves_mask_hex = "0x07"                                                                                         # | || [O.3] BASE=07   ||
+chassis_tip_probe_bit_hex = "0x08"                                                                                    # | || [O.3] TIP_PRB   ||
 coherent_masks_hex = ["0x00", "0x01", "0x02", "0x03", "0x04", "0x05", "0x06", "0x07", "0x0F"]                         # | || [O.3] COH_MSK   ||
 hub_header = "include/bedrock/chassis/chassis.h"                                                                      # | || [O.3] HUB_HDR   ||
 hub_seal_macro = "OMNI_CHASSIS_SEALED"                                                                                # | || [O.3] HUB_SL    ||
+c_hub_cfg_struct = "omnicode_chassis_cfg_t"                                                                           # | || [O.3] HUB_CFG   ||
+c_hub_card_struct = "omnicode_chassis_flight_card_t"                                                                  # | || [O.3] HUB_CARD  ||
 chassis_probe_bytes = 12                                                                                              # | || [O.3] PROBE=12B ||
 pod_cfg_bytes = 8                                                                                                     # | || [O.3] POD_CFG=8 ||
 pod_flight_card_bytes = 20                                                                                            # | || [O.3] POD_FC=20 ||
@@ -176,6 +180,10 @@ arch_unknown = 0                                                                
 arch_x86_64 = 1                                                                                                       # | || Z=0 | X86_64=1  ||
 arch_aarch64 = 2                                                                                                      # | || Z=0 | ARM64=2   ||
 arch_riscv64 = 3                                                                                                      # | || Z=0 | RV64=3    ||
+arch_x86_32 = 4                                                                                                       # | || Z=0 | X86_32=4  ||
+arch_arm32 = 5                                                                                                        # | || Z=0 | ARM32=5   ||
+arch_riscv32 = 6                                                                                                      # | || Z=0 | RV32=6    ||
+ptr_bits_min = 32                                                                                                     # | || Z=0 | PTR>=32b  ||
 plat_bare_metal = 0                                                                                                   # | || Z=0 | BARE=0    ||
 plat_linux = 1                                                                                                        # | || Z=0 | LINUX=1   ||
 plat_windows = 2                                                                                                      # | || Z=0 | WIN=2     ||
@@ -186,6 +194,7 @@ host_trit_ratio = 2                                                             
 endian_little_flag = 1                                                                                                # | || Z=0 | LE=1      ||
 endian_big_flag = 0                                                                                                   # | || Z=0 | BE=0      ||
 isa_flags = ["OMNI_ISA_HAS_AVX2", "OMNI_ISA_HAS_AES", "OMNI_ISA_HAS_SHA"]                                             # | || Z=0 | ISA_FLGS  ||
+baton_bit = 1                                                                                                         # | || Z=0 | BIT 0x01  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> Operator View Columns, Rows, Tiers & Modes ([view]) | Z=0 CHAMBER ]--------------------------+ || [B.2] VIEW      ||
 # || | DOC: WHAT - Declares console column steps (`80/100/121/143`), row floors, view tiers & render modes.             | || [B.2] DOC_WHAT  ||
@@ -259,10 +268,12 @@ baton_bit = 4                                                                   
 # || | DOC: HOW  - Enumerates `off_0..off_10` byte fields in `[probe_abi]` with explicit size invariance (`12` bytes).  | || [B.4] DOC_HOW   ||
 # || | ---[ B.4.1: Packed 12-Byte ChassisProbe Wire Field Map ([probe_abi]) ]------------------------------------------ | || [B.4.1] PROBE   ||
 [probe_abi]                                                                                                           # | || Z=+1 | PROBE 12B||
+c_struct = "omnicode_chassis_probe_t"                                                                                 # | || Z=0 | C_STRUCT  ||
+rust_struct = "ChassisProbe"                                                                                          # | || Z=0 | RS_STRUCT ||
 struct_bytes = 12                                                                                                     # | || Z=0 | SIZE 12B  ||
 pod_cfg_struct_bytes = 8                                                                                              # | || Z=0 | CFG 8B    ||
 pod_flight_card_struct_bytes = 20                                                                                     # | || Z=0 | FC 20B    ||
-off_0_arch_id = "u8 (byte 0: ARCH_0..3)"                                                                              # | || Z=0 | OFF 0     ||
+off_0_arch_id = "u8 (byte 0: ARCH_0..6)"                                                                              # | || Z=0 | OFF 0     ||
 off_1_plat_id = "u8 (byte 1: PLAT_0..4)"                                                                              # | || Z=0 | OFF 1     ||
 off_2_ptr_bits = "u8 (byte 2: 32 or 64)"                                                                              # | || Z=0 | OFF 2     ||
 off_3_endian_little = "u8 (byte 3: 1=LE, 0=BE)"                                                                       # | || Z=0 | OFF 3     ||

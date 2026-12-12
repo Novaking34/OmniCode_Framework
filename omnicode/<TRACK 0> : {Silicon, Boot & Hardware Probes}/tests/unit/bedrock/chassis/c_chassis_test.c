@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-26                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -176,6 +176,7 @@ enum {                                                                          
 #define OMNI_CCHS_LEAVES_3 ((uint8_t)OMNI_U_CONST(3))                                                                // | || [O.3] LVS_3     ||
 #define OMNI_CCHS_LEAVES_4 ((uint8_t)OMNI_U_CONST(4))                                                                // | || [O.3] LVS_4     ||
 #define OMNI_CCHS_ISA_CAP_MAX ((uint8_t)OMNI_U_CONST(3))                                                             // | || [O.3] CAP_3     ||
+#define OMNI_CCHS_PTR_MIN32 ((uint16_t)OMNI_U_CONST(32))                                                             // | || [O.3] PTR_32    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Standalone Driver Bounds Envelope & Polyglot Compiler Matrix | Z=0 ENVELOPE ]--------------------------+ || [O.4] ENVELOPE  ||
 // || | DOC: WHAT - Locks 16-mask coherence sweep (9 valid subsets) & 6-standard (-Wall -Wextra -Wpedantic -Werror).    | || [O.4] DOC_WHAT  ||
@@ -276,6 +277,25 @@ static int omni_cchs_section1_stage_dag_and_target(void) OMNI_NOEXCEPT {        
       || (out_tsrc != OMNI_TARGET_SRC_DATA)) {                                                                       // | || [B.1] S1_TN3B   ||
     return 1;                                                                                                        // | || [B.1] S1_F4     ||
   }                                                                                                                  // | || [B.1] S1_ETN    ||
+  if (!omni_target_is_valid_arch((uint8_t)OMNI_ARCH_X86_32)                                                          // | || [B.1] S1_A32_1  ||
+      || !omni_target_is_valid_arch((uint8_t)OMNI_ARCH_ARM32)                                                        // | || [B.1] S1_A32_2  ||
+      || !omni_target_is_valid_arch((uint8_t)OMNI_ARCH_RISCV32)                                                      // | || [B.1] S1_A32_3  ||
+      || omni_target_is_valid_arch(OMNI_TARGET_BAD_ARCH7)                                                            // | || [B.1] S1_A32_4  ||
+      || (omni_target_arch_name((uint8_t)OMNI_ARCH_X86_32)[0] != 'x')                                                // | || [B.1] S1_A32_5  ||
+      || (omni_target_arch_name((uint8_t)OMNI_ARCH_ARM32)[0] != 'a')                                                 // | || [B.1] S1_A32_6  ||
+      || (omni_target_arch_name((uint8_t)OMNI_ARCH_RISCV32)[0] != 'r')                                               // | || [B.1] S1_A32_7  ||
+      || ((uint16_t)OMNI_TARGET_PTR_ABS_MIN != OMNI_CCHS_PTR_MIN32)                                                  // | || [B.1] S1_P32M   ||
+      || (omni_target_eval_host_tuple(                                                                               // | || [B.1] S1_T32A   ||
+              (uint8_t)OMNI_ARCH_RISCV32, (uint8_t)OMNI_PLAT_BARE_METAL,                                             // | || [B.1] S1_T32B   ||
+              (uint16_t)OMNI_TARGET_PTR_ABS_MIN, 0U)                                                                 // | || [B.1] S1_T32C   ||
+          != ((OMNI_TARGET_IDEAL_PTR_BITS == OMNI_TARGET_PTR_ABS_MIN)                                                // | || [B.1] S1_T32D   ||
+              ? OMNI_TARGET_PROCEED : OMNI_TARGET_AWAIT))                                                            // | || [B.1] S1_T32E   ||
+      || (omni_target_audit_verdict(&act_tcfg) < OMNI_TARGET_AWAIT)                                                  // | || [B.1] S1_TAV1   ||
+      || (omni_target_audit_verdict((const omnicode_target_cfg_t *)OMNI_NULL) != OMNI_TARGET_AWAIT)                  // | || [B.1] S1_TAV2   ||
+      || (omni_target_macro_clarity() != OMNI_TARGET_CPI_CLEAR)                                                      // | || [B.1] S1_TMC    ||
+      || (OMNI_TARGET_IS_RV32E > OMNI_U_CONST(1))) {                                                                 // | || [B.1] S1_A32_8  ||
+    return 1;                                                                                                        // | || [B.1] S1_F5     ||
+  }                                                                                                                  // | || [B.1] S1_EA32   ||
   return 0;                                                                                                          // | || [B.1] S1_OK     ||
 }                                                                                                                    // | || [B.1] END_S1    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
@@ -325,7 +345,10 @@ static int omni_cchs_section2_view_and_cells(void) OMNI_NOEXCEPT {              
       || (out_vcfg.ideal_cols != act_vcfg.ideal_cols) || (out_vsrc != OMNI_VIEW_SRC_DATA)                            // | || [B.2] S2_VW4    ||
       || (omni_view_execute(&act_vcfg, (omnicode_view_cfg_t *)OMNI_NULL, &out_vsrc, &vcard)                          // | || [B.2] S2_VN1    ||
           != OMNI_VIEW_ROLLBACK)                                                                                     // | || [B.2] S2_VN2    ||
-      || (vcard.commit_ok != 0U) || (vcard.baton_mask != 0U) || (out_vsrc != OMNI_VIEW_SRC_DATA)) {                  // | || [B.2] S2_VN3    ||
+      || (vcard.commit_ok != 0U) || (vcard.baton_mask != 0U) || (out_vsrc != OMNI_VIEW_SRC_DATA)                     // | || [B.2] S2_VN3    ||
+      || (omni_view_audit_verdict(&act_vcfg) != OMNI_VIEW_PROCEED)                                                   // | || [B.2] S2_VAV1   ||
+      || (omni_view_audit_verdict((const omnicode_view_cfg_t *)OMNI_NULL) != OMNI_VIEW_AWAIT)                        // | || [B.2] S2_VAV2   ||
+      || (omni_view_macro_clarity() != OMNI_VIEW_CPI_CLEAR)) {                                                       // | || [B.2] S2_VMC    ||
     return 1;                                                                                                        // | || [B.2] S2_F4     ||
   }                                                                                                                  // | || [B.2] S2_EF4    ||
   if ((omni_silicon_classify_cacheline(cl_b) != (uint8_t)OMNI_TIER_IDEAL)                                            // | || [B.2] S2_CL1    ||
@@ -359,7 +382,10 @@ static int omni_cchs_section2_view_and_cells(void) OMNI_NOEXCEPT {              
       || (out_ccfg.cacheline_bytes != act_ccfg.cacheline_bytes) || (out_csrc != OMNI_CELLS_SRC_DATA)                 // | || [B.2] S2_CE4    ||
       || (omni_cells_execute(&act_ccfg, (omnicode_cells_cfg_t *)OMNI_NULL, &out_csrc, &ccard)                        // | || [B.2] S2_CN1    ||
           != OMNI_CELLS_ROLLBACK)                                                                                    // | || [B.2] S2_CN2    ||
-      || (ccard.commit_ok != 0U) || (ccard.baton_mask != 0U) || (out_csrc != OMNI_CELLS_SRC_DATA)) {                 // | || [B.2] S2_CN3    ||
+      || (ccard.commit_ok != 0U) || (ccard.baton_mask != 0U) || (out_csrc != OMNI_CELLS_SRC_DATA)                    // | || [B.2] S2_CN3    ||
+      || (omni_cells_audit_verdict(&act_ccfg) != OMNI_CELLS_PROCEED)                                                 // | || [B.2] S2_CAV1   ||
+      || (omni_cells_audit_verdict((const omnicode_cells_cfg_t *)OMNI_NULL) != OMNI_CELLS_AWAIT)                     // | || [B.2] S2_CAV2   ||
+      || (omni_cells_macro_clarity() != OMNI_CELLS_CPI_CLEAR)) {                                                     // | || [B.2] S2_CMC    ||
     return 1;                                                                                                        // | || [B.2] S2_F8     ||
   }                                                                                                                  // | || [B.2] S2_EF8    ||
   return 0;                                                                                                          // | || [B.2] S2_OK     ||
@@ -399,9 +425,24 @@ static int omni_cchs_section3_probe(void) OMNI_NOEXCEPT {                       
       || (out_psrc != OMNI_PROBE_SRC_DATA)                                                                           // | || [B.3] S3_PE3    ||
       || (omni_probe_execute(&act_pcfg, (omnicode_chassis_probe_t *)OMNI_NULL, &out_psrc, &pcard)                    // | || [B.3] S3_PN1    ||
           != OMNI_CHAS_ROLLBACK)                                                                                     // | || [B.3] S3_PN2    ||
-      || (pcard.commit_ok != 0U) || (pcard.baton_mask != 0U) || (out_psrc != OMNI_PROBE_SRC_DATA)) {                 // | || [B.3] S3_PN3    ||
+      || (pcard.commit_ok != 0U) || (pcard.baton_mask != 0U) || (out_psrc != OMNI_PROBE_SRC_DATA)                    // | || [B.3] S3_PN3    ||
+      || (omni_probe_audit_verdict(&act_pcfg) < OMNI_CHAS_AWAIT)                                                     // | || [B.3] S3_PAV1   ||
+      || (omni_probe_audit_verdict((const omnicode_probe_cfg_t *)OMNI_NULL) != OMNI_CHAS_AWAIT)                      // | || [B.3] S3_PAV2   ||
+      || (omni_probe_macro_clarity() != OMNI_PROBE_CPI_CLEAR)) {                                                     // | || [B.3] S3_PMC    ||
     return 1;                                                                                                        // | || [B.3] S3_F4     ||
   }                                                                                                                  // | || [B.3] S3_EF4    ||
+  {                                                                                                                  // | || [B.3] S3_32_O   ||
+    omnicode_chassis_probe_t p32 = prb;                                                                              // | || [B.3] S3_P32    ||
+    omnicode_probe_cfg_t c_a32 = act_pcfg;                                                                           // | || [B.3] S3_CA32   ||
+    omnicode_probe_cfg_t c_r64 = act_pcfg;                                                                           // | || [B.3] S3_CR64   ||
+    p32.ptr_bits = (uint8_t)OMNI_TARGET_PTR_ABS_MIN;                                                                 // | || [B.3] S3_SP32   ||
+    c_a32.require_64bit = 0U;                                                                                        // | || [B.3] S3_SA32   ||
+    c_r64.require_64bit = 1U;                                                                                        // | || [B.3] S3_SR64   ||
+    if ((omni_probe_eval_host_with_cfg(&p32, &c_a32) < OMNI_CHAS_AWAIT)                                              // | || [B.3] S3_E32A   ||
+        || (omni_probe_eval_host_with_cfg(&p32, &c_r64) != OMNI_CHAS_ROLLBACK)) {                                    // | || [B.3] S3_E32B   ||
+      return 1;                                                                                                      // | || [B.3] S3_F5     ||
+    }                                                                                                                // | || [B.3] S3_EE32   ||
+  }                                                                                                                  // | || [B.3] S3_32_C   ||
   return 0;                                                                                                          // | || [B.3] S3_OK     ||
 }                                                                                                                    // | || [B.3] END_S3    ||
 // || | ---[ B.3.2: Floor 1 Hub 20B Flight Card (+1/0/-1/-2 Canary Matrix) & 4-Section Runner ]------------------------ | || [B.3.2] SEC4    ||
@@ -470,10 +511,22 @@ static int omni_cchs_section4_hub_flight_card(void) OMNI_NOEXCEPT {             
   }                                                                                                                  // | || [B.3] S4_EF4    ||
   if ((omni_chassis_execute(&void_cfg, &out_hcfg, &out_hsrc, &hcard) != OMNI_CHASSIS_HUB_HALT)                       // | || [B.3] S4_HL1    ||
       || (hcard.commit_ok != 0U) || (hcard.baton_mask != 0U)                                                         // | || [B.3] S4_HL2    ||
+      || (omni_chassis_resolve_cfg(&void_cfg, (omnicode_chassis_cfg_t *)OMNI_NULL, &out_hsrc)                        // | || [B.3] S4_HL2A   ||
+          != OMNI_CHASSIS_HUB_HALT)                                                                                  // | || [B.3] S4_HL2B   ||
+      || (omni_chassis_flight_card(&void_cfg, (omnicode_chassis_flight_card_t *)OMNI_NULL)                           // | || [B.3] S4_HL2C   ||
+          != OMNI_CHASSIS_HUB_HALT)                                                                                  // | || [B.3] S4_HL2D   ||
+      || (omni_chassis_execute(&void_cfg, (omnicode_chassis_cfg_t *)OMNI_NULL, &out_hsrc, &hcard)                    // | || [B.3] S4_HL2E   ||
+          != OMNI_CHASSIS_HUB_HALT)                                                                                  // | || [B.3] S4_HL2F   ||
+      || (hcard.commit_ok != 0U) || (hcard.baton_mask != 0U)                                                         // | || [B.3] S4_HL2G   ||
       || (omni_chassis_execute(&pois_cfg, &out_hcfg, &out_hsrc, &hcard) != OMNI_CHASSIS_HUB_HALT)                    // | || [B.3] S4_HL3    ||
       || (hcard.commit_ok != 0U) || (hcard.baton_mask != 0U)                                                         // | || [B.3] S4_HL4    ||
       || (out_hcfg.interface_rev != OMNI_CCHS_CANARY_U16)                                                            // | || [B.3] S4_HL5    ||
-      || (out_hcfg.def_mask != OMNI_CCHS_CANARY_U8) || (out_hsrc != OMNI_CHASSIS_SRC_DATA)) {                        // | || [B.3] S4_HL6    ||
+      || (out_hcfg.def_mask != OMNI_CCHS_CANARY_U8) || (out_hsrc != OMNI_CHASSIS_SRC_DATA)                           // | || [B.3] S4_HL6    ||
+      || (omni_chassis_hub_audit_verdict(&act_hcfg) != OMNI_CHASSIS_HUB_PROCEED)                                     // | || [B.3] S4_HAV1   ||
+      || (omni_chassis_hub_audit_verdict((const omnicode_chassis_cfg_t *)OMNI_NULL)                                  // | || [B.3] S4_HAV2A  ||
+          != OMNI_CHASSIS_HUB_AWAIT)                                                                                 // | || [B.3] S4_HAV2B  ||
+      || (omni_chassis_hub_audit_verdict(&void_cfg) != OMNI_CHASSIS_HUB_HALT)                                        // | || [B.3] S4_HAV3   ||
+      || (omni_chassis_macro_clarity() != OMNI_CHASSIS_CPI_CLEAR)) {                                                 // | || [B.3] S4_HMC    ||
     return 1;                                                                                                        // | || [B.3] S4_F5     ||
   }                                                                                                                  // | || [B.3] S4_EF5    ||
   return 0;                                                                                                          // | || [B.3] S4_OK     ||

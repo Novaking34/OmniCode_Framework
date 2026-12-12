@@ -14,7 +14,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-11-28                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-12                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -22,10 +22,10 @@
 || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
 || | ROOM 1.2: SILICON REGBANK ROLE, CHASSIS, SEAMS & INVARIANTS                                                        | || [ROOM 1.2] INVAR||
 || | @system         OmniCode Track 0 Silicon ABI (`RegBank` / `omnicode_regbank_t`)                                    | || [M.4] SYSTEM    ||
-|| | @role           Physical 27-Slot Register Map & Multi-ISA Binding Stone Table                                      | || [M.4] ROLE      ||
+|| | @role           Physical 27-Slot Register Map (54-Token Pronoun + Alias) & Multi-ISA Binding Stone Table           | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Rust/C99/C++23 Dual Read)                         | || [M.4] MATURITY  ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
-|| | @scale          O(1) 27 signed slots (-13..0..+13); 26 stored x 8B = 208B (half 512B sector)                       | || [M.5] SCALE     ||
+|| | @scale          O(1) 27 signed slots x 54 tokens (pronoun+alias); 26x8B = 208B (Option 4 -8/-7 & zero-upper)       | || [M.5] SCALE     ||
 || | @seams          pairs: ./registers.toml | slate: ../../cargo.slate | out: bedrock/registers/, Track 1              | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. 27 tribble slots (-13..0..+13); `@` selects register address, `%` stays RATIO.                  | || [M.6] INVAR 2   ||
@@ -37,7 +37,7 @@
 ||   : @scripture_web Colossians 1:17                                                                                   : || [Z:-1] WEB (+1) ||
 ||   :   "He is before all things, and in him all things are held together." [C121.79]                                  : || [Z:-1] LIGHT    ||
 ||   : @principle     Engraved stone register vaults hold every silicon slot together                                   : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:455e6e27fb8725662422d343:75ea272af901522224513f9b2e1ad8e17a7d0537a1404bad         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:11962520eab7fba4dd429054:6227ca223fd062d4dce3ee90fb7fe7350b191bf52b22a814         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
@@ -45,9 +45,14 @@
 ||   :   For Systems Programmers & Architects: Canonical Option A W^X truth parsed 1:1 with `registers.toml` in zero-C. : || [Z:-1] ENGINE   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Schema & Planes            | [Z:+1] OPENING  || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Layout Bounds | O.4 Four Planes | O.5 Model | O.6 Gate               || [Z:0] BLUEPRINT ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Schema & Planes            | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Layout | O.4 Planes | O.5 Model | O.6 Gate             || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & REGBANK ABI AXIOM MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]------------------+ || [O.0] INDEX     ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/abi`) & W^X Passivity Lock paired 1:1 with `registers.toml`.          | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2 208B RegBank layout bounds, Floor 3 batons & ROOM 2.3 four symmetric polarity planes.        | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 27-slot register map.  | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
 || | id : omnicode.track0.data.abi.registers | name : signed_tribble_register_bank | toml_pair : registers.toml         | || [O.1] SCHEMA    ||
@@ -60,6 +65,16 @@
 || | stored_slots : 26 (no Z0)                      | word_width : 64-bit (8B)                                          | || [size: 208 B]   ||
 || | exec_plane_bytes : 0..103 (104B)               | csr_ext_bytes : 104..207 (104B)                                   | || [fits: 512B/2]  ||
 || | address_prefix : @                             | retired_prefix : % (ABOUT/RATIO) | heap : 0 (ZERO)                | || [ALLOC_ZERO]    ||
+|| | registers_interface_rev : 5 | leaf_count : 3   | coherent_dag_states : 4 | stage_mask_all : 0x07                   | || [F3: 3 LEAVES]  ||
+|| | pod_cfg_bytes : 8           | pod_card : 20 B  | batons : types=0x01 / bank=0x02 / table=0x04                      | || [POD: 8B/20B]   ||
+|| | upstream_prelude : 0xFF     | codes_bit : 0x01 | upstream_trit : 0x07 | subword_default : zero_upper               | || [UP: F0/2A/2C]  ||
+|| | privilege_modes : 2         | subword_modes : 2| hal_bus_ptr_slot : -7 (@them) | cap_rights_slot : -8 (@whose)     | || [OPT4: -7/-8]   ||
+|| | cap_rights_bits : 48 (hi 16b == 0)             | lane_rungs_bits : [4, 8, 16, 32, 64, 128]                         | || [LANES: 4..128] ||
+|| | aligned_regbank : 256 B (align 64B, pad 48B)   | stride_min_32b : 224 B | lines : [7, 4, 2]                        | || [ALIGN: 256/64B]||
+|| | sram_6t_transistors : 9984 | bus_ptr_align : 8B | aligned_abi : AlignedRegBank / omnicode_aligned_regbank_t        | || [6T: 9984 SRAM] ||
+|| | reg_tribble_cap : 4 B | reg_code_cap : 8 B | reg_label_cap : 16 B | c_specs : 4B / 120B / 3264B                    | || [CAPS: 4/8/16B] ||
+|| | token_roster_count : 54 | tribble_symmetry_pairs : 13 | table_abi : RegisterTable / omnicode_reg_table_t           | || [TBL: 3264B/54] ||
+|| | reg_mask_space : 8 | reg_tip_table_bit : 0x04 | hub_abi : omnicode_registers_{cfg,flight_card}_t                   | || [HUB: 8/0x04]   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.4: FOUR SYMMETRIC POLARITY PLANES | Z=0 PARTITION ]----------------------------------------------------------+ || [O.4] PLANES    ||
 || | ROOM 2.3: FOUR SYMMETRIC POLARITY PLANES                                                                           | || [O.4] HEADER    ||
@@ -67,7 +82,7 @@
 || +--------------------+-----+----------+----------+-------------------------------------------------------------------+ || [DIV] TABLE     ||
 || | center_equilibrium |   0 | 0..0     |       -1 | Unbacked neutral zero-sink equilibrium anchor (`XZR`/`x0`)        | || [POL  0] SINK   ||
 || | exec_positive      |  +1 | +1..+13  | 0..96    | Runtime nav, primary `it`, pronouns, bounds, flow, and link       | || [POL +1] EXEC   ||
-|| | csr_negative       |  -1 | -8..-1   | 104..160 | Track 0 silicon CSR snapshots (`root..cap`, monotonic clock)      | || [POL -1] CSR    ||
+|| | csr_negative       |  -1 | -8..-1   | 104..160 | Track 0 silicon CSRs (`that..whose`: Option 4 @-8 rights/@-7 bus) | || [POL -1] CSR    ||
 || | ext_reserved       |  -1 | -13..-9  | 168..200 | Reserved IRQ, DMA ring, SIMD width, GPU VRAM, power headroom      | || [POL -1] EXT    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
@@ -86,56 +101,57 @@
 || |  +------------------------------+------------------------+------------------+-----------------------------------+  | || [VIS] FLOOR     ||
 || |  BALANCED TRIBBLE POLARITY MIRROR AROUND Z0 (`X=72` CENTER EQUILIBRIUM):                                           | || [VIS] MIRROR    ||
 || |  [-13..-9 EXT: irq/dma/simd/gpu/pwr] <-- [-8..-1 CSR] <-- [ 0: Z0 ] --> [+1..+4 nav/it] --> [+5..+13 sv/flow/lnk]  | || [VIS] POLARITY  ||
-|| |  B.0 Org: [B.1] Center Sink (0) | [B.2] Exec (+1..+13) | [B.3] CSR (-1..-8) | [B.4] Ext (-9..-13) | [B.5] Contract | || [B.0] COGS      ||
-|| |  For Everyday Builders: Separates hardware status (-1..-13) from worker pronouns & cursors (+1..+13) cleanly.      | || [B.0] HUMAN WHY ||
-|| |  For Systems Architects: Fixed 8-col geometric table parsed O(1) directly into C/Rust `RegisterTable`.             | || [B.0] SYS WHY   ||
+|| |  B.0 Org: [B.1] [Square] Sink (0) | [B.2] [Square] Exec (+1..+13) | [B.3] <Triangle> CSR | [B.4] <Triangle> Ext |  | || [B.0] COGS      ||
+|| |           [B.5] {Circle} Dual-Audience WHY & `@body_contract` Sanctuary (`records=27`, `no_leak=true`).            | || [B.0] COGS+     ||
+|| |  For Everyday Builders: Separates hardware status (-1..-13) from worker pronouns & aliases (+1..+13) cleanly.      | || [B.0] HUMAN WHY ||
+|| |  For Systems Architects: Fixed 9-col geometric table (NAME+ALIAS) parsed O(1) directly into C/Rust `RegisterTable`.| || [B.0] SYS WHY   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.1: CENTER EQUILIBRIUM SINK (Index 0 / 1 Slot / Unbacked Hardware Zero) | Z=0 CHAMBER ]-----------------------+ || [B.1] CENTER 0  ||
 || | ROOM 3.1: CENTER EQUILIBRIUM SINK (Index 0 / 1 Slot)                                                               | || [B.1] HEADER    ||
-|| | IDX | TRI | NAME    | OFF | X86_64     | ARM64      | RISC-V      | ARCHITECTURAL ROLE                             | || [HDR]           ||
-|| +-----+-----+---------+-----+------------+------------+-------------+------------------------------------------------+ || [DIV]           ||
-|| |   0 | 000 | discard |  -1 | xor/drop   | XZR        | x0          | Reads 0, writes drop silently                  | || [Z0 zero_sink]  ||
+|| | IDX | TRI | NAME     | ALIAS   | OFF | X86_64     | ARM64      | RISC-V      | ROLE                                | || [HDR]           ||
+|| +-----+-----+----------+---------+-----+------------+------------+-------------+-------------------------------------+ || [DIV]           ||
+|| |   0 | 000 | none     | sink    |  -1 | xor/drop   | XZR        | x0          | Reads 0; writes drop silently       | || [Z0 zero_sink]  ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.2: POSITIVE EXECUTION & PRONOUN PLANE (+1..+13 / 13 Slots, Bytes 0..103) | Z=0 CHAMBER ]---------------------+ || [B.2] EXEC +13  ||
-|| | ROOM 3.2: POSITIVE EXECUTION & PRONOUN PLANE (+1..+13 / 13 Slots)                                                  | || [B.2] HEADER    ||
-|| | IDX | TRI | NAME    | OFF | X86_64     | ARM64      | RISC-V      | ARCHITECTURAL ROLE                             | || [HDR]           ||
-|| +-----+-----+---------+-----+------------+------------+-------------+------------------------------------------------+ || [DIV]           ||
-|| |  +1 | 00+ | head    |   0 | RBX/RIP    | X19        | s1          | Active tape or instruction cursor              | || [X+1 nav]       ||
-|| |  +2 | 0+- | home    |   8 | RBP        | X29/FP     | s0/fp       | Current scope frame base ('here')              | || [X+2 nav]       ||
-|| |  +3 | 0+0 | spool   |  16 | R12        | X20        | s2          | Active ribbon or execution stack pointer       | || [X+3 nav]       ||
-|| |  +4 | 0++ | it      |  24 | RAX        | X0/X21     | a0/s3       | Primary accumulator & active working value     | || [X+4 value]     ||
-|| |  +5 | +-- | self    |  32 | RDI        | X22        | s4          | Active actor handle (fixed Word64 ID)          | || [X+5 pronoun]   ||
-|| |  +6 | +-0 | caller  |  40 | RSI        | X23        | s5          | Invoker or parent handle (Word64 ID)           | || [X+6 pronoun]   ||
-|| |  +7 | +-+ | other   |  48 | RDX        | X24        | s6          | Peer/target entity handle (Word64 ID)          | || [X+7 pronoun]   ||
-|| |  +8 | +0- | state   |  56 | RCX        | X25        | s7          | Live T4 quad-state latch (-1/0/+1/NULL)        | || [X+8 state]     ||
-|| |  +9 | +00 | turn    |  64 | R8         | X26        | s8          | Step and beat iteration counter                | || [X+9 state]     ||
-|| | +10 | +0+ | bound   |  72 | R9         | X27        | s9          | Active loop ceiling or capacity guardrail      | || [X+10 state]    ||
-|| | +11 | ++- | from    |  80 | R10        | X28        | s10         | Source stream handle or origin descriptor      | || [X+11 flow]     ||
-|| | +12 | ++0 | into    |  88 | R11        | X9         | s11         | Destination handle or sink descriptor          | || [X+12 flow]     ||
-|| | +13 | +++ | link    |  96 | R13        | X30/LR     | ra/x1       | Return cursor (R14/R15 spill-free ABI)         | || [X+13 link]     ||
+|| | ROOM 3.2: POSITIVE EXECUTION & PRONOUN PLANE (+1..+13 / 13 Slots; 4..32b sub-writes zero-upper by default)         | || [B.2] HEADER    ||
+|| | IDX | TRI | NAME     | ALIAS   | OFF | X86_64     | ARM64      | RISC-V      | ROLE                                | || [HDR]           ||
+|| +-----+-----+----------+---------+-----+------------+------------+-------------+-------------------------------------+ || [DIV]           ||
+|| |  +1 | 00+ | this     | cursor  |   0 | RBX/RIP    | X19        | s1          | Active tape or instruction cursor   | || [X+1 nav]       ||
+|| |  +2 | 0+- | mine     | home    |   8 | RBP        | X29/FP     | s0/fp       | Current scope frame base ('here')   | || [X+2 nav]       ||
+|| |  +3 | 0+0 | ours     | spool   |  16 | R12        | X20        | s2          | Active ribbon or exec stack ptr     | || [X+3 nav]       ||
+|| |  +4 | 0++ | it       | value   |  24 | RAX        | X0/X21     | a0/s3       | Primary accum & working value       | || [X+4 value]     ||
+|| |  +5 | +-- | i        | self    |  32 | RDI        | X22        | s4          | Active actor handle (Word64 ID)     | || [X+5 pronoun]   ||
+|| |  +6 | +-0 | you      | caller  |  40 | RSI        | X23        | s5          | Invoker or parent handle (ID)       | || [X+6 pronoun]   ||
+|| |  +7 | +-+ | they     | other   |  48 | RDX        | X24        | s6          | Peer or target handle (Word64 ID)   | || [X+7 pronoun]   ||
+|| |  +8 | +0- | myself   | state   |  56 | RCX        | X25        | s7          | Live T4 latch (-1/0/+1/NULL)        | || [X+8 state]     ||
+|| |  +9 | +00 | each     | turn    |  64 | R8         | X26        | s8          | Step and beat iteration counter     | || [X+9 state]     ||
+|| | +10 | +0+ | all      | limit   |  72 | R9         | X27        | s9          | Loop ceiling / capacity guardrail   | || [X+10 state]    ||
+|| | +11 | ++- | whom     | source  |  80 | R10        | X28        | s10         | Source stream or origin handle      | || [X+11 flow]     ||
+|| | +12 | ++0 | which    | target  |  88 | R11        | X9         | s11         | Destination handle or sink desc     | || [X+12 flow]     ||
+|| | +13 | +++ | we       | link    |  96 | R13        | X30/LR     | ra/x1       | Return cursor (R14/R15 spill-free)  | || [X+13 link]     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.3: NEGATIVE SILICON CSR PLANE (-1..-8 / 8 Slots, Bytes 104..167) | Z=0 CHAMBER ]-----------------------------+ || [B.3] CSR -1..-8||
-|| | ROOM 3.3: NEGATIVE SILICON CSR PLANE (-1..-8 / 8 Slots)                                                            | || [B.3] HEADER    ||
-|| | IDX | TRI | NAME    | OFF | X86_64     | ARM64      | RISC-V      | ARCHITECTURAL ROLE                             | || [HDR]           ||
-|| +-----+-----+---------+-----+------------+------------+-------------+------------------------------------------------+ || [DIV]           ||
-|| |  -1 | 00- | root    | 104 | CR3/ptr    | TTBR0_EL1  | satp        | Root page-table or Safe-Mode arena anchor      | || [S-1 csr]       ||
-|| |  -2 | 0-+ | part    | 112 | GDT/ptr    | VBAR/ptr   | region_base | Descriptor/memory partition table base         | || [S-2 csr]       ||
-|| |  -3 | 0-0 | trans   | 120 | csr_slot   | csr_slot   | csr_slot    | Codec transducer mode (bin/tryte/utf8)         | || [S-3 csr]       ||
-|| |  -4 | 0-- | truth   | 128 | RFLAGS/err | NZCV/ESR   | scause      | Hardware condition flags & fault syndrome      | || [S-4 csr]       ||
-|| |  -5 | -++ | guard   | 136 | CR0/CR4    | SCTLR_EL1  | mstatus     | Watchdog, safety fence & protection mask       | || [S-5 csr]       ||
-|| |  -6 | -+0 | clock   | 144 | RDTSC      | CNTVCT_EL0 | rdcycle     | Monotonic hardware cycle or tick counter       | || [S-6 csr]       ||
-|| |  -7 | -+- | bus     | 152 | hal_ptr    | hal_ptr    | hal_ptr     | Active HAL surface/peripheral bus handle       | || [S-7 csr]       ||
-|| |  -8 | -0+ | cap     | 160 | u64_flags  | u64_flags  | u64_flags   | Latched 64-bit BodyProbe capability mask       | || [S-8 csr]       ||
+|| | ROOM 3.3: NEGATIVE SILICON CSR PLANE (-1..-8 / 8 Slots; Option 4 @-8 whose/rights vs @-7 them/bus)                 | || [B.3] HEADER    ||
+|| | IDX | TRI | NAME     | ALIAS   | OFF | X86_64     | ARM64      | RISC-V      | ROLE                                | || [HDR]           ||
+|| +-----+-----+----------+---------+-----+------------+------------+-------------+-------------------------------------+ || [DIV]           ||
+|| |  -1 | 00- | that     | ground  | 104 | CR3/ptr    | TTBR0_EL1  | satp        | Root page-table or arena anchor     | || [S-1 csr]       ||
+|| |  -2 | 0-+ | theirs   | domain  | 112 | CR2/GDT    | FAR/VBAR   | stval/pmp   | Domain fault addr / table base      | || [S-2 csr]       ||
+|| |  -3 | 0-0 | its      | local   | 120 | FS_BASE    | TPIDR_EL1  | tp/x4       | Per-core TLS / local mode base      | || [S-3 csr]       ||
+|| |  -4 | 0-- | itself   | truth   | 128 | RFLAGS/err | NZCV/ESR   | scause      | CPU flags & last fault syndrome     | || [S-4 csr]       ||
+|| |  -5 | -++ | me       | shield  | 136 | CR0/CR4    | SCTLR_EL1  | mstatus     | Watchdog, W^X & safety shield       | || [S-5 csr]       ||
+|| |  -6 | -+0 | yourself | clock   | 144 | RDTSC      | CNTVCT_EL0 | rdcycle     | Monotonic cycle / tick counter      | || [S-6 csr]       ||
+|| |  -7 | -+- | them     | bus     | 152 | hal_ptr    | hal_ptr    | hal_ptr     | Option 4 SRAM HalBusDescriptor ptr  | || [S-7 csr]       ||
+|| |  -8 | -0+ | whose    | rights  | 160 | cap48_u64  | cap48_u64  | cap48_u64   | Option 4 48b CPU rights (48..63=0)  | || [S-8 csr]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.4: RESERVED EXTENSION LANES (-9..-13 / 5 Slots, Bytes 168..207) | Z=0 CHAMBER ]------------------------------+ || [B.4] EXT LANES ||
 || | ROOM 3.4: RESERVED EXTENSION LANES (-9..-13 / 5 Slots)                                                             | || [B.4] HEADER    ||
-|| | IDX | TRI | NAME    | OFF | X86_64     | ARM64      | RISC-V      | ARCHITECTURAL ROLE                             | || [HDR]           ||
-|| +-----+-----+---------+-----+------------+------------+-------------+------------------------------------------------+ || [DIV]           ||
-|| |  -9 | -00 | ext1    | 168 | XMM/IRQ    | NEON/IRQ   | RVV/IRQ     | Reserved IRQ vectoring lane                    | || [E-9 ext]       ||
-|| | -10 | -0- | ext2    | 176 | XMM/DMA    | NEON/DMA   | RVV/DMA     | Reserved bounded DMA ring lane                 | || [E-10 ext]      ||
-|| | -11 | --+ | ext3    | 184 | XMM/AVX    | NEON/SVE   | RVV         | Reserved SIMD/vector capability lane           | || [E-11 ext]      ||
-|| | -12 | --0 | ext4    | 192 | gpu_cap    | gpu_cap    | gpu_cap     | Reserved GPU display/compute VRAM lane         | || [E-12 ext]      ||
-|| | -13 | --- | ext5    | 200 | pwr_csr    | pwr_csr    | pwr_csr     | Reserved AC/battery thermal power lane         | || [E-13 ext]      ||
+|| | IDX | TRI | NAME     | ALIAS   | OFF | X86_64     | ARM64      | RISC-V      | ROLE                                | || [HDR]           ||
+|| +-----+-----+----------+---------+-----+------------+------------+-------------+-------------------------------------+ || [DIV]           ||
+|| |  -9 | -00 | any      | irq     | 168 | IDT/tf_ptr | ELR/tf_ptr | sepc/tf_ptr | Interrupt trap-frame vector lane    | || [E-9 ext]       ||
+|| | -10 | -0- | some     | dma     | 176 | dma_ring   | dma_ring   | dma_ring    | Bounded DMA ring descriptor lane    | || [E-10 ext]      ||
+|| | -11 | --+ | those    | vector  | 184 | XMM/MXCSR  | NEON/FPCR  | RVV/fcsr    | SIMD/vector & FP status lane        | || [E-11 ext]      ||
+|| | -12 | --0 | these    | surface | 192 | gpu_vram   | gpu_vram   | gpu_vram    | GPU display vs compute VRAM lane    | || [E-12 ext]      ||
+|| | -13 | --- | us       | power   | 200 | pwr_therm  | pwr_therm  | pwr_therm   | AC/battery & thermal headroom lane  | || [E-13 ext]      ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ B.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
 ||   : @body_contract archetype=data_contract|records=27|no_leak=true                                                   : || [BODY CONTRACT] ||

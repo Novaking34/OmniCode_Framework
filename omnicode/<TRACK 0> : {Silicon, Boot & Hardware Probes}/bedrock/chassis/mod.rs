@@ -85,11 +85,11 @@ pub use probe::{                                                                
     execute_chassis_probe, is_chassis_ready, is_probe_coherent, probe_chassis,                                       // | || [O.2] EXP_PR3   ||
 };                                                                                                                   // | || [O.2] EXP_PR4   ||
 pub use target::{                                                                                                    // | || [O.2] EXP_TG1   ||
-    ARCH_AARCH64, ARCH_RISCV64, ARCH_UNKNOWN, ARCH_X86_64, CHASSIS_INTERFACE_REV, ENDIAN_LITTLE,                     // | || [O.2] EXP_TG2   ||
-    ISA_HAS_AES, ISA_HAS_AVX2, ISA_HAS_SHA, PLAT_BARE_METAL, PLAT_LINUX, PLAT_MACOS, PLAT_UEFI,                      // | || [O.2] EXP_TG3   ||
-    PLAT_WINDOWS, PTR_BITS, TARGET_IS_64BIT, TARGET_IS_FREESTANDING, arch_name, host_arch_id,                        // | || [O.2] EXP_TG4   ||
-    host_platform_mode, is_target_ready, plat_name, target_is_64bit, target_is_hosted,                               // | || [O.2] EXP_TG5   ||
-    target_self_audit,                                                                                               // | || [O.2] EXP_TG6   ||
+    ARCH_AARCH64, ARCH_ARM32, ARCH_RISCV32, ARCH_RISCV64, ARCH_UNKNOWN, ARCH_X86_32, ARCH_X86_64,                    // | || [O.2] EXP_TG2   ||
+    CHASSIS_INTERFACE_REV, ENDIAN_LITTLE, ISA_HAS_AES, ISA_HAS_AVX2, ISA_HAS_SHA, PLAT_BARE_METAL,                   // | || [O.2] EXP_TG3   ||
+    PLAT_LINUX, PLAT_MACOS, PLAT_UEFI, PLAT_WINDOWS, PTR_BITS, TARGET_IS_64BIT,                                      // | || [O.2] EXP_TG4   ||
+    TARGET_IS_FREESTANDING, arch_name, host_arch_id, host_platform_mode, is_target_ready, plat_name,                 // | || [O.2] EXP_TG5   ||
+    target_is_64bit, target_is_hosted, target_self_audit,                                                            // | || [O.2] EXP_TG6   ||
 };                                                                                                                   // | || [O.2] EXP_TG7   ||
 pub use view::{                                                                                                      // | || [O.2] EXP_VW1   ||
     VAULT_RECORD_BYTES, VIEW_COLS_COMPACT, VIEW_COLS_CONTENT, VIEW_COLS_RESCUE,                                      // | || [O.2] EXP_VW2   ||

@@ -1,8 +1,8 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Floor 4 Re-Entrant 3-Leaf Readers Orchestrator (C/C++)           | OUTER HULL     || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | Track 0 Floor 5 Re-Entrant Readers Orchestrator (C/C++)                  | OUTER HULL     || [Z:+1] SOVEREIGN||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     ||                 ||
-// || +===[ FILE:IDENTITY | Track 0 Floor 4 Readers Orchestrator (sentinels/registers/tablet 0x00..0x07) ]==============+ || [Z:+1] IDENTITY ||
+// || +===[ FILE:IDENTITY | Track 0 Floor 5 Readers Orchestrator (tablet/sentinels/registers 0x00..0x07) ]==============+ || [Z:+1] IDENTITY ||
 // ||                                                                                                                     ||                 ||
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [REQ] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | ||                 ||
@@ -10,28 +10,28 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.2 ID    ||
 // || | @id            omnicode.track0.bedrock.readers.h                                                                | ||                 ||
 // || | @group         track0.bedrock.headers                                                                           | ||                 ||
-// || | @layer         Track 0 Layer 1 - Floor 4 Re-Entrant 3-Limb Sentinels, Registers & Fallback Hub (0x00..0x07)     | ||                 ||
+// || | @layer         Track 0 Layer 1 - Floor 5 Re-Entrant Readers Hub (Pass-1 0x07 + 5 Pass-2 0:AWAIT stubs)          | ||                 ||
 // || | @archetype     bedrock_header | facade_sub_orchestrator                                                         | ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.3 VER   ||
 // || | @version       0.1.3-dev                                                                                        | ||                 ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
 // || | @interface_rev Rev 5                                                                                            | ||                 ||
 // || | @created       2026-11-28                                                                                       | ||                 ||
-// || | @updated       2026-11-28                                                                                       | ||                 ||
+// || | @updated       2026-12-11                                                                                       | ||                 ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [REQ] M.4..M.6  ||
-// || | @system        OmniCode Track 0 Silicon ABI Schema & Generic Fallback Readers (.toml + 143-col .tablet Vaults)  | ||                 ||
-// || | @role          Re-Entrant 3-Leaf Floor 4 Readers Orchestrator (sentinels/registers/tablet; default 0x07)        | ||                 ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Floor 4 Sub-Orchestrator)                     | ||                 ||
+// || | @system        OmniCode Track 0 Silicon ABI Schema & Pre-Seed Surface Readers (.toml + 143-col .tablet Vaults)  | ||                 ||
+// || | @role          Re-Entrant Floor 5 Readers Hub (Leaf 0 tablet -> sentinels -> registers; 5 Pass-2 0:AWAIT)       | ||                 ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; ALLOC_ZERO_HEAP Floor 5 Sub-Orchestrator)                     | ||                 ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [ | ] M.5 SCALE ||
 // || | @chassis       zero-deps | ASM + C99..C23 + C++20..23 + Rust bedrock/readers/mod.rs                             | ||                 ||
-// || | @scale         O(1) re-entrant 3-bit independent limb routing (all 8 states 0x00..0x07 coherent)                | ||                 ||
-// || | @seams         in: chassis/, scan/, sentinels/, registers/, readers/{sentinels,registers,tablet}.h | bedrock.h  | ||                 ||
+// || | @scale         O(1) re-entrant 3-bit Pass-1 limb routing (0x00..0x07) + 5 Pass-2 ON_DISK/AVAIL probes           | ||                 ||
+// || | @seams         in: prelude, chassis, sentinels, scan, trit, registers, readers/{tablet,..}.h | out: bedrock.h   | ||                 ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body).                     | ||                 ||
-// || |                2. Zero libc headers; independent sentinel (0x01), register (0x02) & fallback tablet (0x04).     | ||                 ||
-// || |                3. Bare #include mounts all 3 limbs (0x07); OMNI_READERS_NEED_* supports selective staging.      | ||                 ||
+// || |                2. Zero libc headers; Leaf 0 tablet (0x04), sentinels (0x01) & registers (0x02) independent.     | ||                 ||
+// || |                3. Bare #include mounts Pass-1 limbs (0x07); Pass-2 0x08..0x80 stubs stay fenced at 0:AWAIT.     | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [REQ] M.7 SEAL  ||
@@ -45,10 +45,10 @@
 // ||                                                                                                                     ||                 ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [REQ] M.8 BRIEF ||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : ||                 ||
-// ||   :   For Everyday Builders: One clean Floor 4 doorway mounting all 3 readers together by default, or one limb    : || [M.8] HUMAN     ||
-// ||   :     at a time during minimal ASM/C substrate probes without pulling unused parsers along.                     : ||                 ||
-// ||   :   For Systems Programmers & Architects: Re-entrant 3-leaf split-guard hub (0x00..0x07) routing independent    : || [M.8] ENGINE    ||
-// ||   :     readers/{sentinels,registers,tablet}.h cleanly over chassis/, scan/, sentinels/, and registers/.          : ||                 ||
+// ||   :   For Everyday Builders: One clean Floor 5 doorway mounting all Pass-1 readers together by default, or one    : || [M.8] HUMAN     ||
+// ||   :     limb at a time during minimal ASM/C substrate probes without pulling unused parsers along.                : ||                 ||
+// ||   :   For Systems Programmers & Architects: Re-entrant Floor 5 split-guard hub (Pass-1 0x07 + 5 Pass-2 probes)    : || [M.8] ENGINE    ||
+// ||   :     routing tablet -> sentinels -> registers over Floors 0..3 (prelude, chassis, sentinels, scan, trit, reg). : ||                 ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --+ ||                 ||
 // +======================================================================================================================+===================+
 
@@ -57,45 +57,137 @@
 // || Level 2 Chambers: O.1 Guard | O.2 Firewall | O.3 Pins | O.4 Bits | O.5 Coherence | O.6 OMIT | O.7 Model | O.8 Gate  || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     ||                 ||
-// || +---[ O.1: Core Once-Guard & Floor 4 Intake | Z=0 THRESHOLD ]-----------------------------------------------------+ || [O.1] GUARD     ||
+// || +---[ O.1: Core Once-Guard & Floor 5 Intake | Z=0 THRESHOLD ]-----------------------------------------------------+ || [O.1] GUARD     ||
 #ifndef OMNICODE_TRACK0_BEDROCK_READERS_CORE_H                                                                       // | || [O.1] CORE_GRD  ||
 #define OMNICODE_TRACK0_BEDROCK_READERS_CORE_H                                                                       // | || [PIN] CORE_DEF  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ O.2: Floor 1 Chassis & Scan, Floor 2A Sentinels & Floor 3 Registers Foundations | Z=0 FIREWALL ]------------+ || [O.2] FIREWALL  ||
+// || +---[ O.2: Bottom-Up Floors 0..3 Foundations & Pass-2 Reader Probes | Z=0 FIREWALL ]------------------------------+ || [O.2] FIREWALL  ||
+#include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #include "bedrock/chassis/chassis.h"                                                                                 // | || [O.2] CHASSIS   ||
-#include "bedrock/scan/scan.h"                                                                                       // | || [O.2] SCAN      ||
 #include "bedrock/sentinels/sentinels.h"                                                                             // | || [O.2] SENTINELS ||
+#include "bedrock/scan/scan.h"                                                                                       // | || [O.2] SCAN      ||
+#include "bedrock/trit/trit.h"                                                                                       // | || [O.2] TRIT      ||
 #include "bedrock/registers/registers.h"                                                                             // | || [O.2] REGISTERS ||
+#ifndef __ASSEMBLER__                                                                                                // | || [O.2] C_PROBES  ||
+#if defined(__has_include)                                                                                           // | || [O.2] HAS_INC   ||
+#if __has_include("bedrock/readers/trit.h")                                                                          // | || [O.2] TRT_CHK   ||
+#define OMNI_READERS_ON_DISK_TRIT 1                                                                                  // | || [O.2] TRT_DSK1  ||
+#define OMNI_READERS_TRIT_NEED_NONE 1                                                                                // | || [O.2] TRT_PRB1  ||
+#include "bedrock/readers/trit.h"                                                                                    // | || [O.2] TRT_PRB2  ||
+#ifdef OMNI_READERS_TRIT_NEED_NONE                                                                                   // | || [O.2] TRT_PRB3  ||
+#undef OMNI_READERS_TRIT_NEED_NONE                                                                                   // | || [O.2] TRT_PRB4  ||
+#endif                                                                                                               // | || [O.2] TRT_PRB5  ||
+#else                                                                                                                // | || [O.2] TRT_EL    ||
+#define OMNI_READERS_ON_DISK_TRIT 0                                                                                  // | || [O.2] TRT_DSK0  ||
+#endif                                                                                                               // | || [O.2] TRT_EN    ||
+#if defined(OMNICODE_TRACK0_BEDROCK_READERS_TRIT_H)                                                                  // | || [O.2] TRT_AV_I  ||
+#define OMNI_READERS_AVAIL_TRIT 1                                                                                    // | || [O.2] TRT_AV1   ||
+#else                                                                                                                // | || [O.2] TRT_AV_E  ||
+#define OMNI_READERS_AVAIL_TRIT 0                                                                                    // | || [O.2] TRT_AV0   ||
+#endif                                                                                                               // | || [O.2] TRT_AV_N  ||
+#if __has_include("bedrock/readers/capabilities.h")                                                                  // | || [O.2] CAP_CHK   ||
+#define OMNI_READERS_ON_DISK_CAPABILITIES 1                                                                          // | || [O.2] CAP_DSK1  ||
+#define OMNI_READERS_CAPABILITIES_NEED_NONE 1                                                                        // | || [O.2] CAP_PRB1  ||
+#include "bedrock/readers/capabilities.h"                                                                            // | || [O.2] CAP_PRB2  ||
+#ifdef OMNI_READERS_CAPABILITIES_NEED_NONE                                                                           // | || [O.2] CAP_PRB3  ||
+#undef OMNI_READERS_CAPABILITIES_NEED_NONE                                                                           // | || [O.2] CAP_PRB4  ||
+#endif                                                                                                               // | || [O.2] CAP_PRB5  ||
+#else                                                                                                                // | || [O.2] CAP_EL    ||
+#define OMNI_READERS_ON_DISK_CAPABILITIES 0                                                                          // | || [O.2] CAP_DSK0  ||
+#endif                                                                                                               // | || [O.2] CAP_EN    ||
+#if defined(OMNICODE_TRACK0_BEDROCK_READERS_CAPABILITIES_H)                                                          // | || [O.2] CAP_AV_I  ||
+#define OMNI_READERS_AVAIL_CAPABILITIES 1                                                                            // | || [O.2] CAP_AV1   ||
+#else                                                                                                                // | || [O.2] CAP_AV_E  ||
+#define OMNI_READERS_AVAIL_CAPABILITIES 0                                                                            // | || [O.2] CAP_AV0   ||
+#endif                                                                                                               // | || [O.2] CAP_AV_N  ||
+#if __has_include("bedrock/readers/landmarks.h")                                                                     // | || [O.2] LMK_CHK   ||
+#define OMNI_READERS_ON_DISK_LANDMARKS 1                                                                             // | || [O.2] LMK_DSK1  ||
+#define OMNI_READERS_LANDMARKS_NEED_NONE 1                                                                           // | || [O.2] LMK_PRB1  ||
+#include "bedrock/readers/landmarks.h"                                                                               // | || [O.2] LMK_PRB2  ||
+#ifdef OMNI_READERS_LANDMARKS_NEED_NONE                                                                              // | || [O.2] LMK_PRB3  ||
+#undef OMNI_READERS_LANDMARKS_NEED_NONE                                                                              // | || [O.2] LMK_PRB4  ||
+#endif                                                                                                               // | || [O.2] LMK_PRB5  ||
+#else                                                                                                                // | || [O.2] LMK_EL    ||
+#define OMNI_READERS_ON_DISK_LANDMARKS 0                                                                             // | || [O.2] LMK_DSK0  ||
+#endif                                                                                                               // | || [O.2] LMK_EN    ||
+#if defined(OMNICODE_TRACK0_BEDROCK_READERS_LANDMARKS_H)                                                             // | || [O.2] LMK_AV_I  ||
+#define OMNI_READERS_AVAIL_LANDMARKS 1                                                                               // | || [O.2] LMK_AV1   ||
+#else                                                                                                                // | || [O.2] LMK_AV_E  ||
+#define OMNI_READERS_AVAIL_LANDMARKS 0                                                                               // | || [O.2] LMK_AV0   ||
+#endif                                                                                                               // | || [O.2] LMK_AV_N  ||
+#if __has_include("bedrock/readers/config.h")                                                                        // | || [O.2] CFG_CHK   ||
+#define OMNI_READERS_ON_DISK_CONFIG 1                                                                                // | || [O.2] CFG_DSK1  ||
+#define OMNI_READERS_CONFIG_NEED_NONE 1                                                                              // | || [O.2] CFG_PRB1  ||
+#include "bedrock/readers/config.h"                                                                                  // | || [O.2] CFG_PRB2  ||
+#ifdef OMNI_READERS_CONFIG_NEED_NONE                                                                                 // | || [O.2] CFG_PRB3  ||
+#undef OMNI_READERS_CONFIG_NEED_NONE                                                                                 // | || [O.2] CFG_PRB4  ||
+#endif                                                                                                               // | || [O.2] CFG_PRB5  ||
+#else                                                                                                                // | || [O.2] CFG_EL    ||
+#define OMNI_READERS_ON_DISK_CONFIG 0                                                                                // | || [O.2] CFG_DSK0  ||
+#endif                                                                                                               // | || [O.2] CFG_EN    ||
+#if defined(OMNICODE_TRACK0_BEDROCK_READERS_CONFIG_H)                                                                // | || [O.2] CFG_AV_I  ||
+#define OMNI_READERS_AVAIL_CONFIG 1                                                                                  // | || [O.2] CFG_AV1   ||
+#else                                                                                                                // | || [O.2] CFG_AV_E  ||
+#define OMNI_READERS_AVAIL_CONFIG 0                                                                                  // | || [O.2] CFG_AV0   ||
+#endif                                                                                                               // | || [O.2] CFG_AV_N  ||
+#if __has_include("bedrock/readers/profiles.h")                                                                      // | || [O.2] PRF_CHK   ||
+#define OMNI_READERS_ON_DISK_PROFILES 1                                                                              // | || [O.2] PRF_DSK1  ||
+#define OMNI_READERS_PROFILES_NEED_NONE 1                                                                            // | || [O.2] PRF_PRB1  ||
+#include "bedrock/readers/profiles.h"                                                                                // | || [O.2] PRF_PRB2  ||
+#ifdef OMNI_READERS_PROFILES_NEED_NONE                                                                               // | || [O.2] PRF_PRB3  ||
+#undef OMNI_READERS_PROFILES_NEED_NONE                                                                               // | || [O.2] PRF_PRB4  ||
+#endif                                                                                                               // | || [O.2] PRF_PRB5  ||
+#else                                                                                                                // | || [O.2] PRF_EL    ||
+#define OMNI_READERS_ON_DISK_PROFILES 0                                                                              // | || [O.2] PRF_DSK0  ||
+#endif                                                                                                               // | || [O.2] PRF_EN    ||
+#if defined(OMNICODE_TRACK0_BEDROCK_READERS_PROFILES_H)                                                              // | || [O.2] PRF_AV_I  ||
+#define OMNI_READERS_AVAIL_PROFILES 1                                                                                // | || [O.2] PRF_AV1   ||
+#else                                                                                                                // | || [O.2] PRF_AV_E  ||
+#define OMNI_READERS_AVAIL_PROFILES 0                                                                                // | || [O.2] PRF_AV0   ||
+#endif                                                                                                               // | || [O.2] PRF_AV_N  ||
+#else                                                                                                                // | || [O.2] NO_HINC   ||
+#define OMNI_READERS_ON_DISK_TRIT 0                                                                                  // | || [O.2] TRT_D0B   ||
+#define OMNI_READERS_ON_DISK_CAPABILITIES 0                                                                          // | || [O.2] CAP_D0B   ||
+#define OMNI_READERS_ON_DISK_LANDMARKS 0                                                                             // | || [O.2] LMK_D0B   ||
+#define OMNI_READERS_ON_DISK_CONFIG 0                                                                                // | || [O.2] CFG_D0B   ||
+#define OMNI_READERS_ON_DISK_PROFILES 0                                                                              // | || [O.2] PRF_D0B   ||
+#define OMNI_READERS_AVAIL_TRIT 0                                                                                    // | || [O.2] TRT_A0B   ||
+#define OMNI_READERS_AVAIL_CAPABILITIES 0                                                                            // | || [O.2] CAP_A0B   ||
+#define OMNI_READERS_AVAIL_LANDMARKS 0                                                                               // | || [O.2] LMK_A0B   ||
+#define OMNI_READERS_AVAIL_CONFIG 0                                                                                  // | || [O.2] CFG_A0B   ||
+#define OMNI_READERS_AVAIL_PROFILES 0                                                                                // | || [O.2] PRF_A0B   ||
+#endif                                                                                                               // | || [O.2] END_HINC  ||
+#endif /* !__ASSEMBLER__ */                                                                                          // | || [O.2] END_PRB   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ O.3: Floor 4 Stage Revision & Submodule Count Pins (Locked Once) | Z=0 PINS ]-------------------------------+ || [O.3] PINS      ||
-/** @brief Track 0 Floor 4 readers orchestrator interface revision pinned to Rev 5. */                               // | || [O.3] DOC_REV   ||
+// || +---[ O.3: Floor 5 Stage Revision & Submodule Count Pins (Locked Once) | Z=0 PINS ]-------------------------------+ || [O.3] PINS      ||
+/** @brief Track 0 Floor 5 readers orchestrator interface revision pinned to Rev 5. */                               // | || [O.3] DOC_REV   ||
 #ifndef OMNI_READERS_INTERFACE_REV                                                                                   // | || [O.3] CHK_REV   ||
 #define OMNI_READERS_INTERFACE_REV OMNI_U_CONST(5)                                                                   // | || [O.3] SET_REV   ||
 #endif /* OMNI_READERS_INTERFACE_REV */                                                                              // | || [O.3] END_REV   ||
-/** @brief Total Floor 4 reader limbs routed cleanly by `readers.h` (`3`). */                                        // | || [O.3] DOC_CNT   ||
+/** @brief Active Pass-1 Floor 5 reader limbs routed by `readers.h` (`3`; Pass-2 reserves 5). */                     // | || [O.3] DOC_CNT   ||
 #ifndef OMNI_READERS_SUBMODULE_COUNT                                                                                 // | || [O.3] CHK_CNT   ||
 #define OMNI_READERS_SUBMODULE_COUNT OMNI_U_CONST(3)                                                                 // | || [O.3] SET_CNT   ||
 #endif /* OMNI_READERS_SUBMODULE_COUNT */                                                                            // | || [O.3] END_CNT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ O.4: Orthogonal 3-Bit Stage Bits & Independent Limb Masks (0x00..0x07) | Z=0 STAGE BITS ]-------------------+ || [O.4] BITS      ||
+// || +---[ O.4: Orthogonal 3-Bit Pass-1 Bits (0x00..0x07; Pass-2 Reserves 0x08..0x80) | Z=0 STAGE BITS ]---------------+ || [O.4] BITS      ||
 /** @brief Stage bit 0 (0x01): Dual sentinels reader (`readers/sentinels.h`). */                                     // | || [O.4] DOC_BS    ||
 #define OMNI_READERS_BIT_SENTINELS OMNI_U_CONST(0x01)                                                                // | || [O.4] BIT_SENT  ||
 /** @brief Stage bit 1 (0x02): Dual registers reader (`readers/registers.h`). */                                     // | || [O.4] DOC_BR    ||
 #define OMNI_READERS_BIT_REGISTERS OMNI_U_CONST(0x02)                                                                // | || [O.4] BIT_REG   ||
-/** @brief Stage bit 2 (0x04): Generic TOML/.tablet fallback reader (`readers/tablet.h`). */                         // | || [O.4] DOC_BT    ||
+/** @brief Stage bit 2 (0x04): Leaf 0 Stage-0 TOML/.tablet pre-seed reader (`readers/tablet.h`). */                  // | || [O.4] DOC_BT    ||
 #define OMNI_READERS_BIT_TABLET OMNI_U_CONST(0x04)                                                                   // | || [O.4] BIT_TAB   ||
-/** @brief Empty Floor 4 readers mask (0x00). */                                                                     // | || [O.4] DOC_M0    ||
+/** @brief Empty Floor 5 readers mask (0x00). */                                                                     // | || [O.4] DOC_M0    ||
 #define OMNI_READERS_MASK_NONE OMNI_U_CONST(0x00)                                                                    // | || [O.4] MSK_NONE  ||
-/** @brief Sentinels-only Floor 4 limb mask (0x01). */                                                               // | || [O.4] DOC_M1    ||
+/** @brief Sentinels-only Floor 5 limb mask (0x01). */                                                               // | || [O.4] DOC_M1    ||
 #define OMNI_READERS_MASK_SENTINELS OMNI_U_CONST(0x01)                                                               // | || [O.4] MSK_SENT  ||
-/** @brief Registers-only Floor 4 limb mask (0x02). */                                                               // | || [O.4] DOC_M2    ||
+/** @brief Registers-only Floor 5 limb mask (0x02). */                                                               // | || [O.4] DOC_M2    ||
 #define OMNI_READERS_MASK_REGISTERS OMNI_U_CONST(0x02)                                                               // | || [O.4] MSK_REG   ||
-/** @brief Fallback tablet-only Floor 4 limb mask (0x04). */                                                         // | || [O.4] DOC_M4    ||
+/** @brief Leaf 0 tablet-only Floor 5 limb mask (0x04). */                                                           // | || [O.4] DOC_M4    ||
 #define OMNI_READERS_MASK_TABLET OMNI_U_CONST(0x04)                                                                  // | || [O.4] MSK_TAB   ||
-/** @brief Full 3-limb Floor 4 readers mask (`sentinels|registers|tablet` = 0x07). */                                // | || [O.4] DOC_ALL   ||
+/** @brief Full Pass-1 Floor 5 readers mask (`tablet|sentinels|registers` = 0x07). */                                // | || [O.4] DOC_ALL   ||
 #define OMNI_READERS_MASK_ALL OMNI_U_CONST(0x07)                                                                     // | || [O.4] MSK_ALL   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
@@ -104,8 +196,8 @@
 #ifdef __cplusplus                                                                                                   // | || [C++] EXTERN_OP ||
 extern "C" {                                                                                                         // | || [C++] BATON_OPN ||
 #endif                                                                                                               // | || [C++] END_OPN   ||
-/// @brief Returns true iff Floor 4 readers mask uses only valid 3-limb bits (`0x00..0x07`).                         // | || [O.5] DOC_COH1  ||
-/// @param[in] mask Candidate Floor 4 readers bitmask (`0x00..0x07`).                                                // | || [O.5] DOC_COH2  ||
+/// @brief Returns true iff Floor 5 Pass-1 readers mask uses only valid 3-limb bits (`0x00..0x07`).                  // | || [O.5] DOC_COH1  ||
+/// @param[in] mask Candidate Floor 5 readers bitmask (`0x00..0x07`).                                                // | || [O.5] DOC_COH2  ||
 /// @return True iff mask belongs to `{0x00..0x07}` (8 of 8 independent limbs).                                      // | || [O.5] DOC_COH3  ||
 OMNI_NODISCARD static inline bool omni_readers_mask_is_coherent(unsigned int mask) OMNI_NOEXCEPT {                   // | || [O.5] COH_FN    ||
   return (mask & ~(unsigned int)OMNI_READERS_MASK_ALL) == 0U;                                                        // | || [O.5] COH_CHK   ||
@@ -118,13 +210,13 @@ OMNI_NODISCARD static inline bool omni_readers_mask_is_coherent(unsigned int mas
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ O.6: [OMITTED] Reader PODs & Trace Structs | Z=0 DEFERRED TO LIMBS ]----------------------------------------+ || [O.6] OMITTED   ||
-// ||   : Sentinels live in sentinels.h (0x01), registers in registers.h (0x02), generic fallback in tablet.h (0x04).   : ||                 ||
+// ||   : Leaf 0 tablet (0x04), sentinels (0x01), registers (0x02); Pass-2 reserves 0x08..0x80 (5 stubs).               : ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ O.7: Dual-Audience Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] O.7 MODEL||
-// ||   : For Everyday Builders: Bare #include loads all 3 readers together; NEED flags selectively mount subsets.      : || [O.7] HUMAN     ||
+// ||   : For Everyday Builders: Bare #include loads Pass-1 readers together; NEED flags selectively mount subsets.     : || [O.7] HUMAN     ||
 // ||   : For Systems Programmers & Architects: Once-guarded Core closes before Block 3 so re-including readers.h with  : || [O.7] ENGINE    ||
-// ||   :   OMNI_READERS_NEED_* mounts sentinels, registers, and fallback tablet cleanly on Floor 4.                    : || [O.7] ENGINE2   ||
+// ||   :   OMNI_READERS_NEED_* mounts Leaf 0 tablet, sentinels, and registers cleanly on Floor 5.                      : || [O.7] ENGINE2   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ O.8: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] O.8 GATE ||
@@ -135,16 +227,16 @@ OMNI_NODISCARD static inline bool omni_readers_mask_is_coherent(unsigned int mas
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Re-Entrant 3-Leaf Floor 4 Router        | [Z:+1] BODY      || [Z:+1] BODY     ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Re-Entrant Floor 5 Readers Router       | [Z:+1] BODY      || [Z:+1] BODY     ||
 // || Level 2 Cogs: [B.0] Order | [B.1] Stage Selector | [B.2] Limb Includes | [B.3] 3-Bit Mask | [B.4] WHY & Contract    || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     ||                 ||
 // || +---[ B.0: Internal Order & Classification List (B.0 -> B.1..B.4) | Z=0 NAVIGATION MAP ]--------------------------+ || [B.0] ORG CHART ||
 // || | - [B.1] [Square]   Stage Selector     : Resolves OMNI_READERS_NEED_* overrides or defaults to AUTO_ALL.         | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Limb Inclusion     : Includes readers/{sentinels,registers,tablet}.h independently.          | || [B.0] ITEM_2    ||
+// || | - [B.2] <Triangle> Limb Inclusion     : Includes readers/{tablet,sentinels,registers}.h independently.          | || [B.0] ITEM_2    ||
 // || | - [B.3] {Circle}   Live Bitmask Calc  : Computes 0x00..0x07 OMNI_READERS_ACTIVE_MASK across re-inclusions.      | || [B.0] ITEM_3    ||
-// || |  For Everyday Builders: Routes optional single-reader or full-house Floor 4 loads cleanly without cycles.       | || [B.0] HUMAN     ||
-// || |  For Systems Programmers: Pure facade_umbrella macro router over 3 Floor 4 limbs (ASM + C99..23 + C++20..23).   | || [B.0] SYSTEMS   ||
+// || |  For Everyday Builders: Routes optional single-reader or full-house Floor 5 loads cleanly without cycles.       | || [B.0] HUMAN     ||
+// || |  For Systems Programmers: Pure facade_umbrella macro router over Floor 5 limbs (ASM + C99..23 + C++20..23).     | || [B.0] SYSTEMS   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.1: [Square] Stage Selector Resolution (Default ALL on Bare #include) | Z=0 SELECTOR ]---------------------+ || [B.1] SELECTOR  ||
@@ -174,21 +266,21 @@ OMNI_NODISCARD static inline bool omni_readers_mask_is_coherent(unsigned int mas
 #endif                                                                                                               // | || [B.1] END_AUTO  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ B.2: <Triangle> Independent Floor 4 Limb Inclusion (sentinels / registers / tablet) | Z=0 ROUTER ]----------+ || [B.2] INCLUDE   ||
+// || +---[ B.2: <Triangle> Independent Floor 5 Limb Inclusion (tablet / sentinels / registers) | Z=0 ROUTER ]----------+ || [B.2] INCLUDE   ||
 #if defined(OMNI_READERS_AUTO_ALL) || defined(OMNI_READERS_NEED_ALL)                                                 // | || [B.2] ALL_LIMB  ||
+#include "bedrock/readers/tablet.h"                                                                                  // | || [B.2] INC_TAB   ||
 #include "bedrock/readers/sentinels.h"                                                                               // | || [B.2] INC_SNT   ||
 #include "bedrock/readers/registers.h"                                                                               // | || [B.2] INC_REG   ||
-#include "bedrock/readers/tablet.h"                                                                                  // | || [B.2] INC_TAB   ||
 #else                                                                                                                // | || [B.2] PARTIAL   ||
+#if defined(OMNI_READERS_NEED_TABLET)                                                                                // | || [B.2] SW_TAB    ||
+#include "bedrock/readers/tablet.h"                                                                                  // | || [B.2] P_TAB     ||
+#endif                                                                                                               // | || [B.2] E_TAB     ||
 #if defined(OMNI_READERS_NEED_SENTINELS)                                                                             // | || [B.2] SW_SNT    ||
 #include "bedrock/readers/sentinels.h"                                                                               // | || [B.2] P_SNT     ||
 #endif                                                                                                               // | || [B.2] E_SNT     ||
 #if defined(OMNI_READERS_NEED_REGISTERS)                                                                             // | || [B.2] SW_REG    ||
 #include "bedrock/readers/registers.h"                                                                               // | || [B.2] P_REG     ||
 #endif                                                                                                               // | || [B.2] E_REG     ||
-#if defined(OMNI_READERS_NEED_TABLET)                                                                                // | || [B.2] SW_TAB    ||
-#include "bedrock/readers/tablet.h"                                                                                  // | || [B.2] P_TAB     ||
-#endif                                                                                                               // | || [B.2] E_TAB     ||
 #endif                                                                                                               // | || [B.2] END_INC   ||
 #ifdef OMNI_READERS_STAGE_EXPLICIT                                                                                   // | || [B.2] CLN_EXP_C ||
 #undef OMNI_READERS_STAGE_EXPLICIT                                                                                   // | || [B.2] CLN_EXP   ||
@@ -244,19 +336,19 @@ OMNI_NODISCARD static inline bool omni_readers_mask_is_coherent(unsigned int mas
 #ifdef OMNI_READERS_ACTIVE_MASK                                                                                      // | || [B.3] CHK_AM    ||
 #undef OMNI_READERS_ACTIVE_MASK                                                                                      // | || [B.3] CLR_AM    ||
 #endif                                                                                                               // | || [B.3] END_UAM   ||
-/** @brief Partial union of Floor 4 sentinel & register limbs ahead of fallback bit. */                              // | || [B.3] DOC_LO    ||
+/** @brief Partial union of Floor 5 sentinel & register limbs ahead of Leaf 0 bit. */                                // | || [B.3] DOC_LO    ||
 #define OMNI_READERS_ACTIVE_LO (OMNI_READERS_HAS_SENTINELS | OMNI_READERS_HAS_REGISTERS)                             // | || [B.3] SET_LO    ||
-/** @brief Bitwise union of mounted Floor 4 reader limbs (`0x00..0x07`). */                                          // | || [B.3] DOC_AM    ||
+/** @brief Bitwise union of mounted Floor 5 reader limbs (`0x00..0x07`). */                                          // | || [B.3] DOC_AM    ||
 #define OMNI_READERS_ACTIVE_MASK (OMNI_READERS_ACTIVE_LO | OMNI_READERS_HAS_TABLET)                                  // | || [B.3] SET_AM    ||
 #ifdef OMNI_READERS_MASK_OK                                                                                          // | || [B.3] CHK_MOK   ||
 #undef OMNI_READERS_MASK_OK                                                                                          // | || [B.3] CLR_MOK   ||
 #endif                                                                                                               // | || [B.3] END_UMOK  ||
-/** @brief Evaluates true when `OMNI_READERS_ACTIVE_MASK` spans valid Floor 4 limbs. */                              // | || [B.3] DOC_MOK   ||
+/** @brief Evaluates true when `OMNI_READERS_ACTIVE_MASK` spans valid Floor 5 limbs. */                              // | || [B.3] DOC_MOK   ||
 #define OMNI_READERS_MASK_OK() omni_readers_mask_is_coherent((unsigned int)OMNI_READERS_ACTIVE_MASK)                 // | || [B.3] SET_MOK   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ B.4: {Circle} Dual-Audience Body WHY & @body_contract Handshake | Z=-1 SANCTUARY ]--------------------------+ || [B.4] WHY_BODY  ||
-// ||   : For Everyday Builders: Routes single-reader, generic fallback, or full Floor 4 headers without cycles.        : || [B.4] HUMAN     ||
+// ||   : For Everyday Builders: Routes single-reader, pre-seed tablet, or full Floor 5 headers without cycles.         : || [B.4] HUMAN     ||
 // ||   : For Systems Programmers & Architects: Re-entrant 3-limb C99..C++23/ASM hub exposing independent 0x01..0x04.   : || [B.4] ENGINE    ||
 // ||   : @body_contract archetype=facade_umbrella|subsystems=4|zero_heap=true|omni_null=true|no_leak=true              : || [B.4] CONTRACT  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
@@ -288,7 +380,7 @@ OMNI_STATIC_ASSERT(                                                             
     (OMNI_READERS_BIT_SENTINELS | OMNI_READERS_BIT_REGISTERS | OMNI_READERS_BIT_TABLET) ==                           // | || [A.1] PIN_MSK_B1||
         OMNI_READERS_MASK_ALL && OMNI_READERS_MASK_ALL == OMNI_U_CONST(0x07),                                        // | || [A.1] PIN_MSK_B2||
     readers_orch_mask_pin,                                                                                           // | || [A.1] PIN_MSK_U ||
-    "Floor 4 readers limb bits must span 0x07 cleanly");                                                             // | || [A.1] PIN_MSK_D ||
+    "Floor 5 Pass-1 readers limb bits must span 0x07 cleanly");                                                      // | || [A.1] PIN_MSK_D ||
 #endif /* OMNICODE_TRACK0_BEDROCK_READERS_STATIC_PINS_DONE */                                                        // | || [A.1] END_PIN   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
@@ -328,22 +420,22 @@ OMNI_STATIC_ASSERT(                                                             
 #endif                                                                                                               // | || [A.2] END_UACV  ||
 /** @brief Partial sentinel + register limb audit helper cleanly under 94 columns. */                                // | || [A.2] DOC_ALO   ||
 #define OMNI_RDR_AUDIT_LO() (OMNI_READERS_AUDIT_SENTINELS() && OMNI_READERS_AUDIT_REGISTERS())                       // | || [A.2] ALO_OK    ||
-/** @brief Evaluates active Floor 4 reader limb self-audits without mask check. */                                   // | || [A.2] DOC_ALMB  ||
-#define OMNI_RDR_AUDIT_LIMBS() (OMNI_RDR_AUDIT_LO() && OMNI_READERS_AUDIT_TABLET())                                  // | || [A.2] ALMB_OK   ||
-/** @brief Composite live coherence + active Floor 4 limb self-audit probe for `readers.h`. */                       // | || [A.2] DOC_ACV   ||
+/** @brief Evaluates active Floor 5 reader limb self-audits without mask check. */                                   // | || [A.2] DOC_ALMB  ||
+#define OMNI_RDR_AUDIT_LIMBS() (OMNI_READERS_AUDIT_TABLET() && OMNI_RDR_AUDIT_LO())                                  // | || [A.2] ALMB_OK   ||
+/** @brief Composite live coherence + active Floor 5 limb self-audit probe for `readers.h`. */                       // | || [A.2] DOC_ACV   ||
 #define OMNI_READERS_AUDIT_ACTIVE() (OMNI_READERS_MASK_OK() && OMNI_RDR_AUDIT_LIMBS())                               // | || [A.2] ACT_OK    ||
 #ifdef OMNICODE_TRACK0_BEDROCK_READERS_SENTINELS_H                                                                   // | || [A.2] IF_FSNT   ||
 #ifdef OMNICODE_TRACK0_BEDROCK_READERS_REGISTERS_H                                                                   // | || [A.2] IF_FREG   ||
 #ifdef OMNICODE_TRACK0_BEDROCK_READERS_TABLET_H                                                                      // | || [A.2] IF_FTAB   ||
 #ifndef OMNICODE_TRACK0_BEDROCK_READERS_SELF_AUDIT_DONE                                                              // | || [A.2] GRD_SA    ||
 #define OMNICODE_TRACK0_BEDROCK_READERS_SELF_AUDIT_DONE 1                                                            // | || [A.2] SET_SA    ||
-/// @brief Verify `0x07` 3-limb mount and run all three Floor 4 reader self-audits cleanly.                          // | || [A.2] DOC_SA1   ||
-/// @return True when sentinels, registers & fallback tablet reader self-audits pass cleanly.                        // | || [A.2] DOC_SA2   ||
+/// @brief Verify `0x07` 3-limb mount and run all three Floor 5 reader self-audits cleanly.                          // | || [A.2] DOC_SA1   ||
+/// @return True when tablet, sentinels & registers reader self-audits pass cleanly.                                 // | || [A.2] DOC_SA2   ||
 OMNI_NODISCARD static inline bool omni_readers_self_audit(void) OMNI_NOEXCEPT {                                      // | || [A.2] FN_SA     ||
   return OMNI_READERS_MASK_OK() &&                                                                                   // | || [A.2] SA_RET1   ||
          ((unsigned int)OMNI_READERS_ACTIVE_MASK == (unsigned int)OMNI_READERS_MASK_ALL) &&                          // | || [A.2] SA_RET2   ||
-         omni_sentinels_reader_self_audit() && omni_registers_reader_self_audit() &&                                 // | || [A.2] SA_RET3A  ||
-         omni_tablet_reader_self_audit();                                                                            // | || [A.2] SA_RET3B  ||
+         omni_tablet_reader_self_audit() && omni_sentinels_reader_self_audit() &&                                    // | || [A.2] SA_RET3A  ||
+         omni_registers_reader_self_audit();                                                                         // | || [A.2] SA_RET3B  ||
 }                                                                                                                    // | || [A.2] END_SA    ||
 #endif /* OMNICODE_TRACK0_BEDROCK_READERS_SELF_AUDIT_DONE */                                                         // | || [A.2] END_GSA   ||
 #endif /* OMNICODE_TRACK0_BEDROCK_READERS_TABLET_H */                                                                // | || [A.2] END_FTAB  ||
@@ -351,7 +443,7 @@ OMNI_NODISCARD static inline bool omni_readers_self_audit(void) OMNI_NOEXCEPT { 
 #endif /* OMNICODE_TRACK0_BEDROCK_READERS_SENTINELS_H */                                                             // | || [A.2] END_FSNT  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
-// || +---[ A.3: [TRIAD] Floor 4 Catch / Throw / Tripwire Interlocks | AUDIT --> CLOSING ]------------------------------+ || [A.3] TRIAD     ||
+// || +---[ A.3: [TRIAD] Floor 5 Catch / Throw / Tripwire Interlocks | AUDIT --> CLOSING ]------------------------------+ || [A.3] TRIAD     ||
 // ||   + - [ Signal Triad & DAR Cell (+1/0/-1/NULL) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - --+ || [Z:-1] TRIAD    ||
 // ||   : Catch: mask==0x07 (+1) | Await: partial {0..6} (0) | Throw: >0x07 bits (-1) | Tripwire: Rev/Halt (-2)         : || [A.3] SIGNALS   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - --+ ||                 ||
@@ -361,9 +453,9 @@ OMNI_TRIPWIRE(                                                                  
     (OMNI_READERS_INTERFACE_REV == OMNI_U_CONST(5)) &&                                                               // | || [A.3] WIRE_2    ||
         (OMNI_READERS_MASK_ALL == OMNI_U_CONST(0x07)),                                                               // | || [A.3] WIRE_2B   ||
     readers_orchestrator_rev5_wire,                                                                                  // | || [A.3] WIRE_3    ||
-    "Tripwire: Floor 4 readers.h hub must preserve Rev 5 and full 0x07 3-limb mask"                                  // | || [A.3] WIRE_4    ||
+    "Tripwire: Floor 5 readers.h hub must preserve Rev 5 and full 0x07 Pass-1 mask"                                  // | || [A.3] WIRE_4    ||
 );                                                                                                                   // | || [A.3] WIRE_5    ||
-/// @brief Gate staged Floor 4 bitmask cleanly via Catch / Throw / Tripwire.                                         // | || [A.3] DOC_TG1   ||
+/// @brief Gate staged Floor 5 bitmask cleanly via Catch / Throw / Tripwire.                                         // | || [A.3] DOC_TG1   ||
 /// @return +1 (0x07 sealed), 0 (partial stage), -1 (unknown bits), or -2 (rev pin trap).                            // | || [A.3] DOC_TG2   ||
 OMNI_NODISCARD static inline int omni_readers_orch_triad_gate(unsigned int mask) OMNI_NOEXCEPT {                     // | || [A.3] FN_TG     ||
   OMNI_TRIPWIRE_GATE(OMNI_READERS_INTERFACE_REV == OMNI_U_CONST(5), -2);                                             // | || [A.3] TG_WIRE   ||
@@ -374,7 +466,7 @@ OMNI_NODISCARD static inline int omni_readers_orch_triad_gate(unsigned int mask)
 #ifdef OMNI_READERS_ALL_MOUNTED                                                                                      // | || [A.3] CLR_ALL   ||
 #undef OMNI_READERS_ALL_MOUNTED                                                                                      // | || [A.3] UN_ALL    ||
 #endif                                                                                                               // | || [A.3] END_UALL  ||
-/** @brief True when all 3 Floor 4 reader limbs (`0x07`) are active cleanly. */                                      // | || [A.3] DOC_MNT   ||
+/** @brief True when all 3 Pass-1 Floor 5 reader limbs (`0x07`) are active cleanly. */                               // | || [A.3] DOC_MNT   ||
 #define OMNI_READERS_ALL_MOUNTED() (OMNI_READERS_ACTIVE_MASK == OMNI_READERS_MASK_ALL)                               // | || [A.3] DEF_MNT   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] EXTERN_CL ||
 }                                                                                                                    // | || [C++] END_LNK   ||
@@ -400,12 +492,12 @@ OMNI_NODISCARD static inline int omni_readers_orch_triad_gate(unsigned int mask)
 // || | - [C.1] Hub Identity Seal & Quad T4 Switch : OMNI_READERS_HEADER_ID & dynamic OMNICODE_TRACK0_BEDROCK_READERS_H.| || [C.0] ITEM_1    ||
 // || | - [C.2] [OMIT] Deliberately Re-Entrant EOF : No outer guard pop so limb re-includes compose cleanly.            | || [C.0] ITEM_2    ||
 // || | - [C.3] Dual WHY & @closing_contract       : Readable sign-off & zero Block 1..4 leakage.                       | || [C.0] ITEM_3    ||
-// || | - [C.4] Outward 3rd Key                    : Seals re-entrant Floor 4 three-limb readers hub cleanly.           | || [C.0] ITEM_4    ||
+// || | - [C.4] Outward 3rd Key                    : Seals re-entrant Floor 5 readers hub cleanly.                      | || [C.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.1: Header Identity Seal, Quad-State T4 Switch & Completion Flag | Z=0 PORT ]------------------------------+ || [C.1] PORT      ||
 #ifndef OMNI_READERS_HEADER_ID                                                                                       // | || [C.1] CHK_HID   ||
-/** @brief Canonical Track 0 Floor 4 readers hub identity seal matching Block 1 @id. */                              // | || [C.1] DOC_HID   ||
+/** @brief Canonical Track 0 Floor 5 readers hub identity seal matching Block 1 @id. */                              // | || [C.1] DOC_HID   ||
 #define OMNI_READERS_HEADER_ID "omnicode.track0.bedrock.readers.h"                                                   // | || [C.1] SEAL_ID   ||
 #endif /* OMNI_READERS_HEADER_ID */                                                                                  // | || [C.1] END_HID   ||
 #ifdef OMNI_READERS_SEALED                                                                                           // | || [C.1] CHK_SL    ||
@@ -415,10 +507,10 @@ OMNI_NODISCARD static inline int omni_readers_orch_triad_gate(unsigned int mask)
 #ifdef OMNICODE_TRACK0_BEDROCK_READERS_REGISTERS_H                                                                   // | || [C.1] IF_REG    ||
 #ifdef OMNICODE_TRACK0_BEDROCK_READERS_TABLET_H                                                                      // | || [C.1] IF_TAB    ||
 #ifndef OMNICODE_TRACK0_BEDROCK_READERS_H                                                                            // | || [C.1] IF_GRD    ||
-/** @brief Defined automatically once all 3 Floor 4 limbs complete 0x07 cleanly. */                                  // | || [C.1] DOC_GRD   ||
+/** @brief Defined automatically once all 3 Pass-1 Floor 5 limbs complete 0x07 cleanly. */                           // | || [C.1] DOC_GRD   ||
 #define OMNICODE_TRACK0_BEDROCK_READERS_H 1                                                                          // | || [C.1] SET_GRD   ||
 #endif /* OMNICODE_TRACK0_BEDROCK_READERS_H */                                                                       // | || [C.1] E_GRD     ||
-/** @brief Set to `1` once all 3 Floor 4 reader limbs are mounted (`0x07`), otherwise `0`. */                        // | || [C.1] DOC_SL1   ||
+/** @brief Set to `1` once all 3 Pass-1 Floor 5 reader limbs are mounted (`0x07`), else `0`. */                      // | || [C.1] DOC_SL1   ||
 #define OMNI_READERS_SEALED OMNI_U_CONST(1)                                                                          // | || [C.1] SL_ON     ||
 #else                                                                                                                // | || [C.1] EL_TAB    ||
 /** @brief Remains `0` during partial limb inclusions (`0x00..0x06`). */                                             // | || [C.1] DOC_SL0C  ||
@@ -432,11 +524,11 @@ OMNI_NODISCARD static inline int omni_readers_orch_triad_gate(unsigned int mask)
 /** @brief Remains `0` during partial limb inclusions (`0x00..0x06`). */                                             // | || [C.1] DOC_SL0B  ||
 #define OMNI_READERS_SEALED OMNI_U_CONST(0)                                                                          // | || [C.1] SL_OFFB   ||
 #endif /* OMNICODE_TRACK0_BEDROCK_READERS_SENTINELS_H */                                                             // | || [C.1] END_SNT   ||
-// || | - proceed  : +1:PROCEED   ( Mask 0x07 sealed: sentinels+registers+tablet loaded & readers_self_audit ok )       | || [C.1] POS_1     ||
-// || | - await    : 0:AWAIT      ( Coherent partial mask {0x00..0x06} staged ahead of next OMNI_READERS_NEED_* )       | || [C.1] POS_2     ||
+// || | - proceed  : +1:PROCEED   ( Mask 0x07 sealed: tablet+sentinels+registers loaded & readers_self_audit ok )       | || [C.1] POS_1     ||
+// || | - await    : 0:AWAIT      ( Coherent partial mask {0x00..0x06} or 5 Pass-2 stubs staged ahead of next NEED )    | || [C.1] POS_2     ||
 // || | - rollback : -1:ROLLBACK  ( Out-of-range mask bits, W^X shebang, or TOML/tablet parity mismatch trapped )       | || [C.1] POS_3     ||
-// || | - halt     : NULL:HALT    ( Static rev drift or self-audit fault locks Floor 4 readers pipeline )               | || [C.1] POS_4     ||
-// || | - batons   : bedrock/bedrock.h | readers/{sentinels,registers,tablet}.h | readers/mod.rs                        | || [C.1] CONSUMERS ||
+// || | - halt     : NULL:HALT    ( Static rev drift or self-audit fault locks Floor 5 readers pipeline )               | || [C.1] POS_4     ||
+// || | - batons   : bedrock/bedrock.h | readers/{tablet,sentinels,registers}.h | readers/mod.rs                        | || [C.1] CONSUMERS ||
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // || +---[ C.2: [OMIT] Re-Entrant Sub-Orchestrator Keeps EOF Unwrapped | Z=0 CLOSURE ]---------------------------------+ || [C.2] REENTRANT ||
@@ -444,7 +536,7 @@ OMNI_NODISCARD static inline int omni_readers_orch_triad_gate(unsigned int mask)
 // || +-----------------------------------------------------------------------------------------------------------------+ ||                 ||
 // ||                                                                                                                     ||                 ||
 // ||   + - [ C.3: Dual-Audience Closing WHY & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - --+ || [C.3] WHY_SEAL  ||
-// ||   : For Everyday Builders: Keeps Floor 4 easy to load whole while allowing selective sentinel/reg/tablet probes.  : || [C.3] HUMAN     ||
+// ||   : For Everyday Builders: Keeps Floor 5 easy to load whole while allowing selective tablet/sentinel/reg probes.  : || [C.3] HUMAN     ||
 // ||   : For Systems Programmers & Consumers: Re-entrant 3-limb hub exposes OMNI_READERS_ACTIVE_MASK & SEALED.         : || [C.3] ENGINE    ||
 // ||   : @closing_contract archetype=c_header|seal_macro=true|guard_close=false|extern_c_close=false                   : || [C.3] CONTRACT  ||
 // ||   : @closing_contract+ t4_positions=4|third_key=true|zero_heap=true|no_leak=true                                  : || [C.3] CONTRACT+ ||

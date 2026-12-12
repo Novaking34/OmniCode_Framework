@@ -1,25 +1,25 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Floor 4 Generic TOML & Option A .tablet Fallback Reader (C)   | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
+// || BLOCK 1: METADATA VAULT | Track 0 Floor 5 Leaf 0 Stage-0 TOML & Pre-Seed .tablet Stream (C)     | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
 // +======================================================================================================================+===================+
 // || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE ]----------------------------------+ || [Z:0] M.1..M.3  ||
 // || | @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)                                          | || [M.1] PROJECT   ||
 // || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/include/bedrock/readers/tablet.h                   | || [M.1] FILE      ||
 // || | @id            omnicode.track0.bedrock.tablet_reader.h                                                          | || [M.2] IDENTITY  ||
 // || | @group         track0.bedrock.headers                                                                           | || [M.2] GROUP     ||
-// || | @layer         Track 0 Layer 1 - Floor 4 Generic Fallback TOML & .tablet Vault Reader (C ABI)                   | || [M.2] LAYER     ||
+// || | @layer         Track 0 Layer 1 - Floor 5 Leaf 0 Stage-0 TOML & Pre-Seed OmniCode Surface Stream (C ABI)         | || [M.2] LAYER     ||
 // || | @archetype     operational | c_header | generic_fallback_reader                                                 | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <operational> [ c_header ] | Option A 143+1 LF = 144 B | Fallback Reader                | || [M.2] ONTOLOGY  ||
 // || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-28                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-11-28                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-11                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                   | || [M.4] SYSTEM    ||
-// || | @role          Generic Fallback Parser for Arbitrary .toml & Option A .tablet Files When Specialists Decline    | || [M.4] ROLE      ||
+// || | @role          Floor 5 Leaf 0 Stage-0 TOML & Pre-Seed .tablet Surface Stream (Not a Domain Catch-All)           | || [M.4] ROLE      ||
 // || | @maturity      Option A Active (143+1 LF = 144 B; 6-std C99..C23 / C++17..23 / __ASSEMBLER__ clean)             | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | zero libc headers | ALLOC_ZERO_HEAP | OMNI_NULL-safe | stack-bounded POD             | || [M.5] CHASSIS   ||
 // || | @scale         O(N) streaming record visitor + 32-slot bounded generic document & [schema] probe                | || [M.5] SCALE     ||
@@ -39,10 +39,10 @@
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
-// ||   :   For Everyday Builders: Reads any Track 0 .toml or .tablet file safely as a general-purpose fallback when    : || [Z:-1] HUMAN    ||
-// ||   :     the specialized sentinels or registers readers decline or do not apply.                                   : || [Z:-1] HUMAN2   ||
-// ||   :   For Systems Programmers & Architects: Pure zero-heap POD fallback streaming keys, cells, and table rows     : || [Z:-1] ENGINE   ||
-// ||   :     over scan/scan.h with quote-aware multi-line bracket tracking and 143/140/100 Vault validation.           : || [Z:-1] ENGINE2  ||
+// ||   :   For Everyday Builders: Floor 5 Leaf 0 reads Stage-0 .toml and pre-seed .tablet surfaces as uniform          : || [Z:-1] HUMAN    ||
+// ||   :     records (never a domain catch-all; domain decoders live in dedicated sibling readers).                    : || [Z:-1] HUMAN2   ||
+// ||   :   For Systems Programmers & Architects: Pure zero-heap POD surface stream over scan/scan.h yielding keys,     : || [Z:-1] ENGINE   ||
+// ||   :     cells & rows ahead of dedicated domain decoders and future OmniCode dogfooding syntax translation.        : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -53,7 +53,7 @@
 // ||                                                                                                                     || [O.1] OPEN      ||
 // || +---[ O.1: Header Guard, Lineage Compat Alias & Movement-Resilient ID | Z=0 GATES ]-------------------------------+ || [O.1] Z=0 BOX   ||
 #ifndef OMNICODE_TRACK0_BEDROCK_READERS_TABLET_H                                                                     // | || [O.1] GUARD_IF  ||
-/** @brief Header guard for Track 0 Floor 4 generic TOML and .tablet fallback reader. */                             // | || [O.1] DOC_GUARD ||
+/** @brief Header guard for Track 0 Floor 5 Leaf 0 Stage-0 TOML and .tablet surface stream. */                       // | || [O.1] DOC_GUARD ||
 #define OMNICODE_TRACK0_BEDROCK_READERS_TABLET_H 1                                                                   // | || [O.1] GUARD_SET ||
 #ifndef OMNICODE_TRACK0_BEDROCK_TABLET_READER_H                                                                      // | || [O.1] COMPAT_IF ||
 /** @brief Legacy compat macro preserved from `bedrock/tablet_reader.h` path. */                                     // | || [O.1] DOC_CMPT  ||
@@ -61,7 +61,7 @@
 #endif                                                                                                               // | || [O.1] COMPAT_EN ||
 /** @brief Movement-resilient canonical header identifier preserved across umbrella promotion. */                    // | || [O.1] DOC_HID   ||
 #define OMNI_TABLET_READER_HEADER_ID "omnicode.track0.bedrock.tablet_reader.h"                                       // | || [O.1] HDR_ID    ||
-/** @brief Floor 4 alias resolving to @ref OMNI_TABLET_READER_HEADER_ID cleanly. */                                  // | || [O.1] DOC_AL    ||
+/** @brief Floor 5 alias resolving to @ref OMNI_TABLET_READER_HEADER_ID cleanly. */                                  // | || [O.1] DOC_AL    ||
 #define OMNI_READERS_TABLET_HEADER_ID OMNI_TABLET_READER_HEADER_ID                                                   // | || [O.1] ALIAS_ID  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // ||                                                                                                                     || [O.2] OPEN      ||
@@ -87,8 +87,8 @@ extern "C" {                                                                    
 #endif                                                                                                               // | || [O.3] CPP_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // ||                                                                                                                     || [O.4] OPEN      ||
-// || +---[ O.4: [OMITTED] Specialized Table Schemas Stay in sentinels.h / registers.h | Z=0 BOUNDARY ]-----------------+ || [O.4] Z=0 BOX   ||
-// || | NOTE: Fallback reader emits uniform POD records instead of hard-coding domain semantic tables.                  | || [O.4] NOTE      ||
+// || +---[ O.4: [OMITTED] Domain Schemas Stay in Dedicated Sibling Readers (Not Catch-All) | Z=0 BOUNDARY ]------------+ || [O.4] Z=0 BOX   ||
+// || | NOTE: Floor 5 Leaf 0 emits Stage-0 pre-seed surface records; domain semantics live in sibling readers.          | || [O.4] NOTE      ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||                                                                                                                     || [O.5] OPEN      ||
 // ||   + - [ O.5: Dual-Audience Mental Model | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] Z=-1 BOX  ||
@@ -108,7 +108,7 @@ extern "C" {                                                                    
 // || Chambers: B.0 Map | B.1 Generic Record & Doc POD | B.2 TOML Fallback Parser | B.3 Tablet/Any Fallback | B.4 WHY     || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // ||                                                                                                                     || [B.0] OPEN      ||
-// || +---[ B.0: Internal Architecture Map (Floor 4 Generic Fallback Leaf) | Z=0 ATLAS ]--------------------------------+ || [B.0] Z=0 BOX   ||
+// || +---[ B.0: Internal Architecture Map (Floor 5 Leaf 0 Surface Stream) | Z=0 ATLAS ]--------------------------------+ || [B.0] Z=0 BOX   ||
 // || | - [B.1] [Square]  Generic Record Kinds, Zero-Heap Document POD & Bounded Copy/Bracket Helpers                   | || [B.0] MAP_1     ||
 // || | - [B.2] [Square]  Format Detector & Generic Quote-Aware `.toml` Stream / Document Fallback Parser               | || [B.0] MAP_2     ||
 // || | - [B.3] <Triangle> Geometric Option A `.tablet` Fallback Parser, Unified Dispatch & Key Lookup                  | || [B.0] MAP_3     ||
@@ -867,7 +867,7 @@ OMNI_NODISCARD static inline bool omni_tablet_reader_self_audit(void) OMNI_NOEXC
 OMNI_TRIPWIRE(                                                                                                       // | || [A.3] WIRE_1    ||
     OMNI_GENERIC_MAX_RECORDS == 32U && OMNI_GENERIC_VAL_CAP == 96U,                                                  // | || [A.3] WIRE_2    ||
     tablet_reader_caps_wire,                                                                                         // | || [A.3] WIRE_3    ||
-    "Tripwire: Floor 4 generic fallback caps (32 records, 96B value) must remain pinned"                             // | || [A.3] WIRE_4    ||
+    "Tripwire: Floor 5 Leaf 0 surface caps (32 records, 96B value) must remain pinned"                               // | || [A.3] WIRE_4    ||
 );                                                                                                                 // ==| || [A.3] WIRE_5    ||
 /** @brief Evaluates fallback @ref omnicode_scan_status cleanly (+1, -1, -2). */                                     // | || [A.3] DOC_TRIAD ||
 OMNI_NODISCARD static inline int                                                                                     // | || [A.3] FN_TRD_A  ||
@@ -902,8 +902,8 @@ omni_tablet_reader_triad_gate(enum omnicode_scan_status st) OMNI_NOEXCEPT {     
 // || | - [C.5] Outward 3rd Key & EOF Guard Close  : Proverbs 9:1 + Nehemiah 8:8 third key seal when minted.            | || [C.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // ||                                                                                                                     || [C.1] OPEN      ||
-// || +---[ C.1: [EXEC] [OMITTED] Pure Atomic Floor 4 Fallback Leaf | Z=0 EXEC ]----------------------------------------+ || [C.1] Z=0 OMIT  ||
-// || | NOTE (Drivers & Pure Headers): Floor 4 Leaf 2 omits runtime entrypoints & passes cleanly to readers.h hub.      | || [C.1] NOTE      ||
+// || +---[ C.1: [EXEC] [OMITTED] Pure Atomic Floor 5 Leaf 0 Stream | Z=0 EXEC ]----------------------------------------+ || [C.1] Z=0 OMIT  ||
+// || | NOTE (Drivers & Pure Headers): Floor 5 Leaf 0 omits runtime entrypoints & passes cleanly to readers.h hub.      | || [C.1] NOTE      ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 // ||                                                                                                                     || [C.2] OPEN      ||
 // || +---[ C.2: Header Identity Seal, Quad-State T4 Switch & Batons | Z=0 PORT ]---------------------------------------+ || [C.2] Z=0 BOX   ||

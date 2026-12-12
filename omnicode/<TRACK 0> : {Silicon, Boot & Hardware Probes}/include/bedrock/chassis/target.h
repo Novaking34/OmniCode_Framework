@@ -41,7 +41,7 @@
 // || | @stratum       OMNICODE_ENHANCEMENT                                                                             | || [EXT] STRATUM   ||
 // || | @format        c_header_leaf | asm_safe_pins | target_corridor                                                  | || [EXT] FORMAT    ||
 // || | @width_ladder  32-bit..64-bit <=> 16-trit..32-trit <=> 32-bit..64-bit (2:1 Floor 0 latch)                       | || [EXT] LADDER    ||
-// || | @envelope      NULL:HALT | MIN=32b/16t | IDEAL=64b/32t | MAX=64b/32t (ARCH 0..3, PLAT 0..4)                     | || [EXT] ENVELOPE  ||
+// || | @envelope      NULL:HALT | MIN=32b/16t | IDEAL=64b/32t | MAX=64b/32t (ARCH 0..6, PLAT 0..4)                     | || [EXT] ENVELOPE  ||
 // || | @tags          domain:chassis subsystem:target subsystems:3 class:c_header floor:1 leaf:0                       | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
 // || | @seams         in: bedrock/prelude.h | out: bedrock/chassis/probe.h, bedrock/chassis/chassis.h                  | || [M.6] WIRING    ||
@@ -83,7 +83,7 @@
 // || | - [class]  c_header                     : Freestanding C99..C23 + C++11..C++23 + ASM Floor 1 Leaf 0 target leaf.| || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] File Doc & Guard       : Hoverable @file docstring + once-guard closed at EOF in Block 5.      | || [O.0] ITEM_1    ||
 // || | - [O.2]    Floor 0 Intake & Extern-C    : Includes bedrock/prelude.h (0xFF) & opens C++ extern "C" under !ASM.  | || [O.0] ITEM_2    ||
-// || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, ARCH 0..3, PLAT 0..4, 32/64b ptr, endian, ISA caps & sentinels.| || [O.0] ITEM_3    ||
+// || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, ARCH 0..6, PLAT 0..4, 32/64b ptr, endian, ISA caps & sentinels.| || [O.0] ITEM_3    ||
 // || | - [O.4]    Policy Seam, Latch & PODs    : Config seam, target policy clamps, host latch & 8B/20B Target PODs.   | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate     : Dual-audience target model + verified class=c_header intake posture.  | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -107,7 +107,7 @@ extern "C" {                                                                    
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.2] ASM_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Unoverrideable Rev 5, Arch/Plat/Ptr/Endian/ISA Axioms & Fault Sentinels | Z=0 AXIOMS ]-----------------+ || [REQ] O.3 AXIOMS||
-// || | DOC: WHAT - Locks Rev 5, ARCH 0..3, PLAT 0..4, 32/64b ptr, endian, AVX2/AES/SHA caps, baton 0x01 & sentinels.   | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Locks Rev 5, ARCH 0..6, PLAT 0..4, 32/64b ptr, endian, AVX2/AES/SHA caps, baton 0x01 & sentinels.   | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Guarantees host silicon & OS invariants with zero magic literals or silent 32/64-bit misdetection.  | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - O.3.1 pins ASM-safe ISA/OS/ptr/cap axioms; O.3.2 mirrors axioms as hoverable enums + T4 sentinels.  | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: ASM-Safe Immutable Revision, Arch/Plat IDs, Pointer/Endian/ISA Caps & Baton Pins ]----------------- | || [O.3.1] AXIOMS  ||
@@ -128,8 +128,21 @@ extern "C" {                                                                    
 #define OMNI_ARCH_AARCH64 OMNI_U_CONST(2)                                                                            // | || [PIN] ARCH_A64  ||
 /** @brief Architecture identifier for 64-bit RISC-V RV64 targets (3). */                                            // | || [O.3.1] DOC_A3  ||
 #define OMNI_ARCH_RISCV64 OMNI_U_CONST(3)                                                                            // | || [PIN] ARCH_RV64 ||
-/** @brief Unoverrideable upper inclusive bound for Floor 1 Leaf 0 architecture IDs (3). */                          // | || [O.3.1] DOC_AMX ||
-#define OMNI_ARCH_MAX OMNI_ARCH_RISCV64                                                                              // | || [PIN] ARCH<=3   ||
+/** @brief Architecture identifier for 32-bit x86 / i386 silicon targets (4). */                                     // | || [O.3.1] DOC_A4  ||
+#define OMNI_ARCH_X86_32 OMNI_U_CONST(4)                                                                             // | || [PIN] ARCH_X32  ||
+/** @brief Architecture identifier for 32-bit ARM / ARMv7 silicon targets (5). */                                    // | || [O.3.1] DOC_A5  ||
+#define OMNI_ARCH_ARM32 OMNI_U_CONST(5)                                                                              // | || [PIN] ARCH_A32  ||
+/** @brief Architecture identifier for 32-bit RISC-V RV32I/RV32E silicon targets (6). */                             // | || [O.3.1] DOC_A6  ||
+#define OMNI_ARCH_RISCV32 OMNI_U_CONST(6)                                                                            // | || [PIN] ARCH_RV32 ||
+/** @brief Unoverrideable upper inclusive bound for Floor 1 Leaf 0 architecture IDs (6). */                          // | || [O.3.1] DOC_AMX ||
+#define OMNI_ARCH_MAX OMNI_ARCH_RISCV32                                                                              // | || [PIN] ARCH<=6   ||
+#if defined(__riscv_32e)                                                                                             // | || [O.3.1] IF_R32E ||
+/** @brief Compile-time flag (1/0) marking RISC-V RV32E 16-register embedded sub-tier. */                            // | || [O.3.1] DOC_RE1 ||
+#define OMNI_TARGET_IS_RV32E OMNI_U_CONST(1)                                                                         // | || [PIN] RV32E_1   ||
+#else                                                                                                                // | || [O.3.1] EL_R32E ||
+/** @brief Compile-time flag (1/0) marking RISC-V RV32E 16-register embedded sub-tier. */                            // | || [O.3.1] DOC_RE0 ||
+#define OMNI_TARGET_IS_RV32E OMNI_U_CONST(0)                                                                         // | || [PIN] RV32E_0   ||
+#endif                                                                                                               // | || [O.3.1] EN_R32E ||
 #if defined(__x86_64__) || defined(_M_X64) || defined(__amd64__)                                                     // | || [O.3.1] IF_X64  ||
 /** @brief Active compile-time host architecture identifier (x86_64 = 1). */                                         // | || [O.3.1] DOC_IX4 ||
 #define OMNI_ARCH_ID OMNI_ARCH_X86_64                                                                                // | || [PIN] IS_X64    ||
@@ -145,6 +158,21 @@ extern "C" {                                                                    
 #define OMNI_ARCH_ID OMNI_ARCH_RISCV64                                                                               // | || [PIN] IS_RV64   ||
 /** @brief Raw string literal naming the active host architecture ("riscv64"). */                                    // | || [O.3.1] DOC_NR4 ||
 #define OMNI_ARCH_NAME_RAW "riscv64"                                                                                 // | || [O.3.1] NM_RV64 ||
+#elif defined(__i386__) || defined(_M_IX86)                                                                          // | || [O.3.1] IF_X32  ||
+/** @brief Active compile-time host architecture identifier (x86_32 = 4). */                                         // | || [O.3.1] DOC_IX3 ||
+#define OMNI_ARCH_ID OMNI_ARCH_X86_32                                                                                // | || [PIN] IS_X32    ||
+/** @brief Raw string literal naming the active host architecture ("x86_32"). */                                     // | || [O.3.1] DOC_NX3 ||
+#define OMNI_ARCH_NAME_RAW "x86_32"                                                                                  // | || [O.3.1] NM_X32  ||
+#elif defined(__arm__) || defined(_M_ARM)                                                                            // | || [O.3.1] IF_A32  ||
+/** @brief Active compile-time host architecture identifier (arm32 = 5). */                                          // | || [O.3.1] DOC_IA3 ||
+#define OMNI_ARCH_ID OMNI_ARCH_ARM32                                                                                 // | || [PIN] IS_A32    ||
+/** @brief Raw string literal naming the active host architecture ("arm32"). */                                      // | || [O.3.1] DOC_NA3 ||
+#define OMNI_ARCH_NAME_RAW "arm32"                                                                                   // | || [O.3.1] NM_A32  ||
+#elif defined(__riscv) && (__riscv_xlen == 32)                                                                       // | || [O.3.1] IF_RV32 ||
+/** @brief Active compile-time host architecture identifier (RISC-V RV32 = 6). */                                    // | || [O.3.1] DOC_IR3 ||
+#define OMNI_ARCH_ID OMNI_ARCH_RISCV32                                                                               // | || [PIN] IS_RV32   ||
+/** @brief Raw string literal naming the active host architecture ("riscv32"). */                                    // | || [O.3.1] DOC_NR3 ||
+#define OMNI_ARCH_NAME_RAW "riscv32"                                                                                 // | || [O.3.1] NM_RV32 ||
 #else                                                                                                                // | || [O.3.1] EL_ARCH ||
 /** @brief Active compile-time host architecture identifier (unknown = 0). */                                        // | || [O.3.1] DOC_IUN ||
 #define OMNI_ARCH_ID OMNI_ARCH_UNKNOWN                                                                               // | || [PIN] IS_UNK    ||
@@ -310,7 +338,7 @@ extern "C" {                                                                    
 /** @brief Typed compile-time mirror of O.3.1 target pins, cap bounds & batons for clangd. */                        // | || [O.3.2] DOC_AXE ||
 enum omnicode_chassis_target_axioms {                                                                                // | || [O.3.2] AX_ENUM ||
   OMNI_TARGET_AXIOM_REV = 5,           /**< Immutable Rev 5 ABI pin (OMNI_TARGET_INTERFACE_REV). */                  // | || [O.3.2] AX_REV  ||
-  OMNI_TARGET_AXIOM_ARCH_MAX = 3,      /**< Upper ARCH_ID bound (OMNI_ARCH_RISCV64 = 3). */                          // | || [O.3.2] AX_AMX  ||
+  OMNI_TARGET_AXIOM_ARCH_MAX = 6,      /**< Upper ARCH_ID bound (OMNI_ARCH_RISCV32 = 6). */                          // | || [O.3.2] AX_AMX  ||
   OMNI_TARGET_AXIOM_PLAT_MAX = 4,      /**< Upper inclusive PLAT_ID bound (OMNI_PLAT_UEFI = 4). */                   // | || [O.3.2] AX_PMX  ||
   OMNI_TARGET_AXIOM_PTR_MIN = 32,      /**< Minimum Floor 1 pointer bit rung (32 bits). */                           // | || [O.3.2] AX_PMN  ||
   OMNI_TARGET_AXIOM_PTR_MAX = 64,      /**< Maximum Floor 1 pointer bit rung (64 bits). */                           // | || [O.3.2] AX_P64  ||
@@ -335,8 +363,8 @@ enum omnicode_chassis_target_axioms {                                           
 #define OMNI_TARGET_BAD_PTR48 ((uint16_t)OMNI_U_CONST(48))                                                           // | || [PIN] BAD_P48   ||
 /** @brief Canonical over-ceiling pointer bit probe constant (128b > 64b Floor 1 wall). */                           // | || [O.3.2] DOC_128 ||
 #define OMNI_TARGET_OVER_PTR128 ((uint16_t)OMNI_U_CONST(128))                                                        // | || [PIN] OVR_P128  ||
-/** @brief Canonical out-of-corridor ARCH_ID probe constant (4 > OMNI_ARCH_MAX). */                                  // | || [O.3.2] DOC_BA4 ||
-#define OMNI_TARGET_BAD_ARCH4 ((uint8_t)OMNI_U_CONST(4))                                                             // | || [PIN] BAD_ARC4  ||
+/** @brief Canonical out-of-corridor ARCH_ID probe constant (7 > OMNI_ARCH_MAX). */                                  // | || [O.3.2] DOC_BA7 ||
+#define OMNI_TARGET_BAD_ARCH7 ((uint8_t)OMNI_U_CONST(7))                                                             // | || [PIN] BAD_ARC7  ||
 /** @brief Canonical out-of-corridor PLAT_ID probe constant (5 > OMNI_PLAT_MAX). */                                  // | || [O.3.2] DOC_BP5 ||
 #define OMNI_TARGET_BAD_PLAT5 ((uint8_t)OMNI_U_CONST(5))                                                             // | || [PIN] BAD_PLT5  ||
 /** @brief Canonical non-boolean flag probe constant (2 > 1) for policy fault tests. */                              // | || [O.3.2] DOC_BB2 ||
@@ -406,7 +434,7 @@ enum omnicode_chassis_target_axioms {                                           
 #endif                                                                                                               // | || [O.4.2] END_FS  ||
 #endif /* OMNI_TARGET_IS_FREESTANDING */                                                                             // | || [O.4.2] FIN_FS  ||
 #if (OMNI_ARCH_ID > OMNI_ARCH_MAX)                                                                                   // | || [O.4.2] CLM_ARC ||
-#error "O.4 OMNI_ARCH_ID exceeded OMNI_ARCH_MAX (3)"                                                                 // | || [O.4.2] ERR_ARC ||
+#error "O.4 OMNI_ARCH_ID exceeded OMNI_ARCH_MAX (6)"                                                                 // | || [O.4.2] ERR_ARC ||
 #endif                                                                                                               // | || [O.4.2] END_CAR ||
 #if (OMNI_PLAT_ID > OMNI_PLAT_MAX)                                                                                   // | || [O.4.2] CLM_PLT ||
 #error "O.4 OMNI_PLAT_ID exceeded OMNI_PLAT_MAX (4)"                                                                 // | || [O.4.2] ERR_PLT ||
@@ -472,14 +500,14 @@ typedef enum omnicode_target_cpi_signal {                                       
 typedef struct omnicode_target_cfg {                                                                                 // | || [O.4.3] CFG_STR ||
   uint32_t version_tag;       /**< Interface rev matching OMNI_TARGET_INTERFACE_REV (bytes 0..3). */                 // | || [POD] VERSION   ||
   uint16_t ideal_ptr_bits;    /**< Ideal pointer bit rung in {32, 64} (bytes 4..5). */                               // | || [POD] IDLPTR    ||
-  uint8_t arch_id;            /**< Target architecture ID in [0..3] (byte 6). */                                     // | || [POD] ARCH_ID   ||
+  uint8_t arch_id;            /**< Target architecture ID in [0..6] (byte 6). */                                     // | || [POD] ARCH_ID   ||
   uint8_t allow_unknown_arch; /**< Policy permit for ARCH_UNKNOWN in [0..1] (byte 7). */                             // | || [POD] UNK_OK    ||
 } omnicode_target_cfg_t;                                                                                           // ==| || [POD] END_CF    ||
 /** @brief Stack-only 20B POD Flight Card carrying Leaf 0 ISA/OS/cap pins, T4 & 0x01 baton. */                       // | || [O.4.3] DOC_FC  ||
 typedef struct omnicode_target_flight_card {                                                                         // | || [O.4.3] FC_STR  ||
   uint32_t interface_rev; /**< Interface rev matching OMNI_TARGET_INTERFACE_REV (bytes 0..3). */                     // | || [FC] INTF_REV   ||
   uint16_t ptr_bits;      /**< Active host pointer bit width in {32, 64} (bytes 4..5). */                            // | || [FC] PTR_BITS   ||
-  uint8_t arch_id;        /**< Resolved architecture ID in [0..3] (byte 6). */                                       // | || [FC] ARCH_ID    ||
+  uint8_t arch_id;        /**< Resolved architecture ID in [0..6] (byte 6). */                                       // | || [FC] ARCH_ID    ||
   uint8_t plat_id;        /**< Active platform ID in [0..4] (byte 7). */                                             // | || [FC] PLAT_ID    ||
   uint8_t trit_lanes;     /**< Dual-rail T4 trit lanes matching ptr_bits {16, 32} (byte 8). */                       // | || [FC] TRIT_LANES ||
   uint8_t isa_caps;       /**< Packed ISA capability mask AVX2|AES|SHA in [0x00..0x07] (byte 9). */                  // | || [FC] ISA_CAPS   ||
@@ -560,10 +588,22 @@ OMNI_NODISCARD static inline bool omni_target_is_ptr_rung(uint16_t ptr_bits) OMN
   const unsigned int u = (unsigned int)ptr_bits;                                                                     // | || [B.1.1] PRG_U   ||
   return OMNI_TARGET_IS_RUNG_PTR_BITS(u);                                                                          // ==| || [B.1.1] PRG_RET ||
 }                                                                                                                    // | || [B.1.1] END_PRG ||
-/** @brief Return true iff arch_id sits within declared Floor 1 architecture bounds [0..3]. */                       // | || [B.1.1] DOC_ARC ||
+/** @brief Return true iff arch_id sits within declared Floor 1 architecture bounds [0..6]. */                       // | || [B.1.1] DOC_ARC ||
 OMNI_NODISCARD static inline bool omni_target_is_valid_arch(uint8_t arch_id) OMNI_NOEXCEPT {                         // | || [B.1.1] FN_ARC  ||
   return ((unsigned int)arch_id <= OMNI_ARCH_MAX);                                                                 // ==| || [B.1.1] ARC_RET ||
 }                                                                                                                    // | || [B.1.1] END_ARC ||
+/** @brief Map numeric ARCH_ID [0..6] to canonical lowercase ASCII ISA name ("unknown" on OOB). */                   // | || [B.1.1] DOC_ANM ||
+OMNI_NODISCARD static inline const char *omni_target_arch_name(uint8_t arch_id) OMNI_NOEXCEPT {                      // | || [B.1.1] FN_ANM  ||
+  switch ((unsigned int)arch_id) {                                                                                   // | || [B.1.1] ANM_SW  ||
+    case OMNI_ARCH_X86_64: return "x86_64";                                                                          // | || [B.1.1] ANM_X64 ||
+    case OMNI_ARCH_AARCH64: return "aarch64";                                                                        // | || [B.1.1] ANM_A64 ||
+    case OMNI_ARCH_RISCV64: return "riscv64";                                                                        // | || [B.1.1] ANM_R64 ||
+    case OMNI_ARCH_X86_32: return "x86_32";                                                                          // | || [B.1.1] ANM_X32 ||
+    case OMNI_ARCH_ARM32: return "arm32";                                                                            // | || [B.1.1] ANM_A32 ||
+    case OMNI_ARCH_RISCV32: return "riscv32";                                                                        // | || [B.1.1] ANM_R32 ||
+    default: return "unknown";                                                                                     // ==| || [B.1.1] ANM_UNK ||
+  }                                                                                                                  // | || [B.1.1] ANM_END ||
+}                                                                                                                    // | || [B.1.1] END_ANM ||
 /** @brief Return true iff plat_id sits within declared Floor 1 platform bounds [0..4]. */                           // | || [B.1.1] DOC_PLT ||
 OMNI_NODISCARD static inline bool omni_target_is_valid_plat(uint8_t plat_id) OMNI_NOEXCEPT {                         // | || [B.1.1] FN_PLT  ||
   return ((unsigned int)plat_id <= OMNI_PLAT_MAX);                                                                 // ==| || [B.1.1] PLT_RET ||
@@ -688,7 +728,7 @@ omni_target_eval_ptr_bits(uint16_t ptr_bits) OMNI_NOEXCEPT {                    
 }                                                                                                                    // | || [B.3.1] END_EVL ||
 /**
  * @brief Classify host tuple (arch, plat, ptr_bits, allow_unk) across full quad-state T4 lattice.
- * @param[in] arch_id Candidate architecture identifier in [0..3].
+ * @param[in] arch_id Candidate architecture identifier in [0..6].
  * @param[in] plat_id Candidate platform identifier in [0..4].
  * @param[in] ptr_bits Candidate pointer bit width in {32, 64}.
  * @param[in] allow_unknown_arch Policy permit flag for ARCH_UNKNOWN in [0..1].
@@ -895,7 +935,7 @@ omni_target_sec2_never_fail(void) OMNI_NOEXCEPT {                               
   over_ptr.version_tag = rev5; over_ptr.ideal_ptr_bits = OMNI_TARGET_OVER_PTR128;                                    // | || [A.2.1] OP_1    ||
   over_ptr.arch_id = x64; over_ptr.allow_unknown_arch = 0U;                                                          // | || [A.2.1] OP_2    ||
   bad_arc.version_tag = rev5; bad_arc.ideal_ptr_bits = p64;                                                          // | || [A.2.1] BA_1    ||
-  bad_arc.arch_id = OMNI_TARGET_BAD_ARCH4; bad_arc.allow_unknown_arch = 0U;                                          // | || [A.2.1] BA_2    ||
+  bad_arc.arch_id = OMNI_TARGET_BAD_ARCH7; bad_arc.allow_unknown_arch = 0U;                                          // | || [A.2.1] BA_2    ||
   bad_flg.version_tag = rev5; bad_flg.ideal_ptr_bits = p64;                                                          // | || [A.2.1] BF_1    ||
   bad_flg.arch_id = x64; bad_flg.allow_unknown_arch = OMNI_TARGET_BAD_BOOL2;                                         // | || [A.2.1] BF_2    ||
   deny_unk.version_tag = rev5; deny_unk.ideal_ptr_bits = p64;                                                        // | || [A.2.1] DU_1    ||
@@ -1076,7 +1116,7 @@ omni_target_edge_probe(void) OMNI_NOEXCEPT {                                    
   unk_cfg.version_tag = rev5; unk_cfg.ideal_ptr_bits = p64;                                                          // | || [A.4.1] UK_1    ||
   unk_cfg.arch_id = unk; unk_cfg.allow_unknown_arch = 1U;                                                            // | || [A.4.1] UK_2    ||
   bad_cfg.version_tag = rev5; bad_cfg.ideal_ptr_bits = OMNI_TARGET_BAD_PTR48;                                        // | || [A.4.1] BD_1    ||
-  bad_cfg.arch_id = OMNI_TARGET_BAD_ARCH4; bad_cfg.allow_unknown_arch = 0U;                                          // | || [A.4.1] BD_2    ||
+  bad_cfg.arch_id = OMNI_TARGET_BAD_ARCH7; bad_cfg.allow_unknown_arch = 0U;                                          // | || [A.4.1] BD_2    ||
   psn_cfg.version_tag = rev5; psn_cfg.ideal_ptr_bits = OMNI_TARGET_VOID_U16;                                         // | || [A.4.1] PS_1    ||
   psn_cfg.arch_id = x64; psn_cfg.allow_unknown_arch = 0U;                                                            // | || [A.4.1] PS_2    ||
   trit_ok = (omni_target_trit_lanes_for_ptr(p32) == (uint8_t)OMNI_TRIT_MID_LANES)                                    // | || [A.4.1] T_32    ||
@@ -1099,7 +1139,7 @@ omni_target_edge_probe(void) OMNI_NOEXCEPT {                                    
       && (omni_target_eval_host_tuple(a64, puefi, p32, 0U) == exp_32)                                                // | || [A.4.1] TP_32   ||
       && (omni_target_eval_host_tuple(unk, pbare, p64, 1U) == OMNI_TARGET_AWAIT)                                     // | || [A.4.1] TP_UOK  ||
       && (omni_target_eval_host_tuple(unk, pbare, p64, 0U) == OMNI_TARGET_ROLLBACK)                                  // | || [A.4.1] TP_UDN  ||
-      && (omni_target_eval_host_tuple(OMNI_TARGET_BAD_ARCH4, plin, p64, 0U) == OMNI_TARGET_ROLLBACK)                 // | || [A.4.1] TP_BAR  ||
+      && (omni_target_eval_host_tuple(OMNI_TARGET_BAD_ARCH7, plin, p64, 0U) == OMNI_TARGET_ROLLBACK)                 // | || [A.4.1] TP_BAR  ||
       && (omni_target_eval_host_tuple(x64, OMNI_TARGET_BAD_PLAT5, p64, 0U) == OMNI_TARGET_ROLLBACK)                  // | || [A.4.1] TP_BPL  ||
       && (omni_target_eval_host_tuple(x64, plin, OMNI_TARGET_BAD_PTR48, 0U) == OMNI_TARGET_ROLLBACK)                 // | || [A.4.1] TP_BPT  ||
       && (omni_target_eval_host_tuple(OMNI_TARGET_VOID_U8, plin, p64, 0U) == OMNI_TARGET_HALT)                       // | || [A.4.1] TP_VA   ||
@@ -1182,16 +1222,25 @@ omni_target_macro_clarity(void) OMNI_NOEXCEPT {                                 
   s_ground = omni_target_t4_meet(omni_target_sec1_always_pass(true), s24);                                           // | || [A.5.1] MAC_CGN ||
   return omni_target_macro_from_ground(s_ground);                                                                  // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 target proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                     // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 target proof sections via Twin-Rail T4 meet-lattice (1x sec2). */                           // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_target_status                                                             // | || [A.5.1] RET_VRD ||
 omni_target_audit_verdict(const omnicode_target_cfg_t *cfg) OMNI_NOEXCEPT {                                          // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_target_status s1 = omni_target_sec1_always_pass(true);                                         // | || [A.5.1] RUN_S1  ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] VRD_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_TARGET_UPSTREAM_PRELUDE_MASK)                         // | || [A.5.1] VRD_UP2 ||
+      && omni_prelude_is_ready();                                                                                    // | || [A.5.1] VRD_UP3 ||
+  const enum omnicode_target_status s1 =                                                                             // | || [A.5.1] RUN_S1A ||
+      OMNI_CATCH_OR(up_ok, omni_target_sec1_always_pass(true), OMNI_TARGET_HALT);                                    // | || [A.5.1] RUN_S1B ||
   const enum omnicode_target_status s2 = omni_target_sec2_never_fail();                                              // | || [A.5.1] RUN_S2  ||
+  const bool sa_ok = (omni_target_t4_meet(s1, s2) >= OMNI_TARGET_AWAIT);                                             // | || [A.5.1] RUN_SA  ||
   const enum omnicode_target_status s3 = omni_target_triad_gate_core_(                                               // | || [A.5.1] RUN_S3A ||
-      cfg, s2 == OMNI_TARGET_PROCEED,                                                                                // | || [A.5.1] RUN_S3B ||
-      (omnicode_target_cfg_t *)OMNI_NULL, (omnicode_target_source_t *)OMNI_NULL);                                    // | || [A.5.1] RUN_S3C ||
+      cfg, sa_ok, (omnicode_target_cfg_t *)OMNI_NULL, (omnicode_target_source_t *)OMNI_NULL);                        // | || [A.5.1] RUN_S3B ||
   const enum omnicode_target_status s4 = omni_target_edge_probe();                                                   // | || [A.5.1] RUN_S4  ||
-  return omni_target_t4_meet(omni_target_t4_meet(s1, s2), omni_target_t4_meet(s3, s4));                            // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_target_status gnd =                                                                            // | || [A.5.1] RUN_GN1 ||
+      omni_target_t4_meet(s1, omni_target_t4_meet(s2, s4));                                                          // | || [A.5.1] RUN_GN2 ||
+  const enum omnicode_target_cpi_signal mc =                                                                         // | || [A.5.1] RUN_MC1 ||
+      OMNI_CATCH_OR(up_ok, omni_target_macro_from_ground(gnd), OMNI_TARGET_CPI_TRIP);                                // | || [A.5.1] RUN_MC2 ||
+  return OMNI_CATCH_OR(                                                                                              // | || [A.5.1] MEET_1  ||
+      up_ok, omni_target_t4_meet(omni_target_cpi_to_si(mc), s3), OMNI_TARGET_HALT);                                // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
@@ -1252,9 +1301,10 @@ OMNI_NODISCARD static inline enum omnicode_target_status omni_target_flight_card
   enum omnicode_target_status final_st;                                                                              // | || [C.1.1] VAR_FN  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] VAR_CM  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
-  s1 = omni_target_sec1_always_pass(true);                                                                           // | || [C.1.1] RUN_S1  ||
+  s1 = OMNI_CATCH_OR(up_ok, omni_target_sec1_always_pass(true), OMNI_TARGET_HALT);                                   // | || [C.1.1] RUN_S1  ||
   s2 = omni_target_sec2_never_fail();                                                                                // | || [C.1.1] RUN_S2  ||
-  s3 = omni_target_triad_gate_core_(cfg, s2 == OMNI_TARGET_PROCEED, &res_cfg, &res_src);                             // | || [C.1.1] RUN_S3  ||
+  s3 = omni_target_triad_gate_core_(                                                                                 // | || [C.1.1] RUN_S3A ||
+      cfg, omni_target_t4_meet(s1, s2) >= OMNI_TARGET_AWAIT, &res_cfg, &res_src);                                    // | || [C.1.1] RUN_S3B ||
   s4 = omni_target_edge_probe();                                                                                     // | || [C.1.1] RUN_S4  ||
   macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
       up_ok, omni_target_macro_from_ground(omni_target_t4_meet(s1, omni_target_t4_meet(s2, s4))),                    // | || [C.1.1] RUN_MC2 ||

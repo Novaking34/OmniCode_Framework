@@ -1597,16 +1597,23 @@ omni_prelude_macro_clarity(void) OMNI_NOEXCEPT {                                
   s_ground = omni_prelude_t4_meet(omni_prelude_hub_sec1_always_pass(true), s24);                                     // | || [A.5.1] MAC_CGN ||
   return omni_prelude_macro_from_ground(s_ground);                                                                 // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 Hub proof sections via T4 meet-lattice (single-pass sec2). */                               // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 Hub proof sections via Twin-Rail T4 meet-lattice (1x sec2). */                              // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.5.1] RET_VRD ||
 omni_prelude_hub_audit_verdict(const omnicode_prelude_cfg_t *cfg) OMNI_NOEXCEPT {                                    // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_prelude_status s1 = omni_prelude_hub_sec1_always_pass(true);                                   // | || [A.5.1] RUN_S1  ||
+  const bool tips_ok = ((uint32_t)OMNI_PRELUDE_BYTES_SEALED != 0U)                                                   // | || [A.5.1] VRD_TP1 ||
+      && ((uint32_t)OMNI_PRELUDE_TRIT_LIFT_SEALED != 0U)                                                             // | || [A.5.1] VRD_TP2 ||
+      && omni_bytes_is_ready() && omni_trit_lift_is_ready();                                                         // | || [A.5.1] VRD_TP3 ||
+  const enum omnicode_prelude_status s1 =                                                                            // | || [A.5.1] VRD_S1A ||
+      OMNI_CATCH_OR(tips_ok, omni_prelude_hub_sec1_always_pass(true), OMNI_PRELUDE_HALT);                            // | || [A.5.1] VRD_S1B ||
   const enum omnicode_prelude_status s2 = omni_prelude_hub_sec2_never_fail();                                        // | || [A.5.1] RUN_S2  ||
-  const enum omnicode_prelude_status s3 = omni_prelude_hub_triad_gate_core_(cfg,                                     // | || [A.5.1] CALL_3A ||
-      s2 == OMNI_PRELUDE_PROCEED, (omnicode_prelude_cfg_t *)OMNI_NULL,                                               // | || [A.5.1] CALL_3B ||
-      (omnicode_prelude_source_t *)OMNI_NULL);                                                                       // | || [A.5.1] CALL_3C ||
+  const bool sa_ok = (omni_prelude_t4_meet(s1, s2) >= OMNI_PRELUDE_AWAIT);                                           // | || [A.5.1] RUN_SA  ||
+  const enum omnicode_prelude_status s3 = omni_prelude_hub_triad_gate_core_(cfg, sa_ok,                              // | || [A.5.1] CALL_3A ||
+      (omnicode_prelude_cfg_t *)OMNI_NULL, (omnicode_prelude_source_t *)OMNI_NULL);                                  // | || [A.5.1] CALL_3B ||
   const enum omnicode_prelude_status s4 = omni_prelude_hub_edge_probe();                                             // | || [A.5.1] RUN_S4  ||
-  return omni_prelude_t4_meet(omni_prelude_t4_meet(s1, s2), omni_prelude_t4_meet(s3, s4));                         // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_prelude_status gnd = omni_prelude_t4_meet(s1, omni_prelude_t4_meet(s2, s4));                   // | || [A.5.1] RUN_GND ||
+  const enum omnicode_prelude_cpi_signal mc =                                                                        // | || [A.5.1] RUN_MC1 ||
+      OMNI_CATCH_OR(tips_ok, omni_prelude_macro_from_ground(gnd), OMNI_PRELUDE_CPI_TRIP);                            // | || [A.5.1] RUN_MC2 ||
+  return omni_prelude_t4_meet(omni_prelude_t4_meet(omni_prelude_cpi_to_si(mc), s3), gnd);                          // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #ifdef __cplusplus                                                                                                   // | || [C++] CLS_S5    ||
 }                                                                                                                    // | || [C++] E_EXT_S5  ||
@@ -1684,16 +1691,15 @@ OMNI_NODISCARD static inline enum omnicode_prelude_status omni_prelude_flight_ca
   enum omnicode_prelude_status final_st;                                                                             // | || [C.1.1] VAR_FN  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] VAR_CM  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
-  s1 = omni_prelude_hub_sec1_always_pass(true);                                                                      // | || [C.1.1] RUN_S1  ||
+  s1 = OMNI_CATCH_OR(tips_ok, omni_prelude_hub_sec1_always_pass(true), OMNI_PRELUDE_HALT);                           // | || [C.1.1] RUN_S1  ||
   s2 = omni_prelude_hub_sec2_never_fail();                                                                           // | || [C.1.1] RUN_S2  ||
-  s3 = omni_prelude_hub_triad_gate_core_(cfg, s2 == OMNI_PRELUDE_PROCEED, &res_cfg, &res_src);                       // | || [C.1.1] RUN_S3  ||
+  s3 = omni_prelude_hub_triad_gate_core_(                                                                            // | || [C.1.1] RUN_S3A ||
+      cfg, omni_prelude_t4_meet(s1, s2) >= OMNI_PRELUDE_AWAIT, &res_cfg, &res_src);                                  // | || [C.1.1] RUN_S3B ||
   s4 = omni_prelude_hub_edge_probe();                                                                                // | || [C.1.1] RUN_S4  ||
-  macro_cpi = omni_prelude_macro_from_ground(                                                                        // | || [C.1.1] RUN_MC1 ||
-      omni_prelude_t4_meet(s1, omni_prelude_t4_meet(s2, s4)));                                                       // | || [C.1.1] RUN_MC2 ||
-  if (!tips_ok) {                                                                                                    // | || [C.1.1] TP_CL1  ||
-    s1 = OMNI_PRELUDE_HALT;                                                                                          // | || [C.1.1] TP_CL2  ||
-    macro_cpi = OMNI_PRELUDE_CPI_TRIP;                                                                               // | || [C.1.1] TP_CL3  ||
-  }                                                                                                                  // | || [C.1.1] TP_CLE  ||
+  {                                                                                                                  // | || [C.1.1] RUN_M0  ||
+    const enum omnicode_prelude_status gnd = omni_prelude_t4_meet(s1, omni_prelude_t4_meet(s2, s4));                 // | || [C.1.1] RUN_MG  ||
+    macro_cpi = OMNI_CATCH_OR(tips_ok, omni_prelude_macro_from_ground(gnd), OMNI_PRELUDE_CPI_TRIP);                  // | || [C.1.1] RUN_MC  ||
+  }                                                                                                                  // | || [C.1.1] RUN_ME  ||
   vrd_st = omni_prelude_t4_meet(omni_prelude_t4_meet(s1, s2), omni_prelude_t4_meet(s3, s4));                         // | || [C.1.1] MEET_4  ||
   final_st = OMNI_CATCH_OR(                                                                                          // | || [C.1.1] TWIN_M1 ||
       tips_ok, omni_prelude_t4_meet(vrd_st, omni_prelude_cpi_to_si(macro_cpi)), OMNI_PRELUDE_HALT);                  // | || [C.1.1] TWIN_M2 ||

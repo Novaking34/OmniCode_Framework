@@ -10,12 +10,12 @@
 || | @group          track0.data.profiles                                                                               | || [M.2] GROUP     ||
 || | @layer          Track 0 Layer 0 - Sovereign Geometric Envelope Vault (Truth Source)                                | || [M.2] LAYER     ||
 || | @archetype      data_contract | pure_data_wx_safe                                                                  | || [M.2] KIND      ||
-|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | 3 Tiers x 7 HAL x 16 CSR Bits          | || [M.2] ONTOLOGY  ||
+|| | @ontology       <PASSIVE> <stone> | Option A 143+1 LF = 144 B | L(10)=121 | 3 Tiers x 7 HAL x 16 Bus Bits          | || [M.2] ONTOLOGY  ||
 || | @version        0.1.3-dev                                                                                          | || [M.3] VERSION   ||
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-11-28                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-12                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -23,10 +23,10 @@
 || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.4..M.6  ||
 || | ROOM 1.2: VERTICAL ELASTICITY ROLE, CHASSIS, SEAMS & INVARIANTS                                                    | || [ROOM 1.2] INVAR||
 || | @system         OmniCode Track 0 Vertical Elasticity (`Min <-> Ideal <-> Max`)                                     | || [M.4] SYSTEM    ||
-|| | @role           Physical 3-Tier Envelope, 7 HAL Surface Matrix & 16 `@[-8]` Cap Latch Table                        | || [M.4] ROLE      ||
+|| | @role           Physical 3-Tier Envelope, 7 HAL Surface Matrix & 16 `@-7` HalBusDescriptor Latch Table             | || [M.4] ROLE      ||
 || | @maturity       Option A Active (+1:STANDARD = 143+1 LF = 144 B; Cornerstone + FaithNet Ready)                     | || [M.4] MATURITY  ||
 || | @chassis        pure_data_wx_safe | zero_heap | zero_exec | 143+1 LF = 144 B Sovereign Stone                       | || [M.5] CHASSIS   ||
-|| | @scale          3 monotonic tiers x 7 HAL surfaces x 16 CSR `@[-8]` capability bits                                | || [M.5] SCALE     ||
+|| | @scale          3 monotonic tiers x 7 HAL surfaces x 16 SRAM HalBusDescriptor bits (via CSR `@-7 them/bus`)        | || [M.5] SCALE     ||
 || | @seams          pairs: ./elasticity_tiers.toml | out: hal/surfaces/, bedrock/capabilities/, Track 4/5              | || [M.6] SEAMS     ||
 || | @invariants     1. Option A 143+1 LF = 144 B hull (`||` @ 123..124, `L(10)=121` rail, `X=72` mirror center).       | || [M.6] INVAR 1   ||
 || |                 2. Unconditional `min` fallback across all 7 HAL surfaces (`min <= ideal <= max`).                 | || [M.6] INVAR 2   ||
@@ -43,10 +43,10 @@
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Sculpted <stone> gear chart scaling apps smoothly from serial TTYs to 4K workstations.  : || [Z:-1] HUMAN    ||
-||   :   For Systems Programmers & Architects: Canonical Option A `Min/Ideal/Max` + `@[-8]` caps paired with `.toml`.   : || [Z:-1] ENGINE   ||
+||   :   For Systems Programmers & Architects: Option A `Min/Ideal/Max` + `@-7` `HalBusDescriptor` paired with `.toml`. : || [Z:-1] ENGINE   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Bounds & 16 `@[-8]` Bits   | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Bounds & 16 `@-7` Bus Bits | [Z:+1] OPENING  || [Z:+1] OPENING  ||
 || Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Floor Bounds | O.4 16 Cap Latch Bits | O.5 Model | O.6 Gate          || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
@@ -56,8 +56,8 @@
 || | passivity : pure_data_wx_safe | status : ready_for_leg_0_pass_2 | interface_rev : Rev 5                            | || [O.1] MODE      ||
 || | python_allowed : false | allow_global_egress : false | zero_brick_probes : true | O.2 Firewall Verified            | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
-|| +---[ O.3: GLOBAL FLOOR BOUNDS & O.4: 16 CSR `@[-8]` CAP LATCH BITS | Z=0 SILICON RULER ]----------------------------+ || [O.3/O.4] Z=0   ||
-|| | ROOM 2.2: GLOBAL PHYSICAL BOUNDS & 16 `@[-8]` CAPABILITY LATCH BITS                                                | || [O.3] HEADER    ||
+|| +---[ O.3: GLOBAL FLOOR BOUNDS & O.4: 16 SRAM HalBusDescriptor BITS (`@-7 them/bus`) | Z=0 SILICON RULER ]-----------+ || [O.3/O.4] Z=0   ||
+|| | ROOM 2.2: GLOBAL PHYSICAL BOUNDS & 16 `@-7` (`them`/`bus`) HAL PERIPHERAL READINESS BITS                           | || [O.3] HEADER    ||
 || | tiers : [min, ideal, max] | fallback : min | required_surfaces : 7 | sector_bytes : 512 | arena_B : 1488896        | || [ARENA 1.48MB]  ||
 || | ram_floors_mib : 64 / 3072 | vram_display_floor : 350 MiB | hz : 1 / 60 / 240 | pcm : 9600 / 48000 / 192000        | || [MONOTONIC]     ||
 || | cell_strides : cacheline=32/64/128B | simd=8/32/64B | slab=9 cachelines (288/576/1152B) | NULL=0xFF                | || [CELL STRIDES]  ||
@@ -82,16 +82,16 @@
 || |  15 | 0x8000 | CAP_HOST_IN_WAITING       | power_thermal | Running hosted atop Linux/Windows/macOS cleanly         | || [CAP 15]        ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
-||   : O.5: For Everyday Builders: Transmission gears; For Systems Engineers: static `-8` cap latch & `Min` floor.      : || [O.5] WHY       ||
+||   : O.5: For Everyday Builders: Transmission gears; For Systems Engineers: `@-7` `HalBusDescriptor` & `Min` floor.   : || [O.5] WHY       ||
 ||   : @intake_posture wx_safe=true|zero_deps=true|zero_heap=true|python=false|egress=false|read_only=true              : || [O.6] POSTURE   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual `@[-8]` Cap Bits, 3 Tiers & 7 HAL    | [Z:+1] BODY     || [Z:+1] BODY     ||
-|| Level 2 Cogs: [B.0] Visual Cap & Waterfall | [B.1] Vertical Tier Envelopes | [B.2] Seven HAL Surfaces | [B.3] Contract || [Z:0] BLUEPRINT ||
+|| BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Visual `@-7` Bus Bits, 3 Tiers & 7 HAL      | [Z:+1] BODY     || [Z:+1] BODY     ||
+|| Level 2 Cogs: [B.0] Visual Bus & Waterfall | [B.1] Vertical Tier Envelopes | [B.2] Seven HAL Surfaces | [B.3] Contract || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
-|| +---[ B.0: INTERNAL ORG CHART, VISUAL `@[-8]` BITFIELD, ELASTICITY CASCADE & WHY | Z=0 CHAMBER ]---------------------+ || [B.0] ORG CHART ||
-|| | ROOM 3.0: VISUAL CSR `@[-8]` (`cap`) BITFIELD REGISTER & VERTICAL ELASTICITY CASCADE                               | || [B.0] MAP       ||
-|| |  CSR `@[-8]` (`cap`) 16-BIT HARDWARE LATCH WORD (UPPER BITS `63..16` PINNED ZERO AT t=0):                          | || [VIS] @[-8] REG ||
+|| +---[ B.0: INTERNAL ORG CHART, VISUAL `@-7` HAL BUS BITFIELD, ELASTICITY CASCADE & WHY | Z=0 CHAMBER ]---------------+ || [B.0] ORG CHART ||
+|| | ROOM 3.0: VISUAL SRAM `HalBusDescriptor` (`@-7 them/bus`) BITFIELD & VERTICAL ELASTICITY CASCADE                   | || [B.0] MAP       ||
+|| |  SRAM `hal_ready_mask64` VIA `@-7` (`@-8 whose/rights` REMAINS STRICTLY 48b CPU RIGHTS, `48..63==0`):              | || [VIS] @[-7] BUS ||
 || |  +-----------------------+-----------------------+-----------------------+-----------------------+                 | || [VIS] NIBBLES   ||
 || |  | 15   14    13    12   | 11   10    9     8    |  7    6     5     4   |  3     2     1     0  |                 | || [VIS] BITS      ||
 || |  | HOST AI_C VTX   PWR_T | WIFI SLIP NVME  S512  | HID  TTY   48K   9K6  | GPU   FB    RNG   CLK |                 | || [VIS] LABELS    ||
