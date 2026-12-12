@@ -21,11 +21,11 @@
 // || | @archetype     bedrock_orchestrator | c_sub_orchestrator | facade_umbrella                                      | || [M.2] KIND      ||
 // || | @ontology      <PASSIVE> <freestanding_abi> [ c_sub_orchestrator ] | Option A 143+1 LF = 144 B                  | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
-// || | @version       0.1.4-dev                                                                                        | || [M.3] VERSION   ||
+// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-21                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-09                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -96,7 +96,7 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Floor 0 Prelude Intake Firewall (C/C++ & ASM-Safe) | Z=0 FIREWALL ]------------------------------------+ || [O.2] FIREWALL  ||
 // || | DOC: WHAT - Mounts Floor 0 bedrock/prelude.h unconditionally before !__ASSEMBLER__ so ASM receives all pins.    | || [O.2] DOC_WHAT  ||
-// || | DOC: WHY  - Supplies OMNI_U_CONST, OMNI_STATIC_ASSERT, OMNI_TRIPWIRE & Floor 0 0x3F seal without libc deps.     | || [O.2] DOC_WHY   ||
+// || | DOC: WHY  - Supplies OMNI_U_CONST, OMNI_STATIC_ASSERT, OMNI_TRIPWIRE & Floor 0 0xFF seal without libc deps.     | || [O.2] DOC_WHY   ||
 // || | DOC: HOW  - Includes prelude.h inside CORE_H once-guard so re-entrant Floor 2A passes never re-walk Floor 0.    | || [O.2] DOC_HOW   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
@@ -612,7 +612,7 @@ OMNI_NODISCARD static inline bool omni_sentinels_mask_is_coherent(unsigned int m
 // || | DOC: WHAT - Locks 9 OMNI_STATIC_ASSERT pins once & runs O(1) 3-leaf seal check omni_sentinels_hub_sec1_always.  | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Any broken Rev 5, 0x03|0x04=0x07 geometry, 8B/20B POD or missing leaf seal halts closed at t0.      | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - A.1.1 pins 9 static calipers once; A.1.2 mounts once table.h (0x04) closes all 3 Floor 2A leaves.   | || [A.1] DOC_HOW   ||
-// || | T4_COND A.1: +1=PROCEED (9 static pins + all 3 leaf seals + Floor 0 0x3F + coherent DEF_MASK) | 0=AWAIT (hold)  | || [A.1] T4_COND1  ||
+// || | T4_COND A.1: +1=PROCEED (9 static pins + all 3 leaf seals + Floor 0 0xFF + coherent DEF_MASK) | 0=AWAIT (hold)  | || [A.1] T4_COND1  ||
 // || | T4_COND A.1+ -1=ROLLBACK (reserved for corridor skew) | NULL=HALT (any leaf seal=0, Rev 5 or POD breach)        | || [A.1] T4_COND2  ||
 // || | ---[ A.1.1: Nine Once-Guarded Compile-Time Rev 5, 3-Leaf DAG, POD & Twin-Rail Lattice Calipers ]--------------- | || [A.1.1] PINS    ||
 #ifndef OMNICODE_TRACK0_BEDROCK_SENTINELS_ORCH_PINS_DONE                                                             // | || [A.1.1] ONCE_PN ||
@@ -709,7 +709,7 @@ omni_sentinels_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Single-Tip Dispatch, 8-Mask Sweep & Fault Bench) | Z=0 BENCH ]------+ || [A.2] VALIDATE  ||
 // || | DOC: WHAT - Dispatches active audits strictly at the single maximal DAG tip & validates 8-mask fault traps.     | || [A.2] DOC_WHAT  ||
-// || | DOC: WHY  - Eliminates duplicate leaf audits at 0x03/0x07 (table.h covers 0x03+0x3F) & proves 0-mutation guards.| || [A.2] DOC_WHY   ||
+// || | DOC: WHY  - Eliminates duplicate leaf audits at 0x03/0x07 (table.h covers 0x03+0xFF) & proves 0-mutation guards.| || [A.2] DOC_WHY   ||
 // || | DOC: HOW  - A.2.1 re-enters per stage on OMNI_SNT_TIP_*; A.2.2 mounts t4_meet, validate/resolve & self_audit(). | || [A.2] DOC_HOW   ||
 // || | T4_COND A.2: +1=PROCEED (4/8 coherent + all HALT/ROLLBACK traps + 0 sink mutation) | 0=AWAIT (partial/NULL)     | || [A.2] T4_COND1  ||
 // || | T4_COND A.2+ -1=ROLLBACK (incoherent mask, stale rev, flag>1 or null sink) | NULL=HALT (void/0xFFFF/mutation)   | || [A.2] T4_COND2  ||
@@ -1298,16 +1298,18 @@ omni_sentinels_flight_card_resolved_(                                           
   if (final_st >= OMNI_SENTINELS_HUB_AWAIT) {                                                                        // | || [C.1.1] CM_IF   ||
     commit_ok = 1U;                                                                                                  // | || [C.1.1] SET_CM  ||
     baton_mask = (uint8_t)OMNI_SENTINELS_MASK_ALL;                                                                   // | || [C.1.1] SET_BT  ||
+  }                                                                                                                  // | || [C.1.1] CM_EN   ||
+  if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
+    return omni_sentinels_hub_t4_meet(final_st, OMNI_SENTINELS_HUB_ROLLBACK);                                        // | || [C.1.1] NUL_RB  ||
+  }                                                                                                                  // | || [C.1.1] NUL_EN  ||
+  if (commit_ok != 0U) {                                                                                             // | || [C.1.1] WRT_IF  ||
     if (out_res != OMNI_NULL) {                                                                                      // | || [C.1.1] WR_CF1  ||
       *out_res = res_cfg;                                                                                            // | || [C.1.1] WR_CF2  ||
     }                                                                                                                // | || [C.1.1] WR_CF3  ||
     if (out_src != OMNI_NULL) {                                                                                      // | || [C.1.1] WR_SR1  ||
       *out_src = res_src;                                                                                            // | || [C.1.1] WR_SR2  ||
     }                                                                                                                // | || [C.1.1] WR_SR3  ||
-  }                                                                                                                  // | || [C.1.1] CM_EN   ||
-  if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
-    return omni_sentinels_hub_t4_meet(final_st, OMNI_SENTINELS_HUB_ROLLBACK);                                        // | || [C.1.1] NUL_RB  ||
-  }                                                                                                                  // | || [C.1.1] NUL_EN  ||
+  }                                                                                                                  // | || [C.1.1] WRT_EN  ||
   out_card->interface_rev = (uint32_t)OMNI_SENTINELS_HUB_INTERFACE_REV;                                              // | || [C.1.1] ST_REV  ||
   out_card->coherent_states = (uint16_t)OMNI_SENTINELS_COHERENT_STATES;                                              // | || [C.1.1] ST_COH  ||
   out_card->active_mask = (uint8_t)OMNI_SENTINELS_MASK_ALL;                                                          // | || [C.1.1] ST_MSK  ||
@@ -1378,6 +1380,16 @@ omni_sentinels_execute(                                                         
   }                                                                                                                  // | || [C.1.1] EX_OC3  ||
   return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
+/** @brief Count mounted Floor 2A leaves in a stage mask via bits.h omni_popcount32 [0..3]. */                       // | || [C.1.1] DOC_MLC ||
+OMNI_NODISCARD static inline uint8_t                                                                                 // | || [C.1.1] RET_MLC ||
+omni_sentinels_mask_leaf_count(uint32_t mask) OMNI_NOEXCEPT {                                                        // | || [C.1.1] FN_MLC  ||
+  return omni_popcount32(mask & (uint32_t)OMNI_SENTINELS_MASK_ALL);                                                // ==| || [C.1.1] MLC_RET ||
+}                                                                                                                    // | || [C.1.1] END_MLC ||
+/** @brief Count active Floor 2A leaves via bits.h omni_popcount32 (returns 3 once sealed). */                       // | || [C.1.1] DOC_CNT ||
+OMNI_NODISCARD static inline uint8_t                                                                                 // | || [C.1.1] RET_CNT ||
+omni_sentinels_active_leaf_count(void) OMNI_NOEXCEPT {                                                               // | || [C.1.1] FN_CNT  ||
+  return omni_popcount32((uint32_t)OMNI_SENTINELS_ACTIVE_MASK);                                                    // ==| || [C.1.1] CNT_RET ||
+}                                                                                                                    // | || [C.1.1] END_CNT ||
 /** @brief Live Block 5 probe proving Floor 2A Hub Flight Card commits baton 0x07 cleanly. */                        // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_sentinels_is_ready(void) OMNI_NOEXCEPT {                                      // | || [C.1.1] FN_RDY  ||
   const omnicode_sentinels_cfg_t act_cfg = OMNI_SENTINELS_DEFAULT_CFG;                                               // | || [C.1.1] RDY_CF  ||

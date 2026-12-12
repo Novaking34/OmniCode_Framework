@@ -17,7 +17,7 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.2] IDENTITY  ||
 // || | @id            omnicode.track0.bedrock.prelude.trit_lift.h                                                      | || [M.2] ID        ||
 // || | @group         track0.bedrock.headers                                                                           | || [M.2] GROUP     ||
-// || | @layer         Track 0 Layer 1 - Floor 0 Prelude Leaf 4 (Working-Tier 5+3 & [d|b1 b0] Lift)                     | || [M.2] LAYER     ||
+// || | @layer         Track 0 Layer 1 - Floor 0 Prelude Leaf 5 (Working-Tier 5+3 & [d|b1 b0] Lift)                     | || [M.2] LAYER     ||
 // || | @archetype     bedrock_header | working_tier_trit_lift                                                          | || [M.2] KIND      ||
 // || | @ontology      <PASSIVE> <freestanding_abi> [ c_header ] | Option A 143+1 LF = 144 B                            | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -33,7 +33,7 @@
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                   | || [M.4] SYSTEM    ||
 // || | @role          ASM-Safe Tryte5 (243+13=256), [d|b1 b0] Rails, 8=5+3 Codec & 8B/20B Lift PODs                    | || [M.4] ROLE      ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; Working Tier Leaf 4)                                          | || [M.4] MATURITY  ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; Working Tier Leaf 5)                                          | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | freestanding | alloc_zero_heap | c99..c23 + c++11..23 | asm_safe                     | || [M.5] PROFILE   ||
 // || | @scale         O(1) bitwise 8=5+3 pack/unpack, 2x4 directional table & bounds probes                            | || [M.5] SCALE     ||
@@ -42,9 +42,9 @@
 // || | @format        c_header_leaf | working_tier_lift | tryte5_plus_3                                                | || [EXT] FORMAT    ||
 // || | @width_ladder  8-bit byte = 5-trit data tryte (243) + 3-bit [d|b1 b0] directional lift (13 spare bytes)         | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT | [000..011]=FWD (0,+1,-1,NULL) | [100..111]=REV (0,+1,-1,NULL)                        | || [EXT] ENVELOPE  ||
-// || | @tags          domain:prelude subsystem:trit_lift subsystems:3 class:c_header floor:0 leaf:4                    | || [EXT] CUSTOM    ||
+// || | @tags          domain:prelude subsystem:trit_lift subsystems:3 class:c_header floor:0 leaf:5                    | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
-// || | @seams         in: bedrock/prelude/width.h | out: prelude.h, sentinels, trit, registers                         | || [M.6] WIRING    ||
+// || | @seams         in: bedrock/prelude/bits.h | out: prelude.h, sentinels, trit, registers                          | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; zero `\` cont).| || [M.6] INVAR 1   ||
 // || |                2. Tryte 243 + 13 spare control states == 256 byte states across ASM & C/C++.                    | || [M.6] INVAR 2   ||
 // || |                3. [Working Tier] OMNI_T3_FLIP_DIR involution holds & mandatory 0x08 NULL_TRAP stays armed.      | || [M.6] INVAR 3   ||
@@ -68,7 +68,7 @@
 // ||   :   For Everyday Builders: Packs 5 ternary symbols plus a 3-bit forward/reverse direction tag into one standard : || [M.8] HUMAN     ||
 // ||   :     8-bit byte cleanly without wasting a bit or masking out fault signals.                                    : || [M.8] HUMAN+    ||
 // ||   :   For Systems Programmers & Architects: Houses Tryte5/spare pins (243+13=256), OMNI_RAIL_*, OMNI_DIR_*,       : || [M.8] ENGINE    ||
-// ||   :     OMNI_T3_*, 8=5+3 codec macros & 8B/20B Twin-Rail lift PODs on Floor 0 Working Tier Leaf 4 (0x2F).         : || [M.8] ENGINE+   ||
+// ||   :     OMNI_T3_*, 8=5+3 codec macros & 8B/20B Twin-Rail lift PODs on Floor 0 Working Tier Leaf 5 (0xAF).         : || [M.8] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.9] OPEN      ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
@@ -82,26 +82,26 @@
 // || Level 2 Chambers: [O.0] Index | O.1 Guard | O.2 Firewall | O.3 Axioms | O.4 Corridor & POD | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ O.0: Opening Index & Floor 0 Trit-Lift Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------+ || [REQ] O.0 INDEX ||
-// || | - [class]  c_header                     : Freestanding C99..C23 + C++11..C++23 + ASM Floor 0 Leaf 4 manifold.   | || [O.0] HOST_CLS  ||
+// || | - [class]  c_header                     : Freestanding C99..C23 + C++11..C++23 + ASM Floor 0 Leaf 5 manifold.   | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] File Doc & Guard       : Hoverable @file docstring + once-guard closed at EOF in Block 5.      | || [O.0] ITEM_1    ||
-// || | - [O.2]    Leaf 3A Baton & Extern-C Gate: Includes bedrock/prelude/width.h (0x0F) & opens C++ extern "C" (!ASM).| || [O.0] ITEM_2    ||
-// || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, 5+3=8, 243+13=256, [d|b1 b0], mode lanes, baton 0x2F & enums.  | || [O.0] ITEM_3    ||
+// || | - [O.2]    Leaf 4A Baton & Extern-C Gate: Includes bedrock/prelude/bits.h (0x2F) & opens C++ extern "C" (!ASM). | || [O.0] ITEM_2    ||
+// || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, 5+3=8, 243+13=256, [d|b1 b0], mode lanes, baton 0xAF & enums.  | || [O.0] ITEM_3    ||
 // || | - [O.4]    Corridor, NULL Lock & PODs   : Config seam, 1..31 lo5 & 0x08 NULL_TRAP clamps + 8B/20B lift PODs.    | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate     : Dual-audience Working-Tier lift model + verified class=c_header gate. | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Header Once-Guard | Z=0 THRESHOLD ]-----------------------------------------+ || [REQ] O.1 GUARD ||
-// || | DOC: WHAT - Binds a real @file docstring and canonical Leaf 4 once-guard matched at EOF in Block 5.             | || [O.1] DOC_WHAT  ||
+// || | DOC: WHAT - Binds a real @file docstring and canonical Leaf 5 once-guard matched at EOF in Block 5.             | || [O.1] DOC_WHAT  ||
 // || | DOC: WHY  - Prevents macro re-entry loops across staged prelude.h loads while giving clangd a clean doc root.   | || [O.1] DOC_WHY   ||
 // || | DOC: HOW  - Locks OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H cleanly outside !__ASSEMBLER__ for ASM parity.    | || [O.1] DOC_HOW   ||
-/** @file @brief Track 0 Floor 0 Leaf 4 Working-Tier Tryte5, [d|b1 b0] & 8=5+3 lift manifold. */                     // | || [O.1] FILE_DOC  ||
+/** @file @brief Track 0 Floor 0 Leaf 5 Working-Tier Tryte5, [d|b1 b0] & 8=5+3 lift manifold. */                     // | || [O.1] FILE_DOC  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H                                                                  // | || [O.1] GUARD_IF  ||
 #define OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H                                                                // ==| || [PIN] ONCE_GUARD||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
-// || +---[ O.2: Floor 0 Leaf 3A Dependency & Polyglot Extern-C Baton | Z=0 FIREWALL ]----------------------------------+ || [O.2] FIREWALL  ||
-// || | DOC: WHAT - Pulls Floor 0 Leaf 3A width.h (0x0F baton) and opens C++ extern "C" cleanly inside !__ASSEMBLER__.  | || [O.2] DOC_WHAT  ||
-// || | DOC: WHY  - Enforces strict downward DAG (trit_lift -> width; orthogonal to bytes.h 0x10) while keeping ASM ok. | || [O.2] DOC_WHY   ||
-// || | DOC: HOW  - Includes width.h before !__ASSEMBLER__ so ASM inherits Rev 5, BYTE_BITS=8 & 0x0F branch baton pins. | || [O.2] DOC_HOW   ||
-#include "bedrock/prelude/width.h"                                                                                   // | || [O.2] WIDTH     ||
+// || +---[ O.2: Floor 0 Leaf 4A Dependency & Polyglot Extern-C Baton | Z=0 FIREWALL ]----------------------------------+ || [O.2] FIREWALL  ||
+// || | DOC: WHAT - Pulls Floor 0 Leaf 4A bits.h (0x2F baton) and opens C++ extern "C" cleanly inside !__ASSEMBLER__.   | || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Enforces strict downward DAG (trit_lift -> bits; orthogonal to order/bytes) keeping ASM parity.     | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Includes bits.h before !__ASSEMBLER__ so ASM inherits Rev 5, BYTE_BITS=8 & 0x2F branch baton pins.  | || [O.2] DOC_HOW   ||
+#include "bedrock/prelude/bits.h"                                                                                    // | || [O.2] BITS      ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] BATON_OPN ||
 extern "C" {                                                                                                       // ==| || [C++] EXTERN_C  ||
@@ -109,11 +109,11 @@ extern "C" {                                                                    
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.2] ASM_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Unoverrideable Rev 5, Tryte5 (243+13=256), [d|b1 b0] Rails, Modes & Baton Axioms | Z=0 AXIOMS ]--------+ || [REQ] O.3 AXIOMS||
-// || | DOC: WHAT - Locks Rev 5, 5+3=8, 243+13=256, dual-rail & [d|b1 b0] pins, 0x01..0x0F modes, baton 0x2F & enums.   | || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Locks Rev 5, 5+3=8, 243+13=256, dual-rail & [d|b1 b0] pins, 0x01..0x0F modes, baton 0xAF & enums.   | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Guarantees bit-to-trit lift walls and sentinel floor (0xF3..0xFF) with zero magic literals in B3..5.| || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - O.3.1 pins ASM-safe Working-Tier constants; O.3.2 mirrors axioms as hoverable enums + probe tokens. | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: ASM-Safe Immutable Revision, Tryte5 Capacity, [d|b1 b0] Rails, Modes & Baton Pins ]---------------- | || [O.3.1] AXIOMS  ||
-/** @brief Immutable Floor 0 Leaf 4 Working-Tier Trit-Lift interface ABI revision pin (Rev 5). */                    // | || [O.3.1] DOC_LRV ||
+/** @brief Immutable Floor 0 Leaf 5 Working-Tier Trit-Lift interface ABI revision pin (Rev 5). */                    // | || [O.3.1] DOC_LRV ||
 #define OMNI_TRIT_LIFT_INTERFACE_REV OMNI_U_CONST(5)                                                               // ==| || [PIN] L_REV=5   ||
 #ifndef OMNI_PRELUDE_TRIT_LIFT_REV                                                                                   // | || [O.3.1] PRV_IF  ||
 /** @brief Backward-compatible Floor 0 trit-lift revision alias clamped strictly to Rev 5. */                        // | || [O.3.1] DOC_PRV ||
@@ -152,6 +152,8 @@ extern "C" {                                                                    
 #define OMNI_RAIL_NEG1 OMNI_U_CONST(2)                                                                               // | || [WT] RAIL=10    ||
 /** @brief [Working Tier] 2-bit dual rail code for NULL / Halt / Contradiction (11). */                              // | || [O.3.1] DOC_RL3 ||
 #define OMNI_RAIL_NULL OMNI_U_CONST(3)                                                                               // | || [WT] RAIL=11    ||
+/** @brief [Working Tier] Bit width of 2-bit dual rail [b1 b0] inside [d | b1 b0] (2 bits). */                       // | || [O.3.1] DOC_RLB ||
+#define OMNI_RAIL_BITS OMNI_U_CONST(2)                                                                               // | || [WT] RAIL_B=2   ||
 /** @brief [Working Tier] Bitmask selecting lower 2 rail bits in [d | b1 b0] packet (0x03). */                       // | || [O.3.1] DOC_RMK ||
 #define OMNI_RAIL_MASK OMNI_U_CONST(3)                                                                               // | || [WT] RAIL_MSK   ||
 /** @brief [Working Tier] Distinct 2-bit dual-rail polarity states (0..3 = 4 states). */                             // | || [O.3.1] DOC_RST ||
@@ -202,12 +204,12 @@ extern "C" {                                                                    
 #define OMNI_TRIT_LIFT_CFG_BYTES OMNI_U_CONST(8)                                                                     // | || [PIN] CFG_8B    ||
 /** @brief Exact stack-only byte footprint of omnicode_trit_lift_flight_card_t (20B, 0 pad). */                      // | || [O.3.1] DOC_FCB ||
 #define OMNI_TRIT_LIFT_FLIGHT_CARD_BYTES OMNI_U_CONST(20)                                                            // | || [PIN] FC_20B    ||
-/** @brief Canonical Floor 0 Leaf 4 baton bit (0x20 = OMNI_PRELUDE_BIT_TRIT_LIFT). */                                // | || [O.3.1] DOC_BTN ||
-#define OMNI_TRIT_LIFT_BATON_BIT OMNI_U_CONST(32)                                                                    // | || [PIN] BATON_20  ||
-/** @brief Required upstream Floor 0 relay mask beneath Leaf 4 (0x0F = DIA|ATR|TRD|WID). */                          // | || [O.3.1] DOC_UPM ||
-#define OMNI_TRIT_LIFT_UPSTREAM_MASK OMNI_U_CONST(15)                                                                // | || [PIN] UP_0X0F   ||
-/** @brief Cumulative Floor 0 branch mask through Leaf 4 (0x2F = 0x0F|TLIFT; indep of 0x10). */                      // | || [O.3.1] DOC_CUM ||
-#define OMNI_TRIT_LIFT_CUMULATIVE_MASK OMNI_U_CONST(47)                                                              // | || [PIN] MASK_0X2F ||
+/** @brief Canonical Floor 0 Leaf 5 baton bit (0x80 = OMNI_PRELUDE_BIT_TRIT_LIFT). */                                // | || [O.3.1] DOC_BTN ||
+#define OMNI_TRIT_LIFT_BATON_BIT OMNI_U_CONST(128)                                                                   // | || [PIN] BATON_80  ||
+/** @brief Required upstream Floor 0 relay mask beneath Leaf 5 (0x2F = DIA|ATR|TRD|WID|BIT). */                      // | || [O.3.1] DOC_UPM ||
+#define OMNI_TRIT_LIFT_UPSTREAM_MASK OMNI_U_CONST(47)                                                                // | || [PIN] UP_0X2F   ||
+/** @brief Cumulative Floor 0 branch mask through Leaf 5 (0xAF = 0x2F|TLIFT; indep of 0x10/0x40). */                 // | || [O.3.1] DOC_CUM ||
+#define OMNI_TRIT_LIFT_CUMULATIVE_MASK OMNI_U_CONST(175)                                                             // | || [PIN] MASK_0XAF ||
 // || | ---[ O.3.2: Hoverable Trit-Lift Axiom Enum Mirrors & Fault-Probe Sentinels ]----------------------------------- | || [O.3.2] AX_MIR  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 /** @brief Typed compile-time mirror of O.3.1 Tryte5, [d|b1 b0], mode & baton pins for clangd. */                    // | || [O.3.2] DOC_AXE ||
@@ -234,9 +236,9 @@ enum omnicode_prelude_trit_lift_axioms {                                        
   OMNI_TRIT_LIFT_AXIOM_MODE_ALL = 15,   /**< Full 4-lane Working-Tier Lift suite mask (0x0F). */                     // | || [O.3.2] AX_MAL  ||
   OMNI_TRIT_LIFT_AXIOM_CFG_B = 8,       /**< Stack-only trit_lift cfg POD byte size (8B, 0 pad). */                  // | || [O.3.2] AX_CFG8 ||
   OMNI_TRIT_LIFT_AXIOM_FC_B = 20,       /**< Stack-only trit_lift Flight Card size (20B, 0 pad). */                  // | || [O.3.2] AX_FC20 ||
-  OMNI_TRIT_LIFT_AXIOM_BATON = 32,      /**< Leaf 4 DAG baton bit (0x20 = BIT_TRIT_LIFT). */                         // | || [O.3.2] AX_BT32 ||
-  OMNI_TRIT_LIFT_AXIOM_UP_MSK = 15,     /**< Upstream Floor 0 mask (0x0F = DIA|ATR|TRD|WID). */                      // | || [O.3.2] AX_UP15 ||
-  OMNI_TRIT_LIFT_AXIOM_CUM_MSK = 47     /**< Cumulative Floor 0 branch mask at Leaf 4 (0x2F). */                     // | || [O.3.2] AX_CM47 ||
+  OMNI_TRIT_LIFT_AXIOM_BATON = 128,     /**< Leaf 5 DAG baton bit (0x80 = BIT_TRIT_LIFT). */                         // | || [O.3.2] AX_B128 ||
+  OMNI_TRIT_LIFT_AXIOM_UP_MSK = 47,     /**< Upstream Floor 0 mask (0x2F = DIA|ATR|TRD|WID|BIT). */                  // | || [O.3.2] AX_UP47 ||
+  OMNI_TRIT_LIFT_AXIOM_CUM_MSK = 175    /**< Cumulative Floor 0 branch mask at Leaf 5 (0xAF). */                     // | || [O.3.2] AX_C175 ||
 };                                                                                                                   // | || [O.3.2] AX_END  ||
 /** @brief 16-bit void/poison sentinel (0xFFFF = paired 0xFF TRIT_NULL_SENTINEL). */                                 // | || [O.3.2] DOC_V16 ||
 #define OMNI_TRIT_LIFT_VOID_U16 ((uint16_t)OMNI_U_CONST(0xFFFF))                                                     // | || [PIN] VOID16    ||
@@ -339,7 +341,7 @@ typedef enum omnicode_trit_lift_status {                                        
 } omnicode_trit_lift_status_t;                                                                                       // | || [O.4.3] ST_END  ||
 /** @brief Quad-state CPI- perceptual rail (CLEAR +1 / CATCH 0 / THROW -1 / TRIP NULL). */                           // | || [O.4.3] DOC_CPI ||
 typedef enum omnicode_trit_lift_cpi_signal {                                                                         // | || [O.4.3] CPI_ENM ||
-  OMNI_TRIT_LIFT_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed lift ground & upstream 0x0F clear. */                   // | || [+1] CPI_CLEAR  ||
+  OMNI_TRIT_LIFT_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed lift ground & upstream 0x2F clear. */                   // | || [+1] CPI_CLEAR  ||
   OMNI_TRIT_LIFT_CPI_CATCH = 0,  /**< 0:CATCH: Conscious hold on injected override or fallback. */                   // | || [0] CPI_CATCH   ||
   OMNI_TRIT_LIFT_CPI_THROW = -1, /**< -1:THROW: Kinetic boundary signal on NULL rail or over-cap. */                 // | || [-1] CPI_THROW  ||
   OMNI_TRIT_LIFT_CPI_TRIP = -2   /**< NULL:TRIP (-2): Fail-closed breaker or NULL_TRAP breach. */                    // | || [NULL] CPI_TRIP ||
@@ -350,12 +352,12 @@ typedef struct omnicode_trit_lift_cfg {                                         
   uint16_t lo5_cap;     /**< Bounded low-5 payload ceiling in [MIN_LO5..MAX_LO5] (bytes 4..5). */                    // | || [POD] LO5_CAP   ||
   uint16_t mode_mask;   /**< Active lift lanes in 0x08..0x0F (NULL_TRAP locked, bytes 6..7). */                      // | || [POD] MODE_MASK ||
 } omnicode_trit_lift_cfg_t;                                                                                        // ==| || [POD] END_CF    ||
-/** @brief Stack-only 20B POD Flight Card carrying Leaf 4 lift policy, 0x0F & 0x2F branch baton. */                  // | || [O.4.3] DOC_FC  ||
+/** @brief Stack-only 20B POD Flight Card carrying Leaf 5 lift policy, 0x2F & 0xAF branch baton. */                  // | || [O.4.3] DOC_FC  ||
 typedef struct omnicode_trit_lift_flight_card {                                                                      // | || [O.4.3] FC_STR  ||
   uint32_t interface_rev; /**< Interface rev matching OMNI_TRIT_LIFT_INTERFACE_REV (bytes 0..3). */                  // | || [FC] INTF_REV   ||
   uint16_t lo5_cap;       /**< Resolved low-5 payload ceiling in [1..31] (bytes 4..5). */                            // | || [FC] LO5_CAP    ||
   uint16_t mode_mask;     /**< Active 4-lane Working-Tier lift mode mask in 0x08..0x0F (b6..7). */                   // | || [FC] MODE_MASK  ||
-  uint8_t upstream_mask;  /**< Live upstream Leaf 0..3A readiness mask (0x0F = DIA..WID, b8). */                     // | || [FC] UP_MASK    ||
+  uint8_t upstream_mask;  /**< Live upstream Leaf 0..4A readiness mask (0x2F = DIA..BIT, b8). */                     // | || [FC] UP_MASK    ||
   uint8_t cfg_injected;   /**< External O.4.1 config override latch (0=probed, 1=injected, b9). */                   // | || [FC] CFG_INJ    ||
   uint8_t source;         /**< Provenance omnicode_trit_lift_source_t (0/1/2, byte 10). */                           // | || [FC] SOURCE     ||
   uint8_t commit_ok;      /**< Closing commit latch (1=pass_on/rest, 0=refused/locked, byte 11). */                  // | || [FC] COMMIT_OK  ||
@@ -366,7 +368,7 @@ typedef struct omnicode_trit_lift_flight_card {                                 
   int8_t macro_cpi;       /**< Macro CPI- perceptual ground clarity (+1/0/-1/-2, byte 16). */                        // | || [FC] MACRO_CPI  ||
   int8_t micro_si;        /**< Micro -SI execution control state (+1/0/-1/-2, byte 17). */                           // | || [FC] MICRO_SI   ||
   int8_t final_t4;        /**< Twin-rail composite gate meet(macro_cpi, micro_si) (byte 18). */                      // | || [FC] FINAL_T4   ||
-  uint8_t baton_mask;     /**< Cumulative Floor 0 branch baton (0x2F on commit_ok=1, else 0). */                     // | || [FC] BATON_MSK  ||
+  uint8_t baton_mask;     /**< Cumulative Floor 0 branch baton (0xAF on commit_ok=1, else 0). */                     // | || [FC] BATON_MSK  ||
 } omnicode_trit_lift_flight_card_t;                                                                                // ==| || [FC] END_FC     ||
 /** @brief Short internal alias for O.3 Rev 5 pin inside OMNI_TRIT_LIFT_DEFAULT_CFG. */                              // | || [O.4.3] DOC_DRV ||
 #define OMNI_TLIFT_DFLT_REV OMNI_TRIT_LIFT_AXIOM_REV                                                                 // | || [O.4.3] D_REV   ||
@@ -381,14 +383,14 @@ typedef struct omnicode_trit_lift_flight_card {                                 
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Splits every standard 8-bit byte cleanly into 5 ternary data trits plus 3 directional  : || [O.5] HUMAN     ||
 // ||   :   control bits so forward, reverse, and fault states travel together without hiding contradictions.           : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 0 Working-Tier Leaf 4 above     : || [O.5] ENGINE    ||
-// ||   :   width.h (0x0F -> 0x2F, orthogonal to bytes.h 0x10): 243+13=256 pins, 0x08 NULL_TRAP lock & 8B/20B PODs.     : || [O.5] ENGINE+   ||
+// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 0 Working-Tier Leaf 5 above     : || [O.5] ENGINE    ||
+// ||   :   bits.h (0x2F -> 0xAF, orthogonal to order/bytes 0x57): 243+13=256 pins, 0x08 NULL_TRAP & 8B/20B PODs.       : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture class=c_header | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true           : || [O.6] POSTURE   ||
 // ||   : @intake_posture+ polyglot=true | extern_c=true | asm_safe=true | width_ceiling=143 | record_bytes=144         : || [O.6] POSTURE+  ||
 // ||   : @intake_posture+ no_leak=true                                                                                 : || [O.6] POSTURE++ ||
-// ||   : Static Hemisphere X settled (Floor 0 Leaf 4); yielding across OPENING --> BODY to Working-Tier lift codecs.   : || [O.6] READY     ||
+// ||   : Static Hemisphere X settled (Floor 0 Leaf 5); yielding across OPENING --> BODY to Working-Tier lift codecs.   : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
@@ -397,7 +399,7 @@ typedef struct omnicode_trit_lift_flight_card {                                 
 // || Level 2 Cogs: [B.0] Org Map | [B.1] [d|b1 b0] & Rails | [B.2] 5+3 & Policy | [B.3] Meet & Gate | [B.4] Contract     || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Order & Cognitive Cog Map (class=c_header | B.0 -> B.1..B.3 -> B.4) | Z=0 NAVIGATION ]--------+ || [B.0] ORG CHART ||
-// || | - [class]  c_header : Freestanding Floor 0 Leaf 4 Working-Tier [d|b1 b0], 8=5+3 & policy cogs (0x2F branch).    | || [B.0] HOST_CLS  ||
+// || | - [class]  c_header : Freestanding Floor 0 Leaf 5 Working-Tier [d|b1 b0], 8=5+3 & policy cogs (0xAF branch).    | || [B.0] HOST_CLS  ||
 // || | - [B.1] [Square]   [d|b1 b0] & Rails : Zero-literal T3 macros (B.1.1) & polarity negate/decode helpers (B.1.2). | || [B.0] ITEM_1    ||
 // || | - [B.2] <Triangle> 5+3 & Lift Policy : 8=5+3 pack/unpack/sentinel (B.2.1) & atomic OMNI_RESTRICT cfg (B.2.2).   | || [B.0] ITEM_2    ||
 // || | - [B.3] {Circle}   Meet & Pack Gate  : Monotone t4_meet, eval_t3, checked pack53 & protocol_status (B.3.1).     | || [B.0] ITEM_3    ||
@@ -407,19 +409,23 @@ typedef struct omnicode_trit_lift_flight_card {                                 
 // || +---[ B.1: [Square] [d|b1 b0] Directional Lift Macros & Dual-Rail Polarity Helpers | Z=0 WORKING TIER ]-----------+ || [B.1] T3_LIFT   ||
 // || | DOC: WHAT - Lowers zero-literal [d|b1 b0] macros (B.1.1) and branchless dual-rail polarity helpers (B.1.2).     | || [B.1] DOC_WHAT  ||
 // || | DOC: WHY  - Keeps 2-bit polarity (00/01/10/11) and 1-bit flow d orthogonal while holding NULL an invariant trap.| || [B.1] DOC_WHY   ||
-// || | DOC: HOW  - B.1.1 references O.3.1 pins exclusively; B.1.2 swaps b0/b1 branchlessly & rejects NULL without UB.  | || [B.1] DOC_HOW   ||
-// || | ---[ B.1.1: Zero-Literal [d | b1 b0] Directional Packet Macros (OMNI_T3_*) ]----------------------------------- | || [B.1.1] T3_MAC  ||
+// || | DOC: HOW  - B.1.1 routes through bits.h zero-UB EXTRACT/INSERT_U8; B.1.2 swaps b0/b1 & rejects NULL cleanly.    | || [B.1] DOC_HOW   ||
+// || | ---[ B.1.1: Zero-UB bits.h-Backed [d | b1 b0] Directional Packet Macros (OMNI_T3_*) ]-------------------------- | || [B.1.1] T3_MAC  ||
+/** @brief Internal unsigned bridge over bits.h zero-UB OMNI_BITS_EXTRACT_U8 constant expression. */                 // | || [B.1.1] DOC_EX8 ||
+#define OMNI_TL_EXT8_(v, s, w) ((unsigned)OMNI_BITS_EXTRACT_U8((v), (s), (w)))                                       // | || [B.1.1] TL_EX8  ||
+/** @brief Internal unsigned bridge over bits.h zero-UB OMNI_BITS_INSERT_U8 constant expression. */                  // | || [B.1.1] DOC_IN8 ||
+#define OMNI_TL_INS8_(a, b, s, w) ((unsigned)OMNI_BITS_INSERT_U8((a), (b), (s), (w)))                                // | || [B.1.1] TL_IN8  ||
 #ifndef OMNI_T3_RAIL                                                                                                 // | || [B.1.1] IF_RL   ||
-/** @brief Extract lower 2-bit ternary rail [b1 b0] (0..3) from 3-bit [d | b1 b0] packet. */                         // | || [B.1.1] DOC_RL  ||
-#define OMNI_T3_RAIL(t3) ((unsigned)(t3) & (unsigned)OMNI_RAIL_MASK)                                                 // | || [WT] T3_RAIL    ||
+/** @brief Extract lower 2-bit ternary rail [b1 b0] (0..3) via bits.h zero-UB bitfield extract. */                   // | || [B.1.1] DOC_RL  ||
+#define OMNI_T3_RAIL(t3) OMNI_TL_EXT8_((t3), 0U, OMNI_RAIL_BITS)                                                     // | || [WT] T3_RAIL    ||
 #endif /* OMNI_T3_RAIL */                                                                                            // | || [B.1.1] END_RL  ||
 #ifndef OMNI_T3_MAKE                                                                                                 // | || [B.1.1] IF_MK   ||
-/** @brief Pack 1-bit direction d and 2-bit dual rail [b1 b0] into 3-bit [d | b1 b0] (0..7). */                      // | || [B.1.1] DOC_MK  ||
-#define OMNI_T3_MAKE(d, r) ((((unsigned)(d) & OMNI_DIR_MASK) << OMNI_DIR_SHIFT) | OMNI_T3_RAIL(r))                   // | || [WT] T3_MAKE    ||
+/** @brief Pack 1-bit direction d and 2-bit dual rail [b1 b0] via bits.h zero-UB bitfield insert. */                 // | || [B.1.1] DOC_MK  ||
+#define OMNI_T3_MAKE(d, r) OMNI_TL_INS8_(OMNI_T3_RAIL(r), (d), OMNI_DIR_SHIFT, OMNI_DIR_MASK)                        // | || [WT] T3_MAKE    ||
 #endif /* OMNI_T3_MAKE */                                                                                            // | || [B.1.1] END_MK  ||
 #ifndef OMNI_T3_DIR                                                                                                  // | || [B.1.1] IF_DR   ||
-/** @brief Extract direction bit d (0=FWD, 1=REV) from 3-bit [d | b1 b0] packet. */                                  // | || [B.1.1] DOC_DR  ||
-#define OMNI_T3_DIR(t3) (((unsigned)(t3) >> OMNI_DIR_SHIFT) & OMNI_DIR_MASK)                                         // | || [WT] T3_DIR     ||
+/** @brief Extract direction bit d (0=FWD, 1=REV) via bits.h zero-UB bitfield extract. */                            // | || [B.1.1] DOC_DR  ||
+#define OMNI_T3_DIR(t3) OMNI_TL_EXT8_((t3), OMNI_DIR_SHIFT, OMNI_DIR_MASK)                                           // | || [WT] T3_DIR     ||
 #endif /* OMNI_T3_DIR */                                                                                             // | || [B.1.1] END_DR  ||
 #ifndef OMNI_T3_FLIP_DIR                                                                                             // | || [B.1.1] IF_FL   ||
 /** @brief Flip direction flag d while keeping 2-bit rail intact (involution on 0..7). */                            // | || [B.1.1] DOC_FL  ||
@@ -468,21 +474,25 @@ OMNI_NODISCARD static inline bool omni_t3_is_valid(unsigned int t3) OMNI_NOEXCEP
 // || +---[ B.2: <Triangle> 8 = 5 + 3 Byte Codec & Working-Tier Lift Policy Resolver | Z=0 CODEC & POLICY ]-------------+ || [B.2] PACK_POL  ||
 // || | DOC: WHAT - Lowers zero-literal 8=5+3 macros & sentinel check (B.2.1); resolves 8B policy cards (B.2.2).        | || [B.2] DOC_WHAT  ||
 // || | DOC: WHY  - Dogfoods triad.h 4-Signal Quad: disarmed 0x08 NULL_TRAP halts (-2) & faults never mutate sinks.     | || [B.2] DOC_WHY   ||
-// || | DOC: HOW  - B.2.1 masks via O.3.1 pins & bounds 0xF3..0xFF; B.2.2 validates before writing OMNI_RESTRICT sinks. | || [B.2] DOC_HOW   ||
-// || | ---[ B.2.1: Zero-Literal 8 = 5 + 3 Pack/Unpack Macros & Spare Sentinel Predicate ]----------------------------- | || [B.2.1] P53_MAC ||
+// || | DOC: HOW  - B.2.1 routes 8=5+3 via bits.h EXTRACT/INSERT_U8; B.2.2 validates before OMNI_RESTRICT writes.       | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Zero-UB bits.h-Backed 8 = 5 + 3 Pack/Unpack Macros & Spare Sentinel Predicate ]-------------------- | || [B.2.1] P53_MAC ||
 #ifndef OMNI_UNPACK_5_3_LO5                                                                                          // | || [B.2.1] IF_UL5  ||
-/** @brief Unpack lower 5-bit datum (0..31) from an 8-bit 5 + 3 byte. */                                             // | || [B.2.1] DOC_UL5 ||
-#define OMNI_UNPACK_5_3_LO5(b) ((unsigned)(b) & (unsigned)OMNI_TRYTE_LOW5_MAX)                                       // | || [WT] UNPK_LO5   ||
+/** @brief Unpack lower 5-bit datum (0..31) via bits.h zero-UB bitfield extract. */                                  // | || [B.2.1] DOC_UL5 ||
+#define OMNI_UNPACK_5_3_LO5(b) OMNI_TL_EXT8_((b), 0U, OMNI_TRYTE_TRITS)                                              // | || [WT] UNPK_LO5   ||
 #endif /* OMNI_UNPACK_5_3_LO5 */                                                                                     // | || [B.2.1] END_UL5 ||
 #ifndef OMNI_UNPACK_5_3_HI3                                                                                          // | || [B.2.1] IF_UH3  ||
-/** @brief Unpack upper 3-bit [d | b1 b0] directional tag (0..7) from an 8-bit 5 + 3 byte. */                        // | || [B.2.1] DOC_UH3 ||
-#define OMNI_UNPACK_5_3_HI3(b) (((unsigned)(b) >> OMNI_PACK_5_3_HI_SHIFT) & OMNI_T3_MASK)                            // | || [WT] UNPK_HI3   ||
+/** @brief Unpack upper 3-bit [d | b1 b0] directional tag (0..7) via bits.h zero-UB extract. */                      // | || [B.2.1] DOC_UH3 ||
+#define OMNI_UNPACK_5_3_HI3(b) OMNI_TL_EXT8_((b), OMNI_PACK_5_3_HI_SHIFT, OMNI_TRYTE_TAIL_BITS)                      // | || [WT] UNPK_HI3   ||
 #endif /* OMNI_UNPACK_5_3_HI3 */                                                                                     // | || [B.2.1] END_UH3 ||
-/** @brief Shift masked 3-bit [d | b1 b0] tag into upper 3 bits of an 8 = 5 + 3 byte. */                             // | || [B.2.1] DOC_HS  ||
-#define OMNI_TLIFT_HI3_SLOT(h) (((unsigned)(h) & OMNI_T3_MASK) << OMNI_PACK_5_3_HI_SHIFT)                            // | || [B.2.1] HI3_SLT ||
+/** @brief Internal short alias for low-5 unpack used inside OMNI_PACK_5_3 under 100 columns. */                     // | || [B.2.1] DOC_PL  ||
+#define OMNI_TL_P53_L_(l) OMNI_UNPACK_5_3_LO5(l)                                                                     // | || [B.2.1] P53_L   ||
+/** @brief Internal short alias for high-3 bit offset used inside OMNI_PACK_5_3 under 100 cols. */                   // | || [B.2.1] DOC_PS  ||
+#define OMNI_TL_P53_S_ OMNI_PACK_5_3_HI_SHIFT                                                                        // | || [B.2.1] P53_S   ||
+/** @brief Internal short alias for high-3 bit width used inside OMNI_PACK_5_3 under 100 cols. */                    // | || [B.2.1] DOC_PW  ||
+#define OMNI_TL_P53_W_ OMNI_TRYTE_TAIL_BITS                                                                          // | || [B.2.1] P53_W   ||
 #ifndef OMNI_PACK_5_3                                                                                                // | || [B.2.1] IF_P53  ||
-/** @brief Pack low 5-bit datum (0..31) and high 3-bit [d | b1 b0] tag (0..7) into 1 byte. */                        // | || [B.2.1] DOC_P53 ||
-#define OMNI_PACK_5_3(l, h) (OMNI_TLIFT_HI3_SLOT(h) | OMNI_UNPACK_5_3_LO5(l))                                        // | || [WT] PACK_5_3   ||
+/** @brief Pack low 5-bit datum (0..31) and high 3-bit [d | b1 b0] tag via bits.h zero-UB insert. */                 // | || [B.2.1] DOC_P53 ||
+#define OMNI_PACK_5_3(l, h) OMNI_TL_INS8_(OMNI_TL_P53_L_(l), (h), OMNI_TL_P53_S_, OMNI_TL_P53_W_)                    // | || [WT] PACK_5_3   ||
 #endif /* OMNI_PACK_5_3 */                                                                                           // | || [B.2.1] END_P53 ||
 /** @brief Return true iff byte_val lies in the 13-state Tryte5 spare sentinel band (243..255). */                   // | || [B.2.1] DOC_SNT ||
 OMNI_NODISCARD static inline bool omni_byte_is_tryte_sentinel(uint8_t byte_val) OMNI_NOEXCEPT {                      // | || [B.2.1] FN_SNT  ||
@@ -512,7 +522,7 @@ omni_trit_lift_validate_cfg(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEPT {
   return OMNI_TRIT_LIFT_PROCEED;                                                                                   // ==| || [B.2.2] OK_RET  ||
 }                                                                                                                    // | || [B.2.2] END_VAL ||
 /**
- * @brief Resolve Leaf 4 Working-Tier lift policy card & provenance atomically into stack sinks.
+ * @brief Resolve Leaf 5 Working-Tier lift policy card & provenance atomically into stack sinks.
  * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 fallback rung).
  * @param[out] out_cfg Non-null, non-aliasing sink written ONLY after validation clears.
  * @param[out] out_src Optional non-aliasing sink for fallback/config/data provenance.
@@ -617,7 +627,7 @@ omni_trit_lift_protocol_status(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEP
 // ||   : For Everyday Builders: Turns forward/reverse ternary signals and 5-bit values into clean bytes while stopping : || [B.4] HUMAN     ||
 // ||   :   NULL faults or out-of-range values before touching caller memory.                                           : || [B.4] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Pure Y-Space lowering zero-literal [d|b1 b0] & 8=5+3 macros, fail-closed: || [B.4] ENGINE    ||
-// ||   :   polarity negate/decode, atomic OMNI_RESTRICT policy resolver & 4-lane pack53_checked over width.h (0x2F).   : || [B.4] ENGINE+   ||
+// ||   :   polarity negate/decode, atomic OMNI_RESTRICT policy resolver & 4-lane pack53_checked over bits.h (0xAF).    : || [B.4] ENGINE+   ||
 // ||   : @body_contract class=c_header | archetype=operational | subsystems=3 | zero_heap=true | omni_null=true        : || [B.4] CONTRACT  ||
 // ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
@@ -628,8 +638,8 @@ omni_trit_lift_protocol_status(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEP
 // || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Triad | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Trit-Lift 4x4 Bench (class=c_header | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]----+ || [A.0] QA_INDEX  ||
-// || | - [class]  c_header : Freestanding C99..C23 + C++11..23 + ASM Leaf 4 T4 bench (domain=prelude | subsystems=3).  | || [A.0] HOST_CLS  ||
-// || | - [A.1]    [VERIFY]   Always Pass   : 9 OMNI_STATIC_ASSERT pins & sec1_always_pass (0x0F branch indep of 0x10). | || [A.0] ITEM_1    ||
+// || | - [class]  c_header : Freestanding C99..C23 + C++11..23 + ASM Leaf 5 T4 bench (domain=prelude | subsystems=3).  | || [A.0] HOST_CLS  ||
+// || | - [A.1]    [VERIFY]   Always Pass   : 9 OMNI_STATIC_ASSERT pins & sec1_always_pass (0x2F indep of 0x10/0x40).   | || [A.0] ITEM_1    ||
 // || | - [A.2]    [VALIDATE] Never Fail    : Fault-inversion (-1 rollback vs -2 no-trap), 2x4 sweep & self_audit().    | || [A.0] ITEM_2    ||
 // || | - [A.3]    [TRIAD]    Live Relations: OMNI_TRIPWIRE & triad_gate check lift provenance & 5+3 pack (+1/0/-1/-2). | || [A.0] ITEM_3    ||
 // || | - [A.4]    [EMERGE]   1-Layer Up    : lo5/sentinel edges, t4_meet laws, Floor 0/2 seams & DAR_MAP table.        | || [A.0] ITEM_4    ||
@@ -638,16 +648,16 @@ omni_trit_lift_protocol_status(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEP
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static ABI, 243+13=256 & NULL_TRAP Pins) | Z=0 ALWAYS_PASS ]---------+ || [A.1] VERIFY    ||
-// || | DOC: WHAT - Locks 9 zero-cost OMNI_STATIC_ASSERT calipers + sec1_always_pass() over 0x0F baton & 0x08 NULL_TRAP.| || [A.1] DOC_WHAT  ||
-// || | DOC: WHY  - Any broken Rev 5, 5+3=8, 243+13=256, disarmed NULL_TRAP, or Leaf 0..3A fracture halts at t0.        | || [A.1] DOC_WHY   ||
-// || | DOC: HOW  - A.1.1 lowers across C99..C23 & C++11..23; A.1.2 checks 0x0F (never bytes.h) to preserve 0x2F DAG.   | || [A.1] DOC_HOW   ||
-// || | T4_COND A.1: +1=PROCEED (9 static pins + Leaf 0..3A batons + 0x08 NULL_TRAP) | 0=AWAIT (O.4.1 injected hold)    | || [A.1] T4_COND1  ||
-// || | T4_COND A.1+ -1=ROLLBACK (lo5 corridor ordering skew) | NULL=HALT (Leaf 0..3A unready, Rev 5 or no NULL_TRAP)   | || [A.1] T4_COND2  ||
+// || | DOC: WHAT - Locks 9 zero-cost OMNI_STATIC_ASSERT calipers + sec1_always_pass() over 0x2F baton & 0x08 NULL_TRAP.| || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Any broken Rev 5, 5+3=8, 243+13=256, disarmed NULL_TRAP, or Leaf 0..4A fracture halts at t0.        | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - A.1.1 lowers across C99..C23 & C++11..23; A.1.2 checks 0x2F (no order/bytes) to keep 0xAF DAG pure. | || [A.1] DOC_HOW   ||
+// || | T4_COND A.1: +1=PROCEED (9 static pins + Leaf 0..4A batons + 0x08 NULL_TRAP) | 0=AWAIT (O.4.1 injected hold)    | || [A.1] T4_COND1  ||
+// || | T4_COND A.1+ -1=ROLLBACK (lo5 corridor ordering skew) | NULL=HALT (Leaf 0..4A unready, Rev 5 or no NULL_TRAP)   | || [A.1] T4_COND2  ||
 // || | ---[ A.1.1: Nine Compile-Time Rev 5, Tryte5, [d|b1 b0], Mode, Baton, POD & Twin-Rail Lattice Calipers ]-------- | || [A.1.1] PINS    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] REV_OPN ||
     (OMNI_TRIT_LIFT_INTERFACE_REV == OMNI_U_CONST(5))                                                                // | || [A.1.1] REV_A   ||
         && (OMNI_PRELUDE_TRIT_LIFT_REV == OMNI_U_CONST(5)),                                                          // | || [A.1.1] REV_B   ||
-    prelude_trit_lift_rev_pin, "Floor 0 Leaf 4 trit_lift must preserve Rev 5 ABI parity"                             // | || [A.1.1] REV_MSG ||
+    prelude_trit_lift_rev_pin, "Floor 0 Leaf 5 trit_lift must preserve Rev 5 ABI parity"                             // | || [A.1.1] REV_MSG ||
 );                                                                                                                 // ==| || [A.1.1] REV_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] B53_OPN ||
     ((OMNI_TRYTE_TRITS + OMNI_TRYTE_TAIL_BITS) == OMNI_PRELUDE_BYTE_BITS)                                            // | || [A.1.1] B53_A   ||
@@ -683,12 +693,12 @@ OMNI_STATIC_ASSERT(                                                             
     prelude_trit_corridor_pin, "Low-5 corridor 1 <= MIN_LO5 <= IDEAL_LO5 <= MAX_LO5 <= 31 must hold"                 // | || [A.1.1] COR_MSG ||
 );                                                                                                                 // ==| || [A.1.1] COR_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] POD_OPN ||
-    (OMNI_TRIT_LIFT_BATON_BIT == OMNI_U_CONST(32))                                                                   // | || [A.1.1] POD_A   ||
-        && (OMNI_TRIT_LIFT_UPSTREAM_MASK == OMNI_U_CONST(15))                                                        // | || [A.1.1] POD_B   ||
-        && (OMNI_TRIT_LIFT_CUMULATIVE_MASK == OMNI_U_CONST(47))                                                      // | || [A.1.1] POD_C   ||
+    (OMNI_TRIT_LIFT_BATON_BIT == OMNI_U_CONST(128))                                                                  // | || [A.1.1] POD_A   ||
+        && (OMNI_TRIT_LIFT_UPSTREAM_MASK == OMNI_U_CONST(47))                                                        // | || [A.1.1] POD_B   ||
+        && (OMNI_TRIT_LIFT_CUMULATIVE_MASK == OMNI_U_CONST(175))                                                     // | || [A.1.1] POD_C   ||
         && (sizeof(omnicode_trit_lift_cfg_t) == OMNI_TRIT_LIFT_CFG_BYTES)                                            // | || [A.1.1] POD_D   ||
         && (sizeof(omnicode_trit_lift_flight_card_t) == OMNI_TRIT_LIFT_FLIGHT_CARD_BYTES),                           // | || [A.1.1] POD_E   ||
-    trit_lift_pod_baton_pin, "Leaf 4 baton 0x20 over 0x0F=0x2F and 8B/20B POD sizes must hold"                       // | || [A.1.1] POD_MSG ||
+    trit_lift_pod_baton_pin, "Leaf 5 baton 0x80 over 0x2F=0xAF and 8B/20B POD sizes must hold"                       // | || [A.1.1] POD_MSG ||
 );                                                                                                                 // ==| || [A.1.1] POD_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SI_OPN  ||
     (OMNI_TRIT_LIFT_HALT == -2) && (OMNI_TRIT_LIFT_ROLLBACK == -1)                                                   // | || [A.1.1] SI_NEG  ||
@@ -700,8 +710,8 @@ OMNI_STATIC_ASSERT(                                                             
         && (OMNI_TRIT_LIFT_CPI_CATCH == 0) && (OMNI_TRIT_LIFT_CPI_CLEAR == 1),                                       // | || [A.1.1] CPI_POS ||
     prelude_trit_cpi_lattice_pin, "CPI- quad lattice order (-2 < -1 < 0 < +1) must stay pinned"                      // | || [A.1.1] CPI_MSG ||
 );                                                                                                                 // ==| || [A.1.1] CPI_PIN ||
-// || | ---[ A.1.2: Section 1 Always-Pass Intake & Upstream Leaf 0..3A Baton Evaluator (0x2F Branch) ]----------------- | || [A.1.2] SEC1_EV ||
-/** @brief Check Section 1 Leaf 4 health, 0x0F batons (no bytes) & 0x08 NULL_TRAP. @return T4. */                    // | || [A.1.2] DOC_S1  ||
+// || | ---[ A.1.2: Section 1 Always-Pass Intake & Upstream Leaf 0..4A Baton Evaluator (0xAF Branch) ]----------------- | || [A.1.2] SEC1_EV ||
+/** @brief Check Section 1 Leaf 5 health, 0x2F batons (no order/bytes) & 0x08 NULL_TRAP. @return. */                 // | || [A.1.2] DOC_S1  ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [A.1.2] RET_S1  ||
 omni_trit_lift_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {                                         // | || [A.1.2] FN_S1   ||
   const uint32_t rev = (uint32_t)OMNI_PRELUDE_TRIT_LIFT_REV;                                                         // | || [A.1.2] S1_REV  ||
@@ -709,6 +719,7 @@ omni_trit_lift_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {    
   const uint32_t atr_seal = (uint32_t)OMNI_PRELUDE_ATTRS_SEALED;                                                     // | || [A.1.2] S1_ATR  ||
   const uint32_t trd_seal = (uint32_t)OMNI_PRELUDE_TRIAD_SEALED;                                                     // | || [A.1.2] S1_TRD  ||
   const uint32_t wid_seal = (uint32_t)OMNI_PRELUDE_WIDTH_SEALED;                                                     // | || [A.1.2] S1_WID  ||
+  const uint32_t bit_seal = (uint32_t)OMNI_PRELUDE_BITS_SEALED;                                                      // | || [A.1.2] S1_BIT  ||
   const uint16_t l_min = (uint16_t)OMNI_TRIT_LIFT_MIN_LO5;                                                           // | || [A.1.2] S1_LMN  ||
   const uint16_t l_idl = (uint16_t)OMNI_TRIT_LIFT_IDEAL_LO5;                                                         // | || [A.1.2] S1_LID  ||
   const uint16_t l_max = (uint16_t)OMNI_TRIT_LIFT_MAX_LO5;                                                           // | || [A.1.2] S1_LMX  ||
@@ -716,7 +727,7 @@ omni_trit_lift_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {    
   const unsigned int ntr_b = (unsigned int)OMNI_TRIT_LIFT_MODE_NULL_TRAP;                                            // | || [A.1.2] S1_NTR  ||
   const bool injected = (OMNI_TRIT_LIFT_CFG_INJECTED > 0);                                                           // | || [A.1.2] S1_INJ  ||
   const bool base_ok = (dia_seal != 0U) && (atr_seal != 0U) && (trd_seal != 0U)                                      // | || [A.1.2] S1_BS1  ||
-      && (wid_seal != 0U) && (rev == (uint32_t)OMNI_TRIT_LIFT_AXIOM_REV)                                             // | || [A.1.2] S1_BS4  ||
+      && (wid_seal != 0U) && (bit_seal != 0U) && (rev == (uint32_t)OMNI_TRIT_LIFT_AXIOM_REV)                         // | || [A.1.2] S1_BS4  ||
       && ((def_m & ntr_b) != 0U);                                                                                    // | || [A.1.2] S1_BS5  ||
   const bool ord_bad = (l_min > l_idl) || (l_idl > l_max)                                                            // | || [A.1.2] S1_ORD1 ||
       || (def_m > (unsigned int)OMNI_TRIT_LIFT_MODE_ALL);                                                            // | || [A.1.2] S1_ORD2 ||
@@ -864,7 +875,7 @@ omni_trit_lift_self_audit(void) OMNI_NOEXCEPT {                                 
 }                                                                                                                    // | || [A.2.1] END_SA  ||
 /** @brief Legacy bool self-audit bridge for Floor 0 prelude.h & c_prelude_test.c consumers. */                      // | || [A.2.1] DOC_LEG ||
 OMNI_NODISCARD static inline bool omni_prelude_trit_lift_self_audit(void) OMNI_NOEXCEPT {                            // | || [A.2.1] FN_LEG  ||
-  return omni_prelude_width_self_audit() && (omni_trit_lift_self_audit() == OMNI_TRIT_LIFT_PROCEED);               // ==| || [A.2.1] LEG_RET ||
+  return omni_prelude_bits_self_audit() && (omni_trit_lift_self_audit() == OMNI_TRIT_LIFT_PROCEED);                // ==| || [A.2.1] LEG_RET ||
 }                                                                                                                    // | || [A.2.1] END_LEG ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Relational Assertions & Signal Triad Gate | AUDIT --> CLOSING ]---------------+ || [A.3] TRIAD     ||
@@ -881,13 +892,13 @@ OMNI_TRIPWIRE(                                                                  
     prelude_trit_pack53_wire,                                                                                        // | || [A.3.1] WIRE_3  ||
     "Tripwire: 8=5+3 pack/unpack round-trip identity must hold at compile time"                                      // | || [A.3.1] WIRE_4  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_5  ||
-/**
- * @brief Run live relational provenance assertions through Leaf 4's 4-Signal Quad interlock gate.
- * @param[in] probe_cfg Optional borrowed lift policy card (OMNI_NULL selects fallback rung).
- * @return PROCEED (+1 full 0x0F suite), AWAIT (0 fallback/narrowed), ROLLBACK (-1), or HALT (-2).
- */                                                                                                                  // | || [A.3.1] DOC_TG  ||
-OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [A.3.1] RET_TG  ||
-omni_trit_lift_triad_gate(const omnicode_trit_lift_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                 // | || [A.3.1] FN_TG   ||
+/** @brief Single-pass internal trit-lift triad-gate core reusing caller-verified self_audit. */                     // | || [A.3.1] DOC_TGC ||
+OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_triad_gate_core_(                         // | || [A.3.1] FN_TGC1 ||
+    const omnicode_trit_lift_cfg_t *probe_cfg,                                                                       // | || [A.3.1] FN_TGC2 ||
+    bool self_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
+    omnicode_trit_lift_cfg_t *OMNI_RESTRICT out_res,                                                                 // | || [A.3.1] FN_TGC4 ||
+    omnicode_trit_lift_source_t *OMNI_RESTRICT out_src                                                               // | || [A.3.1] FN_TGC5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.1] FN_TGC6 ||
   const omnicode_trit_lift_cfg_t def_cfg = OMNI_TRIT_LIFT_DEFAULT_CFG;                                               // | || [A.3.1] DEF_CF  ||
   const bool injected = (OMNI_TRIT_LIFT_CFG_INJECTED > 0);                                                           // | || [A.3.1] INJ_FLG ||
   const omnicode_trit_lift_source_t exp_flb = OMNI_CATCH_OR(                                                         // | || [A.3.1] EXP_F1  ||
@@ -896,7 +907,7 @@ omni_trit_lift_triad_gate(const omnicode_trit_lift_cfg_t *probe_cfg) OMNI_NOEXCE
   omnicode_trit_lift_source_t src = OMNI_TRIT_LIFT_SRC_FALLBACK;                                                     // | || [A.3.1] RES_SR  ||
   enum omnicode_trit_lift_status st;                                                                                 // | || [A.3.1] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.1] PRV_OK  ||
-  OMNI_TRIPWIRE_GATE(omni_trit_lift_self_audit() == OMNI_TRIT_LIFT_PROCEED, OMNI_TRIT_LIFT_HALT);                    // | || [A.3.1] S3_HLT  ||
+  OMNI_TRIPWIRE_GATE(self_ok, OMNI_TRIT_LIFT_HALT);                                                                  // | || [A.3.1] S3_HLT  ||
   st = omni_trit_lift_resolve_cfg(probe_cfg, &resolved, &src);                                                       // | || [A.3.1] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_TRIT_LIFT_HALT, OMNI_TRIT_LIFT_HALT);                                                // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_TRIT_LIFT_ROLLBACK, OMNI_TRIT_LIFT_ROLLBACK);                                             // | || [A.3.1] RBK_THW ||
@@ -908,8 +919,21 @@ omni_trit_lift_triad_gate(const omnicode_trit_lift_cfg_t *probe_cfg) OMNI_NOEXCE
         && (resolved.lo5_cap == def_cfg.lo5_cap) && (resolved.mode_mask == def_cfg.mode_mask);                       // | || [A.3.1] PRV_F2  ||
   }                                                                                                                  // | || [A.3.1] PRV_EN  ||
   OMNI_THROW_IF(!prov_ok, OMNI_TRIT_LIFT_ROLLBACK);                                                                  // | || [A.3.1] PRV_THW ||
+  if (out_res != OMNI_NULL) { *out_res = resolved; }                                                                 // | || [A.3.1] WR_RES  ||
+  if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [A.3.1] WR_SRC  ||
   OMNI_CLEAR_IF(st == OMNI_TRIT_LIFT_PROCEED, OMNI_TRIT_LIFT_PROCEED);                                               // | || [A.3.1] CLR_RET ||
   return OMNI_CATCH_OR(st == OMNI_TRIT_LIFT_PROCEED, OMNI_TRIT_LIFT_PROCEED, OMNI_TRIT_LIFT_AWAIT);                // ==| || [A.3.1] CAT_RET ||
+}                                                                                                                    // | || [A.3.1] END_TGC ||
+/**
+ * @brief Run live relational provenance assertions through Leaf 5's 4-Signal Quad interlock gate.
+ * @param[in] probe_cfg Optional borrowed lift policy card (OMNI_NULL selects fallback rung).
+ * @return PROCEED (+1 full 0x0F suite), AWAIT (0 fallback/narrowed), ROLLBACK (-1), or HALT (-2).
+ */                                                                                                                  // | || [A.3.1] DOC_TG  ||
+OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [A.3.1] RET_TG  ||
+omni_trit_lift_triad_gate(const omnicode_trit_lift_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                 // | || [A.3.1] FN_TG   ||
+  return omni_trit_lift_triad_gate_core_(probe_cfg,                                                                  // | || [A.3.1] TG_DL1  ||
+      omni_trit_lift_self_audit() == OMNI_TRIT_LIFT_PROCEED, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                  // | || [A.3.1] TG_DL2  ||
+      (omnicode_trit_lift_source_t *)OMNI_NULL);                                                                   // ==| || [A.3.1] TG_DL3  ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 /** @brief Section 3 alias delegating live lift assertions to omni_trit_lift_triad_gate(). */                        // | || [A.3.1] DOC_S3  ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [A.3.1] RET_S3  ||
@@ -974,7 +998,9 @@ omni_trit_lift_edge_probe(void) OMNI_NOEXCEPT {                                 
       && (omni_trit_lift_eval_t3(OMNI_T3_POS1_FWD) == OMNI_TRIT_LIFT_PROCEED)                                        // | || [A.4.1] ED_3C   ||
       && !omni_byte_is_tryte_sentinel((uint8_t)OMNI_TRYTE_MAX_PAYLOAD)                                               // | || [A.4.1] ED_4A   ||
       && omni_byte_is_tryte_sentinel((uint8_t)OMNI_TRYTE_SENTINEL_FLOOR)                                             // | || [A.4.1] ED_4B   ||
-      && omni_byte_is_tryte_sentinel((uint8_t)OMNI_TRYTE_SENTINEL_CEIL);                                             // | || [A.4.1] ED_4C   ||
+      && omni_byte_is_tryte_sentinel((uint8_t)OMNI_TRYTE_SENTINEL_CEIL)                                              // | || [A.4.1] ED_4C   ||
+      && (omni_popcount32((uint32_t)OMNI_TRYTE_LOW5_MAX) == (uint8_t)OMNI_TRYTE_TRITS)                               // | || [A.4.1] ED_PC5  ||
+      && (omni_popcount32((uint32_t)OMNI_T3_MASK) == (uint8_t)OMNI_TRYTE_TAIL_BITS);                                 // | || [A.4.1] ED_PC3  ||
   meet_ok = (omni_trit_lift_t4_meet(OMNI_TRIT_LIFT_PROCEED, OMNI_TRIT_LIFT_HALT)                                     // | || [A.4.1] M_HL1   ||
                 == OMNI_TRIT_LIFT_HALT)                                                                              // | || [A.4.1] M_HL2   ||
       && (omni_trit_lift_t4_meet(OMNI_TRIT_LIFT_AWAIT, OMNI_TRIT_LIFT_ROLLBACK)                                      // | || [A.4.1] M_RB1   ||
@@ -983,12 +1009,17 @@ omni_trit_lift_edge_probe(void) OMNI_NOEXCEPT {                                 
           == OMNI_TRIT_LIFT_AWAIT)                                                                                   // | || [A.4.1] M_AW2   ||
       && (omni_trit_lift_t4_meet(OMNI_TRIT_LIFT_PROCEED, OMNI_TRIT_LIFT_PROCEED)                                     // | || [A.4.1] M_PR1   ||
           == OMNI_TRIT_LIFT_PROCEED);                                                                                // | || [A.4.1] M_PR2   ||
-  ntr_st = omni_trit_lift_triad_gate(&no_trap);                                                                      // | || [A.4.1] RUN_NTR ||
+  ntr_st = omni_trit_lift_triad_gate_core_(&no_trap, true, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                    // | || [A.4.1] RUN_NT1 ||
+      (omnicode_trit_lift_source_t *)OMNI_NULL);                                                                     // | || [A.4.1] RUN_NT2 ||
   OMNI_TRIPWIRE_GATE(ntr_st == OMNI_TRIT_LIFT_HALT, OMNI_TRIT_LIFT_HALT);                                            // | || [A.4.1] EDG_HLT ||
-  state_ok = (omni_trit_lift_triad_gate(&act_cfg) == exp_act)                                                        // | || [A.4.1] ST_ACT  ||
-      && (omni_trit_lift_triad_gate(OMNI_NULL) == OMNI_TRIT_LIFT_AWAIT)                                              // | || [A.4.1] ST_NUL  ||
-      && (omni_trit_lift_triad_gate(&trap_only) == OMNI_TRIT_LIFT_AWAIT)                                             // | || [A.4.1] ST_TRP  ||
-      && (omni_trit_lift_triad_gate(&over_mode) == OMNI_TRIT_LIFT_ROLLBACK);                                         // | || [A.4.1] ST_OVM  ||
+  state_ok = (omni_trit_lift_triad_gate_core_(&act_cfg, true, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                 // | || [A.4.1] ST_AC1  ||
+                  (omnicode_trit_lift_source_t *)OMNI_NULL) == exp_act)                                              // | || [A.4.1] ST_AC2  ||
+      && (omni_trit_lift_triad_gate_core_(OMNI_NULL, true, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                    // | || [A.4.1] ST_NL1  ||
+              (omnicode_trit_lift_source_t *)OMNI_NULL) == OMNI_TRIT_LIFT_AWAIT)                                     // | || [A.4.1] ST_NL2  ||
+      && (omni_trit_lift_triad_gate_core_(&trap_only, true, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                   // | || [A.4.1] ST_TP1  ||
+              (omnicode_trit_lift_source_t *)OMNI_NULL) == OMNI_TRIT_LIFT_AWAIT)                                     // | || [A.4.1] ST_TP2  ||
+      && (omni_trit_lift_triad_gate_core_(&over_mode, true, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                   // | || [A.4.1] ST_OV1  ||
+              (omnicode_trit_lift_source_t *)OMNI_NULL) == OMNI_TRIT_LIFT_ROLLBACK);                                 // | || [A.4.1] ST_OV2  ||
   all_ok = edge_ok && meet_ok && state_ok;                                                                           // | || [A.4.1] CHK_ALL ||
   return OMNI_CATCH_OR(all_ok, OMNI_TRIT_LIFT_PROCEED, OMNI_TRIT_LIFT_ROLLBACK);                                   // ==| || [A.4.1] EDG_RET ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
@@ -1040,20 +1071,27 @@ omni_trit_lift_macro_from_ground(enum omnicode_trit_lift_status s_ground) OMNI_N
 /** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 on CPI- rail; catches overrides. */                     // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_cpi_signal                                                      // | || [A.5.1] RET_MAC ||
 omni_trit_lift_macro_clarity(void) OMNI_NOEXCEPT {                                                                   // | || [A.5.1] FN_MAC  ||
-  const enum omnicode_trit_lift_status s24 = omni_trit_lift_t4_meet(                                                 // | || [A.5.1] MAC_24  ||
-      omni_trit_lift_sec2_never_fail(), omni_trit_lift_edge_probe());                                                // | || [A.5.1] MAC_C24 ||
-  const enum omnicode_trit_lift_status s_ground = omni_trit_lift_t4_meet(                                            // | || [A.5.1] MAC_GND ||
-      omni_trit_lift_sec1_always_pass(true), s24);                                                                   // | || [A.5.1] MAC_CGN ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_DIALECT_SEALED != 0U)                                                   // | || [A.5.1] MAC_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ATTRS_SEALED != 0U) && ((uint32_t)OMNI_PRELUDE_TRIAD_SEALED != 0U)                  // | || [A.5.1] MAC_UP2 ||
+      && ((uint32_t)OMNI_PRELUDE_WIDTH_SEALED != 0U) && ((uint32_t)OMNI_PRELUDE_BITS_SEALED != 0U)                   // | || [A.5.1] MAC_UP3 ||
+      && omni_bits_is_ready();                                                                                       // | || [A.5.1] MAC_UP4 ||
+  enum omnicode_trit_lift_status s24;                                                                                // | || [A.5.1] MAC_24  ||
+  enum omnicode_trit_lift_status s_ground;                                                                           // | || [A.5.1] MAC_GND ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_TRIT_LIFT_CPI_TRIP);                                                                // | || [A.5.1] MAC_TRP ||
+  s24 = omni_trit_lift_t4_meet(omni_trit_lift_sec2_never_fail(), omni_trit_lift_edge_probe());                       // | || [A.5.1] MAC_C24 ||
+  s_ground = omni_trit_lift_t4_meet(omni_trit_lift_sec1_always_pass(true), s24);                                     // | || [A.5.1] MAC_CGN ||
   return omni_trit_lift_macro_from_ground(s_ground);                                                               // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 trit-lift proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                  // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 trit-lift proof sections via T4 meet-lattice (single-pass sec2). */                         // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [A.5.1] RET_VRD ||
 omni_trit_lift_audit_verdict(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEPT {                                    // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_trit_lift_status s12 = omni_trit_lift_t4_meet(                                                 // | || [A.5.1] MEET_12 ||
-      omni_trit_lift_sec1_always_pass(true), omni_trit_lift_sec2_never_fail());                                      // | || [A.5.1] CALL_12 ||
-  const enum omnicode_trit_lift_status s34 = omni_trit_lift_t4_meet(                                                 // | || [A.5.1] MEET_34 ||
-      omni_trit_lift_triad_gate(cfg), omni_trit_lift_edge_probe());                                                  // | || [A.5.1] CALL_34 ||
-  return omni_trit_lift_t4_meet(s12, s34);                                                                         // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_trit_lift_status s1 = omni_trit_lift_sec1_always_pass(true);                                   // | || [A.5.1] VRD_S1  ||
+  const enum omnicode_trit_lift_status s2 = omni_trit_lift_sec2_never_fail();                                        // | || [A.5.1] VRD_S2  ||
+  const enum omnicode_trit_lift_status s3 = omni_trit_lift_triad_gate_core_(cfg,                                     // | || [A.5.1] VRD_S3A ||
+      s2 == OMNI_TRIT_LIFT_PROCEED, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                                           // | || [A.5.1] VRD_S3B ||
+      (omnicode_trit_lift_source_t *)OMNI_NULL);                                                                     // | || [A.5.1] VRD_S3C ||
+  const enum omnicode_trit_lift_status s4 = omni_trit_lift_edge_probe();                                             // | || [A.5.1] VRD_S4  ||
+  return omni_trit_lift_t4_meet(omni_trit_lift_t4_meet(s1, s2), omni_trit_lift_t4_meet(s3, s4));                   // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
@@ -1061,9 +1099,9 @@ omni_trit_lift_audit_verdict(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEPT 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 // ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.6] WHY       ||
 // ||   : For Everyday Builders: Proves 5+3 byte packing, direction flips, and NULL fault traps work cleanly without    : || [A.6] HUMAN     ||
-// ||   :   corrupting caller memory before Block 5 seals out Leaf 4 for Floor 0..7 consumers.                          : || [A.6] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Live Leaf 4 [TRIT_LIFT] 4x4 state-machine bench pinning 9 static pins,  : || [A.6] ENGINE    ||
-// ||   :   1 compile-time OMNI_TRIPWIRE, active 4-Signal Quad gating, 0x2F DAG independence, Macro CPI- & DAR_MAP.     : || [A.6] ENGINE+   ||
+// ||   :   corrupting caller memory before Block 5 seals out Leaf 5 for Floor 0..7 consumers.                          : || [A.6] HUMAN+    ||
+// ||   : For Systems Programmers & Architects: Live Leaf 5 [TRIT_LIFT] 4x4 state-machine bench pinning 9 static pins,  : || [A.6] ENGINE    ||
+// ||   :   1 compile-time OMNI_TRIPWIRE, active 4-Signal Quad gating, 0xAF DAG independence, Macro CPI- & DAR_MAP.     : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_header | domain=prelude | subsystems=3 | archetype=c_header_abi                       : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=10 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | t4_conditions=true | four_sections=true              : || [A.6] CONTR_3   ||
@@ -1074,11 +1112,11 @@ omni_trit_lift_audit_verdict(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEPT 
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 5: CLOSING BLOCK | [Z:+1] OUTPUT PORT & TWIN-RAIL GATE | AUDIT --> CLOSING | Leaf 4 Baton    | [Z:+1] CLOSING || [Z:+1] CLOSING  ||
+// || BLOCK 5: CLOSING BLOCK | [Z:+1] OUTPUT PORT & TWIN-RAIL GATE | AUDIT --> CLOSING | Leaf 5 Baton    | [Z:+1] CLOSING || [Z:+1] CLOSING  ||
 // || Level 2 Rooms: [C.0] Index | [C.1] Sandwich & Flight Card | [C.2] Safe-Stop | [C.3] Record | [C.4] Commit | [C.5]   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ C.0: CLOSING INDEX & Form-Aware Port Map (class=c_header | C.0 -> C.1..C.5 | AUDIT --> CLOSING) | Z=0 MAP ]-+ || [C.0] INDEX     ||
-// || | - [class]  c_header : Freestanding C99..C23 + C++11..23 + ASM Leaf 4 closing port (baton 0x2F -> prelude/trit). | || [C.0] HOST_CLS  ||
+// || | - [class]  c_header : Freestanding C99..C23 + C++11..23 + ASM Leaf 5 closing port (baton 0xAF -> prelude/trit). | || [C.0] HOST_CLS  ||
 // || | - [C.1]    [PLAY] [EXEC] Sandwich & Flight Card : Emits 20B Flight Card, gates execute() via Block 4, is_ready. | || [C.0] ITEM_1    ||
 // || | - [C.2]    [PROJECT]     Safe-Stop & Twin Rails : 4 T4 exits, Macro CPI- <-> Micro -SI & Closing<--Audit<--Body.| || [C.0] ITEM_2    ||
 // || | - [C.3]    [RECORD]      Proof Card & Closures  : PROOF_CARD, HEADER_ID/SEALED latches & extern "C" closure.    | || [C.0] ITEM_3    ||
@@ -1087,25 +1125,27 @@ omni_trit_lift_audit_verdict(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEPT 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // || +---[ C.1: [PLAY] [EXEC] Sandwich-Effect Trit-Lift Execution & 20B Flight Card | Z=0 EXECUTION ]------------------+ || [C.1] PLAY      ||
 // || | DOC: WHAT - Synthesizes the 20B Flight Card, gates execute() through Block 4, and proves readiness via is_ready.| || [C.1] DOC_WHAT  ||
-// || | DOC: WHY  - Ensures baton 0x2F passes independently of bytes.h only after verified 0x08 NULL_TRAP & 0x0F ready. | || [C.1] DOC_WHY   ||
-// || | DOC: HOW  - C.1.1 meets Macro CPI- clarity (sec1/sec2/sec4) with Micro -SI (A.3) & Leaf 0..3A batons pre-commit.| || [C.1] DOC_HOW   ||
+// || | DOC: WHY  - Ensures baton 0xAF passes independently of order/bytes only after 0x08 NULL_TRAP & 0x2F ready.      | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - C.1.1 meets Macro CPI- clarity (sec1/sec2/sec4) with Micro -SI (A.3) & Leaf 0..4A batons single-pass| || [C.1] DOC_HOW   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.1] NO_ASM    ||
 // || | ---[ C.1.1: Live 20B Flight-Card Synthesis, Sandwich-Effect Execution Gate & Readiness Probe ]----------------- | || [C.1.1] EXEC    ||
-/** @brief Populate Leaf 4 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x0F batons. */                   // | || [C.1.1] DOC_FC  ||
-OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [C.1.1] RET_FC  ||
-omni_trit_lift_flight_card(                                                                                          // | || [C.1.1] FN_FC1  ||
-    const omnicode_trit_lift_cfg_t *cfg,                                                                             // | || [C.1.1] FN_FC2  ||
-    omnicode_trit_lift_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_FC3  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+/** @brief Single-pass Leaf 5 Flight Card synthesizer returning resolved cfg/src (1x resolve). */                    // | || [C.1.1] DOC_FCR ||
+OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_flight_card_resolved_(                    // | || [C.1.1] FN_FCR1 ||
+    const omnicode_trit_lift_cfg_t *cfg,                                                                             // | || [C.1.1] FN_FCR2 ||
+    omnicode_trit_lift_flight_card_t *OMNI_RESTRICT out_card,                                                        // | || [C.1.1] FN_FCR3 ||
+    omnicode_trit_lift_cfg_t *OMNI_RESTRICT out_res,                                                                 // | || [C.1.1] FN_FCR4 ||
+    omnicode_trit_lift_source_t *OMNI_RESTRICT out_src                                                               // | || [C.1.1] FN_FCR5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCR6 ||
   omnicode_trit_lift_cfg_t res_cfg = OMNI_TRIT_LIFT_DEFAULT_CFG;                                                     // | || [C.1.1] RES_CF  ||
   omnicode_trit_lift_source_t res_src = OMNI_TRIT_LIFT_SRC_FALLBACK;                                                 // | || [C.1.1] RES_SR  ||
   const uint32_t dia_seal = (uint32_t)OMNI_PRELUDE_DIALECT_SEALED;                                                   // | || [C.1.1] DIA_SL  ||
   const uint32_t atr_seal = (uint32_t)OMNI_PRELUDE_ATTRS_SEALED;                                                     // | || [C.1.1] ATR_SL  ||
   const uint32_t trd_seal = (uint32_t)OMNI_PRELUDE_TRIAD_SEALED;                                                     // | || [C.1.1] TRD_SL  ||
   const uint32_t wid_seal = (uint32_t)OMNI_PRELUDE_WIDTH_SEALED;                                                     // | || [C.1.1] WID_SL  ||
-  const bool wid_ok = (dia_seal != 0U) && (atr_seal != 0U) && (trd_seal != 0U)                                       // | || [C.1.1] WID_OK1 ||
-      && (wid_seal != 0U) && omni_width_is_ready();                                                                  // | || [C.1.1] WID_OK2 ||
-  const uint8_t up_mask = (uint8_t)OMNI_CATCH_OR(wid_ok, OMNI_TRIT_LIFT_UPSTREAM_MASK, 0U);                          // | || [C.1.1] UP_MSK  ||
+  const uint32_t bit_seal = (uint32_t)OMNI_PRELUDE_BITS_SEALED;                                                      // | || [C.1.1] BIT_SL  ||
+  const bool bit_ok = (dia_seal != 0U) && (atr_seal != 0U) && (trd_seal != 0U)                                       // | || [C.1.1] BIT_OK1 ||
+      && (wid_seal != 0U) && (bit_seal != 0U) && omni_bits_is_ready();                                               // | || [C.1.1] BIT_OK2 ||
+  const uint8_t up_mask = (uint8_t)OMNI_CATCH_OR(bit_ok, OMNI_TRIT_LIFT_UPSTREAM_MASK, 0U);                          // | || [C.1.1] UP_MSK  ||
   const bool up_ok = (up_mask == (uint8_t)OMNI_TRIT_LIFT_UPSTREAM_MASK);                                             // | || [C.1.1] UP_OK   ||
   enum omnicode_trit_lift_status s1;                                                                                 // | || [C.1.1] VAR_S1  ||
   enum omnicode_trit_lift_status s2;                                                                                 // | || [C.1.1] VAR_S2  ||
@@ -1116,23 +1156,26 @@ omni_trit_lift_flight_card(                                                     
   enum omnicode_trit_lift_status final_st;                                                                           // | || [C.1.1] VAR_FN  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] VAR_CM  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
-  OMNI_THROW_IF(out_card == OMNI_NULL, OMNI_TRIT_LIFT_ROLLBACK);                                                     // | || [C.1.1] NUL_THW ||
   s1 = omni_trit_lift_sec1_always_pass(true);                                                                        // | || [C.1.1] RUN_S1  ||
   s2 = omni_trit_lift_sec2_never_fail();                                                                             // | || [C.1.1] RUN_S2  ||
-  s3 = omni_trit_lift_triad_gate(cfg);                                                                               // | || [C.1.1] RUN_S3  ||
+  s3 = omni_trit_lift_triad_gate_core_(cfg, s2 == OMNI_TRIT_LIFT_PROCEED, &res_cfg, &res_src);                       // | || [C.1.1] RUN_S3  ||
   s4 = omni_trit_lift_edge_probe();                                                                                  // | || [C.1.1] RUN_S4  ||
   macro_cpi = omni_trit_lift_macro_from_ground(                                                                      // | || [C.1.1] RUN_MC1 ||
       omni_trit_lift_t4_meet(s1, omni_trit_lift_t4_meet(s2, s4)));                                                   // | || [C.1.1] RUN_MC2 ||
+  if (!up_ok) {                                                                                                      // | || [C.1.1] UP_CL1  ||
+    s1 = OMNI_TRIT_LIFT_HALT;                                                                                        // | || [C.1.1] UP_CL2  ||
+    macro_cpi = OMNI_TRIT_LIFT_CPI_TRIP;                                                                             // | || [C.1.1] UP_CL3  ||
+  }                                                                                                                  // | || [C.1.1] UP_CLE  ||
   macro_st = omni_trit_lift_cpi_to_si(macro_cpi);                                                                    // | || [C.1.1] C2S_MC  ||
   final_st = OMNI_CATCH_OR(up_ok, omni_trit_lift_t4_meet(macro_st, s3), OMNI_TRIT_LIFT_HALT);                        // | || [C.1.1] TWIN_MT ||
+  if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
+    return omni_trit_lift_t4_meet(final_st, OMNI_TRIT_LIFT_ROLLBACK);                                                // | || [C.1.1] NUL_RB  ||
+  }                                                                                                                  // | || [C.1.1] NUL_EN  ||
   if (up_ok && (final_st >= OMNI_TRIT_LIFT_AWAIT)) {                                                                 // | || [C.1.1] OK_IF   ||
-    const enum omnicode_trit_lift_status res_st =                                                                    // | || [C.1.1] RES_OK1 ||
-        omni_trit_lift_resolve_cfg(cfg, &res_cfg, &res_src);                                                         // | || [C.1.1] RES_OK2 ||
-    final_st = omni_trit_lift_t4_meet(final_st, res_st);                                                             // | || [C.1.1] RES_MT  ||
-    if (final_st >= OMNI_TRIT_LIFT_AWAIT) {                                                                          // | || [C.1.1] CM_IF   ||
-      commit_ok = 1U;                                                                                                // | || [C.1.1] SET_CM  ||
-      baton_mask = (uint8_t)OMNI_TRIT_LIFT_CUMULATIVE_MASK;                                                          // | || [C.1.1] SET_BT  ||
-    }                                                                                                                // | || [C.1.1] CM_EN   ||
+    commit_ok = 1U;                                                                                                  // | || [C.1.1] SET_CM  ||
+    baton_mask = (uint8_t)OMNI_TRIT_LIFT_CUMULATIVE_MASK;                                                            // | || [C.1.1] SET_BT  ||
+    if (out_res != OMNI_NULL) { *out_res = res_cfg; }                                                                // | || [C.1.1] WR_RES  ||
+    if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                // | || [C.1.1] WR_SRC  ||
   }                                                                                                                  // | || [C.1.1] OK_EN   ||
   out_card->interface_rev = (uint32_t)OMNI_TRIT_LIFT_INTERFACE_REV;                                                  // | || [C.1.1] ST_REV  ||
   out_card->lo5_cap = res_cfg.lo5_cap;                                                                               // | || [C.1.1] ST_CAP  ||
@@ -1150,6 +1193,15 @@ omni_trit_lift_flight_card(                                                     
   out_card->final_t4 = (int8_t)final_st;                                                                             // | || [C.1.1] ST_FIN  ||
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
+}                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 5 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x2F batons. */                   // | || [C.1.1] DOC_FC  ||
+OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [C.1.1] RET_FC  ||
+omni_trit_lift_flight_card(                                                                                          // | || [C.1.1] FN_FC1  ||
+    const omnicode_trit_lift_cfg_t *cfg,                                                                             // | || [C.1.1] FN_FC2  ||
+    omnicode_trit_lift_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_FC3  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+  return omni_trit_lift_flight_card_resolved_(cfg, out_card,                                                         // | || [C.1.1] FC_DL1  ||
+      (omnicode_trit_lift_cfg_t *)OMNI_NULL, (omnicode_trit_lift_source_t *)OMNI_NULL);                            // ==| || [C.1.1] FC_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
 /** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [C.1.1] RET_EX  ||
@@ -1160,8 +1212,10 @@ omni_trit_lift_execute(                                                         
     omnicode_trit_lift_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_EX5  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
   omnicode_trit_lift_flight_card_t card;                                                                             // | || [C.1.1] EX_CRD  ||
-  const enum omnicode_trit_lift_status card_st = omni_trit_lift_flight_card(cfg, &card);                             // | || [C.1.1] EX_BLD  ||
-  enum omnicode_trit_lift_status res_st;                                                                             // | || [C.1.1] EX_RST  ||
+  omnicode_trit_lift_cfg_t res_cfg = OMNI_TRIT_LIFT_DEFAULT_CFG;                                                     // | || [C.1.1] EX_RCF  ||
+  omnicode_trit_lift_source_t res_src = OMNI_TRIT_LIFT_SRC_FALLBACK;                                                 // | || [C.1.1] EX_RSR  ||
+  const enum omnicode_trit_lift_status card_st =                                                                     // | || [C.1.1] EX_BL1  ||
+      omni_trit_lift_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                          // | || [C.1.1] EX_BL2  ||
   enum omnicode_trit_lift_status final_st;                                                                           // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_TRIT_LIFT_HALT);                                            // | || [C.1.1] EX_WHL  ||
@@ -1170,29 +1224,19 @@ omni_trit_lift_execute(                                                         
     card.final_t4 = (int8_t)final_st;                                                                                // | || [C.1.1] EX_NFN  ||
     card.commit_ok = 0U;                                                                                             // | || [C.1.1] EX_NCM  ||
     card.baton_mask = 0U;                                                                                            // | || [C.1.1] EX_NBT  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_NC1  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_NC2  ||
-    }                                                                                                                // | || [C.1.1] EX_NC3  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_NCW  ||
     return final_st;                                                                                                 // | || [C.1.1] EX_NRT  ||
   }                                                                                                                  // | || [C.1.1] EX_NEN  ||
   if (card.commit_ok == 0U) {                                                                                        // | || [C.1.1] EX_RF1  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_RF2  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_RF3  ||
-    }                                                                                                                // | || [C.1.1] EX_RF4  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_RFW  ||
     return card_st;                                                                                                  // | || [C.1.1] EX_RFR  ||
   }                                                                                                                  // | || [C.1.1] EX_RFE  ||
-  res_st = omni_trit_lift_resolve_cfg(cfg, out_cfg, out_src);                                                        // | || [C.1.1] EX_RES  ||
-  final_st = omni_trit_lift_t4_meet(card_st, res_st);                                                                // | || [C.1.1] EX_MET  ||
-  card.final_t4 = (int8_t)final_st;                                                                                  // | || [C.1.1] EX_SFN  ||
-  card.commit_ok = (uint8_t)OMNI_CATCH_OR(final_st >= OMNI_TRIT_LIFT_AWAIT, 1U, 0U);                                 // | || [C.1.1] EX_SCM  ||
-  card.baton_mask = (uint8_t)OMNI_CATCH_OR(                                                                          // | || [C.1.1] EX_SBT1 ||
-      card.commit_ok != 0U, OMNI_TRIT_LIFT_CUMULATIVE_MASK, 0U);                                                     // | || [C.1.1] EX_SBT2 ||
-  if (out_card != OMNI_NULL) {                                                                                       // | || [C.1.1] EX_OC1  ||
-    *out_card = card;                                                                                                // | || [C.1.1] EX_OC2  ||
-  }                                                                                                                  // | || [C.1.1] EX_OC3  ||
-  return final_st;                                                                                                 // ==| || [C.1.1] EX_RET  ||
+  *out_cfg = res_cfg;                                                                                                // | || [C.1.1] EX_WCF  ||
+  if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
+  if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
+  return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
-/** @brief Live Block 5 readiness probe proving Leaf 4 Flight Card commits baton 0x2F cleanly. */                    // | || [C.1.1] DOC_RDY ||
+/** @brief Live Block 5 readiness probe proving Leaf 5 Flight Card commits baton 0xAF cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_trit_lift_is_ready(void) OMNI_NOEXCEPT {                                      // | || [C.1.1] FN_RDY  ||
   const omnicode_trit_lift_cfg_t act_cfg = OMNI_TRIT_LIFT_DEFAULT_CFG;                                               // | || [C.1.1] RDY_CF  ||
   omnicode_trit_lift_flight_card_t card;                                                                             // | || [C.1.1] RDY_CD  ||
@@ -1201,7 +1245,7 @@ OMNI_NODISCARD static inline bool omni_trit_lift_is_ready(void) OMNI_NOEXCEPT { 
       && (card.upstream_mask == (uint8_t)OMNI_TRIT_LIFT_UPSTREAM_MASK)                                               // | || [C.1.1] RDY_OK2 ||
       && (card.commit_ok != 0U) && (card.baton_mask == (uint8_t)OMNI_TRIT_LIFT_CUMULATIVE_MASK);                   // ==| || [C.1.1] RDY_OK3 ||
 }                                                                                                                    // | || [C.1.1] END_RDY ||
-// || | ---[ C.1.2: [OMITTED] External Translation-Unit Prototypes (Pure Header-Only Leaf 4 ABI) ]--------------------- | || [C.1.2] OMITTED ||
+// || | ---[ C.1.2: [OMITTED] External Translation-Unit Prototypes (Pure Header-Only Leaf 5 ABI) ]--------------------- | || [C.1.2] OMITTED ||
 // || | [OMITTED] include/bedrock/ exports 100% freestanding header-only contracts (zero .c library translation units). | || [C.1.2] NOTE    ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [C.1] ASM_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
@@ -1210,24 +1254,24 @@ OMNI_NODISCARD static inline bool omni_trit_lift_is_ready(void) OMNI_NOEXCEPT { 
 // || | DOC: WHY  - Lets CPI- (CLEAR/CATCH/THROW/TRIP) read -SI (PROCEED/AWAIT/ROLLBACK/HALT) without 1:1 literalism.   | || [C.2] DOC_WHY   ||
 // || | DOC: HOW  - C.2.1 maps every T4 exit; C.2.2 locks double_rail CPI-<->-SI & triple_rail Closing<--Audit<--Body.  | || [C.2] DOC_HOW   ||
 // || | ---[ C.2.1: Four T4 Safe-Stop Exit Positions (Macro CPI- : Micro -SI) ]---------------------------------------- | || [C.2.1] T4_POS  ||
-// || | - proceed_pos1  : +1:PROCEED  ( CLEAR:+1 : PROCEED:+1 -> 0x0F suite, ideal lo5 & 0x0F clear; pass baton 0x2F )  | || [C.2.1] POS_1   ||
-// || | - await_0       : 0:AWAIT     ( CLEAR:+1 | CATCH:0 : AWAIT:0 -> fallback, REV/flux or narrowed; rest 0x2F )     | || [C.2.1] POS_2   ||
+// || | - proceed_pos1  : +1:PROCEED  ( CLEAR:+1 : PROCEED:+1 -> 0x0F suite, ideal lo5 & 0x2F clear; pass baton 0xAF )  | || [C.2.1] POS_1   ||
+// || | - await_0       : 0:AWAIT     ( CLEAR:+1 | CATCH:0 : AWAIT:0 -> fallback, REV/flux or narrowed; rest 0xAF )     | || [C.2.1] POS_2   ||
 // || | - rollback_neg1 : -1:ROLLBACK ( CLEAR:+1 | THROW:-1 : ROLLBACK:-1 -> stale rev, NULL rail, >31/>7; baton 0 )    | || [C.2.1] POS_3   ||
-// || | - halt_null     : NULL:HALT   ( TRIP:-2 : HALT:-2 -> disarmed 0x08 NULL_TRAP, 0xFFFF poison or 0x0F breach )    | || [C.2.1] POS_4   ||
+// || | - halt_null     : NULL:HALT   ( TRIP:-2 : HALT:-2 -> disarmed 0x08 NULL_TRAP, 0xFFFF poison or 0x2F breach )    | || [C.2.1] POS_4   ||
 // || | ---[ C.2.2: Double-Rail (CPI- <-> -SI) & Triple-Rail Reverse Walk (Closing <-- Audit <-- Body) ]--------------- | || [C.2.2] RAILS   ||
 // || | - double_rail : Macro CPI- (+1:CLEAR/0:CATCH/-1:THROW/NULL:TRIP) <-> Micro -SI (+1:PROCEED..NULL:HALT) via meet.| || [C.2.2] DBL_RL  ||
 // || | - triple_rail : Closing <-- Audit <-- Body reverse-walk halts at Block 1/2 Static Hemisphere X ruler on faults. | || [C.2.2] TRP_RL  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // || +---[ C.3: [RECORD] Proof Card, Identity & Seal Latches, and Polyglot Closure | Z=0 RECORD ]----------------------+ || [C.3] RECORD    ||
-// || | DOC: WHAT - Binds Block 4 A.5 Proof Sheet into PROOF_CARD, exports Leaf 4 seal macros, and closes extern "C".   | || [C.3] DOC_WHAT  ||
+// || | DOC: WHAT - Binds Block 4 A.5 Proof Sheet into PROOF_CARD, exports Leaf 5 seal macros, and closes extern "C".   | || [C.3] DOC_WHAT  ||
 // || | DOC: WHY  - Gives downstream floors and ASM TUs verifiable header identity and clean C++ linkage closure.       | || [C.3] DOC_WHY   ||
 // || | DOC: HOW  - C.3.1 pins PROOF_CARD + ASM-safe HEADER_ID/SEALED macros; C.3.2 closes O.2 extern "C" under !ASM.   | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Bound Proof Card, Header Identity Macro & Completion Latch ]--------------------------------------- | || [C.3.1] CARD    ||
 // || | PROOF_CARD: SUBSYSTEMS=[B.1, B.2, B.3] | PROOF_SHEET_REF=Block 4 A.5 (VALID+SOUND)                              | || [C.3.1] PC_REF  ||
 // || | PROOF_CARD: T4_STATE=+1:PROCEED | FLIGHT_CARD=20B | BATONS=[prelude.h, sentinels, trit/codec.h, registers]      | || [C.3.1] PC_BAT  ||
-/** @brief Canonical Track 0 Floor 0 Leaf 4 identity seal matching Block 1 @id. */                                   // | || [C.3.1] DOC_ID  ||
+/** @brief Canonical Track 0 Floor 0 Leaf 5 identity seal matching Block 1 @id. */                                   // | || [C.3.1] DOC_ID  ||
 #define OMNI_PRELUDE_TRIT_LIFT_HEADER_ID "omnicode.track0.bedrock.prelude.trit_lift.h"                               // | || [C.3.1] SEAL_ID ||
-/** @brief Compile-time Floor 0 Leaf 4 Block 5 completion latch (1 = sealed, ASM-safe). */                           // | || [C.3.1] DOC_SL  ||
+/** @brief Compile-time Floor 0 Leaf 5 Block 5 completion latch (1 = sealed, ASM-safe). */                           // | || [C.3.1] DOC_SL  ||
 #define OMNI_PRELUDE_TRIT_LIFT_SEALED OMNI_U_CONST(1)                                                              // ==| || [C.3.1] SEALED  ||
 // || | ---[ C.3.2: Polyglot Extern-C Closure (!__ASSEMBLER__ & __cplusplus) ]----------------------------------------- | || [C.3.2] CPP_ASM ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.3.2] NO_ASM  ||
@@ -1237,7 +1281,7 @@ OMNI_NODISCARD static inline bool omni_trit_lift_is_ready(void) OMNI_NOEXCEPT { 
 #endif /* !__ASSEMBLER__ */                                                                                        // ==| || [C.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||   + - [ C.4: [COMMIT] Commit Gate Law & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
-// ||   : Commit Law: Commits caller sinks and passes baton 0x2F strictly on pass_on (+1:PROCEED) or rest (0:AWAIT).    : || [C.4] LAW_1     ||
+// ||   : Commit Law: Commits caller sinks and passes baton 0xAF strictly on pass_on (+1:PROCEED) or rest (0:AWAIT).    : || [C.4] LAW_1     ||
 // ||   :   Refuses -1:ROLLBACK and locks NULL:HALT (-2) with baton 0x00 and zero mutation of caller output memory.     : || [C.4] LAW_2     ||
 // ||   : @closing_contract class=c_header | archetype=operational | role=header_abi | seal_macro=true                  : || [C.4] CONTRACT  ||
 // ||   : @closing_contract+ readiness_probe=true | module_id=true | guard_close=true | extern_c_close=true             : || [C.4] CONTRACT+ ||
@@ -1247,13 +1291,13 @@ OMNI_NODISCARD static inline bool omni_trit_lift_is_ready(void) OMNI_NOEXCEPT { 
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
 // ||   + - [ C.5: [WITNESS] Dual WHY, 4 Twin-Rail Witnesses & Triadic 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [C.5] WITNESS   ||
 // ||   : WHY Everyday Builders: Packs a 20-byte Flight Card proving 5+3 packing, direction flips & NULL fault traps    : || [C.5] HUMAN     ||
-// ||   :   hold cleanly before handing baton 0x2F forward to prelude.h, sentinels, trit/codec.h & registers.           : || [C.5] HUMAN+    ||
+// ||   :   hold cleanly before handing baton 0xAF forward to prelude.h, sentinels, trit/codec.h & registers.           : || [C.5] HUMAN+    ||
 // ||   : WHY Systems Programmers & Architects: Executes Sandwich-Effect C.1 gating (Closing -> Audit -> Body) across   : || [C.5] ENGINE    ||
-// ||   :   0x0F Leaf 0..3A readiness (bytes-free 0x2F DAG), exporting HEADER_ID/SEALED and closing extern "C" cleanly. : || [C.5] ENGINE+   ||
-// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 0x0F mode, ideal lo5 & 0x0F clear, baton 0x2F passed.        : || [C.5] WIT_PRD   ||
+// ||   :   0x2F Leaf 0..4A readiness (order/bytes-free 0xAF DAG), exporting HEADER_ID/SEALED and closing extern "C".   : || [C.5] ENGINE+   ||
+// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 0x0F mode, ideal lo5 & 0x2F clear, baton 0xAF passed.        : || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR:AWAIT or CATCH:AWAIT; fallback, REV/flux or narrowed rests safely.    : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- CLEAR/THROW:ROLLBACK; stale rev, NULL rail, >31/>7 or null sink refused.    : || [C.5] WIT_RBK   ||
-// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; disarmed 0x08 NULL_TRAP, 0xFFFF poison or 0x0F breach locked.    : || [C.5] WIT_HLT   ||
+// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; disarmed 0x08 NULL_TRAP, 0xFFFF poison or 0x2F breach locked.    : || [C.5] WIT_HLT   ||
 // ||   : @scripture_third_key Job 32:9 (open:WEB) [C56.32[-0-0+]]                                                      : || [C.5] 3RD_KEY   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
 // +======================================================================================================================+===================+

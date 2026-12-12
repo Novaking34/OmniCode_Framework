@@ -137,6 +137,18 @@ extern "C" {                                                                    
 #define OMNI_TRIT_MID_LANES OMNI_U_CONST(16)                                                                         // | || [PIN] T_MID=16t ||
 /** @brief Dual-rail live T4 trit lane count at 64-bit MAX ceiling (32 trits). */                                    // | || [O.3.1] DOC_TMX ||
 #define OMNI_TRIT_MAX_LANES OMNI_U_CONST(32)                                                                         // | || [PIN] T_MAX=32t ||
+/** @brief Sub-word minimum 2:1 dual-rail lane bit width (4b nibble / QSPI / LUT4 floor). */                         // | || [O.3.1] DOC_LMN ||
+#define OMNI_WIDTH_LANE_MIN_BITS OMNI_U_CONST(4)                                                                     // | || [PIN] L_MIN=4b  ||
+/** @brief Sub-word 8-bit MCU ALU / byte-pack dual-rail lane bit width (8 bits). */                                  // | || [O.3.1] DOC_L8B ||
+#define OMNI_WIDTH_LANE_SUB8_BITS OMNI_U_CONST(8)                                                                    // | || [PIN] L_SUB=8b  ||
+/** @brief Wide vector / CHERI maximum 2:1 dual-rail lane bit ceiling (128 bits). */                                 // | || [O.3.1] DOC_LMX ||
+#define OMNI_WIDTH_LANE_MAX_BITS OMNI_U_CONST(128)                                                                   // | || [PIN] L_MAX=128 ||
+/** @brief Minimum dual-rail T4 trit lane count at 4-bit nibble floor (2 trits). */                                  // | || [O.3.1] DOC_TLN ||
+#define OMNI_TRIT_LANE_ABS_MIN OMNI_U_CONST(2)                                                                       // | || [PIN] TL_MIN=2t ||
+/** @brief Sub-word dual-rail T4 trit lane count at 8-bit byte rung (4 trits). */                                    // | || [O.3.1] DOC_TL4 ||
+#define OMNI_TRIT_LANE_SUB4 OMNI_U_CONST(4)                                                                          // | || [PIN] TL_SUB=4t ||
+/** @brief Wide vector dual-rail T4 trit lane ceiling at 128-bit lane (64 trits). */                                 // | || [O.3.1] DOC_TLX ||
+#define OMNI_TRIT_LANE_ABS_MAX OMNI_U_CONST(64)                                                                      // | || [PIN] TL_MAX=64 ||
 /** @brief Unoverrideable minimum addressable pointer byte floor (2 B = 16-bit survival target). */                  // | || [O.3.1] DOC_PMN ||
 #define OMNI_WIDTH_PTR_ABS_MIN OMNI_U_CONST(2)                                                                       // | || [PIN] PTR>=2B   ||
 /** @brief Unoverrideable max pointer byte ceiling including 128-bit CHERI capabilities (16B). */                    // | || [O.3.1] DOC_PMX ||
@@ -145,6 +157,24 @@ extern "C" {                                                                    
 #define OMNI_WIDTH_IS_W16_32(b) (((b) == OMNI_U_CONST(16)) || ((b) == OMNI_U_CONST(32)))                             // | || [PIN] W16_32    ||
 /** @brief Compile-time predicate matching canonical Track 0 scalar word rungs {16, 32, 64}. */                      // | || [O.3.1] DOC_WRG ||
 #define OMNI_WIDTH_IS_RUNG_BITS(b) (OMNI_WIDTH_IS_W16_32(b) || ((b) == OMNI_U_CONST(64)))                            // | || [PIN] RUNG_BITS ||
+/** @brief Compile-time predicate matching sub-word 4-bit or 8-bit dual-rail lane rungs. */                          // | || [O.3.1] DOC_SWB ||
+#define OMNI_WIDTH_IS_SUBWORD_BITS(b) (((b) == OMNI_U_CONST(4)) || ((b) == OMNI_U_CONST(8)))                         // | || [PIN] SUBW_BITS ||
+/** @brief Compile-time predicate matching 128-bit wide vector / CHERI dual-rail lane rung. */                       // | || [O.3.1] DOC_V12 ||
+#define OMNI_WIDTH_IS_VEC128_BITS(b) ((b) == OMNI_U_CONST(128))                                                      // | || [PIN] VEC128_B  ||
+/** @brief Compile-time helper matching 4..64-bit sub-word & scalar dual-rail lane rungs. */                         // | || [O.3.1] DOC_B46 ||
+#define OMNI_WIDTH_IS_B4_64(b) (OMNI_WIDTH_IS_SUBWORD_BITS(b) || OMNI_WIDTH_IS_RUNG_BITS(b))                         // | || [PIN] B4_64     ||
+/** @brief Compile-time predicate matching full 2:1 bit lane manifold {4,8,16,32,64,128}. */                         // | || [O.3.1] DOC_LNB ||
+#define OMNI_WIDTH_IS_LANE_BITS(b) (OMNI_WIDTH_IS_B4_64(b) || OMNI_WIDTH_IS_VEC128_BITS(b))                          // | || [PIN] LANE_BITS ||
+/** @brief Compile-time helper predicate matching 2-trit or 4-trit sub-word lane counts. */                          // | || [O.3.1] DOC_T24 ||
+#define OMNI_WIDTH_IS_T2_4(t) (((t) == OMNI_U_CONST(2)) || ((t) == OMNI_U_CONST(4)))                                 // | || [PIN] T2_4      ||
+/** @brief Compile-time helper predicate matching 8-trit or 16-trit word lane counts. */                             // | || [O.3.1] DOC_T86 ||
+#define OMNI_WIDTH_IS_T8_16(t) (((t) == OMNI_U_CONST(8)) || ((t) == OMNI_U_CONST(16)))                               // | || [PIN] T8_16     ||
+/** @brief Compile-time helper predicate matching 32-trit or 64-trit wide lane counts. */                            // | || [O.3.1] DOC_T36 ||
+#define OMNI_WIDTH_IS_T32_64(t) (((t) == OMNI_U_CONST(32)) || ((t) == OMNI_U_CONST(64)))                             // | || [PIN] T32_64    ||
+/** @brief Compile-time helper predicate matching 2..16-trit dual-rail lane counts. */                               // | || [O.3.1] DOC_T26 ||
+#define OMNI_WIDTH_IS_T2_16(t) (OMNI_WIDTH_IS_T2_4(t) || OMNI_WIDTH_IS_T8_16(t))                                     // | || [PIN] T2_16     ||
+/** @brief Compile-time predicate matching full 2:1 trit lane manifold {2,4,8,16,32,64}. */                          // | || [O.3.1] DOC_LNT ||
+#define OMNI_WIDTH_IS_LANE_TRITS(t) (OMNI_WIDTH_IS_T2_16(t) || OMNI_WIDTH_IS_T32_64(t))                              // | || [PIN] LANE_TRIT ||
 /** @brief Compile-time helper predicate matching 2B or 4B pointer envelope rungs. */                                // | || [O.3.1] DOC_P24 ||
 #define OMNI_WIDTH_IS_P2_4(p) (((p) == OMNI_U_CONST(2)) || ((p) == OMNI_U_CONST(4)))                                 // | || [PIN] P2_4      ||
 /** @brief Compile-time helper predicate matching 8B or 16B CHERI pointer envelope rungs. */                         // | || [O.3.1] DOC_P86 ||
@@ -174,6 +204,12 @@ enum omnicode_prelude_width_axioms {                                            
   OMNI_WIDTH_AXIOM_TRIT_MIN = 8,   /**< Dual-rail T4 trit lanes at 16-bit MIN floor (8 trits). */                    // | || [O.3.2] AX_TMIN ||
   OMNI_WIDTH_AXIOM_TRIT_MID = 16,  /**< Dual-rail T4 trit lanes at 32-bit rung (16 trits). */                        // | || [O.3.2] AX_TMID ||
   OMNI_WIDTH_AXIOM_TRIT_MAX = 32,  /**< Dual-rail T4 trit lanes at 64-bit ceiling (32 trits). */                     // | || [O.3.2] AX_TMAX ||
+  OMNI_WIDTH_AXIOM_LANE_MIN_B = 4, /**< Sub-word 2:1 lane minimum floor (4-bit nibble / LUT4). */                    // | || [O.3.2] AX_LMNB ||
+  OMNI_WIDTH_AXIOM_LANE_SUB8_B = 8,/**< Sub-word 2:1 byte/ALU lane rung (8 bits). */                                 // | || [O.3.2] AX_LS8B ||
+  OMNI_WIDTH_AXIOM_LANE_MAX_B = 128,/**< Wide vector / CHERI 2:1 lane ceiling (128 bits). */                         // | || [O.3.2] AX_LMXB ||
+  OMNI_WIDTH_AXIOM_LANE_MIN_T = 2, /**< Dual-rail T4 trit lanes at 4-bit nibble floor (2 trits). */                  // | || [O.3.2] AX_LMNT ||
+  OMNI_WIDTH_AXIOM_LANE_SUB4_T = 4,/**< Dual-rail T4 trit lanes at 8-bit byte rung (4 trits). */                     // | || [O.3.2] AX_LS4T ||
+  OMNI_WIDTH_AXIOM_LANE_MAX_T = 64,/**< Dual-rail T4 trit lanes at 128-bit ceiling (64 trits). */                    // | || [O.3.2] AX_LMXT ||
   OMNI_WIDTH_AXIOM_PTR_MIN = 2,    /**< Minimum pointer byte floor (2B = 16-bit target). */                          // | || [O.3.2] AX_PMIN ||
   OMNI_WIDTH_AXIOM_PTR_MID = 4,    /**< Intermediate pointer byte rung (4B = 32-bit target). */                      // | || [O.3.2] AX_PMID ||
   OMNI_WIDTH_AXIOM_PTR_IDL = 8,    /**< Default workstation pointer byte rung (8B = 64-bit). */                      // | || [O.3.2] AX_PIDL ||
@@ -200,6 +236,14 @@ enum omnicode_prelude_width_axioms {                                            
 #define OMNI_WIDTH_BAD_PTR6 ((uint16_t)OMNI_U_CONST(6))                                                              // | || [PIN] BAD_PTR6  ||
 /** @brief Canonical over-ceiling pointer byte probe constant (32B > 16B CHERI ceiling). */                          // | || [O.3.2] DOC_O32 ||
 #define OMNI_WIDTH_OVER_PTR32 ((uint16_t)OMNI_U_CONST(32))                                                           // | || [PIN] OVER_P32  ||
+/** @brief Non-lane bit probe constant (6 bits not in {4,8,16,32,64,128}). */                                        // | || [O.3.2] DOC_LB6 ||
+#define OMNI_WIDTH_BAD_LANE_BITS6 ((uint16_t)OMNI_U_CONST(6))                                                        // | || [PIN] BAD_LB6   ||
+/** @brief Non-lane trit probe constant (3 trits not in {2,4,8,16,32,64}). */                                        // | || [O.3.2] DOC_LT3 ||
+#define OMNI_WIDTH_BAD_LANE_TRITS3 ((uint8_t)OMNI_U_CONST(3))                                                        // | || [PIN] BAD_LT3   ||
+/** @brief Over-ceiling bit lane probe constant (256 bits > 128-bit lane ceiling). */                                // | || [O.3.2] DOC_256 ||
+#define OMNI_WIDTH_OVER_LANE_BITS256 ((uint16_t)OMNI_U_CONST(256))                                                   // | || [PIN] OVER_256B ||
+/** @brief Over-ceiling trit lane probe constant (128 trits > 64-trit lane ceiling). */                              // | || [O.3.2] DOC_128 ||
+#define OMNI_WIDTH_OVER_LANE_TRITS128 ((uint8_t)OMNI_U_CONST(128))                                                   // | || [PIN] OVER_128T ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Word/Pointer Corridor, Host Width Latch & Width POD Ontology | Z=0 FALLBACK ]-------------+ || [O.4] FALLBACK  ||
@@ -471,6 +515,27 @@ OMNI_NODISCARD static inline uint8_t omni_width_trit_lanes_for_bits(uint16_t bit
   const uint16_t div = (uint16_t)OMNI_WIDTH_TRIT_BITS;                                                               // | || [B.1.2] TLN_DIV ||
   return OMNI_CATCH_OR(omni_width_is_word_rung(bits), (uint8_t)(bits / div), (uint8_t)0U);                         // ==| || [B.1.2] TLN_RET ||
 }                                                                                                                    // | || [B.1.2] END_TLN ||
+/** @brief Return true iff bits sits on a 2:1 bit lane rung {4, 8, 16, 32, 64, 128}. */                              // | || [B.1.2] DOC_LNB ||
+OMNI_NODISCARD static inline bool omni_width_is_lane_bits(uint16_t bits) OMNI_NOEXCEPT {                             // | || [B.1.2] FN_LNB  ||
+  const unsigned int u = (unsigned int)bits;                                                                         // | || [B.1.2] LNB_U   ||
+  return OMNI_WIDTH_IS_LANE_BITS(u);                                                                               // ==| || [B.1.2] LNB_RET ||
+}                                                                                                                    // | || [B.1.2] END_LNB ||
+/** @brief Return true iff trits sits on a 2:1 trit lane rung {2, 4, 8, 16, 32, 64}. */                              // | || [B.1.2] DOC_LNT ||
+OMNI_NODISCARD static inline bool omni_width_is_lane_trits(uint8_t trits) OMNI_NOEXCEPT {                            // | || [B.1.2] FN_LNT  ||
+  const unsigned int u = (unsigned int)trits;                                                                        // | || [B.1.2] LNT_U   ||
+  return OMNI_WIDTH_IS_LANE_TRITS(u);                                                                              // ==| || [B.1.2] LNT_RET ||
+}                                                                                                                    // | || [B.1.2] END_LNT ||
+/** @brief Map 2:1 bit lane {4,8,16,32,64,128} to dual-rail trits {2,4,8,16,32,64}, else 0. */                       // | || [B.1.2] DOC_LTB ||
+OMNI_NODISCARD static inline uint8_t omni_width_lane_trits_for_bits(uint16_t bits) OMNI_NOEXCEPT {                   // | || [B.1.2] FN_LTB  ||
+  const uint16_t div = (uint16_t)OMNI_WIDTH_TRIT_BITS;                                                               // | || [B.1.2] LTB_DIV ||
+  return OMNI_CATCH_OR(omni_width_is_lane_bits(bits), (uint8_t)(bits / div), (uint8_t)0U);                         // ==| || [B.1.2] LTB_RET ||
+}                                                                                                                    // | || [B.1.2] END_LTB ||
+/** @brief Map 2:1 trit lane {2,4,8,16,32,64} back to binary bits {4,8,16,32,64,128}, else 0. */                     // | || [B.1.2] DOC_BTL ||
+OMNI_NODISCARD static inline uint16_t omni_width_bits_for_lane_trits(uint8_t trits) OMNI_NOEXCEPT {                  // | || [B.1.2] FN_BTL  ||
+  const uint16_t mul = (uint16_t)OMNI_WIDTH_TRIT_BITS;                                                               // | || [B.1.2] BTL_MUL ||
+  const uint16_t bits = (uint16_t)((uint16_t)trits * mul);                                                           // | || [B.1.2] BTL_VAL ||
+  return OMNI_CATCH_OR(omni_width_is_lane_trits(trits), bits, (uint16_t)0U);                                       // ==| || [B.1.2] BTL_RET ||
+}                                                                                                                    // | || [B.1.2] END_BTL ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Width Policy Validator & Atomic Non-Mutating Resolver | Z=0 RESOLVE SURFACE ]---------------+ || [B.2] RESOLVE   ||
 // || | DOC: WHAT - Validates 8B width/pointer policy cards (B.2.1) and resolves stack sinks atomically (B.2.2).        | || [B.2] DOC_WHAT  ||
@@ -617,9 +682,11 @@ OMNI_STATIC_ASSERT(                                                             
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] LAD_OPN ||
     (OMNI_BITS_TO_TRITS(OMNI_WIDTH_WORD_ABS_MIN) == OMNI_TRIT_MIN_LANES)                                             // | || [A.1.1] LAD_A   ||
         && (OMNI_TRITS_TO_BITS(OMNI_TRIT_MAX_LANES) == OMNI_WIDTH_WORD_ABS_MAX)                                      // | || [A.1.1] LAD_B   ||
+        && (OMNI_BITS_TO_TRITS(OMNI_WIDTH_LANE_MIN_BITS) == OMNI_TRIT_LANE_ABS_MIN)                                  // | || [A.1.1] LAD_E   ||
+        && (OMNI_TRITS_TO_BITS(OMNI_TRIT_LANE_ABS_MAX) == OMNI_WIDTH_LANE_MAX_BITS)                                  // | || [A.1.1] LAD_F   ||
         && (OMNI_BITS_TO_BYTES(OMNI_WIDTH_WORD_ABS_MIN) == OMNI_WIDTH_PTR_ABS_MIN)                                   // | || [A.1.1] LAD_C   ||
         && (OMNI_BYTES_TO_BITS(OMNI_WIDTH_AXIOM_PTR_IDL) == OMNI_WIDTH_WORD_ABS_MAX),                                // | || [A.1.1] LAD_D   ||
-    prelude_width_ladder_pin, "16..64b <=> 8..32t and 8:1 bit<=>byte round-trip must hold"                           // | || [A.1.1] LAD_MSG ||
+    prelude_width_ladder_pin, "4..128b <=> 2..64t lane & 8:1 bit<=>byte round-trip must hold"                        // | || [A.1.1] LAD_MSG ||
 );                                                                                                                 // ==| || [A.1.1] LAD_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] COR_OPN ||
     (OMNI_WIDTH_WORD_ABS_MIN <= OMNI_WORD_MIN_BITS)                                                                  // | || [A.1.1] COR_A   ||
@@ -691,6 +758,12 @@ omni_width_sec2_never_fail(void) OMNI_NOEXCEPT {                                
   const uint16_t w16 = (uint16_t)OMNI_WIDTH_AXIOM_WORD_MIN;                                                          // | || [A.2.1] W16     ||
   const uint16_t w32 = (uint16_t)OMNI_WIDTH_AXIOM_WORD_MID;                                                          // | || [A.2.1] W32     ||
   const uint16_t w64 = (uint16_t)OMNI_WIDTH_AXIOM_WORD_MAX;                                                          // | || [A.2.1] W64     ||
+  const uint16_t l04 = (uint16_t)OMNI_WIDTH_LANE_MIN_BITS;                                                           // | || [A.2.1] L04     ||
+  const uint16_t l08 = (uint16_t)OMNI_WIDTH_LANE_SUB8_BITS;                                                          // | || [A.2.1] L08     ||
+  const uint16_t l128 = (uint16_t)OMNI_WIDTH_LANE_MAX_BITS;                                                          // | || [A.2.1] L128    ||
+  const uint8_t t02 = (uint8_t)OMNI_TRIT_LANE_ABS_MIN;                                                               // | || [A.2.1] T02     ||
+  const uint8_t t04 = (uint8_t)OMNI_TRIT_LANE_SUB4;                                                                  // | || [A.2.1] T04     ||
+  const uint8_t t64 = (uint8_t)OMNI_TRIT_LANE_ABS_MAX;                                                               // | || [A.2.1] T64     ||
   omnicode_width_cfg_t guard_cfg = seed;                                                                             // | || [A.2.1] GRD_CF  ||
   omnicode_width_cfg_t tmp_cfg = seed;                                                                               // | || [A.2.1] TMP_CF  ||
   omnicode_width_source_t guard_src = OMNI_WIDTH_SRC_DATA;                                                           // | || [A.2.1] GRD_SR  ||
@@ -747,7 +820,24 @@ omni_width_sec2_never_fail(void) OMNI_NOEXCEPT {                                
   map_ok = (omni_width_trit_lanes_for_bits(w16) == (uint8_t)OMNI_TRIT_MIN_LANES)                                     // | || [A.2.1] MAP_16  ||
       && (omni_width_trit_lanes_for_bits(w32) == (uint8_t)OMNI_TRIT_MID_LANES)                                       // | || [A.2.1] MAP_32  ||
       && (omni_width_trit_lanes_for_bits(w64) == (uint8_t)OMNI_TRIT_MAX_LANES)                                       // | || [A.2.1] MAP_64  ||
-      && (omni_width_trit_lanes_for_bits(OMNI_WIDTH_BAD_ODD_BITS) == (uint8_t)0U);                                   // | || [A.2.1] MAP_12  ||
+      && (omni_width_trit_lanes_for_bits(OMNI_WIDTH_BAD_ODD_BITS) == (uint8_t)0U)                                    // | || [A.2.1] MAP_12  ||
+      && !omni_width_is_word_rung(l04) && !omni_width_is_word_rung(l08)                                              // | || [A.2.1] MAP_NW4 ||
+      && !omni_width_is_word_rung(l128) && (omni_width_lane_trits_for_bits(l04) == t02)                              // | || [A.2.1] MAP_L04 ||
+      && (omni_width_lane_trits_for_bits(l08) == t04)                                                                // | || [A.2.1] MAP_L08 ||
+      && (omni_width_lane_trits_for_bits(w16) == (uint8_t)OMNI_TRIT_MIN_LANES)                                       // | || [A.2.1] MAP_L16 ||
+      && (omni_width_lane_trits_for_bits(w32) == (uint8_t)OMNI_TRIT_MID_LANES)                                       // | || [A.2.1] MAP_L32 ||
+      && (omni_width_lane_trits_for_bits(w64) == (uint8_t)OMNI_TRIT_MAX_LANES)                                       // | || [A.2.1] MAP_L64 ||
+      && (omni_width_lane_trits_for_bits(l128) == t64)                                                               // | || [A.2.1] MAP_128 ||
+      && (omni_width_lane_trits_for_bits((uint16_t)0U) == (uint8_t)0U)                                               // | || [A.2.1] MAP_B00 ||
+      && (omni_width_lane_trits_for_bits(OMNI_WIDTH_BAD_LANE_BITS6) == (uint8_t)0U)                                  // | || [A.2.1] MAP_B06 ||
+      && (omni_width_lane_trits_for_bits(OMNI_WIDTH_BAD_ODD_BITS) == (uint8_t)0U)                                    // | || [A.2.1] MAP_B12 ||
+      && (omni_width_lane_trits_for_bits(OMNI_WIDTH_OVER_LANE_BITS256) == (uint8_t)0U)                               // | || [A.2.1] MAP_B25 ||
+      && (omni_width_bits_for_lane_trits(t02) == l04)                                                                // | || [A.2.1] MAP_T02 ||
+      && (omni_width_bits_for_lane_trits(t04) == l08)                                                                // | || [A.2.1] MAP_T04 ||
+      && (omni_width_bits_for_lane_trits(t64) == l128)                                                               // | || [A.2.1] MAP_T64 ||
+      && (omni_width_bits_for_lane_trits((uint8_t)0U) == (uint16_t)0U)                                               // | || [A.2.1] MAP_T00 ||
+      && (omni_width_bits_for_lane_trits(OMNI_WIDTH_BAD_LANE_TRITS3) == (uint16_t)0U)                                // | || [A.2.1] MAP_T03 ||
+      && (omni_width_bits_for_lane_trits(OMNI_WIDTH_OVER_LANE_TRITS128) == (uint16_t)0U);                            // | || [A.2.1] MAP_T12 ||
   sink_ok = (guard_cfg.version_tag == seed.version_tag)                                                              // | || [A.2.1] SNK_1   ||
       && (guard_cfg.word_bits == seed.word_bits)                                                                     // | || [A.2.1] SNK_2   ||
       && (guard_cfg.ptr_bytes == seed.ptr_bytes) && (guard_src == OMNI_WIDTH_SRC_DATA);                              // | || [A.2.1] SNK_3   ||
@@ -797,22 +887,21 @@ OMNI_TRIPWIRE(                                                                  
     prelude_width_envelope_wire,                                                                                     // | || [A.3.1] WIRE_3  ||
     "Tripwire: Floor 0 2B..16B pointer & 16..64b word corridor MIN <= IDEAL <= MAX must hold"                        // | || [A.3.1] WIRE_4  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_5  ||
-/**
- * @brief Run live relational provenance assertions through Leaf 3A's 4-Signal Quad interlock gate.
- * @param[in] probe_cfg Optional borrowed width policy card (OMNI_NULL selects host fallback rung).
- * @return PROCEED (+1 ideal host rung), AWAIT (0 fallback/step-down), ROLLBACK (-1), or HALT (-2).
- */                                                                                                                  // | || [A.3.1] DOC_TG  ||
-OMNI_NODISCARD static inline enum omnicode_width_status                                                              // | || [A.3.1] RET_TG  ||
-omni_width_triad_gate(const omnicode_width_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                         // | || [A.3.1] FN_TG   ||
+/** @brief Single-pass core triad gate taking precomputed sec2_ok & optional resolved sinks. */                      // | || [A.3.1] DOC_TGC ||
+OMNI_NODISCARD static inline enum omnicode_width_status omni_width_triad_gate_core_(                                 // | || [A.3.1] FN_TGC  ||
+    const omnicode_width_cfg_t *probe_cfg, bool sec2_ok,                                                             // | || [A.3.1] TGC_P1  ||
+    omnicode_width_cfg_t *OMNI_RESTRICT out_res, omnicode_width_source_t *OMNI_RESTRICT out_src                      // | || [A.3.1] TGC_P2  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.1] TGC_OPN ||
   const omnicode_width_cfg_t def_cfg = OMNI_WIDTH_DEFAULT_CFG;                                                       // | || [A.3.1] DEF_CF  ||
   const bool injected = (OMNI_WIDTH_CFG_INJECTED > 0);                                                               // | || [A.3.1] INJ_FLG ||
   const omnicode_width_source_t exp_flb = OMNI_CATCH_OR(                                                             // | || [A.3.1] EXP_F1  ||
       injected, OMNI_WIDTH_SRC_CONFIG, OMNI_WIDTH_SRC_FALLBACK);                                                     // | || [A.3.1] EXP_F2  ||
+  const bool sec1_ok = (omni_width_sec1_always_pass(true) == OMNI_WIDTH_PROCEED);                                    // | || [A.3.1] S1_OK   ||
   omnicode_width_cfg_t resolved;                                                                                     // | || [A.3.1] RES_CF  ||
   omnicode_width_source_t src = OMNI_WIDTH_SRC_FALLBACK;                                                             // | || [A.3.1] RES_SR  ||
   enum omnicode_width_status st;                                                                                     // | || [A.3.1] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.1] PRV_OK  ||
-  OMNI_TRIPWIRE_GATE(omni_width_self_audit() == OMNI_WIDTH_PROCEED, OMNI_WIDTH_HALT);                                // | || [A.3.1] S3_HLT  ||
+  OMNI_TRIPWIRE_GATE(sec1_ok && sec2_ok, OMNI_WIDTH_HALT);                                                           // | || [A.3.1] S3_HLT  ||
   st = omni_width_resolve_cfg(probe_cfg, &resolved, &src);                                                           // | || [A.3.1] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_WIDTH_HALT, OMNI_WIDTH_HALT);                                                        // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_WIDTH_ROLLBACK, OMNI_WIDTH_ROLLBACK);                                                     // | || [A.3.1] RBK_THW ||
@@ -826,8 +915,21 @@ omni_width_triad_gate(const omnicode_width_cfg_t *probe_cfg) OMNI_NOEXCEPT {    
         && (resolved.ptr_bytes == def_cfg.ptr_bytes);                                                                // | || [A.3.1] PRV_F3  ||
   }                                                                                                                  // | || [A.3.1] PRV_EN  ||
   OMNI_THROW_IF(!prov_ok, OMNI_WIDTH_ROLLBACK);                                                                      // | || [A.3.1] PRV_THW ||
+  if (out_res != OMNI_NULL) { *out_res = resolved; }                                                                 // | || [A.3.1] WR_RES  ||
+  if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [A.3.1] WR_SRC  ||
   OMNI_CLEAR_IF(st == OMNI_WIDTH_PROCEED, OMNI_WIDTH_PROCEED);                                                       // | || [A.3.1] CLR_RET ||
   return OMNI_CATCH_OR(st == OMNI_WIDTH_PROCEED, OMNI_WIDTH_PROCEED, OMNI_WIDTH_AWAIT);                            // ==| || [A.3.1] CAT_RET ||
+}                                                                                                                    // | || [A.3.1] END_TGC ||
+/**
+ * @brief Run live relational provenance assertions through Leaf 3A's 4-Signal Quad interlock gate.
+ * @param[in] probe_cfg Optional borrowed width policy card (OMNI_NULL selects host fallback rung).
+ * @return PROCEED (+1 ideal host rung), AWAIT (0 fallback/step-down), ROLLBACK (-1), or HALT (-2).
+ */                                                                                                                  // | || [A.3.1] DOC_TG  ||
+OMNI_NODISCARD static inline enum omnicode_width_status                                                              // | || [A.3.1] RET_TG  ||
+omni_width_triad_gate(const omnicode_width_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                         // | || [A.3.1] FN_TG   ||
+  const bool sec2_ok = (omni_width_sec2_never_fail() == OMNI_WIDTH_PROCEED);                                         // | || [A.3.1] TG_S2   ||
+  return omni_width_triad_gate_core_(probe_cfg, sec2_ok,                                                             // | || [A.3.1] TG_CA1  ||
+      (omnicode_width_cfg_t *)OMNI_NULL, (omnicode_width_source_t *)OMNI_NULL);                                    // ==| || [A.3.1] TG_CA2  ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 /** @brief Section 3 alias delegating live width assertions to omni_width_triad_gate(). */                           // | || [A.3.1] DOC_S3  ||
 OMNI_NODISCARD static inline enum omnicode_width_status                                                              // | || [A.3.1] RET_S3  ||
@@ -862,6 +964,11 @@ omni_width_edge_probe(void) OMNI_NOEXCEPT {                                     
       && ((uint16_t)OMNI_HOST_PTR_BYTES >= (uint16_t)OMNI_PRELUDE_PTR_IDEAL_BYTES);                                  // | || [A.4.1] ACT_I2  ||
   const enum omnicode_width_status exp_act = OMNI_CATCH_OR(                                                          // | || [A.4.1] EXP_A1  ||
       act_idl, OMNI_WIDTH_PROCEED, OMNI_WIDTH_AWAIT);                                                                // | || [A.4.1] EXP_A2  ||
+  omnicode_width_cfg_t *const no_c = (omnicode_width_cfg_t *)OMNI_NULL;                                              // | || [A.4.1] NO_CFG  ||
+  omnicode_width_source_t *const no_s = (omnicode_width_source_t *)OMNI_NULL;                                        // | || [A.4.1] NO_SRC  ||
+  const uint16_t l04 = (uint16_t)OMNI_WIDTH_LANE_MIN_BITS;                                                           // | || [A.4.1] E_L04   ||
+  const uint16_t l08 = (uint16_t)OMNI_WIDTH_LANE_SUB8_BITS;                                                          // | || [A.4.1] E_L08   ||
+  const uint16_t l128 = (uint16_t)OMNI_WIDTH_LANE_MAX_BITS;                                                          // | || [A.4.1] E_L128  ||
   omnicode_width_cfg_t min_cfg;                                                                                      // | || [A.4.1] MIN_CF  ||
   omnicode_width_cfg_t bad_cfg;                                                                                      // | || [A.4.1] BAD_CF  ||
   omnicode_width_cfg_t poison_cfg;                                                                                   // | || [A.4.1] PSN_CF  ||
@@ -884,7 +991,14 @@ omni_width_edge_probe(void) OMNI_NOEXCEPT {                                     
       && omni_prelude_word_roundtrip_ok((unsigned)OMNI_WIDTH_AXIOM_WORD_MID)                                         // | || [A.4.1] RT_32   ||
       && omni_prelude_word_roundtrip_ok((unsigned)OMNI_WIDTH_AXIOM_WORD_MAX)                                         // | || [A.4.1] RT_64   ||
       && !omni_prelude_word_roundtrip_ok((unsigned)OMNI_WIDTH_BAD_ODD_BITS)                                          // | || [A.4.1] RT_12   ||
-      && !omni_prelude_word_roundtrip_ok((unsigned)OMNI_WIDTH_OVER_BITS128);                                         // | || [A.4.1] RT_128  ||
+      && !omni_prelude_word_roundtrip_ok((unsigned)OMNI_WIDTH_OVER_BITS128)                                          // | || [A.4.1] RT_128  ||
+      && (omni_width_bits_for_lane_trits(omni_width_lane_trits_for_bits(l04)) == l04)                                // | || [A.4.1] RT_L04  ||
+      && (omni_width_bits_for_lane_trits(omni_width_lane_trits_for_bits(l08)) == l08)                                // | || [A.4.1] RT_L08  ||
+      && (omni_width_bits_for_lane_trits(omni_width_lane_trits_for_bits(l128)) == l128)                              // | || [A.4.1] RT_L128 ||
+      && !omni_width_is_lane_bits(OMNI_WIDTH_BAD_LANE_BITS6)                                                         // | || [A.4.1] RT_LB6  ||
+      && !omni_width_is_lane_bits(OMNI_WIDTH_OVER_LANE_BITS256)                                                      // | || [A.4.1] RT_L256 ||
+      && !omni_width_is_lane_trits(OMNI_WIDTH_BAD_LANE_TRITS3)                                                       // | || [A.4.1] RT_LT3  ||
+      && !omni_width_is_lane_trits(OMNI_WIDTH_OVER_LANE_TRITS128);                                                   // | || [A.4.1] RT_LT12 ||
   ptr_ok = omni_prelude_bounds_probe(min_w) && omni_prelude_bounds_probe(max_w)                                      // | || [A.4.1] P_MM    ||
       && !omni_prelude_bounds_probe(min_w - (size_t)OMNI_U_CONST(1))                                                 // | || [A.4.1] P_LO    ||
       && !omni_prelude_bounds_probe(max_w + (size_t)OMNI_U_CONST(1))                                                 // | || [A.4.1] P_HI    ||
@@ -897,12 +1011,12 @@ omni_width_edge_probe(void) OMNI_NOEXCEPT {                                     
       && (omni_width_t4_meet(OMNI_WIDTH_AWAIT, OMNI_WIDTH_ROLLBACK) == OMNI_WIDTH_ROLLBACK)                          // | || [A.4.1] M_RBK   ||
       && (omni_width_t4_meet(OMNI_WIDTH_PROCEED, OMNI_WIDTH_AWAIT) == OMNI_WIDTH_AWAIT)                              // | || [A.4.1] M_AWT   ||
       && (omni_width_t4_meet(OMNI_WIDTH_PROCEED, OMNI_WIDTH_PROCEED) == OMNI_WIDTH_PROCEED);                         // | || [A.4.1] M_PRD   ||
-  psn_st = omni_width_triad_gate(&poison_cfg);                                                                       // | || [A.4.1] RUN_PSN ||
+  psn_st = omni_width_triad_gate_core_(&poison_cfg, true, no_c, no_s);                                               // | || [A.4.1] RUN_PSN ||
   OMNI_TRIPWIRE_GATE(psn_st == OMNI_WIDTH_HALT, OMNI_WIDTH_HALT);                                                    // | || [A.4.1] EDG_HLT ||
-  state_ok = (omni_width_triad_gate(&act_cfg) == exp_act)                                                            // | || [A.4.1] ST_ACT  ||
-      && (omni_width_triad_gate(OMNI_NULL) == OMNI_WIDTH_AWAIT)                                                      // | || [A.4.1] ST_NUL  ||
-      && (omni_width_triad_gate(&min_cfg) >= OMNI_WIDTH_AWAIT)                                                       // | || [A.4.1] ST_MIN  ||
-      && (omni_width_triad_gate(&bad_cfg) == OMNI_WIDTH_ROLLBACK);                                                   // | || [A.4.1] ST_BAD  ||
+  state_ok = (omni_width_triad_gate_core_(&act_cfg, true, no_c, no_s) == exp_act)                                    // | || [A.4.1] ST_ACT  ||
+      && (omni_width_triad_gate_core_(OMNI_NULL, true, no_c, no_s) == OMNI_WIDTH_AWAIT)                              // | || [A.4.1] ST_NUL  ||
+      && (omni_width_triad_gate_core_(&min_cfg, true, no_c, no_s) >= OMNI_WIDTH_AWAIT)                               // | || [A.4.1] ST_MIN  ||
+      && (omni_width_triad_gate_core_(&bad_cfg, true, no_c, no_s) == OMNI_WIDTH_ROLLBACK);                           // | || [A.4.1] ST_BAD  ||
   all_ok = rt_ok && ptr_ok && meet_ok && state_ok;                                                                   // | || [A.4.1] CHK_ALL ||
   return OMNI_CATCH_OR(all_ok, OMNI_WIDTH_PROCEED, OMNI_WIDTH_ROLLBACK);                                           // ==| || [A.4.1] EDG_RET ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
@@ -954,20 +1068,25 @@ omni_width_macro_from_ground(enum omnicode_width_status s_ground) OMNI_NOEXCEPT 
 /** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 on CPI- rail; catches overrides. */                     // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_width_cpi_signal                                                          // | || [A.5.1] RET_MAC ||
 omni_width_macro_clarity(void) OMNI_NOEXCEPT {                                                                       // | || [A.5.1] FN_MAC  ||
-  const enum omnicode_width_status s24 = omni_width_t4_meet(                                                         // | || [A.5.1] MAC_24  ||
-      omni_width_sec2_never_fail(), omni_width_edge_probe());                                                        // | || [A.5.1] MAC_C24 ||
-  const enum omnicode_width_status s_ground = omni_width_t4_meet(                                                    // | || [A.5.1] MAC_GND ||
-      omni_width_sec1_always_pass(true), s24);                                                                       // | || [A.5.1] MAC_CGN ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_DIALECT_SEALED != 0U)                                                   // | || [A.5.1] MAC_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ATTRS_SEALED != 0U) && ((uint32_t)OMNI_PRELUDE_TRIAD_SEALED != 0U)                  // | || [A.5.1] MAC_UP2 ||
+      && omni_triad_is_ready();                                                                                      // | || [A.5.1] MAC_UP3 ||
+  enum omnicode_width_status s24;                                                                                    // | || [A.5.1] MAC_24  ||
+  enum omnicode_width_status s_ground;                                                                               // | || [A.5.1] MAC_GND ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_WIDTH_CPI_TRIP);                                                                    // | || [A.5.1] MAC_TRP ||
+  s24 = omni_width_t4_meet(omni_width_sec2_never_fail(), omni_width_edge_probe());                                   // | || [A.5.1] MAC_C24 ||
+  s_ground = omni_width_t4_meet(omni_width_sec1_always_pass(true), s24);                                             // | || [A.5.1] MAC_CGN ||
   return omni_width_macro_from_ground(s_ground);                                                                   // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 width proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                      // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 width proof sections via T4 meet-lattice (single-pass sec2). */                             // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_width_status                                                              // | || [A.5.1] RET_VRD ||
 omni_width_audit_verdict(const omnicode_width_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_width_status s12 = omni_width_t4_meet(                                                         // | || [A.5.1] MEET_12 ||
-      omni_width_sec1_always_pass(true), omni_width_sec2_never_fail());                                              // | || [A.5.1] CALL_12 ||
-  const enum omnicode_width_status s34 = omni_width_t4_meet(                                                         // | || [A.5.1] MEET_34 ||
-      omni_width_triad_gate(cfg), omni_width_edge_probe());                                                          // | || [A.5.1] CALL_34 ||
-  return omni_width_t4_meet(s12, s34);                                                                             // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_width_status s1 = omni_width_sec1_always_pass(true);                                           // | || [A.5.1] VRD_S1  ||
+  const enum omnicode_width_status s2 = omni_width_sec2_never_fail();                                                // | || [A.5.1] VRD_S2  ||
+  const enum omnicode_width_status s3 = omni_width_triad_gate_core_(cfg, s2 == OMNI_WIDTH_PROCEED,                   // | || [A.5.1] VRD_S3A ||
+      (omnicode_width_cfg_t *)OMNI_NULL, (omnicode_width_source_t *)OMNI_NULL);                                      // | || [A.5.1] VRD_S3B ||
+  const enum omnicode_width_status s4 = omni_width_edge_probe();                                                     // | || [A.5.1] VRD_S4  ||
+  return omni_width_t4_meet(omni_width_t4_meet(s1, s2), omni_width_t4_meet(s3, s4));                               // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
@@ -1005,12 +1124,13 @@ omni_width_audit_verdict(const omnicode_width_cfg_t *cfg) OMNI_NOEXCEPT {       
 // || | DOC: HOW  - C.1.1 meets Macro CPI- clarity (sec1/sec2/sec4) with Micro -SI (A.3) & Leaf 0..2 batons pre-resolve.| || [C.1] DOC_HOW   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.1] NO_ASM    ||
 // || | ---[ C.1.1: Live 20B Flight-Card Synthesis, Sandwich-Effect Execution Gate & Readiness Probe ]----------------- | || [C.1.1] EXEC    ||
-/** @brief Populate Leaf 3A 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x07 batons. */                  // | || [C.1.1] DOC_FC  ||
-OMNI_NODISCARD static inline enum omnicode_width_status                                                              // | || [C.1.1] RET_FC  ||
-omni_width_flight_card(                                                                                              // | || [C.1.1] FN_FC1  ||
-    const omnicode_width_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FC2  ||
-    omnicode_width_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FC3  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+/** @brief Single-pass Leaf 3A Flight Card synthesizer returning resolved cfg/src (1x resolve). */                   // | || [C.1.1] DOC_FCR ||
+OMNI_NODISCARD static inline enum omnicode_width_status omni_width_flight_card_resolved_(                            // | || [C.1.1] FN_FCR1 ||
+    const omnicode_width_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FCR2 ||
+    omnicode_width_flight_card_t *OMNI_RESTRICT out_card,                                                            // | || [C.1.1] FN_FCR3 ||
+    omnicode_width_cfg_t *OMNI_RESTRICT out_res,                                                                     // | || [C.1.1] FN_FCR4 ||
+    omnicode_width_source_t *OMNI_RESTRICT out_src                                                                   // | || [C.1.1] FN_FCR5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCR6 ||
   omnicode_width_cfg_t res_cfg = OMNI_WIDTH_DEFAULT_CFG;                                                             // | || [C.1.1] RES_CF  ||
   omnicode_width_source_t res_src = OMNI_WIDTH_SRC_FALLBACK;                                                         // | || [C.1.1] RES_SR  ||
   const uint32_t dia_seal = (uint32_t)OMNI_PRELUDE_DIALECT_SEALED;                                                   // | || [C.1.1] DIA_SL  ||
@@ -1027,22 +1147,26 @@ omni_width_flight_card(                                                         
   enum omnicode_width_status final_st;                                                                               // | || [C.1.1] VAR_FN  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] VAR_CM  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
-  OMNI_THROW_IF(out_card == OMNI_NULL, OMNI_WIDTH_ROLLBACK);                                                         // | || [C.1.1] NUL_THW ||
   s1 = omni_width_sec1_always_pass(true);                                                                            // | || [C.1.1] RUN_S1  ||
   s2 = omni_width_sec2_never_fail();                                                                                 // | || [C.1.1] RUN_S2  ||
-  s3 = omni_width_triad_gate(cfg);                                                                                   // | || [C.1.1] RUN_S3  ||
+  s3 = omni_width_triad_gate_core_(cfg, s2 == OMNI_WIDTH_PROCEED, &res_cfg, &res_src);                               // | || [C.1.1] RUN_S3  ||
   s4 = omni_width_edge_probe();                                                                                      // | || [C.1.1] RUN_S4  ||
   macro_cpi = omni_width_macro_from_ground(                                                                          // | || [C.1.1] RUN_MC1 ||
       omni_width_t4_meet(s1, omni_width_t4_meet(s2, s4)));                                                           // | || [C.1.1] RUN_MC2 ||
+  if (!up_ok) {                                                                                                      // | || [C.1.1] UP_CL1  ||
+    s1 = OMNI_WIDTH_HALT;                                                                                            // | || [C.1.1] UP_CL2  ||
+    macro_cpi = OMNI_WIDTH_CPI_TRIP;                                                                                 // | || [C.1.1] UP_CL3  ||
+  }                                                                                                                  // | || [C.1.1] UP_CLE  ||
   macro_st = omni_width_cpi_to_si(macro_cpi);                                                                        // | || [C.1.1] C2S_MC  ||
   final_st = OMNI_CATCH_OR(up_ok, omni_width_t4_meet(macro_st, s3), OMNI_WIDTH_HALT);                                // | || [C.1.1] TWIN_MT ||
+  if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
+    return omni_width_t4_meet(final_st, OMNI_WIDTH_ROLLBACK);                                                        // | || [C.1.1] NUL_RB  ||
+  }                                                                                                                  // | || [C.1.1] NUL_EN  ||
   if (up_ok && (final_st >= OMNI_WIDTH_AWAIT)) {                                                                     // | || [C.1.1] OK_IF   ||
-    const enum omnicode_width_status res_st = omni_width_resolve_cfg(cfg, &res_cfg, &res_src);                       // | || [C.1.1] RES_OK  ||
-    final_st = omni_width_t4_meet(final_st, res_st);                                                                 // | || [C.1.1] RES_MT  ||
-    if (final_st >= OMNI_WIDTH_AWAIT) {                                                                              // | || [C.1.1] CM_IF   ||
-      commit_ok = 1U;                                                                                                // | || [C.1.1] SET_CM  ||
-      baton_mask = (uint8_t)OMNI_WIDTH_CUMULATIVE_MASK;                                                              // | || [C.1.1] SET_BT  ||
-    }                                                                                                                // | || [C.1.1] CM_EN   ||
+    commit_ok = 1U;                                                                                                  // | || [C.1.1] SET_CM  ||
+    baton_mask = (uint8_t)OMNI_WIDTH_CUMULATIVE_MASK;                                                                // | || [C.1.1] SET_BT  ||
+    if (out_res != OMNI_NULL) { *out_res = res_cfg; }                                                                // | || [C.1.1] WR_RES  ||
+    if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                // | || [C.1.1] WR_SRC  ||
   }                                                                                                                  // | || [C.1.1] OK_EN   ||
   out_card->interface_rev = (uint32_t)OMNI_WIDTH_INTERFACE_REV;                                                      // | || [C.1.1] ST_REV  ||
   out_card->word_bits = res_cfg.word_bits;                                                                           // | || [C.1.1] ST_WB   ||
@@ -1060,6 +1184,15 @@ omni_width_flight_card(                                                         
   out_card->final_t4 = (int8_t)final_st;                                                                             // | || [C.1.1] ST_FIN  ||
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
+}                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 3A 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x07 batons. */                  // | || [C.1.1] DOC_FC  ||
+OMNI_NODISCARD static inline enum omnicode_width_status                                                              // | || [C.1.1] RET_FC  ||
+omni_width_flight_card(                                                                                              // | || [C.1.1] FN_FC1  ||
+    const omnicode_width_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FC2  ||
+    omnicode_width_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FC3  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+  return omni_width_flight_card_resolved_(cfg, out_card,                                                             // | || [C.1.1] FC_DL1  ||
+      (omnicode_width_cfg_t *)OMNI_NULL, (omnicode_width_source_t *)OMNI_NULL);                                    // ==| || [C.1.1] FC_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
 /** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
 OMNI_NODISCARD static inline enum omnicode_width_status                                                              // | || [C.1.1] RET_EX  ||
@@ -1070,8 +1203,10 @@ omni_width_execute(                                                             
     omnicode_width_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_EX5  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
   omnicode_width_flight_card_t card;                                                                                 // | || [C.1.1] EX_CRD  ||
-  const enum omnicode_width_status card_st = omni_width_flight_card(cfg, &card);                                     // | || [C.1.1] EX_BLD  ||
-  enum omnicode_width_status res_st;                                                                                 // | || [C.1.1] EX_RST  ||
+  omnicode_width_cfg_t res_cfg = OMNI_WIDTH_DEFAULT_CFG;                                                             // | || [C.1.1] EX_RCF  ||
+  omnicode_width_source_t res_src = OMNI_WIDTH_SRC_FALLBACK;                                                         // | || [C.1.1] EX_RSR  ||
+  const enum omnicode_width_status card_st =                                                                         // | || [C.1.1] EX_BL1  ||
+      omni_width_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                              // | || [C.1.1] EX_BL2  ||
   enum omnicode_width_status final_st;                                                                               // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_WIDTH_HALT);                                                // | || [C.1.1] EX_WHL  ||
@@ -1080,26 +1215,17 @@ omni_width_execute(                                                             
     card.final_t4 = (int8_t)final_st;                                                                                // | || [C.1.1] EX_NFN  ||
     card.commit_ok = 0U;                                                                                             // | || [C.1.1] EX_NCM  ||
     card.baton_mask = 0U;                                                                                            // | || [C.1.1] EX_NBT  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_NC1  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_NC2  ||
-    }                                                                                                                // | || [C.1.1] EX_NC3  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_NCW  ||
     return final_st;                                                                                                 // | || [C.1.1] EX_NRT  ||
   }                                                                                                                  // | || [C.1.1] EX_NEN  ||
   if (card.commit_ok == 0U) {                                                                                        // | || [C.1.1] EX_RF1  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_RF2  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_RF3  ||
-    }                                                                                                                // | || [C.1.1] EX_RF4  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_RFW  ||
     return card_st;                                                                                                  // | || [C.1.1] EX_RFR  ||
   }                                                                                                                  // | || [C.1.1] EX_RFE  ||
-  res_st = omni_width_resolve_cfg(cfg, out_cfg, out_src);                                                            // | || [C.1.1] EX_RES  ||
-  final_st = omni_width_t4_meet(card_st, res_st);                                                                    // | || [C.1.1] EX_MET  ||
-  card.final_t4 = (int8_t)final_st;                                                                                  // | || [C.1.1] EX_SFN  ||
-  card.commit_ok = (uint8_t)OMNI_CATCH_OR(final_st >= OMNI_WIDTH_AWAIT, 1U, 0U);                                     // | || [C.1.1] EX_SCM  ||
-  card.baton_mask = (uint8_t)OMNI_CATCH_OR(card.commit_ok != 0U, OMNI_WIDTH_CUMULATIVE_MASK, 0U);                    // | || [C.1.1] EX_SBT  ||
-  if (out_card != OMNI_NULL) {                                                                                       // | || [C.1.1] EX_OC1  ||
-    *out_card = card;                                                                                                // | || [C.1.1] EX_OC2  ||
-  }                                                                                                                  // | || [C.1.1] EX_OC3  ||
-  return final_st;                                                                                                 // ==| || [C.1.1] EX_RET  ||
+  *out_cfg = res_cfg;                                                                                                // | || [C.1.1] EX_WCF  ||
+  if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
+  if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
+  return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 3A Flight Card commits baton 0x0F cleanly. */                   // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_width_is_ready(void) OMNI_NOEXCEPT {                                          // | || [C.1.1] FN_RDY  ||

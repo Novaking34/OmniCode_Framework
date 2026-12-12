@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-09                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -46,7 +46,7 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
 // || | @seams         in: bedrock/prelude.h, sentinels/codes.h | out: sentinels/table.h, sentinels.h, readers/sentinels| || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; zero `\` cont).| || [M.6] INVAR 1   ||
-// || |                2. Depends strictly on prelude.h (0x3F) + sentinels/codes.h (0x01); ZERO reverse #include scan.h.| || [M.6] INVAR 2   ||
+// || |                2. Depends strictly on prelude.h (0xFF) + sentinels/codes.h (0x01); ZERO reverse #include scan.h.| || [M.6] INVAR 2   ||
 // || |                3. Sub-bands 4+1+7+1=13 tile 243..255 with zero gap; 0xFF locks OMNI_T4_HALT & non-recoverable.  | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
@@ -82,7 +82,7 @@
 // || +---[ O.0: Opening Index & Floor 2A Leaf 1 Dispatch Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-+ || [REQ] O.0 INDEX ||
 // || | - [class]  c_header                     : Freestanding C99..C23 + C++11..23 + ASM Floor 2A Leaf 1 dispatch leaf.| || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] File Doc & Guard       : Hoverable @file docstring + once-guard closed at EOF in Block 5.      | || [O.0] ITEM_1    ||
-// || | - [O.2]    Prelude + Codes & Extern-C   : Includes prelude.h (0x3F) + codes.h (0x01) & opens extern "C" (!ASM). | || [O.0] ITEM_2    ||
+// || | - [O.2]    Prelude + Codes & Extern-C   : Includes prelude.h (0xFF) + codes.h (0x01) & opens extern "C" (!ASM). | || [O.0] ITEM_2    ||
 // || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, 4-band bounds (4+1+7+1=13), 10/3 split, band bits, PODs/baton. | || [O.0] ITEM_3    ||
 // || | - [O.4]    Policy Seam, Clamps & PODs   : Config seam, 3 dispatch valves + clamps, preserved enums & 8B/20B POD.| || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate     : Dual-audience 4-band model + verified class=c_header intake posture.  | || [O.0] ITEM_5    ||
@@ -96,7 +96,7 @@
 #define OMNICODE_TRACK0_BEDROCK_SENTINELS_DISPATCH_H                                                               // ==| || [PIN] ONCE_GUARD||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Prelude + Leaf 0 Codes Intake & Polyglot Extern-C Baton | Z=0 FIREWALL ]-------------------------------+ || [O.2] FIREWALL  ||
-// || | DOC: WHAT - Pulls prelude.h (0x3F) + sentinels/codes.h (0x01) and opens extern "C" under !__ASSEMBLER__.        | || [O.2] DOC_WHAT  ||
+// || | DOC: WHAT - Pulls prelude.h (0xFF) + sentinels/codes.h (0x01) and opens extern "C" under !__ASSEMBLER__.        | || [O.2] DOC_WHAT  ||
 // || | DOC: WHY  - Enforces strict downward DAG (Leaf 1 -> Leaf 0 -> Floor 0) while keeping GAS .S assembly pure.      | || [O.2] DOC_WHY   ||
 // || | DOC: HOW  - Includes both headers outside !__ASSEMBLER__ so ASM inherits Rev 5, 0xF3..0xFF & band bounds.       | || [O.2] DOC_HOW   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
@@ -169,8 +169,8 @@ extern "C" {                                                                    
 #define OMNI_DISPATCH_CUMULATIVE_MASK OMNI_U_CONST(3)                                                                // | || [PIN] CUM_0X03  ||
 /** @brief Upstream Floor 2A Leaf 0 codes.h baton bit required beneath Leaf 1 (0x01). */                             // | || [O.3.1] DOC_UPC ||
 #define OMNI_DISPATCH_UPSTREAM_CODES_BIT OMNI_U_CONST(1)                                                             // | || [PIN] UP_0X01   ||
-/** @brief Upstream Floor 0 prelude.h frontier mask beneath Floor 2A sentinels (0x3F = 63). */                       // | || [O.3.1] DOC_UPP ||
-#define OMNI_DISPATCH_UPSTREAM_PRELUDE_MASK OMNI_U_CONST(63)                                                         // | || [PIN] UP_0X3F   ||
+/** @brief Upstream Floor 0 prelude.h frontier mask beneath Floor 2A sentinels (0xFF = 255). */                      // | || [O.3.1] DOC_UPP ||
+#define OMNI_DISPATCH_UPSTREAM_PRELUDE_MASK OMNI_U_CONST(255)                                                        // | || [PIN] UP_0XFF   ||
 // || | ---[ O.3.2: Hoverable Dispatch Axiom Enum Mirrors & Fault-Probe Tokens (!__ASSEMBLER__) ]---------------------- | || [O.3.2] AX_MIR  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 /** @brief Typed compile-time mirror of O.3.1 4-band, recovery, POD & baton pins for clangd. */                      // | || [O.3.2] DOC_AXE ||
@@ -343,7 +343,7 @@ typedef struct omnicode_dispatch_flight_card {                                  
   uint8_t recoverable_count;    /**< Immutable recoverable sentinel count == 10 (byte 13). */                        // | || [FC] REC_10     ||
   uint8_t fatal_halt_count;     /**< Immutable fatal HALT sentinel count == 3 (byte 14). */                          // | || [FC] FATAL_3    ||
   uint8_t baton_mask;           /**< Leaf 1 baton (0x02 on commit_ok=1, else 0, byte 15). */                         // | || [FC] BATON_02   ||
-  uint8_t upstream_ready;       /**< Upstream Floor 2A Leaf 0 codes.h + 0x3F readiness (byte 16). */                 // | || [FC] UP_RDY     ||
+  uint8_t upstream_ready;       /**< Upstream Floor 2A Leaf 0 codes.h + 0xFF readiness (byte 16). */                 // | || [FC] UP_RDY     ||
   uint8_t commit_ok;            /**< Closing commit latch (1=pass_on/rest, 0=refused, byte 17). */                   // | || [FC] COMMIT_OK  ||
   uint8_t reserved_pad0;        /**< Explicit zero-locked card pad byte 0 (byte 18). */                              // | || [FC] PAD_0      ||
   uint8_t reserved_pad1;        /**< Explicit zero-locked card pad byte 1 (byte 19). */                              // | || [FC] PAD_1      ||
@@ -365,7 +365,7 @@ typedef struct omnicode_dispatch_flight_card {                                  
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Splits the 13 stop codes into 4 clear teams (verdicts, escape, traps, null) with a     : || [O.5] HUMAN     ||
 // ||   :   safety switch keeping the 0xFF emergency-null lane armed so handlers know cleanly whether to retry or stop. : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 2A Leaf 1 over prelude (0x3F) + : || [O.5] ENGINE    ||
+// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 2A Leaf 1 over prelude (0xFF) + : || [O.5] ENGINE    ||
 // ||   :   codes.h (0x01): ASM 4-band bounds, 10/3 split, clamped policy valves, preserved T4/seed PODs & 8B/20B cards.: || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
@@ -430,7 +430,11 @@ omni_sentinel_seed_at(uint8_t byte_val) OMNI_NOEXCEPT {                         
   if (byte_val < (uint8_t)OMNI_TRYTE5_SENTINEL_MIN) {                                                                // | || [B.1.1] SD_CHK  ||
     return OMNI_NULL;                                                                                                // | || [B.1.1] SD_NULL ||
   }                                                                                                                  // | || [B.1.1] SD_ECHK ||
-  return &seeds[(size_t)(byte_val - (uint8_t)OMNI_TRYTE5_SENTINEL_MIN)];                                           // ==| || [B.1.1] SD_RET  ||
+  {                                                                                                                  // | || [B.1.1] SD_NOPN ||
+    const size_t raw_idx = (size_t)(byte_val - (uint8_t)OMNI_TRYTE5_SENTINEL_MIN);                                   // | || [B.1.1] SD_RAW  ||
+    const size_t idx = omni_index_nospec(raw_idx, (size_t)OMNI_TRYTE5_SENTINEL_COUNT);                               // | || [B.1.1] SD_NSP  ||
+    return &seeds[idx];                                                                                            // ==| || [B.1.1] SD_RET  ||
+  }                                                                                                                  // | || [B.1.1] SD_NCLS ||
 }                                                                                                                    // | || [B.1.1] END_SD  ||
 /** @brief Return true iff byte_val is recoverable (10 slots; 0..242 & F3/FC/FF false). */                           // | || [B.1.1] DOC_REC ||
 OMNI_NODISCARD static inline bool omni_sentinel_is_recoverable(uint8_t byte_val) OMNI_NOEXCEPT {                     // | || [B.1.1] FN_REC  ||
@@ -470,7 +474,7 @@ OMNI_NODISCARD static inline enum omnicode_dispatch_status omni_dispatch_band_sp
   OMNI_TRIPWIRE_GATE(                                                                                                // | || [B.1.2] BSP_HL1 ||
       (out_spec != OMNI_NULL) && (band_id != OMNI_DISPATCH_VOID_U8), OMNI_DISPATCH_HALT);                            // | || [B.1.2] BSP_HL2 ||
   OMNI_THROW_IF(band_id >= (uint8_t)OMNI_TRYTE5_BAND_COUNT, OMNI_DISPATCH_ROLLBACK);                                 // | || [B.1.2] BSP_RBK ||
-  *out_spec = specs[band_id];                                                                                        // | || [B.1.2] BSP_WR  ||
+  *out_spec = specs[omni_index_nospec((size_t)band_id, (size_t)OMNI_TRYTE5_BAND_COUNT)];                             // | || [B.1.2] BSP_WR  ||
   return OMNI_DISPATCH_PROCEED;                                                                                    // ==| || [B.1.2] BSP_OK  ||
 }                                                                                                                    // | || [B.1.2] END_BSP ||
 /**
@@ -499,7 +503,7 @@ omni_dispatch_t4_as_token(uint8_t t4_state) OMNI_NOEXCEPT {                     
   if (t4_state > (uint8_t)OMNI_T4_PROCEED) {                                                                         // | || [B.1.2] T4T_CHK ||
     return OMNI_NULL;                                                                                                // | || [B.1.2] T4T_NUL ||
   }                                                                                                                  // | || [B.1.2] T4T_END ||
-  return tokens[t4_state];                                                                                         // ==| || [B.1.2] T4T_RET ||
+  return tokens[omni_index_nospec((size_t)t4_state, (size_t)OMNI_TRYTE5_BAND_COUNT)];                              // ==| || [B.1.2] T4T_RET ||
 }                                                                                                                    // | || [B.1.2] END_T4T ||
 /** @brief Convert omnicode_sentinel_band (0..3) to canonical ID string, or OMNI_NULL if invalid. */                 // | || [B.1.2] DOC_BDI ||
 OMNI_NODISCARD static inline const char *                                                                            // | || [B.1.2] RET_BDI ||
@@ -509,26 +513,19 @@ omni_dispatch_band_as_id(uint8_t band_id) OMNI_NOEXCEPT {                       
   if (band_id >= (uint8_t)OMNI_TRYTE5_BAND_COUNT) {                                                                  // | || [B.1.2] BDI_CHK ||
     return OMNI_NULL;                                                                                                // | || [B.1.2] BDI_NUL ||
   }                                                                                                                  // | || [B.1.2] BDI_END ||
-  return ids[band_id];                                                                                             // ==| || [B.1.2] BDI_RET ||
+  return ids[omni_index_nospec((size_t)band_id, (size_t)OMNI_TRYTE5_BAND_COUNT)];                                  // ==| || [B.1.2] BDI_RET ||
 }                                                                                                                    // | || [B.1.2] END_BDI ||
-/** @brief Trim ASCII whitespace returning bounded u8 span length for Floor 0 literal matching. */                   // | || [B.1.2] DOC_LKP ||
+/** @brief Trim ASCII horizontal whitespace via Floor 0 bytes.h into bounded u8 span length. */                      // | || [B.1.2] DOC_LKP ||
 static inline bool omni_dispatch_trim_ascii_(                                                                        // | || [B.1.2] FN_LKP1 ||
     const char *ptr, size_t len, size_t *out_start, uint8_t *out_len                                                 // | || [B.1.2] FN_LKP2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.1.2] FN_LKP4 ||
   size_t start = 0U;                                                                                                 // | || [B.1.2] LK_ST   ||
-  size_t end = len;                                                                                                  // | || [B.1.2] LK_EN   ||
+  size_t end = 0U;                                                                                                   // | || [B.1.2] LK_EN   ||
   size_t span;                                                                                                       // | || [B.1.2] LK_SPN  ||
-  if ((ptr == OMNI_NULL) || (out_start == OMNI_NULL) || (out_len == OMNI_NULL)) {                                    // | || [B.1.2] LK_NULL ||
+  if ((ptr == OMNI_NULL) || (out_start == OMNI_NULL) || (out_len == OMNI_NULL)                                       // | || [B.1.2] LK_NULL ||
+      || !omni_trim_ascii_span(ptr, len, &start, &end)) {                                                            // | || [B.1.2] LK_TRM  ||
     return false;                                                                                                    // | || [B.1.2] LK_RETN ||
   }                                                                                                                  // | || [B.1.2] LK_ENDN ||
-  while ((start < end)                                                                                               // | || [B.1.2] LK_TL1  ||
-      && ((ptr[start] == ' ') || (ptr[start] == '\t') || (ptr[start] == '\r'))) {                                    // | || [B.1.2] LK_TL2  ||
-    start += 1U;                                                                                                     // | || [B.1.2] LK_TINC ||
-  }                                                                                                                  // | || [B.1.2] LK_ETRL ||
-  while ((end > start)                                                                                               // | || [B.1.2] LK_TR1  ||
-      && ((ptr[end - 1U] == ' ') || (ptr[end - 1U] == '\t') || (ptr[end - 1U] == '\r'))) {                           // | || [B.1.2] LK_TR2  ||
-    end -= 1U;                                                                                                       // | || [B.1.2] LK_TDEC ||
-  }                                                                                                                  // | || [B.1.2] LK_ETRR ||
   span = end - start;                                                                                                // | || [B.1.2] LK_CAL  ||
   if ((span == 0U) || (span > (size_t)OMNI_BYTES_COPY_ABS_MAX)) {                                                    // | || [B.1.2] LK_RNG  ||
     return false;                                                                                                    // | || [B.1.2] LK_RN0  ||
@@ -664,15 +661,13 @@ OMNI_NODISCARD static inline enum omnicode_dispatch_status omni_dispatch_eval_by
     uint8_t byte_val, const omnicode_dispatch_cfg_t *eff                                                             // | || [B.3.1] EVV_ARG ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] EVV_OPN ||
   const omnicode_sentinel_seed_t *seed;                                                                              // | || [B.3.1] VAR_SD  ||
-  uint8_t band_bit;                                                                                                  // | || [B.3.1] VAR_BIT ||
   if (omni_is_tryte5_data(byte_val)) {                                                                               // | || [B.3.1] IF_PAY  ||
     return OMNI_CATCH_OR(                                                                                            // | || [B.3.1] PAY_R1  ||
         eff->strict_payload_halt != 0U, OMNI_DISPATCH_ROLLBACK, OMNI_DISPATCH_AWAIT);                                // | || [B.3.1] PAY_R2  ||
   }                                                                                                                  // | || [B.3.1] END_PAY ||
   seed = omni_sentinel_seed_at(byte_val);                                                                            // | || [B.3.1] GET_SD  ||
   OMNI_TRIPWIRE_GATE(seed != OMNI_NULL, OMNI_DISPATCH_HALT);                                                         // | || [B.3.1] SD_HLT  ||
-  band_bit = (uint8_t)(OMNI_U_CONST(1) << seed->band);                                                               // | || [B.3.1] BND_BIT ||
-  if ((eff->band_enable_mask & band_bit) == 0U) {                                                                    // | || [B.3.1] IF_MSK  ||
+  if (OMNI_BITS_EXTRACT_U8(eff->band_enable_mask, seed->band, 1U) == 0U) {                                           // | || [B.3.1] IF_MSK  ||
     return OMNI_CATCH_OR(seed->recoverable, OMNI_DISPATCH_AWAIT, OMNI_DISPATCH_HALT);                                // | || [B.3.1] MSK_RET ||
   }                                                                                                                  // | || [B.3.1] END_MSK ||
   if ((seed->band == (uint8_t)OMNI_BAND_HARDWARE_TRAPS) && (eff->trap_recovery_policy == 0U)) {                      // | || [B.3.1] IF_TRP  ||
@@ -730,7 +725,7 @@ omni_dispatch_protocol_status(const omnicode_dispatch_cfg_t *cfg) OMNI_NOEXCEPT 
 // ||   : For Everyday Builders: Routes every stop code into its exact team (verdicts, escape, traps, null), answers    : || [B.4] HUMAN     ||
 // ||   :   whether software may safely retry, and verifies every setting card before touching any caller memory.       : || [B.4] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Pure Y-Space lowering 13-row ROM seed LUT, 4B band specs, ROOM 3.x map, : || [B.4] ENGINE    ||
-// ||   :   scan-free token parsers, OMNI_RESTRICT resolver & O(1) eval_byte_valid_ atop prelude (0x3F) + codes (0x01). : || [B.4] ENGINE+   ||
+// ||   :   scan-free token parsers, OMNI_RESTRICT resolver & O(1) eval_byte_valid_ atop prelude (0xFF) + codes (0x01). : || [B.4] ENGINE+   ||
 // ||   : @body_contract class=c_header | archetype=operational | subsystems=3 | zero_heap=true | omni_null=true        : || [B.4] CONTRACT  ||
 // ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
@@ -758,7 +753,8 @@ omni_dispatch_protocol_status(const omnicode_dispatch_cfg_t *cfg) OMNI_NOEXCEPT 
 // || | T4_COND A.1+ -1=ROLLBACK (seam predicate or corridor skew) | NULL=HALT (upstream seal unready, Rev 5 or unlock) | || [A.1] T4_COND2  ||
 // || | ---[ A.1.1: Nine Compile-Time 4-Band, Contiguity, 10/3 Split, Enum, Upstream Seal, POD & Lattice Calipers ]---- | || [A.1.1] PINS    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA1_OPN ||
-    OMNI_TRYTE5_BAND_COUNT == OMNI_U_CONST(4),                                                                       // | || [A.1.1] SA1_A   ||
+    (OMNI_TRYTE5_BAND_COUNT == OMNI_U_CONST(4))                                                                      // | || [A.1.1] SA1_A   ||
+        && (OMNI_DISPATCH_BAND_MASK_ALL == OMNI_BITS_MASK_U8(OMNI_TRYTE5_BAND_COUNT)),                               // | || [A.1.1] SA1_B   ||
     sentinels_dispatch_band_count_pin, "Tryte5 sentinel plane must stay partitioned into 4 bands"                    // | || [A.1.1] SA1_MSG ||
 );                                                                                                                 // ==| || [A.1.1] SA1_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA2_OPN ||
@@ -789,7 +785,7 @@ OMNI_STATIC_ASSERT(                                                             
     (OMNI_SENTINELS_CODES_SEALED == OMNI_U_CONST(1))                                                                 // | || [A.1.1] SA6_A   ||
         && (OMNI_PRELUDE_SEALED == OMNI_U_CONST(1))                                                                  // | || [A.1.1] SA6_B   ||
         && (OMNI_PRELUDE_ACTIVE_MASK == OMNI_DISPATCH_UPSTREAM_PRELUDE_MASK),                                        // | || [A.1.1] SA6_C   ||
-    sentinels_dispatch_upstream_seal_pin, "Leaf 0 codes.h seal & Floor 0 0x3F mask must hold"                        // | || [A.1.1] SA6_MSG ||
+    sentinels_dispatch_upstream_seal_pin, "Leaf 0 codes.h seal & Floor 0 0xFF mask must hold"                        // | || [A.1.1] SA6_MSG ||
 );                                                                                                                 // ==| || [A.1.1] SA6_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA7_OPN ||
     sizeof(omnicode_sentinel_band_spec_t) == OMNI_DISPATCH_BAND_SPEC_BYTES,                                          // | || [A.1.1] SA7_A   ||
@@ -1152,7 +1148,8 @@ omni_dispatch_edge_probe(void) OMNI_NOEXCEPT {                                  
       slot_sum += (unsigned int)sp.slot_count;                                                                       // | || [A.4.1] ADD_SL  ||
     }                                                                                                                // | || [A.4.1] END_BD  ||
   }                                                                                                                  // | || [A.4.1] END_4B  ||
-  band_ok = band_ok && (slot_sum == (unsigned int)OMNI_TRYTE5_SENTINEL_COUNT);                                       // | || [A.4.1] SUM_13  ||
+  band_ok = band_ok && (slot_sum == (unsigned int)OMNI_TRYTE5_SENTINEL_COUNT)                                        // | || [A.4.1] SUM_13  ||
+      && (omni_popcount32((uint32_t)m_all) == cnt4);                                                                 // | || [A.4.1] BND_POP ||
   for (bi = 0U; bi < (unsigned int)cnt4; ++bi) {                                                                     // | || [A.4.1] LP_TOK  ||
     const char *t_str = omni_dispatch_t4_as_token((uint8_t)bi);                                                      // | || [A.4.1] T_STR   ||
     const char *b_str = omni_dispatch_band_as_id((uint8_t)bi);                                                       // | || [A.4.1] B_STR   ||
@@ -1163,8 +1160,8 @@ omni_dispatch_edge_probe(void) OMNI_NOEXCEPT {                                  
     if ((t_str == OMNI_NULL) || (b_str == OMNI_NULL)) {                                                              // | || [A.4.1] TK_NUL  ||
       tok_ok = false;                                                                                                // | || [A.4.1] TK_BAD1 ||
     } else {                                                                                                         // | || [A.4.1] TK_LEN  ||
-      while (t_str[t_len] != '\0') { ++t_len; }                                                                      // | || [A.4.1] T_WLP   ||
-      while (b_str[b_len] != '\0') { ++b_len; }                                                                      // | || [A.4.1] B_WLP   ||
+      t_len = omni_cstr_len(t_str);                                                                                  // | || [A.4.1] T_WLP   ||
+      b_len = omni_cstr_len(b_str);                                                                                  // | || [A.4.1] B_WLP   ||
       if (!omni_parse_t4_token_bytes(t_str, t_len, &out_t) || (out_t != (uint8_t)bi)                                 // | || [A.4.1] T_RT    ||
           || !omni_parse_band_id_bytes(b_str, b_len, &out_b) || (out_b != (uint8_t)bi)) {                            // | || [A.4.1] B_RT    ||
         tok_ok = false;                                                                                              // | || [A.4.1] TK_BAD2 ||
@@ -1247,11 +1244,11 @@ omni_dispatch_cpi_to_si(enum omnicode_dispatch_cpi_signal sig) OMNI_NOEXCEPT {  
 /** @brief Project precomputed ground sections & upstream health onto Macro CPI- clarity rail. */                    // | || [A.5.1] DOC_MFG ||
 OMNI_NODISCARD static inline enum omnicode_dispatch_cpi_signal omni_dispatch_macro_from_ground(                      // | || [A.5.1] FN_MFG  ||
     enum omnicode_dispatch_status s1, enum omnicode_dispatch_status s2,                                              // | || [A.5.1] MFG_A1  ||
-    enum omnicode_dispatch_status s3_gate, enum omnicode_dispatch_status s4, bool up_ok                              // | || [A.5.1] MFG_A2  ||
+    enum omnicode_dispatch_status s4, bool up_ok                                                                     // | || [A.5.1] MFG_A2  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.5.1] MFG_OPN ||
   const bool injected = (OMNI_DISPATCH_CFG_INJECTED > 0);                                                            // | || [A.5.1] MFG_INJ ||
   enum omnicode_dispatch_status s_ground;                                                                            // | || [A.5.1] MFG_GND ||
-  OMNI_TRIPWIRE_GATE(up_ok && (s3_gate != OMNI_DISPATCH_HALT), OMNI_DISPATCH_CPI_TRIP);                              // | || [A.5.1] MFG_TRP ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_DISPATCH_CPI_TRIP);                                                                 // | || [A.5.1] MFG_TRP ||
   s_ground = omni_dispatch_t4_meet(omni_dispatch_t4_meet(s1, s2), s4);                                               // | || [A.5.1] MFG_MT  ||
   if ((s_ground == OMNI_DISPATCH_PROCEED) && injected) {                                                             // | || [A.5.1] MFG_IF  ||
     return OMNI_DISPATCH_CPI_CATCH;                                                                                  // | || [A.5.1] MFG_CAT ||
@@ -1265,7 +1262,7 @@ omni_dispatch_macro_clarity(void) OMNI_NOEXCEPT {                               
   const enum omnicode_dispatch_status s1 = omni_dispatch_sec1_always_pass(true);                                     // | || [A.5.1] MAC_S1  ||
   const enum omnicode_dispatch_status s2 = omni_dispatch_sec2_never_fail();                                          // | || [A.5.1] MAC_S2  ||
   const enum omnicode_dispatch_status s4 = omni_dispatch_edge_probe();                                               // | || [A.5.1] MAC_S4  ||
-  return omni_dispatch_macro_from_ground(s1, s2, OMNI_DISPATCH_PROCEED, s4, up_ok);                                // ==| || [A.5.1] MAC_RET ||
+  return omni_dispatch_macro_from_ground(s1, s2, s4, up_ok);                                                       // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
 /** @brief Combine all 4 dispatch proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                   // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_dispatch_status                                                           // | || [A.5.1] RET_VRD ||
@@ -1311,7 +1308,7 @@ omni_dispatch_audit_verdict(const omnicode_dispatch_cfg_t *cfg) OMNI_NOEXCEPT { 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // || +---[ C.1: [PLAY] [EXEC] Sandwich-Effect Dispatch Execution & 20B Flight Card | Z=0 EXECUTION ]-------------------+ || [C.1] PLAY      ||
 // || | DOC: WHAT - Synthesizes the 20B Flight Card, gates execute() through Block 4, and proves readiness via is_ready.| || [C.1] DOC_WHAT  ||
-// || | DOC: WHY  - Ensures baton 0x02 passes only after verified 4+1+7+1=13 bands & Leaf 0 codes.h (0x01 + 0x3F) seal. | || [C.1] DOC_WHY   ||
+// || | DOC: WHY  - Ensures baton 0x02 passes only after verified 4+1+7+1=13 bands & Leaf 0 codes.h (0x01 + 0xFF) seal. | || [C.1] DOC_WHY   ||
 // || | DOC: HOW  - C.1.1 checks codes_is_ready once, runs sec1..sec4 once (1x sec2) & stamps 0x02 baton on commit.     | || [C.1] DOC_HOW   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.1] NO_ASM    ||
 // || | ---[ C.1.1: Live 20B Flight-Card Synthesis, Sandwich-Effect Execution Gate & Readiness Probe ]----------------- | || [C.1.1] EXEC    ||
@@ -1338,7 +1335,7 @@ OMNI_NODISCARD static inline enum omnicode_dispatch_status omni_dispatch_flight_
   s2 = omni_dispatch_sec2_never_fail();                                                                              // | || [C.1.1] RUN_S2  ||
   s3 = omni_dispatch_triad_gate_core_(cfg, s2 == OMNI_DISPATCH_PROCEED, &res_cfg, &res_src);                         // | || [C.1.1] RUN_S3  ||
   s4 = omni_dispatch_edge_probe();                                                                                   // | || [C.1.1] RUN_S4  ||
-  macro_cpi = omni_dispatch_macro_from_ground(s1, s2, s3, s4, up_ok);                                                // | || [C.1.1] RUN_MC  ||
+  macro_cpi = omni_dispatch_macro_from_ground(s1, s2, s4, up_ok);                                                    // | || [C.1.1] RUN_MC  ||
   macro_st = omni_dispatch_cpi_to_si(macro_cpi);                                                                     // | || [C.1.1] C2S_MC  ||
   final_st = OMNI_CATCH_OR(up_ok, omni_dispatch_t4_meet(macro_st, s3), OMNI_DISPATCH_HALT);                          // | || [C.1.1] TWIN_MT ||
   if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
@@ -1472,7 +1469,7 @@ OMNI_NODISCARD static inline bool omni_sentinels_dispatch_is_ready(void) OMNI_NO
 // ||   : WHY Everyday Builders: Packs a 20-byte Flight Card proving all 13 stop codes, 4 teams, room links & label     : || [C.5] HUMAN     ||
 // ||   :   parsers route cleanly before handing Leaf 1's 0x02 baton forward to table.h, sentinels.h & readers.         : || [C.5] HUMAN+    ||
 // ||   : WHY Systems Programmers & Architects: Executes Sandwich-Effect C.1 gating (Closing -> Audit -> Body) across   : || [C.5] ENGINE    ||
-// ||   :   Leaf 0 codes.h + Floor 0 0x3F readiness, exporting HEADER_ID/SEALED & closing extern "C" at floor exit.     : || [C.5] ENGINE+   ||
+// ||   :   Leaf 0 codes.h + Floor 0 0xFF readiness, exporting HEADER_ID/SEALED & closing extern "C" at floor exit.     : || [C.5] ENGINE+   ||
 // ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 0x0F strict, 4+1+7+1=13 & Leaf 0 clear, baton 0x02 passed.   : || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR:AWAIT or CATCH:AWAIT; fallback, narrowed mask or step-down rests.     : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- CLEAR/THROW:ROLLBACK; stale rev, bad band/room/null sink refused w/ 0 write.: || [C.5] WIT_RBK   ||

@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-09                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -152,8 +152,8 @@ extern "C" {                                                                    
 #define OMNI_TABLE_UPSTREAM_LEAVES_MASK OMNI_U_CONST(3)                                                              // | || [PIN] UP_0X03   ||
 /** @brief Cumulative Floor 2A stage mask after Leaf 0..2 complete (0x01|0x02|0x04 = 0x07). */                       // | || [O.3.1] DOC_CUM ||
 #define OMNI_TABLE_CUMULATIVE_MASK OMNI_U_CONST(7)                                                                 // ==| || [PIN] CUM_0X07  ||
-/** @brief Upstream Floor 0 prelude.h frontier mask beneath Floor 2A sentinels (0x3F = 63). */                       // | || [O.3.1] DOC_UPP ||
-#define OMNI_TABLE_UPSTREAM_PRELUDE_MASK OMNI_U_CONST(63)                                                            // | || [PIN] UP_0X3F   ||
+/** @brief Upstream Floor 0 prelude.h frontier mask beneath Floor 2A sentinels (0xFF = 255). */                      // | || [O.3.1] DOC_UPP ||
+#define OMNI_TABLE_UPSTREAM_PRELUDE_MASK OMNI_U_CONST(255)                                                           // | || [PIN] UP_0XFF   ||
 // || | ---[ O.3.2: Hoverable Table Axiom Enum Mirrors, Fault Tokens & NULL Anchor Literals (!__ASSEMBLER__) ]--------- | || [O.3.2] AX_MIR  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 /** @brief Typed compile-time mirror of O.3.1 table, cap, verify, POD & baton pins for clangd. */                    // | || [O.3.2] DOC_AXE ||
@@ -409,27 +409,9 @@ static inline void omni_set_sentinel_entry(                                     
   dst->symbol_len = omni_copy_cstr_fixed(dst->symbol, OMNI_SENTINEL_SYMBOL_CAP, symbol);                             // | || [B.1.1] ST_SYM  ||
   dst->c_macro_len = omni_copy_cstr_fixed(dst->c_macro, OMNI_SENTINEL_MACRO_CAP, c_macro);                           // | || [B.1.1] ST_MAC  ||
 }                                                                                                                    // | || [B.1.1] END_SET ||
-/** @brief Internal non-volatile field-by-field zeroer for scrub_on_zero=0 step-down posture. */                     // | || [B.1.1] DOC_ZRF ||
+/** @brief Internal non-volatile zeroer delegating scrub_on_zero=0 posture to Floor 0 bytes.h. */                    // | || [B.1.1] DOC_ZRF ||
 static inline void omni_sentinel_table_zero_fields_(omnicode_sentinel_table_t *out) OMNI_NOEXCEPT {                  // | || [B.1.1] FN_ZRF  ||
-  size_t i = 0U;                                                                                                     // | || [B.1.1] ZRF_I   ||
-  out->trits_per_tryte = 0U;                                                                                         // | || [B.1.1] ZRF_TR  ||
-  out->radix_states = 0U;                                                                                            // | || [B.1.1] ZRF_RD  ||
-  out->data_byte_min = 0U;                                                                                           // | || [B.1.1] ZRF_DMN ||
-  out->data_byte_max = 0U;                                                                                           // | || [B.1.1] ZRF_DMX ||
-  out->sentinel_byte_min = 0U;                                                                                       // | || [B.1.1] ZRF_SMN ||
-  out->sentinel_byte_max = 0U;                                                                                       // | || [B.1.1] ZRF_SMX ||
-  out->binary_bridge_trits = 0U;                                                                                     // | || [B.1.1] ZRF_BT  ||
-  out->binary_bridge_states = 0U;                                                                                    // | || [B.1.1] ZRF_BS  ||
-  for (i = 0U; i < (size_t)OMNI_TRYTE5_BAND_COUNT; ++i) {                                                            // | || [B.1.1] ZRF_BLP ||
-    out->bands[i].band = 0U;                                                                                         // | || [B.1.1] ZRF_BB  ||
-    out->bands[i].byte_min = 0U;                                                                                     // | || [B.1.1] ZRF_BMN ||
-    out->bands[i].byte_max = 0U;                                                                                     // | || [B.1.1] ZRF_BMX ||
-    out->bands[i].slot_count = 0U;                                                                                   // | || [B.1.1] ZRF_BSC ||
-  }                                                                                                                  // | || [B.1.1] ZRF_EBL ||
-  for (i = 0U; i < (size_t)OMNI_TRYTE5_SENTINEL_COUNT; ++i) {                                                        // | || [B.1.1] ZRF_ELP ||
-    omni_set_sentinel_entry(                                                                                         // | || [B.1.1] ZRF_EC1 ||
-        &out->entries[i], 0U, 0U, (const char *)OMNI_NULL, (const char *)OMNI_NULL, 0U, false);                      // | || [B.1.1] ZRF_EC2 ||
-  }                                                                                                                  // | || [B.1.1] ZRF_EEL ||
+  omni_zero_bytes(out, sizeof(*out));                                                                                // | || [B.1.1] ZRF_ZB  ||
 }                                                                                                                    // | || [B.1.1] END_ZRF ||
 /** @brief Zero-initialize a 13-slot SentinelTable safely (volatile scrub when default valve=1). */                  // | || [B.1.1] DOC_ZRO ||
 static inline void omni_sentinel_table_zero(omnicode_sentinel_table_t *out) OMNI_NOEXCEPT {                          // | || [B.1.1] FN_ZRO  ||
@@ -491,7 +473,11 @@ OMNI_NODISCARD static inline const omnicode_sentinel_spec_t *omni_sentinel_table
   if ((t == OMNI_NULL) || !omni_is_sentinel_byte(byte_val)) {                                                        // | || [B.1.2] EFB_CHK ||
     return (const omnicode_sentinel_spec_t *)OMNI_NULL;                                                              // | || [B.1.2] EFB_NUL ||
   }                                                                                                                  // | || [B.1.2] EFB_ECH ||
-  return &t->entries[(size_t)((unsigned int)byte_val - (unsigned int)OMNI_TRYTE5_SENTINEL_MIN)];                   // ==| || [B.1.2] EFB_RET ||
+  {                                                                                                                  // | || [B.1.2] EFB_NOP ||
+    const size_t raw_idx = (size_t)(byte_val - (uint8_t)OMNI_TRYTE5_SENTINEL_MIN);                                   // | || [B.1.2] EFB_RAW ||
+    const size_t idx = omni_index_nospec(raw_idx, (size_t)OMNI_TRYTE5_SENTINEL_COUNT);                               // | || [B.1.2] EFB_NSP ||
+    return &t->entries[idx];                                                                                       // ==| || [B.1.2] EFB_RET ||
+  }                                                                                                                  // | || [B.1.2] EFB_NCL ||
 }                                                                                                                    // | || [B.1.2] END_EFB ||
 /** @brief Compare two omnicode_sentinel_spec_t slots over fields and bounded byte spans cleanly. */                 // | || [B.1.2] DOC_SEQ ||
 OMNI_NODISCARD static inline bool omni_sentinel_spec_equal(                                                          // | || [B.1.2] FN_SEQ  ||
@@ -1314,11 +1300,11 @@ omni_table_cpi_to_si(enum omnicode_table_cpi_signal sig) OMNI_NOEXCEPT {        
 /** @brief Project precomputed ground sections & upstream health onto Macro CPI- clarity rail. */                    // | || [A.5.1] DOC_MFG ||
 OMNI_NODISCARD static inline enum omnicode_table_cpi_signal omni_table_macro_from_ground(                            // | || [A.5.1] FN_MFG  ||
     enum omnicode_table_status s1, enum omnicode_table_status s2,                                                    // | || [A.5.1] MFG_A1  ||
-    enum omnicode_table_status s3_gate, enum omnicode_table_status s4, bool up_ok                                    // | || [A.5.1] MFG_A2  ||
+    enum omnicode_table_status s4, bool up_ok                                                                        // | || [A.5.1] MFG_A2  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.5.1] MFG_OPN ||
   const bool injected = (OMNI_TABLE_CFG_INJECTED > 0);                                                               // | || [A.5.1] MFG_INJ ||
   enum omnicode_table_status s_ground;                                                                               // | || [A.5.1] MFG_GND ||
-  OMNI_TRIPWIRE_GATE(up_ok && (s3_gate != OMNI_TABLE_HALT), OMNI_TABLE_CPI_TRIP);                                    // | || [A.5.1] MFG_TRP ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_TABLE_CPI_TRIP);                                                                    // | || [A.5.1] MFG_TRP ||
   s_ground = omni_table_t4_meet(omni_table_t4_meet(s1, s2), s4);                                                     // | || [A.5.1] MFG_MT  ||
   if ((s_ground == OMNI_TABLE_PROCEED) && injected) {                                                                // | || [A.5.1] MFG_IF  ||
     return OMNI_TABLE_CPI_CATCH;                                                                                     // | || [A.5.1] MFG_CAT ||
@@ -1335,7 +1321,7 @@ omni_table_macro_clarity(void) OMNI_NOEXCEPT {                                  
   const enum omnicode_table_status s1 = omni_table_sec1_always_pass(true);                                           // | || [A.5.1] MAC_S1  ||
   const enum omnicode_table_status s2 = omni_table_sec2_never_fail();                                                // | || [A.5.1] MAC_S2  ||
   const enum omnicode_table_status s4 = omni_table_edge_probe();                                                     // | || [A.5.1] MAC_S4  ||
-  return omni_table_macro_from_ground(s1, s2, OMNI_TABLE_PROCEED, s4, up_ok);                                      // ==| || [A.5.1] MAC_RET ||
+  return omni_table_macro_from_ground(s1, s2, s4, up_ok);                                                          // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
 /** @brief Combine all 4 table proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                      // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_table_status                                                              // | || [A.5.1] RET_VRD ||
@@ -1410,7 +1396,7 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_flight_card_r
   s2 = omni_table_sec2_never_fail();                                                                                 // | || [C.1.1] RUN_S2  ||
   s3 = omni_table_triad_gate_core_(cfg, s2 == OMNI_TABLE_PROCEED, &res_cfg, &res_src);                               // | || [C.1.1] RUN_S3  ||
   s4 = omni_table_edge_probe();                                                                                      // | || [C.1.1] RUN_S4  ||
-  macro_cpi = omni_table_macro_from_ground(s1, s2, s3, s4, up_ok);                                                   // | || [C.1.1] RUN_MC  ||
+  macro_cpi = omni_table_macro_from_ground(s1, s2, s4, up_ok);                                                       // | || [C.1.1] RUN_MC  ||
   macro_st = omni_table_cpi_to_si(macro_cpi);                                                                        // | || [C.1.1] C2S_MC  ||
   final_st = OMNI_CATCH_OR(up_ok, omni_table_t4_meet(macro_st, s3), OMNI_TABLE_HALT);                                // | || [C.1.1] TWIN_MT ||
   if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||

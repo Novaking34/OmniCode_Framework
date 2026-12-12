@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-09                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -160,6 +160,7 @@ enum omnicode_csnt_test_vectors {                                               
   OMNI_CSNT_TIP_CODES = 0x01U,       /**< Expected Stage 1 frontier tip mask (0x01). */                              // | || [O.3] VEC_T1    ||
   OMNI_CSNT_TIP_DISPATCH = 0x02U,    /**< Expected Stage 2 frontier tip mask (0x02). */                              // | || [O.3] VEC_T2    ||
   OMNI_CSNT_TIP_TABLE = 0x04U,       /**< Expected Stage 3..5 frontier tip mask (0x04). */                           // | || [O.3] VEC_T3    ||
+  OMNI_CSNT_LEAVES_2 = 2U,           /**< Expected Stage 2 mounted Floor 2A leaf count (2). */                       // | || [O.3] VEC_LV2   ||
   OMNI_CSNT_HUB_LEAVES = 3U,         /**< Expected Floor 2A Hub leaf count (3). */                                   // | || [O.3] VEC_LV3   ||
   OMNI_CSNT_BAD_MASK_02 = 0x02U,     /**< Incoherent mask DISPATCH without CODES (0x02). */                          // | || [O.3] VEC_BM02  ||
   OMNI_CSNT_BAD_MASK_04 = 0x04U,     /**< Incoherent mask TABLE without upstream 0x03 (0x04). */                     // | || [O.3] VEC_BM04  ||
@@ -304,8 +305,8 @@ c_sentinels_sec1_always_pass(void) OMNI_NOEXCEPT {                              
         || rm_band != (uint8_t)i || t_tok == OMNI_NULL || b_id == OMNI_NULL) {                                       // | || [B.1.1] S1_RM2  ||
       return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.1.1] S1_RBS  ||
     }                                                                                                                // | || [B.1.1] S1_EBS  ||
-    while (t_tok[tl] != '\0') { ++tl; }                                                                              // | || [B.1.1] S1_TLP  ||
-    while (b_id[bl] != '\0') { ++bl; }                                                                               // | || [B.1.1] S1_BLP2 ||
+    tl = omni_cstr_len(t_tok);                                                                                       // | || [B.1.1] S1_TLP  ||
+    bl = omni_cstr_len(b_id);                                                                                        // | || [B.1.1] S1_BLP2 ||
     if (!omni_parse_t4_token_bytes(t_tok, tl, &pt) || pt != (uint8_t)i                                               // | || [B.1.1] S1_PT1  ||
         || !omni_parse_band_id_bytes(b_id, bl, &pb) || pb != (uint8_t)i) {                                           // | || [B.1.1] S1_PB1  ||
       return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.1.1] S1_RRT  ||
@@ -684,7 +685,17 @@ c_sentinels_sec3_invariants(void) OMNI_NOEXCEPT {                               
       || (unsigned)OMNI_CSNT_S5_TIP != (unsigned)OMNI_CSNT_TIP_TABLE                                                 // | || [B.3.1] S3_TP5  ||
       || (unsigned)OMNI_CSNT_S0_SEAL != 0U || (unsigned)OMNI_CSNT_S1_SEAL != 0U                                      // | || [B.3.1] S3_SL01 ||
       || (unsigned)OMNI_CSNT_S2_SEAL != 0U || (unsigned)OMNI_CSNT_S3_SEAL != 1U                                      // | || [B.3.1] S3_SL23 ||
-      || (unsigned)OMNI_CSNT_S4_SEAL != 1U || (unsigned)OMNI_CSNT_S5_SEAL != 1U) {                                   // | || [B.3.1] S3_SL45 ||
+      || (unsigned)OMNI_CSNT_S4_SEAL != 1U || (unsigned)OMNI_CSNT_S5_SEAL != 1U                                      // | || [B.3.1] S3_SL45 ||
+      || omni_sentinels_mask_leaf_count((uint32_t)OMNI_CSNT_S0_MASK) != 0U                                           // | || [B.3.1] S3_LC0  ||
+      || omni_sentinels_mask_leaf_count((uint32_t)OMNI_CSNT_S1_MASK) != 1U                                           // | || [B.3.1] S3_LC1  ||
+      || omni_sentinels_mask_leaf_count((uint32_t)OMNI_CSNT_S2_MASK) != (uint8_t)OMNI_CSNT_LEAVES_2                  // | || [B.3.1] S3_LC2  ||
+      || omni_sentinels_mask_leaf_count((uint32_t)OMNI_CSNT_S3_MASK)                                                 // | || [B.3.1] S3_LC3A ||
+          != (uint8_t)OMNI_CSNT_HUB_LEAVES                                                                           // | || [B.3.1] S3_LC3B ||
+      || omni_sentinels_mask_leaf_count((uint32_t)OMNI_CSNT_S4_MASK)                                                 // | || [B.3.1] S3_LC4A ||
+          != (uint8_t)OMNI_CSNT_HUB_LEAVES                                                                           // | || [B.3.1] S3_LC4B ||
+      || omni_sentinels_mask_leaf_count((uint32_t)OMNI_CSNT_S5_MASK)                                                 // | || [B.3.1] S3_LC5A ||
+          != (uint8_t)OMNI_CSNT_HUB_LEAVES                                                                           // | || [B.3.1] S3_LC5B ||
+      || omni_sentinels_active_leaf_count() != (uint8_t)OMNI_CSNT_HUB_LEAVES) {                                      // | || [B.3.1] S3_LCA  ||
     return OMNI_CSNT_ROLLBACK;                                                                                       // | || [B.3.1] S3_RM   ||
   }                                                                                                                  // | || [B.3.1] S3_EM   ||
   for (m = 0U; m < (unsigned int)OMNI_CSNT_MASK_SPACE; ++m) {                                                        // | || [B.3.1] S3_LP   ||

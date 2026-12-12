@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-06                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-09                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-11                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -36,7 +36,7 @@
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Unwired Stage 1 Seeded Running List)             | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero_libc=true | zero_heap=true                    | || [M.5] PROFILE   ||
-# || | @scale         O(T+E) 13 Macro trunks (0xF3..0xFF) -> 40 Stage 2 codes (grows floor-by-floor to Track 7)         | || [M.5] SCALE     ||
+# || | @scale         O(T+E) 13 Macro trunks (0xF3..0xFF) -> 54 Stage 2 codes (grows floor-by-floor to Track 7)         | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         sibling: include/registry.toml | trunk: data/abi/sentinels | rust: bedrock/lib.rs | track_7       | || [M.6] WIRING    ||
@@ -53,7 +53,7 @@
 # ||   : @scripture_web Ezekiel 33:3                                                                                    : || [Z:-1] WEB (+1) ||
 # ||   :   "if, when he sees the sword come on the land, he blow the trumpet, and warn the people;" [C87.147]           : || [Z:-1] LIGHT    ||
 # ||   : @principle     A faithful watchman ledger sounds distinct error codes and warnings before faults cascade       : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:69bccc17b24f2d1e5ce0e9d5:755e75e49d18eb7a54a17e519e3940b69bb017d5c2ec8de3       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:efc3df8c4440e496ed1a889c:4e2e20132fd77e657cddc72c11e6a57b8d1e335ec128ac23       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
@@ -78,7 +78,7 @@
 # || | - [class]  toml_opening : Track 0 ledger ([schema], [opening.policy], [ledger_bounds], [stale_policy]).          | || [O.0] HOST_CLS  ||
 # || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` linking `bedrock_error_code_cheat_sheet` at Rank 1.     | || [O.0] ITEM_1    ||
 # || | - [O.2]    Zero-Coupling Firewall    : Explicit `[opening.policy]` confirming unwired passive cheat-sheet role.  | || [O.0] ITEM_2    ||
-# || | - [O.3]    [REQ] Ledger Quotas       : Fixed `[ledger_bounds]` (`13` trunks, `40` Stage 2 codes, `4` tiers).     | || [O.0] ITEM_3    ||
+# || | - [O.3]    [REQ] Ledger Quotas       : Fixed `[ledger_bounds]` (`13` trunks, `54` Stage 2 codes, `4` tiers).     | || [O.0] ITEM_3    ||
 # || | - [O.4]    Stale-Check Cadence       : `[stale_policy]` skip ceilings (`micro=12`, `minor=5`, `major=0`).        | || [O.0] ITEM_4    ||
 # || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -110,13 +110,13 @@ zero_heap = true                                                                
 wired_to_parsers = false                                                                                              # | || Z=0 | UNWIRED   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: LEDGER CAPACITY & STAGE 1 WIRING BOUNDS ([ledger_bounds]) | Z=0 CHAMBER ]-------------------------------+ || [REQ] O.3 BOUNDS||
-# || | DOC: WHAT - Pins `13` Tryte5 sentinel trunks, `40` seeded Stage 2 codes, C/Rust status & `4` Cargo test tiers.   | || [O.3] DOC_WHAT  ||
+# || | DOC: WHAT - Pins `13` Tryte5 sentinel trunks, `54` seeded Stage 2 codes, C/Rust status & `4` Cargo test tiers.   | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Zero silent drift: Rust wiring debt (`rust_wired_count = 0`) stays explicit until Stage 3 starts.    | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Static `[ledger_bounds]` scalars govern Block 3 `[[macro_trunks]]` & `[[error_codes]]` tables.       | || [O.3] DOC_HOW   ||
 [ledger_bounds]                                                                                                       # | || Z=+1 | TABLE    ||
 macro_sentinel_count = 13                                                                                             # | || Z=0 | TRUNKS=13 ||
-seeded_error_codes = 40                                                                                               # | || Z=0 | CODES=40  ||
-c_aligned_count = 40                                                                                                  # | || Z=0 | C_ALN=40  ||
+seeded_error_codes = 54                                                                                               # | || Z=0 | CODES=54  ||
+c_aligned_count = 54                                                                                                  # | || Z=0 | C_ALN=54  ||
 rust_wired_count = 0                                                                                                  # | || Z=0 | RS_WIR=0  ||
 cargo_tier_binaries = 4                                                                                               # | || Z=0 | TIERS=4   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
@@ -141,20 +141,20 @@ track7_scale_target = "1000+_tests_pinpointed_by_module_and_stale_budget"       
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
 # ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | zero_heap=true | python=false             : || [O.6] PROMISE   ||
 # ||   : @intake_posture+ egress=false | width_ceiling=143 | record_bytes=144 | no_leak=true                            : || [O.6] PROMISE+  ||
-# ||   : Schema, unwired firewall, 13-trunk/40-code quotas & Stale-Check budgets locked; yielding cleanly to Block 3.   : || [O.6] READY     ||
+# ||   : Schema, unwired firewall, 13-trunk/54-code quotas & Stale-Check budgets locked; yielding cleanly to Block 3.   : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 13 Macro Sentinel Trunks & 40 Running Error Cards           || [Z:+1] BODY     ||
-# || Level 2 Rooms: [B.0] Org Map | [B.1] 13 Macro Trunks | [B.2] 40 Running Error Codes | [B.3] WHY & Contract           || [Z:0] BLUEPRINT ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 13 Macro Sentinel Trunks & 54 Running Error Cards           || [Z:+1] BODY     ||
+# || Level 2 Rooms: [B.0] Org Map | [B.1] 13 Macro Trunks | [B.2] 54 Running Error Codes | [B.3] WHY & Contract           || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: VISUAL ERROR TREE & INTERNAL ORG CHART (class=toml_body) | Z=0 DIAGRAM ]--------------------------------+ || [B.0] VISUAL    ||
 # || |  [ T4 Verdict (0xF3..0xF6) ] -> [ 13 Macro Sentinel Trunks (0xF3..0xFF) ]                                        | || [B.0] TREE_1    ||
 # || |     +-> [ Track 0 Floor 0/1/2A/2B/4 Leaf Error Code ([[error_codes]]) ]                                          | || [B.0] TREE_2    ||
 # || |            +-> O.x Axioms + B.x Functions + Rust Target + CTest/Cargo Pinpoint + stale_max_skips                 | || [B.0] TREE_3    ||
 # || | - [B.1] [Square]   Macro Trunks (`[[macro_trunks]]`): 13 Tryte5 sentinel roots (`0xF3..0xFF`) + CSR slots.       | || [B.0] COG_1     ||
-# || | - [B.2] <Triangle> Running Codes (`[[error_codes]]`): 40 Floor 0/1/2A/2B/4 cards ready for Stage 3 Rust wiring.  | || [B.0] COG_2     ||
+# || | - [B.2] <Triangle> Running Codes (`[[error_codes]]`): 54 Floor 0/1/2A/2B/4 cards ready for Stage 3 Rust wiring.  | || [B.0] COG_2     ||
 # || | - [B.3] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `no_leak=true`).           | || [B.0] COG_3     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Thirteen Macro Tryte5 Sentinel Trunks ([[macro_trunks]], 0xF3..0xFF) | Z=0 CHAMBER ]-----------+ || [B.1] TRUNKS    ||
@@ -255,7 +255,7 @@ t4_state = "NULL:TRIPWIRE"                                                      
 recoverable = false                                                                                                   # | || [B.1.2] FF_REC  ||
 csr_slot = "@-4 truth"                                                                                                # | || [B.1.2] FF_CSR  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-# || +---[ B.2: <Triangle> Stage 1..2 Running Error Codes ([[error_codes]], 40 Cards) | Z=0 CHAMBER ]-------------------+ || [B.2] CODES     ||
+# || +---[ B.2: <Triangle> Stage 1..2 Running Error Codes ([[error_codes]], 54 Cards) | Z=0 CHAMBER ]-------------------+ || [B.2] CODES     ||
 # || | DOC: WHAT - Binds Stage 1 Floor 2B & Floor 4 error slots to O.x axioms, B.x fns, Rust targets & pinpoint tests.  | || [B.2] DOC_WHAT  ||
 # || | DOC: WHY  - Trains discernment during C alignment & hands Stage 3 Rust wiring an exact impact/test cheat sheet.  | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Appended floor-by-floor in Stage 2; `rust_impact_files` tracks deferred Stage 3 Cargo/Rust seams.    | || [B.2] DOC_HOW   ||
@@ -374,8 +374,8 @@ macro_sentinel = "0xF9"                                                         
 t4_state = "-1:THROW"                                                                                                 # | || [B.2.1] E6_T4   ||
 recoverable = true                                                                                                    # | || [B.2.1] E6_REC  ||
 c_header = "bedrock/scan/scan.h"                                                                                      # | || [B.2.1] E6_HDR  ||
-opening_axioms = ["O4::OMNI_SCAN_MASK_ALL=0x0F"]                                                                      # | || [B.2.1] E6_OX   ||
-body_functions = ["O5::omni_scan_mask_is_coherent"]                                                                   # | || [B.2.1] E6_BX   ||
+opening_axioms = ["O3::OMNI_SCAN_MASK_ALL=0x0F"]                                                                      # | || [B.2.1] E6_OX   ||
+body_functions = ["O4::omni_scan_mask_is_coherent"]                                                                   # | || [B.2.1] E6_BX   ||
 rust_target = "bedrock/scan/mod.rs::scan_mask_is_coherent"                                                            # | || [B.2.1] E6_RS   ||
 ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.1] E6_CT   ||
 cargo_pinpoint = "cargo test --test system_tests bedrock::scan"                                                       # | || [B.2.1] E6_CG   ||
@@ -438,7 +438,7 @@ matrix_cell = "integrated:sec3_invariants"                                      
 ring = "minor"                                                                                                        # | || [B.2.2] E8_RING ||
 stale_max_skips = 5                                                                                                   # | || [B.2.2] E8_SKIP ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.2] E8_STAT ||
-# || | ---[ B.2.3: Floor 0 Prelude State-Machine Error Cards (0x0001..0x0006) ]---------------------------------------- | || [B.2.3] FLR0    ||
+# || | ---[ B.2.3: Floor 0 Prelude State-Machine Error Cards (0x0001..0x0012) ]---------------------------------------- | || [B.2.3] FLR0    ||
 [[error_codes]]                                                                                                       # | || [B.2.3] EC_09   ||
 code_id = "T0.F0.DIALECT.ERR_SPLIT_OR_VOID_CFG"                                                                       # | || [B.2.3] D1_ID   ||
 subcode_hex = "0x0001"                                                                                                # | || [B.2.3] D1_HEX  ||
@@ -766,6 +766,98 @@ matrix_cell = "unit:sec3_invariants"                                            
 ring = "micro"                                                                                                        # | || [B.2.3] P2_RING ||
 stale_max_skips = 12                                                                                                  # | || [B.2.3] P2_SKIP ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.3] P2_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.3] EC_22A  ||
+code_id = "T0.F0.ORDER.ERR_DISARMED_FENCE_OR_VOID"                                                                    # | || [B.2.3] O1_ID   ||
+subcode_hex = "0x000F"                                                                                                # | || [B.2.3] O1_HEX  ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.2.3] O1_TRK  ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2.3] O1_T4   ||
+recoverable = false                                                                                                   # | || [B.2.3] O1_REC  ||
+c_header = "bedrock/prelude/order.h"                                                                                  # | || [B.2.3] O1_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.3] O1_OX_B ||
+  "O3::OMNI_ORDER_MODE_COMPILER_FENCE",                                                                               # | || [B.2.3] O1_OX_1 ||
+  "O3::OMNI_ORDER_VOID_U16",                                                                                          # | || [B.2.3] O1_OX_2 ||
+]                                                                                                                     # | || [B.2.3] O1_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.3] O1_BX_B ||
+  "B2::omni_order_validate_cfg",                                                                                      # | || [B.2.3] O1_BX_1 ||
+  "B2::omni_order_resolve_cfg",                                                                                       # | || [B.2.3] O1_BX_2 ||
+]                                                                                                                     # | || [B.2.3] O1_BX_E ||
+rust_target = "bedrock/lib.rs::order"                                                                                 # | || [B.2.3] O1_RS   ||
+ctest_pinpoint = "ctest -L floor0_prelude"                                                                            # | || [B.2.3] O1_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock"                                                               # | || [B.2.3] O1_CG   ||
+rust_impact_files = ["bedrock/lib.rs"]                                                                                # | || [B.2.3] O1_IMP  ||
+matrix_cell = "unit:sec2_never_fail"                                                                                  # | || [B.2.3] O1_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.3] O1_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.3] O1_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.3] O1_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.3] EC_22B  ||
+code_id = "T0.F0.ORDER.ERR_INVALID_MEMORY_ORDER"                                                                      # | || [B.2.3] O2_ID   ||
+subcode_hex = "0x0010"                                                                                                # | || [B.2.3] O2_HEX  ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.2.3] O2_TRK  ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2.3] O2_T4   ||
+recoverable = true                                                                                                    # | || [B.2.3] O2_REC  ||
+c_header = "bedrock/prelude/order.h"                                                                                  # | || [B.2.3] O2_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.3] O2_OX_B ||
+  "O3::OMNI_ORDER_SEQ_CST",                                                                                           # | || [B.2.3] O2_OX_1 ||
+  "O4::OMNI_ORDER_DEF_MODE",                                                                                          # | || [B.2.3] O2_OX_2 ||
+]                                                                                                                     # | || [B.2.3] O2_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.3] O2_BX_B ||
+  "B1::omni_memory_fence",                                                                                            # | || [B.2.3] O2_BX_1 ||
+  "B3::omni_order_eval_fence",                                                                                        # | || [B.2.3] O2_BX_2 ||
+]                                                                                                                     # | || [B.2.3] O2_BX_E ||
+rust_target = "bedrock/lib.rs::order"                                                                                 # | || [B.2.3] O2_RS   ||
+ctest_pinpoint = "ctest -L floor0_prelude"                                                                            # | || [B.2.3] O2_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock"                                                               # | || [B.2.3] O2_CG   ||
+rust_impact_files = ["bedrock/lib.rs"]                                                                                # | || [B.2.3] O2_IMP  ||
+matrix_cell = "unit:sec3_invariants"                                                                                  # | || [B.2.3] O2_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.3] O2_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.3] O2_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.3] O2_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.3] EC_22C  ||
+code_id = "T0.F0.BITS.ERR_DISARMED_SHIFT_TRAP_OR_VOID"                                                                # | || [B.2.3] K1_ID   ||
+subcode_hex = "0x0011"                                                                                                # | || [B.2.3] K1_HEX  ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.2.3] K1_TRK  ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2.3] K1_T4   ||
+recoverable = false                                                                                                   # | || [B.2.3] K1_REC  ||
+c_header = "bedrock/prelude/bits.h"                                                                                   # | || [B.2.3] K1_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.3] K1_OX_B ||
+  "O3::OMNI_BITS_MODE_SHIFT_TRAP",                                                                                    # | || [B.2.3] K1_OX_1 ||
+  "O3::OMNI_BITS_VOID_U16",                                                                                           # | || [B.2.3] K1_OX_2 ||
+]                                                                                                                     # | || [B.2.3] K1_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.3] K1_BX_B ||
+  "B2::omni_bits_validate_cfg",                                                                                       # | || [B.2.3] K1_BX_1 ||
+  "B2::omni_bits_resolve_cfg",                                                                                        # | || [B.2.3] K1_BX_2 ||
+]                                                                                                                     # | || [B.2.3] K1_BX_E ||
+rust_target = "bedrock/lib.rs::bits"                                                                                  # | || [B.2.3] K1_RS   ||
+ctest_pinpoint = "ctest -L floor0_prelude"                                                                            # | || [B.2.3] K1_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock"                                                               # | || [B.2.3] K1_CG   ||
+rust_impact_files = ["bedrock/lib.rs"]                                                                                # | || [B.2.3] K1_IMP  ||
+matrix_cell = "unit:sec2_never_fail"                                                                                  # | || [B.2.3] K1_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.3] K1_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.3] K1_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.3] K1_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.3] EC_22D  ||
+code_id = "T0.F0.BITS.ERR_NON_POW2_OR_SHIFT_BOUNDS"                                                                   # | || [B.2.3] K2_ID   ||
+subcode_hex = "0x0012"                                                                                                # | || [B.2.3] K2_HEX  ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.2.3] K2_TRK  ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2.3] K2_T4   ||
+recoverable = true                                                                                                    # | || [B.2.3] K2_REC  ||
+c_header = "bedrock/prelude/bits.h"                                                                                   # | || [B.2.3] K2_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.3] K2_OX_B ||
+  "O3::OMNI_BITS_MAX_SHIFT64",                                                                                        # | || [B.2.3] K2_OX_1 ||
+  "O4::OMNI_BITS_MAX_ALIGN_POW2",                                                                                     # | || [B.2.3] K2_OX_2 ||
+]                                                                                                                     # | || [B.2.3] K2_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.3] K2_BX_B ||
+  "B1::omni_align_up_size",                                                                                           # | || [B.2.3] K2_BX_1 ||
+  "B3::omni_bits_eval_align",                                                                                         # | || [B.2.3] K2_BX_2 ||
+]                                                                                                                     # | || [B.2.3] K2_BX_E ||
+rust_target = "bedrock/lib.rs::bits"                                                                                  # | || [B.2.3] K2_RS   ||
+ctest_pinpoint = "ctest -L floor0_prelude"                                                                            # | || [B.2.3] K2_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock"                                                               # | || [B.2.3] K2_CG   ||
+rust_impact_files = ["bedrock/lib.rs"]                                                                                # | || [B.2.3] K2_IMP  ||
+matrix_cell = "unit:sec3_invariants"                                                                                  # | || [B.2.3] K2_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.3] K2_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.3] K2_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.3] K2_STAT ||
 # || | ---[ B.2.4: Floor 1 Silicon Chassis Target, View, Cells, Probe & Hub Cards (0x17..0x20) ]----------------------- | || [B.2.4] FLR1    ||
 [[error_codes]]                                                                                                       # | || [B.2.4] EC_23   ||
 code_id = "T0.F1.TARGET.ERR_VOID_OR_SEAL_BREACH"                                                                      # | || [B.2.4] T1_ID   ||
@@ -1200,14 +1292,255 @@ matrix_cell = "unit:sec3_invariants"                                            
 ring = "minor"                                                                                                        # | || [B.2.5] S2_RING ||
 stale_max_skips = 5                                                                                                   # | || [B.2.5] S2_SKIP ||
 wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.5] S2_STAT ||
+# || | ---[ B.2.6: Floor 2B Scanner State-Machine Error Cards (0x02B1..0x02BA) ]--------------------------------------- | || [B.2.6] FLR2B2  ||
+[[error_codes]]                                                                                                       # | || [B.2.6] EC_45   ||
+code_id = "T0.F2B.TYPES.ERR_VOID_OR_WX_LOCK_BREACH"                                                                   # | || [B.2.6] Y1_ID   ||
+subcode_hex = "0x02B1"                                                                                                # | || [B.2.6] Y1_HEX  ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.2.6] Y1_TRK  ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2.6] Y1_T4   ||
+recoverable = false                                                                                                   # | || [B.2.6] Y1_REC  ||
+c_header = "bedrock/scan/types.h"                                                                                     # | || [B.2.6] Y1_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.6] Y1_OX_B ||
+  "O3::OMNI_SCAN_TYPES_INTERFACE_REV",                                                                                # | || [B.2.6] Y1_OX_1 ||
+  "O3::OMNI_SCAN_TYPES_MODE_WX_LOCK",                                                                                 # | || [B.2.6] Y1_OX_2 ||
+  "O3::OMNI_SCAN_TYPES_VOID_U8",                                                                                      # | || [B.2.6] Y1_OX_3 ||
+]                                                                                                                     # | || [B.2.6] Y1_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.6] Y1_BX_B ||
+  "B2::omni_scan_types_validate_cfg",                                                                                 # | || [B.2.6] Y1_BX_1 ||
+  "A1::omni_scan_types_sec1_always_pass",                                                                             # | || [B.2.6] Y1_BX_2 ||
+]                                                                                                                     # | || [B.2.6] Y1_BX_E ||
+rust_target = "bedrock/scan/types.rs::scan_types_abi"                                                                 # | || [B.2.6] Y1_RS   ||
+ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.6] Y1_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock::scan_unit"                                                    # | || [B.2.6] Y1_CG   ||
+rust_impact_files = ["bedrock/scan/types.rs"]                                                                         # | || [B.2.6] Y1_IMP  ||
+matrix_cell = "unit:sec2_never_fail"                                                                                  # | || [B.2.6] Y1_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.6] Y1_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.6] Y1_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.6] Y1_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.6] EC_46   ||
+code_id = "T0.F2B.TYPES.ERR_SCHEMA_CAP_OR_ORIGIN_CORRIDOR"                                                            # | || [B.2.6] Y2_ID   ||
+subcode_hex = "0x02B2"                                                                                                # | || [B.2.6] Y2_HEX  ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.2.6] Y2_TRK  ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2.6] Y2_T4   ||
+recoverable = true                                                                                                    # | || [B.2.6] Y2_REC  ||
+c_header = "bedrock/scan/types.h"                                                                                     # | || [B.2.6] Y2_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.6] Y2_OX_B ||
+  "O3::OMNI_SCHEMA_STR_CAP_MAX",                                                                                      # | || [B.2.6] Y2_OX_1 ||
+  "O3::OMNI_ORIGIN_LINE_CLAMP",                                                                                       # | || [B.2.6] Y2_OX_2 ||
+  "O4::OMNI_SCAN_TYPES_DEF_MODE_MASK",                                                                                # | || [B.2.6] Y2_OX_3 ||
+]                                                                                                                     # | || [B.2.6] Y2_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.6] Y2_BX_B ||
+  "B2::omni_scan_types_resolve_cfg",                                                                                  # | || [B.2.6] Y2_BX_1 ||
+  "B3::omni_scan_types_eval_vault_cols",                                                                              # | || [B.2.6] Y2_BX_2 ||
+]                                                                                                                     # | || [B.2.6] Y2_BX_E ||
+rust_target = "bedrock/scan/types.rs::SourceOrigin"                                                                   # | || [B.2.6] Y2_RS   ||
+ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.6] Y2_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock::scan_unit"                                                    # | || [B.2.6] Y2_CG   ||
+rust_impact_files = ["bedrock/scan/types.rs"]                                                                         # | || [B.2.6] Y2_IMP  ||
+matrix_cell = "unit:sec3_invariants"                                                                                  # | || [B.2.6] Y2_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.6] Y2_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.6] Y2_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.6] Y2_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.6] EC_47   ||
+code_id = "T0.F2B.PARSE.ERR_VOID_OR_ASCII_LOCK_BREACH"                                                                # | || [B.2.6] P1_ID   ||
+subcode_hex = "0x02B3"                                                                                                # | || [B.2.6] P1_HEX  ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.2.6] P1_TRK  ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2.6] P1_T4   ||
+recoverable = false                                                                                                   # | || [B.2.6] P1_REC  ||
+c_header = "bedrock/scan/parse.h"                                                                                     # | || [B.2.6] P1_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.6] P1_OX_B ||
+  "O3::OMNI_SCAN_PARSE_INTERFACE_REV",                                                                                # | || [B.2.6] P1_OX_1 ||
+  "O3::OMNI_SCAN_PARSE_MODE_ASCII_LOCK",                                                                              # | || [B.2.6] P1_OX_2 ||
+  "O3::OMNI_SCAN_PARSE_VOID_U8",                                                                                      # | || [B.2.6] P1_OX_3 ||
+]                                                                                                                     # | || [B.2.6] P1_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.6] P1_BX_B ||
+  "B3::omni_scan_parse_validate_cfg",                                                                                 # | || [B.2.6] P1_BX_1 ||
+  "B3::omni_scan_parse_eval_ascii_span",                                                                              # | || [B.2.6] P1_BX_2 ||
+]                                                                                                                     # | || [B.2.6] P1_BX_E ||
+rust_target = "bedrock/scan/parse.rs::validate_ascii_span"                                                            # | || [B.2.6] P1_RS   ||
+ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.6] P1_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock::scan_unit"                                                    # | || [B.2.6] P1_CG   ||
+rust_impact_files = ["bedrock/scan/parse.rs"]                                                                         # | || [B.2.6] P1_IMP  ||
+matrix_cell = "unit:sec2_never_fail"                                                                                  # | || [B.2.6] P1_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.6] P1_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.6] P1_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.6] P1_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.6] EC_48   ||
+code_id = "T0.F2B.PARSE.ERR_ASCII_SPAN_OR_RADIX_BOUNDS"                                                               # | || [B.2.6] P2_ID   ||
+subcode_hex = "0x02B4"                                                                                                # | || [B.2.6] P2_HEX  ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.2.6] P2_TRK  ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2.6] P2_T4   ||
+recoverable = true                                                                                                    # | || [B.2.6] P2_REC  ||
+c_header = "bedrock/scan/parse.h"                                                                                     # | || [B.2.6] P2_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.6] P2_OX_B ||
+  "O3::OMNI_SCAN_ASCII_MAX",                                                                                          # | || [B.2.6] P2_OX_1 ||
+  "O3::OMNI_SCAN_PARSE_HEX_MAX_NIB_U64",                                                                              # | || [B.2.6] P2_OX_2 ||
+  "O4::OMNI_SCAN_PARSE_ALLOW_TAB_CR",                                                                                 # | || [B.2.6] P2_OX_3 ||
+]                                                                                                                     # | || [B.2.6] P2_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.6] P2_BX_B ||
+  "B2::omni_parse_u64_slice",                                                                                         # | || [B.2.6] P2_BX_1 ||
+  "B2::omni_parse_hex_u64_slice",                                                                                     # | || [B.2.6] P2_BX_2 ||
+]                                                                                                                     # | || [B.2.6] P2_BX_E ||
+rust_target = "bedrock/scan/parse.rs::parse_u64_slice"                                                                # | || [B.2.6] P2_RS   ||
+ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.6] P2_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock::scan_unit"                                                    # | || [B.2.6] P2_CG   ||
+rust_impact_files = ["bedrock/scan/parse.rs"]                                                                         # | || [B.2.6] P2_IMP  ||
+matrix_cell = "unit:sec3_invariants"                                                                                  # | || [B.2.6] P2_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.6] P2_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.6] P2_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.6] P2_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.6] EC_49   ||
+code_id = "T0.F2B.VAULT.ERR_VOID_OR_WX_CURSOR_BREACH"                                                                 # | || [B.2.6] V1_ID   ||
+subcode_hex = "0x02B5"                                                                                                # | || [B.2.6] V1_HEX  ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.2.6] V1_TRK  ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2.6] V1_T4   ||
+recoverable = false                                                                                                   # | || [B.2.6] V1_REC  ||
+c_header = "bedrock/scan/vault.h"                                                                                     # | || [B.2.6] V1_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.6] V1_OX_B ||
+  "O3::OMNI_SCAN_VAULT_INTERFACE_REV",                                                                                # | || [B.2.6] V1_OX_1 ||
+  "O3::OMNI_SCAN_VAULT_MODE_WX_LOCK",                                                                                 # | || [B.2.6] V1_OX_2 ||
+  "O3::OMNI_SCAN_VAULT_VOID_U8",                                                                                      # | || [B.2.6] V1_OX_3 ||
+]                                                                                                                     # | || [B.2.6] V1_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.6] V1_BX_B ||
+  "B3::omni_scan_vault_validate_cfg",                                                                                 # | || [B.2.6] V1_BX_1 ||
+  "B2::omni_tablet_vault_cursor_step",                                                                                # | || [B.2.6] V1_BX_2 ||
+]                                                                                                                     # | || [B.2.6] V1_BX_E ||
+rust_target = "bedrock/scan/vault.rs::TabletVaultCursor::step"                                                        # | || [B.2.6] V1_RS   ||
+ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.6] V1_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock::scan_unit"                                                    # | || [B.2.6] V1_CG   ||
+rust_impact_files = ["bedrock/scan/vault.rs"]                                                                         # | || [B.2.6] V1_IMP  ||
+matrix_cell = "unit:sec2_never_fail"                                                                                  # | || [B.2.6] V1_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.6] V1_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.6] V1_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.6] V1_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.6] EC_50   ||
+code_id = "T0.F2B.VAULT.ERR_POLICY_CONFLICT_OR_WALL_CORRIDOR"                                                         # | || [B.2.6] V2_ID   ||
+subcode_hex = "0x02B6"                                                                                                # | || [B.2.6] V2_HEX  ||
+macro_sentinel = "0xF9"                                                                                               # | || [B.2.6] V2_TRK  ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2.6] V2_T4   ||
+recoverable = true                                                                                                    # | || [B.2.6] V2_REC  ||
+c_header = "bedrock/scan/vault.h"                                                                                     # | || [B.2.6] V2_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.6] V2_OX_B ||
+  "O3::OMNI_SCAN_VAULT_MAX_BLOCK",                                                                                    # | || [B.2.6] V2_OX_1 ||
+  "O4::OMNI_SCAN_VAULT_STRICT_143",                                                                                   # | || [B.2.6] V2_OX_2 ||
+  "O4::OMNI_SCAN_ALLOW_LEGACY_VAULT",                                                                                 # | || [B.2.6] V2_OX_3 ||
+]                                                                                                                     # | || [B.2.6] V2_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.6] V2_BX_B ||
+  "B1::omni_validate_tablet_row",                                                                                     # | || [B.2.6] V2_BX_1 ||
+  "B3::omni_scan_vault_eval_row",                                                                                     # | || [B.2.6] V2_BX_2 ||
+]                                                                                                                     # | || [B.2.6] V2_BX_E ||
+rust_target = "bedrock/scan/vault.rs::validate_tablet_row"                                                            # | || [B.2.6] V2_RS   ||
+ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.6] V2_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock::scan_unit"                                                    # | || [B.2.6] V2_CG   ||
+rust_impact_files = ["bedrock/scan/vault.rs"]                                                                         # | || [B.2.6] V2_IMP  ||
+matrix_cell = "unit:sec3_invariants"                                                                                  # | || [B.2.6] V2_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.6] V2_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.6] V2_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.6] V2_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.6] EC_51   ||
+code_id = "T0.F2B.IDENTITY.ERR_VOID_OR_WX_SCHEMA_BREACH"                                                              # | || [B.2.6] I1_ID   ||
+subcode_hex = "0x02B7"                                                                                                # | || [B.2.6] I1_HEX  ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.2.6] I1_TRK  ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2.6] I1_T4   ||
+recoverable = false                                                                                                   # | || [B.2.6] I1_REC  ||
+c_header = "bedrock/scan/identity.h"                                                                                  # | || [B.2.6] I1_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.6] I1_OX_B ||
+  "O3::OMNI_SCAN_IDENTITY_INTERFACE_REV",                                                                             # | || [B.2.6] I1_OX_1 ||
+  "O3::OMNI_SCAN_IDENTITY_MODE_WX_LOCK",                                                                              # | || [B.2.6] I1_OX_2 ||
+  "O3::OMNI_SCAN_IDENTITY_VOID_U8",                                                                                   # | || [B.2.6] I1_OX_3 ||
+]                                                                                                                     # | || [B.2.6] I1_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.6] I1_BX_B ||
+  "B2::omni_scan_identity_validate_cfg",                                                                              # | || [B.2.6] I1_BX_1 ||
+  "B1::omni_parse_schema_identity_toml",                                                                              # | || [B.2.6] I1_BX_2 ||
+]                                                                                                                     # | || [B.2.6] I1_BX_E ||
+rust_target = "bedrock/scan/identity.rs::parse_schema_identity_toml"                                                  # | || [B.2.6] I1_RS   ||
+ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.6] I1_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock::scan_unit"                                                    # | || [B.2.6] I1_CG   ||
+rust_impact_files = ["bedrock/scan/identity.rs"]                                                                      # | || [B.2.6] I1_IMP  ||
+matrix_cell = "unit:sec2_never_fail"                                                                                  # | || [B.2.6] I1_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.6] I1_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.6] I1_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.6] I1_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.6] EC_52   ||
+code_id = "T0.F2B.IDENTITY.ERR_INCOMPLETE_OR_TWIN_PARITY_DRIFT"                                                       # | || [B.2.6] I2_ID   ||
+subcode_hex = "0x02B8"                                                                                                # | || [B.2.6] I2_HEX  ||
+macro_sentinel = "0xFB"                                                                                               # | || [B.2.6] I2_TRK  ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2.6] I2_T4   ||
+recoverable = true                                                                                                    # | || [B.2.6] I2_REC  ||
+c_header = "bedrock/scan/identity.h"                                                                                  # | || [B.2.6] I2_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.6] I2_OX_B ||
+  "O3::OMNI_SCAN_IDENTITY_CORE_FIELDS",                                                                               # | || [B.2.6] I2_OX_1 ||
+  "O4::OMNI_SCAN_IDENTITY_REQUIRE_COMPLETE",                                                                          # | || [B.2.6] I2_OX_2 ||
+  "O4::OMNI_SCAN_IDENTITY_ALLOW_ROOM11",                                                                              # | || [B.2.6] I2_OX_3 ||
+]                                                                                                                     # | || [B.2.6] I2_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.6] I2_BX_B ||
+  "B1::omni_parse_schema_identity_tablet",                                                                            # | || [B.2.6] I2_BX_1 ||
+  "B3::omni_scan_identity_eval_pair",                                                                                 # | || [B.2.6] I2_BX_2 ||
+]                                                                                                                     # | || [B.2.6] I2_BX_E ||
+rust_target = "bedrock/scan/identity.rs::parse_schema_identity_tablet"                                                # | || [B.2.6] I2_RS   ||
+ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.6] I2_CT   ||
+cargo_pinpoint = "cargo test --test unit_tests bedrock::scan_unit"                                                    # | || [B.2.6] I2_CG   ||
+rust_impact_files = ["bedrock/scan/identity.rs"]                                                                      # | || [B.2.6] I2_IMP  ||
+matrix_cell = "unit:sec3_invariants"                                                                                  # | || [B.2.6] I2_CELL ||
+ring = "micro"                                                                                                        # | || [B.2.6] I2_RING ||
+stale_max_skips = 12                                                                                                  # | || [B.2.6] I2_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.6] I2_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.6] EC_53   ||
+code_id = "T0.F2B.SCAN.ERR_SEAL_BREACH_OR_VOID_HUB"                                                                   # | || [B.2.6] H1_ID   ||
+subcode_hex = "0x02B9"                                                                                                # | || [B.2.6] H1_HEX  ||
+macro_sentinel = "0xF3"                                                                                               # | || [B.2.6] H1_TRK  ||
+t4_state = "NULL:TRIPWIRE"                                                                                            # | || [B.2.6] H1_T4   ||
+recoverable = false                                                                                                   # | || [B.2.6] H1_REC  ||
+c_header = "bedrock/scan/scan.h"                                                                                      # | || [B.2.6] H1_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.6] H1_OX_B ||
+  "O3::OMNI_SCAN_HUB_INTERFACE_REV",                                                                                  # | || [B.2.6] H1_OX_1 ||
+  "O3::OMNI_SCAN_MASK_ALL",                                                                                           # | || [B.2.6] H1_OX_2 ||
+  "O3::OMNI_SCAN_POISON_REV",                                                                                         # | || [B.2.6] H1_OX_3 ||
+]                                                                                                                     # | || [B.2.6] H1_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.6] H1_BX_B ||
+  "A1::omni_scan_hub_sec1_always_pass",                                                                               # | || [B.2.6] H1_BX_1 ||
+  "A2::omni_scan_validate_cfg",                                                                                       # | || [B.2.6] H1_BX_2 ||
+]                                                                                                                     # | || [B.2.6] H1_BX_E ||
+rust_target = "bedrock/scan/mod.rs::scan_hub"                                                                         # | || [B.2.6] H1_RS   ||
+ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.6] H1_CT   ||
+cargo_pinpoint = "cargo test --test system_tests bedrock::scan"                                                       # | || [B.2.6] H1_CG   ||
+rust_impact_files = ["bedrock/scan/mod.rs"]                                                                           # | || [B.2.6] H1_IMP  ||
+matrix_cell = "unit:sec2_never_fail"                                                                                  # | || [B.2.6] H1_CELL ||
+ring = "minor"                                                                                                        # | || [B.2.6] H1_RING ||
+stale_max_skips = 5                                                                                                   # | || [B.2.6] H1_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.6] H1_STAT ||
+[[error_codes]]                                                                                                       # | || [B.2.6] EC_54   ||
+code_id = "T0.F2B.SCAN.ERR_INCOHERENT_STAGE_MASK"                                                                     # | || [B.2.6] H2_ID   ||
+subcode_hex = "0x02BA"                                                                                                # | || [B.2.6] H2_HEX  ||
+macro_sentinel = "0xF4"                                                                                               # | || [B.2.6] H2_TRK  ||
+t4_state = "-1:THROW"                                                                                                 # | || [B.2.6] H2_T4   ||
+recoverable = true                                                                                                    # | || [B.2.6] H2_REC  ||
+c_header = "bedrock/scan/scan.h"                                                                                      # | || [B.2.6] H2_HDR  ||
+opening_axioms = [                                                                                                    # | || [B.2.6] H2_OX_B ||
+  "O3::OMNI_SCAN_COHERENT_STATES",                                                                                    # | || [B.2.6] H2_OX_1 ||
+  "O3::OMNI_SCAN_UPSTREAM_LEAVES_MASK",                                                                               # | || [B.2.6] H2_OX_2 ||
+  "O4::OMNI_SCAN_DEF_MASK",                                                                                           # | || [B.2.6] H2_OX_3 ||
+]                                                                                                                     # | || [B.2.6] H2_OX_E ||
+body_functions = [                                                                                                    # | || [B.2.6] H2_BX_B ||
+  "O4::omni_scan_mask_is_coherent",                                                                                   # | || [B.2.6] H2_BX_1 ||
+  "A2::omni_scan_resolve_cfg",                                                                                        # | || [B.2.6] H2_BX_2 ||
+]                                                                                                                     # | || [B.2.6] H2_BX_E ||
+rust_target = "bedrock/scan/mod.rs::scan_hub"                                                                         # | || [B.2.6] H2_RS   ||
+ctest_pinpoint = "ctest -L floor2_scan"                                                                               # | || [B.2.6] H2_CT   ||
+cargo_pinpoint = "cargo test --test system_tests bedrock::scan"                                                       # | || [B.2.6] H2_CG   ||
+rust_impact_files = ["bedrock/scan/mod.rs"]                                                                           # | || [B.2.6] H2_IMP  ||
+matrix_cell = "unit:sec3_invariants"                                                                                  # | || [B.2.6] H2_CELL ||
+ring = "minor"                                                                                                        # | || [B.2.6] H2_RING ||
+stale_max_skips = 5                                                                                                   # | || [B.2.6] H2_SKIP ||
+wiring_status = "c_aligned_rust_pending"                                                                              # | || [B.2.6] H2_STAT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.3] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Lists every fault code beside the exact C header, Rust target, and pinpoint test so     : || [B.3] HUMAN     ||
 # ||   :   wiring stays calm and predictable instead of breaking everything blindly at once.                            : || [B.3] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Couples 13 Macro Tryte5 trunks to hierarchical Stage 1..2 leaf codes,    : || [B.3] ENGINE    ||
 # ||   :   explicitly queuing deferred Stage 3 Rust impact files and bounded Stale-Check skip ceilings.                 : || [B.3] ENGINE+   ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | trunks=13 | codes=40 | no_leak=true                 : || [B.3] CONTRACT  ||
-# ||   : 13 Macro trunks and 40 running error cards mapped cleanly; yielding to Block 4 DAR verification bench.         : || [B.3] HANDOFF   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | trunks=13 | codes=54 | no_leak=true                 : || [B.3] CONTRACT  ||
+# ||   : 13 Macro trunks and 54 running error cards mapped cleanly; yielding to Block 4 DAR verification bench.         : || [B.3] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.3] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -1217,7 +1550,7 @@ wiring_status = "c_aligned_rust_pending"                                        
 # +=======================================================================================================================+===================+
 # || +---[ A.0: Ledger 4x4 Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]-----------------------+ || [A.0] QA_INDEX  ||
 # || | - [class]   toml_audit : Running error-code ledger (`[audit.invariants]` + 4x4 proofs + DAR + Proof Sheet).      | || [A.0] HOST_CLS  ||
-# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 13 trunks, 40 running codes & Stale-Check ceilings.  | || [A.0] STEP_1    ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 13 trunks, 54 running codes & Stale-Check ceilings.  | || [A.0] STEP_1    ||
 # || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` orphan code, zero-skip bypass & premature wiring.    | || [A.0] STEP_2    ||
 # || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` live `omnicheck fmt/toml/seal` + floor CTest checks. | || [A.0] STEP_3    ||
 # || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
@@ -1225,14 +1558,14 @@ wiring_status = "c_aligned_rust_pending"                                        
 # || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Section 1 - Always Pass (Trunk, Code & Stale Bounds) | Z=0 ALWAYS_PASS ]-----------------------+ || [A.1] VERIFY    ||
-# || | DOC: WHAT - Pins `13` Tryte5 trunks, `40` running codes, `143`-col geometry & bounded Stale-Check ceilings.      | || [A.1] DOC_WHAT  ||
+# || | DOC: WHAT - Pins `13` Tryte5 trunks, `54` running codes, `143`-col geometry & bounded Stale-Check ceilings.      | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately on broken sentinel or stale-policy bounds.    | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.invariants]` mirrors Block 2 `[ledger_bounds]` & `[stale_policy]` cleanly before Stage 3.    | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Checked Ledger & Stale Policy Bounds ([audit.invariants]) ]--------------------------------- | || [A.1.1] INVAR   ||
 [audit.invariants]                                                                                                    # | || [A.1.1] TABLE   ||
 macro_sentinel_count = 13                                                                                             # | || [A.1.1] TRUNKS  ||
-seeded_error_codes = 40                                                                                               # | || [A.1.1] CODES   ||
-c_aligned_count = 40                                                                                                  # | || [A.1.1] C_ALN   ||
+seeded_error_codes = 54                                                                                               # | || [A.1.1] CODES   ||
+c_aligned_count = 54                                                                                                  # | || [A.1.1] C_ALN   ||
 rust_wired_count = 0                                                                                                  # | || [A.1.1] RS_WIR  ||
 micro_leaf_max_skips = 12                                                                                             # | || [A.1.1] SKP_MIC ||
 minor_floor_max_skips = 5                                                                                             # | || [A.1.1] SKP_MIN ||
@@ -1261,7 +1594,7 @@ omnicheck_toml = "omnicheck toml include/error_codes.toml -v"                   
 omnicheck_seal = "omnicheck seal --verify include/error_codes.toml"                                                   # | || [A.3.1] SEALCHK ||
 stage1_ctest_scan = "ctest --test-dir ../target/cmake_track0 -L floor2_scan --output-on-failure"                      # | || [A.3.1] CTSCAN  ||
 stage1_ctest_readers = "ctest --test-dir ../target/cmake_track0 -L floor4_readers"                                    # | || [A.3.1] CTRDR   ||
-relational_invariant = "13 trunks & 40 codes match Stage 1..2 C headers + queued Stage 3 Rust"                        # | || [A.3.1] REL_INV ||
+relational_invariant = "13 trunks & 54 codes match Stage 1..2 C headers + queued Stage 3 Rust"                        # | || [A.3.1] REL_INV ||
 below_clear_action = "hold 0:AWAIT (VALID/UNSOUND) until Stage 3 wires bedrock/*.rs"                                  # | || [A.3.1] FLAG    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
@@ -1345,7 +1678,7 @@ downstream_consumers = [                                                        
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> all C headers, Rust bedrock/*.rs & 4x4 Cargo pinpoints wired green"                     # | || [C.2.1] POS_1   ||
-await_0 = "0:AWAIT -> Stage 1..2 seeded (13 trunks, 40 codes); growing ahead of Stage 3 Rust"                         # | || [C.2.1] POS_2   ||
+await_0 = "0:AWAIT -> Stage 1..2 seeded (13 trunks, 54 codes); growing ahead of Stage 3 Rust"                         # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit catches orphan trunk, missing O.x/B.x, or drift"                    # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT awaits fix; Double HALT <-- + --> locks Error Ledger release"                   # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
@@ -1363,7 +1696,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) locks Error Ledger release
 # || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+UNSOUND)"                                                   # | || [C.3.1] PROOF   ||
-body_ref = "Block 3 B.1..B.2 (13 Macro trunks 0xF3..0xFF | 40 Stage 1..2 codes | Rust queued)"                        # | || [C.3.1] BODY    ||
+body_ref = "Block 3 B.1..B.2 (13 Macro trunks 0xF3..0xFF | 54 Stage 1..2 codes | Rust queued)"                        # | || [C.3.1] BODY    ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "0:AWAIT"                                                                                                  # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
@@ -1380,7 +1713,7 @@ status = "TRACK0_ERROR_LEDGER_STAGE1_SEEDED"                                    
 # ||   : For Everyday Builders: Keeps our growing cheat sheet honest while C headers align ahead of Rust wiring.        : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Holds calm `0:AWAIT` equilibrium across 4 consumers & 13 Macro trunks.    : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : All Track 0 C headers, Rust bedrock/*.rs & 4x4 Cargo pinpoints wired green. : || [C.5] WIT_P1    ||
-# ||   : - witness_await    (0:AWAIT)     : Stage 1..2 seeded cleanly (13 trunks, 40 codes); growing floor-by-floor.    : || [C.5] WIT_0     ||
+# ||   : - witness_await    (0:AWAIT)     : Stage 1..2 seeded cleanly (13 trunks, 54 codes); growing floor-by-floor.    : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk flags orphan trunk, missing O.x/B.x link, or count drift.      : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Unbounded skip cap, W^X violation, or broken V2 seal locks the ledger.      : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key Mark 13:13 (open:WEB) [C101.195[+0-+-]]                                                   : || [C.5] 3RD_KEY   ||

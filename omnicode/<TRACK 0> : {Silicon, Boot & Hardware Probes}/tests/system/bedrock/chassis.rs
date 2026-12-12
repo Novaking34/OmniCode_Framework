@@ -17,7 +17,7 @@
 // || | @coordinate    16% of Cycle 0 toward 1.0.0                                                                      | ||                 ||
 // || | @interface_rev Rev 5                                                                                            | ||                 ||
 // || | @created       2026-11-26                                                                                       | ||                 ||
-// || | @updated       2026-11-26                                                                                       | ||                 ||
+// || | @updated       2026-12-10                                                                                       | ||                 ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | ||                 ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | ||                 ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -240,7 +240,7 @@ fn test_sys_chassis_sec1_always_pass_c_cxx_standalone_matrix() {                
     for std_flag in SYS_CHASSIS_C_STDS {                                                                             // | || [A.3] T1_CLP    ||
         let (pcode, pout, perr) = common::compile_and_run_c_prelude("gcc", std_flag);                                // | || [A.3] T1_PRUN   ||
         assert_eq!(pcode, 0, "gcc -std={std_flag} prelude failed: {perr}");                                          // | || [A.3] T1_P0     ||
-        assert!(pout.contains("TRACK0_C_PRELUDE_OK rev=5 mask=0x3F"));                                               // | || [A.3] T1_POUT   ||
+        assert!(pout.contains("TRACK0_C_PRELUDE_OK rev=5 mask=0xFF"));                                               // | || [A.3] T1_POUT   ||
         let (code, out, err) = common::compile_and_run_c_chassis("gcc", std_flag);                                   // | || [A.3] T1_CRUN   ||
         assert_eq!(code, 0, "gcc -std={std_flag} chassis failed: {err}");                                            // | || [A.3] T1_C0     ||
         assert!(out.contains("TRACK0_C_CHASSIS_OK rev=5") && out.contains("slab=576"));                              // | || [A.3] T1_COUT   ||
@@ -248,7 +248,7 @@ fn test_sys_chassis_sec1_always_pass_c_cxx_standalone_matrix() {                
     for std_flag in SYS_CHASSIS_CXX_STDS {                                                                           // | || [A.3] T1_XLP    ||
         let (pcode, pout, perr) = common::compile_and_run_c_prelude("g++", std_flag);                                // | || [A.3] T1_XPRUN  ||
         assert_eq!(pcode, 0, "g++ -std={std_flag} prelude failed: {perr}");                                          // | || [A.3] T1_XP0    ||
-        assert!(pout.contains("TRACK0_C_PRELUDE_OK rev=5 mask=0x3F"));                                               // | || [A.3] T1_XPOUT  ||
+        assert!(pout.contains("TRACK0_C_PRELUDE_OK rev=5 mask=0xFF"));                                               // | || [A.3] T1_XPOUT  ||
         let (code, out, err) = common::compile_and_run_c_chassis("g++", std_flag);                                   // | || [A.3] T1_XRUN   ||
         assert_eq!(code, 0, "g++ -std={std_flag} chassis failed: {err}");                                            // | || [A.3] T1_X0     ||
         assert!(out.contains("TRACK0_C_CHASSIS_OK rev=5") && out.contains("slab=576"));                              // | || [A.3] T1_XOUT   ||
@@ -273,6 +273,8 @@ fn test_sys_chassis_sec3_invariants_floor0_1_headers_and_registry() {           
         "prelude/attrs.h",                                                                                           // | || [A.3] T3_F0C    ||
         "prelude/triad.h",                                                                                           // | || [A.3] T3_F0D    ||
         "prelude/width.h",                                                                                           // | || [A.3] T3_F0E    ||
+        "prelude/order.h",                                                                                           // | || [A.3] T3_F0O    ||
+        "prelude/bits.h",                                                                                            // | || [A.3] T3_F0P    ||
         "prelude/bytes.h",                                                                                           // | || [A.3] T3_F0F    ||
         "prelude/trit_lift.h",                                                                                       // | || [A.3] T3_F0G    ||
         SYS_FLOOR1_HEADER,                                                                                           // | || [A.3] T3_F1A    ||

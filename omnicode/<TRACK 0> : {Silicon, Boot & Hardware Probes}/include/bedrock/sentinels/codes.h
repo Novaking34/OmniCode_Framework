@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-08                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -46,7 +46,7 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
 // || | @seams         in: bedrock/prelude.h | out: sentinels/{dispatch,table}.h, sentinels.h, scan.h, readers/sentinels| || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; zero `\` cont).| || [M.6] INVAR 1   ||
-// || |                2. Depends strictly on Floor 0 prelude.h (0x3F); ZERO reverse #include of scan.h or upper layers.| || [M.6] INVAR 2   ||
+// || |                2. Depends strictly on Floor 0 prelude.h (0xFF); ZERO reverse #include of scan.h or upper layers.| || [M.6] INVAR 2   ||
 // || |                3. Payload 0..242 (3^5=243) & out-of-band sentinels 243..255 cleanly partition all 256 octets.   | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
@@ -82,7 +82,7 @@
 // || +---[ O.0: Opening Index & Floor 2A Leaf 0 Codes Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]----+ || [REQ] O.0 INDEX ||
 // || | - [class]  c_header                     : Freestanding C99..C23 + C++11..23 + ASM Floor 2A Leaf 0 codes leaf.   | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] File Doc & Guard       : Hoverable @file docstring + once-guard closed at EOF in Block 5.      | || [O.0] ITEM_1    ||
-// || | - [O.2]    Floor 0 Intake & Extern-C    : Includes bedrock/prelude.h (0x3F) & opens C++ extern "C" under !ASM.  | || [O.0] ITEM_2    ||
+// || | - [O.2]    Floor 0 Intake & Extern-C    : Includes bedrock/prelude.h (0xFF) & opens C++ extern "C" under !ASM.  | || [O.0] ITEM_2    ||
 // || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, Tryte5 243+13=256, 0xF3..0xFF pins, mode bits, PODs & probes.  | || [O.0] ITEM_3    ||
 // || | - [O.4]    Policy Seam, Clamps & PODs   : Config seam, 3 codes policy valves + clamps & 8B/20B Twin-Rail PODs.  | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate     : Dual-audience Tryte5 model + verified class=c_header intake posture.  | || [O.0] ITEM_5    ||
@@ -96,9 +96,9 @@
 #define OMNICODE_TRACK0_BEDROCK_SENTINELS_CODES_H                                                                  // ==| || [PIN] ONCE_GUARD||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Floor 0 Prelude Intake & Polyglot Extern-C Baton | Z=0 FIREWALL ]--------------------------------------+ || [O.2] FIREWALL  ||
-// || | DOC: WHAT - Pulls Floor 0 bedrock/prelude.h (0x3F baton) and opens C++ extern "C" cleanly inside !__ASSEMBLER__.| || [O.2] DOC_WHAT  ||
+// || | DOC: WHAT - Pulls Floor 0 bedrock/prelude.h (0xFF baton) and opens C++ extern "C" cleanly inside !__ASSEMBLER__.| || [O.2] DOC_WHAT  ||
 // || | DOC: WHY  - Enforces strict downward DAG (Floor 2A Leaf 0 -> Floor 0 prelude.h) while keeping GAS .S pure.      | || [O.2] DOC_WHY   ||
-// || | DOC: HOW  - Includes prelude.h before !__ASSEMBLER__ so ASM inherits Rev 5, OMNI_U_CONST & 0x3F prelude seal.   | || [O.2] DOC_HOW   ||
+// || | DOC: HOW  - Includes prelude.h before !__ASSEMBLER__ so ASM inherits Rev 5, OMNI_U_CONST & 0xFF prelude seal.   | || [O.2] DOC_HOW   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] BATON_OPN ||
@@ -186,8 +186,8 @@ extern "C" {                                                                    
 #define OMNI_CODES_FLIGHT_CARD_BYTES OMNI_U_CONST(20)                                                                // | || [PIN] FC_20B    ||
 /** @brief Canonical Floor 2A Leaf 0 baton bit (0x01 = Tryte5 & 0xF3..0xFF byte foundation). */                      // | || [O.3.1] DOC_BTN ||
 #define OMNI_CODES_BATON_BIT OMNI_U_CONST(1)                                                                         // | || [PIN] BATON_01  ||
-/** @brief Required upstream Floor 0 prelude.h frontier mask beneath Floor 2A (0x3F = 63). */                        // | || [O.3.1] DOC_UPM ||
-#define OMNI_CODES_UPSTREAM_PRELUDE_MASK OMNI_U_CONST(63)                                                            // | || [PIN] UP_0X3F   ||
+/** @brief Required upstream Floor 0 prelude.h frontier mask beneath Floor 2A (0xFF = 255). */                       // | || [O.3.1] DOC_UPM ||
+#define OMNI_CODES_UPSTREAM_PRELUDE_MASK OMNI_U_CONST(255)                                                           // | || [PIN] UP_0XFF   ||
 // || | ---[ O.3.2: Hoverable Codes Axiom Enum Mirrors, Sentinel Code Enum & Fault-Probe Tokens ]---------------------- | || [O.3.2] AX_MIR  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 /** @brief Typed compile-time mirror of O.3.1 Tryte5, sentinel, POD & baton pins for clangd. */                      // | || [O.3.2] DOC_AXE ||
@@ -203,7 +203,7 @@ enum omnicode_sentinels_codes_axioms {                                          
   OMNI_CODES_AXIOM_CFG_BYTES = 8,      /**< Stack-only codes cfg POD byte size (8B, 0 pad). */                       // | || [O.3.2] AX_CFG8 ||
   OMNI_CODES_AXIOM_FC_BYTES = 20,      /**< Stack-only codes Flight Card byte size (20B, 0 pad). */                  // | || [O.3.2] AX_FC20 ||
   OMNI_CODES_AXIOM_BATON_BIT = 1,      /**< Floor 2A Leaf 0 baton bit (0x01). */                                     // | || [O.3.2] AX_BT01 ||
-  OMNI_CODES_AXIOM_PRELUDE_MASK = 63   /**< Required upstream Floor 0 frontier mask (0x3F = 63). */                  // | || [O.3.2] AX_UP3F ||
+  OMNI_CODES_AXIOM_PRELUDE_MASK = 255 /**< Required upstream Floor 0 mask (0xFF = 255). */                           // | || [O.3.2] AX_UPFF ||
 };                                                                                                                   // | || [O.3.2] AX_END  ||
 /** @brief Typed C/C++ enum mirroring all 13 immutable out-of-band sentinel bytes (0xF3..0xFF). */                   // | || [O.3.2] DOC_SCE ||
 typedef enum omnicode_sentinel_code {                                                                                // | || [O.3.2] SC_OPN  ||
@@ -318,7 +318,7 @@ typedef enum omnicode_codes_status {                                            
 } omnicode_codes_status_t;                                                                                           // | || [O.4.3] ST_END  ||
 /** @brief Quad-state CPI- perceptual rail (CLEAR +1 / CATCH 0 / THROW -1 / TRIP NULL). */                           // | || [O.4.3] DOC_CPI ||
 typedef enum omnicode_codes_cpi_signal {                                                                             // | || [O.4.3] CPI_ENM ||
-  OMNI_CODES_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed Tryte5 243+13=256 & 0x3F ground clear. */                   // | || [+1] CPI_CLEAR  ||
+  OMNI_CODES_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed Tryte5 243+13=256 & 0xFF ground clear. */                   // | || [+1] CPI_CLEAR  ||
   OMNI_CODES_CPI_CATCH = 0,  /**< 0:CATCH: Conscious hold on injected override or narrowed mode. */                  // | || [0] CPI_CATCH   ||
   OMNI_CODES_CPI_THROW = -1, /**< -1:THROW: Kinetic boundary signal on corridor or slot drift. */                    // | || [-1] CPI_THROW  ||
   OMNI_CODES_CPI_TRIP = -2   /**< NULL:TRIP (-2): Mandatory fail-closed breaker on void/unlock. */                   // | || [NULL] CPI_TRIP ||
@@ -338,7 +338,7 @@ typedef struct omnicode_codes_flight_card {                                     
   uint8_t sentinel_count;  /**< Immutable out-of-band sentinel count == 13 (byte 6). */                              // | || [FC] SENT_13    ||
   uint8_t plane_mode_mask; /**< Resolved active plane mode mask in [0x08..0x0F] (byte 7). */                         // | || [FC] PLANE_MD   ||
   uint8_t escape_policy;   /**< Resolved 0xF7 escape policy in [0..1] (byte 8). */                                   // | || [FC] ESC_POL    ||
-  uint8_t upstream_mask;   /**< Active upstream Floor 0 prelude.h frontier mask 0x3F (byte 9). */                    // | || [FC] UP_MASK    ||
+  uint8_t upstream_mask;   /**< Active upstream Floor 0 prelude.h frontier mask 0xFF (byte 9). */                    // | || [FC] UP_MASK    ||
   uint8_t source;          /**< Provenance omnicode_codes_source_t (0/1/2, byte 10). */                              // | || [FC] SOURCE     ||
   uint8_t commit_ok;       /**< Closing commit latch (1=pass_on/rest, 0=refused/locked, byte 11). */                 // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;      /**< Block 4 A.1 static/radix caliber verdict in {-2,+1} (byte 12). */                    // | || [FC] SEC1_VFY   ||
@@ -367,7 +367,7 @@ typedef struct omnicode_codes_flight_card {                                     
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Sets one clear border between normal packed data (0..242) and thirteen reserved stop   : || [O.5] HUMAN     ||
 // ||   :   lights (243..255) while locking the universal 0xFF void alarm armed so control codes never blur as data.    : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 2A Leaf 0 over prelude (0x3F):  : || [O.5] ENGINE    ||
+// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 2A Leaf 0 over prelude (0xFF):  : || [O.5] ENGINE    ||
 // ||   :   ASM-safe Tryte5 243+13=256 pins, 0xF3..0xFF enums, clamped policy valves, Twin-Rail enums & 8B/20B PODs.    : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
@@ -606,7 +606,7 @@ omni_codes_protocol_status(const omnicode_codes_cfg_t *cfg) OMNI_NOEXCEPT {     
 // ||   : For Everyday Builders: Turns the 243 data bytes & 13 stop lights into fast four-state checks that convert     : || [B.4] HUMAN     ||
 // ||   :   codes to slots and enforce escape/null policies before touching any caller output memory.                   : || [B.4] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Pure Y-Space lowering Tryte5 predicates, 13-slot bijection, atomic      : || [B.4] ENGINE    ||
-// ||   :   OMNI_RESTRICT policy resolution, monotone t4_meet & O(1) eval_byte cleanly atop Floor 0 prelude.h (0x3F).   : || [B.4] ENGINE+   ||
+// ||   :   OMNI_RESTRICT policy resolution, monotone t4_meet & O(1) eval_byte cleanly atop Floor 0 prelude.h (0xFF).   : || [B.4] ENGINE+   ||
 // ||   : @body_contract class=c_header | archetype=operational | subsystems=3 | zero_heap=true | omni_null=true        : || [B.4] CONTRACT  ||
 // ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
@@ -627,11 +627,11 @@ omni_codes_protocol_status(const omnicode_codes_cfg_t *cfg) OMNI_NOEXCEPT {     
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static Tryte5, Floor 0 Seal & POD Pins) | Z=0 ALWAYS_PASS ]----------+ || [A.1] VERIFY    ||
-// || | DOC: WHAT - Locks 9 zero-cost OMNI_STATIC_ASSERT calipers + O(1) sec1_always_pass() over O.3..O.4 & 0x3F seal.  | || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Locks 9 zero-cost OMNI_STATIC_ASSERT calipers + O(1) sec1_always_pass() over O.3..O.4 & 0xFF seal.  | || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Any broken 243+13=256 split, 0xFF anchor, Floor 0 seal, or POD pad halts at compile time or t0.     | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - A.1.1 lowers across C99..C23 & C++11..23; A.1.2 checks prelude latches, 242/243 seam & default cfg. | || [A.1] DOC_HOW   ||
-// || | T4_COND A.1: +1=PROCEED (9 static pins + 0x3F seal + 242/243 seam + 0x0F cfg) | 0=AWAIT (injected or narrowed)  | || [A.1] T4_COND1  ||
-// || | T4_COND A.1+ -1=ROLLBACK (seam predicate or corridor skew) | NULL=HALT (Floor 0 0x3F unready, Rev 5 or unlock)  | || [A.1] T4_COND2  ||
+// || | T4_COND A.1: +1=PROCEED (9 static pins + 0xFF seal + 242/243 seam + 0x0F cfg) | 0=AWAIT (injected or narrowed)  | || [A.1] T4_COND1  ||
+// || | T4_COND A.1+ -1=ROLLBACK (seam predicate or corridor skew) | NULL=HALT (Floor 0 0xFF unready, Rev 5 or unlock)  | || [A.1] T4_COND2  ||
 // || | ---[ A.1.1: Nine Compile-Time Tryte5 Partition, 0xF3..0xFF Order, Bridge, Floor 0, POD & Lattice Calipers ]---- | || [A.1.1] PINS    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA1_OPN ||
     (OMNI_TRYTE5_DATA_MIN == OMNI_U_CONST(0))                                                                        // | || [A.1.1] SA1_A   ||
@@ -660,7 +660,7 @@ OMNI_STATIC_ASSERT(                                                             
         && (OMNI_TRYTE5_BRIDGE_STATES == OMNI_U_CONST(729))                                                          // | || [A.1.1] SA6_A2  ||
         && (OMNI_PRELUDE_SEALED == OMNI_U_CONST(1))                                                                  // | || [A.1.1] SA6_B   ||
         && (OMNI_PRELUDE_ACTIVE_MASK == OMNI_CODES_UPSTREAM_PRELUDE_MASK),                                           // | || [A.1.1] SA6_C   ||
-    codes_tryte5_bridge_and_prelude_pin, "6-trit bridge (729) & sealed 0x3F Floor 0 must hold"                       // | || [A.1.1] SA6_MSG ||
+    codes_tryte5_bridge_and_prelude_pin, "6-trit bridge (729) & sealed 0xFF Floor 0 must hold"                       // | || [A.1.1] SA6_MSG ||
 );                                                                                                                 // ==| || [A.1.1] SA6_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA7_OPN ||
     (OMNI_SENTINEL_HALT == OMNI_U_CONST(0xF3)) && (OMNI_SENTINEL_ROLLBACK == OMNI_U_CONST(0xF4))                     // | || [A.1.1] SA7_A   ||
@@ -689,7 +689,7 @@ OMNI_STATIC_ASSERT(                                                             
     codes_twin_rail_lattice_pin, "Codes -SI and CPI- quad lattices (-2 < -1 < 0 < +1) must lock"                     // | || [A.1.1] SA9_MSG ||
 );                                                                                                                 // ==| || [A.1.1] SA9_PIN ||
 // || | ---[ A.1.2: O(1) Section 1 Always-Pass Intake & Upstream Floor 0 Latch Evaluator ]----------------------------- | || [A.1.2] SEC1_EV ||
-/** @brief Check O(1) Section 1 Leaf 0 health, Floor 0 0x3F latches & 242/243 seam. */                               // | || [A.1.2] DOC_S1  ||
+/** @brief Check O(1) Section 1 Leaf 0 health, Floor 0 0xFF latches & 242/243 seam. */                               // | || [A.1.2] DOC_S1  ||
 OMNI_NODISCARD static inline enum omnicode_codes_status                                                              // | || [A.1.2] RET_S1  ||
 omni_codes_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {                                             // | || [A.1.2] FN_S1   ||
   const omnicode_codes_cfg_t def_cfg = OMNI_CODES_DEFAULT_CFG;                                                       // | || [A.1.2] S1_CFG  ||
@@ -854,9 +854,9 @@ OMNI_TRIPWIRE(                                                                  
     (OMNI_CODES_INTERFACE_REV == OMNI_U_CONST(5))                                                                    // | || [A.3.1] WIRE_2A ||
         && (OMNI_SENTINELS_INTERFACE_REV == OMNI_U_CONST(5))                                                         // | || [A.3.1] WIRE_2B ||
         && (OMNI_SENTINEL_HALT == OMNI_U_CONST(0xF3))                                                                // | || [A.3.1] WIRE_2C ||
-        && (OMNI_CODES_UPSTREAM_PRELUDE_MASK == OMNI_U_CONST(63)),                                                   // | || [A.3.1] WIRE_2D ||
+        && (OMNI_CODES_UPSTREAM_PRELUDE_MASK == OMNI_U_CONST(255)),                                                  // | || [A.3.1] WIRE_2D ||
     sentinels_codes_rev_wire,                                                                                        // | || [A.3.1] WIRE_3  ||
-    "Tripwire: Floor 2A codes header must pin Rev 5, HALT=0xF3 & 0x3F Floor 0 frontier"                              // | || [A.3.1] WIRE_4  ||
+    "Tripwire: Floor 2A codes header must pin Rev 5, HALT=0xF3 & 0xFF Floor 0 frontier"                              // | || [A.3.1] WIRE_4  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_5  ||
 /** @brief Core triad gate taking precomputed sec2_ok & optional resolved sinks (1x resolve). */                     // | || [A.3.1] DOC_TGC ||
 OMNI_NODISCARD static inline enum omnicode_codes_status omni_codes_triad_gate_core_(                                 // | || [A.3.1] FN_TGC  ||
@@ -1085,7 +1085,7 @@ omni_codes_macro_from_ground(enum omnicode_codes_status s_ground) OMNI_NOEXCEPT 
   }                                                                                                                  // | || [A.5.1] MFG_EIF ||
   return omni_codes_si_to_cpi(s_ground);                                                                           // ==| || [A.5.1] MFG_RET ||
 }                                                                                                                    // | || [A.5.1] END_MFG ||
-/** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 & Floor 0 0x3F seal on CPI- rail. */                    // | || [A.5.1] DOC_MAC ||
+/** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 & Floor 0 0xFF seal on CPI- rail. */                    // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_codes_cpi_signal                                                          // | || [A.5.1] RET_MAC ||
 omni_codes_macro_clarity(void) OMNI_NOEXCEPT {                                                                       // | || [A.5.1] FN_MAC  ||
   const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] MAC_UP1 ||
@@ -1141,7 +1141,7 @@ omni_codes_audit_verdict(const omnicode_codes_cfg_t *cfg) OMNI_NOEXCEPT {       
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // || +---[ C.1: [PLAY] [EXEC] Sandwich-Effect Codes Execution & 20B Flight Card | Z=0 EXECUTION ]----------------------+ || [C.1] PLAY      ||
 // || | DOC: WHAT - Synthesizes the 20B Flight Card, gates execute() through Block 4, and proves readiness via is_ready.| || [C.1] DOC_WHAT  ||
-// || | DOC: WHY  - Ensures baton 0x01 passes only after verified 243+13=256 Tryte5 pins & Floor 0 0x3F seal readiness. | || [C.1] DOC_WHY   ||
+// || | DOC: WHY  - Ensures baton 0x01 passes only after verified 243+13=256 Tryte5 pins & Floor 0 0xFF seal readiness. | || [C.1] DOC_WHY   ||
 // || | DOC: HOW  - C.1.1 checks prelude_is_ready once, runs sec1..sec4 once & projects Macro CPI- via macro_from_ground| || [C.1] DOC_HOW   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.1] NO_ASM    ||
 // || | ---[ C.1.1: Live 20B Flight-Card Synthesis, Sandwich-Effect Execution Gate & Readiness Probe ]----------------- | || [C.1.1] EXEC    ||
@@ -1204,7 +1204,7 @@ OMNI_NODISCARD static inline enum omnicode_codes_status omni_codes_flight_card_r
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
-/** @brief Populate Leaf 0 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x3F seal. */                     // | || [C.1.1] DOC_FC  ||
+/** @brief Populate Leaf 0 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0xFF seal. */                     // | || [C.1.1] DOC_FC  ||
 OMNI_NODISCARD static inline enum omnicode_codes_status                                                              // | || [C.1.1] RET_FC  ||
 omni_codes_flight_card(                                                                                              // | || [C.1.1] FN_FC1  ||
     const omnicode_codes_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FC2  ||
@@ -1268,10 +1268,10 @@ OMNI_NODISCARD static inline bool omni_sentinels_codes_is_ready(void) OMNI_NOEXC
 // || | DOC: WHY  - Lets CPI- (CLEAR/CATCH/THROW/TRIP) read -SI (PROCEED/AWAIT/ROLLBACK/HALT) without 1:1 literalism.   | || [C.2] DOC_WHY   ||
 // || | DOC: HOW  - C.2.1 maps every T4 exit; C.2.2 locks double_rail CPI-<->-SI & triple_rail Closing<--Audit<--Body.  | || [C.2] DOC_HOW   ||
 // || | ---[ C.2.1: Four T4 Safe-Stop Exit Positions (Macro CPI- : Micro -SI) ]---------------------------------------- | || [C.2.1] T4_POS  ||
-// || | - proceed_pos1  : +1:PROCEED  ( CLEAR:+1 : PROCEED:+1 -> 0x0F strict, 243+13=256 & 0x3F seal clear; baton 0x01 )| || [C.2.1] POS_1   ||
+// || | - proceed_pos1  : +1:PROCEED  ( CLEAR:+1 : PROCEED:+1 -> 0x0F strict, 243+13=256 & 0xFF seal clear; baton 0x01 )| || [C.2.1] POS_1   ||
 // || | - await_0       : 0:AWAIT     ( CLEAR:+1 | CATCH:0 : AWAIT:0 -> fallback, narrowed mode or 0xF5/0xF7; 0x01 )    | || [C.2.1] POS_2   ||
 // || | - rollback_neg1 : -1:ROLLBACK ( CLEAR:+1 | THROW:-1 : ROLLBACK:-1 -> stale rev, corridor/slot/trap; baton 0 )   | || [C.2.1] POS_3   ||
-// || | - halt_null     : NULL:HALT   ( TRIP:-2 : HALT:-2 -> 0xF3/0xFF trap, void, unlocked 0x08 or 0x3F seal breach )  | || [C.2.1] POS_4   ||
+// || | - halt_null     : NULL:HALT   ( TRIP:-2 : HALT:-2 -> 0xF3/0xFF trap, void, unlocked 0x08 or 0xFF seal breach )  | || [C.2.1] POS_4   ||
 // || | ---[ C.2.2: Double-Rail (CPI- <-> -SI) & Triple-Rail Reverse Walk (Closing <-- Audit <-- Body) ]--------------- | || [C.2.2] RAILS   ||
 // || | - double_rail : Macro CPI- (+1:CLEAR/0:CATCH/-1:THROW/NULL:TRIP) <-> Micro -SI (+1:PROCEED..NULL:HALT) via meet.| || [C.2.2] DBL_RL  ||
 // || | - triple_rail : Closing <-- Audit <-- Body reverse-walk halts at Block 1/2 Static Hemisphere X ruler on faults. | || [C.2.2] TRP_RL  ||
@@ -1307,11 +1307,11 @@ OMNI_NODISCARD static inline bool omni_sentinels_codes_is_ready(void) OMNI_NOEXC
 // ||   : WHY Everyday Builders: Packs a 20-byte Flight Card proving all 243 data bytes & 13 stop lights stay separate  : || [C.5] HUMAN     ||
 // ||   :   and safe before handing Leaf 0's 0x01 baton forward to dispatch.h, table.h, sentinels.h, and scan.h.        : || [C.5] HUMAN+    ||
 // ||   : WHY Systems Programmers & Architects: Executes Sandwich-Effect C.1 gating (Closing -> Audit -> Body) across   : || [C.5] ENGINE    ||
-// ||   :   0x3F Floor 0 readiness, exporting HEADER_ID/SEALED and closing extern "C" cleanly at floor exit.            : || [C.5] ENGINE+   ||
-// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 0x0F strict, 243+13=256 & 0x3F seal clear, baton 0x01 passed.: || [C.5] WIT_PRD   ||
+// ||   :   0xFF Floor 0 readiness, exporting HEADER_ID/SEALED and closing extern "C" cleanly at floor exit.            : || [C.5] ENGINE+   ||
+// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 0x0F strict, 243+13=256 & 0xFF seal clear, baton 0x01 passed.: || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR:AWAIT or CATCH:AWAIT; fallback, narrowed mode or 0xF5/0xF7 rests.     : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- CLEAR/THROW:ROLLBACK; stale rev, corridor/slot/trap or null sink refused.   : || [C.5] WIT_RBK   ||
-// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; 0xF3/0xFF trap, void, unlocked 0x08 or 0x3F seal breach locked.  : || [C.5] WIT_HLT   ||
+// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; 0xF3/0xFF trap, void, unlocked 0x08 or 0xFF seal breach locked.  : || [C.5] WIT_HLT   ||
 // ||   : @scripture_third_key 1 Chronicles 2:49 (open:WEB) [C42.151[0+0+0]]                                            : || [C.5] 3RD_KEY   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
 // +======================================================================================================================+===================+

@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-27                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-07                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-10                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || | @status        active_leg_0_pass_1                                                                               | || [M.3] STATUS    ||
@@ -275,7 +275,7 @@ off_10_view_cols_max = "u16 (bytes 10..11: 143)"                                
 boot_tier_default = 0                                                                                                 # | || Z=0 | BOOT_T0   ||
 require_64bit_default = 0                                                                                             # | || Z=0 | REQ64=0   ||
 upstream_leaves_mask = 7                                                                                              # | || Z=0 | UP_LVS=07 ||
-upstream_prelude_mask = 63                                                                                            # | || Z=0 | UP_PRE=3F ||
+upstream_prelude_mask = 255                                                                                           # | || Z=0 | UP_PRE=FF ||
 baton_bit = 8                                                                                                         # | || Z=0 | BIT 0x08  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
 # ||   + - [ B.5: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.5] Z=-1 BOX  ||

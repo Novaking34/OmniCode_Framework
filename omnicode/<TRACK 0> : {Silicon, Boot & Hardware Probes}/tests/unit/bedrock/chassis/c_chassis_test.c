@@ -19,11 +19,11 @@
 // || | @archetype     standalone_c_driver | c_probe | floor1_chassis_verification                                      | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <hosted_probe> [ c_probe ] | Option A 143+1 LF = 144 B | Floor 1 Standalone Driver      | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
-// || | @version       0.1.4-dev                                                                                        | || [M.3] VERSION   ||
+// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-26                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-07                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -172,6 +172,10 @@ enum {                                                                          
 #define OMNI_CCHS_RC_S3 3                                                                                            // | || [O.3] RC_S3     ||
 #define OMNI_CCHS_RC_S4 4                                                                                            // | || [O.3] RC_S4     ||
 #define OMNI_CCHS_RC_S5 5                                                                                            // | || [O.3] RC_S5     ||
+#define OMNI_CCHS_LEAVES_2 ((uint8_t)OMNI_U_CONST(2))                                                                // | || [O.3] LVS_2     ||
+#define OMNI_CCHS_LEAVES_3 ((uint8_t)OMNI_U_CONST(3))                                                                // | || [O.3] LVS_3     ||
+#define OMNI_CCHS_LEAVES_4 ((uint8_t)OMNI_U_CONST(4))                                                                // | || [O.3] LVS_4     ||
+#define OMNI_CCHS_ISA_CAP_MAX ((uint8_t)OMNI_U_CONST(3))                                                             // | || [O.3] CAP_3     ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Standalone Driver Bounds Envelope & Polyglot Compiler Matrix | Z=0 ENVELOPE ]--------------------------+ || [O.4] ENVELOPE  ||
 // || | DOC: WHAT - Locks 16-mask coherence sweep (9 valid subsets) & 6-standard (-Wall -Wextra -Wpedantic -Werror).    | || [O.4] DOC_WHAT  ||
@@ -230,11 +234,19 @@ static int omni_cchs_section1_stage_dag_and_target(void) OMNI_NOEXCEPT {        
       && ((unsigned)OMNI_CCHS_SEAL_STG2 == 0U) && ((unsigned)OMNI_CCHS_SEAL_STG3 == 0U);                             // | || [B.1] S1_SL2    ||
   const bool s_hi = ((unsigned)OMNI_CCHS_SEAL_STG4 == 1U) && ((unsigned)OMNI_CCHS_SEAL_STG5 == 1U)                   // | || [B.1] S1_SL3    ||
       && ((unsigned)OMNI_CHASSIS_SEALED == 1U);                                                                      // | || [B.1] S1_SL4    ||
+  const bool lcnt_ok = (omni_chassis_mask_leaf_count((uint32_t)m0) == 0U)                                            // | || [B.1] S1_LC0    ||
+      && (omni_chassis_mask_leaf_count((uint32_t)m1) == 1U)                                                          // | || [B.1] S1_LC1    ||
+      && (omni_chassis_mask_leaf_count((uint32_t)m2) == OMNI_CCHS_LEAVES_2)                                          // | || [B.1] S1_LC2    ||
+      && (omni_chassis_mask_leaf_count((uint32_t)m3) == OMNI_CCHS_LEAVES_3)                                          // | || [B.1] S1_LC3    ||
+      && (omni_chassis_mask_leaf_count((uint32_t)m4) == OMNI_CCHS_LEAVES_4)                                          // | || [B.1] S1_LC4    ||
+      && (omni_chassis_mask_leaf_count((uint32_t)m5) == OMNI_CCHS_LEAVES_4)                                          // | || [B.1] S1_LC5    ||
+      && (omni_chassis_active_leaf_count() == (uint8_t)OMNI_CHASSIS_LEAF_COUNT)                                      // | || [B.1] S1_LCA    ||
+      && (omni_target_isa_cap_count() <= OMNI_CCHS_ISA_CAP_MAX);                                                     // | || [B.1] S1_CPC    ||
   const omnicode_target_cfg_t act_tcfg = OMNI_TARGET_DEFAULT_CFG;                                                    // | || [B.1] S1_TCFG   ||
   omnicode_target_cfg_t out_tcfg;                                                                                    // | || [B.1] S1_OTCF   ||
   omnicode_target_source_t out_tsrc = OMNI_TARGET_SRC_FALLBACK;                                                      // | || [B.1] S1_OTSR   ||
   omnicode_target_flight_card_t tcard;                                                                               // | || [B.1] S1_TCRD   ||
-  if (!stg_lo || !stg_hi || !s_lo || !s_hi) {                                                                        // | || [B.1] S1_CHK1   ||
+  if (!stg_lo || !stg_hi || !s_lo || !s_hi || !lcnt_ok) {                                                            // | || [B.1] S1_CHK1   ||
     return 1;                                                                                                        // | || [B.1] S1_F1     ||
   }                                                                                                                  // | || [B.1] S1_EC1    ||
   for (mask = 0U; mask < (unsigned int)OMNI_CHASSIS_AXIOM_SPACE; ++mask) {                                           // | || [B.1] S1_LOOP   ||

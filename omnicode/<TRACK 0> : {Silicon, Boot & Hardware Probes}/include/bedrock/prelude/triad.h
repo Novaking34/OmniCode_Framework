@@ -694,25 +694,22 @@ OMNI_TRIPWIRE(                                                                  
     prelude_triad_leaf_wire,                                                                                         // | || [A.3.1] WIRE_3  ||
     "Tripwire: Floor 0 triad Rev 5, CATCH polarity & mandatory 0x08 TRIP must hold"                                  // | || [A.3.1] WIRE_4  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_5  ||
-/**
- * @brief Run live relational provenance assertions through Leaf 2's 4-Signal Quad interlock gate.
- * @param[in] probe_cfg Optional borrowed triad policy card (OMNI_NULL selects fallback rung).
- * @return PROCEED (+1 full 0x0F), AWAIT (0 fallback/step-down), ROLLBACK (-1), or HALT (-2).
- */                                                                                                                  // | || [A.3.1] DOC_TG  ||
-OMNI_NODISCARD static inline enum omnicode_triad_status                                                              // | || [A.3.1] RET_TG  ||
-omni_triad_triad_gate(const omnicode_triad_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                         // | || [A.3.1] FN_TG   ||
+/** @brief Single-pass core triad gate taking precomputed sec2_ok & optional resolved sinks. */                      // | || [A.3.1] DOC_TGC ||
+OMNI_NODISCARD static inline enum omnicode_triad_status omni_triad_triad_gate_core_(                                 // | || [A.3.1] FN_TGC  ||
+    const omnicode_triad_cfg_t *probe_cfg, bool sec2_ok,                                                             // | || [A.3.1] TGC_P1  ||
+    omnicode_triad_cfg_t *OMNI_RESTRICT out_res, omnicode_triad_source_t *OMNI_RESTRICT out_src                      // | || [A.3.1] TGC_P2  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.1] TGC_OPN ||
   const omnicode_triad_cfg_t def_cfg = OMNI_TRIAD_DEFAULT_CFG;                                                       // | || [A.3.1] DEF_CF  ||
   const bool injected = (OMNI_TRIAD_CFG_INJECTED > 0);                                                               // | || [A.3.1] INJ_FLG ||
   const bool hint_ok = (OMNI_TRIAD_USE_BRANCH_HINTS == 0) || (OMNI_TRIAD_USE_BRANCH_HINTS == 1);                     // | || [A.3.1] HNT_OK  ||
   const omnicode_triad_source_t exp_flb = OMNI_CATCH_OR(                                                             // | || [A.3.1] EXP_F1  ||
       injected, OMNI_TRIAD_SRC_CONFIG, OMNI_TRIAD_SRC_FALLBACK);                                                     // | || [A.3.1] EXP_F2  ||
+  const bool sec1_ok = (omni_triad_sec1_always_pass(true) == OMNI_TRIAD_PROCEED);                                    // | || [A.3.1] S1_OK   ||
   omnicode_triad_cfg_t resolved;                                                                                     // | || [A.3.1] RES_CF  ||
   omnicode_triad_source_t src = OMNI_TRIAD_SRC_FALLBACK;                                                             // | || [A.3.1] RES_SR  ||
   enum omnicode_triad_status st;                                                                                     // | || [A.3.1] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.1] PRV_OK  ||
-  OMNI_TRIPWIRE_GATE(                                                                                                // | || [A.3.1] HLT_OPN ||
-      hint_ok && (omni_triad_self_audit() == OMNI_TRIAD_PROCEED),                                                    // | || [A.3.1] HLT_CHK ||
-      OMNI_TRIAD_HALT);                                                                                              // | || [A.3.1] S3_HLT  ||
+  OMNI_TRIPWIRE_GATE(hint_ok && sec1_ok && sec2_ok, OMNI_TRIAD_HALT);                                                // | || [A.3.1] S3_HLT  ||
   st = omni_triad_resolve_cfg(probe_cfg, &resolved, &src);                                                           // | || [A.3.1] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_TRIAD_HALT, OMNI_TRIAD_HALT);                                                        // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_TRIAD_ROLLBACK, OMNI_TRIAD_ROLLBACK);                                                     // | || [A.3.1] RBK_THW ||
@@ -726,8 +723,21 @@ omni_triad_triad_gate(const omnicode_triad_cfg_t *probe_cfg) OMNI_NOEXCEPT {    
         && (resolved.quad_mask == def_cfg.quad_mask);                                                                // | || [A.3.1] PRV_F3  ||
   }                                                                                                                  // | || [A.3.1] PRV_EN  ||
   OMNI_THROW_IF(!prov_ok, OMNI_TRIAD_ROLLBACK);                                                                      // | || [A.3.1] PRV_THW ||
+  if (out_res != OMNI_NULL) { *out_res = resolved; }                                                                 // | || [A.3.1] WR_RES  ||
+  if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [A.3.1] WR_SRC  ||
   OMNI_CLEAR_IF(st == OMNI_TRIAD_PROCEED, OMNI_TRIAD_PROCEED);                                                       // | || [A.3.1] CLR_RET ||
   return OMNI_CATCH_OR(st == OMNI_TRIAD_PROCEED, OMNI_TRIAD_PROCEED, OMNI_TRIAD_AWAIT);                            // ==| || [A.3.1] CAT_RET ||
+}                                                                                                                    // | || [A.3.1] END_TGC ||
+/**
+ * @brief Run live relational provenance assertions through Leaf 2's 4-Signal Quad interlock gate.
+ * @param[in] probe_cfg Optional borrowed triad policy card (OMNI_NULL selects fallback rung).
+ * @return PROCEED (+1 full 0x0F), AWAIT (0 fallback/step-down), ROLLBACK (-1), or HALT (-2).
+ */                                                                                                                  // | || [A.3.1] DOC_TG  ||
+OMNI_NODISCARD static inline enum omnicode_triad_status                                                              // | || [A.3.1] RET_TG  ||
+omni_triad_triad_gate(const omnicode_triad_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                         // | || [A.3.1] FN_TG   ||
+  const bool sec2_ok = (omni_triad_sec2_never_fail() == OMNI_TRIAD_PROCEED);                                         // | || [A.3.1] TG_S2   ||
+  return omni_triad_triad_gate_core_(probe_cfg, sec2_ok,                                                             // | || [A.3.1] TG_CA1  ||
+      (omnicode_triad_cfg_t *)OMNI_NULL, (omnicode_triad_source_t *)OMNI_NULL);                                    // ==| || [A.3.1] TG_CA2  ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 /** @brief Section 3 alias delegating live triad assertions to omni_triad_triad_gate(). */                           // | || [A.3.1] DOC_S3  ||
 OMNI_NODISCARD static inline enum omnicode_triad_status                                                              // | || [A.3.1] RET_S3  ||
@@ -753,6 +763,8 @@ omni_triad_edge_probe(void) OMNI_NOEXCEPT {                                     
   const omnicode_triad_cfg_t act_cfg = OMNI_TRIAD_DEFAULT_CFG;                                                       // | || [A.4.1] ACT_CF  ||
   const enum omnicode_triad_status exp_act = OMNI_CATCH_OR(                                                          // | || [A.4.1] EXP_A1  ||
       act_q == full_q, OMNI_TRIAD_PROCEED, OMNI_TRIAD_AWAIT);                                                        // | || [A.4.1] EXP_A2  ||
+  omnicode_triad_cfg_t *const no_c = (omnicode_triad_cfg_t *)OMNI_NULL;                                              // | || [A.4.1] NO_CFG  ||
+  omnicode_triad_source_t *const no_s = (omnicode_triad_source_t *)OMNI_NULL;                                        // | || [A.4.1] NO_SRC  ||
   omnicode_triad_cfg_t trip_only_cfg;                                                                                // | || [A.4.1] TRP_CF  ||
   omnicode_triad_cfg_t over_quad_cfg;                                                                                // | || [A.4.1] OVQ_CF  ||
   omnicode_triad_cfg_t no_trip_cfg;                                                                                  // | || [A.4.1] NTR_CF  ||
@@ -781,12 +793,12 @@ omni_triad_edge_probe(void) OMNI_NOEXCEPT {                                     
       && (omni_triad_t4_meet(OMNI_TRIAD_AWAIT, OMNI_TRIAD_ROLLBACK) == OMNI_TRIAD_ROLLBACK)                          // | || [A.4.1] M_RBK   ||
       && (omni_triad_t4_meet(OMNI_TRIAD_PROCEED, OMNI_TRIAD_AWAIT) == OMNI_TRIAD_AWAIT)                              // | || [A.4.1] M_AWT   ||
       && (omni_triad_t4_meet(OMNI_TRIAD_PROCEED, OMNI_TRIAD_PROCEED) == OMNI_TRIAD_PROCEED);                         // | || [A.4.1] M_PRD   ||
-  ntr_st = omni_triad_triad_gate(&no_trip_cfg);                                                                      // | || [A.4.1] RUN_NT  ||
+  ntr_st = omni_triad_triad_gate_core_(&no_trip_cfg, true, no_c, no_s);                                              // | || [A.4.1] RUN_NT  ||
   OMNI_TRIPWIRE_GATE(ntr_st == OMNI_TRIAD_HALT, OMNI_TRIAD_HALT);                                                    // | || [A.4.1] EDG_HLT ||
-  state_ok = (omni_triad_triad_gate(&act_cfg) == exp_act)                                                            // | || [A.4.1] ST_ACT  ||
-      && (omni_triad_triad_gate(OMNI_NULL) == OMNI_TRIAD_AWAIT)                                                      // | || [A.4.1] ST_NUL  ||
-      && (omni_triad_triad_gate(&trip_only_cfg) == OMNI_TRIAD_AWAIT)                                                 // | || [A.4.1] ST_TRP  ||
-      && (omni_triad_triad_gate(&over_quad_cfg) == OMNI_TRIAD_ROLLBACK);                                             // | || [A.4.1] ST_OVQ  ||
+  state_ok = (omni_triad_triad_gate_core_(&act_cfg, true, no_c, no_s) == exp_act)                                    // | || [A.4.1] ST_ACT  ||
+      && (omni_triad_triad_gate_core_(OMNI_NULL, true, no_c, no_s) == OMNI_TRIAD_AWAIT)                              // | || [A.4.1] ST_NUL  ||
+      && (omni_triad_triad_gate_core_(&trip_only_cfg, true, no_c, no_s) == OMNI_TRIAD_AWAIT)                         // | || [A.4.1] ST_TRP  ||
+      && (omni_triad_triad_gate_core_(&over_quad_cfg, true, no_c, no_s) == OMNI_TRIAD_ROLLBACK);                     // | || [A.4.1] ST_OVQ  ||
   return OMNI_CATCH_OR(edges_ok && meet_ok && state_ok, OMNI_TRIAD_PROCEED, OMNI_TRIAD_ROLLBACK);                  // ==| || [A.4.1] EDG_RET ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | 1-Layer-Up Consumer Seam) ]------------- | || [A.4.2] DAR_MAP ||
@@ -833,20 +845,24 @@ omni_triad_macro_from_ground(enum omnicode_triad_status s_ground) OMNI_NOEXCEPT 
 /** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 on CPI- rail; catches overrides. */                     // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_triad_cpi_signal                                                          // | || [A.5.1] RET_MAC ||
 omni_triad_macro_clarity(void) OMNI_NOEXCEPT {                                                                       // | || [A.5.1] FN_MAC  ||
-  const enum omnicode_triad_status s24 = omni_triad_t4_meet(                                                         // | || [A.5.1] MAC_24  ||
-      omni_triad_sec2_never_fail(), omni_triad_edge_probe());                                                        // | || [A.5.1] MAC_C24 ||
-  const enum omnicode_triad_status s_ground = omni_triad_t4_meet(                                                    // | || [A.5.1] MAC_GND ||
-      omni_triad_sec1_always_pass(true), s24);                                                                       // | || [A.5.1] MAC_CGN ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_DIALECT_SEALED != 0U)                                                   // | || [A.5.1] MAC_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ATTRS_SEALED != 0U) && omni_attrs_is_ready();                                       // | || [A.5.1] MAC_UP2 ||
+  enum omnicode_triad_status s24;                                                                                    // | || [A.5.1] MAC_24  ||
+  enum omnicode_triad_status s_ground;                                                                               // | || [A.5.1] MAC_GND ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_TRIAD_CPI_TRIP);                                                                    // | || [A.5.1] MAC_TRP ||
+  s24 = omni_triad_t4_meet(omni_triad_sec2_never_fail(), omni_triad_edge_probe());                                   // | || [A.5.1] MAC_C24 ||
+  s_ground = omni_triad_t4_meet(omni_triad_sec1_always_pass(true), s24);                                             // | || [A.5.1] MAC_CGN ||
   return omni_triad_macro_from_ground(s_ground);                                                                   // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 triad proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                      // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 triad proof sections via T4 meet-lattice (single-pass sec2). */                             // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_triad_status                                                              // | || [A.5.1] RET_VRD ||
 omni_triad_audit_verdict(const omnicode_triad_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_triad_status s12 = omni_triad_t4_meet(                                                         // | || [A.5.1] MEET_12 ||
-      omni_triad_sec1_always_pass(true), omni_triad_sec2_never_fail());                                              // | || [A.5.1] CALL_12 ||
-  const enum omnicode_triad_status s34 = omni_triad_t4_meet(                                                         // | || [A.5.1] MEET_34 ||
-      omni_triad_triad_gate(cfg), omni_triad_edge_probe());                                                          // | || [A.5.1] CALL_34 ||
-  return omni_triad_t4_meet(s12, s34);                                                                             // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_triad_status s1 = omni_triad_sec1_always_pass(true);                                           // | || [A.5.1] VRD_S1  ||
+  const enum omnicode_triad_status s2 = omni_triad_sec2_never_fail();                                                // | || [A.5.1] VRD_S2  ||
+  const enum omnicode_triad_status s3 = omni_triad_triad_gate_core_(cfg, s2 == OMNI_TRIAD_PROCEED,                   // | || [A.5.1] VRD_S3A ||
+      (omnicode_triad_cfg_t *)OMNI_NULL, (omnicode_triad_source_t *)OMNI_NULL);                                      // | || [A.5.1] VRD_S3B ||
+  const enum omnicode_triad_status s4 = omni_triad_edge_probe();                                                     // | || [A.5.1] VRD_S4  ||
+  return omni_triad_t4_meet(omni_triad_t4_meet(s1, s2), omni_triad_t4_meet(s3, s4));                               // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
@@ -884,12 +900,13 @@ omni_triad_audit_verdict(const omnicode_triad_cfg_t *cfg) OMNI_NOEXCEPT {       
 // || | DOC: HOW  - C.1.1 meets Macro CPI- clarity (sec1/sec2/sec4) with Micro -SI (A.3) & Leaf 0..1 batons pre-resolve.| || [C.1] DOC_HOW   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.1] NO_ASM    ||
 // || | ---[ C.1.1: Live 20B Flight-Card Synthesis, Sandwich-Effect Execution Gate & Readiness Probe ]----------------- | || [C.1.1] EXEC    ||
-/** @brief Populate Leaf 2 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x03 batons. */                   // | || [C.1.1] DOC_FC  ||
-OMNI_NODISCARD static inline enum omnicode_triad_status                                                              // | || [C.1.1] RET_FC  ||
-omni_triad_flight_card(                                                                                              // | || [C.1.1] FN_FC1  ||
-    const omnicode_triad_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FC2  ||
-    omnicode_triad_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FC3  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+/** @brief Single-pass Leaf 2 Flight Card synthesizer returning resolved cfg/src (1x resolve). */                    // | || [C.1.1] DOC_FCR ||
+OMNI_NODISCARD static inline enum omnicode_triad_status omni_triad_flight_card_resolved_(                            // | || [C.1.1] FN_FCR1 ||
+    const omnicode_triad_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FCR2 ||
+    omnicode_triad_flight_card_t *OMNI_RESTRICT out_card,                                                            // | || [C.1.1] FN_FCR3 ||
+    omnicode_triad_cfg_t *OMNI_RESTRICT out_res,                                                                     // | || [C.1.1] FN_FCR4 ||
+    omnicode_triad_source_t *OMNI_RESTRICT out_src                                                                   // | || [C.1.1] FN_FCR5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCR6 ||
   omnicode_triad_cfg_t res_cfg = OMNI_TRIAD_DEFAULT_CFG;                                                             // | || [C.1.1] RES_CF  ||
   omnicode_triad_source_t res_src = OMNI_TRIAD_SRC_FALLBACK;                                                         // | || [C.1.1] RES_SR  ||
   const uint32_t dia_seal = (uint32_t)OMNI_PRELUDE_DIALECT_SEALED;                                                   // | || [C.1.1] DIA_SL  ||
@@ -906,22 +923,26 @@ omni_triad_flight_card(                                                         
   enum omnicode_triad_status final_st;                                                                               // | || [C.1.1] VAR_FN  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] VAR_CM  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
-  OMNI_THROW_IF(out_card == OMNI_NULL, OMNI_TRIAD_ROLLBACK);                                                         // | || [C.1.1] NUL_THW ||
   s1 = omni_triad_sec1_always_pass(true);                                                                            // | || [C.1.1] RUN_S1  ||
   s2 = omni_triad_sec2_never_fail();                                                                                 // | || [C.1.1] RUN_S2  ||
-  s3 = omni_triad_triad_gate(cfg);                                                                                   // | || [C.1.1] RUN_S3  ||
+  s3 = omni_triad_triad_gate_core_(cfg, s2 == OMNI_TRIAD_PROCEED, &res_cfg, &res_src);                               // | || [C.1.1] RUN_S3  ||
   s4 = omni_triad_edge_probe();                                                                                      // | || [C.1.1] RUN_S4  ||
   macro_cpi = omni_triad_macro_from_ground(                                                                          // | || [C.1.1] RUN_MC1 ||
       omni_triad_t4_meet(s1, omni_triad_t4_meet(s2, s4)));                                                           // | || [C.1.1] RUN_MC2 ||
+  if (!up_ok) {                                                                                                      // | || [C.1.1] UP_CL1  ||
+    s1 = OMNI_TRIAD_HALT;                                                                                            // | || [C.1.1] UP_CL2  ||
+    macro_cpi = OMNI_TRIAD_CPI_TRIP;                                                                                 // | || [C.1.1] UP_CL3  ||
+  }                                                                                                                  // | || [C.1.1] UP_CLE  ||
   macro_st = omni_triad_cpi_to_si(macro_cpi);                                                                        // | || [C.1.1] C2S_MC  ||
   final_st = OMNI_CATCH_OR(up_ok, omni_triad_t4_meet(macro_st, s3), OMNI_TRIAD_HALT);                                // | || [C.1.1] TWIN_MT ||
+  if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
+    return omni_triad_t4_meet(final_st, OMNI_TRIAD_ROLLBACK);                                                        // | || [C.1.1] NUL_RB  ||
+  }                                                                                                                  // | || [C.1.1] NUL_EN  ||
   if (up_ok && (final_st >= OMNI_TRIAD_AWAIT)) {                                                                     // | || [C.1.1] OK_IF   ||
-    const enum omnicode_triad_status res_st = omni_triad_resolve_cfg(cfg, &res_cfg, &res_src);                       // | || [C.1.1] RES_OK  ||
-    final_st = omni_triad_t4_meet(final_st, res_st);                                                                 // | || [C.1.1] RES_MT  ||
-    if (final_st >= OMNI_TRIAD_AWAIT) {                                                                              // | || [C.1.1] CM_IF   ||
-      commit_ok = 1U;                                                                                                // | || [C.1.1] SET_CM  ||
-      baton_mask = (uint8_t)OMNI_TRIAD_CUMULATIVE_MASK;                                                              // | || [C.1.1] SET_BT  ||
-    }                                                                                                                // | || [C.1.1] CM_EN   ||
+    commit_ok = 1U;                                                                                                  // | || [C.1.1] SET_CM  ||
+    baton_mask = (uint8_t)OMNI_TRIAD_CUMULATIVE_MASK;                                                                // | || [C.1.1] SET_BT  ||
+    if (out_res != OMNI_NULL) { *out_res = res_cfg; }                                                                // | || [C.1.1] WR_RES  ||
+    if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                // | || [C.1.1] WR_SRC  ||
   }                                                                                                                  // | || [C.1.1] OK_EN   ||
   out_card->interface_rev = (uint32_t)OMNI_TRIAD_INTERFACE_REV;                                                      // | || [C.1.1] ST_REV  ||
   out_card->catch_budget = res_cfg.catch_budget;                                                                     // | || [C.1.1] ST_CBG  ||
@@ -939,6 +960,15 @@ omni_triad_flight_card(                                                         
   out_card->final_t4 = (int8_t)final_st;                                                                             // | || [C.1.1] ST_FIN  ||
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
+}                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 2 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x03 batons. */                   // | || [C.1.1] DOC_FC  ||
+OMNI_NODISCARD static inline enum omnicode_triad_status                                                              // | || [C.1.1] RET_FC  ||
+omni_triad_flight_card(                                                                                              // | || [C.1.1] FN_FC1  ||
+    const omnicode_triad_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FC2  ||
+    omnicode_triad_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FC3  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+  return omni_triad_flight_card_resolved_(cfg, out_card,                                                             // | || [C.1.1] FC_DL1  ||
+      (omnicode_triad_cfg_t *)OMNI_NULL, (omnicode_triad_source_t *)OMNI_NULL);                                    // ==| || [C.1.1] FC_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
 /** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
 OMNI_NODISCARD static inline enum omnicode_triad_status                                                              // | || [C.1.1] RET_EX  ||
@@ -949,8 +979,10 @@ omni_triad_execute(                                                             
     omnicode_triad_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_EX5  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
   omnicode_triad_flight_card_t card;                                                                                 // | || [C.1.1] EX_CRD  ||
-  const enum omnicode_triad_status card_st = omni_triad_flight_card(cfg, &card);                                     // | || [C.1.1] EX_BLD  ||
-  enum omnicode_triad_status res_st;                                                                                 // | || [C.1.1] EX_RST  ||
+  omnicode_triad_cfg_t res_cfg = OMNI_TRIAD_DEFAULT_CFG;                                                             // | || [C.1.1] EX_RCF  ||
+  omnicode_triad_source_t res_src = OMNI_TRIAD_SRC_FALLBACK;                                                         // | || [C.1.1] EX_RSR  ||
+  const enum omnicode_triad_status card_st =                                                                         // | || [C.1.1] EX_BL1  ||
+      omni_triad_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                              // | || [C.1.1] EX_BL2  ||
   enum omnicode_triad_status final_st;                                                                               // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_TRIAD_HALT);                                                // | || [C.1.1] EX_WHL  ||
@@ -959,26 +991,17 @@ omni_triad_execute(                                                             
     card.final_t4 = (int8_t)final_st;                                                                                // | || [C.1.1] EX_NFN  ||
     card.commit_ok = 0U;                                                                                             // | || [C.1.1] EX_NCM  ||
     card.baton_mask = 0U;                                                                                            // | || [C.1.1] EX_NBT  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_NC1  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_NC2  ||
-    }                                                                                                                // | || [C.1.1] EX_NC3  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_NCW  ||
     return final_st;                                                                                                 // | || [C.1.1] EX_NRT  ||
   }                                                                                                                  // | || [C.1.1] EX_NEN  ||
   if (card.commit_ok == 0U) {                                                                                        // | || [C.1.1] EX_RF1  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_RF2  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_RF3  ||
-    }                                                                                                                // | || [C.1.1] EX_RF4  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_RFW  ||
     return card_st;                                                                                                  // | || [C.1.1] EX_RFR  ||
   }                                                                                                                  // | || [C.1.1] EX_RFE  ||
-  res_st = omni_triad_resolve_cfg(cfg, out_cfg, out_src);                                                            // | || [C.1.1] EX_RES  ||
-  final_st = omni_triad_t4_meet(card_st, res_st);                                                                    // | || [C.1.1] EX_MET  ||
-  card.final_t4 = (int8_t)final_st;                                                                                  // | || [C.1.1] EX_SFN  ||
-  card.commit_ok = (uint8_t)OMNI_CATCH_OR(final_st >= OMNI_TRIAD_AWAIT, 1U, 0U);                                     // | || [C.1.1] EX_SCM  ||
-  card.baton_mask = (uint8_t)OMNI_CATCH_OR(card.commit_ok != 0U, OMNI_TRIAD_CUMULATIVE_MASK, 0U);                    // | || [C.1.1] EX_SBT  ||
-  if (out_card != OMNI_NULL) {                                                                                       // | || [C.1.1] EX_OC1  ||
-    *out_card = card;                                                                                                // | || [C.1.1] EX_OC2  ||
-  }                                                                                                                  // | || [C.1.1] EX_OC3  ||
-  return final_st;                                                                                                 // ==| || [C.1.1] EX_RET  ||
+  *out_cfg = res_cfg;                                                                                                // | || [C.1.1] EX_WCF  ||
+  if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
+  if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
+  return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 2 Flight Card commits baton 0x07 cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_triad_is_ready(void) OMNI_NOEXCEPT {                                          // | || [C.1.1] FN_RDY  ||

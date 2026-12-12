@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-08                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-10                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -132,7 +132,7 @@ leaf_count = 3                                                                  
 coherent_dag_states = 4                                                                                               # | || [O.3] COH_DAG=4 ||
 stage_mask_all_hex = "0x07"                                                                                           # | || [O.3] MASK=07   ||
 codes_baton_bit_hex = "0x01"                                                                                          # | || [O.3] BATON=01  ||
-upstream_prelude_mask_hex = "0x3F"                                                                                    # | || [O.3] UP=0x3F   ||
+upstream_prelude_mask_hex = "0xFF"                                                                                    # | || [O.3] UP=0xFF   ||
 pod_cfg_bytes = 8                                                                                                     # | || [O.3] POD_CFG=8 ||
 pod_flight_card_bytes = 20                                                                                            # | || [O.3] POD_FC=20 ||
 band_count = 4                                                                                                        # | || [O.3] BANDS=4   ||

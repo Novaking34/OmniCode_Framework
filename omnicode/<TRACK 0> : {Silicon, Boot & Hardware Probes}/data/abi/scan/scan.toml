@@ -25,7 +25,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-05                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-05                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-10                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -39,7 +39,7 @@
 # || | @scale         3 vault geometries + 3 formats + 4 zones + 3 record kinds + 6 identity fields + 4 scan leaves     | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
-# || | @seams         pairs: ./scan.tablet | consumed_by: include/bedrock/scan/{types,parse,vault}.h, bedrock/scan/     | || [M.6] WIRING    ||
+# || | @seams         pairs: ./scan.tablet | consumed_by: include/bedrock/scan/{types,parse,vault,identity,scan}.h      | || [M.6] WIRING    ||
 # || | @invariants    1. Option A 143+1 LF = 144 B vault geometry (`pillar=122`, `room=3..120`, wall `||`).             | || [M.6] INVAR 1   ||
 # || |                2. Strict 7-bit printable ASCII (`32..126`) + shebang `#!` W^X halt (`0xF3`) on every scan pass.  | || [M.6] INVAR 2   ||
 # || |                3. Immutable data-only SSOT: runtime strictness valves belong in `config/bedrock_config/`.        | || [M.6] INVAR 3   ||
@@ -60,7 +60,7 @@
 # ||   :   For Everyday Builders: Lists the exact column widths, wall markers, allowed text bytes, and identity fields  : || [M.8] HUMAN     ||
 # ||   :     the scanner checks when reading `.toml` and `.tablet` files so nothing is guessed inside parser code.      : || [M.8] HUMAN+    ||
 # ||   :   For Systems Programmers & Architects: Canonical Floor 2 ABI backing `include/bedrock/scan/` (`types`,        : || [M.8] ENGINE    ||
-# ||   :     `parse`, `vault`, plus Stage 1 `identity.h`) and Rust `bedrock/scan/` paired 1:1 with `scan.tablet`.       : || [M.8] ENGINE+   ||
+# ||   :     `parse`, `vault`, `identity` C=0x0F) and Rust `bedrock/scan/` (0x07->0x0F) paired 1:1 with `scan.tablet`.  : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
@@ -107,7 +107,7 @@ tablet_pair = "scan.tablet"                                                     
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: Scanner & W^X ASCII Invariant Axioms ([scan_axioms]) | Z=0 BOUNDS ]-------------------------------------+ || [REQ] O.3 AXIOMS||
 # || | DOC: WHAT - Fixes printable ASCII bounds (`32..126`), `#!` shebang ban, unset/clamp sentinels & Tryte5 errors.   | || [O.3] DOC_WHAT  ||
-# || | DOC: WHY  - Eliminates magic numbers across `scan/types.h`, `scan/parse.h`, `scan/vault.h`, and Rust scanners.   | || [O.3] DOC_WHY   ||
+# || | DOC: WHY  - Eliminates magic numbers across `scan/{types,parse,vault,identity}.h` and Rust scanners.             | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Expressed as flat scalar integers and ASCII tokens so C/Rust codegen consumes them verbatim.         | || [O.3] DOC_HOW   ||
 [scan_axioms]                                                                                                         # | || [O.3] AXIOMS    ||
 interface_rev = 5                                                                                                     # | || [O.3] REV       ||
@@ -120,6 +120,16 @@ status_ok = 0                                                                   
 status_err_wx_halt = 243                                                                                              # | || [O.3] ST_WX_F3  ||
 status_err_bounds = 249                                                                                               # | || [O.3] ST_BND_F9 ||
 status_err_parity = 251                                                                                               # | || [O.3] ST_PAR_FB ||
+upstream_prelude_mask_hex = "0xFF"                                                                                    # | || [O.3] UP_PRE    ||
+upstream_sentinels_mask_hex = "0x07"                                                                                  # | || [O.3] UP_SENT   ||
+schema_core_fields = 5                                                                                                # | || [O.3] SCH_CORE  ||
+toml_schema_section = "[schema]"                                                                                      # | || [O.3] SCH_TOML  ||
+tablet_schema_block = 2                                                                                               # | || [O.3] SCH_BLK   ||
+tablet_schema_room_major = 2                                                                                          # | || [O.3] SCH_RMJ   ||
+tablet_schema_room_minor = 1                                                                                          # | || [O.3] SCH_RMN   ||
+tablet_fallback_block = 1                                                                                             # | || [O.3] FBK_BLK   ||
+tablet_fallback_room_major = 1                                                                                        # | || [O.3] FBK_RMJ   ||
+tablet_fallback_room_minor = 1                                                                                        # | || [O.3] FBK_RMN   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Vault Wall Geometry Ladder ([[vault_geometries]]) | Z=0 WALL GEOMETRY ]---------------------------------+ || [O.4] WALLS     ||
 # || | DOC: WHAT - Declares exact Option A 143-col sovereign walls plus quarantined 140-col and 100-col legacy widths.  | || [O.4] DOC_WHAT  ||
@@ -175,7 +185,7 @@ status = "0:PASSED_OUTDATED_QUARANTINED"                                        
 # || +---[ B.0: Internal Org Chart (class=toml_body | B.0->B.1..B.4 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]------------+ || [B.0] Z=0 BOX   ||
 # || | - [B.1] [Square]   Scan Taxonomy  : 3 source formats, 4 vault zones & 3 generic record kinds (`scan/types.h`).   | || [B.0] COG_1     ||
 # || | - [B.2] <Triangle> Identity Fields: 6 paired schema fields bridging `[schema]` TOML and `ROOM 2.1` tablet locks. | || [B.0] COG_2     ||
-# || | - [B.3] {Circle}   Scan Leaf Map  : 3 active Floor 2 headers (`0x07`) + Stage 1 `identity.h` split (`0x0F`).     | || [B.0] COG_3     ||
+# || | - [B.3] {Circle}   Scan Leaf Map  : 4 active C leaves (`0x0F`) paired with Rust Stage-3 (`0x07` -> `0x0F`).      | || [B.0] COG_3     ||
 # || | - [B.4] {Circle}   Dual-Audience WHY & `@body_contract` Sanctuary (`class=toml_body`, `leaves=4`, `no_leak`).    | || [B.0] COG_4     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 # || +---[ B.1: [Square] Source Formats, Zones & Generic Record Kinds | Z=0 TAXONOMY ]----------------------------------+ || [B.1] TAXONOMY  ||
@@ -235,7 +245,7 @@ role = "Pipe-delimited tabular data row inside a tablet chamber."               
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> Dual-Schema Identity Fields ([[identity_fields]]) | Z=0 IDENTITY ]---------------------------+ || [B.2] IDENTITY  ||
 # || | DOC: WHAT - Maps the 6 paired identity fields verified between `[schema]` TOML and `ROOM 2.1` tablet headers.    | || [B.2] DOC_WHAT  ||
-# || | DOC: WHY  - Prevents drift between `.toml` and `.tablet` twins and prepares the Stage 1 `scan/identity.h` split. | || [B.2] DOC_WHY   ||
+# || | DOC: WHY  - Prevents drift between `.toml` and `.tablet` twins across C `scan/identity.h` & Stage-3 Rust parity. | || [B.2] DOC_WHY   ||
 # || | DOC: HOW  - Core identity fields (`B.2.1`) separated from lifecycle version, rank, and twin pointers (`B.2.2`).  | || [B.2] DOC_HOW   ||
 # || | ---[ B.2.1: Core Namespace & Layer Identity Fields ]------------------------------------------------------------ | || [B.2.1] CORE_ID ||
 [[identity_fields]]                                                                                                   # | || [B.2.1] ID_0    ||
@@ -275,9 +285,9 @@ tablet_key = "toml_pair"                                                        
 required = true                                                                                                       # | || [B.2.2] R_PAIR  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 # || +---[ B.3: {Circle} Floor 2 Scan Leaf Topology ([[scan_leaves]]) | Z=0 LEAF MAP ]----------------------------------+ || [B.3] LEAVES    ||
-# || | DOC: WHAT - Tracks Floor 2's 3 active scanner headers (`0x07`) & Stage 1 target `identity.h` (`0x08` -> `0x0F`). | || [B.3] DOC_WHAT  ||
-# || | DOC: WHY  - Keeps `scan/vault.h` strictly focused on wall geometry while isolating ROOM 2.1 identity in Stage 1. | || [B.3] DOC_WHY   ||
-# || | DOC: HOW  - Active leaves (`B.3.1`) paired with the planned Stage 1 modular split (`B.3.2`).                     | || [B.3] DOC_HOW   ||
+# || | DOC: WHAT - Tracks Floor 2B's 4 active C scanner headers (`0x0F`) & Stage-3 Rust parity (`0x07` -> `0x0F`).      | || [B.3] DOC_WHAT  ||
+# || | DOC: WHY  - Keeps `scan/vault.h` strictly focused on wall geometry while `scan/identity.h` owns ROOM 2.1 locks.  | || [B.3] DOC_WHY   ||
+# || | DOC: HOW  - Leaves `0..2` (`B.3.1`) paired with active C Leaf 3 / Stage-3 Rust split (`B.3.2`).                  | || [B.3] DOC_HOW   ||
 # || | ---[ B.3.1: Active Floor 2 Leaves (`0x01..0x04`, Mask `0x07`) ]------------------------------------------------- | || [B.3.1] ACT_LF  ||
 [[scan_leaves]]                                                                                                       # | || [B.3.1] LF_0    ||
 index = 0                                                                                                             # | || [B.3.1] L0_IDX  ||
@@ -299,18 +309,18 @@ name = "vault"                                                                  
 mask_hex = "0x04"                                                                                                     # | || [B.3.1] L2_MASK ||
 header = "include/bedrock/scan/vault.h"                                                                               # | || [B.3.1] L2_HDR  ||
 status = "active"                                                                                                     # | || [B.3.1] L2_ST   ||
-# || | ---[ B.3.2: Stage 1 Modular Split Target (`0x08`, Complete Mask `0x0F`) ]--------------------------------------- | || [B.3.2] STG1_LF ||
+# || | ---[ B.3.2: Active C Leaf / Stage-3 Rust Split (`0x08`, Complete C Mask `0x0F`) ]------------------------------- | || [B.3.2] STG1_LF ||
 [[scan_leaves]]                                                                                                       # | || [B.3.2] LF_3    ||
 index = 3                                                                                                             # | || [B.3.2] L3_IDX  ||
 name = "identity"                                                                                                     # | || [B.3.2] L3_NAME ||
 mask_hex = "0x08"                                                                                                     # | || [B.3.2] L3_MASK ||
 header = "include/bedrock/scan/identity.h"                                                                            # | || [B.3.2] L3_HDR  ||
-status = "planned_stage_1"                                                                                            # | || [B.3.2] L3_ST   ||
+status = "active_c_rust_stage3"                                                                                       # | || [B.3.2] L3_ST   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Names every scanner format, room zone, identity field, and Floor 2 file in plain view.  : || [B.4] HUMAN     ||
 # ||   : For Systems Programmers & Architects: Locks 3 formats, 4 zones, 3 records, 6 identity keys & 4 Floor 2 leaves  : || [B.4] ENGINE    ||
-# ||   :   1:1 with `scan.tablet`, setting up the Stage 1 `identity.h` extraction without changing existing C ABI yet.  : || [B.4] ENGINE+   ||
+# ||   :   1:1 with `scan.tablet`, backing active Floor 2B C leaves (`0x0F`) and Stage-3 Rust (`0x07` -> `0x0F`).       : || [B.4] ENGINE+   ||
 # ||   : @body_contract class=toml_body | archetype=data_contract | leaves=4 | geometries=3 | no_leak=true              : || [B.4] CONTRACT  ||
 # ||   : Floor 2 scanner taxonomy, identity map, and leaf table sealed cleanly; yielding custody to Block 4 gates.      : || [B.4] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
@@ -343,6 +353,8 @@ expected_identity_fields = 6                                                    
 expected_scan_leaves = 4                                                                                              # | || [A.1.1] LEAVES  ||
 active_leaf_mask_hex = "0x07"                                                                                         # | || [A.1.1] ACT_MSK ||
 target_leaf_mask_hex = "0x0F"                                                                                         # | || [A.1.1] TGT_MSK ||
+c_active_leaf_mask_hex = "0x0F"                                                                                       # | || [A.1.1] C_MSK   ||
+rust_stage1_mask_hex = "0x07"                                                                                         # | || [A.1.1] RS_MSK  ||
 require_tablet_pair = true                                                                                            # | || [A.1.1] PAIR_RQ ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
@@ -381,7 +393,7 @@ halting_gate = "NULL:TRIPWIRE if Option A 143+1 wall math or W^X shebang ban bre
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
 clear_pos1 = "+1:CLEAR -> all 3 vault walls, 6 identity keys & 4 scan leaves match scan.tablet"                       # | || [A.4.2] SIG_P1  ||
-catch_0 = "0:CATCH -> Floor 2 ABI locked while Stage 1 identity.h split advances cleanly"                             # | || [A.4.2] SIG_0   ||
+catch_0 = "0:CATCH -> Floor 2B C leaves active (0x0F) while Stage-3 Rust advances (0x07->0x0F)"                       # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> wall column, zone code, or identity key skew routed via [audit.dar]"                        # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> missing scan.tablet, corrupt seal, or W^X breach -> Operator"                       # | || [A.4.2] SIG_NL  ||
 # || | ---[ A.4.3: DAR Fault-Localization Sub-Table ([audit.dar]) ]---------------------------------------------------- | || [A.4.3] DAR_HDR ||
@@ -389,7 +401,7 @@ tripwire_null = "NULL:TRIPWIRE -> missing scan.tablet, corrupt seal, or W^X brea
 check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync geometry/enum sums"                      # | || [A.4.3] DAR_VFY ||
 check_validate = "sec=A.2 | target=include/bedrock/scan/ | res=R10 | restore=enforce W^X/ASCII"                       # | || [A.4.3] DAR_VAL ||
 check_assertions = "sec=A.3 | target=scan.tablet | res=R15 | restore=align ROOM 2.1 1:1"                              # | || [A.4.3] DAR_ASR ||
-check_emergence = "sec=A.4 | target=scan/vault.h | res=R5 | restore=split identity | halt=NULL"                       # | || [A.4.3] DAR_EMR ||
+check_emergence = "sec=A.4 | target=scan/scan.h | res=R5 | restore=sync 0x0F hub | halt=NULL"                         # | || [A.4.3] DAR_EMR ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
 # || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict, escalations & Block 4 -> Block 5 handoff state. | || [A.5] DOC_WHAT  ||
@@ -434,7 +446,7 @@ t4_verdict = "+1:PROCEED"                                                       
 [closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
 role = "data_contract"                                                                                                # | || [C.1.1] ROLE    ||
 lifecycle = "stateless_exempt"                                                                                        # | || [C.1.1] LIFE    ||
-orchestrator = "track_0:include/bedrock/scan/vault.h"                                                                 # | || [C.1.1] ORCHEST ||
+orchestrator = "track_0:include/bedrock/scan/scan.h"                                                                  # | || [C.1.1] ORCHEST ||
 source_of_truth_pair = "data/abi/scan/scan.tablet"                                                                    # | || [C.1.1] PAIR    ||
 baton_consumers = ["track_0:scan", "track_0:readers", "track_0:bedrock_rs", "track_7:omnicheck"]                      # | || [C.1.1] BATONS  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
@@ -445,7 +457,7 @@ baton_consumers = ["track_0:scan", "track_0:readers", "track_0:bedrock_rs", "tra
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
 proceed_pos1 = "+1:PROCEED -> 3 vault geometries, 6 identity keys & 4 scan leaves match tablet"                       # | || [C.2.1] POS_1   ||
-await_0 = "0:AWAIT -> Healthy standby held cleanly while Stage 1 identity.h split advances"                           # | || [C.2.1] POS_2   ||
+await_0 = "0:AWAIT -> Standby held cleanly while Stage-3 Rust mirror advances (0x07->0x0F)"                           # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes wall or zone skew"                           # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks Floor 2 gate"                    # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
@@ -480,7 +492,7 @@ status = "TRACK_0_DATA_SCAN_TOML_SEALED"                                        
 # ||   : For Everyday Builders: Confirms every vault wall width, text check, and identity field matches stone cleanly.  : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.   : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 2 scan baton to headers cleanly. : || [C.5] WIT_P1    ||
-# ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby without drift awaiting Stage 1 `identity.h` split.  : || [C.5] WIT_0     ||
+# ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby awaiting Stage-3 Rust `identity` mirror parity.     : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints wall geometry, zone code, or identity key drift.     : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, W^X shebang breach, or Double HALT locks promotion.    : || [C.5] WIT_NULL  ||
 # ||   : @scripture_third_key Exodus 7:21 (open:WEB) [C7.5[---0+]]                                                      : || [C.5] 3RD_KEY   ||

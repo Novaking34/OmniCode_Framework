@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-09                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-10                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -74,7 +74,7 @@
 || | sentinels_interface_rev : 5                  | pod_cfg_bytes : 8                                                   | || [REV5 / CFG=8B] ||
 || | leaf_count : 3                               | coherent_dag_states : 4                                             | || [3 LVS / 4 DAG] ||
 || | pod_flight_card_bytes : 20                   | codes_baton_bit_hex : 0x01                                          | || [FC=20B / 0x01] ||
-|| | upstream_prelude_mask_hex : 0x3F             | stage_mask_all_hex : 0x07                                           | || [0x3F -> 0x07]  ||
+|| | upstream_prelude_mask_hex : 0xFF             | stage_mask_all_hex : 0x07                                           | || [0xFF -> 0x07]  ||
 || | band_count : 4                               | band_spec_bytes : 4                                                 | || [BANDS=4 / 4B]  ||
 || | recoverable_sentinel_count : 10              | fatal_halt_sentinel_count : 3                                       | || [REC=10, FAT=3] ||
 || | dispatch_baton_bit_hex : 0x02                | dispatch_cumulative_mask_hex : 0x03                                 | || [0x02 -> 0x03]  ||

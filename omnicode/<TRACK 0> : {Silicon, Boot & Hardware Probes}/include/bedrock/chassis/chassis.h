@@ -21,11 +21,11 @@
 // || | @archetype     bedrock_orchestrator | c_sub_orchestrator | facade_umbrella                                      | || [M.2] KIND      ||
 // || | @ontology      <PASSIVE> <freestanding_abi> [ c_sub_orchestrator ] | Option A 143+1 LF = 144 B                  | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
-// || | @version       0.1.4-dev                                                                                        | || [M.3] VERSION   ||
+// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-26                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-07                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -96,7 +96,7 @@
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Floor 0 Prelude Intake Firewall (C/C++ & ASM-Safe) | Z=0 FIREWALL ]------------------------------------+ || [O.2] FIREWALL  ||
 // || | DOC: WHAT - Mounts Floor 0 bedrock/prelude.h unconditionally before !__ASSEMBLER__ so ASM receives all pins.    | || [O.2] DOC_WHAT  ||
-// || | DOC: WHY  - Supplies OMNI_U_CONST, OMNI_STATIC_ASSERT, OMNI_TRIPWIRE & Floor 0 0x3F seal without libc deps.     | || [O.2] DOC_WHY   ||
+// || | DOC: WHY  - Supplies OMNI_U_CONST, OMNI_STATIC_ASSERT, OMNI_TRIPWIRE & Floor 0 0xFF seal without libc deps.     | || [O.2] DOC_WHY   ||
 // || | DOC: HOW  - Includes prelude.h inside CORE_H once-guard so re-entrant Floor 1 passes never re-walk Floor 0.     | || [O.2] DOC_HOW   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
@@ -653,7 +653,7 @@ OMNI_NODISCARD static inline bool omni_chassis_mask_is_coherent(unsigned int mas
 // || | DOC: WHAT - Locks 9 OMNI_STATIC_ASSERT pins once & runs O(1) 4-leaf seal check omni_chassis_hub_sec1_always_pass| || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Any broken Rev 5, 0x07|0x08=0x0F geometry, 8B/20B POD or missing leaf seal halts closed at t0.      | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - A.1.1 pins 9 static calipers once; A.1.2 mounts once probe.h (0x08) closes all 4 Floor 1 leaves.    | || [A.1] DOC_HOW   ||
-// || | T4_COND A.1: +1=PROCEED (9 static pins + all 4 leaf seals + Floor 0 0x3F + coherent DEF_MASK) | 0=AWAIT (hold)  | || [A.1] T4_COND1  ||
+// || | T4_COND A.1: +1=PROCEED (9 static pins + all 4 leaf seals + Floor 0 0xFF + coherent DEF_MASK) | 0=AWAIT (hold)  | || [A.1] T4_COND1  ||
 // || | T4_COND A.1+ -1=ROLLBACK (reserved for corridor skew) | NULL=HALT (any leaf seal=0, Rev 5 or POD breach)        | || [A.1] T4_COND2  ||
 // || | ---[ A.1.1: Nine Once-Guarded Compile-Time Rev 5, 4-Leaf DAG, POD & Twin-Rail Lattice Calipers ]--------------- | || [A.1.1] PINS    ||
 #ifndef OMNICODE_TRACK0_BEDROCK_CHASSIS_ORCH_PINS_DONE                                                               // | || [A.1.1] ONCE_PN ||
@@ -746,7 +746,7 @@ omni_chassis_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {  
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Frontier Dispatchers, 16-Mask Sweep & Fault Bench) | Z=0 BENCH ]----+ || [A.2] VALIDATE  ||
 // || | DOC: WHAT - Dispatches active audits strictly at maximal DAG frontier tips & validates 16-mask fault inversion. | || [A.2] DOC_WHAT  ||
-// || | DOC: WHY  - Eliminates duplicate base-leaf audits at 0x0F (probe.h covers 0x07+0x3F) & proves 0-mutation guards.| || [A.2] DOC_WHY   ||
+// || | DOC: WHY  - Eliminates duplicate base-leaf audits at 0x0F (probe.h covers 0x07+0xFF) & proves 0-mutation guards.| || [A.2] DOC_WHY   ||
 // || | DOC: HOW  - A.2.1 re-enters per stage on OMNI_CHS_TIP_*; A.2.2 mounts t4_meet, validate/resolve & self_audit(). | || [A.2] DOC_HOW   ||
 // || | T4_COND A.2: +1=PROCEED (9/16 coherent + all HALT/ROLLBACK traps + 0 sink mutation) | 0=AWAIT (partial/NULL)    | || [A.2] T4_COND1  ||
 // || | T4_COND A.2+ -1=ROLLBACK (incoherent mask, stale rev, flag>1 or null sink) | NULL=HALT (void/0xFFFF/mutation)   | || [A.2] T4_COND2  ||
@@ -1042,8 +1042,10 @@ extern "C" {                                                                    
 /** @brief Internal Hub triad-gate core reusing caller-verified sec2_never_fail status once. */                      // | || [A.3.2] DOC_HTC ||
 OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [A.3.2] RET_HTC ||
 omni_chassis_hub_triad_gate_core_(                                                                                   // | || [A.3.2] FN_HTC1 ||
-    const omnicode_chassis_cfg_t *probe_cfg, bool sec2_ok                                                            // | || [A.3.2] FN_HTC2 ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.2] FN_HTC3 ||
+    const omnicode_chassis_cfg_t *probe_cfg, bool sec2_ok,                                                           // | || [A.3.2] FN_HTC2 ||
+    omnicode_chassis_cfg_t *OMNI_RESTRICT out_res,                                                                   // | || [A.3.2] FN_HTC3 ||
+    omnicode_chassis_hub_source_t *OMNI_RESTRICT out_src                                                             // | || [A.3.2] FN_HTC4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.2] FN_HTC5 ||
   const omnicode_chassis_cfg_t def_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                   // | || [A.3.2] DEF_CF  ||
   const bool injected = (OMNI_CHASSIS_CFG_INJECTED > 0);                                                             // | || [A.3.2] INJ_FLG ||
   const omnicode_chassis_hub_source_t exp_flb = OMNI_CATCH_OR(                                                       // | || [A.3.2] EXP_F1  ||
@@ -1069,6 +1071,12 @@ omni_chassis_hub_triad_gate_core_(                                              
         && (resolved.require_all == def_cfg.require_all);                                                            // | || [A.3.2] PRV_F4  ||
   }                                                                                                                  // | || [A.3.2] PRV_EN  ||
   OMNI_THROW_IF(!prov_ok, OMNI_CHASSIS_HUB_ROLLBACK);                                                                // | || [A.3.2] PRV_THW ||
+  if (out_res != OMNI_NULL) {                                                                                        // | || [A.3.2] WR_CF1  ||
+    *out_res = resolved;                                                                                             // | || [A.3.2] WR_CF2  ||
+  }                                                                                                                  // | || [A.3.2] WR_CF3  ||
+  if (out_src != OMNI_NULL) {                                                                                        // | || [A.3.2] WR_SR1  ||
+    *out_src = src;                                                                                                  // | || [A.3.2] WR_SR2  ||
+  }                                                                                                                  // | || [A.3.2] WR_SR3  ||
   OMNI_CLEAR_IF(st == OMNI_CHASSIS_HUB_PROCEED, OMNI_CHASSIS_HUB_PROCEED);                                           // | || [A.3.2] CLR_RET ||
   return OMNI_CATCH_OR(st == OMNI_CHASSIS_HUB_PROCEED,                                                               // | || [A.3.2] CAT_R1  ||
       OMNI_CHASSIS_HUB_PROCEED, OMNI_CHASSIS_HUB_AWAIT);                                                           // ==| || [A.3.2] CAT_R2  ||
@@ -1081,7 +1089,8 @@ omni_chassis_hub_triad_gate_core_(                                              
 OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [A.3.2] RET_HTG ||
 omni_chassis_hub_triad_gate(const omnicode_chassis_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                 // | || [A.3.2] FN_HTG  ||
   return omni_chassis_hub_triad_gate_core_(                                                                          // | || [A.3.2] HTG_G1  ||
-      probe_cfg, omni_chassis_hub_self_audit() == OMNI_CHASSIS_HUB_PROCEED);                                       // ==| || [A.3.2] HTG_G2  ||
+      probe_cfg, omni_chassis_hub_self_audit() == OMNI_CHASSIS_HUB_PROCEED,                                          // | || [A.3.2] HTG_G2  ||
+      (omnicode_chassis_cfg_t *)OMNI_NULL, (omnicode_chassis_hub_source_t *)OMNI_NULL);                            // ==| || [A.3.2] HTG_G3  ||
 }                                                                                                                    // | || [A.3.2] END_HTG ||
 /** @brief Section 3 alias delegating live Hub assertions to omni_chassis_hub_triad_gate(). */                       // | || [A.3.2] DOC_S3A ||
 OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [A.3.2] RET_S3A ||
@@ -1112,6 +1121,9 @@ extern "C" {                                                                    
 /** @brief Probe 9 coherent DAG masks, t4_meet laws, 4-state gate & probe.h edge emergence. */                       // | || [A.4.1] DOC_HEP ||
 OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [A.4.1] RET_HEP ||
 omni_chassis_hub_edge_probe(void) OMNI_NOEXCEPT {                                                                    // | || [A.4.1] FN_HEP  ||
+  const omnicode_chassis_cfg_t *const n_in = (const omnicode_chassis_cfg_t *)OMNI_NULL;                              // | || [A.4.1] NUL_IN  ||
+  omnicode_chassis_cfg_t *const n_cfg = (omnicode_chassis_cfg_t *)OMNI_NULL;                                         // | || [A.4.1] NUL_CF  ||
+  omnicode_chassis_hub_source_t *const n_src = (omnicode_chassis_hub_source_t *)OMNI_NULL;                           // | || [A.4.1] NUL_SR  ||
   omnicode_chassis_cfg_t void_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                        // | || [A.4.1] VD_CFG  ||
   omnicode_chassis_cfg_t full_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                        // | || [A.4.1] FL_CFG  ||
   omnicode_chassis_cfg_t part_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                        // | || [A.4.1] PT_CFG  ||
@@ -1150,13 +1162,16 @@ omni_chassis_hub_edge_probe(void) OMNI_NOEXCEPT {                               
           == OMNI_CHASSIS_HUB_AWAIT)                                                                                 // | || [A.4.1] M_AW2   ||
       && (omni_chassis_hub_t4_meet(OMNI_CHASSIS_HUB_PROCEED, OMNI_CHASSIS_HUB_PROCEED)                               // | || [A.4.1] M_PR1   ||
           == OMNI_CHASSIS_HUB_PROCEED);                                                                              // | || [A.4.1] M_PR2   ||
-  vd_st = omni_chassis_hub_triad_gate(&void_cfg);                                                                    // | || [A.4.1] RUN_VD  ||
+  vd_st = omni_chassis_hub_triad_gate_core_(&void_cfg, true, n_cfg, n_src);                                          // | || [A.4.1] RUN_VD  ||
   OMNI_TRIPWIRE_GATE(vd_st == OMNI_CHASSIS_HUB_HALT, OMNI_CHASSIS_HUB_HALT);                                         // | || [A.4.1] VD_HLT  ||
-  gate_ok = (omni_chassis_hub_triad_gate(&full_cfg) == OMNI_CHASSIS_HUB_PROCEED)                                     // | || [A.4.1] GT_PRD  ||
-      && (omni_chassis_hub_triad_gate((const omnicode_chassis_cfg_t *)OMNI_NULL)                                     // | || [A.4.1] GT_NL1  ||
-          == OMNI_CHASSIS_HUB_AWAIT)                                                                                 // | || [A.4.1] GT_NL2  ||
-      && (omni_chassis_hub_triad_gate(&part_cfg) == OMNI_CHASSIS_HUB_AWAIT)                                          // | || [A.4.1] GT_PRT  ||
-      && (omni_chassis_hub_triad_gate(&bad_cfg) == OMNI_CHASSIS_HUB_ROLLBACK);                                       // | || [A.4.1] GT_BAD  ||
+  gate_ok = (omni_chassis_hub_triad_gate_core_(&full_cfg, true, n_cfg, n_src)                                        // | || [A.4.1] GT_PR1  ||
+          == OMNI_CHASSIS_HUB_PROCEED)                                                                               // | || [A.4.1] GT_PR2  ||
+      && (omni_chassis_hub_triad_gate_core_(n_in, true, n_cfg, n_src) == OMNI_CHASSIS_HUB_AWAIT)                     // | || [A.4.1] GT_NUL  ||
+      && (omni_chassis_hub_triad_gate_core_(&part_cfg, true, n_cfg, n_src)                                           // | || [A.4.1] GT_PT1  ||
+          == OMNI_CHASSIS_HUB_AWAIT)                                                                                 // | || [A.4.1] GT_PT2  ||
+      && (omni_chassis_hub_triad_gate_core_(&bad_cfg, true, n_cfg, n_src)                                            // | || [A.4.1] GT_BD1  ||
+          == OMNI_CHASSIS_HUB_ROLLBACK)                                                                              // | || [A.4.1] GT_BD2  ||
+      && (omni_chassis_hub_triad_gate_core_(n_in, false, n_cfg, n_src) == OMNI_CHASSIS_HUB_HALT);                    // | || [A.4.1] GT_SEC2 ||
   leaf_ok = ((unsigned int)OMNI_CHASSIS_PROBE_SEALED != 0U);                                                         // | || [A.4.1] LF_PR1  ||
   all_ok = dag_ok && meet_ok && gate_ok && leaf_ok;                                                                  // | || [A.4.1] CHK_ALL ||
   return OMNI_CATCH_OR(all_ok, OMNI_CHASSIS_HUB_PROCEED, OMNI_CHASSIS_HUB_ROLLBACK);                               // ==| || [A.4.1] HEP_RET ||
@@ -1217,10 +1232,12 @@ omni_chassis_macro_from_ground(enum omnicode_chassis_hub_status s_ground) OMNI_N
 /** @brief Evaluate Macro ground clarity over sec1/sec2/edge on CPI- rail; catches cfg overrides. */                 // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_chassis_hub_cpi_signal                                                    // | || [A.5.1] RET_MAC ||
 omni_chassis_macro_clarity(void) OMNI_NOEXCEPT {                                                                     // | || [A.5.1] FN_MAC  ||
-  const enum omnicode_chassis_hub_status s24 = omni_chassis_hub_t4_meet(                                             // | || [A.5.1] MAC_24  ||
-      omni_chassis_hub_sec2_never_fail(), omni_chassis_hub_edge_probe());                                            // | || [A.5.1] MAC_C24 ||
-  const enum omnicode_chassis_hub_status s_ground = omni_chassis_hub_t4_meet(                                        // | || [A.5.1] MAC_GND ||
-      omni_chassis_hub_sec1_always_pass(true), s24);                                                                 // | || [A.5.1] MAC_CGN ||
+  const bool prb_ok = ((unsigned int)OMNI_CHASSIS_PROBE_SEALED != 0U) && omni_probe_is_ready();                      // | || [A.5.1] MAC_PRB ||
+  enum omnicode_chassis_hub_status s24;                                                                              // | || [A.5.1] MAC_24  ||
+  enum omnicode_chassis_hub_status s_ground;                                                                         // | || [A.5.1] MAC_GND ||
+  OMNI_TRIPWIRE_GATE(prb_ok, OMNI_CHASSIS_CPI_TRIP);                                                                 // | || [A.5.1] MAC_TRP ||
+  s24 = omni_chassis_hub_t4_meet(omni_chassis_hub_sec2_never_fail(), omni_chassis_hub_edge_probe());                 // | || [A.5.1] MAC_C24 ||
+  s_ground = omni_chassis_hub_t4_meet(omni_chassis_hub_sec1_always_pass(true), s24);                                 // | || [A.5.1] MAC_CGN ||
   return omni_chassis_macro_from_ground(s_ground);                                                                 // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
 /** @brief Combine all 4 Hub proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                        // | || [A.5.1] DOC_VRD ||
@@ -1230,8 +1247,9 @@ omni_chassis_hub_audit_verdict(const omnicode_chassis_cfg_t *cfg) OMNI_NOEXCEPT 
   const enum omnicode_chassis_hub_status s12 = omni_chassis_hub_t4_meet(                                             // | || [A.5.1] MEET_12 ||
       omni_chassis_hub_sec1_always_pass(true), s2);                                                                  // | || [A.5.1] CALL_12 ||
   const enum omnicode_chassis_hub_status s34 = omni_chassis_hub_t4_meet(                                             // | || [A.5.1] MEET_34 ||
-      omni_chassis_hub_triad_gate_core_(cfg, s2 == OMNI_CHASSIS_HUB_PROCEED),                                        // | || [A.5.1] CALL_3A ||
-      omni_chassis_hub_edge_probe());                                                                                // | || [A.5.1] CALL_3B ||
+      omni_chassis_hub_triad_gate_core_(cfg, s2 == OMNI_CHASSIS_HUB_PROCEED,                                         // | || [A.5.1] CALL_3A ||
+          (omnicode_chassis_cfg_t *)OMNI_NULL, (omnicode_chassis_hub_source_t *)OMNI_NULL),                          // | || [A.5.1] CALL_3B ||
+      omni_chassis_hub_edge_probe());                                                                                // | || [A.5.1] CALL_3C ||
   return omni_chassis_hub_t4_meet(s12, s34);                                                                       // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #ifdef __cplusplus                                                                                                   // | || [C++] CLS_S5    ||
@@ -1282,23 +1300,24 @@ omni_chassis_hub_audit_verdict(const omnicode_chassis_cfg_t *cfg) OMNI_NOEXCEPT 
 #ifdef __cplusplus                                                                                                   // | || [C++] OPN_C1    ||
 extern "C" {                                                                                                         // | || [C++] EXT_C1    ||
 #endif                                                                                                               // | || [C++] E_OPN_C1  ||
-/** @brief Build 20B Floor 1 Hub Flight Card over probe.h tip (0x08->0x0F) & Block 4 A.1..A.5. */                    // | || [C.1.1] DOC_FC  ||
-OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [C.1.1] RET_FC  ||
-omni_chassis_flight_card(                                                                                            // | || [C.1.1] FN_FC1  ||
-    const omnicode_chassis_cfg_t *cfg,                                                                               // | || [C.1.1] FN_FC2  ||
-    omnicode_chassis_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_FC3  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+/** @brief Internal single-pass Hub Flight Card core returning resolved cfg & provenance once. */                    // | || [C.1.1] DOC_FCR ||
+OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [C.1.1] RET_FCR ||
+omni_chassis_flight_card_resolved_(                                                                                  // | || [C.1.1] FN_FCR1 ||
+    const omnicode_chassis_cfg_t *cfg,                                                                               // | || [C.1.1] FN_FCR2 ||
+    omnicode_chassis_cfg_t *OMNI_RESTRICT out_res,                                                                   // | || [C.1.1] FN_FCR3 ||
+    omnicode_chassis_hub_source_t *OMNI_RESTRICT out_src,                                                            // | || [C.1.1] FN_FCR4 ||
+    omnicode_chassis_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_FCR5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCR6 ||
   omnicode_chassis_cfg_t res_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                         // | || [C.1.1] RES_CF  ||
   omnicode_chassis_hub_source_t res_src = OMNI_CHASSIS_SRC_FALLBACK;                                                 // | || [C.1.1] RES_SR  ||
   const bool prb_ok = ((unsigned int)OMNI_CHASSIS_PROBE_SEALED != 0U) && omni_probe_is_ready();                      // | || [C.1.1] PRB_OK  ||
   enum omnicode_chassis_hub_status s1 = omni_chassis_hub_sec1_always_pass(true);                                     // | || [C.1.1] RUN_S1  ||
   const enum omnicode_chassis_hub_status s2 = omni_chassis_hub_sec2_never_fail();                                    // | || [C.1.1] RUN_S2  ||
   const enum omnicode_chassis_hub_status s3 =                                                                        // | || [C.1.1] RUN_S3A ||
-      omni_chassis_hub_triad_gate_core_(cfg, s2 == OMNI_CHASSIS_HUB_PROCEED);                                        // | || [C.1.1] RUN_S3B ||
+      omni_chassis_hub_triad_gate_core_(cfg, s2 == OMNI_CHASSIS_HUB_PROCEED, &res_cfg, &res_src);                    // | || [C.1.1] RUN_S3B ||
   const enum omnicode_chassis_hub_status s4 = omni_chassis_hub_edge_probe();                                         // | || [C.1.1] RUN_S4  ||
   enum omnicode_chassis_hub_cpi_signal macro_cpi = omni_chassis_macro_from_ground(                                   // | || [C.1.1] RUN_MC1 ||
       omni_chassis_hub_t4_meet(s1, omni_chassis_hub_t4_meet(s2, s4)));                                               // | || [C.1.1] RUN_MC2 ||
-  enum omnicode_chassis_hub_status res_st;                                                                           // | || [C.1.1] RES_ST  ||
   enum omnicode_chassis_hub_status final_st;                                                                         // | || [C.1.1] FIN_ST  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] CMT_OK  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] BTN_MK  ||
@@ -1309,17 +1328,21 @@ omni_chassis_flight_card(                                                       
   final_st = omni_chassis_hub_t4_meet(                                                                               // | || [C.1.1] MT_A1   ||
       omni_chassis_hub_t4_meet(omni_chassis_cpi_to_si(macro_cpi), s3),                                               // | || [C.1.1] MT_A2   ||
       omni_chassis_hub_t4_meet(s1, omni_chassis_hub_t4_meet(s2, s4)));                                               // | || [C.1.1] MT_A3   ||
-  if (final_st >= OMNI_CHASSIS_HUB_AWAIT) {                                                                          // | || [C.1.1] OK_IF   ||
-    res_st = omni_chassis_resolve_cfg(cfg, &res_cfg, &res_src);                                                      // | || [C.1.1] RES_GO  ||
-    final_st = omni_chassis_hub_t4_meet(final_st, res_st);                                                           // | || [C.1.1] RES_MT  ||
-    if (final_st >= OMNI_CHASSIS_HUB_AWAIT) {                                                                        // | || [C.1.1] CM_IF   ||
-      commit_ok = 1U;                                                                                                // | || [C.1.1] SET_CM  ||
-      baton_mask = (uint8_t)OMNI_CHASSIS_MASK_ALL;                                                                   // | || [C.1.1] SET_BT  ||
-    }                                                                                                                // | || [C.1.1] CM_EN   ||
-  }                                                                                                                  // | || [C.1.1] OK_EN   ||
+  if (final_st >= OMNI_CHASSIS_HUB_AWAIT) {                                                                          // | || [C.1.1] CM_IF   ||
+    commit_ok = 1U;                                                                                                  // | || [C.1.1] SET_CM  ||
+    baton_mask = (uint8_t)OMNI_CHASSIS_MASK_ALL;                                                                     // | || [C.1.1] SET_BT  ||
+  }                                                                                                                  // | || [C.1.1] CM_EN   ||
   if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
     return omni_chassis_hub_t4_meet(final_st, OMNI_CHASSIS_HUB_ROLLBACK);                                            // | || [C.1.1] NUL_RB  ||
   }                                                                                                                  // | || [C.1.1] NUL_EN  ||
+  if (commit_ok != 0U) {                                                                                             // | || [C.1.1] WRT_IF  ||
+    if (out_res != OMNI_NULL) {                                                                                      // | || [C.1.1] WR_CF1  ||
+      *out_res = res_cfg;                                                                                            // | || [C.1.1] WR_CF2  ||
+    }                                                                                                                // | || [C.1.1] WR_CF3  ||
+    if (out_src != OMNI_NULL) {                                                                                      // | || [C.1.1] WR_SR1  ||
+      *out_src = res_src;                                                                                            // | || [C.1.1] WR_SR2  ||
+    }                                                                                                                // | || [C.1.1] WR_SR3  ||
+  }                                                                                                                  // | || [C.1.1] WRT_EN  ||
   out_card->interface_rev = (uint32_t)OMNI_CHASSIS_HUB_INTERFACE_REV;                                                // | || [C.1.1] ST_REV  ||
   out_card->coherent_states = (uint16_t)OMNI_CHASSIS_COHERENT_STATES;                                                // | || [C.1.1] ST_COH  ||
   out_card->active_mask = (uint8_t)OMNI_CHASSIS_MASK_ALL;                                                            // | || [C.1.1] ST_MSK  ||
@@ -1336,7 +1359,17 @@ omni_chassis_flight_card(                                                       
   out_card->micro_si = (int8_t)s3;                                                                                   // | || [C.1.1] ST_MIC  ||
   out_card->final_t4 = (int8_t)final_st;                                                                             // | || [C.1.1] ST_FIN  ||
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
-  return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
+  return final_st;                                                                                                 // ==| || [C.1.1] FCR_RET ||
+}                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Build 20B Floor 1 Hub Flight Card over probe.h tip (0x08->0x0F) & Block 4 A.1..A.5. */                    // | || [C.1.1] DOC_FC  ||
+OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [C.1.1] RET_FC  ||
+omni_chassis_flight_card(                                                                                            // | || [C.1.1] FN_FC1  ||
+    const omnicode_chassis_cfg_t *cfg,                                                                               // | || [C.1.1] FN_FC2  ||
+    omnicode_chassis_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_FC3  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+  return omni_chassis_flight_card_resolved_(                                                                         // | || [C.1.1] FC_GO1  ||
+      cfg, (omnicode_chassis_cfg_t *)OMNI_NULL,                                                                      // | || [C.1.1] FC_GO2  ||
+      (omnicode_chassis_hub_source_t *)OMNI_NULL, out_card);                                                       // ==| || [C.1.1] FC_GO3  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
 /** @brief Sandwich-Effect Hub closing gate: routes through Block 4 Flight Card before commit. */                    // | || [C.1.1] DOC_EX  ||
 OMNI_NODISCARD static inline enum omnicode_chassis_hub_status                                                        // | || [C.1.1] RET_EX  ||
@@ -1346,13 +1379,15 @@ omni_chassis_execute(                                                           
     omnicode_chassis_hub_source_t *OMNI_RESTRICT out_src,                                                            // | || [C.1.1] FN_EX4  ||
     omnicode_chassis_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_EX5  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+  omnicode_chassis_cfg_t res_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                         // | || [C.1.1] EX_RCF  ||
+  omnicode_chassis_hub_source_t res_src = OMNI_CHASSIS_SRC_FALLBACK;                                                 // | || [C.1.1] EX_RSR  ||
   omnicode_chassis_flight_card_t card;                                                                               // | || [C.1.1] EX_CRD  ||
-  const enum omnicode_chassis_hub_status card_st = omni_chassis_flight_card(cfg, &card);                             // | || [C.1.1] EX_BLD  ||
-  enum omnicode_chassis_hub_status res_st;                                                                           // | || [C.1.1] EX_RST  ||
-  enum omnicode_chassis_hub_status final_st;                                                                         // | || [C.1.1] EX_FST  ||
+  const enum omnicode_chassis_hub_status card_st =                                                                   // | || [C.1.1] EX_BLD1 ||
+      omni_chassis_flight_card_resolved_(cfg, &res_cfg, &res_src, &card);                                            // | || [C.1.1] EX_BLD2 ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_CHASSIS_HUB_HALT);                                          // | || [C.1.1] EX_WHL  ||
-    final_st = omni_chassis_hub_t4_meet(card_st, OMNI_CHASSIS_HUB_ROLLBACK);                                         // | || [C.1.1] EX_NRB  ||
+    const enum omnicode_chassis_hub_status final_st =                                                                // | || [C.1.1] EX_NRB1 ||
+        omni_chassis_hub_t4_meet(card_st, OMNI_CHASSIS_HUB_ROLLBACK);                                                // | || [C.1.1] EX_NRB2 ||
     card.micro_si = (int8_t)OMNI_CATCH_OR(                                                                           // | || [C.1.1] EX_NM1  ||
         was_halt, OMNI_CHASSIS_HUB_HALT, OMNI_CHASSIS_HUB_ROLLBACK);                                                 // | || [C.1.1] EX_NM2  ||
     card.final_t4 = (int8_t)final_st;                                                                                // | || [C.1.1] EX_NFN  ||
@@ -1369,22 +1404,31 @@ omni_chassis_execute(                                                           
     }                                                                                                                // | || [C.1.1] EX_RF4  ||
     return card_st;                                                                                                  // | || [C.1.1] EX_RFR  ||
   }                                                                                                                  // | || [C.1.1] EX_RFE  ||
-  res_st = omni_chassis_resolve_cfg(cfg, out_cfg, out_src);                                                          // | || [C.1.1] EX_RES  ||
-  final_st = omni_chassis_hub_t4_meet(card_st, res_st);                                                              // | || [C.1.1] EX_MET  ||
-  card.final_t4 = (int8_t)final_st;                                                                                  // | || [C.1.1] EX_SFN  ||
-  card.commit_ok = (uint8_t)OMNI_CATCH_OR(final_st >= OMNI_CHASSIS_HUB_AWAIT, 1U, 0U);                               // | || [C.1.1] EX_SCM  ||
-  card.baton_mask = (uint8_t)OMNI_CATCH_OR(card.commit_ok != 0U, OMNI_CHASSIS_MASK_ALL, 0U);                         // | || [C.1.1] EX_SBT  ||
+  *out_cfg = res_cfg;                                                                                                // | || [C.1.1] EX_WCF  ||
+  if (out_src != OMNI_NULL) {                                                                                        // | || [C.1.1] EX_WS1  ||
+    *out_src = res_src;                                                                                              // | || [C.1.1] EX_WS2  ||
+  }                                                                                                                  // | || [C.1.1] EX_WS3  ||
   if (out_card != OMNI_NULL) {                                                                                       // | || [C.1.1] EX_OC1  ||
     *out_card = card;                                                                                                // | || [C.1.1] EX_OC2  ||
   }                                                                                                                  // | || [C.1.1] EX_OC3  ||
-  return final_st;                                                                                                 // ==| || [C.1.1] EX_RET  ||
+  return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
+/** @brief Count mounted Floor 1 leaves in a stage mask via bits.h omni_popcount32 [0..4]. */                        // | || [C.1.1] DOC_MLC ||
+OMNI_NODISCARD static inline uint8_t                                                                                 // | || [C.1.1] RET_MLC ||
+omni_chassis_mask_leaf_count(uint32_t mask) OMNI_NOEXCEPT {                                                          // | || [C.1.1] FN_MLC  ||
+  return omni_popcount32(mask & (uint32_t)OMNI_CHASSIS_MASK_ALL);                                                  // ==| || [C.1.1] MLC_RET ||
+}                                                                                                                    // | || [C.1.1] END_MLC ||
+/** @brief Count active Floor 1 leaves via bits.h omni_popcount32 (returns 4 once sealed). */                        // | || [C.1.1] DOC_CNT ||
+OMNI_NODISCARD static inline uint8_t                                                                                 // | || [C.1.1] RET_CNT ||
+omni_chassis_active_leaf_count(void) OMNI_NOEXCEPT {                                                                 // | || [C.1.1] FN_CNT  ||
+  return omni_popcount32((uint32_t)OMNI_CHASSIS_ACTIVE_MASK);                                                      // ==| || [C.1.1] CNT_RET ||
+}                                                                                                                    // | || [C.1.1] END_CNT ||
 /** @brief Live Block 5 probe proving Floor 1 Hub Flight Card commits baton 0x0F cleanly. */                         // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_chassis_is_ready(void) OMNI_NOEXCEPT {                                        // | || [C.1.1] FN_RDY  ||
   const omnicode_chassis_cfg_t act_cfg = OMNI_CHASSIS_DEFAULT_CFG;                                                   // | || [C.1.1] RDY_CF  ||
   omnicode_chassis_flight_card_t card;                                                                               // | || [C.1.1] RDY_CD  ||
   const enum omnicode_chassis_hub_status st = omni_chassis_flight_card(&act_cfg, &card);                             // | || [C.1.1] RDY_GO  ||
-  return omni_probe_is_ready() && (st >= OMNI_CHASSIS_HUB_AWAIT)                                                     // | || [C.1.1] RDY_OK1 ||
+  return (st >= OMNI_CHASSIS_HUB_AWAIT)                                                                              // | || [C.1.1] RDY_OK1 ||
       && (card.active_mask == (uint8_t)OMNI_CHASSIS_MASK_ALL)                                                        // | || [C.1.1] RDY_OK2 ||
       && (card.tip_mask == (uint8_t)OMNI_CHASSIS_BIT_PROBE)                                                          // | || [C.1.1] RDY_OK3 ||
       && (card.commit_ok != 0U) && (card.baton_mask == (uint8_t)OMNI_CHASSIS_MASK_ALL);                            // ==| || [C.1.1] RDY_OK4 ||

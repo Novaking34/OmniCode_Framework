@@ -23,7 +23,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-06                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-10                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -236,7 +236,7 @@ function(omnicode_stage_track0_asm_probe target_name hdr_rel out_asm_var out_drv
         "  if (omni_asm_bedrock_consts[10] != 64U) { return 11; }\n"                                                  # | || [B.2.1] DRV_C10 ||
         "  if (omni_asm_bedrock_consts[11] != 576U) { return 12; }\n"                                                 # | || [B.2.1] DRV_C11 ||
         "  if (omni_asm_bedrock_consts[12] != 256U) { return 13; }\n"                                                 # | || [B.2.1] DRV_C12 ||
-        "  if (omni_asm_bedrock_consts[13] != 0x3FU) { return 14; }\n"                                                # | || [B.2.1] DRV_C13 ||
+        "  if (omni_asm_bedrock_consts[13] != 0xFFU) { return 14; }\n"                                                # | || [B.2.1] DRV_C13 ||
         "  if (omni_asm_bedrock_consts[14] != 243U) { return 15; }\n"                                                 # | || [B.2.1] DRV_C14 ||
         "  if (omni_asm_bedrock_consts[15] != 0x0FU) { return 16; }\n"                                                # | || [B.2.1] DRV_C15 ||
         "  if (omni_asm_bedrock_consts[16] != 0x07U) { return 17; }\n"                                                # | || [B.2.1] DRV_C16 ||

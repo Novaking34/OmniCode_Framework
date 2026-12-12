@@ -5,9 +5,9 @@
 // ||                                                                                                                     || [M.0] OPEN      ||
 // || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [M.0] INDEX     ||
 // || | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.| || [M.0] ITEM_1    ||
-// || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, stratum, 9/64 DAG states, seams & laws.  | || [M.0] ITEM_2    ||
+// || | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, stratum, 15/256 DAG states, seams & laws.| || [M.0] ITEM_2    ||
 // || | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.        | || [M.0] ITEM_3    ||
-// || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect 6-leaf split-guard brief| || [M.0] ITEM_4    ||
+// || | - [M.8]      Dual-Audience Purpose : Everyday Builder plain English + Systems Architect 8-leaf split-guard brief| || [M.0] ITEM_4    ||
 // || | - [M.9]      @metadata_contract    : Block 1 self-check & X-Hemisphere handoff lock (METADATA --> OPENING).     | || [M.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 // ||                                                                                                                     || [M.1] OPEN      ||
@@ -17,37 +17,37 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.2] IDENTITY  ||
 // || | @id            omnicode.track0.bedrock.prelude.h                                                                | || [M.2] ID        ||
 // || | @group         track0.bedrock.headers                                                                           | || [M.2] GROUP     ||
-// || | @layer         Track 0 Layer 1 - Floor 0 Sub-Orchestrator (6-Leaf Re-Entrant Split-Guard Hub)                   | || [M.2] LAYER     ||
+// || | @layer         Track 0 Layer 1 - Floor 0 Sub-Orchestrator (8-Leaf Re-Entrant Split-Guard Hub)                   | || [M.2] LAYER     ||
 // || | @archetype     bedrock_orchestrator | c_sub_orchestrator | facade_umbrella                                      | || [M.2] KIND      ||
 // || | @ontology      <PASSIVE> <freestanding_abi> [ c_sub_orchestrator ] | Option A 143+1 LF = 144 B                  | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
-// || | @version       0.1.4-dev                                                                                        | || [M.3] VERSION   ||
-// || | @coordinate    14% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
+// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
+// || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-25                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.4] OPEN      ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                   | || [M.4] SYSTEM    ||
-// || | @role          Floor 0 Re-Entrant Hub Routing 6 Atomic Leaves, Frontier Tips & 8B/20B Hub PODs                  | || [M.4] ROLE      ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; 6-Bit DAG Split-Guard Sub-Orchestrator)                       | || [M.4] MATURITY  ||
+// || | @role          Floor 0 Re-Entrant Hub Routing 8 Atomic Leaves, Frontier Tips & 8B/20B Hub PODs                  | || [M.4] ROLE      ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; 8-Bit DAG Split-Guard Sub-Orchestrator)                       | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | freestanding | alloc_zero_heap | c99..c23 + c++11..23 | asm_safe                     | || [M.5] PROFILE   ||
-// || | @scale         O(1) 6-bit re-entrant leaf router (9/64 coherent DAG states; 2 diamond frontier tips)            | || [M.5] SCALE     ||
+// || | @scale         O(1) 8-bit re-entrant leaf router (15/256 coherent DAG states; 2 twin-wing frontier tips)        | || [M.5] SCALE     ||
 // || | @wx_safe       true                                                                                             | || [M.5] WX_SAFE   ||
 // || | @stratum       BASE_BEDROCK                                                                                     | || [EXT] STRATUM   ||
 // || | @format        c_sub_orchestrator | split_guard_reentrant | elastic_floor_0                                     | || [EXT] FORMAT    ||
 // || | @width_ladder  16-bit..64-bit <=> 8-trit..32-trit <=> 16-bit..64-bit (2:1 dual-rail)                            | || [EXT] LADDER    ||
-// || | @envelope      NULL:HALT | 0x00=NONE -> 0x01..0x2F=Partial DAG -> 0x3F=ALL (auto on bare #include)              | || [EXT] ENVELOPE  ||
+// || | @envelope      NULL:HALT | 0x00=NONE -> 0x01..0xBF=Partial DAG -> 0xFF=ALL (auto on bare #include)              | || [EXT] ENVELOPE  ||
 // || | @tags          domain:prelude subsystem:hub subsystems:3 class:c_sub_orchestrator floor:0                       | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
-// || | @seams         in: prelude/{dialect,attrs,triad,width,bytes,trit_lift}.h | out: chassis, sentinels, bedrock     | || [M.6] WIRING    ||
+// || | @seams         in: prelude/{dialect,attrs,triad,width,order,bits,bytes,trit_lift}.h | out: chassis, sentinels   | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; zero `\` cont).| || [M.6] INVAR 1   ||
-// || |                2. Core bits guarded once; Block 3..5 re-enter cleanly; bare #include selects DEF_MASK (0x3F).   | || [M.6] INVAR 2   ||
-// || |                3. Frontier-Aware 0x17|0x2F==0x3F audit + compat self_audit/edge_probe API across Floors 1..6.   | || [M.6] INVAR 3   ||
+// || |                2. Core bits guarded once; Block 3..5 re-enter cleanly; bare #include selects DEF_MASK (0xFF).   | || [M.6] INVAR 2   ||
+// || |                3. Frontier-Aware 0x57|0xAF==0xFF audit + compat self_audit/edge_probe API across Floors 1..6.   | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
 // ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
@@ -64,13 +64,13 @@
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [M.8] PURPOSE   ||
 // ||   :   For Everyday Builders: One door into Floor 0 that loads everything automatically on a normal include, or    : || [M.8] HUMAN     ||
 // ||   :     lets staged builders turn on only the exact foundational pieces they want step by step.                   : || [M.8] HUMAN+    ||
-// ||   :   For Systems Programmers & Architects: Re-entrant split-guard Floor 0 Hub routing six atomic leaves          : || [M.8] ENGINE    ||
-// ||   :     (dialect -> attrs -> triad -> {width, bytes} -> trit_lift) via 6-bit mask 0x00..0x3F & 8B/20B Hub PODs.   : || [M.8] ENGINE+   ||
+// ||   :   For Systems Programmers & Architects: Re-entrant split-guard Floor 0 Hub routing eight atomic leaves        : || [M.8] ENGINE    ||
+// ||   :     (dialect->attrs->triad->{width->bits->trit_lift, order->bytes}) via 8-bit 0x00..0xFF & 8B/20B Hub PODs.   : || [M.8] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.9] OPEN      ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
 // ||   : @metadata_contract archetype=c_sub_orchestrator | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true: || [M.9] CONTRACT  ||
-// ||   : Identity, 6-leaf split-guard DAG, diamond frontier tips, W^X safety & V2 seal locked; yielding X-Space -> B2. : || [M.9] HANDOFF   ||
+// ||   : Identity, 8-leaf split-guard DAG, twin-wing frontier tips, W^X safety & V2 seal locked; yielding X -> B2.     : || [M.9] HANDOFF   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // +======================================================================================================================+===================+
 
@@ -82,15 +82,15 @@
 // || | - [class]  c_sub_orchestrator           : Re-entrant freestanding C99..C23 + C++11..23 + ASM Floor 0 Hub.       | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] File Doc & Core Guard  : Hoverable @file docstring + CORE_H once-guard & OMNI_U_CONST bridge.  | || [O.0] ITEM_1    ||
 // || | - [O.2]    Freestanding Core Firewall   : Tier-1 stddef/stdint/stdbool under !__ASSEMBLER__ (zero libc/heap).   | || [O.0] ITEM_2    ||
-// || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, 6-leaf bits, diamond tips 0x17/0x2F, 9/64 DAG & probe tokens.  | || [O.0] ITEM_3    ||
+// || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, 8-leaf bits, twin tips 0x57/0xAF, 15/256 DAG & probe tokens.   | || [O.0] ITEM_3    ||
 // || | - [O.4]    Config, Clamps & Hub PODs    : Config seam, coherent DEF_MASK clamps, 8B/20B PODs & CORE_H closure.  | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate     : Dual-audience split-guard model + verified c_sub_orchestrator gate.   | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring, Core Once-Guard & ASM/C Literal Bridge | Z=0 THRESHOLD ]---------------------+ || [REQ] O.1 GUARD ||
 // || | DOC: WHAT - Binds a real @file docstring, CORE_H once-guard (closed after PODs), and OMNI_U_CONST bridge.       | || [O.1] DOC_WHAT  ||
-// || | DOC: WHY  - Guards static axioms and POD types once while leaving Block 3..5 free to re-enter across 7 stages.  | || [O.1] DOC_WHY   ||
+// || | DOC: WHY  - Guards static axioms and POD types once while leaving Block 3..5 free to re-enter across 9 stages.  | || [O.1] DOC_WHY   ||
 // || | DOC: HOW  - Defines OMNICODE_TRACK0_BEDROCK_PRELUDE_CORE_H before !__ASSEMBLER__ so GAS/NASM share all pins.    | || [O.1] DOC_HOW   ||
-/** @file @brief Track 0 Floor 0 Re-Entrant Split-Guard Prelude Hub (6-Leaf DAG Router). */                          // | || [O.1] FILE_DOC  ||
+/** @file @brief Track 0 Floor 0 Re-Entrant Split-Guard Prelude Hub (8-Leaf DAG Router). */                          // | || [O.1] FILE_DOC  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_CORE_H                                                                       // | || [O.1] GUARD_IF  ||
 #define OMNICODE_TRACK0_BEDROCK_PRELUDE_CORE_H                                                                     // ==| || [PIN] CORE_GUARD||
 #ifndef OMNI_U_CONST                                                                                                 // | || [O.1] IF_UCON   ||
@@ -110,16 +110,16 @@
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #include <stddef.h>                                                                                                  // | || [!] ZERO_LIBC   ||
 #include <stdint.h>                                                                                                  // | || [!] STDINT      ||
-#ifndef __cplusplus                                                                                                  // | || [!] C_ONLY_BOOL ||
+#if !defined(__cplusplus) && (!defined(__STDC_VERSION__) || (__STDC_VERSION__ < 202311L))                            // | || [!] C_ONLY_BOOL ||
 #include <stdbool.h>                                                                                                 // | || [!] STDBOOL     ||
 #endif                                                                                                               // | || [O.2] END_CPP   ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.2] ASM_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-// || +---[ O.3: Unoverrideable Rev 5, 6-Leaf Bit Masks, Diamond Frontier Tips & Probe Axioms | Z=0 AXIOMS ]------------+ || [REQ] O.3 AXIOMS||
-// || | DOC: WHAT - Locks Rev 5, boolean/mask primitives, 6 leaf bits, diamond tips 0x17/0x2F, 9/64 DAG & probe tokens. | || [O.3] DOC_WHAT  ||
+// || +---[ O.3: Unoverrideable Rev 5, 8-Leaf Bit Masks, Twin-Wing Frontier Tips & Probe Axioms | Z=0 AXIOMS ]----------+ || [REQ] O.3 AXIOMS||
+// || | DOC: WHAT - Locks Rev 5, boolean/mask primitives, 8 leaf bits, tips 0x57/0xAF, 15/256 DAG & probe tokens.       | || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Eliminates magic literals across re-entrant Block 3..5 routing, frontier checks & fault benches.    | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - O.3.1 pins ASM-safe Hub constants; O.3.2 mirrors axioms as hoverable enums and fault-probe tokens.  | || [O.3] DOC_HOW   ||
-// || | ---[ O.3.1: ASM-Safe Immutable Revision, Flag, 6-Leaf Bit, Diamond Tip & POD Geometry Pins ]------------------- | || [O.3.1] AXIOMS  ||
+// || | ---[ O.3.1: ASM-Safe Immutable Revision, Flag, 8-Leaf Bit, Twin-Wing Tip & POD Geometry Pins ]----------------- | || [O.3.1] AXIOMS  ||
 /** @brief Immutable Track 0 Floor 0 Hub interface ABI revision pin (Rev 5). */                                      // | || [O.3.1] DOC_HRV ||
 #define OMNI_PRELUDE_HUB_INTERFACE_REV OMNI_U_CONST(5)                                                             // ==| || [PIN] H_REV=5   ||
 #ifndef OMNI_PRELUDE_INTERFACE_REV                                                                                   // | || [O.3.1] PRV_IF  ||
@@ -143,22 +143,26 @@
 #define OMNI_PRELUDE_BIT_TRIAD (OMNI_U_CONST(1) << 2)                                                                // | || [PIN] BIT_2     ||
 /** @brief Floor 0 Leaf 3A (width.h) bit mask (1 << 3 = 0x08). */                                                    // | || [O.3.1] DOC_B3  ||
 #define OMNI_PRELUDE_BIT_WIDTH (OMNI_U_CONST(1) << 3)                                                                // | || [PIN] BIT_3     ||
-/** @brief Floor 0 Leaf 3B (bytes.h) bit mask (1 << 4 = 0x10). */                                                    // | || [O.3.1] DOC_B4  ||
-#define OMNI_PRELUDE_BIT_BYTES (OMNI_U_CONST(1) << 4)                                                                // | || [PIN] BIT_4     ||
-/** @brief Floor 0 Leaf 4 (trit_lift.h) bit mask (1 << 5 = 0x20). */                                                 // | || [O.3.1] DOC_B5  ||
-#define OMNI_PRELUDE_BIT_TRIT_LIFT (OMNI_U_CONST(1) << 5)                                                            // | || [PIN] BIT_5     ||
-/** @brief Total atomic Floor 0 leaf headers governed by prelude.h (6 leaves). */                                    // | || [O.3.1] DOC_LCN ||
-#define OMNI_PRELUDE_LEAF_COUNT OMNI_U_CONST(6)                                                                      // | || [PIN] LEAVES=6  ||
-/** @brief Exact number of topologically coherent Floor 0 DAG subsets (9 of 64). */                                  // | || [O.3.1] DOC_CST ||
-#define OMNI_PRELUDE_COHERENT_STATES OMNI_U_CONST(9)                                                                 // | || [PIN] COH_ST=9  ||
-/** @brief Cardinality of the 6-bit Floor 0 mask power set (2^6 = 64). */                                            // | || [O.3.1] DOC_MSP ||
-#define OMNI_PRELUDE_MASK_SPACE OMNI_U_CONST(64)                                                                     // | || [PIN] SPACE=64  ||
-/** @brief Full 6-bit Floor 0 active mask spanning bits 0..5 (0x3F = all 6 leaves). */                               // | || [O.3.1] DOC_ALL ||
-#define OMNI_PRELUDE_MASK_ALL OMNI_U_CONST(0x3F)                                                                   // ==| || [PIN] MASK=0x3F ||
-/** @brief Diamond branch tip 1: bytes.h cumulative ancestor mask (0x17 = DIA|ATR|TRD|BYT). */                       // | || [O.3.1] DOC_TBY ||
-#define OMNI_PRELUDE_TIP_BYTES_MASK OMNI_U_CONST(0x17)                                                               // | || [PIN] TIP_0X17  ||
-/** @brief Diamond branch tip 2: trit_lift.h cumulative ancestor mask (0x2F = DIA..WID|TLF). */                      // | || [O.3.1] DOC_TLF ||
-#define OMNI_PRELUDE_TIP_LIFT_MASK OMNI_U_CONST(0x2F)                                                                // | || [PIN] TIP_0X2F  ||
+/** @brief Floor 0 Leaf 3B (order.h) bit mask (1 << 4 = 0x10). */                                                    // | || [O.3.1] DOC_B4  ||
+#define OMNI_PRELUDE_BIT_ORDER (OMNI_U_CONST(1) << 4)                                                                // | || [PIN] BIT_4     ||
+/** @brief Floor 0 Leaf 4A (bits.h) bit mask (1 << 5 = 0x20). */                                                     // | || [O.3.1] DOC_B5  ||
+#define OMNI_PRELUDE_BIT_BITS (OMNI_U_CONST(1) << 5)                                                                 // | || [PIN] BIT_5     ||
+/** @brief Floor 0 Leaf 4B (bytes.h) bit mask (1 << 6 = 0x40). */                                                    // | || [O.3.1] DOC_B6  ||
+#define OMNI_PRELUDE_BIT_BYTES (OMNI_U_CONST(1) << 6)                                                                // | || [PIN] BIT_6     ||
+/** @brief Floor 0 Leaf 5 (trit_lift.h) bit mask (1 << 7 = 0x80). */                                                 // | || [O.3.1] DOC_B7  ||
+#define OMNI_PRELUDE_BIT_TRIT_LIFT (OMNI_U_CONST(1) << 7)                                                            // | || [PIN] BIT_7     ||
+/** @brief Total atomic Floor 0 leaf headers governed by prelude.h (8 leaves). */                                    // | || [O.3.1] DOC_LCN ||
+#define OMNI_PRELUDE_LEAF_COUNT OMNI_U_CONST(8)                                                                      // | || [PIN] LEAVES=8  ||
+/** @brief Exact number of topologically coherent Floor 0 DAG subsets (15 of 256). */                                // | || [O.3.1] DOC_CST ||
+#define OMNI_PRELUDE_COHERENT_STATES OMNI_U_CONST(15)                                                                // | || [PIN] COH_ST=15 ||
+/** @brief Cardinality of the 8-bit Floor 0 mask power set (2^8 = 256). */                                           // | || [O.3.1] DOC_MSP ||
+#define OMNI_PRELUDE_MASK_SPACE OMNI_U_CONST(256)                                                                    // | || [PIN] SPACE=256 ||
+/** @brief Full 8-bit Floor 0 active mask spanning bits 0..7 (0xFF = all 8 leaves). */                               // | || [O.3.1] DOC_ALL ||
+#define OMNI_PRELUDE_MASK_ALL OMNI_U_CONST(0xFF)                                                                   // ==| || [PIN] MASK=0xFF ||
+/** @brief Twin-wing tip 1: bytes.h cumulative ancestor mask (0x57 = DIA|ATR|TRD|ORD|BYT). */                        // | || [O.3.1] DOC_TBY ||
+#define OMNI_PRELUDE_TIP_BYTES_MASK OMNI_U_CONST(0x57)                                                               // | || [PIN] TIP_0X57  ||
+/** @brief Twin-wing tip 2: trit_lift.h cumulative ancestor mask (0xAF = DIA..WID|BIT|TLF). */                       // | || [O.3.1] DOC_TLF ||
+#define OMNI_PRELUDE_TIP_LIFT_MASK OMNI_U_CONST(0xAF)                                                                // | || [PIN] TIP_0XAF  ||
 /** @brief Exact ABI byte size of stack-only omnicode_prelude_cfg_t policy POD (8B, 0 pad). */                       // | || [O.3.1] DOC_CF8 ||
 #define OMNI_PRELUDE_POD_CFG_BYTES OMNI_U_CONST(8)                                                                   // | || [PIN] CFG=8B    ||
 /** @brief Exact ABI byte size of stack-only omnicode_prelude_flight_card_t POD (20B, 0 pad). */                     // | || [O.3.1] DOC_FC2 ||
@@ -168,12 +172,12 @@
 /** @brief Hoverable enum mirroring immutable Floor 0 Hub ABI pins (0 runtime footprint). */                         // | || [O.3.2] DOC_AXE ||
 enum omnicode_prelude_axioms {                                                                                       // | || [O.3.2] AX_OPN  ||
   OMNI_PRELUDE_AXIOM_REV = 5,         /**< Floor 0 Hub Rev 5 ABI pin (INTERFACE_REV). */                             // | || [O.3.2] AX_REV  ||
-  OMNI_PRELUDE_AXIOM_LEAVES = 6,      /**< Total Floor 0 atomic leaves (dialect..trit_lift = 6). */                  // | || [O.3.2] AX_LVS  ||
-  OMNI_PRELUDE_AXIOM_COH_ST = 9,      /**< Coherent DAG subsets out of 64 (0x00..0x3F = 9). */                       // | || [O.3.2] AX_COH  ||
-  OMNI_PRELUDE_AXIOM_SPACE = 64,      /**< Full 6-bit mask sweep cardinality (2^6 = 64). */                          // | || [O.3.2] AX_SPC  ||
-  OMNI_PRELUDE_AXIOM_MASK_ALL = 63,   /**< Full 6-leaf Floor 0 mask (0x3F = 63). */                                  // | || [O.3.2] AX_ALL  ||
-  OMNI_PRELUDE_AXIOM_TIP_BYT = 23,    /**< Diamond frontier tip 1 bytes.h cumulative mask (0x17). */                 // | || [O.3.2] AX_TBY  ||
-  OMNI_PRELUDE_AXIOM_TIP_LFT = 47,    /**< Diamond frontier tip 2 trit_lift.h mask (0x2F). */                        // | || [O.3.2] AX_TLF  ||
+  OMNI_PRELUDE_AXIOM_LEAVES = 8,      /**< Total Floor 0 atomic leaves (dialect..trit_lift = 8). */                  // | || [O.3.2] AX_LVS  ||
+  OMNI_PRELUDE_AXIOM_COH_ST = 15,     /**< Coherent DAG subsets out of 256 (0x00..0xFF = 15). */                     // | || [O.3.2] AX_COH  ||
+  OMNI_PRELUDE_AXIOM_SPACE = 256,     /**< Full 8-bit mask sweep cardinality (2^8 = 256). */                         // | || [O.3.2] AX_SPC  ||
+  OMNI_PRELUDE_AXIOM_MASK_ALL = 255,  /**< Full 8-leaf Floor 0 mask (0xFF = 255). */                                 // | || [O.3.2] AX_ALL  ||
+  OMNI_PRELUDE_AXIOM_TIP_BYT = 87,    /**< Twin-wing tip 1 bytes.h cumulative mask (0x57). */                        // | || [O.3.2] AX_TBY  ||
+  OMNI_PRELUDE_AXIOM_TIP_LFT = 175,   /**< Twin-wing tip 2 trit_lift.h mask (0xAF). */                               // | || [O.3.2] AX_TLF  ||
   OMNI_PRELUDE_AXIOM_CFG_B = 8,       /**< Stack-only prelude hub cfg POD byte size (8B, 0 pad). */                  // | || [O.3.2] AX_CFG8 ||
   OMNI_PRELUDE_AXIOM_FC_B = 20        /**< Stack-only prelude hub Flight Card size (20B, 0 pad). */                  // | || [O.3.2] AX_FC20 ||
 };                                                                                                                   // | || [O.3.2] AX_END  ||
@@ -191,20 +195,34 @@ enum omnicode_prelude_axioms {                                                  
 #define OMNI_PRELUDE_MASK_TRD_PFX OMNI_U_CONST(0x07)                                                                 // | || [PIN] PFX_0X07  ||
 /** @brief Coherent prefix mask: DIALECT|ATTRS|TRIAD|WIDTH (0x0F). */                                                // | || [O.3.2] DOC_P0F ||
 #define OMNI_PRELUDE_MASK_WID_PFX OMNI_U_CONST(0x0F)                                                                 // | || [PIN] PFX_0X0F  ||
-/** @brief Coherent prefix mask: DIALECT|ATTRS|TRIAD|WIDTH|BYTES (0x1F). */                                          // | || [O.3.2] DOC_P1F ||
-#define OMNI_PRELUDE_MASK_BYT_PFX OMNI_U_CONST(0x1F)                                                                 // | || [PIN] PFX_0X1F  ||
+/** @brief Coherent prefix mask: DIALECT|ATTRS|TRIAD|ORDER (0x17). */                                                // | || [O.3.2] DOC_P17 ||
+#define OMNI_PRELUDE_MASK_ORD_PFX OMNI_U_CONST(0x17)                                                                 // | || [PIN] PFX_0X17  ||
+/** @brief Coherent prefix mask: DIALECT..WIDTH|ORDER (0x1F). */                                                     // | || [O.3.2] DOC_P1F ||
+#define OMNI_PRELUDE_MASK_ORD_WID OMNI_U_CONST(0x1F)                                                                 // | || [PIN] PFX_0X1F  ||
+/** @brief Coherent prefix mask: DIALECT..WIDTH|BITS (0x2F). */                                                      // | || [O.3.2] DOC_P2F ||
+#define OMNI_PRELUDE_MASK_BIT_PFX OMNI_U_CONST(0x2F)                                                                 // | || [PIN] PFX_0X2F  ||
+/** @brief Coherent prefix mask: lower 6 leaves DIA..BITS (0x3F). */                                                 // | || [O.3.2] DOC_P3F ||
+#define OMNI_PRELUDE_MASK_MID6 OMNI_U_CONST(0x3F)                                                                    // | || [PIN] PFX_0X3F  ||
+/** @brief Coherent prefix mask: BYTES wing + WIDTH (0x5F). */                                                       // | || [O.3.2] DOC_P5F ||
+#define OMNI_PRELUDE_MASK_BYT_WID OMNI_U_CONST(0x5F)                                                                 // | || [PIN] PFX_0X5F  ||
+/** @brief Coherent prefix mask: BYTES wing + WIDTH|BITS (0x7F). */                                                  // | || [O.3.2] DOC_P7F ||
+#define OMNI_PRELUDE_MASK_BYT_BIT OMNI_U_CONST(0x7F)                                                                 // | || [PIN] PFX_0X7F  ||
+/** @brief Coherent prefix mask: TRIT_LIFT wing + ORDER (0xBF). */                                                   // | || [O.3.2] DOC_PBF ||
+#define OMNI_PRELUDE_MASK_TLF_ORD OMNI_U_CONST(0xBF)                                                                 // | || [PIN] PFX_0XBF  ||
 /** @brief Incoherent probe mask: ATTRS without DIALECT (0x02 -> ROLLBACK). */                                       // | || [O.3.2] DOC_B02 ||
 #define OMNI_PRELUDE_BAD_MASK_ATR OMNI_U_CONST(0x02)                                                                 // | || [PIN] BAD_0X02  ||
-/** @brief Incoherent probe mask: BYTES without TRIAD (0x13 -> ROLLBACK). */                                         // | || [O.3.2] DOC_B13 ||
-#define OMNI_PRELUDE_BAD_MASK_BYT OMNI_U_CONST(0x13)                                                                 // | || [PIN] BAD_0X13  ||
-/** @brief Incoherent probe mask: TRIT_LIFT without WIDTH (0x27 -> ROLLBACK). */                                     // | || [O.3.2] DOC_B27 ||
-#define OMNI_PRELUDE_BAD_MASK_TLF OMNI_U_CONST(0x27)                                                                 // | || [PIN] BAD_0X27  ||
-/** @brief Out-of-ceiling 7-bit probe mask (0x40 > 0x3F -> ROLLBACK). */                                             // | || [O.3.2] DOC_B40 ||
-#define OMNI_PRELUDE_OVER_MASK_64 OMNI_U_CONST(0x40)                                                                 // | || [PIN] OVER_0X40 ||
+/** @brief Incoherent probe mask: ORDER without TRIAD (0x13 -> ROLLBACK). */                                         // | || [O.3.2] DOC_B13 ||
+#define OMNI_PRELUDE_BAD_MASK_ORD OMNI_U_CONST(0x13)                                                                 // | || [PIN] BAD_0X13  ||
+/** @brief Incoherent probe mask: BYTES without ORDER (0x47 -> ROLLBACK). */                                         // | || [O.3.2] DOC_B47 ||
+#define OMNI_PRELUDE_BAD_MASK_BYT OMNI_U_CONST(0x47)                                                                 // | || [PIN] BAD_0X47  ||
+/** @brief Incoherent probe mask: TRIT_LIFT without BITS (0x8F -> ROLLBACK). */                                      // | || [O.3.2] DOC_B8F ||
+#define OMNI_PRELUDE_BAD_MASK_TLF OMNI_U_CONST(0x8F)                                                                 // | || [PIN] BAD_0X8F  ||
+/** @brief Out-of-ceiling 9-bit probe mask (0x100 > 0xFF -> ROLLBACK). */                                            // | || [O.3.2] DOC_O25 ||
+#define OMNI_PRELUDE_OVER_MASK_256 OMNI_U_CONST(0x100)                                                               // | || [PIN] OVER_256  ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Coherent DEF_MASK Clamps, 8B/20B Hub PODs & CORE_H Closure | Z=0 FALLBACK ]---------------+ || [O.4] FALLBACK  ||
-// || | DOC: WHAT - Probes config, clamps DEF_MASK inside 9 coherent DAG states, defines 8B/20B PODs & closes CORE_H.   | || [O.4] DOC_WHAT  ||
+// || | DOC: WHAT - Probes config, clamps DEF_MASK inside 15 coherent DAG states, defines 8B/20B PODs & closes CORE_H.  | || [O.4] DOC_WHAT  ||
 // || | DOC: WHY  - Anchors Hub defaults & pure C99 coherence check once while letting Block 3..5 re-enter per stage.   | || [O.4] DOC_WHY   ||
 // || | DOC: HOW  - O.4.1 probes config; O.4.2 clamps DAG coherence; O.4.3 emits PODs, coherence fn & closes CORE_H.    | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: External Config Intake Seam (__has_include & Prelude Hub Override Latch) ]------------------------- | || [O.4.1] CFGSEAM ||
@@ -235,15 +253,15 @@ enum omnicode_prelude_axioms {                                                  
 #endif                                                                                                               // | || [O.4.1] END_INJ ||
 // || | ---[ O.4.2: Quarantined Hub Stage Corridor Rungs & Compile-Time DAG Coherence Clamps ]------------------------- | || [O.4.2] RUNGS   ||
 #ifndef OMNI_PRELUDE_DEF_MASK                                                                                        // | || [O.4.2] IF_DMK  ||
-/** @brief Quarantined bare-include target leaf mask (default 0x3F = all 6 leaves; -D tunable). */                   // | || [O.4.2] DOC_DMK ||
-#define OMNI_PRELUDE_DEF_MASK OMNI_PRELUDE_MASK_ALL                                                                  // | || [DFLT] DEF_0X3F ||
+/** @brief Quarantined bare-include target leaf mask (default 0xFF = all 8 leaves; -D tunable). */                   // | || [O.4.2] DOC_DMK ||
+#define OMNI_PRELUDE_DEF_MASK OMNI_PRELUDE_MASK_ALL                                                                  // | || [DFLT] DEF_0XFF ||
 #endif /* OMNI_PRELUDE_DEF_MASK */                                                                                   // | || [O.4.2] END_DMK ||
 #ifndef OMNI_PRELUDE_STAGE_EXPLICIT_DEFAULT                                                                          // | || [O.4.2] IF_EXP  ||
 /** @brief Quarantined bare-include explicit-stage switch (0 = auto DEF_MASK; 1 = explicit only). */                 // | || [O.4.2] DOC_EXP ||
 #define OMNI_PRELUDE_STAGE_EXPLICIT_DEFAULT OMNI_PRELUDE_FLAG_OFF                                                    // | || [DFLT] EXP=0    ||
 #endif /* OMNI_PRELUDE_STAGE_EXPLICIT_DEFAULT */                                                                     // | || [O.4.2] END_EXP ||
 #if (OMNI_PRELUDE_DEF_MASK > OMNI_PRELUDE_MASK_ALL)                                                                  // | || [O.4.2] CLM_MAX ||
-#error "O.4 OMNI_PRELUDE_DEF_MASK breached O.3 6-bit ceiling (0x3F)"                                                 // | || [O.4.2] ERR_MAX ||
+#error "O.4 OMNI_PRELUDE_DEF_MASK breached O.3 8-bit ceiling (0xFF)"                                                 // | || [O.4.2] ERR_MAX ||
 #endif                                                                                                               // | || [O.4.2] END_CMX ||
 #if (OMNI_PRELUDE_DEF_MASK < OMNI_PRELUDE_MASK_NONE)                                                                 // | || [O.4.2] CLM_MIN ||
 #error "O.4 OMNI_PRELUDE_DEF_MASK breached O.3 floor (0x00)"                                                         // | || [O.4.2] ERR_MIN ||
@@ -265,11 +283,17 @@ enum omnicode_prelude_axioms {                                                  
 #if OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_WIDTH) && !OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_TRIAD)                              // | || [O.4.2] DAG_WID ||
 #error "O.4 incoherent OMNI_PRELUDE_DEF_MASK: WIDTH requires TRIAD"                                                  // | || [O.4.2] ERR_WID ||
 #endif                                                                                                               // | || [O.4.2] E_DWID  ||
-#if OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_BYTES) && !OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_TRIAD)                              // | || [O.4.2] DAG_BYT ||
-#error "O.4 incoherent OMNI_PRELUDE_DEF_MASK: BYTES requires TRIAD"                                                  // | || [O.4.2] ERR_BYT ||
+#if OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_ORDER) && !OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_TRIAD)                              // | || [O.4.2] DAG_ORD ||
+#error "O.4 incoherent OMNI_PRELUDE_DEF_MASK: ORDER requires TRIAD"                                                  // | || [O.4.2] ERR_ORD ||
+#endif                                                                                                               // | || [O.4.2] E_DORD  ||
+#if OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_BITS) && !OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_WIDTH)                               // | || [O.4.2] DAG_BIT ||
+#error "O.4 incoherent OMNI_PRELUDE_DEF_MASK: BITS requires WIDTH"                                                   // | || [O.4.2] ERR_BIT ||
+#endif                                                                                                               // | || [O.4.2] E_DBIT  ||
+#if OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_BYTES) && !OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_ORDER)                              // | || [O.4.2] DAG_BYT ||
+#error "O.4 incoherent OMNI_PRELUDE_DEF_MASK: BYTES requires ORDER"                                                  // | || [O.4.2] ERR_BYT ||
 #endif                                                                                                               // | || [O.4.2] E_DBYT  ||
-#if OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_TRIT_LIFT) && !OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_WIDTH)                          // | || [O.4.2] DAG_TLF ||
-#error "O.4 incoherent OMNI_PRELUDE_DEF_MASK: TRIT_LIFT requires WIDTH"                                              // | || [O.4.2] ERR_TLF ||
+#if OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_TRIT_LIFT) && !OMNI_PRE_DM_HAS(OMNI_PRELUDE_BIT_BITS)                           // | || [O.4.2] DAG_TLF ||
+#error "O.4 incoherent OMNI_PRELUDE_DEF_MASK: TRIT_LIFT requires BITS"                                               // | || [O.4.2] ERR_TLF ||
 #endif                                                                                                               // | || [O.4.2] E_DTLF  ||
 #undef OMNI_PRE_DM_HAS                                                                                               // | || [O.4.2] UN_DMH  ||
 // || | ---[ O.4.3: Hub Twin-Rail Enums, 8B/20B POD Ontology, DAG Coherence Helper & CORE_H Closure ]------------------ | || [O.4.3] ONTOLOGY||
@@ -282,14 +306,14 @@ typedef enum omnicode_prelude_source {                                          
 } omnicode_prelude_source_t;                                                                                         // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI control status for Floor 0 Hub resolution and stage gates (+1/0/-1/-2). */                 // | || [O.4.3] DOC_ST  ||
 typedef enum omnicode_prelude_status {                                                                               // | || [O.4.3] ST_ENUM ||
-  OMNI_PRELUDE_PROCEED = 1,   /**< Nominal +1:PROCEED: 0x3F ALL loaded, diamond tips & Rev 5 ok. */                  // | || [+1] PROCEED    ||
-  OMNI_PRELUDE_AWAIT = 0,     /**< Balanced 0:AWAIT: fallback or partial DAG 0x00..0x2F. */                          // | || [0] AWAIT       ||
+  OMNI_PRELUDE_PROCEED = 1,   /**< Nominal +1:PROCEED: 0xFF ALL loaded, twin tips & Rev 5 ok. */                     // | || [+1] PROCEED    ||
+  OMNI_PRELUDE_AWAIT = 0,     /**< Balanced 0:AWAIT: fallback or partial DAG 0x00..0xBF. */                          // | || [0] AWAIT       ||
   OMNI_PRELUDE_ROLLBACK = -1, /**< Reject -1:ROLLBACK: incoherent mask, stale rev or bad flags. */                   // | || [-1] ROLLBACK   ||
   OMNI_PRELUDE_HALT = -2      /**< Fail-closed NULL:HALT (-2): void tag or Floor 0 seal breach. */                   // | || [NULL] HALT     ||
 } omnicode_prelude_status_t;                                                                                         // | || [O.4.3] ST_END  ||
 /** @brief Quad-state CPI- perceptual rail (CLEAR +1 / CATCH 0 / THROW -1 / TRIP NULL). */                           // | || [O.4.3] DOC_CPI ||
 typedef enum omnicode_prelude_cpi_signal {                                                                           // | || [O.4.3] CPI_ENM ||
-  OMNI_PRELUDE_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed 0x3F Floor 0 diamond ground clear. */                     // | || [+1] CPI_CLEAR  ||
+  OMNI_PRELUDE_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed 0xFF Floor 0 twin-wing ground clear. */                   // | || [+1] CPI_CLEAR  ||
   OMNI_PRELUDE_CPI_CATCH = 0,  /**< 0:CATCH: Conscious hold on injected override or partial DAG. */                  // | || [0] CPI_CATCH   ||
   OMNI_PRELUDE_CPI_THROW = -1, /**< -1:THROW: Kinetic boundary signal on incoherent stage mask. */                   // | || [-1] CPI_THROW  ||
   OMNI_PRELUDE_CPI_TRIP = -2   /**< NULL:TRIP (-2): Fail-closed breaker on void/seal breach. */                      // | || [NULL] CPI_TRIP ||
@@ -297,26 +321,26 @@ typedef enum omnicode_prelude_cpi_signal {                                      
 /** @brief Stack-only 8B POD Floor 0 Hub policy card (4B align, 0 pad, #[repr(C)] ABI ready). */                     // | || [O.4.3] DOC_CFG ||
 typedef struct omnicode_prelude_cfg {                                                                                // | || [O.4.3] CFG_STR ||
   uint32_t version_tag; /**< Interface rev matching OMNI_PRELUDE_HUB_INTERFACE_REV (bytes 0..3). */                  // | || [POD] VERSION   ||
-  uint16_t target_mask; /**< Coherent 6-bit Floor 0 target mask in 0x00..0x3F (bytes 4..5). */                       // | || [POD] TGT_MASK  ||
+  uint16_t target_mask; /**< Coherent 8-bit Floor 0 target mask in 0x00..0xFF (bytes 4..5). */                       // | || [POD] TGT_MASK  ||
   uint16_t stage_flags; /**< Stage switch (0=auto DEF_MASK, 1=explicit, bytes 6..7). */                              // | || [POD] STG_FLGS  ||
 } omnicode_prelude_cfg_t;                                                                                          // ==| || [POD] END_CF    ||
-/** @brief Stack-only 20B POD Flight Card carrying Floor 0 Hub posture & 0x3F diamond baton. */                      // | || [O.4.3] DOC_FC  ||
+/** @brief Stack-only 20B POD Flight Card carrying Floor 0 Hub posture & 0xFF twin-wing baton. */                    // | || [O.4.3] DOC_FC  ||
 typedef struct omnicode_prelude_flight_card {                                                                        // | || [O.4.3] FC_STR  ||
   uint32_t interface_rev; /**< Interface rev (OMNI_PRELUDE_HUB_INTERFACE_REV, bytes 0..3). */                        // | || [FC] INTF_REV   ||
-  uint16_t target_mask;   /**< Resolved coherent Floor 0 target mask in 0x00..0x3F (bytes 4..5). */                  // | || [FC] TGT_MASK   ||
+  uint16_t target_mask;   /**< Resolved coherent Floor 0 target mask in 0x00..0xFF (bytes 4..5). */                  // | || [FC] TGT_MASK   ||
   uint16_t stage_flags;   /**< Resolved stage flags (0=auto, 1=explicit, bytes 6..7). */                             // | || [FC] STG_FLGS   ||
-  uint8_t active_mask;    /**< Live diamond-verified Floor 0 mask (0x17 | 0x2F = 0x3F, byte 8). */                   // | || [FC] ACT_MASK   ||
+  uint8_t active_mask;    /**< Live twin-wing-verified Floor 0 mask (0x57 | 0xAF = 0xFF, byte 8). */                 // | || [FC] ACT_MASK   ||
   uint8_t cfg_injected;   /**< External config override latch (0=probed, 1=injected, byte 9). */                     // | || [FC] CFG_INJ    ||
   uint8_t source;         /**< Provenance omnicode_prelude_source_t (0/1/2, byte 10). */                             // | || [FC] SOURCE     ||
   uint8_t commit_ok;      /**< Closing commit latch (1=pass_on/rest, 0=refused/locked, byte 11). */                  // | || [FC] COMMIT_OK  ||
-  int8_t sec1_verify;     /**< Block 4 A.1 6-leaf seal & Hub verdict {-2,+1} (byte 12). */                           // | || [FC] SEC1_VFY   ||
-  int8_t sec2_validate;   /**< Block 4 A.2 64-mask sweep & fault-inversion verdict (byte 13). */                     // | || [FC] SEC2_VAL   ||
+  int8_t sec1_verify;     /**< Block 4 A.1 8-leaf seal & Hub verdict {-2,+1} (byte 12). */                           // | || [FC] SEC1_VFY   ||
+  int8_t sec2_validate;   /**< Block 4 A.2 256-mask sweep & fault-inversion verdict (byte 13). */                    // | || [FC] SEC2_VAL   ||
   int8_t sec3_triad;      /**< Block 4 A.3 live 4-Signal Quad hub_triad_gate verdict (byte 14). */                   // | || [FC] SEC3_TRD   ||
-  int8_t sec4_emerge;     /**< Block 4 A.4 boundary-edge & 3-leaf emergence verdict (byte 15). */                    // | || [FC] SEC4_EMR   ||
+  int8_t sec4_emerge;     /**< Block 4 A.4 boundary-edge & twin-wing emergence verdict (byte 15). */                 // | || [FC] SEC4_EMR   ||
   int8_t macro_cpi;       /**< Macro CPI- perceptual ground clarity (+1/0/-1/-2, byte 16). */                        // | || [FC] MACRO_CPI  ||
   int8_t micro_si;        /**< Micro -SI execution control state (+1/0/-1/-2, byte 17). */                           // | || [FC] MICRO_SI   ||
   int8_t final_t4;        /**< Twin-rail composite gate meet(macro_cpi, micro_si) (byte 18). */                      // | || [FC] FINAL_T4   ||
-  uint8_t baton_mask;     /**< Cumulative Floor 0 baton (0x3F on commit_ok=1, else 0, byte 19). */                   // | || [FC] BATON_MSK  ||
+  uint8_t baton_mask;     /**< Cumulative Floor 0 baton (0xFF on commit_ok=1, else 0, byte 19). */                   // | || [FC] BATON_MSK  ||
 } omnicode_prelude_flight_card_t;                                                                                  // ==| || [FC] END_FC     ||
 /** @brief Short internal alias for O.3 Rev 5 pin inside OMNI_PRELUDE_DEFAULT_CFG. */                                // | || [O.4.3] DOC_DRV ||
 #define OMNI_PRE_DFLT_REV OMNI_PRELUDE_AXIOM_REV                                                                     // | || [O.4.3] D_REV   ||
@@ -329,7 +353,7 @@ typedef struct omnicode_prelude_flight_card {                                   
 #ifdef __cplusplus                                                                                                   // | || [C++] BATON_OPN ||
 extern "C" {                                                                                                       // ==| || [C++] EXTERN_C  ||
 #endif                                                                                                               // | || [C++] CPP_END   ||
-/** @brief Returns true iff 6-bit Floor 0 mask satisfies topological dependency order (9 of 64). */                  // | || [O.4.3] DOC_COH ||
+/** @brief Returns true iff 8-bit Floor 0 mask satisfies topological DAG order (15 of 256). */                       // | || [O.4.3] DOC_COH ||
 static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {                                                // | || [O.4.3] COH_FN  ||
   const unsigned int zero = (unsigned int)OMNI_PRELUDE_MASK_NONE;                                                    // | || [O.4.3] COH_ZRO ||
   const unsigned int bad = mask & ~(unsigned int)OMNI_PRELUDE_MASK_ALL;                                              // | || [O.4.3] BAD_BIT ||
@@ -345,10 +369,16 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
   if (((mask & OMNI_PRELUDE_BIT_WIDTH) != zero) && ((mask & OMNI_PRELUDE_BIT_TRIAD) == zero)) {                      // | || [O.4.3] CHK_WID ||
     return false;                                                                                                    // | || [O.4.3] RET_WID ||
   }                                                                                                                  // | || [O.4.3] EWID    ||
-  if (((mask & OMNI_PRELUDE_BIT_BYTES) != zero) && ((mask & OMNI_PRELUDE_BIT_TRIAD) == zero)) {                      // | || [O.4.3] CHK_BYT ||
+  if (((mask & OMNI_PRELUDE_BIT_ORDER) != zero) && ((mask & OMNI_PRELUDE_BIT_TRIAD) == zero)) {                      // | || [O.4.3] CHK_ORD ||
+    return false;                                                                                                    // | || [O.4.3] RET_ORD ||
+  }                                                                                                                  // | || [O.4.3] EORD    ||
+  if (((mask & OMNI_PRELUDE_BIT_BITS) != zero) && ((mask & OMNI_PRELUDE_BIT_WIDTH) == zero)) {                       // | || [O.4.3] CHK_BIT ||
+    return false;                                                                                                    // | || [O.4.3] RET_BIT ||
+  }                                                                                                                  // | || [O.4.3] EBIT    ||
+  if (((mask & OMNI_PRELUDE_BIT_BYTES) != zero) && ((mask & OMNI_PRELUDE_BIT_ORDER) == zero)) {                      // | || [O.4.3] CHK_BYT ||
     return false;                                                                                                    // | || [O.4.3] RET_BYT ||
   }                                                                                                                  // | || [O.4.3] EBYT    ||
-  if (((mask & OMNI_PRELUDE_BIT_TRIT_LIFT) != zero) && ((mask & OMNI_PRELUDE_BIT_WIDTH) == zero)) {                  // | || [O.4.3] CHK_TLF ||
+  if (((mask & OMNI_PRELUDE_BIT_TRIT_LIFT) != zero) && ((mask & OMNI_PRELUDE_BIT_BITS) == zero)) {                   // | || [O.4.3] CHK_TLF ||
     return false;                                                                                                    // | || [O.4.3] RET_TLF ||
   }                                                                                                                  // | || [O.4.3] ETLF    ||
   return true;                                                                                                     // ==| || [O.4.3] COH_OK  ||
@@ -360,7 +390,7 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #endif /* OMNICODE_TRACK0_BEDROCK_PRELUDE_CORE_H */                                                                // ==| || [PIN] CORE_END  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
-// ||   : For Everyday Builders: Loads all six Floor 0 pieces automatically on a normal include, while keeping staged   : || [O.5] HUMAN     ||
+// ||   : For Everyday Builders: Loads all eight Floor 0 pieces automatically on a normal include, while keeping staged : || [O.5] HUMAN     ||
 // ||   :   step-by-step tests safe by locking core definitions once and re-running only the routing switches below.    : || [O.5] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Closes OMNICODE_TRACK0_BEDROCK_PRELUDE_CORE_H before Block 3 after      : || [O.5] ENGINE    ||
 // ||   :   Rev 5 pins, coherent DEF_MASK clamps, 8B/20B Hub PODs & pure C99 DAG coherence; Block 3..5 stay re-entrant. : || [O.5] ENGINE+   ||
@@ -369,25 +399,25 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 // ||   : @intake_posture class=c_sub_orchestrator | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true : || [O.6] POSTURE   ||
 // ||   : @intake_posture+ polyglot=true | extern_c=true | asm_safe=true | width_ceiling=143 | record_bytes=144         : || [O.6] POSTURE+  ||
 // ||   : @intake_posture+ no_leak=true                                                                                 : || [O.6] POSTURE++ ||
-// ||   : Core once-guard settled (Floor 0 Hub); yielding across OPENING --> BODY to re-entrant 6-leaf facade router.   : || [O.6] READY     ||
+// ||   : Core once-guard settled (Floor 0 Hub); yielding across OPENING --> BODY to re-entrant 8-leaf facade router.   : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Re-Entrant 6-Leaf DAG & Frontier Router   | [Z:+1] BODY    || [Z:+1] BODY     ||
+// || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Re-Entrant 8-Leaf DAG & Frontier Router   | [Z:+1] BODY    || [Z:+1] BODY     ||
 // || Level 2 Cogs: [B.0] Org Map | [B.1] Stage Selector | [B.2] Bottom-Up Includes | [B.3] Mask & Tips | [B.4] Contract  || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Order & Routing Cog Map (class=c_sub_orchestrator | B.0 -> B.1..B.3 -> B.4) | Z=0 MAP ]-------+ || [B.0] ORG CHART ||
 // || | - [class]  c_sub_orchestrator : Pure preprocessor facade_umbrella (0 inline C fns; 0 bare literals; re-entrant).| || [B.0] HOST_CLS  ||
 // || | - [B.1] [Square]   Stage & DAG Closure : Resolves NEED_* / DEF_MASK into transient downward-closed INC_* flags. | || [B.0] ITEM_1    ||
-// || | - [B.2] <Triangle> Bottom-Up Inclusion : Includes dialect -> attrs -> triad -> width -> bytes -> trit_lift.     | || [B.0] ITEM_2    ||
-// || | - [B.3] {Circle}   Mask & Frontier Tips: Computes OMNI_PRELUDE_ACTIVE_MASK (0x00..0x3F) & maximal TIP_* flags.  | || [B.0] ITEM_3    ||
+// || | - [B.2] <Triangle> Bottom-Up Inclusion : Includes dialect -> attrs -> triad -> width -> order -> bits -> bytes. | || [B.0] ITEM_2    ||
+// || | - [B.3] {Circle}   Mask & Frontier Tips: Computes OMNI_PRELUDE_ACTIVE_MASK (0x00..0xFF) & maximal TIP_* flags.  | || [B.0] ITEM_3    ||
 // || | - [B.4] {Circle}   Dual WHY & Contract : Pure Y-Space facade boundary yielding cleanly to Block 4 Hub QA bench. | || [B.0] ITEM_4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // || +---[ B.1: [Square] Re-Entrant Stage Selector & Transient Downward DAG Closure | Z=0 ROUTER ]---------------------+ || [B.1] SELECTOR  ||
 // || | DOC: WHAT - Resolves explicit NEED_* requests or bare DEF_MASK posture into transient OMNI_PRE_INC_* switches.  | || [B.1] DOC_WHAT  ||
-// || | DOC: WHY  - Guarantees every staged include lands on one of 9 coherent DAG subsets without mutating NEED_*.     | || [B.1] DOC_WHY   ||
-// || | DOC: HOW  - B.1.1 detects explicit vs auto; B.1.2 closes leaves downward (lift->wid->trd->dia).                 | || [B.1] DOC_HOW   ||
+// || | DOC: WHY  - Guarantees every staged include lands on one of 15 coherent DAG subsets without mutating NEED_*.    | || [B.1] DOC_WHY   ||
+// || | DOC: HOW  - B.1.1 detects explicit vs auto; B.1.2 closes wings downward (lift->bit->wid & byt->ord->trd->dia).  | || [B.1] DOC_HOW   ||
 // || | ---[ B.1.1: Stage Posture Detection (Explicit NEED_* vs Bare AUTO_ALL) ]--------------------------------------- | || [B.1.1] POSTURE ||
 #ifdef OMNI_PRELUDE_STAGE_EXPLICIT                                                                                   // | || [B.1.1] IF_EXP  ||
 #undef OMNI_PRELUDE_STAGE_EXPLICIT                                                                                   // | || [B.1.1] CLR_EXP ||
@@ -407,12 +437,18 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #ifdef OMNI_PRE_INC_WID                                                                                              // | || [B.1.1] IF_ID3  ||
 #undef OMNI_PRE_INC_WID                                                                                              // | || [B.1.1] CLR_ID3 ||
 #endif                                                                                                               // | || [B.1.1] END_ID3 ||
-#ifdef OMNI_PRE_INC_BYT                                                                                              // | || [B.1.1] IF_ID4  ||
-#undef OMNI_PRE_INC_BYT                                                                                              // | || [B.1.1] CLR_ID4 ||
+#ifdef OMNI_PRE_INC_ORD                                                                                              // | || [B.1.1] IF_ID4  ||
+#undef OMNI_PRE_INC_ORD                                                                                              // | || [B.1.1] CLR_ID4 ||
 #endif                                                                                                               // | || [B.1.1] END_ID4 ||
-#ifdef OMNI_PRE_INC_TLF                                                                                              // | || [B.1.1] IF_ID5  ||
-#undef OMNI_PRE_INC_TLF                                                                                              // | || [B.1.1] CLR_ID5 ||
+#ifdef OMNI_PRE_INC_BIT                                                                                              // | || [B.1.1] IF_ID5  ||
+#undef OMNI_PRE_INC_BIT                                                                                              // | || [B.1.1] CLR_ID5 ||
 #endif                                                                                                               // | || [B.1.1] END_ID5 ||
+#ifdef OMNI_PRE_INC_BYT                                                                                              // | || [B.1.1] IF_ID6  ||
+#undef OMNI_PRE_INC_BYT                                                                                              // | || [B.1.1] CLR_ID6 ||
+#endif                                                                                                               // | || [B.1.1] END_ID6 ||
+#ifdef OMNI_PRE_INC_TLF                                                                                              // | || [B.1.1] IF_ID7  ||
+#undef OMNI_PRE_INC_TLF                                                                                              // | || [B.1.1] CLR_ID7 ||
+#endif                                                                                                               // | || [B.1.1] END_ID7 ||
 #ifdef OMNI_PRELUDE_NEED_NONE                                                                                        // | || [B.1.1] IF_NON  ||
 /** @brief Internal transient flag marking explicit caller-controlled staging mode. */                               // | || [B.1.1] DOC_EXN ||
 #define OMNI_PRELUDE_STAGE_EXPLICIT OMNI_PRELUDE_FLAG_ON                                                             // | || [B.1.1] HIT_NON ||
@@ -447,17 +483,29 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #define OMNI_PRELUDE_STAGE_EXPLICIT OMNI_PRELUDE_FLAG_ON                                                             // | || [B.1.1] HIT_WID ||
 #endif                                                                                                               // | || [B.1.1] ENDF_E3 ||
 #endif                                                                                                               // | || [B.1.1] END_WID ||
-#ifdef OMNI_PRELUDE_NEED_BYTES                                                                                       // | || [B.1.1] IF_BYT  ||
+#ifdef OMNI_PRELUDE_NEED_ORDER                                                                                       // | || [B.1.1] IF_ORD  ||
 #ifndef OMNI_PRELUDE_STAGE_EXPLICIT                                                                                  // | || [B.1.1] NDF_EX4 ||
 /** @brief Internal transient flag marking explicit caller-controlled staging mode. */                               // | || [B.1.1] DOC_EX4 ||
-#define OMNI_PRELUDE_STAGE_EXPLICIT OMNI_PRELUDE_FLAG_ON                                                             // | || [B.1.1] HIT_BYT ||
+#define OMNI_PRELUDE_STAGE_EXPLICIT OMNI_PRELUDE_FLAG_ON                                                             // | || [B.1.1] HIT_ORD ||
 #endif                                                                                                               // | || [B.1.1] ENDF_E4 ||
-#endif                                                                                                               // | || [B.1.1] END_BYT ||
-#ifdef OMNI_PRELUDE_NEED_TRIT_LIFT                                                                                   // | || [B.1.1] IF_TLF  ||
+#endif                                                                                                               // | || [B.1.1] END_ORD ||
+#ifdef OMNI_PRELUDE_NEED_BITS                                                                                        // | || [B.1.1] IF_BIT  ||
 #ifndef OMNI_PRELUDE_STAGE_EXPLICIT                                                                                  // | || [B.1.1] NDF_EX5 ||
 /** @brief Internal transient flag marking explicit caller-controlled staging mode. */                               // | || [B.1.1] DOC_EX5 ||
-#define OMNI_PRELUDE_STAGE_EXPLICIT OMNI_PRELUDE_FLAG_ON                                                             // | || [B.1.1] HIT_TLF ||
+#define OMNI_PRELUDE_STAGE_EXPLICIT OMNI_PRELUDE_FLAG_ON                                                             // | || [B.1.1] HIT_BIT ||
 #endif                                                                                                               // | || [B.1.1] ENDF_E5 ||
+#endif                                                                                                               // | || [B.1.1] END_BIT ||
+#ifdef OMNI_PRELUDE_NEED_BYTES                                                                                       // | || [B.1.1] IF_BYT  ||
+#ifndef OMNI_PRELUDE_STAGE_EXPLICIT                                                                                  // | || [B.1.1] NDF_EX6 ||
+/** @brief Internal transient flag marking explicit caller-controlled staging mode. */                               // | || [B.1.1] DOC_EX6 ||
+#define OMNI_PRELUDE_STAGE_EXPLICIT OMNI_PRELUDE_FLAG_ON                                                             // | || [B.1.1] HIT_BYT ||
+#endif                                                                                                               // | || [B.1.1] ENDF_E6 ||
+#endif                                                                                                               // | || [B.1.1] END_BYT ||
+#ifdef OMNI_PRELUDE_NEED_TRIT_LIFT                                                                                   // | || [B.1.1] IF_TLF  ||
+#ifndef OMNI_PRELUDE_STAGE_EXPLICIT                                                                                  // | || [B.1.1] NDF_EX7 ||
+/** @brief Internal transient flag marking explicit caller-controlled staging mode. */                               // | || [B.1.1] DOC_EX7 ||
+#define OMNI_PRELUDE_STAGE_EXPLICIT OMNI_PRELUDE_FLAG_ON                                                             // | || [B.1.1] HIT_TLF ||
+#endif                                                                                                               // | || [B.1.1] ENDF_E7 ||
 #endif                                                                                                               // | || [B.1.1] END_TLF ||
 #if (OMNI_PRELUDE_STAGE_EXPLICIT_DEFAULT != OMNI_PRELUDE_FLAG_OFF)                                                   // | || [B.1.1] IF_DFEX ||
 #ifndef OMNI_PRELUDE_STAGE_EXPLICIT                                                                                  // | || [B.1.1] NDF_DFX ||
@@ -466,7 +514,7 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #endif                                                                                                               // | || [B.1.1] ENDF_DX ||
 #endif                                                                                                               // | || [B.1.1] END_DFX ||
 #ifndef OMNI_PRELUDE_STAGE_EXPLICIT                                                                                  // | || [B.1.1] NDF_AUT ||
-/** @brief Internal transient flag selecting bare-include OMNI_PRELUDE_DEF_MASK (default 0x3F). */                   // | || [B.1.1] DOC_AUT ||
+/** @brief Internal transient flag selecting bare-include OMNI_PRELUDE_DEF_MASK (default 0xFF). */                   // | || [B.1.1] DOC_AUT ||
 #define OMNI_PRELUDE_AUTO_ALL OMNI_PRELUDE_FLAG_ON                                                                   // | || [B.1.1] SET_AUT ||
 #endif                                                                                                               // | || [B.1.1] END_NAU ||
 // || | ---[ B.1.2: Transient Downward DAG Closure (OMNI_PRE_INC_DIA .. OMNI_PRE_INC_TLF) ]---------------------------- | || [B.1.2] CLOSURE ||
@@ -475,6 +523,8 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #define OMNI_PRE_INC_ATR OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] ALL_ATR ||
 #define OMNI_PRE_INC_TRD OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] ALL_TRD ||
 #define OMNI_PRE_INC_WID OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] ALL_WID ||
+#define OMNI_PRE_INC_ORD OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] ALL_ORD ||
+#define OMNI_PRE_INC_BIT OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] ALL_BIT ||
 #define OMNI_PRE_INC_BYT OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] ALL_BYT ||
 #define OMNI_PRE_INC_TLF OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] ALL_TLF ||
 #elif defined(OMNI_PRELUDE_AUTO_ALL)                                                                                 // | || [B.1.2] BR_AUTO ||
@@ -490,6 +540,12 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #if ((OMNI_PRELUDE_DEF_MASK & OMNI_PRELUDE_BIT_WIDTH) != OMNI_PRELUDE_MASK_NONE)                                     // | || [B.1.2] DM_WID  ||
 #define OMNI_PRE_INC_WID OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] AD_WID  ||
 #endif                                                                                                               // | || [B.1.2] E_DMWID ||
+#if ((OMNI_PRELUDE_DEF_MASK & OMNI_PRELUDE_BIT_ORDER) != OMNI_PRELUDE_MASK_NONE)                                     // | || [B.1.2] DM_ORD  ||
+#define OMNI_PRE_INC_ORD OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] AD_ORD  ||
+#endif                                                                                                               // | || [B.1.2] E_DMORD ||
+#if ((OMNI_PRELUDE_DEF_MASK & OMNI_PRELUDE_BIT_BITS) != OMNI_PRELUDE_MASK_NONE)                                      // | || [B.1.2] DM_BIT  ||
+#define OMNI_PRE_INC_BIT OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] AD_BIT  ||
+#endif                                                                                                               // | || [B.1.2] E_DMBIT ||
 #if ((OMNI_PRELUDE_DEF_MASK & OMNI_PRELUDE_BIT_BYTES) != OMNI_PRELUDE_MASK_NONE)                                     // | || [B.1.2] DM_BYT  ||
 #define OMNI_PRE_INC_BYT OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] AD_BYT  ||
 #endif                                                                                                               // | || [B.1.2] E_DMBYT ||
@@ -503,10 +559,16 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #if defined(OMNI_PRELUDE_NEED_BYTES)                                                                                 // | || [B.1.2] CL_BYT  ||
 #define OMNI_PRE_INC_BYT OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] SET_BYT ||
 #endif                                                                                                               // | || [B.1.2] E_CBYT  ||
-#if defined(OMNI_PRELUDE_NEED_WIDTH) || defined(OMNI_PRE_INC_TLF)                                                    // | || [B.1.2] CL_WID  ||
+#if defined(OMNI_PRELUDE_NEED_BITS) || defined(OMNI_PRE_INC_TLF)                                                     // | || [B.1.2] CL_BIT  ||
+#define OMNI_PRE_INC_BIT OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] SET_BIT ||
+#endif                                                                                                               // | || [B.1.2] E_CBIT  ||
+#if defined(OMNI_PRELUDE_NEED_ORDER) || defined(OMNI_PRE_INC_BYT)                                                    // | || [B.1.2] CL_ORD  ||
+#define OMNI_PRE_INC_ORD OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] SET_ORD ||
+#endif                                                                                                               // | || [B.1.2] E_CORD  ||
+#if defined(OMNI_PRELUDE_NEED_WIDTH) || defined(OMNI_PRE_INC_BIT)                                                    // | || [B.1.2] CL_WID  ||
 #define OMNI_PRE_INC_WID OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] SET_WID ||
 #endif                                                                                                               // | || [B.1.2] E_CWID  ||
-#if defined(OMNI_PRELUDE_NEED_TRIAD) || defined(OMNI_PRE_INC_WID) || defined(OMNI_PRE_INC_BYT)                       // | || [B.1.2] CL_TRD  ||
+#if defined(OMNI_PRELUDE_NEED_TRIAD) || defined(OMNI_PRE_INC_WID) || defined(OMNI_PRE_INC_ORD)                       // | || [B.1.2] CL_TRD  ||
 #define OMNI_PRE_INC_TRD OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.1.2] SET_TRD ||
 #endif                                                                                                               // | || [B.1.2] E_CTRD  ||
 #if defined(OMNI_PRELUDE_NEED_ATTRS) || defined(OMNI_PRE_INC_TRD)                                                    // | || [B.1.2] CL_ATR  ||
@@ -519,9 +581,9 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Topological Leaf Inclusion & Transient Cleanup (dialect .. trit_lift) | Z=0 COGS ]----------+ || [B.2] INCLUDE   ||
 // || | DOC: WHAT - Mounts selected Floor 0 leaves in strict bottom-up DAG order and wipes transient routing macros.    | || [B.2] DOC_WHAT  ||
-// || | DOC: WHY  - Preserves leaf independence (bytes.h 0x17 orthogonal to trit_lift.h 0x2F) with zero macro debris.   | || [B.2] DOC_WHY   ||
+// || | DOC: WHY  - Preserves wing independence (bytes.h 0x57 orthogonal to trit_lift.h 0xAF) with zero macro debris.   | || [B.2] DOC_WHY   ||
 // || | DOC: HOW  - B.2.1 includes active OMNI_PRE_INC_* leaves; B.2.2 clears INC_*, STAGE_EXPLICIT, AUTO_ALL & NONE.   | || [B.2] DOC_HOW   ||
-// || | ---[ B.2.1: Strict Bottom-Up Leaf Inclusion Order (Leaf 0 -> Leaf 1 -> Leaf 2 -> {3A, 3B} -> Leaf 4) ]--------- | || [B.2.1] LEAVES  ||
+// || | ---[ B.2.1: Strict Bottom-Up Leaf Inclusion Order (Leaf 0..2 -> {3A,3B} -> {4A,4B} -> Leaf 5) ]---------------- | || [B.2.1] LEAVES  ||
 #ifdef OMNI_PRE_INC_DIA                                                                                              // | || [B.2.1] SW_DIA  ||
 #include "bedrock/prelude/dialect.h"                                                                                 // | || [B.2.1] INC_DIA ||
 #endif                                                                                                               // | || [B.2.1] END_DIA ||
@@ -534,6 +596,12 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #ifdef OMNI_PRE_INC_WID                                                                                              // | || [B.2.1] SW_WID  ||
 #include "bedrock/prelude/width.h"                                                                                   // | || [B.2.1] INC_WID ||
 #endif                                                                                                               // | || [B.2.1] END_WID ||
+#ifdef OMNI_PRE_INC_ORD                                                                                              // | || [B.2.1] SW_ORD  ||
+#include "bedrock/prelude/order.h"                                                                                   // | || [B.2.1] INC_ORD ||
+#endif                                                                                                               // | || [B.2.1] END_ORD ||
+#ifdef OMNI_PRE_INC_BIT                                                                                              // | || [B.2.1] SW_BIT  ||
+#include "bedrock/prelude/bits.h"                                                                                    // | || [B.2.1] INC_BIT ||
+#endif                                                                                                               // | || [B.2.1] END_BIT ||
 #ifdef OMNI_PRE_INC_BYT                                                                                              // | || [B.2.1] SW_BYT  ||
 #include "bedrock/prelude/bytes.h"                                                                                   // | || [B.2.1] INC_BYT ||
 #endif                                                                                                               // | || [B.2.1] END_BYT ||
@@ -553,6 +621,12 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #ifdef OMNI_PRE_INC_WID                                                                                              // | || [B.2.2] CL_WID  ||
 #undef OMNI_PRE_INC_WID                                                                                              // | || [B.2.2] UN_WID  ||
 #endif                                                                                                               // | || [B.2.2] E_CWID  ||
+#ifdef OMNI_PRE_INC_ORD                                                                                              // | || [B.2.2] CL_ORD  ||
+#undef OMNI_PRE_INC_ORD                                                                                              // | || [B.2.2] UN_ORD  ||
+#endif                                                                                                               // | || [B.2.2] E_CORD  ||
+#ifdef OMNI_PRE_INC_BIT                                                                                              // | || [B.2.2] CL_BIT  ||
+#undef OMNI_PRE_INC_BIT                                                                                              // | || [B.2.2] UN_BIT  ||
+#endif                                                                                                               // | || [B.2.2] E_CBIT  ||
 #ifdef OMNI_PRE_INC_BYT                                                                                              // | || [B.2.2] CL_BYT  ||
 #undef OMNI_PRE_INC_BYT                                                                                              // | || [B.2.2] UN_BYT  ||
 #endif                                                                                                               // | || [B.2.2] E_CBYT  ||
@@ -569,11 +643,11 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #undef OMNI_PRELUDE_NEED_NONE                                                                                        // | || [B.2.2] UN_NON  ||
 #endif                                                                                                               // | || [B.2.2] E_CNON  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
-// || +---[ B.3: {Circle} Re-Entrant 6-Bit Active Mask & Diamond Frontier-Tip Telemetry | Z=0 TELEMETRY ]---------------+ || [B.3] MASK_COMP ||
-// || | DOC: WHAT - Synthesizes live OMNI_PRELUDE_ACTIVE_MASK (0x00..0x3F) and maximal frontier tip flags OMNI_PRE_TIP*.| || [B.3] DOC_WHAT  ||
-// || | DOC: WHY  - Lets Block 4 audit only maximal loaded DAG tips (at 0x3F: BYTES 0x17 + LIFT 0x2F = 0x3F, 0 repeats).| || [B.3] DOC_WHY   ||
-// || | DOC: HOW  - B.3.1 folds loaded leaf guards into ACTIVE_MASK; B.3.2 marks maximal frontier tips across 9 states. | || [B.3] DOC_HOW   ||
-// || | ---[ B.3.1: Re-Entrant 6-Bit Active Leaf Mask Computation (OMNI_PRELUDE_ACTIVE_MASK) ]------------------------- | || [B.3.1] MASK    ||
+// || +---[ B.3: {Circle} Re-Entrant 8-Bit Active Mask & Twin-Wing Frontier-Tip Telemetry | Z=0 TELEMETRY ]-------------+ || [B.3] MASK_COMP ||
+// || | DOC: WHAT - Synthesizes live OMNI_PRELUDE_ACTIVE_MASK (0x00..0xFF) and maximal frontier tip flags OMNI_PRE_TIP*.| || [B.3] DOC_WHAT  ||
+// || | DOC: WHY  - Lets Block 4 audit only maximal loaded DAG tips (at 0xFF: BYTES 0x57 + LIFT 0xAF = 0xFF, 0 repeats).| || [B.3] DOC_WHY   ||
+// || | DOC: HOW  - B.3.1 folds loaded leaf guards into ACTIVE_MASK; B.3.2 marks maximal frontier tips across 15 states.| || [B.3] DOC_HOW   ||
+// || | ---[ B.3.1: Re-Entrant 8-Bit Active Leaf Mask Computation (OMNI_PRELUDE_ACTIVE_MASK) ]------------------------- | || [B.3.1] MASK    ||
 #ifdef OMNI_PRELUDE_HAS_DIALECT                                                                                      // | || [B.3.1] IF_HD0  ||
 #undef OMNI_PRELUDE_HAS_DIALECT                                                                                      // | || [B.3.1] CLR_HD0 ||
 #endif                                                                                                               // | || [B.3.1] END_HD0 ||
@@ -614,24 +688,44 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 /** @brief Live bit contribution of Floor 0 Leaf 3A width.h (0x00 when unmounted). */                                // | || [B.3.1] DOC_ND3 ||
 #define OMNI_PRELUDE_HAS_WIDTH OMNI_PRELUDE_MASK_NONE                                                                // | || [B.3.1] OFF_HD3 ||
 #endif                                                                                                               // | || [B.3.1] E_D3    ||
+#ifdef OMNI_PRELUDE_HAS_ORDER                                                                                        // | || [B.3.1] IF_HDO  ||
+#undef OMNI_PRELUDE_HAS_ORDER                                                                                        // | || [B.3.1] CLR_HDO ||
+#endif                                                                                                               // | || [B.3.1] END_HDO ||
+#ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_ORDER_H                                                                       // | || [B.3.1] CHK_DO  ||
+/** @brief Live bit contribution of Floor 0 Leaf 3B order.h (0x10 when mounted). */                                  // | || [B.3.1] DOC_HDO ||
+#define OMNI_PRELUDE_HAS_ORDER OMNI_PRELUDE_BIT_ORDER                                                                // | || [B.3.1] ON_HDO  ||
+#else                                                                                                                // | || [B.3.1] ELS_DO  ||
+/** @brief Live bit contribution of Floor 0 Leaf 3B order.h (0x00 when unmounted). */                                // | || [B.3.1] DOC_NDO ||
+#define OMNI_PRELUDE_HAS_ORDER OMNI_PRELUDE_MASK_NONE                                                                // | || [B.3.1] OFF_HDO ||
+#endif                                                                                                               // | || [B.3.1] E_DO    ||
+#ifdef OMNI_PRELUDE_HAS_BITS                                                                                         // | || [B.3.1] IF_HDB  ||
+#undef OMNI_PRELUDE_HAS_BITS                                                                                         // | || [B.3.1] CLR_HDB ||
+#endif                                                                                                               // | || [B.3.1] END_HDB ||
+#ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_BITS_H                                                                        // | || [B.3.1] CHK_DB  ||
+/** @brief Live bit contribution of Floor 0 Leaf 4A bits.h (0x20 when mounted). */                                   // | || [B.3.1] DOC_HDB ||
+#define OMNI_PRELUDE_HAS_BITS OMNI_PRELUDE_BIT_BITS                                                                  // | || [B.3.1] ON_HDB  ||
+#else                                                                                                                // | || [B.3.1] ELS_DB  ||
+/** @brief Live bit contribution of Floor 0 Leaf 4A bits.h (0x00 when unmounted). */                                 // | || [B.3.1] DOC_NDB ||
+#define OMNI_PRELUDE_HAS_BITS OMNI_PRELUDE_MASK_NONE                                                                 // | || [B.3.1] OFF_HDB ||
+#endif                                                                                                               // | || [B.3.1] E_DB    ||
 #ifdef OMNI_PRELUDE_HAS_BYTES                                                                                        // | || [B.3.1] IF_HD4  ||
 #undef OMNI_PRELUDE_HAS_BYTES                                                                                        // | || [B.3.1] CLR_HD4 ||
 #endif                                                                                                               // | || [B.3.1] END_HD4 ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                       // | || [B.3.1] CHK_D4  ||
-/** @brief Live bit contribution of Floor 0 Leaf 3B bytes.h (0x10 when mounted). */                                  // | || [B.3.1] DOC_HD4 ||
+/** @brief Live bit contribution of Floor 0 Leaf 4B bytes.h (0x40 when mounted). */                                  // | || [B.3.1] DOC_HD4 ||
 #define OMNI_PRELUDE_HAS_BYTES OMNI_PRELUDE_BIT_BYTES                                                                // | || [B.3.1] ON_HD4  ||
 #else                                                                                                                // | || [B.3.1] ELS_D4  ||
-/** @brief Live bit contribution of Floor 0 Leaf 3B bytes.h (0x00 when unmounted). */                                // | || [B.3.1] DOC_ND4 ||
+/** @brief Live bit contribution of Floor 0 Leaf 4B bytes.h (0x00 when unmounted). */                                // | || [B.3.1] DOC_ND4 ||
 #define OMNI_PRELUDE_HAS_BYTES OMNI_PRELUDE_MASK_NONE                                                                // | || [B.3.1] OFF_HD4 ||
 #endif                                                                                                               // | || [B.3.1] E_D4    ||
 #ifdef OMNI_PRELUDE_HAS_TRIT_LIFT                                                                                    // | || [B.3.1] IF_HD5  ||
 #undef OMNI_PRELUDE_HAS_TRIT_LIFT                                                                                    // | || [B.3.1] CLR_HD5 ||
 #endif                                                                                                               // | || [B.3.1] END_HD5 ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H                                                                   // | || [B.3.1] CHK_D5  ||
-/** @brief Live bit contribution of Floor 0 Leaf 4 trit_lift.h (0x20 when mounted). */                               // | || [B.3.1] DOC_HD5 ||
+/** @brief Live bit contribution of Floor 0 Leaf 5 trit_lift.h (0x80 when mounted). */                               // | || [B.3.1] DOC_HD5 ||
 #define OMNI_PRELUDE_HAS_TRIT_LIFT OMNI_PRELUDE_BIT_TRIT_LIFT                                                        // | || [B.3.1] ON_HD5  ||
 #else                                                                                                                // | || [B.3.1] ELS_D5  ||
-/** @brief Live bit contribution of Floor 0 Leaf 4 trit_lift.h (0x00 when unmounted). */                             // | || [B.3.1] DOC_ND5 ||
+/** @brief Live bit contribution of Floor 0 Leaf 5 trit_lift.h (0x00 when unmounted). */                             // | || [B.3.1] DOC_ND5 ||
 #define OMNI_PRELUDE_HAS_TRIT_LIFT OMNI_PRELUDE_MASK_NONE                                                            // | || [B.3.1] OFF_HD5 ||
 #endif                                                                                                               // | || [B.3.1] E_D5    ||
 #ifdef OMNI_PRELUDE_MASK_LO3                                                                                         // | || [B.3.1] IF_LO3  ||
@@ -642,6 +736,10 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #undef OMNI_PRELUDE_MASK_MID                                                                                         // | || [B.3.1] CLR_MID ||
 #endif                                                                                                               // | || [B.3.1] END_MID ||
 #define OMNI_PRELUDE_MASK_MID (OMNI_PRELUDE_HAS_TRIAD | OMNI_PRELUDE_HAS_WIDTH)                                      // | || [B.3.1] DEF_MID ||
+#ifdef OMNI_PRELUDE_MASK_MID2                                                                                        // | || [B.3.1] IF_MD2  ||
+#undef OMNI_PRELUDE_MASK_MID2                                                                                        // | || [B.3.1] CLR_MD2 ||
+#endif                                                                                                               // | || [B.3.1] END_MD2 ||
+#define OMNI_PRELUDE_MASK_MID2 (OMNI_PRELUDE_HAS_ORDER | OMNI_PRELUDE_HAS_BITS)                                      // | || [B.3.1] DEF_MD2 ||
 #ifdef OMNI_PRELUDE_MASK_HI3                                                                                         // | || [B.3.1] IF_HI3  ||
 #undef OMNI_PRELUDE_MASK_HI3                                                                                         // | || [B.3.1] CLR_HI3 ||
 #endif                                                                                                               // | || [B.3.1] END_HI3 ||
@@ -650,12 +748,16 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #undef OMNI_PRELUDE_MASK_LO4                                                                                         // | || [B.3.1] CLR_LO4 ||
 #endif                                                                                                               // | || [B.3.1] END_LO4 ||
 #define OMNI_PRELUDE_MASK_LO4 (OMNI_PRELUDE_MASK_LO3 | OMNI_PRELUDE_MASK_MID)                                        // | || [B.3.1] DEF_LO4 ||
+#ifdef OMNI_PRELUDE_MASK_HI4                                                                                         // | || [B.3.1] IF_HI4  ||
+#undef OMNI_PRELUDE_MASK_HI4                                                                                         // | || [B.3.1] CLR_HI4 ||
+#endif                                                                                                               // | || [B.3.1] END_HI4 ||
+#define OMNI_PRELUDE_MASK_HI4 (OMNI_PRELUDE_MASK_MID2 | OMNI_PRELUDE_MASK_HI3)                                       // | || [B.3.1] DEF_HI4 ||
 #ifdef OMNI_PRELUDE_ACTIVE_MASK                                                                                      // | || [B.3.1] IF_ACT  ||
 #undef OMNI_PRELUDE_ACTIVE_MASK                                                                                      // | || [B.3.1] CLR_ACT ||
 #endif                                                                                                               // | || [B.3.1] END_ACT ||
-/** @brief Active 6-bit mask (0x00..0x3F) of loaded Floor 0 prelude leaves. */                                       // | || [B.3.1] DOC_MSK ||
-#define OMNI_PRELUDE_ACTIVE_MASK (OMNI_PRELUDE_MASK_LO4 | OMNI_PRELUDE_MASK_HI3)                                   // ==| || [B.3.1] DEF_MSK ||
-// || | ---[ B.3.2: Maximal DAG Frontier-Tip Switches (Zero Redundant Interior Cascades Across 9 States) ]------------- | || [B.3.2] TIPS    ||
+/** @brief Active 8-bit mask (0x00..0xFF) of loaded Floor 0 prelude leaves. */                                       // | || [B.3.1] DOC_MSK ||
+#define OMNI_PRELUDE_ACTIVE_MASK (OMNI_PRELUDE_MASK_LO4 | OMNI_PRELUDE_MASK_HI4)                                   // ==| || [B.3.1] DEF_MSK ||
+// || | ---[ B.3.2: Maximal DAG Frontier-Tip Switches (Zero Redundant Interior Cascades Across 15 States) ]------------ | || [B.3.2] TIPS    ||
 #ifdef OMNI_PRE_TIP_DIA                                                                                              // | || [B.3.2] IF_TD0  ||
 #undef OMNI_PRE_TIP_DIA                                                                                              // | || [B.3.2] CL_TD0  ||
 #endif                                                                                                               // | || [B.3.2] EN_TD0  ||
@@ -687,47 +789,73 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 #endif                                                                                                               // | || [B.3.2] EN_TD2  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIAD_H                                                                       // | || [B.3.2] SW_TD2A ||
 #ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_WIDTH_H                                                                      // | || [B.3.2] SW_TD2B ||
-#ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                      // | || [B.3.2] SW_TD2C ||
+#ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_ORDER_H                                                                      // | || [B.3.2] SW_TD2C ||
 /** @brief Frontier flag ON when triad.h is the maximal loaded Floor 0 DAG tip (0x07). */                            // | || [B.3.2] DOC_T21 ||
 #define OMNI_PRE_TIP_TRD OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.3.2] ON_TD2  ||
 #endif                                                                                                               // | || [B.3.2] E_TD2C  ||
 #endif                                                                                                               // | || [B.3.2] E_TD2B  ||
 #endif                                                                                                               // | || [B.3.2] E_TD2A  ||
 #ifndef OMNI_PRE_TIP_TRD                                                                                             // | || [B.3.2] NF_TD2  ||
-/** @brief Frontier flag OFF when triad.h is absent or subsumed by width.h/bytes.h+. */                              // | || [B.3.2] DOC_T20 ||
+/** @brief Frontier flag OFF when triad.h is absent or subsumed by width.h/order.h+. */                              // | || [B.3.2] DOC_T20 ||
 #define OMNI_PRE_TIP_TRD OMNI_PRELUDE_FLAG_OFF                                                                       // | || [B.3.2] OFF_TD2 ||
 #endif                                                                                                               // | || [B.3.2] ENF_TD2 ||
 #ifdef OMNI_PRE_TIP_WID                                                                                              // | || [B.3.2] IF_TD3  ||
 #undef OMNI_PRE_TIP_WID                                                                                              // | || [B.3.2] CL_TD3  ||
 #endif                                                                                                               // | || [B.3.2] EN_TD3  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_WIDTH_H                                                                       // | || [B.3.2] SW_TD3A ||
-#ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H                                                                  // | || [B.3.2] SW_TD3B ||
-/** @brief Frontier flag ON when width.h is a maximal loaded Floor 0 DAG tip (0x0F / 0x1F). */                       // | || [B.3.2] DOC_T31 ||
+#ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_BITS_H                                                                       // | || [B.3.2] SW_TD3B ||
+/** @brief Frontier flag ON when width.h is a maximal loaded Floor 0 DAG tip (0x0F/0x1F/0x5F). */                    // | || [B.3.2] DOC_T31 ||
 #define OMNI_PRE_TIP_WID OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.3.2] ON_TD3  ||
 #endif                                                                                                               // | || [B.3.2] E_TD3B  ||
 #endif                                                                                                               // | || [B.3.2] E_TD3A  ||
 #ifndef OMNI_PRE_TIP_WID                                                                                             // | || [B.3.2] NF_TD3  ||
-/** @brief Frontier flag OFF when width.h is absent or subsumed by trit_lift.h (0x2F / 0x3F). */                     // | || [B.3.2] DOC_T30 ||
+/** @brief Frontier flag OFF when width.h is absent or subsumed by bits.h+. */                                       // | || [B.3.2] DOC_T30 ||
 #define OMNI_PRE_TIP_WID OMNI_PRELUDE_FLAG_OFF                                                                       // | || [B.3.2] OFF_TD3 ||
 #endif                                                                                                               // | || [B.3.2] ENF_TD3 ||
+#ifdef OMNI_PRE_TIP_ORD                                                                                              // | || [B.3.2] IF_TDO  ||
+#undef OMNI_PRE_TIP_ORD                                                                                              // | || [B.3.2] CL_TDO  ||
+#endif                                                                                                               // | || [B.3.2] EN_TDO  ||
+#ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_ORDER_H                                                                       // | || [B.3.2] SW_TDOA ||
+#ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                      // | || [B.3.2] SW_TDOB ||
+/** @brief Frontier flag ON when order.h is a maximal loaded tip (0x17/0x1F/0x3F/0xBF). */                           // | || [B.3.2] DOC_TO1 ||
+#define OMNI_PRE_TIP_ORD OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.3.2] ON_TDO  ||
+#endif                                                                                                               // | || [B.3.2] E_TDOB  ||
+#endif                                                                                                               // | || [B.3.2] E_TDOA  ||
+#ifndef OMNI_PRE_TIP_ORD                                                                                             // | || [B.3.2] NF_TDO  ||
+/** @brief Frontier flag OFF when order.h is absent or subsumed by bytes.h. */                                       // | || [B.3.2] DOC_TO0 ||
+#define OMNI_PRE_TIP_ORD OMNI_PRELUDE_FLAG_OFF                                                                       // | || [B.3.2] OFF_TDO ||
+#endif                                                                                                               // | || [B.3.2] ENF_TDO ||
+#ifdef OMNI_PRE_TIP_BIT                                                                                              // | || [B.3.2] IF_TDB  ||
+#undef OMNI_PRE_TIP_BIT                                                                                              // | || [B.3.2] CL_TDB  ||
+#endif                                                                                                               // | || [B.3.2] EN_TDB  ||
+#ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_BITS_H                                                                        // | || [B.3.2] SW_TDBA ||
+#ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H                                                                  // | || [B.3.2] SW_TDBB ||
+/** @brief Frontier flag ON when bits.h is a maximal loaded tip (0x2F/0x3F/0x7F). */                                 // | || [B.3.2] DOC_TB1 ||
+#define OMNI_PRE_TIP_BIT OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.3.2] ON_TDB  ||
+#endif                                                                                                               // | || [B.3.2] E_TDBB  ||
+#endif                                                                                                               // | || [B.3.2] E_TDBA  ||
+#ifndef OMNI_PRE_TIP_BIT                                                                                             // | || [B.3.2] NF_TDB  ||
+/** @brief Frontier flag OFF when bits.h is absent or subsumed by trit_lift.h. */                                    // | || [B.3.2] DOC_TB0 ||
+#define OMNI_PRE_TIP_BIT OMNI_PRELUDE_FLAG_OFF                                                                       // | || [B.3.2] OFF_TDB ||
+#endif                                                                                                               // | || [B.3.2] ENF_TDB ||
 #ifdef OMNI_PRE_TIP_BYT                                                                                              // | || [B.3.2] IF_TD4  ||
 #undef OMNI_PRE_TIP_BYT                                                                                              // | || [B.3.2] CL_TD4  ||
 #endif                                                                                                               // | || [B.3.2] EN_TD4  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                       // | || [B.3.2] SW_TD4  ||
-/** @brief Frontier flag ON whenever diamond tip bytes.h is mounted (0x17 / 0x1F / 0x3F). */                         // | || [B.3.2] DOC_T41 ||
+/** @brief Frontier flag ON whenever twin-wing tip bytes.h is mounted (0x57/0x5F/0x7F/0xFF). */                      // | || [B.3.2] DOC_T41 ||
 #define OMNI_PRE_TIP_BYT OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.3.2] ON_TD4  ||
 #else                                                                                                                // | || [B.3.2] EL_TD4  ||
-/** @brief Frontier flag OFF when diamond tip bytes.h is not mounted. */                                             // | || [B.3.2] DOC_T40 ||
+/** @brief Frontier flag OFF when twin-wing tip bytes.h is not mounted. */                                           // | || [B.3.2] DOC_T40 ||
 #define OMNI_PRE_TIP_BYT OMNI_PRELUDE_FLAG_OFF                                                                       // | || [B.3.2] OFF_TD4 ||
 #endif                                                                                                               // | || [B.3.2] E_TD4   ||
 #ifdef OMNI_PRE_TIP_TLF                                                                                              // | || [B.3.2] IF_TD5  ||
 #undef OMNI_PRE_TIP_TLF                                                                                              // | || [B.3.2] CL_TD5  ||
 #endif                                                                                                               // | || [B.3.2] EN_TD5  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H                                                                   // | || [B.3.2] SW_TD5  ||
-/** @brief Frontier flag ON whenever diamond tip trit_lift.h is mounted (0x2F / 0x3F). */                            // | || [B.3.2] DOC_T51 ||
+/** @brief Frontier flag ON whenever twin-wing tip trit_lift.h is mounted (0xAF/0xBF/0xFF). */                       // | || [B.3.2] DOC_T51 ||
 #define OMNI_PRE_TIP_TLF OMNI_PRELUDE_FLAG_ON                                                                        // | || [B.3.2] ON_TD5  ||
 #else                                                                                                                // | || [B.3.2] EL_TD5  ||
-/** @brief Frontier flag OFF when diamond tip trit_lift.h is not mounted. */                                         // | || [B.3.2] DOC_T50 ||
+/** @brief Frontier flag OFF when twin-wing tip trit_lift.h is not mounted. */                                       // | || [B.3.2] DOC_T50 ||
 #define OMNI_PRE_TIP_TLF OMNI_PRELUDE_FLAG_OFF                                                                       // | || [B.3.2] OFF_TD5 ||
 #endif                                                                                                               // | || [B.3.2] E_TD5   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
@@ -735,7 +863,7 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 // ||   : For Everyday Builders: Routes every Floor 0 piece cleanly in order, tracks what is loaded, and marks the top  : || [BODY] HUMAN    ||
 // ||   :   loaded branch tips so safety checks never repeat work that was already proven lower down.                   : || [BODY] HUMAN+   ||
 // ||   : For Systems Programmers & Architects: Pure preprocessor facade_umbrella (0 inline C fns, 0 bare literals)     : || [BODY] ENGINE   ||
-// ||   :   computing downward DAG closure, 6-bit OMNI_PRELUDE_ACTIVE_MASK & maximal frontier tips across 9 DAG states. : || [BODY] ENGINE+  ||
+// ||   :   computing downward DAG closure, 8-bit OMNI_PRELUDE_ACTIVE_MASK & maximal tips across 15 DAG states.         : || [BODY] ENGINE+  ||
 // ||   : @body_contract class=c_sub_orchestrator | archetype=facade_umbrella | subsystems=3 | zero_heap=true           : || [BODY] CONTRACT ||
 // ||   : @body_contract+ omni_null=true | no_leak=true                                                                 : || [BODY] CONTR+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
@@ -747,21 +875,21 @@ static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {           
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Floor 0 Hub 4x4 Bench (class=c_sub_orchestrator | A.0 -> A.1..A.6) | Z=0 BENCH ]------------+ || [A.0] QA_INDEX  ||
 // || | - [class]  c_sub_orchestrator : Re-entrant Floor 0 Hub T4 bench (domain=prelude | subsystems=3 | frontier=2).   | || [A.0] HOST_CLS  ||
-// || | - [A.1]    [VERIFY]   Always Pass   : 9 static pins (attrs-gated) & O(1) 6-leaf seal check sec1_always_pass().  | || [A.0] ITEM_1    ||
-// || | - [A.2]    [VALIDATE] Never Fail    : Frontier-aware leaf audits, 64-mask sweep, fault inversion & self_audit().| || [A.0] ITEM_2    ||
+// || | - [A.1]    [VERIFY]   Always Pass   : 9 static pins (attrs-gated) & O(1) 8-leaf seal check sec1_always_pass().  | || [A.0] ITEM_1    ||
+// || | - [A.2]    [VALIDATE] Never Fail    : Frontier-aware leaf audits, 256-mask sweep, fault inversion & self_audit. | || [A.0] ITEM_2    ||
 // || | - [A.3]    [TRIAD]    Live Relations: OMNI_TRIPWIRE, compat orch_triad_eval & 4-Signal Quad hub_triad_gate().   | || [A.0] ITEM_3    ||
-// || | - [A.4]    [EMERGE]   1-Layer Up    : 9-state DAG & 3-leaf emergence hub_edge_probe(), compat bridge & DAR_MAP. | || [A.0] ITEM_4    ||
+// || | - [A.4]    [EMERGE]   1-Layer Up    : 15-state DAG & twin-wing emergence hub_edge_probe(), bridge & DAR_MAP.    | || [A.0] ITEM_4    ||
 // || | - [A.5]    [PROOF]    Proof Sheet   : Twin-rail transducers, macro_clarity(), hub_audit_verdict() & Proof Sheet.| || [A.0] ITEM_5    ||
 // || | - [A.6]    [WHY]      WHY/Contract  : Z=-1 dual WHY & honest 22-key @audit_contract (`AUDIT --> CLOSING`).      | || [A.0] ITEM_6    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
-// || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static ABI, Diamond Tips & 6-Leaf Seals) | Z=0 ALWAYS_PASS ]---------+ || [A.1] VERIFY    ||
-// || | DOC: WHAT - Locks 9 OMNI_STATIC_ASSERT pins once attrs.h mounts & runs O(1) 6-leaf seal sec1_always_pass().     | || [A.1] DOC_WHAT  ||
-// || | DOC: WHY  - Any broken Rev 5, 0x17|0x2F=0x3F diamond geometry, 8B/20B POD or missing leaf seal halts at t0.     | || [A.1] DOC_WHY   ||
-// || | DOC: HOW  - A.1.1 gates on attrs.h for OMNI_ALIGNOF parity; A.1.2 runs once both diamond tips mount.            | || [A.1] DOC_HOW   ||
-// || | T4_COND A.1: +1=PROCEED (9 static pins + all 6 leaf seals + Rev 5 + coherent DEF_MASK) | 0=AWAIT (cfg hold)     | || [A.1] T4_COND1  ||
+// || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static ABI, Twin-Wing Tips & 8-Leaf Seals) | Z=0 ALWAYS_PASS ]-------+ || [A.1] VERIFY    ||
+// || | DOC: WHAT - Locks 9 OMNI_STATIC_ASSERT pins once attrs.h mounts & runs O(1) 8-leaf seal sec1_always_pass().     | || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Any broken Rev 5, 0x57|0xAF=0xFF twin-wing geometry, 8B/20B POD or missing leaf seal halts at t0.   | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - A.1.1 gates on attrs.h for OMNI_ALIGNOF parity; A.1.2 runs once both twin-wing tips mount.          | || [A.1] DOC_HOW   ||
+// || | T4_COND A.1: +1=PROCEED (9 static pins + all 8 leaf seals + Rev 5 + coherent DEF_MASK) | 0=AWAIT (cfg hold)     | || [A.1] T4_COND1  ||
 // || | T4_COND A.1+ -1=ROLLBACK (reserved for corridor skew) | NULL=HALT (any leaf seal=0, Rev 5 or POD breach)        | || [A.1] T4_COND2  ||
-// || | ---[ A.1.1: Nine Once-Guarded Compile-Time Rev 5, Diamond Tip, POD & Twin-Rail Lattice Calipers ]-------------- | || [A.1.1] PINS    ||
+// || | ---[ A.1.1: Nine Once-Guarded Compile-Time Rev 5, Twin-Wing Tip, POD & Twin-Rail Lattice Calipers ]------------ | || [A.1.1] PINS    ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_ATTRS_H                                                                       // | || [A.1.1] IF_ATR  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_ORCH_PINS_DONE                                                               // | || [A.1.1] ONCE_PN ||
 /** @brief Once-latch proving Floor 0 Hub A.1.1 compile-time ABI calipers were mounted cleanly. */                   // | || [A.1.1] DOC_PND ||
@@ -772,28 +900,29 @@ OMNI_STATIC_ASSERT(                                                             
     prelude_hub_rev_pin, "Floor 0 prelude hub must preserve Rev 5 ABI parity"                                        // | || [A.1.1] REV_MSG ||
 );                                                                                                                 // ==| || [A.1.1] REV_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SPC_OPN ||
-    (OMNI_PRELUDE_LEAF_COUNT == OMNI_U_CONST(6))                                                                     // | || [A.1.1] SPC_A   ||
-        && (OMNI_PRELUDE_MASK_SPACE == OMNI_U_CONST(64))                                                             // | || [A.1.1] SPC_B   ||
-        && (OMNI_PRELUDE_COHERENT_STATES == OMNI_U_CONST(9)),                                                        // | || [A.1.1] SPC_C   ||
-    prelude_hub_space_pin, "Floor 0 DAG must pin 6 leaves, 64 power-set masks & 9 coherent states"                   // | || [A.1.1] SPC_MSG ||
+    (OMNI_PRELUDE_LEAF_COUNT == OMNI_U_CONST(8))                                                                     // | || [A.1.1] SPC_A   ||
+        && (OMNI_PRELUDE_MASK_SPACE == OMNI_U_CONST(256))                                                            // | || [A.1.1] SPC_B   ||
+        && (OMNI_PRELUDE_COHERENT_STATES == OMNI_U_CONST(15)),                                                       // | || [A.1.1] SPC_C   ||
+    prelude_hub_space_pin, "Floor 0 DAG must pin 8 leaves, 256 power-set masks & 15 coherent states"                 // | || [A.1.1] SPC_MSG ||
 );                                                                                                                 // ==| || [A.1.1] SPC_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] BIT_OPN ||
     ((OMNI_PRELUDE_BIT_DIALECT | OMNI_PRELUDE_BIT_ATTRS | OMNI_PRELUDE_BIT_TRIAD                                     // | || [A.1.1] BIT_A   ||
-      | OMNI_PRELUDE_BIT_WIDTH | OMNI_PRELUDE_BIT_BYTES | OMNI_PRELUDE_BIT_TRIT_LIFT)                                // | || [A.1.1] BIT_B   ||
+      | OMNI_PRELUDE_BIT_WIDTH | OMNI_PRELUDE_BIT_ORDER | OMNI_PRELUDE_BIT_BITS                                      // | || [A.1.1] BIT_B   ||
+      | OMNI_PRELUDE_BIT_BYTES | OMNI_PRELUDE_BIT_TRIT_LIFT)                                                         // | || [A.1.1] BIT_C1  ||
      == OMNI_PRELUDE_MASK_ALL)                                                                                       // | || [A.1.1] BIT_C   ||
-        && (OMNI_PRELUDE_MASK_ALL == OMNI_U_CONST(0x3F)),                                                            // | || [A.1.1] BIT_D   ||
-    prelude_hub_mask_all_pin, "Floor 0 union of all 6 leaf bits must equal 0x3F"                                     // | || [A.1.1] BIT_MSG ||
+        && (OMNI_PRELUDE_MASK_ALL == OMNI_U_CONST(0xFF)),                                                            // | || [A.1.1] BIT_D   ||
+    prelude_hub_mask_all_pin, "Floor 0 union of all 8 leaf bits must equal 0xFF"                                     // | || [A.1.1] BIT_MSG ||
 );                                                                                                                 // ==| || [A.1.1] BIT_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] TIP_OPN ||
     ((OMNI_PRELUDE_TIP_BYTES_MASK | OMNI_PRELUDE_TIP_LIFT_MASK) == OMNI_PRELUDE_MASK_ALL)                            // | || [A.1.1] TIP_A   ||
         && ((OMNI_PRELUDE_TIP_BYTES_MASK & OMNI_PRELUDE_TIP_LIFT_MASK)                                               // | || [A.1.1] TIP_B1  ||
             == OMNI_PRELUDE_MASK_TRD_PFX),                                                                           // | || [A.1.1] TIP_B2  ||
-    prelude_hub_diamond_tips_pin, "Diamond tips 0x17 | 0x2F must equal 0x3F and intersect at 0x07"                   // | || [A.1.1] TIP_MSG ||
+    prelude_hub_diamond_tips_pin, "Twin-wing tips 0x57 | 0xAF must equal 0xFF and intersect at 0x07"                 // | || [A.1.1] TIP_MSG ||
 );                                                                                                                 // ==| || [A.1.1] TIP_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] COR_OPN ||
     (OMNI_PRELUDE_DEF_MASK <= OMNI_PRELUDE_MASK_ALL)                                                                 // | || [A.1.1] COR_A   ||
         && (OMNI_PRELUDE_STAGE_EXPLICIT_DEFAULT <= OMNI_PRELUDE_FLAG_ON),                                            // | || [A.1.1] COR_B   ||
-    prelude_hub_corridor_pin, "Hub DEF_MASK <= 0x3F and explicit stage default in {0,1} must hold"                   // | || [A.1.1] COR_MSG ||
+    prelude_hub_corridor_pin, "Hub DEF_MASK <= 0xFF and explicit stage default in {0,1} must hold"                   // | || [A.1.1] COR_MSG ||
 );                                                                                                                 // ==| || [A.1.1] COR_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] CFG_OPN ||
     (sizeof(omnicode_prelude_cfg_t) == OMNI_PRELUDE_POD_CFG_BYTES)                                                   // | || [A.1.1] CFG_A   ||
@@ -817,7 +946,7 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] CPI_PIN ||
 #endif /* OMNICODE_TRACK0_BEDROCK_PRELUDE_ORCH_PINS_DONE */                                                          // | || [A.1.1] END_PN  ||
 #endif /* OMNICODE_TRACK0_BEDROCK_PRELUDE_ATTRS_H */                                                                 // | || [A.1.1] END_AT  ||
-// || | ---[ A.1.2: Once-Guarded O(1) Six-Leaf Seal & Hub Invariant Probe (sec1_always_pass) ]------------------------- | || [A.1.2] SEC1    ||
+// || | ---[ A.1.2: Once-Guarded O(1) Eight-Leaf Seal & Hub Invariant Probe (sec1_always_pass) ]----------------------- | || [A.1.2] SEC1    ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                       // | || [A.1.2] IF_BYT  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H                                                                   // | || [A.1.2] IF_TLF  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_ORCH_S1_DONE                                                                 // | || [A.1.2] ONCE_S1 ||
@@ -826,13 +955,15 @@ OMNI_STATIC_ASSERT(                                                             
 #ifdef __cplusplus                                                                                                   // | || [C++] OPN_S1    ||
 extern "C" {                                                                                                         // | || [C++] EXT_S1    ||
 #endif                                                                                                               // | || [C++] E_OPN_S1  ||
-/** @brief Verify all 6 Floor 0 leaf seals, Rev 5, diamond tips & POD ABI in O(1) (no recursion). */                 // | || [A.1.2] DOC_S1  ||
+/** @brief Verify all 8 Floor 0 leaf seals, Rev 5, twin tips & POD ABI in O(1) (no recursion). */                    // | || [A.1.2] DOC_S1  ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.1.2] RET_S1  ||
 omni_prelude_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {                                       // | || [A.1.2] FN_S1   ||
   const bool seals_ok = ((unsigned int)OMNI_PRELUDE_DIALECT_SEALED != 0U)                                            // | || [A.1.2] SL_DIA  ||
       && ((unsigned int)OMNI_PRELUDE_ATTRS_SEALED != 0U)                                                             // | || [A.1.2] SL_ATR  ||
       && ((unsigned int)OMNI_PRELUDE_TRIAD_SEALED != 0U)                                                             // | || [A.1.2] SL_TRD  ||
       && ((unsigned int)OMNI_PRELUDE_WIDTH_SEALED != 0U)                                                             // | || [A.1.2] SL_WID  ||
+      && ((unsigned int)OMNI_PRELUDE_ORDER_SEALED != 0U)                                                             // | || [A.1.2] SL_ORD  ||
+      && ((unsigned int)OMNI_PRELUDE_BITS_SEALED != 0U)                                                              // | || [A.1.2] SL_BIT  ||
       && ((unsigned int)OMNI_PRELUDE_BYTES_SEALED != 0U)                                                             // | || [A.1.2] SL_BYT  ||
       && ((unsigned int)OMNI_PRELUDE_TRIT_LIFT_SEALED != 0U);                                                        // | || [A.1.2] SL_TLF  ||
   const bool abi_ok = (OMNI_PRELUDE_HUB_INTERFACE_REV == (unsigned int)OMNI_PRELUDE_AXIOM_REV)                       // | || [A.1.2] ABI_RV1 ||
@@ -857,17 +988,17 @@ omni_prelude_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {  
 #endif /* OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H */                                                             // | || [A.1.2] END_TLF ||
 #endif /* OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H */                                                                 // | || [A.1.2] END_BYT ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
-// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Frontier Dispatchers, 64-Mask Sweep & Fault Bench) | Z=0 BENCH ]----+ || [A.2] VALIDATE  ||
-// || | DOC: WHAT - Dispatches active audits strictly at maximal DAG frontier tips & validates 64-mask fault inversion. | || [A.2] DOC_WHAT  ||
-// || | DOC: WHY  - Cuts redundant interior cascades at 0x3F (only 0x17 & 0x2F run) while proving zero-mutation guards. | || [A.2] DOC_WHY   ||
+// || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Frontier Dispatchers, 256-Mask Sweep & Fault Bench) | Z=0 BENCH ]---+ || [A.2] VALIDATE  ||
+// || | DOC: WHAT - Dispatches active audits strictly at maximal DAG frontier tips & validates 256-mask fault tests.    | || [A.2] DOC_WHAT  ||
+// || | DOC: WHY  - Cuts redundant interior cascades at 0xFF (only 0x57 & 0xAF run) while proving zero-mutation guards. | || [A.2] DOC_WHY   ||
 // || | DOC: HOW  - A.2.1 re-enters per stage on OMNI_PRE_TIP_*; A.2.2 mounts t4_meet, validate/resolve & self_audit(). | || [A.2] DOC_HOW   ||
-// || | T4_COND A.2: +1=PROCEED (9/64 coherent + all HALT/ROLLBACK traps + 0 sink mutation) | 0=AWAIT (partial/NULL)    | || [A.2] T4_COND1  ||
+// || | T4_COND A.2: +1=PROCEED (15/256 coherent + all HALT/ROLLBACK traps + 0 sink mutation) | 0=AWAIT (partial/NULL)  | || [A.2] T4_COND1  ||
 // || | T4_COND A.2+ -1=ROLLBACK (incoherent mask, stale rev, flag>1 or null sink) | NULL=HALT (void/0xFFFF/mutation)   | || [A.2] T4_COND2  ||
 // || | ---[ A.2.1: Re-Entrant Frontier-Aware Leaf Self-Audit Dispatchers & Compat omni_prelude_self_audit() ]--------- | || [A.2.1] FRONT   ||
 #ifdef OMNI_PRELUDE_MASK_OK                                                                                          // | || [A.2.1] CLR_MOK ||
 #undef OMNI_PRELUDE_MASK_OK                                                                                          // | || [A.2.1] UN_MOK  ||
 #endif                                                                                                               // | || [A.2.1] E_MOK   ||
-/** @brief Re-entrant check that OMNI_PRELUDE_ACTIVE_MASK is one of 9 coherent DAG states. */                        // | || [A.2.1] DOC_MOK ||
+/** @brief Re-entrant check that OMNI_PRELUDE_ACTIVE_MASK is one of 15 coherent DAG states. */                       // | || [A.2.1] DOC_MOK ||
 #define OMNI_PRELUDE_MASK_OK() omni_prelude_mask_is_coherent((unsigned int)OMNI_PRELUDE_ACTIVE_MASK)                 // | || [A.2.1] DEF_MOK ||
 #ifdef OMNI_PRELUDE_MASK_U                                                                                           // | || [A.2.1] CLR_MU  ||
 #undef OMNI_PRELUDE_MASK_U                                                                                           // | || [A.2.1] UN_MU   ||
@@ -913,30 +1044,50 @@ omni_prelude_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {  
 #undef OMNI_PRELUDE_AUDIT_WIDTH                                                                                      // | || [A.2.1] UN_AW   ||
 #endif                                                                                                               // | || [A.2.1] E_AW    ||
 #if (OMNI_PRE_TIP_WID != OMNI_PRELUDE_FLAG_OFF)                                                                      // | || [A.2.1] TIP_AW  ||
-/** @brief Runs width audit only when width.h is a maximal loaded frontier tip (0x0F / 0x1F). */                     // | || [A.2.1] DOC_AW1 ||
+/** @brief Runs width audit only when width.h is a maximal loaded frontier tip (0x0F/0x1F/0x5F). */                  // | || [A.2.1] DOC_AW1 ||
 #define OMNI_PRELUDE_AUDIT_WIDTH() omni_width_is_ready()                                                             // | || [A.2.1] AW_ON   ||
 #else                                                                                                                // | || [A.2.1] EL_AW   ||
-/** @brief Width audit folded into mounted trit_lift.h tip or absent (no-op true). */                                // | || [A.2.1] DOC_AW0 ||
+/** @brief Width audit folded into mounted bits.h+ tip or absent (no-op true). */                                    // | || [A.2.1] DOC_AW0 ||
 #define OMNI_PRELUDE_AUDIT_WIDTH() (OMNI_PRELUDE_FLAG_ON != OMNI_PRELUDE_FLAG_OFF)                                   // | || [A.2.1] AW_OFF  ||
 #endif                                                                                                               // | || [A.2.1] END_AW  ||
+#ifdef OMNI_PRELUDE_AUDIT_ORDER                                                                                      // | || [A.2.1] CLR_AO  ||
+#undef OMNI_PRELUDE_AUDIT_ORDER                                                                                      // | || [A.2.1] UN_AO   ||
+#endif                                                                                                               // | || [A.2.1] E_AO    ||
+#if (OMNI_PRE_TIP_ORD != OMNI_PRELUDE_FLAG_OFF)                                                                      // | || [A.2.1] TIP_AO  ||
+/** @brief Runs order audit only when order.h is a maximal loaded tip (0x17/0x1F/0x3F/0xBF). */                      // | || [A.2.1] DOC_AO1 ||
+#define OMNI_PRELUDE_AUDIT_ORDER() omni_order_is_ready()                                                             // | || [A.2.1] AO_ON   ||
+#else                                                                                                                // | || [A.2.1] EL_AO   ||
+/** @brief Order audit folded into mounted bytes.h tip or absent (no-op true). */                                    // | || [A.2.1] DOC_AO0 ||
+#define OMNI_PRELUDE_AUDIT_ORDER() (OMNI_PRELUDE_FLAG_ON != OMNI_PRELUDE_FLAG_OFF)                                   // | || [A.2.1] AO_OFF  ||
+#endif                                                                                                               // | || [A.2.1] END_AO  ||
+#ifdef OMNI_PRELUDE_AUDIT_BITS                                                                                       // | || [A.2.1] CLR_ABT ||
+#undef OMNI_PRELUDE_AUDIT_BITS                                                                                       // | || [A.2.1] UN_ABT  ||
+#endif                                                                                                               // | || [A.2.1] E_ABT   ||
+#if (OMNI_PRE_TIP_BIT != OMNI_PRELUDE_FLAG_OFF)                                                                      // | || [A.2.1] TIP_ABT ||
+/** @brief Runs bits audit only when bits.h is a maximal loaded tip (0x2F/0x3F/0x7F). */                             // | || [A.2.1] DOC_AB2 ||
+#define OMNI_PRELUDE_AUDIT_BITS() omni_bits_is_ready()                                                               // | || [A.2.1] ABT_ON  ||
+#else                                                                                                                // | || [A.2.1] EL_ABT  ||
+/** @brief Bits audit folded into mounted trit_lift.h tip or absent (no-op true). */                                 // | || [A.2.1] DOC_AB3 ||
+#define OMNI_PRELUDE_AUDIT_BITS() (OMNI_PRELUDE_FLAG_ON != OMNI_PRELUDE_FLAG_OFF)                                    // | || [A.2.1] ABT_OFF ||
+#endif                                                                                                               // | || [A.2.1] END_ABT ||
 #ifdef OMNI_PRELUDE_AUDIT_BYTES                                                                                      // | || [A.2.1] CLR_AB  ||
 #undef OMNI_PRELUDE_AUDIT_BYTES                                                                                      // | || [A.2.1] UN_AB   ||
 #endif                                                                                                               // | || [A.2.1] E_AB    ||
 #if (OMNI_PRE_TIP_BYT != OMNI_PRELUDE_FLAG_OFF)                                                                      // | || [A.2.1] TIP_AB  ||
-/** @brief Runs diamond tip 1 bytes.h audit (transitively covers 0x17 = DIA|ATR|TRD|BYT). */                         // | || [A.2.1] DOC_AB1 ||
+/** @brief Runs twin-wing tip 1 bytes.h audit (transitively covers 0x57 = DIA..ORD|BYT). */                          // | || [A.2.1] DOC_AB1 ||
 #define OMNI_PRELUDE_AUDIT_BYTES() omni_bytes_is_ready()                                                             // | || [A.2.1] AB_ON   ||
 #else                                                                                                                // | || [A.2.1] EL_AB   ||
-/** @brief Bytes audit inactive when diamond tip 1 bytes.h is not mounted (no-op true). */                           // | || [A.2.1] DOC_AB0 ||
+/** @brief Bytes audit inactive when twin-wing tip 1 bytes.h is not mounted (no-op true). */                         // | || [A.2.1] DOC_AB0 ||
 #define OMNI_PRELUDE_AUDIT_BYTES() (OMNI_PRELUDE_FLAG_ON != OMNI_PRELUDE_FLAG_OFF)                                   // | || [A.2.1] AB_OFF  ||
 #endif                                                                                                               // | || [A.2.1] END_AB  ||
 #ifdef OMNI_PRELUDE_AUDIT_TRIT_LIFT                                                                                  // | || [A.2.1] CLR_ATL ||
 #undef OMNI_PRELUDE_AUDIT_TRIT_LIFT                                                                                  // | || [A.2.1] UN_ATL  ||
 #endif                                                                                                               // | || [A.2.1] E_ATL   ||
 #if (OMNI_PRE_TIP_TLF != OMNI_PRELUDE_FLAG_OFF)                                                                      // | || [A.2.1] TIP_ATL ||
-/** @brief Runs diamond tip 2 trit_lift.h audit (transitively covers 0x2F = DIA..WID|TLF). */                        // | || [A.2.1] DOC_AT2 ||
+/** @brief Runs twin-wing tip 2 trit_lift.h audit (transitively covers 0xAF = DIA..BIT|TLF). */                      // | || [A.2.1] DOC_AT2 ||
 #define OMNI_PRELUDE_AUDIT_TRIT_LIFT() omni_trit_lift_is_ready()                                                     // | || [A.2.1] ATL_ON  ||
 #else                                                                                                                // | || [A.2.1] EL_ATL  ||
-/** @brief Trit-lift audit inactive when diamond tip 2 trit_lift.h is not mounted (no-op true). */                   // | || [A.2.1] DOC_AT3 ||
+/** @brief Trit-lift audit inactive when twin-wing tip 2 trit_lift.h is not mounted (no-op true). */                 // | || [A.2.1] DOC_AT3 ||
 #define OMNI_PRELUDE_AUDIT_TRIT_LIFT() (OMNI_PRELUDE_FLAG_ON != OMNI_PRELUDE_FLAG_OFF)                               // | || [A.2.1] ATL_OFF ||
 #endif                                                                                                               // | || [A.2.1] END_ATL ||
 #ifdef OMNI_PRELUDE_AUDIT_LO3                                                                                        // | || [A.2.1] CLR_LO3 ||
@@ -949,21 +1100,31 @@ omni_prelude_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {  
 #endif                                                                                                               // | || [A.2.1] E_MID   ||
 /** @brief Combines mid frontier audits (triad + width; no-op when subsumed by upper tips). */                       // | || [A.2.1] DOC_MID ||
 #define OMNI_PRELUDE_AUDIT_MID() (OMNI_PRELUDE_AUDIT_TRIAD() && OMNI_PRELUDE_AUDIT_WIDTH())                          // | || [A.2.1] AMID    ||
+#ifdef OMNI_PRELUDE_AUDIT_MID2                                                                                       // | || [A.2.1] CLR_MD2 ||
+#undef OMNI_PRELUDE_AUDIT_MID2                                                                                       // | || [A.2.1] UN_MD2  ||
+#endif                                                                                                               // | || [A.2.1] E_MD2   ||
+/** @brief Combines wing-mid frontier audits (order + bits; no-op when subsumed by upper tips). */                   // | || [A.2.1] DOC_MD2 ||
+#define OMNI_PRELUDE_AUDIT_MID2() (OMNI_PRELUDE_AUDIT_ORDER() && OMNI_PRELUDE_AUDIT_BITS())                          // | || [A.2.1] AMID2   ||
 #ifdef OMNI_PRELUDE_AUDIT_HI3                                                                                        // | || [A.2.1] CLR_HI3 ||
 #undef OMNI_PRELUDE_AUDIT_HI3                                                                                        // | || [A.2.1] UN_HI3  ||
 #endif                                                                                                               // | || [A.2.1] E_HI3   ||
-/** @brief Combines diamond frontier tip audits (bytes 0x17 + trit_lift 0x2F -> full 0x3F cover). */                 // | || [A.2.1] DOC_HI3 ||
+/** @brief Combines twin-wing tip audits (bytes 0x57 + trit_lift 0xAF -> full 0xFF cover). */                        // | || [A.2.1] DOC_HI3 ||
 #define OMNI_PRELUDE_AUDIT_HI3() (OMNI_PRELUDE_AUDIT_BYTES() && OMNI_PRELUDE_AUDIT_TRIT_LIFT())                      // | || [A.2.1] AHI3    ||
 #ifdef OMNI_PRELUDE_AUDIT_PAIR                                                                                       // | || [A.2.1] CLR_PR  ||
 #undef OMNI_PRELUDE_AUDIT_PAIR                                                                                       // | || [A.2.1] UN_PR   ||
 #endif                                                                                                               // | || [A.2.1] E_PR    ||
 /** @brief Combines lower + mid frontier audit predicates cleanly. */                                                // | || [A.2.1] DOC_PR  ||
 #define OMNI_PRELUDE_AUDIT_PAIR() (OMNI_PRELUDE_AUDIT_LO3() && OMNI_PRELUDE_AUDIT_MID())                             // | || [A.2.1] APAIR   ||
+#ifdef OMNI_PRELUDE_AUDIT_HI4                                                                                        // | || [A.2.1] CLR_HI4 ||
+#undef OMNI_PRELUDE_AUDIT_HI4                                                                                        // | || [A.2.1] UN_HI4  ||
+#endif                                                                                                               // | || [A.2.1] E_HI4   ||
+/** @brief Combines upper-wing frontier audits (order + bits + bytes + trit_lift) cleanly. */                        // | || [A.2.1] DOC_HI4 ||
+#define OMNI_PRELUDE_AUDIT_HI4() (OMNI_PRELUDE_AUDIT_MID2() && OMNI_PRELUDE_AUDIT_HI3())                             // | || [A.2.1] AHI4    ||
 #ifdef OMNI_PRELUDE_AUDIT_3                                                                                          // | || [A.2.1] CLR_A3  ||
 #undef OMNI_PRELUDE_AUDIT_3                                                                                          // | || [A.2.1] UN_A3   ||
 #endif                                                                                                               // | || [A.2.1] E_A3    ||
-/** @brief Combines all active Floor 0 frontier tip audits across 9 coherent DAG states. */                          // | || [A.2.1] DOC_A3  ||
-#define OMNI_PRELUDE_AUDIT_3() (OMNI_PRELUDE_AUDIT_PAIR() && OMNI_PRELUDE_AUDIT_HI3())                               // | || [A.2.1] AUD3    ||
+/** @brief Combines all active Floor 0 frontier tip audits across 15 coherent DAG states. */                         // | || [A.2.1] DOC_A3  ||
+#define OMNI_PRELUDE_AUDIT_3() (OMNI_PRELUDE_AUDIT_PAIR() && OMNI_PRELUDE_AUDIT_HI4())                               // | || [A.2.1] AUD3    ||
 #ifdef OMNI_PRELUDE_AUDIT_ACTIVE                                                                                     // | || [A.2.1] CLR_ACT ||
 #undef OMNI_PRELUDE_AUDIT_ACTIVE                                                                                     // | || [A.2.1] UN_ACT  ||
 #endif                                                                                                               // | || [A.2.1] E_ACT   ||
@@ -975,11 +1136,11 @@ omni_prelude_hub_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {  
 #ifdef OMNI_PRE_HAS_ALL                                                                                              // | || [A.2.1] CLR_HA  ||
 #undef OMNI_PRE_HAS_ALL                                                                                              // | || [A.2.1] UN_HA   ||
 #endif                                                                                                               // | || [A.2.1] E_HA    ||
-/** @brief Short helper checking all 6 Floor 0 leaf bits are active cleanly under 100 cols. */                       // | || [A.2.1] DOC_HA  ||
+/** @brief Short helper checking all 8 Floor 0 leaf bits are active cleanly under 100 cols. */                       // | || [A.2.1] DOC_HA  ||
 #define OMNI_PRE_HAS_ALL() OMNI_PRELUDE_HAS_MASK(OMNI_PRELUDE_MASK_ALL)                                              // | || [A.2.1] DEF_HA  ||
-/** @brief Legacy compat predicate proving 0x3F ALL loaded & diamond tips audit clean. */                            // | || [A.2.1] DOC_CSA ||
+/** @brief Legacy compat predicate proving 0xFF ALL loaded & twin-wing tips audit clean. */                          // | || [A.2.1] DOC_CSA ||
 #define omni_prelude_self_audit() (OMNI_PRE_HAS_ALL() && OMNI_PRELUDE_AUDIT_ACTIVE())                                // | || [A.2.1] SELF_OK ||
-// || | ---[ A.2.2: Once-Guarded T4 Meet, Hub Policy Resolver, 64-Mask Sweep & Fault-Inversion Bench ]----------------- | || [A.2.2] SEC2    ||
+// || | ---[ A.2.2: Once-Guarded T4 Meet, Hub Policy Resolver, 256-Mask Sweep & Fault-Inversion Bench ]---------------- | || [A.2.2] SEC2    ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                       // | || [A.2.2] IF_BYT  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H                                                                   // | || [A.2.2] IF_TLF  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_ORCH_S2_DONE                                                                 // | || [A.2.2] ONCE_S2 ||
@@ -1063,7 +1224,7 @@ omni_prelude_resolve_cfg(                                                       
   }                                                                                                                  // | || [A.2.2] RS_FS5  ||
   return OMNI_PRELUDE_AWAIT;                                                                                       // ==| || [A.2.2] RS_FRT  ||
 }                                                                                                                    // | || [A.2.2] END_RS  ||
-/** @brief Sweep all 64 masks (9 coherent) & prove fault-inversion + zero-mutation invariants. */                    // | || [A.2.2] DOC_S2  ||
+/** @brief Sweep all 256 masks (15 coherent) & prove fault-inversion + zero-mutation invariants. */                  // | || [A.2.2] DOC_S2  ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.2.2] RET_S2  ||
 omni_prelude_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                                                               // | || [A.2.2] FN_S2   ||
   const uint32_t rev5 = (uint32_t)OMNI_PRELUDE_AXIOM_REV;                                                            // | || [A.2.2] REV5    ||
@@ -1078,6 +1239,7 @@ omni_prelude_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                          
   omnicode_prelude_cfg_t void_flg;                                                                                   // | || [A.2.2] VF_DCL  ||
   omnicode_prelude_cfg_t stale_cfg;                                                                                  // | || [A.2.2] ST_DCL  ||
   omnicode_prelude_cfg_t bad_atr;                                                                                    // | || [A.2.2] BA_DCL  ||
+  omnicode_prelude_cfg_t bad_ord;                                                                                    // | || [A.2.2] BO_DCL  ||
   omnicode_prelude_cfg_t bad_byt;                                                                                    // | || [A.2.2] BB_DCL  ||
   omnicode_prelude_cfg_t bad_tlf;                                                                                    // | || [A.2.2] BT_DCL  ||
   omnicode_prelude_cfg_t over_msk;                                                                                   // | || [A.2.2] OM_DCL  ||
@@ -1110,12 +1272,14 @@ omni_prelude_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                          
   stale_cfg.target_mask = (uint16_t)OMNI_PRELUDE_MASK_ALL; stale_cfg.stage_flags = 0U;                               // | || [A.2.2] ST_MF   ||
   bad_atr.version_tag = rev5;                                                                                        // | || [A.2.2] BA_V    ||
   bad_atr.target_mask = (uint16_t)OMNI_PRELUDE_BAD_MASK_ATR; bad_atr.stage_flags = 0U;                               // | || [A.2.2] BA_MF   ||
+  bad_ord.version_tag = rev5;                                                                                        // | || [A.2.2] BO_V    ||
+  bad_ord.target_mask = (uint16_t)OMNI_PRELUDE_BAD_MASK_ORD; bad_ord.stage_flags = 0U;                               // | || [A.2.2] BO_MF   ||
   bad_byt.version_tag = rev5;                                                                                        // | || [A.2.2] BB_V    ||
   bad_byt.target_mask = (uint16_t)OMNI_PRELUDE_BAD_MASK_BYT; bad_byt.stage_flags = 0U;                               // | || [A.2.2] BB_MF   ||
   bad_tlf.version_tag = rev5;                                                                                        // | || [A.2.2] BT_V    ||
   bad_tlf.target_mask = (uint16_t)OMNI_PRELUDE_BAD_MASK_TLF; bad_tlf.stage_flags = 0U;                               // | || [A.2.2] BT_MF   ||
   over_msk.version_tag = rev5;                                                                                       // | || [A.2.2] OM_V    ||
-  over_msk.target_mask = (uint16_t)OMNI_PRELUDE_OVER_MASK_64; over_msk.stage_flags = 0U;                             // | || [A.2.2] OM_MF   ||
+  over_msk.target_mask = (uint16_t)OMNI_PRELUDE_OVER_MASK_256; over_msk.stage_flags = 0U;                            // | || [A.2.2] OM_MF   ||
   bad_flg.version_tag = rev5;                                                                                        // | || [A.2.2] BF_V    ||
   bad_flg.target_mask = (uint16_t)OMNI_PRELUDE_MASK_ALL; bad_flg.stage_flags = 2U;                                   // | || [A.2.2] BF_MF   ||
   part_cfg.version_tag = rev5;                                                                                       // | || [A.2.2] PC_V    ||
@@ -1133,6 +1297,7 @@ omni_prelude_hub_sec2_never_fail(void) OMNI_NOEXCEPT {                          
       && (omni_prelude_resolve_cfg(&full_cfg, OMNI_NULL, &guard_src) == OMNI_PRELUDE_ROLLBACK)                       // | || [A.2.2] RBK_3   ||
       && (omni_prelude_resolve_cfg(&stale_cfg, &guard_cfg, &guard_src) == OMNI_PRELUDE_ROLLBACK)                     // | || [A.2.2] RBK_4   ||
       && (omni_prelude_resolve_cfg(&bad_atr, &guard_cfg, &guard_src) == OMNI_PRELUDE_ROLLBACK)                       // | || [A.2.2] RBK_5   ||
+      && (omni_prelude_resolve_cfg(&bad_ord, &guard_cfg, &guard_src) == OMNI_PRELUDE_ROLLBACK)                       // | || [A.2.2] RBK_5B  ||
       && (omni_prelude_resolve_cfg(&bad_byt, &guard_cfg, &guard_src) == OMNI_PRELUDE_ROLLBACK)                       // | || [A.2.2] RBK_6   ||
       && (omni_prelude_resolve_cfg(&bad_tlf, &guard_cfg, &guard_src) == OMNI_PRELUDE_ROLLBACK)                       // | || [A.2.2] RBK_7   ||
       && (omni_prelude_resolve_cfg(&over_msk, &guard_cfg, &guard_src) == OMNI_PRELUDE_ROLLBACK)                      // | || [A.2.2] RBK_8   ||
@@ -1174,17 +1339,17 @@ omni_prelude_hub_self_audit(void) OMNI_NOEXCEPT {                               
 // || | DOC: WHAT - Locks OMNI_TRIPWIRE, compat orch_triad_eval() & 4-Signal Quad omni_prelude_hub_triad_gate().        | || [A.3] DOC_WHAT  ||
 // || | DOC: WHY  - Active Clear/Catch/Throw/Tripwire gating traps provenance drift, incoherent masks or broken seals.  | || [A.3] DOC_WHY   ||
 // || | DOC: HOW  - A.3.1 mounts once triad.h loads; A.3.2 mounts once both diamond tips load to gate 8B Hub cards.     | || [A.3] DOC_HOW   ||
-// || | T4_COND A.3: +1=PROCEED (0x3F auto card + SRC_DATA parity) | 0=AWAIT (OMNI_NULL fallback, partial or explicit)  | || [A.3] T4_COND1  ||
+// || | T4_COND A.3: +1=PROCEED (0xFF auto card + SRC_DATA parity) | 0=AWAIT (OMNI_NULL fallback, partial or explicit)  | || [A.3] T4_COND1  ||
 // || | T4_COND A.3+ -1=ROLLBACK (provenance drift, bad mask, stale rev, flag>1) | NULL=HALT (hub audit!=+1 or void)    | || [A.3] T4_COND2  ||
-// || | ---[ A.3.1: Once-Guarded Compile-Time 6-Bit Tripwire & Compat Stage-Mask Triad Evaluator ]--------------------- | || [A.3.1] WIRE    ||
+// || | ---[ A.3.1: Once-Guarded Compile-Time 8-Bit Tripwire & Compat Stage-Mask Triad Evaluator ]--------------------- | || [A.3.1] WIRE    ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIAD_H                                                                       // | || [A.3.1] IF_TRD  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_ORCH_WIRE_DONE                                                               // | || [A.3.1] ONCE_WR ||
-/** @brief Once-latch proving Floor 0 Hub A.3.1 6-bit tripwire & compat mask evaluator mounted. */                   // | || [A.3.1] DOC_WRD ||
+/** @brief Once-latch proving Floor 0 Hub A.3.1 8-bit tripwire & compat mask evaluator mounted. */                   // | || [A.3.1] DOC_WRD ||
 #define OMNICODE_TRACK0_BEDROCK_PRELUDE_ORCH_WIRE_DONE 1                                                             // | || [A.3.1] SET_WR  ||
 OMNI_TRIPWIRE(                                                                                                       // | || [A.3.1] WIRE_1  ||
     OMNI_PRELUDE_MASK_ALL == ((OMNI_U_CONST(1) << OMNI_PRELUDE_LEAF_COUNT) - OMNI_U_CONST(1)),                       // | || [A.3.1] WIRE_2  ||
-    prelude_orchestrator_6bit_wire,                                                                                  // | || [A.3.1] WIRE_3  ||
-    "Tripwire: Floor 0 6-leaf mask must span bits 0..5 cleanly"                                                      // | || [A.3.1] WIRE_4  ||
+    prelude_orchestrator_8bit_wire,                                                                                  // | || [A.3.1] WIRE_3  ||
+    "Tripwire: Floor 0 8-leaf mask must span bits 0..7 cleanly"                                                      // | || [A.3.1] WIRE_4  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_5  ||
 #ifdef __cplusplus                                                                                                   // | || [C++] OPN_TG    ||
 extern "C" {                                                                                                         // | || [C++] EXT_TG    ||
@@ -1214,8 +1379,11 @@ extern "C" {                                                                    
 /** @brief Internal Hub triad-gate core reusing caller-verified sec2_never_fail status once. */                      // | || [A.3.2] DOC_HTC ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.3.2] RET_HTC ||
 omni_prelude_hub_triad_gate_core_(                                                                                   // | || [A.3.2] FN_HTC1 ||
-    const omnicode_prelude_cfg_t *probe_cfg, bool sec2_ok                                                            // | || [A.3.2] FN_HTC2 ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.2] FN_HTC3 ||
+    const omnicode_prelude_cfg_t *probe_cfg,                                                                         // | || [A.3.2] FN_HTC2 ||
+    bool sec2_ok,                                                                                                    // | || [A.3.2] FN_HTC3 ||
+    omnicode_prelude_cfg_t *OMNI_RESTRICT out_res,                                                                   // | || [A.3.2] FN_HTC4 ||
+    omnicode_prelude_source_t *OMNI_RESTRICT out_src                                                                 // | || [A.3.2] FN_HTC5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.2] FN_HTC6 ||
   const omnicode_prelude_cfg_t def_cfg = OMNI_PRELUDE_DEFAULT_CFG;                                                   // | || [A.3.2] DEF_CF  ||
   const bool injected = (OMNI_PRELUDE_CFG_INJECTED > 0);                                                             // | || [A.3.2] INJ_FLG ||
   const omnicode_prelude_source_t exp_flb = OMNI_CATCH_OR(                                                           // | || [A.3.2] EXP_F1  ||
@@ -1238,18 +1406,21 @@ omni_prelude_hub_triad_gate_core_(                                              
         && (resolved.stage_flags == def_cfg.stage_flags);                                                            // | || [A.3.2] PRV_F3  ||
   }                                                                                                                  // | || [A.3.2] PRV_EN  ||
   OMNI_THROW_IF(!prov_ok, OMNI_PRELUDE_ROLLBACK);                                                                    // | || [A.3.2] PRV_THW ||
+  if (out_res != OMNI_NULL) { *out_res = resolved; }                                                                 // | || [A.3.2] WR_RES  ||
+  if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [A.3.2] WR_SRC  ||
   OMNI_CLEAR_IF(st == OMNI_PRELUDE_PROCEED, OMNI_PRELUDE_PROCEED);                                                   // | || [A.3.2] CLR_RET ||
   return OMNI_CATCH_OR(st == OMNI_PRELUDE_PROCEED, OMNI_PRELUDE_PROCEED, OMNI_PRELUDE_AWAIT);                      // ==| || [A.3.2] CAT_RET ||
 }                                                                                                                    // | || [A.3.2] END_HTC ||
 /**
  * @brief Run live Floor 0 Hub provenance assertions through the 4-Signal Quad interlock gate.
  * @param[in] probe_cfg Optional borrowed Hub policy card (OMNI_NULL selects fallback rung).
- * @return PROCEED (+1 full 0x3F), AWAIT (0 fallback/partial/explicit), ROLLBACK (-1), HALT (-2).
+ * @return PROCEED (+1 full 0xFF), AWAIT (0 fallback/partial/explicit), ROLLBACK (-1), HALT (-2).
  */                                                                                                                  // | || [A.3.2] DOC_HTG ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.3.2] RET_HTG ||
 omni_prelude_hub_triad_gate(const omnicode_prelude_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                 // | || [A.3.2] FN_HTG  ||
-  return omni_prelude_hub_triad_gate_core_(                                                                          // | || [A.3.2] HTG_G1  ||
-      probe_cfg, omni_prelude_hub_self_audit() == OMNI_PRELUDE_PROCEED);                                           // ==| || [A.3.2] HTG_G2  ||
+  return omni_prelude_hub_triad_gate_core_(probe_cfg,                                                                // | || [A.3.2] HTG_G1  ||
+      omni_prelude_hub_self_audit() == OMNI_PRELUDE_PROCEED, (omnicode_prelude_cfg_t *)OMNI_NULL,                    // | || [A.3.2] HTG_G2  ||
+      (omnicode_prelude_source_t *)OMNI_NULL);                                                                     // ==| || [A.3.2] HTG_G3  ||
 }                                                                                                                    // | || [A.3.2] END_HTG ||
 /** @brief Section 3 alias delegating live Hub assertions to omni_prelude_hub_triad_gate(). */                       // | || [A.3.2] DOC_S3A ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.3.2] RET_S3A ||
@@ -1264,13 +1435,13 @@ omni_prelude_hub_sec3_assertions(const omnicode_prelude_cfg_t *probe_cfg) OMNI_N
 #endif /* OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H */                                                                 // | || [A.3.2] END_BYT ||
 // || | Clear (+1) / Catch (0): OMNI_CLEAR_IF + OMNI_CATCH_OR | Throw (-1): OMNI_THROW_IF | Tripwire (-2): GATE/WIRE.   | || [A.3] SIG_SUM   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
-// || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, 9-State DAG & DAR_MAP | Z=0 EMERGENCE ]---------------------+ || [A.4] EMERGE    ||
-// || | DOC: WHAT - Probes all 9 coherent DAG masks, t4_meet laws, 2 diamond-tip edges & publishes Hub DAR_MAP cards.   | || [A.4] DOC_WHAT  ||
+// || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, 15-State DAG & DAR_MAP | Z=0 EMERGENCE ]--------------------+ || [A.4] EMERGE    ||
+// || | DOC: WHAT - Probes all 15 coherent DAG masks, t4_meet laws, 2 twin-wing tip edges & publishes Hub DAR_MAP.      | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Any broken Floor 0 DAG boundary or leaf edge fractures bedrock.h & Track 0 Floors 1..7 consumers.   | || [A.4] DOC_WHY   ||
 // || | DOC: HOW  - A.4.1 mounts hub_edge_probe() + re-entrant compat macro; A.4.2 maps DAR fault codes 0x000D/0x000E.  | || [A.4] DOC_HOW   ||
-// || | T4_COND A.4: +1=PROCEED (9 DAG states + meet laws + 4-exit gate + 2 tip edges) | 0=AWAIT (staged partial)       | || [A.4] T4_COND1  ||
+// || | T4_COND A.4: +1=PROCEED (15 DAG states + meet laws + 4-exit gate + 2 tip edges) | 0=AWAIT (staged partial)      | || [A.4] T4_COND1  ||
 // || | T4_COND A.4+ -1=ROLLBACK (incoherent mask or leaf edge failure) | NULL=HALT (void card passed 1-up gate)        | || [A.4] T4_COND2  ||
-// || | ---[ A.4.1: Once-Guarded 9-State DAG + 2-Tip Emergence Probe & Re-Entrant Compat omni_prelude_edge_probe() ]--  | || [A.4.1] EDGE    ||
+// || | ---[ A.4.1: Once-Guarded 15-State DAG + 2-Tip Emergence Probe & Re-Entrant Compat omni_prelude_edge_probe() ]-- | || [A.4.1] EDGE    ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                       // | || [A.4.1] IF_BYT  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H                                                                   // | || [A.4.1] IF_TLF  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_ORCH_S4_DONE                                                                 // | || [A.4.1] ONCE_S4 ||
@@ -1279,7 +1450,7 @@ omni_prelude_hub_sec3_assertions(const omnicode_prelude_cfg_t *probe_cfg) OMNI_N
 #ifdef __cplusplus                                                                                                   // | || [C++] OPN_S4    ||
 extern "C" {                                                                                                         // | || [C++] EXT_S4    ||
 #endif                                                                                                               // | || [C++] E_OPN_S4  ||
-/** @brief Probe 9 coherent DAG masks, t4_meet laws, 4-state gate & bytes/trit_lift tip edges. */                    // | || [A.4.1] DOC_HEP ||
+/** @brief Probe 15 coherent DAG masks, t4_meet laws, 4-state gate & twin-wing tip edges. */                         // | || [A.4.1] DOC_HEP ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.4.1] RET_HEP ||
 omni_prelude_hub_edge_probe(void) OMNI_NOEXCEPT {                                                                    // | || [A.4.1] FN_HEP  ||
   const uint32_t rev5 = (uint32_t)OMNI_PRELUDE_AXIOM_REV;                                                            // | || [A.4.1] REV5    ||
@@ -1305,26 +1476,41 @@ omni_prelude_hub_edge_probe(void) OMNI_NOEXCEPT {                               
       && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_ATR_PFX) == 0)                                              // | || [A.4.1] DG_03   ||
       && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_TRD_PFX) == 0)                                              // | || [A.4.1] DG_07   ||
       && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_WID_PFX) == 0)                                              // | || [A.4.1] DG_0F   ||
-      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_TIP_BYTES_MASK) == 0)                                            // | || [A.4.1] DG_17   ||
-      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_BYT_PFX) == 0)                                              // | || [A.4.1] DG_1F   ||
-      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_TIP_LIFT_MASK) == 0)                                             // | || [A.4.1] DG_2F   ||
-      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_ALL) == 1)                                                  // | || [A.4.1] DG_3F   ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_ORD_PFX) == 0)                                              // | || [A.4.1] DG_17   ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_ORD_WID) == 0)                                              // | || [A.4.1] DG_1F   ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_BIT_PFX) == 0)                                              // | || [A.4.1] DG_2F   ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_MID6) == 0)                                                 // | || [A.4.1] DG_3F   ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_TIP_BYTES_MASK) == 0)                                            // | || [A.4.1] DG_57   ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_BYT_WID) == 0)                                              // | || [A.4.1] DG_5F   ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_BYT_BIT) == 0)                                              // | || [A.4.1] DG_7F   ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_TIP_LIFT_MASK) == 0)                                             // | || [A.4.1] DG_AF   ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_TLF_ORD) == 0)                                              // | || [A.4.1] DG_BF   ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_MASK_ALL) == 1)                                                  // | || [A.4.1] DG_FF   ||
       && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_BAD_MASK_ATR) == -1)                                             // | || [A.4.1] DG_B02  ||
-      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_BAD_MASK_BYT) == -1)                                             // | || [A.4.1] DG_B13  ||
-      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_BAD_MASK_TLF) == -1)                                             // | || [A.4.1] DG_B27  ||
-      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_OVER_MASK_64) == -1);                                            // | || [A.4.1] DG_B40  ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_BAD_MASK_ORD) == -1)                                             // | || [A.4.1] DG_B13  ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_BAD_MASK_BYT) == -1)                                             // | || [A.4.1] DG_B47  ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_BAD_MASK_TLF) == -1)                                             // | || [A.4.1] DG_B8F  ||
+      && (omni_prelude_orch_triad_eval(OMNI_PRELUDE_OVER_MASK_256) == -1);                                           // | || [A.4.1] DG_O25  ||
   meet_ok = (omni_prelude_t4_meet(OMNI_PRELUDE_PROCEED, OMNI_PRELUDE_HALT) == OMNI_PRELUDE_HALT)                     // | || [A.4.1] M_HL    ||
       && (omni_prelude_t4_meet(OMNI_PRELUDE_AWAIT, OMNI_PRELUDE_ROLLBACK) == OMNI_PRELUDE_ROLLBACK)                  // | || [A.4.1] M_RB    ||
       && (omni_prelude_t4_meet(OMNI_PRELUDE_PROCEED, OMNI_PRELUDE_AWAIT) == OMNI_PRELUDE_AWAIT)                      // | || [A.4.1] M_AW    ||
       && (omni_prelude_t4_meet(OMNI_PRELUDE_PROCEED, OMNI_PRELUDE_PROCEED) == OMNI_PRELUDE_PROCEED);                 // | || [A.4.1] M_PR    ||
-  vd_st = omni_prelude_hub_triad_gate(&void_cfg);                                                                    // | || [A.4.1] RUN_VD  ||
+  vd_st = omni_prelude_hub_triad_gate_core_(&void_cfg, true, (omnicode_prelude_cfg_t *)OMNI_NULL,                    // | || [A.4.1] RUN_VD1 ||
+      (omnicode_prelude_source_t *)OMNI_NULL);                                                                       // | || [A.4.1] RUN_VD2 ||
   OMNI_TRIPWIRE_GATE(vd_st == OMNI_PRELUDE_HALT, OMNI_PRELUDE_HALT);                                                 // | || [A.4.1] VD_HLT  ||
-  gate_ok = (omni_prelude_hub_triad_gate(&full_cfg) == OMNI_PRELUDE_PROCEED)                                         // | || [A.4.1] GT_PRD  ||
-      && (omni_prelude_hub_triad_gate(OMNI_NULL) == OMNI_PRELUDE_AWAIT)                                              // | || [A.4.1] GT_NUL  ||
-      && (omni_prelude_hub_triad_gate(&part_cfg) == OMNI_PRELUDE_AWAIT)                                              // | || [A.4.1] GT_PRT  ||
-      && (omni_prelude_hub_triad_gate(&bad_cfg) == OMNI_PRELUDE_ROLLBACK);                                           // | || [A.4.1] GT_BAD  ||
-  leaf_ok = ((unsigned int)OMNI_PRELUDE_BYTES_SEALED != 0U)                                                          // | || [A.4.1] LF_BT1  ||
-      && ((unsigned int)OMNI_PRELUDE_TRIT_LIFT_SEALED != 0U);                                                        // | || [A.4.1] LF_BT2  ||
+  gate_ok = (omni_prelude_hub_triad_gate_core_(&full_cfg, true, (omnicode_prelude_cfg_t *)OMNI_NULL,                 // | || [A.4.1] GT_PR1  ||
+                 (omnicode_prelude_source_t *)OMNI_NULL) == OMNI_PRELUDE_PROCEED)                                    // | || [A.4.1] GT_PR2  ||
+      && (omni_prelude_hub_triad_gate_core_(OMNI_NULL, true, (omnicode_prelude_cfg_t *)OMNI_NULL,                    // | || [A.4.1] GT_NL1  ||
+              (omnicode_prelude_source_t *)OMNI_NULL) == OMNI_PRELUDE_AWAIT)                                         // | || [A.4.1] GT_NL2  ||
+      && (omni_prelude_hub_triad_gate_core_(&part_cfg, true, (omnicode_prelude_cfg_t *)OMNI_NULL,                    // | || [A.4.1] GT_PT1  ||
+              (omnicode_prelude_source_t *)OMNI_NULL) == OMNI_PRELUDE_AWAIT)                                         // | || [A.4.1] GT_PT2  ||
+      && (omni_prelude_hub_triad_gate_core_(&bad_cfg, true, (omnicode_prelude_cfg_t *)OMNI_NULL,                     // | || [A.4.1] GT_BD1  ||
+              (omnicode_prelude_source_t *)OMNI_NULL) == OMNI_PRELUDE_ROLLBACK);                                     // | || [A.4.1] GT_BD2  ||
+  leaf_ok = ((unsigned int)OMNI_PRELUDE_ORDER_SEALED != 0U)                                                          // | || [A.4.1] LF_OR1  ||
+      && ((unsigned int)OMNI_PRELUDE_BITS_SEALED != 0U)                                                              // | || [A.4.1] LF_BI1  ||
+      && ((unsigned int)OMNI_PRELUDE_BYTES_SEALED != 0U)                                                             // | || [A.4.1] LF_BT1  ||
+      && ((unsigned int)OMNI_PRELUDE_TRIT_LIFT_SEALED != 0U)                                                         // | || [A.4.1] LF_BT2  ||
+      && (omni_popcount32((uint32_t)OMNI_PRELUDE_MASK_ALL) == (uint8_t)OMNI_PRELUDE_LEAF_COUNT);                     // | || [A.4.1] LF_PC8  ||
   all_ok = dag_ok && meet_ok && gate_ok && leaf_ok;                                                                  // | || [A.4.1] CHK_ALL ||
   return OMNI_CATCH_OR(all_ok, OMNI_PRELUDE_PROCEED, OMNI_PRELUDE_ROLLBACK);                                       // ==| || [A.4.1] HEP_RET ||
 }                                                                                                                    // | || [A.4.1] END_HEP ||
@@ -1359,7 +1545,7 @@ omni_prelude_hub_edge_probe(void) OMNI_NOEXCEPT {                               
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Hub Arbiter | Z=0 PROOF ]-----------------+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes Hub sections via t4_meet(), Macro CPI- clarity & live VALID/SOUND Proof Sheet.          | || [A.5] DOC_WHAT  ||
 // || | DOC: WHY  - Keeps Macro CPI- ground clarity (CLEAR/CATCH/THROW/TRIP) distinct from Micro -SI request control.   | || [A.5] DOC_WHY   ||
-// || | DOC: HOW  - A.5.1 mounts si<->cpi transducers, macro_clarity() & 4-room hub_audit_verdict() once 0x3F loads.    | || [A.5] DOC_HOW   ||
+// || | DOC: HOW  - A.5.1 mounts si<->cpi transducers, macro_clarity() & 4-room hub_audit_verdict() once 0xFF loads.    | || [A.5] DOC_HOW   ||
 // || | ---[ A.5.1: Once-Guarded Twin-Rail Transducers, Macro CPI- Clarity & Composite Hub Arbiter ]------------------- | || [A.5.1] ARBITER ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                       // | || [A.5.1] IF_BYT  ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_TRIT_LIFT_H                                                                   // | || [A.5.1] IF_TLF  ||
@@ -1401,22 +1587,26 @@ omni_prelude_macro_from_ground(enum omnicode_prelude_status s_ground) OMNI_NOEXC
 /** @brief Evaluate Macro ground clarity over sec1/sec2/edge on CPI- rail; catches cfg overrides. */                 // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_prelude_cpi_signal                                                        // | || [A.5.1] RET_MAC ||
 omni_prelude_macro_clarity(void) OMNI_NOEXCEPT {                                                                     // | || [A.5.1] FN_MAC  ||
-  const enum omnicode_prelude_status s24 = omni_prelude_t4_meet(                                                     // | || [A.5.1] MAC_24  ||
-      omni_prelude_hub_sec2_never_fail(), omni_prelude_hub_edge_probe());                                            // | || [A.5.1] MAC_C24 ||
-  const enum omnicode_prelude_status s_ground = omni_prelude_t4_meet(                                                // | || [A.5.1] MAC_GND ||
-      omni_prelude_hub_sec1_always_pass(true), s24);                                                                 // | || [A.5.1] MAC_CGN ||
+  const bool tips_ok = ((uint32_t)OMNI_PRELUDE_BYTES_SEALED != 0U)                                                   // | || [A.5.1] MAC_TP1 ||
+      && ((uint32_t)OMNI_PRELUDE_TRIT_LIFT_SEALED != 0U)                                                             // | || [A.5.1] MAC_TP2 ||
+      && omni_bytes_is_ready() && omni_trit_lift_is_ready();                                                         // | || [A.5.1] MAC_TP3 ||
+  enum omnicode_prelude_status s24;                                                                                  // | || [A.5.1] MAC_24  ||
+  enum omnicode_prelude_status s_ground;                                                                             // | || [A.5.1] MAC_GND ||
+  OMNI_TRIPWIRE_GATE(tips_ok, OMNI_PRELUDE_CPI_TRIP);                                                                // | || [A.5.1] MAC_TRP ||
+  s24 = omni_prelude_t4_meet(omni_prelude_hub_sec2_never_fail(), omni_prelude_hub_edge_probe());                     // | || [A.5.1] MAC_C24 ||
+  s_ground = omni_prelude_t4_meet(omni_prelude_hub_sec1_always_pass(true), s24);                                     // | || [A.5.1] MAC_CGN ||
   return omni_prelude_macro_from_ground(s_ground);                                                                 // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 Hub proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                        // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 Hub proof sections via T4 meet-lattice (single-pass sec2). */                               // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.5.1] RET_VRD ||
 omni_prelude_hub_audit_verdict(const omnicode_prelude_cfg_t *cfg) OMNI_NOEXCEPT {                                    // | || [A.5.1] FN_VRD  ||
+  const enum omnicode_prelude_status s1 = omni_prelude_hub_sec1_always_pass(true);                                   // | || [A.5.1] RUN_S1  ||
   const enum omnicode_prelude_status s2 = omni_prelude_hub_sec2_never_fail();                                        // | || [A.5.1] RUN_S2  ||
-  const enum omnicode_prelude_status s12 = omni_prelude_t4_meet(                                                     // | || [A.5.1] MEET_12 ||
-      omni_prelude_hub_sec1_always_pass(true), s2);                                                                  // | || [A.5.1] CALL_12 ||
-  const enum omnicode_prelude_status s34 = omni_prelude_t4_meet(                                                     // | || [A.5.1] MEET_34 ||
-      omni_prelude_hub_triad_gate_core_(cfg, s2 == OMNI_PRELUDE_PROCEED),                                            // | || [A.5.1] CALL_3A ||
-      omni_prelude_hub_edge_probe());                                                                                // | || [A.5.1] CALL_3B ||
-  return omni_prelude_t4_meet(s12, s34);                                                                           // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_prelude_status s3 = omni_prelude_hub_triad_gate_core_(cfg,                                     // | || [A.5.1] CALL_3A ||
+      s2 == OMNI_PRELUDE_PROCEED, (omnicode_prelude_cfg_t *)OMNI_NULL,                                               // | || [A.5.1] CALL_3B ||
+      (omnicode_prelude_source_t *)OMNI_NULL);                                                                       // | || [A.5.1] CALL_3C ||
+  const enum omnicode_prelude_status s4 = omni_prelude_hub_edge_probe();                                             // | || [A.5.1] RUN_S4  ||
+  return omni_prelude_t4_meet(omni_prelude_t4_meet(s1, s2), omni_prelude_t4_meet(s3, s4));                         // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #ifdef __cplusplus                                                                                                   // | || [C++] CLS_S5    ||
 }                                                                                                                    // | || [C++] E_EXT_S5  ||
@@ -1432,7 +1622,7 @@ omni_prelude_hub_audit_verdict(const omnicode_prelude_cfg_t *cfg) OMNI_NOEXCEPT 
 // ||   : For Everyday Builders: Checks only the highest loaded branch tips instead of repeating inner leaf checks,     : || [A.6] HUMAN     ||
 // ||   :   proving every Floor 0 combination is safe while staying fast across all staged and bare includes.           : || [A.6] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Re-entrant c_sub_orchestrator 4x4 bench pinning 9 static calipers,      : || [A.6] ENGINE    ||
-// ||   :   1 compile-time OMNI_TRIPWIRE, frontier-aware 0x17|0x2F dispatch, 64-mask sweep, twin-rail arbiter & DAR.    : || [A.6] ENGINE+   ||
+// ||   :   1 compile-time OMNI_TRIPWIRE, frontier-aware 0x57|0xAF dispatch, 256-mask sweep, twin-rail arbiter & DAR.   : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_sub_orchestrator | domain=prelude | subsystems=3 | archetype=c_header_abi             : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=10 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | t4_conditions=true | four_sections=true              : || [A.6] CONTR_3   ||
@@ -1456,8 +1646,8 @@ omni_prelude_hub_audit_verdict(const omnicode_prelude_cfg_t *cfg) OMNI_NOEXCEPT 
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // || +---[ C.1: [PLAY] [EXEC] 20B Hub Flight Card, Sandwich-Effect Execution & Readiness Probe | Z=0 PLAY ]------------+ || [C.1] PLAY      ||
 // || | DOC: WHAT - Builds 20B Floor 0 Hub Flight Card, enforces Sandwich-Effect execute() & exports is_ready().        | || [C.1] DOC_WHAT  ||
-// || | DOC: WHY  - Verifies both diamond tips (0x17|0x2F=0x3F) + Block 4 proof before committing caller sinks.         | || [C.1] DOC_WHY   ||
-// || | DOC: HOW  - C.1.1 mounts once at 0x3F under !ASM; C.1.2 notes pure header-only posture & downstream batons.     | || [C.1] DOC_HOW   ||
+// || | DOC: WHY  - Verifies both twin-wing tips (0x57|0xAF=0xFF) + Block 4 proof before committing caller sinks.       | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - C.1.1 mounts once at 0xFF under !ASM; C.1.2 notes pure header-only posture & downstream batons.     | || [C.1] DOC_HOW   ||
 // || | ---[ C.1.1: Once-Guarded 20B Hub Flight Card, Sandwich-Effect omni_prelude_execute() & omni_prelude_is_ready() ]| || [C.1.1] EXEC    ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.1] NO_ASM    ||
 #ifdef OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                       // | || [C.1.1] IF_BYT  ||
@@ -1468,12 +1658,13 @@ omni_prelude_hub_audit_verdict(const omnicode_prelude_cfg_t *cfg) OMNI_NOEXCEPT 
 #ifdef __cplusplus                                                                                                   // | || [C++] OPN_C1    ||
 extern "C" {                                                                                                         // | || [C++] EXT_C1    ||
 #endif                                                                                                               // | || [C++] E_OPN_C1  ||
-/** @brief Build 20B Floor 0 Hub Flight Card over tips (0x17|0x2F=0x3F) & Block 4 A.1..A.5. */                       // | || [C.1.1] DOC_FC  ||
-OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [C.1.1] RET_FC  ||
-omni_prelude_flight_card(                                                                                            // | || [C.1.1] FN_FC1  ||
-    const omnicode_prelude_cfg_t *cfg,                                                                               // | || [C.1.1] FN_FC2  ||
-    omnicode_prelude_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_FC3  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+/** @brief Single-pass Hub Flight Card synthesizer returning resolved cfg/src (1x resolve). */                       // | || [C.1.1] DOC_FCR ||
+OMNI_NODISCARD static inline enum omnicode_prelude_status omni_prelude_flight_card_resolved_(                        // | || [C.1.1] FN_FCR1 ||
+    const omnicode_prelude_cfg_t *cfg,                                                                               // | || [C.1.1] FN_FCR2 ||
+    omnicode_prelude_flight_card_t *OMNI_RESTRICT out_card,                                                          // | || [C.1.1] FN_FCR3 ||
+    omnicode_prelude_cfg_t *OMNI_RESTRICT out_res,                                                                   // | || [C.1.1] FN_FCR4 ||
+    omnicode_prelude_source_t *OMNI_RESTRICT out_src                                                                 // | || [C.1.1] FN_FCR5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCR6 ||
   omnicode_prelude_cfg_t res_cfg = OMNI_PRELUDE_DEFAULT_CFG;                                                         // | || [C.1.1] RES_CF  ||
   omnicode_prelude_source_t res_src = OMNI_PRELUDE_SRC_FALLBACK;                                                     // | || [C.1.1] RES_SR  ||
   const uint32_t byt_seal = (uint32_t)OMNI_PRELUDE_BYTES_SEALED;                                                     // | || [C.1.1] BYT_SL  ||
@@ -1493,23 +1684,27 @@ omni_prelude_flight_card(                                                       
   enum omnicode_prelude_status final_st;                                                                             // | || [C.1.1] VAR_FN  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] VAR_CM  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
-  OMNI_THROW_IF(out_card == OMNI_NULL, OMNI_PRELUDE_ROLLBACK);                                                       // | || [C.1.1] NUL_THW ||
   s1 = omni_prelude_hub_sec1_always_pass(true);                                                                      // | || [C.1.1] RUN_S1  ||
   s2 = omni_prelude_hub_sec2_never_fail();                                                                           // | || [C.1.1] RUN_S2  ||
-  s3 = omni_prelude_hub_triad_gate_core_(cfg, s2 == OMNI_PRELUDE_PROCEED);                                           // | || [C.1.1] RUN_S3  ||
+  s3 = omni_prelude_hub_triad_gate_core_(cfg, s2 == OMNI_PRELUDE_PROCEED, &res_cfg, &res_src);                       // | || [C.1.1] RUN_S3  ||
   s4 = omni_prelude_hub_edge_probe();                                                                                // | || [C.1.1] RUN_S4  ||
   macro_cpi = omni_prelude_macro_from_ground(                                                                        // | || [C.1.1] RUN_MC1 ||
       omni_prelude_t4_meet(s1, omni_prelude_t4_meet(s2, s4)));                                                       // | || [C.1.1] RUN_MC2 ||
+  if (!tips_ok) {                                                                                                    // | || [C.1.1] TP_CL1  ||
+    s1 = OMNI_PRELUDE_HALT;                                                                                          // | || [C.1.1] TP_CL2  ||
+    macro_cpi = OMNI_PRELUDE_CPI_TRIP;                                                                               // | || [C.1.1] TP_CL3  ||
+  }                                                                                                                  // | || [C.1.1] TP_CLE  ||
   vrd_st = omni_prelude_t4_meet(omni_prelude_t4_meet(s1, s2), omni_prelude_t4_meet(s3, s4));                         // | || [C.1.1] MEET_4  ||
   final_st = OMNI_CATCH_OR(                                                                                          // | || [C.1.1] TWIN_M1 ||
       tips_ok, omni_prelude_t4_meet(vrd_st, omni_prelude_cpi_to_si(macro_cpi)), OMNI_PRELUDE_HALT);                  // | || [C.1.1] TWIN_M2 ||
+  if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
+    return omni_prelude_t4_meet(final_st, OMNI_PRELUDE_ROLLBACK);                                                    // | || [C.1.1] NUL_RB  ||
+  }                                                                                                                  // | || [C.1.1] NUL_EN  ||
   if (tips_ok && (final_st >= OMNI_PRELUDE_AWAIT)) {                                                                 // | || [C.1.1] OK_IF   ||
-    const enum omnicode_prelude_status res_st = omni_prelude_resolve_cfg(cfg, &res_cfg, &res_src);                   // | || [C.1.1] RES_OK  ||
-    final_st = omni_prelude_t4_meet(final_st, res_st);                                                               // | || [C.1.1] RES_MT  ||
-    if (final_st >= OMNI_PRELUDE_AWAIT) {                                                                            // | || [C.1.1] CM_IF   ||
-      commit_ok = 1U;                                                                                                // | || [C.1.1] SET_CM  ||
-      baton_mask = (uint8_t)OMNI_PRELUDE_MASK_ALL;                                                                   // | || [C.1.1] SET_BT  ||
-    }                                                                                                                // | || [C.1.1] CM_EN   ||
+    commit_ok = 1U;                                                                                                  // | || [C.1.1] SET_CM  ||
+    baton_mask = (uint8_t)OMNI_PRELUDE_MASK_ALL;                                                                     // | || [C.1.1] SET_BT  ||
+    if (out_res != OMNI_NULL) { *out_res = res_cfg; }                                                                // | || [C.1.1] WR_RES  ||
+    if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                // | || [C.1.1] WR_SRC  ||
   }                                                                                                                  // | || [C.1.1] OK_EN   ||
   out_card->interface_rev = (uint32_t)OMNI_PRELUDE_HUB_INTERFACE_REV;                                                // | || [C.1.1] ST_REV  ||
   out_card->target_mask = res_cfg.target_mask;                                                                       // | || [C.1.1] ST_TMSK ||
@@ -1527,6 +1722,15 @@ omni_prelude_flight_card(                                                       
   out_card->final_t4 = (int8_t)final_st;                                                                             // | || [C.1.1] ST_FIN  ||
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
+}                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Build 20B Floor 0 Hub Flight Card over tips (0x57|0xAF=0xFF) & Block 4 A.1..A.5. */                       // | || [C.1.1] DOC_FC  ||
+OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [C.1.1] RET_FC  ||
+omni_prelude_flight_card(                                                                                            // | || [C.1.1] FN_FC1  ||
+    const omnicode_prelude_cfg_t *cfg,                                                                               // | || [C.1.1] FN_FC2  ||
+    omnicode_prelude_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_FC3  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+  return omni_prelude_flight_card_resolved_(cfg, out_card,                                                           // | || [C.1.1] FC_DL1  ||
+      (omnicode_prelude_cfg_t *)OMNI_NULL, (omnicode_prelude_source_t *)OMNI_NULL);                                // ==| || [C.1.1] FC_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
 /** @brief Sandwich-Effect Hub closing gate: routes through Block 4 Flight Card before commit. */                    // | || [C.1.1] DOC_EX  ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [C.1.1] RET_EX  ||
@@ -1537,8 +1741,10 @@ omni_prelude_execute(                                                           
     omnicode_prelude_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_EX5  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
   omnicode_prelude_flight_card_t card;                                                                               // | || [C.1.1] EX_CRD  ||
-  const enum omnicode_prelude_status card_st = omni_prelude_flight_card(cfg, &card);                                 // | || [C.1.1] EX_BLD  ||
-  enum omnicode_prelude_status res_st;                                                                               // | || [C.1.1] EX_RST  ||
+  omnicode_prelude_cfg_t res_cfg = OMNI_PRELUDE_DEFAULT_CFG;                                                         // | || [C.1.1] EX_RCF  ||
+  omnicode_prelude_source_t res_src = OMNI_PRELUDE_SRC_FALLBACK;                                                     // | || [C.1.1] EX_RSR  ||
+  const enum omnicode_prelude_status card_st =                                                                       // | || [C.1.1] EX_BL1  ||
+      omni_prelude_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                            // | || [C.1.1] EX_BL2  ||
   enum omnicode_prelude_status final_st;                                                                             // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_PRELUDE_HALT);                                              // | || [C.1.1] EX_WHL  ||
@@ -1547,28 +1753,23 @@ omni_prelude_execute(                                                           
     card.final_t4 = (int8_t)final_st;                                                                                // | || [C.1.1] EX_NFN  ||
     card.commit_ok = 0U;                                                                                             // | || [C.1.1] EX_NCM  ||
     card.baton_mask = 0U;                                                                                            // | || [C.1.1] EX_NBT  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_NC1  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_NC2  ||
-    }                                                                                                                // | || [C.1.1] EX_NC3  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_NCW  ||
     return final_st;                                                                                                 // | || [C.1.1] EX_NRT  ||
   }                                                                                                                  // | || [C.1.1] EX_NEN  ||
   if (card.commit_ok == 0U) {                                                                                        // | || [C.1.1] EX_RF1  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_RF2  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_RF3  ||
-    }                                                                                                                // | || [C.1.1] EX_RF4  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_RFW  ||
     return card_st;                                                                                                  // | || [C.1.1] EX_RFR  ||
   }                                                                                                                  // | || [C.1.1] EX_RFE  ||
-  res_st = omni_prelude_resolve_cfg(cfg, out_cfg, out_src);                                                          // | || [C.1.1] EX_RES  ||
-  final_st = omni_prelude_t4_meet(card_st, res_st);                                                                  // | || [C.1.1] EX_MET  ||
-  card.final_t4 = (int8_t)final_st;                                                                                  // | || [C.1.1] EX_SFN  ||
-  card.commit_ok = (uint8_t)OMNI_CATCH_OR(final_st >= OMNI_PRELUDE_AWAIT, 1U, 0U);                                   // | || [C.1.1] EX_SCM  ||
-  card.baton_mask = (uint8_t)OMNI_CATCH_OR(card.commit_ok != 0U, OMNI_PRELUDE_MASK_ALL, 0U);                         // | || [C.1.1] EX_SBT  ||
-  if (out_card != OMNI_NULL) {                                                                                       // | || [C.1.1] EX_OC1  ||
-    *out_card = card;                                                                                                // | || [C.1.1] EX_OC2  ||
-  }                                                                                                                  // | || [C.1.1] EX_OC3  ||
-  return final_st;                                                                                                 // ==| || [C.1.1] EX_RET  ||
+  *out_cfg = res_cfg;                                                                                                // | || [C.1.1] EX_WCF  ||
+  if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
+  if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
+  return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
-/** @brief Live Block 5 probe proving Floor 0 Hub Flight Card commits baton 0x3F cleanly. */                         // | || [C.1.1] DOC_RDY ||
+/** @brief Count mounted Floor 0 leaves via bits.h omni_popcount32 (returns 8 once sealed). */                       // | || [C.1.1] DOC_CNT ||
+OMNI_NODISCARD static inline uint8_t omni_prelude_active_leaf_count(void) OMNI_NOEXCEPT {                            // | || [C.1.1] FN_CNT  ||
+  return omni_popcount32((uint32_t)OMNI_PRELUDE_ACTIVE_MASK);                                                      // ==| || [C.1.1] CNT_RET ||
+}                                                                                                                    // | || [C.1.1] END_CNT ||
+/** @brief Live Block 5 probe proving Floor 0 Hub Flight Card commits baton 0xFF cleanly. */                         // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_prelude_is_ready(void) OMNI_NOEXCEPT {                                        // | || [C.1.1] FN_RDY  ||
   const omnicode_prelude_cfg_t act_cfg = OMNI_PRELUDE_DEFAULT_CFG;                                                   // | || [C.1.1] RDY_CF  ||
   omnicode_prelude_flight_card_t card;                                                                               // | || [C.1.1] RDY_CD  ||
@@ -1592,17 +1793,17 @@ OMNI_NODISCARD static inline bool omni_prelude_is_ready(void) OMNI_NOEXCEPT {   
 // || | DOC: WHY  - Lets CPI- (CLEAR/CATCH/THROW/TRIP) read -SI (PROCEED/AWAIT/ROLLBACK/HALT) without 1:1 literalism.   | || [C.2] DOC_WHY   ||
 // || | DOC: HOW  - C.2.1 maps every T4 exit; C.2.2 locks double_rail CPI-<->-SI & triple_rail Closing<--Audit<--Body.  | || [C.2] DOC_HOW   ||
 // || | ---[ C.2.1: Four T4 Safe-Stop Exit Positions (Macro CPI- : Micro -SI) ]---------------------------------------- | || [C.2.1] T4_POS  ||
-// || | - proceed_pos1  : +1:PROCEED  ( CLEAR:+1 : PROCEED:+1 -> 0x3F ALL mounted & diamond tips ok; pass baton 0x3F )  | || [C.2.1] POS_1   ||
-// || | - await_0       : 0:AWAIT     ( CLEAR:+1 | CATCH:0 : AWAIT:0 -> fallback, partial 0x00..0x2F or explicit rest ) | || [C.2.1] POS_2   ||
+// || | - proceed_pos1  : +1:PROCEED  ( CLEAR:+1 : PROCEED:+1 -> 0xFF ALL mounted & twin tips ok; pass baton 0xFF )     | || [C.2.1] POS_1   ||
+// || | - await_0       : 0:AWAIT     ( CLEAR:+1 | CATCH:0 : AWAIT:0 -> fallback, partial 0x00..0xBF or explicit rest ) | || [C.2.1] POS_2   ||
 // || | - rollback_neg1 : -1:ROLLBACK ( CLEAR:+1 | THROW:-1 : ROLLBACK:-1 -> bad mask, stale rev, flag>1, null sink )   | || [C.2.1] POS_3   ||
-// || | - halt_null     : NULL:HALT   ( TRIP:-2 : HALT:-2 -> void tag, 0xFFFF poison or Floor 0 diamond seal breach )   | || [C.2.1] POS_4   ||
+// || | - halt_null     : NULL:HALT   ( TRIP:-2 : HALT:-2 -> void tag, 0xFFFF poison or Floor 0 twin-wing seal breach ) | || [C.2.1] POS_4   ||
 // || | ---[ C.2.2: Double-Rail (CPI- <-> -SI) & Triple-Rail Reverse Walk (Closing <-- Audit <-- Body) ]--------------- | || [C.2.2] RAILS   ||
 // || | - double_rail : Macro CPI- (+1:CLEAR/0:CATCH/-1:THROW/NULL:TRIP) <-> Micro -SI (+1:PROCEED..NULL:HALT) via meet.| || [C.2.2] DBL_RL  ||
 // || | - triple_rail : Closing <-- Audit <-- Body reverse-walk halts at Block 1/2 Static Hemisphere X ruler on faults. | || [C.2.2] TRP_RL  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // || +---[ C.3: [RECORD] Proof Card, Identity & Re-Entrant SEALED Latch, and Outer-Hull Policy | Z=0 RECORD ]----------+ || [C.3] RECORD    ||
 // || | DOC: WHAT - Binds Block 4 A.5 Proof Sheet into PROOF_CARD, exports HEADER_ID & re-entrant SEALED 0->1 latch.    | || [C.3] DOC_WHAT  ||
-// || | DOC: WHY  - Lets callers verify Floor 0 identity and distinguish partial 0x00..0x2F stages from full 0x3F seal. | || [C.3] DOC_WHY   ||
+// || | DOC: WHY  - Lets callers verify Floor 0 identity and distinguish partial 0x00..0xBF stages from full 0xFF seal. | || [C.3] DOC_WHY   ||
 // || | DOC: HOW  - C.3.1 pins PROOF_CARD + ASM-safe HEADER_ID/SEALED macros; C.3.2 documents re-entrant hull policy.   | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Bound Proof Card, Header Identity Macro & Re-Entrant 0 -> 1 Completion Latch ]--------------------- | || [C.3.1] CARD    ||
 // || | PROOF_CARD: SUBSYSTEMS=[B.1, B.2, B.3] | PROOF_SHEET_REF=Block 4 A.5 (VALID+SOUND)                              | || [C.3.1] PC_REF  ||
@@ -1615,17 +1816,17 @@ OMNI_NODISCARD static inline bool omni_prelude_is_ready(void) OMNI_NOEXCEPT {   
 #undef OMNI_PRELUDE_SEALED                                                                                           // | || [C.3.1] UN_SL   ||
 #endif                                                                                                               // | || [C.3.1] E_SL    ||
 #if (OMNI_PRELUDE_ACTIVE_MASK == OMNI_PRELUDE_MASK_ALL)                                                              // | || [C.3.1] IF_ALL  ||
-/** @brief Re-entrant Floor 0 Hub latch: 1 when full 0x3F diamond frontier is mounted (ASM-safe). */                 // | || [C.3.1] DOC_SL1 ||
+/** @brief Re-entrant Floor 0 Hub latch: 1 when full 0xFF twin frontier is mounted (ASM-safe). */                    // | || [C.3.1] DOC_SL1 ||
 #define OMNI_PRELUDE_SEALED OMNI_U_CONST(1)                                                                        // ==| || [C.3.1] SEALED1 ||
 #else                                                                                                                // | || [C.3.1] EL_ALL  ||
-/** @brief Re-entrant Floor 0 Hub latch: 0 while partial 0x00..0x2F DAG stage remains open. */                       // | || [C.3.1] DOC_SL0 ||
+/** @brief Re-entrant Floor 0 Hub latch: 0 while partial 0x00..0xBF DAG stage remains open. */                       // | || [C.3.1] DOC_SL0 ||
 #define OMNI_PRELUDE_SEALED OMNI_U_CONST(0)                                                                          // | || [C.3.1] SEALED0 ||
 #endif                                                                                                               // | || [C.3.1] END_ALL ||
 // || | ---[ C.3.2: Re-Entrant Sub-Orchestrator Guard & Local Extern-C Closure Policy ]-------------------------------- | || [C.3.2] CPP_ASM ||
 // || | NOTE: CORE_H closed once in O.4.3 and each extern "C" block closes per chamber; outer hull stays re-entrant.    | || [C.3.2] REENTRY ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||   + - [ C.4: [COMMIT] Commit Gate Law & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
-// ||   : Commit Law: Commits caller sinks and passes baton 0x3F strictly on pass_on (+1:PROCEED) or rest (0:AWAIT).    : || [C.4] LAW_1     ||
+// ||   : Commit Law: Commits caller sinks and passes baton 0xFF strictly on pass_on (+1:PROCEED) or rest (0:AWAIT).    : || [C.4] LAW_1     ||
 // ||   :   Refuses -1:ROLLBACK and locks NULL:HALT (-2) with baton 0x00 and zero mutation of caller output memory.     : || [C.4] LAW_2     ||
 // ||   : @closing_contract class=c_sub_orchestrator | archetype=operational | role=facade_umbrella | seal_macro=true   : || [C.4] CONTRACT  ||
 // ||   : @closing_contract+ readiness_probe=true | module_id=true | guard_close=false | extern_c_close=false           : || [C.4] CONTRACT+ ||
@@ -1634,14 +1835,14 @@ OMNI_NODISCARD static inline bool omni_prelude_is_ready(void) OMNI_NOEXCEPT {   
 // ||   : @closing_contract+ third_key=true | zero_heap=true | omni_null=true | flight_card=true | no_leak=true         : || [C.4] CONTR_5   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
 // ||   + - [ C.5: [WITNESS] Dual WHY, 4 Twin-Rail Witnesses & Triadic 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [C.5] WITNESS   ||
-// ||   : WHY Everyday Builders: Packs a 20-byte Hub Flight Card proving all six Floor 0 pieces load in order or all    : || [C.5] HUMAN     ||
-// ||   :   at once before handing baton 0x3F upward to bedrock.h, chassis, sentinels, scan, trit & registers.          : || [C.5] HUMAN+    ||
-// ||   : WHY Systems Programmers & Architects: Executes Sandwich-Effect C.1 gating across diamond tips (0x17|0x2F),    : || [C.5] ENGINE    ||
+// ||   : WHY Everyday Builders: Packs a 20-byte Hub Flight Card proving all eight Floor 0 pieces load in order or all  : || [C.5] HUMAN     ||
+// ||   :   at once before handing baton 0xFF upward to bedrock.h, chassis, sentinels, scan, trit & registers.          : || [C.5] HUMAN+    ||
+// ||   : WHY Systems Programmers & Architects: Executes Sandwich-Effect C.1 gating across twin tips (0x57|0xAF),       : || [C.5] ENGINE    ||
 // ||   :   exporting HEADER_ID & re-entrant SEALED (0->1) while leaving outer hull open for staged DAG re-entry.       : || [C.5] ENGINE+   ||
-// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 0x3F ALL & diamond tips clear, baton 0x3F passed cleanly.    : || [C.5] WIT_PRD   ||
-// ||   : witness_await    : 0:AWAIT     -- CLEAR:AWAIT or CATCH:AWAIT; fallback, partial 0x00..0x2F or explicit rest.  : || [C.5] WIT_AWT   ||
+// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 0xFF ALL & twin-wing tips clear, baton 0xFF passed cleanly.  : || [C.5] WIT_PRD   ||
+// ||   : witness_await    : 0:AWAIT     -- CLEAR:AWAIT or CATCH:AWAIT; fallback, partial 0x00..0xBF or explicit rest.  : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- CLEAR/THROW:ROLLBACK; bad mask, stale rev, flag>1 or null sink refused.     : || [C.5] WIT_RBK   ||
-// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; void tag, 0xFFFF poison or Floor 0 diamond seal breach locked.   : || [C.5] WIT_HLT   ||
+// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; void tag, 0xFFFF poison or Floor 0 twin-wing seal breach locked. : || [C.5] WIT_HLT   ||
 // ||   : @scripture_third_key Psalms 19:6 (open:WEB) [C58.83[0---+]]                                                   : || [C.5] 3RD_KEY   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
 // +======================================================================================================================+===================+

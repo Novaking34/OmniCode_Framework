@@ -75,19 +75,47 @@
 #if defined(__has_include)                                                                                           // | || [O.2] PROBE_IF  ||
 #define OMNI_HAS_INCLUDE_SUPPORTED 1                                                                                 // | || [O.2] HAS_INC_1 ||
 #if __has_include("bedrock/capabilities/capabilities.h")                                                             // | || [O.2] CAP_CHECK ||
-/** @brief Non-zero when optional Leg 0 Pass 2 capabilities.h header exists on disk. */                              // | || [O.2] DOC_CAP   ||
-#define OMNI_BEDROCK_AVAIL_CAPABILITIES 1                                                                            // | || [O.2] CAP_AVAIL ||
+/** @brief Non-zero when Pass-2 capabilities.h path exists on disk (may be 0-byte 0:AWAIT). */                       // | || [O.2] DOC_CAPD  ||
+#define OMNI_BEDROCK_ON_DISK_CAPABILITIES 1                                                                          // | || [O.2] CAP_DISK1 ||
+#define OMNI_CAPABILITIES_NEED_NONE 1                                                                                // | || [O.2] CAP_PRB1  ||
+#include "bedrock/capabilities/capabilities.h"                                                                       // | || [O.2] CAP_PRB2  ||
+#ifdef OMNI_CAPABILITIES_NEED_NONE                                                                                   // | || [O.2] CAP_PRB3  ||
+#undef OMNI_CAPABILITIES_NEED_NONE                                                                                   // | || [O.2] CAP_PRB4  ||
+#endif                                                                                                               // | || [O.2] CAP_PRB5  ||
 #else                                                                                                                // | || [O.2] CAP_ELSE  ||
-#define OMNI_BEDROCK_AVAIL_CAPABILITIES 0                                                                            // | || [O.2] CAP_NONE  ||
+#define OMNI_BEDROCK_ON_DISK_CAPABILITIES 0                                                                          // | || [O.2] CAP_DISK0 ||
 #endif                                                                                                               // | || [O.2] CAP_END   ||
+#if defined(OMNICODE_TRACK0_BEDROCK_CAPABILITIES_CORE_H)                                                             // | || [O.2] CAP_AV_C  ||
+/** @brief Non-zero only when Pass-2 capabilities.h is populated beyond 0-byte 0:AWAIT. */                           // | || [O.2] DOC_CAP   ||
+#define OMNI_BEDROCK_AVAIL_CAPABILITIES 1                                                                            // | || [O.2] CAP_AVAIL ||
+#elif defined(OMNICODE_TRACK0_BEDROCK_CAPABILITIES_H)                                                                // | || [O.2] CAP_AV_H  ||
+#define OMNI_BEDROCK_AVAIL_CAPABILITIES 1                                                                            // | || [O.2] CAP_AV2   ||
+#else                                                                                                                // | || [O.2] CAP_AV_EL ||
+#define OMNI_BEDROCK_AVAIL_CAPABILITIES 0                                                                            // | || [O.2] CAP_NONE  ||
+#endif                                                                                                               // | || [O.2] CAP_AV_EN ||
 #if __has_include("bedrock/landmarks/landmarks.h")                                                                   // | || [O.2] LMK_CHECK ||
-/** @brief Non-zero when optional Leg 0 Pass 2 landmarks.h header exists on disk. */                                 // | || [O.2] DOC_LMK   ||
-#define OMNI_BEDROCK_AVAIL_LANDMARKS 1                                                                               // | || [O.2] LMK_AVAIL ||
+/** @brief Non-zero when Pass-2 landmarks.h path exists on disk (may be 0-byte 0:AWAIT). */                          // | || [O.2] DOC_LMKD  ||
+#define OMNI_BEDROCK_ON_DISK_LANDMARKS 1                                                                             // | || [O.2] LMK_DISK1 ||
+#define OMNI_LANDMARKS_NEED_NONE 1                                                                                   // | || [O.2] LMK_PRB1  ||
+#include "bedrock/landmarks/landmarks.h"                                                                             // | || [O.2] LMK_PRB2  ||
+#ifdef OMNI_LANDMARKS_NEED_NONE                                                                                      // | || [O.2] LMK_PRB3  ||
+#undef OMNI_LANDMARKS_NEED_NONE                                                                                      // | || [O.2] LMK_PRB4  ||
+#endif                                                                                                               // | || [O.2] LMK_PRB5  ||
 #else                                                                                                                // | || [O.2] LMK_ELSE  ||
-#define OMNI_BEDROCK_AVAIL_LANDMARKS 0                                                                               // | || [O.2] LMK_NONE  ||
+#define OMNI_BEDROCK_ON_DISK_LANDMARKS 0                                                                             // | || [O.2] LMK_DISK0 ||
 #endif                                                                                                               // | || [O.2] LMK_END   ||
+#if defined(OMNICODE_TRACK0_BEDROCK_LANDMARKS_CORE_H)                                                                // | || [O.2] LMK_AV_C  ||
+/** @brief Non-zero only when Pass-2 landmarks.h is populated beyond 0-byte 0:AWAIT. */                              // | || [O.2] DOC_LMK   ||
+#define OMNI_BEDROCK_AVAIL_LANDMARKS 1                                                                               // | || [O.2] LMK_AVAIL ||
+#elif defined(OMNICODE_TRACK0_BEDROCK_LANDMARKS_H)                                                                   // | || [O.2] LMK_AV_H  ||
+#define OMNI_BEDROCK_AVAIL_LANDMARKS 1                                                                               // | || [O.2] LMK_AV2   ||
+#else                                                                                                                // | || [O.2] LMK_AV_EL ||
+#define OMNI_BEDROCK_AVAIL_LANDMARKS 0                                                                               // | || [O.2] LMK_NONE  ||
+#endif                                                                                                               // | || [O.2] LMK_AV_EN ||
 #else                                                                                                                // | || [O.2] PROBE_ELS ||
 #define OMNI_HAS_INCLUDE_SUPPORTED 0                                                                                 // | || [O.2] HAS_INC_0 ||
+#define OMNI_BEDROCK_ON_DISK_CAPABILITIES 0                                                                          // | || [O.2] CAP_DSK02 ||
+#define OMNI_BEDROCK_ON_DISK_LANDMARKS 0                                                                             // | || [O.2] LMK_DSK02 ||
 #define OMNI_BEDROCK_AVAIL_CAPABILITIES 0                                                                            // | || [O.2] CAP_NONE2 ||
 #define OMNI_BEDROCK_AVAIL_LANDMARKS 0                                                                               // | || [O.2] LMK_NONE2 ||
 #endif                                                                                                               // | || [O.2] PROBE_END ||

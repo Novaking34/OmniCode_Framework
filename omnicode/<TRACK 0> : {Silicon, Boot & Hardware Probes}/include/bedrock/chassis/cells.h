@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-07                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -46,7 +46,7 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
 // || | @seams         in: bedrock/prelude.h | out: bedrock/chassis/probe.h, chassis.h, registers/registers.h           | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; zero `\` cont).| || [M.6] INVAR 1   ||
-// || |                2. Depends strictly on Floor 0 prelude.h (0x3F); uses OMNI_ALIGNAS for OMNI_CACHELINE_ALIGNED.   | || [M.6] INVAR 2   ||
+// || |                2. Depends strictly on Floor 0 prelude.h (0xFF); uses OMNI_ALIGNAS for OMNI_CACHELINE_ALIGNED.   | || [M.6] INVAR 2   ||
 // || |                3. 9 * {32,64,128} B slabs = {288,576,1152} B = {2,4,8} * 144 B Vault; 6T SRAM = 3072 T/64B.     | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
@@ -83,7 +83,7 @@
 // || +---[ O.0: Opening Index & Floor 1 Leaf 2 Cells Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-----+ || [REQ] O.0 INDEX ||
 // || | - [class]  c_header                     : Freestanding C99..C23 + C++11..C++23 + ASM Floor 1 Leaf 2 cells leaf. | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] File Doc & Guard       : Hoverable @file docstring + once-guard closed at EOF in Block 5.      | || [O.0] ITEM_1    ||
-// || | - [O.2]    Floor 0 Intake & Extern-C    : Includes bedrock/prelude.h (0x3F) & opens C++ extern "C" under !ASM.  | || [O.0] ITEM_2    ||
+// || | - [O.2]    Floor 0 Intake & Extern-C    : Includes bedrock/prelude.h (0xFF) & opens C++ extern "C" under !ASM.  | || [O.0] ITEM_2    ||
 // || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, tiers, pages, cacheline/SIMD rungs, slabs, strides & 6T SRAM.  | || [O.0] ITEM_3    ||
 // || | - [O.4]    Policy Seam, Clamps & PODs   : Config seam, discrete-rung clamps, ALIGNED(64) & 8B/20B Cells PODs.   | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate     : Dual-audience cells model + verified class=c_header intake posture.   | || [O.0] ITEM_5    ||
@@ -97,9 +97,9 @@
 #define OMNICODE_TRACK0_BEDROCK_CHASSIS_CELLS_H                                                                    // ==| || [PIN] ONCE_GUARD||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
 // || +---[ O.2: Floor 0 Prelude Intake & Polyglot Extern-C Baton | Z=0 FIREWALL ]--------------------------------------+ || [O.2] FIREWALL  ||
-// || | DOC: WHAT - Pulls Floor 0 bedrock/prelude.h (0x3F baton) and opens C++ extern "C" cleanly inside !__ASSEMBLER__.| || [O.2] DOC_WHAT  ||
+// || | DOC: WHAT - Pulls Floor 0 bedrock/prelude.h (0xFF baton) and opens C++ extern "C" cleanly inside !__ASSEMBLER__.| || [O.2] DOC_WHAT  ||
 // || | DOC: WHY  - Enforces strict downward DAG (Floor 1 Leaf 2 -> Floor 0 prelude.h) while keeping GAS .S pure.       | || [O.2] DOC_WHY   ||
-// || | DOC: HOW  - Includes prelude.h before !__ASSEMBLER__ so ASM inherits Rev 5, OMNI_U_CONST & 0x3F prelude seal.   | || [O.2] DOC_HOW   ||
+// || | DOC: HOW  - Includes prelude.h before !__ASSEMBLER__ so ASM inherits Rev 5, OMNI_U_CONST & 0xFF prelude seal.   | || [O.2] DOC_HOW   ||
 #include "bedrock/prelude.h"                                                                                         // | || [O.2] PRELUDE   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] BATON_OPN ||
@@ -216,8 +216,8 @@ extern "C" {                                                                    
 #define OMNI_CELLS_FLIGHT_CARD_BYTES OMNI_U_CONST(20)                                                                // | || [PIN] FC_20B    ||
 /** @brief Canonical Floor 1 Leaf 2 baton bit (0x04 = Silicon Cells & Alignment). */                                 // | || [O.3.1] DOC_BTN ||
 #define OMNI_CELLS_BATON_BIT OMNI_U_CONST(4)                                                                         // | || [PIN] BATON_04  ||
-/** @brief Required upstream Floor 0 prelude.h frontier mask beneath Floor 1 (0x3F = 63). */                         // | || [O.3.1] DOC_UPM ||
-#define OMNI_CELLS_UPSTREAM_PRELUDE_MASK OMNI_U_CONST(63)                                                            // | || [PIN] UP_0X3F   ||
+/** @brief Required upstream Floor 0 prelude.h frontier mask beneath Floor 1 (0xFF = 255). */                        // | || [O.3.1] DOC_UPM ||
+#define OMNI_CELLS_UPSTREAM_PRELUDE_MASK OMNI_U_CONST(255)                                                           // | || [PIN] UP_0XFF   ||
 // || | ---[ O.3.2: Hoverable Cells Axiom Enum Mirrors & Fault-Probe Sentinels ]--------------------------------------- | || [O.3.2] AX_MIR  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 /** @brief Typed compile-time mirror of O.3.1 silicon-cell pins, slabs, strides & batons. */                         // | || [O.3.2] DOC_AXE ||
@@ -295,6 +295,14 @@ enum omnicode_chassis_cells_axioms {                                            
 #define OMNI_CELLS_BAD_TIER3 ((uint8_t)OMNI_U_CONST(3))                                                              // | || [PIN] BAD_TR3   ||
 /** @brief Canonical high invalid elasticity tier probe constant (99 > 2, != 0xFF). */                               // | || [O.3.2] DOC_B99 ||
 #define OMNI_CELLS_BAD_TIER99 ((uint8_t)OMNI_U_CONST(99))                                                            // | || [PIN] BAD_TR99  ||
+/** @brief Exact log2 shift exponents matching {8,16,32,64}B SIMD & {32,64,128}B cachelines. */                      // | || [O.3.2] DOC_SHF ||
+enum omnicode_cells_shift_axioms {                                                                                   // | || [O.3.2] SHF_EN  ||
+  OMNI_CELLS_SHIFT_SIMD8 = 3,   /**< Trailing zero count for 8B rescue SIMD (ctz32(8) == 3). */                      // | || [O.3.2] SH_S8   ||
+  OMNI_CELLS_SHIFT_SIMD16 = 4,  /**< Trailing zero count for 16B base SIMD (ctz32(16) == 4). */                      // | || [O.3.2] SH_S16  ||
+  OMNI_CELLS_SHIFT_CL32 = 5,    /**< Trailing zero count for 32B CL / SIMD (ctz32(32) == 5). */                      // | || [O.3.2] SH_C32  ||
+  OMNI_CELLS_SHIFT_CL64 = 6,    /**< Trailing zero count for 64B CL / SIMD (ctz32(64) == 6). */                      // | || [O.3.2] SH_C64  ||
+  OMNI_CELLS_SHIFT_CL128 = 7    /**< Trailing zero count for 128B wide CL (ctz32(128) == 7). */                      // | || [O.3.2] SH_C128 ||
+};                                                                                                                   // | || [O.3.2] SHF_END ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 // || +---[ O.4: Config Seam, Silicon-Cell Policy Clamps & 8B/20B Cells POD Ontology | Z=0 FALLBACK ]-------------------+ || [O.4] FALLBACK  ||
@@ -392,7 +400,7 @@ typedef enum omnicode_cells_status {                                            
 } omnicode_cells_status_t;                                                                                           // | || [O.4.3] ST_END  ||
 /** @brief Quad-state CPI- perceptual rail (CLEAR +1 / CATCH 0 / THROW -1 / TRIP NULL). */                           // | || [O.4.3] DOC_CPI ||
 typedef enum omnicode_cells_cpi_signal {                                                                             // | || [O.4.3] CPI_ENM ||
-  OMNI_CELLS_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed silicon-cell ground & 0x3F seal clear. */                   // | || [+1] CPI_CLEAR  ||
+  OMNI_CELLS_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed silicon-cell ground & 0xFF seal clear. */                   // | || [+1] CPI_CLEAR  ||
   OMNI_CELLS_CPI_CATCH = 0,  /**< 0:CATCH: Conscious hold on injected override or elastic step. */                   // | || [0] CPI_CATCH   ||
   OMNI_CELLS_CPI_THROW = -1, /**< -1:THROW: Kinetic boundary signal on bad rung/tier/fracture. */                    // | || [-1] CPI_THROW  ||
   OMNI_CELLS_CPI_TRIP = -2   /**< NULL:TRIP (-2): Mandatory fail-closed breaker or poison trap. */                   // | || [NULL] CPI_TRIP ||
@@ -438,7 +446,7 @@ typedef struct omnicode_cells_flight_card {                                     
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Keeps hardware cacheline, vector, page, and slab rules in one clear place so fast      : || [O.5] HUMAN     ||
 // ||   :   records never split across cache boundaries or claim more speed than the underlying chip supports.          : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 1 Leaf 2 over prelude.h (0x3F): : || [O.5] ENGINE    ||
+// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 1 Leaf 2 over prelude.h (0xFF): : || [O.5] ENGINE    ||
 // ||   :   ASM-safe cacheline/SIMD/slab/stride/6T pins, discrete-rung clamps, OMNI_CACHELINE_ALIGNED & 8B/20B PODs.    : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
@@ -716,7 +724,7 @@ omni_cells_protocol_status(const omnicode_cells_cfg_t *cfg) OMNI_NOEXCEPT {     
 // ||   : For Everyday Builders: Keeps cacheline grading, SIMD width checks, Vault batch slabs, and register strides    : || [B.4] HUMAN     ||
 // ||   :   honest so poison widths or split-line claims are rejected before any caller memory is touched.              : || [B.4] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Pure Y-Space lowering zero-magic classifiers, slab/stride/6T math,      : || [B.4] ENGINE    ||
-// ||   :   atomic OMNI_RESTRICT policy resolution, monotone t4_meet & 4-state silicon geometry gates atop 0x3F.        : || [B.4] ENGINE+   ||
+// ||   :   atomic OMNI_RESTRICT policy resolution, monotone t4_meet & 4-state silicon geometry gates atop 0xFF.        : || [B.4] ENGINE+   ||
 // ||   : @body_contract class=c_header | archetype=operational | subsystems=3 | zero_heap=true | omni_null=true        : || [B.4] CONTRACT  ||
 // ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
@@ -728,7 +736,7 @@ omni_cells_protocol_status(const omnicode_cells_cfg_t *cfg) OMNI_NOEXCEPT {     
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Silicon Cells 4x4 Bench Map (class=c_header | A.0 -> A.1..A.6) | Z=0 BENCH ]----------------+ || [A.0] QA_INDEX  ||
 // || | - [class]  c_header   : Freestanding Floor 1 Leaf 2 4x4 silicon-cells bench (zero heap, ASM-safe, OMNI_NULL).   | || [A.0] HOST_CLS  ||
-// || | - [A.1]    [VERIFY]   : 9 static calipers (slabs/strides/6T/tiers/SIMD/8B+20B PODs/T4) & Floor 0 0x3F intake.   | || [A.0] ITEM_1    ||
+// || | - [A.1]    [VERIFY]   : 9 static calipers (slabs/strides/6T/tiers/SIMD/8B+20B PODs/T4) & Floor 0 0xFF intake.   | || [A.0] ITEM_1    ||
 // || | - [A.2]    [VALIDATE] : Poison-trap inversion (0/0xFF/0xFFFF -> -2), fracture/over-tier (-1) & atomic sinks.    | || [A.0] ITEM_2    ||
 // || | - [A.3]    [TRIAD]    : Build OMNI_TRIPWIRE + live 4-Signal Quad interlock (`omni_cells_triad_gate` & legacy).  | || [A.0] ITEM_3    ||
 // || | - [A.4]    [EMERGE]   : Off-by-one cacheline/SIMD cuts, geometry/meet laws, 1-up edges & DAR_MAP error cards.   | || [A.0] ITEM_4    ||
@@ -737,11 +745,11 @@ omni_cells_protocol_status(const omnicode_cells_cfg_t *cfg) OMNI_NOEXCEPT {     
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Compile-Time Calipers & Floor 0/Cells Intake) | Z=0 CALIBERS ]-------+ || [A.1] VERIFY    ||
-// || | DOC: WHAT - Locks 9 OMNI_STATIC_ASSERT ABI calipers (A.1.1) and checks live Floor 0 0x3F + cells intake (A.1.2).| || [A.1] DOC_WHAT  ||
+// || | DOC: WHAT - Locks 9 OMNI_STATIC_ASSERT ABI calipers (A.1.1) and checks live Floor 0 0xFF + cells intake (A.1.2).| || [A.1] DOC_WHAT  ||
 // || | DOC: WHY  - Stops slab/stride/6T/SIMD/POD drift at compile time and verifies live prelude readiness at runtime. | || [A.1] DOC_WHY   ||
 // || | DOC: HOW  - A.1.1 pins arithmetic, POD sizes & T4 orders; A.1.2 runs omni_cells_sec1_always_pass() across rungs.| || [A.1] DOC_HOW   ||
-// || | T4_COND A.1: +1=PROCEED (0x3F ready + 64B & >=32B & tier>=1) | 0=AWAIT (32/128B, <=16B SIMD, tier 0, override)  | || [A.1] T4_COND1  ||
-// || | T4_COND A.1+ -1=ROLLBACK (rung/slab/stride/6T classifier mismatch) | NULL=HALT (Floor 0 0x3F or vault breach)   | || [A.1] T4_COND2  ||
+// || | T4_COND A.1: +1=PROCEED (0xFF ready + 64B & >=32B & tier>=1) | 0=AWAIT (32/128B, <=16B SIMD, tier 0, override)  | || [A.1] T4_COND1  ||
+// || | T4_COND A.1+ -1=ROLLBACK (rung/slab/stride/6T classifier mismatch) | NULL=HALT (Floor 0 0xFF or vault breach)   | || [A.1] T4_COND2  ||
 // || | ---[ A.1.1: Nine Compile-Time Slab, Stride, 6T SRAM, Tier, SIMD, POD & Twin-Rail Calipers ]-------------------- | || [A.1.1] PINS    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SL_OPN  ||
     ((OMNI_VAULT_SLAB_CACHELINES * OMNI_CACHELINE_BYTES_MIN) == OMNI_VAULT_SLAB_BYTES_MIN)                           // | || [A.1.1] SL_A    ||
@@ -779,6 +787,8 @@ OMNI_STATIC_ASSERT(                                                             
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SM_OPN  ||
     (OMNI_SIMD_BYTES_MIN < OMNI_SIMD_BYTES_BASE) && (OMNI_SIMD_BYTES_BASE < OMNI_SIMD_BYTES_IDEAL)                   // | || [A.1.1] SM_A    ||
         && (OMNI_SIMD_BYTES_IDEAL < OMNI_SIMD_BYTES_MAX)                                                             // | || [A.1.1] SM_B    ||
+        && OMNI_IS_POW2_U64(OMNI_SIMD_BYTES_MIN) && OMNI_IS_POW2_U64(OMNI_SIMD_BYTES_BASE)                           // | || [A.1.1] SM_P1   ||
+        && OMNI_IS_POW2_U64(OMNI_SIMD_BYTES_IDEAL) && OMNI_IS_POW2_U64(OMNI_SIMD_BYTES_MAX)                          // | || [A.1.1] SM_P2   ||
         && OMNI_CELLS_IS_SIMD_RUNG(OMNI_SIMD_BYTES_ACTIVE),                                                          // | || [A.1.1] SM_C    ||
     chassis_cells_simd_ladder_pin, "SIMD ladder 8<16<32<64 & active rung must stay pinned"                           // | || [A.1.1] SM_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] SM_PIN  ||
@@ -799,13 +809,15 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] CPI_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] BT_OPN  ||
     (OMNI_CELLS_BATON_BIT == OMNI_U_CONST(4))                                                                        // | || [A.1.1] BT_A    ||
-        && (OMNI_CELLS_UPSTREAM_PRELUDE_MASK == OMNI_U_CONST(63))                                                    // | || [A.1.1] BT_B    ||
+        && (OMNI_CELLS_UPSTREAM_PRELUDE_MASK == OMNI_U_CONST(255))                                                   // | || [A.1.1] BT_B    ||
         && (OMNI_CACHELINE_BYTES_MIN < OMNI_CACHELINE_BYTES)                                                         // | || [A.1.1] BT_C    ||
-        && (OMNI_CACHELINE_BYTES < OMNI_CACHELINE_BYTES_MAX),                                                        // | || [A.1.1] BT_D    ||
-    chassis_cells_baton_and_line_pin, "Baton 0x04, prelude 0x3F & 32<64<128B line order must hold"                   // | || [A.1.1] BT_MSG  ||
+        && (OMNI_CACHELINE_BYTES < OMNI_CACHELINE_BYTES_MAX)                                                         // | || [A.1.1] BT_D    ||
+        && OMNI_IS_POW2_U64(OMNI_CACHELINE_BYTES_MIN) && OMNI_IS_POW2_U64(OMNI_CACHELINE_BYTES)                      // | || [A.1.1] BT_P1   ||
+        && OMNI_IS_POW2_U64(OMNI_CACHELINE_BYTES_MAX),                                                               // | || [A.1.1] BT_P2   ||
+    chassis_cells_baton_and_line_pin, "Baton 0x04, prelude 0xFF & 32<64<128B line order must hold"                   // | || [A.1.1] BT_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] BT_PIN  ||
 // || | ---[ A.1.2: Section 1 Always-Pass Intake & Upstream Floor 0 Seal Evaluator ]----------------------------------- | || [A.1.2] SEC1_EV ||
-/** @brief Check Section 1 Leaf 2 health, Floor 0 0x3F seal & nominal cell routing. @return T4. */                   // | || [A.1.2] DOC_S1  ||
+/** @brief Check Section 1 Leaf 2 health, Floor 0 0xFF seal & nominal cell routing. @return T4. */                   // | || [A.1.2] DOC_S1  ||
 OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [A.1.2] RET_S1  ||
 omni_cells_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {                                             // | || [A.1.2] FN_S1   ||
   const omnicode_cells_cfg_t def_cfg = OMNI_CELLS_DEFAULT_CFG;                                                       // | || [A.1.2] S1_DEF  ||
@@ -823,7 +835,6 @@ omni_cells_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {        
   const uint16_t act_sm = (uint16_t)OMNI_SIMD_BYTES_ACTIVE;                                                          // | || [A.1.2] S1_ASM  ||
   const bool vault_ok = ((uint16_t)OMNI_CELLS_VAULT_RECORD_BYTES == (uint16_t)OMNI_U_CONST(144));                    // | || [A.1.2] S1_VL   ||
   const bool base_ok = (pre_seal != 0U) && (pre_mask == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK)                  // | || [A.1.2] S1_BS1  ||
-      && (omni_prelude_hub_self_audit() == OMNI_PRELUDE_PROCEED)                                                     // | || [A.1.2] S1_BS2A ||
       && (rev == (uint32_t)OMNI_CELLS_AXIOM_REV) && vault_ok;                                                        // | || [A.1.2] S1_BS2B ||
   const bool cl_ok = (omni_silicon_classify_cacheline(cl32) == (uint8_t)OMNI_TIER_MIN)                               // | || [A.1.2] S1_CL1  ||
       && (omni_silicon_classify_cacheline(cl64) == (uint8_t)OMNI_TIER_IDEAL)                                         // | || [A.1.2] S1_CL2  ||
@@ -1030,13 +1041,13 @@ OMNI_TRIPWIRE(                                                                  
     chassis_cells_envelope_wire,                                                                                     // | || [A.3.1] WIRE_3  ||
     "Tripwire: Floor 1 cacheline/SIMD rungs, SIMD<=CL & tier [0..2] must hold @ baton 0x04"                          // | || [A.3.1] WIRE_4  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_5  ||
-/**
- * @brief Run live relational provenance assertions through Leaf 2's 4-Signal Quad interlock gate.
- * @param[in] probe_cfg Optional borrowed cells policy card (OMNI_NULL selects fallback card).
- * @return PROCEED (+1 64B ideal active), AWAIT (0 fallback/elastic/MIN), -1, or -2 HALT.
- */                                                                                                                  // | || [A.3.1] DOC_TG  ||
-OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [A.3.1] RET_TG  ||
-omni_cells_triad_gate(const omnicode_cells_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                         // | || [A.3.1] FN_TG   ||
+/** @brief Internal Leaf 2 triad-gate core reusing caller sec2 status & exporting cfg/src 1x. */                     // | || [A.3.1] DOC_TGC ||
+OMNI_NODISCARD static inline enum omnicode_cells_status omni_cells_triad_gate_core_(                                 // | || [A.3.1] FN_TGC1 ||
+    const omnicode_cells_cfg_t *probe_cfg,                                                                           // | || [A.3.1] FN_TGC2 ||
+    bool sec2_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
+    omnicode_cells_cfg_t *OMNI_RESTRICT out_res,                                                                     // | || [A.3.1] FN_TGC4 ||
+    omnicode_cells_source_t *OMNI_RESTRICT out_src                                                                   // | || [A.3.1] FN_TGC5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.1] FN_TGC6 ||
   const omnicode_cells_cfg_t def_cfg = OMNI_CELLS_DEFAULT_CFG;                                                       // | || [A.3.1] DEF_CF  ||
   const bool injected = (OMNI_CELLS_CFG_INJECTED > 0);                                                               // | || [A.3.1] INJ_FLG ||
   const omnicode_cells_source_t exp_flb = OMNI_CATCH_OR(                                                             // | || [A.3.1] EXP_F1  ||
@@ -1047,8 +1058,7 @@ omni_cells_triad_gate(const omnicode_cells_cfg_t *probe_cfg) OMNI_NOEXCEPT {    
   omnicode_cells_source_t src = OMNI_CELLS_SRC_FALLBACK;                                                             // | || [A.3.1] RES_SR  ||
   enum omnicode_cells_status st;                                                                                     // | || [A.3.1] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.1] PRV_OK  ||
-  OMNI_TRIPWIRE_GATE(                                                                                                // | || [A.3.1] S3_HL1  ||
-      seals_ok && (omni_cells_sec2_never_fail() == OMNI_CELLS_PROCEED), OMNI_CELLS_HALT);                            // | || [A.3.1] S3_HL2  ||
+  OMNI_TRIPWIRE_GATE(seals_ok && sec2_ok, OMNI_CELLS_HALT);                                                          // | || [A.3.1] S3_HL1  ||
   st = omni_cells_resolve_cfg(probe_cfg, &resolved, &src);                                                           // | || [A.3.1] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_CELLS_HALT, OMNI_CELLS_HALT);                                                        // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_CELLS_ROLLBACK, OMNI_CELLS_ROLLBACK);                                                     // | || [A.3.1] RBK_THW ||
@@ -1064,8 +1074,21 @@ omni_cells_triad_gate(const omnicode_cells_cfg_t *probe_cfg) OMNI_NOEXCEPT {    
         && (resolved.elastic_tier == def_cfg.elastic_tier);                                                          // | || [A.3.1] PRV_F4  ||
   }                                                                                                                  // | || [A.3.1] PRV_EN  ||
   OMNI_THROW_IF(!prov_ok, OMNI_CELLS_ROLLBACK);                                                                      // | || [A.3.1] PRV_THW ||
+  if (out_res != OMNI_NULL) { *out_res = resolved; }                                                                 // | || [A.3.1] WR_RES  ||
+  if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [A.3.1] WR_SRC  ||
   OMNI_CLEAR_IF(st == OMNI_CELLS_PROCEED, OMNI_CELLS_PROCEED);                                                       // | || [A.3.1] CLR_RET ||
   return OMNI_CATCH_OR(st == OMNI_CELLS_PROCEED, OMNI_CELLS_PROCEED, OMNI_CELLS_AWAIT);                            // ==| || [A.3.1] CAT_RET ||
+}                                                                                                                    // | || [A.3.1] END_TGC ||
+/**
+ * @brief Run live relational provenance assertions through Leaf 2's 4-Signal Quad interlock gate.
+ * @param[in] probe_cfg Optional borrowed cells policy card (OMNI_NULL selects fallback card).
+ * @return PROCEED (+1 64B ideal active), AWAIT (0 fallback/elastic/MIN), -1, or -2 HALT.
+ */                                                                                                                  // | || [A.3.1] DOC_TG  ||
+OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [A.3.1] RET_TG  ||
+omni_cells_triad_gate(const omnicode_cells_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                         // | || [A.3.1] FN_TG   ||
+  const bool sec2_ok = (omni_cells_sec2_never_fail() == OMNI_CELLS_PROCEED);                                         // | || [A.3.1] TG_S2   ||
+  return omni_cells_triad_gate_core_(probe_cfg, sec2_ok,                                                             // | || [A.3.1] TG_CA1  ||
+      (omnicode_cells_cfg_t *)OMNI_NULL, (omnicode_cells_source_t *)OMNI_NULL);                                    // ==| || [A.3.1] TG_CA2  ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 /** @brief Section 3 alias delegating live silicon-cells assertions to omni_cells_triad_gate(). */                   // | || [A.3.1] DOC_S3  ||
 OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [A.3.1] RET_S3  ||
@@ -1136,7 +1159,12 @@ omni_cells_edge_probe(void) OMNI_NOEXCEPT {                                     
       && (omni_cells_eval_cacheline(OMNI_CELLS_BAD_CL65) == OMNI_CELLS_ROLLBACK)                                     // | || [A.4.1] EV_65   ||
       && (omni_cells_eval_cacheline(OMNI_CELLS_BAD_CL129) == OMNI_CELLS_ROLLBACK)                                    // | || [A.4.1] EV_129  ||
       && (omni_silicon_slab_records(OMNI_CELLS_BAD_CL63) == 0U)                                                      // | || [A.4.1] SR_63   ||
-      && (omni_silicon_sram_6t_transistors(OMNI_CELLS_BAD_CL127) == 0U);                                             // | || [A.4.1] S6_127  ||
+      && (omni_silicon_sram_6t_transistors(OMNI_CELLS_BAD_CL127) == 0U)                                              // | || [A.4.1] S6_127  ||
+      && omni_is_pow2_u32((uint32_t)cl32) && omni_is_pow2_u32((uint32_t)cl64)                                        // | || [A.4.1] CL_PW1  ||
+      && omni_is_pow2_u32((uint32_t)cl128) && !omni_is_pow2_u32((uint32_t)OMNI_CELLS_BAD_CL48)                       // | || [A.4.1] CL_PW2  ||
+      && (omni_ctz32((uint32_t)cl32) == (uint8_t)OMNI_CELLS_SHIFT_CL32)                                              // | || [A.4.1] CL_CT1  ||
+      && (omni_ctz32((uint32_t)cl64) == (uint8_t)OMNI_CELLS_SHIFT_CL64)                                              // | || [A.4.1] CL_CT2  ||
+      && (omni_ctz32((uint32_t)cl128) == (uint8_t)OMNI_CELLS_SHIFT_CL128);                                           // | || [A.4.1] CL_CT3  ||
   sm_edg = (omni_silicon_classify_simd((uint16_t)OMNI_CELLS_BAD_SIMD4) == t_nl)                                      // | || [A.4.1] SE_4    ||
       && (omni_silicon_classify_simd((uint16_t)OMNI_CELLS_BAD_SIMD7) == t_nl)                                        // | || [A.4.1] SE_7    ||
       && (omni_silicon_classify_simd((uint16_t)OMNI_CELLS_BAD_SIMD9) == t_nl)                                        // | || [A.4.1] SE_9    ||
@@ -1151,7 +1179,16 @@ omni_cells_edge_probe(void) OMNI_NOEXCEPT {                                     
       && (omni_silicon_classify_simd((uint16_t)OMNI_CELLS_BAD_SIMD128) == t_nl)                                      // | || [A.4.1] SE_128  ||
       && (omni_cells_eval_simd((uint16_t)OMNI_CELLS_BAD_SIMD7) == OMNI_CELLS_ROLLBACK)                               // | || [A.4.1] SV_7    ||
       && (omni_cells_eval_simd((uint16_t)OMNI_CELLS_BAD_SIMD33) == OMNI_CELLS_ROLLBACK)                              // | || [A.4.1] SV_33   ||
-      && (omni_cells_eval_simd((uint16_t)OMNI_CELLS_BAD_SIMD128) == OMNI_CELLS_ROLLBACK);                            // | || [A.4.1] SV_128  ||
+      && (omni_cells_eval_simd((uint16_t)OMNI_CELLS_BAD_SIMD128) == OMNI_CELLS_ROLLBACK)                             // | || [A.4.1] SV_128  ||
+      && omni_is_pow2_u32((uint32_t)OMNI_SIMD_BYTES_MIN)                                                             // | || [A.4.1] SM_PW1  ||
+      && omni_is_pow2_u32((uint32_t)OMNI_SIMD_BYTES_BASE)                                                            // | || [A.4.1] SM_PW2  ||
+      && omni_is_pow2_u32((uint32_t)OMNI_SIMD_BYTES_IDEAL)                                                           // | || [A.4.1] SM_PW3  ||
+      && omni_is_pow2_u32((uint32_t)OMNI_SIMD_BYTES_MAX)                                                             // | || [A.4.1] SM_PW4  ||
+      && !omni_is_pow2_u32((uint32_t)OMNI_CELLS_BAD_SIMD24)                                                          // | || [A.4.1] SM_NPW  ||
+      && (omni_ctz32((uint32_t)OMNI_SIMD_BYTES_MIN) == (uint8_t)OMNI_CELLS_SHIFT_SIMD8)                              // | || [A.4.1] SM_CT1  ||
+      && (omni_ctz32((uint32_t)OMNI_SIMD_BYTES_BASE) == (uint8_t)OMNI_CELLS_SHIFT_SIMD16)                            // | || [A.4.1] SM_CT2  ||
+      && (omni_ctz32((uint32_t)OMNI_SIMD_BYTES_IDEAL) == (uint8_t)OMNI_CELLS_SHIFT_CL32)                             // | || [A.4.1] SM_CT3  ||
+      && (omni_ctz32((uint32_t)OMNI_SIMD_BYTES_MAX) == (uint8_t)OMNI_CELLS_SHIFT_CL64);                              // | || [A.4.1] SM_CT4  ||
   geo_ok = (omni_cells_eval_geometry(idl_cl, idl_sm) == OMNI_CELLS_PROCEED)                                          // | || [A.4.1] GE_IDL  ||
       && (omni_cells_eval_geometry(cl32, (uint16_t)OMNI_SIMD_BYTES_MAX) == OMNI_CELLS_ROLLBACK)                      // | || [A.4.1] GE_SPL  ||
       && (omni_cells_eval_geometry(cl64, (uint16_t)OMNI_CELLS_BAD_SIMD128) == OMNI_CELLS_ROLLBACK)                   // | || [A.4.1] GE_128  ||
@@ -1161,17 +1198,22 @@ omni_cells_edge_probe(void) OMNI_NOEXCEPT {                                     
       && (omni_cells_t4_meet(OMNI_CELLS_AWAIT, OMNI_CELLS_ROLLBACK) == OMNI_CELLS_ROLLBACK)                          // | || [A.4.1] M_RBK   ||
       && (omni_cells_t4_meet(OMNI_CELLS_PROCEED, OMNI_CELLS_AWAIT) == OMNI_CELLS_AWAIT)                              // | || [A.4.1] M_AWT   ||
       && (omni_cells_t4_meet(OMNI_CELLS_PROCEED, OMNI_CELLS_PROCEED) == OMNI_CELLS_PROCEED);                         // | || [A.4.1] M_PRD   ||
-  psn_st = omni_cells_triad_gate(&psn_cfg);                                                                          // | || [A.4.1] RUN_PSN ||
-  OMNI_TRIPWIRE_GATE(psn_st == OMNI_CELLS_HALT, OMNI_CELLS_HALT);                                                    // | || [A.4.1] EDG_HLT ||
-  gate_ok = (omni_cells_triad_gate(&act_cfg) == exp_act)                                                             // | || [A.4.1] G_ACT   ||
-      && (omni_cells_triad_gate(OMNI_NULL) == OMNI_CELLS_AWAIT)                                                      // | || [A.4.1] G_NUL   ||
-      && (omni_cells_triad_gate(&rescue_cfg) == OMNI_CELLS_AWAIT)                                                    // | || [A.4.1] G_RS    ||
-      && (omni_cells_triad_gate(&bad_cfg) == OMNI_CELLS_ROLLBACK)                                                    // | || [A.4.1] G_BAD   ||
-      && (omni_cells_eval_cacheline(idl_cl) == OMNI_CELLS_PROCEED)                                                   // | || [A.4.1] LG_IDL  ||
-      && (omni_cells_eval_cacheline(OMNI_CELLS_BAD_CL48) == OMNI_CELLS_ROLLBACK)                                     // | || [A.4.1] LG_48   ||
-      && (omni_cells_eval_cacheline(OMNI_CELLS_BAD_CL96) == OMNI_CELLS_ROLLBACK)                                     // | || [A.4.1] LG_96   ||
-      && (omni_cells_eval_cacheline(0U) == OMNI_CELLS_HALT)                                                          // | || [A.4.1] LG_0    ||
-      && (omni_cells_eval_cacheline(OMNI_CELLS_VOID_U16) == OMNI_CELLS_HALT);                                        // | || [A.4.1] LG_FFFF ||
+  {                                                                                                                  // | || [A.4.1] TG_BLK  ||
+    omnicode_cells_cfg_t *const n_cfg = (omnicode_cells_cfg_t *)OMNI_NULL;                                           // | || [A.4.1] N_CFG   ||
+    omnicode_cells_source_t *const n_src = (omnicode_cells_source_t *)OMNI_NULL;                                     // | || [A.4.1] N_SRC   ||
+    psn_st = omni_cells_triad_gate_core_(&psn_cfg, true, n_cfg, n_src);                                              // | || [A.4.1] RUN_PSN ||
+    OMNI_TRIPWIRE_GATE(psn_st == OMNI_CELLS_HALT, OMNI_CELLS_HALT);                                                  // | || [A.4.1] EDG_HLT ||
+    gate_ok = (omni_cells_triad_gate_core_(&act_cfg, true, n_cfg, n_src) == exp_act)                                 // | || [A.4.1] G_ACT   ||
+        && (omni_cells_triad_gate_core_(OMNI_NULL, true, n_cfg, n_src) == OMNI_CELLS_AWAIT)                          // | || [A.4.1] G_NUL   ||
+        && (omni_cells_triad_gate_core_(&rescue_cfg, true, n_cfg, n_src) == OMNI_CELLS_AWAIT)                        // | || [A.4.1] G_RS    ||
+        && (omni_cells_triad_gate_core_(&bad_cfg, true, n_cfg, n_src) == OMNI_CELLS_ROLLBACK)                        // | || [A.4.1] G_BAD   ||
+        && (omni_cells_triad_gate_core_(OMNI_NULL, false, n_cfg, n_src) == OMNI_CELLS_HALT)                          // | || [A.4.1] G_S2F   ||
+        && (omni_cells_eval_cacheline(idl_cl) == OMNI_CELLS_PROCEED)                                                 // | || [A.4.1] LG_IDL  ||
+        && (omni_cells_eval_cacheline(OMNI_CELLS_BAD_CL48) == OMNI_CELLS_ROLLBACK)                                   // | || [A.4.1] LG_48   ||
+        && (omni_cells_eval_cacheline(OMNI_CELLS_BAD_CL96) == OMNI_CELLS_ROLLBACK)                                   // | || [A.4.1] LG_96   ||
+        && (omni_cells_eval_cacheline(0U) == OMNI_CELLS_HALT)                                                        // | || [A.4.1] LG_0    ||
+        && (omni_cells_eval_cacheline(OMNI_CELLS_VOID_U16) == OMNI_CELLS_HALT);                                      // | || [A.4.1] LG_FFFF ||
+  }                                                                                                                  // | || [A.4.1] TG_END  ||
   all_ok = cl_edg && sm_edg && geo_ok && meet_ok && gate_ok;                                                         // | || [A.4.1] CHK_ALL ||
   return OMNI_CATCH_OR(all_ok, OMNI_CELLS_PROCEED, OMNI_CELLS_ROLLBACK);                                           // ==| || [A.4.1] EDG_RET ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
@@ -1207,27 +1249,38 @@ omni_cells_cpi_to_si(enum omnicode_cells_cpi_signal sig) OMNI_NOEXCEPT {        
   OMNI_THROW_IF(sig == OMNI_CELLS_CPI_THROW, OMNI_CELLS_ROLLBACK);                                                   // | || [A.5.1] C2S_RBK ||
   return OMNI_CELLS_HALT;                                                                                          // ==| || [A.5.1] C2S_HLT ||
 }                                                                                                                    // | || [A.5.1] END_C2S ||
-/** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 on CPI- rail; catches overrides. */                     // | || [A.5.1] DOC_MAC ||
+/** @brief Project precomputed ground meet (s1 & s2 & s4) onto Macro CPI- clarity rail cleanly. */                   // | || [A.5.1] DOC_MFG ||
+OMNI_NODISCARD static inline enum omnicode_cells_cpi_signal                                                          // | || [A.5.1] RET_MFG ||
+omni_cells_macro_from_ground(enum omnicode_cells_status s_ground) OMNI_NOEXCEPT {                                    // | || [A.5.1] FN_MFG  ||
+  const bool injected = (OMNI_CELLS_CFG_INJECTED > 0);                                                               // | || [A.5.1] MFG_INJ ||
+  if ((s_ground == OMNI_CELLS_PROCEED) && injected) {                                                                // | || [A.5.1] MFG_IF  ||
+    return OMNI_CELLS_CPI_CATCH;                                                                                     // | || [A.5.1] MFG_CAT ||
+  }                                                                                                                  // | || [A.5.1] MFG_EIF ||
+  return omni_cells_si_to_cpi(s_ground);                                                                           // ==| || [A.5.1] MFG_RET ||
+}                                                                                                                    // | || [A.5.1] END_MFG ||
+/** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 & Floor 0 0xFF seal on CPI- rail. */                    // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_cells_cpi_signal                                                          // | || [A.5.1] RET_MAC ||
 omni_cells_macro_clarity(void) OMNI_NOEXCEPT {                                                                       // | || [A.5.1] FN_MAC  ||
-  const bool injected = (OMNI_CELLS_CFG_INJECTED > 0);                                                               // | || [A.5.1] MAC_INJ ||
-  const enum omnicode_cells_status s24 = omni_cells_t4_meet(                                                         // | || [A.5.1] MAC_24  ||
-      omni_cells_sec2_never_fail(), omni_cells_edge_probe());                                                        // | || [A.5.1] MAC_C24 ||
-  const enum omnicode_cells_status s_ground = omni_cells_t4_meet(                                                    // | || [A.5.1] MAC_GND ||
-      omni_cells_sec1_always_pass(true), s24);                                                                       // | || [A.5.1] MAC_CGN ||
-  if ((s_ground == OMNI_CELLS_PROCEED) && injected) {                                                                // | || [A.5.1] MAC_IF  ||
-    return OMNI_CELLS_CPI_CATCH;                                                                                     // | || [A.5.1] MAC_CAT ||
-  }                                                                                                                  // | || [A.5.1] MAC_EIF ||
-  return omni_cells_si_to_cpi(s_ground);                                                                           // ==| || [A.5.1] MAC_RET ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_SEALED != 0U)                                                           // | || [A.5.1] MAC_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ACTIVE_MASK == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK)                          // | || [A.5.1] MAC_UP2 ||
+      && omni_prelude_is_ready();                                                                                    // | || [A.5.1] MAC_UP3 ||
+  enum omnicode_cells_status s24;                                                                                    // | || [A.5.1] MAC_24  ||
+  enum omnicode_cells_status s_ground;                                                                               // | || [A.5.1] MAC_GND ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_CELLS_CPI_TRIP);                                                                    // | || [A.5.1] MAC_TRP ||
+  s24 = omni_cells_t4_meet(omni_cells_sec2_never_fail(), omni_cells_edge_probe());                                   // | || [A.5.1] MAC_C24 ||
+  s_ground = omni_cells_t4_meet(omni_cells_sec1_always_pass(true), s24);                                             // | || [A.5.1] MAC_CGN ||
+  return omni_cells_macro_from_ground(s_ground);                                                                   // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
 /** @brief Combine all 4 cells proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                      // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [A.5.1] RET_VRD ||
 omni_cells_audit_verdict(const omnicode_cells_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_cells_status s12 = omni_cells_t4_meet(                                                         // | || [A.5.1] MEET_12 ||
-      omni_cells_sec1_always_pass(true), omni_cells_sec2_never_fail());                                              // | || [A.5.1] CALL_12 ||
-  const enum omnicode_cells_status s34 = omni_cells_t4_meet(                                                         // | || [A.5.1] MEET_34 ||
-      omni_cells_triad_gate(cfg), omni_cells_edge_probe());                                                          // | || [A.5.1] CALL_34 ||
-  return omni_cells_t4_meet(s12, s34);                                                                             // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_cells_status s1 = omni_cells_sec1_always_pass(true);                                           // | || [A.5.1] RUN_S1  ||
+  const enum omnicode_cells_status s2 = omni_cells_sec2_never_fail();                                                // | || [A.5.1] RUN_S2  ||
+  const enum omnicode_cells_status s3 = omni_cells_triad_gate_core_(                                                 // | || [A.5.1] RUN_S3A ||
+      cfg, s2 == OMNI_CELLS_PROCEED,                                                                                 // | || [A.5.1] RUN_S3B ||
+      (omnicode_cells_cfg_t *)OMNI_NULL, (omnicode_cells_source_t *)OMNI_NULL);                                      // | || [A.5.1] RUN_S3C ||
+  const enum omnicode_cells_status s4 = omni_cells_edge_probe();                                                     // | || [A.5.1] RUN_S4  ||
+  return omni_cells_t4_meet(omni_cells_t4_meet(s1, s2), omni_cells_t4_meet(s3, s4));                               // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
@@ -1249,63 +1302,62 @@ omni_cells_audit_verdict(const omnicode_cells_cfg_t *cfg) OMNI_NOEXCEPT {       
 
 // +======================================================================================================================+===================+
 // || BLOCK 5: CLOSING BLOCK | [Z:+1] PLAY->PROJECT->RECORD->COMMIT->WITNESS | AUDIT --> CLOSING           | [Z:+1] CLOSE || [Z:+1] CLOSING  ||
-// || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS               || [Z:0] BLUEPRINT ||
+// || Level 2 Rooms: [C.0] Index | [C.1] PLAY+EXEC | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS          || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ C.0: CLOSING INDEX (class=c_header | role=header_abi | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------------+ || [C.0] INDEX     ||
 // || | - [class]  c_header  : Freestanding C99..C23 + C++11..23 + ASM Leaf 2 closing (`PLAY->PROJECT->RECORD->COMMIT`).| || [C.0] CLASS     ||
-// || | - [C.1]    [PLAY]    : 20B Flight Card (`omni_cells_flight_card`), Sandwich-Effect `execute` & `is_ready`(0x04).| || [C.0] ITEM_1    ||
+// || | - [C.1]    [PLAY] [EXEC] : 20B Flight Card (`omni_cells_flight_card`), Sandwich `execute` & `is_ready` (0x04).  | || [C.0] ITEM_1    ||
 // || | - [C.2]    [PROJECT] : 4 safe-stop T4 exits (`+1..NULL`) + double_rail `CPI- <-> -SI` & triple_rail walk.       | || [C.0] ITEM_2    ||
 // || | - [C.3]    [RECORD]  : `PROOF_CARD`, ASM-safe `OMNI_CHASSIS_CELLS_HEADER_ID`/`SEALED` & `extern "C"` closure.   | || [C.0] ITEM_3    ||
 // || | - [C.4]    [COMMIT]  : Commit Gate Law (baton `0x04` pass_on/rest; zero-mutate refusal) & 20-key contract.      | || [C.0] ITEM_4    ||
 // || | - [C.5]    [WITNESS] : Dual-Audience WHY, 4 Twin-Rail state witnesses, Triadic 3rd Key & EOF include guard.     | || [C.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
-// || +---[ C.1: [PLAY] Live 20B Flight Card, Sandwich-Effect Execution & Readiness Probe | Z=0 PLAY ]------------------+ || [C.1] PLAY      ||
+// || +---[ C.1: [PLAY] [EXEC] Live 20B Flight Card, Sandwich-Effect Execution & Readiness Probe | Z=0 PLAY ]-----------+ || [C.1] PLAY      ||
 // || | DOC: WHAT - Synthesizes 20B Flight Card, Sandwich-Effect `omni_cells_execute()` & `omni_cells_is_ready()` probe.| || [C.1] DOC_WHAT  ||
 // || | DOC: WHY  - Routes Closing -> Audit -> Body so zero poison or fractured cell geometry ever touches caller RAM.  | || [C.1] DOC_WHY   ||
-// || | DOC: HOW  - C.1.1 meets Macro CPI- clarity (sec1/sec2/sec4) with Micro -SI (A.3) & 0x3F prelude pre-resolve.    | || [C.1] DOC_HOW   ||
+// || | DOC: HOW  - C.1.1 meets Macro CPI- clarity (sec1/sec2/sec4) with Micro -SI (A.3) & 0xFF prelude pre-resolve.    | || [C.1] DOC_HOW   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.1] NO_ASM    ||
 // || | ---[ C.1.1: Live 20B Flight-Card Synthesis, Sandwich-Effect Execution Gate & Readiness Probe ]----------------- | || [C.1.1] EXEC    ||
-/** @brief Populate Leaf 2 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x3F seal. */                     // | || [C.1.1] DOC_FC  ||
-OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [C.1.1] RET_FC  ||
-omni_cells_flight_card(                                                                                              // | || [C.1.1] FN_FC1  ||
-    const omnicode_cells_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FC2  ||
-    omnicode_cells_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FC3  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+/** @brief Single-pass Leaf 2 Flight Card synthesizer returning resolved cfg/src (1x resolve). */                    // | || [C.1.1] DOC_FCR ||
+OMNI_NODISCARD static inline enum omnicode_cells_status omni_cells_flight_card_resolved_(                            // | || [C.1.1] FN_FCR1 ||
+    const omnicode_cells_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FCR2 ||
+    omnicode_cells_flight_card_t *OMNI_RESTRICT out_card,                                                            // | || [C.1.1] FN_FCR3 ||
+    omnicode_cells_cfg_t *OMNI_RESTRICT out_res,                                                                     // | || [C.1.1] FN_FCR4 ||
+    omnicode_cells_source_t *OMNI_RESTRICT out_src                                                                   // | || [C.1.1] FN_FCR5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCR6 ||
   omnicode_cells_cfg_t res_cfg = OMNI_CELLS_DEFAULT_CFG;                                                             // | || [C.1.1] RES_CF  ||
   omnicode_cells_source_t res_src = OMNI_CELLS_SRC_FALLBACK;                                                         // | || [C.1.1] RES_SR  ||
   const uint32_t pre_seal = (uint32_t)OMNI_PRELUDE_SEALED;                                                           // | || [C.1.1] PRE_SL  ||
   const uint32_t pre_mask = (uint32_t)OMNI_PRELUDE_ACTIVE_MASK;                                                      // | || [C.1.1] PRE_MK  ||
   const bool up_ok = (pre_seal != 0U)                                                                                // | || [C.1.1] UP_OK1  ||
-      && (pre_mask == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK)                                                    // | || [C.1.1] UP_OK2A ||
-      && (omni_prelude_hub_self_audit() == OMNI_PRELUDE_PROCEED)                                                     // | || [C.1.1] UP_OK2B ||
-      && (omni_prelude_hub_edge_probe() == OMNI_PRELUDE_PROCEED);                                                    // | || [C.1.1] UP_OK2C ||
+      && (pre_mask == (uint32_t)OMNI_CELLS_UPSTREAM_PRELUDE_MASK)                                                    // | || [C.1.1] UP_OK2  ||
+      && omni_prelude_is_ready();                                                                                    // | || [C.1.1] UP_OK3  ||
   enum omnicode_cells_status s1;                                                                                     // | || [C.1.1] VAR_S1  ||
   enum omnicode_cells_status s2;                                                                                     // | || [C.1.1] VAR_S2  ||
   enum omnicode_cells_status s3;                                                                                     // | || [C.1.1] VAR_S3  ||
   enum omnicode_cells_status s4;                                                                                     // | || [C.1.1] VAR_S4  ||
-  enum omnicode_cells_status s_gnd;                                                                                  // | || [C.1.1] VAR_SG  ||
   enum omnicode_cells_cpi_signal macro_cpi;                                                                          // | || [C.1.1] VAR_MC  ||
   enum omnicode_cells_status macro_st;                                                                               // | || [C.1.1] VAR_MS  ||
   enum omnicode_cells_status final_st;                                                                               // | || [C.1.1] VAR_FN  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] VAR_CM  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
-  OMNI_THROW_IF(out_card == OMNI_NULL, OMNI_CELLS_ROLLBACK);                                                         // | || [C.1.1] NUL_THW ||
   s1 = omni_cells_sec1_always_pass(true);                                                                            // | || [C.1.1] RUN_S1  ||
   s2 = omni_cells_sec2_never_fail();                                                                                 // | || [C.1.1] RUN_S2  ||
-  s3 = omni_cells_triad_gate(cfg);                                                                                   // | || [C.1.1] RUN_S3  ||
+  s3 = omni_cells_triad_gate_core_(cfg, s2 == OMNI_CELLS_PROCEED, &res_cfg, &res_src);                               // | || [C.1.1] RUN_S3  ||
   s4 = omni_cells_edge_probe();                                                                                      // | || [C.1.1] RUN_S4  ||
-  s_gnd = omni_cells_t4_meet(s1, omni_cells_t4_meet(s2, s4));                                                        // | || [C.1.1] RUN_SG  ||
-  macro_cpi = ((s_gnd == OMNI_CELLS_PROCEED) && (OMNI_CELLS_CFG_INJECTED > 0))                                       // | || [C.1.1] RUN_MC1 ||
-      ? OMNI_CELLS_CPI_CATCH : omni_cells_si_to_cpi(s_gnd);                                                          // | || [C.1.1] RUN_MC2 ||
+  macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
+      up_ok, omni_cells_macro_from_ground(omni_cells_t4_meet(s1, omni_cells_t4_meet(s2, s4))),                       // | || [C.1.1] RUN_MC2 ||
+      OMNI_CELLS_CPI_TRIP);                                                                                          // | || [C.1.1] RUN_MC3 ||
   macro_st = omni_cells_cpi_to_si(macro_cpi);                                                                        // | || [C.1.1] C2S_MC  ||
   final_st = OMNI_CATCH_OR(up_ok, omni_cells_t4_meet(macro_st, s3), OMNI_CELLS_HALT);                                // | || [C.1.1] TWIN_MT ||
+  if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
+    return omni_cells_t4_meet(final_st, OMNI_CELLS_ROLLBACK);                                                        // | || [C.1.1] NUL_RB  ||
+  }                                                                                                                  // | || [C.1.1] NUL_EN  ||
   if (up_ok && (final_st >= OMNI_CELLS_AWAIT)) {                                                                     // | || [C.1.1] OK_IF   ||
-    const enum omnicode_cells_status res_st = omni_cells_resolve_cfg(cfg, &res_cfg, &res_src);                       // | || [C.1.1] RES_OK  ||
-    final_st = omni_cells_t4_meet(final_st, res_st);                                                                 // | || [C.1.1] RES_MT  ||
-    if (final_st >= OMNI_CELLS_AWAIT) {                                                                              // | || [C.1.1] CM_IF   ||
-      commit_ok = 1U;                                                                                                // | || [C.1.1] SET_CM  ||
-      baton_mask = (uint8_t)OMNI_CELLS_BATON_BIT;                                                                    // | || [C.1.1] SET_BT  ||
-    }                                                                                                                // | || [C.1.1] CM_EN   ||
+    commit_ok = 1U;                                                                                                  // | || [C.1.1] SET_CM  ||
+    baton_mask = (uint8_t)OMNI_CELLS_BATON_BIT;                                                                      // | || [C.1.1] SET_BT  ||
+    if (out_res != OMNI_NULL) { *out_res = res_cfg; }                                                                // | || [C.1.1] WR_RES  ||
+    if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                // | || [C.1.1] WR_SRC  ||
   }                                                                                                                  // | || [C.1.1] OK_EN   ||
   out_card->interface_rev = (uint32_t)OMNI_CELLS_INTERFACE_REV;                                                      // | || [C.1.1] ST_REV  ||
   out_card->slab_bytes = omni_silicon_slab_bytes(res_cfg.cacheline_bytes);                                           // | || [C.1.1] ST_SLB  ||
@@ -1324,6 +1376,15 @@ omni_cells_flight_card(                                                         
   out_card->final_t4 = (int8_t)final_st;                                                                             // | || [C.1.1] ST_FIN  ||
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
+}                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 2 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0xFF seal. */                     // | || [C.1.1] DOC_FC  ||
+OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [C.1.1] RET_FC  ||
+omni_cells_flight_card(                                                                                              // | || [C.1.1] FN_FC1  ||
+    const omnicode_cells_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FC2  ||
+    omnicode_cells_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FC3  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+  return omni_cells_flight_card_resolved_(cfg, out_card,                                                             // | || [C.1.1] FC_DL1  ||
+      (omnicode_cells_cfg_t *)OMNI_NULL, (omnicode_cells_source_t *)OMNI_NULL);                                    // ==| || [C.1.1] FC_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
 /** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
 OMNI_NODISCARD static inline enum omnicode_cells_status                                                              // | || [C.1.1] RET_EX  ||
@@ -1334,8 +1395,10 @@ omni_cells_execute(                                                             
     omnicode_cells_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_EX5  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
   omnicode_cells_flight_card_t card;                                                                                 // | || [C.1.1] EX_CRD  ||
-  const enum omnicode_cells_status card_st = omni_cells_flight_card(cfg, &card);                                     // | || [C.1.1] EX_BLD  ||
-  enum omnicode_cells_status res_st;                                                                                 // | || [C.1.1] EX_RST  ||
+  omnicode_cells_cfg_t res_cfg = OMNI_CELLS_DEFAULT_CFG;                                                             // | || [C.1.1] EX_RCF  ||
+  omnicode_cells_source_t res_src = OMNI_CELLS_SRC_FALLBACK;                                                         // | || [C.1.1] EX_RSR  ||
+  const enum omnicode_cells_status card_st =                                                                         // | || [C.1.1] EX_BL1  ||
+      omni_cells_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                              // | || [C.1.1] EX_BL2  ||
   enum omnicode_cells_status final_st;                                                                               // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_CELLS_HALT);                                                // | || [C.1.1] EX_WHL  ||
@@ -1344,35 +1407,25 @@ omni_cells_execute(                                                             
     card.final_t4 = (int8_t)final_st;                                                                                // | || [C.1.1] EX_NFN  ||
     card.commit_ok = 0U;                                                                                             // | || [C.1.1] EX_NCM  ||
     card.baton_mask = 0U;                                                                                            // | || [C.1.1] EX_NBT  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_NC1  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_NC2  ||
-    }                                                                                                                // | || [C.1.1] EX_NC3  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_NCW  ||
     return final_st;                                                                                                 // | || [C.1.1] EX_NRT  ||
   }                                                                                                                  // | || [C.1.1] EX_NEN  ||
   if (card.commit_ok == 0U) {                                                                                        // | || [C.1.1] EX_RF1  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_RF2  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_RF3  ||
-    }                                                                                                                // | || [C.1.1] EX_RF4  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_RFW  ||
     return card_st;                                                                                                  // | || [C.1.1] EX_RFR  ||
   }                                                                                                                  // | || [C.1.1] EX_RFE  ||
-  res_st = omni_cells_resolve_cfg(cfg, out_cfg, out_src);                                                            // | || [C.1.1] EX_RES  ||
-  final_st = omni_cells_t4_meet(card_st, res_st);                                                                    // | || [C.1.1] EX_MET  ||
-  card.final_t4 = (int8_t)final_st;                                                                                  // | || [C.1.1] EX_SFN  ||
-  card.commit_ok = (uint8_t)OMNI_CATCH_OR(final_st >= OMNI_CELLS_AWAIT, 1U, 0U);                                     // | || [C.1.1] EX_SCM  ||
-  card.baton_mask = (uint8_t)OMNI_CATCH_OR(card.commit_ok != 0U, OMNI_CELLS_BATON_BIT, 0U);                          // | || [C.1.1] EX_SBT  ||
-  if (out_card != OMNI_NULL) {                                                                                       // | || [C.1.1] EX_OC1  ||
-    *out_card = card;                                                                                                // | || [C.1.1] EX_OC2  ||
-  }                                                                                                                  // | || [C.1.1] EX_OC3  ||
-  return final_st;                                                                                                 // ==| || [C.1.1] EX_RET  ||
+  *out_cfg = res_cfg;                                                                                                // | || [C.1.1] EX_WCF  ||
+  if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
+  if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
+  return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 2 Flight Card commits baton 0x04 cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_cells_is_ready(void) OMNI_NOEXCEPT {                                          // | || [C.1.1] FN_RDY  ||
   const omnicode_cells_cfg_t act_cfg = OMNI_CELLS_DEFAULT_CFG;                                                       // | || [C.1.1] RDY_CF  ||
   omnicode_cells_flight_card_t card;                                                                                 // | || [C.1.1] RDY_CD  ||
   const enum omnicode_cells_status st = omni_cells_flight_card(&act_cfg, &card);                                     // | || [C.1.1] RDY_GO  ||
-  return omni_prelude_is_ready() && (st >= OMNI_CELLS_AWAIT)                                                         // | || [C.1.1] RDY_OK1 ||
-      && (card.slab_bytes >= (uint16_t)OMNI_VAULT_SLAB_BYTES_MIN)                                                    // | || [C.1.1] RDY_OK2 ||
-      && (card.commit_ok != 0U) && (card.baton_mask == (uint8_t)OMNI_CELLS_BATON_BIT);                             // ==| || [C.1.1] RDY_OK3 ||
+  return (st >= OMNI_CELLS_AWAIT) && (card.slab_bytes >= (uint16_t)OMNI_VAULT_SLAB_BYTES_MIN)                        // | || [C.1.1] RDY_OK1 ||
+      && (card.commit_ok != 0U) && (card.baton_mask == (uint8_t)OMNI_CELLS_BATON_BIT);                             // ==| || [C.1.1] RDY_OK2 ||
 }                                                                                                                    // | || [C.1.1] END_RDY ||
 /** @brief Floor 1 chassis readiness alias delegating cleanly to omni_cells_is_ready(). */                           // | || [C.1.1] DOC_CRD ||
 OMNI_NODISCARD static inline bool omni_chassis_cells_is_ready(void) OMNI_NOEXCEPT {                                  // | || [C.1.1] FN_CRD  ||
@@ -1387,10 +1440,10 @@ OMNI_NODISCARD static inline bool omni_chassis_cells_is_ready(void) OMNI_NOEXCEP
 // || | DOC: WHY  - Lets CPI- (CLEAR/CATCH/THROW/TRIP) read -SI (PROCEED/AWAIT/ROLLBACK/HALT) without 1:1 literalism.   | || [C.2] DOC_WHY   ||
 // || | DOC: HOW  - C.2.1 maps every T4 exit; C.2.2 locks double_rail CPI-<->-SI & triple_rail Closing<--Audit<--Body.  | || [C.2] DOC_HOW   ||
 // || | ---[ C.2.1: Four T4 Safe-Stop Exit Positions (Macro CPI- : Micro -SI) ]---------------------------------------- | || [C.2.1] T4_POS  ||
-// || | - proceed_pos1  : +1:PROCEED  ( CLEAR:+1 : PROCEED:+1 -> 64B line, >=32B SIMD, 576B slab & 0x3F; baton 0x04 )   | || [C.2.1] POS_1   ||
+// || | - proceed_pos1  : +1:PROCEED  ( CLEAR:+1 : PROCEED:+1 -> 64B line, >=32B SIMD, 576B slab & 0xFF; baton 0x04 )   | || [C.2.1] POS_1   ||
 // || | - await_0       : 0:AWAIT     ( CLEAR:+1 | CATCH:0 : AWAIT:0 -> fallback, 32/128B, <=16B or tier 0; baton 0x04 )| || [C.2.1] POS_2   ||
 // || | - rollback_neg1 : -1:ROLLBACK ( CLEAR:+1 | THROW:-1 : ROLLBACK:-1 -> bad rung, split, over-tier or null sink )  | || [C.2.1] POS_3   ||
-// || | - halt_null     : NULL:HALT   ( TRIP:-2 : HALT:-2 -> 0/0xFF/0xFFFF poison, slab/6T or 0x3F Floor 0 breach )     | || [C.2.1] POS_4   ||
+// || | - halt_null     : NULL:HALT   ( TRIP:-2 : HALT:-2 -> 0/0xFF/0xFFFF poison, slab/6T or 0xFF Floor 0 breach )     | || [C.2.1] POS_4   ||
 // || | ---[ C.2.2: Double-Rail (CPI- <-> -SI) & Triple-Rail Reverse Walk (Closing <-- Audit <-- Body) ]--------------- | || [C.2.2] RAILS   ||
 // || | - double_rail : Macro CPI- (+1:CLEAR/0:CATCH/-1:THROW/NULL:TRIP) <-> Micro -SI (+1:PROCEED..NULL:HALT) via meet.| || [C.2.2] DBL_RL  ||
 // || | - triple_rail : Closing <-- Audit <-- Body reverse-walk halts at Block 1/2 Static Hemisphere X ruler on faults. | || [C.2.2] TRP_RL  ||
@@ -1426,11 +1479,11 @@ OMNI_NODISCARD static inline bool omni_chassis_cells_is_ready(void) OMNI_NOEXCEP
 // ||   : WHY Everyday Builders: Packs a 20-byte Flight Card proving cacheline rungs, SIMD lanes, 9-line Vault slabs &  : || [C.5] HUMAN     ||
 // ||   :   RegBank strides hold cleanly before handing Leaf 2's 0x04 baton forward to probe.h and chassis.h.           : || [C.5] HUMAN+    ||
 // ||   : WHY Systems Programmers & Architects: Executes Sandwich-Effect C.1 gating (Closing -> Audit -> Body) across   : || [C.5] ENGINE    ||
-// ||   :   0x3F Floor 0 readiness, exporting HEADER_ID/SEALED and closing extern "C" cleanly at floor exit.            : || [C.5] ENGINE+   ||
-// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 64B line, >=32B SIMD, 576B slab & 0x3F clear, baton 0x04.    : || [C.5] WIT_PRD   ||
+// ||   :   0xFF Floor 0 readiness, exporting HEADER_ID/SEALED and closing extern "C" cleanly at floor exit.            : || [C.5] ENGINE+   ||
+// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 64B line, >=32B SIMD, 576B slab & 0xFF clear, baton 0x04.    : || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR/CATCH:AWAIT; fallback, 32/128B, <=16B or tier 0 rests cleanly (0x04). : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- CLEAR/THROW:ROLLBACK; bad rung, split, over-tier or null sink refused.      : || [C.5] WIT_RBK   ||
-// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; 0/0xFF/0xFFFF poison, slab/6T or 0x3F seal breach locked.        : || [C.5] WIT_HLT   ||
+// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; 0/0xFF/0xFFFF poison, slab/6T or 0xFF seal breach locked.        : || [C.5] WIT_HLT   ||
 // ||   : @scripture_third_key Judges 11:33 (open:WEB) [C28.59[-+-0+]]                                                  : || [C.5] 3RD_KEY   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
 // +======================================================================================================================+===================+

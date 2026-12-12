@@ -19,24 +19,24 @@
 # || | @group         track0.data.abi                                                                                   | || [M.2] GROUP     ||
 # || | @layer         Track 0 Layer 0 - Declarative Data & ABI Schemas (Floor 0 Prelude Catalog)                        | || [M.2] LAYER     ||
 # || | @archetype     data_contract | declarative_prelude_catalog                                                       | || [M.2] KIND      ||
-# || | @ontology      <PASSIVE> <inert> [ toml_twin ] | Option A 143+1 LF = 144 B | 6-Leaf Floor 0 Foundation           | || [M.2] ONTOLOGY  ||
+# || | @ontology      <PASSIVE> <inert> [ toml_twin ] | Option A 143+1 LF = 144 B | 8-Leaf Floor 0 Foundation           | || [M.2] ONTOLOGY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
 # || | @version       0.1.3-dev                                                                                         | || [M.3] VERSION   ||
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-05                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-06                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-10                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # ||                                                                                                                      || [M.4] OPEN      ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [REQ] M.4..M.6  ||
-# || | @system        OmniCode Track 0 Floor 0 Prelude Foundation (`prelude.h` & 6 Atomic Leaves)                       | || [M.4] SYSTEM    ||
-# || | @role          Canonical Dialect Tiers, Signal Triad Truth Map, 2:1 Width Ladder & 6-Leaf Mask Catalog           | || [M.4] ROLE      ||
+# || | @system        OmniCode Track 0 Floor 0 Prelude Foundation (`prelude.h` & 8 Atomic Leaves)                       | || [M.4] SYSTEM    ||
+# || | @role          Canonical Dialect Tiers, Signal Triad Truth Map, 2:1 Width Ladder & 8-Leaf Mask Catalog           | || [M.4] ROLE      ||
 # || | @maturity      Option A Active (+1:STANDARD = 143+1 LF = 144 B; Pass 1 Floor 0 Data Twin)                        | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       clean-room | plain-ascii | pure_data_wx_safe | zero-deps | zero_shebang                           | || [M.5] PROFILE   ||
-# || | @scale         O(1) 6 Floor-0 leaves (`0x01..0x20`, `0x3F`), 4 triad exits & 4 bit-to-trit width rungs           | || [M.5] SCALE     ||
+# || | @scale         O(1) 8 Floor-0 leaves (`0x01..0x80`, `0xFF`), 4 triad exits & 4 bit-to-trit width rungs           | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        toml_data_contract                                                                                | || [EXT] FORMAT    ||
 # || | @schema_kind   schema_tablet_pair                                                                                | || [EXT] SCHEMA    ||
@@ -57,15 +57,15 @@
 # ||   :   "After this manner he made the ten bases: all of them had one casting, one measure, and one form."           : || [Z:-1] LIGHT    ||
 # ||   :   [C36.224[++-++]]                                                                                             : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Six Floor 0 foundation leaves share one measure across every C, C++, and ASM target             : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:6d0755ba7c29a5d381d24ae6:0b0e883edd11b6ec90d5b1b8ede01a1b5bc7ee92d38d8cb0       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:7fbfcc70b3642e6dd96291f8:3ee031fea59986bd258addded177fdbe7d3afc9d62d1f823       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.8] OPEN      ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.8 BRIEF ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
-# ||   :   For Everyday Builders: Lists the six foundational Floor 0 header pieces, language versions, four safety      : || [M.8] HUMAN     ||
+# ||   :   For Everyday Builders: Lists the eight foundational Floor 0 header pieces, language versions, four safety    : || [M.8] HUMAN     ||
 # ||   :     exits, and bit-to-trit measuring ladder in one open reference table so nothing hides inside macro code.    : || [M.8] HUMAN+    ||
-# ||   :   For Systems Programmers & Architects: Provides canonical Floor 0 data backing for `prelude.h` and its six    : || [M.8] ENGINE    ||
-# ||   :     atomic leaves (`dialect`, `attrs`, `triad`, `width`, `bytes`, `trit_lift`) paired 1:1 w/ `prelude.tablet`. : || [M.8] ENGINE+   ||
+# ||   :   For Systems Programmers & Architects: Provides canonical Floor 0 data backing for `prelude.h` and its eight  : || [M.8] ENGINE    ||
+# ||   :     atomic leaves (`dialect`, `attrs`, `triad`, `width`, `order`, `bits`, `bytes`, `trit_lift`) 1:1 w/ tablet. : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||                                                                                                                      || [M.9] OPEN      ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [REQ] M.9 GATE  ||
@@ -82,7 +82,7 @@
 # || | - [class]  toml_opening : Floor 0 prelude data (`[schema]`, `[opening.policy]`, `[prelude_axioms]`, `[dialect]`).| || [O.0] HOST_CLS  ||
 # || | - [O.1]    [REQ] Schema Identity     : Folded `[schema]` linking `prelude.tablet` ROOM 2.1 (zero-orphan).        | || [O.0] ITEM_1    ||
 # || | - [O.2]    Passivity & Prelude Lock  : `[opening.policy]` locking W^X passivity, no Python & `consumed_by_prel`. | || [O.0] ITEM_2    ||
-# || | - [O.3]    [REQ] Prelude Core Axioms : `[prelude_axioms]` pinning 6 leaves, 16..64b/8..32t, 2..16B ptr, 243+13.  | || [O.0] ITEM_3    ||
+# || | - [O.3]    [REQ] Prelude Core Axioms : `[prelude_axioms]` pinning 8 leaves, 16..64b/8..32t, 2..16B ptr, 243+13.  | || [O.0] ITEM_3    ||
 # || | - [O.4]    Dialect Tier Corridor     : `[dialect_corridor]` fixing C99..C23, C++11..23 & `OMNI_U_CONST` bridge.  | || [O.0] ITEM_4    ||
 # || | - [O.5..6] Dual Model & Intake Gate  : Plain human + systems model + verified `class=toml_opening` seal.         | || [O.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
@@ -115,17 +115,22 @@ zero_brick_read_only_probes = true                                              
 consumed_by_prelude = true                                                                                            # | || [O.2] PRELUDE   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 # || +---[ O.3: IMMUTABLE FLOOR 0 PRELUDE AXIOMS ([prelude_axioms]) | Z=0 PINS ]----------------------------------------+ || [REQ] O.3 PINS  ||
-# || | DOC: WHAT - Pins Floor 0 Rev 5, 6-leaf mask `0x3F`, `16..64b <=> 8..32t` ladder, `2..16B` ptrs & `243+13=256`.   | || [O.3] DOC_WHAT  ||
+# || | DOC: WHAT - Pins Floor 0 Rev 5, 8-leaf mask `0xFF`, `16..64b <=> 8..32t` ladder, `2..16B` ptrs & `243+13=256`.   | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Zero magic scalars reach Block 3 or Floor 0 headers: every width, bit, and tryte pin lives here.     | || [O.3] DOC_WHY   ||
 # || | DOC: HOW  - Mirrors `dialect.h`, `width.h` & `trit_lift.h` O.3 pins 1:1 with `prelude.tablet` ROOM 2.2.          | || [O.3] DOC_HOW   ||
 [prelude_axioms]                                                                                                      # | || [O.3] TABLE     ||
 interface_rev = 5                                                                                                     # | || [O.3] REV=5     ||
-leaf_count = 6                                                                                                        # | || [O.3] LEAVES=6  ||
-coherent_dag_states = 9                                                                                               # | || [O.3] COH_DAG=9 ||
-leaf_mask_all_hex = "0x3F"                                                                                            # | || [O.3] MASK=3F   ||
-diamond_tip_bytes_hex = "0x17"                                                                                        # | || [O.3] TIP_BYT   ||
-diamond_tip_lift_hex = "0x2F"                                                                                         # | || [O.3] TIP_LFT   ||
-coherent_masks_hex = ["0x00", "0x01", "0x03", "0x07", "0x0F", "0x17", "0x1F", "0x2F", "0x3F"]                         # | || [O.3] COH_MSK   ||
+leaf_count = 8                                                                                                        # | || [O.3] LEAVES=8  ||
+mask_space = 256                                                                                                      # | || [O.3] SPACE=256 ||
+coherent_dag_states = 15                                                                                              # | || [O.3] COH_DAG15 ||
+leaf_mask_all_hex = "0xFF"                                                                                            # | || [O.3] MASK=FF   ||
+diamond_tip_count = 2                                                                                                 # | || [O.3] TIPS=2    ||
+diamond_tip_bytes_hex = "0x57"                                                                                        # | || [O.3] TIP_BYT   ||
+diamond_tip_lift_hex = "0xAF"                                                                                         # | || [O.3] TIP_LFT   ||
+coherent_masks_hex = [                                                                                                # | || [O.3] COH_MSK   ||
+  "0x00", "0x01", "0x03", "0x07", "0x0F", "0x17", "0x1F", "0x2F",                                                     # | || [O.3] COH_M1    ||
+  "0x3F", "0x57", "0x5F", "0x7F", "0xAF", "0xBF", "0xFF",                                                             # | || [O.3] COH_M2    ||
+]                                                                                                                     # | || [O.3] COH_END   ||
 hub_header = "include/bedrock/prelude.h"                                                                              # | || [O.3] HUB_HDR   ||
 hub_seal_macro = "OMNI_PRELUDE_SEALED"                                                                                # | || [O.3] HUB_SL    ||
 byte_bits = 8                                                                                                         # | || [O.3] BYTE=8b   ||
@@ -169,37 +174,39 @@ asm_literal_bridge = "OMNI_U_CONST"                                             
 # ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Records the exact language tiers, safety rules, and bit-to-trit widths underneath all   : || [O.5] HUMAN     ||
 # ||   :   Track 0 C headers before any hardware driver or scanner compiles a single line.                              : || [O.5] HUMAN+    ||
-# ||   : For Systems Programmers & Architects: Grounds Floor 0 (`prelude.h` & 6 leaves) in passive W^X data paired 1:1  : || [O.5] ENGINE    ||
+# ||   : For Systems Programmers & Architects: Grounds Floor 0 (`prelude.h` & 8 leaves) in passive W^X data paired 1:1  : || [O.5] ENGINE    ||
 # ||   :   with `prelude.tablet` so dialect, triad & width pins stay auditable outside preprocessor macros.             : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
 # ||   : @intake_posture class=toml_opening | wx_safe=true | zero_deps=true | python=false | egress=false               : || [O.6] PROMISE   ||
 # ||   : @intake_posture+ read_only=true | width_ceiling=143 | record_bytes=144 | no_leak=true                          : || [O.6] PROMISE+  ||
-# ||   : Floor 0 schema identity, W^X policy, 6-leaf axioms & dialect corridor locked; yielding to Block 3 catalogs.    : || [O.6] READY     ||
+# ||   : Floor 0 schema identity, W^X policy, 8-leaf axioms & dialect corridor locked; yielding to Block 3 catalogs.    : || [O.6] READY     ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 6 Prelude Leaves, Triad Truths & Width Rungs | [Z:+1] BODY  || [Z:+1] BODY     ||
-# || Level 2 Cogs: [B.0] Org Map | [B.1] 6 Leaves | [B.2] Triad States | [B.3] Width Rungs | [B.4] WHY & Contract         || [Z:0] BLUEPRINT ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | 8 Prelude Leaves, Triad Truths & Width Rungs | [Z:+1] BODY  || [Z:+1] BODY     ||
+# || Level 2 Cogs: [B.0] Org Map | [B.1] 8 Leaves | [B.2] Triad States | [B.3] Width Rungs | [B.4] WHY & Contract         || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Order & Classification Map (class=toml_body | B.0->B.1..B.4 | BODY --> AUDIT) | Z=0 MAP ]------+ || [B.0] ORG CHART ||
 # || | - [class]  toml_body : Floor 0 prelude catalog (`[[leaves]]`, `[[triad_states]]`, `[[width_rungs]]`).            | || [B.0] HOST_CLS  ||
-# || | - [B.1] [Square]   [[leaves]]       : Six atomic Floor 0 leaves (`0x01..0x20`, `dialect..trit_lift`).            | || [B.0] ITEM_1    ||
+# || | - [B.1] [Square]   [[leaves]]       : Eight atomic Floor 0 leaves (`0x01..0x80`, `dialect..trit_lift`).          | || [B.0] ITEM_1    ||
 # || | - [B.2] <Triangle> [[triad_states]] : Quad-state Signal Triad exits (`+1`, `0`, `-1`, `-2` / `NULL:HALT`).       | || [B.0] ITEM_2    ||
 # || | - [B.3] {Circle}   [[width_rungs]]  : Elastic `16b..64b <=> 8t..32t` & `2B..16B` CHERI pointer rungs.            | || [B.0] ITEM_3    ||
 # || | - [B.4] {Circle}   Dual WHY & Contract : Floor 0 data boundary + `@body_contract` yielding cleanly to Block 4.   | || [B.0] ITEM_4    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-# || +---[ B.1: [Square] Six Atomic Floor 0 Prelude Leaves ([[leaves]], Mask 0x01..0x20) | Z=0 LEAVES ]-----------------+ || [B.1] LEAVES    ||
-# || | DOC: WHAT - Enumerates the 6 atomic leaves beneath `prelude.h` (`dialect`, `attrs`, `triad`, `width`, `bytes`,   | || [B.1] DOC_WHAT  ||
-# || |             `trit_lift`) with exact bitmasks, header paths, and owned symbol surfaces.                           | || [B.1] DOC_WHAT+ ||
+# || +---[ B.1: [Square] Eight Atomic Floor 0 Prelude Leaves ([[leaves]], Mask 0x01..0x80) | Z=0 LEAVES ]---------------+ || [B.1] LEAVES    ||
+# || | DOC: WHAT - Enumerates the 8 atomic leaves beneath `prelude.h` (`dialect`, `attrs`, `triad`, `width`, `order`,   | || [B.1] DOC_WHAT  ||
+# || |             `bits`, `bytes`, `trit_lift`) with exact bitmasks, DAG masks, paths, and owned symbol surfaces.      | || [B.1] DOC_WHAT+ ||
 # || | DOC: WHY  - Keeps Floor 0's downward DAG explicit so higher floors include `prelude.h` with zero macro copying.  | || [B.1] DOC_WHY   ||
-# || | DOC: HOW  - Splits core language/triad leaves (`B.1.1`) from width/bytes/lift leaves (`B.1.2`) across `0x01..20`.| || [B.1] DOC_HOW   ||
-# || | ---[ B.1.1: Language, Attribute & Signal Triad Leaves (`0x01..0x04`) ]------------------------------------------ | || [B.1.1] CORE_L  ||
+# || | DOC: HOW  - Splits trunk leaves (`B.1.1`) from twin-wing scalar/ordering/byte/lift leaves (`B.1.2`) `0x01..0x80`.| || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Language, Attribute & Signal Triad Trunk Leaves (`0x01..0x04`) ]------------------------------------ | || [B.1.1] CORE_L  ||
 [[leaves]]                                                                                                            # | || [B.1.1] LEAF_0  ||
 index = 0                                                                                                             # | || [B.1.1] L0_IDX  ||
 name = "dialect"                                                                                                      # | || [B.1.1] L0_NAME ||
 mask_hex = "0x01"                                                                                                     # | || [B.1.1] L0_MASK ||
+upstream_mask_hex = "0x00"                                                                                            # | || [B.1.1] L0_UP   ||
+cumulative_mask_hex = "0x01"                                                                                          # | || [B.1.1] L0_CUM  ||
 header = "include/bedrock/prelude/dialect.h"                                                                          # | || [B.1.1] L0_HDR  ||
 symbols = ["OMNI_U_CONST", "OMNI_C_STD_TIER", "OMNI_CXX_STD_TIER", "OMNI_NOEXCEPT", "OMNI_NULL"]                      # | || [B.1.1] L0_SYMS ||
                                                                                                                       # | || [B.1.1] GAP_01  ||
@@ -207,6 +214,8 @@ symbols = ["OMNI_U_CONST", "OMNI_C_STD_TIER", "OMNI_CXX_STD_TIER", "OMNI_NOEXCEP
 index = 1                                                                                                             # | || [B.1.1] L1_IDX  ||
 name = "attrs"                                                                                                        # | || [B.1.1] L1_NAME ||
 mask_hex = "0x02"                                                                                                     # | || [B.1.1] L1_MASK ||
+upstream_mask_hex = "0x01"                                                                                            # | || [B.1.1] L1_UP   ||
+cumulative_mask_hex = "0x03"                                                                                          # | || [B.1.1] L1_CUM  ||
 header = "include/bedrock/prelude/attrs.h"                                                                            # | || [B.1.1] L1_HDR  ||
 symbols = [                                                                                                           # | || [B.1.1] L1_SYMS ||
   "OMNI_NODISCARD", "OMNI_MAYBE_UNUSED", "OMNI_FALLTHROUGH",                                                          # | || [B.1.1] L1_S1   ||
@@ -217,42 +226,78 @@ symbols = [                                                                     
 index = 2                                                                                                             # | || [B.1.1] L2_IDX  ||
 name = "triad"                                                                                                        # | || [B.1.1] L2_NAME ||
 mask_hex = "0x04"                                                                                                     # | || [B.1.1] L2_MASK ||
+upstream_mask_hex = "0x03"                                                                                            # | || [B.1.1] L2_UP   ||
+cumulative_mask_hex = "0x07"                                                                                          # | || [B.1.1] L2_CUM  ||
 header = "include/bedrock/prelude/triad.h"                                                                            # | || [B.1.1] L2_HDR  ||
 symbols = [                                                                                                           # | || [B.1.1] L2_SYMS ||
   "OMNI_CLEAR_IF", "OMNI_CATCH_OR", "OMNI_THROW_IF",                                                                  # | || [B.1.1] L2_S1   ||
   "OMNI_TRIPWIRE", "OMNI_TRIPWIRE_GATE",                                                                              # | || [B.1.1] L2_S2   ||
 ]                                                                                                                     # | || [B.1.1] L2_END  ||
-# || | ---[ B.1.2: Width Ladder, Zero-Libc Bytes & Bit-to-Trit Lift Leaves (`0x08..0x20`) ]---------------------------- | || [B.1.2] LIFT_L  ||
+# || | ---[ B.1.2: Twin-Wing Width, Order, Bits, Zero-Libc Bytes & Trit-Lift Leaves (`0x08..0x80`) ]------------------- | || [B.1.2] LIFT_L  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_3  ||
 index = 3                                                                                                             # | || [B.1.2] L3_IDX  ||
 name = "width"                                                                                                        # | || [B.1.2] L3_NAME ||
 mask_hex = "0x08"                                                                                                     # | || [B.1.2] L3_MASK ||
+upstream_mask_hex = "0x07"                                                                                            # | || [B.1.2] L3_UP   ||
+cumulative_mask_hex = "0x0F"                                                                                          # | || [B.1.2] L3_CUM  ||
 header = "include/bedrock/prelude/width.h"                                                                            # | || [B.1.2] L3_HDR  ||
 symbols = [                                                                                                           # | || [B.1.2] L3_SYMS ||
   "OMNI_HOST_WORD_BITS", "OMNI_HOST_TRIT_LANES", "OMNI_HOST_PTR_BYTES",                                               # | || [B.1.2] L3_S1   ||
-  "OMNI_BITS_TO_TRITS", "OMNI_TRITS_TO_BITS",                                                                         # | || [B.1.2] L3_S2   ||
+  "OMNI_BITS_TO_TRITS", "OMNI_TRITS_TO_BITS", "omni_width_is_lane_bits",                                              # | || [B.1.2] L3_S2   ||
+  "omni_width_is_lane_trits", "omni_width_lane_trits_for_bits",                                                       # | || [B.1.2] L3_S3   ||
+  "omni_width_bits_for_lane_trits",                                                                                   # | || [B.1.2] L3_S4   ||
 ]                                                                                                                     # | || [B.1.2] L3_END  ||
                                                                                                                       # | || [B.1.2] GAP_34  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_4  ||
 index = 4                                                                                                             # | || [B.1.2] L4_IDX  ||
-name = "bytes"                                                                                                        # | || [B.1.2] L4_NAME ||
+name = "order"                                                                                                        # | || [B.1.2] L4_NAME ||
 mask_hex = "0x10"                                                                                                     # | || [B.1.2] L4_MASK ||
-header = "include/bedrock/prelude/bytes.h"                                                                            # | || [B.1.2] L4_HDR  ||
+upstream_mask_hex = "0x07"                                                                                            # | || [B.1.2] L4_UP   ||
+cumulative_mask_hex = "0x17"                                                                                          # | || [B.1.2] L4_CUM  ||
+header = "include/bedrock/prelude/order.h"                                                                            # | || [B.1.2] L4_HDR  ||
 symbols = [                                                                                                           # | || [B.1.2] L4_SYMS ||
-  "omni_copy_cstr_fixed", "omni_span_bytes_eq", "omni_fixed_bytes_eq",                                                # | || [B.1.2] L4_S1   ||
-  "omni_fixed_matches_lit", "omni_memzero_fixed", "omni_ct_bytes_eq",                                                 # | || [B.1.2] L4_S2   ||
+  "OMNI_COMPILER_BARRIER", "OMNI_READ_ONCE_U8", "OMNI_WRITE_ONCE_U8",                                                 # | || [B.1.2] L4_S1   ||
+  "omni_order_launder_u8", "omni_order_launder_size", "omni_index_mask_nospec",                                       # | || [B.1.2] L4_S2   ||
+  "omni_index_nospec", "omni_memory_fence", "omni_cpu_relax",                                                         # | || [B.1.2] L4_S3   ||
 ]                                                                                                                     # | || [B.1.2] L4_END  ||
                                                                                                                       # | || [B.1.2] GAP_45  ||
 [[leaves]]                                                                                                            # | || [B.1.2] LEAF_5  ||
 index = 5                                                                                                             # | || [B.1.2] L5_IDX  ||
-name = "trit_lift"                                                                                                    # | || [B.1.2] L5_NAME ||
+name = "bits"                                                                                                         # | || [B.1.2] L5_NAME ||
 mask_hex = "0x20"                                                                                                     # | || [B.1.2] L5_MASK ||
-header = "include/bedrock/prelude/trit_lift.h"                                                                        # | || [B.1.2] L5_HDR  ||
+upstream_mask_hex = "0x0F"                                                                                            # | || [B.1.2] L5_UP   ||
+cumulative_mask_hex = "0x2F"                                                                                          # | || [B.1.2] L5_CUM  ||
+header = "include/bedrock/prelude/bits.h"                                                                             # | || [B.1.2] L5_HDR  ||
 symbols = [                                                                                                           # | || [B.1.2] L5_SYMS ||
-  "OMNI_RAIL_ZERO", "OMNI_RAIL_POS1", "OMNI_RAIL_NEG1", "OMNI_RAIL_NULL",                                             # | || [B.1.2] L5_S1   ||
-  "OMNI_T3_MAKE", "OMNI_T3_FLIP_DIR", "OMNI_PACK_5_3",                                                                # | || [B.1.2] L5_S2   ||
-  "omni_trit_lift_eval_t3", "omni_trit_lift_pack53_checked",                                                          # | || [B.1.2] L5_S3   ||
+  "omni_bswap32", "omni_clz32", "omni_ctz32", "omni_popcount32",                                                      # | || [B.1.2] L5_S1   ||
+  "OMNI_BITS_EXTRACT_U8", "OMNI_BITS_INSERT_U8", "omni_align_up_size",                                                # | || [B.1.2] L5_S2   ||
 ]                                                                                                                     # | || [B.1.2] L5_END  ||
+                                                                                                                      # | || [B.1.2] GAP_56  ||
+[[leaves]]                                                                                                            # | || [B.1.2] LEAF_6  ||
+index = 6                                                                                                             # | || [B.1.2] L6_IDX  ||
+name = "bytes"                                                                                                        # | || [B.1.2] L6_NAME ||
+mask_hex = "0x40"                                                                                                     # | || [B.1.2] L6_MASK ||
+upstream_mask_hex = "0x17"                                                                                            # | || [B.1.2] L6_UP   ||
+cumulative_mask_hex = "0x57"                                                                                          # | || [B.1.2] L6_CUM  ||
+header = "include/bedrock/prelude/bytes.h"                                                                            # | || [B.1.2] L6_HDR  ||
+symbols = [                                                                                                           # | || [B.1.2] L6_SYMS ||
+  "omni_copy_cstr_fixed", "omni_span_bytes_eq", "omni_fixed_bytes_eq",                                                # | || [B.1.2] L6_S1   ||
+  "omni_fixed_matches_lit", "omni_memzero_fixed", "omni_ct_bytes_eq",                                                 # | || [B.1.2] L6_S2   ||
+  "omni_freeze_span_once",                                                                                            # | || [B.1.2] L6_S3   ||
+]                                                                                                                     # | || [B.1.2] L6_END  ||
+                                                                                                                      # | || [B.1.2] GAP_67  ||
+[[leaves]]                                                                                                            # | || [B.1.2] LEAF_7  ||
+index = 7                                                                                                             # | || [B.1.2] L7_IDX  ||
+name = "trit_lift"                                                                                                    # | || [B.1.2] L7_NAME ||
+mask_hex = "0x80"                                                                                                     # | || [B.1.2] L7_MASK ||
+upstream_mask_hex = "0x2F"                                                                                            # | || [B.1.2] L7_UP   ||
+cumulative_mask_hex = "0xAF"                                                                                          # | || [B.1.2] L7_CUM  ||
+header = "include/bedrock/prelude/trit_lift.h"                                                                        # | || [B.1.2] L7_HDR  ||
+symbols = [                                                                                                           # | || [B.1.2] L7_SYMS ||
+  "OMNI_RAIL_ZERO", "OMNI_RAIL_POS1", "OMNI_RAIL_NEG1", "OMNI_RAIL_NULL",                                             # | || [B.1.2] L7_S1   ||
+  "OMNI_T3_MAKE", "OMNI_T3_FLIP_DIR", "OMNI_PACK_5_3",                                                                # | || [B.1.2] L7_S2   ||
+  "omni_trit_lift_eval_t3", "omni_trit_lift_pack53_checked",                                                          # | || [B.1.2] L7_S3   ||
+]                                                                                                                     # | || [B.1.2] L7_END  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> Quad-State Signal Triad Truth Map ([[triad_states]]) | Z=0 TRIAD ]---------------------------+ || [B.2] TRIAD     ||
 # || | DOC: WHAT - Maps the four stackless C/C++ exit states (`+1`, `0`, `-1`, `-2`) onto Signal Triad primitives.      | || [B.2] DOC_WHAT  ||
@@ -317,12 +362,12 @@ ptr_bytes = 16                                                                  
 role = "64-bit scalar word paired with 128-bit CHERI capability pointer ceiling."                                     # | || [B.3.2] RL_CH   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 # ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.4] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Keeps the six core header modules, four safety signals, and word-width rungs readable   : || [B.4] HUMAN     ||
+# ||   : For Everyday Builders: Keeps the eight core header modules, four safety signals, and word-width rungs readable : || [B.4] HUMAN     ||
 # ||   :   outside C macro files so everyone can verify the bedrock floor at a glance.                                  : || [B.4] HUMAN+    ||
-# ||   : For Systems Programmers & Architects: Establishes Class A `toml_body` Floor 0 catalog (`leaves=6`, `triad=4`,  : || [B.4] ENGINE    ||
+# ||   : For Systems Programmers & Architects: Establishes Class A `toml_body` Floor 0 catalog (`leaves=8`, `triad=4`,  : || [B.4] ENGINE    ||
 # ||   :   `rungs=4`) matching `include/bedrock/prelude/` 1:1 with zero libc assumptions or Block 2/4/5 leaks.          : || [B.4] ENGINE+   ||
-# ||   : @body_contract class=toml_body | archetype=data_contract | leaves=6 | triad_states=4 | no_leak=true            : || [B.4] CONTRACT  ||
-# ||   : Six Floor 0 leaves, four triad states & four width rungs sealed cleanly; yielding baton to Block 4 QA bench.   : || [B.4] HANDOFF   ||
+# ||   : @body_contract class=toml_body | archetype=data_contract | leaves=8 | triad_states=4 | no_leak=true            : || [B.4] CONTRACT  ||
+# ||   : Eight Floor 0 leaves, four triad states & four width rungs sealed cleanly; yielding baton to Block 4 QA bench. : || [B.4] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.4] FLOOR     ||
 # +=======================================================================================================================+===================+
 
@@ -332,7 +377,7 @@ role = "64-bit scalar word paired with 128-bit CHERI capability pointer ceiling.
 # +=======================================================================================================================+===================+
 # || +---[ A.0: Prelude 4x4 Audit Bench (class=toml_audit | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 ]----------------+ || [A.0] QA_INDEX  ||
 # || | - [class]   toml_audit : Floor 0 prelude catalog (`[audit.invariants]`, 4x4 proofs, DAR map & Proof Sheet).      | || [A.0] HOST_CLS  ||
-# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 6 leaves (`0x3F`), 4 triad exits & 2:1 ladder math.  | || [A.0] STEP_1    ||
+# || | - [A.1]     [VERIFY]   Always Pass   : `[audit.invariants]` 8 leaves (`0xFF`), 4 triad exits & 2:1 ladder math.  | || [A.0] STEP_1    ||
 # || | - [A.2]     [VALIDATE] Never Fail    : `[audit.never_fail]` duplicate prelude, mask skew & W^X breach halts.     | || [A.0] STEP_2    ||
 # || | - [A.3]     [ASSERT]   Live Relations: `[audit.assertions]` live parity across `prelude.toml`, `.tablet` & `.h`. | || [A.0] STEP_3    ||
 # || | - [A.4]     [EMERGE]   1-Layer Up    : `[audit.emergence]`, `[audit.signals]` 4-Signal Quad & `[audit.dar]`.     | || [A.0] STEP_4    ||
@@ -340,12 +385,14 @@ role = "64-bit scalar word paired with 128-bit CHERI capability pointer ceiling.
 # || | - [A.6]     [WHY]      WHY/Contract  : Z=-1 dual WHY & honest `@audit_contract` (`AUDIT --> CLOSING`).           | || [A.0] STEP_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 # || +---[ A.1: [VERIFY] Section 1 - Always Pass (Floor 0 Prelude Bounds) | Z=0 ALWAYS_PASS ]---------------------------+ || [A.1] VERIFY    ||
-# || | DOC: WHAT - Verifies 6 leaves (`0x01..0x20 == 0x3F`), 4 triad codes, 4 width rungs & exact 2:1 bit/trit math.    | || [A.1] DOC_WHAT  ||
+# || | DOC: WHAT - Verifies 8 leaves (`0x01..0x80 == 0xFF`), 4 triad codes, 4 width rungs & exact 2:1 bit/trit math.    | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Any Section 1 signal below `0:CATCH` halts immediately before Floor 0 headers propagate broken pins. | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.invariants]` locks deterministic passive counts checked read-only pre-Closing.               | || [A.1] DOC_HOW   ||
 # || | ---[ A.1.1: Machine-Checked Floor 0 Bounds ([audit.invariants]) ]----------------------------------------------- | || [A.1.1] BOUNDS  ||
 [audit.invariants]                                                                                                    # | || [A.1.1] INV_TB  ||
-expected_leaf_count = 6                                                                                               # | || [A.1.1] LEAVES6 ||
+expected_leaf_count = 8                                                                                               # | || [A.1.1] LEAVES8 ||
+expected_coherent_states = 15                                                                                         # | || [A.1.1] COH_15  ||
+expected_mask_all_hex = "0xFF"                                                                                        # | || [A.1.1] MASK_FF ||
 expected_triad_state_count = 4                                                                                        # | || [A.1.1] TRIAD4  ||
 expected_width_rung_count = 4                                                                                         # | || [A.1.1] RUNGS4  ||
 bit_to_trit_ratio_check = "word_bits == trit_lanes * 2"                                                               # | || [A.1.1] RATIO21 ||
@@ -359,7 +406,7 @@ require_zero_external_deps = true                                               
 # || | DOC: HOW  - `[audit.never_fail]` declares expected negative exits non-destructively ahead of live verification.  | || [A.2] DOC_HOW   ||
 # || | ---[ A.2.1: Adversarial Fault Matrix ([audit.never_fail]) ]----------------------------------------------------- | || [A.2.1] FAULTS  ||
 [audit.never_fail]                                                                                                    # | || [A.2.1] NF_TB   ||
-reject_leaf_mask_skew = "returns -1:ROLLBACK when leaf count != 6 or OR-mask != 0x3F"                                 # | || [A.2.1] MASK_DR ||
+reject_leaf_mask_skew = "returns -1:ROLLBACK when leaf count != 8 or OR-mask != 0xFF"                                 # | || [A.2.1] MASK_DR ||
 reject_duplicate_prelude = "returns -1:ROLLBACK when higher floors copy prelude macros locally"                       # | || [A.2.1] DUP_PRL ||
 reject_wx_or_seal_tamper = "triggers NULL:HALT on CRLF, executable shebang, or corrupt V2 seal"                       # | || [A.2.1] WX_HALT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
@@ -373,7 +420,7 @@ verify_cmd = "./target/release/omnicheck toml -v data/abi/prelude/prelude.toml" 
 tablet_cmd = "./target/release/omnicheck tablet -v data/abi/prelude/prelude.tablet"                                   # | || [A.3.1] TAB_CMD ||
 fmt_check_cmd = "./target/release/omnicheck fmt -v --check data/abi/prelude/prelude.toml"                             # | || [A.3.1] FMT_CMD ||
 seal_cmd = "./target/release/omnicheck seal --verify data/abi/prelude/prelude.toml"                                   # | || [A.3.1] SEALCMD ||
-relational_invariant = "prelude.toml (6 leaves, 4 triad, 4 rungs) == prelude.tablet & Floor 0 .h"                     # | || [A.3.1] REL_INV ||
+relational_invariant = "prelude.toml (8 leaves, 4 triad, 4 rungs) == prelude.tablet & Floor 0 .h"                     # | || [A.3.1] REL_INV ||
 below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:CLEAR)"                               # | || [A.3.1] FLAG    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
@@ -384,10 +431,10 @@ below_clear_action = "flag Data Load / Axiom Config / Theorem Logic drift (< +1:
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
 rung_layer = "Track 0 Rank 0 Data -> Floor 0 include/bedrock/prelude/* & prelude.h 1 layer up"                        # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
-halting_gate = "NULL:TRIPWIRE if 6-leaf mask 0x3F or 2:1 bit-to-trit axiom breaks"                                    # | || [A.4.1] HALT_GT ||
+halting_gate = "NULL:TRIPWIRE if 8-leaf mask 0xFF or 2:1 bit-to-trit axiom breaks"                                    # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
 [audit.signals]                                                                                                       # | || [A.4.2] SIG_TB  ||
-clear_pos1 = "+1:CLEAR -> all 6 leaves, 4 triad exits & 4 width rungs match prelude.tablet 1:1"                       # | || [A.4.2] SIG_P1  ||
+clear_pos1 = "+1:CLEAR -> all 8 leaves, 4 triad exits & 4 width rungs match prelude.tablet 1:1"                       # | || [A.4.2] SIG_P1  ||
 catch_0 = "0:CATCH -> Floor 0 catalog held cleanly while Stage 1/2 header alignment proceeds"                         # | || [A.4.2] SIG_0   ||
 throw_neg1 = "-1:THROW -> leaf count, mask, or dialect tier mismatch routed via [audit.dar]"                          # | || [A.4.2] SIG_N1  ||
 tripwire_null = "NULL:TRIPWIRE -> missing prelude.tablet, corrupt seal, or W^X breach -> Operator"                    # | || [A.4.2] SIG_NL  ||
@@ -396,7 +443,7 @@ tripwire_null = "NULL:TRIPWIRE -> missing prelude.tablet, corrupt seal, or W^X b
 check_verify = "sec=A.1 | target=[audit.invariants] | res=R20 | restore=sync leaf/triad/rung sums"                    # | || [A.4.3] DAR_VFY ||
 check_validate = "sec=A.2 | target=include/bedrock/prelude/ | res=R10 | restore=strip dup prelude"                    # | || [A.4.3] DAR_VAL ||
 check_assertions = "sec=A.3 | target=prelude.tablet | res=R15 | restore=align ROOM 2.1 1:1"                           # | || [A.4.3] DAR_ASR ||
-check_emergence = "sec=A.4 | target=prelude.h | res=R5 | restore=sync 0x3F | halt=NULL"                               # | || [A.4.3] DAR_EMR ||
+check_emergence = "sec=A.4 | target=prelude.h | res=R5 | restore=sync 0xFF | halt=NULL"                               # | || [A.4.3] DAR_EMR ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 # || +---[ A.5: [PROOF] Proof Sheet (Valid vs Sound Summary) | Z=0 PROOF_SHEET ]----------------------------------------+ || [A.5] PROOF     ||
 # || | DOC: WHAT - Summarizes A.1..A.4 signals, Valid vs Sound verdict, escalations & Block 4 -> Block 5 handoff state. | || [A.5] DOC_WHAT  ||
@@ -413,8 +460,8 @@ escalations = "NONE"                                                            
 t4_verdict = "+1:PROCEED"                                                                                             # | || [A.5] VERDICT   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Confirms Floor 0's six leaves, four safety exits & width rungs add up cleanly upfront.  : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Non-destructive Class A `toml_audit` locking 6-leaf mask `0x3F` & 1:1 twin.: || [A.6] ENGINE    ||
+# ||   : For Everyday Builders: Confirms Floor 0's eight leaves, four safety exits & width rungs add up cleanly upfront.: || [A.6] HUMAN     ||
+# ||   : For Verifiers & Systems Architects: Non-destructive Class A `toml_audit` locking 8-leaf mask `0xFF` & 1:1 twin.: || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
 # ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
@@ -451,7 +498,7 @@ baton_consumers = ["track_0:prelude", "track_0:chassis", "track_0:readers", "tra
 # || | DOC: HOW  - Non-`+1:PROCEED` exits reverse-walk `Closing <-- Audit` up to Block 2/1 ruler before locking.        | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 Exit Positions ([closing.positions]) ]-------------------------------------------- | || [C.2.1] POS_HDR ||
 [closing.positions]                                                                                                   # | || [C.2.1] POS_TB  ||
-proceed_pos1 = "+1:PROCEED -> 6 Floor 0 leaves, 4 triad exits & 4 width rungs sealed with tablet"                     # | || [C.2.1] POS_1   ||
+proceed_pos1 = "+1:PROCEED -> 8 Floor 0 leaves, 4 triad exits & 4 width rungs sealed with tablet"                     # | || [C.2.1] POS_1   ||
 await_0 = "0:AWAIT -> Healthy standby held cleanly while Stage 1/2 header alignment advances"                         # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes leaf mask or width skew"                     # | || [C.2.1] POS_3   ||
 halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks Floor 0 gate"                    # | || [C.2.1] POS_4   ||
@@ -470,7 +517,7 @@ double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operat
 # || | ---[ C.3.1: Closing Proof Card Record ([closing.seal]) ]-------------------------------------------------------- | || [C.3.1] CARD_HD ||
 [closing.seal]                                                                                                        # | || [C.3.1] SEAL_TB ||
 proof_sheet_ref = "Block 4 A.5 [audit.proof_sheet] (VALID+SOUND)"                                                     # | || [C.3.1] PROOF   ||
-body_ref = "Block 3 B.1..B.3 (6 leaves 0x3F | 4 triad exits | 4 width rungs)"                                         # | || [C.3.1] BODY    ||
+body_ref = "Block 3 B.1..B.3 (8 leaves 0xFF | 4 triad exits | 4 width rungs)"                                         # | || [C.3.1] BODY    ||
 coordinate = "v0.1.3-dev"                                                                                             # | || [C.3.1] COORD   ||
 t4_state = "+1:PROCEED"                                                                                               # | || [C.3.1] T4STATE ||
 reconciliation = "METADATA <-> OPENING <-> BODY <-> AUDIT <-> CLOSING"                                                # | || [C.3.1] RECON   ||
@@ -484,7 +531,7 @@ status = "TRACK_0_DATA_PRELUDE_TOML_SEALED"                                     
 # ||   : @closing_contract+ no_leak=true                                                                                : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
-# ||   : For Everyday Builders: Confirms Floor 0's six building blocks, four safety exits & width rungs match stone.    : || [C.5] HUMAN     ||
+# ||   : For Everyday Builders: Confirms Floor 0's eight building blocks, four safety exits & width rungs match stone.  : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.   : || [C.5] ENGINE    ||
 # ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 0 data baton to headers cleanly. : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby without drift awaiting Stage 1/2 header alignment.  : || [C.5] WIT_0     ||

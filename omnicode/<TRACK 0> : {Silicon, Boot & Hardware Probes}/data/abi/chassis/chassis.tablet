@@ -20,7 +20,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-27                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-07                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-10                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -43,7 +43,7 @@
 ||   : @scripture_web Matthew 23:31                                                                                     : || [Z:-1] WEB (+1) ||
 ||   :   "Therefore you testify to yourselves that you are children of those who killed the prophets." [C98.135]        : || [Z:-1] LIGHT    ||
 ||   : @principle     True chassis foundations witness every CPU, console & memory bound in open light                  : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:7c661861849d39b95202300a:84acccc4f771905bfee3a4c6fea5be9e015836c1bc299214         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:e23c604bb0248896771cdfbb:ea54f25bdba51de33011f4873af01134e8d638f7f4b33b13         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE & M.9: METADATA CONTRACT | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [Z:-1] M.8/M.9  ||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
@@ -146,10 +146,10 @@
 || |    7 |    1 | u8   | default_tier   | 0 (`TIER_MIN` at cold boot t=0)                                              | || [PROBE 7]       ||
 || | 8..9 |    2 | u16  | view_cols_min  | 80 (`VIEW_COLS_RESCUE`)                                                      | || [PROBE 8..9]    ||
 || |10..11|    2 | u16  | view_cols_max  | 143 (`VIEW_COLS_SOVEREIGN`)                                                  | || [PROBE 10..11]  ||
-|| | REV5 | 8/20 | POD  | cfg / fc       | 8B cfg (tier=0, req64=0, up=0x07/0x3F) & 20B Flight Card (baton 0x08)        | || [POD 8B/20B]    ||
+|| | REV5 | 8/20 | POD  | cfg / fc       | 8B cfg (tier=0, req64=0, up=0x07/0xFF) & 20B Flight Card (baton 0x08)        | || [POD 8B/20B]    ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ B.5: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @body_contract archetype=data_contract|subsystems=5|no_leak=true                                                 : || [BODY CONTRACT] ||
+||   : @body_contract archetype=data_contract|subsystems=4|no_leak=true                                                 : || [BODY CONTRACT] ||
 ||   : All Floor 1 target, view, cells & 12B ChassisProbe fields verified cleanly; handing off to Block 4 Audit Gate.   : || [Z:-1] HANDOFF  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+

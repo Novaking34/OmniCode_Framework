@@ -17,7 +17,7 @@
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.2] IDENTITY  ||
 // || | @id            omnicode.track0.bedrock.prelude.bytes.h                                                          | || [M.2] ID        ||
 // || | @group         track0.bedrock.headers                                                                           | || [M.2] GROUP     ||
-// || | @layer         Track 0 Layer 1 - Floor 0 Prelude Leaf 3B (Zero-Libc Fixed Byte Primitives)                      | || [M.2] LAYER     ||
+// || | @layer         Track 0 Layer 1 - Floor 0 Prelude Leaf 4B (Zero-Libc Fixed Byte Primitives)                      | || [M.2] LAYER     ||
 // || | @archetype     bedrock_header | freestanding_byte_primitives                                                    | || [M.2] KIND      ||
 // || | @ontology      <PASSIVE> <freestanding_abi> [ c_header ] | Option A 143+1 LF = 144 B                            | || [M.2] ONTOLOGY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.3] LIFECYCLE ||
@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-06                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-10                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -33,7 +33,7 @@
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]-------------------+ || [REQ] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Silicon & Hardware Foundation                                                   | || [M.4] SYSTEM    ||
 // || | @role          OMNI_NULL-Safe Fixed Copy, Slice Equality, Volatile Scrub, CT Compare & 8B/20B Byte PODs         | || [M.4] ROLE      ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; Floor 0 Leaf 3B Byte Primitives)                              | || [M.4] MATURITY  ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; Floor 0 Leaf 4B Byte Primitives)                              | || [M.4] MATURITY  ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.5] CHASSIS   ||
 // || | @chassis       zero-deps | freestanding | alloc_zero_heap | c99..c23 + c++11..23 | asm_safe                     | || [M.5] PROFILE   ||
 // || | @scale         O(cap)/O(len) stack-only linear scans with constant-time compare & volatile scrub                | || [M.5] SCALE     ||
@@ -42,12 +42,12 @@
 // || | @format        c_header_leaf | fixed_buffer_ops | constant_time_bytes                                           | || [EXT] FORMAT    ||
 // || | @width_ladder  C99..C23 + C++11..23 bounded uint8_t / size_t spans with zero heap allocation                    | || [EXT] LADDER    ||
 // || | @envelope      NULL:HALT | MIN=0B Empty | IDEAL=64B IDs | MAX=255B copy ceiling (4096B stack span wall)         | || [EXT] ENVELOPE  ||
-// || | @tags          domain:prelude subsystem:byte_primitives subsystems:3 class:c_header floor:0 leaf:3b             | || [EXT] CUSTOM    ||
+// || | @tags          domain:prelude subsystem:byte_primitives subsystems:3 class:c_header floor:0 leaf:4b             | || [EXT] CUSTOM    ||
 // || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - | || [M.6] SEAMS     ||
-// || | @seams         in: bedrock/prelude/triad.h | out: sentinels/table.h, registers.h, chassis.h, prelude.h          | || [M.6] WIRING    ||
+// || | @seams         in: bedrock/prelude/order.h | out: sentinels/table.h, registers.h, chassis.h, prelude.h          | || [M.6] WIRING    ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 code body; zero `\` cont).| || [M.6] INVAR 1   ||
 // || |                2. Zero <string.h>, zero strlen/memcpy/memset; every helper guards OMNI_NULL upfront.            | || [M.6] INVAR 2   ||
-// || |                3. omni_memzero_fixed uses volatile store; omni_ct_bytes_eq avoids data-dependent branches.      | || [M.6] INVAR 3   ||
+// || |                3. memzero uses omni_write_once_u8+barrier; ct_bytes_eq uses read_once+launder+barrier.          | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||                                                                                                                     || [M.7] OPEN      ||
 // ||   + - [ M.7: TRIADIC SCRIPTURE SEAL (KJV=0 + WEB=+1 --> BLOCK 5 3RD KEY) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [REQ] M.7 SEAL  ||
@@ -65,7 +65,7 @@
 // ||   :   For Everyday Builders: Safely copies text labels into fixed buffers, compares exact spans, and wipes        : || [M.8] HUMAN     ||
 // ||   :     leftover memory clean without any standard C string library dependency.                                   : || [M.8] HUMAN+    ||
 // ||   :   For Systems Programmers & Architects: Lifts omni_copy_cstr_fixed, volatile scrub, constant-time compare &   : || [M.8] ENGINE    ||
-// ||   :     8B/20B byte policy PODs cleanly to Floor 0 Leaf 3B (0x17 branch) for sentinels, registers, scan & crypto. : || [M.8] ENGINE+   ||
+// ||   :     8B/20B byte policy PODs cleanly to Floor 0 Leaf 4B (0x57 branch) for sentinels, registers, scan & crypto. : || [M.8] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||                                                                                                                     || [M.9] OPEN      ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [REQ] M.9 GATE  ||
@@ -79,26 +79,26 @@
 // || Level 2 Chambers: [O.0] Index | O.1 Guard | O.2 Firewall | O.3 Axioms | O.4 Corridor & POD | O.5 Model | O.6 Gate   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ O.0: Opening Index & Floor 0 Byte Primitives Intake Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--+ || [REQ] O.0 INDEX ||
-// || | - [class]  c_header                     : Freestanding C99..C23 + C++11..C++23 + ASM Floor 0 Leaf 3B manifold.  | || [O.0] HOST_CLS  ||
+// || | - [class]  c_header                     : Freestanding C99..C23 + C++11..C++23 + ASM Floor 0 Leaf 4B manifold.  | || [O.0] HOST_CLS  ||
 // || | - [O.1]    [REQ] File Doc & Guard       : Hoverable @file docstring + once-guard closed at EOF in Block 5.      | || [O.0] ITEM_1    ||
-// || | - [O.2]    Leaf 2 Baton & Extern-C Gate : Includes bedrock/prelude/triad.h & opens C++ extern "C" under !ASM.   | || [O.0] ITEM_2    ||
-// || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, span/copy walls (1..255..4096), mode bits 0x01..0x0F & 0x17.   | || [O.0] ITEM_3    ||
+// || | - [O.2]    Leaf 3B Baton & Extern-C Gate: Includes bedrock/prelude/order.h & opens C++ extern "C" under !ASM.   | || [O.0] ITEM_2    ||
+// || | - [O.3]    [REQ] Unoverrideable Axioms  : Rev 5, span/copy walls (1..255..4096), mode bits 0x01..0x0F & 0x57.   | || [O.0] ITEM_3    ||
 // || | - [O.4]    Corridor, Mode & POD Cards   : Config seam, copy-cap clamps, scrub lock & 8B/20B Twin-Rail PODs.     | || [O.0] ITEM_4    ||
 // || | - [O.5..6] Dual Model & Intake Gate     : Dual-audience zero-libc byte model + verified class=c_header posture. | || [O.0] ITEM_5    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 // || +---[ O.1: Hoverable File Docstring & Header Once-Guard | Z=0 THRESHOLD ]-----------------------------------------+ || [REQ] O.1 GUARD ||
-// || | DOC: WHAT - Binds a real @file docstring and canonical Leaf 3B once-guard matched at EOF in Block 5.            | || [O.1] DOC_WHAT  ||
+// || | DOC: WHAT - Binds a real @file docstring and canonical Leaf 4B once-guard matched at EOF in Block 5.            | || [O.1] DOC_WHAT  ||
 // || | DOC: WHY  - Prevents macro re-entry loops across staged prelude.h loads while giving clangd a clean doc root.   | || [O.1] DOC_WHY   ||
 // || | DOC: HOW  - Locks OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H cleanly outside !__ASSEMBLER__ for ASM parity.        | || [O.1] DOC_HOW   ||
-/** @file @brief Track 0 Floor 0 Leaf 3B zero-libc fixed buffer, scrub & constant-time manifold. */                  // | || [O.1] FILE_DOC  ||
+/** @file @brief Track 0 Floor 0 Leaf 4B zero-libc fixed buffer, scrub & constant-time manifold. */                  // | || [O.1] FILE_DOC  ||
 #ifndef OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                      // | || [O.1] GUARD_IF  ||
 #define OMNICODE_TRACK0_BEDROCK_PRELUDE_BYTES_H                                                                    // ==| || [PIN] ONCE_GUARD||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
-// || +---[ O.2: Floor 0 Leaf 2 Dependency & Polyglot Extern-C Baton | Z=0 FIREWALL ]-----------------------------------+ || [O.2] FIREWALL  ||
-// || | DOC: WHAT - Pulls Floor 0 Leaf 2 triad.h (0x07 baton) and opens C++ extern "C" cleanly inside !__ASSEMBLER__.   | || [O.2] DOC_WHAT  ||
-// || | DOC: WHY  - Enforces strict downward DAG (bytes -> triad; orthogonal to width.h) preserving 0x17 branch loads.  | || [O.2] DOC_WHY   ||
-// || | DOC: HOW  - Includes triad.h before !__ASSEMBLER__ so ASM inherits Rev 5, OMNI_U_CONST & Leaf 0..2 baton pins.  | || [O.2] DOC_HOW   ||
-#include "bedrock/prelude/triad.h"                                                                                   // | || [O.2] TRIAD     ||
+// || +---[ O.2: Floor 0 Leaf 3B Dependency & Polyglot Extern-C Baton | Z=0 FIREWALL ]----------------------------------+ || [O.2] FIREWALL  ||
+// || | DOC: WHAT - Pulls Floor 0 Leaf 3B order.h (0x17 baton) and opens C++ extern "C" cleanly inside !__ASSEMBLER__.  | || [O.2] DOC_WHAT  ||
+// || | DOC: WHY  - Enforces strict downward DAG (bytes -> order; orthogonal to width/bits) keeping 0x57 branch loads.  | || [O.2] DOC_WHY   ||
+// || | DOC: HOW  - Includes order.h before !__ASSEMBLER__ so ASM inherits Rev 5, OMNI_U_CONST & Leaf 0..3B batons.     | || [O.2] DOC_HOW   ||
+#include "bedrock/prelude/order.h"                                                                                   // | || [O.2] ORDER     ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 #ifdef __cplusplus                                                                                                   // | || [C++] BATON_OPN ||
 extern "C" {                                                                                                       // ==| || [C++] EXTERN_C  ||
@@ -106,11 +106,11 @@ extern "C" {                                                                    
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.2] ASM_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Unoverrideable Rev 5, Fixed-Span Walls, Security Mode Bits & Baton Axioms | Z=0 AXIOMS ]---------------+ || [REQ] O.3 AXIOMS||
-// || | DOC: WHAT - Locks immutable Rev 5, span/copy walls (0/1..255/4096B), mode bits (0x01..0x0F), baton 0x17 & enums.| || [O.3] DOC_WHAT  ||
+// || | DOC: WHAT - Locks immutable Rev 5, span/copy walls (0/1..255/4096B), mode bits (0x01..0x0F), baton 0x57 & enums.| || [O.3] DOC_WHAT  ||
 // || | DOC: WHY  - Guarantees uint8_t copy bounds & mandatory volatile scrub with zero magic literals in Blocks 3..5.  | || [O.3] DOC_WHY   ||
 // || | DOC: HOW  - O.3.1 pins ASM-safe axioms & mode flags; O.3.2 mirrors axioms as hoverable enums + fault sentinels. | || [O.3] DOC_HOW   ||
 // || | ---[ O.3.1: ASM-Safe Immutable Revision, Span/Copy Ceilings, 4-Primitive Mode Bits & Baton Pins ]-------------- | || [O.3.1] AXIOMS  ||
-/** @brief Immutable Floor 0 Leaf 3B Byte Primitives interface ABI revision pin (Rev 5). */                          // | || [O.3.1] DOC_BRV ||
+/** @brief Immutable Floor 0 Leaf 4B Byte Primitives interface ABI revision pin (Rev 5). */                          // | || [O.3.1] DOC_BRV ||
 #define OMNI_BYTES_INTERFACE_REV OMNI_U_CONST(5)                                                                   // ==| || [PIN] B_REV=5   ||
 #ifndef OMNI_PRELUDE_BYTES_REV                                                                                       // | || [O.3.1] PRV_IF  ||
 /** @brief Backward-compatible Floor 0 bytes revision alias clamped strictly to Rev 5. */                            // | || [O.3.1] DOC_PRV ||
@@ -127,6 +127,12 @@ extern "C" {                                                                    
 #define OMNI_BYTES_COPY_ABS_MAX OMNI_U_CONST(255)                                                                    // | || [PIN] C_MAX=255 ||
 /** @brief Unoverrideable bounded stack-only span wall for constant-time compare & wipe (4096 B). */                 // | || [O.3.1] DOC_SMX ||
 #define OMNI_BYTES_SPAN_ABS_MAX OMNI_U_CONST(4096)                                                                   // | || [PIN] S_MAX=4K  ||
+/** @brief ASCII horizontal tab byte (0x09) recognized by Floor 0 span whitespace trimmers. */                       // | || [O.3.1] DOC_TAB ||
+#define OMNI_BYTES_ASCII_TAB OMNI_U_CONST(0x09)                                                                      // | || [PIN] ASC_TAB   ||
+/** @brief ASCII carriage-return byte (0x0D) recognized by Floor 0 span whitespace trimmers. */                      // | || [O.3.1] DOC_CR  ||
+#define OMNI_BYTES_ASCII_CR OMNI_U_CONST(0x0D)                                                                       // | || [PIN] ASC_CR    ||
+/** @brief ASCII space byte (0x20) recognized by Floor 0 span whitespace trimmers. */                                // | || [O.3.1] DOC_SPC ||
+#define OMNI_BYTES_ASCII_SPACE OMNI_U_CONST(0x20)                                                                    // | || [PIN] ASC_SPC   ||
 /** @brief Byte primitive security lane bit 0 (0x01): bounded zero-padded copy. */                                   // | || [O.3.1] DOC_MCP ||
 #define OMNI_BYTES_MODE_COPY OMNI_U_CONST(1)                                                                         // | || [PIN] MD_COPY   ||
 /** @brief Byte primitive security lane bit 1 (0x02): bounded slice & literal equality. */                           // | || [O.3.1] DOC_MSL ||
@@ -141,12 +147,12 @@ extern "C" {                                                                    
 #define OMNI_BYTES_CFG_BYTES OMNI_U_CONST(8)                                                                         // | || [PIN] CFG_8B    ||
 /** @brief Exact stack-only byte footprint of omnicode_bytes_flight_card_t (20 bytes, 0 pad). */                     // | || [O.3.1] DOC_FCB ||
 #define OMNI_BYTES_FLIGHT_CARD_BYTES OMNI_U_CONST(20)                                                                // | || [PIN] FC_20B    ||
-/** @brief Canonical Floor 0 Leaf 3B baton bit (0x10 = OMNI_PRELUDE_BIT_BYTES). */                                   // | || [O.3.1] DOC_BTN ||
-#define OMNI_BYTES_BATON_BIT OMNI_U_CONST(16)                                                                        // | || [PIN] BATON_10  ||
-/** @brief Required upstream Floor 0 relay mask beneath Leaf 3B (0x07 = DIA | ATTRS | TRIAD). */                     // | || [O.3.1] DOC_UPM ||
-#define OMNI_BYTES_UPSTREAM_MASK OMNI_U_CONST(7)                                                                     // | || [PIN] UP_0X07   ||
-/** @brief Cumulative Floor 0 branch mask through Leaf 3B (0x17 = 0x07|BYTES; indep of 0x08). */                     // | || [O.3.1] DOC_CUM ||
-#define OMNI_BYTES_CUMULATIVE_MASK OMNI_U_CONST(23)                                                                  // | || [PIN] MASK_0X17 ||
+/** @brief Canonical Floor 0 Leaf 4B baton bit (0x40 = OMNI_PRELUDE_BIT_BYTES). */                                   // | || [O.3.1] DOC_BTN ||
+#define OMNI_BYTES_BATON_BIT OMNI_U_CONST(64)                                                                        // | || [PIN] BATON_40  ||
+/** @brief Required upstream Floor 0 relay mask beneath Leaf 4B (0x17 = DIA|ATR|TRD|ORD). */                         // | || [O.3.1] DOC_UPM ||
+#define OMNI_BYTES_UPSTREAM_MASK OMNI_U_CONST(23)                                                                    // | || [PIN] UP_0X17   ||
+/** @brief Cumulative Floor 0 branch mask through Leaf 4B (0x57 = 0x17|BYT; indep of 0x08/0x20). */                  // | || [O.3.1] DOC_CUM ||
+#define OMNI_BYTES_CUMULATIVE_MASK OMNI_U_CONST(87)                                                                  // | || [PIN] MASK_0X57 ||
 // || | ---[ O.3.2: Hoverable Byte Primitives Axiom Enum Mirrors & Fault-Probe Sentinels ]----------------------------- | || [O.3.2] AX_MIR  ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 /** @brief Typed compile-time mirror of O.3.1 byte walls, mode flags & batons for clangd. */                         // | || [O.3.2] DOC_AXE ||
@@ -165,9 +171,9 @@ enum omnicode_prelude_bytes_axioms {                                            
   OMNI_BYTES_AXIOM_MODE_ALL = 15,   /**< Full 4-primitive byte security suite mask (0x0F). */                        // | || [O.3.2] AX_MALL ||
   OMNI_BYTES_AXIOM_CFG_BYTES = 8,   /**< Stack-only bytes cfg POD byte size (8B, 0 pad). */                          // | || [O.3.2] AX_CFG8 ||
   OMNI_BYTES_AXIOM_FC_BYTES = 20,   /**< Stack-only bytes Flight Card byte size (20B, 0 pad). */                     // | || [O.3.2] AX_FC20 ||
-  OMNI_BYTES_AXIOM_BATON_BIT = 16,  /**< Leaf 3B DAG baton bit (0x10 = OMNI_PRELUDE_BIT_BYTES). */                   // | || [O.3.2] AX_BT16 ||
-  OMNI_BYTES_AXIOM_UP_MASK = 7,     /**< Required upstream Floor 0 mask (0x07 = DIA|ATR|TRD). */                     // | || [O.3.2] AX_UPM7 ||
-  OMNI_BYTES_AXIOM_CUM_MASK = 23    /**< Cumulative Floor 0 branch mask through Leaf 3B (0x17). */                   // | || [O.3.2] AX_CM23 ||
+  OMNI_BYTES_AXIOM_BATON_BIT = 64,  /**< Leaf 4B DAG baton bit (0x40 = OMNI_PRELUDE_BIT_BYTES). */                   // | || [O.3.2] AX_BT64 ||
+  OMNI_BYTES_AXIOM_UP_MASK = 23,    /**< Required upstream Floor 0 mask (0x17 = DIA|ATR|TRD|ORD). */                 // | || [O.3.2] AX_UP23 ||
+  OMNI_BYTES_AXIOM_CUM_MASK = 87    /**< Cumulative Floor 0 branch mask through Leaf 4B (0x57). */                   // | || [O.3.2] AX_CM87 ||
 };                                                                                                                   // | || [O.3.2] AX_END  ||
 /** @brief 16-bit void/poison sentinel (0xFFFF = paired 0xFF TRIT_NULL_SENTINEL). */                                 // | || [O.3.2] DOC_V16 ||
 #define OMNI_BYTES_VOID_U16 ((uint16_t)OMNI_U_CONST(0xFFFF))                                                         // | || [PIN] VOID16    ||
@@ -201,14 +207,18 @@ enum omnicode_prelude_bytes_axioms {                                            
 /** @brief Latch set to 0 when no generated bedrock_config.gen.h was mounted at compile time. */                     // | || [O.4.1] DOC_GN0 ||
 #define OMNI_BYTES_HAS_GEN_CONFIG 0                                                                                  // | || [O.4.1] GEN_OFF ||
 #endif                                                                                                               // | || [O.4.1] END_GEN ||
-#if (OMNI_BYTES_HAS_GEN_CONFIG > 0) || defined(OMNI_BYTES_MIN_CAP)                                                   // | || [O.4.1] CHK_IN1 ||
-/** @brief Compile-time provenance: 1 when generated config or -D MIN_CAP override applied. */                       // | || [O.4.1] DOC_IN1 ||
+#ifndef OMNI_BEDROCK_HAS_GEN_CONFIG                                                                                  // | || [O.4.1] CHK_BDK ||
+/** @brief Root bedrock config latch mirrored from Floor 0 Leaf 4B O.4.1 intake seam. */                             // | || [O.4.1] DOC_BDK ||
+#define OMNI_BEDROCK_HAS_GEN_CONFIG OMNI_BYTES_HAS_GEN_CONFIG                                                        // | || [O.4.1] BDK_GEN ||
+#endif                                                                                                               // | || [O.4.1] END_BDK ||
+#if (OMNI_BYTES_HAS_GEN_CONFIG > 0) || (OMNI_BEDROCK_HAS_GEN_CONFIG > 0)                                             // | || [O.4.1] CHK_IN1 ||
+/** @brief Compile-time provenance: 1 when generated config header override applied. */                              // | || [O.4.1] DOC_IN1 ||
 #define OMNI_BYTES_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON1 ||
-#elif defined(OMNI_BYTES_IDEAL_CAP) || defined(OMNI_BYTES_MAX_CAP)                                                   // | || [O.4.1] CHK_IN2 ||
-/** @brief Compile-time provenance: 1 when -D IDEAL_CAP or MAX_CAP override applied. */                              // | || [O.4.1] DOC_IN2 ||
+#elif defined(OMNI_BYTES_MIN_CAP) || defined(OMNI_BYTES_IDEAL_CAP)                                                   // | || [O.4.1] CHK_IN2 ||
+/** @brief Compile-time provenance: 1 when -D MIN_CAP or IDEAL_CAP override applied. */                              // | || [O.4.1] DOC_IN2 ||
 #define OMNI_BYTES_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON2 ||
-#elif defined(OMNI_BYTES_DEF_MODE)                                                                                   // | || [O.4.1] CHK_IN3 ||
-/** @brief Compile-time provenance: 1 when -D OMNI_BYTES_DEF_MODE override applied. */                               // | || [O.4.1] DOC_IN3 ||
+#elif defined(OMNI_BYTES_MAX_CAP) || defined(OMNI_BYTES_DEF_MODE)                                                    // | || [O.4.1] CHK_IN3 ||
+/** @brief Compile-time provenance: 1 when -D MAX_CAP or DEF_MODE override applied. */                               // | || [O.4.1] DOC_IN3 ||
 #define OMNI_BYTES_CFG_INJECTED 1                                                                                    // | || [O.4.1] INJ_ON3 ||
 #else                                                                                                                // | || [O.4.1] ELSE_IN ||
 /** @brief Compile-time provenance: 0 when pure Block 2 O.4.2 byte-corridor fallback rungs apply. */                 // | || [O.4.1] DOC_IN0 ||
@@ -263,7 +273,7 @@ typedef enum omnicode_bytes_status {                                            
 } omnicode_bytes_status_t;                                                                                           // | || [O.4.3] ST_END  ||
 /** @brief Quad-state CPI- perceptual rail (CLEAR +1 / CATCH 0 / THROW -1 / TRIP NULL). */                           // | || [O.4.3] DOC_CPI ||
 typedef enum omnicode_bytes_cpi_signal {                                                                             // | || [O.4.3] CPI_ENM ||
-  OMNI_BYTES_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed buffer ground & upstream 0x07 clear. */                     // | || [+1] CPI_CLEAR  ||
+  OMNI_BYTES_CPI_CLEAR = 1,  /**< +1:CLEAR: Unobstructed buffer ground & upstream 0x17 clear. */                     // | || [+1] CPI_CLEAR  ||
   OMNI_BYTES_CPI_CATCH = 0,  /**< 0:CATCH: Conscious hold on injected O.4.1 override or fallback. */                 // | || [0] CPI_CATCH   ||
   OMNI_BYTES_CPI_THROW = -1, /**< -1:THROW: Kinetic boundary signal on NULL pointer or over-cap. */                  // | || [-1] CPI_THROW  ||
   OMNI_BYTES_CPI_TRIP = -2   /**< NULL:TRIP (-2): Mandatory fail-closed breaker or scrub breach. */                  // | || [NULL] CPI_TRIP ||
@@ -274,12 +284,12 @@ typedef struct omnicode_bytes_cfg {                                             
   uint16_t copy_cap;    /**< Bounded fixed-copy capacity in [MIN_CAP..MAX_CAP] (bytes 4..5). */                      // | || [POD] COPY_CAP  ||
   uint16_t mode_mask;   /**< Active byte-security lanes in 0x08..0x0F (SCRUB mandatory, b6..7). */                   // | || [POD] MODE_MASK ||
 } omnicode_bytes_cfg_t;                                                                                            // ==| || [POD] END_CF    ||
-/** @brief Stack-only 20B POD Flight Card carrying Leaf 3B byte policy, 0x07 & 0x17 baton. */                        // | || [O.4.3] DOC_FC  ||
+/** @brief Stack-only 20B POD Flight Card carrying Leaf 4B byte policy, 0x17 & 0x57 baton. */                        // | || [O.4.3] DOC_FC  ||
 typedef struct omnicode_bytes_flight_card {                                                                          // | || [O.4.3] FC_STR  ||
   uint32_t interface_rev; /**< Interface rev matching OMNI_BYTES_INTERFACE_REV (bytes 0..3). */                      // | || [FC] INTF_REV   ||
   uint16_t copy_cap;      /**< Resolved fixed-copy capacity in [1..255] (bytes 4..5). */                             // | || [FC] COPY_CAP   ||
   uint16_t mode_mask;     /**< Active 4-primitive byte security mode mask in 0x08..0x0F (b6..7). */                  // | || [FC] MODE_MASK  ||
-  uint8_t upstream_mask;  /**< Live upstream Leaf 0..2 readiness mask (0x07 = DIA|ATR|TRD, b8). */                   // | || [FC] UP_MASK    ||
+  uint8_t upstream_mask;  /**< Live upstream Leaf 0..3B readiness mask (0x17 = DIA..ORD, b8). */                     // | || [FC] UP_MASK    ||
   uint8_t cfg_injected;   /**< External O.4.1 config override latch (0=probed, 1=injected, b9). */                   // | || [FC] CFG_INJ    ||
   uint8_t source;         /**< Provenance omnicode_bytes_source_t (0/1/2, byte 10). */                               // | || [FC] SOURCE     ||
   uint8_t commit_ok;      /**< Closing commit latch (1=pass_on/rest, 0=refused/locked, byte 11). */                  // | || [FC] COMMIT_OK  ||
@@ -290,7 +300,7 @@ typedef struct omnicode_bytes_flight_card {                                     
   int8_t macro_cpi;       /**< Macro CPI- perceptual ground clarity (+1/0/-1/-2, byte 16). */                        // | || [FC] MACRO_CPI  ||
   int8_t micro_si;        /**< Micro -SI execution control state (+1/0/-1/-2, byte 17). */                           // | || [FC] MICRO_SI   ||
   int8_t final_t4;        /**< Twin-rail composite gate meet(macro_cpi, micro_si) (byte 18). */                      // | || [FC] FINAL_T4   ||
-  uint8_t baton_mask;     /**< Cumulative Floor 0 branch baton (0x17 on commit_ok=1, else 0). */                     // | || [FC] BATON_MSK  ||
+  uint8_t baton_mask;     /**< Cumulative Floor 0 branch baton (0x57 on commit_ok=1, else 0). */                     // | || [FC] BATON_MSK  ||
 } omnicode_bytes_flight_card_t;                                                                                    // ==| || [FC] END_FC     ||
 /** @brief Compiled fallback POD initializer built from O.3 rev, O.4 ideal cap & DEF_MODE. */                        // | || [O.4.3] DOC_INI ||
 #define OMNI_BYTES_DEFAULT_CFG {OMNI_BYTES_AXIOM_REV, OMNI_BYTES_IDEAL_CAP, OMNI_BYTES_DEF_MODE}                     // | || [O.4.3] DFLT_CF ||
@@ -299,14 +309,14 @@ typedef struct omnicode_bytes_flight_card {                                     
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
 // ||   : For Everyday Builders: Gives every Track 0 module one safe drawer of zero-dependency buffer copy, compare,    : || [O.5] HUMAN     ||
 // ||   :   and memory-wipe tools that never silently drop trailing zeroes or leak secret bytes through timing.         : || [O.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 0 Leaf 3B (Rung 3 sibling to    : || [O.5] ENGINE    ||
-// ||   :   width.h over triad.h 0x07): 1..255B copy clamps, mandatory 0x08 SCRUB lock & 8B/20B Twin-Rail POD cards.    : || [O.5] ENGINE+   ||
+// ||   : For Systems Programmers & Architects: Completes Static Hemisphere X for Floor 0 Leaf 4B (Rung 4B over         : || [O.5] ENGINE    ||
+// ||   :   order.h 0x17 -> 0x57): 1..255B copy clamps, mandatory 0x08 SCRUB lock & 8B/20B Twin-Rail POD cards.         : || [O.5] ENGINE+   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.5] FLOOR     ||
 // ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [O.6] Z=-1 BOX  ||
 // ||   : @intake_posture class=c_header | wx_safe=true | zero_deps=true | zero_heap=true | freestanding=true           : || [O.6] POSTURE   ||
 // ||   : @intake_posture+ polyglot=true | extern_c=true | asm_safe=true | width_ceiling=143 | record_bytes=144         : || [O.6] POSTURE+  ||
 // ||   : @intake_posture+ no_leak=true                                                                                 : || [O.6] POSTURE++ ||
-// ||   : Static Hemisphere X settled (Floor 0 Leaf 3B); yielding across OPENING --> BODY to zero-libc byte primitives. : || [O.6] READY     ||
+// ||   : Static Hemisphere X settled (Floor 0 Leaf 4B); yielding across OPENING --> BODY to zero-libc byte primitives. : || [O.6] READY     ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [O.6] FLOOR     ||
 // +======================================================================================================================+===================+
 
@@ -315,7 +325,7 @@ typedef struct omnicode_bytes_flight_card {                                     
 // || Level 2 Cogs: [B.0] Org Map | [B.1] Copy & Fixed Eq | [B.2] Scrub, CT & Policy | [B.3] Meet & Span | [B.4] Contract || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Order & Cognitive Cog Map (class=c_header | B.0 -> B.1..B.3 -> B.4) | Z=0 NAVIGATION ]--------+ || [B.0] ORG CHART ||
-// || | - [class]  c_header : Freestanding Floor 0 Leaf 3B zero-<string.h> buffer primitives & byte policy cogs.        | || [B.0] HOST_CLS  ||
+// || | - [class]  c_header : Freestanding Floor 0 Leaf 4B zero-<string.h> buffer primitives & byte policy cogs.        | || [B.0] HOST_CLS  ||
 // || | - [B.1] [Square]   Copy & Fixed Compare: Clamped omni_copy_cstr_fixed (B.1.1) & bounded eq/lit match (B.1.2).   | || [B.0] ITEM_1    ||
 // || | - [B.2] <Triangle> Scrub, CT & Resolve : Volatile memzero/ct_eq (B.2.1) & atomic OMNI_RESTRICT resolver (B.2.2).| || [B.0] ITEM_2    ||
 // || | - [B.3] {Circle}   Meet & Span Gate    : Monotone t4_meet, bounded eval_span & protocol_status (B.3.1).         | || [B.0] ITEM_3    ||
@@ -345,6 +355,22 @@ static inline uint8_t omni_copy_cstr_fixed(char *dst, size_t cap, const char *sr
   }                                                                                                                  // | || [B.1.1] CPY_EZL ||
   return (uint8_t)len;                                                                                             // ==| || [B.1.1] CPY_RET ||
 }                                                                                                                    // | || [B.1.1] END_CPY ||
+/** @brief Copy exact non-empty span src[0..len) into zero-padded dst[cap]; 0 on bad/overflow. */                    // | || [B.1.1] DOC_CSP ||
+OMNI_NODISCARD static inline uint8_t omni_copy_span_fixed(                                                           // | || [B.1.1] FN_CSP1 ||
+    char *dst, size_t cap, const char *src, size_t len) OMNI_NOEXCEPT {                                              // | || [B.1.1] FN_CSP2 ||
+  size_t i = 0U;                                                                                                     // | || [B.1.1] CSP_I   ||
+  if ((dst == OMNI_NULL) || (cap == 0U) || (src == OMNI_NULL) || (len == 0U)                                         // | || [B.1.1] CSP_CK1 ||
+      || (len > cap) || (len > (size_t)OMNI_BYTES_COPY_ABS_MAX)) {                                                   // | || [B.1.1] CSP_CK2 ||
+    return 0U;                                                                                                       // | || [B.1.1] CSP_RT0 ||
+  }                                                                                                                  // | || [B.1.1] CSP_ECK ||
+  for (i = 0U; i < len; ++i) {                                                                                       // | || [B.1.1] CSP_LP1 ||
+    dst[i] = src[i];                                                                                                 // | || [B.1.1] CSP_MOV ||
+  }                                                                                                                  // | || [B.1.1] CSP_EL1 ||
+  for (i = len; i < cap; ++i) {                                                                                      // | || [B.1.1] CSP_LP2 ||
+    dst[i] = '\0';                                                                                                   // | || [B.1.1] CSP_PAD ||
+  }                                                                                                                  // | || [B.1.1] CSP_EL2 ||
+  return (uint8_t)len;                                                                                             // ==| || [B.1.1] CSP_RET ||
+}                                                                                                                    // | || [B.1.1] END_CSP ||
 // || | ---[ B.1.2: General size_t Span Equality, Fixed Slice Eq & NUL-Terminated Literal Match ]---------------------- | || [B.1.2] CMP_FNS ||
 /** @brief Compare two arbitrary-size byte spans of len bytes without calling <string.h>. */                         // | || [B.1.2] DOC_SEQ ||
 OMNI_NODISCARD static inline bool omni_span_bytes_eq(                                                                // | || [B.1.2] FN_SEQ  ||
@@ -388,24 +414,117 @@ OMNI_NODISCARD static inline bool omni_fixed_matches_lit(                       
   }                                                                                                                  // | || [B.1.2] LIT_ELP ||
   return lit[len] == '\0';                                                                                         // ==| || [B.1.2] LIT_OK  ||
 }                                                                                                                    // | || [B.1.2] END_LIT ||
+/** @brief Null-safe O(N) NUL-terminated C-string byte length replacing <string.h> strlen. */                        // | || [B.1.2] DOC_SLN ||
+OMNI_NODISCARD static inline size_t omni_cstr_len(const char *s) OMNI_NOEXCEPT {                                     // | || [B.1.2] FN_SLN  ||
+  size_t n = 0U;                                                                                                     // | || [B.1.2] SLN_N   ||
+  if (s == OMNI_NULL) {                                                                                              // | || [B.1.2] SLN_NUL ||
+    return 0U;                                                                                                       // | || [B.1.2] SLN_RT0 ||
+  }                                                                                                                  // | || [B.1.2] SLN_ENL ||
+  while (s[n] != '\0') {                                                                                             // | || [B.1.2] SLN_LP  ||
+    n += 1U;                                                                                                         // | || [B.1.2] SLN_INC ||
+  }                                                                                                                  // | || [B.1.2] SLN_ELP ||
+  return n;                                                                                                        // ==| || [B.1.2] SLN_RET ||
+}                                                                                                                    // | || [B.1.2] END_SLN ||
+/** @brief Null-safe bounded C-string length (<= max_len) replacing <string.h> strnlen. */                           // | || [B.1.2] DOC_SNL ||
+OMNI_NODISCARD static inline size_t omni_cstr_nlen(const char *s, size_t max_len) OMNI_NOEXCEPT {                    // | || [B.1.2] FN_SNL  ||
+  size_t n = 0U;                                                                                                     // | || [B.1.2] SNL_N   ||
+  if (s == OMNI_NULL) {                                                                                              // | || [B.1.2] SNL_NUL ||
+    return 0U;                                                                                                       // | || [B.1.2] SNL_RT0 ||
+  }                                                                                                                  // | || [B.1.2] SNL_ENL ||
+  while ((n < max_len) && (s[n] != '\0')) {                                                                          // | || [B.1.2] SNL_LP  ||
+    n += 1U;                                                                                                         // | || [B.1.2] SNL_INC ||
+  }                                                                                                                  // | || [B.1.2] SNL_ELP ||
+  return n;                                                                                                        // ==| || [B.1.2] SNL_RET ||
+}                                                                                                                    // | || [B.1.2] END_SNL ||
+/** @brief Locate first byte target in buf[0..len); writes *out_idx strictly on hit (memchr). */                     // | || [B.1.2] DOC_FBY ||
+OMNI_NODISCARD static inline bool omni_span_find_byte(                                                               // | || [B.1.2] FN_FBY1 ||
+    const void *buf, size_t len, uint8_t target, size_t *OMNI_RESTRICT out_idx) OMNI_NOEXCEPT {                      // | || [B.1.2] FN_FBY2 ||
+  const uint8_t *p = (const uint8_t *)buf;                                                                           // | || [B.1.2] FBY_P   ||
+  size_t i = 0U;                                                                                                     // | || [B.1.2] FBY_I   ||
+  if ((p == OMNI_NULL) || (out_idx == OMNI_NULL)) {                                                                  // | || [B.1.2] FBY_NUL ||
+    return false;                                                                                                    // | || [B.1.2] FBY_F1  ||
+  }                                                                                                                  // | || [B.1.2] FBY_EN  ||
+  for (i = 0U; i < len; ++i) {                                                                                       // | || [B.1.2] FBY_LP  ||
+    if (p[i] == target) {                                                                                            // | || [B.1.2] FBY_HIT ||
+      *out_idx = i;                                                                                                  // | || [B.1.2] FBY_WR  ||
+      return true;                                                                                                   // | || [B.1.2] FBY_OK  ||
+    }                                                                                                                // | || [B.1.2] FBY_EH  ||
+  }                                                                                                                  // | || [B.1.2] FBY_ELP ||
+  return false;                                                                                                    // ==| || [B.1.2] FBY_RET ||
+}                                                                                                                    // | || [B.1.2] END_FBY ||
+/** @brief Locate first non-empty needle span inside hay; writes *out_idx strictly on hit. */                        // | || [B.1.2] DOC_FSP ||
+OMNI_NODISCARD static inline bool omni_span_find_span(                                                               // | || [B.1.2] FN_FSP1 ||
+    const void *hay, size_t hay_len, const void *needle, size_t needle_len,                                          // | || [B.1.2] FN_FSP2 ||
+    size_t *OMNI_RESTRICT out_idx) OMNI_NOEXCEPT {                                                                   // | || [B.1.2] FN_FSP3 ||
+  const uint8_t *ph = (const uint8_t *)hay;                                                                          // | || [B.1.2] FSP_PH  ||
+  const uint8_t *pn = (const uint8_t *)needle;                                                                       // | || [B.1.2] FSP_PN  ||
+  size_t i = 0U;                                                                                                     // | || [B.1.2] FSP_I   ||
+  if ((ph == OMNI_NULL) || (pn == OMNI_NULL) || (out_idx == OMNI_NULL) || (needle_len == 0U)                         // | || [B.1.2] FSP_CK1 ||
+      || (hay_len < needle_len)) {                                                                                   // | || [B.1.2] FSP_CK2 ||
+    return false;                                                                                                    // | || [B.1.2] FSP_F1  ||
+  }                                                                                                                  // | || [B.1.2] FSP_ECK ||
+  for (i = 0U; i <= (hay_len - needle_len); ++i) {                                                                   // | || [B.1.2] FSP_LP  ||
+    if ((ph[i] == pn[0]) && omni_span_bytes_eq(ph + i, pn, needle_len)) {                                            // | || [B.1.2] FSP_HIT ||
+      *out_idx = i;                                                                                                  // | || [B.1.2] FSP_WR  ||
+      return true;                                                                                                   // | || [B.1.2] FSP_OK  ||
+    }                                                                                                                // | || [B.1.2] FSP_EH  ||
+  }                                                                                                                  // | || [B.1.2] FSP_ELP ||
+  return false;                                                                                                    // ==| || [B.1.2] FSP_RET ||
+}                                                                                                                    // | || [B.1.2] END_FSP ||
+/** @brief Return true when ch is ASCII horizontal whitespace (' ', '\t', or '\r'). */                               // | || [B.1.2] DOC_HSP ||
+OMNI_NODISCARD static inline bool omni_is_ascii_hspace(char ch) OMNI_NOEXCEPT {                                      // | || [B.1.2] FN_HSP  ||
+  return (ch == (char)OMNI_BYTES_ASCII_SPACE) || (ch == (char)OMNI_BYTES_ASCII_TAB)                                  // | || [B.1.2] HSP_A   ||
+      || (ch == (char)OMNI_BYTES_ASCII_CR);                                                                        // ==| || [B.1.2] HSP_B   ||
+}                                                                                                                    // | || [B.1.2] END_HSP ||
+/** @brief Trim leading/trailing ASCII horizontal whitespace into [*out_lo, *out_hi) atomically. */                  // | || [B.1.2] DOC_TRM ||
+OMNI_NODISCARD static inline bool omni_trim_ascii_span(                                                              // | || [B.1.2] FN_TRM1 ||
+    const char *ptr, size_t len, size_t *OMNI_RESTRICT out_lo,                                                       // | || [B.1.2] FN_TRM2 ||
+    size_t *OMNI_RESTRICT out_hi) OMNI_NOEXCEPT {                                                                    // | || [B.1.2] FN_TRM3 ||
+  size_t lo = 0U;                                                                                                    // | || [B.1.2] TRM_LO  ||
+  size_t hi = len;                                                                                                   // | || [B.1.2] TRM_HI  ||
+  if ((out_lo == OMNI_NULL) || (out_hi == OMNI_NULL) || ((len > 0U) && (ptr == OMNI_NULL))) {                        // | || [B.1.2] TRM_CK  ||
+    return false;                                                                                                    // | || [B.1.2] TRM_F1  ||
+  }                                                                                                                  // | || [B.1.2] TRM_ECK ||
+  while ((lo < hi) && omni_is_ascii_hspace(ptr[lo])) {                                                               // | || [B.1.2] TRM_LP1 ||
+    lo += 1U;                                                                                                        // | || [B.1.2] TRM_INC ||
+  }                                                                                                                  // | || [B.1.2] TRM_EL1 ||
+  while ((hi > lo) && omni_is_ascii_hspace(ptr[hi - 1U])) {                                                          // | || [B.1.2] TRM_LP2 ||
+    hi -= 1U;                                                                                                        // | || [B.1.2] TRM_DEC ||
+  }                                                                                                                  // | || [B.1.2] TRM_EL2 ||
+  *out_lo = lo;                                                                                                      // | || [B.1.2] TRM_WLO ||
+  *out_hi = hi;                                                                                                      // | || [B.1.2] TRM_WHI ||
+  return true;                                                                                                     // ==| || [B.1.2] TRM_RET ||
+}                                                                                                                    // | || [B.1.2] END_TRM ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 // || +---[ B.2: <Triangle> Volatile Scrub, Constant-Time Compare & Policy Resolver | Z=0 SECURITY SURFACE ]------------+ || [B.2] SCRUB_CT  ||
 // || | DOC: WHAT - Wipes stack buffers via volatile stores & compares CT spans (B.2.1); resolves 8B policy cards (B22).| || [B.2] DOC_WHAT  ||
 // || | DOC: WHY  - Dogfoods triad.h 4-Signal Quad: disarming 0x08 SCRUB halts (-2) & faults never mutate caller sinks. | || [B.2] DOC_WHY   ||
-// || | DOC: HOW  - B.2.1 emits volatile memzero & branchless XOR diff; B.2.2 validates before writing OMNI_RESTRICT.   | || [B.2] DOC_HOW   ||
-// || | ---[ B.2.1: Non-Eliding Volatile Zero Scrub & Branchless Constant-Time Compare ]------------------------------- | || [B.2.1] SEC_FNS ||
-/** @brief Scrub cap bytes at dst to zero via volatile writes immune to dead-store elision. */                       // | || [B.2.1] DOC_ZM  ||
+// || | DOC: HOW  - B.2.1 uses order.h write/read_once + launder + barrier; B.2.2 validates before OMNI_RESTRICT writes.| || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Fast Non-Volatile Zero, Volatile Zero Scrub & Branchless Constant-Time Compare ]------------------  | || [B.2.1] SEC_FNS ||
+/** @brief Fast non-volatile zero-fill for non-secret PODs & cursors replacing memset(..., 0, n). */                 // | || [B.2.1] DOC_ZB  ||
+static inline void omni_zero_bytes(void *dst, size_t cap) OMNI_NOEXCEPT {                                            // | || [B.2.1] FN_ZB   ||
+  uint8_t *p = (uint8_t *)dst;                                                                                       // | || [B.2.1] ZB_PTR  ||
+  size_t i = 0U;                                                                                                     // | || [B.2.1] ZB_I    ||
+  if (p == OMNI_NULL) {                                                                                              // | || [B.2.1] ZB_NULL ||
+    return;                                                                                                          // | || [B.2.1] ZB_RET  ||
+  }                                                                                                                  // | || [B.2.1] ZB_ENUL ||
+  for (i = 0U; i < cap; ++i) {                                                                                       // | || [B.2.1] ZB_LOOP ||
+    p[i] = 0U;                                                                                                       // | || [B.2.1] ZB_CLR  ||
+  }                                                                                                                  // | || [B.2.1] ZB_ELP  ||
+}                                                                                                                    // | || [B.2.1] END_ZB  ||
+/** @brief Scrub cap bytes at dst via order.h write_once_u8 + compiler barrier (no dead-store). */                   // | || [B.2.1] DOC_ZM  ||
 static inline void omni_memzero_fixed(void *dst, size_t cap) OMNI_NOEXCEPT {                                         // | || [B.2.1] FN_ZM   ||
-  volatile uint8_t *p = (volatile uint8_t *)dst;                                                                     // | || [B.2.1] ZM_PTR  ||
+  uint8_t *p = (uint8_t *)dst;                                                                                       // | || [B.2.1] ZM_PTR  ||
   size_t i = 0U;                                                                                                     // | || [B.2.1] ZM_I    ||
   if (p == OMNI_NULL) {                                                                                              // | || [B.2.1] ZM_NULL ||
     return;                                                                                                          // | || [B.2.1] ZM_RET  ||
   }                                                                                                                  // | || [B.2.1] ZM_ENUL ||
   for (i = 0U; i < cap; ++i) {                                                                                       // | || [B.2.1] ZM_LOOP ||
-    p[i] = 0U;                                                                                                       // | || [B.2.1] ZM_CLR  ||
+    omni_write_once_u8(&p[i], 0U);                                                                                   // | || [B.2.1] ZM_CLR  ||
   }                                                                                                                  // | || [B.2.1] ZM_ELP  ||
+  omni_compiler_barrier();                                                                                           // | || [B.2.1] ZM_BAR  ||
 }                                                                                                                    // | || [B.2.1] END_ZM  ||
-/** @brief Compare two uint8_t buffers of len bytes in constant time without secret branches. */                     // | || [B.2.1] DOC_CT  ||
+/** @brief Compare two uint8_t buffers in constant time via read_once_u8 + order_launder_u8. */                      // | || [B.2.1] DOC_CT  ||
 OMNI_NODISCARD static inline bool omni_ct_bytes_eq(                                                                  // | || [B.2.1] FN_CT   ||
     const uint8_t *a,                                                                                                // | || [B.2.1] CT_P1   ||
     const uint8_t *b,                                                                                                // | || [B.2.1] CT_P2   ||
@@ -416,10 +535,48 @@ OMNI_NODISCARD static inline bool omni_ct_bytes_eq(                             
     return false;                                                                                                    // | || [B.2.1] CT_RET0 ||
   }                                                                                                                  // | || [B.2.1] CT_ENUL ||
   for (i = 0U; i < len; ++i) {                                                                                       // | || [B.2.1] CT_LOOP ||
-    diff = (uint8_t)(diff | (uint8_t)(a[i] ^ b[i]));                                                                 // | || [B.2.1] CT_XOR  ||
+    const uint8_t bx = (uint8_t)(omni_read_once_u8(&a[i]) ^ omni_read_once_u8(&b[i]));                               // | || [B.2.1] CT_RD   ||
+    diff = (uint8_t)(diff | bx);                                                                                     // | || [B.2.1] CT_XOR  ||
   }                                                                                                                  // | || [B.2.1] CT_ELP  ||
+  diff = omni_order_launder_u8(diff);                                                                                // | || [B.2.1] CT_LND  ||
+  omni_compiler_barrier();                                                                                           // | || [B.2.1] CT_BAR  ||
   return diff == 0U;                                                                                               // ==| || [B.2.1] CT_RET  ||
 }                                                                                                                    // | || [B.2.1] END_CT  ||
+/** @brief Single-read volatile TOCTOU snapshot into dst with overlap guard & zero-tail pad. */                      // | || [B.2.1] DOC_FRZ ||
+OMNI_NODISCARD static inline enum omnicode_bytes_status omni_freeze_span_once(                                       // | || [B.2.1] FN_FRZ1 ||
+    void *dst,                                                                                                       // | || [B.2.1] FRZ_P1  ||
+    size_t dst_cap,                                                                                                  // | || [B.2.1] FRZ_P2  ||
+    const volatile void *src,                                                                                        // | || [B.2.1] FRZ_P3  ||
+    size_t len) OMNI_NOEXCEPT {                                                                                      // | || [B.2.1] FRZ_P4  ||
+  uint8_t *d = (uint8_t *)dst;                                                                                       // | || [B.2.1] FRZ_DP  ||
+  const volatile uint8_t *s = (const volatile uint8_t *)src;                                                         // | || [B.2.1] FRZ_SP  ||
+  const uintptr_t d_addr = (uintptr_t)dst;                                                                           // | || [B.2.1] FRZ_DA  ||
+  const uintptr_t s_addr = (uintptr_t)src;                                                                           // | || [B.2.1] FRZ_SA  ||
+  const uintptr_t umax = ~((uintptr_t)0U);                                                                           // | || [B.2.1] FRZ_UM  ||
+  size_t i = 0U;                                                                                                     // | || [B.2.1] FRZ_I   ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.2.1] FRZ_CK1 ||
+      (dst == OMNI_NULL) || (src == OMNI_NULL) || (len > dst_cap)                                                    // | || [B.2.1] FRZ_CK2 ||
+          || (len > (size_t)OMNI_BYTES_SPAN_ABS_MAX)                                                                 // | || [B.2.1] FRZ_CK3 ||
+          || (dst_cap > (size_t)OMNI_BYTES_SPAN_ABS_MAX),                                                            // | || [B.2.1] FRZ_CK4 ||
+      OMNI_BYTES_ROLLBACK);                                                                                          // | || [B.2.1] FRZ_THW ||
+  if ((dst_cap > 0U) && (len > 0U)) {                                                                                // | || [B.2.1] FRZ_OV1 ||
+    const bool d_wrap = ((uintptr_t)dst_cap > (umax - d_addr));                                                      // | || [B.2.1] FRZ_DW  ||
+    const bool s_wrap = ((uintptr_t)len > (umax - s_addr));                                                          // | || [B.2.1] FRZ_SW  ||
+    const bool overlap =                                                                                             // | || [B.2.1] FRZ_OV2 ||
+        ((d_addr >= s_addr) && ((d_addr - s_addr) < (uintptr_t)len))                                                 // | || [B.2.1] FRZ_OV3 ||
+        || ((s_addr >= d_addr) && ((s_addr - d_addr) < (uintptr_t)dst_cap));                                         // | || [B.2.1] FRZ_OV4 ||
+    OMNI_THROW_IF(d_wrap || s_wrap || overlap, OMNI_BYTES_ROLLBACK);                                                 // | || [B.2.1] FRZ_OTH ||
+  }                                                                                                                  // | || [B.2.1] FRZ_EOV ||
+  for (i = 0U; i < len; ++i) {                                                                                       // | || [B.2.1] FRZ_LP1 ||
+    d[i] = s[i];                                                                                                     // | || [B.2.1] FRZ_RD  ||
+  }                                                                                                                  // | || [B.2.1] FRZ_EL1 ||
+  for (; i < dst_cap; ++i) {                                                                                         // | || [B.2.1] FRZ_LP2 ||
+    d[i] = 0U;                                                                                                       // | || [B.2.1] FRZ_PAD ||
+  }                                                                                                                  // | || [B.2.1] FRZ_EL2 ||
+  omni_compiler_barrier();                                                                                           // | || [B.2.1] FRZ_BAR ||
+  OMNI_CLEAR_IF(len > 0U, OMNI_BYTES_PROCEED);                                                                       // | || [B.2.1] FRZ_CLR ||
+  return OMNI_BYTES_AWAIT;                                                                                         // ==| || [B.2.1] FRZ_AWT ||
+}                                                                                                                    // | || [B.2.1] END_FRZ ||
 // || | ---[ B.2.2: Stack-Only 8B Byte Policy Validator & Validate-Before-Write Atomic Resolver ]---------------------- | || [B.2.2] RESOLVE ||
 /** @brief Validate 8B byte policy card: +1 PROCEED, -1 ROLLBACK (skew/cap), -2 HALT (no scrub). */                  // | || [B.2.2] DOC_VAL ||
 OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [B.2.2] RET_VAL ||
@@ -444,7 +601,7 @@ omni_bytes_validate_cfg(const omnicode_bytes_cfg_t *cfg) OMNI_NOEXCEPT {        
   return OMNI_BYTES_PROCEED;                                                                                       // ==| || [B.2.2] OK_RET  ||
 }                                                                                                                    // | || [B.2.2] END_VAL ||
 /**
- * @brief Resolve Leaf 3B byte-primitive policy card and provenance atomically into stack sinks.
+ * @brief Resolve Leaf 4B byte-primitive policy card and provenance atomically into stack sinks.
  * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 fallback rung).
  * @param[out] out_cfg Non-null, non-aliasing sink written ONLY after validation clears.
  * @param[out] out_src Optional non-aliasing sink for fallback/config/data provenance.
@@ -520,7 +677,7 @@ omni_bytes_protocol_status(const omnicode_bytes_cfg_t *cfg) OMNI_NOEXCEPT {     
 // ||   : For Everyday Builders: Copies strings cleanly with zero-padding, wipes sensitive memory without compiler      : || [B.4] HUMAN     ||
 // ||   :   shortcuts, and compares byte spans safely with zero standard C library dependencies.                        : || [B.4] HUMAN+    ||
 // ||   : For Systems Programmers & Architects: Pure Y-Space lowering 255B-clamped copy, bounded slice/literal eq,      : || [B.4] ENGINE    ||
-// ||   :   volatile scrub, CT compare, atomic OMNI_RESTRICT policy resolution & 4096B-clamped eval_span over triad.h.  : || [B.4] ENGINE+   ||
+// ||   :   order-hardened scrub/CT compare, atomic OMNI_RESTRICT policy & 4096B-clamped eval_span over order.h (0x57). : || [B.4] ENGINE+   ||
 // ||   : @body_contract class=c_header | archetype=operational | subsystems=3 | zero_heap=true | omni_null=true        : || [B.4] CONTRACT  ||
 // ||   : @body_contract+ no_leak=true                                                                                  : || [B.4] CONTRACT+ ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.4] FLOOR     ||
@@ -531,8 +688,8 @@ omni_bytes_protocol_status(const omnicode_bytes_cfg_t *cfg) OMNI_NOEXCEPT {     
 // || Level 2 Rooms: [A.0] Index | [A.1] Always | [A.2] Never | [A.3] Triad | [A.4] Emerge+DAR | [A.5] Proof | [A.6] WHY  || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ A.0: QA INDEX & Bytes 4x4 State Bench (class=c_header | A.0 -> A.1..A.6 | AUDIT --> CLOSING) | Z=0 BENCH ]--+ || [A.0] QA_INDEX  ||
-// || | - [class]  c_header : Freestanding C99..C23 + C++11..23 + ASM Leaf 3B T4 bench (domain=prelude | subsystems=3). | || [A.0] HOST_CLS  ||
-// || | - [A.1]    [VERIFY]   Always Pass   : 9 OMNI_STATIC_ASSERT pins & sec1_always_pass (0x07 independent of width). | || [A.0] ITEM_1    ||
+// || | - [class]  c_header : Freestanding C99..C23 + C++11..23 + ASM Leaf 4B T4 bench (domain=prelude | subsystems=3). | || [A.0] HOST_CLS  ||
+// || | - [A.1]    [VERIFY]   Always Pass   : 9 OMNI_STATIC_ASSERT pins & sec1_always_pass (0x17 indep of width/bits).  | || [A.0] ITEM_1    ||
 // || | - [A.2]    [VALIDATE] Never Fail    : Fault-inversion (-1 rollback vs -2 no-scrub), 255B clamp & self_audit().  | || [A.0] ITEM_2    ||
 // || | - [A.3]    [TRIAD]    Live Relations: OMNI_TRIPWIRE & triad_gate check byte provenance & 4096B wall (+1/0/-1/-2)| || [A.0] ITEM_3    ||
 // || | - [A.4]    [EMERGE]   1-Layer Up    : 0B/1B/4097B edges, t4_meet laws, Floor 0/2/3 seams & DAR_MAP table.       | || [A.0] ITEM_4    ||
@@ -541,15 +698,15 @@ omni_bytes_protocol_status(const omnicode_bytes_cfg_t *cfg) OMNI_NOEXCEPT {     
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 #ifndef __ASSEMBLER__                                                                                                // | || [!] ASM_GUARD   ||
 // || +---[ A.1: [VERIFY] Section 1 - Always Pass (Static ABI, Span Walls & Scrub Lock Pins) | Z=0 ALWAYS_PASS ]--------+ || [A.1] VERIFY    ||
-// || | DOC: WHAT - Locks 9 zero-cost OMNI_STATIC_ASSERT calipers + sec1_always_pass() over 0x07 baton & 0x08 SCRUB.    | || [A.1] DOC_WHAT  ||
-// || | DOC: WHY  - Any broken Rev 5, uint8_t=1B, disarmed 0x08 SCRUB, or Leaf 0..2 fracture halts at compile/t0.       | || [A.1] DOC_WHY   ||
-// || | DOC: HOW  - A.1.1 lowers across C99..C23 & C++11..23; A.1.2 checks 0x07 (never width.h) to preserve 0x17 DAG.   | || [A.1] DOC_HOW   ||
-// || | T4_COND A.1: +1=PROCEED (9 static pins + Leaf 0..2 batons + 0x08 SCRUB lock) | 0=AWAIT (O.4.1 injected hold)    | || [A.1] T4_COND1  ||
-// || | T4_COND A.1+ -1=ROLLBACK (copy-cap corridor ordering skew) | NULL=HALT (Leaf 0..2 unready, Rev 5 or no SCRUB)   | || [A.1] T4_COND2  ||
+// || | DOC: WHAT - Locks 9 zero-cost OMNI_STATIC_ASSERT calipers + sec1_always_pass() over 0x17 baton & 0x08 SCRUB.    | || [A.1] DOC_WHAT  ||
+// || | DOC: WHY  - Any broken Rev 5, uint8_t=1B, disarmed 0x08 SCRUB, or Leaf 0..3B fracture halts at compile/t0.      | || [A.1] DOC_WHY   ||
+// || | DOC: HOW  - A.1.1 lowers across C99..C23 & C++11..23; A.1.2 checks 0x17 (no width/bits) to keep 0x57 DAG pure.  | || [A.1] DOC_HOW   ||
+// || | T4_COND A.1: +1=PROCEED (9 static pins + Leaf 0..3B batons + 0x08 SCRUB lock) | 0=AWAIT (O.4.1 injected hold)   | || [A.1] T4_COND1  ||
+// || | T4_COND A.1+ -1=ROLLBACK (copy-cap corridor ordering skew) | NULL=HALT (Leaf 0..3B unready, Rev 5 or no SCRUB)  | || [A.1] T4_COND2  ||
 // || | ---[ A.1.1: Nine Compile-Time Rev 5, Byte Walls, Mode Bits, Baton, POD & Twin-Rail Lattice Calipers ]---------- | || [A.1.1] PINS    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] REV_OPN ||
     (OMNI_BYTES_INTERFACE_REV == OMNI_U_CONST(5)) && (OMNI_PRELUDE_BYTES_REV == OMNI_U_CONST(5)),                    // | || [A.1.1] REV_A   ||
-    prelude_bytes_rev_pin, "Floor 0 Leaf 3B bytes must preserve Rev 5 ABI parity"                                    // | || [A.1.1] REV_MSG ||
+    prelude_bytes_rev_pin, "Floor 0 Leaf 4B bytes must preserve Rev 5 ABI parity"                                    // | || [A.1.1] REV_MSG ||
 );                                                                                                                 // ==| || [A.1.1] REV_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] U8_OPN  ||
     (sizeof(uint8_t) == 1U) && (sizeof(char) == 1U),                                                                 // | || [A.1.1] U8_A    ||
@@ -579,11 +736,11 @@ OMNI_STATIC_ASSERT(                                                             
     prelude_bytes_corridor_pin, "Copy-cap corridor 1 <= MIN <= IDEAL <= MAX <= 255 must hold"                        // | || [A.1.1] COR_MSG ||
 );                                                                                                                 // ==| || [A.1.1] COR_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] POD_OPN ||
-    (OMNI_BYTES_BATON_BIT == OMNI_U_CONST(16)) && (OMNI_BYTES_UPSTREAM_MASK == OMNI_U_CONST(7))                      // | || [A.1.1] POD_A   ||
-        && (OMNI_BYTES_CUMULATIVE_MASK == OMNI_U_CONST(23))                                                          // | || [A.1.1] POD_B   ||
+    (OMNI_BYTES_BATON_BIT == OMNI_U_CONST(64)) && (OMNI_BYTES_UPSTREAM_MASK == OMNI_U_CONST(23))                     // | || [A.1.1] POD_A   ||
+        && (OMNI_BYTES_CUMULATIVE_MASK == OMNI_U_CONST(87))                                                          // | || [A.1.1] POD_B   ||
         && (sizeof(omnicode_bytes_cfg_t) == OMNI_BYTES_CFG_BYTES)                                                    // | || [A.1.1] POD_C   ||
         && (sizeof(omnicode_bytes_flight_card_t) == OMNI_BYTES_FLIGHT_CARD_BYTES),                                   // | || [A.1.1] POD_D   ||
-    bytes_pod_baton_pin, "Leaf 3B baton 0x10 over 0x07=0x17 and 8B/20B POD sizes must hold"                          // | || [A.1.1] POD_MSG ||
+    bytes_pod_baton_pin, "Leaf 4B baton 0x40 over 0x17=0x57 and 8B/20B POD sizes must hold"                          // | || [A.1.1] POD_MSG ||
 );                                                                                                                 // ==| || [A.1.1] POD_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SI_OPN  ||
     (OMNI_BYTES_HALT == -2) && (OMNI_BYTES_ROLLBACK == -1)                                                           // | || [A.1.1] SI_NEG  ||
@@ -595,21 +752,22 @@ OMNI_STATIC_ASSERT(                                                             
         && (OMNI_BYTES_CPI_CATCH == 0) && (OMNI_BYTES_CPI_CLEAR == 1),                                               // | || [A.1.1] CPI_POS ||
     prelude_bytes_cpi_lattice_pin, "CPI- quad lattice order (-2 < -1 < 0 < +1) must stay pinned"                     // | || [A.1.1] CPI_MSG ||
 );                                                                                                                 // ==| || [A.1.1] CPI_PIN ||
-// || | ---[ A.1.2: Section 1 Always-Pass Intake & Upstream Leaf 0..2 Baton Evaluator (0x17 Branch) ]------------------ | || [A.1.2] SEC1_EV ||
-/** @brief Check Section 1 Leaf 3B health, 0x07 batons (no width dep) & 0x08 SCRUB. @return T4. */                   // | || [A.1.2] DOC_S1  ||
+// || | ---[ A.1.2: Section 1 Always-Pass Intake & Upstream Leaf 0..3B Baton Evaluator (0x57 Branch) ]----------------- | || [A.1.2] SEC1_EV ||
+/** @brief Check Section 1 Leaf 4B health, 0x17 batons (no width/bits) & 0x08 SCRUB. @return T4. */                  // | || [A.1.2] DOC_S1  ||
 OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [A.1.2] RET_S1  ||
 omni_bytes_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {                                             // | || [A.1.2] FN_S1   ||
   const uint32_t rev = (uint32_t)OMNI_PRELUDE_BYTES_REV;                                                             // | || [A.1.2] S1_REV  ||
   const uint32_t dia_seal = (uint32_t)OMNI_PRELUDE_DIALECT_SEALED;                                                   // | || [A.1.2] S1_DIA  ||
   const uint32_t atr_seal = (uint32_t)OMNI_PRELUDE_ATTRS_SEALED;                                                     // | || [A.1.2] S1_ATR  ||
   const uint32_t trd_seal = (uint32_t)OMNI_PRELUDE_TRIAD_SEALED;                                                     // | || [A.1.2] S1_TRD  ||
+  const uint32_t ord_seal = (uint32_t)OMNI_PRELUDE_ORDER_SEALED;                                                     // | || [A.1.2] S1_ORD  ||
   const uint16_t c_min = (uint16_t)OMNI_BYTES_MIN_CAP;                                                               // | || [A.1.2] S1_CMN  ||
   const uint16_t c_idl = (uint16_t)OMNI_BYTES_IDEAL_CAP;                                                             // | || [A.1.2] S1_CID  ||
   const uint16_t c_max = (uint16_t)OMNI_BYTES_MAX_CAP;                                                               // | || [A.1.2] S1_CMX  ||
   const unsigned int def_m = (unsigned int)OMNI_BYTES_DEF_MODE;                                                      // | || [A.1.2] S1_DFM  ||
   const unsigned int scb_b = (unsigned int)OMNI_BYTES_MODE_SCRUB;                                                    // | || [A.1.2] S1_SCB  ||
   const bool injected = (OMNI_BYTES_CFG_INJECTED > 0);                                                               // | || [A.1.2] S1_INJ  ||
-  const bool base_ok = (dia_seal != 0U) && (atr_seal != 0U) && (trd_seal != 0U)                                      // | || [A.1.2] S1_BS1  ||
+  const bool base_ok = (dia_seal != 0U) && (atr_seal != 0U) && (trd_seal != 0U) && (ord_seal != 0U)                  // | || [A.1.2] S1_BS1  ||
       && (rev == (uint32_t)OMNI_BYTES_AXIOM_REV) && ((def_m & scb_b) != 0U);                                         // | || [A.1.2] S1_BS4  ||
   const bool ord_bad = (c_min > c_idl) || (c_idl > c_max)                                                            // | || [A.1.2] S1_ORD1 ||
       || (def_m > (unsigned int)OMNI_BYTES_MODE_ALL);                                                                // | || [A.1.2] S1_ORD2 ||
@@ -689,7 +847,41 @@ omni_bytes_sec2_never_fail(void) OMNI_NOEXCEPT {                                
       && (len == 4U) && (buf[7] == '\0') && omni_fixed_matches_lit(buf, len, "OMNI")                                 // | || [A.2.1] OP_LIT  ||
       && omni_fixed_bytes_eq(buf, len, "OMNI", 4U) && !omni_fixed_bytes_eq(buf, len, "OMN", 3U)                      // | || [A.2.1] OP_FEQ  ||
       && omni_span_bytes_eq(buf, "OMNI", 4U) && !omni_span_bytes_eq(OMNI_NULL, buf, 4U)                              // | || [A.2.1] OP_SEQ  ||
+      && (omni_cstr_len("OMNI") == 4U) && (omni_cstr_len((const char *)OMNI_NULL) == 0U)                             // | || [A.2.1] OP_SLN  ||
+      && (omni_cstr_nlen("OMNI", 2U) == 2U) && (omni_cstr_nlen("OMNI", 8U) == 4U)                                    // | || [A.2.1] OP_SNL  ||
       && omni_ct_bytes_eq(raw_a, raw_b, sizeof(raw_a));                                                              // | || [A.2.1] OP_CT1  ||
+  {                                                                                                                  // | || [A.2.1] EXT_OPN ||
+    char sp_buf[8];                                                                                                  // | || [A.2.1] SP_BUF  ||
+    size_t f_idx = 99U;                                                                                              // | || [A.2.1] F_IDX   ||
+    size_t t_lo = 0U;                                                                                                // | || [A.2.1] T_LO    ||
+    size_t t_hi = 0U;                                                                                                // | || [A.2.1] T_HI    ||
+    uint8_t sp_n = omni_copy_span_fixed(sp_buf, sizeof(sp_buf), "OMNI!", 4U);                                        // | || [A.2.1] SP_CPY  ||
+    ops_a = ops_a && (sp_n == 4U) && (sp_buf[4] == '\0') && (sp_buf[7] == '\0')                                      // | || [A.2.1] SP_CK1  ||
+        && omni_span_bytes_eq(sp_buf, "OMNI", 4U)                                                                    // | || [A.2.1] SP_CK2  ||
+        && (omni_copy_span_fixed(sp_buf, 3U, "OMNI", 4U) == 0U) && (sp_buf[0] == 'O')                                // | || [A.2.1] SP_CNY  ||
+        && omni_span_find_byte("OMNI", 4U, (uint8_t)'N', &f_idx) && (f_idx == 2U)                                    // | || [A.2.1] SP_FBY  ||
+        && !omni_span_find_byte("OMNI", 4U, (uint8_t)'Z', &f_idx) && (f_idx == 2U)                                   // | || [A.2.1] SP_FBM  ||
+        && omni_span_find_span("OMNI", 4U, "NI", 2U, &f_idx) && (f_idx == 2U)                                        // | || [A.2.1] SP_FSP  ||
+        && !omni_span_find_span("OMNI", 4U, "XX", 2U, &f_idx) && (f_idx == 2U)                                       // | || [A.2.1] SP_FSM  ||
+        && omni_trim_ascii_span(" \tOK\r ", 6U, &t_lo, &t_hi) && (t_lo == 2U) && (t_hi == 4U);                       // | || [A.2.1] SP_TRM  ||
+    omni_zero_bytes(sp_buf, sizeof(sp_buf));                                                                         // | || [A.2.1] SP_ZRO  ||
+    ops_a = ops_a && (sp_buf[0] == '\0') && (sp_buf[3] == '\0');                                                     // | || [A.2.1] SP_ZCK  ||
+    {                                                                                                                // | || [A.2.1] FRZ_OPN ||
+      uint8_t fz_src[4];                                                                                             // | || [A.2.1] FZ_SRC  ||
+      uint8_t fz_dst[8];                                                                                             // | || [A.2.1] FZ_DST  ||
+      fz_src[0] = 1U; fz_src[1] = 2U; fz_src[2] = 3U; fz_src[3] = 4U;                                                // | || [A.2.1] FZ_SET  ||
+      fz_dst[0] = 9U; fz_dst[7] = 9U;                                                                                // | || [A.2.1] FZ_CNY  ||
+      ops_a = ops_a                                                                                                  // | || [A.2.1] FZ_C0   ||
+          && (omni_freeze_span_once(fz_dst, 2U, fz_src, 4U) == OMNI_BYTES_ROLLBACK)                                  // | || [A.2.1] FZ_OVC  ||
+          && (fz_dst[0] == 9U)                                                                                       // | || [A.2.1] FZ_CN1  ||
+          && (omni_freeze_span_once(fz_dst, sizeof(fz_dst), fz_dst, 4U) == OMNI_BYTES_ROLLBACK)                      // | || [A.2.1] FZ_OVL  ||
+          && (fz_dst[0] == 9U)                                                                                       // | || [A.2.1] FZ_CN2  ||
+          && (omni_freeze_span_once(fz_dst, sizeof(fz_dst), fz_src, 4U) == OMNI_BYTES_PROCEED)                       // | || [A.2.1] FZ_OK   ||
+          && (fz_dst[0] == 1U) && (fz_dst[3] == 4U) && (fz_dst[4] == 0U) && (fz_dst[7] == 0U)                        // | || [A.2.1] FZ_PAD  ||
+          && (omni_freeze_span_once(fz_dst, sizeof(fz_dst), fz_src, 0U) == OMNI_BYTES_AWAIT)                         // | || [A.2.1] FZ_AWT  ||
+          && (fz_dst[0] == 0U);                                                                                      // | || [A.2.1] FZ_Z0   ||
+    }                                                                                                                // | || [A.2.1] FRZ_CLS ||
+  }                                                                                                                  // | || [A.2.1] EXT_CLS ||
   raw_b[3] = 9U;                                                                                                     // | || [A.2.1] FLIP_B  ||
   for (i = 0U; i < 259U; ++i) {                                                                                      // | || [A.2.1] LP_LS1  ||
     long_src[i] = 'A';                                                                                               // | || [A.2.1] LP_LS2  ||
@@ -729,7 +921,7 @@ omni_bytes_self_audit(void) OMNI_NOEXCEPT {                                     
 }                                                                                                                    // | || [A.2.1] END_SA  ||
 /** @brief Legacy bool self-audit bridge for Floor 0 prelude.h & c_prelude_test.c consumers. */                      // | || [A.2.1] DOC_LEG ||
 OMNI_NODISCARD static inline bool omni_prelude_bytes_self_audit(void) OMNI_NOEXCEPT {                                // | || [A.2.1] FN_LEG  ||
-  return omni_prelude_triad_self_audit() && (omni_bytes_self_audit() == OMNI_BYTES_PROCEED);                       // ==| || [A.2.1] LEG_RET ||
+  return omni_prelude_order_self_audit() && (omni_bytes_self_audit() == OMNI_BYTES_PROCEED);                       // ==| || [A.2.1] LEG_RET ||
 }                                                                                                                    // | || [A.2.1] END_LEG ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.2] END       ||
 // || +---[ A.3: [TRIAD] Section 3 - Live Relational Assertions & Signal Triad Gate | AUDIT --> CLOSING ]---------------+ || [A.3] TRIAD     ||
@@ -745,13 +937,13 @@ OMNI_TRIPWIRE(                                                                  
     prelude_bytes_leaf_wire,                                                                                         // | || [A.3.1] WIRE_3  ||
     "Tripwire: Floor 0 bytes 1B byte, Rev 5 & mandatory 0x08 SCRUB invariant must hold"                              // | || [A.3.1] WIRE_4  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_5  ||
-/**
- * @brief Run live relational provenance assertions through Leaf 3B's 4-Signal Quad interlock gate.
- * @param[in] probe_cfg Optional borrowed byte policy card (OMNI_NULL selects fallback rung).
- * @return PROCEED (+1 full 0x0F suite), AWAIT (0 fallback/step-down), ROLLBACK (-1), or HALT (-2).
- */                                                                                                                  // | || [A.3.1] DOC_TG  ||
-OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [A.3.1] RET_TG  ||
-omni_bytes_triad_gate(const omnicode_bytes_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                         // | || [A.3.1] FN_TG   ||
+/** @brief Single-pass internal bytes triad-gate core reusing caller-verified self_audit status. */                  // | || [A.3.1] DOC_TGC ||
+OMNI_NODISCARD static inline enum omnicode_bytes_status omni_bytes_triad_gate_core_(                                 // | || [A.3.1] FN_TGC1 ||
+    const omnicode_bytes_cfg_t *probe_cfg,                                                                           // | || [A.3.1] FN_TGC2 ||
+    bool self_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
+    omnicode_bytes_cfg_t *OMNI_RESTRICT out_res,                                                                     // | || [A.3.1] FN_TGC4 ||
+    omnicode_bytes_source_t *OMNI_RESTRICT out_src                                                                   // | || [A.3.1] FN_TGC5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.1] FN_TGC6 ||
   const omnicode_bytes_cfg_t def_cfg = OMNI_BYTES_DEFAULT_CFG;                                                       // | || [A.3.1] DEF_CF  ||
   const bool injected = (OMNI_BYTES_CFG_INJECTED > 0);                                                               // | || [A.3.1] INJ_FLG ||
   const omnicode_bytes_source_t exp_flb = OMNI_CATCH_OR(                                                             // | || [A.3.1] EXP_F1  ||
@@ -760,7 +952,7 @@ omni_bytes_triad_gate(const omnicode_bytes_cfg_t *probe_cfg) OMNI_NOEXCEPT {    
   omnicode_bytes_source_t src = OMNI_BYTES_SRC_FALLBACK;                                                             // | || [A.3.1] RES_SR  ||
   enum omnicode_bytes_status st;                                                                                     // | || [A.3.1] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.1] PRV_OK  ||
-  OMNI_TRIPWIRE_GATE(omni_bytes_self_audit() == OMNI_BYTES_PROCEED, OMNI_BYTES_HALT);                                // | || [A.3.1] S3_HLT  ||
+  OMNI_TRIPWIRE_GATE(self_ok, OMNI_BYTES_HALT);                                                                      // | || [A.3.1] S3_HLT  ||
   st = omni_bytes_resolve_cfg(probe_cfg, &resolved, &src);                                                           // | || [A.3.1] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_BYTES_HALT, OMNI_BYTES_HALT);                                                        // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_BYTES_ROLLBACK, OMNI_BYTES_ROLLBACK);                                                     // | || [A.3.1] RBK_THW ||
@@ -774,8 +966,20 @@ omni_bytes_triad_gate(const omnicode_bytes_cfg_t *probe_cfg) OMNI_NOEXCEPT {    
         && (resolved.mode_mask == def_cfg.mode_mask);                                                                // | || [A.3.1] PRV_F3  ||
   }                                                                                                                  // | || [A.3.1] PRV_EN  ||
   OMNI_THROW_IF(!prov_ok, OMNI_BYTES_ROLLBACK);                                                                      // | || [A.3.1] PRV_THW ||
+  if (out_res != OMNI_NULL) { *out_res = resolved; }                                                                 // | || [A.3.1] WR_RES  ||
+  if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [A.3.1] WR_SRC  ||
   OMNI_CLEAR_IF(st == OMNI_BYTES_PROCEED, OMNI_BYTES_PROCEED);                                                       // | || [A.3.1] CLR_RET ||
   return OMNI_CATCH_OR(st == OMNI_BYTES_PROCEED, OMNI_BYTES_PROCEED, OMNI_BYTES_AWAIT);                            // ==| || [A.3.1] CAT_RET ||
+}                                                                                                                    // | || [A.3.1] END_TGC ||
+/**
+ * @brief Run live relational provenance assertions through Leaf 4B's 4-Signal Quad interlock gate.
+ * @param[in] probe_cfg Optional borrowed byte policy card (OMNI_NULL selects fallback rung).
+ * @return PROCEED (+1 full 0x0F suite), AWAIT (0 fallback/step-down), ROLLBACK (-1), or HALT (-2).
+ */                                                                                                                  // | || [A.3.1] DOC_TG  ||
+OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [A.3.1] RET_TG  ||
+omni_bytes_triad_gate(const omnicode_bytes_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                         // | || [A.3.1] FN_TG   ||
+  return omni_bytes_triad_gate_core_(probe_cfg, omni_bytes_self_audit() == OMNI_BYTES_PROCEED,                       // | || [A.3.1] TG_DL1  ||
+      (omnicode_bytes_cfg_t *)OMNI_NULL, (omnicode_bytes_source_t *)OMNI_NULL);                                    // ==| || [A.3.1] TG_DL2  ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 /** @brief Section 3 alias delegating live byte assertions to omni_bytes_triad_gate(). */                            // | || [A.3.1] DOC_S3  ||
 OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [A.3.1] RET_S3  ||
@@ -839,12 +1043,17 @@ omni_bytes_edge_probe(void) OMNI_NOEXCEPT {                                     
       && (omni_bytes_t4_meet(OMNI_BYTES_AWAIT, OMNI_BYTES_ROLLBACK) == OMNI_BYTES_ROLLBACK)                          // | || [A.4.1] M_RBK   ||
       && (omni_bytes_t4_meet(OMNI_BYTES_PROCEED, OMNI_BYTES_AWAIT) == OMNI_BYTES_AWAIT)                              // | || [A.4.1] M_AWT   ||
       && (omni_bytes_t4_meet(OMNI_BYTES_PROCEED, OMNI_BYTES_PROCEED) == OMNI_BYTES_PROCEED);                         // | || [A.4.1] M_PRD   ||
-  nsc_st = omni_bytes_triad_gate(&no_scrub);                                                                         // | || [A.4.1] RUN_NSC ||
+  nsc_st = omni_bytes_triad_gate_core_(&no_scrub, true, (omnicode_bytes_cfg_t *)OMNI_NULL,                           // | || [A.4.1] RUN_NS1 ||
+      (omnicode_bytes_source_t *)OMNI_NULL);                                                                         // | || [A.4.1] RUN_NS2 ||
   OMNI_TRIPWIRE_GATE(nsc_st == OMNI_BYTES_HALT, OMNI_BYTES_HALT);                                                    // | || [A.4.1] EDG_HLT ||
-  state_ok = (omni_bytes_triad_gate(&act_cfg) == exp_act)                                                            // | || [A.4.1] ST_ACT  ||
-      && (omni_bytes_triad_gate(OMNI_NULL) == OMNI_BYTES_AWAIT)                                                      // | || [A.4.1] ST_NUL  ||
-      && (omni_bytes_triad_gate(&scrub_only) == OMNI_BYTES_AWAIT)                                                    // | || [A.4.1] ST_SCB  ||
-      && (omni_bytes_triad_gate(&over_mode) == OMNI_BYTES_ROLLBACK);                                                 // | || [A.4.1] ST_OVM  ||
+  state_ok = (omni_bytes_triad_gate_core_(&act_cfg, true, (omnicode_bytes_cfg_t *)OMNI_NULL,                         // | || [A.4.1] ST_AC1  ||
+                  (omnicode_bytes_source_t *)OMNI_NULL) == exp_act)                                                  // | || [A.4.1] ST_AC2  ||
+      && (omni_bytes_triad_gate_core_(OMNI_NULL, true, (omnicode_bytes_cfg_t *)OMNI_NULL,                            // | || [A.4.1] ST_NL1  ||
+              (omnicode_bytes_source_t *)OMNI_NULL) == OMNI_BYTES_AWAIT)                                             // | || [A.4.1] ST_NL2  ||
+      && (omni_bytes_triad_gate_core_(&scrub_only, true, (omnicode_bytes_cfg_t *)OMNI_NULL,                          // | || [A.4.1] ST_SC1  ||
+              (omnicode_bytes_source_t *)OMNI_NULL) == OMNI_BYTES_AWAIT)                                             // | || [A.4.1] ST_SC2  ||
+      && (omni_bytes_triad_gate_core_(&over_mode, true, (omnicode_bytes_cfg_t *)OMNI_NULL,                           // | || [A.4.1] ST_OV1  ||
+              (omnicode_bytes_source_t *)OMNI_NULL) == OMNI_BYTES_ROLLBACK);                                         // | || [A.4.1] ST_OV2  ||
   all_ok = span_ok && meet_ok && state_ok;                                                                           // | || [A.4.1] CHK_ALL ||
   return OMNI_CATCH_OR(all_ok, OMNI_BYTES_PROCEED, OMNI_BYTES_ROLLBACK);                                           // ==| || [A.4.1] EDG_RET ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
@@ -896,20 +1105,25 @@ omni_bytes_macro_from_ground(enum omnicode_bytes_status s_ground) OMNI_NOEXCEPT 
 /** @brief Evaluate Macro ground clarity over sec1/sec2/sec4 on CPI- rail; catches overrides. */                     // | || [A.5.1] DOC_MAC ||
 OMNI_NODISCARD static inline enum omnicode_bytes_cpi_signal                                                          // | || [A.5.1] RET_MAC ||
 omni_bytes_macro_clarity(void) OMNI_NOEXCEPT {                                                                       // | || [A.5.1] FN_MAC  ||
-  const enum omnicode_bytes_status s24 = omni_bytes_t4_meet(                                                         // | || [A.5.1] MAC_24  ||
-      omni_bytes_sec2_never_fail(), omni_bytes_edge_probe());                                                        // | || [A.5.1] MAC_C24 ||
-  const enum omnicode_bytes_status s_ground = omni_bytes_t4_meet(                                                    // | || [A.5.1] MAC_GND ||
-      omni_bytes_sec1_always_pass(true), s24);                                                                       // | || [A.5.1] MAC_CGN ||
+  const bool up_ok = ((uint32_t)OMNI_PRELUDE_DIALECT_SEALED != 0U)                                                   // | || [A.5.1] MAC_UP1 ||
+      && ((uint32_t)OMNI_PRELUDE_ATTRS_SEALED != 0U) && ((uint32_t)OMNI_PRELUDE_TRIAD_SEALED != 0U)                  // | || [A.5.1] MAC_UP2 ||
+      && ((uint32_t)OMNI_PRELUDE_ORDER_SEALED != 0U) && omni_order_is_ready();                                       // | || [A.5.1] MAC_UP3 ||
+  enum omnicode_bytes_status s24;                                                                                    // | || [A.5.1] MAC_24  ||
+  enum omnicode_bytes_status s_ground;                                                                               // | || [A.5.1] MAC_GND ||
+  OMNI_TRIPWIRE_GATE(up_ok, OMNI_BYTES_CPI_TRIP);                                                                    // | || [A.5.1] MAC_TRP ||
+  s24 = omni_bytes_t4_meet(omni_bytes_sec2_never_fail(), omni_bytes_edge_probe());                                   // | || [A.5.1] MAC_C24 ||
+  s_ground = omni_bytes_t4_meet(omni_bytes_sec1_always_pass(true), s24);                                             // | || [A.5.1] MAC_CGN ||
   return omni_bytes_macro_from_ground(s_ground);                                                                   // ==| || [A.5.1] MAC_RET ||
 }                                                                                                                    // | || [A.5.1] END_MAC ||
-/** @brief Combine all 4 bytes proof sections via T4 meet-lattice. @return +1, 0, -1, or -2. */                      // | || [A.5.1] DOC_VRD ||
+/** @brief Combine all 4 bytes proof sections via T4 meet-lattice (single-pass sec2). */                             // | || [A.5.1] DOC_VRD ||
 OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [A.5.1] RET_VRD ||
 omni_bytes_audit_verdict(const omnicode_bytes_cfg_t *cfg) OMNI_NOEXCEPT {                                            // | || [A.5.1] FN_VRD  ||
-  const enum omnicode_bytes_status s12 = omni_bytes_t4_meet(                                                         // | || [A.5.1] MEET_12 ||
-      omni_bytes_sec1_always_pass(true), omni_bytes_sec2_never_fail());                                              // | || [A.5.1] CALL_12 ||
-  const enum omnicode_bytes_status s34 = omni_bytes_t4_meet(                                                         // | || [A.5.1] MEET_34 ||
-      omni_bytes_triad_gate(cfg), omni_bytes_edge_probe());                                                          // | || [A.5.1] CALL_34 ||
-  return omni_bytes_t4_meet(s12, s34);                                                                             // ==| || [A.5.1] MEET_OK ||
+  const enum omnicode_bytes_status s1 = omni_bytes_sec1_always_pass(true);                                           // | || [A.5.1] VRD_S1  ||
+  const enum omnicode_bytes_status s2 = omni_bytes_sec2_never_fail();                                                // | || [A.5.1] VRD_S2  ||
+  const enum omnicode_bytes_status s3 = omni_bytes_triad_gate_core_(cfg, s2 == OMNI_BYTES_PROCEED,                   // | || [A.5.1] VRD_S3A ||
+      (omnicode_bytes_cfg_t *)OMNI_NULL, (omnicode_bytes_source_t *)OMNI_NULL);                                      // | || [A.5.1] VRD_S3B ||
+  const enum omnicode_bytes_status s4 = omni_bytes_edge_probe();                                                     // | || [A.5.1] VRD_S4  ||
+  return omni_bytes_t4_meet(omni_bytes_t4_meet(s1, s2), omni_bytes_t4_meet(s3, s4));                               // ==| || [A.5.1] MEET_OK ||
 }                                                                                                                    // | || [A.5.1] END_VRD ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [A.5] ASM_END   ||
 // || | PROOF_SHEET: SEC1_ALWAYS_PASS=+1:CLEAR | SEC2_NEVER_FAIL=+1:CLEAR | SEC3_ASSERTIONS=+1:CLEAR | SEC4=+1:CLEAR    | || [A.5] PS_SECS   ||
@@ -918,8 +1132,8 @@ omni_bytes_audit_verdict(const omnicode_bytes_cfg_t *cfg) OMNI_NOEXCEPT {       
 // ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [A.6] WHY       ||
 // ||   : For Everyday Builders: Proves fixed copy never wraps past 255B, volatile wipes clear stack memory cleanly,    : || [A.6] HUMAN     ||
 // ||   :   and constant-time checks stop >4096B or null inputs without mutating caller memory before Block 5 seals out.: || [A.6] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Live Leaf 3B [BYTES] 4x4 state-machine bench pinning 9 static asserts,  : || [A.6] ENGINE    ||
-// ||   :   1 compile-time OMNI_TRIPWIRE, active 4-Signal Quad gating, 0x17 independence, Macro CPI- clarity & DAR_MAP. : || [A.6] ENGINE+   ||
+// ||   : For Systems Programmers & Architects: Live Leaf 4B [BYTES] 4x4 state-machine bench pinning 9 static asserts,  : || [A.6] ENGINE    ||
+// ||   :   1 compile-time OMNI_TRIPWIRE, active 4-Signal Quad gating, 0x57 independence, Macro CPI- clarity & DAR_MAP. : || [A.6] ENGINE+   ||
 // ||   : @audit_contract class=c_header | domain=prelude | subsystems=3 | archetype=c_header_abi                       : || [A.6] CONTRACT  ||
 // ||   : @audit_contract+ verify=static_asserts | validate=self_audit | static_asserts=10 | self_audit=true            : || [A.6] CONTRACT+ ||
 // ||   : @audit_contract+ signal_triad=true | t4_tripwires=true | t4_conditions=true | four_sections=true              : || [A.6] CONTR_3   ||
@@ -930,11 +1144,11 @@ omni_bytes_audit_verdict(const omnicode_bytes_cfg_t *cfg) OMNI_NOEXCEPT {       
 // +======================================================================================================================+===================+
 
 // +======================================================================================================================+===================+
-// || BLOCK 5: CLOSING BLOCK | [Z:+1] OUTPUT PORT & TWIN-RAIL GATE | AUDIT --> CLOSING | Leaf 3B Baton   | [Z:+1] CLOSING || [Z:+1] CLOSING  ||
+// || BLOCK 5: CLOSING BLOCK | [Z:+1] OUTPUT PORT & TWIN-RAIL GATE | AUDIT --> CLOSING | Leaf 4B Baton   | [Z:+1] CLOSING || [Z:+1] CLOSING  ||
 // || Level 2 Rooms: [C.0] Index | [C.1] Sandwich & Flight Card | [C.2] Safe-Stop | [C.3] Record | [C.4] Commit | [C.5]   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ C.0: CLOSING INDEX & Form-Aware Port Map (class=c_header | C.0 -> C.1..C.5 | AUDIT --> CLOSING) | Z=0 MAP ]-+ || [C.0] INDEX     ||
-// || | - [class]  c_header : Freestanding C99..C23 + C++11..23 + ASM Leaf 3B closing port (baton 0x17 -> prelude/scan).| || [C.0] HOST_CLS  ||
+// || | - [class]  c_header : Freestanding C99..C23 + C++11..23 + ASM Leaf 4B closing port (baton 0x57 -> prelude/scan).| || [C.0] HOST_CLS  ||
 // || | - [C.1]    [PLAY] [EXEC] Sandwich & Flight Card : Emits 20B Flight Card, gates execute() via Block 4, is_ready. | || [C.0] ITEM_1    ||
 // || | - [C.2]    [PROJECT]     Safe-Stop & Twin Rails : 4 T4 exits, Macro CPI- <-> Micro -SI & Closing<--Audit<--Body.| || [C.0] ITEM_2    ||
 // || | - [C.3]    [RECORD]      Proof Card & Closures  : PROOF_CARD, HEADER_ID/SEALED latches & extern "C" closure.    | || [C.0] ITEM_3    ||
@@ -943,24 +1157,26 @@ omni_bytes_audit_verdict(const omnicode_bytes_cfg_t *cfg) OMNI_NOEXCEPT {       
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 // || +---[ C.1: [PLAY] [EXEC] Sandwich-Effect Byte Primitives Execution & 20B Flight Card | Z=0 EXECUTION ]------------+ || [C.1] PLAY      ||
 // || | DOC: WHAT - Synthesizes the 20B Flight Card, gates execute() through Block 4, and proves readiness via is_ready.| || [C.1] DOC_WHAT  ||
-// || | DOC: WHY  - Ensures baton 0x17 passes independently of width.h only after verified 0x08 SCRUB & Leaf 0..2 ready.| || [C.1] DOC_WHY   ||
-// || | DOC: HOW  - C.1.1 meets Macro CPI- clarity (sec1/sec2/sec4) with Micro -SI (A.3) & Leaf 0..2 batons pre-resolve.| || [C.1] DOC_HOW   ||
+// || | DOC: WHY  - Ensures baton 0x57 passes independently of width/bits only after 0x08 SCRUB & Leaf 0..3B ready.     | || [C.1] DOC_WHY   ||
+// || | DOC: HOW  - C.1.1 meets Macro CPI- clarity (sec1/sec2/sec4) with Micro -SI (A.3) & Leaf 0..3B batons single-pass| || [C.1] DOC_HOW   ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.1] NO_ASM    ||
 // || | ---[ C.1.1: Live 20B Flight-Card Synthesis, Sandwich-Effect Execution Gate & Readiness Probe ]----------------- | || [C.1.1] EXEC    ||
-/** @brief Populate Leaf 3B 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x07 batons. */                  // | || [C.1.1] DOC_FC  ||
-OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [C.1.1] RET_FC  ||
-omni_bytes_flight_card(                                                                                              // | || [C.1.1] FN_FC1  ||
-    const omnicode_bytes_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FC2  ||
-    omnicode_bytes_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FC3  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+/** @brief Single-pass Leaf 4B Flight Card synthesizer returning resolved cfg/src (1x resolve). */                   // | || [C.1.1] DOC_FCR ||
+OMNI_NODISCARD static inline enum omnicode_bytes_status omni_bytes_flight_card_resolved_(                            // | || [C.1.1] FN_FCR1 ||
+    const omnicode_bytes_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FCR2 ||
+    omnicode_bytes_flight_card_t *OMNI_RESTRICT out_card,                                                            // | || [C.1.1] FN_FCR3 ||
+    omnicode_bytes_cfg_t *OMNI_RESTRICT out_res,                                                                     // | || [C.1.1] FN_FCR4 ||
+    omnicode_bytes_source_t *OMNI_RESTRICT out_src                                                                   // | || [C.1.1] FN_FCR5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCR6 ||
   omnicode_bytes_cfg_t res_cfg = OMNI_BYTES_DEFAULT_CFG;                                                             // | || [C.1.1] RES_CF  ||
   omnicode_bytes_source_t res_src = OMNI_BYTES_SRC_FALLBACK;                                                         // | || [C.1.1] RES_SR  ||
   const uint32_t dia_seal = (uint32_t)OMNI_PRELUDE_DIALECT_SEALED;                                                   // | || [C.1.1] DIA_SL  ||
   const uint32_t atr_seal = (uint32_t)OMNI_PRELUDE_ATTRS_SEALED;                                                     // | || [C.1.1] ATR_SL  ||
   const uint32_t trd_seal = (uint32_t)OMNI_PRELUDE_TRIAD_SEALED;                                                     // | || [C.1.1] TRD_SL  ||
-  const bool trd_ok = (dia_seal != 0U) && (atr_seal != 0U) && (trd_seal != 0U)                                       // | || [C.1.1] TRD_OK1 ||
-      && omni_triad_is_ready();                                                                                      // | || [C.1.1] TRD_OK2 ||
-  const uint8_t up_mask = (uint8_t)OMNI_CATCH_OR(trd_ok, OMNI_BYTES_UPSTREAM_MASK, 0U);                              // | || [C.1.1] UP_MSK  ||
+  const uint32_t ord_seal = (uint32_t)OMNI_PRELUDE_ORDER_SEALED;                                                     // | || [C.1.1] ORD_SL  ||
+  const bool ord_ok = (dia_seal != 0U) && (atr_seal != 0U) && (trd_seal != 0U)                                       // | || [C.1.1] ORD_OK1 ||
+      && (ord_seal != 0U) && omni_order_is_ready();                                                                  // | || [C.1.1] ORD_OK2 ||
+  const uint8_t up_mask = (uint8_t)OMNI_CATCH_OR(ord_ok, OMNI_BYTES_UPSTREAM_MASK, 0U);                              // | || [C.1.1] UP_MSK  ||
   const bool up_ok = (up_mask == (uint8_t)OMNI_BYTES_UPSTREAM_MASK);                                                 // | || [C.1.1] UP_OK   ||
   enum omnicode_bytes_status s1;                                                                                     // | || [C.1.1] VAR_S1  ||
   enum omnicode_bytes_status s2;                                                                                     // | || [C.1.1] VAR_S2  ||
@@ -971,22 +1187,26 @@ omni_bytes_flight_card(                                                         
   enum omnicode_bytes_status final_st;                                                                               // | || [C.1.1] VAR_FN  ||
   uint8_t commit_ok = 0U;                                                                                            // | || [C.1.1] VAR_CM  ||
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
-  OMNI_THROW_IF(out_card == OMNI_NULL, OMNI_BYTES_ROLLBACK);                                                         // | || [C.1.1] NUL_THW ||
   s1 = omni_bytes_sec1_always_pass(true);                                                                            // | || [C.1.1] RUN_S1  ||
   s2 = omni_bytes_sec2_never_fail();                                                                                 // | || [C.1.1] RUN_S2  ||
-  s3 = omni_bytes_triad_gate(cfg);                                                                                   // | || [C.1.1] RUN_S3  ||
+  s3 = omni_bytes_triad_gate_core_(cfg, s2 == OMNI_BYTES_PROCEED, &res_cfg, &res_src);                               // | || [C.1.1] RUN_S3  ||
   s4 = omni_bytes_edge_probe();                                                                                      // | || [C.1.1] RUN_S4  ||
-  macro_cpi = omni_bytes_macro_from_ground(                                                                          // | || [C.1.1] RUN_MC1 ||
-      omni_bytes_t4_meet(s1, omni_bytes_t4_meet(s2, s4)));                                                           // | || [C.1.1] RUN_MC2 ||
+  macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
+      up_ok, omni_bytes_macro_from_ground(omni_bytes_t4_meet(s1, omni_bytes_t4_meet(s2, s4))),                       // | || [C.1.1] RUN_MC2 ||
+      OMNI_BYTES_CPI_TRIP);                                                                                          // | || [C.1.1] RUN_MC3 ||
+  if (!up_ok) {                                                                                                      // | || [C.1.1] UP_CL1  ||
+    s1 = OMNI_BYTES_HALT;                                                                                            // | || [C.1.1] UP_CL2  ||
+  }                                                                                                                  // | || [C.1.1] UP_CLE  ||
   macro_st = omni_bytes_cpi_to_si(macro_cpi);                                                                        // | || [C.1.1] C2S_MC  ||
   final_st = OMNI_CATCH_OR(up_ok, omni_bytes_t4_meet(macro_st, s3), OMNI_BYTES_HALT);                                // | || [C.1.1] TWIN_MT ||
+  if (out_card == OMNI_NULL) {                                                                                       // | || [C.1.1] NUL_IF  ||
+    return omni_bytes_t4_meet(final_st, OMNI_BYTES_ROLLBACK);                                                        // | || [C.1.1] NUL_RB  ||
+  }                                                                                                                  // | || [C.1.1] NUL_EN  ||
   if (up_ok && (final_st >= OMNI_BYTES_AWAIT)) {                                                                     // | || [C.1.1] OK_IF   ||
-    const enum omnicode_bytes_status res_st = omni_bytes_resolve_cfg(cfg, &res_cfg, &res_src);                       // | || [C.1.1] RES_OK  ||
-    final_st = omni_bytes_t4_meet(final_st, res_st);                                                                 // | || [C.1.1] RES_MT  ||
-    if (final_st >= OMNI_BYTES_AWAIT) {                                                                              // | || [C.1.1] CM_IF   ||
-      commit_ok = 1U;                                                                                                // | || [C.1.1] SET_CM  ||
-      baton_mask = (uint8_t)OMNI_BYTES_CUMULATIVE_MASK;                                                              // | || [C.1.1] SET_BT  ||
-    }                                                                                                                // | || [C.1.1] CM_EN   ||
+    commit_ok = 1U;                                                                                                  // | || [C.1.1] SET_CM  ||
+    baton_mask = (uint8_t)OMNI_BYTES_CUMULATIVE_MASK;                                                                // | || [C.1.1] SET_BT  ||
+    if (out_res != OMNI_NULL) { *out_res = res_cfg; }                                                                // | || [C.1.1] WR_RES  ||
+    if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                // | || [C.1.1] WR_SRC  ||
   }                                                                                                                  // | || [C.1.1] OK_EN   ||
   out_card->interface_rev = (uint32_t)OMNI_BYTES_INTERFACE_REV;                                                      // | || [C.1.1] ST_REV  ||
   out_card->copy_cap = res_cfg.copy_cap;                                                                             // | || [C.1.1] ST_CAP  ||
@@ -1004,6 +1224,15 @@ omni_bytes_flight_card(                                                         
   out_card->final_t4 = (int8_t)final_st;                                                                             // | || [C.1.1] ST_FIN  ||
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
+}                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 4B 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x17 batons. */                  // | || [C.1.1] DOC_FC  ||
+OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [C.1.1] RET_FC  ||
+omni_bytes_flight_card(                                                                                              // | || [C.1.1] FN_FC1  ||
+    const omnicode_bytes_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FC2  ||
+    omnicode_bytes_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FC3  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
+  return omni_bytes_flight_card_resolved_(cfg, out_card,                                                             // | || [C.1.1] FC_DL1  ||
+      (omnicode_bytes_cfg_t *)OMNI_NULL, (omnicode_bytes_source_t *)OMNI_NULL);                                    // ==| || [C.1.1] FC_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
 /** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
 OMNI_NODISCARD static inline enum omnicode_bytes_status                                                              // | || [C.1.1] RET_EX  ||
@@ -1014,8 +1243,10 @@ omni_bytes_execute(                                                             
     omnicode_bytes_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_EX5  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
   omnicode_bytes_flight_card_t card;                                                                                 // | || [C.1.1] EX_CRD  ||
-  const enum omnicode_bytes_status card_st = omni_bytes_flight_card(cfg, &card);                                     // | || [C.1.1] EX_BLD  ||
-  enum omnicode_bytes_status res_st;                                                                                 // | || [C.1.1] EX_RST  ||
+  omnicode_bytes_cfg_t res_cfg = OMNI_BYTES_DEFAULT_CFG;                                                             // | || [C.1.1] EX_RCF  ||
+  omnicode_bytes_source_t res_src = OMNI_BYTES_SRC_FALLBACK;                                                         // | || [C.1.1] EX_RSR  ||
+  const enum omnicode_bytes_status card_st =                                                                         // | || [C.1.1] EX_BL1  ||
+      omni_bytes_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                              // | || [C.1.1] EX_BL2  ||
   enum omnicode_bytes_status final_st;                                                                               // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_BYTES_HALT);                                                // | || [C.1.1] EX_WHL  ||
@@ -1024,28 +1255,19 @@ omni_bytes_execute(                                                             
     card.final_t4 = (int8_t)final_st;                                                                                // | || [C.1.1] EX_NFN  ||
     card.commit_ok = 0U;                                                                                             // | || [C.1.1] EX_NCM  ||
     card.baton_mask = 0U;                                                                                            // | || [C.1.1] EX_NBT  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_NC1  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_NC2  ||
-    }                                                                                                                // | || [C.1.1] EX_NC3  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_NCW  ||
     return final_st;                                                                                                 // | || [C.1.1] EX_NRT  ||
   }                                                                                                                  // | || [C.1.1] EX_NEN  ||
   if (card.commit_ok == 0U) {                                                                                        // | || [C.1.1] EX_RF1  ||
-    if (out_card != OMNI_NULL) {                                                                                     // | || [C.1.1] EX_RF2  ||
-      *out_card = card;                                                                                              // | || [C.1.1] EX_RF3  ||
-    }                                                                                                                // | || [C.1.1] EX_RF4  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_RFW  ||
     return card_st;                                                                                                  // | || [C.1.1] EX_RFR  ||
   }                                                                                                                  // | || [C.1.1] EX_RFE  ||
-  res_st = omni_bytes_resolve_cfg(cfg, out_cfg, out_src);                                                            // | || [C.1.1] EX_RES  ||
-  final_st = omni_bytes_t4_meet(card_st, res_st);                                                                    // | || [C.1.1] EX_MET  ||
-  card.final_t4 = (int8_t)final_st;                                                                                  // | || [C.1.1] EX_SFN  ||
-  card.commit_ok = (uint8_t)OMNI_CATCH_OR(final_st >= OMNI_BYTES_AWAIT, 1U, 0U);                                     // | || [C.1.1] EX_SCM  ||
-  card.baton_mask = (uint8_t)OMNI_CATCH_OR(card.commit_ok != 0U, OMNI_BYTES_CUMULATIVE_MASK, 0U);                    // | || [C.1.1] EX_SBT  ||
-  if (out_card != OMNI_NULL) {                                                                                       // | || [C.1.1] EX_OC1  ||
-    *out_card = card;                                                                                                // | || [C.1.1] EX_OC2  ||
-  }                                                                                                                  // | || [C.1.1] EX_OC3  ||
-  return final_st;                                                                                                 // ==| || [C.1.1] EX_RET  ||
+  *out_cfg = res_cfg;                                                                                                // | || [C.1.1] EX_WCF  ||
+  if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
+  if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
+  return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
-/** @brief Live Block 5 readiness probe proving Leaf 3B Flight Card commits baton 0x17 cleanly. */                   // | || [C.1.1] DOC_RDY ||
+/** @brief Live Block 5 readiness probe proving Leaf 4B Flight Card commits baton 0x57 cleanly. */                   // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_bytes_is_ready(void) OMNI_NOEXCEPT {                                          // | || [C.1.1] FN_RDY  ||
   const omnicode_bytes_cfg_t act_cfg = OMNI_BYTES_DEFAULT_CFG;                                                       // | || [C.1.1] RDY_CF  ||
   omnicode_bytes_flight_card_t card;                                                                                 // | || [C.1.1] RDY_CD  ||
@@ -1053,7 +1275,7 @@ OMNI_NODISCARD static inline bool omni_bytes_is_ready(void) OMNI_NOEXCEPT {     
   return (st >= OMNI_BYTES_AWAIT) && (card.upstream_mask == (uint8_t)OMNI_BYTES_UPSTREAM_MASK)                       // | || [C.1.1] RDY_OK1 ||
       && (card.commit_ok != 0U) && (card.baton_mask == (uint8_t)OMNI_BYTES_CUMULATIVE_MASK);                       // ==| || [C.1.1] RDY_OK2 ||
 }                                                                                                                    // | || [C.1.1] END_RDY ||
-// || | ---[ C.1.2: [OMITTED] External Translation-Unit Prototypes (Pure Header-Only Leaf 3B ABI) ]-------------------- | || [C.1.2] OMITTED ||
+// || | ---[ C.1.2: [OMITTED] External Translation-Unit Prototypes (Pure Header-Only Leaf 4B ABI) ]-------------------- | || [C.1.2] OMITTED ||
 // || | [OMITTED] include/bedrock/ exports 100% freestanding header-only contracts (zero .c library translation units). | || [C.1.2] NOTE    ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [C.1] ASM_END   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
@@ -1062,24 +1284,24 @@ OMNI_NODISCARD static inline bool omni_bytes_is_ready(void) OMNI_NOEXCEPT {     
 // || | DOC: WHY  - Lets CPI- (CLEAR/CATCH/THROW/TRIP) read -SI (PROCEED/AWAIT/ROLLBACK/HALT) without 1:1 literalism.   | || [C.2] DOC_WHY   ||
 // || | DOC: HOW  - C.2.1 maps every T4 exit; C.2.2 locks double_rail CPI-<->-SI & triple_rail Closing<--Audit<--Body.  | || [C.2] DOC_HOW   ||
 // || | ---[ C.2.1: Four T4 Safe-Stop Exit Positions (Macro CPI- : Micro -SI) ]---------------------------------------- | || [C.2.1] T4_POS  ||
-// || | - proceed_pos1  : +1:PROCEED  ( CLEAR:+1 : PROCEED:+1 -> 0x0F suite, ideal cap & 0x07 clear; pass baton 0x17 )  | || [C.2.1] POS_1   ||
-// || | - await_0       : 0:AWAIT     ( CLEAR:+1 | CATCH:0 : AWAIT:0 -> fallback, scrub-only or CT diff; rest 0x17 )    | || [C.2.1] POS_2   ||
+// || | - proceed_pos1  : +1:PROCEED  ( CLEAR:+1 : PROCEED:+1 -> 0x0F suite, ideal cap & 0x17 clear; pass baton 0x57 )  | || [C.2.1] POS_1   ||
+// || | - await_0       : 0:AWAIT     ( CLEAR:+1 | CATCH:0 : AWAIT:0 -> fallback, scrub-only or CT diff; rest 0x57 )    | || [C.2.1] POS_2   ||
 // || | - rollback_neg1 : -1:ROLLBACK ( CLEAR:+1 | THROW:-1 : ROLLBACK:-1 -> stale rev, >255B/4097B/null; baton 0 )     | || [C.2.1] POS_3   ||
-// || | - halt_null     : NULL:HALT   ( TRIP:-2 : HALT:-2 -> disarmed 0x08 SCRUB, 0xFFFF poison or 0x07 baton breach )  | || [C.2.1] POS_4   ||
+// || | - halt_null     : NULL:HALT   ( TRIP:-2 : HALT:-2 -> disarmed 0x08 SCRUB, 0xFFFF poison or 0x17 baton breach )  | || [C.2.1] POS_4   ||
 // || | ---[ C.2.2: Double-Rail (CPI- <-> -SI) & Triple-Rail Reverse Walk (Closing <-- Audit <-- Body) ]--------------- | || [C.2.2] RAILS   ||
 // || | - double_rail : Macro CPI- (+1:CLEAR/0:CATCH/-1:THROW/NULL:TRIP) <-> Micro -SI (+1:PROCEED..NULL:HALT) via meet.| || [C.2.2] DBL_RL  ||
 // || | - triple_rail : Closing <-- Audit <-- Body reverse-walk halts at Block 1/2 Static Hemisphere X ruler on faults. | || [C.2.2] TRP_RL  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 // || +---[ C.3: [RECORD] Proof Card, Identity & Seal Latches, and Polyglot Closure | Z=0 RECORD ]----------------------+ || [C.3] RECORD    ||
-// || | DOC: WHAT - Binds Block 4 A.5 Proof Sheet into PROOF_CARD, exports Leaf 3B seal macros, and closes extern "C".  | || [C.3] DOC_WHAT  ||
+// || | DOC: WHAT - Binds Block 4 A.5 Proof Sheet into PROOF_CARD, exports Leaf 4B seal macros, and closes extern "C".  | || [C.3] DOC_WHAT  ||
 // || | DOC: WHY  - Gives downstream floors and ASM TUs verifiable header identity and clean C++ linkage closure.       | || [C.3] DOC_WHY   ||
 // || | DOC: HOW  - C.3.1 pins PROOF_CARD + ASM-safe HEADER_ID/SEALED macros; C.3.2 closes O.2 extern "C" under !ASM.   | || [C.3] DOC_HOW   ||
 // || | ---[ C.3.1: Bound Proof Card, Header Identity Macro & Completion Latch ]--------------------------------------- | || [C.3.1] CARD    ||
 // || | PROOF_CARD: SUBSYSTEMS=[B.1, B.2, B.3] | PROOF_SHEET_REF=Block 4 A.5 (VALID+SOUND)                              | || [C.3.1] PC_REF  ||
 // || | PROOF_CARD: T4_STATE=+1:PROCEED | FLIGHT_CARD=20B | BATONS=[prelude.h, sentinels/table.h, scan/parse.h, reg]    | || [C.3.1] PC_BAT  ||
-/** @brief Canonical Track 0 Floor 0 Leaf 3B identity seal matching Block 1 @id. */                                  // | || [C.3.1] DOC_ID  ||
+/** @brief Canonical Track 0 Floor 0 Leaf 4B identity seal matching Block 1 @id. */                                  // | || [C.3.1] DOC_ID  ||
 #define OMNI_PRELUDE_BYTES_HEADER_ID "omnicode.track0.bedrock.prelude.bytes.h"                                       // | || [C.3.1] SEAL_ID ||
-/** @brief Compile-time Floor 0 Leaf 3B Block 5 completion latch (1 = sealed, ASM-safe). */                          // | || [C.3.1] DOC_SL  ||
+/** @brief Compile-time Floor 0 Leaf 4B Block 5 completion latch (1 = sealed, ASM-safe). */                          // | || [C.3.1] DOC_SL  ||
 #define OMNI_PRELUDE_BYTES_SEALED OMNI_U_CONST(1)                                                                  // ==| || [C.3.1] SEALED  ||
 // || | ---[ C.3.2: Polyglot Extern-C Closure (!__ASSEMBLER__ & __cplusplus) ]----------------------------------------- | || [C.3.2] CPP_ASM ||
 #ifndef __ASSEMBLER__                                                                                                // | || [C.3.2] NO_ASM  ||
@@ -1089,7 +1311,7 @@ OMNI_NODISCARD static inline bool omni_bytes_is_ready(void) OMNI_NOEXCEPT {     
 #endif /* !__ASSEMBLER__ */                                                                                        // ==| || [C.3.2] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [C.3] END       ||
 // ||   + - [ C.4: [COMMIT] Commit Gate Law & @closing_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - -+ || [C.4] COMMIT    ||
-// ||   : Commit Law: Commits caller sinks and passes baton 0x17 strictly on pass_on (+1:PROCEED) or rest (0:AWAIT).    : || [C.4] LAW_1     ||
+// ||   : Commit Law: Commits caller sinks and passes baton 0x57 strictly on pass_on (+1:PROCEED) or rest (0:AWAIT).    : || [C.4] LAW_1     ||
 // ||   :   Refuses -1:ROLLBACK and locks NULL:HALT (-2) with baton 0x00 and zero mutation of caller output memory.     : || [C.4] LAW_2     ||
 // ||   : @closing_contract class=c_header | archetype=operational | role=header_abi | seal_macro=true                  : || [C.4] CONTRACT  ||
 // ||   : @closing_contract+ readiness_probe=true | module_id=true | guard_close=true | extern_c_close=true             : || [C.4] CONTRACT+ ||
@@ -1099,13 +1321,13 @@ OMNI_NODISCARD static inline bool omni_bytes_is_ready(void) OMNI_NOEXCEPT {     
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.4] FLOOR     ||
 // ||   + - [ C.5: [WITNESS] Dual WHY, 4 Twin-Rail Witnesses & Triadic 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [C.5] WITNESS   ||
 // ||   : WHY Everyday Builders: Packs a 20-byte Flight Card proving safe 255B copy, 4096B CT spans & mandatory wipes   : || [C.5] HUMAN     ||
-// ||   :   hold cleanly before handing baton 0x17 forward to prelude.h, sentinels, scan/parse.h & registers/types.h.   : || [C.5] HUMAN+    ||
+// ||   :   hold cleanly before handing baton 0x57 forward to prelude.h, sentinels, scan/parse.h & registers/types.h.   : || [C.5] HUMAN+    ||
 // ||   : WHY Systems Programmers & Architects: Executes Sandwich-Effect C.1 gating (Closing -> Audit -> Body) across   : || [C.5] ENGINE    ||
-// ||   :   0x07 Leaf 0..2 readiness (width-free 0x17 DAG), exporting HEADER_ID/SEALED and closing extern "C" cleanly.  : || [C.5] ENGINE+   ||
-// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 0x0F mode, ideal cap & 0x07 clear, baton 0x17 passed.        : || [C.5] WIT_PRD   ||
+// ||   :   0x17 Leaf 0..3B readiness (width/bits-free 0x57 DAG), exporting HEADER_ID/SEALED and closing extern "C".    : || [C.5] ENGINE+   ||
+// ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; 0x0F mode, ideal cap & 0x17 clear, baton 0x57 passed.        : || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR:AWAIT or CATCH:AWAIT; fallback, scrub-only or CT diff rests safely.   : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- CLEAR/THROW:ROLLBACK; stale rev, >255B/4097B, 5-bit or null sink refused.   : || [C.5] WIT_RBK   ||
-// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; disarmed 0x08 SCRUB, 0xFFFF poison or 0x07 baton breach locked.  : || [C.5] WIT_HLT   ||
+// ||   : witness_halt     : NULL:HALT   -- TRIP:HALT; disarmed 0x08 SCRUB, 0xFFFF poison or 0x17 baton breach locked.  : || [C.5] WIT_HLT   ||
 // ||   : @scripture_third_key Luke 11:38 (open:WEB) [C104.179[+-0++]]                                                  : || [C.5] 3RD_KEY   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [C.5] FLOOR     ||
 // +======================================================================================================================+===================+
