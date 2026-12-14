@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-28
-// @updated       2026-12-13
+// @updated       2026-12-14
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -84,8 +84,8 @@ const (
 	// ModuleIDPack is the logical identifier for substrate/pack.
 	ModuleIDPack = "cog.agent.tools.cpi_si_cli.pack"
 
-	// DefaultMaxPacketBytes targets <= 512 KiB packets for Gemini Notebook.
-	DefaultMaxPacketBytes = 512 * 1024
+	// DefaultMaxPacketBytes targets <= 1024 KiB packets for Docs & Notebook.
+	DefaultMaxPacketBytes = 1024 * 1024
 
 	// MinMaxPacketBytes enforces a sane lower chunk bound (16 KiB).
 	MinMaxPacketBytes = 16 * 1024
@@ -109,7 +109,7 @@ const (
 //
 // ### For Systems Programmers & Engine Architects:
 // `OutDir` must never equal or reside inside `AgentsDir`; `MaxPacketBytes`
-// defaults to 512 KiB and clamps strictly inside `[MinMaxPacketBytes,
+// defaults to 1024 KiB and clamps strictly inside `[MinMaxPacketBytes,
 // MaxMaxPacketBytes]`.
 type PackOptions struct {
 	AgentsDir      string
@@ -185,8 +185,8 @@ type packSourceItem struct {
 // ClampMaxPacketBytes normalizes size bounds into `[16 KiB, 4 MiB]`.
 //
 // ### For Architects, Operators & Non-Programmers:
-// Ensures packet size defaults safely to `512 KiB` and never collapses to empty
-// files or multi-hundred-megabyte blobs.
+// Ensures packet size defaults safely to `1024 KiB` and never collapses to
+// empty files or multi-hundred-megabyte blobs.
 //
 // ### For Systems Programmers & Engine Architects:
 // Pure O(1) bounds helper shared by CLI flags and `BuildPack`.
@@ -354,6 +354,7 @@ func BuildPack(opts PackOptions) (*PackManifest, error) {
 		{prefix: "04_plans_and_offshoots", category: "plans_and_offshoots", title: "Active Runway, Vision & Offshoot Plans"},
 		{prefix: "05_empirical_reports_and_skills", category: "empirical_reports_and_skills", title: "Empirical Dissertation Reports & Operational Skills"},
 		{prefix: "06_omnicode_tracks_and_docs", category: "omnicode_tracks_and_docs", title: "OmniCode Language Specs & Track Architecture", repoWide: true},
+		{prefix: "08_visual_repo_atlas", category: "visual_repo_atlas", title: "Big House Visual Repo Atlas & Static GitHub Links", repoWide: true},
 	}
 
 	manifest := &PackManifest{
@@ -537,10 +538,23 @@ func collectBucketSources(prefix, absAgents, absRepo string) []packSourceItem {
 			"docs/GRAMMAR.md",
 			"docs/KEYWORD.md",
 			"docs/SYNTAX.md",
-			"omnicode/docs/architecture/*.adoc",
+			"omnicode/docs/archive/architecture/*.adoc",
+			"omnicode/docs/volume_*/*/*/*.adoc",
 			"omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/TRACK.adoc",
 			"omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/include/registry.toml",
+			"omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/config/bedrock_config/bedrock_config.toml",
 			"omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/TRACK.adoc",
+		)
+	case "08_visual_repo_atlas":
+		root = absRepo
+		rootTag = "repo"
+		addGlobs(
+			absRepo,
+			".links/README.md",
+			".links/01_clean_room_track0_bedrock.md",
+			".links/02_clean_room_track7_and_build_house.md",
+			".links/03_portable_bios_and_living_language.md",
+			".links/05_sovereign_submodules_faithnet_and_tenebris.md",
 		)
 	}
 

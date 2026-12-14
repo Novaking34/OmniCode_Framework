@@ -136,8 +136,8 @@
     },
     {
       "path": ".links/03_portable_bios_and_living_language.md",
-      "bytes": 101486,
-      "sha256": "d78e4452fb98fd8be2a740572014c7051a886ea1f694708a64afeb556ffd9970"
+      "bytes": 101487,
+      "sha256": "5ca1a80d76a26549d8f08dc3743808826b6f14f789a1ddf0525332b2ac62ff93"
     },
     {
       "path": ".links/04_legacy_root_tracks_and_manuals.md",
@@ -162,7 +162,7 @@
     {
       "path": ".links/README.md",
       "bytes": 20660,
-      "sha256": "4ace5503d5b6a96f793b16a8226d81ccd72bdb7c7dcd1429da9f2f15e636bc42"
+      "sha256": "b499ac7ab0b402177d353ea9711855ca21eacc2877f6949116da6b4312f76332"
     },
     {
       "path": ".links/batches/batch_00_golden_core_40.txt",

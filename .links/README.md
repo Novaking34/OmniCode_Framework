@@ -40,7 +40,7 @@ flowchart LR
     LINKS --> GH["GitHub origin/master<br/>Novaking34/OmniCode_Framework"]
     GH -->|"Static Raw Batches (<=45/file)"| NB["Gemini Notebook<br/>notebook.google.com"]
     GH -->|"Clickable Blob Visuals"| MOB["Mobile & Web Reader<br/>GitHub + Last-Stop Gem"]
-    SEAMS -->|"agy-bridge publish (Docs 01..07)"| DRV["Google Drive<br/>BigHouse_Living_Bridge"]
+    SEAMS -->|"agy-bridge publish (Docs 01..08)"| DRV["Google Drive<br/>BigHouse_Living_Bridge"]
     DRV -->|"Auto-Syncing Native Docs"| NB
     MOB -->|"00_Mobile_Inbox_Live (0:AWAIT)"| SEAMS
 ```
@@ -149,5 +149,5 @@ go run scripts/sync_links.go --check
 
 - Every raw URL in `.links/batches/*.txt` points to a non-empty UTF-8 tracked file with strict RFC-3986 encoding.
 - Private files (`.env*`, `scripture.rs`, `_INCOMING/`, `target/`, `build/`) are hard-excluded.
-- Pair static `.links/` URLs with `agy-bridge publish` (`BigHouse_Living_Bridge/` native Google Docs `01..07`) so Gemini Notebook combines live auto-syncing docs with direct source-code snapshots.
+- Pair static `.links/` URLs with `agy-bridge publish` (`BigHouse_Living_Bridge/` native Google Docs `01..08`) so Gemini Notebook combines live auto-syncing docs with direct source-code snapshots.
 - **Status:** `LINKS_ATLAS_SEALED (+1:PROCEED)`

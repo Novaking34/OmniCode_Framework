@@ -567,7 +567,7 @@ func renderReadme(
 	b.WriteString("    LINKS --> GH[\"GitHub origin/master<br/>Novaking34/OmniCode_Framework\"]\n")
 	b.WriteString("    GH -->|\"Static Raw Batches (<=45/file)\"| NB[\"Gemini Notebook<br/>notebook.google.com\"]\n")
 	b.WriteString("    GH -->|\"Clickable Blob Visuals\"| MOB[\"Mobile & Web Reader<br/>GitHub + Last-Stop Gem\"]\n")
-	b.WriteString("    SEAMS -->|\"agy-bridge publish (Docs 01..07)\"| DRV[\"Google Drive<br/>BigHouse_Living_Bridge\"]\n")
+	b.WriteString("    SEAMS -->|\"agy-bridge publish (Docs 01..08)\"| DRV[\"Google Drive<br/>BigHouse_Living_Bridge\"]\n")
 	b.WriteString("    DRV -->|\"Auto-Syncing Native Docs\"| NB\n")
 	b.WriteString("    MOB -->|\"00_Mobile_Inbox_Live (0:AWAIT)\"| SEAMS\n")
 	b.WriteString("```\n\n")
@@ -631,7 +631,7 @@ func renderReadme(
 	b.WriteString("## Block 5 (Closing): Bridge Invariant & Seal\n\n")
 	b.WriteString("- Every raw URL in `.links/batches/*.txt` points to a non-empty UTF-8 tracked file with strict RFC-3986 encoding.\n")
 	b.WriteString("- Private files (`.env*`, `scripture.rs`, `_INCOMING/`, `target/`, `build/`) are hard-excluded.\n")
-	b.WriteString("- Pair static `.links/` URLs with `agy-bridge publish` (`BigHouse_Living_Bridge/` native Google Docs `01..07`) so Gemini Notebook combines live auto-syncing docs with direct source-code snapshots.\n")
+	b.WriteString("- Pair static `.links/` URLs with `agy-bridge publish` (`BigHouse_Living_Bridge/` native Google Docs `01..08`) so Gemini Notebook combines live auto-syncing docs with direct source-code snapshots.\n")
 	b.WriteString("- **Status:** `LINKS_ATLAS_SEALED (+1:PROCEED)`\n")
 	return b.String()
 }
@@ -784,7 +784,7 @@ func renderBiosAtlas(rootFiles []fileEntry) string {
 	b.WriteString("    BIOS --> GAMES[\"5 Living CPI-SI Games<br/>Glass-Dome Posture Circuit\"]\n")
 	b.WriteString("    BIOS --> SKILLS[\"15 Operational Skills<br/>Workflows, DAR, Output & Bridge\"]\n")
 	b.WriteString("    BIOS --> TOOLS[\"0-Dep Go cpi-si CLI<br/>audit · boot · games · pack\"]\n")
-	b.WriteString("    TOOLS -->|\"agy-bridge publish\"| DRIVE[\"BigHouse_Living_Bridge Docs 01..07\"]\n")
+	b.WriteString("    TOOLS -->|\"agy-bridge publish\"| DRIVE[\"BigHouse_Living_Bridge Docs 01..08\"]\n")
 	b.WriteString("```\n\n")
 	b.WriteString("> Note: `![.agents]/` at repository root is a strict 1:1 mirror of `omnicode/.agents/` (`make bios-sync`, `drift=0`). Tables below link canonical `omnicode/.agents/` paths to avoid duplicating 240 rows.\n\n")
 

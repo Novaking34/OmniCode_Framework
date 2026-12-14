@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-28
-// @updated       2026-12-13
+// @updated       2026-12-14
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -68,6 +68,8 @@ func TestPackUnit_Sec1_ExportsCuratedPacketsAndManifest(t *testing.T) {
 	common.WriteFixtureFile(t, filepath.Join(agents, "language", "reference", "GRAMMAR.md"), "# Grammar\n")
 	common.WriteFixtureFile(t, filepath.Join(repo, "docs", "KEYWORD.md"), "# Keywords\n")
 	common.WriteFixtureFile(t, filepath.Join(repo, "docs", "GRAMMAR.md"), "# Grammar\n")
+	common.WriteFixtureFile(t, filepath.Join(repo, ".links", "README.md"), "# Visual Atlas\n")
+	common.WriteFixtureFile(t, filepath.Join(repo, ".links", "01_clean_room_track0_bedrock.md"), "# Track 0 Atlas\n")
 
 	out := filepath.Join(t.TempDir(), "knowledge_pack")
 	var log bytes.Buffer
@@ -79,8 +81,8 @@ func TestPackUnit_Sec1_ExportsCuratedPacketsAndManifest(t *testing.T) {
 	if err != nil {
 		t.Fatalf("[SEC 1] RunPack failed unexpectedly: %v", err)
 	}
-	if len(manifest.Packets) < 6 || !strings.Contains(log.String(), "CPI_SI_KNOWLEDGE_PACK_OK") {
-		t.Fatalf("[SEC 1] expected 6 packets & OK banner, got packets=%d log=\n%s", len(manifest.Packets), log.String())
+	if len(manifest.Packets) < 7 || !strings.Contains(log.String(), "CPI_SI_KNOWLEDGE_PACK_OK") {
+		t.Fatalf("[SEC 1] expected 7 packets & OK banner, got packets=%d log=\n%s", len(manifest.Packets), log.String())
 	}
 
 	rawManifest, err := os.ReadFile(filepath.Join(out, substrate.PackManifestName))
@@ -95,15 +97,22 @@ func TestPackUnit_Sec1_ExportsCuratedPacketsAndManifest(t *testing.T) {
 		t.Fatalf("[SEC 1] manifest disk parity mismatch")
 	}
 	foundOuterGrammar := false
+	foundLinksAtlas := false
 	for _, p := range decoded.Packets {
 		for _, src := range p.Sources {
 			if src == "repo/docs/GRAMMAR.md" {
 				foundOuterGrammar = true
 			}
+			if src == "repo/.links/README.md" {
+				foundLinksAtlas = true
+			}
 		}
 	}
 	if !foundOuterGrammar {
 		t.Fatalf("[SEC 1] expected repo/docs/GRAMMAR.md in pack manifest sources")
+	}
+	if !foundLinksAtlas {
+		t.Fatalf("[SEC 1] expected repo/.links/README.md in pack manifest sources")
 	}
 }
 
