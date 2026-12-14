@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-11                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-13                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -342,11 +342,12 @@ enum omnicode_trit_codec_axioms {                                               
 #endif                                                                                                               // | || [O.4.2] END_CW2 ||
 // || | ---[ O.4.3: Twin-Rail Codec Enums & 8B/20B Flight Card POD Ontology (!__ASSEMBLER__) ]------------------------- | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
-/** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
+/** @brief Orthogonal 2-bit provenance bitmask (FALLBACK=0, CONFIG=1, DATA=2, CONFIG_DATA=3). */                     // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_trit_codec_source {                                                                            // | || [O.4.3] SRC_ENM ||
-  OMNI_TRIT_CODEC_SRC_FALLBACK = 0, /**< Block 2 O.4.2 fallback defaults (0:AWAIT baseline). */                      // | || [O.4.3] SRC_FLB ||
-  OMNI_TRIT_CODEC_SRC_CONFIG = 1,   /**< Compile-time config injected via O.4.1 header or -D. */                     // | || [O.4.3] SRC_CFG ||
-  OMNI_TRIT_CODEC_SRC_DATA = 2      /**< Explicit caller Leaf 1 policy card verified cleanly. */                     // | || [O.4.3] SRC_DAT ||
+  OMNI_TRIT_CODEC_SRC_FALLBACK = 0,    /**< Pure O.4.2 survival fallback (0:AWAIT). */                               // | || [O.4.3] SRC_FLB ||
+  OMNI_TRIT_CODEC_SRC_CONFIG = 1,      /**< Config bit: header/-D or config/ (0:AWAIT). */                           // | || [O.4.3] SRC_CFG ||
+  OMNI_TRIT_CODEC_SRC_DATA = 2,        /**< Data bit: caller or data/abi/ payload. */                                // | || [O.4.3] SRC_DAT ||
+  OMNI_TRIT_CODEC_SRC_CONFIG_DATA = 3  /**< Combined CONFIG|DATA overlay (0:AWAIT). */                               // | || [O.4.3] SRC_CFD ||
 } omnicode_trit_codec_source_t;                                                                                      // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI control status for Leaf 1 Trit Codec resolution & gates (+1/0/-1/-2). */                   // | || [O.4.3] DOC_T4S ||
 typedef enum omnicode_trit_codec_status {                                                                            // | || [O.4.3] ST_ENUM ||
@@ -378,7 +379,7 @@ typedef struct omnicode_trit_codec_flight_card {                                
   uint8_t mode_mask;       /**< Resolved Leaf 1 mode mask in [0x08..0x0F] (byte 7). */                               // | || [FC] MODE_MSK   ||
   uint8_t strict_flags;    /**< Packed strict flags: bit 0=tryte5, bit 1=word27_pad (byte 8). */                     // | || [FC] STRT_FLG   ||
   uint8_t upstream_mask;   /**< Active upstream Floor 2C Leaf 0 baton 0x01 (byte 9). */                              // | || [FC] UP_MASK    ||
-  uint8_t source;          /**< Provenance omnicode_trit_codec_source_t (0/1/2, byte 10). */                         // | || [FC] SOURCE     ||
+  uint8_t source;          /**< Provenance omnicode_trit_codec_source_t (0..3, byte 10). */                          // | || [FC] SOURCE     ||
   uint8_t commit_ok;       /**< Closing commit latch (1=pass_on/rest, 0=locked, byte 11). */                         // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;      /**< Block 4 A.1 static/geometry caliber verdict (byte 12). */                            // | || [FC] SEC1_VFY   ||
   int8_t sec2_validate;    /**< Block 4 A.2 fault-inversion & sink-guard verdict (byte 13). */                       // | || [FC] SEC2_VAL   ||
@@ -952,6 +953,28 @@ OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_t4_
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.4.2] FN_MT3  ||
   return ((int)a < (int)b) ? a : b;                                                                                // ==| || [B.4.2] MT_RET  ||
 }                                                                                                                    // | || [B.4.2] END_MT  ||
+/** @brief True iff provenance tag lies within the 2-bit bitmask corridor [0..3]. */                                 // | || [B.4.2] DOC_SV  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.4.2] RET_SV  ||
+omni_trit_codec_source_is_valid(omnicode_trit_codec_source_t src) OMNI_NOEXCEPT {                                    // | || [B.4.2] FN_SV   ||
+  return (unsigned int)src <= (unsigned int)OMNI_TRIT_CODEC_SRC_CONFIG_DATA;                                       // ==| || [B.4.2] SV_RET  ||
+}                                                                                                                    // | || [B.4.2] END_SV  ||
+/** @brief True iff provenance is pure Block 2 O.4.2 survival fallback (0). */                                       // | || [B.4.2] DOC_SF  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.4.2] RET_SF  ||
+omni_trit_codec_source_is_fallback(omnicode_trit_codec_source_t src) OMNI_NOEXCEPT {                                 // | || [B.4.2] FN_SF   ||
+  return src == OMNI_TRIT_CODEC_SRC_FALLBACK;                                                                      // ==| || [B.4.2] SF_RET  ||
+}                                                                                                                    // | || [B.4.2] END_SF  ||
+/** @brief True iff valid provenance carries the config bit (CONFIG=1 or CONFIG_DATA=3). */                          // | || [B.4.2] DOC_SC  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.4.2] RET_SC  ||
+omni_trit_codec_source_has_config(omnicode_trit_codec_source_t src) OMNI_NOEXCEPT {                                  // | || [B.4.2] FN_SC   ||
+  return omni_trit_codec_source_is_valid(src)                                                                        // | || [B.4.2] SC_1    ||
+      && (((unsigned int)src & (unsigned int)OMNI_TRIT_CODEC_SRC_CONFIG) != 0U);                                   // ==| || [B.4.2] SC_2    ||
+}                                                                                                                    // | || [B.4.2] END_SC  ||
+/** @brief True iff valid provenance carries the data bit (DATA=2 or CONFIG_DATA=3). */                              // | || [B.4.2] DOC_SD  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.4.2] RET_SD  ||
+omni_trit_codec_source_has_data(omnicode_trit_codec_source_t src) OMNI_NOEXCEPT {                                    // | || [B.4.2] FN_SD   ||
+  return omni_trit_codec_source_is_valid(src)                                                                        // | || [B.4.2] SD_1    ||
+      && (((unsigned int)src & (unsigned int)OMNI_TRIT_CODEC_SRC_DATA) != 0U);                                     // ==| || [B.4.2] SD_2    ||
+}                                                                                                                    // | || [B.4.2] END_SD  ||
 /** @brief Validate 8B Leaf 1 codec policy card (+1 PROCEED, 0 AWAIT, -1 ROLLBACK, -2 HALT). */                      // | || [B.4.2] DOC_VAL ||
 OMNI_NODISCARD static inline enum omnicode_trit_codec_status                                                         // | || [B.4.2] RET_VAL ||
 omni_trit_codec_validate_cfg(const omnicode_trit_codec_cfg_t *cfg) OMNI_NOEXCEPT {                                   // | || [B.4.2] FN_VAL  ||
@@ -978,9 +1001,10 @@ omni_trit_codec_validate_cfg(const omnicode_trit_codec_cfg_t *cfg) OMNI_NOEXCEPT
   OMNI_CLEAR_IF(nominal, OMNI_TRIT_CODEC_PROCEED);                                                                   // | || [B.4.2] CLR_RET ||
   return OMNI_TRIT_CODEC_AWAIT;                                                                                    // ==| || [B.4.2] AWT_RET ||
 }                                                                                                                    // | || [B.4.2] END_VAL ||
-/** @brief Resolve Leaf 1 codec policy card atomically (Validate-Before-Write & Null-Sink). */                       // | || [B.4.2] DOC_RES ||
-OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_resolve_cfg(                            // | || [B.4.2] FN_RES1 ||
+/** @brief Resolve Leaf 1 codec policy with explicit 2-bit provenance & config AWAIT hold. */                        // | || [B.4.2] DOC_RSF ||
+OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_resolve_cfg_from(                       // | || [B.4.2] FN_RSF1 ||
     const omnicode_trit_codec_cfg_t *raw_cfg,                                                                        // | || [B.4.2] P_RAW   ||
+    omnicode_trit_codec_source_t caller_src,                                                                         // | || [B.4.2] P_CSRC  ||
     omnicode_trit_codec_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [B.4.2] P_OUT   ||
     omnicode_trit_codec_source_t *OMNI_RESTRICT out_src                                                              // | || [B.4.2] P_SRC   ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.4.2] FN_BODY ||
@@ -992,17 +1016,29 @@ OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_res
     v_st = omni_trit_codec_t4_meet(omni_trit_codec_validate_cfg(&chosen), OMNI_TRIT_CODEC_AWAIT);                    // | || [B.4.2] FLB_VAL ||
   } else {                                                                                                           // | || [B.4.2] DAT_ELS ||
     chosen = *raw_cfg;                                                                                               // | || [B.4.2] DAT_CPY ||
-    src = OMNI_TRIT_CODEC_SRC_DATA;                                                                                  // | || [B.4.2] DAT_SDT ||
+    src = (caller_src == OMNI_TRIT_CODEC_SRC_FALLBACK) ? OMNI_TRIT_CODEC_SRC_DATA : caller_src;                      // | || [B.4.2] DAT_SDT ||
     v_st = omni_trit_codec_validate_cfg(&chosen);                                                                    // | || [B.4.2] DAT_VAL ||
   }                                                                                                                  // | || [B.4.2] FLB_END ||
-  if (out_cfg == OMNI_NULL) {                                                                                        // | || [B.4.2] SINK_IF ||
+  if ((out_cfg == OMNI_NULL) || !omni_trit_codec_source_is_valid(caller_src)) {                                      // | || [B.4.2] SINK_IF ||
     return omni_trit_codec_t4_meet(v_st, OMNI_TRIT_CODEC_ROLLBACK);                                                  // | || [B.4.2] SINK_RB ||
   }                                                                                                                  // | || [B.4.2] SINK_EN ||
   OMNI_TRIPWIRE_GATE(v_st != OMNI_TRIT_CODEC_HALT, OMNI_TRIT_CODEC_HALT);                                            // | || [B.4.2] DAT_HLT ||
   OMNI_THROW_IF(v_st == OMNI_TRIT_CODEC_ROLLBACK, OMNI_TRIT_CODEC_ROLLBACK);                                         // | || [B.4.2] DAT_RBK ||
+  if (omni_trit_codec_source_has_config(src)) {                                                                      // | || [B.4.2] DAT_CFG ||
+    v_st = omni_trit_codec_t4_meet(v_st, OMNI_TRIT_CODEC_AWAIT);                                                     // | || [B.4.2] DAT_CAW ||
+  }                                                                                                                  // | || [B.4.2] DAT_ECF ||
   *out_cfg = chosen;                                                                                                 // | || [B.4.2] DAT_WR  ||
   if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [B.4.2] DAT_SRC ||
   return v_st;                                                                                                     // ==| || [B.4.2] DAT_RET ||
+}                                                                                                                    // | || [B.4.2] END_RSF ||
+/** @brief Resolve Leaf 1 codec policy card atomically (legacy wrapper delegating SRC_DATA). */                      // | || [B.4.2] DOC_RES ||
+OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_resolve_cfg(                            // | || [B.4.2] FN_RES1 ||
+    const omnicode_trit_codec_cfg_t *raw_cfg,                                                                        // | || [B.4.2] R_RAW   ||
+    omnicode_trit_codec_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [B.4.2] R_OUT   ||
+    omnicode_trit_codec_source_t *OMNI_RESTRICT out_src                                                              // | || [B.4.2] R_SRC   ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.4.2] R_BODY  ||
+  return omni_trit_codec_resolve_cfg_from(                                                                           // | || [B.4.2] RES_DL1 ||
+      raw_cfg, OMNI_TRIT_CODEC_SRC_DATA, out_cfg, out_src);                                                        // ==| || [B.4.2] RES_DL2 ||
 }                                                                                                                    // | || [B.4.2] END_RES ||
 /** @brief Return active compiled 8B Leaf 1 trit codec policy card (O.4.1/O.4.2). */                                 // | || [B.4.2] DOC_DEF ||
 OMNI_NODISCARD static inline omnicode_trit_codec_cfg_t                                                               // | || [B.4.2] RET_DEF ||
@@ -1091,9 +1127,11 @@ OMNI_STATIC_ASSERT(                                                             
     trit_codec_upstream_seals_pin,                                                                                   // | || [A.1.1] SA8_N   ||
     "trit/codec.h requires sealed prelude.h, sentinels/codes.h & trit/types.h upstream");                            // | || [A.1.1] SA8_E   ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA9_A   ||
-    (OMNI_TRYTE5_RADIX + OMNI_TRYTE5_SENTINEL_COUNT) == OMNI_TRYTE5_OCTET_SPACE,                                     // | || [A.1.1] SA9_B   ||
+    ((OMNI_TRYTE5_RADIX + OMNI_TRYTE5_SENTINEL_COUNT) == OMNI_TRYTE5_OCTET_SPACE)                                    // | || [A.1.1] SA9_B   ||
+        && ((int)OMNI_TRIT_CODEC_SRC_FALLBACK == 0) && ((int)OMNI_TRIT_CODEC_SRC_CONFIG == 1)                        // | || [A.1.1] SA9_C1  ||
+        && ((int)OMNI_TRIT_CODEC_SRC_DATA == 2) && ((int)OMNI_TRIT_CODEC_SRC_CONFIG_DATA == 3),                      // | || [A.1.1] SA9_C2  ||
     trit_codec_tryte5_256_pin,                                                                                       // | || [A.1.1] SA9_N   ||
-    "Tryte5 payload (243) + sentinel plane (13) must partition all 256 byte values");                                // | || [A.1.1] SA9_E   ||
+    "Tryte5 (243+13=256) and 2-bit provenance tags 0..3 must remain pinned");                                        // | || [A.1.1] SA9_E   ||
 /** @brief Pure O(1) Section 1 caliper check verifying upstream seals, POD geometry & defaults. */                   // | || [A.1.1] DOC_S1  ||
 OMNI_NODISCARD static inline enum omnicode_trit_codec_status                                                         // | || [A.1.1] RET_S1  ||
 omni_trit_codec_sec1_always_pass(bool allow_injected_proceed) OMNI_NOEXCEPT {                                        // | || [A.1.1] FN_S1   ||
@@ -1240,6 +1278,7 @@ OMNI_TRIPWIRE(                                                                  
 /** @brief Single-pass internal policy triad-gate core reusing caller-verified sec2_ok status. */                    // | || [A.3.1] DOC_TGC ||
 OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_triad_gate_core_(                       // | || [A.3.1] FN_TGC1 ||
     const omnicode_trit_codec_cfg_t *cfg,                                                                            // | || [A.3.1] FN_TGC2 ||
+    omnicode_trit_codec_source_t caller_src,                                                                         // | || [A.3.1] FN_TGC2S||
     bool sec2_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
     omnicode_trit_codec_cfg_t *OMNI_RESTRICT out_res,                                                                // | || [A.3.1] FN_TGC4 ||
     omnicode_trit_codec_source_t *OMNI_RESTRICT out_src                                                              // | || [A.3.1] FN_TGC5 ||
@@ -1248,7 +1287,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_tri
   omnicode_trit_codec_source_t local_src = OMNI_TRIT_CODEC_SRC_FALLBACK;                                             // | || [A.3.1] TGC_SR  ||
   enum omnicode_trit_codec_status st;                                                                                // | || [A.3.1] TGC_ST  ||
   OMNI_TRIPWIRE_GATE(sec2_ok, OMNI_TRIT_CODEC_HALT);                                                                 // | || [A.3.1] TGC_WIR ||
-  st = omni_trit_codec_resolve_cfg(cfg, &local_cfg, &local_src);                                                     // | || [A.3.1] TGC_RES ||
+  st = omni_trit_codec_resolve_cfg_from(cfg, caller_src, &local_cfg, &local_src);                                    // | || [A.3.1] TGC_RES ||
   OMNI_TRIPWIRE_GATE(st != OMNI_TRIT_CODEC_HALT, OMNI_TRIT_CODEC_HALT);                                              // | || [A.3.1] TGC_HLT ||
   OMNI_THROW_IF(st == OMNI_TRIT_CODEC_ROLLBACK, OMNI_TRIT_CODEC_ROLLBACK);                                           // | || [A.3.1] TGC_RBK ||
   if (out_res != OMNI_NULL) { *out_res = local_cfg; }                                                                // | || [A.3.1] TGC_WCF ||
@@ -1260,7 +1299,8 @@ OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_tri
 OMNI_NODISCARD static inline enum omnicode_trit_codec_status                                                         // | || [A.3.1] RET_CTG ||
 omni_trit_codec_cfg_triad_gate(const omnicode_trit_codec_cfg_t *cfg) OMNI_NOEXCEPT {                                 // | || [A.3.1] FN_CTG  ||
   return omni_trit_codec_triad_gate_core_(                                                                           // | || [A.3.1] CTG_1   ||
-      cfg, omni_trit_codec_sec2_never_fail() == OMNI_TRIT_CODEC_PROCEED,                                             // | || [A.3.1] CTG_2   ||
+      cfg, OMNI_TRIT_CODEC_SRC_DATA,                                                                                 // | || [A.3.1] CTG_1S  ||
+      omni_trit_codec_sec2_never_fail() == OMNI_TRIT_CODEC_PROCEED,                                                  // | || [A.3.1] CTG_2   ||
       (omnicode_trit_codec_cfg_t *)OMNI_NULL, (omnicode_trit_codec_source_t *)OMNI_NULL);                          // ==| || [A.3.1] CTG_3   ||
 }                                                                                                                    // | || [A.3.1] END_CTG ||
 /** @brief Section 3 alias delegating live Leaf 1 policy assertions to cfg_triad_gate(). */                          // | || [A.3.1] DOC_S3  ||
@@ -1377,13 +1417,13 @@ omni_trit_codec_edge_probe(void) OMNI_NOEXCEPT {                                
     omnicode_trit_codec_cfg_t *const n_cfg = (omnicode_trit_codec_cfg_t *)OMNI_NULL;                                 // | || [A.4.1] N_CFG   ||
     omnicode_trit_codec_source_t *const n_src = (omnicode_trit_codec_source_t *)OMNI_NULL;                           // | || [A.4.1] N_SRC   ||
     const enum omnicode_trit_codec_status s_nom =                                                                    // | || [A.4.1] RUN_NM1 ||
-        omni_trit_codec_triad_gate_core_(&flb_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_NM2 ||
+        omni_trit_codec_triad_gate_core_(&flb_c, OMNI_TRIT_CODEC_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_NM2 ||
     const enum omnicode_trit_codec_status s_nrw =                                                                    // | || [A.4.1] RUN_NW1 ||
-        omni_trit_codec_triad_gate_core_(&nrw_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_NW2 ||
+        omni_trit_codec_triad_gate_core_(&nrw_c, OMNI_TRIT_CODEC_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_NW2 ||
     const enum omnicode_trit_codec_status s_bad =                                                                    // | || [A.4.1] RUN_BD1 ||
-        omni_trit_codec_triad_gate_core_(&bad_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_BD2 ||
+        omni_trit_codec_triad_gate_core_(&bad_c, OMNI_TRIT_CODEC_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_BD2 ||
     const enum omnicode_trit_codec_status s_psn =                                                                    // | || [A.4.1] RUN_PS1 ||
-        omni_trit_codec_triad_gate_core_(&psn_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_PS2 ||
+        omni_trit_codec_triad_gate_core_(&psn_c, OMNI_TRIT_CODEC_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_PS2 ||
     gate_ok = (s_nom == OMNI_TRIT_CODEC_PROCEED) && (s_nrw == OMNI_TRIT_CODEC_AWAIT)                                 // | || [A.4.1] GT_OK1  ||
         && (s_bad == OMNI_TRIT_CODEC_ROLLBACK) && (s_psn == OMNI_TRIT_CODEC_HALT)                                    // | || [A.4.1] GT_OK2  ||
         && (omni_trit_codec_byte_gate_core_(0U, true) == (int)OMNI_TRIT_CODEC_PROCEED)                               // | || [A.4.1] GT_OK3  ||
@@ -1395,11 +1435,11 @@ omni_trit_codec_edge_probe(void) OMNI_NOEXCEPT {                                
   OMNI_TRIPWIRE_GATE(pack_ok && rail_ok && gate_ok, OMNI_TRIT_CODEC_HALT);                                           // | || [A.4.1] EP_TRP  ||
   return OMNI_TRIT_CODEC_PROCEED;                                                                                  // ==| || [A.4.1] EP_RET  ||
 }                                                                                                                    // | || [A.4.1] END_EP  ||
-// || | ---[ A.4.2: DAR Fault-Localization Map (include/error_codes.toml EC_57..EC_58) ]------------------------------- | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=codec.h:O.3..O.4  | res=R20 | code=T0.F2C.CODEC.ERR_VOID_OR_NULL_LOCK_BREACH |0xF3  | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=codec.h:B.3..B.4  | res=R10 | code=T0.F2C.CODEC.ERR_VOID_OR_NULL_LOCK_BREACH |0xF3  | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=codec.h:resolve   | res=R15 | code=T0.F2C.CODEC.ERR_SENTINEL_BAND_OR_RADIX_OVERFLOW | || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=arith+trit+regs   | res=R5  | code=T0.F2C.CODEC.ERR_SENTINEL_BAND_OR_RADIX_OVERFLOW | || [A.4.2] DAR_EMR ||
+// || | ---[ A.4.2: DAR Fault-Localization Map (data/abi/error_codes/trit.toml 0x0245..0x0248) ]------------------------| || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 | target=codec.h:O.3..O.4  | res=R20 | code=T0.F2C.CODEC.ERR_DISARMED_NULL_LOCK | 0xF3       | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | target=codec.h:B.3..B.4  | res=R10 | code=T0.F2C.CODEC.ERR_SENTINEL_OR_PAD | 0xFB          | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | target=codec.h:resolve   | res=R15 | code=T0.F2C.CODEC.ERR_RADIX_OVERFLOW | 0xF9           | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=arith+trit+regs   | res=R5  | code=T0.F2C.CODEC.ERR_NULL_OUTPUT_SINK | 0xF4         | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Arbiter (AUDIT --> CLOSING) | Z=0 PROOF ]-+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes sec1..sec4 via t4_meet(), CPI- Macro clarity (Leaf 0 0x01) & live VALID/SOUND sheet.    | || [A.5] DOC_WHAT  ||
@@ -1465,7 +1505,7 @@ omni_trit_codec_audit_verdict(const omnicode_trit_codec_cfg_t *cfg) OMNI_NOEXCEP
       up_ok, omni_trit_codec_sec1_always_pass(true), OMNI_TRIT_CODEC_HALT);                                          // | || [A.5.1] RUN_S1B ||
   const enum omnicode_trit_codec_status s2 = omni_trit_codec_sec2_never_fail();                                      // | || [A.5.1] RUN_S2  ||
   const enum omnicode_trit_codec_status s3 = omni_trit_codec_triad_gate_core_(                                       // | || [A.5.1] RUN_S3A ||
-      cfg, s2 == OMNI_TRIT_CODEC_PROCEED,                                                                            // | || [A.5.1] RUN_S3B ||
+      cfg, OMNI_TRIT_CODEC_SRC_DATA, s2 == OMNI_TRIT_CODEC_PROCEED,                                                  // | || [A.5.1] RUN_S3B ||
       (omnicode_trit_codec_cfg_t *)OMNI_NULL, (omnicode_trit_codec_source_t *)OMNI_NULL);                            // | || [A.5.1] RUN_S3C ||
   const enum omnicode_trit_codec_status s4 = omni_trit_codec_edge_probe();                                           // | || [A.5.1] RUN_S4  ||
   const enum omnicode_trit_codec_cpi_signal macro_cpi = OMNI_CATCH_OR(                                               // | || [A.5.1] VRD_M1  ||
@@ -1516,6 +1556,7 @@ omni_trit_codec_audit_verdict(const omnicode_trit_codec_cfg_t *cfg) OMNI_NOEXCEP
 /** @brief Single-pass Leaf 1 Flight Card synthesizer returning resolved cfg/src (1x resolve). */                    // | || [C.1.1] DOC_FCR ||
 OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_flight_card_resolved_(                  // | || [C.1.1] FN_FCR1 ||
     const omnicode_trit_codec_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FCR2 ||
+    omnicode_trit_codec_source_t caller_src,                                                                         // | || [C.1.1] FN_FCR2S||
     omnicode_trit_codec_flight_card_t *OMNI_RESTRICT out_card,                                                       // | || [C.1.1] FN_FCR3 ||
     omnicode_trit_codec_cfg_t *OMNI_RESTRICT out_res,                                                                // | || [C.1.1] FN_FCR4 ||
     omnicode_trit_codec_source_t *OMNI_RESTRICT out_src                                                              // | || [C.1.1] FN_FCR5 ||
@@ -1536,7 +1577,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_fli
   s1 = OMNI_CATCH_OR(up_ok, omni_trit_codec_sec1_always_pass(true), OMNI_TRIT_CODEC_HALT);                           // | || [C.1.1] RUN_S1  ||
   s2 = omni_trit_codec_sec2_never_fail();                                                                            // | || [C.1.1] RUN_S2  ||
   s3 = omni_trit_codec_triad_gate_core_(                                                                             // | || [C.1.1] RUN_S3A ||
-      cfg, s2 == OMNI_TRIT_CODEC_PROCEED, &res_cfg, &res_src);                                                       // | || [C.1.1] RUN_S3B ||
+      cfg, caller_src, s2 == OMNI_TRIT_CODEC_PROCEED, &res_cfg, &res_src);                                           // | || [C.1.1] RUN_S3B ||
   s4 = omni_trit_codec_edge_probe();                                                                                 // | || [C.1.1] RUN_S4  ||
   macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
       up_ok,                                                                                                         // | || [C.1.1] RUN_MC2 ||
@@ -1576,26 +1617,35 @@ OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_fli
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 1 20B Flight Card with explicit 2-bit caller provenance. */                                 // | || [C.1.1] DOC_FCF ||
+OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_flight_card_from(                       // | || [C.1.1] FN_FCF1 ||
+    const omnicode_trit_codec_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FCF2 ||
+    omnicode_trit_codec_source_t caller_src,                                                                         // | || [C.1.1] FN_FCF3 ||
+    omnicode_trit_codec_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_FCF4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCF5 ||
+  return omni_trit_codec_flight_card_resolved_(cfg, caller_src, out_card,                                            // | || [C.1.1] FCF_DL1 ||
+      (omnicode_trit_codec_cfg_t *)OMNI_NULL, (omnicode_trit_codec_source_t *)OMNI_NULL);                          // ==| || [C.1.1] FCF_DL2 ||
+}                                                                                                                    // | || [C.1.1] END_FCF ||
 /** @brief Populate Leaf 1 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x01 upstream. */                 // | || [C.1.1] DOC_FC  ||
 OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_flight_card(                            // | || [C.1.1] FN_FC1  ||
     const omnicode_trit_codec_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FC2  ||
     omnicode_trit_codec_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_FC3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
-  return omni_trit_codec_flight_card_resolved_(cfg, out_card,                                                        // | || [C.1.1] FC_DL1  ||
-      (omnicode_trit_codec_cfg_t *)OMNI_NULL, (omnicode_trit_codec_source_t *)OMNI_NULL);                          // ==| || [C.1.1] FC_DL2  ||
+  return omni_trit_codec_flight_card_from(cfg, OMNI_TRIT_CODEC_SRC_DATA, out_card);                                // ==| || [C.1.1] FC_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
-/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
-OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_execute(                                // | || [C.1.1] FN_EX1  ||
-    const omnicode_trit_codec_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EX2  ||
-    omnicode_trit_codec_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EX3  ||
-    omnicode_trit_codec_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EX4  ||
-    omnicode_trit_codec_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EX5  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+/** @brief Sandwich-Effect closing gate with explicit 2-bit caller provenance. */                                    // | || [C.1.1] DOC_EXF ||
+OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_execute_from(                           // | || [C.1.1] FN_EF1  ||
+    const omnicode_trit_codec_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EF2  ||
+    omnicode_trit_codec_source_t caller_src,                                                                         // | || [C.1.1] FN_EF2S ||
+    omnicode_trit_codec_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EF3  ||
+    omnicode_trit_codec_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EF4  ||
+    omnicode_trit_codec_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EF5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EF6  ||
   omnicode_trit_codec_flight_card_t card;                                                                            // | || [C.1.1] EX_CRD  ||
   omnicode_trit_codec_cfg_t res_cfg = OMNI_TRIT_CODEC_DEFAULT_CFG;                                                   // | || [C.1.1] EX_RCF  ||
   omnicode_trit_codec_source_t res_src = OMNI_TRIT_CODEC_SRC_FALLBACK;                                               // | || [C.1.1] EX_RSR  ||
   const enum omnicode_trit_codec_status card_st =                                                                    // | || [C.1.1] EX_BL1  ||
-      omni_trit_codec_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                         // | || [C.1.1] EX_BL2  ||
+      omni_trit_codec_flight_card_resolved_(cfg, caller_src, &card, &res_cfg, &res_src);                             // | || [C.1.1] EX_BL2  ||
   enum omnicode_trit_codec_status final_st;                                                                          // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_TRIT_CODEC_HALT);                                           // | || [C.1.1] EX_WHL  ||
@@ -1616,6 +1666,16 @@ OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_exe
   if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
   if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
   return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
+}                                                                                                                    // | || [C.1.1] END_EXF ||
+/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
+OMNI_NODISCARD static inline enum omnicode_trit_codec_status omni_trit_codec_execute(                                // | || [C.1.1] FN_EX1  ||
+    const omnicode_trit_codec_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EX2  ||
+    omnicode_trit_codec_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EX3  ||
+    omnicode_trit_codec_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EX4  ||
+    omnicode_trit_codec_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EX5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+  return omni_trit_codec_execute_from(                                                                               // | || [C.1.1] EX_DL1  ||
+      cfg, OMNI_TRIT_CODEC_SRC_DATA, out_cfg, out_src, out_card);                                                  // ==| || [C.1.1] EX_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 1 Flight Card commits baton 0x03 cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_trit_codec_is_ready(void) OMNI_NOEXCEPT {                                     // | || [C.1.1] FN_RDY  ||

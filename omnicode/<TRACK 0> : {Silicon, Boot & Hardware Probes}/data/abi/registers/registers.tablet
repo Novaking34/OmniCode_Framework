@@ -1,6 +1,12 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Registers ABI -13..0..+13 [Option A]  | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
@@ -37,12 +43,13 @@
 ||   : @scripture_web Colossians 1:17                                                                                   : || [Z:-1] WEB (+1) ||
 ||   :   "He is before all things, and in him all things are held together." [C121.79]                                  : || [Z:-1] LIGHT    ||
 ||   : @principle     Engraved stone register vaults hold every silicon slot together                                   : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:11962520eab7fba4dd429054:6227ca223fd062d4dce3ee90fb7fe7350b191bf52b22a814         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:262e313c7ee433a0808125e3:f48cd8c31abc94bd053c56438482554b482514435bcc094a         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Sculpted <stone> vault drawing all 27 CPU register pockets (-13..0..+13) cleanly.       : || [Z:-1] HUMAN    ||
 ||   :   For Systems Programmers & Architects: Canonical Option A W^X truth parsed 1:1 with `registers.toml` in zero-C. : || [Z:-1] ENGINE   ||
+||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
 || BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Schema & Planes            | [Z:+1] OPENING  || [Z:+1] OPENING  ||
@@ -84,6 +91,8 @@
 || | exec_positive      |  +1 | +1..+13  | 0..96    | Runtime nav, primary `it`, pronouns, bounds, flow, and link       | || [POL +1] EXEC   ||
 || | csr_negative       |  -1 | -8..-1   | 104..160 | Track 0 silicon CSRs (`that..whose`: Option 4 @-8 rights/@-7 bus) | || [POL -1] CSR    ||
 || | ext_reserved       |  -1 | -13..-9  | 168..200 | Reserved IRQ, DMA ring, SIMD width, GPU VRAM, power headroom      | || [POL -1] EXT    ||
+|| | ROOM 2.4: FLOOR 3 LEAF AXIOMS (`types.h`, `bank.h`, `table.h`)                                                     | || [O.4] LEAF_HDR  ||
+|| | neg_split : 104B=64B CSR+40B EXT | pair128 : 128b/16B | tribble_radix : [9,3,1] | codes : -1/-2 | mode : 0x0F/0x08 | || [O.4] LEAF_AX   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
 ||   : O.5: For Everyday Builders: Balanced `-13..0..+13` register bank; For Systems Engineers: 208B `RegBank` POD ABI. : || [O.5] WHY       ||

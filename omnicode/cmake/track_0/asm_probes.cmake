@@ -15,7 +15,7 @@
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.2] IDENTITY  ||
 # || | @id            omnicode.cmake.track0.asm_probes                                                                  | || [M.2] ID        ||
 # || | @group         track0.cmake.floor4_asm_probes                                                                    | || [M.2] GROUP     ||
-# || | @layer         Track 0 Floor 4 - Assembly Preprocessor Constant Witness Stager (28 Floor 0..6 Constants)         | || [M.2] LAYER     ||
+# || | @layer         Track 0 Floor 4 - Assembly Preprocessor Constant Witness Stager (36 Floor 0..6 Constants)         | || [M.2] LAYER     ||
 # || | @archetype     operational | cmake_module                                                                        | || [M.2] KIND      ||
 # || | @ontology      ACTIVE build_cog [ cmake_module ] | Floor 4 Track 0 ASM Probes | Option A 143+1 LF = 144 B        | || [M.2] ONTOLOGY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.3] LIFECYCLE ||
@@ -23,22 +23,22 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-12-12                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-14                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 # || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS | Z=0 CONTRACT ]--------------------+ || [M.4] OPEN      ||
 # || | @system        OmniCode Track 0 Silicon & Hardware Foundation (Floor 4 Assembly Preprocessor Witness Stager)     | || [M.4] SYSTEM    ||
-# || | @role          Stage Out-of-Source `.S` + C Driver Witness Verifying 28 Active Floor 0..6 Bedrock Constants      | || [M.4] ROLE      ||
-# || | @maturity      Option A Active (143+1 LF = 144 B; Extracted from probe_matrix & Expanded 20 -> 28 Constants)     | || [M.4] MATURITY  ||
+# || | @role          Stage Out-of-Source `.S` + C Driver Witness Verifying 36 Active Floor 0..6 Bedrock Constants      | || [M.4] ROLE      ||
+# || | @maturity      Option A Active (143+1 LF = 144 B; Unified Single-List 36-Constant ASM Witness Stager Sealed)     | || [M.4] MATURITY  ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.5] CHASSIS   ||
 # || | @chassis       zero-deps | CMake >=3.20 + GNU/Clang ASM | out-of-source writer | Triple-Rail T4 | wx_safe        | || [M.5] PROFILE   ||
-# || | @scale         O(1) `.S` rodata table + C driver verifying 28 integer ABI constants across Floors 0..3+5+6       | || [M.5] SCALE     ||
+# || | @scale         O(1) `.S` rodata table + C driver verifying 36 integer ABI constants across Floors 0..4A+5+6      | || [M.5] SCALE     ||
 # || | @wx_safe       true                                                                                              | || [M.5] WX_SAFE   ||
 # || | @format        cmake_module | track0_asm_probes                                                                  | || [EXT] FORMAT    ||
 # || | @generator     Ninja out-of-source (`../target/cmake_track0`) via `<TRACK 0>/CMakeLists.txt`                     | || [EXT] GENERATOR ||
-# || | @envelope      NULL:HALT | MIN=20_STAGE1_CONSTS | IDEAL=28_FLOOR0_6_CONSTS | MAX=FULL_PASS1_2_ASM_TABLE          | || [EXT] ENVELOPE  ||
-# || | @tags          domain:build class:cmake_module floor:4 rank:4 track:0 asm_consts:28 t4:triple_rail               | || [EXT] CUSTOM    ||
+# || | @envelope      NULL:HALT | MIN=20_STAGE1_CONSTS | IDEAL=36_FLOOR0_6_CONSTS | MAX=FULL_PASS1_2_ASM_TABLE          | || [EXT] ENVELOPE  ||
+# || | @tags          domain:build class:cmake_module floor:4 rank:4 track:0 asm_consts:36 t4:triple_rail               | || [EXT] CUSTOM    ||
 # || | - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -  | || [M.6] SEAMS     ||
 # || | @seams         in: toolchain, probe_factory, headers | out: probe_matrix, CMakeLists.txt                         | || [M.6] WIRING    ||
 # || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B Vault; <=100 active CMake; 80 banner).  | || [M.6] INVAR 1   ||
@@ -52,18 +52,18 @@
 # ||   :   "I will establish his kingdom forever, if he be constant to do my commandments and my ordinances, as at      : || [Z:-1] LIGHT    ||
 # ||   :    this day." [C45.217[++--0]]                                                                                 : || [Z:-1] LIGHT+   ||
 # ||   : @principle     Constant assembly-level preprocessor witnesses verify freestanding silicon boundaries safely    : || [M.7] BRIDGE    ||
-# ||   : @scripture_seal OMNI-SEAL-V2:O:d79fc2f7f644ae7b5150a591:a016a5643bebe8e122f7ad1ae2ada047ea0d0a11e69eec49       : || [Z:-1] CIPHER   ||
+# ||   : @scripture_seal OMNI-SEAL-V2:O:ed22cb553ed405e83333084c:74d40558b5d9d4139c3a794d94264bbf0bbca12630d89c4e       : || [Z:-1] CIPHER   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.8] OPEN      ||
 # ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                  : || [M.8] PURPOSE   ||
 # ||   :   For Everyday Builders: Separates the Track 0 assembly constant probe out of `probe_matrix.cmake` into its    : || [M.8] HUMAN     ||
-# ||   :     own clean Floor 4 module and expands it to check 28 bedrock constants directly under the assembler.        : || [M.8] HUMAN+    ||
+# ||   :     own clean Floor 4 module and checks 36 bedrock constants directly under the assembler from one paired map. : || [M.8] HUMAN+    ||
 # ||   :   For Systems Programmers & Architects: Implements Floor 4 (`rank=4`, `deps=[0,1,2]`), delegating `.S` and C   : || [M.8] ENGINE    ||
 # ||   :     driver writes to Floor 1 `omnicode_write_if_changed` while pinning `.rodata` parity across Floors 0..6.    : || [M.8] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - -+ || [M.9] OPEN      ||
 # ||   : @metadata_contract archetype=cmake_module | floor=4 | rank=4 | deps=3 | seal=V2 | wx_safe=true | no_leak=true  : || [M.9] CONTRACT  ||
-# ||   : Identity, 28-constant `.S` witness contract, W^X passivity & ALGO-02 V2 witness locked; yielding to Block 2.   : || [M.9] HANDOFF   ||
+# ||   : Identity, 36-constant `.S` witness contract, W^X passivity & ALGO-02 V2 witness locked; yielding to Block 2.   : || [M.9] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 # +=======================================================================================================================+===================+
 # +=======================================================================================================================+===================+
@@ -73,7 +73,7 @@
 # || +---[ O.0: Opening Index & Class B Floor 4 ASM Probe Map (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]--------+ || [REQ] O.0 INDEX ||
 # || | - [O.1] Guard+Deps : Locks `include_guard(GLOBAL)` and climbs strictly from Floors 0, 1 & 2 (`0,1,2 < 4`).       | || [O.0] ITEM_1    ||
 # || | - [O.2] Firewall   : Zero-Python / Zero-Fetch lock keeping `.S` emission purely native inside CMake.             | || [O.0] ITEM_2    ||
-# || | - [O.3] Const Quota: Pins `OMNI_T0_ASM_EXPECTED_CONSTS = 28` across active Floors 0..3 + 5 + 6.                  | || [O.0] ITEM_3    ||
+# || | - [O.3] Const Quota: Pins `OMNI_T0_ASM_EXPECTED_CONSTS = 36` across active Floors 0..4A + 5 + 6.                 | || [O.0] ITEM_3    ||
 # || | - [O.4] Baton Seam : Snapshots Floors 0..2 readiness batons and `BUILD_TESTING` posture upfront.                 | || [O.0] ITEM_4    ||
 # || | - [O.5] Projection : Everyday Builder + Systems Architect intake lens for Floor 4 ASM Probes module.             | || [O.0] ITEM_5    ||
 # || | - [O.6] Intake Gate: Exports `@intake_posture` contract and hands baton cleanly into Block 3 Body.               | || [O.0] ITEM_6    ||
@@ -94,45 +94,48 @@ include(track_0/headers)                                                        
 set(OMNI_T0_ASM_PROBES_PYTHON_ALLOWED FALSE)                                                                          # | || [O.2] NO_PYTHON ||
 set(OMNI_T0_ASM_PROBES_ALLOW_FETCH FALSE)                                                                             # | || [O.2] NO_FETCH  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
-# || +---[ O.3: Canonical Assembly Witness Constant Quota (28 Active Constants) | Z=0 QUOTA ]---------------------------+ || [O.3] QUOTA     ||
-# || | DOC: WHAT - Locks `OMNI_T0_ASM_EXPECTED_CONSTS = 28` (`20` legacy + `8` Floor 0..6 additions).                   | || [O.3] DOC_WHAT  ||
+# || +---[ O.3: Canonical Assembly Witness Constant Quota (36 Active Constants) | Z=0 QUOTA ]---------------------------+ || [O.3] QUOTA     ||
+# || | DOC: WHAT - Locks `OMNI_T0_ASM_EXPECTED_CONSTS = 36` (`20` legacy + `16` Floor 0..6 additions including bus.h).  | || [O.3] DOC_WHAT  ||
 # || | DOC: WHY  - Keeps `.S` `.rodata` slot count synchronized 1:1 with the C driver array length and checks.          | || [O.3] DOC_WHY   ||
-# || | DOC: HOW  - Defines `OMNI_T0_ASM_EXPECTED_CONSTS` ahead of Block 3 emitter and Block 4 assertions.               | || [O.3] DOC_HOW   ||
-set(OMNI_T0_ASM_EXPECTED_CONSTS 28)                                                                                   # | || [O.3] EXP_28    ||
+# || | DOC: HOW  - Defines `OMNI_T0_ASM_EXPECTED_CONSTS` ahead of Block 3 paired emitter and Block 4 assertions.        | || [O.3] DOC_HOW   ||
+set(OMNI_T0_ASM_EXPECTED_CONSTS 36)                                                                                   # | || [O.3] EXP_36    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Upstream Floor 0..2 Baton Intake Snapshot | Z=0 SEAM ]--------------------------------------------------+ || [O.4] SEAM      ||
 # || | DOC: WHAT - Captures Floors 0, 1 & 2 readiness batons at Floor 4 module load time.                               | || [O.4] DOC_WHAT  ||
 # || | DOC: WHY  - Allows Block 4 Airlock to report exact upstream baton failure into DAR without crashing mid-parse.   | || [O.4] DOC_WHY   ||
-# || | DOC: HOW  - Snapshots `_ap_f0..f2_ready` from lower-floor globals cleanly in V-Space.                            | || [O.4] DOC_HOW   ||
+# || | DOC: HOW  - Snapshots `_ap_f0..f2_ready` and closing states from lower-floor globals cleanly in V-Space.         | || [O.4] DOC_HOW   ||
 set(_ap_f0_ready "${OMNI_CMAKE_TOOLCHAIN_READY}")                                                                     # | || [O.4] F0_RDY    ||
+set(_ap_f0_state "${OMNI_CMAKE_TOOLCHAIN_CLOSING_STATE}")                                                             # | || [O.4] F0_ST     ||
 set(_ap_f1_ready "${OMNI_CMAKE_PROBE_FACTORY_READY}")                                                                 # | || [O.4] F1_RDY    ||
+set(_ap_f1_state "${OMNI_CMAKE_PROBE_FACTORY_CLOSING_STATE}")                                                         # | || [O.4] F1_ST     ||
 set(_ap_f2_ready "${OMNI_TRACK0_HEADERS_READY}")                                                                      # | || [O.4] F2_RDY    ||
+set(_ap_f2_state "${OMNI_TRACK0_HEADERS_CLOSING_STATE}")                                                              # | || [O.4] F2_ST     ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
-# ||   : For Everyday Builders: Prepares the 28-constant assembly witness generator cleanly inside its own module.      : || [O.5] HUMAN     ||
+# ||   : For Everyday Builders: Prepares the 36-constant assembly witness generator cleanly inside its own module.      : || [O.5] HUMAN     ||
 # ||   : For Systems Programmers & Architects: Establishes Floor 4 (`rank=4`, `deps=[0,1,2]`) assembly staging rules    : || [O.5] ENGINE    ||
 # ||   :   ahead of Body `.S` + driver generation and Block 4 adversarial validation.                                   : || [O.5] ENGINE+   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.5] FLOOR     ||
 # ||   + - [ O.6: Pre-Body Equilibrium & Intake Posture (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [O.6] Z=-1 BOX  ||
-# ||   : @intake_posture deps=3 | floor=4 | rank=4 | asm_consts=28 | zero_python=true | wx_safe=true | t4_rails=3       : || [O.6] POSTURE   ||
+# ||   : @intake_posture deps=3 | floor=4 | rank=4 | asm_consts=36 | zero_python=true | wx_safe=true | t4_rails=3       : || [O.6] POSTURE   ||
 # ||   : Floors 0..2 batons snapped; yielding cleanly from Block 2 Opening into Block 3 Body.                           : || [O.6] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [O.6] FLOOR     ||
 # +=======================================================================================================================+===================+
 # +=======================================================================================================================+===================+
-# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Track 0 28-Const ASM Witness Stager        | [Z:+1] BODY    || [Z:+1] BODY     ||
+# || BLOCK 3: BODY BLOCK | [PROTO] SYNTYNE | BODY --> AUDIT | Track 0 36-Const ASM Witness Stager        | [Z:+1] BODY    || [Z:+1] BODY     ||
 # || Level 2 Cogs: [B.0] Org Chart | [B.1] Guarded `.S` + C Driver Stager | [B.2] Dual WHY & Body Contract                || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ B.0: Internal Order & Floor 4 ASM Probe Cog Map (class=cmake_module | B.1 -> B.2) | Z=0 NAVIGATION ]---------+ || [B.0] ORG CHART ||
 # || | B.0 Internal Flow (Y-Space):                                                                                     | || [B.0] FLOW      ||
 # || |   [O.6] -> [B.1] omnicode_stage_track0_asm_probe() -> [B.2] Body Contract & Handoff to Block 4 Airlock           | || [B.0] PIPELINE  ||
-# || | - [B.1] [Square] ASM Witness Stager  : Emits 28-constant `.S` `.rodata` + C driver via Floor 1 `write_if_changed`| || [B.0] ITEM_1    ||
-# || | - [B.2] {Circle} Dual WHY            : Locks 1 exported Floor 4 cog & 28-constant parity before Block 4.         | || [B.0] ITEM_2    ||
+# || | - [B.1] [Square] ASM Witness Stager  : Emits 36-const `.S` + C driver from one single paired list (`MACRO:EXP`). | || [B.0] ITEM_1    ||
+# || | - [B.2] {Circle} Dual WHY            : Locks 1 exported Floor 4 cog & 36-constant parity before Block 4.         | || [B.0] ITEM_2    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
-# || +---[ B.1: [Square] Guarded 28-Constant `.S` + C Driver Stager (`omnicode_stage_track0_asm_probe`) | Z=0 STAGER ]--+ || [B.1] ASM_STG   ||
-# || | DOC: WHAT - Validates target & header, writes `<target>.S` (28 `.long` slots) & `<target>_main.c` out-of-source. | || [B.1] DOC_WHAT  ||
-# || | DOC: WHY  - Verifies every active Include Floor (0..3+5+6) exports clean `__ASSEMBLER__`-safe integer macros.    | || [B.1] DOC_WHY   ||
-# || | DOC: HOW  - Delegates disk writes strictly to Floor 1 `omnicode_write_if_changed` so warm Ninja builds stay 0.   | || [B.1] DOC_HOW   ||
-# || | ---[ B.1.1: Out-of-Source `.S` + Driver Emitter (`omnicode_stage_track0_asm_probe`) ]--------------------------- | || [B.1.1] FN_ASM  ||
+# || +---[ B.1: [Square] Guarded 36-Constant `.S` + C Driver Stager (`omnicode_stage_track0_asm_probe`) | Z=0 STAGER ]--+ || [B.1] ASM_STG   ||
+# || | DOC: WHAT - Validates target & header, writes `<target>.S` (36 `.long` slots) & `<target>_main.c` out-of-source. | || [B.1] DOC_WHAT  ||
+# || | DOC: WHY  - Single paired `MACRO:EXPECTED` list eliminates `.S` <-> C99 driver index drift across Floors 0..6.   | || [B.1] DOC_WHY   ||
+# || | DOC: HOW  - Loops once over `_ap_const_pairs`, emits `.S` + driver & writes via `omnicode_write_if_changed`.     | || [B.1] DOC_HOW   ||
+# || | ---[ B.1.1: Single-List `.S` + Driver Emitter (`omnicode_stage_track0_asm_probe`) ]----------------------------- | || [B.1.1] FN_ASM  ||
 function(omnicode_stage_track0_asm_probe target_name hdr_rel out_asm_var out_drv_var)                                 # | || [B.1.1] SIG_STG ||
     if(NOT target_name OR NOT target_name MATCHES "^[A-Za-z0-9_]+$")                                                  # | || [B.1.1] CHK_TGT ||
         set(OMNI_T0_ASM_LAST_T4 "NULL:TRIPWIRE" PARENT_SCOPE)                                                         # | || [B.1.1] TRP_TGT ||
@@ -145,6 +148,26 @@ function(omnicode_stage_track0_asm_probe target_name hdr_rel out_asm_var out_drv
         set(OMNI_T0_ASM_LAST_DAR "B.1.1:missing_hdr:${hdr_rel}" PARENT_SCOPE)                                         # | || [B.1.1] DAR_HDR ||
         return()                                                                                                      # | || [B.1.1] RET_HDR ||
     endif()                                                                                                           # | || [B.1.1] END_HDR ||
+    set(_ap_const_pairs                                                                                               # | || [B.1.1] MAP_BEG ||
+        "OMNI_REG_SLOTS_TOTAL:27" "OMNI_REGBANK_SIZE_BYTES:208" "OMNI_TABLET_VAULT_COLS:143"                          # | || [B.1.1] MAP_01  ||
+        "OMNI_REG_PLANE_FIELD_MASK:0x0F" "OMNI_REG_ENTRY_FIELD_MASK:0x7FF" "OMNI_SENTINEL_NULL:0xFF"                  # | || [B.1.1] MAP_02  ||
+        "OMNI_SENT_ENTRY_FIELD_MASK:0x7F" "OMNI_VIEW_COLS_CONTENT:121"                                                # | || [B.1.1] MAP_03A ||
+        "OMNI_VIEW_COLS_SOVEREIGN:143"                                                                                # | || [B.1.1] MAP_03B ||
+        "OMNI_VAULT_RECORD_BYTES:144" "OMNI_CACHELINE_BYTES:64" "OMNI_VAULT_SLAB_BYTES_IDEAL:576"                     # | || [B.1.1] MAP_04  ||
+        "OMNI_REGBANK_STRIDE_BYTES:256" "OMNI_PRELUDE_MASK_ALL:0xFF" "OMNI_TRYTE_STATES:243"                          # | || [B.1.1] MAP_05  ||
+        "OMNI_CHASSIS_MASK_ALL:0x0F" "OMNI_SENTINELS_MASK_ALL:0x07" "OMNI_TRYTE5_SENTINEL_COUNT:13"                   # | || [B.1.1] MAP_06  ||
+        "OMNI_TRIT_MASK_ALL:0x07" "OMNI_TRIBBLE3_STATES:27" "OMNI_ORDER_BYTE_BITS:8"                                  # | || [B.1.1] MAP_07  ||
+        "OMNI_BITS_MAX_SHIFT64:64" "OMNI_SCAN_MASK_ALL:0x0F" "OMNI_DUAL_RAIL64_TRITS:64"                              # | || [B.1.1] MAP_08  ||
+        "OMNI_REG_MASK_ALL:0x07" "OMNI_REG_TOKEN_ROSTER_COUNT:54" "OMNI_READERS_MASK_ALL:0x07"                        # | || [B.1.1] MAP_09  ||
+        "OMNI_BEDROCK_MASK_PASS1:0x3F" "OMNI_CAP_FEATURE_BITS:48" "OMNI_CAP_MASK_ALL:0x0F"                            # | || [B.1.1] MAP_10  ||
+        "OMNI_CAP_ENVELOPE_COUNT:4" "OMNI_CAP_MASK_ENVELOPE:0x03" "OMNI_CAP_BUS_INTERFACE_REV:5"                      # | || [B.1.1] MAP_11  ||
+        "OMNI_HAL_BUS_DESC_BYTES:64" "OMNI_HAL_SURFACE_COUNT:7" "OMNI_CAP_BUS_BATON_MASK:7")                          # | || [B.1.1] MAP_12  ||
+    list(LENGTH _ap_const_pairs _ap_pair_cnt)                                                                         # | || [B.1.1] MAP_LEN ||
+    if(NOT _ap_pair_cnt EQUAL OMNI_T0_ASM_EXPECTED_CONSTS)                                                            # | || [B.1.1] MAP_CHK ||
+        set(OMNI_T0_ASM_LAST_T4 "-1:THROW" PARENT_SCOPE)                                                              # | || [B.1.1] MAP_THW ||
+        set(OMNI_T0_ASM_LAST_DAR "B.1.1:pair_quota_drift:${_ap_pair_cnt}" PARENT_SCOPE)                               # | || [B.1.1] MAP_DAR ||
+        return()                                                                                                      # | || [B.1.1] MAP_RET ||
+    endif()                                                                                                           # | || [B.1.1] MAP_END ||
     set(_ap_asm_src "${OMNI_FACTORY_BINARY_STAGE}/${target_name}.S")                                                  # | || [B.1.1] ASM_PTH ||
     set(_ap_drv_src "${OMNI_FACTORY_BINARY_STAGE}/${target_name}_main.c")                                             # | || [B.1.1] DRV_PTH ||
     string(CONCAT _ap_asm_txt                                                                                         # | || [B.1.1] ASM_CAT ||
@@ -155,78 +178,39 @@ function(omnicode_stage_track0_asm_probe target_name hdr_rel out_asm_var out_drv
         "#include \"bedrock/scan/parse.h\"\n"                                                                         # | || [B.1.1] ASM_I2  ||
         "#include \"bedrock/trit/trit.h\"\n"                                                                          # | || [B.1.1] ASM_I3  ||
         "#include \"bedrock/readers/readers.h\"\n"                                                                    # | || [B.1.1] ASM_I4  ||
+        "#include \"bedrock/capabilities/types.h\"\n"                                                                 # | || [B.1.1] ASM_I5  ||
+        "#include \"bedrock/capabilities/envelope.h\"\n"                                                              # | || [B.1.1] ASM_I6  ||
+        "#include \"bedrock/capabilities/bus.h\"\n"                                                                   # | || [B.1.1] ASM_I7  ||
         ".section .rodata\n"                                                                                          # | || [B.1.1] ASM_RO  ||
         ".balign 4\n"                                                                                                 # | || [B.1.1] ASM_AL  ||
         ".globl omni_asm_bedrock_consts\n"                                                                            # | || [B.1.1] ASM_GL  ||
-        "omni_asm_bedrock_consts:\n"                                                                                  # | || [B.1.1] ASM_LB  ||
-        "  .long OMNI_REG_SLOTS_TOTAL\n"                                                                              # | || [B.1.1] ASM_C00 ||
-        "  .long OMNI_REGBANK_SIZE_BYTES\n"                                                                           # | || [B.1.1] ASM_C01 ||
-        "  .long OMNI_TABLET_VAULT_COLS\n"                                                                            # | || [B.1.1] ASM_C02 ||
-        "  .long OMNI_REG_PLANE_FIELD_MASK\n"                                                                         # | || [B.1.1] ASM_C03 ||
-        "  .long OMNI_REG_ENTRY_FIELD_MASK\n"                                                                         # | || [B.1.1] ASM_C04 ||
-        "  .long OMNI_SENTINEL_NULL\n"                                                                                # | || [B.1.1] ASM_C05 ||
-        "  .long OMNI_SENT_ENTRY_FIELD_MASK\n"                                                                        # | || [B.1.1] ASM_C06 ||
-        "  .long OMNI_VIEW_COLS_CONTENT\n"                                                                            # | || [B.1.1] ASM_C07 ||
-        "  .long OMNI_VIEW_COLS_SOVEREIGN\n"                                                                          # | || [B.1.1] ASM_C08 ||
-        "  .long OMNI_VAULT_RECORD_BYTES\n"                                                                           # | || [B.1.1] ASM_C09 ||
-        "  .long OMNI_CACHELINE_BYTES\n"                                                                              # | || [B.1.1] ASM_C10 ||
-        "  .long OMNI_VAULT_SLAB_BYTES_IDEAL\n"                                                                       # | || [B.1.1] ASM_C11 ||
-        "  .long OMNI_REGBANK_STRIDE_BYTES\n"                                                                         # | || [B.1.1] ASM_C12 ||
-        "  .long OMNI_PRELUDE_MASK_ALL\n"                                                                             # | || [B.1.1] ASM_C13 ||
-        "  .long OMNI_TRYTE_STATES\n"                                                                                 # | || [B.1.1] ASM_C14 ||
-        "  .long OMNI_CHASSIS_MASK_ALL\n"                                                                             # | || [B.1.1] ASM_C15 ||
-        "  .long OMNI_SENTINELS_MASK_ALL\n"                                                                           # | || [B.1.1] ASM_C16 ||
-        "  .long OMNI_TRYTE5_SENTINEL_COUNT\n"                                                                        # | || [B.1.1] ASM_C17 ||
-        "  .long OMNI_TRIT_MASK_ALL\n"                                                                                # | || [B.1.1] ASM_C18 ||
-        "  .long OMNI_TRIBBLE3_STATES\n"                                                                              # | || [B.1.1] ASM_C19 ||
-        "  .long OMNI_ORDER_BYTE_BITS\n"                                                                              # | || [B.1.1] ASM_C20 ||
-        "  .long OMNI_BITS_MAX_SHIFT64\n"                                                                             # | || [B.1.1] ASM_C21 ||
-        "  .long OMNI_SCAN_MASK_ALL\n"                                                                                # | || [B.1.1] ASM_C22 ||
-        "  .long OMNI_DUAL_RAIL64_TRITS\n"                                                                            # | || [B.1.1] ASM_C23 ||
-        "  .long OMNI_REG_MASK_ALL\n"                                                                                 # | || [B.1.1] ASM_C24 ||
-        "  .long OMNI_REG_TOKEN_ROSTER_COUNT\n"                                                                       # | || [B.1.1] ASM_C25 ||
-        "  .long OMNI_READERS_MASK_ALL\n"                                                                             # | || [B.1.1] ASM_C26 ||
-        "  .long OMNI_BEDROCK_MASK_PASS1\n"                                                                           # | || [B.1.1] ASM_C27 ||
-        ".section .note.GNU-stack,\"\",@progbits\n")                                                                  # | || [B.1.1] ASM_STK ||
+        "omni_asm_bedrock_consts:\n")                                                                                 # | || [B.1.1] ASM_LB  ||
+    string(CONCAT _ap_drv_txt                                                                                         # | || [B.1.1] DRV_CAT ||
+        "extern const unsigned int omni_asm_bedrock_consts[${_ap_pair_cnt}];\n"                                       # | || [B.1.1] DRV_EX  ||
+        "int main(void) {\n"                                                                                          # | || [B.1.1] DRV_MN  ||
+        "  static const unsigned int exp_vals[${_ap_pair_cnt}] = {\n")                                                # | || [B.1.1] DRV_AR  ||
+    foreach(_ap_pair IN LISTS _ap_const_pairs)                                                                        # | || [B.1.1] LP_MAP  ||
+        string(REPLACE ":" ";" _ap_kv "${_ap_pair}")                                                                  # | || [B.1.1] SPL_KV  ||
+        list(GET _ap_kv 0 _ap_sym)                                                                                    # | || [B.1.1] GET_SYM ||
+        list(GET _ap_kv 1 _ap_val)                                                                                    # | || [B.1.1] GET_VAL ||
+        string(APPEND _ap_asm_txt "  .long ${_ap_sym}\n")                                                             # | || [B.1.1] ADD_S   ||
+        string(APPEND _ap_drv_txt "    ${_ap_val}U,\n")                                                               # | || [B.1.1] ADD_C   ||
+    endforeach()                                                                                                      # | || [B.1.1] END_LP  ||
+    string(APPEND _ap_asm_txt ".section .note.GNU-stack,\"\",@progbits\n")                                            # | || [B.1.1] ASM_STK ||
+    string(APPEND _ap_drv_txt                                                                                         # | || [B.1.1] DRV_TL  ||
+        "  };\n"                                                                                                      # | || [B.1.1] DRV_T1  ||
+        "  unsigned int i;\n"                                                                                         # | || [B.1.1] DRV_T2  ||
+        "  for (i = 0U; i < ${_ap_pair_cnt}U; ++i) {\n"                                                               # | || [B.1.1] DRV_T3  ||
+        "    if (omni_asm_bedrock_consts[i] != exp_vals[i]) { return (int)(i + 1U); }\n"                              # | || [B.1.1] DRV_T4  ||
+        "  }\n"                                                                                                       # | || [B.1.1] DRV_T5  ||
+        "  return 0;\n"                                                                                               # | || [B.1.1] DRV_RET ||
+        "}\n")                                                                                                        # | || [B.1.1] DRV_END ||
     omnicode_write_if_changed("${_ap_asm_src}" "${_ap_asm_txt}" _ap_asm_w)                                            # | || [B.1.1] WR_ASM  ||
     if(NOT OMNI_FACTORY_LAST_T4 STREQUAL "+1:CLEAR")                                                                  # | || [B.1.1] CHK_AW  ||
         set(OMNI_T0_ASM_LAST_T4 "${OMNI_FACTORY_LAST_T4}" PARENT_SCOPE)                                               # | || [B.1.1] PRG_AT4 ||
         set(OMNI_T0_ASM_LAST_DAR "${OMNI_FACTORY_LAST_DAR}" PARENT_SCOPE)                                             # | || [B.1.1] PRG_ADR ||
         return()                                                                                                      # | || [B.1.1] RET_AW  ||
     endif()                                                                                                           # | || [B.1.1] END_AW  ||
-    string(CONCAT _ap_drv_txt                                                                                         # | || [B.1.1] DRV_CAT ||
-        "extern const unsigned int omni_asm_bedrock_consts[28];\n"                                                    # | || [B.1.1] DRV_EX  ||
-        "int main(void) {\n"                                                                                          # | || [B.1.1] DRV_MN  ||
-        "  if (omni_asm_bedrock_consts[0] != 27U) { return 1; }\n"                                                    # | || [B.1.1] DRV_C00 ||
-        "  if (omni_asm_bedrock_consts[1] != 208U) { return 2; }\n"                                                   # | || [B.1.1] DRV_C01 ||
-        "  if (omni_asm_bedrock_consts[2] != 143U) { return 3; }\n"                                                   # | || [B.1.1] DRV_C02 ||
-        "  if (omni_asm_bedrock_consts[3] != 0x0FU) { return 4; }\n"                                                  # | || [B.1.1] DRV_C03 ||
-        "  if (omni_asm_bedrock_consts[4] != 0x7FFU) { return 5; }\n"                                                 # | || [B.1.1] DRV_C04 ||
-        "  if (omni_asm_bedrock_consts[5] != 0xFFU) { return 6; }\n"                                                  # | || [B.1.1] DRV_C05 ||
-        "  if (omni_asm_bedrock_consts[6] != 0x7FU) { return 7; }\n"                                                  # | || [B.1.1] DRV_C06 ||
-        "  if (omni_asm_bedrock_consts[7] != 121U) { return 8; }\n"                                                   # | || [B.1.1] DRV_C07 ||
-        "  if (omni_asm_bedrock_consts[8] != 143U) { return 9; }\n"                                                   # | || [B.1.1] DRV_C08 ||
-        "  if (omni_asm_bedrock_consts[9] != 144U) { return 10; }\n"                                                  # | || [B.1.1] DRV_C09 ||
-        "  if (omni_asm_bedrock_consts[10] != 64U) { return 11; }\n"                                                  # | || [B.1.1] DRV_C10 ||
-        "  if (omni_asm_bedrock_consts[11] != 576U) { return 12; }\n"                                                 # | || [B.1.1] DRV_C11 ||
-        "  if (omni_asm_bedrock_consts[12] != 256U) { return 13; }\n"                                                 # | || [B.1.1] DRV_C12 ||
-        "  if (omni_asm_bedrock_consts[13] != 0xFFU) { return 14; }\n"                                                # | || [B.1.1] DRV_C13 ||
-        "  if (omni_asm_bedrock_consts[14] != 243U) { return 15; }\n"                                                 # | || [B.1.1] DRV_C14 ||
-        "  if (omni_asm_bedrock_consts[15] != 0x0FU) { return 16; }\n"                                                # | || [B.1.1] DRV_C15 ||
-        "  if (omni_asm_bedrock_consts[16] != 0x07U) { return 17; }\n"                                                # | || [B.1.1] DRV_C16 ||
-        "  if (omni_asm_bedrock_consts[17] != 13U) { return 18; }\n"                                                  # | || [B.1.1] DRV_C17 ||
-        "  if (omni_asm_bedrock_consts[18] != 0x07U) { return 19; }\n"                                                # | || [B.1.1] DRV_C18 ||
-        "  if (omni_asm_bedrock_consts[19] != 27U) { return 20; }\n"                                                  # | || [B.1.1] DRV_C19 ||
-        "  if (omni_asm_bedrock_consts[20] != 8U) { return 21; }\n"                                                   # | || [B.1.1] DRV_C20 ||
-        "  if (omni_asm_bedrock_consts[21] != 64U) { return 22; }\n"                                                  # | || [B.1.1] DRV_C21 ||
-        "  if (omni_asm_bedrock_consts[22] != 0x0FU) { return 23; }\n"                                                # | || [B.1.1] DRV_C22 ||
-        "  if (omni_asm_bedrock_consts[23] != 64U) { return 24; }\n"                                                  # | || [B.1.1] DRV_C23 ||
-        "  if (omni_asm_bedrock_consts[24] != 0x07U) { return 25; }\n"                                                # | || [B.1.1] DRV_C24 ||
-        "  if (omni_asm_bedrock_consts[25] != 54U) { return 26; }\n"                                                  # | || [B.1.1] DRV_C25 ||
-        "  if (omni_asm_bedrock_consts[26] != 0x07U) { return 27; }\n"                                                # | || [B.1.1] DRV_C26 ||
-        "  if (omni_asm_bedrock_consts[27] != 0x3FU) { return 28; }\n"                                                # | || [B.1.1] DRV_C27 ||
-        "  return 0;\n"                                                                                               # | || [B.1.1] DRV_RET ||
-        "}\n")                                                                                                        # | || [B.1.1] DRV_END ||
     omnicode_write_if_changed("${_ap_drv_src}" "${_ap_drv_txt}" _ap_drv_w)                                            # | || [B.1.1] WR_DRV  ||
     if(NOT OMNI_FACTORY_LAST_T4 STREQUAL "+1:CLEAR")                                                                  # | || [B.1.1] CHK_DW  ||
         set(OMNI_T0_ASM_LAST_T4 "${OMNI_FACTORY_LAST_T4}" PARENT_SCOPE)                                               # | || [B.1.1] PRG_DT4 ||
@@ -242,10 +226,10 @@ set(OMNI_T0_ASM_PROBES_BODY_T4 "+1:CLEAR")                                      
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # ||   + - [ B.2: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [B.2] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Houses Track 0's assembly witness generator in its own file so `probe_matrix.cmake`     : || [B.2] HUMAN     ||
-# ||   :   stays lean while checking all 28 silicon constants directly through the GNU/Clang assembler.                 : || [B.2] HUMAN+    ||
+# ||   :   stays lean while checking all 36 silicon constants directly through the GNU/Clang assembler.                 : || [B.2] HUMAN+    ||
 # ||   : For Systems Programmers & Architects: Delegates out-of-source writes to Floor 1 `omnicode_write_if_changed`,   : || [B.2] ENGINE    ||
 # ||   :   preserving zero Ninja rebuild churn and strict `NULL:TRIPWIRE` / `-1:THROW` guards ahead of Block 4.         : || [B.2] ENGINE+   ||
-# ||   : @body_contract class=cmake_module | archetype=operational | exported_cogs=1 | asm_consts=28 | t4_rails=3       : || [B.2] CONTRACT  ||
+# ||   : @body_contract class=cmake_module | archetype=operational | exported_cogs=1 | asm_consts=36 | t4_rails=3       : || [B.2] CONTRACT  ||
 # ||   : @body_contract+ out_of_source=true | non_exec_stack=true | no_leak=true                                        : || [B.2] CONTRACT+ ||
 # ||   : Floor 4 ASM witness stager sealed; yielding baton to Block 4 Audit Airlock.                                    : || [B.2] HANDOFF   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [B.2] FLOOR     ||
@@ -255,18 +239,18 @@ set(OMNI_T0_ASM_PROBES_BODY_T4 "+1:CLEAR")                                      
 # || Level 2 Rooms: [A.0] Index | A.1 Always | A.2 Never | A.3 Assert | A.4 Emerge+DAR | A.5 Proof | A.6 WHY              || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ A.0: QA INDEX & Floor 4 ASM Probes Proof Bench (class=cmake_module | A.0 -> A.1..A.6 | AUDIT --> CLOSING) ]--+ || [A.0] QA_INDEX  ||
-# || | - [A.1] [VERIFY]     : Verifies Floors 0..2 batons, O.2 firewall & `OMNI_T0_ASM_EXPECTED_CONSTS == 28`.          | || [A.0] ITEM_1    ||
+# || | - [A.1] [VERIFY]     : Verifies Floors 0..2 batons, O.2 firewall & `OMNI_T0_ASM_EXPECTED_CONSTS == 36`.          | || [A.0] ITEM_1    ||
 # || | - [A.2] [VALIDATE]   : Live adversarial probes on `omnicode_stage_track0_asm_probe` (bad target & missing hdr).  | || [A.0] ITEM_2    ||
 # || | - [A.3] [ASSERT]     : Counts `1/1` live Floor 4 cog via `COMMAND` inspection & verifies Floor 1 writer exists.  | || [A.0] ITEM_3    ||
 # || | - [A.4] [EMERGE]     : Aligns `BUILD_TESTING=OFF -> 0:CATCH` calmly & records `DAR_MAP 1..4` recovery pointers.  | || [A.0] ITEM_4    ||
 # || | - [A.5] [PROOF]      : Synthesizes `SEC1..SEC4` via Floor 0 `omnicode_t4_reduce` -> `OMNI_T0_ASM_PROBES_*`.      | || [A.0] ITEM_5    ||
-# || | - [A.6] [WHY]        : Everyday + Verifier contract locking 28-const `.S` readiness into Block 5 Closing.        | || [A.0] ITEM_6    ||
+# || | - [A.6] [WHY]        : Everyday + Verifier contract locking 36-const `.S` readiness into Block 5 Closing.        | || [A.0] ITEM_6    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
-# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Floors 0..2 Batons & 28-Const Quota) | Z=0 ALWAYS_PASS ]--------------+ || [A.1] VERIFY    ||
-# || | DOC: WHAT - Checks Floors 0, 1 & 2 batons, O.2 firewall switches & `OMNI_T0_ASM_EXPECTED_CONSTS == 28`.          | || [A.1] DOC_WHAT  ||
+# || +---[ A.1: [VERIFY] Section 1 - Always Pass (Floors 0..2 Batons & 36-Const Quota) | Z=0 ALWAYS_PASS ]--------------+ || [A.1] VERIFY    ||
+# || | DOC: WHAT - Checks Floors 0, 1 & 2 batons, O.2 firewall switches & `OMNI_T0_ASM_EXPECTED_CONSTS == 36`.          | || [A.1] DOC_WHAT  ||
 # || | DOC: WHY  - Halts downstream `.S` staging cleanly via DAR when lower floors or quota bounds are invalid.         | || [A.1] DOC_WHY   ||
 # || | DOC: HOW  - Evaluates `_ap_sec1` (`-1:THROW`) ahead of `A.2..A.5` without aborting mid-Audit.                    | || [A.1] DOC_HOW   ||
-# || | ---[ A.1.1: Upstream Batons, Firewall & 28-Constant Quota Check ]----------------------------------------------- | || [A.1.1] VFY_CK  ||
+# || | ---[ A.1.1: Upstream Batons, Firewall & 36-Constant Quota Check ]----------------------------------------------- | || [A.1.1] VFY_CK  ||
 set(_ap_sec1 "+1:CLEAR")                                                                                              # | || [A.1.1] S1_INIT ||
 set(_ap_sec2 "+1:CLEAR")                                                                                              # | || [A.1.1] S2_INIT ||
 set(_ap_sec3 "+1:CLEAR")                                                                                              # | || [A.1.1] S3_INIT ||
@@ -275,7 +259,10 @@ set(_ap_dar_sec "")                                                             
 set(_ap_dar_target "")                                                                                                # | || [A.1.1] DT_INIT ||
 set(_ap_dar_restore "")                                                                                               # | || [A.1.1] DR_INIT ||
 set(_ap_fault_msg "")                                                                                                 # | || [A.1.1] MG_INIT ||
-if(NOT _ap_f0_ready OR NOT _ap_f1_ready OR NOT _ap_f2_ready)                                                          # | || [A.1.1] CHK_BTN ||
+omnicode_verify_ready_baton("${_ap_f0_ready}" "${_ap_f0_state}" _ap_b0_ok)                                            # | || [A.1.1] BTN_F0  ||
+omnicode_verify_ready_baton("${_ap_f1_ready}" "${_ap_f1_state}" _ap_b1_ok)                                            # | || [A.1.1] BTN_F1  ||
+omnicode_verify_ready_baton("${_ap_f2_ready}" "${_ap_f2_state}" _ap_b2_ok)                                            # | || [A.1.1] BTN_F2  ||
+if(NOT _ap_b0_ok OR NOT _ap_b1_ok OR NOT _ap_b2_ok)                                                                   # | || [A.1.1] CHK_BTN ||
     set(_ap_sec1 "-1:THROW")                                                                                          # | || [A.1.1] S1_BTN  ||
     set(_ap_dar_sec "A.1")                                                                                            # | || [A.1.1] DS_BTN  ||
     set(_ap_dar_target "floor0_2_batons")                                                                             # | || [A.1.1] DT_BTN  ||
@@ -283,12 +270,12 @@ if(NOT _ap_f0_ready OR NOT _ap_f1_ready OR NOT _ap_f2_ready)                    
     set(_ap_fault_msg                                                                                                 # | || [A.1.1] MG_BTN1 ||
         "ASM Probes Floors 0..2 invalid: f0=${_ap_f0_ready} f1=${_ap_f1_ready} f2=${_ap_f2_ready}")                   # | || [A.1.1] MG_BTN2 ||
 elseif(OMNI_T0_ASM_PROBES_PYTHON_ALLOWED OR OMNI_T0_ASM_PROBES_ALLOW_FETCH                                            # | || [A.1.1] CHK_FW1 ||
-    OR NOT OMNI_T0_ASM_EXPECTED_CONSTS EQUAL 28)                                                                      # | || [A.1.1] CHK_FW2 ||
+    OR NOT OMNI_T0_ASM_EXPECTED_CONSTS EQUAL 36)                                                                      # | || [A.1.1] CHK_FW2 ||
     set(_ap_sec1 "-1:THROW")                                                                                          # | || [A.1.1] S1_FWL  ||
     set(_ap_dar_sec "A.1")                                                                                            # | || [A.1.1] DS_FWL  ||
     set(_ap_dar_target "quota_firewall")                                                                              # | || [A.1.1] DT_FWL  ||
-    set(_ap_dar_restore "restore O.2 firewall and O.3 OMNI_T0_ASM_EXPECTED_CONSTS=28")                                # | || [A.1.1] DR_FWL  ||
-    set(_ap_fault_msg "ASM Probes Verify failed: firewall or 28-const quota mutated")                                 # | || [A.1.1] MG_FWL  ||
+    set(_ap_dar_restore "restore O.2 firewall and O.3 OMNI_T0_ASM_EXPECTED_CONSTS=36")                                # | || [A.1.1] DR_FWL  ||
+    set(_ap_fault_msg "ASM Probes Verify failed: firewall or 36-const quota mutated")                                 # | || [A.1.1] MG_FWL  ||
 endif()                                                                                                               # | || [A.1.1] END_S1  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial ASM Stager Probes) | Z=0 NEVER_FAIL ]--------------------+ || [A.2] VALIDATE  ||
@@ -350,7 +337,7 @@ if(DEFINED BUILD_TESTING AND NOT BUILD_TESTING)                                 
     set(_ap_sec4 "0:CATCH")                                                                                           # | || [A.4.1] S4_BT   ||
 endif()                                                                                                               # | || [A.4.1] END_S4  ||
 # || | ---[ A.4.2: DAR Fault-Localization Table (DAR_MAP 1..4) ]------------------------------------------------------- | || [A.4.2] DAR_MAP ||
-# || | DAR_MAP 1: sec=A.1 -> target=floor0_2+quota | fix=repair Floors 0..2 batons or restore 28-const quota            | || [A.4.2] DAR_1   ||
+# || | DAR_MAP 1: sec=A.1 -> target=floor0_2+quota | fix=repair Floors 0..2 batons or restore 36-const quota            | || [A.4.2] DAR_1   ||
 # || | DAR_MAP 2: sec=A.2 -> target=asm_guards | fix=restore B.1.1 target regex & header existence guards               | || [A.4.2] DAR_2   ||
 # || | DAR_MAP 3: sec=A.3 -> target=exported_cogs | fix=sync B.1.1 omnicode_stage_track0_asm_probe & Floor 1 writer     | || [A.4.2] DAR_3   ||
 # || | DAR_MAP 4: sec=A.4 -> target=testing_posture | fix=enable -DBUILD_TESTING=ON when ASM probe should run           | || [A.4.2] DAR_4   ||
@@ -377,7 +364,7 @@ set(OMNI_T0_ASM_PROBES_FAULT_MSG "${_ap_fault_msg}")                            
 # || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                         | || [A.5] PS_STATE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Confirms the 28-constant assembly witness generator is healthy and rejects bad inputs.  : || [A.6] HUMAN     ||
+# ||   : For Everyday Builders: Confirms the 36-constant assembly witness generator is healthy and rejects bad inputs.  : || [A.6] HUMAN     ||
 # ||   : For Verifiers & Systems Architects: Non-aborting Floor 4 Airlock verifying Floors 0..2 batons, adversarial     : || [A.6] ENGINE    ||
 # ||   :   `.S` stager guards, 1/1 cog + Floor 1 writer presence, and `BUILD_TESTING=OFF -> 0:CATCH` standby.           : || [A.6] ENGINE+   ||
 # ||   : @audit_contract class=cmake_module | floor=4 | rank=4 | verify=true | validate=true | t4_tripwires=true        : || [A.6] CONTRACT  ||
@@ -390,11 +377,11 @@ set(OMNI_T0_ASM_PROBES_FAULT_MSG "${_ap_fault_msg}")                            
 # || Level 2 Rooms: [C.0] Index | C.1 Baton Router | C.2 Safe-Stop | C.3 Proof Card | C.4 Commit | C.5 Witness+Key        || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ C.0: CLOSING INDEX (class=cmake_module | floor=4 | PLAY->PROJECT->RECORD->COMMIT->WITNESS) | Z=0 T4 PORT ]---+ || [C.0] INDEX     ||
-# || | - [C.1] [PLAY]     : Live 4-way T4 baton router exporting `OMNI_T0_ASM_PROBES_READY` & 28-const telemetry.       | || [C.0] ITEM_1    ||
+# || | - [C.1] [PLAY]     : Live 4-way T4 baton router exporting `OMNI_T0_ASM_PROBES_READY` & 36-const telemetry.       | || [C.0] ITEM_1    ||
 # || | - [C.2] [PROJECT]  : 4 safe-stop exit positions (`[C.2.1] POS_1..POS_4`) aligned with Triple-Rail T4 policy.     | || [C.0] ITEM_2    ||
 # || | - [C.3] [RECORD]   : Floor 4 Proof Card + root cleanup delegation boundary.                                      | || [C.0] ITEM_3    ||
 # || | - [C.4] [COMMIT]   : `@closing_contract` commit gate locking `pass_on` / `rest` / `refused`.                     | || [C.0] ITEM_4    ||
-# || | - [C.5] [WITNESS]  : Dual-Audience WHY, 4 witness clauses & derived 3rd Scripture key (`PENDING` until mint).    | || [C.0] ITEM_5    ||
+# || | - [C.5] [WITNESS]  : Dual-Audience WHY, 4 witness clauses & 3rd Scripture key (`Ephesians 5:24`).                | || [C.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: [PLAY] [EXEC] Live 4-Way Floor 4 Baton Router & Triple-Rail Airlock | Z=0 EXEC ]------------------------+ || [C.1] EXEC      ||
 # || | DOC: WHAT - Routes Block 4 `OMNI_T0_ASM_PROBES_T4_VERDICT` across `+1`, `0`, `-1`, `NULL` Closing branches.      | || [C.1] DOC_WHAT  ||
@@ -435,10 +422,10 @@ endif()                                                                         
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.1] END       ||
 # || +---[ C.2: [PROJECT] Safe-Stop 4 Exits & Triple-Rail Diagnostics | Z=0 PROJECT ]-----------------------------------+ || [C.2] PROJECT   ||
 # || | DOC: WHAT - Maps Block 4 proof onto 4 safe-stop ASM probe exits & Triple-Rail reverse-walk policy.               | || [C.2] DOC_WHAT  ||
-# || | DOC: WHY  - Separates non-test `0:AWAIT` rest cleanly from Floor 0..2 baton or 28-constant quota faults.         | || [C.2] DOC_WHY   ||
+# || | DOC: WHY  - Separates non-test `0:AWAIT` rest cleanly from Floor 0..2 baton or 36-constant quota faults.         | || [C.2] DOC_WHY   ||
 # || | DOC: HOW  - Publishes `OMNI_T0_ASM_T4_*` variables bound 1:1 to `Closing <-- Audit <-- Body`.                    | || [C.2] DOC_HOW   ||
 # || | ---[ C.2.1: Safe-Stop-First 4 ASM Probe Exit Positions (OMNI_T0_ASM_T4_*) ]------------------------------------- | || [C.2.1] EXITS   ||
-set(OMNI_T0_ASM_T4_PROCEED "+1:PROCEED -> 28-const .S witness stager + Floor 1 writer clear")                         # | || [C.2.1] POS_1   ||
+set(OMNI_T0_ASM_T4_PROCEED "+1:PROCEED -> 36-const .S witness stager + Floor 1 writer clear")                         # | || [C.2.1] POS_1   ||
 set(OMNI_T0_ASM_T4_AWAIT "0:AWAIT -> ASM witness stager idle cleanly while BUILD_TESTING=OFF")                        # | || [C.2.1] POS_2   ||
 set(OMNI_T0_ASM_T4_ROLLBACK "-1:ROLLBACK -> Closing<--Audit catches baton or guard drift")                            # | || [C.2.1] POS_3   ||
 set(OMNI_T0_ASM_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks parent build")                        # | || [C.2.1] POS_4   ||
@@ -459,9 +446,9 @@ set(OMNI_T0_ASM_T4_HALT "NULL:HALT -> Single->0:AWAIT; Double/Triple HALT locks 
 # ||   : @closing_contract+ witness_states=4 | third_key=true | no_leak=true                                            : || [C.4] CONTR_3   ||
 # ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [C.4] FLOOR     ||
 # ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
-# ||   : For Everyday Builders: Confirms live 4-way routing, 28 ASM constants, Proof Card & derived 3rd key.            : || [C.5] HUMAN     ||
+# ||   : For Everyday Builders: Confirms live 4-way routing, 36 ASM constants, Proof Card & Ephesians 5:24 key.         : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Hosts C.1 [EXEC] router, Triple-Rail walk, 4 T4 vars & W^X stack guard.   : || [C.5] ENGINE    ||
-# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing 28-const Floor 4 ASM probe baton.      : || [C.5] WIT_P1    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing 36-const Floor 4 ASM probe baton.      : || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : ASM stager sits calmly idle on standby while `BUILD_TESTING=OFF`.           : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Triple-Rail reverse walk pinpoints Floor 0..2 baton or stager guard drift.  : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Leaked project(), source-tree write attempt, or corrupt seal locks module.  : || [C.5] WIT_NULL  ||

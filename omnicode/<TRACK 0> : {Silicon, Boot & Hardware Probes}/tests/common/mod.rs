@@ -66,8 +66,8 @@ use omnicode_track0::scan::validate_ascii;                                      
 // || +---[ O.3: Canonical Four Data Schema Pairs, Six Omni Envelopes & Probe Counter | Z=0 BOUNDS ]--------------------+ || [O.3] Z=0 BOX   ||
 /** Monotonic sequence suffix preventing temporary C binary collisions. */                                           // | || [O.3] DOC_SEQ   ||
 static PROBE_SEQ: AtomicUsize = AtomicUsize::new(1);                                                                 // | || [O.3] STAT_SEQ  ||
-/** All twelve Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                                // | || [O.3] DOC_PAIRS ||
-pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 12] = [                                                           // | || [O.3] PAIRS_1   ||
+/** All twenty Track 0 `.toml` and `.tablet` schema pairs (`data/` and `config/`). */                                // | || [O.3] DOC_PAIRS ||
+pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 20] = [                                                           // | || [O.3] PAIRS_1   ||
     ("data/abi/sentinels/sentinels.toml", "data/abi/sentinels/sentinels.tablet"),                                    // | || [O.3] PAIRS_2   ||
     ("data/abi/registers/registers.toml", "data/abi/registers/registers.tablet"),                                    // | || [O.3] PAIRS_3   ||
     ("data/abi/trit/trit.toml", "data/abi/trit/trit.tablet"),                                                        // | || [O.3] PAIRS_3B  ||
@@ -92,6 +92,23 @@ pub const TRACK0_DATA_SCHEMA_PAIRS: [(&str, &str); 12] = [                      
         "config/bedrock_config/bedrock_config.toml",                                                                 // | || [O.3] PAIRS_6B  ||
         "config/bedrock_config/bedrock_config.tablet",                                                               // | || [O.3] PAIRS_6C  ||
     ),                                                                                                               // | || [O.3] PAIRS_6D  ||
+    ("data/abi/error_codes/prelude.toml", "data/abi/error_codes/prelude.tablet"),                                    // | || [O.3] PAIRS_7A  ||
+    ("data/abi/error_codes/chassis.toml", "data/abi/error_codes/chassis.tablet"),                                    // | || [O.3] PAIRS_7B  ||
+    (                                                                                                                // | || [O.3] PAIRS_7C1 ||
+        "data/abi/error_codes/sentinels.toml",                                                                       // | || [O.3] PAIRS_7C2 ||
+        "data/abi/error_codes/sentinels.tablet",                                                                     // | || [O.3] PAIRS_7C3 ||
+    ),                                                                                                               // | || [O.3] PAIRS_7C4 ||
+    ("data/abi/error_codes/scan.toml", "data/abi/error_codes/scan.tablet"),                                          // | || [O.3] PAIRS_7D  ||
+    ("data/abi/error_codes/trit.toml", "data/abi/error_codes/trit.tablet"),                                          // | || [O.3] PAIRS_7E  ||
+    (                                                                                                                // | || [O.3] PAIRS_7F1 ||
+        "data/abi/error_codes/registers.toml",                                                                       // | || [O.3] PAIRS_7F2 ||
+        "data/abi/error_codes/registers.tablet",                                                                     // | || [O.3] PAIRS_7F3 ||
+    ),                                                                                                               // | || [O.3] PAIRS_7F4 ||
+    (                                                                                                                // | || [O.3] PAIRS_7G1 ||
+        "data/abi/error_codes/capabilities.toml",                                                                    // | || [O.3] PAIRS_7G2 ||
+        "data/abi/error_codes/capabilities.tablet",                                                                  // | || [O.3] PAIRS_7G3 ||
+    ),                                                                                                               // | || [O.3] PAIRS_7G4 ||
+    ("data/abi/error_codes/readers.toml", "data/abi/error_codes/readers.tablet"),                                    // | || [O.3] PAIRS_7H  ||
 ];                                                                                                                   // | || [O.3] PAIRS_END ||
 /** All six paired Option A `.tape` and `.omni` bedrock specifications under `bedrock/omni/`. */                     // | || [O.3] DOC_OMNI  ||
 pub const TRACK0_BEDROCK_OMNI_FILES: [&str; 6] = [                                                                   // | || [O.3] OMNI_1    ||
@@ -343,7 +360,7 @@ pub fn compile_and_run_c_registers(compiler: &str, std_flag: &str) -> (i32, Stri
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.0] END       ||
 // ||                                                                                                                     || [A.1] OPEN      ||
 // || +---[ A.1: Compile-Time Schema Pair & Omni File Count Pins | Z=0 PINS ]-------------------------------------------+ || [A.1] Z=0 BOX   ||
-const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 12);                                                         // | || [A.1] PIN_SCH12 ||
+const _: () = assert!(TRACK0_DATA_SCHEMA_PAIRS.len() == 20);                                                         // | || [A.1] PIN_SCH20 ||
 const _: () = assert!(TRACK0_BEDROCK_OMNI_FILES.len() == 6);                                                         // | || [A.1] PIN_OMN6  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // ||                                                                                                                     || [A.2] OPEN      ||

@@ -23,7 +23,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-29                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-14                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -194,6 +194,7 @@ function(omnicode_prepare_probe_source target_name source_rel lang_kind out_src_
             set(_pf_ext "S")                                                                                          # | || [B.1.2] EXT_ASM ||
         endif()                                                                                                       # | || [B.1.2] END_AE  ||
         set(_pf_gen "${OMNI_FACTORY_BINARY_STAGE}/${target_name}.${_pf_ext}")                                         # | || [B.1.2] STG_GEN ||
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_pf_src_abs}")                              # | || [B.1.2] CFG_DEP ||
         file(READ "${_pf_src_abs}" _pf_src_txt)                                                                       # | || [B.1.2] RD_SRC  ||
         omnicode_write_if_changed("${_pf_gen}" "${_pf_src_txt}" _pf_did_write)                                        # | || [B.1.2] WIC_CPY ||
         if(NOT OMNI_FACTORY_LAST_T4 STREQUAL "+1:CLEAR")                                                              # | || [B.1.2] CHK_WIC ||
@@ -303,7 +304,8 @@ set(_pf_dar_sec "")                                                             
 set(_pf_dar_target "")                                                                                                # | || [A.1] DT_INIT   ||
 set(_pf_dar_restore "")                                                                                               # | || [A.1] DR_INIT   ||
 set(_pf_fault_msg "")                                                                                                 # | || [A.1] MSG_INIT  ||
-if(NOT _pf_flr0_ready OR NOT _pf_flr0_state MATCHES "^(\\+1:PROCEED|0:AWAIT)$")                                       # | || [A.1] CHK_FLR0  ||
+omnicode_verify_ready_baton("${_pf_flr0_ready}" "${_pf_flr0_state}" _pf_f0_ok)                                        # | || [A.1] BATON_F0  ||
+if(NOT _pf_f0_ok)                                                                                                     # | || [A.1] CHK_FLR0  ||
     set(_pf_sec1 "-1:THROW")                                                                                          # | || [A.1] S1_FLR0   ||
     set(_pf_dar_sec "A.1")                                                                                            # | || [A.1] DS_FLR0   ||
     set(_pf_dar_target "floor0_baton")                                                                                # | || [A.1] DT_FLR0   ||
@@ -351,7 +353,7 @@ if(_pf_sec1 STREQUAL "+1:CLEAR" OR _pf_sec1 STREQUAL "0:CATCH")                 
             set(_pf_sec2 "-1:THROW")                                                                                  # | || [A.2] ADV_1F    ||
             set(_pf_dar_sec "A.2")                                                                                    # | || [A.2] DS_A1     ||
             set(_pf_dar_target "prep_lang_guard")                                                                     # | || [A.2] DT_A1     ||
-            set(_pf_dar_restore "restore B.1.1 lang_kind tripwire")                                                   # | || [A.2] DR_A1     ||
+            set(_pf_dar_restore "restore B.1.2 lang_kind tripwire")                                                   # | || [A.2] DR_A1     ||
             set(_pf_fault_msg "Adversarial BOGUS_LANG prepare probe did not return NULL:TRIPWIRE")                    # | || [A.2] MSG_A1    ||
         endif()                                                                                                       # | || [A.2] END_A1    ||
         omnicode_prepare_probe_source("_omni_pf_miss" "__nonexistent__/missing.c" "C" _pf_adv_out)                    # | || [A.2] ADV_2     ||
@@ -359,7 +361,7 @@ if(_pf_sec1 STREQUAL "+1:CLEAR" OR _pf_sec1 STREQUAL "0:CATCH")                 
             set(_pf_sec2 "-1:THROW")                                                                                  # | || [A.2] ADV_2F    ||
             set(_pf_dar_sec "A.2")                                                                                    # | || [A.2] DS_A2     ||
             set(_pf_dar_target "prep_exists_guard")                                                                   # | || [A.2] DT_A2     ||
-            set(_pf_dar_restore "restore B.1.1 EXISTS path guard")                                                    # | || [A.2] DR_A2     ||
+            set(_pf_dar_restore "restore B.1.2 EXISTS path guard")                                                    # | || [A.2] DR_A2     ||
             set(_pf_fault_msg "Adversarial missing-file prepare probe did not return -1:THROW")                       # | || [A.2] MSG_A2    ||
         endif()                                                                                                       # | || [A.2] END_A2    ||
         set(_pf_bad_dst "${CMAKE_CURRENT_SOURCE_DIR}/_omni_pf_forbidden.tmp")                                         # | || [A.2.1] ADV_3P  ||
@@ -445,7 +447,7 @@ set(OMNI_CMAKE_PROBE_FACTORY_FAULT_MSG "${_pf_fault_msg}")                      
 # || | PROOF_SHEET: VALIDITY=VALID | SOUNDNESS=SOUND | ESCALATIONS=NONE | T4_VERDICT=+1:PROCEED                         | || [A.5] PS_STATE  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
-# ||   : For Everyday Builders: Confirms staging paths, Floor 0 toolchain baton, and all 3 generic test builders are    : || [A.6] HUMAN     ||
+# ||   : For Everyday Builders: Confirms staging paths, Floor 0 toolchain baton, and all 4 generic factory helpers are  : || [A.6] HUMAN     ||
 # ||   :   ready -- and sits calmly idle without failing when tests are switched off.                                   : || [A.6] HUMAN+    ||
 # ||   : For Verifiers & Systems Architects: Non-aborting Floor 1 Airlock proving Floor 0 baton continuity, zero        : || [A.6] ENGINE    ||
 # ||   :   tautological counts, adversarial `prepare_probe_source` domain rejection & live `BUILD_TESTING=OFF` `0:CATCH`: || [A.6] ENGINE+   ||

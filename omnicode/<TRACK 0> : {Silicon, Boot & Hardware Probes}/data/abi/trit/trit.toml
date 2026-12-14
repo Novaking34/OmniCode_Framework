@@ -132,6 +132,17 @@ dual_rail_widths_trits = [2, 4, 8, 16, 32, 64]                                  
 dual_rail_storage_bytes = [1, 1, 2, 4, 8, 16]                                                                         # | || [O.3] DR BYTES  ||
 dual_rail2_signed_bounds = [-4, 4]                                                                                    # | || [O.3] DR2 SPAN  ||
 dual_rail4_signed_bounds = [-40, 40]                                                                                  # | || [O.3] DR4 SPAN  ||
+dual_rail8_max_abs = 3280                                                                                             # | || [O.3] DR8 MAX   ||
+dual_rail16_max_abs = 21523360                                                                                        # | || [O.3] DR16 MAX  ||
+dual_rail32_max_abs = 926510094425920                                                                                 # | || [O.3] DR32 MAX  ||
+tribble3_trap_u5 = 31                                                                                                 # | || [O.3] TRIB_31   ||
+word27_pad_shift = 27                                                                                                 # | || [O.3] W27_PAD   ||
+arith_max_window_trits = 27                                                                                           # | || [O.3] WIN_27    ||
+strict_connective_count = 7                                                                                           # | || [O.3] CONN=7    ||
+quorum_op_count = 2                                                                                                   # | || [O.3] QUORUM=2  ||
+trit_status_sentinels_hex = ["0x00:OK", "0xF3:NULL", "0xF8:DIV0", "0xF9:OVF", "0xFB:PAR"]                             # | || [O.3] ST_SENTS  ||
+leaf_mode_all_hex = "0x0F"                                                                                            # | || [O.3] MODE_0F   ||
+null_lock_hex = "0x08"                                                                                                # | || [O.3] LOCK_08   ||
 trit_interface_rev = 5                                                                                                # | || [O.3] REV=5     ||
 leaf_count = 3                                                                                                        # | || [O.3] LEAVES=3  ||
 trit_mask_space = 8                                                                                                   # | || [O.3] SPACE=8   ||

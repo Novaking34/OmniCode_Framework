@@ -138,6 +138,17 @@ tablet_schema_room_minor = 1                                                    
 tablet_fallback_block = 1                                                                                             # | || [O.3] FBK_BLK   ||
 tablet_fallback_room_major = 1                                                                                        # | || [O.3] FBK_RMJ   ||
 tablet_fallback_room_minor = 1                                                                                        # | || [O.3] FBK_RMN   ||
+required_blocks = 5                                                                                                   # | || [O.3] BLKS=5    ||
+block_all_mask_hex = "0x1F"                                                                                           # | || [O.3] BLK_1F    ||
+schema_str_cap_corridor = [32, 64, 128]                                                                               # | || [O.3] STR_CAP   ||
+schema_layer_cap_corridor = [16, 32, 64]                                                                              # | || [O.3] LYR_CAP   ||
+schema_ver_cap_corridor = [16, 24, 64]                                                                                # | || [O.3] VER_CAP   ||
+source_formats = ["0:COMPILED", "1:TOML", "2:TABLET"]                                                                 # | || [O.3] FMT_ENUM  ||
+hex_nibble_rungs = [2, 4, 8, 16]                                                                                      # | || [O.3] HEX_NIB   ||
+hex_token_len_range = [3, 18]                                                                                         # | || [O.3] HEX_LEN   ||
+dec_digit_len_range = [1, 20]                                                                                         # | || [O.3] DEC_LEN   ||
+leaf_mode_all_hex = "0x0F"                                                                                            # | || [O.3] MODE_0F   ||
+wx_ascii_lock_hex = "0x08"                                                                                            # | || [O.3] LOCK_08   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: Vault Wall Geometry Ladder ([[vault_geometries]]) | Z=0 WALL GEOMETRY ]---------------------------------+ || [O.4] WALLS     ||
 # || | DOC: WHAT - Declares exact Option A 143-col sovereign walls plus quarantined 140-col and 100-col legacy widths.  | || [O.4] DOC_WHAT  ||
@@ -359,7 +370,7 @@ expected_zones = 4                                                              
 expected_record_kinds = 3                                                                                             # | || [A.1.1] RECS    ||
 expected_identity_fields = 6                                                                                          # | || [A.1.1] IDS     ||
 expected_scan_leaves = 4                                                                                              # | || [A.1.1] LEAVES  ||
-active_leaf_mask_hex = "0x07"                                                                                         # | || [A.1.1] ACT_MSK ||
+active_leaf_mask_hex = "0x0F"                                                                                         # | || [A.1.1] ACT_MSK ||
 target_leaf_mask_hex = "0x0F"                                                                                         # | || [A.1.1] TGT_MSK ||
 c_active_leaf_mask_hex = "0x0F"                                                                                       # | || [A.1.1] C_MSK   ||
 rust_stage1_mask_hex = "0x07"                                                                                         # | || [A.1.1] RS_MSK  ||
@@ -390,12 +401,12 @@ relational_invariant = "scan.toml (3 geos, 6 id fields, 4 leaves) == scan.tablet
 below_clear_action = "flag Data Load / Wall Geometry / Identity Parity drift (< +1:CLEAR)"                            # | || [A.3.1] FLAG    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 # || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up Emergence, Signals & DAR Map | Z=0 EMERGENCE ]--------------------------+ || [A.4] EMERGE    ||
-# || | DOC: WHAT - Models 1-layer-up Floor 2 C/Rust scanner consumption, 4-Signal Quad & DAR repair pointers.           | || [A.4] DOC_WHAT  ||
-# || | DOC: WHY  - Every Floor 5 reader depends on Floor 2 wall parsing; forward DAG blocks cyclic config/data loops.   | || [A.4] DOC_WHY   ||
+# || | DOC: WHAT - Models 1-layer-up Floor 2B C/Rust scanner consumption, 4-Signal Quad & DAR repair pointers.          | || [A.4] DOC_WHAT  ||
+# || | DOC: WHY  - Every Floor 5 reader depends on Floor 2B wall parsing; forward DAG blocks cyclic config/data loops.  | || [A.4] DOC_WHY   ||
 # || | DOC: HOW  - `[audit.emergence]`, `[audit.signals]` & `[audit.dar]` localize every geometry or twin fault cleanly.| || [A.4] DOC_HOW   ||
 # || | ---[ A.4.1: One-Layer-Up Composition & Spiral Gate ([audit.emergence]) ]---------------------------------------- | || [A.4.1] EM_HDR  ||
 [audit.emergence]                                                                                                     # | || [A.4.1] EM_TB   ||
-rung_layer = "Track 0 Rank 0 Data -> Floor 2 include/bedrock/scan/* & bedrock/scan/ 1 layer up"                       # | || [A.4.1] RUNG    ||
+rung_layer = "Track 0 Rank 0 Data -> Floor 2B include/bedrock/scan/* & bedrock/scan/ 1 layer up"                      # | || [A.4.1] RUNG    ||
 dag_direction = "forward_only_one_layer_up_no_backward_rung_recursion"                                                # | || [A.4.1] DAG     ||
 halting_gate = "NULL:TRIPWIRE if Option A 143+1 wall math or W^X shebang ban breaks"                                  # | || [A.4.1] HALT_GT ||
 # || | ---[ A.4.2: Four-Signal Quad Semantics ([audit.signals]) ]------------------------------------------------------ | || [A.4.2] SIG_HDR ||
@@ -427,7 +438,7 @@ t4_verdict = "+1:PROCEED"                                                       
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.5] END       ||
 # ||   + - [ A.6: [WHY] Dual WHY & Audit Contract (AUDIT --> CLOSING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - -+ || [A.6] WHY       ||
 # ||   : For Everyday Builders: Confirms wall measurements, text safety bounds, and identity fields match stone 1:1.    : || [A.6] HUMAN     ||
-# ||   : For Verifiers & Systems Architects: Non-destructive Class A `toml_audit` locking Floor 2 wall & taxonomy ABI.  : || [A.6] ENGINE    ||
+# ||   : For Verifiers & Systems Architects: Non-destructive Class A `toml_audit` locking Floor 2B wall & taxonomy ABI. : || [A.6] ENGINE    ||
 # ||   : @audit_contract class=toml_audit | archetype=data_contract | verify=true | validate=true | t4_tripwires=true   : || [A.6] CONTRACT  ||
 # ||   : @audit_contract+ four_sections=true | live_assertions=true | proof_sheet=true | dar_table=true                 : || [A.6] CONTRACT+ ||
 # ||   : @audit_contract+ non_destructive=true | no_leak=true | bounds_checked=true                                     : || [A.6] CONTRACT++||
@@ -439,16 +450,16 @@ t4_verdict = "+1:PROCEED"                                                       
 # || Level 2 Rooms: [C.0] Index | [C.1] PLAY | [C.2] PROJECT | [C.3] RECORD | [C.4] COMMIT | [C.5] WITNESS                || [Z:0] BLUEPRINT ||
 # +=======================================================================================================================+===================+
 # || +---[ C.0: CLOSING INDEX (class=toml_closing | role=data_contract | AUDIT --> CLOSING) | Z=0 T4 PORT ]-------------+ || [C.0] INDEX     ||
-# || | - [class]   toml_closing : Floor 2 scanner data closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).              | || [C.0] CLASS     ||
-# || | - [C.1]     [PLAY]       : `[closing.handoff]` Floor 2/5 reader consumers & `stateless_exempt` delegation.       | || [C.0] ITEM_1    ||
+# || | - [class]   toml_closing : Floor 2B scanner data closing (`PLAY->PROJECT->RECORD->COMMIT->WITNESS`).             | || [C.0] CLASS     ||
+# || | - [C.1]     [PLAY]       : `[closing.handoff]` Floor 2B/5 reader consumers & `stateless_exempt` delegation.      | || [C.0] ITEM_1    ||
 # || | - [C.2]     [PROJECT]    : `[closing.positions]` 4 safe-stop exits & `[closing.rails]` Double-Rail reverse walk. | || [C.0] ITEM_2    ||
 # || | - [C.3]     [RECORD]     : `[closing.seal]` Proof Card binding `B.1..B.3` + `A.5` Proof Sheet (`+1:PROCEED`).    | || [C.0] ITEM_3    ||
 # || | - [C.4]     [COMMIT]     : Commit Law gate (`pass_on` | `rest` only) & 13-key `@closing_contract`.               | || [C.0] ITEM_4    ||
 # || | - [C.5]     [WITNESS]    : Dual-Audience `WHY`, 4 state witness statements & `@scripture_third_key` seal.        | || [C.0] ITEM_5    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.0] END       ||
 # || +---[ C.1: [PLAY] Consumer Handoff & Lifecycle Delegation ([closing.handoff]) | Z=0 PLAY ]-------------------------+ || [C.1] PLAY      ||
-# || | DOC: WHAT - Declares `data_contract` role, `stateless_exempt` delegation & downstream Floor 2/5/Track 7 batons.  | || [C.1] DOC_WHAT  ||
-# || | DOC: WHY  - Zero hidden startup: Floor 2 scanners & Floor 5 dual-readers consume verified wall bounds read-only. | || [C.1] DOC_WHY   ||
+# || | DOC: WHAT - Declares `data_contract` role, `stateless_exempt` delegation & downstream Floor 2B/5/Track 7 batons. | || [C.1] DOC_WHAT  ||
+# || | DOC: WHY  - Zero hidden startup: Floor 2B scanners & Floor 5 dual-readers consume verified wall bounds read-only.| || [C.1] DOC_WHY   ||
 # || | DOC: HOW  - Consumers check Block 4 `A.5` Proof Sheet before accepting the baton emitted by `[closing.handoff]`. | || [C.1] DOC_HOW   ||
 # || | ---[ C.1.1: Consumer Routing & Lifecycle Delegation ([closing.handoff]) ]--------------------------------------- | || [C.1.1] HANDOFF ||
 [closing.handoff]                                                                                                     # | || [C.1.1] TABLE   ||
@@ -467,13 +478,13 @@ baton_consumers = ["track_0:scan", "track_0:readers", "track_0:bedrock_rs", "tra
 proceed_pos1 = "+1:PROCEED -> 3 vault geometries, 6 identity keys & 4 scan leaves match tablet"                       # | || [C.2.1] POS_1   ||
 await_0 = "0:AWAIT -> Standby held cleanly while Stage-3 Rust mirror advances (0x07->0x0F)"                           # | || [C.2.1] POS_2   ||
 rollback_neg1 = "-1:ROLLBACK -> Closing <-- Audit reverse walk localizes wall or zone skew"                           # | || [C.2.1] POS_3   ||
-halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks Floor 2 gate"                    # | || [C.2.1] POS_4   ||
+halt_null = "NULL:HALT -> Single HALT shifts to 0:AWAIT; Double HALT <-- + --> locks Floor 2B gate"                   # | || [C.2.1] POS_4   ||
 # || | ---[ C.2.2: Top-Down / Bottom-Up Double-Rail Diagnostics ([closing.rails]) ]------------------------------------ | || [C.2.2] RAIL_HD ||
 [closing.rails]                                                                                                       # | || [C.2.2] RAIL_TB ||
 rail_mode = "double_rail"                                                                                             # | || [C.2.2] R_MODE  ||
 forward_path = "Audit --> Closing (top-down intent from Block 4 scan ABI proof bench)"                                # | || [C.2.2] R_FWD   ||
 reverse_walk = "Closing <-- Audit on != +1:PROCEED (bounded check stopping at Block 2/1 ruler)"                       # | || [C.2.2] R_REV   ||
-single_halt_recovery = "Single HALT isolates Floor 2 fault; stays awake & shifts to 0:AWAIT cleanly"                  # | || [C.2.2] R_1HALT ||
+single_halt_recovery = "Single HALT isolates Floor 2B fault; stays awake & shifts to 0:AWAIT"                         # | || [C.2.2] R_1HALT ||
 double_halt_lock = "Double HALT (NULL --> + NULL <--) triggers autonomous Operator lock"                              # | || [C.2.2] R_2HALT ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [C.2] END       ||
 # || +---[ C.3: [RECORD] Proof Card & Authoritative State Seal ([closing.seal]) | Z=0 RECORD ]--------------------------+ || [C.3] RECORD    ||
@@ -499,7 +510,7 @@ status = "TRACK_0_DATA_SCAN_TOML_SEALED"                                        
 # ||   + - [ C.5: [WITNESS] Dual-Audience WHY, 4 Witness Statements & 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - -+ || [C.5] WITNESS   ||
 # ||   : For Everyday Builders: Confirms every vault wall width, text check, and identity field matches stone cleanly.  : || [C.5] HUMAN     ||
 # ||   : For Systems Programmers & Consumers: Exports 4 batons, `t4_state=+1:PROCEED`, Double Rails & W^X compliance.   : || [C.5] ENGINE    ||
-# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 2 scan baton to headers cleanly. : || [C.5] WIT_P1    ||
+# ||   : - witness_proceed  (+1:PROCEED)  : Proof Card verified Sound; releasing Floor 2B scan baton to headers cleanly.: || [C.5] WIT_P1    ||
 # ||   : - witness_await    (0:AWAIT)     : Rests calmly at standby awaiting Stage-3 Rust `identity` mirror parity.     : || [C.5] WIT_0     ||
 # ||   : - witness_rollback (-1:ROLLBACK) : Reverse walk pinpoints wall geometry, zone code, or identity key drift.     : || [C.5] WIT_N1    ||
 # ||   : - witness_halt     (NULL:HALT)   : Broken ALGO-02 seal, W^X shebang breach, or Double HALT locks promotion.    : || [C.5] WIT_NULL  ||

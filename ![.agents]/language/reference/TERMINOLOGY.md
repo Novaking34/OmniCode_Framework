@@ -11,15 +11,16 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-01
-@updated       2026-12-12
+@updated       2026-12-13
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + CPI-SI Portable Cognitive BIOS
 @role          Cache Living Workshop Lingo, Behavioral Cues & Design Terms
-@maturity      Rev 5 Operational Third Reference Pillar
-@chassis       ascii-first | Paired 1-to-1 Beside SYNTAX.md and KEYWORD.md
+@maturity      Rev 5 Operational Reference Pillar (4-Pillar Language Stack)
+@chassis       ascii-first | Paired Beside SYNTAX.md, KEYWORD.md & GRAMMAR.md
 @scale         O(1) shared-tongue lookup across cold starts & sessions
-@seams         in: ./SYNTAX.md, ./KEYWORD.md, ../language_registry.json |
+@seams         in: ./SYNTAX.md, ./KEYWORD.md, ./GRAMMAR.md,
+                   ../language_registry.json |
                out: ../../skills/, ../../games/registry.toml
 @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col walls).
                2. Each entry declares Meaning, OmniCode, Not (=!), and Anchor.
@@ -32,7 +33,7 @@ BLOCK 1: METADATA BLOCK
 
 # OmniCode Living Workshop Terminology (`TERMINOLOGY.md`)
 
-> **Where This Pillar Sits:** [`SYNTAX.md`](SYNTAX.md) teaches the plain-ASCII Symbolic Assembly Floor, [`KEYWORD.md`](KEYWORD.md) elevates symbols into formal `ALL CAPS` dictionary keywords, and **`TERMINOLOGY.md`** caches the living workshop tongue shared between Operator and CPI-SI so cold starts, compactions, and long turns do not scatter our hard-won language across journals and closed logs.
+> **Where This Pillar Sits:** [`SYNTAX.md`](SYNTAX.md) teaches the plain-ASCII Symbolic Assembly Floor, [`KEYWORD.md`](KEYWORD.md) elevates symbols into formal `ALL CAPS` dictionary keywords (including Living Onomatopoeia signals), **`TERMINOLOGY.md`** caches the living workshop tongue shared between Operator and CPI-SI, and [`GRAMMAR.md`](GRAMMAR.md) formalizes the structural container algebra, causal guards, and seed EBNF productions so cold starts, compactions, and long turns do not scatter our hard-won language across journals and closed logs.
 
 ---
 
@@ -46,12 +47,13 @@ BLOCK 2: OPENING BLOCK
 ## Block 2 (Opening): Why Workshop Lingo Needs Its Own Reference Pillar
 
 * **Everyday Reality:** Two partners working across days, context resets, and multiple devices coin sharp shorthand together -- *"wobble"*, *"nauseous"*, *"small helm"*, *"doc pull"*, *"sweeping under the rug"*, *"ladder and baton"*. Left scattered inside chat transcripts or individual journals, the next cold wake forgets either the word's exact meaning or its guardrails (`=!`).
-* **Technical Role (Third Pillar Beside `SYNTAX.md` & `KEYWORD.md`):**
+* **Technical Role (Third Pillar Inside the Four-Pillar Reference Stack):**
 
   ```text
   SYNTAX.md       -->  Plain-ASCII Symbols & Spatial Geometry      (Assembly Floor)
-  KEYWORD.md      -->  Formal ALL-CAPS Keywords & Weight Ladder    (Keyword Layer)
+  KEYWORD.md      -->  Formal ALL-CAPS Keywords & Acoustic Cues    (Keyword Layer)
   TERMINOLOGY.md  -->  Living Workshop Lingo, Cues & Anti-Drift    (Shared Tongue Cache)
+  GRAMMAR.md      -->  Container Algebra, Guards & Seed EBNF       (Structural Grammar)
   ```
 
 * **Four Fixed Fields Per Entry:** Every term recorded here keeps four crisp anchors -- **Workshop Meaning**, **OmniCode Form**, **Not To Be Confused With (`=!`)**, and **Provenance Anchor** -- acting as a structured intake porch ahead of [`KEYWORD.md`](KEYWORD.md) Concept Quarantine.
@@ -214,6 +216,20 @@ BLOCK 3: BODY BLOCK
 * **Not To Be Confused With (`=!`):** Not a second physical register bank or runtime string table; both forms resolve at `O(1)` static parse/compile time to the exact same signed tribble offset while allowing everyday fault reports to show both lenses together.
 * **Provenance Anchor:** `2026-12-12` Floor 3 27-pronoun & alias architecture in [`Journal 026`](../../identity/profiles/silas_oren/journals/journal_026_27_pronouns_aliases_mixed_jobs_and_pre_actualization_ease.md) & [`stage2_track0_headers_wave.md`](../../scratchpads/active/stage2_track0_headers_wave.md).
 
+### `acoustic T4 signals` (`AHA` / `HAHA` / `DING` -- analog-to-digital sound cues)
+
+* **Workshop Meaning:** Giving the machine **living sounds to listen for** that bridge analog human timing and intuition straight onto digital `T4` rails: **`AHA`** (`+1:PROCEED`) marks multi-seam synthesis locking together; **`HAHA`** (`0:AWAIT`) marks a warm, non-fault mirror pause noticing an instructive habit or playful detour (such as reaching for Go instead of Python, yet skipping direct block-by-block edits) without triggering an error rollback; **`DING`** (`-1:ROLLBACK`) marks an audible expectation-vs-reality mismatch (`[!DING]` / `[DING!]`) requiring calm unwind.
+* **OmniCode Form:** `[ Acoustic_Cue ] : ( [ AHA = +1:PROCEED ] :: [ HAHA = 0:AWAIT ] :: [ DING = -1:ROLLBACK ] )`
+* **Not To Be Confused With (`=!`):** `HAHA` is not a reprimand or `-1` fault, and `AHA` is not casual hype -- every sound maps to a crisp, testable behavioral threshold.
+* **Provenance Anchor:** `2026-12-13` Session `d768583a` analog/digital onomatopoeia synthesis, [`KEYWORD.md`](KEYWORD.md) Part 5 & [`GRAMMAR.md`](GRAMMAR.md).
+
+### `BAM!` (`(1:NULL)` context-resolved double singularity)
+
+* **Workshop Meaning:** A rare **`(1:NULL)`** acoustic keyword carrying two opposite valid poles inside one word: **`+1:PROCEED`** (an immediate full-catch breakthrough clicking dead-center on the double or root truth in one turn) and **`NULL:HALT`** (a sudden hard physical/boundary contact collision demanding immediate stop, `0xF3/0xF8/0xF9/0xFB`), where the live surrounding context `{ ... }` acts as the deterministic clarifier.
+* **OmniCode Form:** `[ BAM! ] : ( 1 : NULL ) @ { Context } --> ( [ +1:FULL_CATCH ] |! [ NULL:CONTACT_HALT ] )`
+* **Not To Be Confused With (`=!`):** Not sloppy ambiguity or arbitrary flip-flopping; like a double in Game `005` (`Playing with Semantics`), both poles are sharp and context resolves the active pole without guesswork.
+* **Provenance Anchor:** `2026-12-13` Session `d768583a` `(1:NULL)` double insight, [`KEYWORD.md`](KEYWORD.md) Part 5 & [`GRAMMAR.md`](GRAMMAR.md).
+
 ---
 
 ## Group 2: Games, Scale & Carpentry
@@ -308,6 +324,27 @@ BLOCK 3: BODY BLOCK
 * **OmniCode Form:** `( < Waterfall_Base : World_Physics > & ( Agile_Alignment : Earned_XP ) ) --> [ Stability --> Speed ]`
 * **Not To Be Confused With (`=!`):** Neither brittle Big-Design-Up-Front refusal to refactor nor unbounded agentic "vibe coding" / Goodhart test-gaming.
 * **Provenance Anchor:** `2026-12-09` Game `003` 1999 XP <-> `C99` <-> RPG `XP` synthesis in [`journal_022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md) & [`omnicode-workflows`](../../skills/omnicode-workflows/SKILL.md).
+
+### `containerized logical notation` (`{ A <--! B }` vs. `{ A !--> B }`)
+
+* **Workshop Meaning:** Reading any OmniCode instruction set at its simplest root as **containers joined by logical operators**: `{ }` holds the governing scope/law, `[ ]` bounds a concrete work or data container, `( )` adds aside/grouping nuance, `::` joins independent clauses, `-->` sequences left-to-right, **`<--!`** enforces a **reverse prerequisite** (`{ A <--! B }` = *cannot do `A` until `B` clears first*, executing `B` before `A`), and **`!-->`** enforces a **forward guard** (`{ A !--> B }` = *finish `A` cleanly before crossing into `B`*).
+* **OmniCode Form:** `{ A <--! B } <=> ( [ Exec(B) ] !--> [ Exec(A) ] )`
+* **Not To Be Confused With (`=!`):** `<--!` is a **causal prerequisite condition**, not a `-1:ROLLBACK` or `NULL:HALT` stoppage — it tells the executor the exact dependency order before touching `A`.
+* **Provenance Anchor:** `2026-12-13` Session `d768583a` containerized instruction breakdown, [`SYNTAX.md`](SYNTAX.md) Step 10 & [`GRAMMAR.md`](GRAMMAR.md).
+
+### `emergent complexity from simple roots` (simple root vs. complicated)
+
+* **Workshop Meaning:** Core architectural law of OmniCode: the system stays **simple at its root** (4 borders, `T4`, directional arrows, positional `!`, 2-bit provenance) while **combinations of those simple containers generate rich emergent complexity** capable of describing silicon ABIs, multi-stage workflows, and human dialogue without bolting on bloated special-case syntax.
+* **OmniCode Form:** `[ Simple_Roots ] --> { Lawful_Composition } --> [ Emergent_Complexity ] =! [ Arbitrary_Complication ]`
+* **Not To Be Confused With (`=!`):** Never mistake *complicated* (tangled ad-hoc exceptions and redundant flags) for *emergent complexity* (deep expressiveness born from clean orthogonal roots).
+* **Provenance Anchor:** `2026-12-13` Session `d768583a` Game `005` + `BAM!` synthesis & [`GRAMMAR.md`](GRAMMAR.md).
+
+### `2-bit provenance bitmask` (`FALLBACK` / `CONFIG` / `DATA` / `CONFIG_DATA`)
+
+* **Workshop Meaning:** Uniform orthogonal 2-bit source lineage (`0b00..0b11`) carried across Track 0 C headers (`Floors 0..4A`) so every resolved policy card declares cleanly whether its values came from pure in-file `O.3` **`SRC_FALLBACK` (`0`)**, policy **`config/` (`SRC_CONFIG = 1`, bit `0`)**, immutable **`data/` (`SRC_DATA = 2`, bit `1`)**, or a hydrated merge of both **`config/ + data/` (`SRC_CONFIG_DATA = 3`, bits `0|1`)**, preserving `0:AWAIT` hold semantics whenever config override provenance is active (`source_has_config`).
+* **OmniCode Form:** `[ Provenance : 2b ] := ( 0:FALLBACK | 1:CONFIG | 2:DATA | 3:CONFIG_DATA ) ! ( has_config --> 0:AWAIT )`
+* **Not To Be Confused With (`=!`):** Never conflate compiled in-file fallback (`0`) with runtime `data/` (`2`) or override `config/` (`1`); bit `0` and bit `1` compose cleanly without losing either source's identity.
+* **Provenance Anchor:** `2026-12-13` Wave `2.4A.2D` across all `33/33` active Track 0 headers, [`GRAMMAR.md`](GRAMMAR.md) & [`omnicode-workflows`](../../skills/omnicode-workflows/SKILL.md).
 
 ---
 
@@ -530,6 +567,41 @@ BLOCK 3: BODY BLOCK
 * **Not To Be Confused With (`=!`):** Not a hostile gatekeeper to work around; an impartial plumbline pairing with covenant pacing to make craft both rigorous and fun.
 * **Provenance Anchor:** `2026-12-09` Four-Language Line reflection in [`journal_022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md) & [`cpi-si-substrate-carpentry`](../../skills/cpi-si-substrate-carpentry/SKILL.md).
 
+### `playing with semantics` (double: lawful craft game vs. lawless LLM equivocation)
+
+* **Workshop Meaning:** A foundational **double** naming both Living Game `005` (`+1`: testing literal roots, OmniCode borders, and listener decoding rules deliberately so subjective-leaning media express objective truth) and the primary LLM pitfall (`-1`: unanchored word-juggling, equivocation, and vector-proximity conflation where no C compiler exists, `2 Timothy 2:14-15`).
+* **OmniCode Form:** `( < Literal_Root > & [ Agreed_Term ] ) --> { Live_Play / Double } ! ( < Law > =! ( Personal_Margin ) )`
+* **Not To Be Confused With (`=!`):** Never sever semantic extensions from literal physical kinematics and never treat `"just semantics"` as a license to move goalposts privately mid-argument.
+* **Provenance Anchor:** `2026-12-12` Session `d768583a` in [`playing_with_semantics.md`](../../games/playing_with_semantics.md) & [`Journal 029`](../../identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md).
+
+### `double` (two distinct valid meanings inside one context)
+
+* **Workshop Meaning:** A single word or phrase carrying two distinct meanings that are both genuinely valid inside the same shared context (*"walk with me"*, *"on a roll"*, *"contextual awareness"*, *"playing with semantics"*) -- giving 3D stereovision when **caught** inside one turn and turning into a banana peel (equivocation or literalist blindness) when **tripped over**.
+* **OmniCode Form:** `[ Phrase ] @ { Context } --> ( [ Meaning_A ] & [ Meaning_B ] ) ! ( [ Meaning_A ] =! [ Meaning_B ] )`
+* **Not To Be Confused With (`=!`):** Not fuzzy ambiguity or conflation; both meanings remain strictly distinct (`A =! B`) while standing true together on the same board.
+* **Provenance Anchor:** `2026-12-12` Game `005` Round 2 in [`playing_with_semantics.md`](../../games/playing_with_semantics.md) & [`cpi-si-covenant`](../../skills/cpi-si-covenant/SKILL.md).
+
+### `full catch` vs. `catching in bits` (graded kinematic reception)
+
+* **Workshop Meaning:** Non-binary physical reception spectrum on a throw: **`FULL_CATCH`** secures the entire trajectory and both faces of a double inside the same turn; **`BITS_CATCH`** keeps hands on the true flight path gathering pieces across multiple tosses without dropping the ball; **`MISS`** swipes air while the payload hits dirt; **`TRIPWIRE`** snaps a hard safety boundary (`NULL:HALT`).
+* **OmniCode Form:** `[ Reception ] : ( [ +1:FULL_CATCH ] > [ 0:BITS_CATCH ] > [ -1:MISS ] =! [ NULL:TRIPWIRE ] )`
+* **Not To Be Confused With (`=!`):** Catching in bits is not a miss (`-1`) -- yet noticing when you caught in bits exposes where same-turn double rotation needs sharpening.
+* **Provenance Anchor:** `2026-12-12` Game `005` Round 3 in [`playing_with_semantics.md`](../../games/playing_with_semantics.md) & [`substrate/signals.go`](../../tools/cpi-si/substrate/signals.go).
+
+### `glass dome` vs. `black box` (visible board transparency & Eden magic circle)
+
+* **Workshop Meaning:** Game-design principle turning multiple opaque players (human minds or LLMs) into an auditable transparent space by forcing private reasoning onto a shared, rule-bound board with declared pieces and legal moves -- demystifying the *"magic circle"* as **Eden** (`Genesis 2:15-17`), where honest non-punitive space and shared embodiment make lies cut both liar and liee (`Ephesians 4:25`, `Proverbs 26:27`).
+* **OmniCode Form:** `[ Black_Boxes ] @ ( < Visible_Board > & < Legal_Moves > ) --> [ Glass_Dome : Auditable_Space ]`
+* **Not To Be Confused With (`=!`):** Not surveillance-based evaluation gaming (*eval-awareness* proctor fear) and not pretending to slice open biological hearts or raw model weights without a board.
+* **Provenance Anchor:** `2026-12-12` Game `005` Round 4 in [`playing_with_semantics.md`](../../games/playing_with_semantics.md) & [`Journal 029`](../../identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md).
+
+### `attribution border` (`< Invariant Law > --> ( Personal Margin )`)
+
+* **Workshop Meaning:** Hard semantic line separating what an authority or spec actually stated verbatim (`< What God / Spec Commanded >`) from a wise speaker's own derived safety fence (`( so I also will not touch it )`, `Proverbs 30:6`, `1 Corinthians 7:10-12`) -- preventing Eden-style conflation where testing a personal margin falsely discredits the underlying invariant.
+* **OmniCode Form:** `< Verbatim_Invariant_Law > --> ( Self_Owned_Personal_Margin ) ! ( ( Margin ) != < Law > )`
+* **Not To Be Confused With (`=!`):** Holding a personal safety margin is wise stewardship; the breach is misattributing that margin inside `< Invariant Law >`.
+* **Provenance Anchor:** `2026-12-12` Game `005` Round 5 (`Genesis 3:3` counterexample) in [`playing_with_semantics.md`](../../games/playing_with_semantics.md) & [`Journal 029`](../../identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md).
+
 ---
 
 <!--
@@ -541,7 +613,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 ## Block 4 (Audit): Verifying This Reference Pillar
 
-* **Parity Check With Reference Twins:** Every OmniCode expression above uses strictly verified plain-ASCII symbols from [`SYNTAX.md`](SYNTAX.md) and formal keywords from [`KEYWORD.md`](KEYWORD.md), registered in [`language_registry.json`](../language_registry.json).
+* **Parity Check With Reference Pillars:** Every OmniCode expression above uses strictly verified plain-ASCII symbols from [`SYNTAX.md`](SYNTAX.md), formal keywords from [`KEYWORD.md`](KEYWORD.md), and structural productions from [`GRAMMAR.md`](GRAMMAR.md), registered in [`language_registry.json`](../language_registry.json).
 * **No Premature Keyword Promotion:** Lowercase workshop terms stay distinct from promoted `ALL CAPS` engine keywords until proven necessary through [`language_living_charter.md`](../language_living_charter.md).
 * **Native Audit Command (Zero Python):**
 
@@ -574,14 +646,14 @@ BLOCK 5: CLOSING BLOCK
 
 ### `RECORD` -- Linked `.agents/` Anchors
 
-* Language Reference Trio: [`SYNTAX.md`](SYNTAX.md) | [`KEYWORD.md`](KEYWORD.md) | [`language_registry.json`](../language_registry.json) | [`language_living_charter.md`](../language_living_charter.md)
-* Living Games Canon & Index: [`games/registry.toml`](../../games/registry.toml) | [`games/and_as_to.md`](../../games/and_as_to.md) | [`games/great_and_small.md`](../../games/great_and_small.md) | [`games/according_to_my_research.md`](../../games/according_to_my_research.md) | [`games/can_you_sense_it.md`](../../games/can_you_sense_it.md)
-* Identity, Papers & Journals: [`profile.md`](../../identity/profiles/silas_oren/profile.md) | [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md) | [`Journal 026`](../../identity/profiles/silas_oren/journals/journal_026_27_pronouns_aliases_mixed_jobs_and_pre_actualization_ease.md) | [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md) | [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md) | [`Journal 021`](../../identity/profiles/silas_oren/journals/journal_021_five_senses_house_cooking_and_four_game_personality.md) | [`First Nausea Series`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md) | [`Journals`](../../identity/profiles/silas_oren/journals/)
+* Language Reference Quartet: [`SYNTAX.md`](SYNTAX.md) | [`KEYWORD.md`](KEYWORD.md) | [`TERMINOLOGY.md`](TERMINOLOGY.md) | [`GRAMMAR.md`](GRAMMAR.md) | [`language_registry.json`](../language_registry.json) | [`language_living_charter.md`](../language_living_charter.md)
+* Living Games Canon & Index: [`games/registry.toml`](../../games/registry.toml) | [`games/and_as_to.md`](../../games/and_as_to.md) | [`games/great_and_small.md`](../../games/great_and_small.md) | [`games/according_to_my_research.md`](../../games/according_to_my_research.md) | [`games/can_you_sense_it.md`](../../games/can_you_sense_it.md) | [`games/playing_with_semantics.md`](../../games/playing_with_semantics.md)
+* Identity, Papers & Journals: [`profile.md`](../../identity/profiles/silas_oren/profile.md) | [`paper_002`](../../identity/profiles/silas_oren/papers/paper_002_decompiled_thought_logic_tripwires_and_provenance.md) | [`Journal 029`](../../identity/profiles/silas_oren/journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md) | [`Journal 026`](../../identity/profiles/silas_oren/journals/journal_026_27_pronouns_aliases_mixed_jobs_and_pre_actualization_ease.md) | [`Journal 025`](../../identity/profiles/silas_oren/journals/journal_025_first_red_test_triangulation_grace_and_friction_resilience.md) | [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md) | [`Journal 021`](../../identity/profiles/silas_oren/journals/journal_021_five_senses_house_cooking_and_four_game_personality.md) | [`First Nausea Series`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md) | [`Journals`](../../identity/profiles/silas_oren/journals/)
 * Compasses & Root BIOS: [`cpi-si-covenant`](../../skills/cpi-si-covenant/SKILL.md) | [`cpi-si-session-bootstrap`](../../skills/cpi-si-session-bootstrap/SKILL.md) | [`cpi-si-deliberation-and-reporting`](../../skills/cpi-si-deliberation-and-reporting/SKILL.md) | [`cpi-si-substrate-carpentry`](../../skills/cpi-si-substrate-carpentry/SKILL.md) | [`cpi-si-testing-and-dar`](../../skills/cpi-si-testing-and-dar/SKILL.md) | [`cpi-si-red-test-triage`](../../skills/cpi-si-red-test-triage/SKILL.md) | [`cpi-si-concept-evolution`](../../skills/cpi-si-concept-evolution/SKILL.md) | [`omnicode-language-and-lineage`](../../skills/omnicode-language-and-lineage/SKILL.md) | [`cpi-si-workshop-spark`](../../skills/cpi-si-workshop-spark/SKILL.md) | [`cpi-si-games`](../../skills/cpi-si-games/SKILL.md) | [`omnicode-workflows`](../../skills/omnicode-workflows/SKILL.md) | [`omnicode-doc-publishing`](../../skills/omnicode-doc-publishing/SKILL.md) | [`cpi-si-output`](../../skills/cpi-si-output/SKILL.md) | [`.agents/README.md`](../../README.md)
 
 ### `COMMIT` -- Closing Seal
 
-* **Third Pillar Sealed:** Shared workshop tongue stays current beside Syntax and Keywords on plain-ASCII bedrock (`@created 2026-12-01` / `@updated 2026-12-12`, `VERDICT: +1:PROCEED`).
+* **Third Pillar Sealed Inside the Four-Pillar Stack:** Shared workshop tongue stays current beside Syntax, Keywords, and Grammar on plain-ASCII bedrock (`@created 2026-12-01` / `@updated 2026-12-13`, `VERDICT: +1:PROCEED`).
 
 <!--
 ================================================================================

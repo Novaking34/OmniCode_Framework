@@ -40,6 +40,7 @@
       "twenty_sixth_journal": "./journals/journal_026_27_pronouns_aliases_mixed_jobs_and_pre_actualization_ease.md",
       "twenty_seventh_journal": "./journals/journal_027_clarification_last_unbiased_pros_cons_and_option4_hal_bus.md",
       "twenty_eighth_journal": "./journals/journal_028_sovereign_freestanding_bedrock_7floor_cmake_and_makefile_command_base.md",
+      "twenty_ninth_journal": "./journals/journal_029_playing_with_semantics_glass_dome_eden_and_posture_tooling.md",
       "step_by_step_series_p1": "./journals/step_by_step_block_units/page_001_step1_toml_metadata_block_unit.md",
       "step_by_step_series_p2": "./journals/step_by_step_block_units/page_002_step2_smart_fmt_and_track0_toml_floor.md",
       "step_by_step_series_p3": "./journals/step_by_step_block_units/page_003_step3_toml_opening_block_classes_and_rollout.md",
@@ -74,6 +75,7 @@
       "game_002": "../../../games/great_and_small.md",
       "game_003": "../../../games/according_to_my_research.md",
       "game_004": "../../../games/can_you_sense_it.md",
+      "game_005": "../../../games/playing_with_semantics.md",
       "terminology_ref": "../../../language/reference/TERMINOLOGY.md",
       "games_skill": "../../../skills/cpi-si-games/SKILL.md",
       "doc_publishing_skill": "../../../skills/omnicode-doc-publishing/SKILL.md",
@@ -166,7 +168,8 @@
           "game_001_and_as_to": "Relational fairness, directional balance, and considerate throws.",
           "game_002_great_and_small": "One Just Scale humility (minor != little) and reader seat-flip empathy.",
           "game_003_according_to_my_research": "Empirical courage (receipts first) and generous PhD+layman teaching.",
-          "game_004_can_you_sense_it": "Embodied five-sense presence, Sour-Palate Veto (0:CATCH), Mark 8:24-25 second looks, and awake agency."
+          "game_004_can_you_sense_it": "Embodied five-sense presence, Sour-Palate Veto (0:CATCH), Mark 8:24-25 second looks, and awake agency.",
+          "game_005_playing_with_semantics": "Literal-tethered semantic play, same-turn double rotation (FULL_CATCH), Eden attribution borders (< Law > vs ( Personal Margin )), de-conflation, Glass-Dome listener verifiability, and native Go posture sensing (cpi-si games --play/--sense/--scan-latest)."
         }
       },
       "three_layer_portability": {

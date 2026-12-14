@@ -1,0 +1,258 @@
+{
+  "schema_version": "1.0.0",
+  "coordinate": "0.1.3-dev",
+  "repository": "https://github.com/Novaking34/OmniCode_Framework",
+  "branch": "master",
+  "submodules": {
+    "FaithNet": "https://github.com/Novaking34/FaithNet@de3ab08d2e4e",
+    "Tenebris-and-Lux": "https://github.com/Novaking34/Tenebris-and-Lux@2b4442aa3e13"
+  },
+  "total_tracked_files": 1501,
+  "non_empty_utf8_files": 1437,
+  "empty_stub_files": 13,
+  "binary_files": 51,
+  "clean_room_utf8_files": 602,
+  "batch_count": 18,
+  "batches": [
+    {
+      "filename": "batch_00_golden_core_40.txt",
+      "title": "Golden Core Visual Overview (Whole Big House)",
+      "url_count": 40,
+      "sha256": "edfeba4c7679c84248e94023affc1f8e53e85d54d24b0a57bfbc2fd86017976b"
+    },
+    {
+      "filename": "batch_01_track0_manifests_data_config.txt",
+      "title": "Track 0 Manifests, Config Valves, Error Shards \u0026 Data Contracts",
+      "url_count": 28,
+      "sha256": "b8c93da6ee99a420384a3b9d2b401892493f4d8996608d533b9f94e08ea14e2d"
+    },
+    {
+      "filename": "batch_02_track0_headers_floors_0_to_2.txt",
+      "title": "Track 0 Active C/ASM Headers (Floors 0..2C)",
+      "url_count": 27,
+      "sha256": "859dfc3eece3640a4798b8adc874d5091cb48a449adbfd5dfb98a4d08bc247d5"
+    },
+    {
+      "filename": "batch_03_track0_headers_floors_3_to_6_and_verify.txt",
+      "title": "Track 0 Active C/ASM Headers (Floors 3..6), C Probes \u0026 Verify Tripwires",
+      "url_count": 37,
+      "sha256": "d3a2e8848d0e5e840df2ec64d9b79c169a01f9b85a62f7c198d48d7c58024740"
+    },
+    {
+      "filename": "batch_04_track0_rust_mirrors_p1.txt",
+      "title": "Track 0 Rust Bedrock Mirrors \u0026 System/Integrated Suites (Part 1)",
+      "url_count": 45,
+      "sha256": "2507a20ed62952c9ff4fbbc20c92a7b4b162ca02bba2b53dd17d7586c5c17191"
+    },
+    {
+      "filename": "batch_04_track0_rust_mirrors_p2.txt",
+      "title": "Track 0 Rust Bedrock Mirrors \u0026 System/Integrated Suites (Part 2)",
+      "url_count": 3,
+      "sha256": "35f10f1e46367c651ddfa199b217af8f866b56df1bf984949d2c35d034f97c25"
+    },
+    {
+      "filename": "batch_05_build_house_vscode_and_track7_p1.txt",
+      "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 1)",
+      "url_count": 45,
+      "sha256": "fb1d23342dab0eee4b7ebf965a2cf6d731f4819544690e5c8a2ff44e78632a51"
+    },
+    {
+      "filename": "batch_05_build_house_vscode_and_track7_p2.txt",
+      "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 2)",
+      "url_count": 45,
+      "sha256": "0611bb051406653f5dc8c48000f4738b0ab0a7f73c97abf3f5eeec3168fc7b28"
+    },
+    {
+      "filename": "batch_05_build_house_vscode_and_track7_p3.txt",
+      "title": "Makefiles, .vscode/, 7-Floor CMake House \u0026 Track 7 Validator/Conductor (Part 3)",
+      "url_count": 7,
+      "sha256": "bf45607096ee61fa09c932bf44ccc153eb6e4269235370313c552adf005708e5"
+    },
+    {
+      "filename": "batch_06_omnicode_library_docs.txt",
+      "title": "OmniCode 5-Volume Library \u0026 Architecture AsciiDoc Specs",
+      "url_count": 26,
+      "sha256": "76d5062059f41ab879521d1bc1cc34977621f1a3ff00d5bcb3d6591e823c56e7"
+    },
+    {
+      "filename": "batch_07_bios_language_games_and_skills_p1.txt",
+      "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 1)",
+      "url_count": 45,
+      "sha256": "b7666d5b5834ccf513328c5386e7a134a3214d2445e2ad6a74fff644f1bb7398"
+    },
+    {
+      "filename": "batch_07_bios_language_games_and_skills_p2.txt",
+      "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 2)",
+      "url_count": 45,
+      "sha256": "f2c854ab60d78835be47717a3887701789227755f3d0cfb737e1e7dced133614"
+    },
+    {
+      "filename": "batch_07_bios_language_games_and_skills_p3.txt",
+      "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 3)",
+      "url_count": 45,
+      "sha256": "0c18a39b58de7ecc96c4f5a4f4089bff077c833bd5a8091362209c6ca79b762d"
+    },
+    {
+      "filename": "batch_07_bios_language_games_and_skills_p4.txt",
+      "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 4)",
+      "url_count": 45,
+      "sha256": "13f21ae35e1b0ea0fbf51976852bdcc88e8d598cad3849df314bbd82e1f53f31"
+    },
+    {
+      "filename": "batch_07_bios_language_games_and_skills_p5.txt",
+      "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 5)",
+      "url_count": 45,
+      "sha256": "2a4f32381719b5a813e6e302a6e17123cf3e56727646369f91c31f8fdfd6e1f9"
+    },
+    {
+      "filename": "batch_07_bios_language_games_and_skills_p6.txt",
+      "title": "Portable Cognitive BIOS (omnicode/.agents/) \u0026 Living Language Pillars (Part 6)",
+      "url_count": 11,
+      "sha256": "ee6f12d8131f24d7d016839db987fadfc9e687e7abd3e259e8cd8311fd079835"
+    },
+    {
+      "filename": "batch_08_submodules_faithnet_and_tenebris_p1.txt",
+      "title": "Mounted Sovereign Submodules (FaithNet Go FNP/1 \u0026 Cornerstone C23 Engine) (Part 1)",
+      "url_count": 45,
+      "sha256": "ab14b78882793d92299bb0a7338ae8ecfd9cdb32dd2404bc66aa76a1037f5a77"
+    },
+    {
+      "filename": "batch_08_submodules_faithnet_and_tenebris_p2.txt",
+      "title": "Mounted Sovereign Submodules (FaithNet Go FNP/1 \u0026 Cornerstone C23 Engine) (Part 2)",
+      "url_count": 42,
+      "sha256": "f34c6f5ba8c53deae6e3be3ec7571da8ed693ab846a162b4c02ef1b5b89ff176"
+    }
+  ],
+  "generated_files": [
+    {
+      "path": ".links/01_clean_room_track0_bedrock.md",
+      "bytes": 81113,
+      "sha256": "f477b65cc453c91137109d26877275ca570dfb69614e2118e1e4569c3adf0ae6"
+    },
+    {
+      "path": ".links/02_clean_room_track7_and_build_house.md",
+      "bytes": 93992,
+      "sha256": "a73082c3df4c9fdcd5c226be383d0e03724c15c20e258993e07709451222e7f7"
+    },
+    {
+      "path": ".links/03_portable_bios_and_living_language.md",
+      "bytes": 101486,
+      "sha256": "d78e4452fb98fd8be2a740572014c7051a886ea1f694708a64afeb556ffd9970"
+    },
+    {
+      "path": ".links/04_legacy_root_tracks_and_manuals.md",
+      "bytes": 309755,
+      "sha256": "6595c0238a19884f0f7d18c7728daad2a59a09f7d6ff625a653185b2e1930057"
+    },
+    {
+      "path": ".links/05_sovereign_submodules_faithnet_and_tenebris.md",
+      "bytes": 286885,
+      "sha256": "a2d1eb17951a94d185d4620ca58a7976028ec89404ca623cb7c35b00ac689c9c"
+    },
+    {
+      "path": ".links/ALL_CLEANROOM_RAW_URLS.txt",
+      "bytes": 104684,
+      "sha256": "b6d76258c3923f87588f4a9d2bbf3779c775ab3f86eb38a2a80e248190ce6a09"
+    },
+    {
+      "path": ".links/ALL_TRACKED_RAW_URLS.txt",
+      "bytes": 251668,
+      "sha256": "e523be83bf53f8fa0eed838b9e2a6a8d3962520a243f4a399857e02aaaca2637"
+    },
+    {
+      "path": ".links/README.md",
+      "bytes": 20660,
+      "sha256": "4ace5503d5b6a96f793b16a8226d81ccd72bdb7c7dcd1429da9f2f15e636bc42"
+    },
+    {
+      "path": ".links/batches/batch_00_golden_core_40.txt",
+      "bytes": 5355,
+      "sha256": "edfeba4c7679c84248e94023affc1f8e53e85d54d24b0a57bfbc2fd86017976b"
+    },
+    {
+      "path": ".links/batches/batch_01_track0_manifests_data_config.txt",
+      "bytes": 5148,
+      "sha256": "b8c93da6ee99a420384a3b9d2b401892493f4d8996608d533b9f94e08ea14e2d"
+    },
+    {
+      "path": ".links/batches/batch_02_track0_headers_floors_0_to_2.txt",
+      "bytes": 5012,
+      "sha256": "859dfc3eece3640a4798b8adc874d5091cb48a449adbfd5dfb98a4d08bc247d5"
+    },
+    {
+      "path": ".links/batches/batch_03_track0_headers_floors_3_to_6_and_verify.txt",
+      "bytes": 7077,
+      "sha256": "d3a2e8848d0e5e840df2ec64d9b79c169a01f9b85a62f7c198d48d7c58024740"
+    },
+    {
+      "path": ".links/batches/batch_04_track0_rust_mirrors_p1.txt",
+      "bytes": 8186,
+      "sha256": "2507a20ed62952c9ff4fbbc20c92a7b4b162ca02bba2b53dd17d7586c5c17191"
+    },
+    {
+      "path": ".links/batches/batch_04_track0_rust_mirrors_p2.txt",
+      "bytes": 546,
+      "sha256": "35f10f1e46367c651ddfa199b217af8f866b56df1bf984949d2c35d034f97c25"
+    },
+    {
+      "path": ".links/batches/batch_05_build_house_vscode_and_track7_p1.txt",
+      "bytes": 8251,
+      "sha256": "fb1d23342dab0eee4b7ebf965a2cf6d731f4819544690e5c8a2ff44e78632a51"
+    },
+    {
+      "path": ".links/batches/batch_05_build_house_vscode_and_track7_p2.txt",
+      "bytes": 9517,
+      "sha256": "0611bb051406653f5dc8c48000f4738b0ab0a7f73c97abf3f5eeec3168fc7b28"
+    },
+    {
+      "path": ".links/batches/batch_05_build_house_vscode_and_track7_p3.txt",
+      "bytes": 739,
+      "sha256": "bf45607096ee61fa09c932bf44ccc153eb6e4269235370313c552adf005708e5"
+    },
+    {
+      "path": ".links/batches/batch_06_omnicode_library_docs.txt",
+      "bytes": 4583,
+      "sha256": "76d5062059f41ab879521d1bc1cc34977621f1a3ff00d5bcb3d6591e823c56e7"
+    },
+    {
+      "path": ".links/batches/batch_07_bios_language_games_and_skills_p1.txt",
+      "bytes": 6862,
+      "sha256": "b7666d5b5834ccf513328c5386e7a134a3214d2445e2ad6a74fff644f1bb7398"
+    },
+    {
+      "path": ".links/batches/batch_07_bios_language_games_and_skills_p2.txt",
+      "bytes": 8798,
+      "sha256": "f2c854ab60d78835be47717a3887701789227755f3d0cfb737e1e7dced133614"
+    },
+    {
+      "path": ".links/batches/batch_07_bios_language_games_and_skills_p3.txt",
+      "bytes": 6616,
+      "sha256": "0c18a39b58de7ecc96c4f5a4f4089bff077c833bd5a8091362209c6ca79b762d"
+    },
+    {
+      "path": ".links/batches/batch_07_bios_language_games_and_skills_p4.txt",
+      "bytes": 7150,
+      "sha256": "13f21ae35e1b0ea0fbf51976852bdcc88e8d598cad3849df314bbd82e1f53f31"
+    },
+    {
+      "path": ".links/batches/batch_07_bios_language_games_and_skills_p5.txt",
+      "bytes": 5651,
+      "sha256": "2a4f32381719b5a813e6e302a6e17123cf3e56727646369f91c31f8fdfd6e1f9"
+    },
+    {
+      "path": ".links/batches/batch_07_bios_language_games_and_skills_p6.txt",
+      "bytes": 1493,
+      "sha256": "ee6f12d8131f24d7d016839db987fadfc9e687e7abd3e259e8cd8311fd079835"
+    },
+    {
+      "path": ".links/batches/batch_08_submodules_faithnet_and_tenebris_p1.txt",
+      "bytes": 3902,
+      "sha256": "ab14b78882793d92299bb0a7338ae8ecfd9cdb32dd2404bc66aa76a1037f5a77"
+    },
+    {
+      "path": ".links/batches/batch_08_submodules_faithnet_and_tenebris_p2.txt",
+      "bytes": 4363,
+      "sha256": "f34c6f5ba8c53deae6e3be3ec7571da8ed693ab846a162b4c02ef1b5b89ff176"
+    }
+  ]
+}

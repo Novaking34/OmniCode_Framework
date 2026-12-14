@@ -1,0 +1,332 @@
+{
+    // =========================================================================
+    // BLOCK 1: METADATA BLOCK
+    // ( Big House Workbench Tasks: Make, CMake, CTest, Rust, Go & Submodules )
+    // =========================================================================
+    // @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+    // @file          .vscode/tasks.json
+    // @id            root.ide.vscode_tasks
+    // @layer         Root Developer Workstation Task Runner (Track 0 / 7 / BIOS)
+    // @archetype     ide_config | operational | jsonc
+    // @version       0.1.3-dev
+    // @coordinate    13% of Cycle 0 toward 1.0.0
+    // @interface_rev Rev 5
+    // @created       2026-12-14
+    // @updated       2026-12-14
+    // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+    // @repository    https://github.com/Novaking34/OmniCode_Framework
+    // @system        OmniCode Big House (Core + FaithNet + Tenebris-and-Lux)
+    // @role          Expose Canonical Make, CMake, CTest, Gate, BIOS & Link Tasks
+    // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
+    //                2. Zero hardcoded /home/ paths (strict ${workspaceFolder}).
+    //                3. Every clean-room verb delegates cleanly to root Makefile
+    //                   or zero-dep Go tools without writing inside Track dirs.
+    // =========================================================================
+
+    // =========================================================================
+    // BLOCK 2: OPENING BLOCK
+    // ( Schema Version & Interactive Floor Selection Inputs )
+    // =========================================================================
+    "version": "2.0.0",
+    "inputs": [
+        {
+            "id": "track0Floor",
+            "type": "pickString",
+            "description": "Select Track 0 Include House CTest floor label",
+            "default": "floor4_capabilities",
+            "options": [
+                "floor0_prelude",
+                "floor1_chassis",
+                "floor2",
+                "floor2_sentinels",
+                "floor2_scan",
+                "floor2_trit",
+                "floor3_registers",
+                "floor4_capabilities",
+                "floor5_readers",
+                "floor6_orchestrator"
+            ]
+        }
+    ],
+
+    // =========================================================================
+    // BLOCK 3: BODY BLOCK
+    // ( Canonical OmniCode, Track 0/7, BIOS, Links, Bridge & Submodule Tasks )
+    // =========================================================================
+    "tasks": [
+        // --- 3.1 Primary Build & Test Defaults ---
+        {
+            "label": "OmniCode: Build All (Track 0 & Track 7)",
+            "type": "shell",
+            "command": "make build",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc", "$rustc"]
+        },
+        {
+            "label": "OmniCode: Track 0 CTest Matrix (57 Probes)",
+            "type": "shell",
+            "command": "make ctest",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        },
+
+        // --- 3.2 Status, Environment & Option A Hygiene ---
+        {
+            "label": "OmniCode: Workspace Status",
+            "type": "shell",
+            "command": "make status",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "OmniCode: Audit Makefiles (Option A 143-Col)",
+            "type": "shell",
+            "command": "make makefile-audit && make makefile-ready",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "OmniCode: Audit 7-Floor CMake House",
+            "type": "shell",
+            "command": "make cmake-audit",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": []
+        },
+
+        // --- 3.3 Track 0 Labeled CTest & Multi-Compiler CMake Presets ---
+        {
+            "label": "Track 0: CTest Selected Floor",
+            "type": "shell",
+            "command": "make ctest-floor FLR=${input:track0Floor}",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Track 0: CTest Generated-Config Seam (146 Valves)",
+            "type": "shell",
+            "command": "make ctest-config",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Track 0: CMake Reconfigure + GCC Debug",
+            "type": "shell",
+            "command": "make cmake-reconfig",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Track 0: CMake Clang Debug Preset",
+            "type": "shell",
+            "command": "make cmake-clang",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Track 0: CMake GCC Release Preset",
+            "type": "shell",
+            "command": "make cmake-release",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$gcc"]
+        },
+
+        // --- 3.4 Track 0 Rust, Bare-Metal, Playtest & Watchman ---
+        {
+            "label": "Track 0: Playtest ABI Provenance Witness",
+            "type": "shell",
+            "command": "make playtest",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "Track 0: Watchman Proportional Sentinel",
+            "type": "shell",
+            "command": "make watchman",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "Track 0: Watchman Sync Policy",
+            "type": "shell",
+            "command": "make watchman-sync",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "Track 0: Bare-Metal no_std Check",
+            "type": "shell",
+            "command": "make bare-metal",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "Track 0: Rust Cargo Tests",
+            "type": "shell",
+            "command": "make rust-test",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$rustc"]
+        },
+
+        // --- 3.5 Formatting, V2 Seals & Full Track Gates ---
+        {
+            "label": "OmniCode: Check Option A 143-Col Formatting",
+            "type": "shell",
+            "command": "make fmt",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "OmniCode: Repair Option A 143-Col Formatting (--write)",
+            "type": "shell",
+            "command": "make fmt-write",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "OmniCode: Verify ALGO-02 V2 Scripture Seals",
+            "type": "shell",
+            "command": "make seal",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "OmniCode: Full Gate Track 0",
+            "type": "shell",
+            "command": "make gate-t0",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$gcc", "$rustc"]
+        },
+        {
+            "label": "OmniCode: Full Gate Track 7",
+            "type": "shell",
+            "command": "make gate-t7",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$rustc", "$go"]
+        },
+        {
+            "label": "OmniCode: Full Gate All (T0 + T7)",
+            "type": "shell",
+            "command": "make gate",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$gcc", "$rustc", "$go"]
+        },
+
+        // --- 3.6 CPI-SI BIOS, Static .links/ Atlas & Antigravity Bridge ---
+        {
+            "label": "CPI-SI: Audit & Sync Portable BIOS Mirrors",
+            "type": "shell",
+            "command": "make bios-sync",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": []
+        },
+        {
+            "label": "CPI-SI: Go Substrate Unit Tests (-race)",
+            "type": "shell",
+            "command": "cd omnicode/.agents/tools/cpi-si && go test -count=1 -race ./tests/...",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$go"]
+        },
+        {
+            "label": "Links: Refresh .links/ GitHub Static Atlas",
+            "type": "shell",
+            "command": "go run scripts/sync_links.go",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": ["$go"]
+        },
+        {
+            "label": "Bridge: Antigravity Bridge Status",
+            "type": "shell",
+            "command": "agy-bridge status",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+        {
+            "label": "Bridge: Dry-Run Publish Knowledge Packs",
+            "type": "shell",
+            "command": "agy-bridge publish --dry-run",
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": []
+        },
+
+        // --- 3.7 Mounted Sovereign Submodules ---
+        {
+            "label": "Submodule [FaithNet]: Go Test (-race)",
+            "type": "shell",
+            "command": "cd FaithNet && go test -race ./...",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$go"]
+        },
+        {
+            "label": "Submodule [Tenebris-and-Lux]: Build & CTest",
+            "type": "shell",
+            "command": "cmake --build Tenebris-and-Lux/build --parallel && ctest --test-dir Tenebris-and-Lux/build --output-on-failure",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "test",
+            "problemMatcher": ["$gcc"]
+        },
+
+        // --- 3.8 Pre-Launch Debug Build Helpers (Referenced by launch.json) ---
+        {
+            "label": "Build: Track 0 CTest Binaries (Debug)",
+            "type": "shell",
+            "command": "cmake --build omnicode/target/cmake_track0 --parallel",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Build: Track 0 Rust Binaries (Debug)",
+            "type": "shell",
+            "command": "CARGO_TARGET_DIR=\"${workspaceFolder}/omnicode/target\" cargo build --manifest-path \"${workspaceFolder}/omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml\" --bins",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "problemMatcher": ["$rustc"]
+        },
+        {
+            "label": "Build: Track 7 omnicheck (Debug)",
+            "type": "shell",
+            "command": "CARGO_TARGET_DIR=\"${workspaceFolder}/omnicode/target\" cargo build --manifest-path \"${workspaceFolder}/omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml\"",
+            "options": { "cwd": "${workspaceFolder}" },
+            "group": "build",
+            "problemMatcher": ["$rustc"]
+        }
+    ]
+
+    // =========================================================================
+    // BLOCK 4: AUDIT PROCEDURES BLOCK
+    // ( JSONC Syntax, Path Portability & Pre-Launch Label Parity )
+    // =========================================================================
+    // Verify valid JSONC & zero hardcoded user-home paths:
+    //   grep -v '^[[:space:]]*//' .vscode/tasks.json | grep -n '/home/' || echo "PASS"
+
+    // =========================================================================
+    // BLOCK 5: CLOSING BLOCK
+    // ( Workbench Task Guarantee & Status Seal )
+    // =========================================================================
+    // - Exposes 31 canonical tasks across OmniCode Tracks 0/7, BIOS, .links/,
+    //   Antigravity Bridge, FaithNet, Tenebris-and-Lux & LLDB pre-launch hooks.
+    // - Portable ${workspaceFolder} paths; zero source-tree target leakage.
+    // Status: VSCODE_TASKS_SEALED (+1:PROCEED)
+    // =========================================================================
+}

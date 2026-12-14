@@ -23,7 +23,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-13                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -782,6 +782,84 @@ c_trit_sec3_invariants(void) OMNI_NOEXCEPT {                                    
 // || | DOC: WHY  - Confirms single-tip frontier 0x04 -> 0x07 readiness holds cleanly before Floor 3 registers/ mounts. | || [B.4] DOC_WHY   ||
 // || | DOC: HOW  - Probes ALL_MOUNTED, AUDIT_ACTIVE, self_audit, active_leaf_count, hub_audit_verdict & is_ready().    | || [B.4] DOC_HOW   ||
 // || | ---[ B.4.1: Section 4 Composite Floor 2C Hub Emergence Suite ]------------------------------------------------- | || [B.4.1] HUB_EM  ||
+/** @brief Verify 2-bit provenance bitmasks, *_from gates & rung-table hydration across Floor 2C. */                 // | || [B.4] DOC_PRV   ||
+OMNI_NODISCARD static inline bool c_trit_verify_provenance_and_hydration_(void) OMNI_NOEXCEPT {                      // | || [B.4] FN_PRV    ||
+  const volatile int bad_raw = 99;                                                                                   // | || [B.4] PRV_BAD   ||
+  const omnicode_trit_types_cfg_t t_fb = omni_trit_types_fallback_cfg();                                             // | || [B.4] PRV_TFB   ||
+  const omnicode_trit_codec_cfg_t c_fb = omni_trit_codec_fallback_cfg();                                             // | || [B.4] PRV_CFB   ||
+  const omnicode_trit_arith_cfg_t a_fb = omni_trit_arith_fallback_cfg();                                             // | || [B.4] PRV_AFB   ||
+  const omnicode_trit_cfg_t h_fb = omni_trit_fallback_cfg();                                                         // | || [B.4] PRV_HFB   ||
+  const omnicode_trit_cfg_t h_df = omni_trit_default_cfg();                                                          // | || [B.4] PRV_HDF   ||
+  omnicode_trit_types_cfg_t t_out = t_fb;                                                                            // | || [B.4] PRV_TO    ||
+  omnicode_trit_types_source_t t_src = OMNI_TRIT_TYPES_SRC_FALLBACK;                                                 // | || [B.4] PRV_TS    ||
+  omnicode_trit_types_flight_card_t t_card;                                                                          // | || [B.4] PRV_TC    ||
+  omnicode_trit_codec_cfg_t c_out = c_fb;                                                                            // | || [B.4] PRV_CO    ||
+  omnicode_trit_codec_source_t c_src = OMNI_TRIT_CODEC_SRC_FALLBACK;                                                 // | || [B.4] PRV_CS    ||
+  omnicode_trit_codec_flight_card_t c_card;                                                                          // | || [B.4] PRV_CC    ||
+  omnicode_trit_arith_cfg_t a_out = a_fb;                                                                            // | || [B.4] PRV_AO    ||
+  omnicode_trit_arith_source_t a_src = OMNI_TRIT_ARITH_SRC_FALLBACK;                                                 // | || [B.4] PRV_AS    ||
+  omnicode_trit_arith_flight_card_t a_card;                                                                          // | || [B.4] PRV_AC    ||
+  omnicode_trit_cfg_t h_out = h_fb;                                                                                  // | || [B.4] PRV_HO    ||
+  omnicode_trit_hub_source_t h_src = OMNI_TRIT_SRC_FALLBACK;                                                         // | || [B.4] PRV_HS    ||
+  omnicode_trit_flight_card_t h_card;                                                                                // | || [B.4] PRV_HC    ||
+  omnicode_trit_rung_table_t tbl;                                                                                    // | || [B.4] PRV_TBL   ||
+  omnicode_trit_types_cfg_t t_psn = t_fb;                                                                            // | || [B.4] PRV_TPS   ||
+  t_psn.mode_mask = OMNI_TRIT_TYPES_POISON_NO_NULL_LOCK;                                                             // | || [B.4] PRV_TPSM  ||
+  if ((((unsigned int)OMNI_TRIT_TYPES_SRC_CONFIG | (unsigned int)OMNI_TRIT_TYPES_SRC_DATA)                           // | || [B.4] PRV_BM1   ||
+          != (unsigned int)OMNI_TRIT_TYPES_SRC_CONFIG_DATA)                                                          // | || [B.4] PRV_BM2   ||
+      || !omni_trit_types_source_is_fallback(OMNI_TRIT_TYPES_SRC_FALLBACK)                                           // | || [B.4] PRV_BM3   ||
+      || !omni_trit_types_source_has_config(OMNI_TRIT_TYPES_SRC_CONFIG_DATA)                                         // | || [B.4] PRV_BM4   ||
+      || !omni_trit_types_source_has_data(OMNI_TRIT_TYPES_SRC_CONFIG_DATA)                                           // | || [B.4] PRV_BM5   ||
+      || omni_trit_types_source_is_valid((omnicode_trit_types_source_t)bad_raw)                                      // | || [B.4] PRV_BM6   ||
+      || !omni_trit_codec_source_has_config(OMNI_TRIT_CODEC_SRC_CONFIG_DATA)                                         // | || [B.4] PRV_BM7   ||
+      || !omni_trit_arith_source_has_data(OMNI_TRIT_ARITH_SRC_CONFIG_DATA)                                           // | || [B.4] PRV_BM8   ||
+      || !omni_trit_source_has_config(OMNI_TRIT_SRC_CONFIG_DATA)                                                     // | || [B.4] PRV_BM9   ||
+      || (h_df.interface_rev != (uint16_t)OMNI_TRIT_HUB_INTERFACE_REV)) {                                            // | || [B.4] PRV_BM10  ||
+    return false;                                                                                                    // | || [B.4] PRV_R1    ||
+  }                                                                                                                  // | || [B.4] PRV_E1    ||
+  if ((omni_trit_types_resolve_cfg_from(                                                                             // | || [B.4] PRV_TF1   ||
+           &t_psn, (omnicode_trit_types_source_t)bad_raw, &t_out, &t_src) != OMNI_TRIT_TYPES_HALT)                   // | || [B.4] PRV_TF2   ||
+      || (omni_trit_types_resolve_cfg_from(                                                                          // | || [B.4] PRV_TF3   ||
+              &t_fb, (omnicode_trit_types_source_t)bad_raw, &t_out, &t_src)                                          // | || [B.4] PRV_TF4   ||
+          != OMNI_TRIT_TYPES_ROLLBACK)                                                                               // | || [B.4] PRV_TF5   ||
+      || (omni_trit_types_execute_from(                                                                              // | || [B.4] PRV_TF6   ||
+              &t_fb, OMNI_TRIT_TYPES_SRC_CONFIG_DATA, &t_out, &t_src, &t_card)                                       // | || [B.4] PRV_TF7   ||
+          != OMNI_TRIT_TYPES_AWAIT)                                                                                  // | || [B.4] PRV_TF8   ||
+      || (t_src != OMNI_TRIT_TYPES_SRC_CONFIG_DATA)                                                                  // | || [B.4] PRV_TF9   ||
+      || (t_card.source != (uint8_t)OMNI_TRIT_TYPES_SRC_CONFIG_DATA)) {                                              // | || [B.4] PRV_TF10  ||
+    return false;                                                                                                    // | || [B.4] PRV_R2    ||
+  }                                                                                                                  // | || [B.4] PRV_E2    ||
+  if ((omni_trit_codec_execute_from(                                                                                 // | || [B.4] PRV_CF1   ||
+           &c_fb, OMNI_TRIT_CODEC_SRC_CONFIG, &c_out, &c_src, &c_card) != OMNI_TRIT_CODEC_AWAIT)                     // | || [B.4] PRV_CF2   ||
+      || (c_src != OMNI_TRIT_CODEC_SRC_CONFIG)                                                                       // | || [B.4] PRV_CF3A  ||
+      || (c_card.source != (uint8_t)OMNI_TRIT_CODEC_SRC_CONFIG)                                                      // | || [B.4] PRV_CF3B  ||
+      || (omni_trit_arith_execute_from(                                                                              // | || [B.4] PRV_AF1   ||
+              &a_fb, OMNI_TRIT_ARITH_SRC_CONFIG_DATA, &a_out, &a_src, &a_card)                                       // | || [B.4] PRV_AF2   ||
+          != OMNI_TRIT_ARITH_AWAIT)                                                                                  // | || [B.4] PRV_AF3   ||
+      || (a_src != OMNI_TRIT_ARITH_SRC_CONFIG_DATA)                                                                  // | || [B.4] PRV_AF4   ||
+      || (omni_trit_execute_from(                                                                                    // | || [B.4] PRV_HF1   ||
+              &h_fb, OMNI_TRIT_SRC_CONFIG_DATA, &h_out, &h_src, &h_card) != OMNI_TRIT_HUB_AWAIT)                     // | || [B.4] PRV_HF2   ||
+      || (h_src != OMNI_TRIT_SRC_CONFIG_DATA)                                                                        // | || [B.4] PRV_HF3A  ||
+      || (h_card.source != (uint8_t)OMNI_TRIT_SRC_CONFIG_DATA)) {                                                    // | || [B.4] PRV_HF3B  ||
+    return false;                                                                                                    // | || [B.4] PRV_R3    ||
+  }                                                                                                                  // | || [B.4] PRV_E3    ||
+  if ((omni_trit_rung_table_fallback((omnicode_trit_rung_table_t *)OMNI_NULL, &t_src)                                // | || [B.4] PRV_RT1   ||
+          != OMNI_TRIT_TYPES_ROLLBACK)                                                                               // | || [B.4] PRV_RT2   ||
+      || (omni_trit_rung_table_fallback(&tbl, &t_src) != OMNI_TRIT_TYPES_AWAIT)                                      // | || [B.4] PRV_RT3   ||
+      || (t_src != OMNI_TRIT_TYPES_SRC_FALLBACK)                                                                     // | || [B.4] PRV_RT4   ||
+      || (omni_trit_rung_table_validate(&tbl) != OMNI_TRIT_TYPES_AWAIT)                                              // | || [B.4] PRV_RT5   ||
+      || (tbl.word27_states != OMNI_WORD27_STATES) || (tbl.rungs[5].bits != 128U)) {                                 // | || [B.4] PRV_RT6   ||
+    return false;                                                                                                    // | || [B.4] PRV_R4    ||
+  }                                                                                                                  // | || [B.4] PRV_E4    ||
+  tbl.source = (uint8_t)OMNI_TRIT_TYPES_SRC_DATA;                                                                    // | || [B.4] PRV_RT7   ||
+  if (omni_trit_rung_table_validate(&tbl) != OMNI_TRIT_TYPES_PROCEED) { return false; }                              // | || [B.4] PRV_RT8   ||
+  tbl.source = (uint8_t)OMNI_TRIT_TYPES_SRC_CONFIG_DATA;                                                             // | || [B.4] PRV_RT9   ||
+  if (omni_trit_rung_table_validate(&tbl) != OMNI_TRIT_TYPES_AWAIT) { return false; }                                // | || [B.4] PRV_RT10  ||
+  tbl.rungs[2].bits = 6U;                                                                                            // | || [B.4] PRV_RT11  ||
+  if (omni_trit_rung_table_validate(&tbl) != OMNI_TRIT_TYPES_ROLLBACK) { return false; }                             // | || [B.4] PRV_RT12  ||
+  tbl.interface_rev = OMNI_TRIT_TYPES_VOID_REV32;                                                                    // | || [B.4] PRV_RT13  ||
+  return omni_trit_rung_table_validate(&tbl) == OMNI_TRIT_TYPES_HALT;                                              // ==| || [B.4] PRV_RET   ||
+}                                                                                                                    // | || [B.4] END_PRV   ||
 /** @brief Section 4: Verify composite Floor 2C Hub audits, leaf counts & Twin-Rail verdicts. */                     // | || [B.4] DOC_S4    ||
 OMNI_NODISCARD static inline enum omnicode_c_trit_verdict                                                            // | || [B.4] FN_S4_T   ||
 c_trit_sec4_emergence(void) OMNI_NOEXCEPT {                                                                          // | || [B.4] FN_S4     ||
@@ -789,6 +867,9 @@ c_trit_sec4_emergence(void) OMNI_NOEXCEPT {                                     
   const omnicode_trit_codec_cfg_t c_nom = omni_trit_codec_fallback_cfg();                                            // | || [B.4] S4_CNOM   ||
   const omnicode_trit_arith_cfg_t a_nom = omni_trit_arith_fallback_cfg();                                            // | || [B.4] S4_ANOM   ||
   const omnicode_trit_cfg_t h_nom = OMNI_TRIT_DEFAULT_CFG;                                                           // | || [B.4] S4_NOM    ||
+  if (!c_trit_verify_provenance_and_hydration_()) {                                                                  // | || [B.4] S4_PRV    ||
+    return OMNI_CTRT_ROLLBACK;                                                                                       // | || [B.4] S4_PRVR   ||
+  }                                                                                                                  // | || [B.4] S4_PRVE   ||
   if (!OMNI_TRIT_ALL_MOUNTED() || !OMNI_TRIT_AUDIT_ACTIVE() || !omni_trit_all_stages_ready()                         // | || [B.4] S4_AUD1   ||
       || !omni_trit_self_audit() || !omni_trit_types_is_ready() || !omni_trit_codec_is_ready()                       // | || [B.4] S4_AUD2   ||
       || !omni_trit_arith_is_ready() || !omni_trit_is_ready()) {                                                     // | || [B.4] S4_AUD3   ||
@@ -958,8 +1039,8 @@ OMNI_NODISCARD static inline int c_trit_triad_gate(enum omnicode_c_trit_verdict 
 // || | ---[ A.4.1: 4-Signal Quad Mapping (0xF6 CLEAR / 0xF5 CATCH / 0xF4 THROW / 0xF3 TRIPWIRE) ]--------------------- | || [A.4.1] SIGNALS ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9/0xFB RBK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4] SIG_QUD   ||
 // || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (include/error_codes.toml T0.F2C.*) ]----------------------- | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=trit/types.h:O.4 | res=R20 | code=T0.F2C.TYPES.ERR_VOID_OR_NULL_LOCK_BREACH | 0xF3  | || [A.4] DAR_VFY   ||
-// || | DAR_MAP 2: sec=A.2 | target=trit/codec.h:B.4 | res=R10 | code=T0.F2C.CODEC.ERR_SENTINEL_BAND_OR_RADIX_OVERFLOW  | || [A.4] DAR_VAL   ||
+// || | DAR_MAP 1: sec=A.1 | target=trit/types.h:O.4 | res=R20 | code=T0.F2C.TYPES.ERR_RAIL_NULL_OR_LOCK_BREACH | 0xF3  | || [A.4] DAR_VFY   ||
+// || | DAR_MAP 2: sec=A.2 | target=trit/codec.h:B.4 | res=R10 | code=T0.F2C.CODEC.ERR_SENTINEL_BAND_OR_PAD_PARITY |FB  | || [A.4] DAR_VAL   ||
 // || | DAR_MAP 3: sec=A.3 | target=trit/arith.h:B.3 | res=R15 | code=T0.F2C.ARITH.ERR_WALL_TRAP_OR_WINDOW_OVERFLOW     | || [A.4] DAR_ASR   ||
 // || | DAR_MAP 4: sec=A.4 | target=trit/trit.h      | res=R5  | code=T0.F2C.TRIT.ERR_SEAL_BREACH_OR_VOID_HUB (0x02C7)  | || [A.4] DAR_EMR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||

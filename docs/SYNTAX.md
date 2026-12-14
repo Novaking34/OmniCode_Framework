@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-12
+@updated       2026-12-13
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Model Mind & Human Code)
@@ -19,7 +19,8 @@ BLOCK 1: METADATA BLOCK
 @maturity      Living Growth (Pre-Hardening) | Coordinate v0.1.3 (13%)
 @chassis       ascii-first | 100% typeable on any plain standard keyboard
 @scale         O(1) reference from everyday speech -> spatial/relational logic
-@seams         in: README.md, docs/KEYWORD.md | mirrored: .agents/language/
+@seams         in: README.md, docs/KEYWORD.md, docs/GRAMMAR.md |
+               mirrored: .agents/language/
 @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
                2. Standard Keyboard Floor: zero Alt-key tricks or Unicode
                   required to write canonical OmniCode.
@@ -48,7 +49,7 @@ BLOCK 1: METADATA BLOCK
 [![Keyboard](https://img.shields.io/badge/Keyboard-100%25%20Plain%20ASCII-0969da?style=flat-square)](#the-standard-keyboard-rule)
 [![Logic](https://img.shields.io/badge/Base%20Logic-T4%20Complete-8250df?style=flat-square)](#step-3-connectives-and-the-three-way-bang-law)
 
-[Why Spatial & Relational](#why-omnicode-is-spatial-and-relational) · [1. Truth & Time](#step-1-how-omnicode-handles-truth-and-time) · [2. Being & Order](#step-2-being-and-why-order-changes-meaning) · [3. Connectives & !](#step-3-connectives-and-the-three-way-bang-law) · [4. Ratio & Dots](#step-4-ratio-points-steps-and-thinking) · [5. Directions](#step-5-directions-action-verbs-and-dimension) · [6. The 16 Borders](#step-6-the-16-border-combinations) · [7. Weights & Origin](#step-7-border-weights-keywords-and-self-grounded-being) · [8. Sentences (SVO)](#step-8-reading-real-sentences-svo) · [9. Registers & Lanes](#step-9-twin-rail-verdicts-signed-tribble-registers-and-switch-lane-operators-as-of-2026-12-12)
+[Why Spatial & Relational](#why-omnicode-is-spatial-and-relational) · [1. Truth & Time](#step-1-how-omnicode-handles-truth-and-time) · [2. Being & Order](#step-2-being-and-why-order-changes-meaning) · [3. Connectives & !](#step-3-connectives-and-the-three-way-bang-law) · [4. Ratio & Dots](#step-4-ratio-points-steps-and-thinking) · [5. Directions](#step-5-directions-action-verbs-and-dimension) · [6. The 16 Borders](#step-6-the-16-border-combinations) · [7. Weights & Origin](#step-7-border-weights-keywords-and-self-grounded-being) · [8. Sentences (SVO)](#step-8-reading-real-sentences-svo) · [9. Registers & Lanes](#step-9-twin-rail-verdicts-signed-tribble-registers-and-switch-lane-operators-as-of-2026-12-12) · [10. Causal Guards](#step-10-causal-guards-and-container-composition-as-of-2026-12-13)
 
 </div>
 
@@ -467,6 +468,35 @@ See [`KEYWORD.md`](KEYWORD.md#part-4-27-pronoun-main-cast-and-27-functional-alia
 2. **`4`-Position `!` Interrupt Ladder:** Extends `[!n]` (pre-guard warning) and `[n!]` (local post-catch) with **`![n]`** (outer shield/mask, e.g., `!{ IRQ }` masking hardware interrupts) and **`[n]!`** (live breakout escalation past the local wall).
 3. **Step-Motion Zoom:** **`[ A . [ between ] . B ]`** zooms into what happens mid-stride between `A` and `B` inside the `2`-point span `[ A . . B ]`, alongside `[ A . . . ]` (open deliberation/runtime loop until stopped).
 
+---
+
+## Step 10: Causal Guards and Container Composition (As of 2026-12-13)
+
+At its simplest root, every OmniCode instruction set is **containerized logical notation**: simple orthogonal containers (`< >`, `[ ]`, `{ }`, `( )`) combined with directional arrows and positional `!` produce deep emergent workflow structure without inventing bloated special-case syntax.
+
+### A. Forward Guard (`!-->`) vs. Reverse Prerequisite (`<--!`)
+
+Attaching `!` to the shaft of `-->` or `<--` turns a directional flow into a **causal dependency gate** (never a `-1:ROLLBACK` or `NULL:HALT` error by itself — it declares *required order*):
+
+| Operator | Keyword Form | Form | Causal Execution Order | Plain Reading |
+| :---: | :---: | :---: | :--- | :--- |
+| **`!-->`** | **`GUARD_TO`** | `{ A !--> B }` | Execute **`A` first**, then **`B`** | *"Complete and verify `A` before crossing forward into `B`."* |
+| **`<--!`** | **`PROVIDED_FIRST`** / **`GATED_FROM`** | `{ A <--! B }` | Execute **`B` first**, then **`A`** | *"Cannot do `A` without doing `B` first; `A` is gated on `B`."* |
+
+### B. Container Composition (`{ }`, `[ ]`, `( )`, `::`)
+
+Because `A` and `B` can themselves be arbitrary containers holding sequences (`-->`), independent parallel units (`::`), and aside framing (`( )`), one concise line expresses an entire staged plan:
+
+```text
+{ [ A.1 --> A.2 --> A.3 ] <--! [ B.1 :: B.2 ] }
+
+Execution order:
+  1. Complete container [ B.1 :: B.2 ] (B.1 and B.2 both verified green).
+  2. Only once B clears, advance through [ A.1 --> A.2 --> A.3 ] in order.
+```
+
+See [`GRAMMAR.md`](GRAMMAR.md) for the complete container algebra, operator precedence, `(1:NULL)` context disambiguation, 2-bit provenance grammar, and Track 1/2 seed EBNF.
+
 <details>
 <summary><strong>Quick Pocket Cheat-Sheet (All Basic Operators, 16 Borders & Weights on One Screen)</strong></summary>
 
@@ -483,6 +513,7 @@ LANE OPERATORS (12):  [&] [&!] [!&] [|] [|!] [!|] [!=] [~] [<--] [-->] (<--) (--
 RATIO & DOTS:         %  (ABOUT/RATIO)  . (focus)  . . (span)  [ A . [ mid ] . B ]  . . . (think)
 SITE & REGISTERS:     @  (at site)  |  @pronoun <=> @alias <=> @-13..@+13 <=> @---..@+++ (27 slots)
 CARDINAL ARROWS:      -->  <--  --^  --v  ^--  v--
+CAUSAL GUARDS:        !--> (GUARD_TO: A before B)   <--! (PROVIDED_FIRST: B before A)
 DIAGONAL ARROWS:      _/^  _/v  _\^  _\v  ^/_  v/_  ^\_  v\_
 16 BORDERS (4x4):     Pure:      < >   [ ]   { }   ( )
                       Outward:   < ]   < }   < )   [ }   [ )   { )
@@ -508,7 +539,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 * **Zero Phantom Artifacts:** Legacy `--` (`NOT`) artifact removed; `!` handles `BUT` / `ALARM` / `NOT` cleanly by position.
 * **Base Logic Complete:** Covers independent & dependent `AND` (`::`, `&`), `OR` (`|`), `BUT` (`!`), order-sensitive `NOT` (`!=`, `=!`), implication (`-->`), equivalence (`<=>`), likeness (`~=`, `=~`), role/becoming (`=:`, `:=`), ratio (`%`), dot geometry (`.` / `. .` / `. . .`), and $\mathbb{T}_4$.
 * **16-Border Matrix & Weight Scale Complete:** Full $4 \times 4$ wall lattice (`<[{()}]>`), `1pt -> 2pt -> 3pt -> Curve` geometry, `< >` to `( )` weight scale with ALL-CAPS keywords, and self-grounded origin (`=<...>=`).
-* **Living Status (`As of 2026-12-12`):** Core syntax, Twin-Rail `Macro CPI- : Micro -SI` lattice meet, `@` `27`-slot signed-tribble register addressing (`0` runtime bytes for alias), `12` border-cast switch-lane operators, `4`-position `!` interrupt ladder, and `[ A . [ between ] . B ]` step-motion zoom are aligned cleanly inside `v0.1.3-dev`.
+* **Living Status (`As of 2026-12-13`):** Core syntax, Twin-Rail `Macro CPI- : Micro -SI` lattice meet, `@` `27`-slot signed-tribble register addressing (`0` runtime bytes for alias), `12` border-cast switch-lane operators, `4`-position `!` interrupt ladder, `[ A . [ between ] . B ]` step-motion zoom, and containerized causal guards (`<--!` reverse prerequisite vs. `!-->` forward guard) are aligned cleanly inside `v0.1.3-dev` alongside [`GRAMMAR.md`](GRAMMAR.md).
 
 ---
 
@@ -539,7 +570,8 @@ New syntax ideas begin quarantined inside `<concept>` / `{context}` rather than 
 All six Block 1 invariants reconcile cleanly (`100%` standard keyboard floor, `16` borders, `14` arrows, order sensitivity, `< >` -> `( )` weight scale, and `=<...>=` self-grounded origin):
 
 * [`README.md`](../README.md) — Whole-Framework front door (`OmniCode` + `FaithNet/` + `Tenebris-and-Lux/`)
-* [`KEYWORD.md`](KEYWORD.md) — Keyword Layer, Freestanding Weight Law, Systems & Math Reference
+* [`KEYWORD.md`](KEYWORD.md) — Keyword Layer, Freestanding Weight Law, Systems, Math & Living Onomatopoeia Reference
+* [`GRAMMAR.md`](GRAMMAR.md) — Formal Container Algebra, Causal Guards, `(1:NULL)` Context Rules & Seed EBNF
 * [`language_living_charter.md`](../omnicode/.agents/language/language_living_charter.md) — Three Stability Tiers (`Bedrock` / `Working` / `Quarantine`) & 5-Question Change Gate
 * [`language_registry.json`](../omnicode/.agents/language/language_registry.json) — Machine-readable operator & keyword SSOT
 * [`omnicode_syntax_keywords_operators.md`](../omnicode/.agents/language/evolution/omnicode_syntax_keywords_operators.md) — Historical `2026-11-15 -> 2026-11-17` `Live_OmniCode` genesis archive

@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-28
-// @updated       2026-12-01
+// @updated       2026-12-13
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -534,6 +534,7 @@ func collectBucketSources(prefix, absAgents, absRepo string) []packSourceItem {
 		rootTag = "repo"
 		addGlobs(
 			absRepo,
+			"docs/GRAMMAR.md",
 			"docs/KEYWORD.md",
 			"docs/SYNTAX.md",
 			"omnicode/docs/architecture/*.adoc",

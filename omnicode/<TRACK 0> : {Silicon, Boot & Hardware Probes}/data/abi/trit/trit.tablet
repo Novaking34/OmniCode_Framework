@@ -71,8 +71,9 @@
 || | radix : 3 | t4_states : 4 | valid_trit : 3 (-1/0/+1) | dual_rail : 2b | byte : 8b (256) | heap : 0 (ZERO)          | || [O.3] BASE      ||
 || | Tribble3 : 3T/5b/27 (-13..+13) | Tryte5 : 5T/8b/243 (-121..+121) + 13 ctrl                                         | || [O.3] WORDS     ||
 || | DualRail2 : 4b/1B (-4..+4) | DualRail4 : 8b/1B (-40..+40) | 6 rungs: {4..128}b <-> {2..64}t                        | || [O.3] SUBWORD   ||
-|| | DualRail8 : 2B (pos,neg) | DualRail16 : 4B           | DualRail32 : 8B | DualRail64 : 16B | Word27 : +-3.81T       | || [O.3] WORKBENCH ||
+|| | DualRail8 : 2B (+-3280) | DualRail16 : 4B (+-21.5M) | DualRail32 : 8B (+-9.26e14) | DualRail64 : 16B | Word27 : 27T| || [O.3] WORKBENCH ||
 || | trit_hub : rev=5 | leaves=3 | mask=0x07/8 | dag=4 | tip=0x04 | cfg=8B | fc=20B | omnicode_trit_{cfg,flight_card}_t | || [HUB: CFG/CARD] ||
+|| | leaf_axioms : trib_trap=31 | pad_sh=27 | win=27 | ops=7+2=9 | status=0/F3/F8/F9/FB | mode=0x0F (null_lock=0x08)    | || [O.3] LEAF_AX   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.4: BIT-TRIT TOWER (PARTS 1 -> 2-3-4-5-[SKIP 6]-7-8) | Z=0 PARTITION ]----------------------------------------+ || [O.4] TOWER     ||
 || | ROOM 2.3: BINARY BIT TO BALANCED TRIT LADDER                                                                       | || [O.4] HEADER    ||

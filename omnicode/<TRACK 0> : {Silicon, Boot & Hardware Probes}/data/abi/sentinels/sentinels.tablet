@@ -91,6 +91,8 @@
 || | domain_escape  | 247..247 |     1 | Typed stream escape preventing VX02/UTF-8 confusion with raw Tryte5            | || [BAND 2] ESCAPE ||
 || | hardware_traps | 248..254 |     7 | Seven Track 0 bare-metal and host probe fault syndromes                        | || [BAND 3] TRAPS  ||
 || | null_anchor    | 255..255 |     1 | Universal sentinel matching FaithNet `TritNullSentinel = 0xFF`                 | || [BAND 4] NULL   ||
+|| | ROOM 2.4: FLOOR 2A LEAF MODE & ENUM AXIOMS (`codes.h`, `dispatch.h`, `table.h`)                                    | || [O.4] LEAF_HDR  ||
+|| | octet_space : 256 | null_slot_idx : 12 | t4_ids : [0..3] | band_ids : [0..3] | room_minor : [1..4] | mode : 0x0F/08| || [O.4] LEAF_AX   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ O.5: DUAL-AUDIENCE MENTAL MODEL & O.6: PRE-BODY INTAKE POSTURE (OPENING --> BODY) | Z=-1 SANCTUARY ] - - - - + || [O.5/O.6] Z=-1  ||
 ||   : O.5: For Everyday Builders: `243..255` never mimic data text; For Systems Engineers: disjoint 13B control band.  : || [O.5] WHY       ||

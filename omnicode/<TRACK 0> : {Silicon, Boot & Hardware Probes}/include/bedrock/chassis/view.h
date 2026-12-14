@@ -323,8 +323,9 @@ enum omnicode_chassis_view_axioms {                                             
 /** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_view_source {                                                                                  // | || [O.4.3] SRC_ENM ||
   OMNI_VIEW_SRC_FALLBACK = 0, /**< Block 2 O.4.2 viewport fallback defaults (0:AWAIT baseline). */                   // | || [O.4.3] SRC_FLB ||
-  OMNI_VIEW_SRC_CONFIG = 1,   /**< Compile-time config injected via O.4.1 header or -D flag. */                      // | || [O.4.3] SRC_CFG ||
-  OMNI_VIEW_SRC_DATA = 2      /**< Explicit caller viewport policy card verified cleanly (+1). */                    // | || [O.4.3] SRC_DAT ||
+  OMNI_VIEW_SRC_CONFIG = 1,      /**< Compile-time config via O.4.1 header or -D flag. */                            // | || [O.4.3] SRC_CFG ||
+  OMNI_VIEW_SRC_DATA = 2,        /**< Explicit caller viewport policy card verified cleanly (+1). */                 // | || [O.4.3] SRC_DAT ||
+  OMNI_VIEW_SRC_CONFIG_DATA = 3  /**< Config-seeded + data-hydrated (SRC_CONFIG|SRC_DATA). */                        // | || [O.4.3] SRC_CD  ||
 } omnicode_view_source_t;                                                                                            // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI control status for Viewport resolution and surface gates (+1/0/-1/-2). */                  // | || [O.4.3] DOC_ST  ||
 typedef enum omnicode_view_status {                                                                                  // | || [O.4.3] ST_ENUM ||
@@ -355,7 +356,7 @@ typedef struct omnicode_view_flight_card {                                      
   uint8_t view_tier;      /**< Classified OMNI_VIEW_TIER_* in [0..3] or 0xFF (byte 7). */                            // | || [FC] VIEW_TIER  ||
   uint8_t surface_mode;   /**< Resolved OMNI_VIEW_MODE_* in [0..5] or 0xFF (byte 8). */                              // | || [FC] SURF_MODE  ||
   uint8_t fits_vault;     /**< 1 when active viewport fits 143x24 Option A Vault, else 0 (b9). */                    // | || [FC] FITS_VLT   ||
-  uint8_t source;         /**< Provenance omnicode_view_source_t (0/1/2, byte 10). */                                // | || [FC] SOURCE     ||
+  uint8_t source;         /**< Provenance omnicode_view_source_t (0..3, byte 10). */                                 // | || [FC] SOURCE     ||
   uint8_t commit_ok;      /**< Closing commit latch (1=pass_on/rest, 0=refused/locked, byte 11). */                  // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;     /**< Block 4 A.1 static/view caliber verdict in {-2..+1} (byte 12). */                     // | || [FC] SEC1_VFY   ||
   int8_t sec2_validate;   /**< Block 4 A.2 fault-inversion & poison-trap verdict (byte 13). */                       // | || [FC] SEC2_VAL   ||
@@ -374,8 +375,50 @@ typedef struct omnicode_view_flight_card {                                      
 #define OMNI_VW_ROWS ((uint8_t)OMNI_VIEW_IDEAL_ROWS)                                                                 // | || [O.4.3] SH_ROWS ||
 /** @brief Internal narrowing-safe u8 alias for OMNI_VIEW_DEFAULT_MODE. */                                           // | || [O.4.3] DOC_SR4 ||
 #define OMNI_VW_MODE ((uint8_t)OMNI_VIEW_DEFAULT_MODE)                                                               // | || [O.4.3] SH_MODE ||
-/** @brief Compiled fallback POD initializer built from O.3 rev & O.4 viewport policy valves. */                     // | || [O.4.3] DOC_INI ||
+/** @brief Compiled active POD initializer built from O.3 rev & O.4 viewport policy valves. */                       // | || [O.4.3] DOC_INI ||
 #define OMNI_VIEW_DEFAULT_CFG {OMNI_VW_REV, OMNI_VW_COLS, OMNI_VW_ROWS, OMNI_VW_MODE}                                // | || [O.4.3] DFLT_CF ||
+/** @brief Internal short alias for fallback 143 cols inside OMNI_VIEW_FALLBACK_CFG. */                              // | || [O.4.3] DOC_FC  ||
+#define OMNI_VW_FB_C ((uint16_t)OMNI_VIEW_COLS_SOVEREIGN)                                                            // | || [O.4.3] FB_C    ||
+/** @brief Internal short alias for fallback 40 rows inside OMNI_VIEW_FALLBACK_CFG. */                               // | || [O.4.3] DOC_FR  ||
+#define OMNI_VW_FB_R ((uint8_t)OMNI_VIEW_ROWS_IDEAL)                                                                 // | || [O.4.3] FB_R    ||
+/** @brief Internal short alias for fallback SERIAL_TTY mode inside OMNI_VIEW_FALLBACK_CFG. */                       // | || [O.4.3] DOC_FM  ||
+#define OMNI_VW_FB_M ((uint8_t)OMNI_VIEW_MODE_SERIAL_TTY)                                                            // | || [O.4.3] FB_M    ||
+/** @brief Immutable in-file fallback POD baseline (Rev 5, 143x40, SERIAL_TTY). */                                   // | || [O.4.3] DOC_FLB ||
+#define OMNI_VIEW_FALLBACK_CFG {OMNI_VW_REV, OMNI_VW_FB_C, OMNI_VW_FB_R, OMNI_VW_FB_M}                               // | || [O.4.3] FLBK_CF ||
+/** @brief Return true iff src is a valid 2-bit viewport provenance tag (0..3). */                                   // | || [O.4.3] DOC_SVL ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RT_SVL  ||
+omni_view_source_is_valid(omnicode_view_source_t src) OMNI_NOEXCEPT {                                                // | || [O.4.3] FN_SVL  ||
+  return (unsigned int)src <= (unsigned int)OMNI_VIEW_SRC_CONFIG_DATA;                                             // ==| || [O.4.3] SVL_RET ||
+}                                                                                                                    // | || [O.4.3] END_SVL ||
+/** @brief Return true iff src is pure in-file fallback (neither config nor data bit set). */                        // | || [O.4.3] DOC_SFB ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RT_SFB  ||
+omni_view_source_is_fallback(omnicode_view_source_t src) OMNI_NOEXCEPT {                                             // | || [O.4.3] FN_SFB  ||
+  return src == OMNI_VIEW_SRC_FALLBACK;                                                                            // ==| || [O.4.3] SFB_RET ||
+}                                                                                                                    // | || [O.4.3] END_SFB ||
+/** @brief Return true iff src carries config bit (SRC_CONFIG or SRC_CONFIG_DATA). */                                // | || [O.4.3] DOC_SCG ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RT_SCG  ||
+omni_view_source_has_config(omnicode_view_source_t src) OMNI_NOEXCEPT {                                              // | || [O.4.3] FN_SCG  ||
+  return omni_view_source_is_valid(src)                                                                              // | || [O.4.3] SCG_VLD ||
+      && ((((unsigned int)src) & ((unsigned int)OMNI_VIEW_SRC_CONFIG)) != 0U);                                     // ==| || [O.4.3] SCG_RET ||
+}                                                                                                                    // | || [O.4.3] END_SCG ||
+/** @brief Return true iff src carries data bit (SRC_DATA or SRC_CONFIG_DATA). */                                    // | || [O.4.3] DOC_SDT ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RT_SDT  ||
+omni_view_source_has_data(omnicode_view_source_t src) OMNI_NOEXCEPT {                                                // | || [O.4.3] FN_SDT  ||
+  return omni_view_source_is_valid(src)                                                                              // | || [O.4.3] SDT_VLD ||
+      && ((((unsigned int)src) & ((unsigned int)OMNI_VIEW_SRC_DATA)) != 0U);                                       // ==| || [O.4.3] SDT_RET ||
+}                                                                                                                    // | || [O.4.3] END_SDT ||
+/** @brief Return compiled active viewport policy card (config-injected or fallback). */                             // | || [O.4.3] DOC_DCF ||
+OMNI_NODISCARD static inline omnicode_view_cfg_t                                                                     // | || [O.4.3] RT_DCF  ||
+omni_view_default_cfg(void) OMNI_NOEXCEPT {                                                                          // | || [O.4.3] FN_DCF  ||
+  const omnicode_view_cfg_t cfg = OMNI_VIEW_DEFAULT_CFG;                                                             // | || [O.4.3] DCF_VAL ||
+  return cfg;                                                                                                      // ==| || [O.4.3] DCF_RET ||
+}                                                                                                                    // | || [O.4.3] END_DCF ||
+/** @brief Return immutable in-file fallback viewport policy card (ignores O.4.1 valves). */                         // | || [O.4.3] DOC_FCF ||
+OMNI_NODISCARD static inline omnicode_view_cfg_t                                                                     // | || [O.4.3] RT_FCF  ||
+omni_view_fallback_cfg(void) OMNI_NOEXCEPT {                                                                         // | || [O.4.3] FN_FCF  ||
+  const omnicode_view_cfg_t cfg = OMNI_VIEW_FALLBACK_CFG;                                                            // | || [O.4.3] FCF_VAL ||
+  return cfg;                                                                                                      // ==| || [O.4.3] FCF_RET ||
+}                                                                                                                    // | || [O.4.3] END_FCF ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.4.3] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
@@ -564,23 +607,25 @@ omni_view_validate_cfg(const omnicode_view_cfg_t *cfg) OMNI_NOEXCEPT {          
 }                                                                                                                    // | || [B.2.1] END_VAL ||
 // || | ---[ B.2.2: Validate-Before-Write Viewport Policy & Provenance Resolver ]-------------------------------------- | || [B.2.2] RESOLVE ||
 /**
- * @brief Resolve Leaf 1 viewport policy card and provenance atomically into stack sinks.
- * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 fallback card).
+ * @brief Resolve Leaf 1 viewport policy card with explicit 2-bit caller provenance into sinks.
+ * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 fallback/config).
+ * @param[in] caller_src Provenance tag (0..3) stamped verbatim when raw_cfg is non-NULL.
  * @param[out] out_cfg Non-null, non-aliasing sink written ONLY after validation clears.
- * @param[out] out_src Optional non-aliasing sink for fallback/config/data provenance.
+ * @param[out] out_src Optional non-aliasing sink for 2-bit provenance (0..3).
  * @return PROCEED (+1) Sovereign >=143x40 active, AWAIT (0) fallback/step-down/headless, -1, -2.
- */                                                                                                                  // | || [B.2.2] DOC_RES ||
-OMNI_NODISCARD static inline enum omnicode_view_status omni_view_resolve_cfg(                                        // | || [B.2.2] FN_RES1 ||
-    const omnicode_view_cfg_t *raw_cfg,                                                                              // | || [B.2.2] P_RAW   ||
-    omnicode_view_cfg_t *OMNI_RESTRICT out_cfg,                                                                      // | || [B.2.2] P_OUT   ||
-    omnicode_view_source_t *OMNI_RESTRICT out_src                                                                    // | || [B.2.2] P_SRC   ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_BODY ||
+ */                                                                                                                  // | || [B.2.2] DOC_RSF ||
+OMNI_NODISCARD static inline enum omnicode_view_status omni_view_resolve_cfg_from(                                   // | || [B.2.2] FN_RF1  ||
+    const omnicode_view_cfg_t *raw_cfg,                                                                              // | || [B.2.2] PF_RAW  ||
+    omnicode_view_source_t caller_src,                                                                               // | || [B.2.2] PF_CSR  ||
+    omnicode_view_cfg_t *OMNI_RESTRICT out_cfg,                                                                      // | || [B.2.2] PF_OUT  ||
+    omnicode_view_source_t *OMNI_RESTRICT out_src                                                                    // | || [B.2.2] PF_SRC  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FNF_BDY ||
   const omnicode_view_cfg_t def_cfg = OMNI_VIEW_DEFAULT_CFG;                                                         // | || [B.2.2] DEF_CFG ||
   const bool injected = (OMNI_VIEW_CFG_INJECTED > 0);                                                                // | || [B.2.2] INJ_FLG ||
   enum omnicode_view_status v_st;                                                                                    // | || [B.2.2] VAR_VST ||
   bool sov_geom;                                                                                                     // | || [B.2.2] VAR_SOV ||
   bool active_mode;                                                                                                  // | || [B.2.2] VAR_ACT ||
-  if (out_cfg == OMNI_NULL) {                                                                                        // | || [B.2.2] SINK_IF ||
+  if ((out_cfg == OMNI_NULL) || !omni_view_source_is_valid(caller_src)) {                                            // | || [B.2.2] SINK_IF ||
     OMNI_TRIPWIRE_GATE(                                                                                              // | || [B.2.2] SNK_W1  ||
         (raw_cfg == OMNI_NULL) || (omni_view_validate_cfg(raw_cfg) != OMNI_VIEW_HALT),                               // | || [B.2.2] SNK_W2  ||
         OMNI_VIEW_HALT);                                                                                             // | || [B.2.2] SNK_W3  ||
@@ -599,15 +644,34 @@ OMNI_NODISCARD static inline enum omnicode_view_status omni_view_resolve_cfg(   
   v_st = omni_view_validate_cfg(raw_cfg);                                                                            // | || [B.2.2] RUN_VAL ||
   OMNI_TRIPWIRE_GATE(v_st != OMNI_VIEW_HALT, OMNI_VIEW_HALT);                                                        // | || [B.2.2] VAL_HLT ||
   OMNI_THROW_IF(v_st != OMNI_VIEW_PROCEED, v_st);                                                                    // | || [B.2.2] VAL_THW ||
-  *out_cfg = *raw_cfg;                                                                                               // | || [B.2.2] WRT_CFG ||
-  if (out_src != OMNI_NULL) {                                                                                        // | || [B.2.2] SRC_IF  ||
-    *out_src = OMNI_VIEW_SRC_DATA;                                                                                   // | || [B.2.2] SRC_DAT ||
-  }                                                                                                                  // | || [B.2.2] SRC_EN  ||
-  sov_geom = (raw_cfg->ideal_cols >= (uint16_t)OMNI_VIEW_COLS_SOVEREIGN)                                             // | || [B.2.2] CHK_SV1 ||
-      && (raw_cfg->ideal_rows >= (uint8_t)OMNI_VIEW_ROWS_IDEAL);                                                     // | || [B.2.2] CHK_SV2 ||
-  active_mode = (raw_cfg->default_mode != (uint8_t)OMNI_VIEW_MODE_HEADLESS);                                         // | || [B.2.2] CHK_ACT ||
-  OMNI_CLEAR_IF(sov_geom && active_mode, OMNI_VIEW_PROCEED);                                                         // | || [B.2.2] CLR_OUT ||
+  {                                                                                                                  // | || [B.2.2] EFF_BLK ||
+    const omnicode_view_source_t eff_src = OMNI_CATCH_OR(                                                            // | || [B.2.2] EFF_1   ||
+        caller_src == OMNI_VIEW_SRC_FALLBACK, OMNI_VIEW_SRC_DATA, caller_src);                                       // | || [B.2.2] EFF_2   ||
+    *out_cfg = *raw_cfg;                                                                                             // | || [B.2.2] WRT_CFG ||
+    if (out_src != OMNI_NULL) {                                                                                      // | || [B.2.2] SRC_IF  ||
+      *out_src = eff_src;                                                                                            // | || [B.2.2] SRC_DAT ||
+    }                                                                                                                // | || [B.2.2] SRC_EN  ||
+    sov_geom = (raw_cfg->ideal_cols >= (uint16_t)OMNI_VIEW_COLS_SOVEREIGN)                                           // | || [B.2.2] CHK_SV1 ||
+        && (raw_cfg->ideal_rows >= (uint8_t)OMNI_VIEW_ROWS_IDEAL);                                                   // | || [B.2.2] CHK_SV2 ||
+    active_mode = (raw_cfg->default_mode != (uint8_t)OMNI_VIEW_MODE_HEADLESS)                                        // | || [B.2.2] CHK_ACT ||
+        && !omni_view_source_has_config(eff_src);                                                                    // | || [B.2.2] CHK_CFG ||
+    OMNI_CLEAR_IF(sov_geom && active_mode, OMNI_VIEW_PROCEED);                                                       // | || [B.2.2] CLR_OUT ||
+  }                                                                                                                  // | || [B.2.2] EFF_END ||
   return OMNI_VIEW_AWAIT;                                                                                          // ==| || [B.2.2] T4_AWT  ||
+}                                                                                                                    // | || [B.2.2] END_RSF ||
+/**
+ * @brief Resolve Leaf 1 viewport policy card and provenance atomically into stack sinks.
+ * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 fallback card).
+ * @param[out] out_cfg Non-null, non-aliasing sink written ONLY after validation clears.
+ * @param[out] out_src Optional non-aliasing sink for fallback/config/data provenance.
+ * @return PROCEED (+1) Sovereign >=143x40 active, AWAIT (0) fallback/step-down/headless, -1, -2.
+ */                                                                                                                  // | || [B.2.2] DOC_RES ||
+OMNI_NODISCARD static inline enum omnicode_view_status omni_view_resolve_cfg(                                        // | || [B.2.2] FN_RES1 ||
+    const omnicode_view_cfg_t *raw_cfg,                                                                              // | || [B.2.2] P_RAW   ||
+    omnicode_view_cfg_t *OMNI_RESTRICT out_cfg,                                                                      // | || [B.2.2] P_OUT   ||
+    omnicode_view_source_t *OMNI_RESTRICT out_src                                                                    // | || [B.2.2] P_SRC   ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_BODY ||
+  return omni_view_resolve_cfg_from(raw_cfg, OMNI_VIEW_SRC_DATA, out_cfg, out_src);                                // ==| || [B.2.2] RES_DL  ||
 }                                                                                                                    // | || [B.2.2] END_RES ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Monotone T4 Meet, Geometry/Surface Evaluators & Protocol Selector | Z=0 DISPATCH ]------------+ || [B.3] DISPATCH  ||
@@ -755,8 +819,11 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] POD_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SI_OPN  ||
     (OMNI_VIEW_HALT == -2) && (OMNI_VIEW_ROLLBACK == -1)                                                             // | || [A.1.1] SI_NEG  ||
-        && (OMNI_VIEW_AWAIT == 0) && (OMNI_VIEW_PROCEED == 1),                                                       // | || [A.1.1] SI_POS  ||
-    chassis_view_si_lattice_pin, "-SI T4 lattice order (-2 < -1 < 0 < +1) must stay pinned"                          // | || [A.1.1] SI_MSG  ||
+        && (OMNI_VIEW_AWAIT == 0) && (OMNI_VIEW_PROCEED == 1)                                                        // | || [A.1.1] SI_POS  ||
+        && (OMNI_VIEW_SRC_FALLBACK == 0) && (OMNI_VIEW_SRC_CONFIG == 1)                                              // | || [A.1.1] SI_SR0  ||
+        && (OMNI_VIEW_SRC_DATA == 2) && (OMNI_VIEW_SRC_CONFIG_DATA == 3),                                            // | || [A.1.1] SI_SR1  ||
+    chassis_view_si_lattice_pin,                                                                                     // | || [A.1.1] SI_ID   ||
+    "-SI T4 lattice (-2..+1) and 2-bit provenance (0..3) must stay pinned"                                           // | || [A.1.1] SI_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] SI_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] CPI_OPN ||
     (OMNI_VIEW_CPI_TRIP == -2) && (OMNI_VIEW_CPI_THROW == -1)                                                        // | || [A.1.1] CPI_NEG ||
@@ -975,6 +1042,7 @@ OMNI_TRIPWIRE(                                                                  
 /** @brief Internal Leaf 1 triad-gate core reusing caller sec2 status & exporting cfg/src 1x. */                     // | || [A.3.1] DOC_TGC ||
 OMNI_NODISCARD static inline enum omnicode_view_status omni_view_triad_gate_core_(                                   // | || [A.3.1] FN_TGC1 ||
     const omnicode_view_cfg_t *probe_cfg,                                                                            // | || [A.3.1] FN_TGC2 ||
+    omnicode_view_source_t caller_src,                                                                               // | || [A.3.1] FN_TCS  ||
     bool sec2_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
     omnicode_view_cfg_t *OMNI_RESTRICT out_res,                                                                      // | || [A.3.1] FN_TGC4 ||
     omnicode_view_source_t *OMNI_RESTRICT out_src                                                                    // | || [A.3.1] FN_TGC5 ||
@@ -990,11 +1058,11 @@ OMNI_NODISCARD static inline enum omnicode_view_status omni_view_triad_gate_core
   enum omnicode_view_status st;                                                                                      // | || [A.3.1] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.1] PRV_OK  ||
   OMNI_TRIPWIRE_GATE(seals_ok && sec2_ok, OMNI_VIEW_HALT);                                                           // | || [A.3.1] S3_HL1  ||
-  st = omni_view_resolve_cfg(probe_cfg, &resolved, &src);                                                            // | || [A.3.1] RES_RUN ||
+  st = omni_view_resolve_cfg_from(probe_cfg, caller_src, &resolved, &src);                                           // | || [A.3.1] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_VIEW_HALT, OMNI_VIEW_HALT);                                                          // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_VIEW_ROLLBACK, OMNI_VIEW_ROLLBACK);                                                       // | || [A.3.1] RBK_THW ||
   if (probe_cfg != OMNI_NULL) {                                                                                      // | || [A.3.1] EXP_IF  ||
-    prov_ok = (src == OMNI_VIEW_SRC_DATA) && (resolved.version_tag == probe_cfg->version_tag)                        // | || [A.3.1] PRV_D1  ||
+    prov_ok = (src == caller_src) && (resolved.version_tag == probe_cfg->version_tag)                                // | || [A.3.1] PRV_D1  ||
         && (resolved.ideal_cols == probe_cfg->ideal_cols)                                                            // | || [A.3.1] PRV_D2  ||
         && (resolved.ideal_rows == probe_cfg->ideal_rows)                                                            // | || [A.3.1] PRV_D3  ||
         && (resolved.default_mode == probe_cfg->default_mode);                                                       // | || [A.3.1] PRV_D4  ||
@@ -1018,7 +1086,7 @@ OMNI_NODISCARD static inline enum omnicode_view_status omni_view_triad_gate_core
 OMNI_NODISCARD static inline enum omnicode_view_status                                                               // | || [A.3.1] RET_TG  ||
 omni_view_triad_gate(const omnicode_view_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                           // | || [A.3.1] FN_TG   ||
   const bool sec2_ok = (omni_view_sec2_never_fail() == OMNI_VIEW_PROCEED);                                           // | || [A.3.1] TG_S2   ||
-  return omni_view_triad_gate_core_(probe_cfg, sec2_ok,                                                              // | || [A.3.1] TG_CA1  ||
+  return omni_view_triad_gate_core_(probe_cfg, OMNI_VIEW_SRC_DATA, sec2_ok,                                          // | || [A.3.1] TG_CA1  ||
       (omnicode_view_cfg_t *)OMNI_NULL, (omnicode_view_source_t *)OMNI_NULL);                                      // ==| || [A.3.1] TG_CA2  ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 /** @brief Section 3 alias delegating live viewport assertions to omni_view_triad_gate(). */                         // | || [A.3.1] DOC_S3  ||
@@ -1113,13 +1181,18 @@ omni_view_edge_probe(void) OMNI_NOEXCEPT {                                      
   {                                                                                                                  // | || [A.4.1] TG_BLK  ||
     omnicode_view_cfg_t *const n_cfg = (omnicode_view_cfg_t *)OMNI_NULL;                                             // | || [A.4.1] N_CFG   ||
     omnicode_view_source_t *const n_src = (omnicode_view_source_t *)OMNI_NULL;                                       // | || [A.4.1] N_SRC   ||
-    psn_st = omni_view_triad_gate_core_(&psn_cfg, true, n_cfg, n_src);                                               // | || [A.4.1] RUN_PSN ||
+    psn_st = omni_view_triad_gate_core_(&psn_cfg, OMNI_VIEW_SRC_DATA, true, n_cfg, n_src);                           // | || [A.4.1] RUN_PSN ||
     OMNI_TRIPWIRE_GATE(psn_st == OMNI_VIEW_HALT, OMNI_VIEW_HALT);                                                    // | || [A.4.1] EDG_HLT ||
-    gate_ok = (omni_view_triad_gate_core_(&act_cfg, true, n_cfg, n_src) == exp_act)                                  // | || [A.4.1] G_ACT   ||
-        && (omni_view_triad_gate_core_(OMNI_NULL, true, n_cfg, n_src) == OMNI_VIEW_AWAIT)                            // | || [A.4.1] G_NUL   ||
-        && (omni_view_triad_gate_core_(&head_cfg, true, n_cfg, n_src) == OMNI_VIEW_AWAIT)                            // | || [A.4.1] G_HD    ||
-        && (omni_view_triad_gate_core_(&bad_cfg, true, n_cfg, n_src) == OMNI_VIEW_ROLLBACK)                          // | || [A.4.1] G_BAD   ||
-        && (omni_view_triad_gate_core_(OMNI_NULL, false, n_cfg, n_src) == OMNI_VIEW_HALT)                            // | || [A.4.1] G_S2F   ||
+    gate_ok =                                                                                                        // | || [A.4.1] G_OPN   ||
+        (omni_view_triad_gate_core_(&act_cfg, OMNI_VIEW_SRC_DATA, true, n_cfg, n_src) == exp_act)                    // | || [A.4.1] G_ACT   ||
+        && (omni_view_triad_gate_core_(OMNI_NULL, OMNI_VIEW_SRC_DATA, true, n_cfg, n_src)                            // | || [A.4.1] G_NUL1  ||
+            == OMNI_VIEW_AWAIT)                                                                                      // | || [A.4.1] G_NUL2  ||
+        && (omni_view_triad_gate_core_(&head_cfg, OMNI_VIEW_SRC_DATA, true, n_cfg, n_src)                            // | || [A.4.1] G_HD1   ||
+            == OMNI_VIEW_AWAIT)                                                                                      // | || [A.4.1] G_HD2   ||
+        && (omni_view_triad_gate_core_(&bad_cfg, OMNI_VIEW_SRC_DATA, true, n_cfg, n_src)                             // | || [A.4.1] G_BAD1  ||
+            == OMNI_VIEW_ROLLBACK)                                                                                   // | || [A.4.1] G_BAD2  ||
+        && (omni_view_triad_gate_core_(OMNI_NULL, OMNI_VIEW_SRC_DATA, false, n_cfg, n_src)                           // | || [A.4.1] G_S2F1  ||
+            == OMNI_VIEW_HALT)                                                                                       // | || [A.4.1] G_S2F2  ||
         && (omni_view_eval_cols(c143) == OMNI_VIEW_PROCEED)                                                          // | || [A.4.1] LG_143  ||
         && (omni_view_eval_cols(c80) == OMNI_VIEW_AWAIT)                                                             // | || [A.4.1] LG_80   ||
         && (omni_view_eval_cols(OMNI_VIEW_SUB_COLS79) == OMNI_VIEW_ROLLBACK)                                         // | || [A.4.1] LG_79   ||
@@ -1132,10 +1205,10 @@ omni_view_edge_probe(void) OMNI_NOEXCEPT {                                      
 }                                                                                                                    // | || [A.4.1] END_EDG ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | 1-Layer-Up Consumer Seam) ]------------- | || [A.4.2] DAR_MAP ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9 ROLLBACK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4.2] SIG_QUD ||
-// || | DAR_MAP 1: sec=A.1 | target=view.h:O.3..O.4     | res=R20 | code=T0.F1.VIEW.ERR_VOID_OR_VAULT_BREACH | 0xF3     | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=view.h:B.1..B.2     | res=R10 | code=T0.F1.VIEW.ERR_VOID_OR_VAULT_BREACH | 0xF3     | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=view.h:resolve      | res=R15 | code=T0.F1.VIEW.ERR_VIEWPORT_OR_MODE_CORRIDOR | 0xF9| || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=probe.h+chassis.h   | res=R5  | code=T0.F1.VIEW.ERR_VIEWPORT_OR_MODE_CORRIDOR | 0xF9| || [A.4.2] DAR_EMR ||
+// || | DAR_MAP 1: sec=A.1 | target=view.h:O.3..O.4     | res=R20 | code=T0.F1.VIEW.ERR_VOID_OR_POISON_CFG | 0xFF       | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | target=view.h:B.1..B.2     | res=R10 | code=T0.F1.VIEW.ERR_VAULT144_OR_SEAL | 0xF3         | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | target=view.h:resolve      | res=R15 | code=T0.F1.VIEW.ERR_VIEWPORT_OR_MODE_OOB | 0xF9     | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=probe.h+chassis.h   | res=R5  | code=T0.F1.VIEW.ERR_NULL_CFG_OR_SINK | 0xF4         | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Arbiter (AUDIT --> CLOSING) | Z=0 PROOF ]-+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes sec1..sec4 via omni_view_t4_meet(), CPI- Macro clarity & live VALID/SOUND Proof Sheet.  | || [A.5] DOC_WHAT  ||
@@ -1194,8 +1267,9 @@ omni_view_audit_verdict(const omnicode_view_cfg_t *cfg) OMNI_NOEXCEPT {         
       OMNI_CATCH_OR(up_ok, omni_view_sec1_always_pass(true), OMNI_VIEW_HALT);                                        // | || [A.5.1] RUN_S1B ||
   const enum omnicode_view_status s2 = omni_view_sec2_never_fail();                                                  // | || [A.5.1] RUN_S2  ||
   const bool sa_ok = (omni_view_t4_meet(s1, s2) >= OMNI_VIEW_AWAIT);                                                 // | || [A.5.1] RUN_SA  ||
-  const enum omnicode_view_status s3 = omni_view_triad_gate_core_(                                                   // | || [A.5.1] RUN_S3A ||
-      cfg, sa_ok, (omnicode_view_cfg_t *)OMNI_NULL, (omnicode_view_source_t *)OMNI_NULL);                            // | || [A.5.1] RUN_S3B ||
+  const enum omnicode_view_status s3 = omni_view_triad_gate_core_(                                                   // | || [A.5.1] RUN_S30 ||
+      cfg, OMNI_VIEW_SRC_DATA, sa_ok,                                                                                // | || [A.5.1] RUN_S3A ||
+      (omnicode_view_cfg_t *)OMNI_NULL, (omnicode_view_source_t *)OMNI_NULL);                                        // | || [A.5.1] RUN_S3B ||
   const enum omnicode_view_status s4 = omni_view_edge_probe();                                                       // | || [A.5.1] RUN_S4  ||
   const enum omnicode_view_status gnd = omni_view_t4_meet(s1, omni_view_t4_meet(s2, s4));                            // | || [A.5.1] RUN_GN  ||
   const enum omnicode_view_cpi_signal mc =                                                                           // | || [A.5.1] RUN_MC1 ||
@@ -1241,6 +1315,7 @@ omni_view_audit_verdict(const omnicode_view_cfg_t *cfg) OMNI_NOEXCEPT {         
 /** @brief Single-pass Leaf 1 Flight Card synthesizer returning resolved cfg/src (1x resolve). */                    // | || [C.1.1] DOC_FCR ||
 OMNI_NODISCARD static inline enum omnicode_view_status omni_view_flight_card_resolved_(                              // | || [C.1.1] FN_FCR1 ||
     const omnicode_view_cfg_t *cfg,                                                                                  // | || [C.1.1] FN_FCR2 ||
+    omnicode_view_source_t caller_src,                                                                               // | || [C.1.1] FN_FCS  ||
     omnicode_view_flight_card_t *OMNI_RESTRICT out_card,                                                             // | || [C.1.1] FN_FCR3 ||
     omnicode_view_cfg_t *OMNI_RESTRICT out_res,                                                                      // | || [C.1.1] FN_FCR4 ||
     omnicode_view_source_t *OMNI_RESTRICT out_src                                                                    // | || [C.1.1] FN_FCR5 ||
@@ -1264,7 +1339,7 @@ OMNI_NODISCARD static inline enum omnicode_view_status omni_view_flight_card_res
   s1 = OMNI_CATCH_OR(up_ok, omni_view_sec1_always_pass(true), OMNI_VIEW_HALT);                                       // | || [C.1.1] RUN_S1  ||
   s2 = omni_view_sec2_never_fail();                                                                                  // | || [C.1.1] RUN_S2  ||
   s3 = omni_view_triad_gate_core_(                                                                                   // | || [C.1.1] RUN_S3A ||
-      cfg, omni_view_t4_meet(s1, s2) >= OMNI_VIEW_AWAIT, &res_cfg, &res_src);                                        // | || [C.1.1] RUN_S3B ||
+      cfg, caller_src, omni_view_t4_meet(s1, s2) >= OMNI_VIEW_AWAIT, &res_cfg, &res_src);                            // | || [C.1.1] RUN_S3B ||
   s4 = omni_view_edge_probe();                                                                                       // | || [C.1.1] RUN_S4  ||
   macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
       up_ok, omni_view_macro_from_ground(omni_view_t4_meet(s1, omni_view_t4_meet(s2, s4))),                          // | || [C.1.1] RUN_MC2 ||
@@ -1299,28 +1374,38 @@ OMNI_NODISCARD static inline enum omnicode_view_status omni_view_flight_card_res
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 1 20B Flight Card preserving explicit 2-bit caller provenance (0..3). */                    // | || [C.1.1] DOC_FCF ||
+OMNI_NODISCARD static inline enum omnicode_view_status                                                               // | || [C.1.1] RET_FCF ||
+omni_view_flight_card_from(                                                                                          // | || [C.1.1] FN_FCF1 ||
+    const omnicode_view_cfg_t *cfg,                                                                                  // | || [C.1.1] FN_FCF2 ||
+    omnicode_view_source_t caller_src,                                                                               // | || [C.1.1] FN_FCF3 ||
+    omnicode_view_flight_card_t *OMNI_RESTRICT out_card                                                              // | || [C.1.1] FN_FCF4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCF5 ||
+  return omni_view_flight_card_resolved_(cfg, caller_src, out_card,                                                  // | || [C.1.1] FCF_DL1 ||
+      (omnicode_view_cfg_t *)OMNI_NULL, (omnicode_view_source_t *)OMNI_NULL);                                      // ==| || [C.1.1] FCF_DL2 ||
+}                                                                                                                    // | || [C.1.1] END_FCF ||
 /** @brief Populate Leaf 1 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0xFF seal. */                     // | || [C.1.1] DOC_FC  ||
 OMNI_NODISCARD static inline enum omnicode_view_status                                                               // | || [C.1.1] RET_FC  ||
 omni_view_flight_card(                                                                                               // | || [C.1.1] FN_FC1  ||
     const omnicode_view_cfg_t *cfg,                                                                                  // | || [C.1.1] FN_FC2  ||
     omnicode_view_flight_card_t *OMNI_RESTRICT out_card                                                              // | || [C.1.1] FN_FC3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
-  return omni_view_flight_card_resolved_(cfg, out_card,                                                              // | || [C.1.1] FC_DL1  ||
-      (omnicode_view_cfg_t *)OMNI_NULL, (omnicode_view_source_t *)OMNI_NULL);                                      // ==| || [C.1.1] FC_DL2  ||
+  return omni_view_flight_card_from(cfg, OMNI_VIEW_SRC_DATA, out_card);                                            // ==| || [C.1.1] FC_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
-/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
-OMNI_NODISCARD static inline enum omnicode_view_status                                                               // | || [C.1.1] RET_EX  ||
-omni_view_execute(                                                                                                   // | || [C.1.1] FN_EX1  ||
-    const omnicode_view_cfg_t *cfg,                                                                                  // | || [C.1.1] FN_EX2  ||
-    omnicode_view_cfg_t *OMNI_RESTRICT out_cfg,                                                                      // | || [C.1.1] FN_EX3  ||
-    omnicode_view_source_t *OMNI_RESTRICT out_src,                                                                   // | || [C.1.1] FN_EX4  ||
-    omnicode_view_flight_card_t *OMNI_RESTRICT out_card                                                              // | || [C.1.1] FN_EX5  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+/** @brief Sandwich-Effect closing gate preserving explicit 2-bit caller provenance (0..3). */                       // | || [C.1.1] DOC_EXF ||
+OMNI_NODISCARD static inline enum omnicode_view_status                                                               // | || [C.1.1] RET_EXF ||
+omni_view_execute_from(                                                                                              // | || [C.1.1] FN_EF1  ||
+    const omnicode_view_cfg_t *cfg,                                                                                  // | || [C.1.1] FN_EF2  ||
+    omnicode_view_source_t caller_src,                                                                               // | || [C.1.1] FN_EF2B ||
+    omnicode_view_cfg_t *OMNI_RESTRICT out_cfg,                                                                      // | || [C.1.1] FN_EF3  ||
+    omnicode_view_source_t *OMNI_RESTRICT out_src,                                                                   // | || [C.1.1] FN_EF4  ||
+    omnicode_view_flight_card_t *OMNI_RESTRICT out_card                                                              // | || [C.1.1] FN_EF5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EF6  ||
   omnicode_view_flight_card_t card;                                                                                  // | || [C.1.1] EX_CRD  ||
   omnicode_view_cfg_t res_cfg = OMNI_VIEW_DEFAULT_CFG;                                                               // | || [C.1.1] EX_RCF  ||
   omnicode_view_source_t res_src = OMNI_VIEW_SRC_FALLBACK;                                                           // | || [C.1.1] EX_RSR  ||
   const enum omnicode_view_status card_st =                                                                          // | || [C.1.1] EX_BL1  ||
-      omni_view_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                               // | || [C.1.1] EX_BL2  ||
+      omni_view_flight_card_resolved_(cfg, caller_src, &card, &res_cfg, &res_src);                                   // | || [C.1.1] EX_BL2  ||
   enum omnicode_view_status final_st;                                                                                // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_VIEW_HALT);                                                 // | || [C.1.1] EX_WHL  ||
@@ -1340,6 +1425,16 @@ omni_view_execute(                                                              
   if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
   if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
   return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
+}                                                                                                                    // | || [C.1.1] END_EXF ||
+/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
+OMNI_NODISCARD static inline enum omnicode_view_status                                                               // | || [C.1.1] RET_EX  ||
+omni_view_execute(                                                                                                   // | || [C.1.1] FN_EX1  ||
+    const omnicode_view_cfg_t *cfg,                                                                                  // | || [C.1.1] FN_EX2  ||
+    omnicode_view_cfg_t *OMNI_RESTRICT out_cfg,                                                                      // | || [C.1.1] FN_EX3  ||
+    omnicode_view_source_t *OMNI_RESTRICT out_src,                                                                   // | || [C.1.1] FN_EX4  ||
+    omnicode_view_flight_card_t *OMNI_RESTRICT out_card                                                              // | || [C.1.1] FN_EX5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+  return omni_view_execute_from(cfg, OMNI_VIEW_SRC_DATA, out_cfg, out_src, out_card);                              // ==| || [C.1.1] EX_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 1 Flight Card commits baton 0x02 cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_view_is_ready(void) OMNI_NOEXCEPT {                                           // | || [C.1.1] FN_RDY  ||

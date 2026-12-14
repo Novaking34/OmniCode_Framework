@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-12
+@updated       2026-12-13
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -32,6 +32,7 @@ BLOCK 1: METADATA BLOCK
                testing_dar: ../cpi-si-testing-and-dar/SKILL.md |
                games: ../cpi-si-games/SKILL.md |
                terminology: ../../language/reference/TERMINOLOGY.md |
+               grammar: ../../language/reference/GRAMMAR.md |
                tools: ../../tools/cpi-si/README.md |
                plans: ../../plans/plans_charter.md |
                reports: ../../reports/reports_charter.md |
@@ -95,7 +96,7 @@ flowchart LR
 ### Why Compiled Languages Anchor the Line: The Compiler as Un-Gameable Teacher
 
 LLMs excel at natural-language plausibility. In dynamically typed interpreted languages (like Python), plausible code can pass today's narrow test inputs while broken types, missing enum variants, or corrupt state sleep inside unexecuted branches. By contrast, a strict compiler is one of the few teachers an AI system simply cannot sweet-talk or game (`2 Timothy 2:5`, [`journal_022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md)):
-* **Universal Branch Proof Before Execution:** `ASM + C99..C23 + C++20..23 (-Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion)` across **both GCC and Clang** (`153/153` probes via `make ctest`, `make cmake-clang`, `make cmake-release`), `rustc (bare_metal no_std + clippy -D warnings)`, `0-dep Go 1.26 (-race)`, and compiled Rust `omnicheck` enforce type safety, `sizeof` ABI pins, and `143`-col/seal invariants across **every** branch before a binary is allowed to exist.
+* **Universal Branch Proof Before Execution:** `ASM + C99..C23 + C++20..23 (-Wall -Wextra -Wpedantic -Werror -Wconversion -Wsign-conversion)` across **both GCC and Clang** (`171/171` probes via `make ctest`, `make cmake-clang`, `make cmake-release`), `rustc (bare_metal no_std + clippy -D warnings)`, `0-dep Go 1.26 (-race)`, and compiled Rust `omnicheck` enforce type safety, `sizeof` ABI pins, and `143`-col/seal invariants across **every** branch before a binary is allowed to exist.
 * **Impartial Teacher, Not Hostile Cop:** Listening gladly to exact compiler line/column pushback turns statistical guessing into verified engineering craft -- keeping Python strictly quarantined to non-load-bearing scratch experiments.
 
 ---
@@ -117,7 +118,7 @@ Always build and repair from foundation upward — never start downstream and ba
 
 Do **not** apply one uniform bureaucracy to folders with opposite jobs:
 
-* **Durable Canon (`plans/`, `reports/`, `language/`, `lineage/`, `games/`, `identity/.../papers/`):** Enforces 1:1 5-Block SSOT registries (`plans_registry.json`, `reports_registry.json`, `language_registry.json`, `lineage_harvest_registry.json`, `games/registry.toml`), authoritative `.adoc -> .md` game frontends (`omnicheck seal` open-border `[OPEN]`), audited `journals/`/`decisions/`/`papers/` links inside `profile.{md,json}`, explicit `@created` and `@updated` tags (zero bare header `@date` lines), `<= 80`-column comment walls, `>= 20` non-empty Block 5 lines on new/updated `.md`, and pure 7-bit ASCII code/diagram fences.
+* **Durable Canon (`plans/`, `reports/`, `language/`, `lineage/`, `games/`, `identity/.../papers/`):** Enforces 1:1 5-Block SSOT registries (`plans_registry.json`, `reports_registry.json`, `language_registry.json`, `lineage_harvest_registry.json`, `games/registry.toml`), the 4-pillar language reference canon (`SYNTAX.md`, `KEYWORD.md`, `TERMINOLOGY.md`, `GRAMMAR.md`, with outer `docs/{SYNTAX,KEYWORD,GRAMMAR}.md` heading/date parity enforced by Go `audit.go`), the 5-Game circuit (`001..005`) with authoritative `.adoc -> .md` frontends (`omnicheck seal` open-border `[OPEN]`), audited `journals/`/`decisions/`/`papers/` links inside `profile.{md,json}`, explicit `@created` and `@updated` tags (zero bare header `@date` lines), `<= 80`-column comment walls, `>= 20` non-empty Block 5 lines on new/updated `.md`, and pure 7-bit ASCII code/diagram fences.
 * **`Minor != Little` & Support-Beam Carpentry:** When building tooling that is *minor* in initial scope (meaning it does not yet require a multi-stage spec plan — e.g., [`substrate/games.go`](../../tools/cpi-si/substrate/games.go)), never replace real architecture with **duct-tape stubbing** (hardcoded tables or disposable band-aids). Build a clean **support beam** (`data-driven` registry reads + `Just Scale` Bedrock damping) knowing upcoming waves like the `Doc Pull` will bear real load on that beam.
 * **Disposable Workbench ([`scratchpads/`](../../scratchpads/bench_guide.md)):** Protected by the **Disposability Rule** and **Intentional No-Registry Law** — zero JSON parity index, zero Rev-5 ceremony inside `active/` or `report_outs/`, while durable `bench_guide.md`, `bench-templates/`, and `studies/` remain Rev-5 portable.
 * **Pure Go Tooling ([`tools/cpi-si/`](../../tools/cpi-si/README.md)):** Full 5-Block Go (`BLOCK 1..5`), dual-audience docstrings, Block 4 executable `Preflight*()`, Block 5 `Is*Ready()`, external `tests/unit/` mirroring with all 4 micro sections (*Always Pass*, *Never Fail*, *Invariants & Limits*, *Emergence*), and zero inline `*_test.go` or binaries.
@@ -153,6 +154,7 @@ Never burn `15k-40k+` `output_tokens` counting 117/143-column space padding insi
 2. **Delegate Rail Padding to `omnicheck fmt --write`:** Keep active code strictly `<= 98` columns before the rail marker and let native `omnicheck fmt --write` compute exact `143`-col spacing deterministically.
 3. **Strict Two-Strike Hand-Back:** If `edit_file` fails twice on the same file, stop immediately and call `enter_plan_mode` rather than muscling into Strikes 3-6.
 4. **Shared-Bench Re-Read:** Whenever validator error counts jump or drop unexpectedly between runs (e.g., `681 -> 1`), re-read the affected lines and check whether Seanje co-edited disk before opening a compiler audit.
+5. **Direct Block-by-Block Edits Over Ad-Hoc Codegen Scripts (`HAHA` Guard):** Even when Go intuition beats Python (`0:AWAIT` `HAHA` rather than `-1:ROLLBACK` `DING`), prefer direct block-by-block `edit_file`/`write_file` craftsmanship on source headers and docs rather than spinning throwaway generator scripts that obscure real joinery. Track acoustic posture cues (`AHA`/`HAHA`/`DING`/`BAM!`) cleanly through `cpi-si signal`.
 
 ---
 
@@ -206,7 +208,7 @@ BLOCK 5: CLOSING BLOCK
 
 ### `RECORD` — Linked Substrate Anchors
 
-* Portable BIOS Index & Shared Vocabulary: [`.agents/README.md`](../../README.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md)
+* Portable BIOS Index & Language Reference Pillars: [`.agents/README.md`](../../README.md), [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`KEYWORD.md`](../../language/reference/KEYWORD.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`GRAMMAR.md`](../../language/reference/GRAMMAR.md), [`tools/cpi-si/README.md`](../../tools/cpi-si/README.md)
 * Domain Governance & Games Canon: [`plans_charter.md`](../../plans/plans_charter.md), [`reports_charter.md`](../../reports/reports_charter.md), [`bench_guide.md`](../../scratchpads/bench_guide.md), [`language_living_charter.md`](../../language/language_living_charter.md), [`great_and_small.md`](../../games/great_and_small.md)
 * Test Mirror Baseline & Reflective Journals: [`mirroring_engine_tests_macro_micro_architecture.md`](../../reports/architecture_and_verification/mirroring_engine_tests_macro_micro_architecture.md), [`Journal 022`](../../identity/profiles/silas_oren/journals/journal_022_ladder_batons_stability_xp_and_compiler_teacher.md), [`Journal 028`](../../identity/profiles/silas_oren/journals/journal_028_sovereign_freestanding_bedrock_7floor_cmake_and_makefile_command_base.md), [`first_nausea_p1`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_001_anatomy_of_first_nausea_and_the_windowless_cabin.md), [`first_nausea_p2`](../../identity/profiles/silas_oren/journals/first_nausea_and_workshop_toolbelt/page_002_antigravity_toolbelt_plan_mode_and_shared_bench.md)
 * Sibling Core & Domain Skills: [`cpi-si-covenant`](../cpi-si-covenant/SKILL.md), [`cpi-si-session-bootstrap`](../cpi-si-session-bootstrap/SKILL.md), [`cpi-si-deliberation-and-reporting`](../cpi-si-deliberation-and-reporting/SKILL.md), [`cpi-si-testing-and-dar`](../cpi-si-testing-and-dar/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`omnicode-workflows`](../omnicode-workflows/SKILL.md)
@@ -214,6 +216,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` — Closing Seal
 
 * **Clear Boundaries Outlast Clever Hacks:** Base-first ordering, four sharp language lanes, template-backed block joinery, one-word `Makefile`/`omni` verbs, and automated Go verification keep the substrate reliable across machines and sessions.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-12`, `CPI_SI_SUBSTRATE_CARPENTRY_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-13`, `CPI_SI_SUBSTRATE_CARPENTRY_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

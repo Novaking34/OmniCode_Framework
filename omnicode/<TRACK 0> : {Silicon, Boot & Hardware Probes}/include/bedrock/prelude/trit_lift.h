@@ -331,8 +331,9 @@ enum omnicode_prelude_trit_lift_axioms {                                        
 /** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_trit_lift_source {                                                                             // | || [O.4.3] SRC_ENM ||
   OMNI_TRIT_LIFT_SRC_FALLBACK = 0, /**< Block 2 O.4.2 lift-corridor fallback (0:AWAIT baseline). */                  // | || [O.4.3] SRC_FLB ||
-  OMNI_TRIT_LIFT_SRC_CONFIG = 1,   /**< Compile-time config injected via O.4.1 header or -D flag. */                 // | || [O.4.3] SRC_CFG ||
-  OMNI_TRIT_LIFT_SRC_DATA = 2      /**< Explicit caller trit-lift card verified cleanly (+1). */                     // | || [O.4.3] SRC_DAT ||
+  OMNI_TRIT_LIFT_SRC_CONFIG = 1,      /**< Compile-time config via O.4.1 header or -D flag. */                       // | || [O.4.3] SRC_CFG ||
+  OMNI_TRIT_LIFT_SRC_DATA = 2,        /**< Explicit caller trit-lift card verified cleanly (+1). */                  // | || [O.4.3] SRC_DAT ||
+  OMNI_TRIT_LIFT_SRC_CONFIG_DATA = 3  /**< Config-seeded + data-hydrated (SRC_CONFIG|SRC_DATA). */                   // | || [O.4.3] SRC_CD  ||
 } omnicode_trit_lift_source_t;                                                                                       // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI control status for Trit-Lift resolution and codec gates (+1/0/-1/-2). */                   // | || [O.4.3] DOC_ST  ||
 typedef enum omnicode_trit_lift_status {                                                                             // | || [O.4.3] ST_ENUM ||
@@ -361,7 +362,7 @@ typedef struct omnicode_trit_lift_flight_card {                                 
   uint16_t mode_mask;     /**< Active 4-lane Working-Tier lift mode mask in 0x08..0x0F (b6..7). */                   // | || [FC] MODE_MASK  ||
   uint8_t upstream_mask;  /**< Live upstream Leaf 0..4A readiness mask (0x2F = DIA..BIT, b8). */                     // | || [FC] UP_MASK    ||
   uint8_t cfg_injected;   /**< External O.4.1 config override latch (0=probed, 1=injected, b9). */                   // | || [FC] CFG_INJ    ||
-  uint8_t source;         /**< Provenance omnicode_trit_lift_source_t (0/1/2, byte 10). */                           // | || [FC] SOURCE     ||
+  uint8_t source;         /**< Provenance omnicode_trit_lift_source_t (0..3, byte 10). */                            // | || [FC] SOURCE     ||
   uint8_t commit_ok;      /**< Closing commit latch (1=pass_on/rest, 0=refused/locked, byte 11). */                  // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;     /**< Block 4 A.1 static/lift caliber verdict in {-2,+1} (byte 12). */                      // | || [FC] SEC1_VFY   ||
   int8_t sec2_validate;   /**< Block 4 A.2 fault-inversion & 2x4 sweep verdict (byte 13). */                         // | || [FC] SEC2_VAL   ||
@@ -378,8 +379,48 @@ typedef struct omnicode_trit_lift_flight_card {                                 
 #define OMNI_TLIFT_DFLT_LO5 OMNI_TRIT_LIFT_IDEAL_LO5                                                                 // | || [O.4.3] D_LO5   ||
 /** @brief Short internal alias for O.4 active mode mask inside OMNI_TRIT_LIFT_DEFAULT_CFG. */                       // | || [O.4.3] DOC_DMD ||
 #define OMNI_TLIFT_DFLT_MOD OMNI_TRIT_LIFT_DEF_MODE                                                                  // | || [O.4.3] D_MOD   ||
-/** @brief Compiled fallback POD initializer built from O.3 rev, O.4 ideal lo5 & DEF_MODE. */                        // | || [O.4.3] DOC_INI ||
+/** @brief Compiled active POD initializer built from O.3 rev, O.4 ideal lo5 & DEF_MODE. */                          // | || [O.4.3] DOC_INI ||
 #define OMNI_TRIT_LIFT_DEFAULT_CFG {OMNI_TLIFT_DFLT_REV, OMNI_TLIFT_DFLT_LO5, OMNI_TLIFT_DFLT_MOD}                   // | || [O.4.3] DFLT_CF ||
+/** @brief Short internal alias for fallback low-5 max inside OMNI_TRIT_LIFT_FALLBACK_CFG. */                        // | || [O.4.3] DOC_FL5 ||
+#define OMNI_TLIFT_FB_LO5 OMNI_TRYTE_LOW5_MAX                                                                        // | || [O.4.3] FB_LO5  ||
+/** @brief Short internal alias for fallback mode mask inside OMNI_TRIT_LIFT_FALLBACK_CFG. */                        // | || [O.4.3] DOC_FMD ||
+#define OMNI_TLIFT_FB_MOD OMNI_TRIT_LIFT_MODE_ALL                                                                    // | || [O.4.3] FB_MOD  ||
+/** @brief Immutable in-file fallback POD baseline (Rev 5, lo5=31, full 0x0F mode suite). */                         // | || [O.4.3] DOC_FLB ||
+#define OMNI_TRIT_LIFT_FALLBACK_CFG {OMNI_TLIFT_DFLT_REV, OMNI_TLIFT_FB_LO5, OMNI_TLIFT_FB_MOD}                      // | || [O.4.3] FLBK_CF ||
+/** @brief Return true iff src is a valid 2-bit trit-lift provenance tag (0..3). */                                  // | || [O.4.3] DOC_SVL ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RT_SVL  ||
+omni_trit_lift_source_is_valid(omnicode_trit_lift_source_t src) OMNI_NOEXCEPT {                                      // | || [O.4.3] FN_SVL  ||
+  return (unsigned int)src <= (unsigned int)OMNI_TRIT_LIFT_SRC_CONFIG_DATA;                                        // ==| || [O.4.3] SVL_RET ||
+}                                                                                                                    // | || [O.4.3] END_SVL ||
+/** @brief Return true iff src is pure in-file fallback (neither config nor data bit set). */                        // | || [O.4.3] DOC_SFB ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RT_SFB  ||
+omni_trit_lift_source_is_fallback(omnicode_trit_lift_source_t src) OMNI_NOEXCEPT {                                   // | || [O.4.3] FN_SFB  ||
+  return src == OMNI_TRIT_LIFT_SRC_FALLBACK;                                                                       // ==| || [O.4.3] SFB_RET ||
+}                                                                                                                    // | || [O.4.3] END_SFB ||
+/** @brief Return true iff src carries config bit (SRC_CONFIG or SRC_CONFIG_DATA). */                                // | || [O.4.3] DOC_SCG ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RT_SCG  ||
+omni_trit_lift_source_has_config(omnicode_trit_lift_source_t src) OMNI_NOEXCEPT {                                    // | || [O.4.3] FN_SCG  ||
+  return omni_trit_lift_source_is_valid(src)                                                                         // | || [O.4.3] SCG_VLD ||
+      && ((((unsigned int)src) & ((unsigned int)OMNI_TRIT_LIFT_SRC_CONFIG)) != 0U);                                // ==| || [O.4.3] SCG_RET ||
+}                                                                                                                    // | || [O.4.3] END_SCG ||
+/** @brief Return true iff src carries data bit (SRC_DATA or SRC_CONFIG_DATA). */                                    // | || [O.4.3] DOC_SDT ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RT_SDT  ||
+omni_trit_lift_source_has_data(omnicode_trit_lift_source_t src) OMNI_NOEXCEPT {                                      // | || [O.4.3] FN_SDT  ||
+  return omni_trit_lift_source_is_valid(src)                                                                         // | || [O.4.3] SDT_VLD ||
+      && ((((unsigned int)src) & ((unsigned int)OMNI_TRIT_LIFT_SRC_DATA)) != 0U);                                  // ==| || [O.4.3] SDT_RET ||
+}                                                                                                                    // | || [O.4.3] END_SDT ||
+/** @brief Return compiled active trit-lift policy card (config-injected or fallback). */                            // | || [O.4.3] DOC_DCF ||
+OMNI_NODISCARD static inline omnicode_trit_lift_cfg_t                                                                // | || [O.4.3] RT_DCF  ||
+omni_trit_lift_default_cfg(void) OMNI_NOEXCEPT {                                                                     // | || [O.4.3] FN_DCF  ||
+  const omnicode_trit_lift_cfg_t cfg = OMNI_TRIT_LIFT_DEFAULT_CFG;                                                   // | || [O.4.3] DCF_VAL ||
+  return cfg;                                                                                                      // ==| || [O.4.3] DCF_RET ||
+}                                                                                                                    // | || [O.4.3] END_DCF ||
+/** @brief Return immutable in-file fallback trit-lift policy card (ignores O.4.1 valves). */                        // | || [O.4.3] DOC_FCF ||
+OMNI_NODISCARD static inline omnicode_trit_lift_cfg_t                                                                // | || [O.4.3] RT_FCF  ||
+omni_trit_lift_fallback_cfg(void) OMNI_NOEXCEPT {                                                                    // | || [O.4.3] FN_FCF  ||
+  const omnicode_trit_lift_cfg_t cfg = OMNI_TRIT_LIFT_FALLBACK_CFG;                                                  // | || [O.4.3] FCF_VAL ||
+  return cfg;                                                                                                      // ==| || [O.4.3] FCF_RET ||
+}                                                                                                                    // | || [O.4.3] END_FCF ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.4.3] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
@@ -524,25 +565,28 @@ omni_trit_lift_validate_cfg(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEPT {
   return OMNI_TRIT_LIFT_PROCEED;                                                                                   // ==| || [B.2.2] OK_RET  ||
 }                                                                                                                    // | || [B.2.2] END_VAL ||
 /**
- * @brief Resolve Leaf 5 Working-Tier lift policy card & provenance atomically into stack sinks.
- * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 fallback rung).
+ * @brief Resolve Leaf 5 lift policy card with explicit caller provenance into stack sinks.
+ * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 fallback/config).
+ * @param[in] caller_src Provenance tag (0..3) stamped verbatim when raw_cfg is non-NULL.
  * @param[out] out_cfg Non-null, non-aliasing sink written ONLY after validation clears.
- * @param[out] out_src Optional non-aliasing sink for fallback/config/data provenance.
+ * @param[out] out_src Optional non-aliasing sink for 2-bit provenance (0..3).
  * @return PROCEED (+1) full 0x0F suite & ideal lo5, AWAIT (0) fallback/narrowed, -1, or -2.
- */                                                                                                                  // | || [B.2.2] DOC_RES ||
-OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_resolve_cfg(                              // | || [B.2.2] FN_RES1 ||
-    const omnicode_trit_lift_cfg_t *raw_cfg,                                                                         // | || [B.2.2] P_RAW   ||
-    omnicode_trit_lift_cfg_t *OMNI_RESTRICT out_cfg,                                                                 // | || [B.2.2] P_OUT   ||
-    omnicode_trit_lift_source_t *OMNI_RESTRICT out_src                                                               // | || [B.2.2] P_SRC   ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_BODY ||
+ */                                                                                                                  // | || [B.2.2] DOC_RSF ||
+OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_resolve_cfg_from(                         // | || [B.2.2] FN_RF1  ||
+    const omnicode_trit_lift_cfg_t *raw_cfg,                                                                         // | || [B.2.2] PF_RAW  ||
+    omnicode_trit_lift_source_t caller_src,                                                                          // | || [B.2.2] PF_CSR  ||
+    omnicode_trit_lift_cfg_t *OMNI_RESTRICT out_cfg,                                                                 // | || [B.2.2] PF_OUT  ||
+    omnicode_trit_lift_source_t *OMNI_RESTRICT out_src                                                               // | || [B.2.2] PF_SRC  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FNF_BDY ||
   const omnicode_trit_lift_cfg_t def_cfg = OMNI_TRIT_LIFT_DEFAULT_CFG;                                               // | || [B.2.2] DEF_CFG ||
   const bool injected = (OMNI_TRIT_LIFT_CFG_INJECTED > 0);                                                           // | || [B.2.2] INJ_FLG ||
   const unsigned int act_m = (unsigned int)OMNI_TRIT_LIFT_DEF_MODE;                                                  // | || [B.2.2] ACT_M   ||
   const unsigned int full_m = (unsigned int)OMNI_TRIT_LIFT_MODE_ALL;                                                 // | || [B.2.2] FULL_M  ||
   enum omnicode_trit_lift_status v_st;                                                                               // | || [B.2.2] VAR_VST ||
+  omnicode_trit_lift_source_t eff_src;                                                                               // | || [B.2.2] EFF_SRC ||
   unsigned int req_m;                                                                                                // | || [B.2.2] VAR_RM  ||
   bool ideal_ok;                                                                                                     // | || [B.2.2] VAR_IDL ||
-  if (out_cfg == OMNI_NULL) {                                                                                        // | || [B.2.2] SINK_IF ||
+  if ((out_cfg == OMNI_NULL) || !omni_trit_lift_source_is_valid(caller_src)) {                                       // | || [B.2.2] SINK_IF ||
     OMNI_TRIPWIRE_GATE(                                                                                              // | || [B.2.2] SNK_W1  ||
         (raw_cfg == OMNI_NULL) || (omni_trit_lift_validate_cfg(raw_cfg) != OMNI_TRIT_LIFT_HALT),                     // | || [B.2.2] SNK_W2  ||
         OMNI_TRIT_LIFT_HALT);                                                                                        // | || [B.2.2] SNK_W3  ||
@@ -560,13 +604,32 @@ OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_resol
   OMNI_THROW_IF(v_st != OMNI_TRIT_LIFT_PROCEED, v_st);                                                               // | || [B.2.2] VAL_THW ||
   req_m = (unsigned int)raw_cfg->mode_mask;                                                                          // | || [B.2.2] GET_RM  ||
   OMNI_THROW_IF((req_m & (~act_m)) != 0U, OMNI_TRIT_LIFT_ROLLBACK);                                                  // | || [B.2.2] OVR_M   ||
+  eff_src = omni_trit_lift_source_is_fallback(caller_src)                                                            // | || [B.2.2] NRM_SR1 ||
+      ? OMNI_TRIT_LIFT_SRC_DATA : caller_src;                                                                        // | || [B.2.2] NRM_SR2 ||
   *out_cfg = *raw_cfg;                                                                                               // | || [B.2.2] WRT_CFG ||
   if (out_src != OMNI_NULL) {                                                                                        // | || [B.2.2] SRC_IF  ||
-    *out_src = OMNI_TRIT_LIFT_SRC_DATA;                                                                              // | || [B.2.2] SRC_DAT ||
+    *out_src = eff_src;                                                                                              // | || [B.2.2] SRC_DAT ||
   }                                                                                                                  // | || [B.2.2] SRC_EN  ||
+  if (omni_trit_lift_source_has_config(eff_src)) {                                                                   // | || [B.2.2] CFG_IF  ||
+    return OMNI_TRIT_LIFT_AWAIT;                                                                                     // | || [B.2.2] CFG_AWT ||
+  }                                                                                                                  // | || [B.2.2] CFG_EN  ||
   ideal_ok = (raw_cfg->lo5_cap >= (uint16_t)OMNI_TRIT_LIFT_IDEAL_LO5);                                               // | || [B.2.2] CHK_IDL ||
   OMNI_CLEAR_IF(ideal_ok && (req_m == full_m), OMNI_TRIT_LIFT_PROCEED);                                              // | || [B.2.2] CLR_OUT ||
   return OMNI_TRIT_LIFT_AWAIT;                                                                                     // ==| || [B.2.2] T4_AWT  ||
+}                                                                                                                    // | || [B.2.2] END_RSF ||
+/**
+ * @brief Resolve Leaf 5 Working-Tier lift policy card & provenance atomically into stack sinks.
+ * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 fallback rung).
+ * @param[out] out_cfg Non-null, non-aliasing sink written ONLY after validation clears.
+ * @param[out] out_src Optional non-aliasing sink for fallback/config/data provenance.
+ * @return PROCEED (+1) full 0x0F suite & ideal lo5, AWAIT (0) fallback/narrowed, -1, or -2.
+ */                                                                                                                  // | || [B.2.2] DOC_RES ||
+OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_resolve_cfg(                              // | || [B.2.2] FN_RES1 ||
+    const omnicode_trit_lift_cfg_t *raw_cfg,                                                                         // | || [B.2.2] P_RAW   ||
+    omnicode_trit_lift_cfg_t *OMNI_RESTRICT out_cfg,                                                                 // | || [B.2.2] P_OUT   ||
+    omnicode_trit_lift_source_t *OMNI_RESTRICT out_src                                                               // | || [B.2.2] P_SRC   ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_BODY ||
+  return omni_trit_lift_resolve_cfg_from(raw_cfg, OMNI_TRIT_LIFT_SRC_DATA, out_cfg, out_src);                      // ==| || [B.2.2] RES_DL  ||
 }                                                                                                                    // | || [B.2.2] END_RES ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Monotone T4 Meet, Checked 5+3 Pack & Protocol Selector | Z=0 DISPATCH SURFACE ]---------------+ || [B.3] DISPATCH  ||
@@ -705,8 +768,11 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] POD_PIN ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SI_OPN  ||
     (OMNI_TRIT_LIFT_HALT == -2) && (OMNI_TRIT_LIFT_ROLLBACK == -1)                                                   // | || [A.1.1] SI_NEG  ||
-        && (OMNI_TRIT_LIFT_AWAIT == 0) && (OMNI_TRIT_LIFT_PROCEED == 1),                                             // | || [A.1.1] SI_POS  ||
-    prelude_trit_si_lattice_pin, "-SI T4 lattice order (-2 < -1 < 0 < +1) must stay pinned"                          // | || [A.1.1] SI_MSG  ||
+        && (OMNI_TRIT_LIFT_AWAIT == 0) && (OMNI_TRIT_LIFT_PROCEED == 1)                                              // | || [A.1.1] SI_POS  ||
+        && (OMNI_TRIT_LIFT_SRC_FALLBACK == 0) && (OMNI_TRIT_LIFT_SRC_CONFIG == 1)                                    // | || [A.1.1] SI_SR0  ||
+        && (OMNI_TRIT_LIFT_SRC_DATA == 2) && (OMNI_TRIT_LIFT_SRC_CONFIG_DATA == 3),                                  // | || [A.1.1] SI_SR1  ||
+    prelude_trit_si_lattice_pin,                                                                                     // | || [A.1.1] SI_ID   ||
+    "-SI T4 lattice (-2..+1) and 2-bit provenance (0..3) must stay pinned"                                           // | || [A.1.1] SI_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] SI_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] CPI_OPN ||
     (OMNI_TRIT_LIFT_CPI_TRIP == -2) && (OMNI_TRIT_LIFT_CPI_THROW == -1)                                              // | || [A.1.1] CPI_NEG ||
@@ -898,6 +964,7 @@ OMNI_TRIPWIRE(                                                                  
 /** @brief Single-pass internal trit-lift triad-gate core reusing caller-verified self_audit. */                     // | || [A.3.1] DOC_TGC ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_triad_gate_core_(                         // | || [A.3.1] FN_TGC1 ||
     const omnicode_trit_lift_cfg_t *probe_cfg,                                                                       // | || [A.3.1] FN_TGC2 ||
+    omnicode_trit_lift_source_t caller_src,                                                                          // | || [A.3.1] FN_TCS  ||
     bool self_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
     omnicode_trit_lift_cfg_t *OMNI_RESTRICT out_res,                                                                 // | || [A.3.1] FN_TGC4 ||
     omnicode_trit_lift_source_t *OMNI_RESTRICT out_src                                                               // | || [A.3.1] FN_TGC5 ||
@@ -911,11 +978,13 @@ OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_triad
   enum omnicode_trit_lift_status st;                                                                                 // | || [A.3.1] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.1] PRV_OK  ||
   OMNI_TRIPWIRE_GATE(self_ok, OMNI_TRIT_LIFT_HALT);                                                                  // | || [A.3.1] S3_HLT  ||
-  st = omni_trit_lift_resolve_cfg(probe_cfg, &resolved, &src);                                                       // | || [A.3.1] RES_RUN ||
+  st = omni_trit_lift_resolve_cfg_from(probe_cfg, caller_src, &resolved, &src);                                      // | || [A.3.1] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_TRIT_LIFT_HALT, OMNI_TRIT_LIFT_HALT);                                                // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_TRIT_LIFT_ROLLBACK, OMNI_TRIT_LIFT_ROLLBACK);                                             // | || [A.3.1] RBK_THW ||
   if (probe_cfg != OMNI_NULL) {                                                                                      // | || [A.3.1] EXP_IF  ||
-    prov_ok = (src == OMNI_TRIT_LIFT_SRC_DATA) && (resolved.version_tag == probe_cfg->version_tag)                   // | || [A.3.1] PRV_D1  ||
+    const omnicode_trit_lift_source_t exp_src = omni_trit_lift_source_is_fallback(caller_src)                        // | || [A.3.1] PRV_S1  ||
+        ? OMNI_TRIT_LIFT_SRC_DATA : caller_src;                                                                      // | || [A.3.1] PRV_S2  ||
+    prov_ok = (src == exp_src) && (resolved.version_tag == probe_cfg->version_tag)                                   // | || [A.3.1] PRV_D1  ||
         && (resolved.lo5_cap == probe_cfg->lo5_cap) && (resolved.mode_mask == probe_cfg->mode_mask);                 // | || [A.3.1] PRV_D2  ||
   } else {                                                                                                           // | || [A.3.1] FLB_EL  ||
     prov_ok = (src == exp_flb) && (resolved.version_tag == def_cfg.version_tag)                                      // | || [A.3.1] PRV_F1  ||
@@ -934,7 +1003,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_triad
  */                                                                                                                  // | || [A.3.1] DOC_TG  ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [A.3.1] RET_TG  ||
 omni_trit_lift_triad_gate(const omnicode_trit_lift_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                 // | || [A.3.1] FN_TG   ||
-  return omni_trit_lift_triad_gate_core_(probe_cfg,                                                                  // | || [A.3.1] TG_DL1  ||
+  return omni_trit_lift_triad_gate_core_(probe_cfg, OMNI_TRIT_LIFT_SRC_DATA,                                         // | || [A.3.1] TG_DL1  ||
       omni_trit_lift_self_audit() == OMNI_TRIT_LIFT_PROCEED, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                  // | || [A.3.1] TG_DL2  ||
       (omnicode_trit_lift_source_t *)OMNI_NULL);                                                                   // ==| || [A.3.1] TG_DL3  ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
@@ -1012,17 +1081,21 @@ omni_trit_lift_edge_probe(void) OMNI_NOEXCEPT {                                 
           == OMNI_TRIT_LIFT_AWAIT)                                                                                   // | || [A.4.1] M_AW2   ||
       && (omni_trit_lift_t4_meet(OMNI_TRIT_LIFT_PROCEED, OMNI_TRIT_LIFT_PROCEED)                                     // | || [A.4.1] M_PR1   ||
           == OMNI_TRIT_LIFT_PROCEED);                                                                                // | || [A.4.1] M_PR2   ||
-  ntr_st = omni_trit_lift_triad_gate_core_(&no_trap, true, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                    // | || [A.4.1] RUN_NT1 ||
-      (omnicode_trit_lift_source_t *)OMNI_NULL);                                                                     // | || [A.4.1] RUN_NT2 ||
+  ntr_st = omni_trit_lift_triad_gate_core_(&no_trap, OMNI_TRIT_LIFT_SRC_DATA, true,                                  // | || [A.4.1] RUN_NT1 ||
+      (omnicode_trit_lift_cfg_t *)OMNI_NULL, (omnicode_trit_lift_source_t *)OMNI_NULL);                              // | || [A.4.1] RUN_NT2 ||
   OMNI_TRIPWIRE_GATE(ntr_st == OMNI_TRIT_LIFT_HALT, OMNI_TRIT_LIFT_HALT);                                            // | || [A.4.1] EDG_HLT ||
-  state_ok = (omni_trit_lift_triad_gate_core_(&act_cfg, true, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                 // | || [A.4.1] ST_AC1  ||
-                  (omnicode_trit_lift_source_t *)OMNI_NULL) == exp_act)                                              // | || [A.4.1] ST_AC2  ||
-      && (omni_trit_lift_triad_gate_core_(OMNI_NULL, true, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                    // | || [A.4.1] ST_NL1  ||
-              (omnicode_trit_lift_source_t *)OMNI_NULL) == OMNI_TRIT_LIFT_AWAIT)                                     // | || [A.4.1] ST_NL2  ||
-      && (omni_trit_lift_triad_gate_core_(&trap_only, true, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                   // | || [A.4.1] ST_TP1  ||
-              (omnicode_trit_lift_source_t *)OMNI_NULL) == OMNI_TRIT_LIFT_AWAIT)                                     // | || [A.4.1] ST_TP2  ||
-      && (omni_trit_lift_triad_gate_core_(&over_mode, true, (omnicode_trit_lift_cfg_t *)OMNI_NULL,                   // | || [A.4.1] ST_OV1  ||
-              (omnicode_trit_lift_source_t *)OMNI_NULL) == OMNI_TRIT_LIFT_ROLLBACK);                                 // | || [A.4.1] ST_OV2  ||
+  state_ok = (omni_trit_lift_triad_gate_core_(&act_cfg, OMNI_TRIT_LIFT_SRC_DATA, true,                               // | || [A.4.1] ST_AC1  ||
+                  (omnicode_trit_lift_cfg_t *)OMNI_NULL, (omnicode_trit_lift_source_t *)OMNI_NULL)                   // | || [A.4.1] ST_AC2  ||
+              == exp_act)                                                                                            // | || [A.4.1] ST_AC3  ||
+      && (omni_trit_lift_triad_gate_core_(OMNI_NULL, OMNI_TRIT_LIFT_SRC_DATA, true,                                  // | || [A.4.1] ST_NL1  ||
+              (omnicode_trit_lift_cfg_t *)OMNI_NULL, (omnicode_trit_lift_source_t *)OMNI_NULL)                       // | || [A.4.1] ST_NL2  ||
+          == OMNI_TRIT_LIFT_AWAIT)                                                                                   // | || [A.4.1] ST_NL3  ||
+      && (omni_trit_lift_triad_gate_core_(&trap_only, OMNI_TRIT_LIFT_SRC_DATA, true,                                 // | || [A.4.1] ST_TP1  ||
+              (omnicode_trit_lift_cfg_t *)OMNI_NULL, (omnicode_trit_lift_source_t *)OMNI_NULL)                       // | || [A.4.1] ST_TP2  ||
+          == OMNI_TRIT_LIFT_AWAIT)                                                                                   // | || [A.4.1] ST_TP3  ||
+      && (omni_trit_lift_triad_gate_core_(&over_mode, OMNI_TRIT_LIFT_SRC_DATA, true,                                 // | || [A.4.1] ST_OV1  ||
+              (omnicode_trit_lift_cfg_t *)OMNI_NULL, (omnicode_trit_lift_source_t *)OMNI_NULL)                       // | || [A.4.1] ST_OV2  ||
+          == OMNI_TRIT_LIFT_ROLLBACK);                                                                               // | || [A.4.1] ST_OV3  ||
   all_ok = edge_ok && meet_ok && state_ok;                                                                           // | || [A.4.1] CHK_ALL ||
   return OMNI_CATCH_OR(all_ok, OMNI_TRIT_LIFT_PROCEED, OMNI_TRIT_LIFT_ROLLBACK);                                   // ==| || [A.4.1] EDG_RET ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
@@ -1032,10 +1105,10 @@ OMNI_NODISCARD static inline bool omni_prelude_trit_lift_edge_probe(void) OMNI_N
 }                                                                                                                    // | || [A.4.1] END_LEP ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | 1-Layer-Up Consumer Seam) ]------------- | || [A.4.2] DAR_MAP ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9 ROLLBACK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4.2] SIG_QUD ||
-// || | DAR_MAP 1: sec=A.1 | target=trit_lift.h:O.3..4 | res=R20 | code=T0.F0.TRIT_LIFT.ERR_DISARMED_NULL_TRAP_OR_VOID  | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=trit_lift.h:B.1..2 | res=R10 | code=T0.F0.TRIT_LIFT.ERR_DISARMED_NULL_TRAP_OR_VOID  | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=trit_lift.h:pack53 | res=R15 | code=T0.F0.TRIT_LIFT.ERR_NULL_RAIL_OR_LO5_BOUNDS     | || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=prelude+trit+reg   | res=R5  | code=T0.F0.TRIT_LIFT.ERR_NULL_RAIL_OR_LO5_BOUNDS     | || [A.4.2] DAR_EMR ||
+// || | DAR_MAP 1: sec=A.1 | target=trit_lift.h:O.3..4 | res=R20 | code=T0.F0.TRIT_LIFT.ERR_DISARMED_NULL_LOCK | 0xF3   | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | target=trit_lift.h:B.1..2 | res=R10 | code=T0.F0.TRIT_LIFT.ERR_VOID_OR_NULL_RAIL | 0xFF    | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | target=trit_lift.h:pack53 | res=R15 | code=T0.F0.TRIT_LIFT.ERR_PACK53_BOUNDS | 0xF9        | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=prelude+trit+reg   | res=R5  | code=T0.F0.TRIT_LIFT.ERR_NULL_CFG_OR_SINK | 0xF4     | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Arbiter (AUDIT --> CLOSING) | Z=0 PROOF ]-+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes sec1..sec4 via t4_meet(), CPI- Macro clarity & live VALID/SOUND Proof Sheet.            | || [A.5] DOC_WHAT  ||
@@ -1096,7 +1169,8 @@ omni_trit_lift_audit_verdict(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEPT 
       OMNI_CATCH_OR(up_ok, omni_trit_lift_sec1_always_pass(true), OMNI_TRIT_LIFT_HALT);                              // | || [A.5.1] VRD_S1B ||
   const enum omnicode_trit_lift_status s2 = omni_trit_lift_sec2_never_fail();                                        // | || [A.5.1] VRD_S2  ||
   const bool sa_ok = (omni_trit_lift_t4_meet(s1, s2) >= OMNI_TRIT_LIFT_AWAIT);                                       // | || [A.5.1] VRD_SA  ||
-  const enum omnicode_trit_lift_status s3 = omni_trit_lift_triad_gate_core_(cfg, sa_ok,                              // | || [A.5.1] VRD_S3A ||
+  const enum omnicode_trit_lift_status s3 = omni_trit_lift_triad_gate_core_(                                         // | || [A.5.1] VRD_S30 ||
+      cfg, OMNI_TRIT_LIFT_SRC_DATA, sa_ok,                                                                           // | || [A.5.1] VRD_S3A ||
       (omnicode_trit_lift_cfg_t *)OMNI_NULL, (omnicode_trit_lift_source_t *)OMNI_NULL);                              // | || [A.5.1] VRD_S3B ||
   const enum omnicode_trit_lift_status s4 = omni_trit_lift_edge_probe();                                             // | || [A.5.1] VRD_S4  ||
   const enum omnicode_trit_lift_status gnd =                                                                         // | || [A.5.1] VRD_GN1 ||
@@ -1145,6 +1219,7 @@ omni_trit_lift_audit_verdict(const omnicode_trit_lift_cfg_t *cfg) OMNI_NOEXCEPT 
 /** @brief Single-pass Leaf 5 Flight Card synthesizer returning resolved cfg/src (1x resolve). */                    // | || [C.1.1] DOC_FCR ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_flight_card_resolved_(                    // | || [C.1.1] FN_FCR1 ||
     const omnicode_trit_lift_cfg_t *cfg,                                                                             // | || [C.1.1] FN_FCR2 ||
+    omnicode_trit_lift_source_t caller_src,                                                                          // | || [C.1.1] FN_FCS  ||
     omnicode_trit_lift_flight_card_t *OMNI_RESTRICT out_card,                                                        // | || [C.1.1] FN_FCR3 ||
     omnicode_trit_lift_cfg_t *OMNI_RESTRICT out_res,                                                                 // | || [C.1.1] FN_FCR4 ||
     omnicode_trit_lift_source_t *OMNI_RESTRICT out_src                                                               // | || [C.1.1] FN_FCR5 ||
@@ -1171,7 +1246,8 @@ OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_fligh
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
   s1 = omni_trit_lift_sec1_always_pass(true);                                                                        // | || [C.1.1] RUN_S1  ||
   s2 = omni_trit_lift_sec2_never_fail();                                                                             // | || [C.1.1] RUN_S2  ||
-  s3 = omni_trit_lift_triad_gate_core_(cfg, s2 == OMNI_TRIT_LIFT_PROCEED, &res_cfg, &res_src);                       // | || [C.1.1] RUN_S3  ||
+  s3 = omni_trit_lift_triad_gate_core_(                                                                              // | || [C.1.1] RUN_S3A ||
+      cfg, caller_src, s2 == OMNI_TRIT_LIFT_PROCEED, &res_cfg, &res_src);                                            // | || [C.1.1] RUN_S3B ||
   s4 = omni_trit_lift_edge_probe();                                                                                  // | || [C.1.1] RUN_S4  ||
   macro_cpi = omni_trit_lift_macro_from_ground(                                                                      // | || [C.1.1] RUN_MC1 ||
       omni_trit_lift_t4_meet(s1, omni_trit_lift_t4_meet(s2, s4)));                                                   // | || [C.1.1] RUN_MC2 ||
@@ -1207,28 +1283,38 @@ OMNI_NODISCARD static inline enum omnicode_trit_lift_status omni_trit_lift_fligh
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 5 20B Flight Card preserving explicit 2-bit caller provenance (0..3). */                    // | || [C.1.1] DOC_FCF ||
+OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [C.1.1] RET_FCF ||
+omni_trit_lift_flight_card_from(                                                                                     // | || [C.1.1] FN_FCF1 ||
+    const omnicode_trit_lift_cfg_t *cfg,                                                                             // | || [C.1.1] FN_FCF2 ||
+    omnicode_trit_lift_source_t caller_src,                                                                          // | || [C.1.1] FN_FCF3 ||
+    omnicode_trit_lift_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_FCF4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCF5 ||
+  return omni_trit_lift_flight_card_resolved_(cfg, caller_src, out_card,                                             // | || [C.1.1] FCF_DL1 ||
+      (omnicode_trit_lift_cfg_t *)OMNI_NULL, (omnicode_trit_lift_source_t *)OMNI_NULL);                            // ==| || [C.1.1] FCF_DL2 ||
+}                                                                                                                    // | || [C.1.1] END_FCF ||
 /** @brief Populate Leaf 5 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x2F batons. */                   // | || [C.1.1] DOC_FC  ||
 OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [C.1.1] RET_FC  ||
 omni_trit_lift_flight_card(                                                                                          // | || [C.1.1] FN_FC1  ||
     const omnicode_trit_lift_cfg_t *cfg,                                                                             // | || [C.1.1] FN_FC2  ||
     omnicode_trit_lift_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_FC3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
-  return omni_trit_lift_flight_card_resolved_(cfg, out_card,                                                         // | || [C.1.1] FC_DL1  ||
-      (omnicode_trit_lift_cfg_t *)OMNI_NULL, (omnicode_trit_lift_source_t *)OMNI_NULL);                            // ==| || [C.1.1] FC_DL2  ||
+  return omni_trit_lift_flight_card_from(cfg, OMNI_TRIT_LIFT_SRC_DATA, out_card);                                  // ==| || [C.1.1] FC_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
-/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
-OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [C.1.1] RET_EX  ||
-omni_trit_lift_execute(                                                                                              // | || [C.1.1] FN_EX1  ||
-    const omnicode_trit_lift_cfg_t *cfg,                                                                             // | || [C.1.1] FN_EX2  ||
-    omnicode_trit_lift_cfg_t *OMNI_RESTRICT out_cfg,                                                                 // | || [C.1.1] FN_EX3  ||
-    omnicode_trit_lift_source_t *OMNI_RESTRICT out_src,                                                              // | || [C.1.1] FN_EX4  ||
-    omnicode_trit_lift_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_EX5  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+/** @brief Sandwich-Effect closing gate preserving explicit 2-bit caller provenance (0..3). */                       // | || [C.1.1] DOC_EXF ||
+OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [C.1.1] RET_EXF ||
+omni_trit_lift_execute_from(                                                                                         // | || [C.1.1] FN_EF1  ||
+    const omnicode_trit_lift_cfg_t *cfg,                                                                             // | || [C.1.1] FN_EF2  ||
+    omnicode_trit_lift_source_t caller_src,                                                                          // | || [C.1.1] FN_EF2B ||
+    omnicode_trit_lift_cfg_t *OMNI_RESTRICT out_cfg,                                                                 // | || [C.1.1] FN_EF3  ||
+    omnicode_trit_lift_source_t *OMNI_RESTRICT out_src,                                                              // | || [C.1.1] FN_EF4  ||
+    omnicode_trit_lift_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_EF5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EF6  ||
   omnicode_trit_lift_flight_card_t card;                                                                             // | || [C.1.1] EX_CRD  ||
   omnicode_trit_lift_cfg_t res_cfg = OMNI_TRIT_LIFT_DEFAULT_CFG;                                                     // | || [C.1.1] EX_RCF  ||
   omnicode_trit_lift_source_t res_src = OMNI_TRIT_LIFT_SRC_FALLBACK;                                                 // | || [C.1.1] EX_RSR  ||
   const enum omnicode_trit_lift_status card_st =                                                                     // | || [C.1.1] EX_BL1  ||
-      omni_trit_lift_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                          // | || [C.1.1] EX_BL2  ||
+      omni_trit_lift_flight_card_resolved_(cfg, caller_src, &card, &res_cfg, &res_src);                              // | || [C.1.1] EX_BL2  ||
   enum omnicode_trit_lift_status final_st;                                                                           // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_TRIT_LIFT_HALT);                                            // | || [C.1.1] EX_WHL  ||
@@ -1248,6 +1334,16 @@ omni_trit_lift_execute(                                                         
   if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
   if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
   return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
+}                                                                                                                    // | || [C.1.1] END_EXF ||
+/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
+OMNI_NODISCARD static inline enum omnicode_trit_lift_status                                                          // | || [C.1.1] RET_EX  ||
+omni_trit_lift_execute(                                                                                              // | || [C.1.1] FN_EX1  ||
+    const omnicode_trit_lift_cfg_t *cfg,                                                                             // | || [C.1.1] FN_EX2  ||
+    omnicode_trit_lift_cfg_t *OMNI_RESTRICT out_cfg,                                                                 // | || [C.1.1] FN_EX3  ||
+    omnicode_trit_lift_source_t *OMNI_RESTRICT out_src,                                                              // | || [C.1.1] FN_EX4  ||
+    omnicode_trit_lift_flight_card_t *OMNI_RESTRICT out_card                                                         // | || [C.1.1] FN_EX5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+  return omni_trit_lift_execute_from(cfg, OMNI_TRIT_LIFT_SRC_DATA, out_cfg, out_src, out_card);                    // ==| || [C.1.1] EX_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 5 Flight Card commits baton 0xAF cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_trit_lift_is_ready(void) OMNI_NOEXCEPT {                                      // | || [C.1.1] FN_RDY  ||

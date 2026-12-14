@@ -750,6 +750,84 @@ c_scan_verify_hub_flight_card_(void) OMNI_NOEXCEPT {                            
   }                                                                                                                  // | || [B.4] HB_EN4    ||
   return OMNI_CSCN_PROCEED;                                                                                          // | || [B.4] HB_OK     ||
 }                                                                                                                    // | || [B.4] END_HB    ||
+/** @brief Verify 2-bit provenance bitmasks, predicates, fallback_cfg & *_from across Floor 2B. */                   // | || [B.4] DOC_PRV   ||
+OMNI_NODISCARD static inline enum omnicode_c_scan_verdict                                                            // | || [B.4] RET_PRV   ||
+c_scan_verify_provenance_bitmask_(void) OMNI_NOEXCEPT {                                                              // | || [B.4] FN_PRV    ||
+  const volatile int bad_raw = 99;                                                                                   // | || [B.4] PRV_BAD   ||
+  const omnicode_scan_types_cfg_t t_ok = omni_scan_types_fallback_cfg();                                             // | || [B.4] PRV_TOK   ||
+  const omnicode_scan_parse_cfg_t p_ok = omni_scan_parse_fallback_cfg();                                             // | || [B.4] PRV_POK   ||
+  const omnicode_scan_vault_cfg_t v_ok = omni_scan_vault_fallback_cfg();                                             // | || [B.4] PRV_VOK   ||
+  const omnicode_scan_identity_cfg_t i_ok = omni_scan_identity_fallback_cfg();                                       // | || [B.4] PRV_IOK   ||
+  const omnicode_scan_cfg_t h_def = omni_scan_default_cfg();                                                         // | || [B.4] PRV_HDF   ||
+  const omnicode_scan_cfg_t h_flb = omni_scan_fallback_cfg();                                                        // | || [B.4] PRV_HFB   ||
+  omnicode_scan_types_cfg_t t_out = t_ok;                                                                            // | || [B.4] PRV_TO    ||
+  omnicode_scan_parse_cfg_t p_out = p_ok;                                                                            // | || [B.4] PRV_PO    ||
+  omnicode_scan_vault_cfg_t v_out = v_ok;                                                                            // | || [B.4] PRV_VO    ||
+  omnicode_scan_identity_cfg_t i_out = i_ok;                                                                         // | || [B.4] PRV_IO    ||
+  omnicode_scan_cfg_t h_out = h_flb;                                                                                 // | || [B.4] PRV_HO    ||
+  omnicode_scan_types_source_t t_src = OMNI_SCAN_TYPES_SRC_FALLBACK;                                                 // | || [B.4] PRV_TS    ||
+  omnicode_scan_parse_source_t p_src = OMNI_SCAN_PARSE_SRC_FALLBACK;                                                 // | || [B.4] PRV_PS    ||
+  omnicode_scan_vault_source_t v_src = OMNI_SCAN_VAULT_SRC_FALLBACK;                                                 // | || [B.4] PRV_VS    ||
+  omnicode_scan_identity_source_t i_src = OMNI_SCAN_IDENTITY_SRC_FALLBACK;                                           // | || [B.4] PRV_IS    ||
+  omnicode_scan_hub_source_t h_src = OMNI_SCAN_SRC_FALLBACK;                                                         // | || [B.4] PRV_HS    ||
+  omnicode_scan_flight_card_t h_card;                                                                                // | || [B.4] PRV_HC    ||
+  if (!omni_scan_types_source_is_valid(OMNI_SCAN_TYPES_SRC_CONFIG_DATA)                                              // | || [B.4] PRV_P0A   ||
+      || omni_scan_types_source_is_valid((omnicode_scan_types_source_t)bad_raw)                                      // | || [B.4] PRV_P0B   ||
+      || !omni_scan_types_source_is_fallback(OMNI_SCAN_TYPES_SRC_FALLBACK)                                           // | || [B.4] PRV_P0C   ||
+      || !omni_scan_types_source_has_config(OMNI_SCAN_TYPES_SRC_CONFIG_DATA)                                         // | || [B.4] PRV_P0D   ||
+      || !omni_scan_types_source_has_data(OMNI_SCAN_TYPES_SRC_CONFIG_DATA)                                           // | || [B.4] PRV_P0E   ||
+      || !omni_scan_parse_source_is_valid(OMNI_SCAN_PARSE_SRC_CONFIG_DATA)                                           // | || [B.4] PRV_P1A   ||
+      || omni_scan_parse_source_is_valid((omnicode_scan_parse_source_t)bad_raw)                                      // | || [B.4] PRV_P1B   ||
+      || !omni_scan_vault_source_is_valid(OMNI_SCAN_VAULT_SRC_CONFIG_DATA)                                           // | || [B.4] PRV_P2A   ||
+      || omni_scan_vault_source_is_valid((omnicode_scan_vault_source_t)bad_raw)                                      // | || [B.4] PRV_P2B   ||
+      || !omni_scan_identity_source_is_valid(OMNI_SCAN_IDENTITY_SRC_CONFIG_DATA)                                     // | || [B.4] PRV_P3A   ||
+      || omni_scan_identity_source_is_valid((omnicode_scan_identity_source_t)bad_raw)                                // | || [B.4] PRV_P3B   ||
+      || !omni_scan_source_is_valid(OMNI_SCAN_SRC_CONFIG_DATA)                                                       // | || [B.4] PRV_P4A   ||
+      || omni_scan_source_is_valid((omnicode_scan_hub_source_t)bad_raw)                                              // | || [B.4] PRV_P4B   ||
+      || !omni_scan_source_is_fallback(OMNI_SCAN_SRC_FALLBACK)                                                       // | || [B.4] PRV_P4C   ||
+      || !omni_scan_source_has_config(OMNI_SCAN_SRC_CONFIG_DATA)                                                     // | || [B.4] PRV_P4D   ||
+      || !omni_scan_source_has_data(OMNI_SCAN_SRC_CONFIG_DATA)) {                                                    // | || [B.4] PRV_P4E   ||
+    return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.4] PRV_F1    ||
+  }                                                                                                                  // | || [B.4] PRV_E1    ||
+  if ((omni_scan_types_resolve_cfg_from(                                                                             // | || [B.4] PRV_R0A   ||
+           &t_ok, OMNI_SCAN_TYPES_SRC_CONFIG_DATA, &t_out, &t_src) != OMNI_SCAN_TYPES_AWAIT)                         // | || [B.4] PRV_R0B   ||
+      || (t_src != OMNI_SCAN_TYPES_SRC_CONFIG_DATA)                                                                  // | || [B.4] PRV_R0C   ||
+      || (omni_scan_types_resolve_cfg_from(                                                                          // | || [B.4] PRV_R0D   ||
+              &t_ok, (omnicode_scan_types_source_t)bad_raw, &t_out, &t_src)                                          // | || [B.4] PRV_R0E   ||
+          != OMNI_SCAN_TYPES_ROLLBACK)                                                                               // | || [B.4] PRV_R0F   ||
+      || (omni_scan_parse_resolve_cfg_from(                                                                          // | || [B.4] PRV_R1A   ||
+              &p_ok, OMNI_SCAN_PARSE_SRC_CONFIG_DATA, &p_out, &p_src) != OMNI_SCAN_PARSE_AWAIT)                      // | || [B.4] PRV_R1B   ||
+      || (p_src != OMNI_SCAN_PARSE_SRC_CONFIG_DATA)                                                                  // | || [B.4] PRV_R1C   ||
+      || (omni_scan_parse_resolve_cfg_from(                                                                          // | || [B.4] PRV_R1D   ||
+              &p_ok, (omnicode_scan_parse_source_t)bad_raw, &p_out, &p_src)                                          // | || [B.4] PRV_R1E   ||
+          != OMNI_SCAN_PARSE_ROLLBACK)                                                                               // | || [B.4] PRV_R1F   ||
+      || (omni_scan_vault_resolve_cfg_from(                                                                          // | || [B.4] PRV_R2A   ||
+              &v_ok, OMNI_SCAN_VAULT_SRC_CONFIG_DATA, &v_out, &v_src) != OMNI_SCAN_VAULT_AWAIT)                      // | || [B.4] PRV_R2B   ||
+      || (v_src != OMNI_SCAN_VAULT_SRC_CONFIG_DATA)                                                                  // | || [B.4] PRV_R2C   ||
+      || (omni_scan_vault_resolve_cfg_from(                                                                          // | || [B.4] PRV_R2D   ||
+              &v_ok, (omnicode_scan_vault_source_t)bad_raw, &v_out, &v_src)                                          // | || [B.4] PRV_R2E   ||
+          != OMNI_SCAN_VAULT_ROLLBACK)                                                                               // | || [B.4] PRV_R2F   ||
+      || (omni_scan_identity_resolve_cfg_from(                                                                       // | || [B.4] PRV_R3A   ||
+              &i_ok, OMNI_SCAN_IDENTITY_SRC_CONFIG_DATA, &i_out, &i_src)                                             // | || [B.4] PRV_R3B   ||
+          != OMNI_SCAN_IDENTITY_AWAIT)                                                                               // | || [B.4] PRV_R3C   ||
+      || (i_src != OMNI_SCAN_IDENTITY_SRC_CONFIG_DATA)                                                               // | || [B.4] PRV_R3D   ||
+      || (omni_scan_identity_resolve_cfg_from(                                                                       // | || [B.4] PRV_R3E   ||
+              &i_ok, (omnicode_scan_identity_source_t)bad_raw, &i_out, &i_src)                                       // | || [B.4] PRV_R3F   ||
+          != OMNI_SCAN_IDENTITY_ROLLBACK)                                                                            // | || [B.4] PRV_R3G   ||
+      || (h_def.interface_rev != (uint16_t)OMNI_SCAN_AXIOM_REV)                                                      // | || [B.4] PRV_H0    ||
+      || (h_flb.def_mask != (uint8_t)OMNI_SCAN_MASK_ALL)                                                             // | || [B.4] PRV_H1    ||
+      || (omni_scan_execute_from(                                                                                    // | || [B.4] PRV_H2A   ||
+              &h_flb, OMNI_SCAN_SRC_CONFIG_DATA, &h_out, &h_src, &h_card)                                            // | || [B.4] PRV_H2B   ||
+          != OMNI_SCAN_HUB_AWAIT)                                                                                    // | || [B.4] PRV_H2C   ||
+      || (h_src != OMNI_SCAN_SRC_CONFIG_DATA)                                                                        // | || [B.4] PRV_H2D   ||
+      || (h_card.source != (uint8_t)OMNI_SCAN_SRC_CONFIG_DATA)                                                       // | || [B.4] PRV_H2E   ||
+      || (omni_scan_execute_from(                                                                                    // | || [B.4] PRV_H3A   ||
+              &h_flb, (omnicode_scan_hub_source_t)bad_raw, &h_out, &h_src, &h_card)                                  // | || [B.4] PRV_H3B   ||
+          != OMNI_SCAN_HUB_ROLLBACK)) {                                                                              // | || [B.4] PRV_H3C   ||
+    return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.4] PRV_F2    ||
+  }                                                                                                                  // | || [B.4] PRV_E2    ||
+  return OMNI_CSCN_PROCEED;                                                                                          // | || [B.4] PRV_OK    ||
+}                                                                                                                    // | || [B.4] END_PRV   ||
 /** @brief Verify Leaves 0..3 + Hub readiness, self-audits, triads & Hub Flight Card bench. */                       // | || [B.4] DOC_S4    ||
 OMNI_NODISCARD static inline enum omnicode_c_scan_verdict                                                            // | || [B.4] RET_S4    ||
 c_scan_sec4_emergence(void) OMNI_NOEXCEPT {                                                                          // | || [B.4] FN_S4     ||
@@ -792,6 +870,9 @@ c_scan_sec4_emergence(void) OMNI_NOEXCEPT {                                     
   if (!OMNI_SCAN_AUDIT_ACTIVE() || !OMNI_SCAN_MASK_OK()) {                                                           // | || [B.4] S4_ACT    ||
     return OMNI_CSCN_HALT;                                                                                           // | || [B.4] S4_R3     ||
   }                                                                                                                  // | || [B.4] S4_E3     ||
+  if (c_scan_verify_provenance_bitmask_() != OMNI_CSCN_PROCEED) {                                                    // | || [B.4] S4_PRV    ||
+    return OMNI_CSCN_ROLLBACK;                                                                                       // | || [B.4] S4_RPRV   ||
+  }                                                                                                                  // | || [B.4] S4_EPRV   ||
   return c_scan_verify_hub_flight_card_();                                                                           // | || [B.4] S4_OK     ||
 }                                                                                                                    // | || [B.4] END_S4    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||
@@ -940,7 +1021,7 @@ OMNI_NODISCARD static inline int c_scan_triad_gate(enum omnicode_c_scan_verdict 
 // || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (include/error_codes.toml T0.F2B.*) ]----------------------- | || [A.4.2] DAR_MAP ||
 // || | DAR_MAP 1: sec=A.1 | target=scan/types.h:O.4 | res=R20 | code=T0.F2B.TYPES.ERR_VOID_OR_WX_LOCK_BREACH | 0xF3    | || [A.4] DAR_VFY   ||
 // || | DAR_MAP 2: sec=A.2 | target=scan/parse.h:B.3 | res=R10 | code=T0.F2B.PARSE.ERR_VOID_OR_ASCII_LOCK_BREACH | 0xF3 | || [A.4] DAR_VAL   ||
-// || | DAR_MAP 3: sec=A.3 | target=scan/vault.h:B.3 | res=R15 | code=T0.F2B.VAULT.ERR_POLICY_CONFLICT_OR_WALL_CORRIDOR | || [A.4] DAR_ASR   ||
+// || | DAR_MAP 3: sec=A.3 | target=scan/vault.h:B.3 | res=R15 | code=T0.F2B.VAULT.ERR_STRICT_143_WALL_BOUNDS | 0xF9    | || [A.4] DAR_ASR   ||
 // || | DAR_MAP 4: sec=A.4 | target=scan/scan.h      | res=R5  | code=T0.F2B.SCAN.ERR_SEAL_BREACH_OR_VOID_HUB (0x02B9)  | || [A.4] DAR_EMR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Summary (Valid vs Sound Verdict) | Z=0 PROOF ]-------------------------------------+ || [A.5] PROOF     ||

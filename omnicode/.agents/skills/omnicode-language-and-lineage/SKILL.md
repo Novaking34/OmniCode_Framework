@@ -20,7 +20,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-20
-@updated       2026-12-12
+@updated       2026-12-13
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Language Stack + Active Provenance Quarry (lineage/)
@@ -31,6 +31,7 @@ BLOCK 1: METADATA BLOCK
 @seams         charter: ../../language/language_living_charter.md |
                lang_reg: ../../language/language_registry.json |
                terminology: ../../language/reference/TERMINOLOGY.md |
+               grammar: ../../language/reference/GRAMMAR.md |
                games: ../cpi-si-games/SKILL.md |
                concept_evol: ../cpi-si-concept-evolution/SKILL.md |
                quarry: ../../lineage/lineage_quarry_guide.md |
@@ -75,13 +76,19 @@ BLOCK 3: BODY BLOCK
 ================================================================================
 -->
 
-## 1. Three Stability Tiers & Concept Quarantine (`language/`)
+## 1. Four-Pillar Reference Stack, Stability Tiers & Concept Quarantine (`language/`)
 
-Governed by [`language_living_charter.md`](../../language/language_living_charter.md) and indexed in [`language_registry.json`](../../language/language_registry.json):
+Governed by [`language_living_charter.md`](../../language/language_living_charter.md) and indexed in [`language_registry.json`](../../language/language_registry.json), the living reference stack stands on **four interlocking pillars**:
+1. **[`SYNTAX.md`](../../language/reference/SYNTAX.md)** (Assembly Floor): Plain-ASCII symbols, `16` borders, `14` directionals, causal guards (`<--!` / `!-->`), and weights.
+2. **[`KEYWORD.md`](../../language/reference/KEYWORD.md)** (Lexical Layer): Formal `ALL CAPS` dictionary words, `27`-register Rosetta, and **Part 5: Living Onomatopoeia & Acoustic Signal Keywords** (`AHA`, `HAHA`, `DING`, `BAM!`).
+3. **[`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md)** (Shared Tongue): Living workshop terms, behavioral cues, and anti-drift distinctions (`=!`).
+4. **[`GRAMMAR.md`](../../language/reference/GRAMMAR.md)** (Structural Productions): Container algebra (`{ }` / `[ ]` / `( )` / `<>`), prerequisite & guard productions (`{ A <--! B }` vs. `{ A !--> B }`), `(1:NULL)` context disambiguation, 2-bit provenance grammar (`0..3`), and Track 1/2 seed EBNF.
+
+Across those four pillars, every form lives in one stability tier:
 
 * **`tier_0_bedrock` (Sticky Bedrock):** Symbolic Assembly core — `T4` (`+1`, `0`, `-1`, `NULL`), `16` ontological borders, `14` directionals, Freestanding weights, and Five-Block lifecycle headers ([`SYNTAX.md`](../../language/reference/SYNTAX.md)). Never casually mutate Tier 0 symbols!
-* **`tier_1_working` (Promoted Working Grammar & Shared House Vocabulary):** Verified `.tape` -> `.omni` keywords documented in [`KEYWORD.md`](../../language/reference/KEYWORD.md), paired directly beside working workshop vocabulary in [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md) (`terminology_ref` in `language_registry.json`) so runtime flows and house idioms cache cleanly without bloating keyword tables.
-* **`tier_2_quarantine` (Lowercase Trial Sandbox):** Emerging domain verbs remain `lowercase` inside `<concept>` / `{context}` blocks (recorded in [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md)).
+* **`tier_1_working` (Promoted Working Grammar & Shared House Vocabulary):** Verified `.tape` -> `.omni` keywords documented in [`KEYWORD.md`](../../language/reference/KEYWORD.md), structural grammar productions in [`GRAMMAR.md`](../../language/reference/GRAMMAR.md), and working workshop vocabulary in [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md) (`terminology_ref` & `grammar_ref` in `language_registry.json`) so runtime flows and house idioms cache cleanly without bloating keyword tables.
+* **`tier_2_quarantine` (Lowercase Trial Sandbox):** Emerging domain verbs and acoustic trial words (`<snap>`, `<mute>`) remain `lowercase` inside `<concept>` / `{context}` blocks (recorded in [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md)).
 
 ### The 5-Question Change Gate Before Any Grammar Promotion
 
@@ -120,6 +127,10 @@ Demonstrated in [`manifest_omni_translation_scratchpad.md`](../../scratchpads/st
 ```
 
 Whenever auditing or proposing `.omni` changes, check both directions: readable Assembly must lift into natural speech without guessing, and human prompts must map downward cleanly into unambiguous structure.
+
+### Containerized Logical Notation & Emergent Complexity From Simple Roots
+
+Every OmniCode instruction set at its simplest root is **pure containerized logical notation**: small orthogonal primitives (`{ }` scope/law, `[ ]` work/unit, `( )` aside/grouping, `::` independent conjunction, `-->` sequence, `<--!` reverse prerequisite `{ A <--! B }`, `!-->` forward guard `{ A !--> B }`) compose into deep structured workflows (`{ [ A.1 --> A.2 --> A.3 ] <--! [ B.1 :: B.2 ] }`) where **emergent complexity grows naturally from simple roots** rather than artificial syntax complication. See [`GRAMMAR.md`](../../language/reference/GRAMMAR.md) for the formal EBNF seed and worked parse trees.
 
 ### Bidirectional Ontology Discovery (`{ instance } --^ < ROOT >`)
 
@@ -181,13 +192,13 @@ BLOCK 5: CLOSING BLOCK
 ### `RECORD` — Linked Substrate Anchors
 
 * Living Grammar Governance: [`language_living_charter.md`](../../language/language_living_charter.md), [`language_registry.json`](../../language/language_registry.json), [`quarantine_and_change_ledger.md`](../../language/evolution/quarantine_and_change_ledger.md), [`language_change_proposal.template.md`](../../language/evolution/language_change_proposal.template.md)
-* Reference Floor & Rosettas: [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`KEYWORD.md`](../../language/reference/KEYWORD.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`manifest_omni_translation_scratchpad.md`](../../scratchpads/studies/manifest_omni_translation_scratchpad.md)
+* Reference Floor, Grammar & Rosettas: [`SYNTAX.md`](../../language/reference/SYNTAX.md), [`KEYWORD.md`](../../language/reference/KEYWORD.md), [`TERMINOLOGY.md`](../../language/reference/TERMINOLOGY.md), [`GRAMMAR.md`](../../language/reference/GRAMMAR.md), [`manifest_omni_translation_scratchpad.md`](../../scratchpads/studies/manifest_omni_translation_scratchpad.md)
 * Active Provenance Quarry: [`lineage_quarry_guide.md`](../../lineage/lineage_quarry_guide.md), [`lineage_harvest_registry.json`](../../lineage/lineage_harvest_registry.json), [`01_nth_depth_quarry_survey_algorithm.md`](../../algorithms/01_nth_depth_quarry_survey_algorithm.md), [`dive_01_oldest_midpoint_current_strata.md`](../../lineage/dives/dive_01_oldest_midpoint_current_strata.md), [`dive_03_closing_block_evolution_and_bit_to_trit_math.md`](../../lineage/dives/dive_03_closing_block_evolution_and_bit_to_trit_math.md), [`dive_06_present_past_registry_hubs_and_two_year_throughline.md`](../../lineage/dives/dive_06_present_past_registry_hubs_and_two_year_throughline.md), [`03_omnicode_abstraction_stack_assembly_to_prose.md`](../../lineage/proofs_and_bridges/03_omnicode_abstraction_stack_assembly_to_prose.md)
 * Domain & Games Skills: [`omnicode-workflows`](../omnicode-workflows/SKILL.md), [`cpi-si-games`](../cpi-si-games/SKILL.md), [`cpi-si-concept-evolution`](../cpi-si-concept-evolution/SKILL.md)
 
 ### `COMMIT` — Closing Seal
 
 * **Roots Deep, Leaves Agile:** Bedrock stays solid, new ideas trial cleanly in quarantine, and two years of hard-won heritage remain one click away.
-* **Status:** `@created 2026-11-20` / `@updated 2026-12-12`, `OMNICODE_LANGUAGE_AND_LINEAGE_READY (+1:PROCEED)`.
+* **Status:** `@created 2026-11-20` / `@updated 2026-12-13`, `OMNICODE_LANGUAGE_AND_LINEAGE_READY (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

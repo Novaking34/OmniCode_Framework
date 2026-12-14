@@ -215,6 +215,8 @@ simd_width_bytes = 32                                                           
 sram_6t_per_cacheline = 3072                                                                                          # | || Z=0 | 6T=3072   ||
 isa_features = ["avx2", "aes", "sha_ni"]                                                                              # | || Z=0 | ISA FEAT  ||
 avx512_supported = false                                                                                              # | || Z=0 | NO AVX512 ||
+cap48_baseline_hex = "0x00005767F3B7FFCF"                                                                             # | || Z=0 | CAP48_REF ||
+cap48_envelope_tier = "ENV_BALANCED_IDEAL"                                                                            # | || Z=0 | ENV_IDEAL ||
 aside = "2P+8E hybrid silicon lets interactive UI stay responsive during builds."                                     # | || Z=-1 | ASIDE    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: [Square] System RAM Reserve & Priority-Ordered Swap ([memory]) | Z=0 CHAMBER ]--------------------------+ || [B.2] RAM/SWAP  ||
@@ -226,6 +228,8 @@ aside = "2P+8E hybrid silicon lets interactive UI stay responsive during builds.
 ram_total_mib = 15672                                                                                                 # | || Z=0 | 15672 MiB ||
 crashkernel_reserved_mib = 0                                                                                          # | || Z=0 | KDUMP=0   ||
 non_headless_reserve_mib = 3072                                                                                       # | || Z=0 | RESV 3072 ||
+envelope_static_usable_ram_mib = 12600                                                                                # | || Z=0 | ENV 12600 ||
+live_os_snapshot_footprint_mib = 1536                                                                                 # | || Z=0 | OS  1536  ||
 compute_budget_mib = 11064                                                                                            # | || Z=0 | CMP 11064 ||
 swap_total_mib = 11676                                                                                                # | || Z=0 | SWAP11676 ||
 zram_algorithm = "lz4"                                                                                                # | || Z=0 | ZRAM LZ4  ||
@@ -407,6 +411,8 @@ active_parity_targets = [                                                       
     "../.agents/host/hardware_calibration.json",                                                                      # | || [A.3.1] JSONCAL ||
     "../.agents/host/host_pc_hardware_profile.md",                                                                    # | || [A.3.1] HOST_MD ||
     "data/profiles/host_inspiron_16_5640/host_inspiron_16_5640.tablet",                                               # | || [A.3.1] PAIRTAB ||
+    "include/bedrock/capabilities/types.h",                                                                           # | || [A.3.1] CAP_TYP ||
+    "include/bedrock/capabilities/envelope.h",                                                                        # | || [A.3.1] CAP_ENV ||
 ]                                                                                                                     # | || [A.3.1] END_ACT ||
 planned_parity_targets = [                                                                                            # | || [A.3.1] PLANNED ||
     "hal/probes/cpu/",                                                                                                # | || [A.3.1] PRB_CPU ||

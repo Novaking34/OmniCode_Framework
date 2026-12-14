@@ -301,8 +301,9 @@ enum omnicode_prelude_axioms {                                                  
 /** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_prelude_source {                                                                               // | || [O.4.3] SRC_ENM ||
   OMNI_PRELUDE_SRC_FALLBACK = 0, /**< Block 2 O.4.2 Hub fallback defaults (0:AWAIT baseline). */                     // | || [O.4.3] SRC_FLB ||
-  OMNI_PRELUDE_SRC_CONFIG = 1,   /**< Compile-time config injected via O.4.1 header or -D flag. */                   // | || [O.4.3] SRC_CFG ||
-  OMNI_PRELUDE_SRC_DATA = 2      /**< Explicit caller Floor 0 Hub card verified cleanly (+1). */                     // | || [O.4.3] SRC_DAT ||
+  OMNI_PRELUDE_SRC_CONFIG = 1,      /**< Compile-time config via O.4.1 header or -D flag. */                         // | || [O.4.3] SRC_CFG ||
+  OMNI_PRELUDE_SRC_DATA = 2,        /**< Explicit caller Floor 0 Hub card verified cleanly (+1). */                  // | || [O.4.3] SRC_DAT ||
+  OMNI_PRELUDE_SRC_CONFIG_DATA = 3  /**< Config-seeded + data-hydrated (SRC_CONFIG|SRC_DATA). */                     // | || [O.4.3] SRC_CD  ||
 } omnicode_prelude_source_t;                                                                                         // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI control status for Floor 0 Hub resolution and stage gates (+1/0/-1/-2). */                 // | || [O.4.3] DOC_ST  ||
 typedef enum omnicode_prelude_status {                                                                               // | || [O.4.3] ST_ENUM ||
@@ -331,7 +332,7 @@ typedef struct omnicode_prelude_flight_card {                                   
   uint16_t stage_flags;   /**< Resolved stage flags (0=auto, 1=explicit, bytes 6..7). */                             // | || [FC] STG_FLGS   ||
   uint8_t active_mask;    /**< Live twin-wing-verified Floor 0 mask (0x57 | 0xAF = 0xFF, byte 8). */                 // | || [FC] ACT_MASK   ||
   uint8_t cfg_injected;   /**< External config override latch (0=probed, 1=injected, byte 9). */                     // | || [FC] CFG_INJ    ||
-  uint8_t source;         /**< Provenance omnicode_prelude_source_t (0/1/2, byte 10). */                             // | || [FC] SOURCE     ||
+  uint8_t source;         /**< Provenance omnicode_prelude_source_t (0..3, byte 10). */                              // | || [FC] SOURCE     ||
   uint8_t commit_ok;      /**< Closing commit latch (1=pass_on/rest, 0=refused/locked, byte 11). */                  // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;     /**< Block 4 A.1 8-leaf seal & Hub verdict {-2,+1} (byte 12). */                           // | || [FC] SEC1_VFY   ||
   int8_t sec2_validate;   /**< Block 4 A.2 256-mask sweep & fault-inversion verdict (byte 13). */                    // | || [FC] SEC2_VAL   ||
@@ -348,11 +349,45 @@ typedef struct omnicode_prelude_flight_card {                                   
 #define OMNI_PRE_DFLT_MSK OMNI_PRELUDE_DEF_MASK                                                                      // | || [O.4.3] D_MSK   ||
 /** @brief Short internal alias for O.4 stage switch inside OMNI_PRELUDE_DEFAULT_CFG. */                             // | || [O.4.3] DOC_DST ||
 #define OMNI_PRE_DFLT_STG OMNI_PRELUDE_STAGE_EXPLICIT_DEFAULT                                                        // | || [O.4.3] D_STG   ||
-/** @brief Compiled fallback Hub POD initializer built from Rev 5, DEF_MASK & explicit flag. */                      // | || [O.4.3] DOC_INI ||
+/** @brief Compiled active Hub POD initializer built from Rev 5, DEF_MASK & explicit flag. */                        // | || [O.4.3] DOC_INI ||
 #define OMNI_PRELUDE_DEFAULT_CFG {OMNI_PRE_DFLT_REV, OMNI_PRE_DFLT_MSK, OMNI_PRE_DFLT_STG}                           // | || [O.4.3] DFLT_CF ||
+/** @brief Short internal alias for fallback mask/flag inside OMNI_PRELUDE_FALLBACK_CFG. */                          // | || [O.4.3] DOC_FBM ||
+#define OMNI_PRE_FB_MSK OMNI_PRELUDE_MASK_ALL                                                                        // | || [O.4.3] FB_MSK  ||
+/** @brief Short internal alias for fallback auto flag inside OMNI_PRELUDE_FALLBACK_CFG. */                          // | || [O.4.3] DOC_FBF ||
+#define OMNI_PRE_FB_FLG OMNI_PRELUDE_FLAG_OFF                                                                        // | || [O.4.3] FB_FLG  ||
+/** @brief Immutable in-file fallback Hub POD baseline (Rev 5, 0xFF all leaves, auto flag=0). */                     // | || [O.4.3] DOC_FLB ||
+#define OMNI_PRELUDE_FALLBACK_CFG {OMNI_PRE_DFLT_REV, OMNI_PRE_FB_MSK, OMNI_PRE_FB_FLG}                              // | || [O.4.3] FLBK_CF ||
 #ifdef __cplusplus                                                                                                   // | || [C++] BATON_OPN ||
 extern "C" {                                                                                                       // ==| || [C++] EXTERN_C  ||
 #endif                                                                                                               // | || [C++] CPP_END   ||
+/** @brief Return true iff src is a valid 2-bit Floor 0 Hub provenance tag (0..3). */                                // | || [O.4.3] DOC_SVL ||
+static inline bool omni_prelude_source_is_valid(omnicode_prelude_source_t src) {                                     // | || [O.4.3] FN_SVL  ||
+  return (unsigned int)src <= (unsigned int)OMNI_PRELUDE_SRC_CONFIG_DATA;                                          // ==| || [O.4.3] SVL_RET ||
+}                                                                                                                    // | || [O.4.3] END_SVL ||
+/** @brief Return true iff src is pure in-file fallback (neither config nor data bit set). */                        // | || [O.4.3] DOC_SFB ||
+static inline bool omni_prelude_source_is_fallback(omnicode_prelude_source_t src) {                                  // | || [O.4.3] FN_SFB  ||
+  return src == OMNI_PRELUDE_SRC_FALLBACK;                                                                         // ==| || [O.4.3] SFB_RET ||
+}                                                                                                                    // | || [O.4.3] END_SFB ||
+/** @brief Return true iff src carries config bit (SRC_CONFIG or SRC_CONFIG_DATA). */                                // | || [O.4.3] DOC_SCG ||
+static inline bool omni_prelude_source_has_config(omnicode_prelude_source_t src) {                                   // | || [O.4.3] FN_SCG  ||
+  return omni_prelude_source_is_valid(src)                                                                           // | || [O.4.3] SCG_VLD ||
+      && ((((unsigned int)src) & ((unsigned int)OMNI_PRELUDE_SRC_CONFIG)) != 0U);                                  // ==| || [O.4.3] SCG_RET ||
+}                                                                                                                    // | || [O.4.3] END_SCG ||
+/** @brief Return true iff src carries data bit (SRC_DATA or SRC_CONFIG_DATA). */                                    // | || [O.4.3] DOC_SDT ||
+static inline bool omni_prelude_source_has_data(omnicode_prelude_source_t src) {                                     // | || [O.4.3] FN_SDT  ||
+  return omni_prelude_source_is_valid(src)                                                                           // | || [O.4.3] SDT_VLD ||
+      && ((((unsigned int)src) & ((unsigned int)OMNI_PRELUDE_SRC_DATA)) != 0U);                                    // ==| || [O.4.3] SDT_RET ||
+}                                                                                                                    // | || [O.4.3] END_SDT ||
+/** @brief Return compiled active Hub policy card (config-injected or fallback baseline). */                         // | || [O.4.3] DOC_DCF ||
+static inline omnicode_prelude_cfg_t omni_prelude_default_cfg(void) {                                                // | || [O.4.3] FN_DCF  ||
+  const omnicode_prelude_cfg_t cfg = OMNI_PRELUDE_DEFAULT_CFG;                                                       // | || [O.4.3] DCF_VAL ||
+  return cfg;                                                                                                      // ==| || [O.4.3] DCF_RET ||
+}                                                                                                                    // | || [O.4.3] END_DCF ||
+/** @brief Return immutable in-file fallback Hub policy card independent of O.4.1 overrides. */                      // | || [O.4.3] DOC_FCF ||
+static inline omnicode_prelude_cfg_t omni_prelude_fallback_cfg(void) {                                               // | || [O.4.3] FN_FCF  ||
+  const omnicode_prelude_cfg_t cfg = OMNI_PRELUDE_FALLBACK_CFG;                                                      // | || [O.4.3] FCF_VAL ||
+  return cfg;                                                                                                      // ==| || [O.4.3] FCF_RET ||
+}                                                                                                                    // | || [O.4.3] END_FCF ||
 /** @brief Returns true iff 8-bit Floor 0 mask satisfies topological DAG order (15 of 256). */                       // | || [O.4.3] DOC_COH ||
 static inline bool omni_prelude_mask_is_coherent(unsigned int mask) {                                                // | || [O.4.3] COH_FN  ||
   const unsigned int zero = (unsigned int)OMNI_PRELUDE_MASK_NONE;                                                    // | || [O.4.3] COH_ZRO ||
@@ -936,8 +971,11 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] FC_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SI_OPN  ||
     (OMNI_PRELUDE_HALT == -2) && (OMNI_PRELUDE_ROLLBACK == -1)                                                       // | || [A.1.1] SI_NEG  ||
-        && (OMNI_PRELUDE_AWAIT == 0) && (OMNI_PRELUDE_PROCEED == 1),                                                 // | || [A.1.1] SI_POS  ||
-    prelude_hub_si_lattice_pin, "-SI T4 lattice order (-2 < -1 < 0 < +1) must stay pinned"                           // | || [A.1.1] SI_MSG  ||
+        && (OMNI_PRELUDE_AWAIT == 0) && (OMNI_PRELUDE_PROCEED == 1)                                                  // | || [A.1.1] SI_POS  ||
+        && (OMNI_PRELUDE_SRC_FALLBACK == 0) && (OMNI_PRELUDE_SRC_CONFIG == 1)                                        // | || [A.1.1] SI_SR0  ||
+        && (OMNI_PRELUDE_SRC_DATA == 2) && (OMNI_PRELUDE_SRC_CONFIG_DATA == 3),                                      // | || [A.1.1] SI_SR1  ||
+    prelude_hub_si_lattice_pin,                                                                                      // | || [A.1.1] SI_ID   ||
+    "-SI T4 lattice (-2..+1) and 2-bit provenance (0..3) must stay pinned"                                           // | || [A.1.1] SI_MSG  ||
 );                                                                                                                 // ==| || [A.1.1] SI_PIN  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] CPI_OPN ||
     (OMNI_PRELUDE_CPI_TRIP == -2) && (OMNI_PRELUDE_CPI_THROW == -1)                                                  // | || [A.1.1] CPI_NEG ||
@@ -1193,29 +1231,37 @@ omni_prelude_validate_cfg(const omnicode_prelude_cfg_t *cfg) OMNI_NOEXCEPT {    
   OMNI_CLEAR_IF(full_auto, OMNI_PRELUDE_PROCEED);                                                                    // | || [A.2.2] VL_CLR  ||
   return OMNI_CATCH_OR(full_auto, OMNI_PRELUDE_PROCEED, OMNI_PRELUDE_AWAIT);                                       // ==| || [A.2.2] VL_RET  ||
 }                                                                                                                    // | || [A.2.2] END_VL  ||
-/** @brief Atomically resolve Hub policy card into caller sinks with zero mutation on any reject. */                 // | || [A.2.2] DOC_RS  ||
-OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.2.2] RET_RS  ||
-omni_prelude_resolve_cfg(                                                                                            // | || [A.2.2] FN_RS1  ||
-    const omnicode_prelude_cfg_t *cfg,                                                                               // | || [A.2.2] FN_RS2  ||
-    omnicode_prelude_cfg_t *OMNI_RESTRICT out_cfg,                                                                   // | || [A.2.2] FN_RS3  ||
-    omnicode_prelude_source_t *OMNI_RESTRICT out_src                                                                 // | || [A.2.2] FN_RS4  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [A.2.2] FN_RS5  ||
+/** @brief Atomically resolve Hub policy card with explicit caller provenance into stack sinks. */                   // | || [A.2.2] DOC_RSF ||
+OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.2.2] RET_RSF ||
+omni_prelude_resolve_cfg_from(                                                                                       // | || [A.2.2] FN_RF1  ||
+    const omnicode_prelude_cfg_t *cfg,                                                                               // | || [A.2.2] FN_RF2  ||
+    omnicode_prelude_source_t caller_src,                                                                            // | || [A.2.2] FN_RF2B ||
+    omnicode_prelude_cfg_t *OMNI_RESTRICT out_cfg,                                                                   // | || [A.2.2] FN_RF3  ||
+    omnicode_prelude_source_t *OMNI_RESTRICT out_src                                                                 // | || [A.2.2] FN_RF4  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [A.2.2] FN_RF5  ||
   const omnicode_prelude_cfg_t def_cfg = OMNI_PRELUDE_DEFAULT_CFG;                                                   // | || [A.2.2] RS_DEF  ||
   const omnicode_prelude_source_t flb_src = OMNI_CATCH_OR(                                                           // | || [A.2.2] RS_FS1  ||
       OMNI_PRELUDE_CFG_INJECTED > 0, OMNI_PRELUDE_SRC_CONFIG, OMNI_PRELUDE_SRC_FALLBACK);                            // | || [A.2.2] RS_FS2  ||
   enum omnicode_prelude_status st;                                                                                   // | || [A.2.2] RS_ST   ||
+  omnicode_prelude_source_t eff_src;                                                                                 // | || [A.2.2] EFF_SRC ||
   if (cfg != OMNI_NULL) {                                                                                            // | || [A.2.2] RS_EXP  ||
     st = omni_prelude_validate_cfg(cfg);                                                                             // | || [A.2.2] RS_VEX  ||
     OMNI_TRIPWIRE_GATE(st != OMNI_PRELUDE_HALT, OMNI_PRELUDE_HALT);                                                  // | || [A.2.2] RS_EHL  ||
     OMNI_THROW_IF(st == OMNI_PRELUDE_ROLLBACK, OMNI_PRELUDE_ROLLBACK);                                               // | || [A.2.2] RS_ERB  ||
-    OMNI_THROW_IF(out_cfg == OMNI_NULL, OMNI_PRELUDE_ROLLBACK);                                                      // | || [A.2.2] RS_ENL  ||
+    OMNI_THROW_IF((out_cfg == OMNI_NULL) || !omni_prelude_source_is_valid(caller_src),                               // | || [A.2.2] RS_ENL1 ||
+        OMNI_PRELUDE_ROLLBACK);                                                                                      // | || [A.2.2] RS_ENL2 ||
+    eff_src = omni_prelude_source_is_fallback(caller_src) ? OMNI_PRELUDE_SRC_DATA : caller_src;                      // | || [A.2.2] NRM_SRC ||
     *out_cfg = *cfg;                                                                                                 // | || [A.2.2] RS_WCF  ||
     if (out_src != OMNI_NULL) {                                                                                      // | || [A.2.2] RS_WS1  ||
-      *out_src = OMNI_PRELUDE_SRC_DATA;                                                                              // | || [A.2.2] RS_WS2  ||
+      *out_src = eff_src;                                                                                            // | || [A.2.2] RS_WS2  ||
     }                                                                                                                // | || [A.2.2] RS_WS3  ||
+    if (omni_prelude_source_has_config(eff_src)) {                                                                   // | || [A.2.2] RS_CFG1 ||
+      return OMNI_PRELUDE_AWAIT;                                                                                     // | || [A.2.2] RS_CFG2 ||
+    }                                                                                                                // | || [A.2.2] RS_CFG3 ||
     return st;                                                                                                       // | || [A.2.2] RS_ERT  ||
   }                                                                                                                  // | || [A.2.2] RS_EEX  ||
-  OMNI_THROW_IF(out_cfg == OMNI_NULL, OMNI_PRELUDE_ROLLBACK);                                                        // | || [A.2.2] RS_FNL  ||
+  OMNI_THROW_IF((out_cfg == OMNI_NULL) || !omni_prelude_source_is_valid(caller_src),                                 // | || [A.2.2] RS_FNL1 ||
+      OMNI_PRELUDE_ROLLBACK);                                                                                        // | || [A.2.2] RS_FNL2 ||
   st = omni_prelude_validate_cfg(&def_cfg);                                                                          // | || [A.2.2] RS_VDF  ||
   OMNI_TRIPWIRE_GATE(st >= OMNI_PRELUDE_AWAIT, OMNI_PRELUDE_HALT);                                                   // | || [A.2.2] RS_FHL  ||
   *out_cfg = def_cfg;                                                                                                // | || [A.2.2] RS_FDF  ||
@@ -1223,6 +1269,15 @@ omni_prelude_resolve_cfg(                                                       
     *out_src = flb_src;                                                                                              // | || [A.2.2] RS_FS4  ||
   }                                                                                                                  // | || [A.2.2] RS_FS5  ||
   return OMNI_PRELUDE_AWAIT;                                                                                       // ==| || [A.2.2] RS_FRT  ||
+}                                                                                                                    // | || [A.2.2] END_RSF ||
+/** @brief Atomically resolve Hub policy card into caller sinks with zero mutation on any reject. */                 // | || [A.2.2] DOC_RS  ||
+OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.2.2] RET_RS  ||
+omni_prelude_resolve_cfg(                                                                                            // | || [A.2.2] FN_RS1  ||
+    const omnicode_prelude_cfg_t *cfg,                                                                               // | || [A.2.2] FN_RS2  ||
+    omnicode_prelude_cfg_t *OMNI_RESTRICT out_cfg,                                                                   // | || [A.2.2] FN_RS3  ||
+    omnicode_prelude_source_t *OMNI_RESTRICT out_src                                                                 // | || [A.2.2] FN_RS4  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [A.2.2] FN_RS5  ||
+  return omni_prelude_resolve_cfg_from(cfg, OMNI_PRELUDE_SRC_DATA, out_cfg, out_src);                              // ==| || [A.2.2] RS_DL   ||
 }                                                                                                                    // | || [A.2.2] END_RS  ||
 /** @brief Sweep all 256 masks (15 coherent) & prove fault-inversion + zero-mutation invariants. */                  // | || [A.2.2] DOC_S2  ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.2.2] RET_S2  ||
@@ -1380,6 +1435,7 @@ extern "C" {                                                                    
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.3.2] RET_HTC ||
 omni_prelude_hub_triad_gate_core_(                                                                                   // | || [A.3.2] FN_HTC1 ||
     const omnicode_prelude_cfg_t *probe_cfg,                                                                         // | || [A.3.2] FN_HTC2 ||
+    omnicode_prelude_source_t caller_src,                                                                            // | || [A.3.2] FN_HCS  ||
     bool sec2_ok,                                                                                                    // | || [A.3.2] FN_HTC3 ||
     omnicode_prelude_cfg_t *OMNI_RESTRICT out_res,                                                                   // | || [A.3.2] FN_HTC4 ||
     omnicode_prelude_source_t *OMNI_RESTRICT out_src                                                                 // | || [A.3.2] FN_HTC5 ||
@@ -1393,11 +1449,13 @@ omni_prelude_hub_triad_gate_core_(                                              
   enum omnicode_prelude_status st;                                                                                   // | || [A.3.2] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.2] PRV_OK  ||
   OMNI_TRIPWIRE_GATE(sec2_ok, OMNI_PRELUDE_HALT);                                                                    // | || [A.3.2] S3_HLT  ||
-  st = omni_prelude_resolve_cfg(probe_cfg, &resolved, &src);                                                         // | || [A.3.2] RES_RUN ||
+  st = omni_prelude_resolve_cfg_from(probe_cfg, caller_src, &resolved, &src);                                        // | || [A.3.2] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_PRELUDE_HALT, OMNI_PRELUDE_HALT);                                                    // | || [A.3.2] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_PRELUDE_ROLLBACK, OMNI_PRELUDE_ROLLBACK);                                                 // | || [A.3.2] RBK_THW ||
   if (probe_cfg != OMNI_NULL) {                                                                                      // | || [A.3.2] EXP_IF  ||
-    prov_ok = (src == OMNI_PRELUDE_SRC_DATA) && (resolved.version_tag == probe_cfg->version_tag)                     // | || [A.3.2] PRV_D1  ||
+    const omnicode_prelude_source_t exp_src = omni_prelude_source_is_fallback(caller_src)                            // | || [A.3.2] PRV_S1  ||
+        ? OMNI_PRELUDE_SRC_DATA : caller_src;                                                                        // | || [A.3.2] PRV_S2  ||
+    prov_ok = (src == exp_src) && (resolved.version_tag == probe_cfg->version_tag)                                   // | || [A.3.2] PRV_D1  ||
         && (resolved.target_mask == probe_cfg->target_mask)                                                          // | || [A.3.2] PRV_D2  ||
         && (resolved.stage_flags == probe_cfg->stage_flags);                                                         // | || [A.3.2] PRV_D3  ||
   } else {                                                                                                           // | || [A.3.2] FLB_EL  ||
@@ -1418,7 +1476,7 @@ omni_prelude_hub_triad_gate_core_(                                              
  */                                                                                                                  // | || [A.3.2] DOC_HTG ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [A.3.2] RET_HTG ||
 omni_prelude_hub_triad_gate(const omnicode_prelude_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                 // | || [A.3.2] FN_HTG  ||
-  return omni_prelude_hub_triad_gate_core_(probe_cfg,                                                                // | || [A.3.2] HTG_G1  ||
+  return omni_prelude_hub_triad_gate_core_(probe_cfg, OMNI_PRELUDE_SRC_DATA,                                         // | || [A.3.2] HTG_G1  ||
       omni_prelude_hub_self_audit() == OMNI_PRELUDE_PROCEED, (omnicode_prelude_cfg_t *)OMNI_NULL,                    // | || [A.3.2] HTG_G2  ||
       (omnicode_prelude_source_t *)OMNI_NULL);                                                                     // ==| || [A.3.2] HTG_G3  ||
 }                                                                                                                    // | || [A.3.2] END_HTG ||
@@ -1495,17 +1553,21 @@ omni_prelude_hub_edge_probe(void) OMNI_NOEXCEPT {                               
       && (omni_prelude_t4_meet(OMNI_PRELUDE_AWAIT, OMNI_PRELUDE_ROLLBACK) == OMNI_PRELUDE_ROLLBACK)                  // | || [A.4.1] M_RB    ||
       && (omni_prelude_t4_meet(OMNI_PRELUDE_PROCEED, OMNI_PRELUDE_AWAIT) == OMNI_PRELUDE_AWAIT)                      // | || [A.4.1] M_AW    ||
       && (omni_prelude_t4_meet(OMNI_PRELUDE_PROCEED, OMNI_PRELUDE_PROCEED) == OMNI_PRELUDE_PROCEED);                 // | || [A.4.1] M_PR    ||
-  vd_st = omni_prelude_hub_triad_gate_core_(&void_cfg, true, (omnicode_prelude_cfg_t *)OMNI_NULL,                    // | || [A.4.1] RUN_VD1 ||
-      (omnicode_prelude_source_t *)OMNI_NULL);                                                                       // | || [A.4.1] RUN_VD2 ||
+  vd_st = omni_prelude_hub_triad_gate_core_(&void_cfg, OMNI_PRELUDE_SRC_DATA, true,                                  // | || [A.4.1] RUN_VD1 ||
+      (omnicode_prelude_cfg_t *)OMNI_NULL, (omnicode_prelude_source_t *)OMNI_NULL);                                  // | || [A.4.1] RUN_VD2 ||
   OMNI_TRIPWIRE_GATE(vd_st == OMNI_PRELUDE_HALT, OMNI_PRELUDE_HALT);                                                 // | || [A.4.1] VD_HLT  ||
-  gate_ok = (omni_prelude_hub_triad_gate_core_(&full_cfg, true, (omnicode_prelude_cfg_t *)OMNI_NULL,                 // | || [A.4.1] GT_PR1  ||
-                 (omnicode_prelude_source_t *)OMNI_NULL) == OMNI_PRELUDE_PROCEED)                                    // | || [A.4.1] GT_PR2  ||
-      && (omni_prelude_hub_triad_gate_core_(OMNI_NULL, true, (omnicode_prelude_cfg_t *)OMNI_NULL,                    // | || [A.4.1] GT_NL1  ||
-              (omnicode_prelude_source_t *)OMNI_NULL) == OMNI_PRELUDE_AWAIT)                                         // | || [A.4.1] GT_NL2  ||
-      && (omni_prelude_hub_triad_gate_core_(&part_cfg, true, (omnicode_prelude_cfg_t *)OMNI_NULL,                    // | || [A.4.1] GT_PT1  ||
-              (omnicode_prelude_source_t *)OMNI_NULL) == OMNI_PRELUDE_AWAIT)                                         // | || [A.4.1] GT_PT2  ||
-      && (omni_prelude_hub_triad_gate_core_(&bad_cfg, true, (omnicode_prelude_cfg_t *)OMNI_NULL,                     // | || [A.4.1] GT_BD1  ||
-              (omnicode_prelude_source_t *)OMNI_NULL) == OMNI_PRELUDE_ROLLBACK);                                     // | || [A.4.1] GT_BD2  ||
+  gate_ok = (omni_prelude_hub_triad_gate_core_(&full_cfg, OMNI_PRELUDE_SRC_DATA, true,                               // | || [A.4.1] GT_PR1  ||
+                 (omnicode_prelude_cfg_t *)OMNI_NULL, (omnicode_prelude_source_t *)OMNI_NULL)                        // | || [A.4.1] GT_PR2  ||
+                == OMNI_PRELUDE_PROCEED)                                                                             // | || [A.4.1] GT_PR3  ||
+      && (omni_prelude_hub_triad_gate_core_(OMNI_NULL, OMNI_PRELUDE_SRC_DATA, true,                                  // | || [A.4.1] GT_NL1  ||
+              (omnicode_prelude_cfg_t *)OMNI_NULL, (omnicode_prelude_source_t *)OMNI_NULL)                           // | || [A.4.1] GT_NL2  ||
+          == OMNI_PRELUDE_AWAIT)                                                                                     // | || [A.4.1] GT_NL3  ||
+      && (omni_prelude_hub_triad_gate_core_(&part_cfg, OMNI_PRELUDE_SRC_DATA, true,                                  // | || [A.4.1] GT_PT1  ||
+              (omnicode_prelude_cfg_t *)OMNI_NULL, (omnicode_prelude_source_t *)OMNI_NULL)                           // | || [A.4.1] GT_PT2  ||
+          == OMNI_PRELUDE_AWAIT)                                                                                     // | || [A.4.1] GT_PT3  ||
+      && (omni_prelude_hub_triad_gate_core_(&bad_cfg, OMNI_PRELUDE_SRC_DATA, true,                                   // | || [A.4.1] GT_BD1  ||
+              (omnicode_prelude_cfg_t *)OMNI_NULL, (omnicode_prelude_source_t *)OMNI_NULL)                           // | || [A.4.1] GT_BD2  ||
+          == OMNI_PRELUDE_ROLLBACK);                                                                                 // | || [A.4.1] GT_BD3  ||
   leaf_ok = ((unsigned int)OMNI_PRELUDE_ORDER_SEALED != 0U)                                                          // | || [A.4.1] LF_OR1  ||
       && ((unsigned int)OMNI_PRELUDE_BITS_SEALED != 0U)                                                              // | || [A.4.1] LF_BI1  ||
       && ((unsigned int)OMNI_PRELUDE_BYTES_SEALED != 0U)                                                             // | || [A.4.1] LF_BT1  ||
@@ -1537,10 +1599,10 @@ omni_prelude_hub_edge_probe(void) OMNI_NOEXCEPT {                               
 #endif                                                                                                               // | || [A.4.1] EP_ENF  ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | Floor 0 Hub Seam) ]--------------------- | || [A.4.2] DAR_MAP ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF4/0xF9 RBK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4.2] SIG_QUD ||
-// || | DAR_MAP 1: sec=A.1 | target=prelude.h:O.3..4   | res=R20 | code=T0.F0.PRELUDE.ERR_SEAL_BREACH_OR_VOID_HUB       | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=prelude.h:B.1..3   | res=R10 | code=T0.F0.PRELUDE.ERR_SEAL_BREACH_OR_VOID_HUB       | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=prelude.h:dag_gate | res=R15 | code=T0.F0.PRELUDE.ERR_INCOHERENT_STAGE_MASK (0xF4)  | || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=bedrock+floors1..7 | res=R5  | code=T0.F0.PRELUDE.ERR_INCOHERENT_STAGE_MASK (0xF4)  | || [A.4.2] DAR_EMR ||
+// || | DAR_MAP 1: sec=A.1 | target=prelude.h:O.3..4   | res=R20 | code=T0.F0.PRELUDE.ERR_TWIN_WING_SEAL | 0xF3         | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | target=prelude.h:B.1..3   | res=R10 | code=T0.F0.PRELUDE.ERR_VOID_HUB_CFG | 0xFF           | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | target=prelude.h:dag_gate | res=R15 | code=T0.F0.PRELUDE.ERR_INCOHERENT_MASK | 0xF9        | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=bedrock+floors1..7 | res=R5  | code=T0.F0.PRELUDE.ERR_NULL_HUB_SINK | 0xF4          | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Hub Arbiter | Z=0 PROOF ]-----------------+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes Hub sections via t4_meet(), Macro CPI- clarity & live VALID/SOUND Proof Sheet.          | || [A.5] DOC_WHAT  ||
@@ -1607,7 +1669,8 @@ omni_prelude_hub_audit_verdict(const omnicode_prelude_cfg_t *cfg) OMNI_NOEXCEPT 
       OMNI_CATCH_OR(tips_ok, omni_prelude_hub_sec1_always_pass(true), OMNI_PRELUDE_HALT);                            // | || [A.5.1] VRD_S1B ||
   const enum omnicode_prelude_status s2 = omni_prelude_hub_sec2_never_fail();                                        // | || [A.5.1] RUN_S2  ||
   const bool sa_ok = (omni_prelude_t4_meet(s1, s2) >= OMNI_PRELUDE_AWAIT);                                           // | || [A.5.1] RUN_SA  ||
-  const enum omnicode_prelude_status s3 = omni_prelude_hub_triad_gate_core_(cfg, sa_ok,                              // | || [A.5.1] CALL_3A ||
+  const enum omnicode_prelude_status s3 = omni_prelude_hub_triad_gate_core_(                                         // | || [A.5.1] CALL_30 ||
+      cfg, OMNI_PRELUDE_SRC_DATA, sa_ok,                                                                             // | || [A.5.1] CALL_3A ||
       (omnicode_prelude_cfg_t *)OMNI_NULL, (omnicode_prelude_source_t *)OMNI_NULL);                                  // | || [A.5.1] CALL_3B ||
   const enum omnicode_prelude_status s4 = omni_prelude_hub_edge_probe();                                             // | || [A.5.1] RUN_S4  ||
   const enum omnicode_prelude_status gnd = omni_prelude_t4_meet(s1, omni_prelude_t4_meet(s2, s4));                   // | || [A.5.1] RUN_GND ||
@@ -1668,6 +1731,7 @@ extern "C" {                                                                    
 /** @brief Single-pass Hub Flight Card synthesizer returning resolved cfg/src (1x resolve). */                       // | || [C.1.1] DOC_FCR ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status omni_prelude_flight_card_resolved_(                        // | || [C.1.1] FN_FCR1 ||
     const omnicode_prelude_cfg_t *cfg,                                                                               // | || [C.1.1] FN_FCR2 ||
+    omnicode_prelude_source_t caller_src,                                                                            // | || [C.1.1] FN_FCS  ||
     omnicode_prelude_flight_card_t *OMNI_RESTRICT out_card,                                                          // | || [C.1.1] FN_FCR3 ||
     omnicode_prelude_cfg_t *OMNI_RESTRICT out_res,                                                                   // | || [C.1.1] FN_FCR4 ||
     omnicode_prelude_source_t *OMNI_RESTRICT out_src                                                                 // | || [C.1.1] FN_FCR5 ||
@@ -1694,7 +1758,7 @@ OMNI_NODISCARD static inline enum omnicode_prelude_status omni_prelude_flight_ca
   s1 = OMNI_CATCH_OR(tips_ok, omni_prelude_hub_sec1_always_pass(true), OMNI_PRELUDE_HALT);                           // | || [C.1.1] RUN_S1  ||
   s2 = omni_prelude_hub_sec2_never_fail();                                                                           // | || [C.1.1] RUN_S2  ||
   s3 = omni_prelude_hub_triad_gate_core_(                                                                            // | || [C.1.1] RUN_S3A ||
-      cfg, omni_prelude_t4_meet(s1, s2) >= OMNI_PRELUDE_AWAIT, &res_cfg, &res_src);                                  // | || [C.1.1] RUN_S3B ||
+      cfg, caller_src, omni_prelude_t4_meet(s1, s2) >= OMNI_PRELUDE_AWAIT, &res_cfg, &res_src);                      // | || [C.1.1] RUN_S3B ||
   s4 = omni_prelude_hub_edge_probe();                                                                                // | || [C.1.1] RUN_S4  ||
   {                                                                                                                  // | || [C.1.1] RUN_M0  ||
     const enum omnicode_prelude_status gnd = omni_prelude_t4_meet(s1, omni_prelude_t4_meet(s2, s4));                 // | || [C.1.1] RUN_MG  ||
@@ -1729,28 +1793,38 @@ OMNI_NODISCARD static inline enum omnicode_prelude_status omni_prelude_flight_ca
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Build 20B Floor 0 Hub Flight Card preserving explicit 2-bit caller provenance (0..3). */                  // | || [C.1.1] DOC_FCF ||
+OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [C.1.1] RET_FCF ||
+omni_prelude_flight_card_from(                                                                                       // | || [C.1.1] FN_FCF1 ||
+    const omnicode_prelude_cfg_t *cfg,                                                                               // | || [C.1.1] FN_FCF2 ||
+    omnicode_prelude_source_t caller_src,                                                                            // | || [C.1.1] FN_FCF3 ||
+    omnicode_prelude_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_FCF4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCF5 ||
+  return omni_prelude_flight_card_resolved_(cfg, caller_src, out_card,                                               // | || [C.1.1] FCF_DL1 ||
+      (omnicode_prelude_cfg_t *)OMNI_NULL, (omnicode_prelude_source_t *)OMNI_NULL);                                // ==| || [C.1.1] FCF_DL2 ||
+}                                                                                                                    // | || [C.1.1] END_FCF ||
 /** @brief Build 20B Floor 0 Hub Flight Card over tips (0x57|0xAF=0xFF) & Block 4 A.1..A.5. */                       // | || [C.1.1] DOC_FC  ||
 OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [C.1.1] RET_FC  ||
 omni_prelude_flight_card(                                                                                            // | || [C.1.1] FN_FC1  ||
     const omnicode_prelude_cfg_t *cfg,                                                                               // | || [C.1.1] FN_FC2  ||
     omnicode_prelude_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_FC3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
-  return omni_prelude_flight_card_resolved_(cfg, out_card,                                                           // | || [C.1.1] FC_DL1  ||
-      (omnicode_prelude_cfg_t *)OMNI_NULL, (omnicode_prelude_source_t *)OMNI_NULL);                                // ==| || [C.1.1] FC_DL2  ||
+  return omni_prelude_flight_card_from(cfg, OMNI_PRELUDE_SRC_DATA, out_card);                                      // ==| || [C.1.1] FC_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
-/** @brief Sandwich-Effect Hub closing gate: routes through Block 4 Flight Card before commit. */                    // | || [C.1.1] DOC_EX  ||
-OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [C.1.1] RET_EX  ||
-omni_prelude_execute(                                                                                                // | || [C.1.1] FN_EX1  ||
-    const omnicode_prelude_cfg_t *cfg,                                                                               // | || [C.1.1] FN_EX2  ||
-    omnicode_prelude_cfg_t *OMNI_RESTRICT out_cfg,                                                                   // | || [C.1.1] FN_EX3  ||
-    omnicode_prelude_source_t *OMNI_RESTRICT out_src,                                                                // | || [C.1.1] FN_EX4  ||
-    omnicode_prelude_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_EX5  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+/** @brief Sandwich-Effect Hub closing gate preserving explicit 2-bit caller provenance (0..3). */                   // | || [C.1.1] DOC_EXF ||
+OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [C.1.1] RET_EXF ||
+omni_prelude_execute_from(                                                                                           // | || [C.1.1] FN_EF1  ||
+    const omnicode_prelude_cfg_t *cfg,                                                                               // | || [C.1.1] FN_EF2  ||
+    omnicode_prelude_source_t caller_src,                                                                            // | || [C.1.1] FN_EF2B ||
+    omnicode_prelude_cfg_t *OMNI_RESTRICT out_cfg,                                                                   // | || [C.1.1] FN_EF3  ||
+    omnicode_prelude_source_t *OMNI_RESTRICT out_src,                                                                // | || [C.1.1] FN_EF4  ||
+    omnicode_prelude_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_EF5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EF6  ||
   omnicode_prelude_flight_card_t card;                                                                               // | || [C.1.1] EX_CRD  ||
   omnicode_prelude_cfg_t res_cfg = OMNI_PRELUDE_DEFAULT_CFG;                                                         // | || [C.1.1] EX_RCF  ||
   omnicode_prelude_source_t res_src = OMNI_PRELUDE_SRC_FALLBACK;                                                     // | || [C.1.1] EX_RSR  ||
   const enum omnicode_prelude_status card_st =                                                                       // | || [C.1.1] EX_BL1  ||
-      omni_prelude_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                            // | || [C.1.1] EX_BL2  ||
+      omni_prelude_flight_card_resolved_(cfg, caller_src, &card, &res_cfg, &res_src);                                // | || [C.1.1] EX_BL2  ||
   enum omnicode_prelude_status final_st;                                                                             // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_PRELUDE_HALT);                                              // | || [C.1.1] EX_WHL  ||
@@ -1770,6 +1844,16 @@ omni_prelude_execute(                                                           
   if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
   if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
   return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
+}                                                                                                                    // | || [C.1.1] END_EXF ||
+/** @brief Sandwich-Effect Hub closing gate: routes through Block 4 Flight Card before commit. */                    // | || [C.1.1] DOC_EX  ||
+OMNI_NODISCARD static inline enum omnicode_prelude_status                                                            // | || [C.1.1] RET_EX  ||
+omni_prelude_execute(                                                                                                // | || [C.1.1] FN_EX1  ||
+    const omnicode_prelude_cfg_t *cfg,                                                                               // | || [C.1.1] FN_EX2  ||
+    omnicode_prelude_cfg_t *OMNI_RESTRICT out_cfg,                                                                   // | || [C.1.1] FN_EX3  ||
+    omnicode_prelude_source_t *OMNI_RESTRICT out_src,                                                                // | || [C.1.1] FN_EX4  ||
+    omnicode_prelude_flight_card_t *OMNI_RESTRICT out_card                                                           // | || [C.1.1] FN_EX5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+  return omni_prelude_execute_from(cfg, OMNI_PRELUDE_SRC_DATA, out_cfg, out_src, out_card);                        // ==| || [C.1.1] EX_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Count mounted Floor 0 leaves via bits.h omni_popcount32 (returns 8 once sealed). */                       // | || [C.1.1] DOC_CNT ||
 OMNI_NODISCARD static inline uint8_t omni_prelude_active_leaf_count(void) OMNI_NOEXCEPT {                            // | || [C.1.1] FN_CNT  ||

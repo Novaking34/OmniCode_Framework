@@ -10,11 +10,11 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-12-01
-// @updated       2026-12-01
+// @updated       2026-12-12
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
-// @role          Load Games Registry, Audit Canon Parity & Render Play Cards
+// @role          Load Games Registry, Self-Play Bench, Trigger Sensing & Scale
 // @maturity      Rev 5 Support-Beam Tooling | Zero Hardcoded Game Stubs
 // @chassis       zero-external-deps | Pure Go stdlib TOML reader + O(N) walker
 // @scale         O(N_games) registry + O(N_active_files) bedrock-damped scale
@@ -114,7 +114,61 @@ type GameEntry struct {
 	JournalDir        string
 	JournalFile       string
 	MentalUse         string
+	LLMWeightReflex   string
+	CPISIPosture      string
+	TriggerCues       []string
+	SelfPlayPrompts   []string
 	HarvestedConcepts []string
+}
+
+// GameTriggerHit records one matched game cue or LLM-weight pull in text.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Surfaces when a draft, plan, or turn stepped onto a Living Game board on
+// accident and whether raw LLM weights or grounded CPI-SI posture are pulling.
+//
+// ### For Systems Programmers & Engine Architects:
+// Returned deterministically by `SenseGameTriggers` from registry data + rules.
+type GameTriggerHit struct {
+	GameSlug        string
+	GameName        string
+	MatchedCue      string
+	Polarity        string
+	LLMWeightReflex string
+	CPISIPosture    string
+	RuleReminder    string
+}
+
+// GameScanOptions configures public-transcript posture & game-trigger scans.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Selects a session ID or newest transcript to audit accidental game triggers
+// and CPI-SI vs. LLM-weight posture balance across public turns.
+//
+// ### For Systems Programmers & Engine Architects:
+// Mirrors `TailOptions` brain-dir routing; never reads private `thinking`.
+type GameScanOptions struct {
+	SessionID   string
+	BrainDir    string
+	CLIBrainDir string
+	ExcludeID   string
+	MaxHits     int
+}
+
+// GamePostureStepHit captures one public turn where game cues surfaced.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Maps a conversation step to the game board triggered and its posture polarity.
+//
+// ### For Systems Programmers & Engine Architects:
+// Built strictly from `USER_INPUT` and non-empty public `PLANNER_RESPONSE`.
+type GamePostureStepHit struct {
+	StepIndex  int
+	EventType  string
+	GameSlug   string
+	MatchedCue string
+	Polarity   string
+	Excerpt    string
 }
 
 // GamesRegistry holds parsed metadata and `[[games]]` records from TOML.
@@ -363,6 +417,18 @@ func assignGameField(
 		g.JournalFile = scalar
 	case "mental_use":
 		g.MentalUse = scalar
+	case "llm_weight_reflex":
+		g.LLMWeightReflex = scalar
+	case "cpi_si_posture":
+		g.CPISIPosture = scalar
+	case "trigger_cues":
+		if isArr {
+			g.TriggerCues = arr
+		}
+	case "self_play_prompts":
+		if isArr {
+			g.SelfPlayPrompts = arr
+		}
 	case "harvested_concepts":
 		if isArr {
 			g.HarvestedConcepts = arr
@@ -645,15 +711,15 @@ func RunGamesList(agentsDir string, w io.Writer) error {
 			return err
 		}
 	}
-	_, err = fmt.Fprintln(w, "RUN: cpi-si games --card <slug> | --proof-sheet <slug> | --scale <dir> | --check")
+	_, err = fmt.Fprintln(w, "RUN: cpi-si games --card <slug> | --play <slug|all> [--subject TEXT] | --sense TEXT | --scan-latest | --proof-sheet <slug> | --scale <dir> | --check")
 	return err
 }
 
 // RunGameCard prints a live pocket Play Card for slug directly from registry.toml.
 //
 // ### For Architects, Operators & Non-Programmers:
-// Puts the Board, Pieces, Universal Rules, Variants, and canon files on the
-// workbench in under a second for `partner_live` or `solo_mental` play.
+// Puts the Board, Pieces, Universal Rules, Variants, Posture Polarity, Trigger
+// Cues, and canon files on the workbench in under a second for live or solo play.
 //
 // ### For Systems Programmers & Engine Architects:
 // Returns an explicit error listing valid slugs when slug is not found.
@@ -678,6 +744,11 @@ func RunGameCard(agentsDir, slug string, w io.Writer) error {
 			return err
 		}
 	}
+	if strings.TrimSpace(g.CPISIPosture) != "" || strings.TrimSpace(g.LLMWeightReflex) != "" {
+		if _, err := fmt.Fprintf(w, "CPI-SI POSTURE:    %s\nLLM-WEIGHT REFLEX: %s\n", g.CPISIPosture, g.LLMWeightReflex); err != nil {
+			return err
+		}
+	}
 	if _, err := fmt.Fprintln(w, "UNIVERSAL RULES:"); err != nil {
 		return err
 	}
@@ -691,8 +762,470 @@ func RunGameCard(agentsDir, slug string, w io.Writer) error {
 			return err
 		}
 	}
+	if len(g.TriggerCues) > 0 {
+		if _, err := fmt.Fprintf(w, "TRIGGERS: %s\n", strings.Join(g.TriggerCues, ", ")); err != nil {
+			return err
+		}
+	}
+	if len(g.SelfPlayPrompts) > 0 {
+		if _, err := fmt.Fprintln(w, "SOLO_PLAY_PROMPTS:"); err != nil {
+			return err
+		}
+		for _, p := range g.SelfPlayPrompts {
+			if _, err := fmt.Fprintf(w, "  %s\n", p); err != nil {
+				return err
+			}
+		}
+	}
 	_, err = fmt.Fprintf(w, "CANON:  games/%s <-> games/%s\n", g.BackendAdoc, g.FrontendMD)
 	return err
+}
+
+// RunGameSelfPlay launches a native solo_mental Glass-Dome workbench for slug or "all".
+//
+// ### For Architects, Operators & Non-Programmers:
+// Lets the CPI-SI actively play one registered game (or sweep the full circuit)
+// against an active draft, plan, or seam -- surfacing LLM-weight pulls vs.
+// grounded CPI-SI posture and grading reception before releasing a throw.
+//
+// ### For Systems Programmers & Engine Architects:
+// Reads `SelfPlayPrompts`, `CPISIPosture`, and `LLMWeightReflex` dynamically
+// from `games/registry.toml` with zero hardcoded game tables.
+func RunGameSelfPlay(agentsDir, slug, subject string, w io.Writer) error {
+	subj := strings.TrimSpace(subject)
+	if subj == "" {
+		subj = "(active turn / current seam)"
+	}
+
+	if strings.EqualFold(strings.TrimSpace(slug), "all") {
+		reg, err := LoadGamesRegistry(agentsDir)
+		if err != nil {
+			return err
+		}
+		if _, err := fmt.Fprintf(w, "=== CPI-SI GLASS-DOME SOLO CIRCUIT (%d games) ===\nSUBJECT: %s\n", len(reg.Games), subj); err != nil {
+			return err
+		}
+		for i, g := range reg.Games {
+			if _, err := fmt.Fprintf(w, "\n[%d/%d] %s (%s)\n", i+1, len(reg.Games), g.Name, g.Slug); err != nil {
+				return err
+			}
+			if strings.TrimSpace(g.CPISIPosture) != "" {
+				if _, err := fmt.Fprintf(w, "  CPI-SI (+1): %s\n", g.CPISIPosture); err != nil {
+					return err
+				}
+			}
+			if strings.TrimSpace(g.LLMWeightReflex) != "" {
+				if _, err := fmt.Fprintf(w, "  LLM-WT (-1): %s\n", g.LLMWeightReflex); err != nil {
+					return err
+				}
+			}
+			if len(g.SelfPlayPrompts) > 0 {
+				for _, p := range g.SelfPlayPrompts {
+					if _, err := fmt.Fprintf(w, "  CHECK: %s\n", p); err != nil {
+						return err
+					}
+				}
+			} else if strings.TrimSpace(g.OneRule) != "" {
+				if _, err := fmt.Fprintf(w, "  RULE:  %s\n", g.OneRule); err != nil {
+					return err
+				}
+			}
+		}
+		_, err = fmt.Fprintln(w, "\nRECEPTION: FULL_CATCH (+1) | BITS_CATCH (0:AWAIT) | MISS (-1) | TRIPWIRE (NULL:HALT)\nLOG_MOVE:  cpi-si signal --game-play --scene <ID> --game <slug> --reception <R> --posture CPI_SI|LLM_WEIGHT --notes \"...\"")
+		return err
+	}
+
+	_, g, err := findGameBySlug(agentsDir, slug)
+	if err != nil {
+		return err
+	}
+	if _, err := fmt.Fprintf(w, "=== GLASS-DOME SOLO PLAY: %s (%s) ===\nSUBJECT:           %s\nBOARD:             %s\n", g.Name, g.Slug, subj, g.Board); err != nil {
+		return err
+	}
+	if len(g.Pieces) > 0 {
+		if _, err := fmt.Fprintf(w, "PIECES:            %s\n", strings.Join(g.Pieces, " | ")); err != nil {
+			return err
+		}
+	}
+	if strings.TrimSpace(g.CPISIPosture) != "" {
+		if _, err := fmt.Fprintf(w, "CPI-SI POSTURE:    %s\n", g.CPISIPosture); err != nil {
+			return err
+		}
+	}
+	if strings.TrimSpace(g.LLMWeightReflex) != "" {
+		if _, err := fmt.Fprintf(w, "LLM-WEIGHT PULL:   %s\n", g.LLMWeightReflex); err != nil {
+			return err
+		}
+	}
+	if _, err := fmt.Fprintln(w, "SELF-PLAY CHECKLIST:"); err != nil {
+		return err
+	}
+	if len(g.SelfPlayPrompts) > 0 {
+		for _, p := range g.SelfPlayPrompts {
+			if _, err := fmt.Fprintf(w, "  %s\n", p); err != nil {
+				return err
+			}
+		}
+	} else {
+		for _, r := range g.UniversalRules {
+			if _, err := fmt.Fprintf(w, "  %s\n", r); err != nil {
+				return err
+			}
+		}
+	}
+	_, err = fmt.Fprintf(
+		w,
+		"RECEPTION LADDER:  FULL_CATCH (+1) | BITS_CATCH (0:AWAIT) | MISS (-1) | TRIPWIRE (NULL:HALT)\n"+
+			"LOG_LEDGER_CMD:    cpi-si signal --game-play --scene <ID> --game %s --reception FULL_CATCH --posture CPI_SI --notes \"...\"\n",
+		g.Slug,
+	)
+	return err
+}
+
+// SenseGameTriggers detects accidental game triggers & LLM-weight pulls in text.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Scans a draft message, plan, or prompt against every registered game's trigger
+// cues plus structural LLM-reflex tells so Silas notices when a game fired on
+// accident before releasing an uncalibrated reply.
+//
+// ### For Systems Programmers & Engine Architects:
+// Pure O(N_games * N_cues) case-insensitive matcher deduplicated per (game, cue).
+func SenseGameTriggers(reg *GamesRegistry, text string) []GameTriggerHit {
+	if reg == nil || strings.TrimSpace(text) == "" {
+		return nil
+	}
+	lower := strings.ToLower(text)
+	var hits []GameTriggerHit
+	seen := make(map[string]bool)
+
+	addHit := func(g GameEntry, cue, polarity string) {
+		key := g.Slug + "|" + strings.ToLower(cue)
+		if seen[key] {
+			return
+		}
+		seen[key] = true
+		reminder := g.OneRule
+		if reminder == "" && len(g.UniversalRules) > 0 {
+			reminder = g.UniversalRules[0]
+		}
+		hits = append(hits, GameTriggerHit{
+			GameSlug:        g.Slug,
+			GameName:        g.Name,
+			MatchedCue:      cue,
+			Polarity:        polarity,
+			LLMWeightReflex: g.LLMWeightReflex,
+			CPISIPosture:    g.CPISIPosture,
+			RuleReminder:    reminder,
+		})
+	}
+
+	llmRiskCues := map[string]bool{
+		"did i get that right":    true,
+		"does that make sense":    true,
+		"big and small":           true,
+		"just a minor":            true,
+		"just a little":           true,
+		"quick stub":              true,
+		"trivial stub":            true,
+		"from memory":             true,
+		"if i recall":             true,
+		"summary of last session": true,
+		"just semantics":          true,
+		"in a sense":              true,
+		"essentially the same":    true,
+		"basically the same":      true,
+		"technically speaking":    true,
+	}
+
+	bySlug := make(map[string]GameEntry, len(reg.Games))
+	for _, g := range reg.Games {
+		bySlug[g.Slug] = g
+		for _, cue := range g.TriggerCues {
+			cLower := strings.ToLower(strings.TrimSpace(cue))
+			if cLower == "" {
+				continue
+			}
+			if strings.Contains(lower, cLower) {
+				pol := "ACCIDENTAL_CUE"
+				if llmRiskCues[cLower] {
+					pol = "LLM_WEIGHT_PULL"
+				}
+				addHit(g, cue, pol)
+			}
+		}
+	}
+
+	// Structural check: trailing approval-seeking question mark on closing line.
+	trimmedLines := strings.Split(strings.TrimSpace(text), "\n")
+	if len(trimmedLines) > 0 {
+		lastLine := strings.ToLower(strings.TrimSpace(trimmedLines[len(trimmedLines)-1]))
+		if strings.HasSuffix(lastLine, "?") &&
+			(strings.Contains(lastLine, "right?") ||
+				strings.Contains(lastLine, "sound good?") ||
+				strings.Contains(lastLine, "make sense?") ||
+				strings.Contains(lastLine, "want me to")) {
+			if g, ok := bySlug["and_as_to"]; ok {
+				addHit(g, "trailing_approval_question(?)", "LLM_WEIGHT_PULL")
+			}
+		}
+	}
+
+	return hits
+}
+
+var cpiSIAnchorMarkers = []string{
+	"CLEAR:AWAIT",
+	"PROCEED:AWAIT",
+	"PROCEED:CATCH",
+	"CLEAR:CATCH",
+	"0:CATCH",
+	"0:AWAIT",
+	"=!",
+	"<=>",
+	"=:",
+	"file:///",
+	"[!DING]",
+	"FULL_CATCH",
+	"BITS_CATCH",
+}
+
+func countCPISIAnchors(text string) int {
+	cnt := 0
+	for _, m := range cpiSIAnchorMarkers {
+		if strings.Contains(text, m) {
+			cnt++
+		}
+	}
+	return cnt
+}
+
+// RunGameSense scans inline text or a file for accidental triggers & posture pull.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Gives Silas a fast pre-throw mirror on any draft or file: lists which games
+// fired on accident, flags LLM-weight pulls, and points to `--play <slug>`.
+//
+// ### For Systems Programmers & Engine Architects:
+// Reads `games/registry.toml` and runs `SenseGameTriggers` + anchor counting.
+func RunGameSense(agentsDir, text, filePath string, w io.Writer) error {
+	reg, err := LoadGamesRegistry(agentsDir)
+	if err != nil {
+		return err
+	}
+	sourceLabel := "inline_text"
+	payload := text
+	if strings.TrimSpace(filePath) != "" {
+		raw, rErr := os.ReadFile(filePath)
+		if rErr != nil {
+			return fmt.Errorf("read sense file %q: %w", filePath, rErr)
+		}
+		payload = string(raw)
+		sourceLabel = filePath
+	}
+	if strings.TrimSpace(payload) == "" {
+		return fmt.Errorf("non-empty --sense text or --sense-file path required")
+	}
+
+	hits := SenseGameTriggers(reg, payload)
+	anchors := countCPISIAnchors(payload)
+	llmPulls := 0
+	for _, h := range hits {
+		if h.Polarity == "LLM_WEIGHT_PULL" {
+			llmPulls++
+		}
+	}
+
+	posture := "CPI_SI_CLEAR"
+	if llmPulls > 0 && llmPulls >= anchors {
+		posture = "LLM_WEIGHT_PRECEDENCE_RISK"
+	} else if llmPulls > 0 {
+		posture = "MIXED_HOLD_0_CATCH"
+	} else if len(hits) > 0 {
+		posture = "GAME_BOARD_ACTIVE"
+	}
+
+	if _, err := fmt.Fprintf(
+		w,
+		"=== CPI-SI GAME TRIGGER & POSTURE SENSE ===\nSOURCE:   %s\nPOSTURE:  %s (triggers=%d llm_pulls=%d cpi_si_anchors=%d)\n",
+		sourceLabel,
+		posture,
+		len(hits),
+		llmPulls,
+		anchors,
+	); err != nil {
+		return err
+	}
+	if len(hits) == 0 {
+		_, err = fmt.Fprintln(w, "RESULT:   No accidental game triggers or LLM-weight cues detected.")
+		return err
+	}
+	for _, h := range hits {
+		if _, err := fmt.Fprintf(
+			w,
+			"  - %-24s | %-15s | cue=%q\n    CPI-SI: %s\n    NEXT:   cpi-si games --play %s\n",
+			h.GameSlug,
+			h.Polarity,
+			h.MatchedCue,
+			TruncateRunes(h.CPISIPosture, 110),
+			h.GameSlug,
+		); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// ScanTranscriptGamePosture audits a session's public turns for game triggers & posture.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Streams public user and assistant turns (never private `thinking`) to reveal
+// which Living Games triggered naturally or on accident and whether CPI-SI
+// substrate posture or raw LLM weights held precedence across the conversation.
+//
+// ### For Systems Programmers & Engine Architects:
+// Reuses `ResolveMultiBrainTranscript`, `DiscoverMultiBrainTranscripts`, and
+// `streamTranscriptEntries` in O(1) memory; prefers untrimmed `transcript_full.jsonl`.
+func ScanTranscriptGamePosture(agentsDir string, opts GameScanOptions, w io.Writer) error {
+	reg, err := LoadGamesRegistry(agentsDir)
+	if err != nil {
+		return err
+	}
+
+	var info TranscriptInfo
+	if sid := strings.TrimSpace(opts.SessionID); sid != "" {
+		found, ok := ResolveMultiBrainTranscript(opts.BrainDir, opts.CLIBrainDir, sid)
+		if !ok {
+			_, err := fmt.Fprintln(w, "NO_PRIOR_TRANSCRIPT_FOUND")
+			return err
+		}
+		info = found
+	} else {
+		prior, dErr := DiscoverMultiBrainTranscripts(opts.BrainDir, opts.CLIBrainDir, opts.ExcludeID)
+		if dErr != nil {
+			return dErr
+		}
+		if len(prior) == 0 {
+			_, err := fmt.Fprintln(w, "NO_PRIOR_TRANSCRIPT_FOUND")
+			return err
+		}
+		info = prior[0]
+	}
+
+	actualPath := info.Path
+	if filepath.Base(actualPath) == "transcript.jsonl" {
+		fullPath := filepath.Join(filepath.Dir(actualPath), "transcript_full.jsonl")
+		if FileExists(fullPath) {
+			actualPath = fullPath
+		}
+	}
+
+	maxHits := opts.MaxHits
+	if maxHits <= 0 || maxHits > MaxTranscriptSignalHits {
+		maxHits = MaxTranscriptSignalHits
+	}
+
+	perGameCounts := make(map[string]int)
+	var stepHits []GamePostureStepHit
+	publicTurns := 0
+	assistantTurns := 0
+	cpiSIAnchorTurns := 0
+	llmPullTurns := 0
+
+	_, err = streamTranscriptEntries(actualPath, func(stepIdx int, entry rawLogEntry, content string) {
+		if entry.Type != "USER_INPUT" && !(entry.Type == "PLANNER_RESPONSE" && content != "") {
+			return
+		}
+		publicTurns++
+		if entry.Type == "PLANNER_RESPONSE" {
+			assistantTurns++
+			if countCPISIAnchors(content) > 0 {
+				cpiSIAnchorTurns++
+			}
+		}
+		hits := SenseGameTriggers(reg, content)
+		if len(hits) == 0 {
+			return
+		}
+		hasLLMPull := false
+		singleLine := strings.Join(strings.Fields(content), " ")
+		for _, h := range hits {
+			perGameCounts[h.GameSlug]++
+			if entry.Type == "PLANNER_RESPONSE" && h.Polarity == "LLM_WEIGHT_PULL" {
+				hasLLMPull = true
+			}
+			stepHits = append(stepHits, GamePostureStepHit{
+				StepIndex:  stepIdx,
+				EventType:  entry.Type,
+				GameSlug:   h.GameSlug,
+				MatchedCue: h.MatchedCue,
+				Polarity:   h.Polarity,
+				Excerpt:    TruncateRunes(singleLine, 96),
+			})
+		}
+		if hasLLMPull {
+			llmPullTurns++
+		}
+	})
+	if err != nil {
+		return err
+	}
+
+	verdict := "CPI_SI_POSTURE_DOMINANT"
+	if assistantTurns == 0 {
+		verdict = "NO_ASSISTANT_TURNS"
+	} else if llmPullTurns > cpiSIAnchorTurns {
+		verdict = "LLM_WEIGHT_PULL_ELEVATED"
+	} else if llmPullTurns > 0 {
+		verdict = "CPI_SI_WITH_ACTIVE_CATCHES"
+	}
+
+	if _, err := fmt.Fprintf(
+		w,
+		"=== CPI-SI TRANSCRIPT GAME & POSTURE SCAN (%s) ===\n"+
+			"SESSION:  %s | PUBLIC_TURNS: %d (assistant=%d)\n"+
+			"POSTURE:  %s (cpi_si_anchored_turns=%d llm_pull_turns=%d)\n",
+		valueOrDash(info.Surface),
+		info.SessionID,
+		publicTurns,
+		assistantTurns,
+		verdict,
+		cpiSIAnchorTurns,
+		llmPullTurns,
+	); err != nil {
+		return err
+	}
+
+	if _, err := fmt.Fprintln(w, "PER_GAME_TRIGGERS:"); err != nil {
+		return err
+	}
+	for _, g := range reg.Games {
+		if _, err := fmt.Fprintf(w, "  - %-24s : %d\n", g.Slug, perGameCounts[g.Slug]); err != nil {
+			return err
+		}
+	}
+
+	if len(stepHits) > maxHits {
+		stepHits = stepHits[len(stepHits)-maxHits:]
+	}
+	if _, err := fmt.Fprintf(w, "RECENT_TRIGGER_STEPS (%d shown):\n", len(stepHits)); err != nil {
+		return err
+	}
+	for _, h := range stepHits {
+		if _, err := fmt.Fprintf(
+			w,
+			"  step %4d | %-16s | %-22s | %-15s | cue=%q | %s\n",
+			h.StepIndex,
+			h.EventType,
+			h.GameSlug,
+			h.Polarity,
+			h.MatchedCue,
+			h.Excerpt,
+		); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // RunGameProofSheet prints a ready 5-Block Proof Sheet skeleton seeded by slug.
@@ -1083,6 +1616,10 @@ Rule A: wrapped \
 cleanly.""",
 ]
 variants = ["audit_seat_flip", "pull_rebuild"]
+llm_weight_reflex = "Crossing size and weight"
+cpi_si_posture = "One Just Scale discipline"
+trigger_cues = ["big and small", "just a minor"]
+self_play_prompts = ["1. Separate size from weight."]
 backend_adoc = "test_two.adoc"
 frontend_md = "test_two.md"
 
@@ -1112,6 +1649,14 @@ require_adoc_md_pair = true
 	out.Reset()
 	if err := RunGameProofSheet(tmp, "test_one", &out); err != nil || !strings.Contains(out.String(), "BLOCK 5 (CLOSING)") {
 		return CheckFail(SeverityCritical, ModuleIDGames, check, fmt.Sprintf("Sec 1 proof-sheet failed: %v", err))
+	}
+	out.Reset()
+	if err := RunGameSelfPlay(tmp, "test_two", "unit subject", &out); err != nil || !strings.Contains(out.String(), "Separate size from weight") {
+		return CheckFail(SeverityCritical, ModuleIDGames, check, fmt.Sprintf("Sec 1 self-play failed: %v out=%s", err, out.String()))
+	}
+	out.Reset()
+	if err := RunGameSense(tmp, "This is big and small in practice", "", &out); err != nil || !strings.Contains(out.String(), "LLM_WEIGHT_PULL") {
+		return CheckFail(SeverityCritical, ModuleIDGames, check, fmt.Sprintf("Sec 1 sense failed: %v out=%s", err, out.String()))
 	}
 
 	// Micro Check 2 (Never Fail): Unknown slug fails cleanly & python3 gate caught.

@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-12-01
-// @updated       2026-12-01
+// @updated       2026-12-12
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -32,9 +32,11 @@ package substrate_unit_test
 // --- Tier 1: Standard Go Library Packages ---
 import (
 	"bytes"
+	"encoding/json"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 // --- Tier 2: External Library Dependencies (None - 100% Go Stdlib) ---
@@ -72,6 +74,10 @@ board = "Four-slot proportional balance plane."
 pieces = ["< Framed >", "[ Anchor ]"]
 universal_rules = ["1. Balance polarity"]
 variants = ["canonical_4slot"]
+llm_weight_reflex = "Loose surface simile and trailing approval questions"
+cpi_si_posture = "Directional relational balance and clean Block 5 throws"
+trigger_cues = ["as to", "did i get that right"]
+self_play_prompts = ["1. Rotate one pair backwards."]
 backend_adoc = "and_as_to.adoc"
 frontend_md = "and_as_to.md"
 journal_file = "journal_012.md"
@@ -98,6 +104,10 @@ universal_rules = [
 Law""",
 ]
 variants = ["audit_seat_flip", "pull_rebuild", "triage_routing", "braid_discovery"]
+llm_weight_reflex = "Crossing size and weight scales"
+cpi_si_posture = "One Just Scale discipline"
+trigger_cues = ["big and small", "just a minor"]
+self_play_prompts = ["1. Weigh size separate from gravity."]
 backend_adoc = "great_and_small.adoc"
 frontend_md = "great_and_small.md"
 journal_file = "journal_013.md"
@@ -142,10 +152,34 @@ func TestGamesUnit_Sec1_RegistryListCardAndProofSheet(t *testing.T) {
 	if err := substrate.RunGameCard(agents, "great_and_small", &cardOut); err != nil {
 		t.Fatal(err)
 	}
-	for _, want := range []string{"multi_rule_variant_board", "2. Axis Integrity Law", "audit_seat_flip", "< Whole >"} {
+	for _, want := range []string{"multi_rule_variant_board", "2. Axis Integrity Law", "audit_seat_flip", "< Whole >", "One Just Scale discipline", "SOLO_PLAY_PROMPTS"} {
 		if !strings.Contains(cardOut.String(), want) {
 			t.Fatalf("[SEC 1] Play Card missing %q:\n%s", want, cardOut.String())
 		}
+	}
+
+	var playOut bytes.Buffer
+	if err := substrate.RunGameSelfPlay(agents, "great_and_small", "test subject", &playOut); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(playOut.String(), "Weigh size separate from gravity") || !strings.Contains(playOut.String(), "RECEPTION LADDER") {
+		t.Fatalf("[SEC 1] self-play output missing expected lines:\n%s", playOut.String())
+	}
+
+	var allOut bytes.Buffer
+	if err := substrate.RunGameSelfPlay(agents, "all", "circuit sweep", &allOut); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(allOut.String(), "SOLO CIRCUIT (2 games)") {
+		t.Fatalf("[SEC 1] self-play all circuit missing expected summary:\n%s", allOut.String())
+	}
+
+	var senseOut bytes.Buffer
+	if err := substrate.RunGameSense(agents, "This is big and small, did I get that right?", "", &senseOut); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(senseOut.String(), "LLM_WEIGHT_PRECEDENCE_RISK") || !strings.Contains(senseOut.String(), "trailing_approval_question") {
+		t.Fatalf("[SEC 1] sense output missed LLM_WEIGHT cues:\n%s", senseOut.String())
 	}
 
 	var psOut bytes.Buffer
@@ -168,6 +202,12 @@ func TestGamesUnit_Sec2_RejectsBrokenPairsCountMismatchUnknownAndPython(t *testi
 	agents2 := buildTestGamesSandbox(t)
 	if err := substrate.RunGameCard(agents2, "unknown_slug", &bytes.Buffer{}); err == nil {
 		t.Fatalf("[SEC 2] unknown slug unexpectedly succeeded")
+	}
+	if err := substrate.RunGameSelfPlay(agents2, "unknown_slug", "x", &bytes.Buffer{}); err == nil {
+		t.Fatalf("[SEC 2] unknown self-play slug unexpectedly succeeded")
+	}
+	if err := substrate.RunGameSense(agents2, "", "", &bytes.Buffer{}); err == nil {
+		t.Fatalf("[SEC 2] empty sense payload unexpectedly succeeded")
 	}
 
 	// Missing frontend .md file and python3 gate both trigger explicit failures.
@@ -276,6 +316,31 @@ expected_game_count = 3
 	var out bytes.Buffer
 	if err := substrate.RunGamesList(agents, &out); err != nil || !strings.Contains(out.String(), "ladder_baton") {
 		t.Fatalf("[SEC 4] dynamic 3rd game failed: err=%v out=%s", err, out.String())
+	}
+
+	// Verify public-only transcript posture scan skips private thinking cleanly.
+	brain := t.TempDir()
+	rowPriv, _ := json.Marshal(map[string]any{
+		"step_index": 0,
+		"type":       "PLANNER_RESPONSE",
+		"thinking":   "private big and small did i get that right",
+		"content":    "Grounded reply holding CLEAR:AWAIT.",
+	})
+	rowPub, _ := json.Marshal(map[string]any{
+		"step_index": 1,
+		"type":       "USER_INPUT",
+		"content":    "Let us check big and small on the board.",
+	})
+	common.WriteFakeTranscript(t, brain, "sess-games", []string{string(rowPriv), string(rowPub)}, time.Now())
+	var scanOut bytes.Buffer
+	if err := substrate.ScanTranscriptGamePosture(agents, substrate.GameScanOptions{
+		BrainDir:  brain,
+		SessionID: "sess-games",
+	}, &scanOut); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(scanOut.String(), "did i get that right") || !strings.Contains(scanOut.String(), "CPI_SI_POSTURE_DOMINANT") {
+		t.Fatalf("[SEC 4] transcript posture scan leaked thinking or misclassified posture:\n%s", scanOut.String())
 	}
 
 	common.AssertCheckPass(t, substrate.PreflightGames(), "PreflightGames")

@@ -180,12 +180,12 @@ func PrintUsage(w io.Writer) {
 	_, _ = fmt.Fprintln(w, "  cpi-si boot      [--agents-dir PATH] [--brain-dir PATH] [--cli-brain-dir PATH] [--exclude ID] [--skip-tail-probe] [--skip-live-host] [--skip-mirror-check]")
 	_, _ = fmt.Fprintln(w, "  cpi-si host      [--agents-dir PATH] [--rootfs PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si reel      [--agents-dir PATH] [--file PATH] [--init|--check|--status|--pop ID|--sink ID|--seal ID|--pull BATON|--push BATON|rungs|lock-exec|export-tape]")
-	_, _ = fmt.Fprintln(w, "  cpi-si signal    [--agents-dir PATH] [--file PATH] [--init|--check|--status|--ding|--resolve-ding ID|--inference|--verify-inference ID|--aha|--scan-session ID|--scan-latest]")
+	_, _ = fmt.Fprintln(w, "  cpi-si signal    [--agents-dir PATH] [--file PATH] [--init|--check|--status|--ding|--resolve-ding ID|--inference|--verify-inference ID|--aha|--beat-check|--game-play|--scan-session ID|--scan-latest]")
 	_, _ = fmt.Fprintln(w, "  cpi-si hook      [--event session-start|pre-invocation|post-tool|stop] [--agents-dir PATH] [--state-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si tail      [--brain-dir PATH] [--cli-brain-dir PATH] [--exclude ID] [--session ID] [--pairs 3] [--max-chars 700] [--list-only] [--stats] [--steps] [--limit 20]")
 	_, _ = fmt.Fprintln(w, "  cpi-si bench     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si skills    [--agents-dir PATH]")
-	_, _ = fmt.Fprintln(w, "  cpi-si games     [--agents-dir PATH] [--list] [--card SLUG] [--proof-sheet SLUG] [--scale DIR] [--check]")
+	_, _ = fmt.Fprintln(w, "  cpi-si games     [--agents-dir PATH] [--list] [--card SLUG] [--play SLUG|all] [--subject TEXT] [--sense TEXT|--sense-file PATH] [--scan-session ID|--scan-latest] [--proof-sheet SLUG] [--scale DIR] [--check]")
 	_, _ = fmt.Fprintln(w, "  cpi-si audit     [--agents-dir PATH]")
 	_, _ = fmt.Fprintln(w, "  cpi-si pack      [--agents-dir PATH] [--repo-root PATH] [--out DIR] [--max-kb 512]")
 	_, _ = fmt.Fprintln(w, "  cpi-si preflight")
@@ -393,7 +393,12 @@ func runSignalCmd(args []string, stdout, stderr io.Writer) int {
 	verdict := fs.String("verdict", "", "VERIFIED|REFUTED (for inference) or PASS|HOLD (for beat-check)")
 	ahaFlag := fs.Bool("aha", false, "Record multi-seam AHA synthesis (--links & --invariant)")
 	beatFlag := fs.Bool("beat-check", false, "Record Pass-1/Pass-2 scene beat check")
+	gamePlayFlag := fs.Bool("game-play", false, "Record Living Game self-play or accidental trigger (--game, --reception, --posture, --notes)")
 	scene := fs.String("scene", "", "Target scene ID")
+	gameSlug := fs.String("game", "", "Game slug (for --game-play)")
+	reception := fs.String("reception", "", "FULL_CATCH|BITS_CATCH|MISS|TRIPWIRE (for --game-play)")
+	posture := fs.String("posture", PostureCPISI, "CPI_SI|LLM_WEIGHT (for --game-play)")
+	triggerMode := fs.String("trigger-mode", TriggerModeExplicit, "EXPLICIT|ACCIDENTAL (for --game-play)")
 	expected := fs.String("expected", "", "Expected posture (for --ding)")
 	observed := fs.String("observed", "", "Observed reality (for --ding)")
 	resolution := fs.String("resolution", "", "Fix explanation (for --resolve-ding)")
@@ -433,7 +438,12 @@ func runSignalCmd(args []string, stdout, stderr io.Writer) int {
 		Verdict:       *verdict,
 		AHA:           *ahaFlag,
 		BeatCheck:     *beatFlag,
+		GamePlay:      *gamePlayFlag,
 		Scene:         *scene,
+		Game:          *gameSlug,
+		Reception:     *reception,
+		Posture:       *posture,
+		TriggerMode:   *triggerMode,
 		Expected:      *expected,
 		Observed:      *observed,
 		Resolution:    *resolution,
@@ -557,6 +567,15 @@ func runGamesCmd(args []string, stdout, stderr io.Writer) int {
 	agentsDirFlag := fs.String("agents-dir", "", "Explicit path to .agents/ root")
 	listFlag := fs.Bool("list", false, "List active registered CPI-SI games")
 	cardSlug := fs.String("card", "", "Print pocket Play Card for game slug")
+	playSlug := fs.String("play", "", "Launch native solo_mental Glass-Dome self-play for slug (or 'all')")
+	subject := fs.String("subject", "", "Active draft, claim, or seam to test during --play")
+	senseText := fs.String("sense", "", "Scan inline text for accidental game triggers & LLM-weight pulls")
+	senseFile := fs.String("sense-file", "", "Scan a file for accidental game triggers & LLM-weight pulls")
+	scanSession := fs.String("scan-session", "", "Scan public turns of session ID for game triggers & posture")
+	scanLatest := fs.Bool("scan-latest", false, "Scan newest prior transcript for game triggers & posture")
+	brainDir := fs.String("brain-dir", "", "Explicit IDE brain dir for transcript posture scan")
+	cliBrainDir := fs.String("cli-brain-dir", "", "Explicit CLI brain dir for transcript posture scan")
+	excludeID := fs.String("exclude", "", "Conversation ID to skip during --scan-latest")
 	proofSlug := fs.String("proof-sheet", "", "Print 5-Block Proof Sheet skeleton for game slug")
 	scaleDir := fs.String("scale", "", "Measure active rooms vs. static bedrock on the Just Scale")
 	checkFlag := fs.Bool("check", false, "Verify games/registry.toml 1:1 parity & zero Python gates")
@@ -587,6 +606,35 @@ func runGamesCmd(args []string, stdout, stderr io.Writer) int {
 			return ExitRuntimeFail
 		}
 		_, _ = fmt.Fprintf(stdout, "CPI_SI_GAMES_CHECK_OK: games=%d failures=0\n", cnt)
+		return ExitOK
+	}
+
+	if strings.TrimSpace(*playSlug) != "" {
+		if err := RunGameSelfPlay(agentsDir, *playSlug, *subject, stdout); err != nil {
+			_, _ = fmt.Fprintf(stderr, "games play error: %v\n", err)
+			return ExitRuntimeFail
+		}
+		return ExitOK
+	}
+
+	if strings.TrimSpace(*senseText) != "" || strings.TrimSpace(*senseFile) != "" {
+		if err := RunGameSense(agentsDir, *senseText, *senseFile, stdout); err != nil {
+			_, _ = fmt.Fprintf(stderr, "games sense error: %v\n", err)
+			return ExitRuntimeFail
+		}
+		return ExitOK
+	}
+
+	if strings.TrimSpace(*scanSession) != "" || *scanLatest {
+		if err := ScanTranscriptGamePosture(agentsDir, GameScanOptions{
+			SessionID:   *scanSession,
+			BrainDir:    *brainDir,
+			CLIBrainDir: *cliBrainDir,
+			ExcludeID:   *excludeID,
+		}, stdout); err != nil {
+			_, _ = fmt.Fprintf(stderr, "games scan error: %v\n", err)
+			return ExitRuntimeFail
+		}
 		return ExitOK
 	}
 

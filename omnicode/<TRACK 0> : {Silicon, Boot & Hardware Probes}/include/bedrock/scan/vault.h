@@ -299,11 +299,12 @@ struct omnicode_tablet_vault_cursor {                                           
   bool wx_safe;       /**< True once BLOCK 1 confirms passive wx_safe / pure_data. */                                // | || [POD] CUR_WX    ||
 };                                                                                                                   // | || [O.4.3] ST_CURE ||
 typedef struct omnicode_tablet_vault_cursor omnicode_tablet_vault_cursor_t;                                          // | || [O.4.3] TD_CUR  ||
-/** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
+/** @brief 2-bit provenance mask distinguishing fallback (0), config (1), data (2) & both (3). */                    // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_scan_vault_source {                                                                            // | || [O.4.3] SRC_ENM ||
-  OMNI_SCAN_VAULT_SRC_FALLBACK = 0, /**< Block 2 O.4.2 fallback defaults (0:AWAIT baseline). */                      // | || [O.4.3] SRC_FLB ||
-  OMNI_SCAN_VAULT_SRC_CONFIG = 1,   /**< Compile-time config injected via O.4.1 header or -D. */                     // | || [O.4.3] SRC_CFG ||
-  OMNI_SCAN_VAULT_SRC_DATA = 2      /**< Explicit caller Leaf 2 policy card verified cleanly. */                     // | || [O.4.3] SRC_DAT ||
+  OMNI_SCAN_VAULT_SRC_FALLBACK = 0,    /**< Block 2 O.4.2 fallback defaults (0:AWAIT baseline). */                   // | || [O.4.3] SRC_FLB ||
+  OMNI_SCAN_VAULT_SRC_CONFIG = 1,      /**< Bit 0: compile-time or config-layer override active. */                  // | || [O.4.3] SRC_CFG ||
+  OMNI_SCAN_VAULT_SRC_DATA = 2,        /**< Bit 1: explicit caller/data policy card verified. */                     // | || [O.4.3] SRC_DAT ||
+  OMNI_SCAN_VAULT_SRC_CONFIG_DATA = 3  /**< Bits 0|1: combined config + data (0:AWAIT). */                           // | || [O.4.3] SRC_CDT ||
 } omnicode_scan_vault_source_t;                                                                                      // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI control status for Leaf 2 Scan Vault resolution & gates (+1/0/-1/-2). */                   // | || [O.4.3] DOC_T4  ||
 typedef enum omnicode_scan_vault_status {                                                                            // | || [O.4.3] ST_ENUM ||
@@ -336,7 +337,7 @@ typedef struct omnicode_scan_vault_flight_card {                                
   uint8_t strict_143;         /**< Resolved strict-143 policy switch [0..1] (byte 7). */                             // | || [FC] STRICT143  ||
   uint8_t allow_legacy_vault; /**< Resolved legacy 140/100 switch [0..1] (byte 8). */                                // | || [FC] LEGACY     ||
   uint8_t upstream_mask;      /**< Verified upstream Leaf 0..1 parse baton == 0x03 (byte 9). */                      // | || [FC] UP_MASK    ||
-  uint8_t source;             /**< Provenance omnicode_scan_vault_source_t (0/1/2, byte 10). */                      // | || [FC] SOURCE     ||
+  uint8_t source;             /**< Provenance omnicode_scan_vault_source_t (0..3, byte 10). */                       // | || [FC] SOURCE     ||
   uint8_t commit_ok;          /**< Closing commit latch (1=pass_on/rest, 0=locked, byte 11). */                      // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;         /**< Block 4 A.1 static/wall/policy caliber verdict (byte 12). */                      // | || [FC] SEC1_VFY   ||
   int8_t sec2_validate;       /**< Block 4 A.2 fault-inversion & sink-guard verdict (byte 13). */                    // | || [FC] SEC2_VAL   ||
@@ -825,11 +826,32 @@ omni_scan_vault_validate_cfg(const omnicode_scan_vault_cfg_t *cfg) OMNI_NOEXCEPT
   return OMNI_SCAN_VAULT_AWAIT;                                                                                    // ==| || [B.3.1] VCF_AW  ||
 }                                                                                                                    // | || [B.3.1] END_VCF ||
 // || | ---[ B.3.2: Atomic Config Resolver, Runtime Vault Row Gate & Protocol Selector ]------------------------------  | || [B.3.2] EVAL    ||
-/** @brief Atomically resolve caller or default Leaf 2 policy card without mutating sinks on err. */                 // | || [B.3.2] DOC_RCF ||
-OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_resolve_cfg(                            // | || [B.3.2] FN_RCF1 ||
-    const omnicode_scan_vault_cfg_t *OMNI_RESTRICT cfg,                                                              // | || [B.3.2] FN_RCF2 ||
-    omnicode_scan_vault_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [B.3.2] FN_RCF3 ||
-    omnicode_scan_vault_source_t *OMNI_RESTRICT out_src) OMNI_NOEXCEPT {                                             // | || [B.3.2] FN_RCF4 ||
+/** @brief Return true when src falls inside valid 2-bit provenance range (0..3). */                                 // | || [B.3.2] DOC_SV  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.3.2] RET_SV  ||
+omni_scan_vault_source_is_valid(omnicode_scan_vault_source_t src) OMNI_NOEXCEPT {                                    // | || [B.3.2] FN_SV   ||
+  return ((unsigned int)src <= (unsigned int)OMNI_SCAN_VAULT_SRC_CONFIG_DATA);                                     // ==| || [B.3.2] SV_RET  ||
+}                                                                                                                    // | || [B.3.2] END_SV  ||
+/** @brief Return true when src represents pure in-file survival fallback provenance (0). */                         // | || [B.3.2] DOC_SF  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.3.2] RET_SF  ||
+omni_scan_vault_source_is_fallback(omnicode_scan_vault_source_t src) OMNI_NOEXCEPT {                                 // | || [B.3.2] FN_SF   ||
+  return (src == OMNI_SCAN_VAULT_SRC_FALLBACK);                                                                    // ==| || [B.3.2] SF_RET  ||
+}                                                                                                                    // | || [B.3.2] END_SF  ||
+/** @brief Return true when src carries the config-layer provenance bit (bit 0: 1 or 3). */                          // | || [B.3.2] DOC_SC  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.3.2] RET_SC  ||
+omni_scan_vault_source_has_config(omnicode_scan_vault_source_t src) OMNI_NOEXCEPT {                                  // | || [B.3.2] FN_SC   ||
+  return (((unsigned int)src & (unsigned int)OMNI_SCAN_VAULT_SRC_CONFIG) != 0U);                                   // ==| || [B.3.2] SC_RET  ||
+}                                                                                                                    // | || [B.3.2] END_SC  ||
+/** @brief Return true when src carries the data-layer provenance bit (bit 1: 2 or 3). */                            // | || [B.3.2] DOC_SD  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.3.2] RET_SD  ||
+omni_scan_vault_source_has_data(omnicode_scan_vault_source_t src) OMNI_NOEXCEPT {                                    // | || [B.3.2] FN_SD   ||
+  return (((unsigned int)src & (unsigned int)OMNI_SCAN_VAULT_SRC_DATA) != 0U);                                     // ==| || [B.3.2] SD_RET  ||
+}                                                                                                                    // | || [B.3.2] END_SD  ||
+/** @brief Resolve Leaf 2 policy card with explicit 2-bit provenance mask (0..3) atomically. */                      // | || [B.3.2] DOC_RF  ||
+OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_resolve_cfg_from(                       // | || [B.3.2] FN_RF1  ||
+    const omnicode_scan_vault_cfg_t *OMNI_RESTRICT cfg,                                                              // | || [B.3.2] FN_RF2  ||
+    omnicode_scan_vault_source_t caller_src,                                                                         // | || [B.3.2] FN_RFS  ||
+    omnicode_scan_vault_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [B.3.2] FN_RF3  ||
+    omnicode_scan_vault_source_t *OMNI_RESTRICT out_src) OMNI_NOEXCEPT {                                             // | || [B.3.2] FN_RF4  ||
   omnicode_scan_vault_cfg_t chosen = OMNI_SCAN_VAULT_DEFAULT_CFG;                                                    // | || [B.3.2] RCF_CH  ||
   omnicode_scan_vault_source_t src = OMNI_SCAN_VAULT_SRC_FALLBACK;                                                   // | || [B.3.2] RCF_SR  ||
   enum omnicode_scan_vault_status st;                                                                                // | || [B.3.2] RCF_ST  ||
@@ -839,18 +861,29 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_res
     st = omni_scan_vault_t4_meet(omni_scan_vault_validate_cfg(&chosen), OMNI_SCAN_VAULT_AWAIT);                      // | || [B.3.2] RCF_AW  ||
   } else {                                                                                                           // | || [B.3.2] RCF_EX  ||
     chosen = *cfg;                                                                                                   // | || [B.3.2] RCF_CP  ||
-    src = OMNI_SCAN_VAULT_SRC_DATA;                                                                                  // | || [B.3.2] RCF_DT  ||
+    src = OMNI_CATCH_OR(                                                                                             // | || [B.3.2] RCF_DT1 ||
+        caller_src == OMNI_SCAN_VAULT_SRC_FALLBACK, OMNI_SCAN_VAULT_SRC_DATA, caller_src);                           // | || [B.3.2] RCF_DT2 ||
     st = omni_scan_vault_validate_cfg(&chosen);                                                                      // | || [B.3.2] RCF_VL  ||
   }                                                                                                                  // | || [B.3.2] RCF_E1  ||
-  if (out_cfg == OMNI_NULL) {                                                                                        // | || [B.3.2] RCF_ONL ||
+  if ((out_cfg == OMNI_NULL) || !omni_scan_vault_source_is_valid(caller_src)) {                                      // | || [B.3.2] RCF_ONL ||
     return omni_scan_vault_t4_meet(st, OMNI_SCAN_VAULT_ROLLBACK);                                                    // | || [B.3.2] RCF_ORB ||
   }                                                                                                                  // | || [B.3.2] RCF_E2  ||
   if (st < OMNI_SCAN_VAULT_AWAIT) {                                                                                  // | || [B.3.2] RCF_BAD ||
     return st;                                                                                                       // | || [B.3.2] RCF_BRT ||
   }                                                                                                                  // | || [B.3.2] RCF_E3  ||
+  if ((cfg != OMNI_NULL) && omni_scan_vault_source_has_config(src)) {                                                // | || [B.3.2] RCF_CF1 ||
+    st = omni_scan_vault_t4_meet(st, OMNI_SCAN_VAULT_AWAIT);                                                         // | || [B.3.2] RCF_CF2 ||
+  }                                                                                                                  // | || [B.3.2] RCF_CFE ||
   *out_cfg = chosen;                                                                                                 // | || [B.3.2] RCF_WC  ||
   if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [B.3.2] RCF_WS  ||
-  return st;                                                                                                         // | || [B.3.2] RCF_OK  ||
+  return st;                                                                                                       // ==| || [B.3.2] RCF_OK  ||
+}                                                                                                                    // | || [B.3.2] END_RF  ||
+/** @brief Atomically resolve caller or default Leaf 2 policy card without mutating sinks on err. */                 // | || [B.3.2] DOC_RCF ||
+OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_resolve_cfg(                            // | || [B.3.2] FN_RCF1 ||
+    const omnicode_scan_vault_cfg_t *OMNI_RESTRICT cfg,                                                              // | || [B.3.2] FN_RCF2 ||
+    omnicode_scan_vault_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [B.3.2] FN_RCF3 ||
+    omnicode_scan_vault_source_t *OMNI_RESTRICT out_src) OMNI_NOEXCEPT {                                             // | || [B.3.2] FN_RCF4 ||
+  return omni_scan_vault_resolve_cfg_from(cfg, OMNI_SCAN_VAULT_SRC_DATA, out_cfg, out_src);                        // ==| || [B.3.2] RCF_DL  ||
 }                                                                                                                    // | || [B.3.2] END_RCF ||
 /** @brief Policy-aware runtime row collider (+1 143 body, 0 border/legacy, -1/-2 reject). */                        // | || [B.3.2] DOC_EVR ||
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_eval_row(                               // | || [B.3.2] FN_EVR1 ||
@@ -977,8 +1010,11 @@ OMNI_STATIC_ASSERT(                                                             
     scan_vault_wx_mode_pin, "Leaf 2 mode mask must stay in [0x08..0x0F] with WX_LOCK armed"                          // | || [A.1.1] P9_C    ||
 );                                                                                                                 // ==| || [A.1.1] P9_E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] P10_A   ||
-    OMNI_SCAN_VAULT_HELPER_COUNT == OMNI_U_CONST(14),                                                                // | || [A.1.1] P10_B   ||
-    scan_vault_hlpr_pin, "Leaf 2 must preserve all 14 legacy collider/TOML/room/cursor helpers"                      // | || [A.1.1] P10_C   ||
+    (OMNI_SCAN_VAULT_HELPER_COUNT == OMNI_U_CONST(14))                                                               // | || [A.1.1] P10_B   ||
+        && (OMNI_SCAN_VAULT_SRC_FALLBACK == 0)                                                                       // | || [A.1.1] P10_S0  ||
+        && ((OMNI_SCAN_VAULT_SRC_CONFIG | OMNI_SCAN_VAULT_SRC_DATA)                                                  // | || [A.1.1] P10_S1  ||
+            == OMNI_SCAN_VAULT_SRC_CONFIG_DATA),                                                                     // | || [A.1.1] P10_S2  ||
+    scan_vault_hlpr_pin, "Leaf 2 must preserve 14 helpers & 2-bit provenance mask (0..3)"                            // | || [A.1.1] P10_C   ||
 );                                                                                                                 // ==| || [A.1.1] P10_E   ||
 // || | ---[ A.1.2: Section 1 Live Nominal Vault Collider, Pipe Split, Room & 5-Block Cursor Check ]------------------  | || [A.1.2] SEC1    ||
 /** @brief Section 1 Always Pass: verifies nominal TOML, 143-col collider, pipes, room & cursor. */                  // | || [A.1.2] DOC_S1  ||
@@ -1201,9 +1237,10 @@ OMNI_TRIPWIRE(                                                                  
     scan_vault_block_wire,                                                                                           // | || [A.3.1] WIRE_3  ||
     "Tripwire: Floor 2B scan/vault.h must pin Rev 5, BLOCK 1..5 ceiling & 0x08 WX_LOCK"                              // | || [A.3.1] WIRE_4  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_5  ||
-/** @brief Single-pass internal policy triad-gate core reusing caller-verified self_ok status. */                    // | || [A.3.1] DOC_TGC ||
+/** @brief Single-pass internal policy triad-gate core taking caller_src & self_ok status. */                        // | || [A.3.1] DOC_TGC ||
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_triad_gate_core_(                       // | || [A.3.1] FN_TGC1 ||
     const omnicode_scan_vault_cfg_t *probe_cfg,                                                                      // | || [A.3.1] FN_TGC2 ||
+    omnicode_scan_vault_source_t caller_src,                                                                         // | || [A.3.1] FN_TGCS ||
     bool self_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
     omnicode_scan_vault_cfg_t *OMNI_RESTRICT out_res,                                                                // | || [A.3.1] FN_TGC4 ||
     omnicode_scan_vault_source_t *OMNI_RESTRICT out_src                                                              // | || [A.3.1] FN_TGC5 ||
@@ -1212,16 +1249,18 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_tri
   const bool injected = (OMNI_SCAN_VAULT_CFG_INJECTED > 0);                                                          // | || [A.3.1] INJ_FLG ||
   const omnicode_scan_vault_source_t exp_flb = OMNI_CATCH_OR(                                                        // | || [A.3.1] EXP_F1  ||
       injected, OMNI_SCAN_VAULT_SRC_CONFIG, OMNI_SCAN_VAULT_SRC_FALLBACK);                                           // | || [A.3.1] EXP_F2  ||
+  const omnicode_scan_vault_source_t exp_src = OMNI_CATCH_OR(                                                        // | || [A.3.1] EXP_S1  ||
+      caller_src == OMNI_SCAN_VAULT_SRC_FALLBACK, OMNI_SCAN_VAULT_SRC_DATA, caller_src);                             // | || [A.3.1] EXP_S2  ||
   omnicode_scan_vault_cfg_t resolved;                                                                                // | || [A.3.1] RES_CF  ||
   omnicode_scan_vault_source_t src = OMNI_SCAN_VAULT_SRC_FALLBACK;                                                   // | || [A.3.1] RES_SR  ||
   enum omnicode_scan_vault_status st;                                                                                // | || [A.3.1] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.1] PRV_OK  ||
   OMNI_TRIPWIRE_GATE(self_ok, OMNI_SCAN_VAULT_HALT);                                                                 // | || [A.3.1] S3_HLT  ||
-  st = omni_scan_vault_resolve_cfg(probe_cfg, &resolved, &src);                                                      // | || [A.3.1] RES_RUN ||
+  st = omni_scan_vault_resolve_cfg_from(probe_cfg, caller_src, &resolved, &src);                                     // | || [A.3.1] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_SCAN_VAULT_HALT, OMNI_SCAN_VAULT_HALT);                                              // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_SCAN_VAULT_ROLLBACK, OMNI_SCAN_VAULT_ROLLBACK);                                           // | || [A.3.1] RBK_THW ||
   if (probe_cfg != OMNI_NULL) {                                                                                      // | || [A.3.1] EXP_IF  ||
-    prov_ok = (src == OMNI_SCAN_VAULT_SRC_DATA)                                                                      // | || [A.3.1] PRV_D1  ||
+    prov_ok = (src == exp_src)                                                                                       // | || [A.3.1] PRV_D1  ||
         && (resolved.version_tag == probe_cfg->version_tag)                                                          // | || [A.3.1] PRV_D2  ||
         && (resolved.mode_mask == probe_cfg->mode_mask)                                                              // | || [A.3.1] PRV_D3  ||
         && (resolved.strict_143 == probe_cfg->strict_143)                                                            // | || [A.3.1] PRV_D4  ||
@@ -1246,7 +1285,8 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_tri
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status                                                         // | || [A.3.1] RET_CTG ||
 omni_scan_vault_cfg_triad_gate(const omnicode_scan_vault_cfg_t *probe_cfg) OMNI_NOEXCEPT {                           // | || [A.3.1] FN_CTG  ||
   const bool self_ok = (omni_scan_vault_t4_self_audit() >= OMNI_SCAN_VAULT_AWAIT);                                   // | || [A.3.1] CTG_S2  ||
-  return omni_scan_vault_triad_gate_core_(probe_cfg, self_ok,                                                        // | || [A.3.1] CTG_1   ||
+  return omni_scan_vault_triad_gate_core_(                                                                           // | || [A.3.1] CTG_1   ||
+      probe_cfg, OMNI_SCAN_VAULT_SRC_DATA, self_ok,                                                                  // | || [A.3.1] CTG_S   ||
       (omnicode_scan_vault_cfg_t *)OMNI_NULL, (omnicode_scan_vault_source_t *)OMNI_NULL);                          // ==| || [A.3.1] CTG_2   ||
 }                                                                                                                    // | || [A.3.1] END_CTG ||
 /** @brief Section 3 alias delegating live Leaf 2 policy assertions to cfg_triad_gate(). */                          // | || [A.3.1] DOC_S3  ||
@@ -1296,6 +1336,7 @@ omni_scan_vault_edge_probe(void) OMNI_NOEXCEPT {                                
   const omnicode_scan_vault_cfg_t nrw_cfg = {5U, OMNI_SCAN_VAULT_NARROWED_MODE, 1U, 0U, 5U};                         // | || [A.4.1] E_NRW   ||
   const omni_slice_t shb = OMNI_SLICE_LIT("#!/bin/sh");                                                              // | || [A.4.1] E_SHB   ||
   const omni_slice_t bad_row = OMNI_SLICE_LIT("broken");                                                             // | || [A.4.1] E_BAD   ||
+  const omnicode_scan_vault_source_t d_src = OMNI_SCAN_VAULT_SRC_DATA;                                               // | || [A.4.1] E_DSRC  ||
   omnicode_scan_vault_cfg_t *n_cfg = (omnicode_scan_vault_cfg_t *)OMNI_NULL;                                         // | || [A.4.1] E_NCF   ||
   omnicode_scan_vault_source_t *n_src = (omnicode_scan_vault_source_t *)OMNI_NULL;                                   // | || [A.4.1] E_NSR   ||
   char r143[OMNI_TABLET_VAULT_COLS];                                                                                 // | || [A.4.1] E_R143  ||
@@ -1331,14 +1372,17 @@ omni_scan_vault_edge_probe(void) OMNI_NOEXCEPT {                                
           == OMNI_SCAN_VAULT_AWAIT)                                                                                  // | || [A.4.1] EV_4B   ||
       && (omni_scan_vault_eval_row(&str_cfg, shb, 1U, &inn, &gut, &is_body)                                          // | || [A.4.1] EV_5A   ||
           == OMNI_SCAN_VAULT_HALT);                                                                                  // | || [A.4.1] EV_5B   ||
-  gt_ok = (omni_scan_vault_triad_gate_core_(&str_cfg, true, n_cfg, n_src)                                            // | || [A.4.1] GT_1A   ||
+  gt_ok = (omni_scan_vault_triad_gate_core_(&str_cfg, d_src, true, n_cfg, n_src)                                     // | || [A.4.1] GT_1A   ||
            == OMNI_SCAN_VAULT_PROCEED)                                                                               // | || [A.4.1] GT_1B   ||
-      && (omni_scan_vault_triad_gate_core_(&leg_cfg, true, n_cfg, n_src) == OMNI_SCAN_VAULT_AWAIT)                   // | || [A.4.1] GT_2    ||
-      && (omni_scan_vault_triad_gate_core_(&nrw_cfg, true, n_cfg, n_src) == OMNI_SCAN_VAULT_AWAIT)                   // | || [A.4.1] GT_3    ||
+      && (omni_scan_vault_triad_gate_core_(&leg_cfg, d_src, true, n_cfg, n_src)                                      // | || [A.4.1] GT_2A   ||
+          == OMNI_SCAN_VAULT_AWAIT)                                                                                  // | || [A.4.1] GT_2B   ||
+      && (omni_scan_vault_triad_gate_core_(&nrw_cfg, d_src, true, n_cfg, n_src)                                      // | || [A.4.1] GT_3A   ||
+          == OMNI_SCAN_VAULT_AWAIT)                                                                                  // | || [A.4.1] GT_3B   ||
       && (omni_scan_vault_triad_gate_core_(                                                                          // | || [A.4.1] GT_4A   ||
-              (const omnicode_scan_vault_cfg_t *)OMNI_NULL, true, n_cfg, n_src)                                      // | || [A.4.1] GT_4B   ||
+              (const omnicode_scan_vault_cfg_t *)OMNI_NULL, d_src, true, n_cfg, n_src)                               // | || [A.4.1] GT_4B   ||
           == OMNI_SCAN_VAULT_AWAIT)                                                                                  // | || [A.4.1] GT_4C   ||
-      && (omni_scan_vault_triad_gate_core_(&str_cfg, false, n_cfg, n_src) == OMNI_SCAN_VAULT_HALT)                   // | || [A.4.1] GT_5    ||
+      && (omni_scan_vault_triad_gate_core_(&str_cfg, d_src, false, n_cfg, n_src)                                     // | || [A.4.1] GT_5A   ||
+          == OMNI_SCAN_VAULT_HALT)                                                                                   // | || [A.4.1] GT_5B   ||
       && (omni_scan_vault_row_gate_core_(s143, true) == (int)OMNI_SCAN_VAULT_PROCEED)                                // | || [A.4.1] GT_6    ||
       && (omni_scan_vault_row_gate_core_(bad_row, true) == (int)OMNI_SCAN_VAULT_ROLLBACK)                            // | || [A.4.1] GT_7    ||
       && (omni_scan_vault_row_gate_core_(shb, true) == (int)OMNI_SCAN_VAULT_HALT)                                    // | || [A.4.1] GT_8    ||
@@ -1347,10 +1391,10 @@ omni_scan_vault_edge_probe(void) OMNI_NOEXCEPT {                                
 }                                                                                                                    // | || [A.4.1] END_EDG ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | 1-Layer-Up Consumer Seam) ]------------- | || [A.4.2] DAR_MAP ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9 ROLLBACK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4.2] SIG_QUD ||
-// || | DAR_MAP 1: sec=A.1 | target=vault.h:O.3..O.4  | res=R20 | code=T0.F2B.VAULT.ERR_VOID_OR_WX_CURSOR_BREACH | 0xF3 | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=vault.h:B.2+B.3   | res=R10 | code=T0.F2B.VAULT.ERR_VOID_OR_WX_CURSOR_BREACH | 0xF3 | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=vault.h:B.1+eval  | res=R15 | code=T0.F2B.VAULT.ERR_POLICY_CONFLICT_OR_WALL_CORRIDOR| || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=identity+readers  | res=R5  | code=T0.F2B.VAULT.ERR_POLICY_CONFLICT_OR_WALL_CORRIDOR| || [A.4.2] DAR_EMR ||
+// || | DAR_MAP 1: sec=A.1 | target=vault.h:O.3..O.4  | res=R20 | code=T0.F2B.VAULT.ERR_WX_SHEBANG_OR_LOCK | 0xF3       | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | target=vault.h:B.2+B.3   | res=R10 | code=T0.F2B.VAULT.ERR_STRICT_143_BOUNDS | 0xF9        | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | target=vault.h:B.1+eval  | res=R15 | code=T0.F2B.VAULT.ERR_PILLAR_OR_ROOM_PARITY | 0xFB    | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=identity+readers  | res=R5  | code=T0.F2B.VAULT.ERR_POLICY_OR_NULL_SINK | 0xF4      | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Arbiter (AUDIT --> CLOSING) | Z=0 PROOF ]-+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes sec1..sec4 via t4_meet(), Frontier-Tip Macro clarity (0x03) & live VALID/SOUND sheet.   | || [A.5] DOC_WHAT  ||
@@ -1411,7 +1455,7 @@ omni_scan_vault_audit_verdict(const omnicode_scan_vault_cfg_t *cfg) OMNI_NOEXCEP
   s1 = omni_scan_vault_sec1_always_pass(true);                                                                       // | || [A.5.1] RUN_S1  ||
   s2 = omni_scan_vault_sec2_never_fail();                                                                            // | || [A.5.1] RUN_S2  ||
   s3 = omni_scan_vault_triad_gate_core_(                                                                             // | || [A.5.1] RUN_S3A ||
-      cfg, s2 == OMNI_SCAN_VAULT_PROCEED,                                                                            // | || [A.5.1] RUN_S3B ||
+      cfg, OMNI_SCAN_VAULT_SRC_DATA, s2 == OMNI_SCAN_VAULT_PROCEED,                                                  // | || [A.5.1] RUN_S3B ||
       (omnicode_scan_vault_cfg_t *)OMNI_NULL, (omnicode_scan_vault_source_t *)OMNI_NULL);                            // | || [A.5.1] RUN_S3C ||
   s4 = omni_scan_vault_edge_probe();                                                                                 // | || [A.5.1] RUN_S4  ||
   macro_cpi = omni_scan_vault_macro_from_ground(                                                                     // | || [A.5.1] RUN_MC1 ||
@@ -1457,6 +1501,7 @@ omni_scan_vault_audit_verdict(const omnicode_scan_vault_cfg_t *cfg) OMNI_NOEXCEP
 /** @brief Single-pass Leaf 2 Flight Card synthesizer returning resolved cfg/src (1x resolve). */                    // | || [C.1.1] DOC_FCR ||
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_flight_card_resolved_(                  // | || [C.1.1] FN_FCR1 ||
     const omnicode_scan_vault_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FCR2 ||
+    omnicode_scan_vault_source_t caller_src,                                                                         // | || [C.1.1] FN_FCRS ||
     omnicode_scan_vault_flight_card_t *OMNI_RESTRICT out_card,                                                       // | || [C.1.1] FN_FCR3 ||
     omnicode_scan_vault_cfg_t *OMNI_RESTRICT out_res,                                                                // | || [C.1.1] FN_FCR4 ||
     omnicode_scan_vault_source_t *OMNI_RESTRICT out_src                                                              // | || [C.1.1] FN_FCR5 ||
@@ -1476,7 +1521,7 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_fli
   s1 = omni_scan_vault_sec1_always_pass(true);                                                                       // | || [C.1.1] RUN_S1  ||
   s2 = omni_scan_vault_sec2_never_fail();                                                                            // | || [C.1.1] RUN_S2  ||
   s3 = omni_scan_vault_triad_gate_core_(                                                                             // | || [C.1.1] RUN_S3A ||
-      cfg, s2 == OMNI_SCAN_VAULT_PROCEED, &res_cfg, &res_src);                                                       // | || [C.1.1] RUN_S3B ||
+      cfg, caller_src, s2 == OMNI_SCAN_VAULT_PROCEED, &res_cfg, &res_src);                                           // | || [C.1.1] RUN_S3B ||
   s4 = omni_scan_vault_edge_probe();                                                                                 // | || [C.1.1] RUN_S4  ||
   macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
       up_ok,                                                                                                         // | || [C.1.1] RUN_MC2 ||
@@ -1514,26 +1559,36 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_fli
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 2 20B Flight Card with explicit 2-bit provenance mask (0..3). */                            // | || [C.1.1] DOC_FCF ||
+OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_flight_card_from(                       // | || [C.1.1] FN_FCF1 ||
+    const omnicode_scan_vault_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FCF2 ||
+    omnicode_scan_vault_source_t caller_src,                                                                         // | || [C.1.1] FN_FCF3 ||
+    omnicode_scan_vault_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_FCF4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCF5 ||
+  return omni_scan_vault_flight_card_resolved_(                                                                      // | || [C.1.1] FCF_DL1 ||
+      cfg, caller_src, out_card,                                                                                     // | || [C.1.1] FCF_DL2 ||
+      (omnicode_scan_vault_cfg_t *)OMNI_NULL, (omnicode_scan_vault_source_t *)OMNI_NULL);                          // ==| || [C.1.1] FCF_DL3 ||
+}                                                                                                                    // | || [C.1.1] END_FCF ||
 /** @brief Populate Leaf 2 20B Flight Card joining Macro CPI- clarity, Micro -SI & Leaf 1. */                        // | || [C.1.1] DOC_FC  ||
 OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_flight_card(                            // | || [C.1.1] FN_FC1  ||
     const omnicode_scan_vault_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FC2  ||
     omnicode_scan_vault_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_FC3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
-  return omni_scan_vault_flight_card_resolved_(cfg, out_card,                                                        // | || [C.1.1] FC_DL1  ||
-      (omnicode_scan_vault_cfg_t *)OMNI_NULL, (omnicode_scan_vault_source_t *)OMNI_NULL);                          // ==| || [C.1.1] FC_DL2  ||
+  return omni_scan_vault_flight_card_from(cfg, OMNI_SCAN_VAULT_SRC_DATA, out_card);                                // ==| || [C.1.1] FC_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
-/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
-OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_execute(                                // | || [C.1.1] FN_EX1  ||
-    const omnicode_scan_vault_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EX2  ||
-    omnicode_scan_vault_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EX3  ||
-    omnicode_scan_vault_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EX4  ||
-    omnicode_scan_vault_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EX5  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+/** @brief Sandwich-Effect closing gate with explicit 2-bit provenance mask (0..3). */                               // | || [C.1.1] DOC_EXF ||
+OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_execute_from(                           // | || [C.1.1] FN_EXF1 ||
+    const omnicode_scan_vault_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EXF2 ||
+    omnicode_scan_vault_source_t caller_src,                                                                         // | || [C.1.1] FN_EXF3 ||
+    omnicode_scan_vault_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EXF4 ||
+    omnicode_scan_vault_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EXF5 ||
+    omnicode_scan_vault_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EXF6 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EXF7 ||
   omnicode_scan_vault_flight_card_t card;                                                                            // | || [C.1.1] EX_CRD  ||
   omnicode_scan_vault_cfg_t res_cfg = OMNI_SCAN_VAULT_DEFAULT_CFG;                                                   // | || [C.1.1] EX_RCF  ||
   omnicode_scan_vault_source_t res_src = OMNI_SCAN_VAULT_SRC_FALLBACK;                                               // | || [C.1.1] EX_RSR  ||
   const enum omnicode_scan_vault_status card_st =                                                                    // | || [C.1.1] EX_BL1  ||
-      omni_scan_vault_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                         // | || [C.1.1] EX_BL2  ||
+      omni_scan_vault_flight_card_resolved_(cfg, caller_src, &card, &res_cfg, &res_src);                             // | || [C.1.1] EX_BL2  ||
   enum omnicode_scan_vault_status final_st;                                                                          // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_SCAN_VAULT_HALT);                                           // | || [C.1.1] EX_WHL  ||
@@ -1554,6 +1609,16 @@ OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_exe
   if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
   if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
   return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
+}                                                                                                                    // | || [C.1.1] END_EXF ||
+/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
+OMNI_NODISCARD static inline enum omnicode_scan_vault_status omni_scan_vault_execute(                                // | || [C.1.1] FN_EX1  ||
+    const omnicode_scan_vault_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EX2  ||
+    omnicode_scan_vault_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EX3  ||
+    omnicode_scan_vault_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EX4  ||
+    omnicode_scan_vault_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EX5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+  return omni_scan_vault_execute_from(                                                                               // | || [C.1.1] EX_DL1  ||
+      cfg, OMNI_SCAN_VAULT_SRC_DATA, out_cfg, out_src, out_card);                                                  // ==| || [C.1.1] EX_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 2 Flight Card commits baton 0x07 cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_scan_vault_is_ready(void) OMNI_NOEXCEPT {                                     // | || [C.1.1] FN_RDY  ||

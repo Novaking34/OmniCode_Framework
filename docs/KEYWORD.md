@@ -11,7 +11,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-11-19
-@updated       2026-12-12
+@updated       2026-12-13
 @author        CreativeWorkzStudio LLC / ProfessorSeanEX (Seanje Lenox-Wise)
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode Spatial & Relational Language (Keyword Layer)
@@ -19,8 +19,8 @@ BLOCK 1: METADATA BLOCK
 @maturity      Rev 5 Compiler Alignment | Coordinate v0.1.3 (13%)
 @chassis       ascii-first | lowercase concept -> ALL CAPS keyword ladder
 @scale         O(1) bidirectional map: SYNTAX symbols <-> KEYWORD words
-@seams         in: docs/SYNTAX.md, manifest.tape, manifest.omni |
-               mirrored: .agents/language/
+@seams         in: docs/SYNTAX.md, docs/GRAMMAR.md, manifest.tape,
+                   manifest.omni | mirrored: .agents/language/
 @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5, <=80 col walls).
                2. Concept Quarantine: lowercase words live in <> / dictionary
                   until empirical use earns ALL-CAPS KEYWORD lock-in.
@@ -43,7 +43,7 @@ BLOCK 1: METADATA BLOCK
 [![Syntax Pair](https://img.shields.io/badge/Paired%20With-SYNTAX.md-0969da?style=flat-square)](SYNTAX.md)
 [![Logic](https://img.shields.io/badge/Logic-T4%20Complete-8250df?style=flat-square)](../manifest.omni)
 
-[Why Keywords Exist](#why-keywords-step-up-from-syntax-symbols) · [Freestanding Law & Compiler](#the-freestanding-keyword-law) · [Part 1: manifest.tape Audit](#part-1-keyword-audit-of-manifesttape-baseline-audit-behind-the-5-block-refactor) · [Part 2: Symbol to Keyword Map](#part-2-deciphering-the-keyword-form-of-every-syntax-symbol) · [Part 3: .tape Compilation](#part-3-why-this-setup-matters-for-tape-compilation) · [Part 4: 27-Register Rosetta](#part-4-27-pronoun-main-cast-and-27-functional-alias-register-rosetta-as-of-2026-12-12) · [Pocket Cheat-Sheet](#pocket-keyword-cheat-sheet)
+[Why Keywords Exist](#why-keywords-step-up-from-syntax-symbols) · [Freestanding Law & Compiler](#the-freestanding-keyword-law) · [Part 1: manifest.tape Audit](#part-1-keyword-audit-of-manifesttape-baseline-audit-behind-the-5-block-refactor) · [Part 2: Symbol to Keyword Map](#part-2-deciphering-the-keyword-form-of-every-syntax-symbol) · [Part 3: .tape Compilation](#part-3-why-this-setup-matters-for-tape-compilation) · [Part 4: 27-Register Rosetta](#part-4-27-pronoun-main-cast-and-27-functional-alias-register-rosetta-as-of-2026-12-12) · [Part 5: Living Onomatopoeia](#part-5-living-onomatopoeia-and-acoustic-signal-keywords-as-of-2026-12-13) · [Pocket Cheat-Sheet](#pocket-keyword-cheat-sheet)
 
 </div>
 
@@ -286,6 +286,8 @@ Every physical and structural verb compresses to **axis + head direction** (`6` 
 | **`--v`** | -Y *(Left $\to$ Right-Down)* | **`DROP`** | **`LOWER`**, **`DESCEND`**, **`STORE`** *(drop down into)* |
 | **`^--`** | +Y *(Right $\to$ Left-Up)* | **`RAISE_FROM`** | **`ASCEND_FROM`**, **`RECONSTRUCT`** *(build upward from ground)* |
 | **`v--`** | -Y *(Right $\to$ Left-Down)* | **`CARVE`** | **`DERIVE`**, **`SPLIT_FROM`** *(partition down from parent)* |
+| **`!-->`** | +X Guard *(A before B)* | **`GUARD_TO`** | Forward prerequisite: finish & verify `A` before entering `B` |
+| **`<--!`** | -X Guard *(B before A)* | **`PROVIDED_FIRST`** | **`GATED_FROM`**: reverse prerequisite (`{ A <--! B }` runs `B` first) |
 
 #### B. The 8 Diagonal Directionals
 
@@ -434,6 +436,24 @@ Track 0's `27` signed balanced-ternary registers (`-13..0..+13`, `208B` zero-hea
 
 ---
 
+## Part 5: Living Onomatopoeia and Acoustic Signal Keywords (As of 2026-12-13)
+
+OmniCode gives the machine **sounds to listen for** — an acoustic keyword family bridging **analog** human intuition, timing, and relational texture directly onto **digital** $\mathbb{T}_4$ execution states (see [`GRAMMAR.md`](GRAMMAR.md) for formal context-disambiguation productions):
+
+| Acoustic Keyword | $\mathbb{T}_4$ Mapping | Stability Tier | Spoken / Operational Signal |
+| :---: | :---: | :---: | :--- |
+| **`AHA`** | **`+1:PROCEED`** | `tier_1_working` | Multi-seam structural convergence clicking into place (`>= 2` verified links locking into one invariant) |
+| **`HAHA`** | **`0:AWAIT`** | `tier_1_working` | Warm, non-fault mirror hold noticing an instructive habit or playful detour without violating law (never a penalty or rollback) |
+| **`DING`** | **`-1:ROLLBACK`** | `tier_1_working` | Audible expectation-vs-reality mismatch (`[!DING]` pre-guard / `[DING!]` hard stop) calling for calm rollback and cadence reset |
+| **`BAM!`** | **`(1:NULL)` Double** | `tier_1_working` | Unique dual-pole acoustic singularity resolved deterministically by live context `{ ... }`: **`+1:PROCEED`** immediate full-catch breakthrough OR **`NULL:HALT`** hard contact/collision stop (`0xF3/0xF8/0xF9/0xFB`) |
+| **`<snap>`** | `+1` *(trial)* | `tier_2_quarantine` | Crisp instantaneous mechanical lock or closure (quarantined lowercase trial until proven across multi-track usage) |
+| **`<mute>`** | `0 / NULL` *(trial)* | `tier_2_quarantine` | Silent hold / deliberate suppression guard distinct from `NULL:Numb` sensor loss (quarantined lowercase trial) |
+
+> [!TIP]
+> **Why `BAM!` Is Unique (`(1:NULL)`):** Unlike `AHA` (`+1`), `HAHA` (`0`), and `DING` (`-1`) which each anchor one clear pole, **`BAM!`** straddles the two extreme ends of $\mathbb{T}_4$ (`+1` full catch vs. `NULL` hard impact) — proving inside the keyword layer itself how live context `{ ... }` clarifies a lawful **double** without collapsing its two distinct meanings (`A =! B`).
+
+---
+
 ## Pocket Keyword Cheat-Sheet
 
 <details>
@@ -459,6 +479,8 @@ CONNECTIVES:     : AS   :: AND   & WITH   &! WITHOUT   !& NOT_BOTH   | OR   |! E
                  ! BUT   [!X] WARN   [X!] ALARM   ![X] SHIELD   [X]! BREAKOUT   !word NOT   @ AT
 RATIO & DOTS:    % ABOUT/RATIO   . POINT   . . SPAN   [ A . [ mid ] . B ] ZOOM   . . . THINK
 6 CARDINALS:     --> ACT   <-- FROM   --^ RISE   --v DROP   ^-- RAISE_FROM   v-- CARVE
+CAUSAL GUARDS:   !--> GUARD_TO (A before B)   <--! PROVIDED_FIRST / GATED_FROM (B before A)
+ACOUSTIC CUES:   AHA (+1:PROCEED)  HAHA (0:AWAIT)  DING (-1:ROLLBACK)  BAM! ((1:NULL) context double)
 8 DIAGONALS:     _/^ CLIMB  _/v SLOPE_DOWN  _\^ SCALE_UP  _\v IMPORT
                  ^/_ DRAW_UP  v/_ REDUCE  ^\_ REFLECT_UP  v\_ UNPACK
 4 PURE BORDERS:  < > LAW   [ ] DEF   { } CONTEXT   ( ) ASIDE
@@ -479,7 +501,7 @@ BLOCK 4: AUDIT PROCEDURES BLOCK
 
 ## Keyword Reference Audit Checks
 
-* **Complete `SYNTAX.md` + Math, Breaker/Reel & `27`-Register Coverage (`As of 2026-12-12`):** Every symbol defined in [`SYNTAX.md`](SYNTAX.md) maps to a distinct keyword preserving operand order and direction, alongside **Core Systems/Compiler**, **Math & Balanced Ternary** (`REM`/`MOD` kept strictly separate from `%` = `ABOUT`/`RATIO`), **Audit Breakers** (`CLEAR`, `CATCH`, `THROW`, `TRIPWIRE`), **Closing Reel** (`REEL`, `PLAY`, `TRACK`, `SCENE`), and the **`27`-Pronoun Main Cast + `27`-Alias Register Rosetta** (`54` pairwise distinct lowercase tokens, Option 4 `@-7` `hal_ptr` vs `@-8` `cap48_u64`).
+* **Complete `SYNTAX.md` + Math, Breaker/Reel, `27`-Register & Acoustic Coverage (`As of 2026-12-13`):** Every symbol defined in [`SYNTAX.md`](SYNTAX.md) maps to a distinct keyword preserving operand order and direction (including causal guards `!-->` `GUARD_TO` and `<--!` `PROVIDED_FIRST`/`GATED_FROM`), alongside **Core Systems/Compiler**, **Math & Balanced Ternary** (`REM`/`MOD` kept strictly separate from `%` = `ABOUT`/`RATIO`), **Audit Breakers** (`CLEAR`, `CATCH`, `THROW`, `TRIPWIRE`), **Closing Reel** (`REEL`, `PLAY`, `TRACK`, `SCENE`), the **`27`-Pronoun Main Cast + `27`-Alias Register Rosetta** (`54` pairwise distinct lowercase tokens, Option 4 `@-7` `hal_ptr` vs `@-8` `cap48_u64`), and **Part 5 Living Onomatopoeia & Acoustic Signal Keywords** (`AHA`, `HAHA`, `DING`, `BAM!`, plus quarantined `<snap>` and `<mute>`).
 * **Freestanding Keyword Law & Three-Case Registers Verified:** Unguarded `FOCUS` resolves as `<FOCUS>` (`11`), yielding `FOCUS (= <FOCUS>, 11) > <focus> (10) > [FOCUS] (9) > [focus] (8) > {FOCUS} (5) > {focus} (4) > (FOCUS) (3) > (focus) (2) > focus (0)`, with `[ Proper Case ]` cast nouns isolated from `ALL CAPS` dictionary keywords and `lowercase` concepts.
 * **Complete 5-Block `manifest.tape` Alignment:** [`manifest.tape`](../manifest.tape) now implements the full `METADATA -> HEAD -> BODY (TAPE / ROLL) -> AUDIT (CATCH / THROW / TRIPWIRE) -> REEL (PLAY -> TRACK / SCENE)` lifecycle and `docs/KEYWORD.md` mirrors cleanly across `.agents/language/` and `~/.gemini/`.
 
@@ -515,6 +537,7 @@ Never hard-lock a domain verb as a global keyword prematurely. Keep emerging ter
 All four Block 1 invariants hold across `.tape` and `.omni` (`<= 80` col walls, concept quarantine preserved, operand polarity intact, and 1-to-1 `SYNTAX.md` pairing active):
 
 * [`SYNTAX.md`](SYNTAX.md) — Plain-ASCII Symbolic Assembly Guide (paired 1-to-1 floor in `docs/`)
+* [`GRAMMAR.md`](GRAMMAR.md) — Formal Container Algebra, Causal Guards, `(1:NULL)` Context Rules & Seed EBNF
 * [`manifest.omni`](../manifest.omni) — Complete 5-Block Root Covenant Manifest (`v0.1.3`, `Rev 5`)
 * [`manifest.tape`](../manifest.tape) — Complete 5-Block Process Tape Ribbon (`METADATA -> HEAD -> BODY -> AUDIT -> REEL`)
 * [`lib/core/arithmetic.omni`](../%3CTRACK%202%3E%20%3A%20%7BOmniCode%20Language%20%26%20Standard%20Library%7D/lib/core/arithmetic.omni) — Core arithmetic primitives (`ADD`, `SUB`, `MUL`, `DIV`)

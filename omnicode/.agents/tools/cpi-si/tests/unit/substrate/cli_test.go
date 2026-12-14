@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-03
+// @updated       2026-12-12
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -106,6 +106,7 @@ func TestCLIUnit_Sec4_CleanSandboxCommandsPreflightAndReadiness(t *testing.T) {
 	for _, args := range [][]string{
 		{"host", "--agents-dir", agents, "--rootfs", t.TempDir()},
 		{"signal", "--agents-dir", agents, "--init"},
+		{"signal", "--agents-dir", agents, "--game-play", "--scene", "A", "--game", "playing_with_semantics", "--reception", "FULL_CATCH", "--posture", "CPI_SI", "--trigger-mode", "ACCIDENTAL", "--notes", "clean cli test"},
 		{"signal", "--agents-dir", agents, "--check"},
 		{"reel", "--agents-dir", agents, "--init"},
 		{"reel", "rungs", "--agents-dir", agents, "--scene", "A", "--rungs", "R1,R2", "--pass2"},

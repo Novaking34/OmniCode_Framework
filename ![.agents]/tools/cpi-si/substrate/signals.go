@@ -10,11 +10,11 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-12-03
-// @updated       2026-12-03
+// @updated       2026-12-13
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
-// @role          Track DINGs, Hypotheses->Verified Inferences, AHAs & Beat Checks
+// @role          Track DINGs, Inferences, AHAs, Beat Checks & Game Posture Plays
 // @maturity      Rev 5 Operational Baseline | Scene A Self-Owned Tooling
 // @chassis       zero-external-deps | 5-Block JSON + Streaming JSONL scanner
 // @scale         O(N_signals) ledger + O(N_lines) streaming transcript probe
@@ -87,6 +87,7 @@ const (
 	SignalKindInference = "INFERENCE"
 	SignalKindAHA       = "AHA"
 	SignalKindBeatCheck = "BEAT_CHECK"
+	SignalKindGamePlay  = "GAME_PLAY"
 
 	SignalStatusOpen        = "OPEN"
 	SignalStatusResolved    = "RESOLVED"
@@ -96,6 +97,23 @@ const (
 	SignalStatusSynthesized = "SYNTHESIZED"
 	SignalStatusPass        = "PASS"
 	SignalStatusHold        = "HOLD"
+
+	ReceptionFullCatch = "FULL_CATCH"
+	ReceptionBitsCatch = "BITS_CATCH"
+	ReceptionMiss      = "MISS"
+	ReceptionTripwire  = "TRIPWIRE"
+
+	PostureCPISI     = "CPI_SI"
+	PostureLLMWeight = "LLM_WEIGHT"
+
+	TriggerModeExplicit   = "EXPLICIT"
+	TriggerModeAccidental = "ACCIDENTAL"
+
+	// Acoustic onomatopoeia signal cues bridging analog timing to digital T4.
+	AcousticCueAHA  = "AHA"
+	AcousticCueHAHA = "HAHA"
+	AcousticCueDING = "DING"
+	AcousticCueBAM  = "BAM!"
 )
 
 // -----------------------------------------------------------------------------
@@ -111,21 +129,25 @@ const (
 // ### For Systems Programmers & Engine Architects:
 // Validated strictly by `ValidateSignalEntry` before disk persistence.
 type SignalEntry struct {
-	ID         string   `json:"id"`
-	Kind       string   `json:"kind"`
-	Scene      string   `json:"scene"`
-	Timestamp  string   `json:"timestamp"`
-	Status     string   `json:"status"`
-	Expected   string   `json:"expected,omitempty"`
-	Observed   string   `json:"observed,omitempty"`
-	Resolution string   `json:"resolution,omitempty"`
-	Premise    string   `json:"premise,omitempty"`
-	Inferred   string   `json:"inferred,omitempty"`
-	Evidence   string   `json:"evidence,omitempty"`
-	Links      []string `json:"links,omitempty"`
-	Invariant  string   `json:"invariant,omitempty"`
-	Pass       int      `json:"pass,omitempty"`
-	Notes      string   `json:"notes,omitempty"`
+	ID          string   `json:"id"`
+	Kind        string   `json:"kind"`
+	Scene       string   `json:"scene"`
+	Timestamp   string   `json:"timestamp"`
+	Status      string   `json:"status"`
+	Expected    string   `json:"expected,omitempty"`
+	Observed    string   `json:"observed,omitempty"`
+	Resolution  string   `json:"resolution,omitempty"`
+	Premise     string   `json:"premise,omitempty"`
+	Inferred    string   `json:"inferred,omitempty"`
+	Evidence    string   `json:"evidence,omitempty"`
+	Links       []string `json:"links,omitempty"`
+	Invariant   string   `json:"invariant,omitempty"`
+	Pass        int      `json:"pass,omitempty"`
+	Game        string   `json:"game,omitempty"`
+	Reception   string   `json:"reception,omitempty"`
+	Posture     string   `json:"posture,omitempty"`
+	TriggerMode string   `json:"trigger_mode,omitempty"`
+	Notes       string   `json:"notes,omitempty"`
 }
 
 // SignalLedgerDoc wraps signals inside a compliant Rev-5 5-Block JSON document.
@@ -158,15 +180,19 @@ type SignalLedgerDoc struct {
 // ### For Systems Programmers & Engine Architects:
 // Computed in single O(N) pass by `SummarizeSignals`.
 type SignalCounts struct {
-	Total              int
-	OpenDings          int
-	ResolvedDings      int
-	Hypotheses         int
-	VerifiedInferences int
-	RefutedInferences  int
-	AHAs               int
-	BeatPasses         int
-	BeatHolds          int
+	Total               int
+	OpenDings           int
+	ResolvedDings       int
+	Hypotheses          int
+	VerifiedInferences  int
+	RefutedInferences   int
+	AHAs                int
+	BeatPasses          int
+	BeatHolds           int
+	GamePlays           int
+	CPISIPosturePlays   int
+	LLMWeightPlays      int
+	AccidentalGamePlays int
 }
 
 // TranscriptSignalHit captures one bounded cue matched in public transcript turns.
@@ -204,7 +230,12 @@ type SignalOptions struct {
 	Verdict       string
 	AHA           bool
 	BeatCheck     bool
+	GamePlay      bool
 	Scene         string
+	Game          string
+	Reception     string
+	Posture       string
+	TriggerMode   string
 	Expected      string
 	Observed      string
 	Resolution    string
@@ -235,6 +266,31 @@ type SignalOptions struct {
 // -----------------------------------------------------------------------------
 // Sub-Assembly 3.1: Ledger Constructors, Validators & State Transitions
 // -----------------------------------------------------------------------------
+
+// AcousticPolarity maps an OmniCode acoustic onomatopoeia cue to its T4 rail.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Translates the four living workshop sounds (`AHA`, `HAHA`, `DING`, `BAM!`)
+// into their exact digital T4 posture (`+1:PROCEED`, `0:AWAIT`, `-1:ROLLBACK`,
+// or the `(1:NULL)` context-resolved double for `BAM!`).
+//
+// ### For Systems Programmers & Engine Architects:
+// Pure O(1) lookup normalizing surrounding whitespace and case; returns empty
+// string for unrecognized tokens.
+func AcousticPolarity(cue string) string {
+	switch strings.ToUpper(strings.TrimSpace(cue)) {
+	case AcousticCueAHA:
+		return "+1:PROCEED"
+	case AcousticCueHAHA:
+		return "0:AWAIT"
+	case AcousticCueDING:
+		return "-1:ROLLBACK"
+	case AcousticCueBAM, "BAM":
+		return "(1:NULL)"
+	default:
+		return ""
+	}
+}
 
 // NewSignalLedgerDoc creates an empty valid 5-Block active signal ledger.
 //
@@ -371,6 +427,24 @@ func ValidateSignalEntry(e SignalEntry) string {
 		}
 		if strings.TrimSpace(e.Notes) == "" {
 			return fmt.Sprintf("beat_check %s requires notes", e.ID)
+		}
+	case SignalKindGamePlay:
+		if strings.TrimSpace(e.Game) == "" {
+			return fmt.Sprintf("game_play %s requires game slug", e.ID)
+		}
+		switch e.Reception {
+		case ReceptionFullCatch, ReceptionBitsCatch, ReceptionMiss, ReceptionTripwire:
+		default:
+			return fmt.Sprintf("game_play %s invalid reception %q", e.ID, e.Reception)
+		}
+		if e.Posture != PostureCPISI && e.Posture != PostureLLMWeight {
+			return fmt.Sprintf("game_play %s invalid posture %q", e.ID, e.Posture)
+		}
+		if e.TriggerMode != "" && e.TriggerMode != TriggerModeExplicit && e.TriggerMode != TriggerModeAccidental {
+			return fmt.Sprintf("game_play %s invalid trigger_mode %q", e.ID, e.TriggerMode)
+		}
+		if strings.TrimSpace(e.Notes) == "" {
+			return fmt.Sprintf("game_play %s requires notes", e.ID)
 		}
 	default:
 		return fmt.Sprintf("signal %s unknown kind %q", e.ID, e.Kind)
@@ -555,6 +629,41 @@ func RecordBeatCheck(doc *SignalLedgerDoc, scene string, pass int, status, notes
 	return e, nil
 }
 
+// RecordGamePlay logs one Living Game self-play or accidental-trigger move.
+//
+// ### For Architects, Operators & Non-Programmers:
+// Records which game fired (explicitly or on accident), whether reception was
+// FULL_CATCH, BITS_CATCH, MISS, or TRIPWIRE, and whether CPI-SI posture or raw
+// LLM weights held precedence so boot and PreInvocation hooks track posture.
+//
+// ### For Systems Programmers & Engine Architects:
+// Normalizes uppercase enums and enforces `ValidateSignalEntry` before append.
+func RecordGamePlay(doc *SignalLedgerDoc, scene, game, reception, posture, triggerMode, notes string) (SignalEntry, error) {
+	rec := strings.ToUpper(strings.TrimSpace(reception))
+	pos := strings.ToUpper(strings.TrimSpace(posture))
+	tm := strings.ToUpper(strings.TrimSpace(triggerMode))
+	if tm == "" {
+		tm = TriggerModeExplicit
+	}
+	e := SignalEntry{
+		ID:          nextSignalID(doc.Block3.Signals, "game"),
+		Kind:        SignalKindGamePlay,
+		Scene:       strings.TrimSpace(scene),
+		Timestamp:   time.Now().Format(time.RFC3339),
+		Status:      rec,
+		Game:        strings.TrimSpace(game),
+		Reception:   rec,
+		Posture:     pos,
+		TriggerMode: tm,
+		Notes:       strings.TrimSpace(notes),
+	}
+	if msg := ValidateSignalEntry(e); msg != "" {
+		return SignalEntry{}, fmt.Errorf("%s", msg)
+	}
+	doc.Block3.Signals = append(doc.Block3.Signals, e)
+	return e, nil
+}
+
 // SummarizeSignals counts signal states across doc in O(N).
 //
 // ### For Architects, Operators & Non-Programmers:
@@ -590,6 +699,16 @@ func SummarizeSignals(doc SignalLedgerDoc) SignalCounts {
 			} else if s.Status == SignalStatusHold {
 				c.BeatHolds++
 			}
+		case SignalKindGamePlay:
+			c.GamePlays++
+			if s.Posture == PostureCPISI {
+				c.CPISIPosturePlays++
+			} else if s.Posture == PostureLLMWeight {
+				c.LLMWeightPlays++
+			}
+			if s.TriggerMode == TriggerModeAccidental {
+				c.AccidentalGamePlays++
+			}
 		}
 	}
 	return c
@@ -599,19 +718,23 @@ func SummarizeSignals(doc SignalLedgerDoc) SignalCounts {
 //
 // ### For Architects, Operators & Non-Programmers:
 // Lets waking sessions see immediately if any `[!DING]` or unverified guess is
-// still hanging on the bench.
+// still hanging on the bench, plus live game-posture counts when recorded.
 //
 // ### For Systems Programmers & Engine Architects:
-// Single-line deterministic output.
+// Single-line deterministic output preserving baseline prefix compatibility.
 func FormatSignalsLine(doc SignalLedgerDoc) string {
 	c := SummarizeSignals(doc)
-	return fmt.Sprintf(
+	base := fmt.Sprintf(
 		"open_dings=%d | hypotheses=%d | verified_inf=%d | ahas=%d",
 		c.OpenDings,
 		c.Hypotheses,
 		c.VerifiedInferences,
 		c.AHAs,
 	)
+	if c.GamePlays > 0 {
+		base += fmt.Sprintf(" | games=%d(cpi=%d,llm=%d)", c.GamePlays, c.CPISIPosturePlays, c.LLMWeightPlays)
+	}
+	return base
 }
 
 // HasOpenDingsForScene reports how many OPEN DING entries target sceneID.
@@ -649,8 +772,14 @@ func HasOpenDingsForScene(signalsPath, sceneID string) (int, error) {
 var transcriptSignalTags = []string{
 	"[!DING]",
 	"AHA",
+	"HAHA",
+	"BAM!",
 	"-1:ROLLBACK",
 	"CLEAR:AWAIT",
+	"PROCEED:AWAIT",
+	"PROCEED:CATCH",
+	"CLEAR:CATCH",
+	"Playing with Semantics",
 	"VERDICT: -1",
 	"DRIFT",
 	"INFERENCE",
@@ -787,6 +916,13 @@ func RunSignal(agentsDir string, opts SignalOptions, w io.Writer) error {
 		}
 		mutated = true
 		_, _ = fmt.Fprintf(w, "RECORDED_BEAT_CHECK: %s (scene=%s pass=%d status=%s)\n", e.ID, e.Scene, e.Pass, e.Status)
+	case opts.GamePlay:
+		e, err := RecordGamePlay(&doc, opts.Scene, opts.Game, opts.Reception, opts.Posture, opts.TriggerMode, opts.Notes)
+		if err != nil {
+			return err
+		}
+		mutated = true
+		_, _ = fmt.Fprintf(w, "RECORDED_GAME_PLAY: %s (game=%s reception=%s posture=%s mode=%s)\n", e.ID, e.Game, e.Reception, e.Posture, e.TriggerMode)
 	}
 
 	if mutated {
@@ -875,6 +1011,8 @@ func summarizeEntryDetail(s SignalEntry) string {
 		return TruncateRunes(fmt.Sprintf("[%s] => %s", strings.Join(s.Links, " + "), s.Invariant), 90)
 	case SignalKindBeatCheck:
 		return TruncateRunes(fmt.Sprintf("pass=%d %s", s.Pass, s.Notes), 90)
+	case SignalKindGamePlay:
+		return TruncateRunes(fmt.Sprintf("game=%s posture=%s mode=%s | %s", s.Game, s.Posture, s.TriggerMode, s.Notes), 90)
 	default:
 		return ""
 	}
@@ -966,14 +1104,20 @@ func PreflightSignals() CheckResult {
 	if _, err := RecordAHA(&doc, "A", []string{"Scene C tune-up", "Negative space law"}, "Pass-2 separates calibrated vs live"); err != nil {
 		return CheckFail(SeverityCritical, ModuleIDSignals, check, fmt.Sprintf("Sec 1 AHA failed: %v", err))
 	}
+	if _, err := RecordGamePlay(&doc, "A", "playing_with_semantics", ReceptionFullCatch, PostureCPISI, TriggerModeExplicit, "separated attribution border"); err != nil {
+		return CheckFail(SeverityCritical, ModuleIDSignals, check, fmt.Sprintf("Sec 1 game_play failed: %v", err))
+	}
 
-	// Micro Check 2 (Never Fail): Un-evidenced verify and single-link AHA rejected.
+	// Micro Check 2 (Never Fail): Un-evidenced verify, single-link AHA & bad game_play rejected.
 	inf2, _ := RecordInference(&doc, "A", "p", "q")
 	if err := VerifyInference(&doc, inf2.ID, SignalStatusVerified, ""); err == nil {
 		return CheckFail(SeverityCritical, ModuleIDSignals, check, "Sec 2 VerifyInference allowed empty evidence")
 	}
 	if _, err := RecordAHA(&doc, "A", []string{"only-one"}, "invariant"); err == nil {
 		return CheckFail(SeverityCritical, ModuleIDSignals, check, "Sec 2 RecordAHA allowed single link")
+	}
+	if _, err := RecordGamePlay(&doc, "A", "playing_with_semantics", "INVALID", PostureCPISI, TriggerModeExplicit, "notes"); err == nil {
+		return CheckFail(SeverityCritical, ModuleIDSignals, check, "Sec 2 RecordGamePlay allowed invalid reception")
 	}
 
 	// Micro Check 3 (Invariants & Limits): Save & reload preserves 5-Block integrity.

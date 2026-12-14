@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-12
+// @updated       2026-12-13
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -665,10 +665,10 @@ func auditLanguageSubstrate(absRoot string, failures *[]string) int {
 		return nil
 	})
 
-	// Check paired outer root docs/{SYNTAX,KEYWORD}.md sync when running inside omnicode/.agents.
+	// Check paired outer root docs/{SYNTAX,KEYWORD,GRAMMAR}.md sync when running inside omnicode/.agents.
 	outerDocsDir := filepath.Join(absRoot, "..", "..", "docs")
 	if DirExists(outerDocsDir) {
-		for _, baseName := range []string{"SYNTAX.md", "KEYWORD.md"} {
+		for _, baseName := range []string{"SYNTAX.md", "KEYWORD.md", "GRAMMAR.md"} {
 			innerPath := filepath.Join(langDir, "reference", baseName)
 			outerPath := filepath.Join(outerDocsDir, baseName)
 			if !FileExists(innerPath) || !FileExists(outerPath) {

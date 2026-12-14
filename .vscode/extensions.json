@@ -1,0 +1,69 @@
+{
+    // =========================================================================
+    // BLOCK 1: METADATA BLOCK
+    // ( Big House Recommended IDE Extensions Across Four-Language Stack )
+    // =========================================================================
+    // @project       OmniCode Framework / MillenniumOS (Big House Ecosystem)
+    // @file          .vscode/extensions.json
+    // @id            root.ide.vscode_extensions
+    // @layer         Root Developer Workstation Extension Manifest
+    // @archetype     ide_config | operational | jsonc
+    // @version       0.1.3-dev
+    // @coordinate    13% of Cycle 0 toward 1.0.0
+    // @interface_rev Rev 5
+    // @created       2026-12-14
+    // @updated       2026-12-14
+    // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
+    // @repository    https://github.com/Novaking34/OmniCode_Framework
+    // @system        OmniCode Big House (Core + FaithNet + Tenebris-and-Lux)
+    // @role          Recommend Exact C/C++, Rust, Go, CMake, TOML & Doc Tooling
+    // @invariants    1. Universal 5-Block Lifecycle Protocol (Rev 5).
+    //                2. Aligns with the Four-Language Line in the Sand
+    //                   (C23/C11, Rust 2024, 0-dep Go 1.26, docs/TOML).
+    // =========================================================================
+
+    // =========================================================================
+    // BLOCK 2: OPENING BLOCK
+    // ( Curated First-Class Extension Roster )
+    // =========================================================================
+    // =========================================================================
+    // BLOCK 3: BODY BLOCK
+    // ( Active Recommended Extension IDs )
+    // =========================================================================
+    "recommendations": [
+        // C23/C11, C++20/23, ASM, CMake & GNU Make
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-vscode.cmake-tools",
+        "twxs.cmake",
+        "ms-vscode.makefile-tools",
+        "vadimcn.vscode-lldb",
+
+        // Rust 2024 (Track 0, Track 7 omnicheck, Legacy Tracks, tl_tools)
+        "rust-lang.rust-analyzer",
+
+        // Zero-Dep Go 1.26 (Track 7 omni, CPI-SI cpi-si CLI, FaithNet FNP/1)
+        "golang.go",
+
+        // Structured Data, AsciiDoc Library & Markdown/Mermaid Visuals
+        "tamasfe.even-better-toml",
+        "asciidoctor.asciidoctor-vscode",
+        "DavidAnson.vscode-markdownlint",
+        "bierner.markdown-mermaid"
+    ]
+
+    // =========================================================================
+    // BLOCK 4: AUDIT PROCEDURES BLOCK
+    // ( JSONC Validity & Marketplace ID Integrity )
+    // =========================================================================
+    // Verify valid JSONC & zero hardcoded user-home paths:
+    //   grep -v '^[[:space:]]*//' .vscode/extensions.json | grep -n '/home/' || echo "PASS"
+
+    // =========================================================================
+    // BLOCK 5: CLOSING BLOCK
+    // ( Extension Boundary & Status Seal )
+    // =========================================================================
+    // - Keeps desktop IDE, Antigravity IDE, and GitHub Codespaces aligned on
+    //   clangd + LLDB + rust-analyzer + Go + AsciiDoc + Mermaid rendering.
+    // Status: VSCODE_EXTENSIONS_SEALED (+1:PROCEED)
+    // =========================================================================
+}

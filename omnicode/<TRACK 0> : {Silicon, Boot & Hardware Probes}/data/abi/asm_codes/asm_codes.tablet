@@ -43,7 +43,7 @@
 ||   :   "If any man speaks in another language, let it be two, or at the most three, and in turn; and let one          : || [Z:-1] LIGHT    ||
 ||   :    interpret." [C118.31]                                                                                         : || [Z:-1] LIGHT+   ||
 ||   : @principle     By two or three balanced symbols in turn, OmniCode interprets hardware ISA opcodes clearly        : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:333bca462f813482ff1adb11:1cc2f00ac16d8bc32b8a46b5bc509fd921fa7681e0d45ae1         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:a997dabc3a7568f2f2462357:7e0cdab81f6e05bbb1f0df60002d19739caf63dd7b8feb40         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
@@ -152,7 +152,7 @@
 || | HALT     | NULL:HALT | UD2 (0F 0B)   | BRK #0      | EBREAK         | Fail-closed trap 0xF3/0xFF + Flight freeze   | || [F5 HALT]       ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ B.6: BODY CONTRACT SANCTUARY (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] CONTRACT ||
-||   : @body_contract archetype=data_contract|subsystems=6|no_leak=true                                                 : || [BODY CONTRACT] ||
+||   : @body_contract archetype=data_contract|subsystems=5|no_leak=true                                                 : || [BODY CONTRACT] ||
 ||   : All 29 primitives across 5 families locked 1:1 with asm_codes.toml; yielding custody to Block 4 Audit Gate.      : || [Z:-1] HANDOFF  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
@@ -189,7 +189,7 @@
 || | C.1: proceed  : +1:PROCEED -> 29 ops x 3 ISAs exact | await : 0:AWAIT -> standby pending Track 1/2 ISA lowering    | || [POS +1/0]      ||
 || | C.1: rollback : -1:ROLLBACK -> ISA or keyword drift aborts | halt  : NULL:HALT -> corrupt seal or prelude dep locks| || [POS -1/NULL]   ||
 || | C.1: Seal     | t4_state : +1:PROCEED | toml_pair : asm_codes.toml | status : TRACK_0_DATA_ASM_CODES_SEALED        | || [C.1] STATE     ||
-|| | C.1: Baton    | downstream_consumers : [track_0:playtest, track_1:lowering, track_2:elf_codegen, track_7:check]    | || [C.1] BATON=4   ||
+|| | C.1: Baton    | downstream_consumers : [track_0:playtest, track_1:lowering, track_2:elf_codegen, track_7:omnicheck]| || [C.1] BATON=4   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 ||   + - [ C.2: DUAL-AUDIENCE CLOSING WHY | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] CLOSING  ||
 ||   : For Everyday Builders: Shipping sign-off confirming OmniCode's 29 base instructions align across CPU types.      : || [C.2] HUMAN WHY ||

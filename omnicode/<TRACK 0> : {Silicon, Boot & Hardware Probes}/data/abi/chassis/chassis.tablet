@@ -73,7 +73,7 @@
 || | chassis_interface_rev : 5 | leaf_mask_all : 0x0F (4 leaves) | coherent_dag_states : 9/16 | heap : 0 (ZERO)         | || [REV 5 / 0x0F]  ||
 || | coherent_masks_hex : [0x00..0x07, 0x0F] | hub : chassis.h (OMNI_CHASSIS_SEALED) | sram_6t_line : 3072 (6*8*64)     | || [DAG 9/16]      ||
 || | probe_bytes : 12B POD | pod_cfg : 8B | pod_flight_card : 20B | view_cols_sovereign : 143 (+1 LF = 144 B)           | || [SIZE: 8/20/12] ||
-|| | mask_space : 16 | tip_probe : 0x08 | hub_cfg : omnicode_chassis_cfg_t | card : omnicode_chassis_flight_card_t      | || [HUB: CFG/CARD] ||
+|| | mask_space : 16 | tip_probe : 0x08 | leaf_mode : 0x0F (lock 0x08) | cfg : omnicode_chassis_cfg_t                   | || [HUB: CFG/MODE] ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.4: FOUR FLOOR 1 CHASSIS LEAVES & DAG DEPENDENCIES | Z=0 PARTITION ]------------------------------------------+ || [O.4] LEAVES    ||
 || | ROOM 2.3: FOUR FLOOR 1 CHASSIS LEAVES (0x01..0x08)                                                                 | || [O.4] HEADER    ||
@@ -114,7 +114,7 @@
 || | PLAT     |    2 | OMNI_PLAT_WINDOWS    | Hosted Windows target                                                     | || [PLAT 2]        ||
 || | PLAT     |    3 | OMNI_PLAT_MACOS      | Hosted Apple Darwin/macOS target                                          | || [PLAT 3]        ||
 || | PLAT     |    4 | OMNI_PLAT_UEFI       | Freestanding UEFI firmware target                                         | || [PLAT 4]        ||
-|| | ISA_FLAG | 0/1  | OMNI_ISA_HAS_*       | AVX2, AES, SHA compile flags + 2:1 HOST_BITS/TRITS (32/64b, LE=1/BE=0)    | || [ISA/WIDTH]     ||
+|| | ISA_FLAG | 0/1  | OMNI_ISA_HAS_*       | AVX2=0x01, AES=0x02, SHA=0x04 (CRYPTO=0x06, ALL=0x07); RV32E=16/RV32I=32  | || [ISA/RV32E]     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.2: VIEWPORT TIERS, COLUMN CEILINGS & SURFACE MODES | Z=0 CHAMBER ]-------------------------------------------+ || [B.2] VIEW      ||
 || | ROOM 3.2: OPERATOR VIEWPORT CORRIDOR                                                                               | || [B.2] HEADER    ||
@@ -134,7 +134,7 @@
 || | MIN (-1)  |    0 |      32 B |   8 B | 2 rec /  288 B    | Rescue 64-bit scalar baseline (`SSE2`/`NEON`=16 base)   | || [CELL MIN]      ||
 || | IDEAL (0) |    1 |      64 B |  32 B | 4 rec /  576 B    | Workstation AVX2 default; 4 CL = 256 B RegBank stride   | || [CELL IDEAL]    ||
 || | MAX (+1)  |    2 |     128 B |  64 B | 8 rec / 1152 B    | AVX-512 wide spatial cache line ceiling                 | || [CELL MAX]      ||
-|| | STRIDE/6T | 0xFF | 4K / 2M B | 16B bse | 224 / 256 B RegBk | 208B raw, 6T=48/B (1536/3072/6144), 0xFF null, 0x04   | || [CELL CORR]     ||
+|| | STRIDE/6T | 0xFF | 4K / 512x4K | 16B bse | 224/256B RegBk    | cl_sh=[5,6,7], simd_sh=[3..6], 6T=48/B, 0xFF/0x04   | || [CELL CORR]     ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ B.4: 12-BYTE REPR(C) CHASSIS PROBE ABI WIRE TABLE | Z=0 CHAMBER ]----------------------------------------------+ || [B.4] PROBE     ||
 || | ROOM 3.4: 12-BYTE OMNICODE_CHASSIS_PROBE_T BYTE MAP                                                                | || [B.4] HEADER    ||

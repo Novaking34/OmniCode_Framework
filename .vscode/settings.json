@@ -12,7 +12,7 @@
     // @coordinate    13% of Cycle 0 toward 1.0.0
     // @interface_rev Rev 5
     // @created       2026-10-07
-    // @updated       2026-11-29
+    // @updated       2026-12-14
     // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
     // @repository    https://github.com/Novaking34/OmniCode_Framework
     // @system        OmniCode Big House (Core + FaithNet + Tenebris-and-Lux)
@@ -266,7 +266,17 @@
         "editor.insertSpaces": true
     },
     "[makefile]": {
-        "editor.insertSpaces": false,
+        "editor.rulers": [
+            { "column": 72, "color": "#3b4252" },
+            { "column": 80, "color": "#4c566a" },
+            { "column": 100, "color": "#d08770" },
+            { "column": 121, "color": "#88c0d0" },
+            { "column": 124, "color": "#ebcb8b" },
+            { "column": 140, "color": "#5e81ac" },
+            { "column": 143, "color": "#bf616a" }
+        ],
+        "editor.wordWrap": "off",
+        "editor.insertSpaces": true,
         "editor.tabSize": 4
     },
     "[markdown]": {
@@ -352,6 +362,14 @@
     // --- Mermaid Diagram Vector Rendering Support ---
     "markdown-mermaid.darkModeTheme": "dark",
     "markdown-mermaid.theme": "default",
+
+    // --- Multi-Crate Rust Analyzer Linkage (Root + Track 0 + Track 7 + Tenebris) ---
+    "rust-analyzer.linkedProjects": [
+        "Cargo.toml",
+        "omnicode/<TRACK 0> : {Silicon, Boot & Hardware Probes}/Cargo.toml",
+        "omnicode/<TRACK 7> : {Toolchain, Validation, Ops & Publishing}/validator/omnicheck/Cargo.toml",
+        "Tenebris-and-Lux/tools/Cargo.toml"
+    ],
 
     // --- Portable Submodule CMake Binding (Zero Hardcoded Home Paths) ---
     "cmake.sourceDirectory": "${workspaceFolder}/Tenebris-and-Lux",

@@ -1,0 +1,11 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/cli_test.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/games_test.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/hooks_test.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/host_test.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/pack_test.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/paths_test.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/reel_test.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/signals_test.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/skills_test.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/tail_test.go
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/.agents/tools/cpi-si/tests/unit/substrate/types_test.go

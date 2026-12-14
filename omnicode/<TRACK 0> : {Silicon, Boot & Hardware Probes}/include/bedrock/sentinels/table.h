@@ -286,11 +286,12 @@ struct omnicode_sentinel_table {                                                
   omnicode_sentinel_spec_t entries[OMNI_TRYTE5_SENTINEL_COUNT];  /**< 13 sentinel records. */                        // | || [O.4.3] ST_ENT  ||
 };                                                                                                                   // | || [O.4.3] ST_STBE ||
 typedef struct omnicode_sentinel_table omnicode_sentinel_table_t;                                                  // ==| || [O.4.3] TD_STB  ||
-/** @brief Provenance tag distinguishing O.4.2 fallback, O.4.1 config injection & caller data. */                    // | || [O.4.3] DOC_SRC ||
+/** @brief 2-bit orthogonal provenance tag (00=FALLBACK, 01=CONFIG, 10=DATA, 11=CONFIG_DATA). */                     // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_table_source {                                                                                 // | || [O.4.3] SRC_ENM ||
-  OMNI_TABLE_SRC_FALLBACK = 0, /**< Pure Block 2 O.4.2 default card applied (0:AWAIT). */                            // | || [O.4.3] SRC_FLB ||
-  OMNI_TABLE_SRC_CONFIG = 1,   /**< Compile-time header or -D config override (0:AWAIT). */                          // | || [O.4.3] SRC_CFG ||
-  OMNI_TABLE_SRC_DATA = 2      /**< Explicit caller policy card verified (+1 or 0). */                               // | || [O.4.3] SRC_DAT ||
+  OMNI_TABLE_SRC_FALLBACK = 0,   /**< Pure Block 2 O.4.2 default card applied (0:AWAIT). */                          // | || [O.4.3] SRC_FLB ||
+  OMNI_TABLE_SRC_CONFIG = 1,     /**< Config bit: O.4.1 generated header or -D override. */                          // | || [O.4.3] SRC_CFG ||
+  OMNI_TABLE_SRC_DATA = 2,       /**< Data bit: explicit caller policy card (+1 or 0). */                            // | || [O.4.3] SRC_DAT ||
+  OMNI_TABLE_SRC_CONFIG_DATA = 3 /**< Composite: config | data (both bits active, 0:AWAIT). */                       // | || [O.4.3] SRC_CDT ||
 } omnicode_table_source_t;                                                                                           // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI control status for Leaf 2 Table resolution, verification & gates. */                       // | || [O.4.3] DOC_ST  ||
 typedef enum omnicode_table_status {                                                                                 // | || [O.4.3] ST_ENUM ||
@@ -325,7 +326,7 @@ typedef struct omnicode_table_flight_card {                                     
   int8_t sec2_status;         /**< Block 4 A.2 fault-inversion & canary verdict (byte 5). */                         // | || [FC] SEC2_ST    ||
   int8_t sec3_gate;           /**< Block 4 A.3 live provenance triad_gate verdict (byte 6). */                       // | || [FC] SEC3_GT    ||
   int8_t sec4_status;         /**< Block 4 A.4 13-slot/tamper/valve emergence verdict (byte 7). */                   // | || [FC] SEC4_ST    ||
-  uint8_t source;             /**< Provenance omnicode_table_source_t (0/1/2, byte 8). */                            // | || [FC] SOURCE     ||
+  uint8_t source;             /**< 2-bit provenance omnicode_table_source_t (0..3, byte 8). */                       // | || [FC] SOURCE     ||
   uint8_t active_verify_mask; /**< Resolved active verify mask in 0x08..0x0F (byte 9). */                            // | || [FC] VER_MSK    ||
   uint8_t strict_seed_parity; /**< Resolved strict seed parity valve in [0, 1] (byte 10). */                         // | || [FC] SEED_PAR   ||
   uint8_t scrub_on_zero;      /**< Resolved volatile scrub-on-zero valve in [0, 1] (byte 11). */                     // | || [FC] SCRUB_Z    ||
@@ -346,8 +347,46 @@ typedef struct omnicode_table_flight_card {                                     
 #define OMNI_TB_P1 (uint8_t)OMNI_TRYTE5_SENTINEL_COUNT, (uint8_t)OMNI_SENTINEL_SYMBOL_CAP                            // | || [O.4.3] TB_P1   ||
 /** @brief Compiled Table POD initializer fragment 4 (32B c_macro capacity pin). */                                  // | || [O.4.3] DOC_T2  ||
 #define OMNI_TB_P2 (uint8_t)OMNI_SENTINEL_MACRO_CAP                                                                  // | || [O.4.3] TB_P2   ||
-/** @brief Compiled fallback POD initializer built from O.3 pins & O.4.2 table valves. */                            // | || [O.4.3] DOC_INI ||
+/** @brief Compiled default POD initializer built from O.3 pins & O.4.2 table valves. */                             // | || [O.4.3] DOC_INI ||
 #define OMNI_TABLE_DEFAULT_CFG {OMNI_TB_HEAD, OMNI_TB_POL, OMNI_TB_P1, OMNI_TB_P2}                                 // ==| || [O.4.3] DFLT_CF ||
+/** @brief Pure-O.3 fallback fragment 1 (Rev 5 & 0x0F verify mask). */                                               // | || [O.4.3] DOC_FBH ||
+#define OMNI_TB_FBH (uint16_t)OMNI_TABLE_AXIOM_REV, (uint8_t)OMNI_TABLE_VERIFY_MASK_ALL                              // | || [O.4.3] TB_FBH  ||
+/** @brief Pure-O.3 fallback fragment 2 (strict seed parity=1 & scrub-on-zero=1). */                                 // | || [O.4.3] DOC_FBP ||
+#define OMNI_TB_FBP (uint8_t)OMNI_U_CONST(1), (uint8_t)OMNI_U_CONST(1)                                               // | || [O.4.3] TB_FBP  ||
+/** @brief Immutable pure-O.3 table fallback POD independent of -D overrides. */                                     // | || [O.4.3] DOC_FB  ||
+#define OMNI_TABLE_FALLBACK_CFG {OMNI_TB_FBH, OMNI_TB_FBP, OMNI_TB_P1, OMNI_TB_P2}                                 // ==| || [O.4.3] FB_CFG  ||
+/** @brief Return true iff table provenance tag lies within 2-bit corridor [0..3]. */                                // | || [O.4.3] DOC_SV  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RET_SV  ||
+omni_table_source_is_valid(omnicode_table_source_t s) OMNI_NOEXCEPT {                                                // | || [O.4.3] FN_SV   ||
+  return (unsigned int)s <= (unsigned int)OMNI_TABLE_SRC_CONFIG_DATA;                                              // ==| || [O.4.3] SV_RET  ||
+}                                                                                                                    // | || [O.4.3] END_SV  ||
+/** @brief Return true iff table provenance tag equals pure in-file FALLBACK (0). */                                 // | || [O.4.3] DOC_SF  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RET_SF  ||
+omni_table_source_is_fallback(omnicode_table_source_t s) OMNI_NOEXCEPT {                                             // | || [O.4.3] FN_SF   ||
+  return s == OMNI_TABLE_SRC_FALLBACK;                                                                             // ==| || [O.4.3] SF_RET  ||
+}                                                                                                                    // | || [O.4.3] END_SF  ||
+/** @brief Return true iff table provenance tag carries the config bit (bit 0). */                                   // | || [O.4.3] DOC_SC  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RET_SC  ||
+omni_table_source_has_config(omnicode_table_source_t s) OMNI_NOEXCEPT {                                              // | || [O.4.3] FN_SC   ||
+  return omni_table_source_is_valid(s)                                                                               // | || [O.4.3] SC_CHK1 ||
+      && (((unsigned int)s & (unsigned int)OMNI_TABLE_SRC_CONFIG) != 0U);                                          // ==| || [O.4.3] SC_RET  ||
+}                                                                                                                    // | || [O.4.3] END_SC  ||
+/** @brief Return true iff table provenance tag carries the data bit (bit 1). */                                     // | || [O.4.3] DOC_SD  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [O.4.3] RET_SD  ||
+omni_table_source_has_data(omnicode_table_source_t s) OMNI_NOEXCEPT {                                                // | || [O.4.3] FN_SD   ||
+  return omni_table_source_is_valid(s)                                                                               // | || [O.4.3] SD_CHK1 ||
+      && (((unsigned int)s & (unsigned int)OMNI_TABLE_SRC_DATA) != 0U);                                            // ==| || [O.4.3] SD_RET  ||
+}                                                                                                                    // | || [O.4.3] END_SD  ||
+/** @brief Return compiled default Leaf 2 table policy POD (O.4.2 active valves). */                                 // | || [O.4.3] DOC_DCF ||
+OMNI_NODISCARD static inline omnicode_table_cfg_t omni_table_default_cfg(void) OMNI_NOEXCEPT {                       // | || [O.4.3] FN_DCF  ||
+  const omnicode_table_cfg_t c = OMNI_TABLE_DEFAULT_CFG;                                                             // | || [O.4.3] DCF_V   ||
+  return c;                                                                                                        // ==| || [O.4.3] DCF_RET ||
+}                                                                                                                    // | || [O.4.3] END_DCF ||
+/** @brief Return immutable pure-O.3 Leaf 2 table fallback POD independent of -D overrides. */                       // | || [O.4.3] DOC_FCF ||
+OMNI_NODISCARD static inline omnicode_table_cfg_t omni_table_fallback_cfg(void) OMNI_NOEXCEPT {                      // | || [O.4.3] FN_FCF  ||
+  const omnicode_table_cfg_t c = OMNI_TABLE_FALLBACK_CFG;                                                            // | || [O.4.3] FCF_V   ||
+  return c;                                                                                                        // ==| || [O.4.3] FCF_RET ||
+}                                                                                                                    // | || [O.4.3] END_FCF ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.4.3] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
@@ -565,22 +604,17 @@ omni_table_validate_cfg(const omnicode_table_cfg_t *cfg) OMNI_NOEXCEPT {        
   return OMNI_TABLE_AWAIT;                                                                                         // ==| || [B.2.1] AWT_RET ||
 }                                                                                                                    // | || [B.2.1] END_VAL ||
 // || | ---[ B.2.2: Validate-Before-Write Atomic Policy Resolver & Config-Aware Scrub Zeroer ]------------------------- | || [B.2.2] RESOLVE ||
-/**
- * @brief Resolve Leaf 2 table policy card and provenance atomically into caller stack sinks.
- * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 O.4.2 fallback card).
- * @param[out] out_cfg Mandatory non-aliasing sink written ONLY after validation clears.
- * @param[out] out_src Optional non-aliasing sink for FALLBACK/CONFIG/DATA provenance.
- * @return +1:PROCEED (strict caller), 0:AWAIT (fallback/step-down), -1:ROLLBACK, or -2:HALT.
- */                                                                                                                  // | || [B.2.2] DOC_RES ||
-OMNI_NODISCARD static inline enum omnicode_table_status omni_table_resolve_cfg(                                      // | || [B.2.2] FN_RES  ||
-    const omnicode_table_cfg_t *raw_cfg,                                                                             // | || [B.2.2] RES_P1  ||
-    omnicode_table_cfg_t *OMNI_RESTRICT out_cfg,                                                                     // | || [B.2.2] RES_P2  ||
-    omnicode_table_source_t *OMNI_RESTRICT out_src                                                                   // | || [B.2.2] RES_P3  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] RES_OPN ||
+/** @brief Resolve Leaf 2 table policy card with explicit 2-bit caller provenance into sinks. */                     // | || [B.2.2] DOC_RSF ||
+OMNI_NODISCARD static inline enum omnicode_table_status omni_table_resolve_cfg_from(                                 // | || [B.2.2] FN_RF1  ||
+    const omnicode_table_cfg_t *raw_cfg,                                                                             // | || [B.2.2] RF_P1   ||
+    omnicode_table_source_t caller_src,                                                                              // | || [B.2.2] RF_CSR  ||
+    omnicode_table_cfg_t *OMNI_RESTRICT out_cfg,                                                                     // | || [B.2.2] RF_P2   ||
+    omnicode_table_source_t *OMNI_RESTRICT out_src                                                                   // | || [B.2.2] RF_P3   ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] RF_OPN  ||
   const omnicode_table_cfg_t def_cfg = OMNI_TABLE_DEFAULT_CFG;                                                       // | || [B.2.2] DEF_CF  ||
   const bool injected = (OMNI_TABLE_CFG_INJECTED > 0);                                                               // | || [B.2.2] INJ_FLG ||
   enum omnicode_table_status st;                                                                                     // | || [B.2.2] VAR_ST  ||
-  if (out_cfg == OMNI_NULL) {                                                                                        // | || [B.2.2] SNK_IF  ||
+  if ((out_cfg == OMNI_NULL) || !omni_table_source_is_valid(caller_src)) {                                           // | || [B.2.2] SNK_IF  ||
     if (raw_cfg != OMNI_NULL) {                                                                                      // | || [B.2.2] SNK_RAW ||
       OMNI_TRIPWIRE_GATE(omni_table_validate_cfg(raw_cfg) != OMNI_TABLE_HALT, OMNI_TABLE_HALT);                      // | || [B.2.2] SNK_HLT ||
     }                                                                                                                // | || [B.2.2] SNK_ERW ||
@@ -599,9 +633,30 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_resolve_cfg( 
   st = omni_table_validate_cfg(raw_cfg);                                                                             // | || [B.2.2] RAW_VAL ||
   OMNI_TRIPWIRE_GATE(st != OMNI_TABLE_HALT, OMNI_TABLE_HALT);                                                        // | || [B.2.2] RAW_HLT ||
   OMNI_THROW_IF(st == OMNI_TABLE_ROLLBACK, OMNI_TABLE_ROLLBACK);                                                     // | || [B.2.2] RAW_RBK ||
-  *out_cfg = *raw_cfg;                                                                                               // | || [B.2.2] RAW_WCF ||
-  if (out_src != OMNI_NULL) { *out_src = OMNI_TABLE_SRC_DATA; }                                                      // | || [B.2.2] RAW_WSR ||
+  {                                                                                                                  // | || [B.2.2] EFF_BLK ||
+    const omnicode_table_source_t eff_src = OMNI_CATCH_OR(                                                           // | || [B.2.2] EFF_1   ||
+        caller_src == OMNI_TABLE_SRC_FALLBACK, OMNI_TABLE_SRC_DATA, caller_src);                                     // | || [B.2.2] EFF_2   ||
+    *out_cfg = *raw_cfg;                                                                                             // | || [B.2.2] RAW_WCF ||
+    if (out_src != OMNI_NULL) { *out_src = eff_src; }                                                                // | || [B.2.2] RAW_WSR ||
+    if (omni_table_source_has_config(eff_src)) {                                                                     // | || [B.2.2] CFG_IF  ||
+      return OMNI_TABLE_AWAIT;                                                                                       // | || [B.2.2] CFG_AWT ||
+    }                                                                                                                // | || [B.2.2] CFG_EN  ||
+  }                                                                                                                  // | || [B.2.2] EFF_END ||
   return st;                                                                                                       // ==| || [B.2.2] RAW_RET ||
+}                                                                                                                    // | || [B.2.2] END_RSF ||
+/**
+ * @brief Resolve Leaf 2 table policy card and provenance atomically into caller stack sinks.
+ * @param[in] raw_cfg Optional caller policy card (OMNI_NULL selects Block 2 O.4.2 fallback card).
+ * @param[out] out_cfg Mandatory non-aliasing sink written ONLY after validation clears.
+ * @param[out] out_src Optional non-aliasing sink for FALLBACK/CONFIG/DATA provenance.
+ * @return +1:PROCEED (strict caller), 0:AWAIT (fallback/step-down), -1:ROLLBACK, or -2:HALT.
+ */                                                                                                                  // | || [B.2.2] DOC_RES ||
+OMNI_NODISCARD static inline enum omnicode_table_status omni_table_resolve_cfg(                                      // | || [B.2.2] FN_RES  ||
+    const omnicode_table_cfg_t *raw_cfg,                                                                             // | || [B.2.2] RES_P1  ||
+    omnicode_table_cfg_t *OMNI_RESTRICT out_cfg,                                                                     // | || [B.2.2] RES_P2  ||
+    omnicode_table_source_t *OMNI_RESTRICT out_src                                                                   // | || [B.2.2] RES_P3  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] RES_OPN ||
+  return omni_table_resolve_cfg_from(raw_cfg, OMNI_TABLE_SRC_DATA, out_cfg, out_src);                              // ==| || [B.2.2] RES_DL  ||
 }                                                                                                                    // | || [B.2.2] END_RES ||
 /** @brief Zero a 13-slot SentinelTable under explicit policy cfg (volatile scrub vs field zero). */                 // | || [B.2.2] DOC_ZCF ||
 OMNI_NODISCARD static inline enum omnicode_table_status omni_sentinel_table_zero_with_cfg(                           // | || [B.2.2] FN_ZCF  ||
@@ -741,6 +796,56 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_eval_table(  
   OMNI_THROW_IF(cfg_st == OMNI_TABLE_ROLLBACK, OMNI_TABLE_ROLLBACK);                                                 // | || [B.3.1] EVT_RBK ||
   return omni_table_eval_table_valid_(t, act);                                                                     // ==| || [B.3.1] EVT_RUN ||
 }                                                                                                                    // | || [B.3.1] END_EVT ||
+/** @brief Hydrate canonical 13-slot fallback SentinelTable & stamp fallback/config provenance. */                   // | || [B.3.1] DOC_TFB ||
+OMNI_NODISCARD static inline enum omnicode_table_status omni_sentinel_table_fallback(                                // | || [B.3.1] FN_TFB1 ||
+    omnicode_sentinel_table_t *OMNI_RESTRICT out_table,                                                              // | || [B.3.1] FN_TFB2 ||
+    omnicode_table_source_t *OMNI_RESTRICT out_src                                                                   // | || [B.3.1] FN_TFB3 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_TFB4 ||
+  const bool injected = (OMNI_TABLE_CFG_INJECTED > 0);                                                               // | || [B.3.1] TFB_INJ ||
+  OMNI_THROW_IF(out_table == OMNI_NULL, OMNI_TABLE_ROLLBACK);                                                        // | || [B.3.1] TFB_NUL ||
+  omni_sentinel_table_canonical(out_table);                                                                          // | || [B.3.1] TFB_CAN ||
+  if (out_src != OMNI_NULL) {                                                                                        // | || [B.3.1] TFB_S1  ||
+    *out_src = OMNI_CATCH_OR(injected, OMNI_TABLE_SRC_CONFIG, OMNI_TABLE_SRC_FALLBACK);                              // | || [B.3.1] TFB_S2  ||
+  }                                                                                                                  // | || [B.3.1] TFB_S3  ||
+  return OMNI_TABLE_AWAIT;                                                                                         // ==| || [B.3.1] TFB_RET ||
+}                                                                                                                    // | || [B.3.1] END_TFB ||
+/** @brief Evaluate reader-hydrated SentinelTable & compose 2-bit table|cfg provenance. */                           // | || [B.3.1] DOC_EVF ||
+OMNI_NODISCARD static inline enum omnicode_table_status omni_table_eval_table_from(                                  // | || [B.3.1] FN_EVF1 ||
+    const omnicode_sentinel_table_t *tbl,                                                                            // | || [B.3.1] FN_EVF2 ||
+    omnicode_table_source_t tbl_src,                                                                                 // | || [B.3.1] FN_EVF3 ||
+    const omnicode_table_cfg_t *cfg,                                                                                 // | || [B.3.1] FN_EVF4 ||
+    omnicode_table_source_t cfg_src,                                                                                 // | || [B.3.1] FN_EVF5 ||
+    omnicode_table_source_t *OMNI_RESTRICT out_combined_src                                                          // | || [B.3.1] FN_EVF6 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_EVF7 ||
+  const omnicode_table_cfg_t fb_cfg = OMNI_TABLE_FALLBACK_CFG;                                                       // | || [B.3.1] EVF_FB  ||
+  omnicode_table_cfg_t res_cfg;                                                                                      // | || [B.3.1] EVF_RCF ||
+  omnicode_table_source_t res_csrc = OMNI_TABLE_SRC_FALLBACK;                                                        // | || [B.3.1] EVF_RCS ||
+  omnicode_table_source_t comb_src;                                                                                  // | || [B.3.1] EVF_CS  ||
+  enum omnicode_table_status cfg_st;                                                                                 // | || [B.3.1] EVF_CST ||
+  enum omnicode_table_status tbl_st;                                                                                 // | || [B.3.1] EVF_TST ||
+  enum omnicode_table_status comb_st;                                                                                // | || [B.3.1] EVF_MST ||
+  OMNI_TRIPWIRE_GATE(                                                                                                // | || [B.3.1] EVF_H1  ||
+      (cfg == OMNI_NULL) || (omni_table_validate_cfg(cfg) != OMNI_TABLE_HALT), OMNI_TABLE_HALT);                     // | || [B.3.1] EVF_H2  ||
+  OMNI_TRIPWIRE_GATE(                                                                                                // | || [B.3.1] EVF_H3  ||
+      (tbl == OMNI_NULL) || (omni_table_eval_table_valid_(tbl, &fb_cfg) != OMNI_TABLE_HALT),                         // | || [B.3.1] EVF_H4  ||
+      OMNI_TABLE_HALT);                                                                                              // | || [B.3.1] EVF_H5  ||
+  OMNI_THROW_IF(                                                                                                     // | || [B.3.1] EVF_R1  ||
+      !omni_table_source_is_valid(tbl_src) || !omni_table_source_is_valid(cfg_src),                                  // | || [B.3.1] EVF_R2  ||
+      OMNI_TABLE_ROLLBACK);                                                                                          // | || [B.3.1] EVF_R3  ||
+  cfg_st = omni_table_resolve_cfg_from(cfg, cfg_src, &res_cfg, &res_csrc);                                           // | || [B.3.1] EVF_RES ||
+  OMNI_TRIPWIRE_GATE(cfg_st != OMNI_TABLE_HALT, OMNI_TABLE_HALT);                                                    // | || [B.3.1] EVF_CH  ||
+  OMNI_THROW_IF(cfg_st < OMNI_TABLE_AWAIT, cfg_st);                                                                  // | || [B.3.1] EVF_CR  ||
+  tbl_st = omni_table_eval_table_valid_(tbl, &res_cfg);                                                              // | || [B.3.1] EVF_EV  ||
+  OMNI_TRIPWIRE_GATE(tbl_st != OMNI_TABLE_HALT, OMNI_TABLE_HALT);                                                    // | || [B.3.1] EVF_TH  ||
+  OMNI_THROW_IF(tbl_st < OMNI_TABLE_AWAIT, tbl_st);                                                                  // | || [B.3.1] EVF_TR  ||
+  comb_src = (omnicode_table_source_t)((unsigned int)tbl_src | (unsigned int)res_csrc);                              // | || [B.3.1] EVF_OR  ||
+  comb_st = omni_table_t4_meet(cfg_st, tbl_st);                                                                      // | || [B.3.1] EVF_MT  ||
+  if ((tbl_src != OMNI_TABLE_SRC_DATA) || omni_table_source_has_config(comb_src)) {                                  // | || [B.3.1] EVF_AW1 ||
+    comb_st = omni_table_t4_meet(comb_st, OMNI_TABLE_AWAIT);                                                         // | || [B.3.1] EVF_AW2 ||
+  }                                                                                                                  // | || [B.3.1] EVF_AW3 ||
+  if (out_combined_src != OMNI_NULL) { *out_combined_src = comb_src; }                                               // | || [B.3.1] EVF_WSR ||
+  return comb_st;                                                                                                  // ==| || [B.3.1] EVF_RET ||
+}                                                                                                                    // | || [B.3.1] END_EVF ||
 /** @brief Report live Leaf 2 protocol posture for optional caller policy cfg (+1/0/-1/-2). */                       // | || [B.3.1] DOC_PRO ||
 OMNI_NODISCARD static inline enum omnicode_table_status                                                              // | || [B.3.1] RET_PRO ||
 omni_table_protocol_status(const omnicode_table_cfg_t *cfg) OMNI_NOEXCEPT {                                          // | || [B.3.1] FN_PRO  ||
@@ -839,8 +944,11 @@ OMNI_STATIC_ASSERT(                                                             
     (OMNI_TABLE_BATON_BIT == OMNI_U_CONST(4))                                                                        // | || [A.1.1] PIN9_2A ||
         && (OMNI_TABLE_UPSTREAM_LEAVES_MASK == OMNI_U_CONST(3))                                                      // | || [A.1.1] PIN9_2B ||
         && ((OMNI_TABLE_UPSTREAM_LEAVES_MASK | OMNI_TABLE_BATON_BIT) == OMNI_TABLE_CUMULATIVE_MASK)                  // | || [A.1.1] PIN9_2C ||
-        && (OMNI_TABLE_CUMULATIVE_MASK == OMNI_U_CONST(7)),                                                          // | || [A.1.1] PIN9_2D ||
-    omni_table_baton_pin, "Leaf 2 baton 0x04 over upstream 0x03 must sum to Floor 2A mask 0x07"                      // | || [A.1.1] PIN9_3  ||
+        && (OMNI_TABLE_CUMULATIVE_MASK == OMNI_U_CONST(7))                                                           // | || [A.1.1] PIN9_2D ||
+        && (OMNI_TABLE_SRC_FALLBACK == 0) && (OMNI_TABLE_SRC_CONFIG == 1)                                            // | || [A.1.1] PIN9_S0 ||
+        && (OMNI_TABLE_SRC_DATA == 2) && (OMNI_TABLE_SRC_CONFIG_DATA == 3),                                          // | || [A.1.1] PIN9_S1 ||
+    omni_table_baton_pin,                                                                                            // | || [A.1.1] PIN9_ID ||
+    "Leaf 2 baton 0x04 over 0x03 (0x07) & 2-bit provenance (0..3) must hold"                                         // | || [A.1.1] PIN9_3  ||
 );                                                                                                                 // ==| || [A.1.1] PIN9_4  ||
 /** @brief O(1) nominal verifier proving Rev 5, caps, default cfg & upstream Floor 0/2A seals. */                    // | || [A.1.1] DOC_S1  ||
 OMNI_NODISCARD static inline enum omnicode_table_status                                                              // | || [A.1.1] RET_S1  ||
@@ -1054,9 +1162,10 @@ OMNI_TRIPWIRE(                                                                  
     sentinels_table_null_anchor_wire,                                                                                // | || [A.3.1] WIRE_3  ||
     "Tripwire: FaithNet 0xFF anchor, Rev 5, baton 0x04 & cumulative mask 0x07 must hold"                             // | || [A.3.1] WIRE_4  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_5  ||
-/** @brief Core triad gate taking precomputed sec2_ok & optional resolved sinks (1x resolve). */                     // | || [A.3.1] DOC_TGC ||
+/** @brief Core triad gate taking precomputed sec2_ok & explicit 2-bit caller provenance. */                         // | || [A.3.1] DOC_TGC ||
 OMNI_NODISCARD static inline enum omnicode_table_status omni_table_triad_gate_core_(                                 // | || [A.3.1] FN_TGC  ||
-    const omnicode_table_cfg_t *probe_cfg, bool sec2_ok,                                                             // | || [A.3.1] TGC_AG1 ||
+    const omnicode_table_cfg_t *probe_cfg,                                                                           // | || [A.3.1] TGC_AG0 ||
+    omnicode_table_source_t caller_src, bool sec2_ok,                                                                // | || [A.3.1] TGC_AG1 ||
     omnicode_table_cfg_t *OMNI_RESTRICT out_res, omnicode_table_source_t *OMNI_RESTRICT out_src                      // | || [A.3.1] TGC_AG2 ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [A.3.1] TGC_OPN ||
   const omnicode_table_cfg_t def_cfg = OMNI_TABLE_DEFAULT_CFG;                                                       // | || [A.3.1] DEF_CF  ||
@@ -1072,11 +1181,13 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_triad_gate_co
   enum omnicode_table_status st;                                                                                     // | || [A.3.1] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.1] PRV_OK  ||
   OMNI_TRIPWIRE_GATE(seals_ok && sec2_ok, OMNI_TABLE_HALT);                                                          // | || [A.3.1] S3_HLT  ||
-  st = omni_table_resolve_cfg(probe_cfg, &resolved, &src);                                                           // | || [A.3.1] RES_RUN ||
+  st = omni_table_resolve_cfg_from(probe_cfg, caller_src, &resolved, &src);                                          // | || [A.3.1] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_TABLE_HALT, OMNI_TABLE_HALT);                                                        // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_TABLE_ROLLBACK, OMNI_TABLE_ROLLBACK);                                                     // | || [A.3.1] RBK_THW ||
   if (probe_cfg != OMNI_NULL) {                                                                                      // | || [A.3.1] EXP_IF  ||
-    prov_ok = (src == OMNI_TABLE_SRC_DATA) && (resolved.interface_rev == probe_cfg->interface_rev)                   // | || [A.3.1] PRV_D1  ||
+    const omnicode_table_source_t exp_src = OMNI_CATCH_OR(                                                           // | || [A.3.1] EXP_S1  ||
+        caller_src == OMNI_TABLE_SRC_FALLBACK, OMNI_TABLE_SRC_DATA, caller_src);                                     // | || [A.3.1] EXP_S2  ||
+    prov_ok = (src == exp_src) && (resolved.interface_rev == probe_cfg->interface_rev)                               // | || [A.3.1] PRV_D1  ||
         && (resolved.verify_mask == probe_cfg->verify_mask)                                                          // | || [A.3.1] PRV_D2  ||
         && (resolved.strict_seed_parity == probe_cfg->strict_seed_parity)                                            // | || [A.3.1] PRV_D3  ||
         && (resolved.scrub_on_zero == probe_cfg->scrub_on_zero)                                                      // | || [A.3.1] PRV_D4  ||
@@ -1102,7 +1213,7 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_triad_gate_co
 OMNI_NODISCARD static inline enum omnicode_table_status                                                              // | || [A.3.1] RET_TG  ||
 omni_table_triad_gate(const omnicode_table_cfg_t *probe_cfg) OMNI_NOEXCEPT {                                         // | || [A.3.1] FN_TG   ||
   const bool sec2_ok = (omni_table_sec2_never_fail() == OMNI_TABLE_PROCEED);                                         // | || [A.3.1] TG_S2   ||
-  return omni_table_triad_gate_core_(probe_cfg, sec2_ok,                                                             // | || [A.3.1] TG_CA1  ||
+  return omni_table_triad_gate_core_(probe_cfg, OMNI_TABLE_SRC_DATA, sec2_ok,                                        // | || [A.3.1] TG_CA1  ||
       (omnicode_table_cfg_t *)OMNI_NULL, (omnicode_table_source_t *)OMNI_NULL);                                    // ==| || [A.3.1] TG_CA2  ||
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 /** @brief Section 3 alias delegating live table assertions to omni_table_triad_gate(). */                           // | || [A.3.1] DOC_S3  ||
@@ -1256,23 +1367,28 @@ omni_table_edge_probe(void) OMNI_NOEXCEPT {                                     
     const omnicode_table_cfg_t *const nc_cfg = (const omnicode_table_cfg_t *)OMNI_NULL;                              // | || [A.4.1] NC_CFG  ||
     omnicode_table_cfg_t *const n_cfg = (omnicode_table_cfg_t *)OMNI_NULL;                                           // | || [A.4.1] N_CFG   ||
     omnicode_table_source_t *const n_src = (omnicode_table_source_t *)OMNI_NULL;                                     // | || [A.4.1] N_SRC   ||
-    psn_st = omni_table_triad_gate_core_(&psn_cfg, true, n_cfg, n_src);                                              // | || [A.4.1] RUN_PSN ||
+    psn_st = omni_table_triad_gate_core_(&psn_cfg, OMNI_TABLE_SRC_DATA, true, n_cfg, n_src);                         // | || [A.4.1] RUN_PSN ||
     OMNI_TRIPWIRE_GATE(psn_st == OMNI_TABLE_HALT, OMNI_TABLE_HALT);                                                  // | || [A.4.1] EDG_HLT ||
-    gate_ok = (omni_table_triad_gate_core_(&act_cfg, true, n_cfg, n_src) == exp_act)                                 // | || [A.4.1] G_ACT   ||
-        && (omni_table_triad_gate_core_(nc_cfg, true, n_cfg, n_src) == OMNI_TABLE_AWAIT)                             // | || [A.4.1] G_NUL   ||
-        && (omni_table_triad_gate_core_(&narrow_cfg, true, n_cfg, n_src) == OMNI_TABLE_AWAIT)                        // | || [A.4.1] G_NRW   ||
-        && (omni_table_triad_gate_core_(&bad_cfg, true, n_cfg, n_src) == OMNI_TABLE_ROLLBACK)                        // | || [A.4.1] G_BAD   ||
-        && (omni_table_triad_gate_core_(nc_cfg, false, n_cfg, n_src) == OMNI_TABLE_HALT);                            // | || [A.4.1] G_S2F   ||
+    gate_ok = (omni_table_triad_gate_core_(&act_cfg, OMNI_TABLE_SRC_DATA, true, n_cfg, n_src)                        // | || [A.4.1] G_ACT1  ||
+            == exp_act)                                                                                              // | || [A.4.1] G_ACT2  ||
+        && (omni_table_triad_gate_core_(nc_cfg, OMNI_TABLE_SRC_DATA, true, n_cfg, n_src)                             // | || [A.4.1] G_NUL1  ||
+            == OMNI_TABLE_AWAIT)                                                                                     // | || [A.4.1] G_NUL2  ||
+        && (omni_table_triad_gate_core_(&narrow_cfg, OMNI_TABLE_SRC_DATA, true, n_cfg, n_src)                        // | || [A.4.1] G_NRW1  ||
+            == OMNI_TABLE_AWAIT)                                                                                     // | || [A.4.1] G_NRW2  ||
+        && (omni_table_triad_gate_core_(&bad_cfg, OMNI_TABLE_SRC_DATA, true, n_cfg, n_src)                           // | || [A.4.1] G_BAD1  ||
+            == OMNI_TABLE_ROLLBACK)                                                                                  // | || [A.4.1] G_BAD2  ||
+        && (omni_table_triad_gate_core_(nc_cfg, OMNI_TABLE_SRC_DATA, false, n_cfg, n_src)                            // | || [A.4.1] G_S2F1  ||
+            == OMNI_TABLE_HALT);                                                                                     // | || [A.4.1] G_S2F2  ||
   }                                                                                                                  // | || [A.4.1] TG_END  ||
   all_ok = can_ok && zero_ok && drift_ok && valve_ok && eq_ok && meet_ok && gate_ok;                                 // | || [A.4.1] CHK_ALL ||
   return OMNI_CATCH_OR(all_ok, OMNI_TABLE_PROCEED, OMNI_TABLE_ROLLBACK);                                           // ==| || [A.4.1] EDG_RET ||
 }                                                                                                                    // | || [A.4.1] END_EDG ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | 1-Layer-Up Consumer Seam) ]------------- | || [A.4.2] DAR_MAP ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF9 ROLLBACK) | NULL:TRIP (0xF3 HALT)      | || [A.4.2] SIG_QUD ||
-// || | DAR_MAP 1: sec=A.1 | target=table.h:O.3..O.4  | res=R20 | code=T0.F2A.TABLE.ERR_VOID_OR_NULL_ANCHOR_UNLOCK      | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=table.h:B.1..B.2  | res=R10 | code=T0.F2A.TABLE.ERR_VOID_OR_NULL_ANCHOR_UNLOCK      | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=table.h:resolve   | res=R15 | code=T0.F2A.TABLE.ERR_TABLE_CONTIGUITY_OR_UNIQUE_DRIFT| || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=sentinels.h+rdr   | res=R5  | code=T0.F2A.TABLE.ERR_TABLE_CONTIGUITY_OR_UNIQUE_DRIFT| || [A.4.2] DAR_EMR ||
+// || | DAR_MAP 1: sec=A.1 | target=table.h:O.3..O.4  | res=R20 | code=T0.F2A.TABLE.ERR_VOID_INTERFACE_REV | 0xFF       | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | target=table.h:B.1..B.2  | res=R10 | code=T0.F2A.TABLE.ERR_DISARMED_ANCHOR_LOCK | 0xF3     | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | target=table.h:resolve   | res=R15 | code=T0.F2A.TABLE.ERR_CONTIGUITY_BOUNDS | 0xF9        | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=sentinels.h+rdr   | res=R5  | code=T0.F2A.TABLE.ERR_DUP_SYMBOL_OR_SEED | 0xFB       | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Arbiter (AUDIT --> CLOSING) | Z=0 PROOF ]-+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes sec1..sec4 via omni_table_t4_meet(), CPI- Macro clarity & live VALID/SOUND Proof.       | || [A.5] DOC_WHAT  ||
@@ -1335,7 +1451,7 @@ omni_table_audit_verdict(const omnicode_table_cfg_t *cfg) OMNI_NOEXCEPT {       
   const enum omnicode_table_status s1 = omni_table_sec1_always_pass(true);                                           // | || [A.5.1] RUN_S1  ||
   const enum omnicode_table_status s2 = omni_table_sec2_never_fail();                                                // | || [A.5.1] RUN_S2  ||
   const enum omnicode_table_status s3 = omni_table_triad_gate_core_(                                                 // | || [A.5.1] RUN_S3A ||
-      cfg, s2 == OMNI_TABLE_PROCEED,                                                                                 // | || [A.5.1] RUN_S3B ||
+      cfg, OMNI_TABLE_SRC_DATA, s2 == OMNI_TABLE_PROCEED,                                                            // | || [A.5.1] RUN_S3B ||
       (omnicode_table_cfg_t *)OMNI_NULL, (omnicode_table_source_t *)OMNI_NULL);                                      // | || [A.5.1] RUN_S3C ||
   const enum omnicode_table_status s4 = omni_table_edge_probe();                                                     // | || [A.5.1] RUN_S4  ||
   const enum omnicode_table_cpi_signal macro_cpi =                                                                   // | || [A.5.1] RUN_MC1 ||
@@ -1381,6 +1497,7 @@ omni_table_audit_verdict(const omnicode_table_cfg_t *cfg) OMNI_NOEXCEPT {       
 /** @brief Single-pass Flight Card synthesizer returning resolved cfg/src (1x resolve). */                           // | || [C.1.1] DOC_FCR ||
 OMNI_NODISCARD static inline enum omnicode_table_status omni_table_flight_card_resolved_(                            // | || [C.1.1] FN_FCR1 ||
     const omnicode_table_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FCR2 ||
+    omnicode_table_source_t caller_src,                                                                              // | || [C.1.1] FN_FCS  ||
     omnicode_table_cfg_t *OMNI_RESTRICT out_res,                                                                     // | || [C.1.1] FN_FCR3 ||
     omnicode_table_source_t *OMNI_RESTRICT out_src,                                                                  // | || [C.1.1] FN_FCR4 ||
     omnicode_table_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FCR5 ||
@@ -1402,7 +1519,8 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_flight_card_r
   uint8_t baton_mask = 0U;                                                                                           // | || [C.1.1] VAR_BT  ||
   s1 = omni_table_sec1_always_pass(true);                                                                            // | || [C.1.1] RUN_S1  ||
   s2 = omni_table_sec2_never_fail();                                                                                 // | || [C.1.1] RUN_S2  ||
-  s3 = omni_table_triad_gate_core_(cfg, s2 == OMNI_TABLE_PROCEED, &res_cfg, &res_src);                               // | || [C.1.1] RUN_S3  ||
+  s3 = omni_table_triad_gate_core_(                                                                                  // | || [C.1.1] RUN_S3A ||
+      cfg, caller_src, s2 == OMNI_TABLE_PROCEED, &res_cfg, &res_src);                                                // | || [C.1.1] RUN_S3B ||
   s4 = omni_table_edge_probe();                                                                                      // | || [C.1.1] RUN_S4  ||
   macro_cpi = omni_table_macro_from_ground(s1, s2, s4, up_ok);                                                       // | || [C.1.1] RUN_MC  ||
   macro_st = omni_table_cpi_to_si(macro_cpi);                                                                        // | || [C.1.1] C2S_MC  ||
@@ -1437,14 +1555,64 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_flight_card_r
   out_card->reserved_pad1 = 0U;                                                                                      // | || [C.1.1] ST_P1   ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 2 20B Flight Card with explicit 2-bit caller provenance. */                                 // | || [C.1.1] DOC_FCF ||
+OMNI_NODISCARD static inline enum omnicode_table_status omni_table_flight_card_from(                                 // | || [C.1.1] FN_FF1  ||
+    const omnicode_table_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FF2  ||
+    omnicode_table_source_t caller_src,                                                                              // | || [C.1.1] FN_FF3  ||
+    omnicode_table_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FF4  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FF5  ||
+  return omni_table_flight_card_resolved_(cfg, caller_src, (omnicode_table_cfg_t *)OMNI_NULL,                        // | || [C.1.1] FF_DL1  ||
+      (omnicode_table_source_t *)OMNI_NULL, out_card);                                                             // ==| || [C.1.1] FF_DL2  ||
+}                                                                                                                    // | || [C.1.1] END_FCF ||
 /** @brief Populate Leaf 2 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x04 baton. */                    // | || [C.1.1] DOC_FC  ||
 OMNI_NODISCARD static inline enum omnicode_table_status omni_table_flight_card(                                      // | || [C.1.1] FN_FC1  ||
     const omnicode_table_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_FC2  ||
     omnicode_table_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_FC3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
-  return omni_table_flight_card_resolved_(cfg, (omnicode_table_cfg_t *)OMNI_NULL,                                    // | || [C.1.1] FC_DL1  ||
-      (omnicode_table_source_t *)OMNI_NULL, out_card);                                                             // ==| || [C.1.1] FC_DL2  ||
+  return omni_table_flight_card_from(cfg, OMNI_TABLE_SRC_DATA, out_card);                                          // ==| || [C.1.1] FC_DL   ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
+/** @brief Sandwich-Effect gate with explicit 2-bit caller provenance before table commit. */                        // | || [C.1.1] DOC_EXF ||
+OMNI_NODISCARD static inline enum omnicode_table_status omni_table_execute_from(                                     // | || [C.1.1] FN_EF1  ||
+    const omnicode_table_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_EF2  ||
+    omnicode_table_source_t caller_src,                                                                              // | || [C.1.1] FN_EF3  ||
+    omnicode_sentinel_table_t *OMNI_RESTRICT out_table,                                                              // | || [C.1.1] FN_EF4  ||
+    omnicode_table_source_t *OMNI_RESTRICT out_src,                                                                  // | || [C.1.1] FN_EF5  ||
+    omnicode_table_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_EF6  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EF7  ||
+  omnicode_table_flight_card_t card;                                                                                 // | || [C.1.1] EF_CRD  ||
+  omnicode_table_cfg_t res_cfg = OMNI_TABLE_DEFAULT_CFG;                                                             // | || [C.1.1] EF_RCF  ||
+  omnicode_table_source_t res_src = OMNI_TABLE_SRC_FALLBACK;                                                         // | || [C.1.1] EF_RSR  ||
+  omnicode_sentinel_table_t staged;                                                                                  // | || [C.1.1] EF_STG  ||
+  enum omnicode_table_status eval_st;                                                                                // | || [C.1.1] EF_EVS  ||
+  const enum omnicode_table_status card_st =                                                                         // | || [C.1.1] EF_BLD1 ||
+      omni_table_flight_card_resolved_(cfg, caller_src, &res_cfg, &res_src, &card);                                  // | || [C.1.1] EF_BLD2 ||
+  if (out_table == OMNI_NULL) {                                                                                      // | || [C.1.1] EF_NUL  ||
+    const enum omnicode_table_status final_st = omni_table_t4_meet(card_st, OMNI_TABLE_ROLLBACK);                    // | || [C.1.1] EF_NS1  ||
+    card.si_status = (int8_t)final_st;                                                                               // | || [C.1.1] EF_NSI  ||
+    card.commit_ok = 0U;                                                                                             // | || [C.1.1] EF_NCM  ||
+    card.baton_mask = 0U;                                                                                            // | || [C.1.1] EF_NBT  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EF_NCW  ||
+    return final_st;                                                                                                 // | || [C.1.1] EF_NRT  ||
+  }                                                                                                                  // | || [C.1.1] EF_NEN  ||
+  if (card.commit_ok == 0U) {                                                                                        // | || [C.1.1] EF_RF1  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EF_RFW  ||
+    return card_st;                                                                                                  // | || [C.1.1] EF_RFR  ||
+  }                                                                                                                  // | || [C.1.1] EF_RFE  ||
+  omni_sentinel_table_canonical(&staged);                                                                            // | || [C.1.1] EF_CAN  ||
+  eval_st = omni_table_eval_table_valid_(&staged, &res_cfg);                                                         // | || [C.1.1] EF_EVL  ||
+  if (eval_st < OMNI_TABLE_AWAIT) {                                                                                  // | || [C.1.1] EF_BAD  ||
+    card.si_status = (int8_t)eval_st;                                                                                // | || [C.1.1] EF_BSI  ||
+    card.cpi_signal = (int8_t)omni_table_si_to_cpi(eval_st);                                                         // | || [C.1.1] EF_BCP  ||
+    card.commit_ok = 0U;                                                                                             // | || [C.1.1] EF_BCM  ||
+    card.baton_mask = 0U;                                                                                            // | || [C.1.1] EF_BBT  ||
+    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EF_BCW  ||
+    return eval_st;                                                                                                  // | || [C.1.1] EF_BRT  ||
+  }                                                                                                                  // | || [C.1.1] EF_EBD  ||
+  *out_table = staged;                                                                                               // | || [C.1.1] EF_WTB  ||
+  if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EF_WSR  ||
+  if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EF_WCD  ||
+  return card_st;                                                                                                  // ==| || [C.1.1] EF_RET  ||
+}                                                                                                                    // | || [C.1.1] END_EXF ||
 /** @brief Sandwich-Effect gate: verifies Block 4 Flight Card before staging table commit. */                        // | || [C.1.1] DOC_EX  ||
 OMNI_NODISCARD static inline enum omnicode_table_status omni_table_execute(                                          // | || [C.1.1] FN_EX1  ||
     const omnicode_table_cfg_t *cfg,                                                                                 // | || [C.1.1] FN_EX2  ||
@@ -1452,39 +1620,8 @@ OMNI_NODISCARD static inline enum omnicode_table_status omni_table_execute(     
     omnicode_table_source_t *OMNI_RESTRICT out_src,                                                                  // | || [C.1.1] FN_EX4  ||
     omnicode_table_flight_card_t *OMNI_RESTRICT out_card                                                             // | || [C.1.1] FN_EX5  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
-  omnicode_table_flight_card_t card;                                                                                 // | || [C.1.1] EX_CRD  ||
-  omnicode_table_cfg_t res_cfg = OMNI_TABLE_DEFAULT_CFG;                                                             // | || [C.1.1] EX_RCF  ||
-  omnicode_table_source_t res_src = OMNI_TABLE_SRC_FALLBACK;                                                         // | || [C.1.1] EX_RSR  ||
-  omnicode_sentinel_table_t staged;                                                                                  // | || [C.1.1] EX_STG  ||
-  enum omnicode_table_status eval_st;                                                                                // | || [C.1.1] EX_EVS  ||
-  const enum omnicode_table_status card_st =                                                                         // | || [C.1.1] EX_BLD1 ||
-      omni_table_flight_card_resolved_(cfg, &res_cfg, &res_src, &card);                                              // | || [C.1.1] EX_BLD2 ||
-  if (out_table == OMNI_NULL) {                                                                                      // | || [C.1.1] EX_NUL  ||
-    const enum omnicode_table_status final_st = omni_table_t4_meet(card_st, OMNI_TABLE_ROLLBACK);                    // | || [C.1.1] EX_NS1  ||
-    card.si_status = (int8_t)final_st;                                                                               // | || [C.1.1] EX_NSI  ||
-    card.commit_ok = 0U;                                                                                             // | || [C.1.1] EX_NCM  ||
-    card.baton_mask = 0U;                                                                                            // | || [C.1.1] EX_NBT  ||
-    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_NCW  ||
-    return final_st;                                                                                                 // | || [C.1.1] EX_NRT  ||
-  }                                                                                                                  // | || [C.1.1] EX_NEN  ||
-  if (card.commit_ok == 0U) {                                                                                        // | || [C.1.1] EX_RF1  ||
-    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_RFW  ||
-    return card_st;                                                                                                  // | || [C.1.1] EX_RFR  ||
-  }                                                                                                                  // | || [C.1.1] EX_RFE  ||
-  omni_sentinel_table_canonical(&staged);                                                                            // | || [C.1.1] EX_CAN  ||
-  eval_st = omni_table_eval_table_valid_(&staged, &res_cfg);                                                         // | || [C.1.1] EX_EVL  ||
-  if (eval_st < OMNI_TABLE_AWAIT) {                                                                                  // | || [C.1.1] EX_BAD  ||
-    card.si_status = (int8_t)eval_st;                                                                                // | || [C.1.1] EX_BSI  ||
-    card.cpi_signal = (int8_t)omni_table_si_to_cpi(eval_st);                                                         // | || [C.1.1] EX_BCP  ||
-    card.commit_ok = 0U;                                                                                             // | || [C.1.1] EX_BCM  ||
-    card.baton_mask = 0U;                                                                                            // | || [C.1.1] EX_BBT  ||
-    if (out_card != OMNI_NULL) { *out_card = card; }                                                                 // | || [C.1.1] EX_BCW  ||
-    return eval_st;                                                                                                  // | || [C.1.1] EX_BRT  ||
-  }                                                                                                                  // | || [C.1.1] EX_EBD  ||
-  *out_table = staged;                                                                                               // | || [C.1.1] EX_WTB  ||
-  if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
-  if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
-  return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
+  return omni_table_execute_from(                                                                                    // | || [C.1.1] EX_GO1  ||
+      cfg, OMNI_TABLE_SRC_DATA, out_table, out_src, out_card);                                                     // ==| || [C.1.1] EX_GO2  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 2 Flight Card commits baton 0x04 cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_table_is_ready(void) OMNI_NOEXCEPT {                                          // | || [C.1.1] FN_RDY  ||

@@ -531,7 +531,105 @@ static int omni_cchs_section4_hub_flight_card(void) OMNI_NOEXCEPT {             
   }                                                                                                                  // | || [B.3] S4_EF5    ||
   return 0;                                                                                                          // | || [B.3] S4_OK     ||
 }                                                                                                                    // | || [B.3] END_S4    ||
-/** @brief Orchestrates all 4 standalone Floor 1 exercise suites returning 0 pass or 1..5 fail. */                   // | || [B.3] DOC_RUN4  ||
+/** @brief Suite 5: Verify 2-bit provenance (0..3), FALLBACK_CFG & probe profile hydration. */                       // | || [B.3] DOC_S5    ||
+static int omni_cchs_section5_provenance_bitmask(void) OMNI_NOEXCEPT {                                               // | || [B.3] FN_S5     ||
+  const volatile int bad_raw = 99;                                                                                   // | || [B.3] S5_BAD    ||
+  const omnicode_target_cfg_t t_fb = omni_target_fallback_cfg();                                                     // | || [B.3] S5_TFB    ||
+  const omnicode_view_cfg_t v_fb = omni_view_fallback_cfg();                                                         // | || [B.3] S5_VFB    ||
+  const omnicode_cells_cfg_t c_fb = omni_cells_fallback_cfg();                                                       // | || [B.3] S5_CFB    ||
+  const omnicode_probe_cfg_t p_fb = omni_probe_fallback_cfg();                                                       // | || [B.3] S5_PFB    ||
+  const omnicode_chassis_cfg_t h_fb = omni_chassis_fallback_cfg();                                                   // | || [B.3] S5_HFB    ||
+  omnicode_target_cfg_t t_out = t_fb;                                                                                // | || [B.3] S5_TOUT   ||
+  omnicode_view_cfg_t v_out = v_fb;                                                                                  // | || [B.3] S5_VOUT   ||
+  omnicode_cells_cfg_t c_out = c_fb;                                                                                 // | || [B.3] S5_COUT   ||
+  omnicode_chassis_cfg_t h_out = h_fb;                                                                               // | || [B.3] S5_HOUT   ||
+  omnicode_chassis_cfg_t h_void = h_fb;                                                                              // | || [B.3] S5_HVD    ||
+  omnicode_target_source_t t_src = OMNI_TARGET_SRC_DATA;                                                             // | || [B.3] S5_TSRC   ||
+  omnicode_view_source_t v_src = OMNI_VIEW_SRC_DATA;                                                                 // | || [B.3] S5_VSRC   ||
+  omnicode_cells_source_t c_src = OMNI_CELLS_SRC_DATA;                                                               // | || [B.3] S5_CSRC   ||
+  omnicode_probe_source_t p_src = OMNI_PROBE_SRC_DATA;                                                               // | || [B.3] S5_PSRC   ||
+  omnicode_chassis_hub_source_t h_src = OMNI_CHASSIS_SRC_DATA;                                                       // | || [B.3] S5_HSRC   ||
+  omnicode_chassis_flight_card_t h_card;                                                                             // | || [B.3] S5_HCRD   ||
+  omnicode_probe_flight_card_t p_card;                                                                               // | || [B.3] S5_PCRD   ||
+  omnicode_chassis_probe_t host_p;                                                                                   // | || [B.3] S5_HP     ||
+  omnicode_chassis_probe_t out_p;                                                                                    // | || [B.3] S5_OP     ||
+  omnicode_chassis_probe_t bad_p;                                                                                    // | || [B.3] S5_BP     ||
+  h_void.interface_rev = 0U;                                                                                         // | || [B.3] S5_HVZ    ||
+  if (!omni_target_source_is_valid(OMNI_TARGET_SRC_CONFIG_DATA)                                                      // | || [B.3] S5_T1     ||
+      || !omni_target_source_has_config(OMNI_TARGET_SRC_CONFIG_DATA)                                                 // | || [B.3] S5_T2     ||
+      || !omni_target_source_has_data(OMNI_TARGET_SRC_CONFIG_DATA)                                                   // | || [B.3] S5_T3     ||
+      || omni_target_source_is_valid((omnicode_target_source_t)bad_raw)                                              // | || [B.3] S5_T4     ||
+      || !omni_view_source_is_valid(OMNI_VIEW_SRC_CONFIG_DATA)                                                       // | || [B.3] S5_V1     ||
+      || omni_view_source_is_valid((omnicode_view_source_t)bad_raw)                                                  // | || [B.3] S5_V2     ||
+      || !omni_cells_source_is_valid(OMNI_CELLS_SRC_CONFIG_DATA)                                                     // | || [B.3] S5_C1     ||
+      || omni_cells_source_is_valid((omnicode_cells_source_t)bad_raw)                                                // | || [B.3] S5_C2     ||
+      || !omni_probe_source_is_valid(OMNI_PROBE_SRC_CONFIG_DATA)                                                     // | || [B.3] S5_P1     ||
+      || !omni_probe_source_is_fallback(OMNI_PROBE_SRC_FALLBACK)                                                     // | || [B.3] S5_P2     ||
+      || omni_probe_source_is_valid((omnicode_probe_source_t)bad_raw)                                                // | || [B.3] S5_P3     ||
+      || !omni_chassis_source_is_valid(OMNI_CHASSIS_SRC_CONFIG_DATA)                                                 // | || [B.3] S5_H1     ||
+      || !omni_chassis_source_has_config(OMNI_CHASSIS_SRC_CONFIG_DATA)                                               // | || [B.3] S5_H2     ||
+      || !omni_chassis_source_has_data(OMNI_CHASSIS_SRC_CONFIG_DATA)                                                 // | || [B.3] S5_H3     ||
+      || omni_chassis_source_is_valid((omnicode_chassis_hub_source_t)bad_raw)) {                                     // | || [B.3] S5_H4     ||
+    return 1;                                                                                                        // | || [B.3] S5_F1     ||
+  }                                                                                                                  // | || [B.3] S5_EF1    ||
+  if ((omni_target_resolve_cfg_from(&t_fb, OMNI_TARGET_SRC_CONFIG_DATA, &t_out, &t_src)                              // | || [B.3] S5_TR1    ||
+          != OMNI_TARGET_AWAIT)                                                                                      // | || [B.3] S5_TR2    ||
+      || (t_src != OMNI_TARGET_SRC_CONFIG_DATA)                                                                      // | || [B.3] S5_TR3    ||
+      || (omni_target_resolve_cfg_from(                                                                              // | || [B.3] S5_TR4    ||
+              &t_fb, (omnicode_target_source_t)bad_raw, &t_out, &t_src)                                              // | || [B.3] S5_TR5    ||
+          != OMNI_TARGET_ROLLBACK)                                                                                   // | || [B.3] S5_TR6    ||
+      || (t_src != OMNI_TARGET_SRC_CONFIG_DATA)                                                                      // | || [B.3] S5_TR7    ||
+      || (omni_view_resolve_cfg_from(&v_fb, OMNI_VIEW_SRC_CONFIG, &v_out, &v_src)                                    // | || [B.3] S5_VR1    ||
+          != OMNI_VIEW_AWAIT)                                                                                        // | || [B.3] S5_VR2    ||
+      || (v_src != OMNI_VIEW_SRC_CONFIG)                                                                             // | || [B.3] S5_VR3    ||
+      || (omni_view_resolve_cfg_from(                                                                                // | || [B.3] S5_VR4    ||
+              &v_fb, (omnicode_view_source_t)bad_raw, &v_out, &v_src)                                                // | || [B.3] S5_VR5    ||
+          != OMNI_VIEW_ROLLBACK)                                                                                     // | || [B.3] S5_VR6    ||
+      || (omni_cells_resolve_cfg_from(&c_fb, OMNI_CELLS_SRC_CONFIG_DATA, &c_out, &c_src)                             // | || [B.3] S5_CR1    ||
+          != OMNI_CELLS_AWAIT)                                                                                       // | || [B.3] S5_CR2    ||
+      || (c_src != OMNI_CELLS_SRC_CONFIG_DATA)                                                                       // | || [B.3] S5_CR3    ||
+      || (omni_cells_resolve_cfg_from(                                                                               // | || [B.3] S5_CR4    ||
+              &c_fb, (omnicode_cells_source_t)bad_raw, &c_out, &c_src)                                               // | || [B.3] S5_CR5    ||
+          != OMNI_CELLS_ROLLBACK)                                                                                    // | || [B.3] S5_CR6    ||
+      || (omni_probe_execute_from(&p_fb, OMNI_PROBE_SRC_CONFIG_DATA, &out_p, &p_src, &p_card)                        // | || [B.3] S5_PR1    ||
+          != OMNI_CHAS_AWAIT)                                                                                        // | || [B.3] S5_PR2    ||
+      || (p_src != OMNI_PROBE_SRC_CONFIG_DATA) || (p_card.source != 3U) || (p_card.commit_ok != 1U)                  // | || [B.3] S5_PR3    ||
+      || (omni_chassis_execute_from(&h_fb, OMNI_CHASSIS_SRC_CONFIG_DATA, &h_out, &h_src, &h_card)                    // | || [B.3] S5_HR1    ||
+          != OMNI_CHASSIS_HUB_AWAIT)                                                                                 // | || [B.3] S5_HR2    ||
+      || (h_src != OMNI_CHASSIS_SRC_CONFIG_DATA) || (h_card.source != 3U)                                            // | || [B.3] S5_HR3    ||
+      || (h_card.commit_ok != 1U)                                                                                    // | || [B.3] S5_HR4    ||
+      || (omni_chassis_resolve_cfg_from(                                                                             // | || [B.3] S5_HR5    ||
+              &h_void, (omnicode_chassis_hub_source_t)bad_raw,                                                       // | || [B.3] S5_HR6    ||
+              (omnicode_chassis_cfg_t *)OMNI_NULL, &h_src) != OMNI_CHASSIS_HUB_HALT)) {                              // | || [B.3] S5_HR7    ||
+    return 1;                                                                                                        // | || [B.3] S5_F2     ||
+  }                                                                                                                  // | || [B.3] S5_EF2    ||
+  if ((omni_probe_host_fallback(&host_p, &p_src) != OMNI_CHAS_AWAIT)                                                 // | || [B.3] S5_PH1    ||
+      || (p_src != OMNI_PROBE_SRC_FALLBACK) || !omni_chassis_probe_is_valid(host_p)                                  // | || [B.3] S5_PH2    ||
+      || (omni_probe_from_profile(                                                                                   // | || [B.3] S5_PF1    ||
+              &host_p, OMNI_PROBE_SRC_DATA, &p_fb, OMNI_PROBE_SRC_CONFIG, &out_p, &p_src)                            // | || [B.3] S5_PF2    ||
+          != OMNI_CHAS_AWAIT)                                                                                        // | || [B.3] S5_PF3    ||
+      || (p_src != OMNI_PROBE_SRC_CONFIG_DATA)                                                                       // | || [B.3] S5_PF4    ||
+      || (omni_probe_from_profile(                                                                                   // | || [B.3] S5_PF5    ||
+              (const omnicode_chassis_probe_t *)OMNI_NULL, OMNI_PROBE_SRC_FALLBACK,                                  // | || [B.3] S5_PF6    ||
+              (const omnicode_probe_cfg_t *)OMNI_NULL, OMNI_PROBE_SRC_FALLBACK, &out_p, &p_src)                      // | || [B.3] S5_PF7    ||
+          != OMNI_CHAS_AWAIT)                                                                                        // | || [B.3] S5_PF8    ||
+      || (p_src != OMNI_PROBE_SRC_FALLBACK)                                                                          // | || [B.3] S5_PF9    ||
+      || (omni_probe_from_profile(                                                                                   // | || [B.3] S5_PF10   ||
+              &host_p, (omnicode_probe_source_t)bad_raw, &p_fb, OMNI_PROBE_SRC_DATA,                                 // | || [B.3] S5_PF11   ||
+              &out_p, &p_src) != OMNI_CHAS_ROLLBACK)                                                                 // | || [B.3] S5_PF12   ||
+      || (p_src != OMNI_PROBE_SRC_FALLBACK)) {                                                                       // | || [B.3] S5_PF13   ||
+    return 1;                                                                                                        // | || [B.3] S5_F3     ||
+  }                                                                                                                  // | || [B.3] S5_EF3    ||
+  bad_p = host_p;                                                                                                    // | || [B.3] S5_BP1    ||
+  bad_p.arch_id = 0xFFU;                                                                                             // | || [B.3] S5_BP2    ||
+  if (omni_probe_from_profile(                                                                                       // | || [B.3] S5_BH1    ||
+          &bad_p, (omnicode_probe_source_t)bad_raw, &p_fb, OMNI_PROBE_SRC_DATA,                                      // | || [B.3] S5_BH2    ||
+          (omnicode_chassis_probe_t *)OMNI_NULL, &p_src) != OMNI_CHAS_HALT) {                                        // | || [B.3] S5_BH3    ||
+    return 1;                                                                                                        // | || [B.3] S5_F4     ||
+  }                                                                                                                  // | || [B.3] S5_EF4    ||
+  return 0;                                                                                                          // | || [B.3] S5_OK     ||
+}                                                                                                                    // | || [B.3] END_S5    ||
+/** @brief Orchestrates all 5 standalone Floor 1 exercise suites returning 0 pass or 1..5 fail. */                   // | || [B.3] DOC_RUN4  ||
 static int omni_c_chassis_run_four_sections(void) OMNI_NOEXCEPT {                                                    // | || [B.3] FN_RUN4   ||
   if (omni_cchs_section1_stage_dag_and_target() != 0) {                                                              // | || [B.3] R_S1      ||
     return 1;                                                                                                        // | || [B.3] F_S1      ||
@@ -545,6 +643,9 @@ static int omni_c_chassis_run_four_sections(void) OMNI_NOEXCEPT {               
   if (omni_cchs_section4_hub_flight_card() != 0) {                                                                   // | || [B.3] R_S4      ||
     return OMNI_CCHS_RC_S4;                                                                                          // | || [B.3] F_S4      ||
   }                                                                                                                  // | || [B.3] E_S4      ||
+  if (omni_cchs_section5_provenance_bitmask() != 0) {                                                                // | || [B.3] R_S5      ||
+    return OMNI_CCHS_RC_S5;                                                                                          // | || [B.3] F_S5      ||
+  }                                                                                                                  // | || [B.3] E_S5      ||
   return ((OMNI_CHASSIS_ACTIVE_MASK == OMNI_CHASSIS_MASK_ALL)                                                        // | || [B.3] R_OK1A    ||
           && (OMNI_CHASSIS_SEALED == OMNI_U_CONST(1)))                                                               // | || [B.3] R_OK1B    ||
       ? 0                                                                                                            // | || [B.3] R_OK2     ||

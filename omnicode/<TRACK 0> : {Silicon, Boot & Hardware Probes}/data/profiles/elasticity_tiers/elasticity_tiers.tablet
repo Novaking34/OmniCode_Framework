@@ -1,6 +1,12 @@
 +=============================================================================================================================================+
 || BLOCK 1: METADATA VAULT | <PASSIVE> <stone> Sovereign Vault: Elasticity Tiers & HAL [Option A]     | [Z:+1] OUTER HULL || [Z:+1] METADATA ||
 +=========================================================================================================================+===================+
+|| +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]--------------------+ || [M.0] INDEX     ||
+|| | - [M.1..M.3] Identity & Lifecycle  : Project, file, @id, @group, @layer, @archetype, @ontology, version & dates.   | || [M.0] ITEM_1    ||
+|| | - [M.4..M.6] Role, Chassis & Seams : System, role, maturity, @wx_safe, scale, directional seams & invariants.      | || [M.0] ITEM_2    ||
+|| | - [M.7]      Triadic V2 Seal       : Track 3 KJV (0) + WEB (+1) witness pair + ALGO-02 V2 HMAC96 cipher.           | || [M.0] ITEM_3    ||
+|| | - [M.8..M.9] Purpose & Contract    : Dual-audience stewardship brief + `@metadata_contract` handoff lock.          | || [M.0] ITEM_4    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [M.0] END       ||
 || +---[ M.1: HEADER & LINEAGE | M.2: IDENTITY & LAYER | M.3: VERSION & LIFECYCLE | Z=0 VESTIBULE ]---------------------+ || [Z:0] M.1..M.3  ||
 || | ROOM 1.1: IDENTITY, PROVENANCE & ONTOLOGY LOCK                                                                     | || [ROOM 1.1] PROV ||
 || | @project        OmniCode Framework / MillenniumOS (Big House Ecosystem)                                            | || [M.1] PROJECT   ||
@@ -15,7 +21,7 @@
 || | @coordinate     13% of Cycle 0 toward 1.0.0                                                                        | || [M.3] COORD     ||
 || | @interface_rev  Rev 5                                                                                              | || [M.3] REV5 LOCK ||
 || | @created        2026-11-21                                                                                         | || [M.3] CREATED   ||
-|| | @updated        2026-12-12                                                                                         | || [M.3] UPDATED   ||
+|| | @updated        2026-12-14                                                                                         | || [M.3] UPDATED   ||
 || | @author         CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                           | || [M.3] AUTHORS   ||
 || | @repository     https://github.com/Novaking34/OmniCode_Framework                                                   | || [M.3] ORIGIN    ||
 || | @wx_safe        true                                                                                               | || [M.1] WX_SAFE   ||
@@ -38,29 +44,36 @@
 ||   :   "Give diligence to present yourself approved by God, a workman who doesn't need to be ashamed, properly        : || [Z:-1] LIGHT    ||
 ||   :    handling the Word of Truth." [C122.196]                                                                       : || [Z:-1] LIGHT+   ||
 ||   : @principle     Consistent fallback surfaces scale cleanly without dishonest weight                               : || [Z:-1] BRIDGE   ||
-||   : @scripture_seal OMNI-SEAL-V2:O:71ef9a1e6a2f9568d28f52d4:b403e0e71b2b5e195cd11612e0a11c9ceba60468854fa0f2         : || [Z:-1] CIPHER   ||
+||   : @scripture_seal OMNI-SEAL-V2:O:87035181333fb7af26d10460:5b34908868b06ddc6f633564a3764da17f9ce8a2f1af3ec6         : || [Z:-1] CIPHER   ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
-||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
+||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE | M.9: @metadata_contract | Z=-1 SANCTUARY ] - - - - - - - - - - - - - - - + || [Z:-1] M.8 BRIEF||
 ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                    : || [Z:-1] PURPOSE  ||
 ||   :   For Everyday Builders: Sculpted <stone> gear chart scaling apps smoothly from serial TTYs to 4K workstations.  : || [Z:-1] HUMAN    ||
 ||   :   For Systems Programmers & Architects: Option A `Min/Ideal/Max` + `@-7` `HalBusDescriptor` paired with `.toml`. : || [Z:-1] ENGINE   ||
+||   : @metadata_contract archetype=data_contract | modules=10 | tags=24 | seal=V2 | wx_safe=true | no_leak=true        : || [M.9] CONTRACT  ||
 ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -+ || [Z:-1] FLOOR    ||
 +=========================================================================================================================+===================+
-|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.1..O.6 Bounds & 16 `@-7` Bus Bits | [Z:+1] OPENING  || [Z:+1] OPENING  ||
-|| Level 2 Chambers: O.1 Schema | O.2 Firewall | O.3 Floor Bounds | O.4 16 Cap Latch Bits | O.5 Model | O.6 Gate          || [Z:0] BLUEPRINT ||
+|| BLOCK 2: OPENING BLOCK | [V-SPACE] 0 SHALEM | OPENING --> BODY | O.0..O.6 Bounds & 16 `@-7` Bus Bits | [Z:+1] OPENING  || [Z:+1] OPENING  ||
+|| Level 2 Chambers: [O.0] Index | O.1 Schema | O.2 Firewall | O.3 Bounds | O.4 16 Bus Bits | O.5 Model | O.6 Gate        || [Z:0] BLUEPRINT ||
 +=========================================================================================================================+===================+
+|| +---[ O.0: OPENING INDEX & ELASTICITY AXIOM MAP (O.0 -> O.1..O.6 | OPENING --> BODY) | Z=0 INDEX ]-------------------+ || [O.0] INDEX     ||
+|| | - [O.1..O.2] ROOM 2.1 Schema Identity (`data/profiles`) & W^X Passivity Lock paired with `elasticity_tiers.toml`.  | || [O.0] ITEM_1    ||
+|| | - [O.3..O.4] ROOM 2.2 Global bounds, thermal envelopes (`5/15/30%`, `255`) & 16 `@-7` `HalBusDescriptor` bits.     | || [O.0] ITEM_2    ||
+|| | - [O.5..O.6] Dual-audience mental model & `@intake_posture` equilibrium lock before Block 3 tier/HAL tables.       | || [O.0] ITEM_3    ||
+|| +--------------------------------------------------------------------------------------------------------------------+ || [O.0] END       ||
 || +---[ O.1: SCHEMA IDENTITY ([schema]) & O.2: <PASSIVE> W^X POLICY | Z=0 VESTIBULE SURFACE ]--------------------------+ || [O.1/O.2] Z=0   ||
 || | ROOM 2.1: SCHEMA IDENTITY & W^X PASSIVITY LOCK                                                                     | || [O.1] HEADER    ||
 || | id : omnicode.track0.data.profiles.elasticity_tiers | name : vertical_elasticity_and_surfaces                      | || [O.1] SCHEMA    ||
 || | layer : data/profiles | version : 0.1.3-dev | rank : 0 | toml_pair : elasticity_tiers.toml                         | || [O.1] LAYER/VER ||
-|| | passivity : pure_data_wx_safe | status : ready_for_leg_0_pass_2 | interface_rev : Rev 5                            | || [O.1] MODE      ||
+|| | passivity : pure_data_wx_safe | status : active_floor4a_bus_wired | interface_rev : Rev 5                          | || [O.1] MODE      ||
 || | python_allowed : false | allow_global_egress : false | zero_brick_probes : true | O.2 Firewall Verified            | || [O.2] W^X GUARD ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 || +---[ O.3: GLOBAL FLOOR BOUNDS & O.4: 16 SRAM HalBusDescriptor BITS (`@-7 them/bus`) | Z=0 SILICON RULER ]-----------+ || [O.3/O.4] Z=0   ||
 || | ROOM 2.2: GLOBAL PHYSICAL BOUNDS & 16 `@-7` (`them`/`bus`) HAL PERIPHERAL READINESS BITS                           | || [O.3] HEADER    ||
 || | tiers : [min, ideal, max] | fallback : min | required_surfaces : 7 | sector_bytes : 512 | arena_B : 1488896        | || [ARENA 1.48MB]  ||
-|| | ram_floors_mib : 64 / 3072 | vram_display_floor : 350 MiB | hz : 1 / 60 / 240 | pcm : 9600 / 48000 / 192000        | || [MONOTONIC]     ||
-|| | cell_strides : cacheline=32/64/128B | simd=8/32/64B | slab=9 cachelines (288/576/1152B) | NULL=0xFF                | || [CELL STRIDES]  ||
+|| | ram_floors_mib : 64 / 3072 (wk=65536) | vram_floor : 350 MiB | hz : 1/60/240 | pcm : 9600/48000/192000             | || [MONOTONIC]     ||
+|| | cell_strides : cl=32/64/128B | simd=8/16/32/64B | slab=9 cl (288/576/1152B) | thermal=[5,15,30]% fault=255         | || [CELL/THERMAL]  ||
+|| | shed_masks : 32B=0x100030 | 16B=0x100034 | scalar=0x1000FF | all=0x0000FFFFFFFFFFFF (capabilities/envelope.h)      | || [ENVELOPE SHED] ||
 || +-----+--------+---------------------------+---------------+---------------------------------------------------------+ || [O.4] CAP BITS  ||
 || | BIT | MASK   | SYMBOL                    | SURFACE       | SET WHEN CONDITION IS TRUE                              | || [HDR] CAP       ||
 || +-----+--------+---------------------------+---------------+---------------------------------------------------------+ || [DIV] CAP       ||
@@ -97,7 +110,8 @@
 || |  | HOST AI_C VTX   PWR_T | WIFI SLIP NVME  S512  | HID  TTY   48K   9K6  | GPU   FB    RNG   CLK |                 | || [VIS] LABELS    ||
 || |  +-----------------------+-----------------------+-----------------------+-----------------------+                 | || [VIS] FLOOR     ||
 || |  DEGRADATION LADDER: [MAX 240Hz / 65536M] ===(-1 fault)===> [IDEAL 60Hz / 3072M] ===(-1 fault)===> [MIN 1Hz / 64M] | || [VIS] WATERFALL ||
-|| |  B.0 Org: [B.1] Vertical Envelopes (`min`, `ideal`, `max`) | [B.2] Seven HAL Surfaces (`clock..power`) | [B.3] Ctr | || [B.0] COGS      ||
+|| |  - [B.1] [Square]   Vertical Tier Envelopes (`min`, `ideal`, `max`)                                                | || [B.0] COGS_1    ||
+|| |  - [B.2] <Triangle> Seven Elastic HAL Surfaces (`clock..power`) | [B.3] {Circle} Dual WHY & `@body_contract`.      | || [B.0] COGS_2    ||
 || |  For Everyday Builders: Keeps software running smoothly whether on a rescue console or high-end desktop rig.       | || [B.0] HUMAN WHY ||
 || |  For Systems Architects: Enforces untruncated `min <= ideal <= max` surface contracts under `ALLOC_ZERO_HEAP`.     | || [B.0] SYS WHY   ||
 || +--------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||

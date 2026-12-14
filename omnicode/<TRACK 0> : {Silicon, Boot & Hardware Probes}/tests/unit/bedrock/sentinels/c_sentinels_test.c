@@ -777,6 +777,70 @@ c_sentinels_sec4_emergence(void) OMNI_NOEXCEPT {                                
   if (OMNI_SENTINELS_SEALED != OMNI_U_CONST(1) || hid == OMNI_NULL || hid[0] == '\0') {                              // | || [B.4.1] S4_SEAL ||
     return OMNI_CSNT_ROLLBACK;                                                                                       // | || [B.4.1] S4_RO   ||
   }                                                                                                                  // | || [B.4.1] S4_EO   ||
+  {                                                                                                                  // | || [B.4.1] S4_PB0  ||
+    const volatile int bad_raw = 99;                                                                                 // | || [B.4.1] S4_PB1  ||
+    const omnicode_codes_cfg_t c_fb = omni_codes_fallback_cfg();                                                     // | || [B.4.1] S4_CFB  ||
+    const omnicode_dispatch_cfg_t d_fb = omni_dispatch_fallback_cfg();                                               // | || [B.4.1] S4_DFB  ||
+    const omnicode_table_cfg_t t_fb = omni_table_fallback_cfg();                                                     // | || [B.4.1] S4_TFB  ||
+    const omnicode_sentinels_cfg_t h_fb = omni_sentinels_fallback_cfg();                                             // | || [B.4.1] S4_HFB  ||
+    omnicode_codes_cfg_t c_out = c_fb;                                                                               // | || [B.4.1] S4_COUT ||
+    omnicode_dispatch_cfg_t d_out = d_fb;                                                                            // | || [B.4.1] S4_DOUT ||
+    omnicode_sentinels_cfg_t h_out = h_fb;                                                                           // | || [B.4.1] S4_HOUT ||
+    omnicode_codes_source_t c_src = OMNI_CODES_SRC_DATA;                                                             // | || [B.4.1] S4_CSRC ||
+    omnicode_dispatch_source_t d_src = OMNI_DISPATCH_SRC_DATA;                                                       // | || [B.4.1] S4_DSRC ||
+    omnicode_table_source_t t_src = OMNI_TABLE_SRC_DATA;                                                             // | || [B.4.1] S4_TSRC ||
+    omnicode_sentinels_hub_source_t h_src = OMNI_SENTINELS_SRC_DATA;                                                 // | || [B.4.1] S4_HSRC ||
+    omnicode_table_flight_card_t t_crd;                                                                              // | || [B.4.1] S4_TCRD ||
+    omnicode_sentinels_flight_card_t h_crd;                                                                          // | || [B.4.1] S4_HCRD ||
+    omnicode_sentinel_table_t fb_tbl;                                                                                // | || [B.4.1] S4_FTBL ||
+    omnicode_sentinel_table_t bad_tbl;                                                                               // | || [B.4.1] S4_BTBL ||
+    if (!omni_codes_source_has_config(OMNI_CODES_SRC_CONFIG_DATA)                                                    // | || [B.4.1] S4_P1   ||
+        || !omni_codes_source_has_data(OMNI_CODES_SRC_CONFIG_DATA)                                                   // | || [B.4.1] S4_P2   ||
+        || omni_codes_source_is_valid((omnicode_codes_source_t)bad_raw)                                              // | || [B.4.1] S4_P3   ||
+        || !omni_dispatch_source_has_config(OMNI_DISPATCH_SRC_CONFIG_DATA)                                           // | || [B.4.1] S4_P4   ||
+        || omni_dispatch_source_is_valid((omnicode_dispatch_source_t)bad_raw)                                        // | || [B.4.1] S4_P5   ||
+        || !omni_table_source_is_fallback(OMNI_TABLE_SRC_FALLBACK)                                                   // | || [B.4.1] S4_P6   ||
+        || omni_table_source_is_valid((omnicode_table_source_t)bad_raw)                                              // | || [B.4.1] S4_P7   ||
+        || !omni_sentinels_source_has_config(OMNI_SENTINELS_SRC_CONFIG_DATA)                                         // | || [B.4.1] S4_P8   ||
+        || omni_sentinels_source_is_valid((omnicode_sentinels_hub_source_t)bad_raw)) {                               // | || [B.4.1] S4_P9   ||
+      return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.4.1] S4_RP1  ||
+    }                                                                                                                // | || [B.4.1] S4_EP1  ||
+    if (omni_codes_resolve_cfg_from(&c_fb, OMNI_CODES_SRC_CONFIG_DATA, &c_out, &c_src)                               // | || [B.4.1] S4_CR1  ||
+            != OMNI_CODES_AWAIT || c_src != OMNI_CODES_SRC_CONFIG_DATA                                               // | || [B.4.1] S4_CR2  ||
+        || omni_codes_resolve_cfg_from(                                                                              // | || [B.4.1] S4_CR3  ||
+               &c_fb, (omnicode_codes_source_t)bad_raw, &c_out, &c_src) != OMNI_CODES_ROLLBACK                       // | || [B.4.1] S4_CR4  ||
+        || c_src != OMNI_CODES_SRC_CONFIG_DATA                                                                       // | || [B.4.1] S4_CR5  ||
+        || omni_dispatch_resolve_cfg_from(&d_fb, OMNI_DISPATCH_SRC_CONFIG, &d_out, &d_src)                           // | || [B.4.1] S4_DR1  ||
+               != OMNI_DISPATCH_AWAIT || d_src != OMNI_DISPATCH_SRC_CONFIG                                           // | || [B.4.1] S4_DR2  ||
+        || omni_table_execute_from(&t_fb, OMNI_TABLE_SRC_CONFIG_DATA, &fb_tbl, &t_src, &t_crd)                       // | || [B.4.1] S4_TR1  ||
+               != OMNI_TABLE_AWAIT || t_src != OMNI_TABLE_SRC_CONFIG_DATA || t_crd.source != 3U                      // | || [B.4.1] S4_TR2  ||
+        || omni_sentinels_execute_from(                                                                              // | || [B.4.1] S4_HR1  ||
+               &h_fb, OMNI_SENTINELS_SRC_CONFIG_DATA, &h_out, &h_src, &h_crd)                                        // | || [B.4.1] S4_HR1B ||
+               != OMNI_SENTINELS_HUB_AWAIT || h_src != OMNI_SENTINELS_SRC_CONFIG_DATA                                // | || [B.4.1] S4_HR2  ||
+        || h_crd.source != 3U || h_crd.commit_ok != 1U) {                                                            // | || [B.4.1] S4_HR3  ||
+      return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.4.1] S4_RP2  ||
+    }                                                                                                                // | || [B.4.1] S4_EP2  ||
+    if (omni_sentinel_table_fallback(&fb_tbl, &t_src) != OMNI_TABLE_AWAIT                                            // | || [B.4.1] S4_TF1  ||
+        || t_src != OMNI_TABLE_SRC_FALLBACK                                                                          // | || [B.4.1] S4_TF2  ||
+        || omni_table_eval_table_from(                                                                               // | || [B.4.1] S4_TE1  ||
+               &fb_tbl, OMNI_TABLE_SRC_DATA, &t_fb, OMNI_TABLE_SRC_CONFIG, &t_src)                                   // | || [B.4.1] S4_TE2  ||
+               != OMNI_TABLE_AWAIT || t_src != OMNI_TABLE_SRC_CONFIG_DATA                                            // | || [B.4.1] S4_TE3  ||
+        || omni_table_eval_table_from(                                                                               // | || [B.4.1] S4_TE4  ||
+               &fb_tbl, OMNI_TABLE_SRC_DATA, &t_fb, OMNI_TABLE_SRC_DATA, &t_src)                                     // | || [B.4.1] S4_TE5  ||
+               != OMNI_TABLE_PROCEED || t_src != OMNI_TABLE_SRC_DATA                                                 // | || [B.4.1] S4_TE6  ||
+        || omni_table_eval_table_from(                                                                               // | || [B.4.1] S4_TE7  ||
+               &fb_tbl, (omnicode_table_source_t)bad_raw, &t_fb, OMNI_TABLE_SRC_DATA, &t_src)                        // | || [B.4.1] S4_TE8  ||
+               != OMNI_TABLE_ROLLBACK || t_src != OMNI_TABLE_SRC_DATA) {                                             // | || [B.4.1] S4_TE9  ||
+      return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.4.1] S4_RP3  ||
+    }                                                                                                                // | || [B.4.1] S4_EP3  ||
+    bad_tbl = fb_tbl;                                                                                                // | || [B.4.1] S4_BT1  ||
+    bad_tbl.entries[OMNI_SENTINEL_NULL_SLOT_IDX].recoverable = true;                                                 // | || [B.4.1] S4_BT2  ||
+    if (omni_table_eval_table_from(                                                                                  // | || [B.4.1] S4_BT3  ||
+            &bad_tbl, (omnicode_table_source_t)bad_raw, &t_fb, OMNI_TABLE_SRC_DATA, &t_src)                          // | || [B.4.1] S4_BT4  ||
+        != OMNI_TABLE_HALT) {                                                                                        // | || [B.4.1] S4_BT5  ||
+      return OMNI_CSNT_ROLLBACK;                                                                                     // | || [B.4.1] S4_RP4  ||
+    }                                                                                                                // | || [B.4.1] S4_EP4  ||
+  }                                                                                                                  // | || [B.4.1] S4_PBE  ||
   return OMNI_CSNT_PROCEED;                                                                                        // ==| || [B.4.1] S4_OK   ||
 }                                                                                                                    // | || [B.4.1] END_S4  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.4] END       ||

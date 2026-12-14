@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-12-03
-// @updated       2026-12-03
+// @updated       2026-12-13
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -80,6 +80,9 @@ func TestSignalsUnit_Sec1_LifecycleAndCLIOperations(t *testing.T) {
 	if _, err := substrate.RecordBeatCheck(&doc, "A", 2, substrate.SignalStatusPass, "Pass-2 double-check clean"); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := substrate.RecordGamePlay(&doc, "A", "playing_with_semantics", substrate.ReceptionFullCatch, substrate.PostureCPISI, substrate.TriggerModeAccidental, "caught double cleanly"); err != nil {
+		t.Fatal(err)
+	}
 	if err := substrate.SaveSignalLedger(sigPath, doc); err != nil {
 		t.Fatal(err)
 	}
@@ -88,7 +91,7 @@ func TestSignalsUnit_Sec1_LifecycleAndCLIOperations(t *testing.T) {
 	if err := substrate.RunSignal(agents, substrate.SignalOptions{Status: true}, &buf); err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(buf.String(), "open_dings=0 | hypotheses=0 | verified_inf=1 | ahas=1") {
+	if !strings.Contains(buf.String(), "open_dings=0 | hypotheses=0 | verified_inf=1 | ahas=1 | games=1(cpi=1,llm=0)") {
 		t.Fatalf("[SEC 1] unexpected signal summary:\n%s", buf.String())
 	}
 
@@ -125,6 +128,15 @@ func TestSignalsUnit_Sec2_RejectsEmptyEvidenceAndShallowAHA(t *testing.T) {
 	}
 	if _, err := substrate.RecordAHA(&doc, "A", []string{"seam 1", "seam 2"}, ""); err == nil {
 		t.Fatalf("[SEC 2] RecordAHA unexpectedly allowed empty invariant")
+	}
+	if _, err := substrate.RecordGamePlay(&doc, "A", "", substrate.ReceptionFullCatch, substrate.PostureCPISI, substrate.TriggerModeExplicit, "notes"); err == nil {
+		t.Fatalf("[SEC 2] RecordGamePlay unexpectedly allowed empty game slug")
+	}
+	if _, err := substrate.RecordGamePlay(&doc, "A", "playing_with_semantics", "BAD", substrate.PostureCPISI, substrate.TriggerModeExplicit, "notes"); err == nil {
+		t.Fatalf("[SEC 2] RecordGamePlay unexpectedly allowed invalid reception")
+	}
+	if _, err := substrate.RecordGamePlay(&doc, "A", "playing_with_semantics", substrate.ReceptionFullCatch, "BAD_POSTURE", substrate.TriggerModeExplicit, "notes"); err == nil {
+		t.Fatalf("[SEC 2] RecordGamePlay unexpectedly allowed invalid posture")
 	}
 }
 
@@ -188,6 +200,14 @@ func TestSignalsUnit_Sec4_HasOpenDingsPreflightAndReadiness(t *testing.T) {
 	openB, err := substrate.HasOpenDingsForScene(sigPath, "B")
 	if err != nil || openB != 0 {
 		t.Fatalf("[SEC 4] expected 0 open dings for scene B, got %d (err=%v)", openB, err)
+	}
+
+	if substrate.AcousticPolarity("AHA") != "+1:PROCEED" ||
+		substrate.AcousticPolarity("haha") != "0:AWAIT" ||
+		substrate.AcousticPolarity("DING") != "-1:ROLLBACK" ||
+		substrate.AcousticPolarity("BAM!") != "(1:NULL)" ||
+		substrate.AcousticPolarity("unknown") != "" {
+		t.Fatalf("[SEC 4] AcousticPolarity mapping mismatch")
 	}
 
 	common.AssertCheckPass(t, substrate.PreflightSignals(), "PreflightSignals")

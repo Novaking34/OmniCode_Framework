@@ -257,11 +257,12 @@ omni_scan_identity_mode_mask_valid(uint8_t mode_mask) OMNI_NOEXCEPT {           
 #endif                                                                                                               // | || [O.4.2] END_CR1 ||
 // || | ---[ O.4.3: 8B/20B Twin-Rail Scan Identity PODs & Provenance Enums (!__ASSEMBLER__) ]-------------------------- | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
-/** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
+/** @brief 2-bit provenance mask distinguishing fallback (0), config (1), data (2) & both (3). */                    // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_scan_identity_source {                                                                         // | || [O.4.3] SRC_ENM ||
-  OMNI_SCAN_IDENTITY_SRC_FALLBACK = 0, /**< Block 2 O.4.2 fallback defaults (0:AWAIT baseline). */                   // | || [O.4.3] SRC_FLB ||
-  OMNI_SCAN_IDENTITY_SRC_CONFIG = 1,   /**< Compile-time config injected via O.4.1 header or -D. */                  // | || [O.4.3] SRC_CFG ||
-  OMNI_SCAN_IDENTITY_SRC_DATA = 2      /**< Explicit caller Leaf 3 policy card verified cleanly. */                  // | || [O.4.3] SRC_DAT ||
+  OMNI_SCAN_IDENTITY_SRC_FALLBACK = 0,    /**< Block 2 O.4.2 fallback defaults (0:AWAIT). */                         // | || [O.4.3] SRC_FLB ||
+  OMNI_SCAN_IDENTITY_SRC_CONFIG = 1,      /**< Bit 0: compile-time/config override active. */                        // | || [O.4.3] SRC_CFG ||
+  OMNI_SCAN_IDENTITY_SRC_DATA = 2,        /**< Bit 1: explicit caller/data policy verified. */                       // | || [O.4.3] SRC_DAT ||
+  OMNI_SCAN_IDENTITY_SRC_CONFIG_DATA = 3  /**< Bits 0|1: combined config + data (0:AWAIT). */                        // | || [O.4.3] SRC_CDT ||
 } omnicode_scan_identity_source_t;                                                                                   // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI control status for Leaf 3 Scan Identity gates (+1/0/-1/-2). */                             // | || [O.4.3] DOC_T4  ||
 typedef enum omnicode_scan_identity_status {                                                                         // | || [O.4.3] ST_ENUM ||
@@ -294,7 +295,7 @@ typedef struct omnicode_scan_identity_flight_card {                             
   uint8_t require_complete; /**< Resolved completeness switch [0..1] (byte 7). */                                    // | || [FC] REQ_COMP   ||
   uint8_t allow_room11;     /**< Resolved ROOM 1.1 fallback switch [0..1] (byte 8). */                               // | || [FC] ALLOW_R11  ||
   uint8_t upstream_mask;    /**< Active upstream Leaf 0..2 vault mask 0x07 (byte 9). */                              // | || [FC] UP_MASK    ||
-  uint8_t source;           /**< Provenance omnicode_scan_identity_source_t (0/1/2, byte 10). */                     // | || [FC] SOURCE     ||
+  uint8_t source;           /**< Provenance omnicode_scan_identity_source_t (0..3, byte 10). */                      // | || [FC] SOURCE     ||
   uint8_t commit_ok;        /**< Closing commit latch (1=pass_on/rest, 0=locked, byte 11). */                        // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;       /**< Block 4 A.1 static & nominal twin-witness verdict (byte 12). */                     // | || [FC] SEC1_VFY   ||
   int8_t sec2_validate;     /**< Block 4 A.2 fault-inversion & atomic sink verdict (byte 13). */                     // | || [FC] SEC2_VAL   ||
@@ -705,11 +706,33 @@ omni_scan_identity_validate_cfg(const omnicode_scan_identity_cfg_t *cfg) OMNI_NO
   return OMNI_SCAN_IDENTITY_AWAIT;                                                                                 // ==| || [B.2.1] VCF_AW  ||
 }                                                                                                                    // | || [B.2.1] END_VCF ||
 // || | ---[ B.2.2: Atomic Non-Mutating Policy Card Resolver (OMNI_RESTRICT Output Sinks) ]---------------------------  | || [B.2.2] RESOLVE ||
-/** @brief Atomically resolve caller or default Leaf 3 policy card without mutating sinks on err. */                 // | || [B.2.2] DOC_RCF ||
-OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identity_resolve_cfg(                      // | || [B.2.2] FN_RCF1 ||
-    const omnicode_scan_identity_cfg_t *OMNI_RESTRICT cfg,                                                           // | || [B.2.2] FN_RCF2 ||
-    omnicode_scan_identity_cfg_t *OMNI_RESTRICT out_cfg,                                                             // | || [B.2.2] FN_RCF3 ||
-    omnicode_scan_identity_source_t *OMNI_RESTRICT out_src) OMNI_NOEXCEPT {                                          // | || [B.2.2] FN_RCF4 ||
+/** @brief Return true when src falls inside valid 2-bit provenance range (0..3). */                                 // | || [B.2.2] DOC_SV  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_SV  ||
+omni_scan_identity_source_is_valid(omnicode_scan_identity_source_t src) OMNI_NOEXCEPT {                              // | || [B.2.2] FN_SV   ||
+  return ((unsigned int)src <= (unsigned int)OMNI_SCAN_IDENTITY_SRC_CONFIG_DATA);                                  // ==| || [B.2.2] SV_RET  ||
+}                                                                                                                    // | || [B.2.2] END_SV  ||
+/** @brief Return true when src represents pure in-file survival fallback provenance (0). */                         // | || [B.2.2] DOC_SF  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_SF  ||
+omni_scan_identity_source_is_fallback(omnicode_scan_identity_source_t src) OMNI_NOEXCEPT {                           // | || [B.2.2] FN_SF   ||
+  return (src == OMNI_SCAN_IDENTITY_SRC_FALLBACK);                                                                 // ==| || [B.2.2] SF_RET  ||
+}                                                                                                                    // | || [B.2.2] END_SF  ||
+/** @brief Return true when src carries the config-layer provenance bit (bit 0: 1 or 3). */                          // | || [B.2.2] DOC_SC  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_SC  ||
+omni_scan_identity_source_has_config(omnicode_scan_identity_source_t src) OMNI_NOEXCEPT {                            // | || [B.2.2] FN_SC   ||
+  return (((unsigned int)src & (unsigned int)OMNI_SCAN_IDENTITY_SRC_CONFIG) != 0U);                                // ==| || [B.2.2] SC_RET  ||
+}                                                                                                                    // | || [B.2.2] END_SC  ||
+/** @brief Return true when src carries the data-layer provenance bit (bit 1: 2 or 3). */                            // | || [B.2.2] DOC_SD  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.2] RET_SD  ||
+omni_scan_identity_source_has_data(omnicode_scan_identity_source_t src) OMNI_NOEXCEPT {                              // | || [B.2.2] FN_SD   ||
+  return (((unsigned int)src & (unsigned int)OMNI_SCAN_IDENTITY_SRC_DATA) != 0U);                                  // ==| || [B.2.2] SD_RET  ||
+}                                                                                                                    // | || [B.2.2] END_SD  ||
+/** @brief Resolve Leaf 3 policy card with explicit 2-bit provenance mask (0..3) atomically. */                      // | || [B.2.2] DOC_RF  ||
+OMNI_NODISCARD static inline enum omnicode_scan_identity_status                                                      // | || [B.2.2] RET_RF  ||
+omni_scan_identity_resolve_cfg_from(                                                                                 // | || [B.2.2] FN_RF1  ||
+    const omnicode_scan_identity_cfg_t *OMNI_RESTRICT cfg,                                                           // | || [B.2.2] FN_RF2  ||
+    omnicode_scan_identity_source_t caller_src,                                                                      // | || [B.2.2] FN_RFS  ||
+    omnicode_scan_identity_cfg_t *OMNI_RESTRICT out_cfg,                                                             // | || [B.2.2] FN_RF3  ||
+    omnicode_scan_identity_source_t *OMNI_RESTRICT out_src) OMNI_NOEXCEPT {                                          // | || [B.2.2] FN_RF4  ||
   omnicode_scan_identity_cfg_t chosen = OMNI_SCAN_IDENTITY_DEFAULT_CFG;                                              // | || [B.2.2] RCF_CH  ||
   omnicode_scan_identity_source_t src = OMNI_SCAN_IDENTITY_SRC_FALLBACK;                                             // | || [B.2.2] RCF_SR  ||
   enum omnicode_scan_identity_status st;                                                                             // | || [B.2.2] RCF_ST  ||
@@ -720,18 +743,31 @@ OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identi
         omni_scan_identity_validate_cfg(&chosen), OMNI_SCAN_IDENTITY_AWAIT);                                         // | || [B.2.2] RCF_AW2 ||
   } else {                                                                                                           // | || [B.2.2] RCF_EX  ||
     chosen = *cfg;                                                                                                   // | || [B.2.2] RCF_CP  ||
-    src = OMNI_SCAN_IDENTITY_SRC_DATA;                                                                               // | || [B.2.2] RCF_DT  ||
+    src = OMNI_CATCH_OR(                                                                                             // | || [B.2.2] RCF_DT1 ||
+        caller_src == OMNI_SCAN_IDENTITY_SRC_FALLBACK,                                                               // | || [B.2.2] RCF_DT2 ||
+        OMNI_SCAN_IDENTITY_SRC_DATA, caller_src);                                                                    // | || [B.2.2] RCF_DT3 ||
     st = omni_scan_identity_validate_cfg(&chosen);                                                                   // | || [B.2.2] RCF_VL  ||
   }                                                                                                                  // | || [B.2.2] RCF_E1  ||
-  if (out_cfg == OMNI_NULL) {                                                                                        // | || [B.2.2] RCF_ONL ||
+  if ((out_cfg == OMNI_NULL) || !omni_scan_identity_source_is_valid(caller_src)) {                                   // | || [B.2.2] RCF_ONL ||
     return omni_scan_identity_t4_meet(st, OMNI_SCAN_IDENTITY_ROLLBACK);                                              // | || [B.2.2] RCF_ORB ||
   }                                                                                                                  // | || [B.2.2] RCF_E2  ||
   if (st < OMNI_SCAN_IDENTITY_AWAIT) {                                                                               // | || [B.2.2] RCF_BAD ||
     return st;                                                                                                       // | || [B.2.2] RCF_BRT ||
   }                                                                                                                  // | || [B.2.2] RCF_E3  ||
+  if ((cfg != OMNI_NULL) && omni_scan_identity_source_has_config(src)) {                                             // | || [B.2.2] RCF_CF1 ||
+    st = omni_scan_identity_t4_meet(st, OMNI_SCAN_IDENTITY_AWAIT);                                                   // | || [B.2.2] RCF_CF2 ||
+  }                                                                                                                  // | || [B.2.2] RCF_CFE ||
   *out_cfg = chosen;                                                                                                 // | || [B.2.2] RCF_WC  ||
   if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [B.2.2] RCF_WS  ||
   return st;                                                                                                       // ==| || [B.2.2] RCF_OK  ||
+}                                                                                                                    // | || [B.2.2] END_RF  ||
+/** @brief Atomically resolve caller or default Leaf 3 policy card without mutating sinks on err. */                 // | || [B.2.2] DOC_RCF ||
+OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identity_resolve_cfg(                      // | || [B.2.2] FN_RCF1 ||
+    const omnicode_scan_identity_cfg_t *OMNI_RESTRICT cfg,                                                           // | || [B.2.2] FN_RCF2 ||
+    omnicode_scan_identity_cfg_t *OMNI_RESTRICT out_cfg,                                                             // | || [B.2.2] FN_RCF3 ||
+    omnicode_scan_identity_source_t *OMNI_RESTRICT out_src) OMNI_NOEXCEPT {                                          // | || [B.2.2] FN_RCF4 ||
+  return omni_scan_identity_resolve_cfg_from(                                                                        // | || [B.2.2] RCF_DL1 ||
+      cfg, OMNI_SCAN_IDENTITY_SRC_DATA, out_cfg, out_src);                                                         // ==| || [B.2.2] RCF_DL2 ||
 }                                                                                                                    // | || [B.2.2] END_RCF ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Policy-Aware TOML, Tablet & Atomic Twin-Witness Evaluators | Z=0 EVALUATORS ]-----------------+ || [B.3] EVALS     ||
@@ -899,8 +935,11 @@ OMNI_STATIC_ASSERT(                                                             
     scan_identity_wx_mode_pin, "Leaf 3 mode mask must stay in [0x08..0x0F] with WX_LOCK armed"                       // | || [A.1.1] P9_C    ||
 );                                                                                                                 // ==| || [A.1.1] P9_E    ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] P10_A   ||
-    OMNI_SCAN_IDENTITY_HELPER_COUNT == OMNI_U_CONST(6),                                                              // | || [A.1.1] P10_B   ||
-    scan_identity_hlpr_pin, "Leaf 3 must preserve & expose all 6 public DataIdentity helpers"                        // | || [A.1.1] P10_C   ||
+    (OMNI_SCAN_IDENTITY_HELPER_COUNT == OMNI_U_CONST(6))                                                             // | || [A.1.1] P10_B   ||
+        && (OMNI_SCAN_IDENTITY_SRC_FALLBACK == 0)                                                                    // | || [A.1.1] P10_S0  ||
+        && ((OMNI_SCAN_IDENTITY_SRC_CONFIG | OMNI_SCAN_IDENTITY_SRC_DATA)                                            // | || [A.1.1] P10_S1  ||
+            == OMNI_SCAN_IDENTITY_SRC_CONFIG_DATA),                                                                  // | || [A.1.1] P10_S2  ||
+    scan_identity_hlpr_pin, "Leaf 3 must preserve 6 helpers & 2-bit provenance mask (0..3)"                          // | || [A.1.1] P10_C   ||
 );                                                                                                                 // ==| || [A.1.1] P10_E   ||
 // || | ---[ A.1.2: Zero-Heap 143-Col Fixture Builder & Section 1 Nominal Twin-Witness Bench ]------------------------- | || [A.1.2] SEC1    ||
 /** @brief Emit one exact 143+1 LF = 144 B Option A tablet probe row into dst[144]. */                               // | || [A.1.2] DOC_PRW ||
@@ -1124,9 +1163,10 @@ OMNI_TRIPWIRE(                                                                  
     scan_identity_rev5_wire,                                                                                         // | || [A.3.1] WIRE_3  ||
     "Tripwire: Floor 2B scan/identity.h must pin Rev 5, 5 core fields & 0x08 WX_LOCK"                                // | || [A.3.1] WIRE_4  ||
 );                                                                                                                 // ==| || [A.3.1] WIRE_5  ||
-/** @brief Single-pass internal policy triad-gate core reusing caller-verified self_ok status. */                    // | || [A.3.1] DOC_TGC ||
+/** @brief Single-pass internal policy triad-gate core taking caller_src & self_ok status. */                        // | || [A.3.1] DOC_TGC ||
 OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identity_triad_gate_core_(                 // | || [A.3.1] FN_TGC1 ||
     const omnicode_scan_identity_cfg_t *probe_cfg,                                                                   // | || [A.3.1] FN_TGC2 ||
+    omnicode_scan_identity_source_t caller_src,                                                                      // | || [A.3.1] FN_TGCS ||
     bool self_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
     omnicode_scan_identity_cfg_t *OMNI_RESTRICT out_res,                                                             // | || [A.3.1] FN_TGC4 ||
     omnicode_scan_identity_source_t *OMNI_RESTRICT out_src                                                           // | || [A.3.1] FN_TGC5 ||
@@ -1135,16 +1175,19 @@ OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identi
   const bool injected = (OMNI_SCAN_IDENTITY_CFG_INJECTED > 0);                                                       // | || [A.3.1] INJ_FLG ||
   const omnicode_scan_identity_source_t exp_flb = OMNI_CATCH_OR(                                                     // | || [A.3.1] EXP_F1  ||
       injected, OMNI_SCAN_IDENTITY_SRC_CONFIG, OMNI_SCAN_IDENTITY_SRC_FALLBACK);                                     // | || [A.3.1] EXP_F2  ||
+  const omnicode_scan_identity_source_t exp_src = OMNI_CATCH_OR(                                                     // | || [A.3.1] EXP_S1  ||
+      caller_src == OMNI_SCAN_IDENTITY_SRC_FALLBACK,                                                                 // | || [A.3.1] EXP_S2  ||
+      OMNI_SCAN_IDENTITY_SRC_DATA, caller_src);                                                                      // | || [A.3.1] EXP_S3  ||
   omnicode_scan_identity_cfg_t resolved;                                                                             // | || [A.3.1] RES_CF  ||
   omnicode_scan_identity_source_t src = OMNI_SCAN_IDENTITY_SRC_FALLBACK;                                             // | || [A.3.1] RES_SR  ||
   enum omnicode_scan_identity_status st;                                                                             // | || [A.3.1] ST_VAR  ||
   bool prov_ok;                                                                                                      // | || [A.3.1] PRV_OK  ||
   OMNI_TRIPWIRE_GATE(self_ok, OMNI_SCAN_IDENTITY_HALT);                                                              // | || [A.3.1] S3_HLT  ||
-  st = omni_scan_identity_resolve_cfg(probe_cfg, &resolved, &src);                                                   // | || [A.3.1] RES_RUN ||
+  st = omni_scan_identity_resolve_cfg_from(probe_cfg, caller_src, &resolved, &src);                                  // | || [A.3.1] RES_RUN ||
   OMNI_TRIPWIRE_GATE(st != OMNI_SCAN_IDENTITY_HALT, OMNI_SCAN_IDENTITY_HALT);                                        // | || [A.3.1] PSN_HLT ||
   OMNI_THROW_IF(st == OMNI_SCAN_IDENTITY_ROLLBACK, OMNI_SCAN_IDENTITY_ROLLBACK);                                     // | || [A.3.1] RBK_THW ||
   if (probe_cfg != OMNI_NULL) {                                                                                      // | || [A.3.1] EXP_IF  ||
-    prov_ok = (src == OMNI_SCAN_IDENTITY_SRC_DATA)                                                                   // | || [A.3.1] PRV_D1  ||
+    prov_ok = (src == exp_src)                                                                                       // | || [A.3.1] PRV_D1  ||
         && (resolved.version_tag == probe_cfg->version_tag)                                                          // | || [A.3.1] PRV_D2  ||
         && (resolved.mode_mask == probe_cfg->mode_mask)                                                              // | || [A.3.1] PRV_D3  ||
         && (resolved.require_complete == probe_cfg->require_complete)                                                // | || [A.3.1] PRV_D4  ||
@@ -1169,7 +1212,8 @@ OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identi
 OMNI_NODISCARD static inline enum omnicode_scan_identity_status                                                      // | || [A.3.1] RET_CTG ||
 omni_scan_identity_cfg_triad_gate(const omnicode_scan_identity_cfg_t *probe_cfg) OMNI_NOEXCEPT {                     // | || [A.3.1] FN_CTG  ||
   const bool self_ok = (omni_scan_identity_t4_self_audit() >= OMNI_SCAN_IDENTITY_AWAIT);                             // | || [A.3.1] CTG_S2  ||
-  return omni_scan_identity_triad_gate_core_(probe_cfg, self_ok,                                                     // | || [A.3.1] CTG_1   ||
+  return omni_scan_identity_triad_gate_core_(                                                                        // | || [A.3.1] CTG_1   ||
+      probe_cfg, OMNI_SCAN_IDENTITY_SRC_DATA, self_ok,                                                               // | || [A.3.1] CTG_S   ||
       (omnicode_scan_identity_cfg_t *)OMNI_NULL, (omnicode_scan_identity_source_t *)OMNI_NULL);                    // ==| || [A.3.1] CTG_2   ||
 }                                                                                                                    // | || [A.3.1] END_CTG ||
 /** @brief Section 3 alias delegating live Leaf 3 policy assertions to cfg_triad_gate(). */                          // | || [A.3.1] DOC_S3  ||
@@ -1222,6 +1266,7 @@ omni_scan_identity_edge_probe(void) OMNI_NOEXCEPT {                             
   const omnicode_scan_identity_cfg_t no11_cfg = {5U, 0x0FU, 1U, 0U, 5U};                                             // | || [A.4.1] E_N11   ||
   const omnicode_scan_identity_cfg_t part_cfg = {5U, 0x0FU, 0U, 1U, 5U};                                             // | || [A.4.1] E_PRT   ||
   const omnicode_scan_identity_cfg_t nrw_cfg = {5U, OMNI_SCAN_IDENTITY_NARROWED_MODE, 1U, 1U, 5U};                   // | || [A.4.1] E_NRW   ||
+  const omnicode_scan_identity_source_t d_src = OMNI_SCAN_IDENTITY_SRC_DATA;                                         // | || [A.4.1] E_DSRC  ||
   omnicode_scan_identity_cfg_t *n_cfg = (omnicode_scan_identity_cfg_t *)OMNI_NULL;                                   // | || [A.4.1] E_NCF   ||
   omnicode_scan_identity_source_t *n_src = (omnicode_scan_identity_source_t *)OMNI_NULL;                             // | || [A.4.1] E_NSR   ||
   char r21_buf[OMNI_TABLET_VAULT_RECORD_BYTES * OMNI_SCAN_IDENTITY_PROBE_TABLET_ROWS];                               // | || [A.4.1] E_R21   ||
@@ -1253,16 +1298,16 @@ omni_scan_identity_edge_probe(void) OMNI_NOEXCEPT {                             
       && (omni_scan_identity_eval_pair(                                                                              // | || [A.4.1] EV_7A   ||
               &nom_cfg, id_tm, sizeof(id_tm) - 1U, wx_buf, sizeof(wx_buf) - 1U, &out_a, &out_b)                      // | || [A.4.1] EV_7B   ||
           == OMNI_SCAN_IDENTITY_HALT);                                                                               // | || [A.4.1] EV_7C   ||
-  gt_ok = (omni_scan_identity_triad_gate_core_(&nom_cfg, true, n_cfg, n_src)                                         // | || [A.4.1] GT_1A   ||
+  gt_ok = (omni_scan_identity_triad_gate_core_(&nom_cfg, d_src, true, n_cfg, n_src)                                  // | || [A.4.1] GT_1A   ||
            == OMNI_SCAN_IDENTITY_PROCEED)                                                                            // | || [A.4.1] GT_1B   ||
-      && (omni_scan_identity_triad_gate_core_(&no11_cfg, true, n_cfg, n_src)                                         // | || [A.4.1] GT_2A   ||
+      && (omni_scan_identity_triad_gate_core_(&no11_cfg, d_src, true, n_cfg, n_src)                                  // | || [A.4.1] GT_2A   ||
           == OMNI_SCAN_IDENTITY_AWAIT)                                                                               // | || [A.4.1] GT_2B   ||
-      && (omni_scan_identity_triad_gate_core_(&nrw_cfg, true, n_cfg, n_src)                                          // | || [A.4.1] GT_3A   ||
+      && (omni_scan_identity_triad_gate_core_(&nrw_cfg, d_src, true, n_cfg, n_src)                                   // | || [A.4.1] GT_3A   ||
           == OMNI_SCAN_IDENTITY_AWAIT)                                                                               // | || [A.4.1] GT_3B   ||
       && (omni_scan_identity_triad_gate_core_(                                                                       // | || [A.4.1] GT_4A   ||
-              (const omnicode_scan_identity_cfg_t *)OMNI_NULL, true, n_cfg, n_src)                                   // | || [A.4.1] GT_4B   ||
+              (const omnicode_scan_identity_cfg_t *)OMNI_NULL, d_src, true, n_cfg, n_src)                            // | || [A.4.1] GT_4B   ||
           == OMNI_SCAN_IDENTITY_AWAIT)                                                                               // | || [A.4.1] GT_4C   ||
-      && (omni_scan_identity_triad_gate_core_(&nom_cfg, false, n_cfg, n_src)                                         // | || [A.4.1] GT_5A   ||
+      && (omni_scan_identity_triad_gate_core_(&nom_cfg, d_src, false, n_cfg, n_src)                                  // | || [A.4.1] GT_5A   ||
           == OMNI_SCAN_IDENTITY_HALT)                                                                                // | || [A.4.1] GT_5B   ||
       && (omni_scan_identity_buf_gate_core_(id_tm, sizeof(id_tm) - 1U, true)                                         // | || [A.4.1] GT_6A   ||
           == (int)OMNI_SCAN_IDENTITY_PROCEED)                                                                        // | || [A.4.1] GT_6B   ||
@@ -1278,10 +1323,10 @@ omni_scan_identity_edge_probe(void) OMNI_NOEXCEPT {                             
 }                                                                                                                    // | || [A.4.1] END_EDG ||
 // || | ---[ A.4.2: Four-Signal Quad & DAR Fault-Localization Table (DAR_MAP | 1-Layer-Up Consumer Seam) ]------------- | || [A.4.2] DAR_MAP ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xFB ROLLBACK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4.2] SIG_QUD ||
-// || | DAR_MAP 1: sec=A.1 | target=identity.h:O.3..4 | res=R20 | code=T0.F2B.IDENTITY.ERR_VOID_OR_WX_SCHEMA_BREACH     | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=identity.h:B.1+B2 | res=R10 | code=T0.F2B.IDENTITY.ERR_VOID_OR_WX_SCHEMA_BREACH     | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=id.h:B.1..3 | res=R15 | code=T0.F2B.IDENTITY.ERR_INCOMPLETE_OR_TWIN_PARITY_DRIFT    | || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=scan+readers | res=R5 | code=T0.F2B.IDENTITY.ERR_INCOMPLETE_OR_TWIN_PARITY_DRIFT    | || [A.4.2] DAR_EMR ||
+// || | DAR_MAP 1: sec=A.1 | target=identity.h:O.3..4 | res=R20 | code=T0.F2B.IDENTITY.ERR_WX_LOCK_OR_SHEBANG | 0xF3    | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | target=identity.h:B.1+B2 | res=R10 | code=T0.F2B.IDENTITY.ERR_VOID_OR_POISON_CFG | 0xFF    | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | target=id.h:B.1..3 | res=R15 | code=T0.F2B.IDENTITY.ERR_TWIN_PARITY_DRIFT | 0xFB           | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=scan+readers | res=R5 | code=T0.F2B.IDENTITY.ERR_IDENTITY_CAP_OOB | 0xF9            | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Arbiter (AUDIT --> CLOSING) | Z=0 PROOF ]-+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes sec1..sec4 via t4_meet(), Frontier-Tip Macro clarity (0x07) & live VALID/SOUND sheet.   | || [A.5] DOC_WHAT  ||
@@ -1338,7 +1383,7 @@ omni_scan_identity_audit_verdict(const omnicode_scan_identity_cfg_t *cfg) OMNI_N
   s1 = omni_scan_identity_sec1_always_pass(true);                                                                    // | || [A.5.1] RUN_S1  ||
   s2 = omni_scan_identity_sec2_never_fail();                                                                         // | || [A.5.1] RUN_S2  ||
   s3 = omni_scan_identity_triad_gate_core_(                                                                          // | || [A.5.1] RUN_S3A ||
-      cfg, s2 == OMNI_SCAN_IDENTITY_PROCEED,                                                                         // | || [A.5.1] RUN_S3B ||
+      cfg, OMNI_SCAN_IDENTITY_SRC_DATA, s2 == OMNI_SCAN_IDENTITY_PROCEED,                                            // | || [A.5.1] RUN_S3B ||
       (omnicode_scan_identity_cfg_t *)OMNI_NULL, (omnicode_scan_identity_source_t *)OMNI_NULL);                      // | || [A.5.1] RUN_S3C ||
   s4 = omni_scan_identity_edge_probe();                                                                              // | || [A.5.1] RUN_S4  ||
   macro_cpi = omni_scan_identity_macro_from_ground(                                                                  // | || [A.5.1] RUN_MC1 ||
@@ -1385,6 +1430,7 @@ omni_scan_identity_audit_verdict(const omnicode_scan_identity_cfg_t *cfg) OMNI_N
 OMNI_NODISCARD static inline enum omnicode_scan_identity_status                                                      // | || [C.1.1] RET_FCR ||
 omni_scan_identity_flight_card_resolved_(                                                                            // | || [C.1.1] FN_FCR1 ||
     const omnicode_scan_identity_cfg_t *cfg,                                                                         // | || [C.1.1] FN_FCR2 ||
+    omnicode_scan_identity_source_t caller_src,                                                                      // | || [C.1.1] FN_FCRS ||
     omnicode_scan_identity_flight_card_t *OMNI_RESTRICT out_card,                                                    // | || [C.1.1] FN_FCR3 ||
     omnicode_scan_identity_cfg_t *OMNI_RESTRICT out_res,                                                             // | || [C.1.1] FN_FCR4 ||
     omnicode_scan_identity_source_t *OMNI_RESTRICT out_src                                                           // | || [C.1.1] FN_FCR5 ||
@@ -1404,7 +1450,7 @@ omni_scan_identity_flight_card_resolved_(                                       
   s1 = omni_scan_identity_sec1_always_pass(true);                                                                    // | || [C.1.1] RUN_S1  ||
   s2 = omni_scan_identity_sec2_never_fail();                                                                         // | || [C.1.1] RUN_S2  ||
   s3 = omni_scan_identity_triad_gate_core_(                                                                          // | || [C.1.1] RUN_S3A ||
-      cfg, s2 == OMNI_SCAN_IDENTITY_PROCEED, &res_cfg, &res_src);                                                    // | || [C.1.1] RUN_S3B ||
+      cfg, caller_src, s2 == OMNI_SCAN_IDENTITY_PROCEED, &res_cfg, &res_src);                                        // | || [C.1.1] RUN_S3B ||
   s4 = omni_scan_identity_edge_probe();                                                                              // | || [C.1.1] RUN_S4  ||
   macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
       up_ok,                                                                                                         // | || [C.1.1] RUN_MC2 ||
@@ -1442,26 +1488,38 @@ omni_scan_identity_flight_card_resolved_(                                       
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 3 20B Flight Card with explicit 2-bit provenance mask (0..3). */                            // | || [C.1.1] DOC_FCF ||
+OMNI_NODISCARD static inline enum omnicode_scan_identity_status                                                      // | || [C.1.1] RET_FCF ||
+omni_scan_identity_flight_card_from(                                                                                 // | || [C.1.1] FN_FCF1 ||
+    const omnicode_scan_identity_cfg_t *cfg,                                                                         // | || [C.1.1] FN_FCF2 ||
+    omnicode_scan_identity_source_t caller_src,                                                                      // | || [C.1.1] FN_FCF3 ||
+    omnicode_scan_identity_flight_card_t *OMNI_RESTRICT out_card                                                     // | || [C.1.1] FN_FCF4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCF5 ||
+  return omni_scan_identity_flight_card_resolved_(                                                                   // | || [C.1.1] FCF_DL1 ||
+      cfg, caller_src, out_card,                                                                                     // | || [C.1.1] FCF_DL2 ||
+      (omnicode_scan_identity_cfg_t *)OMNI_NULL, (omnicode_scan_identity_source_t *)OMNI_NULL);                    // ==| || [C.1.1] FCF_DL3 ||
+}                                                                                                                    // | || [C.1.1] END_FCF ||
 /** @brief Populate Leaf 3 20B Flight Card joining Macro CPI- clarity, Micro -SI & Leaf 2. */                        // | || [C.1.1] DOC_FC  ||
 OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identity_flight_card(                      // | || [C.1.1] FN_FC1  ||
     const omnicode_scan_identity_cfg_t *cfg,                                                                         // | || [C.1.1] FN_FC2  ||
     omnicode_scan_identity_flight_card_t *OMNI_RESTRICT out_card                                                     // | || [C.1.1] FN_FC3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
-  return omni_scan_identity_flight_card_resolved_(cfg, out_card,                                                     // | || [C.1.1] FC_DL1  ||
-      (omnicode_scan_identity_cfg_t *)OMNI_NULL, (omnicode_scan_identity_source_t *)OMNI_NULL);                    // ==| || [C.1.1] FC_DL2  ||
+  return omni_scan_identity_flight_card_from(cfg, OMNI_SCAN_IDENTITY_SRC_DATA, out_card);                          // ==| || [C.1.1] FC_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
-/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
-OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identity_execute(                          // | || [C.1.1] FN_EX1  ||
-    const omnicode_scan_identity_cfg_t *cfg,                                                                         // | || [C.1.1] FN_EX2  ||
-    omnicode_scan_identity_cfg_t *OMNI_RESTRICT out_cfg,                                                             // | || [C.1.1] FN_EX3  ||
-    omnicode_scan_identity_source_t *OMNI_RESTRICT out_src,                                                          // | || [C.1.1] FN_EX4  ||
-    omnicode_scan_identity_flight_card_t *OMNI_RESTRICT out_card                                                     // | || [C.1.1] FN_EX5  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+/** @brief Sandwich-Effect closing gate with explicit 2-bit provenance mask (0..3). */                               // | || [C.1.1] DOC_EXF ||
+OMNI_NODISCARD static inline enum omnicode_scan_identity_status                                                      // | || [C.1.1] RET_EXF ||
+omni_scan_identity_execute_from(                                                                                     // | || [C.1.1] FN_EXF1 ||
+    const omnicode_scan_identity_cfg_t *cfg,                                                                         // | || [C.1.1] FN_EXF2 ||
+    omnicode_scan_identity_source_t caller_src,                                                                      // | || [C.1.1] FN_EXF3 ||
+    omnicode_scan_identity_cfg_t *OMNI_RESTRICT out_cfg,                                                             // | || [C.1.1] FN_EXF4 ||
+    omnicode_scan_identity_source_t *OMNI_RESTRICT out_src,                                                          // | || [C.1.1] FN_EXF5 ||
+    omnicode_scan_identity_flight_card_t *OMNI_RESTRICT out_card                                                     // | || [C.1.1] FN_EXF6 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EXF7 ||
   omnicode_scan_identity_flight_card_t card;                                                                         // | || [C.1.1] EX_CRD  ||
   omnicode_scan_identity_cfg_t res_cfg = OMNI_SCAN_IDENTITY_DEFAULT_CFG;                                             // | || [C.1.1] EX_RCF  ||
   omnicode_scan_identity_source_t res_src = OMNI_SCAN_IDENTITY_SRC_FALLBACK;                                         // | || [C.1.1] EX_RSR  ||
   const enum omnicode_scan_identity_status card_st =                                                                 // | || [C.1.1] EX_BL1  ||
-      omni_scan_identity_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                      // | || [C.1.1] EX_BL2  ||
+      omni_scan_identity_flight_card_resolved_(cfg, caller_src, &card, &res_cfg, &res_src);                          // | || [C.1.1] EX_BL2  ||
   enum omnicode_scan_identity_status final_st;                                                                       // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_SCAN_IDENTITY_HALT);                                        // | || [C.1.1] EX_WHL  ||
@@ -1482,6 +1540,16 @@ OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identi
   if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
   if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
   return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
+}                                                                                                                    // | || [C.1.1] END_EXF ||
+/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
+OMNI_NODISCARD static inline enum omnicode_scan_identity_status omni_scan_identity_execute(                          // | || [C.1.1] FN_EX1  ||
+    const omnicode_scan_identity_cfg_t *cfg,                                                                         // | || [C.1.1] FN_EX2  ||
+    omnicode_scan_identity_cfg_t *OMNI_RESTRICT out_cfg,                                                             // | || [C.1.1] FN_EX3  ||
+    omnicode_scan_identity_source_t *OMNI_RESTRICT out_src,                                                          // | || [C.1.1] FN_EX4  ||
+    omnicode_scan_identity_flight_card_t *OMNI_RESTRICT out_card                                                     // | || [C.1.1] FN_EX5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+  return omni_scan_identity_execute_from(                                                                            // | || [C.1.1] EX_DL1  ||
+      cfg, OMNI_SCAN_IDENTITY_SRC_DATA, out_cfg, out_src, out_card);                                               // ==| || [C.1.1] EX_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 3 Flight Card commits baton 0x0F cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_scan_identity_is_ready(void) OMNI_NOEXCEPT {                                  // | || [C.1.1] FN_RDY  ||

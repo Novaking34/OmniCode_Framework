@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-20
-// @updated       2026-12-12
+// @updated       2026-12-13
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -230,6 +230,23 @@ func TestAuditUnit_Sec4_LanguageSubstrateParityAndPythonFenceGuard(t *testing.T)
 		if !strings.Contains(joined, want) {
 			t.Fatalf("[SEC 4] missing expected language violation %q in:\n%s", want, joined)
 		}
+	}
+
+	// Verify inner/outer docs/GRAMMAR.md parity and drift detection.
+	workspace := t.TempDir()
+	stagedAgents := filepath.Join(workspace, "omnicode", ".agents")
+	common.WriteFixtureFile(t, filepath.Join(stagedAgents, "README.md"), common.ValidMarkdownDoc("README.md"))
+	common.WriteFixtureFile(t, filepath.Join(stagedAgents, "language", "reference", "GRAMMAR.md"), common.ValidMarkdownDoc("GRAMMAR.md"))
+	common.WriteFixtureFile(t, filepath.Join(workspace, "docs", "GRAMMAR.md"), common.ValidMarkdownDoc("GRAMMAR.md"))
+	repOK, err := substrate.AuditSubstrate(stagedAgents)
+	if err != nil || !repOK.IsClean() {
+		t.Fatalf("[SEC 4] expected matched GRAMMAR.md pair to pass, got err=%v fails=%v", err, repOK.Failures)
+	}
+	driftedGrammar := strings.Replace(common.ValidMarkdownDoc("GRAMMAR.md"), "@updated 2026-11-20", "@updated 2026-12-13", 1)
+	common.WriteFixtureFile(t, filepath.Join(workspace, "docs", "GRAMMAR.md"), driftedGrammar)
+	repDrift, err := substrate.AuditSubstrate(stagedAgents)
+	if err != nil || repDrift.IsClean() || !strings.Contains(strings.Join(repDrift.Failures, "\n"), "GRAMMAR.md") {
+		t.Fatalf("[SEC 4] expected outer docs/GRAMMAR.md date drift failure, got err=%v rep=%+v", err, repDrift)
 	}
 }
 

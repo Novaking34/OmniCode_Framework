@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-11                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-13                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -142,6 +142,8 @@ extern "C" {                                                                    
 #define OMNI_WORD27_TRITS OMNI_U_CONST(27)                                                                           // | || [PIN] W27=27    ||
 /** @brief Maximum positive signed balanced Word27 integer (+3,812,798,742,493). */                                  // | || [O.3.1] DOC_W2M ||
 #define OMNI_WORD27_SIGNED_MAX 3812798742493LL                                                                       // | || [PIN] W27_MAX   ||
+/** @brief Exact Word27 balanced state span 3^27 (7,625,597,484,987 states). */                                      // | || [O.3.1] DOC_W2S ||
+#define OMNI_WORD27_STATES 7625597484987ULL                                                                          // | || [PIN] W27_ST    ||
 /** @brief Canonical 2:1 DualRail width rung count ({4,8,16,32,64,128}b <-> {2,4,8,16,32,64}t). */                   // | || [O.3.1] DOC_DRC ||
 #define OMNI_TRIT_DUAL_RAIL_RUNG_COUNT OMNI_U_CONST(6)                                                               // | || [PIN] DR_RNG6   ||
 /** @brief DualRail2 trit count (2 trits packed in 4-bit low nibble, 1 byte POD). */                                 // | || [O.3.1] DOC_D2T ||
@@ -184,6 +186,8 @@ extern "C" {                                                                    
 #define OMNI_DUAL_RAIL8_BYTES OMNI_U_CONST(2)                                                                        // | || [PIN] DR8_2B    ||
 /** @brief Signed ceiling of an 8-trit dual-rail bench word ((3^8 - 1) / 2 = 3280). */                               // | || [O.3.1] DOC_D8M ||
 #define OMNI_DUAL_RAIL8_SIGNED_MAX 3280                                                                              // | || [PIN] DR8_MAX   ||
+/** @brief Exact DualRail8 balanced state span (3^8 = 6561 states). */                                               // | || [O.3.1] DOC_D8S ||
+#define OMNI_DUAL_RAIL8_STATES 6561ULL                                                                               // | || [PIN] DR8_ST    ||
 /** @brief DualRail16 trit count (16 trits across 32 bits, 4 bytes). */                                              // | || [O.3.1] DOC_16T ||
 #define OMNI_DUAL_RAIL16_TRITS OMNI_U_CONST(16)                                                                      // | || [PIN] DR16_T16  ||
 /** @brief DualRail16 binary bit width (32 bits). */                                                                 // | || [O.3.1] DOC_16B ||
@@ -192,6 +196,8 @@ extern "C" {                                                                    
 #define OMNI_DUAL_RAIL16_BYTES OMNI_U_CONST(4)                                                                       // | || [PIN] DR16_4B   ||
 /** @brief Signed ceiling of a 16-trit dual-rail bench word ((3^16 - 1) / 2 = 21,523,360). */                        // | || [O.3.1] DOC_16M ||
 #define OMNI_DUAL_RAIL16_SIGNED_MAX 21523360L                                                                        // | || [PIN] DR16_MAX  ||
+/** @brief Exact DualRail16 balanced state span (3^16 = 43,046,721 states). */                                       // | || [O.3.1] DOC_16S ||
+#define OMNI_DUAL_RAIL16_STATES 43046721ULL                                                                          // | || [PIN] DR16_ST   ||
 /** @brief DualRail32 trit count (32 trits across 64 bits, 8 bytes). */                                              // | || [O.3.1] DOC_32T ||
 #define OMNI_DUAL_RAIL32_TRITS OMNI_U_CONST(32)                                                                      // | || [PIN] DR32_T32  ||
 /** @brief DualRail32 binary bit width (64 bits). */                                                                 // | || [O.3.1] DOC_32B ||
@@ -200,6 +206,8 @@ extern "C" {                                                                    
 #define OMNI_DUAL_RAIL32_BYTES OMNI_U_CONST(8)                                                                       // | || [PIN] DR32_8B   ||
 /** @brief Signed ceiling of a 32-trit dual-rail bench word ((3^32 - 1) / 2). */                                     // | || [O.3.1] DOC_32M ||
 #define OMNI_DUAL_RAIL32_SIGNED_MAX 926510094425920LL                                                                // | || [PIN] DR32_MAX  ||
+/** @brief Exact DualRail32 balanced state span (3^32 = 1,853,020,188,851,841 states). */                            // | || [O.3.1] DOC_32S ||
+#define OMNI_DUAL_RAIL32_STATES 1853020188851841ULL                                                                  // | || [PIN] DR32_ST   ||
 /** @brief DualRail64 trit count (64 trits across 128 bits, 16 bytes, C99-portable). */                              // | || [O.3.1] DOC_64T ||
 #define OMNI_DUAL_RAIL64_TRITS OMNI_U_CONST(64)                                                                      // | || [PIN] DR64_T64  ||
 /** @brief DualRail64 binary bit width (128 bits; 2 x 64-bit bitplanes). */                                          // | || [O.3.1] DOC_64B ||
@@ -240,6 +248,10 @@ extern "C" {                                                                    
 #define OMNI_TRIT_TYPES_CFG_BYTES OMNI_U_CONST(8)                                                                    // | || [PIN] CFG_8B    ||
 /** @brief Exact ABI byte size of Leaf 0 omnicode_trit_types_flight_card_t POD (20 B). */                            // | || [O.3.1] DOC_FCB ||
 #define OMNI_TRIT_TYPES_FLIGHT_CARD_BYTES OMNI_U_CONST(20)                                                           // | || [PIN] FC_20B    ||
+/** @brief Exact ABI byte size of stack-only omnicode_trit_rung_spec_t POD (24 B). */                                // | || [O.3.1] DOC_RSB ||
+#define OMNI_TRIT_RUNG_SPEC_BYTES OMNI_U_CONST(24)                                                                   // | || [PIN] RSPEC_24B ||
+/** @brief Exact ABI byte size of stack-only omnicode_trit_rung_table_t POD (168 B). */                              // | || [O.3.1] DOC_RTB ||
+#define OMNI_TRIT_RUNG_TABLE_BYTES OMNI_U_CONST(168)                                                                 // | || [PIN] RTBL_168B ||
 // || | ---[ O.3.2: Hoverable Axiom Mirrors & Named Fault-Probe Sentinels (!__ASSEMBLER__) ]--------------------------- | || [O.3.2] MIRRORS ||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.3.2] NO_ASM  ||
 /** @brief Hoverable enum mirroring immutable Floor 2C Leaf 0 axioms for IDE tooling. */                             // | || [O.3.2] DOC_AX  ||
@@ -436,11 +448,12 @@ struct omnicode_dual_rail64 {                                                   
   uint64_t neg; /**< -1 bitplane across 64 trit lanes (C99 portable, zero __int128). */                              // | || [O.4.3] D64_NEG ||
 };                                                                                                                   // | || [O.4.3] E_DR64  ||
 typedef struct omnicode_dual_rail64 omnicode_dual_rail64_t;                                                          // | || [O.4.3] TD_DR64 ||
-/** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
+/** @brief Orthogonal 2-bit provenance bitmask (FALLBACK=0, CONFIG=1, DATA=2, CONFIG_DATA=3). */                     // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_trit_types_source {                                                                            // | || [O.4.3] SRC_ENM ||
-  OMNI_TRIT_TYPES_SRC_FALLBACK = 0, /**< Block 2 O.4.2 fallback defaults (0:AWAIT baseline). */                      // | || [O.4.3] SRC_FLB ||
-  OMNI_TRIT_TYPES_SRC_CONFIG = 1,   /**< Compile-time config injected via O.4.1 header or -D. */                     // | || [O.4.3] SRC_CFG ||
-  OMNI_TRIT_TYPES_SRC_DATA = 2      /**< Explicit caller Leaf 0 policy card verified cleanly. */                     // | || [O.4.3] SRC_DAT ||
+  OMNI_TRIT_TYPES_SRC_FALLBACK = 0,    /**< Pure O.4.2 survival fallback (0:AWAIT). */                               // | || [O.4.3] SRC_FLB ||
+  OMNI_TRIT_TYPES_SRC_CONFIG = 1,      /**< Config bit: header/-D or config/ (0:AWAIT). */                           // | || [O.4.3] SRC_CFG ||
+  OMNI_TRIT_TYPES_SRC_DATA = 2,        /**< Data bit: caller or data/abi/ payload. */                                // | || [O.4.3] SRC_DAT ||
+  OMNI_TRIT_TYPES_SRC_CONFIG_DATA = 3  /**< Combined CONFIG|DATA overlay (0:AWAIT). */                               // | || [O.4.3] SRC_CFD ||
 } omnicode_trit_types_source_t;                                                                                      // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI control status for Leaf 0 Trit Types resolution & gates (+1/0/-1/-2). */                   // | || [O.4.3] DOC_T4S ||
 typedef enum omnicode_trit_types_status {                                                                            // | || [O.4.3] ST_ENUM ||
@@ -472,7 +485,7 @@ typedef struct omnicode_trit_types_flight_card {                                
   uint8_t mode_mask;       /**< Resolved Leaf 0 mode mask in [0x08..0x0F] (byte 7). */                               // | || [FC] MODE_MSK   ||
   uint8_t default_wall;    /**< Resolved default overflow wall policy in [0..3] (byte 8). */                         // | || [FC] DEF_WALL   ||
   uint8_t upstream_mask;   /**< Active upstream Floor 2A codes baton 0x01 (byte 9). */                               // | || [FC] UP_MASK    ||
-  uint8_t source;          /**< Provenance omnicode_trit_types_source_t (0/1/2, byte 10). */                         // | || [FC] SOURCE     ||
+  uint8_t source;          /**< Provenance omnicode_trit_types_source_t (0..3, byte 10). */                          // | || [FC] SOURCE     ||
   uint8_t commit_ok;       /**< Closing commit latch (1=pass_on/rest, 0=locked, byte 11). */                         // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;      /**< Block 4 A.1 static/geometry caliber verdict (byte 12). */                            // | || [FC] SEC1_VFY   ||
   int8_t sec2_validate;    /**< Block 4 A.2 fault-inversion & sink-guard verdict (byte 13). */                       // | || [FC] SEC2_VAL   ||
@@ -502,6 +515,26 @@ typedef struct omnicode_trit_types_flight_card {                                
 #define OMNI_TT_FW ((uint8_t)OMNI_WALL_TRAP)                                                                         // | || [O.4.3] FB_WAL  ||
 /** @brief Pure baseline survival fallback POD initializer pinned directly to O.3 ideal rails. */                    // | || [O.4.3] DOC_FBC ||
 #define OMNI_TRIT_TYPES_FALLBACK_CFG {OMNI_TT_R, OMNI_TT_FM, OMNI_TT_FN, OMNI_TT_FS, OMNI_TT_FW}                     // | || [O.4.3] FLBK_CF ||
+/** @brief Stack-only 24B DualRail rung descriptor hydrated from data/abi/trit/trit.toml. */                         // | || [O.4.3] DOC_RSP ||
+typedef struct omnicode_trit_rung_spec {                                                                             // | || [O.4.3] RSP_STR ||
+  uint64_t radix_states;    /**< Exact 3^trits states (0ULL for >u64 64t, bytes 0..7). */                            // | || [POD] R_STATE   ||
+  int64_t max_signed;       /**< Signed ceiling (3^k-1)/2 (0LL for 64t, bytes 8..15). */                             // | || [POD] R_MAXS    ||
+  uint16_t bits;            /**< Binary lane bits {4, 8, 16, 32, 64, 128} (bytes 16..17). */                         // | || [POD] R_BITS    ||
+  uint8_t trits;            /**< Balanced trit count {2, 4, 8, 16, 32, 64} (byte 18). */                             // | || [POD] R_TRITS   ||
+  uint8_t storage_bytes;    /**< Storage POD bytes {1, 1, 2, 4, 8, 16} (byte 19). */                                 // | || [POD] R_BYTES   ||
+  uint8_t is_subword;       /**< Sub-word flag (1 for DualRail2/4, 0 for 8..64, byte 20). */                         // | || [POD] R_SUBW    ||
+  uint8_t reserved_pad[3];  /**< Explicit zero ABI padding to 24B (bytes 21..23). */                                 // | || [POD] R_PAD3    ||
+} omnicode_trit_rung_spec_t;                                                                                       // ==| || [POD] END_RSP   ||
+/** @brief Stack-only 168B DualRail+Word27 ladder POD for Floor 5 readers/trit.h hydration. */                       // | || [O.4.3] DOC_RTB ||
+typedef struct omnicode_trit_rung_table {                                                                            // | || [O.4.3] RTB_STR ||
+  uint64_t word27_states;   /**< Exact Word27 state span 3^27 (bytes 0..7). */                                       // | || [POD] W27_ST    ||
+  int64_t word27_max_signed; /**< Exact Word27 ceiling +3,812,798,742,493 (bytes 8..15). */                          // | || [POD] W27_MX    ||
+  omnicode_trit_rung_spec_t rungs[OMNI_TRIT_DUAL_RAIL_RUNG_COUNT]; /**< 6 DualRail rungs. */                         // | || [POD] RUNGS6    ||
+  uint32_t interface_rev;   /**< Interface rev pinned to Rev 5 (bytes 160..163). */                                  // | || [POD] RT_REV    ||
+  uint8_t rung_count;       /**< Active DualRail rung count == 6 (byte 164). */                                      // | || [POD] RT_CNT    ||
+  uint8_t source;           /**< Provenance omnicode_trit_types_source_t (0..3, byte 165). */                        // | || [POD] RT_SRC    ||
+  uint8_t reserved_pad[2];  /**< Explicit zero ABI padding to 168B (bytes 166..167). */                              // | || [POD] RT_PAD2   ||
+} omnicode_trit_rung_table_t;                                                                                      // ==| || [POD] END_RTB   ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [O.4.3] ASM_END ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 // ||   + - [ O.5: Dual-Audience System Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - + || [O.5] Z=-1 BOX  ||
@@ -815,6 +848,28 @@ OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_t4_
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.1] FN_MT3  ||
   return ((int)a < (int)b) ? a : b;                                                                                // ==| || [B.2.1] MT_RET  ||
 }                                                                                                                    // | || [B.2.1] END_MT  ||
+/** @brief True iff provenance tag lies within the 2-bit bitmask corridor [0..3]. */                                 // | || [B.2.1] DOC_SV  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.1] RET_SV  ||
+omni_trit_types_source_is_valid(omnicode_trit_types_source_t src) OMNI_NOEXCEPT {                                    // | || [B.2.1] FN_SV   ||
+  return (unsigned int)src <= (unsigned int)OMNI_TRIT_TYPES_SRC_CONFIG_DATA;                                       // ==| || [B.2.1] SV_RET  ||
+}                                                                                                                    // | || [B.2.1] END_SV  ||
+/** @brief True iff provenance is pure Block 2 O.4.2 survival fallback (0). */                                       // | || [B.2.1] DOC_SF  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.1] RET_SF  ||
+omni_trit_types_source_is_fallback(omnicode_trit_types_source_t src) OMNI_NOEXCEPT {                                 // | || [B.2.1] FN_SF   ||
+  return src == OMNI_TRIT_TYPES_SRC_FALLBACK;                                                                      // ==| || [B.2.1] SF_RET  ||
+}                                                                                                                    // | || [B.2.1] END_SF  ||
+/** @brief True iff valid provenance carries the config bit (CONFIG=1 or CONFIG_DATA=3). */                          // | || [B.2.1] DOC_SC  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.1] RET_SC  ||
+omni_trit_types_source_has_config(omnicode_trit_types_source_t src) OMNI_NOEXCEPT {                                  // | || [B.2.1] FN_SC   ||
+  return omni_trit_types_source_is_valid(src)                                                                        // | || [B.2.1] SC_1    ||
+      && (((unsigned int)src & (unsigned int)OMNI_TRIT_TYPES_SRC_CONFIG) != 0U);                                   // ==| || [B.2.1] SC_2    ||
+}                                                                                                                    // | || [B.2.1] END_SC  ||
+/** @brief True iff valid provenance carries the data bit (DATA=2 or CONFIG_DATA=3). */                              // | || [B.2.1] DOC_SD  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.2.1] RET_SD  ||
+omni_trit_types_source_has_data(omnicode_trit_types_source_t src) OMNI_NOEXCEPT {                                    // | || [B.2.1] FN_SD   ||
+  return omni_trit_types_source_is_valid(src)                                                                        // | || [B.2.1] SD_1    ||
+      && (((unsigned int)src & (unsigned int)OMNI_TRIT_TYPES_SRC_DATA) != 0U);                                     // ==| || [B.2.1] SD_2    ||
+}                                                                                                                    // | || [B.2.1] END_SD  ||
 // || | ---[ B.2.2: Validate-Before-Write Policy Card Inspection & Null-Sink-Dominant Resolution ]--------------------- | || [B.2.2] RES_CFG ||
 /** @brief Validate an 8B Leaf 0 policy card against Rev 5, mandatory 0x08 NULL_LOCK & walls. */                     // | || [B.2.2] DOC_VCF ||
 OMNI_NODISCARD static inline enum omnicode_trit_types_status                                                         // | || [B.2.2] RET_VCF ||
@@ -844,12 +899,13 @@ omni_trit_types_validate_cfg(const omnicode_trit_types_cfg_t *cfg) OMNI_NOEXCEPT
   }                                                                                                                  // | || [B.2.2] VCF_EP  ||
   return OMNI_TRIT_TYPES_AWAIT;                                                                                    // ==| || [B.2.2] VCF_AWT ||
 }                                                                                                                    // | || [B.2.2] END_VCF ||
-/** @brief Resolve caller or fallback Leaf 0 policy with Validate-Before-Write & Dominance. */                       // | || [B.2.2] DOC_RES ||
-OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_resolve_cfg(                            // | || [B.2.2] FN_RES1 ||
-    const omnicode_trit_types_cfg_t *user_cfg,                                                                       // | || [B.2.2] FN_RES2 ||
-    omnicode_trit_types_cfg_t *OMNI_RESTRICT out_resolved,                                                           // | || [B.2.2] FN_RES3 ||
-    omnicode_trit_types_source_t *OMNI_RESTRICT out_src                                                              // | || [B.2.2] FN_RES4 ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_RES5 ||
+/** @brief Resolve Leaf 0 policy with explicit 2-bit provenance, Dominance & config AWAIT hold. */                   // | || [B.2.2] DOC_RSF ||
+OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_resolve_cfg_from(                       // | || [B.2.2] FN_RSF1 ||
+    const omnicode_trit_types_cfg_t *user_cfg,                                                                       // | || [B.2.2] FN_RSF2 ||
+    omnicode_trit_types_source_t caller_src,                                                                         // | || [B.2.2] FN_RSF3 ||
+    omnicode_trit_types_cfg_t *OMNI_RESTRICT out_resolved,                                                           // | || [B.2.2] FN_RSF4 ||
+    omnicode_trit_types_source_t *OMNI_RESTRICT out_src                                                              // | || [B.2.2] FN_RSF5 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_RSF6 ||
   omnicode_trit_types_cfg_t chosen = OMNI_TRIT_TYPES_DEFAULT_CFG;                                                    // | || [B.2.2] RES_DEF ||
   omnicode_trit_types_source_t src = (OMNI_TRIT_TYPES_CFG_INJECTED > 0)                                              // | || [B.2.2] RES_DS1 ||
       ? OMNI_TRIT_TYPES_SRC_CONFIG : OMNI_TRIT_TYPES_SRC_FALLBACK;                                                   // | || [B.2.2] RES_DS2 ||
@@ -858,18 +914,30 @@ OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_res
     st = omni_trit_types_t4_meet(omni_trit_types_validate_cfg(&chosen), OMNI_TRIT_TYPES_AWAIT);                      // | || [B.2.2] RES_VDF ||
   } else {                                                                                                           // | || [B.2.2] RES_ELS ||
     chosen = *user_cfg;                                                                                              // | || [B.2.2] RES_CPY ||
-    src = OMNI_TRIT_TYPES_SRC_DATA;                                                                                  // | || [B.2.2] RES_SDT ||
+    src = (caller_src == OMNI_TRIT_TYPES_SRC_FALLBACK) ? OMNI_TRIT_TYPES_SRC_DATA : caller_src;                      // | || [B.2.2] RES_SDT ||
     st = omni_trit_types_validate_cfg(&chosen);                                                                      // | || [B.2.2] RES_VAL ||
   }                                                                                                                  // | || [B.2.2] RES_ENL ||
-  if (out_resolved == OMNI_NULL) {                                                                                   // | || [B.2.2] RES_DSK ||
+  if ((out_resolved == OMNI_NULL) || !omni_trit_types_source_is_valid(caller_src)) {                                 // | || [B.2.2] RES_DSK ||
     return omni_trit_types_t4_meet(st, OMNI_TRIT_TYPES_ROLLBACK);                                                    // | || [B.2.2] RES_DOM ||
   }                                                                                                                  // | || [B.2.2] RES_EDS ||
   if (st < OMNI_TRIT_TYPES_AWAIT) {                                                                                  // | || [B.2.2] RES_FLT ||
     return st;                                                                                                       // | || [B.2.2] RES_FRT ||
   }                                                                                                                  // | || [B.2.2] RES_EFL ||
+  if (omni_trit_types_source_has_config(src)) {                                                                      // | || [B.2.2] RES_CFG ||
+    st = omni_trit_types_t4_meet(st, OMNI_TRIT_TYPES_AWAIT);                                                         // | || [B.2.2] RES_CAW ||
+  }                                                                                                                  // | || [B.2.2] RES_ECF ||
   *out_resolved = chosen;                                                                                            // | || [B.2.2] RES_WCF ||
   if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [B.2.2] RES_WDT ||
   return st;                                                                                                       // ==| || [B.2.2] RES_RET ||
+}                                                                                                                    // | || [B.2.2] END_RSF ||
+/** @brief Resolve caller or fallback Leaf 0 policy (legacy wrapper delegating with SRC_DATA). */                    // | || [B.2.2] DOC_RES ||
+OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_resolve_cfg(                            // | || [B.2.2] FN_RES1 ||
+    const omnicode_trit_types_cfg_t *user_cfg,                                                                       // | || [B.2.2] FN_RES2 ||
+    omnicode_trit_types_cfg_t *OMNI_RESTRICT out_resolved,                                                           // | || [B.2.2] FN_RES3 ||
+    omnicode_trit_types_source_t *OMNI_RESTRICT out_src                                                              // | || [B.2.2] FN_RES4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.2.2] FN_RES5 ||
+  return omni_trit_types_resolve_cfg_from(                                                                           // | || [B.2.2] RES_DL1 ||
+      user_cfg, OMNI_TRIT_TYPES_SRC_DATA, out_resolved, out_src);                                                  // ==| || [B.2.2] RES_DL2 ||
 }                                                                                                                    // | || [B.2.2] END_RES ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // || +---[ B.3: {Circle} Policy Builders, 4..128b Lane Classifier & Protocol Status | Z=0 PROBES ]---------------------+ || [B.3] PROBES    ||
@@ -910,6 +978,119 @@ omni_trit_types_protocol_status(const omnicode_trit_types_cfg_t *probe_cfg) OMNI
   omnicode_trit_types_source_t src = OMNI_TRIT_TYPES_SRC_FALLBACK;                                                   // | || [B.3.1] PST_SRC ||
   return omni_trit_types_resolve_cfg(probe_cfg, &resolved, &src);                                                  // ==| || [B.3.1] PST_RET ||
 }                                                                                                                    // | || [B.3.1] END_PST ||
+/** @brief Hydrate stack-only 6-rung DualRail+Word27 fallback table (0:AWAIT, Floor 5 seam). */                      // | || [B.3.1] DOC_RTF ||
+OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_rung_table_fallback(                          // | || [B.3.1] FN_RTF1 ||
+    omnicode_trit_rung_table_t *OMNI_RESTRICT out_tbl,                                                               // | || [B.3.1] FN_RTF2 ||
+    omnicode_trit_types_source_t *OMNI_RESTRICT out_src                                                              // | || [B.3.1] FN_RTF3 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.3.1] FN_RTF4 ||
+  omnicode_trit_rung_table_t t;                                                                                      // | || [B.3.1] RTF_T   ||
+  if (out_tbl == OMNI_NULL) { return OMNI_TRIT_TYPES_ROLLBACK; }                                                     // | || [B.3.1] RTF_NUL ||
+  t.word27_states = OMNI_WORD27_STATES;                                                                              // | || [B.3.1] RTF_W2S ||
+  t.word27_max_signed = OMNI_WORD27_SIGNED_MAX;                                                                      // | || [B.3.1] RTF_W2M ||
+  t.rungs[0].radix_states = (uint64_t)OMNI_DUAL_RAIL2_STATES;                                                        // | || [B.3.1] RTF_0S  ||
+  t.rungs[0].max_signed = (int64_t)OMNI_DUAL_RAIL2_SIGNED_MAX;                                                       // | || [B.3.1] RTF_0M  ||
+  t.rungs[0].bits = (uint16_t)OMNI_DUAL_RAIL2_BITS;                                                                  // | || [B.3.1] RTF_0B  ||
+  t.rungs[0].trits = (uint8_t)OMNI_DUAL_RAIL2_TRITS;                                                                 // | || [B.3.1] RTF_0T  ||
+  t.rungs[0].storage_bytes = (uint8_t)OMNI_DUAL_RAIL2_BYTES;                                                         // | || [B.3.1] RTF_0Y  ||
+  t.rungs[0].is_subword = 1U;                                                                                        // | || [B.3.1] RTF_0W  ||
+  t.rungs[0].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_0P0 ||
+  t.rungs[0].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_0P1 ||
+  t.rungs[0].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_0P2 ||
+  t.rungs[1].radix_states = (uint64_t)OMNI_DUAL_RAIL4_STATES;                                                        // | || [B.3.1] RTF_1S  ||
+  t.rungs[1].max_signed = (int64_t)OMNI_DUAL_RAIL4_SIGNED_MAX;                                                       // | || [B.3.1] RTF_1M  ||
+  t.rungs[1].bits = (uint16_t)OMNI_DUAL_RAIL4_BITS;                                                                  // | || [B.3.1] RTF_1B  ||
+  t.rungs[1].trits = (uint8_t)OMNI_DUAL_RAIL4_TRITS;                                                                 // | || [B.3.1] RTF_1T  ||
+  t.rungs[1].storage_bytes = (uint8_t)OMNI_DUAL_RAIL4_BYTES;                                                         // | || [B.3.1] RTF_1Y  ||
+  t.rungs[1].is_subword = 1U;                                                                                        // | || [B.3.1] RTF_1W  ||
+  t.rungs[1].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_1P0 ||
+  t.rungs[1].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_1P1 ||
+  t.rungs[1].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_1P2 ||
+  t.rungs[2].radix_states = OMNI_DUAL_RAIL8_STATES;                                                                  // | || [B.3.1] RTF_2S  ||
+  t.rungs[2].max_signed = (int64_t)OMNI_DUAL_RAIL8_SIGNED_MAX;                                                       // | || [B.3.1] RTF_2M  ||
+  t.rungs[2].bits = (uint16_t)OMNI_DUAL_RAIL8_BITS;                                                                  // | || [B.3.1] RTF_2B  ||
+  t.rungs[2].trits = (uint8_t)OMNI_DUAL_RAIL8_TRITS;                                                                 // | || [B.3.1] RTF_2T  ||
+  t.rungs[2].storage_bytes = (uint8_t)OMNI_DUAL_RAIL8_BYTES;                                                         // | || [B.3.1] RTF_2Y  ||
+  t.rungs[2].is_subword = 0U;                                                                                        // | || [B.3.1] RTF_2W  ||
+  t.rungs[2].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_2P0 ||
+  t.rungs[2].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_2P1 ||
+  t.rungs[2].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_2P2 ||
+  t.rungs[3].radix_states = OMNI_DUAL_RAIL16_STATES;                                                                 // | || [B.3.1] RTF_3S  ||
+  t.rungs[3].max_signed = (int64_t)OMNI_DUAL_RAIL16_SIGNED_MAX;                                                      // | || [B.3.1] RTF_3M  ||
+  t.rungs[3].bits = (uint16_t)OMNI_DUAL_RAIL16_BITS;                                                                 // | || [B.3.1] RTF_3B  ||
+  t.rungs[3].trits = (uint8_t)OMNI_DUAL_RAIL16_TRITS;                                                                // | || [B.3.1] RTF_3T  ||
+  t.rungs[3].storage_bytes = (uint8_t)OMNI_DUAL_RAIL16_BYTES;                                                        // | || [B.3.1] RTF_3Y  ||
+  t.rungs[3].is_subword = 0U;                                                                                        // | || [B.3.1] RTF_3W  ||
+  t.rungs[3].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_3P0 ||
+  t.rungs[3].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_3P1 ||
+  t.rungs[3].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_3P2 ||
+  t.rungs[4].radix_states = OMNI_DUAL_RAIL32_STATES;                                                                 // | || [B.3.1] RTF_4S  ||
+  t.rungs[4].max_signed = OMNI_DUAL_RAIL32_SIGNED_MAX;                                                               // | || [B.3.1] RTF_4M  ||
+  t.rungs[4].bits = (uint16_t)OMNI_DUAL_RAIL32_BITS;                                                                 // | || [B.3.1] RTF_4B  ||
+  t.rungs[4].trits = (uint8_t)OMNI_DUAL_RAIL32_TRITS;                                                                // | || [B.3.1] RTF_4T  ||
+  t.rungs[4].storage_bytes = (uint8_t)OMNI_DUAL_RAIL32_BYTES;                                                        // | || [B.3.1] RTF_4Y  ||
+  t.rungs[4].is_subword = 0U;                                                                                        // | || [B.3.1] RTF_4W  ||
+  t.rungs[4].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_4P0 ||
+  t.rungs[4].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_4P1 ||
+  t.rungs[4].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_4P2 ||
+  t.rungs[5].radix_states = 0ULL;                                                                                    // | || [B.3.1] RTF_5S  ||
+  t.rungs[5].max_signed = 0LL;                                                                                       // | || [B.3.1] RTF_5M  ||
+  t.rungs[5].bits = (uint16_t)OMNI_DUAL_RAIL64_BITS;                                                                 // | || [B.3.1] RTF_5B  ||
+  t.rungs[5].trits = (uint8_t)OMNI_DUAL_RAIL64_TRITS;                                                                // | || [B.3.1] RTF_5T  ||
+  t.rungs[5].storage_bytes = (uint8_t)OMNI_DUAL_RAIL64_BYTES;                                                        // | || [B.3.1] RTF_5Y  ||
+  t.rungs[5].is_subword = 0U;                                                                                        // | || [B.3.1] RTF_5W  ||
+  t.rungs[5].reserved_pad[0] = 0U;                                                                                   // | || [B.3.1] RTF_5P0 ||
+  t.rungs[5].reserved_pad[1] = 0U;                                                                                   // | || [B.3.1] RTF_5P1 ||
+  t.rungs[5].reserved_pad[2] = 0U;                                                                                   // | || [B.3.1] RTF_5P2 ||
+  t.interface_rev = (uint32_t)OMNI_TRIT_TYPES_INTERFACE_REV;                                                         // | || [B.3.1] RTF_RV  ||
+  t.rung_count = (uint8_t)OMNI_TRIT_DUAL_RAIL_RUNG_COUNT;                                                            // | || [B.3.1] RTF_RC  ||
+  t.source = (uint8_t)OMNI_TRIT_TYPES_SRC_FALLBACK;                                                                  // | || [B.3.1] RTF_SR  ||
+  t.reserved_pad[0] = 0U;                                                                                            // | || [B.3.1] RTF_P0  ||
+  t.reserved_pad[1] = 0U;                                                                                            // | || [B.3.1] RTF_P1  ||
+  *out_tbl = t;                                                                                                      // | || [B.3.1] RTF_WR  ||
+  if (out_src != OMNI_NULL) { *out_src = OMNI_TRIT_TYPES_SRC_FALLBACK; }                                             // | || [B.3.1] RTF_WS  ||
+  return OMNI_TRIT_TYPES_AWAIT;                                                                                    // ==| || [B.3.1] RTF_RET ||
+}                                                                                                                    // | || [B.3.1] END_RTF ||
+/** @brief Validate a reader-hydrated or fallback DualRail+Word27 ladder table against O.3 rails. */                 // | || [B.3.1] DOC_RTV ||
+OMNI_NODISCARD static inline enum omnicode_trit_types_status                                                         // | || [B.3.1] RET_RTV ||
+omni_trit_rung_table_validate(const omnicode_trit_rung_table_t *tbl) OMNI_NOEXCEPT {                                 // | || [B.3.1] FN_RTV  ||
+  omnicode_trit_rung_table_t ref;                                                                                    // | || [B.3.1] RTV_REF ||
+  omnicode_trit_types_source_t src;                                                                                  // | || [B.3.1] RTV_SRC ||
+  unsigned int i;                                                                                                    // | || [B.3.1] RTV_I   ||
+  if (tbl == OMNI_NULL) { return OMNI_TRIT_TYPES_ROLLBACK; }                                                         // | || [B.3.1] RTV_NP  ||
+  if ((tbl->interface_rev == 0U) || (tbl->interface_rev == OMNI_TRIT_TYPES_VOID_REV32)                               // | || [B.3.1] RTV_H1  ||
+      || (tbl->rung_count == 0U) || (tbl->rung_count == OMNI_TRIT_TYPES_VOID_U8)) {                                  // | || [B.3.1] RTV_H2  ||
+    return OMNI_TRIT_TYPES_HALT;                                                                                     // | || [B.3.1] RTV_HLT ||
+  }                                                                                                                  // | || [B.3.1] RTV_EH  ||
+  if ((tbl->interface_rev != (uint32_t)OMNI_TRIT_TYPES_INTERFACE_REV)                                                // | || [B.3.1] RTV_R1  ||
+      || (tbl->rung_count != (uint8_t)OMNI_TRIT_DUAL_RAIL_RUNG_COUNT)                                                // | || [B.3.1] RTV_R2  ||
+      || (tbl->source > (uint8_t)OMNI_TRIT_TYPES_SRC_CONFIG_DATA)                                                    // | || [B.3.1] RTV_R3  ||
+      || (tbl->reserved_pad[0] != 0U) || (tbl->reserved_pad[1] != 0U)                                                // | || [B.3.1] RTV_R4  ||
+      || (tbl->word27_states != OMNI_WORD27_STATES)                                                                  // | || [B.3.1] RTV_R5  ||
+      || (tbl->word27_max_signed != OMNI_WORD27_SIGNED_MAX)) {                                                       // | || [B.3.1] RTV_R6  ||
+    return OMNI_TRIT_TYPES_ROLLBACK;                                                                                 // | || [B.3.1] RTV_RBK ||
+  }                                                                                                                  // | || [B.3.1] RTV_ER  ||
+  if (omni_trit_rung_table_fallback(&ref, (omnicode_trit_types_source_t *)OMNI_NULL)                                 // | || [B.3.1] RTV_LD1 ||
+      != OMNI_TRIT_TYPES_AWAIT) {                                                                                    // | || [B.3.1] RTV_LD2 ||
+    return OMNI_TRIT_TYPES_HALT;                                                                                     // | || [B.3.1] RTV_LD3 ||
+  }                                                                                                                  // | || [B.3.1] RTV_LD4 ||
+  for (i = 0U; i < (unsigned int)OMNI_TRIT_DUAL_RAIL_RUNG_COUNT; ++i) {                                              // | || [B.3.1] RTV_LP  ||
+    if ((tbl->rungs[i].radix_states != ref.rungs[i].radix_states)                                                    // | || [B.3.1] RTV_C1  ||
+        || (tbl->rungs[i].max_signed != ref.rungs[i].max_signed)                                                     // | || [B.3.1] RTV_C2  ||
+        || (tbl->rungs[i].bits != ref.rungs[i].bits)                                                                 // | || [B.3.1] RTV_C3  ||
+        || (tbl->rungs[i].trits != ref.rungs[i].trits)                                                               // | || [B.3.1] RTV_C4  ||
+        || (tbl->rungs[i].storage_bytes != ref.rungs[i].storage_bytes)                                               // | || [B.3.1] RTV_C5  ||
+        || (tbl->rungs[i].is_subword != ref.rungs[i].is_subword)                                                     // | || [B.3.1] RTV_C6  ||
+        || (tbl->rungs[i].reserved_pad[0] != 0U) || (tbl->rungs[i].reserved_pad[1] != 0U)                            // | || [B.3.1] RTV_C7  ||
+        || (tbl->rungs[i].reserved_pad[2] != 0U)) {                                                                  // | || [B.3.1] RTV_C8  ||
+      return OMNI_TRIT_TYPES_ROLLBACK;                                                                               // | || [B.3.1] RTV_CRB ||
+    }                                                                                                                // | || [B.3.1] RTV_EC  ||
+  }                                                                                                                  // | || [B.3.1] RTV_ELP ||
+  src = (omnicode_trit_types_source_t)tbl->source;                                                                   // | || [B.3.1] RTV_SR  ||
+  if (omni_trit_types_source_is_fallback(src) || omni_trit_types_source_has_config(src)) {                           // | || [B.3.1] RTV_AW  ||
+    return OMNI_TRIT_TYPES_AWAIT;                                                                                    // | || [B.3.1] RTV_RAW ||
+  }                                                                                                                  // | || [B.3.1] RTV_EAW ||
+  return OMNI_TRIT_TYPES_PROCEED;                                                                                  // ==| || [B.3.1] RTV_RET ||
+}                                                                                                                    // | || [B.3.1] END_RTV ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.3] END       ||
 #endif /* !__ASSEMBLER__ */                                                                                          // | || [!] ASM_END     ||
 // ||   + - [ B.4: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.4] Z=-1 BOX  ||
@@ -998,9 +1179,11 @@ OMNI_STATIC_ASSERT(                                                             
     trit_types_atom_and_tryte5_trap_pin,                                                                             // | || [A.1.1] SA6_NM  ||
     "T4 atom codes 0..3 and Tryte5 trap statuses must match Floor 0 & Floor 2A");                                    // | || [A.1.1] SA6_MS  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA7_OP  ||
-    sizeof(omnicode_trit_types_cfg_t) == (size_t)OMNI_TRIT_TYPES_CFG_BYTES,                                          // | || [A.1.1] SA7_C1  ||
+    (sizeof(omnicode_trit_types_cfg_t) == (size_t)OMNI_TRIT_TYPES_CFG_BYTES)                                         // | || [A.1.1] SA7_C1  ||
+        && (sizeof(omnicode_trit_rung_spec_t) == (size_t)OMNI_TRIT_RUNG_SPEC_BYTES)                                  // | || [A.1.1] SA7_C2  ||
+        && (sizeof(omnicode_trit_rung_table_t) == (size_t)OMNI_TRIT_RUNG_TABLE_BYTES),                               // | || [A.1.1] SA7_C3  ||
     trit_types_cfg_size_8b_pin,                                                                                      // | || [A.1.1] SA7_NM  ||
-    "omnicode_trit_types_cfg_t must occupy exactly 8 bytes with zero padding");                                      // | || [A.1.1] SA7_MS  ||
+    "cfg_t (8B), rung_spec_t (24B) & rung_table_t (168B) POD sizes must stay pinned");                               // | || [A.1.1] SA7_MS  ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA8_OP  ||
     sizeof(omnicode_trit_types_flight_card_t) == (size_t)OMNI_TRIT_TYPES_FLIGHT_CARD_BYTES,                          // | || [A.1.1] SA8_C1  ||
     trit_types_flight_card_size_20b_pin,                                                                             // | || [A.1.1] SA8_NM  ||
@@ -1014,7 +1197,8 @@ OMNI_STATIC_ASSERT(                                                             
         && ((int)OMNI_TRIT_TYPES_CPI_CATCH < (int)OMNI_TRIT_TYPES_CPI_CLEAR)                                         // | || [A.1.1] SA9_C6  ||
         && ((int)OMNI_TRIT_TYPES_SRC_FALLBACK == 0)                                                                  // | || [A.1.1] SA9_C7  ||
         && ((int)OMNI_TRIT_TYPES_SRC_CONFIG == 1)                                                                    // | || [A.1.1] SA9_C8  ||
-        && ((int)OMNI_TRIT_TYPES_SRC_DATA == 2),                                                                     // | || [A.1.1] SA9_C9  ||
+        && ((int)OMNI_TRIT_TYPES_SRC_DATA == 2)                                                                      // | || [A.1.1] SA9_C9  ||
+        && ((int)OMNI_TRIT_TYPES_SRC_CONFIG_DATA == 3),                                                              // | || [A.1.1] SA9_C10 ||
     trit_types_twin_rail_lattice_pin,                                                                                // | || [A.1.1] SA9_NM  ||
     "Twin-Rail -SI and CPI- lattices and provenance tags must remain monotonic");                                    // | || [A.1.1] SA9_MS  ||
 /** @brief O(1) Section 1 Always-Pass geometry, upstream seal & injected-config posture check. */                    // | || [A.1.1] DOC_S1  ||
@@ -1170,6 +1354,7 @@ OMNI_TRIPWIRE(                                                                  
 /** @brief Single-pass internal Section 3 Triad Gate reusing pre-computed sec2_ok cleanly. */                        // | || [A.3.1] DOC_TGC ||
 OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_triad_gate_core_(                       // | || [A.3.1] FN_TGC1 ||
     const omnicode_trit_types_cfg_t *cfg,                                                                            // | || [A.3.1] FN_TGC2 ||
+    omnicode_trit_types_source_t caller_src,                                                                         // | || [A.3.1] FN_TGC2S||
     bool sec2_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
     omnicode_trit_types_cfg_t *OMNI_RESTRICT out_res,                                                                // | || [A.3.1] FN_TGC4 ||
     omnicode_trit_types_source_t *OMNI_RESTRICT out_src                                                              // | || [A.3.1] FN_TGC5 ||
@@ -1178,7 +1363,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_tri
   omnicode_trit_types_source_t local_src = OMNI_TRIT_TYPES_SRC_FALLBACK;                                             // | || [A.3.1] TGC_SR  ||
   enum omnicode_trit_types_status st;                                                                                // | || [A.3.1] TGC_ST  ||
   OMNI_TRIPWIRE_GATE(sec2_ok, OMNI_TRIT_TYPES_HALT);                                                                 // | || [A.3.1] TGC_WIR ||
-  st = omni_trit_types_resolve_cfg(cfg, &local_cfg, &local_src);                                                     // | || [A.3.1] TGC_RES ||
+  st = omni_trit_types_resolve_cfg_from(cfg, caller_src, &local_cfg, &local_src);                                    // | || [A.3.1] TGC_RES ||
   OMNI_TRIPWIRE_GATE(st != OMNI_TRIT_TYPES_HALT, OMNI_TRIT_TYPES_HALT);                                              // | || [A.3.1] TGC_HLT ||
   OMNI_THROW_IF(st == OMNI_TRIT_TYPES_ROLLBACK, OMNI_TRIT_TYPES_ROLLBACK);                                           // | || [A.3.1] TGC_RBK ||
   if (out_res != OMNI_NULL) { *out_res = local_cfg; }                                                                // | || [A.3.1] TGC_WCF ||
@@ -1190,7 +1375,8 @@ OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_tri
 OMNI_NODISCARD static inline enum omnicode_trit_types_status                                                         // | || [A.3.1] RET_CTG ||
 omni_trit_types_cfg_triad_gate(const omnicode_trit_types_cfg_t *cfg) OMNI_NOEXCEPT {                                 // | || [A.3.1] FN_CTG  ||
   return omni_trit_types_triad_gate_core_(                                                                           // | || [A.3.1] CTG_1   ||
-      cfg, omni_trit_types_sec2_never_fail() == OMNI_TRIT_TYPES_PROCEED,                                             // | || [A.3.1] CTG_2   ||
+      cfg, OMNI_TRIT_TYPES_SRC_DATA,                                                                                 // | || [A.3.1] CTG_1S  ||
+      omni_trit_types_sec2_never_fail() == OMNI_TRIT_TYPES_PROCEED,                                                  // | || [A.3.1] CTG_2   ||
       (omnicode_trit_types_cfg_t *)OMNI_NULL, (omnicode_trit_types_source_t *)OMNI_NULL);                          // ==| || [A.3.1] CTG_3   ||
 }                                                                                                                    // | || [A.3.1] END_CTG ||
 /** @brief Preserved raw 2-bit wire atom Triad Gate (+1 +/-1, 0 flux, -1 NULL, -2 audit drift). */                   // | || [A.3.1] DOC_TG  ||
@@ -1274,24 +1460,24 @@ omni_trit_types_edge_probe(void) OMNI_NOEXCEPT {                                
     omnicode_trit_types_cfg_t *const n_cfg = (omnicode_trit_types_cfg_t *)OMNI_NULL;                                 // | || [A.4.1] N_CFG   ||
     omnicode_trit_types_source_t *const n_src = (omnicode_trit_types_source_t *)OMNI_NULL;                           // | || [A.4.1] N_SRC   ||
     const enum omnicode_trit_types_status s_nom =                                                                    // | || [A.4.1] RUN_NM1 ||
-        omni_trit_types_triad_gate_core_(&flb_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_NM2 ||
+        omni_trit_types_triad_gate_core_(&flb_c, OMNI_TRIT_TYPES_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_NM2 ||
     const enum omnicode_trit_types_status s_nrw =                                                                    // | || [A.4.1] RUN_NW1 ||
-        omni_trit_types_triad_gate_core_(&nrw_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_NW2 ||
+        omni_trit_types_triad_gate_core_(&nrw_c, OMNI_TRIT_TYPES_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_NW2 ||
     const enum omnicode_trit_types_status s_bad =                                                                    // | || [A.4.1] RUN_BD1 ||
-        omni_trit_types_triad_gate_core_(&bad_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_BD2 ||
+        omni_trit_types_triad_gate_core_(&bad_c, OMNI_TRIT_TYPES_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_BD2 ||
     const enum omnicode_trit_types_status s_psn =                                                                    // | || [A.4.1] RUN_PS1 ||
-        omni_trit_types_triad_gate_core_(&psn_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_PS2 ||
+        omni_trit_types_triad_gate_core_(&psn_c, OMNI_TRIT_TYPES_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_PS2 ||
     gate_ok = (s_nom == OMNI_TRIT_TYPES_PROCEED) && (s_nrw == OMNI_TRIT_TYPES_AWAIT)                                 // | || [A.4.1] GT_OK1  ||
         && (s_bad == OMNI_TRIT_TYPES_ROLLBACK) && (s_psn == OMNI_TRIT_TYPES_HALT);                                   // | || [A.4.1] GT_OK2  ||
   }                                                                                                                  // | || [A.4.1] GT_END  ||
   OMNI_TRIPWIRE_GATE(lane_ok && alg_ok && gate_ok, OMNI_TRIT_TYPES_HALT);                                            // | || [A.4.1] EP_TRP  ||
   return OMNI_TRIT_TYPES_PROCEED;                                                                                  // ==| || [A.4.1] EP_RET  ||
 }                                                                                                                    // | || [A.4.1] END_EP  ||
-// || | ---[ A.4.2: DAR Fault-Localization Map (include/error_codes.toml EC_55..EC_56) ]------------------------------- | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=types.h:O.3..O.4  | res=R20 | code=T0.F2C.TYPES.ERR_VOID_OR_NULL_LOCK_BREACH |0xF3  | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=types.h:B.1..B.2  | res=R10 | code=T0.F2C.TYPES.ERR_VOID_OR_NULL_LOCK_BREACH |0xF3  | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=types.h:resolve   | res=R15 | code=T0.F2C.TYPES.ERR_RAIL_CONTRA_OR_WIDTH_CORRIDOR   | || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=codec+arith+trit  | res=R5  | code=T0.F2C.TYPES.ERR_RAIL_CONTRA_OR_WIDTH_CORRIDOR   | || [A.4.2] DAR_EMR ||
+// || | ---[ A.4.2: DAR Fault-Localization Map (data/abi/error_codes/trit.toml 0x0241..0x0244) ]------------------------| || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 | target=types.h:O.3..O.4  | res=R20 | code=T0.F2C.TYPES.ERR_DISARMED_NULL_LOCK | 0xF3       | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | target=types.h:B.1..B.2  | res=R10 | code=T0.F2C.TYPES.ERR_LANE_WIDTH_CORRIDOR | 0xF9      | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | target=types.h:resolve   | res=R15 | code=T0.F2C.TYPES.ERR_NULL_SINK_OR_DIV_TAG | 0xF4     | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=codec+arith+trit  | res=R5  | code=T0.F2C.TYPES.ERR_STATUS_OR_REV_PARITY | 0xFB     | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Arbiter (AUDIT --> CLOSING) | Z=0 PROOF ]-+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes sec1..sec4 via t4_meet(), CPI- Macro clarity (0xFF & 0x01) & live VALID/SOUND sheet.    | || [A.5] DOC_WHAT  ||
@@ -1355,7 +1541,7 @@ omni_trit_types_audit_verdict(const omnicode_trit_types_cfg_t *cfg) OMNI_NOEXCEP
       up_ok, omni_trit_types_sec1_always_pass(true), OMNI_TRIT_TYPES_HALT);                                          // | || [A.5.1] RUN_S1B ||
   const enum omnicode_trit_types_status s2 = omni_trit_types_sec2_never_fail();                                      // | || [A.5.1] RUN_S2  ||
   const enum omnicode_trit_types_status s3 = omni_trit_types_triad_gate_core_(                                       // | || [A.5.1] RUN_S3A ||
-      cfg, s2 == OMNI_TRIT_TYPES_PROCEED,                                                                            // | || [A.5.1] RUN_S3B ||
+      cfg, OMNI_TRIT_TYPES_SRC_DATA, s2 == OMNI_TRIT_TYPES_PROCEED,                                                  // | || [A.5.1] RUN_S3B ||
       (omnicode_trit_types_cfg_t *)OMNI_NULL, (omnicode_trit_types_source_t *)OMNI_NULL);                            // | || [A.5.1] RUN_S3C ||
   const enum omnicode_trit_types_status s4 = omni_trit_types_edge_probe();                                           // | || [A.5.1] RUN_S4  ||
   const enum omnicode_trit_types_cpi_signal macro_cpi = OMNI_CATCH_OR(                                               // | || [A.5.1] VRD_M1  ||
@@ -1406,6 +1592,7 @@ omni_trit_types_audit_verdict(const omnicode_trit_types_cfg_t *cfg) OMNI_NOEXCEP
 /** @brief Single-pass Leaf 0 Flight Card synthesizer returning resolved cfg/src (1x resolve). */                    // | || [C.1.1] DOC_FCR ||
 OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_flight_card_resolved_(                  // | || [C.1.1] FN_FCR1 ||
     const omnicode_trit_types_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FCR2 ||
+    omnicode_trit_types_source_t caller_src,                                                                         // | || [C.1.1] FN_FCR2S||
     omnicode_trit_types_flight_card_t *OMNI_RESTRICT out_card,                                                       // | || [C.1.1] FN_FCR3 ||
     omnicode_trit_types_cfg_t *OMNI_RESTRICT out_res,                                                                // | || [C.1.1] FN_FCR4 ||
     omnicode_trit_types_source_t *OMNI_RESTRICT out_src                                                              // | || [C.1.1] FN_FCR5 ||
@@ -1425,7 +1612,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_fli
   s1 = OMNI_CATCH_OR(up_ok, omni_trit_types_sec1_always_pass(true), OMNI_TRIT_TYPES_HALT);                           // | || [C.1.1] RUN_S1  ||
   s2 = omni_trit_types_sec2_never_fail();                                                                            // | || [C.1.1] RUN_S2  ||
   s3 = omni_trit_types_triad_gate_core_(                                                                             // | || [C.1.1] RUN_S3A ||
-      cfg, s2 == OMNI_TRIT_TYPES_PROCEED, &res_cfg, &res_src);                                                       // | || [C.1.1] RUN_S3B ||
+      cfg, caller_src, s2 == OMNI_TRIT_TYPES_PROCEED, &res_cfg, &res_src);                                           // | || [C.1.1] RUN_S3B ||
   s4 = omni_trit_types_edge_probe();                                                                                 // | || [C.1.1] RUN_S4  ||
   macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
       up_ok,                                                                                                         // | || [C.1.1] RUN_MC2 ||
@@ -1462,26 +1649,35 @@ OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_fli
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 0 20B Flight Card with explicit 2-bit caller provenance. */                                 // | || [C.1.1] DOC_FCF ||
+OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_flight_card_from(                       // | || [C.1.1] FN_FCF1 ||
+    const omnicode_trit_types_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FCF2 ||
+    omnicode_trit_types_source_t caller_src,                                                                         // | || [C.1.1] FN_FCF3 ||
+    omnicode_trit_types_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_FCF4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCF5 ||
+  return omni_trit_types_flight_card_resolved_(cfg, caller_src, out_card,                                            // | || [C.1.1] FCF_DL1 ||
+      (omnicode_trit_types_cfg_t *)OMNI_NULL, (omnicode_trit_types_source_t *)OMNI_NULL);                          // ==| || [C.1.1] FCF_DL2 ||
+}                                                                                                                    // | || [C.1.1] END_FCF ||
 /** @brief Populate Leaf 0 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0xFF/0x01. */                     // | || [C.1.1] DOC_FC  ||
 OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_flight_card(                            // | || [C.1.1] FN_FC1  ||
     const omnicode_trit_types_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FC2  ||
     omnicode_trit_types_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_FC3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
-  return omni_trit_types_flight_card_resolved_(cfg, out_card,                                                        // | || [C.1.1] FC_DL1  ||
-      (omnicode_trit_types_cfg_t *)OMNI_NULL, (omnicode_trit_types_source_t *)OMNI_NULL);                          // ==| || [C.1.1] FC_DL2  ||
+  return omni_trit_types_flight_card_from(cfg, OMNI_TRIT_TYPES_SRC_DATA, out_card);                                // ==| || [C.1.1] FC_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
-/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
-OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_execute(                                // | || [C.1.1] FN_EX1  ||
-    const omnicode_trit_types_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EX2  ||
-    omnicode_trit_types_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EX3  ||
-    omnicode_trit_types_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EX4  ||
-    omnicode_trit_types_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EX5  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+/** @brief Sandwich-Effect closing gate with explicit 2-bit caller provenance. */                                    // | || [C.1.1] DOC_EXF ||
+OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_execute_from(                           // | || [C.1.1] FN_EF1  ||
+    const omnicode_trit_types_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EF2  ||
+    omnicode_trit_types_source_t caller_src,                                                                         // | || [C.1.1] FN_EF2S ||
+    omnicode_trit_types_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EF3  ||
+    omnicode_trit_types_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EF4  ||
+    omnicode_trit_types_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EF5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EF6  ||
   omnicode_trit_types_flight_card_t card;                                                                            // | || [C.1.1] EX_CRD  ||
   omnicode_trit_types_cfg_t res_cfg = OMNI_TRIT_TYPES_DEFAULT_CFG;                                                   // | || [C.1.1] EX_RCF  ||
   omnicode_trit_types_source_t res_src = OMNI_TRIT_TYPES_SRC_FALLBACK;                                               // | || [C.1.1] EX_RSR  ||
   const enum omnicode_trit_types_status card_st =                                                                    // | || [C.1.1] EX_BL1  ||
-      omni_trit_types_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                         // | || [C.1.1] EX_BL2  ||
+      omni_trit_types_flight_card_resolved_(cfg, caller_src, &card, &res_cfg, &res_src);                             // | || [C.1.1] EX_BL2  ||
   enum omnicode_trit_types_status final_st;                                                                          // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_TRIT_TYPES_HALT);                                           // | || [C.1.1] EX_WHL  ||
@@ -1502,6 +1698,16 @@ OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_exe
   if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
   if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
   return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
+}                                                                                                                    // | || [C.1.1] END_EXF ||
+/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
+OMNI_NODISCARD static inline enum omnicode_trit_types_status omni_trit_types_execute(                                // | || [C.1.1] FN_EX1  ||
+    const omnicode_trit_types_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EX2  ||
+    omnicode_trit_types_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EX3  ||
+    omnicode_trit_types_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EX4  ||
+    omnicode_trit_types_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EX5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+  return omni_trit_types_execute_from(                                                                               // | || [C.1.1] EX_DL1  ||
+      cfg, OMNI_TRIT_TYPES_SRC_DATA, out_cfg, out_src, out_card);                                                  // ==| || [C.1.1] EX_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 0 Flight Card commits baton 0x01 cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_trit_types_is_ready(void) OMNI_NOEXCEPT {                                     // | || [C.1.1] FN_RDY  ||

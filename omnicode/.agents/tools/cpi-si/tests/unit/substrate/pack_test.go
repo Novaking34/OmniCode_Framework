@@ -10,7 +10,7 @@
 // @version       0.1.3-dev
 // @interface_rev Rev 5
 // @created       2026-11-28
-// @updated       2026-12-01
+// @updated       2026-12-13
 // @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 // @repository    https://github.com/Novaking34/OmniCode_Framework
 // @system        CPI-SI Portable Cognitive BIOS CLI & Substrate Tooling
@@ -65,7 +65,9 @@ func TestPackUnit_Sec1_ExportsCuratedPacketsAndManifest(t *testing.T) {
 	common.WriteFixtureFile(t, filepath.Join(agents, "games", "great_and_small.md"), "# Great and Small\n")
 	common.WriteFixtureFile(t, filepath.Join(agents, "language", "reference", "SYNTAX.md"), "# Syntax\n")
 	common.WriteFixtureFile(t, filepath.Join(agents, "language", "reference", "TERMINOLOGY.md"), "# Terminology\n")
+	common.WriteFixtureFile(t, filepath.Join(agents, "language", "reference", "GRAMMAR.md"), "# Grammar\n")
 	common.WriteFixtureFile(t, filepath.Join(repo, "docs", "KEYWORD.md"), "# Keywords\n")
+	common.WriteFixtureFile(t, filepath.Join(repo, "docs", "GRAMMAR.md"), "# Grammar\n")
 
 	out := filepath.Join(t.TempDir(), "knowledge_pack")
 	var log bytes.Buffer
@@ -91,6 +93,17 @@ func TestPackUnit_Sec1_ExportsCuratedPacketsAndManifest(t *testing.T) {
 	}
 	if decoded.TotalSources != manifest.TotalSources || len(decoded.Packets) != len(manifest.Packets) {
 		t.Fatalf("[SEC 1] manifest disk parity mismatch")
+	}
+	foundOuterGrammar := false
+	for _, p := range decoded.Packets {
+		for _, src := range p.Sources {
+			if src == "repo/docs/GRAMMAR.md" {
+				foundOuterGrammar = true
+			}
+		}
+	}
+	if !foundOuterGrammar {
+		t.Fatalf("[SEC 1] expected repo/docs/GRAMMAR.md in pack manifest sources")
 	}
 }
 

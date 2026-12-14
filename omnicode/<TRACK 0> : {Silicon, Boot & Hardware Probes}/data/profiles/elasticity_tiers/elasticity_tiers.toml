@@ -26,7 +26,7 @@
 # || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                       | || [M.3] COORD     ||
 # || | @interface_rev Rev 5                                                                                             | || [M.3] REV5 LOCK ||
 # || | @created       2026-11-21                                                                                        | || [M.3] CREATED   ||
-# || | @updated       2026-12-12                                                                                        | || [M.3] UPDATED   ||
+# || | @updated       2026-12-14                                                                                        | || [M.3] UPDATED   ||
 # || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                          | || [M.3] AUTHORS   ||
 # || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                  | || [M.3] ORIGIN    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -94,7 +94,7 @@ rank = 0                                                                        
 version = "0.1.3-dev"                                                                                                 # | || [O.1] VERSION   ||
 coordinate = "13% of Cycle 0 toward 1.0.0"                                                                            # | || [O.1] COORD     ||
 interface_rev = "Rev 5"                                                                                               # | || [O.1] REV5      ||
-status = "ready_for_leg_0_pass_2"                                                                                     # | || [O.1] STATUS    ||
+status = "active_floor4a_bus_wired"                                                                                   # | || [O.1] STATUS    ||
 tablet_pair = "elasticity_tiers.tablet"                                                                               # | || [O.1] PAIR REF  ||
 passivity = "pure_data_wx_safe"                                                                                       # | || [O.1] PASSIVE   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.1] END       ||
@@ -130,11 +130,21 @@ cacheline_bytes_min = 32                                                        
 cacheline_bytes_ideal = 64                                                                                            # | || [O.3] CL IDEAL  ||
 cacheline_bytes_max = 128                                                                                             # | || [O.3] CL MAX    ||
 simd_bytes_min = 8                                                                                                    # | || [O.3] SIMD MIN  ||
+simd_bytes_base = 16                                                                                                  # | || [O.3] SIMD 128B ||
 simd_bytes_ideal = 32                                                                                                 # | || [O.3] SIMD IDEAL||
 simd_bytes_max = 64                                                                                                   # | || [O.3] SIMD MAX  ||
 vault_slab_cachelines = 9                                                                                             # | || [O.3] SLAB=9 CL ||
 zero_brick_read_only_probes = true                                                                                    # | || [O.3] READ-ONLY ||
 allow_global_egress_default = false                                                                                   # | || [O.3] EGRESS=NO ||
+[thermal_envelopes]                                                                                                   # | || [O.3] THRM_ENV  ||
+headroom_floors_pct = [5, 15, 30]                                                                                     # | || [O.3] THR_FLR   ||
+thermal_fault_tier_code = 255                                                                                         # | || [O.3] THR_255   ||
+shed_above_32b_mask_hex = "0x0000000000100030"                                                                        # | || [O.3] SHD_32B   ||
+shed_above_16b_mask_hex = "0x0000000000100034"                                                                        # | || [O.3] SHD_16B   ||
+shed_to_scalar_mask_hex = "0x00000000001000FF"                                                                        # | || [O.3] SHD_SCL   ||
+shed_all_mask_hex = "0x0000FFFFFFFFFFFF"                                                                              # | || [O.3] SHD_ALL   ||
+workstation_class_ram_mib = 65536                                                                                     # | || [O.3] WK_RAM    ||
+zero_brick_ram_reserve_mib = 3072                                                                                     # | || [O.3] ZB_RAM    ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: SIXTEEN HAL PERIPHERAL READINESS BITS IN SRAM HalBusDescriptor (`@-7 them/bus`) | Z=0 CHAMBER ]---------+ || [O.4] CAP       ||
 # || | DOC: WHAT - Latches 16 HAL readiness bits (`0..15`, expandable `64+`) in `HalBusDescriptor` (`@-7 them/bus`).    | || [O.4] DOC_WHAT  ||
@@ -467,6 +477,9 @@ active_parity_targets = [                                                       
     "track.toml",                                                                                                     # | || [A.3.1] TRKTOML ||
     "track.frame",                                                                                                    # | || [A.3.1] TRKFRM  ||
     "data/profiles/elasticity_tiers/elasticity_tiers.tablet",                                                         # | || [A.3.1] PAIRTAB ||
+    "include/bedrock/capabilities/types.h",                                                                           # | || [A.3.1] CAP_TYP ||
+    "include/bedrock/capabilities/envelope.h",                                                                        # | || [A.3.1] CAP_ENV ||
+    "include/bedrock/capabilities/bus.h",                                                                             # | || [A.3.1] CAP_BUS ||
 ]                                                                                                                     # | || [A.3.1] END_ACT ||
 planned_parity_targets = [                                                                                            # | || [A.3.1] PLANNED ||
     "bedrock/capabilities/mod.rs",                                                                                    # | || [A.3.1] PASS2RS ||

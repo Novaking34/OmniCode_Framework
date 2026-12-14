@@ -695,6 +695,132 @@ static int omni_cpre_section4_hub_flight_card(void) OMNI_NOEXCEPT {             
   }                                                                                                                  // | || [B.3] S4_EF4    ||
   return 0;                                                                                                          // | || [B.3] S4_OK     ||
 }                                                                                                                    // | || [B.3] END_SEC4  ||
+/** @brief Exercises 2-bit provenance (0..3), FALLBACK_CFG & *_from APIs across Floor 0 headers. */                  // | || [B.3] DOC_PRV   ||
+static int omni_cpre_section4_provenance_bitmask(void) OMNI_NOEXCEPT {                                               // | || [B.3] FN_PRV    ||
+  const omnicode_dialect_cfg_t dia_fb = omni_dialect_fallback_cfg();                                                 // | || [B.3] PRV_DFB   ||
+  const omnicode_attrs_cfg_t atr_fb = omni_attrs_fallback_cfg();                                                     // | || [B.3] PRV_AFB   ||
+  const omnicode_triad_cfg_t trd_fb = omni_triad_fallback_cfg();                                                     // | || [B.3] PRV_TFB   ||
+  const omnicode_width_cfg_t wid_fb = omni_width_fallback_cfg();                                                     // | || [B.3] PRV_WFB   ||
+  const omnicode_order_cfg_t ord_fb = omni_order_fallback_cfg();                                                     // | || [B.3] PRV_OFB   ||
+  const omnicode_bits_cfg_t bit_fb = omni_bits_fallback_cfg();                                                       // | || [B.3] PRV_BFB   ||
+  const omnicode_bytes_cfg_t byt_fb = omni_bytes_fallback_cfg();                                                     // | || [B.3] PRV_YFB   ||
+  const omnicode_trit_lift_cfg_t tlf_fb = omni_trit_lift_fallback_cfg();                                             // | || [B.3] PRV_LFB   ||
+  const omnicode_prelude_cfg_t pre_fb = omni_prelude_fallback_cfg();                                                 // | || [B.3] PRV_PFB   ||
+  const omnicode_prelude_cfg_t pre_df = omni_prelude_default_cfg();                                                  // | || [B.3] PRV_PDF   ||
+  const volatile int bad_raw = 99;                                                                                   // | || [B.3] PRV_BDR   ||
+  const omnicode_prelude_source_t bad_psrc = (omnicode_prelude_source_t)bad_raw;                                     // | || [B.3] PRV_BPS   ||
+  const omnicode_dialect_source_t bad_dsrc = (omnicode_dialect_source_t)bad_raw;                                     // | || [B.3] PRV_BDS   ||
+  omnicode_prelude_cfg_t out_pre = pre_fb;                                                                           // | || [B.3] PRV_OPR   ||
+  omnicode_prelude_source_t out_psrc = OMNI_PRELUDE_SRC_DATA;                                                        // | || [B.3] PRV_OPS   ||
+  omnicode_prelude_flight_card_t pcard;                                                                              // | || [B.3] PRV_PCD   ||
+  omnicode_dialect_cfg_t out_dia = dia_fb;                                                                           // | || [B.3] PRV_ODI   ||
+  omnicode_dialect_source_t out_dsrc = OMNI_DIALECT_SRC_DATA;                                                        // | || [B.3] PRV_ODS   ||
+  omnicode_dialect_flight_card_t dcard;                                                                              // | || [B.3] PRV_DCD   ||
+  omnicode_bytes_cfg_t out_byt = byt_fb;                                                                             // | || [B.3] PRV_OBY   ||
+  omnicode_bytes_source_t out_bsrc = OMNI_BYTES_SRC_DATA;                                                            // | || [B.3] PRV_OBS   ||
+  omnicode_bytes_flight_card_t bcard;                                                                                // | || [B.3] PRV_BCD   ||
+  omnicode_trit_lift_cfg_t out_tlf = tlf_fb;                                                                         // | || [B.3] PRV_OTL   ||
+  omnicode_trit_lift_source_t out_tsrc = OMNI_TRIT_LIFT_SRC_DATA;                                                    // | || [B.3] PRV_OTS   ||
+  omnicode_trit_lift_flight_card_t tcard;                                                                            // | || [B.3] PRV_TCD   ||
+  omnicode_prelude_cfg_t void_pre;                                                                                   // | || [B.3] PRV_VPR   ||
+  omnicode_dialect_cfg_t void_dia = OMNI_DIALECT_DEFAULT_CFG;                                                        // | || [B.3] PRV_VDI   ||
+  void_pre.version_tag = 0U; void_pre.target_mask = 0U; void_pre.stage_flags = 0U;                                   // | || [B.3] PRV_VPS   ||
+  void_dia.version_tag = 0U;                                                                                         // | || [B.3] PRV_VDS   ||
+  if ((dia_fb.version_tag != 5U) || (atr_fb.version_tag != 5U) || (trd_fb.version_tag != 5U)                         // | || [B.3] PRV_F1    ||
+      || (wid_fb.version_tag != 5U) || (ord_fb.version_tag != 5U) || (bit_fb.version_tag != 5U)                      // | || [B.3] PRV_F2    ||
+      || (byt_fb.version_tag != 5U) || (tlf_fb.version_tag != 5U) || (pre_fb.version_tag != 5U)                      // | || [B.3] PRV_F3    ||
+      || (pre_df.version_tag != 5U)) {                                                                               // | || [B.3] PRV_F4    ||
+    return 1;                                                                                                        // | || [B.3] PRV_E1    ||
+  }                                                                                                                  // | || [B.3] PRV_C1    ||
+  if (!omni_prelude_source_is_valid(OMNI_PRELUDE_SRC_FALLBACK)                                                       // | || [B.3] PRV_P1    ||
+      || !omni_prelude_source_is_fallback(OMNI_PRELUDE_SRC_FALLBACK)                                                 // | || [B.3] PRV_P2    ||
+      || omni_prelude_source_has_config(OMNI_PRELUDE_SRC_FALLBACK)                                                   // | || [B.3] PRV_P3    ||
+      || omni_prelude_source_has_data(OMNI_PRELUDE_SRC_FALLBACK)                                                     // | || [B.3] PRV_P4    ||
+      || !omni_prelude_source_has_config(OMNI_PRELUDE_SRC_CONFIG)                                                    // | || [B.3] PRV_P5    ||
+      || omni_prelude_source_has_data(OMNI_PRELUDE_SRC_CONFIG)                                                       // | || [B.3] PRV_P6    ||
+      || omni_prelude_source_has_config(OMNI_PRELUDE_SRC_DATA)                                                       // | || [B.3] PRV_P7    ||
+      || !omni_prelude_source_has_data(OMNI_PRELUDE_SRC_DATA)                                                        // | || [B.3] PRV_P8    ||
+      || !omni_prelude_source_has_config(OMNI_PRELUDE_SRC_CONFIG_DATA)                                               // | || [B.3] PRV_P9    ||
+      || !omni_prelude_source_has_data(OMNI_PRELUDE_SRC_CONFIG_DATA)                                                 // | || [B.3] PRV_P10   ||
+      || omni_prelude_source_is_valid(bad_psrc)                                                                      // | || [B.3] PRV_P11   ||
+      || omni_prelude_source_has_config(bad_psrc)                                                                    // | || [B.3] PRV_P12   ||
+      || omni_prelude_source_has_data(bad_psrc)                                                                      // | || [B.3] PRV_P13   ||
+      || (((unsigned int)OMNI_PRELUDE_SRC_CONFIG | (unsigned int)OMNI_PRELUDE_SRC_DATA)                              // | || [B.3] PRV_P14   ||
+          != (unsigned int)OMNI_PRELUDE_SRC_CONFIG_DATA)) {                                                          // | || [B.3] PRV_P15   ||
+    return 1;                                                                                                        // | || [B.3] PRV_E2    ||
+  }                                                                                                                  // | || [B.3] PRV_C2    ||
+  if ((omni_prelude_execute_from(                                                                                    // | || [B.3] PRV_X1    ||
+           &pre_fb, OMNI_PRELUDE_SRC_CONFIG, &out_pre, &out_psrc, &pcard) != OMNI_PRELUDE_AWAIT)                     // | || [B.3] PRV_X2    ||
+      || (out_psrc != OMNI_PRELUDE_SRC_CONFIG)                                                                       // | || [B.3] PRV_X3    ||
+      || (pcard.source != (uint8_t)OMNI_PRELUDE_SRC_CONFIG)                                                          // | || [B.3] PRV_X4    ||
+      || (omni_prelude_execute_from(                                                                                 // | || [B.3] PRV_X5    ||
+              &pre_fb, OMNI_PRELUDE_SRC_CONFIG_DATA, &out_pre, &out_psrc, &pcard)                                    // | || [B.3] PRV_X6    ||
+          != OMNI_PRELUDE_AWAIT)                                                                                     // | || [B.3] PRV_X7    ||
+      || (out_psrc != OMNI_PRELUDE_SRC_CONFIG_DATA)                                                                  // | || [B.3] PRV_X8    ||
+      || (pcard.source != (uint8_t)OMNI_PRELUDE_SRC_CONFIG_DATA)                                                     // | || [B.3] PRV_X9    ||
+      || (omni_prelude_flight_card_from(&pre_fb, OMNI_PRELUDE_SRC_FALLBACK, &pcard)                                  // | || [B.3] PRV_X10   ||
+          != OMNI_PRELUDE_PROCEED)                                                                                   // | || [B.3] PRV_X11   ||
+      || (pcard.source != (uint8_t)OMNI_PRELUDE_SRC_DATA)) {                                                         // | || [B.3] PRV_X12   ||
+    return 1;                                                                                                        // | || [B.3] PRV_E3    ||
+  }                                                                                                                  // | || [B.3] PRV_C3    ||
+  out_psrc = OMNI_PRELUDE_SRC_DATA;                                                                                  // | || [B.3] PRV_RST   ||
+  if ((omni_prelude_resolve_cfg_from(&pre_fb, bad_psrc, &out_pre, &out_psrc)                                         // | || [B.3] PRV_R1    ||
+          != OMNI_PRELUDE_ROLLBACK)                                                                                  // | || [B.3] PRV_R2    ||
+      || (out_psrc != OMNI_PRELUDE_SRC_DATA)                                                                         // | || [B.3] PRV_R3    ||
+      || (omni_prelude_resolve_cfg_from(&void_pre, bad_psrc, &out_pre, &out_psrc)                                    // | || [B.3] PRV_R4    ||
+          != OMNI_PRELUDE_HALT)                                                                                      // | || [B.3] PRV_R5    ||
+      || (omni_dialect_resolve_cfg_from(&void_dia, bad_dsrc, &out_dia, &out_dsrc)                                    // | || [B.3] PRV_R6    ||
+          != OMNI_DIALECT_HALT)                                                                                      // | || [B.3] PRV_R7    ||
+      || (omni_dialect_resolve_cfg_from(&dia_fb, bad_dsrc, &out_dia, &out_dsrc)                                      // | || [B.3] PRV_R8    ||
+          != OMNI_DIALECT_ROLLBACK)) {                                                                               // | || [B.3] PRV_R9    ||
+    return 1;                                                                                                        // | || [B.3] PRV_E4    ||
+  }                                                                                                                  // | || [B.3] PRV_C4    ||
+  if ((omni_dialect_execute_from(&dia_fb, OMNI_DIALECT_SRC_CONFIG_DATA, &out_dia,                                    // | || [B.3] PRV_D1    ||
+                                 &out_dsrc, &dcard) != OMNI_DIALECT_AWAIT)                                           // | || [B.3] PRV_D2    ||
+      || (out_dsrc != OMNI_DIALECT_SRC_CONFIG_DATA)                                                                  // | || [B.3] PRV_D3    ||
+      || (dcard.source != (uint8_t)OMNI_DIALECT_SRC_CONFIG_DATA)                                                     // | || [B.3] PRV_D4    ||
+      || (omni_bytes_execute_from(&byt_fb, OMNI_BYTES_SRC_CONFIG, &out_byt, &out_bsrc, &bcard)                       // | || [B.3] PRV_D5    ||
+          != OMNI_BYTES_AWAIT)                                                                                       // | || [B.3] PRV_D6    ||
+      || (out_bsrc != OMNI_BYTES_SRC_CONFIG)                                                                         // | || [B.3] PRV_D7    ||
+      || (bcard.source != (uint8_t)OMNI_BYTES_SRC_CONFIG)                                                            // | || [B.3] PRV_D8    ||
+      || (omni_trit_lift_execute_from(                                                                               // | || [B.3] PRV_D9    ||
+              &tlf_fb, OMNI_TRIT_LIFT_SRC_CONFIG_DATA, &out_tlf, &out_tsrc, &tcard)                                  // | || [B.3] PRV_D10   ||
+          != OMNI_TRIT_LIFT_AWAIT)                                                                                   // | || [B.3] PRV_D11   ||
+      || (out_tsrc != OMNI_TRIT_LIFT_SRC_CONFIG_DATA)                                                                // | || [B.3] PRV_D12   ||
+      || (tcard.source != (uint8_t)OMNI_TRIT_LIFT_SRC_CONFIG_DATA)) {                                                // | || [B.3] PRV_D13   ||
+    return 1;                                                                                                        // | || [B.3] PRV_E5    ||
+  }                                                                                                                  // | || [B.3] PRV_C5    ||
+  {                                                                                                                  // | || [B.3] PRV_B0    ||
+    omnicode_attrs_cfg_t o_a;                                                                                        // | || [B.3] PRV_OA    ||
+    omnicode_attrs_source_t s_a = OMNI_ATTRS_SRC_FALLBACK;                                                           // | || [B.3] PRV_SA    ||
+    omnicode_triad_cfg_t o_t;                                                                                        // | || [B.3] PRV_OT    ||
+    omnicode_triad_source_t s_t = OMNI_TRIAD_SRC_FALLBACK;                                                           // | || [B.3] PRV_ST    ||
+    omnicode_width_cfg_t o_w;                                                                                        // | || [B.3] PRV_OW    ||
+    omnicode_width_source_t s_w = OMNI_WIDTH_SRC_FALLBACK;                                                           // | || [B.3] PRV_SW    ||
+    omnicode_order_cfg_t o_o;                                                                                        // | || [B.3] PRV_OO    ||
+    omnicode_order_source_t s_o = OMNI_ORDER_SRC_FALLBACK;                                                           // | || [B.3] PRV_SO    ||
+    omnicode_bits_cfg_t o_b;                                                                                         // | || [B.3] PRV_OB    ||
+    omnicode_bits_source_t s_b = OMNI_BITS_SRC_FALLBACK;                                                             // | || [B.3] PRV_SB    ||
+    if ((omni_attrs_resolve_cfg_from(&atr_fb, OMNI_ATTRS_SRC_CONFIG_DATA, &o_a, &s_a)                                // | || [B.3] PRV_M1    ||
+            != OMNI_ATTRS_AWAIT)                                                                                     // | || [B.3] PRV_M2    ||
+        || (s_a != OMNI_ATTRS_SRC_CONFIG_DATA)                                                                       // | || [B.3] PRV_M3    ||
+        || (omni_triad_resolve_cfg_from(&trd_fb, OMNI_TRIAD_SRC_CONFIG_DATA, &o_t, &s_t)                             // | || [B.3] PRV_M4    ||
+            != OMNI_TRIAD_AWAIT)                                                                                     // | || [B.3] PRV_M5    ||
+        || (s_t != OMNI_TRIAD_SRC_CONFIG_DATA)                                                                       // | || [B.3] PRV_M6    ||
+        || (omni_width_resolve_cfg_from(&wid_fb, OMNI_WIDTH_SRC_CONFIG_DATA, &o_w, &s_w)                             // | || [B.3] PRV_M7    ||
+            != OMNI_WIDTH_AWAIT)                                                                                     // | || [B.3] PRV_M8    ||
+        || (s_w != OMNI_WIDTH_SRC_CONFIG_DATA)                                                                       // | || [B.3] PRV_M9    ||
+        || (omni_order_resolve_cfg_from(&ord_fb, OMNI_ORDER_SRC_CONFIG_DATA, &o_o, &s_o)                             // | || [B.3] PRV_M10   ||
+            != OMNI_ORDER_AWAIT)                                                                                     // | || [B.3] PRV_M11   ||
+        || (s_o != OMNI_ORDER_SRC_CONFIG_DATA)                                                                       // | || [B.3] PRV_M12   ||
+        || (omni_bits_resolve_cfg_from(&bit_fb, OMNI_BITS_SRC_CONFIG_DATA, &o_b, &s_b)                               // | || [B.3] PRV_M13   ||
+            != OMNI_BITS_AWAIT)                                                                                      // | || [B.3] PRV_M14   ||
+        || (s_b != OMNI_BITS_SRC_CONFIG_DATA)) {                                                                     // | || [B.3] PRV_M15   ||
+      return 1;                                                                                                      // | || [B.3] PRV_E6    ||
+    }                                                                                                                // | || [B.3] PRV_C6    ||
+  }                                                                                                                  // | || [B.3] PRV_BE    ||
+  return 0;                                                                                                          // | || [B.3] PRV_OK    ||
+}                                                                                                                    // | || [B.3] END_PRV   ||
 /** @brief Orchestrates all 4 standalone Floor 0 exercise suites returning 0 pass or 1..5 fail. */                   // | || [B.3] DOC_RUN4  ||
 static int omni_cpre_run_four_sections(void) OMNI_NOEXCEPT {                                                         // | || [B.3] FN_RUN4   ||
   if (omni_cpre_section1_stage_dag() != 0) {                                                                         // | || [B.3] R_S1      ||
@@ -709,6 +835,9 @@ static int omni_cpre_run_four_sections(void) OMNI_NOEXCEPT {                    
   if (omni_cpre_section4_hub_flight_card() != 0) {                                                                   // | || [B.3] R_S4      ||
     return OMNI_CPRE_RC_S4;                                                                                          // | || [B.3] F_S4      ||
   }                                                                                                                  // | || [B.3] E_S4      ||
+  if (omni_cpre_section4_provenance_bitmask() != 0) {                                                                // | || [B.3] R_S4P     ||
+    return OMNI_CPRE_RC_S4;                                                                                          // | || [B.3] F_S4P     ||
+  }                                                                                                                  // | || [B.3] E_S4P     ||
   return (OMNI_PRELUDE_ACTIVE_MASK == OMNI_PRELUDE_MASK_ALL && OMNI_PRELUDE_AUDIT_ACTIVE())                          // | || [B.3] R_OK1     ||
       ? 0                                                                                                            // | || [B.3] R_OK2     ||
       : OMNI_CPRE_RC_S5;                                                                                             // | || [B.3] R_OK3     ||

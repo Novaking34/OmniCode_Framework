@@ -1,0 +1,7 @@
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/registry.toml
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/toolchain.cmake
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/track_0/asm_probes.cmake
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/track_0/config_seam.cmake
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/track_0/headers.cmake
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/omnicode/cmake/track_0/probe_matrix.cmake
+https://raw.githubusercontent.com/Novaking34/OmniCode_Framework/master/scripts/sync_links.go

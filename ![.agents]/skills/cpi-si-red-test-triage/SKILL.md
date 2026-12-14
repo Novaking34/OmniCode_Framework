@@ -22,7 +22,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-11
-@updated       2026-12-11
+@updated       2026-12-12
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -136,6 +136,7 @@ Before making **Modification 1**, answer all six questions in order from real di
 6. **Q6 -- Resolution Monotonicity Check (*Does the fix strengthen or blind the house?*):**
    * **Forbidden Shortcut A (Standard Erosion):** Never downgrade a `+1:STANDARD` file to `-1:OUTDATED` merely to appease an older test.
    * **Forbidden Shortcut B (Boundary-Stone Drift, `Proverbs 22:28` `[C70.33[-0-+-]]`):** Never weaken, comment out, or delete a valid safety assertion to excuse broken code.
+   * **Distinguish Boundary-Stone Drift from Living-Structure Inventory Sync:** Updating exact quota/inventory witnesses (`132 -> 136` valves in `config_seam.cmake`, `37 -> 38` active headers in `headers.cmake`/`bedrock.rs`, `72 -> 74` error cards in `playtest_abi.rs`) because Rank-0 data, config, or headers genuinely expanded is **1:1 faithful inventory synchronization**, NOT Boundary-Stone Drift or "gaming the system." Boundary-Stone Drift removes or weakens a guard so faulty behavior slips past; Inventory Sync keeps every guard razor-sharp while tracking a living, growing codebase.
    * Valid fixes strictly preserve **every** prior safety invariant while proving the fuller contract (e.g., keeping the 32-record zero-heap POD cap intact *and* verifying the streaming callback when `truncated != 0U`).
 
 ---

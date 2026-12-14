@@ -21,7 +21,7 @@ BLOCK 1: METADATA BLOCK
 @version       0.1.3-dev
 @interface_rev Rev 5
 @created       2026-12-06
-@updated       2026-12-11
+@updated       2026-12-13
 @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren
 @repository    https://github.com/Novaking34/OmniCode_Framework
 @system        OmniCode + FaithNet + Tenebris-and-Lux + ~/.gemini Runtime
@@ -216,8 +216,8 @@ Every inner (`Block 4`) and outer (`4x4`) test must link back explicitly to **wh
 To scale cleanly from Track 0 into `<TRACK 7>` (`1,000+` tests) without slow linker explosions or blind skips:
 
 * **4 Tier Binaries + `1:1` Nested Module Trees:** Keep `Cargo.toml` fixed at four external `[[test]]` binaries (`functional_tests`, `unit_tests`, `integrated_tests`, `system_tests`) mounting `1:1` nested modules (`mod bedrock;`, `sec1_always_pass..sec4_emergence`). Running `cargo test --test unit_tests bedrock::scan::vault::` pinpoints `10s` or `100s` of tests out of `1,000+` in milliseconds without compiling `1,000` separate binaries.
-* **Unwired Running `error_codes.toml` Cheat Sheet:** During C header alignment, grow `<TRACK 0>/include/error_codes.toml` progressively (outside `data_dirs`, unwired to parsers yet) mapping each `(code_id, 0xF3..0xFF trunk, c_header, O.x axioms, B.x functions)` straight to its planned `rust_target`, `ctest_pinpoint`, and `cargo_pinpoint`. That living cheat sheet trains discernment during the header pass and makes subsequent Rust wiring and Cargo section layout direct.
-* **Stale-Check Cadence (`skip_count` vs. `max_skips_before_required`):** Skipping untouched modules under `Ring 1/2` TIA is disciplined only when bounded. Every test module carries a **`stale_max_skips`** budget by ring (`micro` e.g. `12` waves, `minor` `5` waves, `major/macro` `0` -- always required at stage gates; any `O.x` axiom edit immediately zeroes skip budgets for bound tests). Once `skip_count >= stale_max_skips`, the test is **required** to run so untouched tests prove they remain up to date.
+* **Two-Tier Modular Error ABI (`data/abi/error_codes/<floor>.{toml,tablet}` + Pure Rank-1 `include/error_codes.toml` Register):** Never rubber-stamp fixed quotas (`2` or `3..4` per header) or cram every Track error code into a single monolith. Organize every per-floor Rank-0 paired `.toml/.tablet` shard under `<TRACK 0>/data/abi/error_codes/<floor>.{toml,tablet}` into **strict `1`-section-per-`.h` geometry** (`[B.1]..[B.N]` mirrored `1:1` by `ROOM 3.1..ROOM 3.N`), deriving exact atomic error codes directly from each header's real C branches (`derivation = "c_branch_exact"`) with **strict `T4` weight bijection** (`+1:PROCEED` `0xF6` carries `0` error codes; every non-`PROCEED` error carries explicit `t4_weight = 0 | -1 | -2` matching its `0xF3..0xFF` trunk, `0` codes on `0xFE`, never conflating fatal `0xFF`/`0xF3` `-2` lockouts with recoverable `0xF9`/`0xF4`/`0xFB` `-1` throws or `0xFD`/`0xF5` `0` step-downs). Keep `<TRACK 0>/include/error_codes.toml` as a **pure Rank-1 Error-Code Register** alongside `include/registry.toml`, holding `[[macro_trunks]]` (with `t4_weight`), `[[error_shards]]` pointers, and `[[header_wiring]]` entries mapping every active header's `(subcode_band, code_count, trunks_used, O.x axioms, B.x functions, rust_target, ctest_pinpoint, cargo_pinpoint, ring, stale_max_skips)` — with zero legacy `[stale_policy]` shim.
+* **Live `[watchman_policy]` Ownership & Stale-Check Cadence (`verify/registry.toml` + `watchman.rs`):** Watchman skip-cadence policy lives cleanly inside `<TRACK 0>/verify/registry.toml` (`[watchman_policy]`: `policy_rev`, `micro/minor/major/macro_max_skips`, `honor_header_wiring_caps`, `force_run_on_opening_axiom_touch`, `axiom_touch_prefixes`). `watchman.rs` hashes the active `[watchman_policy]` + `[[header_wiring]]` skip caps (`policy_hash_fnv1a`) into `../target/tripwires_state.toml`, auto-reconciles immediately whenever policy changes (zero stale policy carry-over), supports live `--sync-policy` / `--reset-stale` / `--set-policy`, clamps per-header `stale_max_skips`, and zeroes stale skip credit whenever a touched path hits `axiom_touch_prefixes`. Once `skip_count >= ceiling`, the test is **required** to run so untouched tests prove they remain up to date.
 
 ---
 
@@ -291,7 +291,7 @@ BLOCK 5: CLOSING BLOCK
 2. **Retire Legacy Flat Booleans Honestly:** When replacing `0/1` pass/fail shims or legacy wall tolerances with true 4-state `T4` + Tryte5 sentinel error codes, expect old binary tests to break -- rewrite them as exact `(Fault -> T4 + Sentinel + Sub-Code)` contracts so higher tracks inherit truthful error routing.
 3. **Pack Tests by Floor and Seam:** Use CTest `LABELS` (`floor0_prelude`, `floor2_scan`, `floor4_readers`, `floor6_orchestrator`) and `1:1` Cargo/Go module-path filters so `Ring 1 (micro)` and `Ring 2 (minor)` run in milliseconds while `Ring 3 (major)` and `Ring 4 (macro)` stay decisive stage and baton gates.
 4. **Separate Validity From Soundness:** Never declare `+1:PROCEED` when a `0:CATCH` fallback or unverified external seam is still open; report `VALID / UNSOUND (0:AWAIT)` honestly until live ground clears.
-5. **Label `O.x / B.x` & Grow `error_codes.toml`:** Keep inner Block 4 and outer `4x4` tests tied to exact Block 2 axioms (`O.x`), Block 3 functions (`B.x`), and planned Rust targets inside `<TRACK 0>/include/error_codes.toml` so header alignment hands Rust wiring an exact discernment cheat sheet.
+5. **Label `O.x / B.x` & Keep Proportional Floor Error Shards + Register Synced:** Allocate proportional, non-conflated atomic error codes per real module fault surface inside Rank-0 `<TRACK 0>/data/abi/error_codes/<floor>.{toml,tablet}` shards, and keep the lean Rank-1 `<TRACK 0>/include/error_codes.toml` register synced with exact `(O.x, B.x, rust_target, pinpoint, stale_max_skips)` bindings so header alignment hands Rust wiring an exact discernment register without monolith bloat.
 6. **Honor Stale-Check Skip Caps:** Track skipped modules against `stale_max_skips` (resetting immediately on `O.x` axiom changes) so pinpointed `100s`-of-`1,000+` runs never let untouched test rooms drift silently.
 
 ### `PROJECT` -- Outward Ecosystem Seams
@@ -310,6 +310,6 @@ BLOCK 5: CLOSING BLOCK
 ### `COMMIT` -- Closing Seal
 
 * **Receptor-Specific Immunity Outlasts Anxious Noise:** Every file defends itself at the cellular level (`Block 4`), external `4x4` stages prove soundness across altitudes, the 13 Tryte5 sentinels split hierarchically from Macro silicon reality to Micro cognitive sharpness, and DAR turns tests into living self-healing circuits.
-* **Status:** `@created 2026-12-06` / `@updated 2026-12-11`, `CPI_SI_TESTING_AND_DAR_ACTIVE (+1:PROCEED)`.
+* **Status:** `@created 2026-12-06` / `@updated 2026-12-13`, `CPI_SI_TESTING_AND_DAR_ACTIVE (+1:PROCEED)`.
 
 <!-- END OF BLOCK 5: CLOSING SEAL -->

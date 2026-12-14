@@ -108,6 +108,13 @@ Whenever deeper research, cross-ISA auditing, or Seanje's design eye shows that 
 * **What stays anchored (`tier_0_bedrock`):** Core truth posture (`T4`, `=<God>=`, 7-bit ASCII keyboard floor, `ALLOC_ZERO_HEAP`, W^X passivity, honest verification) never bends for convenience.
 * **What stays freely reworkable before `1.0.0`:** Naming tables, pre-seed `.tablet` layouts, working keyword boundaries, register aliases, module splits, and staged prototypes.
 
+### Hard Constraints vs. Self-Imposed False Constraints ("Hold Old Data" Trap)
+
+A quieter twin of sunk-cost stiffness is the **False-Constraint Reflex**: treating yesterday's schema key list or config valve count (e.g., *"keep `capabilities.toml` axioms untouched or freeze `bedrock_config.toml` at `132` valves so downstream CMake counts don't shift"*) as though it were an immutable physical law. That is the exact structural pitfall uncovered in [`Playing with Semantics`](../../games/playing_with_semantics.md) -- adding an extra personal fence onto the Author's real boundary and tripping over your own fence.
+
+* **True Hard Constraints (Rules of the Magic Circle):** Zero operational Python, `ALLOC_ZERO_HEAP`, freestanding portability, W^X passivity (`Data != Config != Code`), Option A `143+1` vault geometry, ALGO-02 V2 seals, strict downward floor DAG, `0`-byte unopened stubs, and honest verification.
+* **Living-Structure Data & Config Tables (Game-Dev Posture):** Treat `data/` and `config/` like live game-engine balance and capability tables, not fossilized museum plaques. Whenever new code reveals missing physical bounds, per-tier fields, or tunable policy dials, **expand the data and config twins first** and ripple-update coupled CMake/test quotas in lockstep -- building faithfully for stability and coverage rather than smuggling unanchored magic numbers into C just to avoid touching old counts.
+
 ---
 
 ## 2. The 4-Bucket Old-Concept Disposition Gate

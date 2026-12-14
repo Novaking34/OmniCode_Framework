@@ -1,5 +1,5 @@
 // +======================================================================================================================+===================+
-// || BLOCK 1: METADATA VAULT | Track 0 Outside CPI-SI Watchman: Ring Classifier, Stale & Tripwires   | [Z:+1] OUTER HULL || [Z:+1] SOVEREIGN||
+// || BLOCK 1: METADATA VAULT | Track 0 Outside CPI-SI Watchman: Live Policy, Rings & Tripwires | [Z:+1] OUTER HULL       || [Z:+1] SOVEREIGN||
 // || Level 2 Modules: [M.0] Index | M.1..M.3 Identity | M.4..M.6 Role/Seams | M.7 V2 Seal | M.8 Purpose | M.9 Contract   || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ M.0: METADATA INDEX & BLOCK-UNIT MAP (M.0 -> M.1..M.9 | METADATA --> OPENING) | Z=0 INDEX ]-----------------+ || [M.0] INDEX     ||
@@ -14,29 +14,29 @@
 // || | @file          <TRACK 0> : {Silicon, Boot & Hardware Probes}/verify/tripwires/watchman.rs                       | || [M.1] FILE      ||
 // || | @id            omnicode.track0.verify.watchman                                                                  | || [M.2] IDENTITY  ||
 // || | @group         track0.verify.tripwires                                                                          | || [M.2] GROUP     ||
-// || | @layer         Track 0 Layer 4 - Outside CPI-SI Observer, Diff-to-Ring Watchman & Stale-Check Guard             | || [M.2] LAYER     ||
+// || | @layer         Track 0 Layer 4 - Outside CPI-SI Observer, Diff-to-Ring Watchman & Live Policy Guard             | || [M.2] LAYER     ||
 // || | @archetype     verification | cpi_si_tripwire_watchman                                                          | || [M.2] KIND      ||
 // || | @ontology      <ACTIVE> <executable> [ rust_bin_verifier ] | Option A 143+1 LF = 144 B                          | || [M.2] ONTOLOGY  ||
-// || | @version       0.1.3-dev                                                                                        | || [M.3] VERSION   ||
+// || | @version       0.1.4-dev                                                                                        | || [M.3] VERSION   ||
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-12-06                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-14                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // || +---[ M.4: ARCHITECTURAL ROLE | M.5: CHASSIS & SCALE | M.6: SEAMS & INVARIANTS ]----------------------------------+ || [Z:0] M.4..M.6  ||
 // || | @system        OmniCode Track 0 Verification Floor (Rank 4 Tripwires)                                           | || [M.4] SYSTEM    ||
-// || | @role          Classify Diff-to-Ring Scope (All 9 Floor Hubs = Ring 2), Track Stale Skips & Alert Drift         | || [M.4] ROLE      ||
-// || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Outside CPI-SI Watchman Binary)                   | || [M.4] MATURITY  ||
+// || | @role          Classify Diff-to-Ring Scope (All 9 Floor Hubs = Ring 2), Reconcile Policy & Guard Axioms         | || [M.4] ROLE      ||
+// || | @maturity      Option A Active (143+1 LF = 144 B; +1:STANDARD Live-Policy CPI-SI Watchman Binary)               | || [M.4] MATURITY  ||
 // || | @chassis       zero-deps | Rust 2024 Edition (std hosted binary over omnicode_track0)                           | || [M.5] CHASSIS   ||
-// || | @scale         O(F) over touched Track 0 git paths + O(1) stale-ledger check & 62-col card                      | || [M.5] SCALE     ||
+// || | @scale         O(F) over touched Track 0 git paths + O(H) 38-header wiring caps + O(1) policy hash              | || [M.5] SCALE     ||
 // || | @wx_safe       false                                                                                            | || [M.5] WX_SAFE   ||
-// || | @tags          domain:verify class:rust_bin wx_safe:false watchman:rings                                        | || [M.5] TAGS      ||
-// || | @seams         in: error_codes.toml, verify/registry.toml, git | out: stdout, target/tripwires_state.toml       | || [M.6] SEAMS     ||
+// || | @tags          domain:verify class:rust_bin wx_safe:false watchman:rings live_policy:true                       | || [M.5] TAGS      ||
+// || | @seams         in: verify/registry.toml, include/error_codes.toml, git | out: target/tripwires_state.toml       | || [M.6] SEAMS     ||
 // || | @invariants    1. Universal 5-Block Protocol (Option A: 143+1 LF = 144 B; <=100 code body; zero blank gutters). | || [M.6] INVAR 1   ||
-// || |                2. Zero external crates; state writes stay strictly outside Track 0 in ../target/.               | || [M.6] INVAR 2   ||
-// || |                3. Escalates all 9 Floor Sub-Orchestrator C hubs to Ring 2 & alerts over/under-test or stale.    | || [M.6] INVAR 3   ||
+// || |                2. Zero external crates; [watchman_policy] owns ceilings; rejects legacy [stale_policy].         | || [M.6] INVAR 2   ||
+// || |                3. Escalates all 9 Floor C hubs to Ring 2, clamps per-header caps & enforces axiom touch.        | || [M.6] INVAR 3   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
 // ||   + - [ M.7: DUAL-WITNESS SCRIPTURE SEAL (KJV=0 ENCRYPT <-> WEB=+1 DECRYPT) | Z=-1 SANCTUARY ] - - - - - - - - - -+ || [Z:-1] M.7 WELL ||
 // ||   : @scripture_kjv 2 Kings 9:17                                                                                   : || [Z:-1] KJV (0)  ||
@@ -50,10 +50,10 @@
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.8: PURPOSE & ARCHITECTURAL ROLE (DUAL-AUDIENCE STEWARDSHIP) | Z=-1 SANCTUARY ] - - - - - - - - - - - - -+ || [Z:-1] M.8 BRIEF||
 // ||   : PURPOSE & ARCHITECTURAL ROLE:                                                                                 : || [Z:-1] PURPOSE  ||
-// ||   :   For Everyday Builders: Acts like an outside observer watching which files changed so the AI neither runs    : || [Z:-1] HUMAN    ||
-// ||   :     every test after a tiny comment tweak nor skips tests that actually need to run.                          : || [Z:-1] HUMAN2   ||
-// ||   :   For Systems Programmers & Architects: Maps git status paths across Ring 0..4, reads stale_max_skips from    : || [Z:-1] ENGINE   ||
-// ||   :     include/error_codes.toml, persists skip ledgers in ../target/, and emits deterministic T4 alerts.         : || [Z:-1] ENGINE2  ||
+// ||   :   For Everyday Builders: Watches changed files and updates its own rules cleanly whenever policy shifts so    : || [Z:-1] HUMAN    ||
+// ||   :     neither stale rules nor over/under-active test suites sneak past.                                         : || [Z:-1] HUMAN2   ||
+// ||   :   For Systems Programmers & Architects: Reads [watchman_policy] from verify/registry.toml & 38 header caps    : || [Z:-1] ENGINE   ||
+// ||   :     from include/error_codes.toml, reconciles FNV-1a policy hashes in ../target/, & enforces axiom touches.   : || [Z:-1] ENGINE2  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [Z:-1] FLOOR    ||
 // ||   + - [ M.9: METADATA CONTRACT & HANDOFF GATE (METADATA --> OPENING) | Z=-1 SANCTUARY ] - - - - - - - - - - - - - + || [M.9] GATE      ||
 // ||   : @metadata_contract archetype=rust_metadata | modules=10 | tags=24 | seal=V2 | wx_safe=false | no_leak=true    : || [M.9] CONTRACT  ||
@@ -92,7 +92,7 @@ use std::process::{Command, ExitCode};                                          
 // || | DOC: WHY  - Anchors TOML policy loading and T4 alert byte codes directly to Track 0's no_std ABI crate.         | || [O.2] DOC_WHY   ||
 // || | DOC: HOW  - Imports only two public modules from omnicode_track0 with zero external crate dependencies.         | || [O.2] DOC_HOW   ||
 // || | ---[ O.2.1: Pure No-Std omnicode_track0 Parser & Sentinel Imports ]-------------------------------------------- | || [O.2.1] CRATE   ||
-use omnicode_track0::readers::tablet::parse_any_document;                                                            // | || [O.2] USE_TAB   ||
+use omnicode_track0::readers::tablet::parse_any_document_with_visitor;                                               // | || [O.2] USE_TAB   ||
 use omnicode_track0::sentinels::{SentinelCode, T4State};                                                             // | || [O.2] USE_SNT   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [O.2] END       ||
 // || +---[ O.3: Verification Ring Bounds, Ceilings & Stack-Backed Formatter | Z=0 BOUNDS ]-----------------------------+ || [O.3] Z=0 BOX   ||
@@ -110,11 +110,20 @@ pub const RING_MINOR: u8 = 2;                                                   
 pub const RING_MAJOR: u8 = 3;                                                                                        // | || [O.3] R3        ||
 /** Ring 4: macro boot/HAL/QEMU/track baton verification. */                                                         // | || [O.3] DOC_R4    ||
 pub const RING_MACRO: u8 = 4;                                                                                        // | || [O.3] R4        ||
+const CORRIDOR_MICRO_MIN: u32 = 1;                                                                                   // | || [O.3] COR_MNL   ||
+const CORRIDOR_MICRO_MAX: u32 = 64;                                                                                  // | || [O.3] COR_MNH   ||
+const CORRIDOR_MINOR_MIN: u32 = 1;                                                                                   // | || [O.3] COR_MRL   ||
+const DEFAULT_POLICY_REV: u32 = 2;                                                                                   // | || [O.3] POL_REV   ||
 const DEFAULT_MICRO_MAX_SKIPS: u32 = 12;                                                                             // | || [O.3] SKP_MIC   ||
 const DEFAULT_MINOR_MAX_SKIPS: u32 = 5;                                                                              // | || [O.3] SKP_MIN   ||
-const DEFAULT_MAJOR_MAX_SKIPS: u32 = 0;                                                                              // | || [O.3] SKP_MAJ   ||
+const DEFAULT_MAJOR_MAX_SKIPS: u32 = 2;                                                                              // | || [O.3] SKP_MAJ   ||
+const DEFAULT_MACRO_MAX_SKIPS: u32 = 0;                                                                              // | || [O.3] SKP_MAC   ||
+const FNV1A_OFFSET_32: u32 = 0x811C_9DC5;                                                                            // | || [O.3] FNV_OFF   ||
+const FNV1A_PRIME_32: u32 = 0x0100_0193;                                                                             // | || [O.3] FNV_PRM   ||
+const TRACK0_VAULT_WIDTH: usize = 143;                                                                               // | || [O.3] VLT_W     ||
 const WATCHMAN_CARD_WIDTH: usize = 62;                                                                               // | || [O.3] CRD_W     ||
 const WATCHMAN_BORDER: &str = "+============================================================+";                      // | || [O.3] CRD_BR    ||
+const TRACK0_DIR_NAME: &str = "<TRACK 0> : {Silicon, Boot & Hardware Probes}";                                       // | || [O.3] T0_DIR    ||
 // || | ---[ O.3.2: Fixed-Capacity StackBuf<N> Formatter POD ]--------------------------------------------------------- | || [O.3.2] STKBUF  ||
 struct StackBuf<const N: usize> {                                                                                    // | || [O.3] ST_BUF    ||
     buf: [u8; N],                                                                                                    // | || [O.3] BUF_ARR   ||
@@ -141,26 +150,52 @@ impl<const N: usize> Write for StackBuf<N> {                                    
 // || | DOC: WHY  - Keeps ring evaluation and stale-skip math pure, copyable & allocation-free across Block 3..4.       | || [O.4] DOC_WHY   ||
 // || | DOC: HOW  - Derives Copy/Eq value semantics with safe default ceilings mirrored from include/error_codes.toml.  | || [O.4] DOC_HOW   ||
 // || | ---[ O.4.1: StalePolicy, StaleLedger & TripwireAlert Stack PODs ]---------------------------------------------- | || [O.4.1] PODS    ||
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] DER_POL   ||
-struct StalePolicy {                                                                                                 // | || [O.4] ST_POL    ||
+#[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] DER_CAP   ||
+struct HeaderCap {                                                                                                   // | || [O.4] ST_CAP    ||
+    c_header: String,                                                                                                // | || [O.4] CAP_HDR   ||
+    ring: String,                                                                                                    // | || [O.4] CAP_RNG   ||
+    stale_max_skips: u32,                                                                                            // | || [O.4] CAP_SKP   ||
+}                                                                                                                    // | || [O.4] ST_CAPE   ||
+#[derive(Debug, Clone, PartialEq, Eq)]                                                                               // | || [O.4] DER_POL   ||
+struct WatchmanPolicy {                                                                                              // | || [O.4] ST_POL    ||
+    policy_rev: u32,                                                                                                 // | || [O.4] POL_RV    ||
     micro_max_skips: u32,                                                                                            // | || [O.4] POL_MIC   ||
     minor_max_skips: u32,                                                                                            // | || [O.4] POL_MIN   ||
     major_max_skips: u32,                                                                                            // | || [O.4] POL_MAJ   ||
+    macro_max_skips: u32,                                                                                            // | || [O.4] POL_MAC   ||
+    honor_header_wiring_caps: bool,                                                                                  // | || [O.4] POL_HWR   ||
+    force_run_on_opening_axiom_touch: bool,                                                                          // | || [O.4] POL_AXF   ||
+    axiom_touch_prefixes: Vec<String>,                                                                               // | || [O.4] POL_AXP   ||
 }                                                                                                                    // | || [O.4] ST_POLE   ||
-impl Default for StalePolicy {                                                                                       // | || [O.4] IMP_POL   ||
+impl Default for WatchmanPolicy {                                                                                    // | || [O.4] IMP_POL   ||
     fn default() -> Self {                                                                                           // | || [O.4] POL_DEF   ||
         Self {                                                                                                       // | || [O.4] POL_D1    ||
+            policy_rev: DEFAULT_POLICY_REV,                                                                          // | || [O.4] POL_DR    ||
             micro_max_skips: DEFAULT_MICRO_MAX_SKIPS,                                                                // | || [O.4] POL_D2    ||
             minor_max_skips: DEFAULT_MINOR_MAX_SKIPS,                                                                // | || [O.4] POL_D3    ||
             major_max_skips: DEFAULT_MAJOR_MAX_SKIPS,                                                                // | || [O.4] POL_D4    ||
+            macro_max_skips: DEFAULT_MACRO_MAX_SKIPS,                                                                // | || [O.4] POL_D4B   ||
+            honor_header_wiring_caps: true,                                                                          // | || [O.4] POL_D4C   ||
+            force_run_on_opening_axiom_touch: true,                                                                  // | || [O.4] POL_D4D   ||
+            axiom_touch_prefixes: vec![                                                                              // | || [O.4] POL_D4E   ||
+                "data/abi/".to_owned(),                                                                              // | || [O.4] POL_DP1   ||
+                "config/".to_owned(),                                                                                // | || [O.4] POL_DP2   ||
+                "include/bedrock/".to_owned(),                                                                       // | || [O.4] POL_DP3   ||
+                "include/error_codes.toml".to_owned(),                                                               // | || [O.4] POL_DP4   ||
+                "verify/registry.toml".to_owned(),                                                                   // | || [O.4] POL_DP5   ||
+            ],                                                                                                       // | || [O.4] POL_DPE   ||
         }                                                                                                            // | || [O.4] POL_D5    ||
     }                                                                                                                // | || [O.4] POL_DEFE  ||
 }                                                                                                                    // | || [O.4] IMP_POLE  ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]                                                                // | || [O.4] DER_LED   ||
 struct StaleLedger {                                                                                                 // | || [O.4] ST_LED    ||
+    policy_rev: u32,                                                                                                 // | || [O.4] LED_REV   ||
+    policy_hash_fnv1a: u32,                                                                                          // | || [O.4] LED_HSH   ||
     micro_skips: u32,                                                                                                // | || [O.4] LED_MIC   ||
     minor_skips: u32,                                                                                                // | || [O.4] LED_MIN   ||
+    major_skips: u32,                                                                                                // | || [O.4] LED_MAJ   ||
     last_verified_ring: u8,                                                                                          // | || [O.4] LED_RNG   ||
+    policy_reconciled: bool,                                                                                         // | || [O.4] LED_REC   ||
 }                                                                                                                    // | || [O.4] ST_LEDE   ||
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]                                                                         // | || [O.4] DER_VRD   ||
 enum TripwireAlert {                                                                                                 // | || [O.4] EN_ALT    ||
@@ -209,10 +244,30 @@ pub const fn ring_name(ring: u8) -> &'static str {                              
         _ => "Ring 4 (macro)",                                                                                       // | || [B.1] RNM_4     ||
     }                                                                                                                // | || [B.1] RNM_MTE   ||
 }                                                                                                                    // | || [B.1] FN_RNME   ||
+/** Normalizes `./`, leading `../`, or Track 0 folder prefixes from a relative path. */                              // | || [B.1] DOC_NRM   ||
+#[must_use]                                                                                                          // | || [B.1] MU_NRM    ||
+pub fn normalize_track_path(rel_path: &str) -> &str {                                                                // | || [B.1] FN_NRM    ||
+    let mut p = rel_path.trim().trim_matches('"');                                                                   // | || [B.1] NRM_TR    ||
+    if let Some(idx) = p.find(TRACK0_DIR_NAME) {                                                                     // | || [B.1] NRM_FD    ||
+        p = &p[idx + TRACK0_DIR_NAME.len()..];                                                                       // | || [B.1] NRM_SL    ||
+    }                                                                                                                // | || [B.1] NRM_FDE   ||
+    loop {                                                                                                           // | || [B.1] NRM_LP    ||
+        if let Some(rest) = p.strip_prefix('/') {                                                                    // | || [B.1] NRM_S1    ||
+            p = rest;                                                                                                // | || [B.1] NRM_P1    ||
+        } else if let Some(rest) = p.strip_prefix("./") {                                                            // | || [B.1] NRM_S2    ||
+            p = rest;                                                                                                // | || [B.1] NRM_P2    ||
+        } else if let Some(rest) = p.strip_prefix("../") {                                                           // | || [B.1] NRM_S3    ||
+            p = rest;                                                                                                // | || [B.1] NRM_P3    ||
+        } else {                                                                                                     // | || [B.1] NRM_EL    ||
+            break;                                                                                                   // | || [B.1] NRM_BK    ||
+        }                                                                                                            // | || [B.1] NRM_EIF   ||
+    }                                                                                                                // | || [B.1] NRM_LPE   ||
+    p                                                                                                                // | || [B.1] NRM_RET   ||
+}                                                                                                                    // | || [B.1] FN_NRME   ||
 /** Classifies a single Track 0 relative file path into its minimal proportional ring (`0..=4`). */                  // | || [B.1] DOC_CPR   ||
 #[must_use]                                                                                                          // | || [B.1] MU_CPR    ||
 pub fn classify_path_ring(rel_path: &str) -> u8 {                                                                    // | || [B.1] FN_CPR    ||
-    let p = rel_path.trim().trim_start_matches("./");                                                                // | || [B.1] CPR_TR    ||
+    let p = normalize_track_path(rel_path);                                                                          // | || [B.1] CPR_TR    ||
     if p.is_empty()                                                                                                  // | || [B.1] CPR_E1    ||
         || p.ends_with(".md")                                                                                        // | || [B.1] CPR_E2    ||
         || p.ends_with(".adoc")                                                                                      // | || [B.1] CPR_E3    ||
@@ -268,7 +323,7 @@ pub fn classify_touched_paths(paths: &[String]) -> u8 {                         
     let mut active_code_count = 0usize;                                                                              // | || [B.1] AGG_CNT   ||
     let (mut hit_bedrock, mut hit_verify, mut hit_tests) = (false, false, false);                                    // | || [B.1] AGG_LYR   ||
     for raw in paths {                                                                                               // | || [B.1] AGG_LP    ||
-        let p = raw.trim();                                                                                          // | || [B.1] AGG_P     ||
+        let p = normalize_track_path(raw);                                                                           // | || [B.1] AGG_P     ||
         let r = classify_path_ring(p);                                                                               // | || [B.1] AGG_PR    ||
         if r > ring { ring = r; }                                                                                    // | || [B.1] AGG_MAX   ||
         if r >= RING_MICRO { active_code_count += 1; }                                                               // | || [B.1] AGG_INC   ||
@@ -280,12 +335,109 @@ pub fn classify_touched_paths(paths: &[String]) -> u8 {                         
     if hit_bedrock && hit_verify && hit_tests && ring < RING_MAJOR { ring = RING_MAJOR; }                            // | || [B.1] AGG_ESC3  ||
     ring                                                                                                             // | || [B.1] AGG_RET   ||
 }                                                                                                                    // | || [B.1] FN_AGGE   ||
+fn validate_policy_corridor(pol: &WatchmanPolicy) -> Result<(), String> {                                            // | || [B.1] FN_VPC    ||
+    if pol.micro_max_skips < CORRIDOR_MICRO_MIN || pol.micro_max_skips > CORRIDOR_MICRO_MAX {                        // | || [B.1] VPC_1     ||
+        return Err("watchman_policy corridor breach: micro_max_skips outside 1..=64".to_owned());                    // | || [B.1] VPC_1E    ||
+    }                                                                                                                // | || [B.1] VPC_1X    ||
+    if pol.minor_max_skips < CORRIDOR_MINOR_MIN || pol.minor_max_skips > pol.micro_max_skips {                       // | || [B.1] VPC_2     ||
+        return Err("watchman_policy corridor breach: minor_max_skips outside 1..=micro".to_owned());                 // | || [B.1] VPC_2E    ||
+    }                                                                                                                // | || [B.1] VPC_2X    ||
+    if pol.major_max_skips > pol.minor_max_skips {                                                                   // | || [B.1] VPC_3     ||
+        return Err("watchman_policy corridor breach: major_max_skips > minor_max_skips".to_owned());                 // | || [B.1] VPC_3E    ||
+    }                                                                                                                // | || [B.1] VPC_3X    ||
+    if pol.macro_max_skips != 0 {                                                                                    // | || [B.1] VPC_4     ||
+        return Err("watchman_policy corridor breach: macro_max_skips must be 0".to_owned());                         // | || [B.1] VPC_4E    ||
+    }                                                                                                                // | || [B.1] VPC_4X    ||
+    Ok(())                                                                                                           // | || [B.1] VPC_OK    ||
+}                                                                                                                    // | || [B.1] FN_VPCE   ||
+fn fnv1a_feed(hash: &mut u32, bytes: &[u8]) {                                                                        // | || [B.1] FN_FNV    ||
+    for &b in bytes {                                                                                                // | || [B.1] FNV_LP    ||
+        *hash ^= u32::from(b);                                                                                       // | || [B.1] FNV_XR    ||
+        *hash = hash.wrapping_mul(FNV1A_PRIME_32);                                                                   // | || [B.1] FNV_ML    ||
+    }                                                                                                                // | || [B.1] FNV_LE    ||
+}                                                                                                                    // | || [B.1] FN_FNVE   ||
+fn compute_policy_hash(pol: &WatchmanPolicy, wiring: &[HeaderCap]) -> u32 {                                          // | || [B.1] FN_CPH    ||
+    let mut h = FNV1A_OFFSET_32;                                                                                     // | || [B.1] CPH_0     ||
+    fnv1a_feed(&mut h, &pol.policy_rev.to_le_bytes());                                                               // | || [B.1] CPH_1     ||
+    fnv1a_feed(&mut h, &pol.micro_max_skips.to_le_bytes());                                                          // | || [B.1] CPH_2     ||
+    fnv1a_feed(&mut h, &pol.minor_max_skips.to_le_bytes());                                                          // | || [B.1] CPH_3     ||
+    fnv1a_feed(&mut h, &pol.major_max_skips.to_le_bytes());                                                          // | || [B.1] CPH_4     ||
+    fnv1a_feed(&mut h, &pol.macro_max_skips.to_le_bytes());                                                          // | || [B.1] CPH_5     ||
+    fnv1a_feed(&mut h, &[u8::from(pol.honor_header_wiring_caps)]);                                                   // | || [B.1] CPH_6     ||
+    fnv1a_feed(&mut h, &[u8::from(pol.force_run_on_opening_axiom_touch)]);                                           // | || [B.1] CPH_7     ||
+    for pfx in &pol.axiom_touch_prefixes {                                                                           // | || [B.1] CPH_P1    ||
+        fnv1a_feed(&mut h, pfx.as_bytes());                                                                          // | || [B.1] CPH_P2    ||
+        fnv1a_feed(&mut h, b"\n");                                                                                   // | || [B.1] CPH_P3    ||
+    }                                                                                                                // | || [B.1] CPH_PE    ||
+    for hw in wiring {                                                                                               // | || [B.1] CPH_W1    ||
+        fnv1a_feed(&mut h, hw.c_header.as_bytes());                                                                  // | || [B.1] CPH_W2    ||
+        fnv1a_feed(&mut h, b":");                                                                                    // | || [B.1] CPH_W3    ||
+        fnv1a_feed(&mut h, hw.ring.as_bytes());                                                                      // | || [B.1] CPH_W4    ||
+        fnv1a_feed(&mut h, &hw.stale_max_skips.to_le_bytes());                                                       // | || [B.1] CPH_W5    ||
+    }                                                                                                                // | || [B.1] CPH_WE    ||
+    h                                                                                                                // | || [B.1] CPH_RT    ||
+}                                                                                                                    // | || [B.1] FN_CPHE   ||
+fn reconcile_ledger_policy(ledger: &mut StaleLedger, pol: &WatchmanPolicy, hash: u32) -> bool {                      // | || [B.1] FN_REC    ||
+    let changed = ledger.policy_hash_fnv1a != hash || ledger.policy_rev != pol.policy_rev;                           // | || [B.1] REC_CH    ||
+    ledger.policy_rev = pol.policy_rev;                                                                              // | || [B.1] REC_RV    ||
+    ledger.policy_hash_fnv1a = hash;                                                                                 // | || [B.1] REC_HS    ||
+    ledger.policy_reconciled = changed;                                                                              // | || [B.1] REC_FL    ||
+    changed                                                                                                          // | || [B.1] REC_RT    ||
+}                                                                                                                    // | || [B.1] FN_RECE   ||
+fn detect_axiom_touch(paths: &[String], pol: &WatchmanPolicy) -> bool {                                              // | || [B.1] FN_AXT    ||
+    if !pol.force_run_on_opening_axiom_touch { return false; }                                                       // | || [B.1] AXT_OF    ||
+    for raw in paths {                                                                                               // | || [B.1] AXT_LP    ||
+        let p = normalize_track_path(raw);                                                                           // | || [B.1] AXT_P     ||
+        if p.is_empty() { continue; }                                                                                // | || [B.1] AXT_EM    ||
+        for pfx in &pol.axiom_touch_prefixes {                                                                       // | || [B.1] AXT_P2    ||
+            if p == pfx.as_str() || p.starts_with(pfx.as_str()) { return true; }                                     // | || [B.1] AXT_HT    ||
+        }                                                                                                            // | || [B.1] AXT_P2E   ||
+    }                                                                                                                // | || [B.1] AXT_LPE   ||
+    false                                                                                                            // | || [B.1] AXT_FL    ||
+}                                                                                                                    // | || [B.1] FN_AXTE   ||
+fn effective_policy_for_paths(                                                                                       // | || [B.1] FN_EFF    ||
+    base: &WatchmanPolicy,                                                                                           // | || [B.1] EFF_A1    ||
+    wiring: &[HeaderCap],                                                                                            // | || [B.1] EFF_A2    ||
+    paths: &[String],                                                                                                // | || [B.1] EFF_A3    ||
+) -> WatchmanPolicy {                                                                                                // | || [B.1] EFF_RT    ||
+    let mut eff = base.clone();                                                                                      // | || [B.1] EFF_CL    ||
+    if !base.honor_header_wiring_caps { return eff; }                                                                // | || [B.1] EFF_OF    ||
+    for raw in paths {                                                                                               // | || [B.1] EFF_LP    ||
+        let p = normalize_track_path(raw);                                                                           // | || [B.1] EFF_P     ||
+        for hw in wiring {                                                                                           // | || [B.1] EFF_HW    ||
+            let matches_inc = p.strip_prefix("include/") == Some(hw.c_header.as_str());                              // | || [B.1] EFF_MI    ||
+            if p == hw.c_header.as_str() || matches_inc {                                                            // | || [B.1] EFF_IF    ||
+                match hw.ring.as_str() {                                                                             // | || [B.1] EFF_MT    ||
+                    "micro" => eff.micro_max_skips = eff.micro_max_skips.min(hw.stale_max_skips),                    // | || [B.1] EFF_M1    ||
+                    "minor" => eff.minor_max_skips = eff.minor_max_skips.min(hw.stale_max_skips),                    // | || [B.1] EFF_M2    ||
+                    "major" => eff.major_max_skips = eff.major_max_skips.min(hw.stale_max_skips),                    // | || [B.1] EFF_M3    ||
+                    _ => {}                                                                                          // | || [B.1] EFF_MD    ||
+                }                                                                                                    // | || [B.1] EFF_ME    ||
+            }                                                                                                        // | || [B.1] EFF_IFE   ||
+        }                                                                                                            // | || [B.1] EFF_HWE   ||
+    }                                                                                                                // | || [B.1] EFF_LPE   ||
+    eff                                                                                                              // | || [B.1] EFF_OUT   ||
+}                                                                                                                    // | || [B.1] FN_EFFE   ||
 fn evaluate_tripwire(                                                                                                // | || [B.1] FN_EVL    ||
     required_ring: u8,                                                                                               // | || [B.1] EVL_A1    ||
     proposed_ring: Option<u8>,                                                                                       // | || [B.1] EVL_A2    ||
-    policy: StalePolicy,                                                                                             // | || [B.1] EVL_A3    ||
+    policy: &WatchmanPolicy,                                                                                         // | || [B.1] EVL_A3    ||
     ledger: StaleLedger,                                                                                             // | || [B.1] EVL_A4    ||
+    axiom_touched: bool,                                                                                             // | || [B.1] EVL_A5    ||
 ) -> TripwireAlert {                                                                                                 // | || [B.1] EVL_RET   ||
+    if axiom_touched && policy.force_run_on_opening_axiom_touch {                                                    // | || [B.1] EVL_AX1   ||
+        let pending = ledger.micro_skips.max(ledger.minor_skips).max(ledger.major_skips);                            // | || [B.1] EVL_AX2   ||
+        if pending > 0 {                                                                                             // | || [B.1] EVL_AX3   ||
+            return TripwireAlert::StaleCheckDue {                                                                    // | || [B.1] EVL_AX4   ||
+                ring: required_ring.max(RING_MICRO), skips: pending, ceiling: 0,                                     // | || [B.1] EVL_AX5   ||
+            };                                                                                                       // | || [B.1] EVL_AX6   ||
+        }                                                                                                            // | || [B.1] EVL_AX7   ||
+    }                                                                                                                // | || [B.1] EVL_AXE   ||
+    if policy.major_max_skips > 0 && ledger.major_skips >= policy.major_max_skips {                                  // | || [B.1] EVL_SMJ   ||
+        return TripwireAlert::StaleCheckDue {                                                                        // | || [B.1] EVL_SMJ1  ||
+            ring: RING_MAJOR, skips: ledger.major_skips, ceiling: policy.major_max_skips,                            // | || [B.1] EVL_SMJ2  ||
+        };                                                                                                           // | || [B.1] EVL_SMJ3  ||
+    }                                                                                                                // | || [B.1] EVL_SMJE  ||
     if policy.minor_max_skips > 0 && ledger.minor_skips >= policy.minor_max_skips {                                  // | || [B.1] EVL_SMN   ||
         return TripwireAlert::StaleCheckDue {                                                                        // | || [B.1] EVL_SMN1  ||
             ring: RING_MINOR, skips: ledger.minor_skips, ceiling: policy.minor_max_skips,                            // | || [B.1] EVL_SMN2  ||
@@ -360,7 +512,7 @@ fn write_card_line<const N: usize>(out: &mut StackBuf<N>, content: &str) {      
 fn format_watchman_card(                                                                                             // | || [B.1] FN_CRD    ||
     touched: usize,                                                                                                  // | || [B.1] CRD_A1    ||
     required_ring: u8,                                                                                               // | || [B.1] CRD_A2    ||
-    policy: StalePolicy,                                                                                             // | || [B.1] CRD_A3    ||
+    policy: &WatchmanPolicy,                                                                                         // | || [B.1] CRD_A3    ||
     ledger: StaleLedger,                                                                                             // | || [B.1] CRD_A4    ||
     alert: TripwireAlert,                                                                                            // | || [B.1] CRD_A5    ||
 ) -> String {                                                                                                        // | || [B.1] CRD_RET   ||
@@ -370,55 +522,295 @@ fn format_watchman_card(                                                        
         TripwireAlert::UnderActiveImmune { .. } => "TRIPWIRE (-1:ROLLBACK)",                                         // | || [B.1] CRD_S3    ||
         TripwireAlert::StaleCheckDue { .. } => "STALE DUE (0:AWAIT)",                                                // | || [B.1] CRD_S4    ||
     };                                                                                                               // | || [B.1] CRD_STE   ||
-    let (mut l1, mut l2, mut l3) = (                                                                                 // | || [B.1] CRD_L0    ||
-        StackBuf::<80>::new(), StackBuf::<80>::new(), StackBuf::<80>::new(),                                         // | || [B.1] CRD_L0B   ||
+    let (mut l1, mut l2, mut l3, mut l4) = (                                                                         // | || [B.1] CRD_L0    ||
+        StackBuf::<80>::new(), StackBuf::<80>::new(),                                                                // | || [B.1] CRD_L0B   ||
+        StackBuf::<80>::new(), StackBuf::<80>::new(),                                                                // | || [B.1] CRD_L0C   ||
     );                                                                                                               // | || [B.1] CRD_L0E   ||
     let _ = write!(l1, "TRACK 0 WATCHMAN | {status}");                                                               // | || [B.1] CRD_L1    ||
     let _ = write!(l2, "Touched: {touched} files | Required: {}", ring_name(required_ring));                         // | || [B.1] CRD_L2    ||
     let _ = write!(                                                                                                  // | || [B.1] CRD_L3A   ||
         l3,                                                                                                          // | || [B.1] CRD_L3B   ||
-        "Stale: micro={}/{} minor={}/{} major=0/{}",                                                                 // | || [B.1] CRD_L3C   ||
+        "Stale: mic={}/{} min={}/{} maj={}/{} mac=0/{}",                                                             // | || [B.1] CRD_L3C   ||
         ledger.micro_skips, policy.micro_max_skips,                                                                  // | || [B.1] CRD_L3D   ||
-        ledger.minor_skips, policy.minor_max_skips, policy.major_max_skips,                                          // | || [B.1] CRD_L3E   ||
-    );                                                                                                               // | || [B.1] CRD_L3F   ||
-    let mut out = StackBuf::<384>::new();                                                                            // | || [B.1] CRD_OUT   ||
+        ledger.minor_skips, policy.minor_max_skips,                                                                  // | || [B.1] CRD_L3E   ||
+        ledger.major_skips, policy.major_max_skips, policy.macro_max_skips,                                          // | || [B.1] CRD_L3F   ||
+    );                                                                                                               // | || [B.1] CRD_L3G   ||
+    let _ = write!(                                                                                                  // | || [B.1] CRD_L4A   ||
+        l4,                                                                                                          // | || [B.1] CRD_L4B   ||
+        "Policy: rev={} hash=0x{:08X} sync={}",                                                                      // | || [B.1] CRD_L4C   ||
+        policy.policy_rev, ledger.policy_hash_fnv1a,                                                                 // | || [B.1] CRD_L4D   ||
+        if ledger.policy_reconciled { "RECONCILED" } else { "ALIGNED" },                                             // | || [B.1] CRD_L4E   ||
+    );                                                                                                               // | || [B.1] CRD_L4F   ||
+    let mut out = StackBuf::<448>::new();                                                                            // | || [B.1] CRD_OUT   ||
     let _ = writeln!(out, "{WATCHMAN_BORDER}");                                                                      // | || [B.1] CRD_W1    ||
     write_card_line(&mut out, &l1.into_string());                                                                    // | || [B.1] CRD_W2    ||
     write_card_line(&mut out, &l2.into_string());                                                                    // | || [B.1] CRD_W3    ||
     write_card_line(&mut out, &l3.into_string());                                                                    // | || [B.1] CRD_W4    ||
+    write_card_line(&mut out, &l4.into_string());                                                                    // | || [B.1] CRD_W4B   ||
     let _ = write!(out, "{WATCHMAN_BORDER}");                                                                        // | || [B.1] CRD_W5    ||
     out.into_string()                                                                                                // | || [B.1] CRD_O_RT  ||
 }                                                                                                                    // | || [B.1] FN_CRDE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
-// || +---[ B.2: <Triangle> Live Error-Code Policy Loader, Target Ledger & Git Observer | Z=0 COGS ]--------------------+ || [B.2] Z=0 BOX   ||
-// || | DOC: WHAT - Loads stale policy from error_codes.toml, tracks colon-free target ledger & reads git status.       | || [B.2] DOC_WHAT  ||
-// || | DOC: WHY  - Keeps state persistence outside colon-bearing Track 0 paths while observing real workspace diffs.   | || [B.2] DOC_WHY   ||
-// || | DOC: HOW  - B.2.1 handles TOML policy & target ledger I/O; B.2.2 collects git paths & drives CLI exit codes.    | || [B.2] DOC_HOW   ||
-// || | ---[ B.2.1: Error-Code Policy Loader, Organ Registry Check & Colon-Free Target Stale Ledger ]------------------ | || [B.2.1] LEDGER  ||
-fn load_stale_policy(track_root: &Path) -> Result<StalePolicy, String> {                                             // | || [B.2] FN_LSP    ||
-    let raw = fs::read(track_root.join("include/error_codes.toml"))                                                  // | || [B.2] LSP_RD    ||
-        .map_err(|_| "cannot read include/error_codes.toml".to_owned())?;                                            // | || [B.2] LSP_ERR   ||
-    let doc = parse_any_document(&raw).map_err(|_| "parse error_codes.toml failed".to_owned())?;                     // | || [B.2] LSP_PRS   ||
-    let mut pol = StalePolicy::default();                                                                            // | || [B.2] LSP_DEF   ||
-    if let Some(r) = doc.find_key(Some("stale_policy"), "micro_leaf_max_skips")                                      // | || [B.2] LSP_K1    ||
-        && let Ok(v) = r.value.as_str().parse::<u32>()                                                               // | || [B.2] LSP_K1B   ||
-    { pol.micro_max_skips = v; }                                                                                     // | || [B.2] LSP_K1C   ||
-    if let Some(r) = doc.find_key(Some("stale_policy"), "minor_floor_max_skips")                                     // | || [B.2] LSP_K2    ||
-        && let Ok(v) = r.value.as_str().parse::<u32>()                                                               // | || [B.2] LSP_K2B   ||
-    { pol.minor_max_skips = v; }                                                                                     // | || [B.2] LSP_K2C   ||
-    if let Some(r) = doc.find_key(Some("stale_policy"), "major_stage_max_skips")                                     // | || [B.2] LSP_K3    ||
-        && let Ok(v) = r.value.as_str().parse::<u32>()                                                               // | || [B.2] LSP_K3B   ||
-    { pol.major_max_skips = v; }                                                                                     // | || [B.2] LSP_K3C   ||
-    Ok(pol)                                                                                                          // | || [B.2] LSP_OK    ||
-}                                                                                                                    // | || [B.2] FN_LSPE   ||
-fn verify_organ_registry_present(track_root: &Path) -> Result<bool, String> {                                        // | || [B.2] FN_VRP    ||
-    let raw = fs::read(track_root.join("verify/registry.toml"))                                                      // | || [B.2] VRP_RD    ||
-        .map_err(|_| "cannot read verify/registry.toml".to_owned())?;                                                // | || [B.2] VRP_ERR   ||
-    let doc = parse_any_document(&raw).map_err(|_| "parse verify/registry.toml failed".to_owned())?;                 // | || [B.2] VRP_PRS   ||
-    let id_ok = doc.find_key(Some("schema"), "id")                                                                   // | || [B.2] VRP_ID1   ||
-        .is_some_and(|r| r.value.as_str() == "omnicode.track0.verify.registry");                                     // | || [B.2] VRP_ID2   ||
-    Ok(id_ok)                                                                                                        // | || [B.2] VRP_OK    ||
-}                                                                                                                    // | || [B.2] FN_VRPE   ||
+// || +---[ B.2: <Triangle> Live Registry Policy, Wiring Caps, Target Ledger & CLI | Z=0 COGS ]-------------------------+ || [B.2] Z=0 BOX   ||
+// || | DOC: WHAT - Loads [watchman_policy] & 38 [[header_wiring]] caps, rejects [stale_policy] & drives CLI verbs.     | || [B.2] DOC_WHAT  ||
+// || | DOC: WHY  - Keeps live policy ownership inside verify/registry.toml while persisting colon-free state safely.   | || [B.2] DOC_WHY   ||
+// || | DOC: HOW  - B.2.1 parses registry/error register & rewrites 143-col policy lines; B.2.2 handles ledger & CLI.   | || [B.2] DOC_HOW   ||
+// || | ---[ B.2.1: Streaming TOML Loaders, Legacy [stale_policy] Rejector & 143-Col Rewriter ]-----------------------  | || [B.2.1] LEDGER  ||
+fn strip_toml_comment_line(line: &str) -> &str {                                                                     // | || [B.2] FN_STC    ||
+    let (mut in_dq, mut esc) = (false, false);                                                                       // | || [B.2] STC_ST    ||
+    for (idx, b) in line.bytes().enumerate() {                                                                       // | || [B.2] STC_LP    ||
+        if esc { esc = false; continue; }                                                                            // | || [B.2] STC_ES    ||
+        if in_dq {                                                                                                   // | || [B.2] STC_DQ    ||
+            if b == b'\\' { esc = true; } else if b == b'"' { in_dq = false; }                                       // | || [B.2] STC_DQB   ||
+            continue;                                                                                                // | || [B.2] STC_DQC   ||
+        }                                                                                                            // | || [B.2] STC_DQE   ||
+        if b == b'"' { in_dq = true; } else if b == b'#' { return &line[..idx]; }                                    // | || [B.2] STC_HT    ||
+    }                                                                                                                // | || [B.2] STC_LE    ||
+    line                                                                                                             // | || [B.2] STC_RT    ||
+}                                                                                                                    // | || [B.2] FN_STCE   ||
+fn extract_quoted_strings(s: &str, out: &mut Vec<String>) {                                                          // | || [B.2] FN_EQS    ||
+    let bytes = s.as_bytes();                                                                                        // | || [B.2] EQS_B     ||
+    let mut i = 0usize;                                                                                              // | || [B.2] EQS_I     ||
+    while i < bytes.len() {                                                                                          // | || [B.2] EQS_LP    ||
+        if bytes[i] == b'"' {                                                                                        // | || [B.2] EQS_Q     ||
+            let start = i + 1;                                                                                       // | || [B.2] EQS_S     ||
+            i = start;                                                                                               // | || [B.2] EQS_J     ||
+            while i < bytes.len() && bytes[i] != b'"' { i += 1; }                                                    // | || [B.2] EQS_W     ||
+            if i < bytes.len() { out.push(s[start..i].to_owned()); }                                                 // | || [B.2] EQS_P     ||
+        }                                                                                                            // | || [B.2] EQS_QE    ||
+        i += 1;                                                                                                      // | || [B.2] EQS_N     ||
+    }                                                                                                                // | || [B.2] EQS_LE    ||
+}                                                                                                                    // | || [B.2] FN_EQSE   ||
+fn parse_watchman_policy_bytes(raw: &[u8]) -> Result<(WatchmanPolicy, bool), String> {                               // | || [B.2] FN_PWP    ||
+    let (mut reg_id_ok, mut saw_section) = (false, false);                                                           // | || [B.2] PWP_FL    ||
+    let mut pol = WatchmanPolicy::default();                                                                         // | || [B.2] PWP_PL    ||
+    pol.axiom_touch_prefixes.clear();                                                                                // | || [B.2] PWP_CL    ||
+    parse_any_document_with_visitor(raw, |rec| {                                                                     // | || [B.2] PWP_VS    ||
+        if rec.section.as_str() == "schema" && rec.key.as_str() == "id" {                                            // | || [B.2] PWP_SC    ||
+            reg_id_ok = rec.value.as_str() == "omnicode.track0.verify.registry";                                     // | || [B.2] PWP_ID    ||
+        }                                                                                                            // | || [B.2] PWP_SCE   ||
+        if rec.section.as_str() == "watchman_policy" {                                                               // | || [B.2] PWP_WP    ||
+            saw_section = true;                                                                                      // | || [B.2] PWP_SW    ||
+            match rec.key.as_str() {                                                                                 // | || [B.2] PWP_MT    ||
+                "policy_rev" => {                                                                                    // | || [B.2] PWP_K1    ||
+                    if let Ok(v) = rec.value.as_str().parse::<u32>() { pol.policy_rev = v; }                         // | || [B.2] PWP_K1B   ||
+                }                                                                                                    // | || [B.2] PWP_K1E   ||
+                "micro_max_skips" => {                                                                               // | || [B.2] PWP_K2    ||
+                    if let Ok(v) = rec.value.as_str().parse::<u32>() { pol.micro_max_skips = v; }                    // | || [B.2] PWP_K2B   ||
+                }                                                                                                    // | || [B.2] PWP_K2E   ||
+                "minor_max_skips" => {                                                                               // | || [B.2] PWP_K3    ||
+                    if let Ok(v) = rec.value.as_str().parse::<u32>() { pol.minor_max_skips = v; }                    // | || [B.2] PWP_K3B   ||
+                }                                                                                                    // | || [B.2] PWP_K3E   ||
+                "major_max_skips" => {                                                                               // | || [B.2] PWP_K4    ||
+                    if let Ok(v) = rec.value.as_str().parse::<u32>() { pol.major_max_skips = v; }                    // | || [B.2] PWP_K4B   ||
+                }                                                                                                    // | || [B.2] PWP_K4E   ||
+                "macro_max_skips" => {                                                                               // | || [B.2] PWP_K5    ||
+                    if let Ok(v) = rec.value.as_str().parse::<u32>() { pol.macro_max_skips = v; }                    // | || [B.2] PWP_K5B   ||
+                }                                                                                                    // | || [B.2] PWP_K5E   ||
+                "honor_header_wiring_caps" => {                                                                      // | || [B.2] PWP_K6    ||
+                    if let Ok(v) = rec.value.as_str().parse::<bool>() {                                              // | || [B.2] PWP_K6B   ||
+                        pol.honor_header_wiring_caps = v;                                                            // | || [B.2] PWP_K6C   ||
+                    }                                                                                                // | || [B.2] PWP_K6D   ||
+                }                                                                                                    // | || [B.2] PWP_K6E   ||
+                "force_run_on_opening_axiom_touch" => {                                                              // | || [B.2] PWP_K7    ||
+                    if let Ok(v) = rec.value.as_str().parse::<bool>() {                                              // | || [B.2] PWP_K7B   ||
+                        pol.force_run_on_opening_axiom_touch = v;                                                    // | || [B.2] PWP_K7C   ||
+                    }                                                                                                // | || [B.2] PWP_K7D   ||
+                }                                                                                                    // | || [B.2] PWP_K7E   ||
+                _ => {}                                                                                              // | || [B.2] PWP_KO    ||
+            }                                                                                                        // | || [B.2] PWP_ME    ||
+        }                                                                                                            // | || [B.2] PWP_WPE   ||
+        true                                                                                                         // | || [B.2] PWP_TR    ||
+    })                                                                                                               // | || [B.2] PWP_VSE   ||
+    .map_err(|_| "parse verify/registry.toml failed".to_owned())?;                                                   // | || [B.2] PWP_ER    ||
+    if !saw_section {                                                                                                // | || [B.2] PWP_MS    ||
+        return Err("missing [watchman_policy] section in verify/registry.toml".to_owned());                          // | || [B.2] PWP_MSE   ||
+    }                                                                                                                // | || [B.2] PWP_MSX   ||
+    let text = core::str::from_utf8(raw).map_err(|_| "bad utf8 registry".to_owned())?;                               // | || [B.2] PWP_U8    ||
+    let (mut in_wp, mut in_pfx) = (false, false);                                                                    // | || [B.2] PWP_ST    ||
+    for raw_ln in text.lines() {                                                                                     // | || [B.2] PWP_LP    ||
+        let clean = strip_toml_comment_line(raw_ln).trim();                                                          // | || [B.2] PWP_LN    ||
+        if clean.is_empty() { continue; }                                                                            // | || [B.2] PWP_EM    ||
+        if clean.starts_with('[') && !in_pfx {                                                                       // | || [B.2] PWP_HD    ||
+            in_wp = clean == "[watchman_policy]";                                                                    // | || [B.2] PWP_HD2   ||
+            continue;                                                                                                // | || [B.2] PWP_HD3   ||
+        }                                                                                                            // | || [B.2] PWP_HDE   ||
+        if !in_wp { continue; }                                                                                      // | || [B.2] PWP_SK    ||
+        if let Some(rest) = clean.strip_prefix("axiom_touch_prefixes") {                                             // | || [B.2] PWP_A1    ||
+            if let Some((_, rhs)) = rest.split_once('=') {                                                           // | || [B.2] PWP_A2    ||
+                extract_quoted_strings(rhs, &mut pol.axiom_touch_prefixes);                                          // | || [B.2] PWP_A3    ||
+                in_pfx = !rhs.contains(']');                                                                         // | || [B.2] PWP_A4    ||
+            }                                                                                                        // | || [B.2] PWP_A2E   ||
+        } else if in_pfx {                                                                                           // | || [B.2] PWP_B1    ||
+            extract_quoted_strings(clean, &mut pol.axiom_touch_prefixes);                                            // | || [B.2] PWP_B2    ||
+            if clean.contains(']') { in_pfx = false; }                                                               // | || [B.2] PWP_B3    ||
+        }                                                                                                            // | || [B.2] PWP_AE    ||
+    }                                                                                                                // | || [B.2] PWP_LE    ||
+    validate_policy_corridor(&pol)?;                                                                                 // | || [B.2] PWP_VL    ||
+    Ok((pol, reg_id_ok))                                                                                             // | || [B.2] PWP_OK    ||
+}                                                                                                                    // | || [B.2] FN_PWPE   ||
+fn parse_header_wiring_caps(raw: &[u8]) -> Result<Vec<HeaderCap>, String> {                                          // | || [B.2] FN_PHW    ||
+    let text = core::str::from_utf8(raw).map_err(|_| "bad utf8 error_codes.toml".to_owned())?;                       // | || [B.2] PHW_U8    ||
+    for raw_ln in text.lines() {                                                                                     // | || [B.2] PHW_L1    ||
+        if strip_toml_comment_line(raw_ln).trim() == "[stale_policy]" {                                              // | || [B.2] PHW_SP    ||
+            return Err("legacy [stale_policy] forbidden in include/error_codes.toml".to_owned());                    // | || [B.2] PHW_SPE   ||
+        }                                                                                                            // | || [B.2] PHW_SPX   ||
+    }                                                                                                                // | || [B.2] PHW_L1E   ||
+    let mut caps: Vec<HeaderCap> = Default::default();                                                               // | || [B.2] PHW_VC    ||
+    let mut in_hw = false;                                                                                           // | || [B.2] PHW_IN    ||
+    let mut cur: Option<HeaderCap> = None;                                                                           // | || [B.2] PHW_CR    ||
+    for raw_ln in text.lines() {                                                                                     // | || [B.2] PHW_LP    ||
+        let clean = strip_toml_comment_line(raw_ln).trim();                                                          // | || [B.2] PHW_LN    ||
+        if clean.is_empty() { continue; }                                                                            // | || [B.2] PHW_EM    ||
+        if clean == "[[header_wiring]]" {                                                                            // | || [B.2] PHW_HD    ||
+            if let Some(prev) = cur.take() { caps.push(prev); }                                                      // | || [B.2] PHW_PS    ||
+            in_hw = true;                                                                                            // | || [B.2] PHW_T     ||
+            cur = Some(HeaderCap {                                                                                   // | || [B.2] PHW_NW    ||
+                c_header: Default::default(),                                                                        // | || [B.2] PHW_NW2A  ||
+                ring: Default::default(),                                                                            // | || [B.2] PHW_NW2B  ||
+                stale_max_skips: DEFAULT_MICRO_MAX_SKIPS,                                                            // | || [B.2] PHW_NW2C  ||
+            });                                                                                                      // | || [B.2] PHW_NWE   ||
+            continue;                                                                                                // | || [B.2] PHW_CT    ||
+        }                                                                                                            // | || [B.2] PHW_HDE   ||
+        if clean.starts_with('[') {                                                                                  // | || [B.2] PHW_OT    ||
+            if let Some(prev) = cur.take() { caps.push(prev); }                                                      // | || [B.2] PHW_OP    ||
+            in_hw = false;                                                                                           // | || [B.2] PHW_OF    ||
+            continue;                                                                                                // | || [B.2] PHW_OC    ||
+        }                                                                                                            // | || [B.2] PHW_OTE   ||
+        if !in_hw { continue; }                                                                                      // | || [B.2] PHW_SK    ||
+        if let Some((k, v)) = clean.split_once('=') {                                                                // | || [B.2] PHW_KV    ||
+            let key = k.trim();                                                                                      // | || [B.2] PHW_K     ||
+            let val = v.trim().trim_matches('"');                                                                    // | || [B.2] PHW_V     ||
+            if let Some(item) = cur.as_mut() {                                                                       // | || [B.2] PHW_IT    ||
+                if key == "c_header" { item.c_header = val.to_owned(); }                                             // | || [B.2] PHW_I1    ||
+                if key == "ring" { item.ring = val.to_owned(); }                                                     // | || [B.2] PHW_I2    ||
+                if key == "stale_max_skips"                                                                          // | || [B.2] PHW_I3A   ||
+                    && let Ok(n) = val.parse::<u32>()                                                                // | || [B.2] PHW_I3B   ||
+                { item.stale_max_skips = n; }                                                                        // | || [B.2] PHW_I3C   ||
+            }                                                                                                        // | || [B.2] PHW_ITE   ||
+        }                                                                                                            // | || [B.2] PHW_KVE   ||
+    }                                                                                                                // | || [B.2] PHW_LPE   ||
+    if let Some(last) = cur.take() { caps.push(last); }                                                              // | || [B.2] PHW_FL    ||
+    Ok(caps)                                                                                                         // | || [B.2] PHW_OK    ||
+}                                                                                                                    // | || [B.2] FN_PHWE   ||
+fn load_live_policy_and_wiring(                                                                                      // | || [B.2] FN_LLP    ||
+    track_root: &Path,                                                                                               // | || [B.2] LLP_A1    ||
+) -> Result<(WatchmanPolicy, Vec<HeaderCap>, bool), String> {                                                        // | || [B.2] LLP_RT    ||
+    let reg_raw = fs::read(track_root.join("verify/registry.toml"))                                                  // | || [B.2] LLP_R1    ||
+        .map_err(|_| "cannot read verify/registry.toml".to_owned())?;                                                // | || [B.2] LLP_R1E   ||
+    let (pol, reg_ok) = parse_watchman_policy_bytes(&reg_raw)?;                                                      // | || [B.2] LLP_P1    ||
+    let err_raw = fs::read(track_root.join("include/error_codes.toml"))                                              // | || [B.2] LLP_R2    ||
+        .map_err(|_| "cannot read include/error_codes.toml".to_owned())?;                                            // | || [B.2] LLP_R2E   ||
+    let wiring = parse_header_wiring_caps(&err_raw)?;                                                                // | || [B.2] LLP_P2    ||
+    Ok((pol, wiring, reg_ok))                                                                                        // | || [B.2] LLP_OK    ||
+}                                                                                                                    // | || [B.2] FN_LLPE   ||
+fn rewrite_toml_vault_kv(orig_line: &str, new_kv: &str) -> Result<String, String> {                                  // | || [B.2] FN_RKV    ||
+    let Some(idx) = orig_line.find("# | ||") else {                                                                  // | || [B.2] RKV_FD    ||
+        return Err("missing Option A TOML gutter on policy line".to_owned());                                        // | || [B.2] RKV_FE    ||
+    };                                                                                                               // | || [B.2] RKV_FX    ||
+    let suffix = &orig_line[idx..];                                                                                  // | || [B.2] RKV_SF    ||
+    if new_kv.len() > 100 || new_kv.len() > idx {                                                                    // | || [B.2] RKV_LN    ||
+        return Err("rewritten policy key=val exceeds vault width".to_owned());                                       // | || [B.2] RKV_LE    ||
+    }                                                                                                                // | || [B.2] RKV_LX    ||
+    let mut buf = StackBuf::<160>::new();                                                                            // | || [B.2] RKV_OT    ||
+    let _ = buf.write_str(new_kv);                                                                                   // | || [B.2] RKV_P1    ||
+    for _ in new_kv.len()..idx { let _ = buf.write_str(" "); }                                                       // | || [B.2] RKV_PD    ||
+    let _ = buf.write_str(suffix);                                                                                   // | || [B.2] RKV_P2    ||
+    let out = buf.into_string();                                                                                     // | || [B.2] RKV_P3    ||
+    if out.len() != TRACK0_VAULT_WIDTH {                                                                             // | || [B.2] RKV_CK    ||
+        return Err("rewritten registry line width != 143".to_owned());                                               // | || [B.2] RKV_CE    ||
+    }                                                                                                                // | || [B.2] RKV_CX    ||
+    Ok(out)                                                                                                          // | || [B.2] RKV_OK    ||
+}                                                                                                                    // | || [B.2] FN_RKVE   ||
+fn rewrite_registry_watchman_policy(raw: &str, next: &WatchmanPolicy) -> Result<String, String> {                    // | || [B.2] FN_RRP    ||
+    validate_policy_corridor(next)?;                                                                                 // | || [B.2] RRP_VL    ||
+    let mut lines: Vec<String> = Default::default();                                                                 // | || [B.2] RRP_LS    ||
+    let (mut in_wp, mut updated_rev) = (false, false);                                                               // | || [B.2] RRP_FL    ||
+    for ln in raw.lines() {                                                                                          // | || [B.2] RRP_LP    ||
+        let clean = strip_toml_comment_line(ln).trim();                                                              // | || [B.2] RRP_CL    ||
+        if clean.starts_with('[') && !clean.starts_with('"') {                                                       // | || [B.2] RRP_HD    ||
+            in_wp = clean == "[watchman_policy]";                                                                    // | || [B.2] RRP_H2    ||
+            lines.push(ln.to_owned());                                                                               // | || [B.2] RRP_H3    ||
+            continue;                                                                                                // | || [B.2] RRP_H4    ||
+        }                                                                                                            // | || [B.2] RRP_HE    ||
+        if in_wp {                                                                                                   // | || [B.2] RRP_WP    ||
+            let mut buf = StackBuf::<96>::new();                                                                     // | || [B.2] RRP_BF    ||
+            let repl = if clean.starts_with("policy_rev") {                                                          // | || [B.2] RRP_K1    ||
+                updated_rev = true;                                                                                  // | || [B.2] RRP_K1A   ||
+                let _ = write!(buf, "policy_rev = {}", next.policy_rev);                                             // | || [B.2] RRP_K1B   ||
+                Some(buf.into_string())                                                                              // | || [B.2] RRP_K1C   ||
+            } else if clean.starts_with("micro_max_skips") {                                                         // | || [B.2] RRP_K2    ||
+                let _ = write!(buf, "micro_max_skips = {}", next.micro_max_skips);                                   // | || [B.2] RRP_K2B   ||
+                Some(buf.into_string())                                                                              // | || [B.2] RRP_K2C   ||
+            } else if clean.starts_with("minor_max_skips") {                                                         // | || [B.2] RRP_K3    ||
+                let _ = write!(buf, "minor_max_skips = {}", next.minor_max_skips);                                   // | || [B.2] RRP_K3B   ||
+                Some(buf.into_string())                                                                              // | || [B.2] RRP_K3C   ||
+            } else if clean.starts_with("major_max_skips") {                                                         // | || [B.2] RRP_K4    ||
+                let _ = write!(buf, "major_max_skips = {}", next.major_max_skips);                                   // | || [B.2] RRP_K4B   ||
+                Some(buf.into_string())                                                                              // | || [B.2] RRP_K4C   ||
+            } else if clean.starts_with("macro_max_skips") {                                                         // | || [B.2] RRP_K5    ||
+                let _ = write!(buf, "macro_max_skips = {}", next.macro_max_skips);                                   // | || [B.2] RRP_K5B   ||
+                Some(buf.into_string())                                                                              // | || [B.2] RRP_K5C   ||
+            } else if clean.starts_with("force_run_on_opening_axiom_touch") {                                        // | || [B.2] RRP_K6    ||
+                let _ = write!(                                                                                      // | || [B.2] RRP_K6A   ||
+                    buf, "force_run_on_opening_axiom_touch = {}",                                                    // | || [B.2] RRP_K6B   ||
+                    next.force_run_on_opening_axiom_touch,                                                           // | || [B.2] RRP_K6C   ||
+                );                                                                                                   // | || [B.2] RRP_K6D   ||
+                Some(buf.into_string())                                                                              // | || [B.2] RRP_K6E   ||
+            } else { None };                                                                                         // | || [B.2] RRP_KN    ||
+            if let Some(kv) = repl {                                                                                 // | || [B.2] RRP_RP    ||
+                lines.push(rewrite_toml_vault_kv(ln, &kv)?);                                                         // | || [B.2] RRP_RP2   ||
+                continue;                                                                                            // | || [B.2] RRP_RP3   ||
+            }                                                                                                        // | || [B.2] RRP_RPE   ||
+        }                                                                                                            // | || [B.2] RRP_WPE   ||
+        lines.push(ln.to_owned());                                                                                   // | || [B.2] RRP_PS    ||
+    }                                                                                                                // | || [B.2] RRP_LPE   ||
+    if !updated_rev {                                                                                                // | || [B.2] RRP_NR    ||
+        return Err("policy_rev not found inside [watchman_policy]".to_owned());                                      // | || [B.2] RRP_NRE   ||
+    }                                                                                                                // | || [B.2] RRP_NRX   ||
+    let mut out = lines.join("\n");                                                                                  // | || [B.2] RRP_JN    ||
+    if raw.ends_with('\n') { out.push('\n'); }                                                                       // | || [B.2] RRP_NL    ||
+    Ok(out)                                                                                                          // | || [B.2] RRP_OK    ||
+}                                                                                                                    // | || [B.2] FN_RRPE   ||
+fn apply_set_policy_spec(base: &WatchmanPolicy, spec: &str) -> Result<WatchmanPolicy, String> {                      // | || [B.2] FN_ASP    ||
+    let mut next = base.clone();                                                                                     // | || [B.2] ASP_CL    ||
+    let mut touched_any = false;                                                                                     // | || [B.2] ASP_TC    ||
+    for pair in spec.split(',') {                                                                                    // | || [B.2] ASP_LP    ||
+        let t = pair.trim();                                                                                         // | || [B.2] ASP_TR    ||
+        if t.is_empty() { continue; }                                                                                // | || [B.2] ASP_EM    ||
+        let (k, v) = t.split_once('=')                                                                               // | || [B.2] ASP_SP    ||
+            .ok_or_else(|| "invalid --set-policy k=v pair".to_owned())?;                                             // | || [B.2] ASP_SPE   ||
+        match k.trim() {                                                                                             // | || [B.2] ASP_MT    ||
+            "micro" => {                                                                                             // | || [B.2] ASP_M1    ||
+                next.micro_max_skips = v.trim().parse::<u32>()                                                       // | || [B.2] ASP_M1A   ||
+                    .map_err(|_| "invalid micro value".to_owned())?;                                                 // | || [B.2] ASP_M1B   ||
+                touched_any = true;                                                                                  // | || [B.2] ASP_M1C   ||
+            }                                                                                                        // | || [B.2] ASP_M1E   ||
+            "minor" => {                                                                                             // | || [B.2] ASP_M2    ||
+                next.minor_max_skips = v.trim().parse::<u32>()                                                       // | || [B.2] ASP_M2A   ||
+                    .map_err(|_| "invalid minor value".to_owned())?;                                                 // | || [B.2] ASP_M2B   ||
+                touched_any = true;                                                                                  // | || [B.2] ASP_M2C   ||
+            }                                                                                                        // | || [B.2] ASP_M2E   ||
+            "major" => {                                                                                             // | || [B.2] ASP_M3    ||
+                next.major_max_skips = v.trim().parse::<u32>()                                                       // | || [B.2] ASP_M3A   ||
+                    .map_err(|_| "invalid major value".to_owned())?;                                                 // | || [B.2] ASP_M3B   ||
+                touched_any = true;                                                                                  // | || [B.2] ASP_M3C   ||
+            }                                                                                                        // | || [B.2] ASP_M3E   ||
+            "axiom_force" => {                                                                                       // | || [B.2] ASP_M4    ||
+                next.force_run_on_opening_axiom_touch = v.trim().parse::<bool>()                                     // | || [B.2] ASP_M4A   ||
+                    .map_err(|_| "invalid axiom_force bool".to_owned())?;                                            // | || [B.2] ASP_M4B   ||
+                touched_any = true;                                                                                  // | || [B.2] ASP_M4C   ||
+            }                                                                                                        // | || [B.2] ASP_M4E   ||
+            _ => {                                                                                                   // | || [B.2] ASP_MO    ||
+                return Err("unknown --set-policy key (micro/minor/major/axiom_force)".to_owned());                   // | || [B.2] ASP_MOE   ||
+            }                                                                                                        // | || [B.2] ASP_MOX   ||
+        }                                                                                                            // | || [B.2] ASP_MTE   ||
+    }                                                                                                                // | || [B.2] ASP_LPE   ||
+    if !touched_any { return Err("empty --set-policy specification".to_owned()); }                                   // | || [B.2] ASP_NT    ||
+    next.policy_rev = next.policy_rev.saturating_add(1);                                                             // | || [B.2] ASP_RV    ||
+    validate_policy_corridor(&next)?;                                                                                // | || [B.2] ASP_VL    ||
+    Ok(next)                                                                                                         // | || [B.2] ASP_OK    ||
+}                                                                                                                    // | || [B.2] FN_ASPE   ||
 fn stale_state_path(track_root: &Path) -> Result<PathBuf, String> {                                                  // | || [B.2] FN_SSP    ||
     let parent = track_root.parent().ok_or_else(|| "missing omnicode parent dir".to_owned())?;                       // | || [B.2] SSP_PAR   ||
     let path = parent.join("target").join("tripwires_state.toml");                                                   // | || [B.2] SSP_PTH   ||
@@ -433,44 +825,58 @@ fn read_stale_ledger(path: &Path) -> StaleLedger {                              
     for line in text.lines() {                                                                                       // | || [B.2] RSL_LP    ||
         if let Some((k, v)) = line.split_once('=') {                                                                 // | || [B.2] RSL_SP    ||
             let key = k.trim();                                                                                      // | || [B.2] RSL_K     ||
-            let val = v.trim();                                                                                      // | || [B.2] RSL_V     ||
+            let val = v.trim().trim_matches('"');                                                                    // | || [B.2] RSL_V     ||
+            if key == "policy_rev" && let Ok(n) = val.parse::<u32>() { led.policy_rev = n; }                         // | || [B.2] RSL_0A    ||
+            if key == "policy_hash_fnv1a" {                                                                          // | || [B.2] RSL_0B    ||
+                let hex = val.trim_start_matches("0x").trim_start_matches("0X");                                     // | || [B.2] RSL_0C    ||
+                if let Ok(n) = u32::from_str_radix(hex, 16) { led.policy_hash_fnv1a = n; }                           // | || [B.2] RSL_0D    ||
+            }                                                                                                        // | || [B.2] RSL_0E    ||
             if key == "micro_skips" && let Ok(n) = val.parse::<u32>() { led.micro_skips = n; }                       // | || [B.2] RSL_1     ||
             if key == "minor_skips" && let Ok(n) = val.parse::<u32>() { led.minor_skips = n; }                       // | || [B.2] RSL_2     ||
+            if key == "major_skips" && let Ok(n) = val.parse::<u32>() { led.major_skips = n; }                       // | || [B.2] RSL_2B    ||
             if key == "last_verified_ring"                                                                           // | || [B.2] RSL_3A    ||
                 && let Ok(n) = val.parse::<u8>()                                                                     // | || [B.2] RSL_3B    ||
             { led.last_verified_ring = n; }                                                                          // | || [B.2] RSL_3C    ||
+            if key == "policy_reconciled"                                                                            // | || [B.2] RSL_4A    ||
+                && let Ok(b) = val.parse::<bool>()                                                                   // | || [B.2] RSL_4B    ||
+            { led.policy_reconciled = b; }                                                                           // | || [B.2] RSL_4C    ||
         }                                                                                                            // | || [B.2] RSL_SPE   ||
     }                                                                                                                // | || [B.2] RSL_LPE   ||
     led                                                                                                              // | || [B.2] RSL_RET   ||
 }                                                                                                                    // | || [B.2] FN_RSLE   ||
-fn write_stale_ledger(path: &Path, led: StaleLedger) -> Result<(), String> {                                         // | || [B.2] FN_WSL    ||
+fn write_stale_ledger(path: &Path, pol: &WatchmanPolicy, led: StaleLedger) -> Result<(), String> {                   // | || [B.2] FN_WSL    ||
     if let Some(dir) = path.parent() {                                                                               // | || [B.2] WSL_DIR   ||
         fs::create_dir_all(dir).map_err(|_| "mkdir target failed".to_owned())?;                                      // | || [B.2] WSL_MK    ||
     }                                                                                                                // | || [B.2] WSL_DE    ||
-    let mut b = StackBuf::<256>::new();                                                                              // | || [B.2] WSL_BUF   ||
+    let mut b = StackBuf::<512>::new();                                                                              // | || [B.2] WSL_BUF   ||
     let _ = writeln!(b, "# Track 0 Out-of-Source Tripwire Watchman State (Colon-Free)");                             // | || [B.2] WSL_L1    ||
     let _ = writeln!(b, "[watchman_state]");                                                                         // | || [B.2] WSL_L2    ||
+    let _ = writeln!(b, "policy_rev = {}", led.policy_rev);                                                          // | || [B.2] WSL_L2A   ||
+    let _ = writeln!(b, "policy_hash_fnv1a = \"0x{:08X}\"", led.policy_hash_fnv1a);                                  // | || [B.2] WSL_L2B   ||
+    let _ = writeln!(b, "micro_max_skips = {}", pol.micro_max_skips);                                                // | || [B.2] WSL_L2C   ||
+    let _ = writeln!(b, "minor_max_skips = {}", pol.minor_max_skips);                                                // | || [B.2] WSL_L2D   ||
+    let _ = writeln!(b, "major_max_skips = {}", pol.major_max_skips);                                                // | || [B.2] WSL_L2E   ||
+    let _ = writeln!(b, "macro_max_skips = {}", pol.macro_max_skips);                                                // | || [B.2] WSL_L2F   ||
     let _ = writeln!(b, "micro_skips = {}", led.micro_skips);                                                        // | || [B.2] WSL_L3    ||
     let _ = writeln!(b, "minor_skips = {}", led.minor_skips);                                                        // | || [B.2] WSL_L4    ||
+    let _ = writeln!(b, "major_skips = {}", led.major_skips);                                                        // | || [B.2] WSL_L4B   ||
     let _ = writeln!(b, "last_verified_ring = {}", led.last_verified_ring);                                          // | || [B.2] WSL_L5    ||
+    let _ = writeln!(b, "policy_reconciled = {}", led.policy_reconciled);                                            // | || [B.2] WSL_L6    ||
     fs::write(path, b.into_string()).map_err(|_| "write state failed".to_owned())                                    // | || [B.2] WSL_WR    ||
 }                                                                                                                    // | || [B.2] FN_WSLE   ||
-// || | ---[ B.2.2: Read-Only Git Porcelain Observer & Proportional Watchman CLI Driver ]------------------------------ | || [B.2.2] DRIVER  ||
+// || | ---[ B.2.2: Read-Only Git Porcelain Observer & Live-Policy Watchman CLI Driver ]------------------------------- | || [B.2.2] DRIVER  ||
 fn collect_git_touched_paths(track_root: &Path) -> Vec<String> {                                                     // | || [B.2] FN_GIT    ||
     let out = Command::new("git")                                                                                    // | || [B.2] GIT_CMD   ||
         .args(["-C", &track_root.to_string_lossy(), "status", "--porcelain", "--", "."])                             // | || [B.2] GIT_ARG   ||
         .output();                                                                                                   // | || [B.2] GIT_RUN   ||
     let Ok(out) = out else { return Default::default(); };                                                           // | || [B.2] GIT_OK    ||
     if !out.status.success() { return Default::default(); }                                                          // | || [B.2] GIT_ST    ||
-    let track_name = track_root.file_name().and_then(|s| s.to_str()).unwrap_or("");                                  // | || [B.2] GIT_TN    ||
     let text = core::str::from_utf8(&out.stdout).unwrap_or("");                                                      // | || [B.2] GIT_TXT   ||
     text.lines()                                                                                                     // | || [B.2] GIT_LP1   ||
         .filter_map(|line| {                                                                                         // | || [B.2] GIT_LP2   ||
             if line.len() < 4 { return None; }                                                                       // | || [B.2] GIT_LEN   ||
             let raw = line[3..].trim().trim_matches('"');                                                            // | || [B.2] GIT_RAW   ||
-            let rel = if let Some(idx) = raw.find(track_name) {                                                      // | || [B.2] GIT_IDX   ||
-                raw[idx + track_name.len()..].trim_start_matches('/')                                                // | || [B.2] GIT_SL    ||
-            } else { raw };                                                                                          // | || [B.2] GIT_EL    ||
+            let rel = normalize_track_path(raw);                                                                     // | || [B.2] GIT_SL    ||
             if rel.is_empty() { None } else { Some(rel.to_owned()) }                                                 // | || [B.2] GIT_PSH   ||
         })                                                                                                           // | || [B.2] GIT_LPE   ||
         .collect()                                                                                                   // | || [B.2] GIT_RET   ||
@@ -480,6 +886,8 @@ fn run_watchman(track_root: &Path, args: &[String]) -> ExitCode {               
     let mut custom_paths: Option<Vec<String>> = None;                                                                // | || [B.2] RUN_CP    ||
     let mut record_skip = false;                                                                                     // | || [B.2] RUN_RS    ||
     let mut record_run: Option<u8> = None;                                                                           // | || [B.2] RUN_RR    ||
+    let (mut sync_policy, mut reset_stale) = (false, false);                                                         // | || [B.2] RUN_SR    ||
+    let mut set_policy: Option<String> = None;                                                                       // | || [B.2] RUN_SP    ||
     let mut i = 0usize;                                                                                              // | || [B.2] RUN_I     ||
     while i < args.len() {                                                                                           // | || [B.2] RUN_LP    ||
         match args[i].as_str() {                                                                                     // | || [B.2] RUN_MT    ||
@@ -497,40 +905,88 @@ fn run_watchman(track_root: &Path, args: &[String]) -> ExitCode {               
                 record_run = args[i + 1].parse::<u8>().ok();                                                         // | || [B.2] RUN_A4B   ||
                 i += 2;                                                                                              // | || [B.2] RUN_A4C   ||
             }                                                                                                        // | || [B.2] RUN_A4E   ||
+            "--sync-policy" => { sync_policy = true; i += 1; }                                                       // | || [B.2] RUN_A5    ||
+            "--reset-stale" => { reset_stale = true; i += 1; }                                                       // | || [B.2] RUN_A6    ||
+            "--set-policy" if i + 1 < args.len() => {                                                                // | || [B.2] RUN_A7    ||
+                set_policy = Some(args[i + 1].clone());                                                              // | || [B.2] RUN_A7B   ||
+                i += 2;                                                                                              // | || [B.2] RUN_A7C   ||
+            }                                                                                                        // | || [B.2] RUN_A7E   ||
             _ => { i += 1; }                                                                                         // | || [B.2] RUN_OTH   ||
         }                                                                                                            // | || [B.2] RUN_MTE   ||
     }                                                                                                                // | || [B.2] RUN_LPE   ||
-    let policy = match load_stale_policy(track_root) {                                                               // | || [B.2] RUN_POL   ||
-        Ok(p) => p,                                                                                                  // | || [B.2] RUN_PO1   ||
+    let (mut policy, wiring, reg_ok) = match load_live_policy_and_wiring(track_root) {                               // | || [B.2] RUN_POL   ||
+        Ok(t) => t,                                                                                                  // | || [B.2] RUN_PO1   ||
         Err(e) => { eprintln!("[ERR ] {e}"); return ExitCode::from(1); }                                             // | || [B.2] RUN_PO2   ||
     };                                                                                                               // | || [B.2] RUN_POE   ||
-    let reg_ok = verify_organ_registry_present(track_root).unwrap_or(false);                                         // | || [B.2] RUN_REG   ||
+    if let Some(spec) = set_policy {                                                                                 // | || [B.2] RUN_SET   ||
+        let next = match apply_set_policy_spec(&policy, &spec) {                                                     // | || [B.2] RUN_S1    ||
+            Ok(p) => p,                                                                                              // | || [B.2] RUN_S2    ||
+            Err(e) => { eprintln!("[ERR ] {e}"); return ExitCode::from(1); }                                         // | || [B.2] RUN_S3    ||
+        };                                                                                                           // | || [B.2] RUN_S4    ||
+        let reg_path = track_root.join("verify/registry.toml");                                                      // | || [B.2] RUN_S5    ||
+        let Ok(raw) = fs::read_to_string(&reg_path) else {                                                           // | || [B.2] RUN_S6    ||
+            eprintln!("[ERR ] read verify/registry.toml failed");                                                    // | || [B.2] RUN_S7    ||
+            return ExitCode::from(1);                                                                                // | || [B.2] RUN_S8    ||
+        };                                                                                                           // | || [B.2] RUN_S9    ||
+        let updated = match rewrite_registry_watchman_policy(&raw, &next) {                                          // | || [B.2] RUN_SA    ||
+            Ok(s) => s,                                                                                              // | || [B.2] RUN_SB    ||
+            Err(e) => { eprintln!("[ERR ] {e}"); return ExitCode::from(1); }                                         // | || [B.2] RUN_SC    ||
+        };                                                                                                           // | || [B.2] RUN_SD    ||
+        if fs::write(&reg_path, updated).is_err() {                                                                  // | || [B.2] RUN_SE    ||
+            eprintln!("[ERR ] write verify/registry.toml failed");                                                   // | || [B.2] RUN_SF    ||
+            return ExitCode::from(1);                                                                                // | || [B.2] RUN_SG    ||
+        }                                                                                                            // | || [B.2] RUN_SH    ||
+        policy = next;                                                                                               // | || [B.2] RUN_SI    ||
+        sync_policy = true;                                                                                          // | || [B.2] RUN_SJ    ||
+    }                                                                                                                // | || [B.2] RUN_SETE  ||
     let state_file = match stale_state_path(track_root) {                                                            // | || [B.2] RUN_STF   ||
         Ok(p) => p,                                                                                                  // | || [B.2] RUN_SF1   ||
         Err(e) => { eprintln!("[ERR ] {e}"); return ExitCode::from(1); }                                             // | || [B.2] RUN_SF2   ||
     };                                                                                                               // | || [B.2] RUN_SFE   ||
     let mut ledger = read_stale_ledger(&state_file);                                                                 // | || [B.2] RUN_LED   ||
+    let live_hash = compute_policy_hash(&policy, &wiring);                                                           // | || [B.2] RUN_HSH   ||
+    reconcile_ledger_policy(&mut ledger, &policy, live_hash);                                                        // | || [B.2] RUN_REC   ||
+    if reset_stale {                                                                                                 // | || [B.2] RUN_RST   ||
+        ledger.micro_skips = 0;                                                                                      // | || [B.2] RUN_RS1   ||
+        ledger.minor_skips = 0;                                                                                      // | || [B.2] RUN_RS2   ||
+        ledger.major_skips = 0;                                                                                      // | || [B.2] RUN_RS3   ||
+    }                                                                                                                // | || [B.2] RUN_RSTE  ||
     if record_skip {                                                                                                 // | || [B.2] RUN_SKP   ||
         ledger.micro_skips = ledger.micro_skips.saturating_add(1);                                                   // | || [B.2] RUN_SK1   ||
         ledger.minor_skips = ledger.minor_skips.saturating_add(1);                                                   // | || [B.2] RUN_SK2   ||
+        ledger.major_skips = ledger.major_skips.saturating_add(1);                                                   // | || [B.2] RUN_SK3   ||
     }                                                                                                                // | || [B.2] RUN_SKE   ||
     if let Some(ran) = record_run {                                                                                  // | || [B.2] RUN_RRN   ||
         if ran >= RING_MICRO { ledger.micro_skips = 0; }                                                             // | || [B.2] RUN_RR1   ||
         if ran >= RING_MINOR { ledger.minor_skips = 0; }                                                             // | || [B.2] RUN_RR2   ||
+        if ran >= RING_MAJOR { ledger.major_skips = 0; }                                                             // | || [B.2] RUN_RR2B  ||
         ledger.last_verified_ring = ran;                                                                             // | || [B.2] RUN_RR3   ||
     }                                                                                                                // | || [B.2] RUN_RRE   ||
-    if let Err(e) = write_stale_ledger(&state_file, ledger) {                                                        // | || [B.2] RUN_WR    ||
+    if let Err(e) = write_stale_ledger(&state_file, &policy, ledger) {                                               // | || [B.2] RUN_WR    ||
         eprintln!("[ERR ] {e}");                                                                                     // | || [B.2] RUN_WRE   ||
         return ExitCode::from(1);                                                                                    // | || [B.2] RUN_WRX   ||
     }                                                                                                                // | || [B.2] RUN_WRO   ||
     let touched = custom_paths.unwrap_or_else(|| collect_git_touched_paths(track_root));                             // | || [B.2] RUN_TCH   ||
     let required = classify_touched_paths(&touched);                                                                 // | || [B.2] RUN_REQ   ||
-    let alert = evaluate_tripwire(required, proposed_ring, policy, ledger);                                          // | || [B.2] RUN_ALT   ||
+    let eff_policy = effective_policy_for_paths(&policy, &wiring, &touched);                                         // | || [B.2] RUN_EFF   ||
+    let axiom_hit = detect_axiom_touch(&touched, &policy);                                                           // | || [B.2] RUN_AXM   ||
+    let alert = if sync_policy && proposed_ring.is_none() && !record_skip {                                          // | || [B.2] RUN_SY1   ||
+        TripwireAlert::Clear { required_ring: required }                                                             // | || [B.2] RUN_SY2   ||
+    } else {                                                                                                         // | || [B.2] RUN_SY3   ||
+        evaluate_tripwire(required, proposed_ring, &eff_policy, ledger, axiom_hit)                                   // | || [B.2] RUN_ALT   ||
+    };                                                                                                               // | || [B.2] RUN_SYE   ||
     let reg_label = if reg_ok { "OK" } else { "MISSING" };                                                           // | || [B.2] PR_REG0   ||
     println!("=== TRACK 0 OUTSIDE CPI-SI WATCHMAN ===");                                                             // | || [B.2] PR_HDR    ||
-    println!("Registry: {reg_label} | State: {}", state_file.display());                                             // | || [B.2] PR_REG    ||
+    println!(                                                                                                        // | || [B.2] PR_REG1   ||
+        "Registry: {reg_label} | Wiring: {} hdrs | State: {}",                                                       // | || [B.2] PR_REG2   ||
+        wiring.len(), state_file.display(),                                                                          // | || [B.2] PR_REG3   ||
+    );                                                                                                               // | || [B.2] PR_REG4   ||
+    println!(                                                                                                        // | || [B.2] PR_POL1   ||
+        "Policy: rev={} | hash=0x{:08X} | axiom_touch={axiom_hit}",                                                  // | || [B.2] PR_POL2   ||
+        policy.policy_rev, live_hash,                                                                                // | || [B.2] PR_POL3   ||
+    );                                                                                                               // | || [B.2] PR_POL4   ||
     println!("{}", format_watchman_alert(alert));                                                                    // | || [B.2] PR_ALT    ||
-    println!("{}", format_watchman_card(touched.len(), required, policy, ledger, alert));                            // | || [B.2] PR_CRD    ||
+    println!("{}", format_watchman_card(touched.len(), required, &eff_policy, ledger, alert));                       // | || [B.2] PR_CRD    ||
     match alert {                                                                                                    // | || [B.2] RUN_EX    ||
         TripwireAlert::Clear { .. } if reg_ok => ExitCode::from(0),                                                  // | || [B.2] EX_0      ||
         TripwireAlert::Clear { .. } => ExitCode::from(1),                                                            // | || [B.2] EX_1      ||
@@ -541,9 +997,9 @@ fn run_watchman(track_root: &Path, args: &[String]) -> ExitCode {               
 }                                                                                                                    // | || [B.2] FN_RUNE   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.2] END       ||
 // ||   + - [ B.3: {Circle} Dual-Audience WHY & Body Contract (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [B.3] WHY       ||
-// ||   : For Everyday Builders: Gives Silas an honest outside mirror so test runs match what actually changed.         : || [B.3] HUMAN     ||
-// ||   : For Systems Programmers & Architects: Pure Diff-to-Ring math (all 7 Floor C hubs -> Ring 2), StackBuf cards   : || [B.3] ENGINE    ||
-// ||   :   & colon-free ../target/tripwires_state.toml ledger driven with zero external crates.                        : || [B.3] ENGINE+   ||
+// ||   : For Everyday Builders: Gives Silas an honest outside mirror that updates live when policy rules change.       : || [B.3] HUMAN     ||
+// ||   : For Systems Programmers & Architects: Pure Diff-to-Ring math (all 9 Floor C hubs -> Ring 2), FNV-1a policy    : || [B.3] ENGINE    ||
+// ||   :   reconciliation, 38-header skip caps & colon-free ../target/tripwires_state.toml with 0 external crates.     : || [B.3] ENGINE+   ||
 // ||   : @body_contract class=rust_bin | archetype=operational | subsystems=2 | zero_unsafe=true | no_leak=true        : || [B.3] CONTRACT  ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.3] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -569,10 +1025,19 @@ fn run_watchman(track_root: &Path, args: &[String]) -> ExitCode {               
 // || | ---[ A.1.1: Six Compile-Time Ring Bound, Skip Ceiling, Card Geometry & T4 Calipers ]--------------------------- | || [A.1.1] CALIPER ||
 const _: () = assert!(RING_ZERO_EXEC == 0);                                                                          // | || [A.1] PIN_R0    ||
 const _: () = assert!(RING_MACRO == 4);                                                                              // | || [A.1] PIN_R4    ||
-const _: () = assert!(DEFAULT_MICRO_MAX_SKIPS == 12);                                                                // | || [A.1] PIN_MIC   ||
-const _: () = assert!(DEFAULT_MINOR_MAX_SKIPS == 5);                                                                 // | || [A.1] PIN_MIN   ||
-const _: () = assert!(WATCHMAN_CARD_WIDTH == 62);                                                                    // | || [A.1] PIN_CRD   ||
-const _: () = assert!(matches!(SentinelCode::Await.t4_state(), T4State::Await));                                     // | || [A.1] PIN_T4    ||
+const _: () = assert!(                                                                                               // | || [A.1] PIN_MIC1  ||
+    DEFAULT_MICRO_MAX_SKIPS >= CORRIDOR_MICRO_MIN && DEFAULT_MICRO_MAX_SKIPS <= CORRIDOR_MICRO_MAX                   // | || [A.1] PIN_MIC2  ||
+);                                                                                                                   // | || [A.1] PIN_MIC3  ||
+const _: () = assert!(                                                                                               // | || [A.1] PIN_MIN1  ||
+    DEFAULT_MINOR_MAX_SKIPS >= CORRIDOR_MINOR_MIN                                                                    // | || [A.1] PIN_MIN2A ||
+        && DEFAULT_MINOR_MAX_SKIPS <= DEFAULT_MICRO_MAX_SKIPS                                                        // | || [A.1] PIN_MIN2B ||
+);                                                                                                                   // | || [A.1] PIN_MIN3  ||
+const _: () = assert!(                                                                                               // | || [A.1] PIN_MAJ1  ||
+    DEFAULT_MAJOR_MAX_SKIPS <= DEFAULT_MINOR_MAX_SKIPS && DEFAULT_MACRO_MAX_SKIPS == 0                               // | || [A.1] PIN_MAJ2  ||
+);                                                                                                                   // | || [A.1] PIN_MAJ3  ||
+const _: () = assert!(                                                                                               // | || [A.1] PIN_T41   ||
+    WATCHMAN_CARD_WIDTH == 62 && matches!(SentinelCode::Await.t4_state(), T4State::Await)                            // | || [A.1] PIN_T42   ||
+);                                                                                                                   // | || [A.1] PIN_T43   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 // || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Non-Destructive Watchman Self-Audit) | Z=0 AUDIT ]------------------+ || [A.2] Z=0 BOX   ||
 // || | DOC: WHAT - Verifies Ring 0/1/2/3 path classification (prelude/chassis=Ring 2, leaf=Ring 1), alerts & card=62.  | || [A.2] DOC_WHAT  ||
@@ -585,6 +1050,9 @@ pub fn watchman_self_audit() -> Result<(), &'static str> {                      
     if classify_path_ring("TRACK.adoc") != RING_ZERO_EXEC {                                                          // | || [A.2] SA_R0     ||
         return Err("watchman self-audit: TRACK.adoc must be Ring 0");                                                // | || [A.2] SA_R0E    ||
     }                                                                                                                // | || [A.2] SA_R0X    ||
+    if classify_path_ring("../cmake/registry.toml") != RING_ZERO_EXEC {                                              // | || [A.2] SA_R0C    ||
+        return Err("watchman self-audit: ../cmake/registry.toml must be Ring 0");                                    // | || [A.2] SA_R0CE   ||
+    }                                                                                                                // | || [A.2] SA_R0CX   ||
     if classify_path_ring("include/bedrock/prelude/trit_lift.h") != RING_MICRO {                                     // | || [A.2] SA_R1     ||
         return Err("watchman self-audit: trit_lift.h must be Ring 1");                                               // | || [A.2] SA_R1E    ||
     }                                                                                                                // | || [A.2] SA_R1X    ||
@@ -609,6 +1077,9 @@ pub fn watchman_self_audit() -> Result<(), &'static str> {                      
     if classify_path_ring("include/bedrock/landmarks/landmarks.h") != RING_MINOR {                                   // | || [A.2] SA_R2E2   ||
         return Err("watchman self-audit: landmarks.h hub must be Ring 2");                                           // | || [A.2] SA_R2EE   ||
     }                                                                                                                // | || [A.2] SA_R2EX   ||
+    if classify_path_ring("include/bedrock/readers/readers.h") != RING_MINOR {                                       // | || [A.2] SA_R2F    ||
+        return Err("watchman self-audit: readers.h hub must be Ring 2");                                             // | || [A.2] SA_R2FE   ||
+    }                                                                                                                // | || [A.2] SA_R2FX   ||
     if classify_path_ring("data/profiles/host_profile.toml") != RING_MAJOR {                                         // | || [A.2] SA_R3P    ||
         return Err("watchman self-audit: data/profiles/ must be Ring 3");                                            // | || [A.2] SA_R3PE   ||
     }                                                                                                                // | || [A.2] SA_R3PX   ||
@@ -618,13 +1089,13 @@ pub fn watchman_self_audit() -> Result<(), &'static str> {                      
     if classify_path_ring("config/bedrock_config/bedrock_config.toml") != RING_MAJOR {                               // | || [A.2] SA_R3B    ||
         return Err("watchman self-audit: config/ must be Ring 3");                                                   // | || [A.2] SA_R3BE   ||
     }                                                                                                                // | || [A.2] SA_R3BX   ||
-    let (pol, led) = (StalePolicy::default(), StaleLedger::default());                                               // | || [A.2] SA_OV0    ||
-    let over = evaluate_tripwire(RING_ZERO_EXEC, Some(RING_MAJOR), pol, led);                                        // | || [A.2] SA_OV     ||
+    let (pol, led) = (WatchmanPolicy::default(), StaleLedger::default());                                            // | || [A.2] SA_OV0    ||
+    let over = evaluate_tripwire(RING_ZERO_EXEC, Some(RING_MAJOR), &pol, led, false);                                // | || [A.2] SA_OV     ||
     if !format_watchman_alert(over).contains("OVER_ACTIVE_IMMUNE") {                                                 // | || [A.2] SA_OVC    ||
         return Err("watchman self-audit: over-active alert missing");                                                // | || [A.2] SA_OVE    ||
     }                                                                                                                // | || [A.2] SA_OVX    ||
     let card = format_watchman_card(                                                                                 // | || [A.2] SA_C1     ||
-        1, RING_MICRO, pol, led, TripwireAlert::Clear { required_ring: RING_MICRO },                                 // | || [A.2] SA_C2     ||
+        1, RING_MICRO, &pol, led, TripwireAlert::Clear { required_ring: RING_MICRO },                                // | || [A.2] SA_C2     ||
     );                                                                                                               // | || [A.2] SA_C4     ||
     if !card.lines().all(|l| l.len() == WATCHMAN_CARD_WIDTH) {                                                       // | || [A.2] SA_CW     ||
         return Err("watchman self-audit: card width != 62");                                                         // | || [A.2] SA_CWE    ||
@@ -642,10 +1113,12 @@ pub fn watchman_self_audit() -> Result<(), &'static str> {                      
 #[allow(clippy::items_after_test_module)]                                                                            // | || [A.3] ALLOW     ||
 mod tests {                                                                                                          // | || [A.3] MOD_T     ||
     use super::*;                                                                                                    // | || [A.3] USE_SUP   ||
-    // Section 1: Always Pass (Ring 0..4 Classification & Proportional Clear Verdict)                                // | || [A.3] SEC1      ||
+    // Section 1: Always Pass (Ring 0..4, ../cmake/ Normalization & Live Policy Load)                                // | || [A.3] SEC1      ||
     #[test]                                                                                                          // | || [A.3] T1_ATT    ||
     fn test_watchman_sec1_always_pass_ring_classification() {                                                        // | || [A.3] T1_FN     ||
         assert_eq!(classify_path_ring("include/error_codes.toml"), RING_ZERO_EXEC);                                  // | || [A.3] T1_A1     ||
+        assert_eq!(classify_path_ring("../cmake/registry.toml"), RING_ZERO_EXEC);                                    // | || [A.3] T1_A1M1   ||
+        assert_eq!(classify_path_ring("../cmake/track0.cmake"), RING_MINOR);                                         // | || [A.3] T1_A1M2   ||
         assert_eq!(classify_path_ring("include/bedrock/prelude/trit_lift.h"), RING_MICRO);                           // | || [A.3] T1_A1B    ||
         assert_eq!(classify_path_ring("include/bedrock/chassis/probe.h"), RING_MICRO);                               // | || [A.3] T1_A1C    ||
         assert_eq!(classify_path_ring("verify/tripwires/watchman.rs"), RING_MICRO);                                  // | || [A.3] T1_A2     ||
@@ -655,30 +1128,56 @@ mod tests {                                                                     
         assert_eq!(classify_path_ring("include/bedrock/registers/registers.h"), RING_MINOR);                         // | || [A.3] T1_A2E    ||
         assert_eq!(classify_path_ring("include/bedrock/capabilities/capabilities.h"), RING_MINOR);                   // | || [A.3] T1_A2F    ||
         assert_eq!(classify_path_ring("include/bedrock/landmarks/landmarks.h"), RING_MINOR);                         // | || [A.3] T1_A2G    ||
+        assert_eq!(classify_path_ring("include/bedrock/readers/readers.h"), RING_MINOR);                             // | || [A.3] T1_A2H    ||
         assert_eq!(classify_path_ring("data/profiles/host_profile.toml"), RING_MAJOR);                               // | || [A.3] T1_A4D    ||
         assert_eq!(classify_path_ring("Cargo.toml"), RING_MINOR);                                                    // | || [A.3] T1_A3     ||
         assert_eq!(classify_path_ring("include/bedrock/bedrock.h"), RING_MAJOR);                                     // | || [A.3] T1_A4     ||
         assert_eq!(classify_path_ring("config/bedrock_config/bedrock_config.toml"), RING_MAJOR);                     // | || [A.3] T1_A4B    ||
         assert_eq!(classify_path_ring("data/abi/sentinels/sentinels.toml"), RING_MAJOR);                             // | || [A.3] T1_A4C    ||
         assert_eq!(classify_path_ring("boot/uefi/main.rs"), RING_MACRO);                                             // | || [A.3] T1_A5     ||
-        let (pol, led) = (StalePolicy::default(), StaleLedger::default());                                           // | || [A.3] T1_A6A    ||
-        let clear = evaluate_tripwire(RING_MINOR, Some(RING_MINOR), pol, led);                                       // | || [A.3] T1_A6     ||
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));                                                        // | || [A.3] T1_L1     ||
+        let (pol, wiring, reg_ok) = load_live_policy_and_wiring(&root).expect("live policy");                        // | || [A.3] T1_L2     ||
+        assert!(reg_ok && wiring.len() == 38 && pol.macro_max_skips == 0);                                           // | || [A.3] T1_L3     ||
+        assert_eq!(compute_policy_hash(&pol, &wiring), compute_policy_hash(&pol, &wiring));                          // | || [A.3] T1_L4     ||
+        let led = StaleLedger::default();                                                                            // | || [A.3] T1_A6A    ||
+        let clear = evaluate_tripwire(RING_MINOR, Some(RING_MINOR), &pol, led, false);                               // | || [A.3] T1_A6     ||
         assert_eq!(clear, TripwireAlert::Clear { required_ring: RING_MINOR });                                       // | || [A.3] T1_A7     ||
     }                                                                                                                // | || [A.3] T1_END    ||
-    // Section 2: Never Fail (Over-Active Immune, Under-Active Immune & Stale Expiry Traps)                          // | || [A.3] SEC2      ||
+    // Section 2: Never Fail (Tightening Reconcile, Axiom Touch, Legacy Reject & Corridor Traps)                     // | || [A.3] SEC2      ||
     #[test]                                                                                                          // | || [A.3] T2_ATT    ||
     fn test_watchman_sec2_never_fail_tripwire_traps() {                                                              // | || [A.3] T2_FN     ||
-        let pol = StalePolicy::default();                                                                            // | || [A.3] T2_P      ||
-        let led = StaleLedger::default();                                                                            // | || [A.3] T2_L      ||
-        let over = evaluate_tripwire(RING_ZERO_EXEC, Some(RING_MINOR), pol, led);                                    // | || [A.3] T2_OV     ||
+        let mut pol = WatchmanPolicy::default();                                                                     // | || [A.3] T2_P      ||
+        let mut led = StaleLedger {                                                                                  // | || [A.3] T2_L0     ||
+            policy_rev: 2, policy_hash_fnv1a: 0x1111_2222,                                                           // | || [A.3] T2_L1     ||
+            micro_skips: 5, minor_skips: 0, major_skips: 0,                                                          // | || [A.3] T2_L2     ||
+            last_verified_ring: 1, policy_reconciled: false,                                                         // | || [A.3] T2_L3     ||
+        };                                                                                                           // | || [A.3] T2_L4     ||
+        let over = evaluate_tripwire(                                                                                // | || [A.3] T2_OV1    ||
+            RING_ZERO_EXEC, Some(RING_MINOR), &pol, StaleLedger::default(), false,                                   // | || [A.3] T2_OV2    ||
+        );                                                                                                           // | || [A.3] T2_OV3    ||
         assert!(format_watchman_alert(over).contains("OVER_ACTIVE_IMMUNE"));                                         // | || [A.3] T2_A1     ||
-        let under = evaluate_tripwire(RING_MAJOR, Some(RING_ZERO_EXEC), pol, led);                                   // | || [A.3] T2_UN     ||
+        let under = evaluate_tripwire(                                                                               // | || [A.3] T2_UN1    ||
+            RING_MAJOR, Some(RING_ZERO_EXEC), &pol, StaleLedger::default(), false,                                   // | || [A.3] T2_UN2    ||
+        );                                                                                                           // | || [A.3] T2_UN3    ||
         assert!(format_watchman_alert(under).contains("UNDER_ACTIVE_IMMUNE"));                                       // | || [A.3] T2_A2     ||
-        let stale_led = StaleLedger { micro_skips: 12, minor_skips: 0, last_verified_ring: 0 };                      // | || [A.3] T2_SL     ||
-        let stale = evaluate_tripwire(RING_ZERO_EXEC, Some(RING_ZERO_EXEC), pol, stale_led);                         // | || [A.3] T2_ST     ||
-        assert!(format_watchman_alert(stale).contains("STALE_CHECK_DUE"));                                           // | || [A.3] T2_A3     ||
+        pol.micro_max_skips = 3;                                                                                     // | || [A.3] T2_T1     ||
+        pol.minor_max_skips = 2;                                                                                     // | || [A.3] T2_T2     ||
+        assert!(reconcile_ledger_policy(&mut led, &pol, compute_policy_hash(&pol, &[])));                            // | || [A.3] T2_T3     ||
+        let tight = evaluate_tripwire(RING_MICRO, Some(RING_MICRO), &pol, led, false);                               // | || [A.3] T2_T4     ||
+        assert!(matches!(tight, TripwireAlert::StaleCheckDue { ring: 1, skips: 5, ceiling: 3 }));                    // | || [A.3] T2_A3     ||
+        let def_pol = WatchmanPolicy::default();                                                                     // | || [A.3] T2_AX0    ||
+        let ax_led = StaleLedger { micro_skips: 1, ..StaleLedger::default() };                                       // | || [A.3] T2_AX1    ||
+        assert!(detect_axiom_touch(&["include/bedrock/prelude/dialect.h".to_owned()], &def_pol));                    // | || [A.3] T2_AX2    ||
+        let ax_due = evaluate_tripwire(RING_MICRO, Some(RING_MICRO), &def_pol, ax_led, true);                        // | || [A.3] T2_AX3    ||
+        assert!(matches!(ax_due, TripwireAlert::StaleCheckDue { ring: 1, skips: 1, ceiling: 0 }));                   // | || [A.3] T2_AX4    ||
+        assert!(parse_header_wiring_caps(b"[stale_policy]\nmicro_leaf_max_skips = 12\n").is_err());                  // | || [A.3] T2_LEG    ||
+        let mut bad = WatchmanPolicy { macro_max_skips: 1, ..WatchmanPolicy::default() };                            // | || [A.3] T2_BD1    ||
+        assert!(validate_policy_corridor(&bad).is_err());                                                            // | || [A.3] T2_BD3    ||
+        bad.macro_max_skips = 0;                                                                                     // | || [A.3] T2_BD4    ||
+        bad.minor_max_skips = bad.micro_max_skips + 1;                                                               // | || [A.3] T2_BD5    ||
+        assert!(validate_policy_corridor(&bad).is_err());                                                            // | || [A.3] T2_BD6    ||
     }                                                                                                                // | || [A.3] T2_END    ||
-    // Section 3: Invariants (Multi-File Escalation, 62-Col Card & Colon-Free Target State)                          // | || [A.3] SEC3      ||
+    // Section 3: Invariants (Escalation, Header Cap Clamp, 62-Col Card & 143-Col Policy Rewrite)                    // | || [A.3] SEC3      ||
     #[test]                                                                                                          // | || [A.3] T3_ATT    ||
     fn test_watchman_sec3_invariants_escalation_and_card() {                                                         // | || [A.3] T3_FN     ||
         let two_leaves = [                                                                                           // | || [A.3] T3_V1     ||
@@ -692,11 +1191,30 @@ mod tests {                                                                     
             "tests/unit/main.rs".to_owned(),                                                                         // | || [A.3] T3_C4     ||
         ];                                                                                                           // | || [A.3] T3_C5     ||
         assert_eq!(classify_touched_paths(&cross), RING_MAJOR);                                                      // | || [A.3] T3_A2     ||
+        let wiring = vec![HeaderCap {                                                                                // | || [A.3] T3_H1     ||
+            c_header: "bedrock/prelude/dialect.h".to_owned(),                                                        // | || [A.3] T3_H2A    ||
+            ring: "micro".to_owned(),                                                                                // | || [A.3] T3_H2B    ||
+            stale_max_skips: 4,                                                                                      // | || [A.3] T3_H2C    ||
+        }];                                                                                                          // | || [A.3] T3_H3     ||
+        let eff = effective_policy_for_paths(                                                                        // | || [A.3] T3_H4     ||
+            &WatchmanPolicy::default(), &wiring, &["include/bedrock/prelude/dialect.h".to_owned()],                  // | || [A.3] T3_H5     ||
+        );                                                                                                           // | || [A.3] T3_H6     ||
+        assert_eq!(eff.micro_max_skips, 4);                                                                          // | || [A.3] T3_H7     ||
         let card = format_watchman_card(                                                                             // | || [A.3] T3_K1     ||
-            3, RING_MAJOR, StalePolicy::default(), StaleLedger::default(),                                           // | || [A.3] T3_K2     ||
+            3, RING_MAJOR, &WatchmanPolicy::default(), StaleLedger::default(),                                       // | || [A.3] T3_K2     ||
             TripwireAlert::UnderActiveImmune { proposed: 0, required: 3 },                                           // | || [A.3] T3_K3     ||
         );                                                                                                           // | || [A.3] T3_K4     ||
         assert!(card.is_ascii() && card.lines().all(|l| l.len() == WATCHMAN_CARD_WIDTH));                            // | || [A.3] T3_A3     ||
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));                                                        // | || [A.3] T3_R1     ||
+        let raw = fs::read_to_string(root.join("verify/registry.toml")).expect("read reg");                          // | || [A.3] T3_R2     ||
+        let base = parse_watchman_policy_bytes(raw.as_bytes()).expect("parse base").0;                               // | || [A.3] T3_R3     ||
+        let next = apply_set_policy_spec(&base, "micro=8,minor=4,major=1,axiom_force=true")                          // | || [A.3] T3_R4A    ||
+            .expect("spec");                                                                                         // | || [A.3] T3_R4B    ||
+        let rewritten = rewrite_registry_watchman_policy(&raw, &next).expect("rewrite");                             // | || [A.3] T3_R5     ||
+        assert!(rewritten.lines().all(|l| l.is_empty() || l.len() == TRACK0_VAULT_WIDTH));                           // | || [A.3] T3_R6     ||
+        let (parsed, ok) = parse_watchman_policy_bytes(rewritten.as_bytes()).expect("roundtrip");                    // | || [A.3] T3_R7     ||
+        assert!(ok && parsed.micro_max_skips == 8 && parsed.minor_max_skips == 4);                                   // | || [A.3] T3_R8     ||
+        assert_eq!(parsed.policy_rev, base.policy_rev + 1);                                                          // | || [A.3] T3_R9     ||
     }                                                                                                                // | || [A.3] T3_END    ||
     // Section 4: Emergence (Self-Audit & Watchman Readiness Convergence)                                            // | || [A.3] SEC4      ||
     #[test]                                                                                                          // | || [A.3] T4_ATT    ||
@@ -716,10 +1234,10 @@ mod tests {                                                                     
 // || | ---[ A.4.1: 4-Signal Quad Mapping (0xF6 CLEAR / 0xF5 CATCH / 0xF4 THROW / 0xF3 TRIPWIRE) ]--------------------- | || [A.4.1] SIGNALS ||
 // || | SIGNALS: +1:CLEAR (0xF6 PROCEED) | 0:CATCH (0xF5 AWAIT) | -1:THROW (0xF4/0xFB RBK) | NULL:TRIPWIRE (0xF3 HALT)  | || [A.4] SIG_QUD   ||
 // || | ---[ A.4.2: DAR_MAP 1..4 Fault Localization Ledger (include/error_codes.toml T0.F0..F5) ]---------------------- | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=watchman:O.3      | res=R20 | code=T0.F0.PRELUDE.ERR_SEAL_BREACH_OR_VOID_HUB        | || [A.4] DAR_VFY   ||
-// || | DAR_MAP 2: sec=A.2 | target=watchman:B.1      | res=R10 | code=T0.F1.CHASSIS.ERR_INCOHERENT_STAGE_MASK (0xF4)   | || [A.4] DAR_VAL   ||
-// || | DAR_MAP 3: sec=A.3 | target=watchman:B.2      | res=R15 | code=T0.F0.PRELUDE.ERR_INCOHERENT_STAGE_MASK (0xF4)   | || [A.4] DAR_ASR   ||
-// || | DAR_MAP 4: sec=A.4 | target=verify/registry   | res=R5  | code=T0.F1.CHASSIS.ERR_SEAL_BREACH_OR_VOID_HUB        | || [A.4] DAR_EMR   ||
+// || | DAR_MAP 1: sec=A.1 | target=watchman:O.3      | res=R20 | code=T0.F0.PRELUDE.ERR_TWIN_WING_SEAL | 0xF3          | || [A.4] DAR_VFY   ||
+// || | DAR_MAP 2: sec=A.2 | target=watchman:B.1      | res=R10 | code=T0.F1.CHASSIS.ERR_INCOHERENT_MASK | 0xF9         | || [A.4] DAR_VAL   ||
+// || | DAR_MAP 3: sec=A.3 | target=watchman:B.2      | res=R15 | code=T0.F0.PRELUDE.ERR_INCOHERENT_MASK | 0xF9         | || [A.4] DAR_ASR   ||
+// || | DAR_MAP 4: sec=A.4 | target=verify/registry   | res=R5  | code=T0.F1.CHASSIS.ERR_FLOOR1_SEAL_BREACH | 0xF3      | || [A.4] DAR_EMR   ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Summary (Valid vs Sound Verdict) | Z=0 PROOF ]-------------------------------------+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes A.1..A.4 watchman outcomes into a single VALID + SOUND Proof Sheet for Block 5.         | || [A.5] DOC_WHAT  ||
@@ -807,7 +1325,7 @@ pub const WATCHMAN_MODULE_ID: &str = "omnicode.track0.verify.watchman";         
 // ||   + - [ C.5: [WITNESS] Dual WHY, 4 Twin-Rail Witnesses & Triadic 3rd Key | Z=-1 SANCTUARY ] - - - - - - - - - - - + || [C.5] WITNESS   ||
 // ||   : WHY Everyday Builders: Runs the outside observer check and clearly prints whether the ring fits what changed. : || [C.5] HUMAN     ||
 // ||   : WHY Systems Programmers & Consumers: Exposes is_watchman_ready(), watchman_status(), WATCHMAN_MODULE_ID &     : || [C.5] ENGINE    ||
-// ||   :   main() -> ExitCode(0/1/2/3/4) enforcing 7-hub Ring 2 escalation and colon-free target stale ledgers.        : || [C.5] ENGINE+   ||
+// ||   :   main() -> ExitCode(0..4) enforcing 9-hub Ring 2 escalation, FNV-1a policy sync & 38-header skip caps.       : || [C.5] ENGINE+   ||
 // ||   : witness_proceed  : +1:PROCEED  -- CLEAR:PROCEED; proposed ring matches touched paths & stale under cap -> 0.  : || [C.5] WIT_PRD   ||
 // ||   : witness_await    : 0:AWAIT     -- CLEAR/CATCH:AWAIT; over-active immune (2) or stale expiry (4) pauses run.   : || [C.5] WIT_AWT   ||
 // ||   : witness_rollback : -1:ROLLBACK -- THROW:ROLLBACK; under-active immune ring requests wider check -> exit 3.    : || [C.5] WIT_RBK   ||

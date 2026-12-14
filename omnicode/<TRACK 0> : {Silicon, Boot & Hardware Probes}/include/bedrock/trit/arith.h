@@ -25,7 +25,7 @@
 // || | @coordinate    13% of Cycle 0 toward 1.0.0                                                                      | || [M.3] COORD     ||
 // || | @interface_rev Rev 5                                                                                            | || [M.3] REV5 LOCK ||
 // || | @created       2026-11-27                                                                                       | || [M.3] CREATED   ||
-// || | @updated       2026-12-12                                                                                       | || [M.3] UPDATED   ||
+// || | @updated       2026-12-13                                                                                       | || [M.3] UPDATED   ||
 // || | @author        CreativeWorkzStudio LLC / Seanje Lenox-Wise & Silas Oren                                         | || [M.3] AUTHORS   ||
 // || | @repository    https://github.com/Novaking34/OmniCode_Framework                                                 | || [M.3] ORIGIN    ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [Z:0] FLOOR     ||
@@ -122,6 +122,10 @@ extern "C" {                                                                    
 #endif                                                                                                               // | || [O.3.1] END_CTV ||
 /** @brief Exact count of strict fail-closed 1-trit T4 connectives (!,&,|,&!,!&,|!,!|). */                           // | || [O.3.1] DOC_CNC ||
 #define OMNI_TRIT_ARITH_CONNECTIVE_COUNT OMNI_U_CONST(7)                                                           // ==| || [PIN] GATES=7   ||
+/** @brief Exact count of ternary consensus/quorum connectives (CONSENSUS, ANY). */                                  // | || [O.3.1] DOC_QRM ||
+#define OMNI_TRIT_ARITH_QUORUM_OP_COUNT OMNI_U_CONST(2)                                                            // ==| || [PIN] QUORUM=2  ||
+/** @brief Total T4 logic operator family pinned to data/abi/trit/trit.toml (7 + 2 == 9). */                         // | || [O.3.1] DOC_T4O ||
+#define OMNI_TRIT_ARITH_T4_OP_COUNT OMNI_U_CONST(9)                                                                // ==| || [PIN] T4_OPS=9  ||
 /** @brief Maximum balanced trit window width accepted by omni_wall_apply_i64 (27 = Word27). */                      // | || [O.3.1] DOC_MXW ||
 #define OMNI_TRIT_ARITH_MAX_WINDOW_TRITS OMNI_U_CONST(27)                                                          // ==| || [PIN] WIN=27    ||
 /** @brief Mode lane bit 0: strict T4 scalar & SWAR bitplane connectives active (0x01). */                           // | || [O.3.1] DOC_M0  ||
@@ -279,11 +283,12 @@ enum omnicode_trit_arith_axioms {                                               
 #endif                                                                                                               // | || [O.4.2] END_CSN ||
 // || | ---[ O.4.3: Twin-Rail Arith Enums & 8B/20B Flight Card POD Ontology (!__ASSEMBLER__) ]------------------------- | || [O.4.3] ONTOLOGY||
 #ifndef __ASSEMBLER__                                                                                                // | || [O.4.3] NO_ASM  ||
-/** @brief Provenance tag distinguishing survival fallback (0:AWAIT) from config or live data. */                    // | || [O.4.3] DOC_SRC ||
+/** @brief Orthogonal 2-bit provenance bitmask (FALLBACK=0, CONFIG=1, DATA=2, CONFIG_DATA=3). */                     // | || [O.4.3] DOC_SRC ||
 typedef enum omnicode_trit_arith_source {                                                                            // | || [O.4.3] SRC_ENM ||
-  OMNI_TRIT_ARITH_SRC_FALLBACK = 0, /**< Block 2 O.4.2 fallback defaults (0:AWAIT baseline). */                      // | || [O.4.3] SRC_FLB ||
-  OMNI_TRIT_ARITH_SRC_CONFIG = 1,   /**< Compile-time config injected via O.4.1 header or -D. */                     // | || [O.4.3] SRC_CFG ||
-  OMNI_TRIT_ARITH_SRC_DATA = 2      /**< Explicit caller Leaf 2 policy card verified cleanly. */                     // | || [O.4.3] SRC_DAT ||
+  OMNI_TRIT_ARITH_SRC_FALLBACK = 0,    /**< Pure O.4.2 survival fallback (0:AWAIT). */                               // | || [O.4.3] SRC_FLB ||
+  OMNI_TRIT_ARITH_SRC_CONFIG = 1,      /**< Config bit: header/-D or config/ (0:AWAIT). */                           // | || [O.4.3] SRC_CFG ||
+  OMNI_TRIT_ARITH_SRC_DATA = 2,        /**< Data bit: caller or data/abi/ payload. */                                // | || [O.4.3] SRC_DAT ||
+  OMNI_TRIT_ARITH_SRC_CONFIG_DATA = 3  /**< Combined CONFIG|DATA overlay (0:AWAIT). */                               // | || [O.4.3] SRC_CFD ||
 } omnicode_trit_arith_source_t;                                                                                      // | || [O.4.3] SRC_END ||
 /** @brief Quad-state -SI control status for Leaf 2 Trit Arith resolution & gates (+1/0/-1/-2). */                   // | || [O.4.3] DOC_T4S ||
 typedef enum omnicode_trit_arith_status {                                                                            // | || [O.4.3] ST_ENUM ||
@@ -315,7 +320,7 @@ typedef struct omnicode_trit_arith_flight_card {                                
   uint8_t mode_mask;         /**< Resolved Leaf 2 mode mask in [0x08..0x0F] (byte 7). */                             // | || [FC] MODE_MSK   ||
   uint8_t default_wall;      /**< Resolved default overflow wall policy in [0..3] (byte 8). */                       // | || [FC] DEF_WALL   ||
   uint8_t upstream_mask;     /**< Active upstream Floor 2C Leaf 1 baton 0x03 (byte 9). */                            // | || [FC] UP_MASK    ||
-  uint8_t source;            /**< Provenance omnicode_trit_arith_source_t (0/1/2, byte 10). */                       // | || [FC] SOURCE     ||
+  uint8_t source;            /**< Provenance omnicode_trit_arith_source_t (0..3, byte 10). */                        // | || [FC] SOURCE     ||
   uint8_t commit_ok;         /**< Closing commit latch (1=pass_on/rest, 0=locked, byte 11). */                       // | || [FC] COMMIT_OK  ||
   int8_t sec1_verify;        /**< Block 4 A.1 static/geometry caliber verdict (byte 12). */                          // | || [FC] SEC1_VFY   ||
   int8_t sec2_validate;      /**< Block 4 A.2 fault-inversion & sink-guard verdict (byte 13). */                     // | || [FC] SEC2_VAL   ||
@@ -365,7 +370,7 @@ typedef struct omnicode_trit_arith_flight_card {                                
 // || Level 2 Cogs: [B.0] Org | [B.1] T4+SWAR | [B.2] 1-Trit ALU | [B.3] 4 Walls+Multi-Rung | [B.4] Policy | [B.5] WHY    || [Z:0] BLUEPRINT ||
 // +======================================================================================================================+===================+
 // || +---[ B.0: Internal Org Chart & Operational Leaf 2 Cogs (B.0 -> B.1..B.5 | BODY --> AUDIT) | Z=0 NAVIGATION MAP ]-+ || [B.0] ORG_CHART ||
-// || | - [B.1] [Square]   T4 Logic & SWAR      : 7 strict connectives (!,&,|,&!,!&,|!,!|) + 8/64-trit O(1) SWAR gates. | || [B.0] COG_1     ||
+// || | - [B.1] [Square]   T4 Logic & SWAR      : 7 strict connectives (!,&,|,&!,!&,|!,!|) + 8/32/64-trit O(1) SWAR.    | || [B.0] COG_1     ||
 // || | - [B.2] <Triangle> 1-Trit Balanced ALU  : omni_t4_{full_add,half_add,sub,mul} propagating 11=NULL strictly.     | || [B.0] COG_2     ||
 // || | - [B.3] {Circle}   4-Wall Bounded Math  : UB-free omni_wall_apply_i64 + DualRail{2,4,8,16} & Word27 add/sub.    | || [B.0] COG_3     ||
 // || | - [B.4] {Circle}   Policy & Lattice     : t4_meet, validate_cfg, Null-Sink resolve_cfg & protocol_status().     | || [B.0] COG_4     ||
@@ -913,6 +918,28 @@ OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_t4_
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.4.1] FN_MT3  ||
   return ((int)a < (int)b) ? a : b;                                                                                // ==| || [B.4.1] MT_RET  ||
 }                                                                                                                    // | || [B.4.1] END_MT  ||
+/** @brief True iff provenance tag lies within the 2-bit bitmask corridor [0..3]. */                                 // | || [B.4.1] DOC_SV  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.4.1] RET_SV  ||
+omni_trit_arith_source_is_valid(omnicode_trit_arith_source_t src) OMNI_NOEXCEPT {                                    // | || [B.4.1] FN_SV   ||
+  return (unsigned int)src <= (unsigned int)OMNI_TRIT_ARITH_SRC_CONFIG_DATA;                                       // ==| || [B.4.1] SV_RET  ||
+}                                                                                                                    // | || [B.4.1] END_SV  ||
+/** @brief True iff provenance is pure Block 2 O.4.2 survival fallback (0). */                                       // | || [B.4.1] DOC_SF  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.4.1] RET_SF  ||
+omni_trit_arith_source_is_fallback(omnicode_trit_arith_source_t src) OMNI_NOEXCEPT {                                 // | || [B.4.1] FN_SF   ||
+  return src == OMNI_TRIT_ARITH_SRC_FALLBACK;                                                                      // ==| || [B.4.1] SF_RET  ||
+}                                                                                                                    // | || [B.4.1] END_SF  ||
+/** @brief True iff valid provenance carries the config bit (CONFIG=1 or CONFIG_DATA=3). */                          // | || [B.4.1] DOC_SC  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.4.1] RET_SC  ||
+omni_trit_arith_source_has_config(omnicode_trit_arith_source_t src) OMNI_NOEXCEPT {                                  // | || [B.4.1] FN_SC   ||
+  return omni_trit_arith_source_is_valid(src)                                                                        // | || [B.4.1] SC_1    ||
+      && (((unsigned int)src & (unsigned int)OMNI_TRIT_ARITH_SRC_CONFIG) != 0U);                                   // ==| || [B.4.1] SC_2    ||
+}                                                                                                                    // | || [B.4.1] END_SC  ||
+/** @brief True iff valid provenance carries the data bit (DATA=2 or CONFIG_DATA=3). */                              // | || [B.4.1] DOC_SD  ||
+OMNI_NODISCARD static inline bool                                                                                    // | || [B.4.1] RET_SD  ||
+omni_trit_arith_source_has_data(omnicode_trit_arith_source_t src) OMNI_NOEXCEPT {                                    // | || [B.4.1] FN_SD   ||
+  return omni_trit_arith_source_is_valid(src)                                                                        // | || [B.4.1] SD_1    ||
+      && (((unsigned int)src & (unsigned int)OMNI_TRIT_ARITH_SRC_DATA) != 0U);                                     // ==| || [B.4.1] SD_2    ||
+}                                                                                                                    // | || [B.4.1] END_SD  ||
 /** @brief Validate 8B Leaf 2 arith policy card (+1 PROCEED, 0 AWAIT, -1 ROLLBACK, -2 HALT). */                      // | || [B.4.1] DOC_VAL ||
 OMNI_NODISCARD static inline enum omnicode_trit_arith_status                                                         // | || [B.4.1] RET_VAL ||
 omni_trit_arith_validate_cfg(const omnicode_trit_arith_cfg_t *cfg) OMNI_NOEXCEPT {                                   // | || [B.4.1] FN_VAL  ||
@@ -939,9 +966,10 @@ omni_trit_arith_validate_cfg(const omnicode_trit_arith_cfg_t *cfg) OMNI_NOEXCEPT
   OMNI_CLEAR_IF(nominal, OMNI_TRIT_ARITH_PROCEED);                                                                   // | || [B.4.1] CLR_RET ||
   return OMNI_TRIT_ARITH_AWAIT;                                                                                    // ==| || [B.4.1] AWT_RET ||
 }                                                                                                                    // | || [B.4.1] END_VAL ||
-/** @brief Resolve Leaf 2 arith policy card atomically (Validate-Before-Write & Null-Sink). */                       // | || [B.4.1] DOC_RES ||
-OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_resolve_cfg(                            // | || [B.4.1] FN_RES1 ||
+/** @brief Resolve Leaf 2 arith policy with explicit 2-bit provenance & config AWAIT hold. */                        // | || [B.4.1] DOC_RSF ||
+OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_resolve_cfg_from(                       // | || [B.4.1] FN_RSF1 ||
     const omnicode_trit_arith_cfg_t *raw_cfg,                                                                        // | || [B.4.1] P_RAW   ||
+    omnicode_trit_arith_source_t caller_src,                                                                         // | || [B.4.1] P_CSRC  ||
     omnicode_trit_arith_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [B.4.1] P_OUT   ||
     omnicode_trit_arith_source_t *OMNI_RESTRICT out_src                                                              // | || [B.4.1] P_SRC   ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [B.4.1] FN_BODY ||
@@ -953,17 +981,29 @@ OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_res
     v_st = omni_trit_arith_t4_meet(omni_trit_arith_validate_cfg(&chosen), OMNI_TRIT_ARITH_AWAIT);                    // | || [B.4.1] FLB_VAL ||
   } else {                                                                                                           // | || [B.4.1] DAT_ELS ||
     chosen = *raw_cfg;                                                                                               // | || [B.4.1] DAT_CPY ||
-    src = OMNI_TRIT_ARITH_SRC_DATA;                                                                                  // | || [B.4.1] DAT_SDT ||
+    src = (caller_src == OMNI_TRIT_ARITH_SRC_FALLBACK) ? OMNI_TRIT_ARITH_SRC_DATA : caller_src;                      // | || [B.4.1] DAT_SDT ||
     v_st = omni_trit_arith_validate_cfg(&chosen);                                                                    // | || [B.4.1] DAT_VAL ||
   }                                                                                                                  // | || [B.4.1] FLB_END ||
-  if (out_cfg == OMNI_NULL) {                                                                                        // | || [B.4.1] SINK_IF ||
+  if ((out_cfg == OMNI_NULL) || !omni_trit_arith_source_is_valid(caller_src)) {                                      // | || [B.4.1] SINK_IF ||
     return omni_trit_arith_t4_meet(v_st, OMNI_TRIT_ARITH_ROLLBACK);                                                  // | || [B.4.1] SINK_RB ||
   }                                                                                                                  // | || [B.4.1] SINK_EN ||
   OMNI_TRIPWIRE_GATE(v_st != OMNI_TRIT_ARITH_HALT, OMNI_TRIT_ARITH_HALT);                                            // | || [B.4.1] DAT_HLT ||
   OMNI_THROW_IF(v_st == OMNI_TRIT_ARITH_ROLLBACK, OMNI_TRIT_ARITH_ROLLBACK);                                         // | || [B.4.1] DAT_RBK ||
+  if (omni_trit_arith_source_has_config(src)) {                                                                      // | || [B.4.1] DAT_CFG ||
+    v_st = omni_trit_arith_t4_meet(v_st, OMNI_TRIT_ARITH_AWAIT);                                                     // | || [B.4.1] DAT_CAW ||
+  }                                                                                                                  // | || [B.4.1] DAT_ECF ||
   *out_cfg = chosen;                                                                                                 // | || [B.4.1] DAT_WR  ||
   if (out_src != OMNI_NULL) { *out_src = src; }                                                                      // | || [B.4.1] DAT_SRC ||
   return v_st;                                                                                                     // ==| || [B.4.1] DAT_RET ||
+}                                                                                                                    // | || [B.4.1] END_RSF ||
+/** @brief Resolve Leaf 2 arith policy card atomically (legacy wrapper delegating SRC_DATA). */                      // | || [B.4.1] DOC_RES ||
+OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_resolve_cfg(                            // | || [B.4.1] FN_RES1 ||
+    const omnicode_trit_arith_cfg_t *raw_cfg,                                                                        // | || [B.4.1] R_RAW   ||
+    omnicode_trit_arith_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [B.4.1] R_OUT   ||
+    omnicode_trit_arith_source_t *OMNI_RESTRICT out_src                                                              // | || [B.4.1] R_SRC   ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [B.4.1] R_BODY  ||
+  return omni_trit_arith_resolve_cfg_from(                                                                           // | || [B.4.1] RES_DL1 ||
+      raw_cfg, OMNI_TRIT_ARITH_SRC_DATA, out_cfg, out_src);                                                        // ==| || [B.4.1] RES_DL2 ||
 }                                                                                                                    // | || [B.4.1] END_RES ||
 /** @brief Return active compiled 8B Leaf 2 trit arith policy card (O.4.1/O.4.2). */                                 // | || [B.4.1] DOC_DEF ||
 OMNI_NODISCARD static inline omnicode_trit_arith_cfg_t                                                               // | || [B.4.1] RET_DEF ||
@@ -988,8 +1028,8 @@ omni_trit_arith_protocol_status(const omnicode_trit_arith_cfg_t *cfg) OMNI_NOEXC
 // ||   + - [ B.5: {Circle} Dual-Audience Body WHY & @body_contract Sanctuary (BODY --> AUDIT) | Z=-1 SANCTUARY ] - - - + || [B.5] CONTRACT  ||
 // ||   : For Everyday Builders: Pairs safe 4-state ternary logic and fast parallel word gates with explicit overflow   : || [B.5] HUMAN     ||
 // ||   :   rules (Trap, Hold, Wrap, or Carry) across every width from 2-trit nibbles up to 27-trit architectural words.: || [B.5] HUMAN+    ||
-// ||   : For Systems Programmers & Architects: Pure freestanding C99..C++23 T4 connectives, 5-op 64-lane SWAR, 1-trit  : || [B.5] ENGINE    ||
-// ||   :   ALU, UB-free int64_t 4-wall engine, DualRail{2..16}/Word27 math & Null-Sink-Dominant 8B policy gating.      : || [B.5] ENGINE+   ||
+// ||   : For Systems Programmers & Architects: Pure freestanding C99..C++23 T4 connectives, 8/32/64-lane SWAR, 1-trit  : || [B.5] ENGINE    ||
+// ||   :   ALU, UB-free int64_t 4-wall engine, DualRail{2,4,8,16}/Word27 math & Null-Sink-Dominant 8B policy gating.   : || [B.5] ENGINE+   ||
 // ||   : @body_contract class=c_header | domain=trit | subsystems=4 | zero_heap=true | omni_null=true | no_leak=true   : || [B.5] PROMISE   ||
 // ||   + - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - + || [B.5] FLOOR     ||
 // +======================================================================================================================+===================+
@@ -1030,9 +1070,12 @@ OMNI_STATIC_ASSERT(                                                             
     "omnicode_trit_arith_flight_card_t must remain exactly 20 bytes"                                                 // | || [A.1.1] SA3_MSG ||
 );                                                                                                                 // ==| || [A.1.1] SA3_END ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA4_OPN ||
-    OMNI_TRIT_ARITH_CONNECTIVE_COUNT == OMNI_U_CONST(7),                                                             // | || [A.1.1] SA4_CND ||
+    (OMNI_TRIT_ARITH_CONNECTIVE_COUNT == OMNI_U_CONST(7))                                                            // | || [A.1.1] SA4_CND ||
+        && (OMNI_TRIT_ARITH_QUORUM_OP_COUNT == OMNI_U_CONST(2))                                                      // | || [A.1.1] SA4_QRM ||
+        && ((OMNI_TRIT_ARITH_CONNECTIVE_COUNT + OMNI_TRIT_ARITH_QUORUM_OP_COUNT)                                     // | || [A.1.1] SA4_SM1 ||
+            == OMNI_TRIT_ARITH_T4_OP_COUNT),                                                                         // | || [A.1.1] SA4_SM2 ||
     trit_arith_gates7_pin,                                                                                           // | || [A.1.1] SA4_NAM ||
-    "Strict T4 connective count must remain exactly 7"                                                               // | || [A.1.1] SA4_MSG ||
+    "Strict T4 connectives (7) + quorum ops (2) must equal OMNI_TRIT_ARITH_T4_OP_COUNT (9)"                          // | || [A.1.1] SA4_MSG ||
 );                                                                                                                 // ==| || [A.1.1] SA4_END ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA5_OPN ||
     OMNI_TRIT_WALL_POLICY_COUNT == OMNI_U_CONST(4),                                                                  // | || [A.1.1] SA5_CND ||
@@ -1058,9 +1101,11 @@ OMNI_STATIC_ASSERT(                                                             
 );                                                                                                                 // ==| || [A.1.1] SA8_END ||
 OMNI_STATIC_ASSERT(                                                                                                  // | || [A.1.1] SA9_OPN ||
     (OMNI_TRIT_CODEC_CUMULATIVE_MASK == OMNI_TRIT_ARITH_UPSTREAM_CODEC_MASK)                                         // | || [A.1.1] SA9_C1  ||
-        && (OMNI_TRIT_TYPES_BATON_MASK == OMNI_TRIT_ARITH_UPSTREAM_TYPES_MASK),                                      // | || [A.1.1] SA9_C2  ||
+        && (OMNI_TRIT_TYPES_BATON_MASK == OMNI_TRIT_ARITH_UPSTREAM_TYPES_MASK)                                       // | || [A.1.1] SA9_C2  ||
+        && ((int)OMNI_TRIT_ARITH_SRC_FALLBACK == 0) && ((int)OMNI_TRIT_ARITH_SRC_CONFIG == 1)                        // | || [A.1.1] SA9_C3  ||
+        && ((int)OMNI_TRIT_ARITH_SRC_DATA == 2) && ((int)OMNI_TRIT_ARITH_SRC_CONFIG_DATA == 3),                      // | || [A.1.1] SA9_C4  ||
     trit_arith_upstream03_pin,                                                                                       // | || [A.1.1] SA9_NAM ||
-    "Leaf 2 arith.h requires Leaf 0 types (0x01) and Leaf 1 codec (0x03)"                                            // | || [A.1.1] SA9_MSG ||
+    "Leaf 2 arith.h requires types(0x01), codec(0x03) and 2-bit provenance 0..3"                                     // | || [A.1.1] SA9_MSG ||
 );                                                                                                                 // ==| || [A.1.1] SA9_END ||
 /** @brief Pure O(1) Section 1 caliber check verifying compiled Leaf 2 arith defaults & pins. */                     // | || [A.1.1] DOC_S1  ||
 OMNI_NODISCARD static inline enum omnicode_trit_arith_status                                                         // | || [A.1.1] RET_S1  ||
@@ -1204,6 +1249,7 @@ OMNI_TRIPWIRE(                                                                  
 /** @brief Internal single-pass Leaf 2 policy triad gate reusing precomputed sec2_ok cleanly. */                     // | || [A.3.1] DOC_TGC ||
 OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_triad_gate_core_(                       // | || [A.3.1] FN_TGC1 ||
     const omnicode_trit_arith_cfg_t *cfg,                                                                            // | || [A.3.1] FN_TGC2 ||
+    omnicode_trit_arith_source_t caller_src,                                                                         // | || [A.3.1] FN_TGC2S||
     bool sec2_ok,                                                                                                    // | || [A.3.1] FN_TGC3 ||
     omnicode_trit_arith_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [A.3.1] FN_TGC4 ||
     omnicode_trit_arith_source_t *OMNI_RESTRICT out_src                                                              // | || [A.3.1] FN_TGC5 ||
@@ -1212,7 +1258,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_tri
   omnicode_trit_arith_source_t src = OMNI_TRIT_ARITH_SRC_FALLBACK;                                                   // | || [A.3.1] TGC_SRC ||
   enum omnicode_trit_arith_status st;                                                                                // | || [A.3.1] TGC_ST  ||
   OMNI_TRIPWIRE_GATE(sec2_ok, OMNI_TRIT_ARITH_HALT);                                                                 // | || [A.3.1] TGC_WR  ||
-  st = omni_trit_arith_resolve_cfg(cfg, &tmp, &src);                                                                 // | || [A.3.1] TGC_RES ||
+  st = omni_trit_arith_resolve_cfg_from(cfg, caller_src, &tmp, &src);                                                // | || [A.3.1] TGC_RES ||
   OMNI_TRIPWIRE_GATE(st != OMNI_TRIT_ARITH_HALT, OMNI_TRIT_ARITH_HALT);                                              // | || [A.3.1] TGC_HLT ||
   OMNI_THROW_IF(st == OMNI_TRIT_ARITH_ROLLBACK, OMNI_TRIT_ARITH_ROLLBACK);                                           // | || [A.3.1] TGC_THW ||
   if (out_cfg != OMNI_NULL) { *out_cfg = tmp; }                                                                      // | || [A.3.1] TGC_OCF ||
@@ -1224,7 +1270,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_tri
 OMNI_NODISCARD static inline enum omnicode_trit_arith_status                                                         // | || [A.3.1] RET_CFG ||
 omni_trit_arith_cfg_triad_gate(const omnicode_trit_arith_cfg_t *cfg) OMNI_NOEXCEPT {                                 // | || [A.3.1] FN_CFG  ||
   return omni_trit_arith_triad_gate_core_(                                                                           // | || [A.3.1] CFG_DL1 ||
-      cfg, omni_trit_arith_sec2_core_(),                                                                             // | || [A.3.1] CFG_DL2 ||
+      cfg, OMNI_TRIT_ARITH_SRC_DATA, omni_trit_arith_sec2_core_(),                                                   // | || [A.3.1] CFG_DL2 ||
       (omnicode_trit_arith_cfg_t *)OMNI_NULL, (omnicode_trit_arith_source_t *)OMNI_NULL);                          // ==| || [A.3.1] CFG_DL3 ||
 }                                                                                                                    // | || [A.3.1] END_CFG ||
 /** @brief Internal status triad core mapping omnicode_trit_status to +1 / -1 / -2 cleanly. */                       // | || [A.3.1] DOC_SGC ||
@@ -1243,7 +1289,7 @@ omni_trit_arith_triad_gate(enum omnicode_trit_status st) OMNI_NOEXCEPT {        
 }                                                                                                                    // | || [A.3.1] END_TG  ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.3] END       ||
 // || +---[ A.4: [EMERGE] Section 4 - 1-Layer-Up SWAR, INT64 Wall & Word27 Emergence + DAR_MAP | Z=0 EMERGENCE ]--------+ || [A.4] EMERGE    ||
-// || | DOC: WHAT - Verifies 16-state De Morgan & SWAR parity, INT64_MAX/MIN walls, DualRail2..27 math & DAR_MAP 1..4.  | || [A.4] DOC_WHAT  ||
+// || | DOC: WHAT - Verifies 16-state De Morgan & SWAR parity, INT64_MAX/MIN walls, DualRail2..16/Word27 & DAR_MAP.     | || [A.4] DOC_WHAT  ||
 // || | DOC: WHY  - Proves 64-lane SWAR equals scalar T4 on all 16 pairs and wall wrap never hits signed-overflow UB.   | || [A.4] DOC_WHY   ||
 // || | DOC: HOW  - A.4.1 runs exhaustive 4x4 SWAR/INT64/Word27 edge_probe(); A.4.2 maps DAR pointers to EC_59..EC_60.  | || [A.4] DOC_HOW   ||
 // || | T4_COND A.4: +1=PROCEED (SWAR/INT64/W27 ok) | 0=AWAIT (hold) | -1=ROLLBACK (0xF9 diff) | NULL=HALT (0xF3 trip)  | || [A.4] T4_COND   ||
@@ -1463,13 +1509,13 @@ omni_trit_arith_edge_probe(void) OMNI_NOEXCEPT {                                
     omnicode_trit_arith_cfg_t *const n_cfg = (omnicode_trit_arith_cfg_t *)OMNI_NULL;                                 // | || [A.4.1] N_CFG   ||
     omnicode_trit_arith_source_t *const n_src = (omnicode_trit_arith_source_t *)OMNI_NULL;                           // | || [A.4.1] N_SRC   ||
     const enum omnicode_trit_arith_status s_nom =                                                                    // | || [A.4.1] RUN_NM1 ||
-        omni_trit_arith_triad_gate_core_(&flb_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_NM2 ||
+        omni_trit_arith_triad_gate_core_(&flb_c, OMNI_TRIT_ARITH_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_NM2 ||
     const enum omnicode_trit_arith_status s_nrw =                                                                    // | || [A.4.1] RUN_NW1 ||
-        omni_trit_arith_triad_gate_core_(&nrw_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_NW2 ||
+        omni_trit_arith_triad_gate_core_(&nrw_c, OMNI_TRIT_ARITH_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_NW2 ||
     const enum omnicode_trit_arith_status s_bad =                                                                    // | || [A.4.1] RUN_BD1 ||
-        omni_trit_arith_triad_gate_core_(&bad_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_BD2 ||
+        omni_trit_arith_triad_gate_core_(&bad_c, OMNI_TRIT_ARITH_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_BD2 ||
     const enum omnicode_trit_arith_status s_psn =                                                                    // | || [A.4.1] RUN_PS1 ||
-        omni_trit_arith_triad_gate_core_(&psn_c, true, n_cfg, n_src);                                                // | || [A.4.1] RUN_PS2 ||
+        omni_trit_arith_triad_gate_core_(&psn_c, OMNI_TRIT_ARITH_SRC_DATA, true, n_cfg, n_src);                      // | || [A.4.1] RUN_PS2 ||
     gate_ok = (s_nom == OMNI_TRIT_ARITH_PROCEED) && (s_nrw == OMNI_TRIT_ARITH_AWAIT)                                 // | || [A.4.1] GT_OK1  ||
         && (s_bad == OMNI_TRIT_ARITH_ROLLBACK) && (s_psn == OMNI_TRIT_ARITH_HALT)                                    // | || [A.4.1] GT_OK2  ||
         && (omni_trit_arith_t4_meet(OMNI_TRIT_ARITH_PROCEED, OMNI_TRIT_ARITH_HALT)                                   // | || [A.4.1] GT_MT1A ||
@@ -1486,11 +1532,11 @@ omni_trit_arith_edge_probe(void) OMNI_NOEXCEPT {                                
   OMNI_TRIPWIRE_GATE(swar_ok && wall_ok && multi_ok && gate_ok, OMNI_TRIT_ARITH_HALT);                               // | || [A.4.1] EP_TRP  ||
   return OMNI_TRIT_ARITH_PROCEED;                                                                                  // ==| || [A.4.1] EP_RET  ||
 }                                                                                                                    // | || [A.4.1] END_EP  ||
-// || | ---[ A.4.2: DAR Fault-Localization Map (include/error_codes.toml EC_59..EC_60) ]------------------------------- | || [A.4.2] DAR_MAP ||
-// || | DAR_MAP 1: sec=A.1 | target=arith.h:O.3..O.4  | res=R20 | code=T0.F2C.ARITH.ERR_VOID_OR_NULL_LOCK_BREACH |0xF3  | || [A.4.2] DAR_VFY ||
-// || | DAR_MAP 2: sec=A.2 | target=arith.h:B.1..B.4  | res=R10 | code=T0.F2C.ARITH.ERR_VOID_OR_NULL_LOCK_BREACH |0xF3  | || [A.4.2] DAR_VAL ||
-// || | DAR_MAP 3: sec=A.3 | target=arith.h:resolve   | res=R15 | code=T0.F2C.ARITH.ERR_WALL_TRAP_OR_WINDOW_OVERFLOW    | || [A.4.2] DAR_ASR ||
-// || | DAR_MAP 4: sec=A.4 | target=trit+registers    | res=R5  | code=T0.F2C.ARITH.ERR_WALL_TRAP_OR_WINDOW_OVERFLOW    | || [A.4.2] DAR_EMR ||
+// || | ---[ A.4.2: DAR Fault-Localization Map (data/abi/error_codes/trit.toml 0x0249..0x024D) ]------------------------| || [A.4.2] DAR_MAP ||
+// || | DAR_MAP 1: sec=A.1 | target=arith.h:O.3..O.4  | res=R20 | code=T0.F2C.ARITH.ERR_DISARMED_NULL_LOCK | 0xF3       | || [A.4.2] DAR_VFY ||
+// || | DAR_MAP 2: sec=A.2 | target=arith.h:B.1..B.4  | res=R10 | code=T0.F2C.ARITH.ERR_DIV_OR_MOD_BY_ZERO | 0xF8       | || [A.4.2] DAR_VAL ||
+// || | DAR_MAP 3: sec=A.3 | target=arith.h:resolve   | res=R15 | code=T0.F2C.ARITH.ERR_WALL_TRAP_OR_WINDOW | 0xF9      | || [A.4.2] DAR_ASR ||
+// || | DAR_MAP 4: sec=A.4 | target=trit+registers    | res=R5  | code=T0.F2C.ARITH.ERR_WALL_ENUM_OR_REV | 0xFB         | || [A.4.2] DAR_EMR ||
 // || +-----------------------------------------------------------------------------------------------------------------+ || [A.4] END       ||
 // || +---[ A.5: [PROOF] Proof Sheet Synthesis, Twin-Rail Clarity & Composite Arbiter (AUDIT --> CLOSING) | Z=0 PROOF ]-+ || [A.5] PROOF     ||
 // || | DOC: WHAT - Synthesizes sec1..sec4 via t4_meet(), CPI- Macro clarity (Leaf 1 0x03) & live VALID/SOUND sheet.    | || [A.5] DOC_WHAT  ||
@@ -1558,7 +1604,7 @@ omni_trit_arith_audit_verdict(const omnicode_trit_arith_cfg_t *cfg) OMNI_NOEXCEP
       up_ok, omni_trit_arith_sec1_always_pass(true), OMNI_TRIT_ARITH_HALT);                                          // | || [A.5.1] RUN_S1B ||
   const enum omnicode_trit_arith_status s2 = omni_trit_arith_sec2_never_fail();                                      // | || [A.5.1] RUN_S2  ||
   const enum omnicode_trit_arith_status s3 = omni_trit_arith_triad_gate_core_(                                       // | || [A.5.1] RUN_S3A ||
-      cfg, s2 == OMNI_TRIT_ARITH_PROCEED,                                                                            // | || [A.5.1] RUN_S3B ||
+      cfg, OMNI_TRIT_ARITH_SRC_DATA, s2 == OMNI_TRIT_ARITH_PROCEED,                                                  // | || [A.5.1] RUN_S3B ||
       (omnicode_trit_arith_cfg_t *)OMNI_NULL, (omnicode_trit_arith_source_t *)OMNI_NULL);                            // | || [A.5.1] RUN_S3C ||
   const enum omnicode_trit_arith_status s4 = omni_trit_arith_edge_probe();                                           // | || [A.5.1] RUN_S4  ||
   const enum omnicode_trit_arith_cpi_signal macro_cpi = OMNI_CATCH_OR(                                               // | || [A.5.1] VRD_M1  ||
@@ -1609,6 +1655,7 @@ omni_trit_arith_audit_verdict(const omnicode_trit_arith_cfg_t *cfg) OMNI_NOEXCEP
 /** @brief Single-pass Leaf 2 Flight Card synthesizer returning resolved cfg/src (1x resolve). */                    // | || [C.1.1] DOC_FCR ||
 OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_flight_card_resolved_(                  // | || [C.1.1] FN_FCR1 ||
     const omnicode_trit_arith_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FCR2 ||
+    omnicode_trit_arith_source_t caller_src,                                                                         // | || [C.1.1] FN_FCR2S||
     omnicode_trit_arith_flight_card_t *OMNI_RESTRICT out_card,                                                       // | || [C.1.1] FN_FCR3 ||
     omnicode_trit_arith_cfg_t *OMNI_RESTRICT out_res,                                                                // | || [C.1.1] FN_FCR4 ||
     omnicode_trit_arith_source_t *OMNI_RESTRICT out_src                                                              // | || [C.1.1] FN_FCR5 ||
@@ -1628,7 +1675,7 @@ OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_fli
   s1 = OMNI_CATCH_OR(up_ok, omni_trit_arith_sec1_always_pass(true), OMNI_TRIT_ARITH_HALT);                           // | || [C.1.1] RUN_S1  ||
   s2 = omni_trit_arith_sec2_never_fail();                                                                            // | || [C.1.1] RUN_S2  ||
   s3 = omni_trit_arith_triad_gate_core_(                                                                             // | || [C.1.1] RUN_S3A ||
-      cfg, s2 == OMNI_TRIT_ARITH_PROCEED, &res_cfg, &res_src);                                                       // | || [C.1.1] RUN_S3B ||
+      cfg, caller_src, s2 == OMNI_TRIT_ARITH_PROCEED, &res_cfg, &res_src);                                           // | || [C.1.1] RUN_S3B ||
   s4 = omni_trit_arith_edge_probe();                                                                                 // | || [C.1.1] RUN_S4  ||
   macro_cpi = OMNI_CATCH_OR(                                                                                         // | || [C.1.1] RUN_MC1 ||
       up_ok,                                                                                                         // | || [C.1.1] RUN_MC2 ||
@@ -1665,26 +1712,35 @@ OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_fli
   out_card->baton_mask = baton_mask;                                                                                 // | || [C.1.1] ST_BTN  ||
   return final_st;                                                                                                 // ==| || [C.1.1] FC_RET  ||
 }                                                                                                                    // | || [C.1.1] END_FCR ||
+/** @brief Populate Leaf 2 20B Flight Card with explicit 2-bit caller provenance. */                                 // | || [C.1.1] DOC_FCF ||
+OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_flight_card_from(                       // | || [C.1.1] FN_FCF1 ||
+    const omnicode_trit_arith_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FCF2 ||
+    omnicode_trit_arith_source_t caller_src,                                                                         // | || [C.1.1] FN_FCF3 ||
+    omnicode_trit_arith_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_FCF4 ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FCF5 ||
+  return omni_trit_arith_flight_card_resolved_(cfg, caller_src, out_card,                                            // | || [C.1.1] FCF_DL1 ||
+      (omnicode_trit_arith_cfg_t *)OMNI_NULL, (omnicode_trit_arith_source_t *)OMNI_NULL);                          // ==| || [C.1.1] FCF_DL2 ||
+}                                                                                                                    // | || [C.1.1] END_FCF ||
 /** @brief Populate Leaf 2 20B Flight Card joining Macro CPI- clarity, Micro -SI & 0x03 upstream. */                 // | || [C.1.1] DOC_FC  ||
 OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_flight_card(                            // | || [C.1.1] FN_FC1  ||
     const omnicode_trit_arith_cfg_t *cfg,                                                                            // | || [C.1.1] FN_FC2  ||
     omnicode_trit_arith_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_FC3  ||
 ) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_FC4  ||
-  return omni_trit_arith_flight_card_resolved_(cfg, out_card,                                                        // | || [C.1.1] FC_DL1  ||
-      (omnicode_trit_arith_cfg_t *)OMNI_NULL, (omnicode_trit_arith_source_t *)OMNI_NULL);                          // ==| || [C.1.1] FC_DL2  ||
+  return omni_trit_arith_flight_card_from(cfg, OMNI_TRIT_ARITH_SRC_DATA, out_card);                                // ==| || [C.1.1] FC_DL1  ||
 }                                                                                                                    // | || [C.1.1] END_FC  ||
-/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
-OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_execute(                                // | || [C.1.1] FN_EX1  ||
-    const omnicode_trit_arith_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EX2  ||
-    omnicode_trit_arith_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EX3  ||
-    omnicode_trit_arith_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EX4  ||
-    omnicode_trit_arith_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EX5  ||
-) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+/** @brief Sandwich-Effect closing gate with explicit 2-bit caller provenance. */                                    // | || [C.1.1] DOC_EXF ||
+OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_execute_from(                           // | || [C.1.1] FN_EF1  ||
+    const omnicode_trit_arith_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EF2  ||
+    omnicode_trit_arith_source_t caller_src,                                                                         // | || [C.1.1] FN_EF2S ||
+    omnicode_trit_arith_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EF3  ||
+    omnicode_trit_arith_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EF4  ||
+    omnicode_trit_arith_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EF5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EF6  ||
   omnicode_trit_arith_flight_card_t card;                                                                            // | || [C.1.1] EX_CRD  ||
   omnicode_trit_arith_cfg_t res_cfg = OMNI_TRIT_ARITH_DEFAULT_CFG;                                                   // | || [C.1.1] EX_RCF  ||
   omnicode_trit_arith_source_t res_src = OMNI_TRIT_ARITH_SRC_FALLBACK;                                               // | || [C.1.1] EX_RSR  ||
   const enum omnicode_trit_arith_status card_st =                                                                    // | || [C.1.1] EX_BL1  ||
-      omni_trit_arith_flight_card_resolved_(cfg, &card, &res_cfg, &res_src);                                         // | || [C.1.1] EX_BL2  ||
+      omni_trit_arith_flight_card_resolved_(cfg, caller_src, &card, &res_cfg, &res_src);                             // | || [C.1.1] EX_BL2  ||
   enum omnicode_trit_arith_status final_st;                                                                          // | || [C.1.1] EX_FST  ||
   if (out_cfg == OMNI_NULL) {                                                                                        // | || [C.1.1] EX_NUL  ||
     const bool was_halt = (card.micro_si == (int8_t)OMNI_TRIT_ARITH_HALT);                                           // | || [C.1.1] EX_WHL  ||
@@ -1705,6 +1761,16 @@ OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_exe
   if (out_src != OMNI_NULL) { *out_src = res_src; }                                                                  // | || [C.1.1] EX_WSR  ||
   if (out_card != OMNI_NULL) { *out_card = card; }                                                                   // | || [C.1.1] EX_WCD  ||
   return card_st;                                                                                                  // ==| || [C.1.1] EX_RET  ||
+}                                                                                                                    // | || [C.1.1] END_EXF ||
+/** @brief Sandwich-Effect closing gate: routes through Block 4 Flight Card before Body commit. */                   // | || [C.1.1] DOC_EX  ||
+OMNI_NODISCARD static inline enum omnicode_trit_arith_status omni_trit_arith_execute(                                // | || [C.1.1] FN_EX1  ||
+    const omnicode_trit_arith_cfg_t *cfg,                                                                            // | || [C.1.1] FN_EX2  ||
+    omnicode_trit_arith_cfg_t *OMNI_RESTRICT out_cfg,                                                                // | || [C.1.1] FN_EX3  ||
+    omnicode_trit_arith_source_t *OMNI_RESTRICT out_src,                                                             // | || [C.1.1] FN_EX4  ||
+    omnicode_trit_arith_flight_card_t *OMNI_RESTRICT out_card                                                        // | || [C.1.1] FN_EX5  ||
+) OMNI_NOEXCEPT {                                                                                                    // | || [C.1.1] FN_EX6  ||
+  return omni_trit_arith_execute_from(                                                                               // | || [C.1.1] EX_DL1  ||
+      cfg, OMNI_TRIT_ARITH_SRC_DATA, out_cfg, out_src, out_card);                                                  // ==| || [C.1.1] EX_DL2  ||
 }                                                                                                                    // | || [C.1.1] END_EX  ||
 /** @brief Live Block 5 readiness probe proving Leaf 2 Flight Card commits baton 0x07 cleanly. */                    // | || [C.1.1] DOC_RDY ||
 OMNI_NODISCARD static inline bool omni_trit_arith_is_ready(void) OMNI_NOEXCEPT {                                     // | || [C.1.1] FN_RDY  ||

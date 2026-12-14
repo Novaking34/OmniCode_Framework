@@ -134,6 +134,8 @@ vault_record_bytes = 144                                                        
 view_cols_sovereign = 143                                                                                             # | || [O.3] 143 COLS  ||
 sram_6t_per_bit = 6                                                                                                   # | || [O.3] 6T SRAM   ||
 sram_6t_workstation_line = 3072                                                                                       # | || [O.3] 3072 TR   ||
+leaf_mode_all_hex = "0x0F"                                                                                            # | || [O.3] MODE_0F   ||
+leaf_mandatory_lock_hex = "0x08"                                                                                      # | || [O.3] LOCK_08   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.3] END       ||
 # || +---[ O.4: FOUR FLOOR 1 CHASSIS LEAF MASKS ([chassis_bits]) | Z=0 CHAMBER ]----------------------------------------+ || [O.4] BITS      ||
 # || | DOC: WHAT - Maps Floor 1 orchestrator bit positions (`target=1`, `view=2`, `cells=4`, `probe=8`).                | || [O.4] DOC_WHAT  ||
@@ -194,6 +196,14 @@ host_trit_ratio = 2                                                             
 endian_little_flag = 1                                                                                                # | || Z=0 | LE=1      ||
 endian_big_flag = 0                                                                                                   # | || Z=0 | BE=0      ||
 isa_flags = ["OMNI_ISA_HAS_AVX2", "OMNI_ISA_HAS_AES", "OMNI_ISA_HAS_SHA"]                                             # | || Z=0 | ISA_FLGS  ||
+rv32e_gpr_slots = 16                                                                                                  # | || Z=0 | RV32E=16  ||
+rv32i_gpr_slots = 32                                                                                                  # | || Z=0 | RV32I=32  ||
+isa_cap_none_hex = "0x00"                                                                                             # | || Z=0 | CAP_00    ||
+isa_cap_avx2_hex = "0x01"                                                                                             # | || Z=0 | CAP_01    ||
+isa_cap_aes_hex = "0x02"                                                                                              # | || Z=0 | CAP_02    ||
+isa_cap_sha_hex = "0x04"                                                                                              # | || Z=0 | CAP_04    ||
+isa_cap_crypto_hex = "0x06"                                                                                           # | || Z=0 | CAP_06    ||
+isa_cap_all_hex = "0x07"                                                                                              # | || Z=0 | CAP_07    ||
 baton_bit = 1                                                                                                         # | || Z=0 | BIT 0x01  ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [B.1] END       ||
 # || +---[ B.2: <Triangle> Operator View Columns, Rows, Tiers & Modes ([view]) | Z=0 CHAMBER ]--------------------------+ || [B.2] VIEW      ||
@@ -239,7 +249,10 @@ tier_ideal = 1                                                                  
 tier_max = 2                                                                                                          # | || Z=0 | MAX=2     ||
 tier_null = 255                                                                                                       # | || Z=0 | 0xFF NULL ||
 page_size_bytes = 4096                                                                                                # | || Z=0 | 4K PAGE   ||
+page_huge_multiplier = 512                                                                                            # | || Z=0 | 512x4K    ||
 page_huge_bytes = 2097152                                                                                             # | || Z=0 | 2M HUGE   ||
+cacheline_shifts = [5, 6, 7]                                                                                          # | || Z=0 | CL_SHFT   ||
+simd_shifts = [3, 4, 5, 6]                                                                                            # | || Z=0 | SIMD_SHFT ||
 cacheline_bytes_min = 32                                                                                              # | || Z=0 | CL 32B    ||
 cacheline_bytes_ideal = 64                                                                                            # | || Z=0 | CL 64B    ||
 cacheline_bytes_max = 128                                                                                             # | || Z=0 | CL 128B   ||

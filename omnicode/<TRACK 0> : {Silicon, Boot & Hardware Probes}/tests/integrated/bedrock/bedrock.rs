@@ -95,7 +95,7 @@ const INT_BEDROCK_ID: &str = "omnicode.track0.tests.integrated.bedrock";        
 // || +-----------------------------------------------------------------------------------------------------------------+ || [B.0] END       ||
 // ||                                                                                                                     || [B.1] OPEN      ||
 // || +---[ B.1: [Square] Pure Pipeline Count Helper | Z=0 COGS ]-------------------------------------------------------+ || [B.1] Z=0 BOX   ||
-const EXPECTED_SCHEMA_PAIRS: usize = 12;                                                                             // | || [B.1] CNT_SCH12 ||
+const EXPECTED_SCHEMA_PAIRS: usize = 20;                                                                             // | || [B.1] CNT_SCH20 ||
 const EXPECTED_OMNI_SPECS: usize = 6;                                                                                // | || [B.1] CNT_OMN6  ||
 const fn pipeline_counts_ok() -> bool {                                                                              // | || [B.1] FN_CNT    ||
     EXPECTED_SCHEMA_PAIRS == common::TRACK0_DATA_SCHEMA_PAIRS.len()                                                  // | || [B.1] CNT_B1    ||

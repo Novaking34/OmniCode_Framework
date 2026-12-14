@@ -139,6 +139,21 @@ require_kvm_ideal = true                                                        
 active_tripwire_cells = 2                                                                                             # | || Z=0 | CELLS_ACT ||
 total_tripwire_cells = 4                                                                                              # | || Z=0 | CELLS_ALL ||
 elastic_rungs = 2                                                                                                     # | || Z=0 | RUNGS=2   ||
+# || | ---[ O.4.2: Watchman Stale-Check & Axiom Policy ([watchman_policy]) ]------------------------------------------- | || [O.4.2] WATCHMN ||
+[watchman_policy]                                                                                                     # | || [O.4.2] TABLE   ||
+policy_rev = 2                                                                                                        # | || [O.4.2] REV=2   ||
+error_register = "include/error_codes.toml"                                                                           # | || [O.4.2] REG     ||
+state_file = "../target/tripwires_state.toml"                                                                         # | || [O.4.2] STATE   ||
+micro_max_skips = 12                                                                                                  # | || [O.4.2] MICRO   ||
+minor_max_skips = 5                                                                                                   # | || [O.4.2] MINOR   ||
+major_max_skips = 2                                                                                                   # | || [O.4.2] MAJOR   ||
+macro_max_skips = 0                                                                                                   # | || [O.4.2] MACRO   ||
+honor_header_wiring_caps = true                                                                                       # | || [O.4.2] WIR_CAP ||
+force_run_on_opening_axiom_touch = true                                                                               # | || [O.4.2] AXIOM   ||
+axiom_touch_prefixes = [                                                                                              # | || [O.4.2] PFX_B   ||
+    "data/abi/", "config/", "include/bedrock/",                                                                       # | || [O.4.2] PFX_1   ||
+    "include/error_codes.toml", "verify/registry.toml",                                                               # | || [O.4.2] PFX_2   ||
+]                                                                                                                     # | || [O.4.2] PFX_E   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [O.4] END       ||
 # ||   + - [ O.5: Dual-Audience Mental Model & Projection (Data == Code == Docs) | Z=-1 RECESSED SANCTUARY ] - - - - - -+ || [O.5] Z=-1 BOX  ||
 # ||   : For Everyday Builders: Think of QEMU as our silicon translator (turning 0/1 chips into -/0/+ trit math) and    : || [O.5] HUMAN     ||
@@ -272,6 +287,11 @@ host_ram_floor_mib = 3072                                                       
 option_a_vault_cols = 143                                                                                             # | || [A.1.1] VAULT_W ||
 max_line_cols = 100                                                                                                   # | || [A.1.1] MAX_COL ||
 isolated_network_only = true                                                                                          # | || [A.1.1] NO_NIC  ||
+watchman_policy_rev = 2                                                                                               # | || [A.1.1] W_REV   ||
+micro_max_skips = 12                                                                                                  # | || [A.1.1] W_MIC   ||
+minor_max_skips = 5                                                                                                   # | || [A.1.1] W_MIN   ||
+major_max_skips = 2                                                                                                   # | || [A.1.1] W_MAJ   ||
+macro_max_skips = 0                                                                                                   # | || [A.1.1] W_MAC   ||
 # || +------------------------------------------------------------------------------------------------------------------+ || [A.1] END       ||
 # || +---[ A.2: [VALIDATE] Section 2 - Never Fail (Adversarial Fault Injection) | Z=0 NEVER_FAIL ]----------------------+ || [A.2] VALIDATE  ||
 # || | DOC: WHAT - Forces intentional `ROLLBACK (-1)` / `HALT (NULL)` on colon paths, low host RAM & NIC attachment.    | || [A.2] DOC_WHAT  ||
